@@ -1,0 +1,95 @@
+/*
+SugarCube 引擎层文案的汉化覆盖。
+不做在 devTools 的 story format 里（那是上游引擎文件，改了就难比对上游），
+而是启动时用 Object.assign 覆盖 l10nStrings 里玩家能看到的条目。
+引擎在 UI 初始化时才读这些键，所以在这里覆盖是生效的。
+*/
+(function () {
+	if (typeof l10nStrings === "undefined") {
+		return;
+	}
+	Object.assign(l10nStrings, {
+		textIdentity: "游戏",
+		textAbort: "中止",
+		textAborting: "正在中止…",
+		textCancel: "取消",
+		textClear: "清空",
+		textClose: "关闭",
+		textDelete: "删除",
+		textExport: "导出",
+		textImport: "导入",
+		textLoad: "读取",
+		textOff: "关",
+		textOk: "确定",
+		textOn: "开",
+		textSave: "保存",
+		textTurn: "回合",
+
+		alertTitle: "提示",
+		continueTitle: "继续",
+		restartTitle: "重新开始",
+		restartMesgPrompt: "所有未保存的进度都会丢失。确定要重新开始吗？",
+		savesTitle: "存档",
+		settingsTitle: "设置",
+		settingsTextReset: "恢复默认设置",
+		errorViewTitle: "错误",
+
+		savesHeaderSaveLoad: "保存 / 读取",
+		savesHeaderIDName: "编号 / 名称",
+		savesHeaderDetails: "详情",
+		savesHeaderBrowser: "浏览器内",
+		savesHeaderDisk: "磁盘上",
+		savesDescTitle: "标题：",
+		savesDescName: "存档名：",
+		savesDescId: "存档编号：",
+		savesDescDate: "日期：",
+		savesPagerJump: "跳到最近的一次手动存档",
+		savesPagerPage: "页：",
+		savesPagerSavesPerPage: "每页存档数：",
+		savesOptionsConfirmOn: "需要确认的操作：",
+		savesOptionsOverwrite: "覆盖",
+		savesOptionsUseLegacy: "改用旧版存档存储",
+		savesWarningSaveOnSlot: "保存到槽位",
+		savesWarningOverwriteSlot: "覆盖槽位中的存档",
+		savesWarningOverwriteID: "存档编号不匹配，仍要覆盖吗？",
+		savesWarningDeleteInSlot: "删除槽位中的存档",
+		savesWarningLoad: "读取槽位",
+		savesWarningDeleteAll: "警告 —— 确定要删除全部存档吗？",
+		savesEnableIdb: "启用 indexedDB",
+		savesTextBrowserAuto: "自动",
+		savesTextBrowserSlot: "槽位",
+		savesTextNoDate: "未知日期",
+		savesLabelBrowserClear: "清空浏览器内全部存档",
+		savesLabelBrowserExport: "把浏览器存档导出成文件包",
+		savesLabelBrowserImport: "从文件包导入浏览器存档",
+		savesLabelDiskLoad: "从磁盘读取",
+		savesLabelDiskSave: "保存到磁盘",
+		savesLabelToClipboard: "保存到剪贴板",
+
+		saveErrorDisallowed: "当前不允许保存。",
+		saveErrorDecodeFail: "无法解析存档，可能是存档损坏",
+		saveErrorDiskLoadFail: "从磁盘读取存档文件失败",
+		saveErrorIdMismatch: "该存档来自另一个游戏",
+		saveErrorInvalidData: "存档缺少必要数据，可能是存档损坏",
+		saveErrorLoadTooEarly: "此时还不能读取存档",
+		saveErrorNonexistent: "存档不存在",
+
+		uiBarLabelToggle: "显示 / 隐藏侧边栏",
+		uiBarLabelBackward: "在游戏历史中后退",
+		uiBarLabelForward: "在游戏历史中前进",
+		uiBarLabelJumpto: "跳到游戏历史中的某一点",
+
+		debugBarLabelToggle: "显示 / 隐藏调试栏",
+		debugBarLabelViewsToggle: "显示 / 隐藏调试视图",
+		debugBarLabelWatchAdd: "新增监视项",
+		debugBarLabelWatchAll: "监视全部",
+		debugBarLabelWatchClear: "清空全部监视项",
+		debugBarLabelWatchDelete: "删除此监视项",
+		debugBarLabelWatchPlaceholder: "变量名",
+		debugBarLabelPassagePlaceholder: "段落名",
+		debugBarLabelPassagePlay: "播放段落",
+		debugBarLabelWatchToggle: "显示 / 隐藏监视面板",
+		debugBarMesgNoWatches: "没有设置监视项",
+		debugBarTextAdd: "添加",
+	});
+})();

@@ -1,0 +1,46 @@
+// cSpell:ignore half-assedly
+
+App.Events.refsBaronDemand = class refsBaronDemand extends App.Events.BaseEvent {
+	eventPrerequisites() {
+		return [
+			() => V.arcologies[0].FSNeoImperialist > random(25, 100) || (V.debugMode > 0 && V.debugModeEventSelection > 0),
+			() => V.arcologies[0].FSNeoImperialistLaw2 === 1,
+		];
+	}
+
+	execute(node) {
+		const costYes = 8500;
+		const costGifts = 2000;
+
+		App.Events.addParagraph(node, [`你的一位男爵向你递来一封措辞优雅却颇为自恃的信，要求你提高他本已极其丰厚的津贴，并允许他在管理自己的生态建筑区时享有更多个人自由。这份请愿似乎得到了其他几位有权势的男爵支持，他们也在上面联名，要求获得类似的好处。`]);
+
+		App.Events.addParagraph(node, [`“我们管理和控制着整座生态城的日常运作，”信中写道，“没有我们，它将在几周内崩溃。因此，你不会觉得我们随信附上的要求不合理——为了以您不朽之名承担管理和统治这项艰巨任务，我们要求获得更大的权利和特权，伟大的皇帝……”`]);
+
+		const choices = [];
+		if (V.cash >= costYes) {
+			choices.push(new App.Events.Result(`接受他们的条件，以示诚意`, accept, `将花费${cashFormat(costYes)}`));
+		}
+		choices.push(new App.Events.Result(`断然拒绝他们`, refuse));
+		if (V.cash >= costGifts) {
+			choices.push(new App.Events.Result(`拒绝他们的要求，但用礼物和仪式安抚他们`, gifts, `将花费${cashFormat(costGifts)}`));
+		}
+		App.Events.addResponses(node, choices);
+
+		function accept() {
+			repX(2000, "event");
+			cashX(-costYes, "event");
+			return `你优雅地接受了男爵们的要求，授予他们若干新的小权利，并进一步提高他们奢华的帝国津贴。不出所料，男爵们对你干脆的接受<span class="reputation inc">欣喜若狂</span>，连续几天对你赞不绝口，然后回去管理他们如今更富裕的辖区——这些财富是以<span class="cash dec">你的国库为代价</span>充实起来的。`;
+		}
+
+		function refuse() {
+			V.arcologies[0].prosperity -= 3;
+			repX(-2000, "event");
+			return `你对男爵的请愿一笑置之，并告知他们一切都不会改变，以后若再拿类似的胡言乱语来找你，最好三思。接下来的一个月里，男爵们闷闷不乐、牢骚不断，<span class="prosperity dec">敷衍了事地管理</span>他们的辖区，并<span class="reputation dec">散布恶毒谣言</span>，说你如何“暴虐”地对待你那些无比忠诚的封臣。`;
+		}
+
+		function gifts() {
+			cashX(-costGifts, "event");
+			return `你邀请男爵们到你的顶层公寓参加聚会，在昂贵的葡萄酒和为当晚助兴而带来的外国女奴的陪伴下，告知他们你拒绝了他们的请愿。尽管这些自命不凡的男爵对你的拒绝有些闷闷不乐，但免费的酒和女孩足以分散即使这些富有知识分子的注意力，在一场醉酒而<span class="cash dec">昂贵</span>的庆祝活动中，增加男爵特权的整个念头都被遗忘了。`;
+		}
+	}
+};

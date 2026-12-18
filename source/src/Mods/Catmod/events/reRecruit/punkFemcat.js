@@ -1,0 +1,92 @@
+App.Events.recPunkFemcat = class recPunkFemcat extends App.Events.BaseEvent {
+	constructor(actors, params) {
+		super(actors, params);
+	}
+
+	eventPrerequisites() {
+		return [
+			() => V.seeDicks !== 100,
+			() => V.seeCats !== 0,
+			() => V.projectN.techReleased !== 0,
+			() => ((V.rep/400) > random(1, 50) || V.cheatMode === 1)
+		];
+	}
+
+	get eventName() {
+		return "Punk Femcat";
+	}
+
+	execute(node) {
+		const slave = makeSlave();
+		const {He, he, his, him, himself, girl, woman} = getPronouns(slave);
+		let r = [];
+
+		r.push(`在向公众发布N计划技术之后，全球其他富有精英利用这些技术建立自己的猫玩具后宫，或干脆把稀有而珍贵的奴隶女孩卖给有此类特殊癖好的人。由于她们的创造本质，现存几乎所有的猫女都是奴隶，通常只被富有且显赫的人拥有。然而，在少数罕见情况下，猫女获得自由——被好奇或疼爱她们的主人释放，甚至由其他自由猫女所生——一些自由城市中也有极小规模的自由猫人族群安家。遗憾的是，作为自由公民，她们往往过得相当糟糕。`);
+		App.Events.addParagraph(node, r);
+		r = [];
+		r.push(`一方面，自由猫通常极其贫穷，她们小社区里的其他猫也同样一贫如洗。另一方面，她们猫科的天性使她们尖酸刻薄、地盘意识强，有时甚至公然好斗，这种作风在自由城市文化中对贫穷公民往往没有好结果。但你自己就是一座生态建筑的女头目，所以这对你来说完全没问题。今天，你的助手通知你，你自己生态建筑中的一名自由猫${girl}公民设法让${himself}惹上了当局的麻烦，这使得${his}这个朋克混蛋可以被廉价且合法地奴役。你靠在办公椅上，随意浏览着事件相关视频：那是生态建筑最贫困街区发生的一起涉及破坏公物和轻微盗窃的小事，因${he}对你的守卫态度傲慢而升级。视频播放到第五分钟时，逮捕警官正让戴着手铐的猫${girl}抬起${his}尾巴，把${his}屁股对准镜头，其中一人还用力捏着一瓣屁股，力道大到让猫${girl}的臀肉在${he}穿着的紧身黑色牛仔裤里鼓出来，挤在他的手指之间。就在你权衡${he}是否值得奴役时，这只朋克猫说了些嘴硬的话，结果第二名警官狠狠一巴掌扇在${his}另一瓣屁股上，让${him}挨了个结实。`);
+		App.Events.addParagraph(node, r);
+		r = [];
+		r.push(App.UI.DOM.makeElement("span", `奴役${him}简直轻而易举，真的只是填些文件、走些官僚程序，花费${cashFormat(1500)}而已。${He}长得够漂亮，虽然泼辣、吵闹，而且完全没有被驯服。`, "note"));
+
+		App.Events.addParagraph(node, r);
+		const contractCost = 1500;
+		const cost = slaveCost(slave) - contractCost;
+		const responses = [];
+		if (V.cash >= contractCost) {
+			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+		} else {
+			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
+		}
+		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+
+		node.append(App.Desc.longSlave(slave, {market: "generic"}));
+
+		App.Events.addResponses(node, responses);
+
+		function enslave() {
+			const el = new DocumentFragment();
+			let r = [];
+			cashX(forceNeg(contractCost), "slaveTransfer", slave);
+			r.push(`你迅速填好文书，把低等身份的猫${girl}的合法所有权转到自己名下，赶在其他人注意到这只不幸的猫${girl}有多容易被抢走之前。你来到关押${he}的当地警卫站，告诉年轻的${woman}你要把${him}带出监狱。${he}显然不信，在你读取${his}的数据时怒视着你，并骂你是`);
+			r.push(Spoken(slave, `"monkey fucker",`));
+			r.push(`在让人把这个多嘴的猫堵上嘴之前，它还在喋喋不休地说着什么系统性的猫压迫和财阀统治。${his}的尖牙咬进你让一名军官塞进${his}嘴里并紧紧铐住的口球，你告诉守卫们把${him}牢牢捆住，直到你卖掉${him}的那名奴隶贩子到来。有一名守卫微笑着说过这是他的荣幸，同时瞥了一眼被捆住的猫奴隶。`);
+			App.Events.addNode(el, r);
+			el.appendChild(App.UI.newSlaveIntro(slave));
+			return el;
+		}
+
+		function sell() {
+			const el = new DocumentFragment();
+			let r = [];
+			cashX(cost, "slaveTransfer");
+			r.push(`你迅速填好文书，把低等身份的猫${girl}的合法所有权转到自己名下，赶在其他人注意到这只不幸的猫${girl}有多容易被抢走之前。你来到关押${he}的当地警卫站，告诉年轻的${woman}你要把${him}带出监狱。${he}显然不信，在你读取${his}的数据时怒视着你，并骂你是`);
+			r.push(Spoken(slave, `"monkey fucker",`));
+			r.push(`在让人把这个多嘴的猫堵上嘴之前，它还在喋喋不休地说着什么系统性的猫压迫和财阀统治。${his}的尖牙咬进你让一名军官塞进${his}嘴里并紧紧铐住的口球，你告诉守卫们把${him}牢牢捆住，直到你卖掉${him}的那名奴隶贩子到来。有一名守卫微笑着说过这是他的荣幸，同时瞥了一眼被捆住的猫奴隶。`);
+			App.Events.addNode(el, r);
+			return el;
+		}
+
+		function makeSlave() {
+			const slave = GenerateNewSlave("XX", {minAge: 18, maxAge: 28, race: "catgirl"});
+			slave.origin = `$He曾是一只罕见的自由猫$girl，其猫科天性驱使$him进行小偷小摸和暴力行为，最终让$his失去了自由。`;
+			slave.career = "a street thug";
+			slave.teeth = "fangs";
+			slave.faceShape = "feline";
+			slave.devotion = random(-55, -40);
+			slave.trust = random(-20, 10);
+			slave.earShape = "none";
+			slave.earT = "cat";
+			slave.earTColor = slave.hColor;
+			slave.earTNatural = 1;
+			slave.tailShape = "cat";
+			slave.tailColor = slave.hColor;
+			slave.eye.left.pupil = "catlike";
+			slave.eye.right.pupil = "catlike";
+			slave.behavioralFlaw = either("bitchy", "arrogant");
+			slave.hStyle = "undercut";
+			slave.accent = 2;
+			return slave;
+		}
+	}
+};
