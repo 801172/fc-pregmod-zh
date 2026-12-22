@@ -262,3 +262,86 @@ App.Religion.mainPanel = function () {
 	App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.generateLinksStrip(links), ["indent"]);
 	return frag;
 };
+
+
+/* ===== 教堂：顶替原版「奴隶宗教主义」（Chattel Religionist）的商铺格 =====
+ * 原版 FS 的店铺建筑（arcology Cell.Shop 的 type="Chattel Religionist"）现在就是我们的教堂：
+ *   - 名字改叫 教堂 / 小教堂 / 大教堂 / 圣殿 / 至圣所（按 chapelTier 0..4）
+ *   - 文本取 fac.chapel.L{级}.{1..3}
+ *   - 在该格的 _body 里给「升级教堂」和「触发至圣」按钮
+ */
+App.Religion.CHAPEL_TIER_NAMES = ["教堂", "小教堂", "大教堂", "圣殿", "至圣所"];
+App.Religion.CHAPEL_UPGRADE_COST = [0, 150000, 300000, 600000];
+
+App.Religion.chapelTier = function () {
+	const r = (typeof App.Religion.ensureV === "function") ? App.Religion.ensureV() : null;
+	return (r && typeof r.chapelTier === "number") ? r.chapelTier : 0;
+};
+
+App.Religion.setChapelTier = function (n) {
+	const r = (typeof App.Religion.ensureV === "function") ? App.Religion.ensureV() : null;
+	if (!r) { return; }
+	const v = Math.max(0, Math.min(4, n | 0));
+	r.chapelTier = Math.max(r.chapelTier || 0, v);
+};
+
+App.Religion.chapelName = function () {
+	const lv = App.Religion.chapelTier();
+	return App.Religion.CHAPEL_TIER_NAMES[lv] || "教堂";
+};
+
+/** 把某个商铺格改造成教堂时调用：至少 1 级 */
+App.Religion.chapelBuilt = function () {
+	App.Religion.setChapelTier(Math.max(1, App.Religion.chapelTier()));
+	return App.Religion.chapelTier();
+};
+
+/** 教堂格的外观描述（替代原版 Chattel Religionist 商铺那段） */
+App.Religion.chapelSetting = function () {
+	const frag = document.createDocumentFragment();
+	const lv = Math.max(0, Math.min(4, App.Religion.chapelTier()));
+	let text = "";
+	if (typeof ReligionText === "function") {
+		for (const i of [1, 2, 3]) {
+			const s = ReligionText("fac.chapel.L" + lv + "." + i, {}, "");
+			if (s) { text += s; }
+		}
+	}
+	frag.append(text || "这座教堂空着，长椅上落着灰。");
+	return frag;
+};
+
+/** 教堂格里的操作区：升级教堂 + 至圣按钮 */
+App.Religion.chapelCellBody = function (cell) {
+	const frag = document.createDocumentFragment();
+	const lv = App.Religion.chapelTier();
+	App.UI.DOM.appendNewElement("div", frag, "当前教堂：" + App.Religion.chapelName() + "（" + lv + " 级 / 满 4 级）", "note");
+	if (lv < 4) {
+		const cost = App.Religion.CHAPEL_UPGRADE_COST[lv] || 0;
+		const p = document.createElement("p");
+		p.append(App.UI.DOM.link("升级教堂 → " + App.Religion.CHAPEL_TIER_NAMES[lv + 1] + "（" + cashFormat(cost) + "）", () => {
+			if ((typeof V !== "undefined" ? (V.cash || 0) : 0) < cost) { return; }
+			if (typeof cashX === "function") { cashX(-cost, "other"); } else { V.cash -= cost; }
+			App.Religion.setChapelTier(lv + 1);
+			if (cell && typeof V !== "undefined" && V.building && typeof V.building.refresh === "function") { V.building.refresh(); }
+			App.UI.reload();
+		}));
+		frag.append(p);
+	} else {
+		App.UI.DOM.appendNewElement("div", frag, "教堂已到顶：至圣所。至圣只能在这里触发。", "note");
+	}
+	/* 至圣：已封圣且门禁满足的奴隶 */
+	if (typeof Canonization !== "undefined" && typeof App.Religion.apotheosisBlock === "function") {
+		const slaves = (typeof getSlaves === "function") ? Array.from(getSlaves()) : [];
+		let any = false;
+		for (const slave of slaves) {
+			if (!slave || (slave.canonStage || 0) < 2) { continue; }
+			if (!any) {
+				App.UI.DOM.appendNewElement("h3", frag, "至圣（城市事件）");
+				any = true;
+			}
+			App.Religion.apotheosisBlock(frag, slave);
+		}
+	}
+	return frag;
+};

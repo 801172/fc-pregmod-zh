@@ -41,8 +41,12 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 			case "Club":
 				return this.type;
 			default:
+				if (this.type === "Chattel Religionist" && typeof App !== "undefined" && App.Religion &&
+					typeof App.Religion.chapelName === "function") {
+					return App.Religion.chapelName();
+				}
 				return `${this.type}商铺`;
-		}
+			}
 	}
 
 	isBaseType() {
@@ -60,6 +64,9 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 			return App.Arcology.facilityCellContent(App.Entity.facilities.club);
 		} else if (this.type === "Shops") {
 			return App.Arcology.getCellLinkFromPath(path, this.type);
+		} else if (this.type === "Chattel Religionist" && typeof App !== "undefined" && App.Religion &&
+			typeof App.Religion.chapelName === "function") {
+			return App.Arcology.getCellLinkFromPath(path, App.Religion.chapelName());
 		} else {
 			return App.Arcology.getCellLinkFromPath(path, `${this.type} Shops`);
 		}
@@ -190,6 +197,10 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 						`它'都很正面，而唯一不成文的规矩是不要贬低他人，但那里's definitely competition. So when you step forward and get a complimentary day pass from one of the bubbly, permed slave${girl}接待员，你有观众。你股四头肌里的东西今天会成为话题，但你've got confidence. 你举起，收到尊敬的赞美和兄弟击掌。然后你轮到你去帮助他人，这是你的市民非常感激的荣誉。`));
 				break;
 			case "Chattel Religionist":
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.chapelSetting === "function") {
+					fragment.append(App.Religion.chapelSetting());
+					break;
+				}
 				fragment.append("致力于 Chattel 宗教主义。商店提供所有对新信仰的奴隶主有用的物品：当然包括适当的奴隶束缚装置和忏悔奴隶的服装，还有精致的精油和香料、蜡烛、长明灯以及其他宗教必需品。此外，还有矫正修道院，为那些有不听话奴隶的市民提供帮助。",
 					App.UI.DOM.linkReplace("拜访修道院",
 						`作为新信仰的领袖，你对这些修道院的访问权是毋庸置疑的，而它们的主人确实渴望你四处看看并给予你崇高的建议。一个只拥有一个或两个奴隶的普通市民往往需要帮助来维持 ${girl}s within the faith. The convents are severe houses of correction, and the sounds of prayer and penitence are omnipresent. In one nave, a slave prostrates ${himself} 在一幅宗教圣像前，以响亮而绝望的语调祈祷，同时 ${
@@ -362,10 +373,13 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 		for (const FS of FutureSocieties.activeFSes(A)) {
 			const decorationName = FutureSocieties.decorationName(FS);
 			if (decorationName && !App.Arcology.hasShopOfType(decorationName)) {
+				const isChapel = (decorationName === "Chattel Religionist" && typeof App !== "undefined" &&
+					App.Religion && typeof App.Religion.chapelBuilt === "function");
 				fragment.append(this._makeInternalUpgrade(
-					`升级该区以吸引${FutureSocieties.displayAdj(FS)}场所。`,
+					isChapel ? "建造教堂（顶替奴隶宗教主义场所）" : `升级该区以吸引${FutureSocieties.displayAdj(FS)}场所。`,
 					() => {
 						this.type = decorationName;
+						if (isChapel) { App.Religion.chapelBuilt(); }
 					}, cost, containingBuilding
 				));
 			}
@@ -378,6 +392,11 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 					this.type = "Shops";
 				}, cost, containingBuilding
 			));
+
+		if (this.type === "Chattel Religionist" && typeof App !== "undefined" && App.Religion &&
+			typeof App.Religion.chapelCellBody === "function") {
+			fragment.append(App.Religion.chapelCellBody(this));
+		}
 		}
 
 		return fragment;

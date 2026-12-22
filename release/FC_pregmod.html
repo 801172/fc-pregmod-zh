@@ -39201,7 +39201,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = '5c408da' ;
+App.Version.commitHash = '345f002' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -70950,8 +70950,12 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 			case "Club":
 				return this.type;
 			default:
+				if (this.type === "Chattel Religionist" && typeof App !== "undefined" && App.Religion &&
+					typeof App.Religion.chapelName === "function") {
+					return App.Religion.chapelName();
+				}
 				return `${this.type}商铺`;
-		}
+			}
 	}
 
 	isBaseType() {
@@ -70969,6 +70973,9 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 			return App.Arcology.facilityCellContent(App.Entity.facilities.club);
 		} else if (this.type === "Shops") {
 			return App.Arcology.getCellLinkFromPath(path, this.type);
+		} else if (this.type === "Chattel Religionist" && typeof App !== "undefined" && App.Religion &&
+			typeof App.Religion.chapelName === "function") {
+			return App.Arcology.getCellLinkFromPath(path, App.Religion.chapelName());
 		} else {
 			return App.Arcology.getCellLinkFromPath(path, `${this.type} Shops`);
 		}
@@ -71099,6 +71106,10 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 						`它'都很正面，而唯一不成文的规矩是不要贬低他人，但那里's definitely competition. So when you step forward and get a complimentary day pass from one of the bubbly, permed slave${girl}接待员，你有观众。你股四头肌里的东西今天会成为话题，但你've got confidence. 你举起，收到尊敬的赞美和兄弟击掌。然后你轮到你去帮助他人，这是你的市民非常感激的荣誉。`));
 				break;
 			case "Chattel Religionist":
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.chapelSetting === "function") {
+					fragment.append(App.Religion.chapelSetting());
+					break;
+				}
 				fragment.append("致力于 Chattel 宗教主义。商店提供所有对新信仰的奴隶主有用的物品：当然包括适当的奴隶束缚装置和忏悔奴隶的服装，还有精致的精油和香料、蜡烛、长明灯以及其他宗教必需品。此外，还有矫正修道院，为那些有不听话奴隶的市民提供帮助。",
 					App.UI.DOM.linkReplace("拜访修道院",
 						`作为新信仰的领袖，你对这些修道院的访问权是毋庸置疑的，而它们的主人确实渴望你四处看看并给予你崇高的建议。一个只拥有一个或两个奴隶的普通市民往往需要帮助来维持 ${girl}s within the faith. The convents are severe houses of correction, and the sounds of prayer and penitence are omnipresent. In one nave, a slave prostrates ${himself} 在一幅宗教圣像前，以响亮而绝望的语调祈祷，同时 ${
@@ -71271,10 +71282,13 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 		for (const FS of FutureSocieties.activeFSes(A)) {
 			const decorationName = FutureSocieties.decorationName(FS);
 			if (decorationName && !App.Arcology.hasShopOfType(decorationName)) {
+				const isChapel = (decorationName === "Chattel Religionist" && typeof App !== "undefined" &&
+					App.Religion && typeof App.Religion.chapelBuilt === "function");
 				fragment.append(this._makeInternalUpgrade(
-					`升级该区以吸引${FutureSocieties.displayAdj(FS)}场所。`,
+					isChapel ? "建造教堂（顶替奴隶宗教主义场所）" : `升级该区以吸引${FutureSocieties.displayAdj(FS)}场所。`,
 					() => {
 						this.type = decorationName;
+						if (isChapel) { App.Religion.chapelBuilt(); }
 					}, cost, containingBuilding
 				));
 			}
@@ -71287,6 +71301,11 @@ App.Arcology.Cell.Shop = class extends App.Arcology.Cell.BaseCell {
 					this.type = "Shops";
 				}, cost, containingBuilding
 			));
+
+		if (this.type === "Chattel Religionist" && typeof App !== "undefined" && App.Religion &&
+			typeof App.Religion.chapelCellBody === "function") {
+			fragment.append(App.Religion.chapelCellBody(this));
+		}
 		}
 
 		return fragment;
@@ -616531,6 +616550,89 @@ App.Religion.mainPanel = function () {
 		App.UI.DOM.passageLink("黑市", "BlackMarket")
 	];
 	App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.generateLinksStrip(links), ["indent"]);
+	return frag;
+};
+
+
+/* ===== 教堂：顶替原版「奴隶宗教主义」（Chattel Religionist）的商铺格 =====
+ * 原版 FS 的店铺建筑（arcology Cell.Shop 的 type="Chattel Religionist"）现在就是我们的教堂：
+ *   - 名字改叫 教堂 / 小教堂 / 大教堂 / 圣殿 / 至圣所（按 chapelTier 0..4）
+ *   - 文本取 fac.chapel.L{级}.{1..3}
+ *   - 在该格的 _body 里给「升级教堂」和「触发至圣」按钮
+ */
+App.Religion.CHAPEL_TIER_NAMES = ["教堂", "小教堂", "大教堂", "圣殿", "至圣所"];
+App.Religion.CHAPEL_UPGRADE_COST = [0, 150000, 300000, 600000];
+
+App.Religion.chapelTier = function () {
+	const r = (typeof App.Religion.ensureV === "function") ? App.Religion.ensureV() : null;
+	return (r && typeof r.chapelTier === "number") ? r.chapelTier : 0;
+};
+
+App.Religion.setChapelTier = function (n) {
+	const r = (typeof App.Religion.ensureV === "function") ? App.Religion.ensureV() : null;
+	if (!r) { return; }
+	const v = Math.max(0, Math.min(4, n | 0));
+	r.chapelTier = Math.max(r.chapelTier || 0, v);
+};
+
+App.Religion.chapelName = function () {
+	const lv = App.Religion.chapelTier();
+	return App.Religion.CHAPEL_TIER_NAMES[lv] || "教堂";
+};
+
+/** 把某个商铺格改造成教堂时调用：至少 1 级 */
+App.Religion.chapelBuilt = function () {
+	App.Religion.setChapelTier(Math.max(1, App.Religion.chapelTier()));
+	return App.Religion.chapelTier();
+};
+
+/** 教堂格的外观描述（替代原版 Chattel Religionist 商铺那段） */
+App.Religion.chapelSetting = function () {
+	const frag = document.createDocumentFragment();
+	const lv = Math.max(0, Math.min(4, App.Religion.chapelTier()));
+	let text = "";
+	if (typeof ReligionText === "function") {
+		for (const i of [1, 2, 3]) {
+			const s = ReligionText("fac.chapel.L" + lv + "." + i, {}, "");
+			if (s) { text += s; }
+		}
+	}
+	frag.append(text || "这座教堂空着，长椅上落着灰。");
+	return frag;
+};
+
+/** 教堂格里的操作区：升级教堂 + 至圣按钮 */
+App.Religion.chapelCellBody = function (cell) {
+	const frag = document.createDocumentFragment();
+	const lv = App.Religion.chapelTier();
+	App.UI.DOM.appendNewElement("div", frag, "当前教堂：" + App.Religion.chapelName() + "（" + lv + " 级 / 满 4 级）", "note");
+	if (lv < 4) {
+		const cost = App.Religion.CHAPEL_UPGRADE_COST[lv] || 0;
+		const p = document.createElement("p");
+		p.append(App.UI.DOM.link("升级教堂 → " + App.Religion.CHAPEL_TIER_NAMES[lv + 1] + "（" + cashFormat(cost) + "）", () => {
+			if ((typeof V !== "undefined" ? (V.cash || 0) : 0) < cost) { return; }
+			if (typeof cashX === "function") { cashX(-cost, "other"); } else { V.cash -= cost; }
+			App.Religion.setChapelTier(lv + 1);
+			if (cell && typeof V !== "undefined" && V.building && typeof V.building.refresh === "function") { V.building.refresh(); }
+			App.UI.reload();
+		}));
+		frag.append(p);
+	} else {
+		App.UI.DOM.appendNewElement("div", frag, "教堂已到顶：至圣所。至圣只能在这里触发。", "note");
+	}
+	/* 至圣：已封圣且门禁满足的奴隶 */
+	if (typeof Canonization !== "undefined" && typeof App.Religion.apotheosisBlock === "function") {
+		const slaves = (typeof getSlaves === "function") ? Array.from(getSlaves()) : [];
+		let any = false;
+		for (const slave of slaves) {
+			if (!slave || (slave.canonStage || 0) < 2) { continue; }
+			if (!any) {
+				App.UI.DOM.appendNewElement("h3", frag, "至圣（城市事件）");
+				any = true;
+			}
+			App.Religion.apotheosisBlock(frag, slave);
+		}
+	}
 	return frag;
 };
 /* twine-user-script #1400: "religionRealmPage.js" */
