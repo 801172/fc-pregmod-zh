@@ -211,7 +211,7 @@ App.Religion.applyDefeat = function (enemy) {
 			if (!Array.isArray(r.realmCaptives)) { r.realmCaptives = []; }
 			if (out.captured < D.capture) {
 				const origin = (typeof App.Religion.originFromEnemy === "function") ? App.Religion.originFromEnemy(enemy) : ((enemy === "demon" || enemy === "succubus") ? "demon" : "fallen");
-				const state = (typeof App.Religion.rollCaptiveState === "function") ? App.Religion.rollCaptiveState(origin) : ((origin === "demon") ? "broken" : "modified");
+				const state = (typeof App.Religion.captiveStateOnCapture === "function") ? App.Religion.captiveStateOnCapture(origin) : ((origin === "demon") ? "broken" : "modified");
 				const cloneForKeep = (typeof window !== "undefined" && window.clone) ? window.clone
 					: (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
 				if (typeof App.Religion.registerCapture === "function") {

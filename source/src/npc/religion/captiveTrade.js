@@ -26,15 +26,17 @@ App.Religion.originFromEnemy = function (enemy) {
 	return "fallen";
 };
 
-/** 被俘后的下场：地狱最重、堕落次之、天使最轻（越重越容易心智破碎/被改造） */
-App.Religion.CAPTIVE_STATE_ODDS = {
-	demon: { broken: 60, modified: 30, intact: 10 },
-	fallen: { broken: 40, modified: 40, intact: 20 },
-	heaven: { broken: 10, modified: 30, intact: 60 }
+/** 12-21 口径：攻打老巢的状态掷骰 60% 心智破碎 / 30% 肢体损失或改造 / 10% 完好 */
+App.Religion.CAPTIVE_STATE_ODDS = { broken: 60, modified: 30, intact: 10 };
+
+/** 12-21 口径：入侵/反攻抓人按族定档（地狱抓的标 broken，堕天使抓的标 modified；今加的天国抓的标 intact，最轻） */
+App.Religion.CAPTIVE_STATE_ON_CAPTURE = { demon: "broken", fallen: "modified", heaven: "intact" };
+App.Religion.captiveStateOnCapture = function (origin) {
+	return App.Religion.CAPTIVE_STATE_ON_CAPTURE[origin] || "modified";
 };
 
 App.Religion.rollCaptiveState = function (origin, roll) {
-	const odds = App.Religion.CAPTIVE_STATE_ODDS[origin] || App.Religion.CAPTIVE_STATE_ODDS.fallen;
+	const odds = App.Religion.CAPTIVE_STATE_ODDS;
 	let r = roll;
 	if (typeof r !== "number") {
 		r = (typeof random === "function") ? random(1, 100) : (((typeof V !== "undefined" && V.week) ? V.week : 0) * 13 + 7) % 100 + 1;
@@ -56,7 +58,7 @@ App.Religion.registerCapture = function (slave, enemy, state) {
 		name: slave.slaveName || "无名",
 		race: (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(slave) : "human",
 		origin: origin,
-		state: state || App.Religion.rollCaptiveState(origin),
+		state: state || App.Religion.captiveStateOnCapture(origin),
 		week: (typeof V !== "undefined" && V.week) ? V.week : 0,
 		slave: slave
 	};
@@ -182,7 +184,7 @@ App.Religion.raidLair = function (realm) {
 	}
 	const edgeRaid = wcRaid ? wcRaid.edge : 0;
 	const ratio = (defBase * (1 + edgeRaid)) / POWER[origin];
-	const winPct = Math.max(15, Math.min(85, Math.round(50 + (ratio - 1) * 50 + edgeRaid * 40)));
+	const winPct = Math.max(15, Math.min(85, Math.round(50 + (ratio - 1) * 50)));
 	let roll;
 	if (typeof random === "function") { roll = random(1, 100); }
 	else { roll = ((typeof V !== "undefined" && V.week ? V.week : 0) * 13) % 100 + 1; }
@@ -541,7 +543,7 @@ App.Religion.resolveOutpostRaid = function () {
 			if (slaves.length) {
 				const pick = slaves[(raid.week || 0) % slaves.length];
 				const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
-				App.Religion.registerCapture(cloneFn(pick), raid.enemy, App.Religion.rollCaptiveState(App.Religion.originFromEnemy(raid.enemy)));
+				App.Religion.registerCapture(cloneFn(pick), raid.enemy, App.Religion.captiveStateOnCapture(App.Religion.originFromEnemy(raid.enemy)));
 				if (typeof removeSlave === "function") { removeSlave(pick); }
 				taken = pick.slaveName || "一名奴隶";
 			}
