@@ -39201,7 +39201,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = 'b9bf28b' ;
+App.Version.commitHash = '8bdb2a3' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -613070,7 +613070,32 @@ App.Religion.CAPTIVE_STATE = {
 	intact: { cn: "完好", price: 76000, devotion: 0, trust: 0, fear: 5 }
 };
 
-App.Religion.CAPTIVE_ORIGIN = { demon: "地狱", fallen: "堕落神域" };
+App.Religion.CAPTIVE_ORIGIN = { demon: "地狱", fallen: "堕落神域", heaven: "天国" };
+
+/** 谁抓的 → 来源键（天使抓的算天国；以前天使入侵抓人会被并进堕落神域，现在分开） */
+App.Religion.originFromEnemy = function (enemy) {
+	if (enemy === "demon" || enemy === "succubus") { return "demon"; }
+	if (enemy === "angel") { return "heaven"; }
+	return "fallen";
+};
+
+/** 被俘后的下场：地狱最重、堕落次之、天使最轻（越重越容易心智破碎/被改造） */
+App.Religion.CAPTIVE_STATE_ODDS = {
+	demon: { broken: 60, modified: 30, intact: 10 },
+	fallen: { broken: 40, modified: 40, intact: 20 },
+	heaven: { broken: 10, modified: 30, intact: 60 }
+};
+
+App.Religion.rollCaptiveState = function (origin, roll) {
+	const odds = App.Religion.CAPTIVE_STATE_ODDS[origin] || App.Religion.CAPTIVE_STATE_ODDS.fallen;
+	let r = roll;
+	if (typeof r !== "number") {
+		r = (typeof random === "function") ? random(1, 100) : (((typeof V !== "undefined" && V.week) ? V.week : 0) * 13 + 7) % 100 + 1;
+	}
+	if (r <= odds.broken) { return "broken"; }
+	if (r <= odds.broken + odds.modified) { return "modified"; }
+	return "intact";
+};
 App.Religion.MEAT_MARKET_NAME = "堕落神域·余肉市";
 
 /** 建档：俘虏进册（带 clone，赎回/转卖要用） */
@@ -613078,13 +613103,13 @@ App.Religion.registerCapture = function (slave, enemy, state) {
 	const r = App.Religion.ensureV();
 	if (!Array.isArray(r.realmCaptives)) { r.realmCaptives = []; }
 	if (!slave) { return null; }
-	const origin = (enemy === "demon" || enemy === "succubus") ? "demon" : "fallen";
+	const origin = App.Religion.originFromEnemy(enemy);
 	const entry = {
 		id: slave.ID,
 		name: slave.slaveName || "无名",
 		race: (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(slave) : "human",
 		origin: origin,
-		state: state || "modified",
+		state: state || App.Religion.rollCaptiveState(origin),
 		week: (typeof V !== "undefined" && V.week) ? V.week : 0,
 		slave: slave
 	};
@@ -613115,6 +613140,7 @@ App.Religion.ransomCaptive = function (entry) {
 	const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
 	const back = cloneFn(entry.slave);
 	back.assignment = "rest";
+	back._relCaptureOrigin = entry.origin;
 	App.Religion.applyCaptiveState(back, entry.state);
 	addSlave(back);
 	const list = App.Religion.captivesOf();
@@ -613125,7 +613151,8 @@ App.Religion.ransomCaptive = function (entry) {
 		if (j >= 0) { all.splice(j, 1); }
 	}
 	if (typeof ReligionText !== "undefined") {
-		const txt = ReligionText("ransom." + entry.state + ".L1.1", { name: entry.name }, "");
+		let txt = ReligionText("ransom." + entry.origin + "." + entry.state + ".L1.1", { name: entry.name }, "");
+		if (!txt) { txt = ReligionText("ransom." + entry.state + ".L1.1", { name: entry.name }, ""); }
 		return { ok: true, msg: txt || "她回来了。", cost: cost };
 	}
 	return { ok: true, msg: "她回来了。", cost: cost };
@@ -613140,7 +613167,10 @@ App.Religion.applyCaptiveState = function (slave, state) {
 	if (state === "broken") {
 		slave._relBroken = true;
 		if (typeof Fetish !== "undefined" && Fetish.MINDBROKEN) { slave.fetish = Fetish.MINDBROKEN; }
-		if (!slave._relBreakCause) { slave._relBreakCause = (slave._relOrigin === "fallen") ? "fallen" : "hell"; }
+		if (!slave._relBreakCause) {
+			const og = slave._relCaptureOrigin || slave._relOrigin;
+			slave._relBreakCause = (og === "fallen" || og === "heaven") ? og : "hell";
+		}
 	}
 	if (state === "modified") {
 		slave._relModified = true;
@@ -613177,6 +613207,7 @@ App.Religion.buyMeatToy = function (entry) {
 	const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
 	const back = cloneFn(entry.slave);
 	back.assignment = "rest";
+	back._relCaptureOrigin = entry.origin;
 	App.Religion.applyCaptiveState(back, entry.state);
 	addSlave(back);
 	const all = App.Religion.ensureV().realmCaptives || [];
@@ -613230,7 +613261,7 @@ App.Religion.raidLair = function (realm) {
 	for (let i = 0; i < take; i++) {
 		const c = avail[i];
 		const ROLL = ((c.id || 0) * 31 + ((typeof V !== "undefined" && V.week) ? V.week : 0)) % 100;
-		c.state = (ROLL < 60) ? "broken" : (ROLL < 90 ? "modified" : "intact");
+		c.state = App.Religion.rollCaptiveState(c.origin || origin, ROLL + 1);
 		out.freed.push(c);
 		freedIds.push(c.id);
 	}
@@ -613241,6 +613272,7 @@ App.Religion.raidLair = function (realm) {
 		const back = cloneFn(c.slave);
 		back.assignment = "rest";
 		back.troop = back.troop || null;
+		back._relCaptureOrigin = c.origin;
 		if (typeof App.Religion.applyCaptiveState === "function") { App.Religion.applyCaptiveState(back, c.state); }
 		else { back._relRecovered = true; }
 		addSlave(back);
@@ -613286,6 +613318,10 @@ App.Religion.captivePanel = function () {
 	for (const c of all) {
 		const s = App.Religion.CAPTIVE_STATE[c.state] || App.Religion.CAPTIVE_STATE.modified;
 		D.appendNewElement("div", frag, c.name + "　" + (App.Religion.CAPTIVE_ORIGIN[c.origin] || "?") + "　" + s.cn + "　赎回 " + s.price);
+		if (typeof ReligionText !== "undefined") {
+			const story = ReligionText("captiveplay." + c.origin + "." + c.state + ".L1.1", { name: c.name }, "");
+			if (story) { D.appendNewElement("div", frag, story, "note"); }
+		}
 		const p = document.createElement("p");
 		p.append(App.UI.DOM.link("赎回她", () => {
 			const res = App.Religion.ransomCaptive(c);
@@ -613558,7 +613594,7 @@ App.Religion.resolveOutpostRaid = function () {
 			if (slaves.length) {
 				const pick = slaves[(raid.week || 0) % slaves.length];
 				const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
-				App.Religion.registerCapture(cloneFn(pick), raid.enemy, "modified");
+				App.Religion.registerCapture(cloneFn(pick), raid.enemy, App.Religion.rollCaptiveState(App.Religion.originFromEnemy(raid.enemy)));
 				if (typeof removeSlave === "function") { removeSlave(pick); }
 				taken = pick.slaveName || "一名奴隶";
 			}
@@ -615240,7 +615276,7 @@ App.Religion.INV_DAMAGE = {
 	demon: { prosperity: 3, cashPct: 0.12, blood: 25, fear: 15, kink: 8, health: 35, killPct: 0.25, capture: 1, rep: 60, desc: "极致嗜血：杀、撕、把血留在墙上" },
 	succubus: { prosperity: 1, cashPct: 0.05, blood: 5, fear: 5, kink: 20, health: 18, bredChance: 0.30, devotion: 6, trust: 12, rep: 30, desc: "色色到半死：不是杀，是把你的人用到站不起来" },
 	fallen: { prosperity: 2, cashPct: 0.08, blood: 8, kink: 15, health: 10, capture: 2, rep: 80, desc: "玩弄之后抓走：折磨或者贩卖，两样她都做" },
-	angel: { prosperity: 2, cashPct: 0.06, piety: 10, blood: -5, health: 15, demonOnly: true, killPct: 0.35, heavenRep: 3, rep: 0, desc: "只杀恶魔族，杀完弥撒：血被擦干净，钟照常响" }
+	angel: { prosperity: 2, cashPct: 0.06, piety: 10, blood: -5, health: 15, demonOnly: true, killPct: 0.35, capture: 1, heavenRep: 3, rep: 0, desc: "只杀恶魔族，杀完弥撒：血被擦干净，钟照常响；也会带走一个人，最轻的那种带走" }
 };
 
 /** 自己现在算哪一边（由主义 + 神域好感决定） */
@@ -615418,8 +615454,8 @@ App.Religion.applyDefeat = function (enemy) {
 		if (D.capture) {
 			if (!Array.isArray(r.realmCaptives)) { r.realmCaptives = []; }
 			if (out.captured < D.capture) {
-				const origin = (enemy === "demon" || enemy === "succubus") ? "demon" : "fallen";
-				const state = (origin === "demon") ? "broken" : "modified";
+				const origin = (typeof App.Religion.originFromEnemy === "function") ? App.Religion.originFromEnemy(enemy) : ((enemy === "demon" || enemy === "succubus") ? "demon" : "fallen");
+				const state = (typeof App.Religion.rollCaptiveState === "function") ? App.Religion.rollCaptiveState(origin) : ((origin === "demon") ? "broken" : "modified");
 				const cloneForKeep = (typeof window !== "undefined" && window.clone) ? window.clone
 					: (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
 				if (typeof App.Religion.registerCapture === "function") {
@@ -618199,6 +618235,15 @@ App.Religion.textData = {
   "captive.demon.L2.3": "契约书在你掌心化灰，{{name}}的角刺穿你太阳穴。锁链从耳后蛇蜕般褪下，硫磺血涌出耳道。{{name}}的指尖沾满你脑浆，血滴落在锁链上",
   "captive.demon.L2.4": "锁链从你锁骨钻入脊椎，{{name}}的角刮过喉结。硫磺火舌舔舐你后颈，脊椎骨被锁链绞碎。血沫喷在{{name}}的面具上，锁链在你胸腔内炸裂",
   "captive.demon.L2.5": "{{name}}的角顶开你胸腔，锁链从肋骨间穿出。硫磺烟雾漫过你心口，肺叶被锁链绞成血沫。{{name}}的指尖沾满你的心跳，血滴落在锁链上",
+  "captiveplay.fallen.broken.L1.1": "{{name}}被金箔与紫绸缠绕全身，镜面碎片嵌入皮肉，缝合处渗出黏液，被铁链拖拽至血肉模糊，每声喘息都伴随着金属碰撞声。",
+  "captiveplay.fallen.intact.L1.1": "{{name}}被锁在布满金箔与镜面的牢笼中，全身被紫绸缠绕束缚，肩胛骨被缝合出诡异的纹路，双耳穿孔中嵌入金属环，每当挣扎便被注入剧毒，令其只能低声哀鸣。",
+  "captiveplay.fallen.modified.L1.1": "{{name}}被金箔与紫绸缠绕全身，镜面镶嵌在肌肤之上，缝合的伤口不断渗出诡异的液体，每一道疤痕都刻着堕天使的烙印。被强行穿孔、束带束缚，连呼吸都受制于对方的意志。",
+  "captiveplay.heaven.broken.L1.1": "{{name}}被锁在纯白的囚笼中，天使们用银铃与歌声诱骗她，让她在日光下反复忏悔罪孽，直到她颤抖着跪地，泪眼朦胧地喊出不属于自己的名字。",
+  "captiveplay.heaven.intact.L1.1": "{{name}}被缚于洁白的羽床之上，白羽轻拂过裸露的肌肤，银铃在耳畔轻响，日光洒落，唱诗声在耳边回荡，每一次呼吸都像是被天使的羽翼轻轻触碰。",
+  "captiveplay.heaven.modified.L1.1": "{{name}}被锁在银色的笼中，白羽被剪去，只剩下光秃秃的脊背，银铃在脚踝上叮当作响，日光透过笼子照在颤抖的身躯上，唱诗声在耳边回响，每一次呼吸都像被撕裂。",
+  "captiveplay.hell.broken.L1.1": "{{name}}被铁链锁在硫火中，四肢被逐一切断，血肉在高温下焦黑，断骨被钉入身体，角刺穿颅骨，不断被鞭打至皮开肉绽，惨叫至声带撕裂，只剩嘶哑的呜咽。",
+  "captiveplay.hell.intact.L1.1": "{{name}}被铁链贯穿双踝，拖拽至血池边，利刃划开皮肉，取出血肉喂给恶魔，断肢被熔成铁水浇铸成角，烙印在脊背，每夜被硫火灼烧，直至哀嚎声穿透地狱。",
+  "captiveplay.hell.modified.L1.1": "{{name}}被铁链贯穿双膝，血肉模糊的断肢被硫火反复灼烧，残肢被钉入地狱岩中，每一次挣扎都引来恶魔的狂笑与鞭笞，角刺穿颅骨，骨骼被强行扭曲成诡异形状。",
   "capture.both.L1.1": "铁笼锁住{{name}}的左翼，锁链在骨突处勒出紫痕。{{He}}用角顶撞笼壁，碎屑落进血洼。{{He}}的喉结上下滚了三次，喷出的唾沫在铁锈上凝成暗红琥珀，血从撕裂的喉管喷出",
   "capture.both.L1.2": "笼角刺穿{{name}}的肩胛骨，{{He}}的尾椎骨碾过渗血的锁链。{{He}}的翼膜在血渍中痉挛，每根羽毛都裹着带腥的碎肉。{{He}}的指节敲击笼顶，声波震得锁链崩断，露出被啃噬的铁锈。",
   "capture.both.L1.3": "{{name}}右翼折断处渗出胶质黏液，{{He}}的角撬开笼门时发出金属撕裂声。{{He}}喉管喷出带骨渣的血块，在铁锈上烙出焦黑。{{He}}的指甲抠进锁链，血肉与铁屑混着从指缝簌簌坠落。",
@@ -618695,6 +618740,15 @@ App.Religion.textData = {
   "raid.torture.hell.L1.1": "铁鞭抽断骨头的脆响中，{{name}}左腿从膝下被锯断的血柱喷溅在你脸颊。她突然用断腿残肢勾住你腰眼时，被铁器刺穿的舌根还在你掌心抽搐，喉咙里挤出你名字碎片时血沫溅上你喉结。",
   "raid.torture.hell.L1.2": "铁链缠绕{{name}}肩胛骨的闷响里，鞭梢挑起皮肉翻卷成血花。她喉咙里挤出你名字的音节时，被铁器刺穿的舌根还在你掌心抽搐，指甲缝里渗出的血珠顺着你脊椎沟壑滚落。",
   "ransom.broken.L1.1": "金属门栓撞出火星，{{name}}后脑勺抵着你胸口。她用你名字的发音在你锁骨刻下血痕，却突然用陌生口音喊出另个人的名字，声音嘶哑得像是撕开皮肉。",
+  "ransom.fallen.broken.L1.1": "{{name}}被带回时眼神空洞，嘴唇干裂，叫着错误的名字，身上金箔剥落，紫绸残破，只剩镜面碎片在伤口中闪烁，仿佛灵魂已被剥离。",
+  "ransom.fallen.intact.L1.1": "{{name}}被赎回时，金箔与紫绸依旧缠绕着残破的身躯，镜面映出那被缝合的伤痕与穿孔的耳环，虽未毁坏，却满是屈辱的痕迹，眼中仍残留着被折磨时的恐惧。",
+  "ransom.fallen.modified.L1.1": "{{name}}被赎回时，金箔与紫绸仍缠绕在残破的身躯上，镜面映出扭曲的面容，缝合的伤口未愈，穿孔处渗血，束带松散却仍留有堕天使的印记，仿佛从未真正获得自由。",
+  "ransom.heaven.broken.L1.1": "{{name}}被带回时眼神空洞，嘴唇干裂，浑身沾满不属于她的名字与低语，她机械地重复着‘请原谅我’，却已分不清谁是她真正的主人。",
+  "ransom.heaven.intact.L1.1": "{{name}}被赎回时，仍被白羽缠绕，银铃在耳边轻响，日光洒落，唱诗声依旧回荡，虽完好无损，却在唇角留下一道浅浅的痕迹，仿佛天使的吻痕。",
+  "ransom.heaven.modified.L1.1": "{{name}}被赎回时，身上的印记依旧闪烁着微光，银铃轻响，白羽重新长出，但眼神中多了一份破碎，日光洒在身上，唱诗声渐渐远去，仿佛从未存在过。",
+  "ransom.hell.broken.L1.1": "{{name}}被带回时双眼空洞，嘴里不断喃喃着陌生名字，身体布满铁链与硫火留下的疤痕，四肢残缺不全，角刺贯穿颅骨，已彻底沦为地狱的奴隶，连意识都破碎不堪。",
+  "ransom.hell.intact.L1.1": "{{name}}被赎回时，铁链未解，断肢处缠绕黑布，脊背烙印泛着暗光，双目空洞，却仍被铁链拖着，拖行至地狱边缘，直至被拽回人间。",
+  "ransom.hell.modified.L1.1": "{{name}}被赎回时，铁链依旧嵌在断肢间，硫火烙印未褪，角与扭曲的骨骼仍突兀地生长，残肢在风中颤抖，仿佛地狱的印记永不消散。",
   "ransom.intact.L1.1": "门轴碾碎碎石的轰鸣中，{{name}}瞳孔映着你面容倒映出扭曲的裂痕。她突然用你名字的音节敲打你太阳穴，喉结在你掌心震颤时故意咬破自己舌尖，血腥味混着甜腥顺着你的指缝流进掌心。",
   "ransom.modified.L1.1": "{{name}}左手三指被铁链贯穿的惨叫声卡在喉间，右腕皮肉翻卷成肉瘤时她突然咬住你的耳垂。残缺右手按着你胸口犁出沟壑，指甲缝里渗出的血珠滴在你锁骨凹陷处，生硬口吻报出你的名字时瞳孔里泛着铁锈色。",
   "realm.denied.L1.1": "{{name}}的羽翼在你耳边展开，铜门把手凝着霜，{{He}}踮脚将你耳垂按在门缝，金属震颤声里，你听见自己喉头挤出的呜咽。{{his}}的后颈贴着门板，{{He}}的指甲抠进{{his}}的脊椎凹陷，{{his}}的喉结在你颈侧蹭出红痕，门轴咬合声突然停顿，{{He}}的羽翼在你耳边展开，{{his}}的呼吸凝成冰晶，{{He}}的瞳孔映出门后漆黑的深渊。",
@@ -619040,7 +619094,7 @@ App.Religion.textData = {
   "work.hellPit.L1.1": "硫磺砖硌着{{his}}膝盖，{{He}}用角挑起{{name}}下颌，血顺着砖缝渗进地底。热气蒸腾出硫磺味，{{his}}脊背被砖棱割出道道血痕。{{He}}突然用角顶住{{his}}腰窝，砖面渗出的熔岩黏住{{his}}脚踝。",
   "work.hellPit.L1.2": "{{name}}的指甲抠进坑沿，砖屑簌簌落在{{his}}掌心。{{He}}咬住{{his}}耳垂撕扯，血珠滚落时发出碎玻璃脆响。{{his}}脚趾被熔岩烫出焦痕，{{He}}用角挑起{{his}}腰窝，砖缝渗出的硫磺黏住{{his}}手腕。"
 };
-App.Religion.textDataMeta = { total: 1333, filled: 1333, missing: 0 };
+App.Religion.textDataMeta = { total: 1351, filled: 1351, missing: 0 };
 /* twine-user-script #1405: "textRegistry.js" */
 /* textRegistry.js —— 文本槽运行时查表 + 占位符替换 + 缺文本兜底
  *

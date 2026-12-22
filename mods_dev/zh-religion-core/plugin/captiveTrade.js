@@ -17,7 +17,32 @@ App.Religion.CAPTIVE_STATE = {
 	intact: { cn: "完好", price: 76000, devotion: 0, trust: 0, fear: 5 }
 };
 
-App.Religion.CAPTIVE_ORIGIN = { demon: "地狱", fallen: "堕落神域" };
+App.Religion.CAPTIVE_ORIGIN = { demon: "地狱", fallen: "堕落神域", heaven: "天国" };
+
+/** 谁抓的 → 来源键（天使抓的算天国；以前天使入侵抓人会被并进堕落神域，现在分开） */
+App.Religion.originFromEnemy = function (enemy) {
+	if (enemy === "demon" || enemy === "succubus") { return "demon"; }
+	if (enemy === "angel") { return "heaven"; }
+	return "fallen";
+};
+
+/** 被俘后的下场：地狱最重、堕落次之、天使最轻（越重越容易心智破碎/被改造） */
+App.Religion.CAPTIVE_STATE_ODDS = {
+	demon: { broken: 60, modified: 30, intact: 10 },
+	fallen: { broken: 40, modified: 40, intact: 20 },
+	heaven: { broken: 10, modified: 30, intact: 60 }
+};
+
+App.Religion.rollCaptiveState = function (origin, roll) {
+	const odds = App.Religion.CAPTIVE_STATE_ODDS[origin] || App.Religion.CAPTIVE_STATE_ODDS.fallen;
+	let r = roll;
+	if (typeof r !== "number") {
+		r = (typeof random === "function") ? random(1, 100) : (((typeof V !== "undefined" && V.week) ? V.week : 0) * 13 + 7) % 100 + 1;
+	}
+	if (r <= odds.broken) { return "broken"; }
+	if (r <= odds.broken + odds.modified) { return "modified"; }
+	return "intact";
+};
 App.Religion.MEAT_MARKET_NAME = "堕落神域·余肉市";
 
 /** 建档：俘虏进册（带 clone，赎回/转卖要用） */
@@ -25,13 +50,13 @@ App.Religion.registerCapture = function (slave, enemy, state) {
 	const r = App.Religion.ensureV();
 	if (!Array.isArray(r.realmCaptives)) { r.realmCaptives = []; }
 	if (!slave) { return null; }
-	const origin = (enemy === "demon" || enemy === "succubus") ? "demon" : "fallen";
+	const origin = App.Religion.originFromEnemy(enemy);
 	const entry = {
 		id: slave.ID,
 		name: slave.slaveName || "无名",
 		race: (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(slave) : "human",
 		origin: origin,
-		state: state || "modified",
+		state: state || App.Religion.rollCaptiveState(origin),
 		week: (typeof V !== "undefined" && V.week) ? V.week : 0,
 		slave: slave
 	};
@@ -62,6 +87,7 @@ App.Religion.ransomCaptive = function (entry) {
 	const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
 	const back = cloneFn(entry.slave);
 	back.assignment = "rest";
+	back._relCaptureOrigin = entry.origin;
 	App.Religion.applyCaptiveState(back, entry.state);
 	addSlave(back);
 	const list = App.Religion.captivesOf();
@@ -72,7 +98,8 @@ App.Religion.ransomCaptive = function (entry) {
 		if (j >= 0) { all.splice(j, 1); }
 	}
 	if (typeof ReligionText !== "undefined") {
-		const txt = ReligionText("ransom." + entry.state + ".L1.1", { name: entry.name }, "");
+		let txt = ReligionText("ransom." + entry.origin + "." + entry.state + ".L1.1", { name: entry.name }, "");
+		if (!txt) { txt = ReligionText("ransom." + entry.state + ".L1.1", { name: entry.name }, ""); }
 		return { ok: true, msg: txt || "她回来了。", cost: cost };
 	}
 	return { ok: true, msg: "她回来了。", cost: cost };
@@ -87,7 +114,10 @@ App.Religion.applyCaptiveState = function (slave, state) {
 	if (state === "broken") {
 		slave._relBroken = true;
 		if (typeof Fetish !== "undefined" && Fetish.MINDBROKEN) { slave.fetish = Fetish.MINDBROKEN; }
-		if (!slave._relBreakCause) { slave._relBreakCause = (slave._relOrigin === "fallen") ? "fallen" : "hell"; }
+		if (!slave._relBreakCause) {
+			const og = slave._relCaptureOrigin || slave._relOrigin;
+			slave._relBreakCause = (og === "fallen" || og === "heaven") ? og : "hell";
+		}
 	}
 	if (state === "modified") {
 		slave._relModified = true;
@@ -124,6 +154,7 @@ App.Religion.buyMeatToy = function (entry) {
 	const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
 	const back = cloneFn(entry.slave);
 	back.assignment = "rest";
+	back._relCaptureOrigin = entry.origin;
 	App.Religion.applyCaptiveState(back, entry.state);
 	addSlave(back);
 	const all = App.Religion.ensureV().realmCaptives || [];
@@ -177,7 +208,7 @@ App.Religion.raidLair = function (realm) {
 	for (let i = 0; i < take; i++) {
 		const c = avail[i];
 		const ROLL = ((c.id || 0) * 31 + ((typeof V !== "undefined" && V.week) ? V.week : 0)) % 100;
-		c.state = (ROLL < 60) ? "broken" : (ROLL < 90 ? "modified" : "intact");
+		c.state = App.Religion.rollCaptiveState(c.origin || origin, ROLL + 1);
 		out.freed.push(c);
 		freedIds.push(c.id);
 	}
@@ -188,6 +219,7 @@ App.Religion.raidLair = function (realm) {
 		const back = cloneFn(c.slave);
 		back.assignment = "rest";
 		back.troop = back.troop || null;
+		back._relCaptureOrigin = c.origin;
 		if (typeof App.Religion.applyCaptiveState === "function") { App.Religion.applyCaptiveState(back, c.state); }
 		else { back._relRecovered = true; }
 		addSlave(back);
@@ -233,6 +265,10 @@ App.Religion.captivePanel = function () {
 	for (const c of all) {
 		const s = App.Religion.CAPTIVE_STATE[c.state] || App.Religion.CAPTIVE_STATE.modified;
 		D.appendNewElement("div", frag, c.name + "　" + (App.Religion.CAPTIVE_ORIGIN[c.origin] || "?") + "　" + s.cn + "　赎回 " + s.price);
+		if (typeof ReligionText !== "undefined") {
+			const story = ReligionText("captiveplay." + c.origin + "." + c.state + ".L1.1", { name: c.name }, "");
+			if (story) { D.appendNewElement("div", frag, story, "note"); }
+		}
 		const p = document.createElement("p");
 		p.append(App.UI.DOM.link("赎回她", () => {
 			const res = App.Religion.ransomCaptive(c);
@@ -505,7 +541,7 @@ App.Religion.resolveOutpostRaid = function () {
 			if (slaves.length) {
 				const pick = slaves[(raid.week || 0) % slaves.length];
 				const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
-				App.Religion.registerCapture(cloneFn(pick), raid.enemy, "modified");
+				App.Religion.registerCapture(cloneFn(pick), raid.enemy, App.Religion.rollCaptiveState(App.Religion.originFromEnemy(raid.enemy)));
 				if (typeof removeSlave === "function") { removeSlave(pick); }
 				taken = pick.slaveName || "一名奴隶";
 			}

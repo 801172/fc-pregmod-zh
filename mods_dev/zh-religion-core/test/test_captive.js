@@ -80,4 +80,22 @@ ok("失败有文本",fail.msg.includes("raid.fail"),fail.msg);
 console.log("\n=== 5 面板 ===");
 let okP=true;try{R.captivePanel();}catch(e){okP=false;console.log("  "+e.message);}
 ok("captivePanel 可渲染",okP);
+
+console.log("\n=== 6 三族来源与状态概率 ===");
+ok("天使抓的算天国来源", R.originFromEnemy("angel")==="heaven");
+ok("恶魔抓的算地狱", R.originFromEnemy("demon")==="demon");
+ok("堕天使抓的算堕落", R.originFromEnemy("fallen")==="fallen");
+ok("来源表含天国", R.CAPTIVE_ORIGIN.heaven==="天国");
+ok("地狱 1 → 心智破碎", R.rollCaptiveState("hell", 1)==="broken");
+ok("地狱 50 → 改造", R.rollCaptiveState("hell", 50)==="modified");
+ok("地狱 99 → 完好", R.rollCaptiveState("hell", 99)==="intact");
+ok("堕落 50 → 改造", R.rollCaptiveState("fallen", 50)==="modified");
+ok("天使 20 → 改造（最轻也改得多）", R.rollCaptiveState("heaven", 20)==="modified");
+ok("天使 50 → 完好", R.rollCaptiveState("heaven", 50)==="intact");
+const sH=mkS(21,"天俘");R.registerCapture(sH,"angel","broken");
+const cH=R.captivesOf("heaven")[0];
+ok("天使俘虏入天国册", !!cH && cH.origin==="heaven", cH && cH.origin);
+const rrH=R.ransomCaptive(cH);
+ok("天国赎回走 ransom.heaven 文本", rrH.ok===true && rrH.msg.includes("ransom.heaven."), rrH.msg);
+
 console.log("\n完成。");

@@ -32,7 +32,7 @@ App.Religion.INV_DAMAGE = {
 	demon: { prosperity: 3, cashPct: 0.12, blood: 25, fear: 15, kink: 8, health: 35, killPct: 0.25, capture: 1, rep: 60, desc: "极致嗜血：杀、撕、把血留在墙上" },
 	succubus: { prosperity: 1, cashPct: 0.05, blood: 5, fear: 5, kink: 20, health: 18, bredChance: 0.30, devotion: 6, trust: 12, rep: 30, desc: "色色到半死：不是杀，是把你的人用到站不起来" },
 	fallen: { prosperity: 2, cashPct: 0.08, blood: 8, kink: 15, health: 10, capture: 2, rep: 80, desc: "玩弄之后抓走：折磨或者贩卖，两样她都做" },
-	angel: { prosperity: 2, cashPct: 0.06, piety: 10, blood: -5, health: 15, demonOnly: true, killPct: 0.35, heavenRep: 3, rep: 0, desc: "只杀恶魔族，杀完弥撒：血被擦干净，钟照常响" }
+	angel: { prosperity: 2, cashPct: 0.06, piety: 10, blood: -5, health: 15, demonOnly: true, killPct: 0.35, capture: 1, heavenRep: 3, rep: 0, desc: "只杀恶魔族，杀完弥撒：血被擦干净，钟照常响；也会带走一个人，最轻的那种带走" }
 };
 
 /** 自己现在算哪一边（由主义 + 神域好感决定） */
@@ -210,8 +210,8 @@ App.Religion.applyDefeat = function (enemy) {
 		if (D.capture) {
 			if (!Array.isArray(r.realmCaptives)) { r.realmCaptives = []; }
 			if (out.captured < D.capture) {
-				const origin = (enemy === "demon" || enemy === "succubus") ? "demon" : "fallen";
-				const state = (origin === "demon") ? "broken" : "modified";
+				const origin = (typeof App.Religion.originFromEnemy === "function") ? App.Religion.originFromEnemy(enemy) : ((enemy === "demon" || enemy === "succubus") ? "demon" : "fallen");
+				const state = (typeof App.Religion.rollCaptiveState === "function") ? App.Religion.rollCaptiveState(origin) : ((origin === "demon") ? "broken" : "modified");
 				const cloneForKeep = (typeof window !== "undefined" && window.clone) ? window.clone
 					: (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
 				if (typeof App.Religion.registerCapture === "function") {
