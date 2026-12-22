@@ -17,7 +17,8 @@ App.Neighbor.FS_CN = {
 	FSAztecRevivalist: "阿兹特克复兴主义", FSAntebellumRevivalist: "战前复兴主义",
 	FSRepopulationFocus: "人口增长主义", FSRestart: "优生主义",
 	FSIntellectualDependency: "智力依赖主义", FSSlaveProfessionalism: "奴隶职业化主义",
-	FSPetiteAdmiration: "娇小崇拜", FSStatuesqueGlorification: "高大崇拜"
+	FSPetiteAdmiration: "娇小崇拜", FSStatuesqueGlorification: "高大崇拜",
+	FSInfernal: "地狱主义", FSAscension: "飞升主义"
 };
 App.Neighbor.arcName = function (name) {
 	if (typeof name === "string") {

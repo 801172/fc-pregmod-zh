@@ -96,3 +96,12 @@ const ndSrc = fs.readFileSync(path.resolve(srcRoot, "neighbor", "neighborDisplay
 const okArc = ndSrc.includes("App.Neighbor.arcName") && ndSrc.includes("生态穹顶 X-") && ndSrc.includes("Arcology X-");
 console.log((okArc ? "✓" : "✗") + " 邻居名 Arcogy X-n 显示转中文（生态穹顶 X-n）");
 if (!okArc) process.exitCode = 1;
+
+
+/* 外交页邻居描述要带 地狱主义 / 真·堕落飞升主义 中文名 */
+const ndDisp = fs.readFileSync(path.resolve(srcRoot, "neighbor", "neighborDisplay.js"), "utf8");
+const ndDesc = fs.readFileSync(path.resolve(srcRoot, "neighbor", "neighborDescription.js"), "utf8");
+const okRelFS = ndDisp.includes("FSInfernal: \"地狱主义\"") && ndDisp.includes("FSAscension: \"飞升主义\"")
+	&& ndDesc.includes("FSInfernal") && ndDesc.includes("FSAscension") && ndDesc.includes("真飞升主义") && ndDesc.includes("堕落飞升主义");
+console.log((okRelFS ? "✓" : "✗") + " 邻居描述接入 地狱主义 / 真·堕落飞升主义 中文名");
+if (!okRelFS) process.exitCode = 1;

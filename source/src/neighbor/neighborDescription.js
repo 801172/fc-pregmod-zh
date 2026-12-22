@@ -215,6 +215,16 @@ App.UI.neighborDescription = function(i) {
 			40: `常常对自己作为中间王国的地位表现得咄咄逼人，以至于暴露了其不确定`,
 			0: `正朝着能够让它得体地展示自己的完善阶段迈进`,
 		},
+		FSInfernal: {
+			95: `把整座城往地狱那边推的地狱主义大本营`,
+			40: `正在推行地狱主义`,
+			0: `刚刚冒出地狱主义的苗头`
+		},
+		FSAscension: {
+			95: `把整座城往真/堕落飞升那边推的飞升主义大本营`,
+			40: `正在推行飞升主义`,
+			0: `刚刚冒出飞升主义的苗头`
+		},
 		FSAntebellumRevivalist	: {
 			95: `以其希腊复兴式建筑、彬彬有礼的市民和侠义的贵族而闻名。`,
 			40: `对旧时美国南方肤浅而煽情的映照，过于沉溺于战前种植园宅邸的奢华建筑`,
@@ -222,9 +232,10 @@ App.UI.neighborDescription = function(i) {
 		},
 	};
 
-	for (const fs of App.Data.FutureSociety.fsNames) {
+	const _relFSList = App.Data.FutureSociety.fsNames.concat(["FSInfernal", "FSAscension"]);
+	for (const fs of _relFSList) {
 		const fsScore = V.arcologies[i][fs];
-		if (fsScore > 0) {
+		if (typeof fsScore === "number" && fsScore > 0) {
 			if (fsScore > 80) {
 				desc = "致力于";
 			} else if (fsScore > 20) {
@@ -232,7 +243,12 @@ App.UI.neighborDescription = function(i) {
 			} else {
 				desc = "刚刚建立";
 			}
-			desc += `<span class="gold">${App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs)}，</span>并且是`;
+			let _fsName = App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs);
+			if (fs === "FSAscension") {
+				if (V.arcologies[i].FSPaternalist > 0) { _fsName = "真飞升主义"; }
+				else if (V.arcologies[i].FSHedonisticDecadence > 0) { _fsName = "堕落飞升主义"; }
+			}
+			desc += `<span class="gold">${_fsName}，</span>并且是`;
 			for (const threshold of [95, 40, 0]) {
 				if (fsScore >= threshold) {
 					desc += FSThresholds[fs][threshold] + `.`;
