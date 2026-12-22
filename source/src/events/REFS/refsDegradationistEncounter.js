@@ -23,7 +23,7 @@ App.Events.refsDegradationistEncounter = class refsDegradationistEncounter exten
 
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`由于${V.arcologies[0].name}采纳了堕落主义，奴隶的社会地位产生了显著影响，持续削减奴隶权利成为核心。然而，并非所有公民都热衷于内化堕落主义的信条，无论是出于错位的同情、旧习惯，还是坚持旧世界式的人际关系。`]);
+		App.Events.addParagraph(node, [`由于${V.arcologies[0].name}采纳了堕落主义，奴隶的社会地位产生了显著影响，奴隶的权利被持续剥夺，甚至被彻底践踏。奴隶被鞭打、被强迫进行各种羞辱性的表演，他们的身体被剥削至极限，连最基本的尊严也被剥夺。然而，并非所有公民都热衷于内化堕落主义的信条，无论是出于错位的同情、旧习惯，还是坚持旧世界式的人际关系。`]);
 
 		App.Events.addParagraph(node, [`某次外出时，你遇到一位年长的男性公民牵着他年轻奴隶的手，似乎正在生态建筑的一条著名步道上约会。从${girl}手指上的戒指和${his}衣物端庄的领口来看，很明显，${his}主人对待${him}，仿佛${he}就是他的${wife}。他对奴隶的淫猥对待已经引来了大批震惊的围观者。`]);
 
@@ -46,7 +46,7 @@ App.Events.refsDegradationistEncounter = class refsDegradationistEncounter exten
 			App.Events.refreshEventArt(slave);
 			cashX(-cost, "slaveTransfer", slave);
 			return [
-				`当面质问这位市民简直轻而易举; he would not dare defy you directly under threat of arrest by your security drones and is unlikely to garner any sympathy from the public for his disturbing actions. As such, you are able to take civil ownership over the slave ${girl} and claim ${him} for yourself with only token compensation to the citizen. As you stride away from ${his} former owner with the ${girl} in your arms, ${he} clings to you with obvious naïveté for how you will treat ${him}. It's time ${he} learnt how slaves are treated in ${V.arcologies[0].name}.`,
+				`当面质问这位市民简直轻而易举；他不敢在你的安保无人机威胁下直接违抗你，也不太可能因他令人不安的行为获得公众的同情。因此，你能够以民事所有权接管这名奴隶${girl}并声称${him}，只需象征性地补偿这位市民。当你大步离开${his}前主人，抱着${girl}时，${he}显然带着天真的依附感，期待你会如何对待${him}。现在是时候让${he}了解在${V.arcologies[0].name}奴隶是如何被对待的了。`,
 				App.UI.newSlaveIntro(slave)
 			];
 		}

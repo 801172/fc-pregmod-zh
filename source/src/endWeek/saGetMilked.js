@@ -308,20 +308,25 @@
 
 			r.text += ` 因此，${he} 在一周内产出了 ${numberWithPluralOne(r.milk, "liter")} 的乳汁。`;
 
-			// make sure milkSale is set here
+			// 宗教 mod：挤奶本身就是一次感官刺激（三族强度不同）
+		if (typeof App !== "undefined" && App.Religion && typeof App.Religion.milkStimTick === "function") {
+			App.Religion.milkStimTick(slave);
+		}
+
+		// make sure milkSale is set here
 			if (FutureSocieties.isActive('FSPastoralist', arcology)) {
 				if (arcology.FSPastoralistLaw === 1) {
-					r.milkSale = (r.milk * (8 + Math.trunc(arcology.FSPastoralist / 30)));
+					r.milkSale = App.Religion.milkPriceAdjust(slave, (r.milk * (8 + Math.trunc(arcology.FSPastoralist / 30))));
 					r.text += ` 由于母乳是${arcology.name}唯一合法的乳制品，${he}被挤奶的速度几乎怎么都跟不上需求，而${he}让<span class="cash inc">${cashFormat(r.milkSale)}。</span>`;
 				} else {
-					r.milkSale = (r.milk * (6 + Math.trunc(arcology.FSPastoralist / 30)));
+					r.milkSale = App.Religion.milkPriceAdjust(slave, (r.milk * (6 + Math.trunc(arcology.FSPastoralist / 30))));
 					r.text += ` 由于奶正迅速成为${arcology.name}饮食文化的重要组成部分，${his}奶需求旺盛，而${he}让<span class="cash inc">${cashFormat(r.milkSale)}。</span>`;
 				}
 			} else if (FutureSocieties.isActive('FSRepopulationFocus', arcology) && arcology.FSRepopulationFocusLaw === 1) {
-				r.milkSale = (r.milk * (6 + Math.trunc(arcology.FSRepopulationFocus / 50)));
+				r.milkSale = App.Religion.milkPriceAdjust(slave, (r.milk * (6 + Math.trunc(arcology.FSRepopulationFocus / 50))));
 				r.text += ` 由于${arcology.name}嗷嗷待哺的婴儿数量超过了可用乳房的供给量，${his}奶需求旺盛，而${he}让<span class="cash inc">${cashFormat(r.milkSale)}。</span>`;
 			} else {
-				r.milkSale = (r.milk * 6);
+				r.milkSale = App.Religion.milkPriceAdjust(slave, (r.milk * 6));
 				r.text += ` ${His}的乳汁售价为<span class="cash inc">${cashFormat(r.milkSale)}.</span>`;
 			}
 		}
@@ -393,7 +398,7 @@
 					r.text += `生产这条牛奶河 <span class="change positive">使 ${his} 乳头变得柔软饱满。</span>`;
 					slave.nipples = NippleShape.PUFFY;
 				} else if (slave.nipples === NippleShape.TINY) {
-					r.text += ` 产出这条 milk 河 <span class="change positive"> 使 ${his} 的 nipples 长到一个不错的尺寸。</span>`;
+					r.text += `产出这条奶河 <span class="change positive"> 使 ${his} 的乳头长到一个不错的尺寸。</span>`;
 					slave.nipples = NippleShape.CUTE;
 				} else if (slave.nipples === NippleShape.FLAT) {
 					r.text += `生产这条牛奶河 <span class="change positive">迫使 ${his} 乳头生长到更合适的尺寸。</span>`;
@@ -489,7 +494,7 @@
 
 			if (isVirile(slave)) {
 				if (slave.geneMods.aggressiveSperm === 1) {
-					r.text += ` ${His} 的睾丸会产生 oversized、耐用的精子细胞，这些精子细胞不仅难以成批排出，而且由于密度高，容易堵塞管道，从而降低 ${his} 的整体生产率。`;
+					r.text += ` ${His} 的睾丸会产生 过大的、耐用的精子细胞，这些精子细胞不仅难以成批排出，而且由于密度高，容易堵塞管道，从而降低 ${his} 的整体生产率。`;
 				}
 				if (slave.geneMods.livestock === 1) {
 					r.text += ` ${He} 已经被基因改造以过度产生精子。`;

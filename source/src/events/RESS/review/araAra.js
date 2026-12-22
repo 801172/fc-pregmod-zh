@@ -35,7 +35,7 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 		if (V.cockFeeder !== 0) {
 			r.push(`在阳具形喂食器前等待轮到自己。`);
 		} else {
-			r.push(`drink their breakfasts.`);
+			r.push(`喝他们的早餐。`);
 		}
 		r.push(App.UI.DOM.slaveDescriptionDialog(eventSlave));
 		r.push(`离门最近，你无意中听到${his}`);
@@ -53,7 +53,7 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 			Spoken(eventSlave, `“为什么这么多男人对我这种老奴隶感兴趣？我自由的时候从没得到过这么多关注！现在`)
 		);
 		if (eventSlave.assignment === Job.WHORE || eventSlave.assignment === Job.BROTHEL) {
-			r.push(Spoken(eventSlave, `男人们排队付钱来fuck我！"`));
+			r.push(Spoken(eventSlave, `男人们排队付钱来fuck我！`));
 		} else {
 			r.push(Spoken(eventSlave, `每个接近我的男人都想和我上床！"`));
 		}
@@ -135,7 +135,7 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Praise ${his} outlook`, praise),
+			new App.Events.Result(`称赞${his}的外貌`, praise),
 			new App.Events.Result(`让 ${him} 知道你也会觉得 ${he} 很有吸引力`, attractive, virginityWarning()),
 		]);
 
@@ -153,16 +153,16 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 			if (eventSlave.energy > 80) {
 				r.push(`${His} 对性有着极度的欲望，这对 ${him} 大有好处。热爱自己所做的事很重要，如果 ${he} 每天早上醒来都想着被操，那么 ${he} 会享受 ${his} 作为`);
 				if (eventSlave.assignment === Job.WHORE || eventSlave.assignment === Job.BROTHEL) {
-					r.push(`slave prostitute.`);
+					r.push(`奴隶妓女。`);
 				} else {
-					r.push(`public slut.`);
+					r.push(`公共妓女。`);
 				}
 			} else if (eventSlave.fetish === "humiliation") {
 				r.push(`${He} 应该庆幸自己有喜欢被公开使用的癖好。热爱自己所做的事很重要，如果被人公开传来传去能让 ${him} 兴奋，那 ${he} 就会享受 ${his} 作为一名`);
 				if (eventSlave.assignment === Job.WHORE || eventSlave.assignment === Job.BROTHEL) {
-					r.push(`slave prostitute.`);
+					r.push(`奴隶妓女。`);
 				} else {
-					r.push(`public slut.`);
+					r.push(`公共妓女。`);
 				}
 			} else if (eventSlave.devotion > 50) {
 				r.push(`${he}已经内化了${his}的角色并且想要做好，这很好。只要${he}想要好好表现并运用${himself}，你就相信${he}会继续进步，成为更好、更有价值的奴隶。`);
@@ -187,7 +187,7 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 			if (V.PC.title === 1) {
 				r.push(`strong`);
 			} else {
-				r.push(`firm, feminine`);
+				r.push(`坚实、女性化`);
 			}
 			r.push(`双手抓住${his}的两侧`);
 			if (eventSlave.belly >= 150000) {
@@ -205,7 +205,7 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 			} else if (eventSlave.weight > 30) {
 				r.push(`pudgy`);
 			} else if (eventSlave.waist < -95) {
-				r.push(`cartoonishly narrow`);
+				r.push(`卡通般狭窄的`);
 			} else if (eventSlave.muscles > 30) {
 				r.push(`ripped`);
 			} else if (eventSlave.waist < -10) {
@@ -229,7 +229,7 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 			} else {
 				r.push(`${his} ribcage`);
 			}
-			r.push(`and forward`);
+			r.push(`并向前`);
 			if (eventSlave.boobs > 3000) {
 				r.push(`进入由 ${his} 宽大乳房形成的柔软而沉重的凹陷处`);
 			} else if (eventSlave.boobs > 300) {
@@ -237,7 +237,7 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 			} else {
 				r.push(`将${him}扣在胸骨周围`);
 			}
-			r.push(`and pull ${him} back into your arms. The other slave watches silently, awaiting some cue as to whether ${heU}'她该加入进来，还是回去继续吃早餐; you give ${himU} a flick of your chin, and ${heU} turns away, leaving you with ${eventSlave.slaveName}, 在进食的奴隶之间拥抱着。`);
+			r.push(`并把${him}拉回你的臂弯中。另一个奴隶默默注视着，等待着某种暗示，以决定${heU}是该加入进来，还是回去继续吃早餐；你用下巴轻点了下${himU}，${heU}便转身离开，留下你与${eventSlave.slaveName}，在进食的奴隶之间拥抱着。`);
 			r.toParagraph();
 			r.push(`你在${his}耳边低语，说你觉得${he}很迷人，`);
 			if (V.PC.dick !== 0) {
@@ -282,9 +282,9 @@ App.Events.RESSAraAra = class RESSAraAra extends App.Events.BaseEvent {
 			}
 			r.push(`确保${he}知道<span class="devotion inc">你欣赏${his}成熟的身体</span>，正如`);
 			if (eventSlave.assignment === Job.WHORE || eventSlave.assignment === Job.BROTHEL) {
-				r.push(`${his} customers do.`);
+				r.push(`${his} 顾客做。`);
 			} else {
-				r.push(`your citizens do.`);
+				r.push(`你的市民做。`);
 			}
 			eventSlave.devotion += 5;
 			r.toParagraph();

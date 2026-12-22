@@ -155,10 +155,10 @@ App.Events.RESSInjectionsPlease = class RESSInjectionsPlease extends App.Events.
 						}
 					}
 					if (canPenetrate(eventSlave) && eventSlave.scrotum > 0 && eventSlave.balls.isBetween(1, 9, true)) {
-						possibleDrugs.push({type: "balls", text: `睾丸增强？我知道我是个性奴，我存在的意义就是被性交，但当我有机会性交${Master}时，我想${canHear(eventSlave) ? `hear her grunt` : `feel her shake`} 每一次我的睾丸重量撞击她的身体`});
+						possibleDrugs.push({type: "balls", text: `睾丸增强？我知道我是个性奴，我存在的意义就是被性交，但当我有机会和女孩发生关系${Master}时，我想${canHear(eventSlave) ?`hear her grunt` : `feel her shake`} 每一次我的睾丸重量撞击她的身体`});
 					}
 					if (eventSlave.dick === 0 && eventSlave.clit < 5 && eventSlave.vagina >= 0) {
-						possibleDrugs.push({type: "clit", text: `阴蒂增强？我知道我是个性奴，这是被fuck的地方，但我想给那些傲慢的婊子一个她们永远忘不了的教训。`});
+						possibleDrugs.push({type: "clit", text: `阴蒂增强？我知道我是个性奴，这是被操的地方，但我想给那些傲慢的婊子一个她们永远忘不了的教训。`});
 					}
 				} else if (eventSlave.fetish === "sadist") {
 					if (eventSlave.dick.isBetween(0, 5) && canPenetrate(eventSlave)) {
@@ -182,7 +182,7 @@ App.Events.RESSInjectionsPlease = class RESSInjectionsPlease extends App.Events.
 						possibleDrugs.push({type: "ballsMinus", text: `让我的睾丸萎缩？我无需在被强奸时射出成桶的精液，${Master}。我不想比那些可能使用我的人更胜一筹。`});
 					}
 					if (eventSlave.butt < 9) {
-						possibleDrugs.push({type: "butt", text: `臀部增大药物？我想让 fucking 我的人有足够的缓冲空间可以深入。`});
+						possibleDrugs.push({type: "butt", text: `臀部增大药物？我想让和我发生关系的人有足够的缓冲空间可以深入。`});
 					}
 					if (eventSlave.lips <= 70) {
 						possibleDrugs.push({type: "lips", text: `丰唇？我想要嘴唇大到让所有人一看就只想把鸡巴塞进去。`});
@@ -199,7 +199,7 @@ App.Events.RESSInjectionsPlease = class RESSInjectionsPlease extends App.Events.
 					}
 				} else if (eventSlave.fetish === "buttslut") {
 					if (eventSlave.butt < 9) {
-						const entry = {type: "butt", text: `肛门增大药物？如果每个人都一看到我就想 fucking 我的大屁股，我会非常高兴！`};
+						const entry = {type: "butt", text: `肛门增大药物？如果每个人都一看到我就想fuck我的大屁股，我会非常高兴！`};
 						possibleDrugs.push(...[entry, entry, entry]);
 					}
 				} else if (eventSlave.fetish === "boobs") {
@@ -236,7 +236,7 @@ App.Events.RESSInjectionsPlease = class RESSInjectionsPlease extends App.Events.
 			}
 
 			if (eventSlave.energy > 95 && eventSlave.dick.isBetween(1, 4, true) && eventSlave.balls > 0 && !["humiliation", "masochist", "submissive"].includes(eventSlave.fetish)) {
-				possibleDrugs.push({type: "dick", text: `阴茎增强？我只是想一直 fucking，${Master}。有大鸡鸡的${capFirstChar(girl)}们玩得更开心，甚至被 fucking。特别是被 fucking。`});
+				possibleDrugs.push({type: "dick", text: `阴茎增强？我只是想一直做爱，${Master}。有大鸡鸡的${capFirstChar(girl)}们玩得更开心，甚至会被插入。特别是被插入。`});
 			}
 
 			if (eventSlave.attrKnown === 1) {

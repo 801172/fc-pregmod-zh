@@ -64,7 +64,7 @@ App.Events.RESSPlugDisobedience = class RESSPlugDisobedience extends App.Events.
 		if (!canTalk(eventSlave)) {
 			r.push(`${He} 可怜地比划着，抱怨塞子疼。`);
 		} else {
-			r.push(`${He} whines pitifully,`);
+			r.push(`${He} 哀求地哭泣，`);
 			r.push(Spoken(eventSlave, `"那东西很痛，${Master}。我的屁眼受不了那么大。请不要逼我戴它。"`));
 		}
 
@@ -77,7 +77,7 @@ App.Events.RESSPlugDisobedience = class RESSPlugDisobedience extends App.Events.
 
 		function hurt() {
 			r = [];
-			r.push(`Without a word, you`);
+			r.push(`你默不作声地`);
 			if (V.PC.dick === 0) {
 				r.push(`戴上一根布满残忍凸节的假阳具，`);
 			}
@@ -85,7 +85,7 @@ App.Events.RESSPlugDisobedience = class RESSPlugDisobedience extends App.Events.
 			if (V.PC.dick === 0) {
 				r.push(`instrument,`);
 			} else {
-				r.push(`rock-hard dick,`);
+				r.push(`坚硬的阴茎，`);
 				if (V.PC.vagina !== -1) {
 					r.push(`收集一点你自己的淫水，涂在你的龟头上，`);
 				}
@@ -103,7 +103,7 @@ App.Events.RESSPlugDisobedience = class RESSPlugDisobedience extends App.Events.
 			if (eventSlave.belly >= 300000) {
 				r.push(`${his} ${belly} middle`);
 			} else {
-				r.push(`the desk`);
+				r.push(`桌子`);
 			}
 			r.push(`并狠狠地打${his}的臀部，${his}不知该怨恨这体罚，还是该感激你克制的回应。等你把${his}的屁股打够后，${he}惊讶地感到一根冰凉、涂了润滑剂的手指正慢慢探入${his}的肛门。${He}略微僵了一下，但最终放松到能容纳一根手指，然后两根，最后三根，之后你轻柔而缓慢地放入${his}的肛塞。你善意地指导${him}，将来${he}凭${his}自己动手插入时该如何放松。${He}<span class="devotion inc">感激</span>你的处理方式。`);
 			eventSlave.devotion += 4;

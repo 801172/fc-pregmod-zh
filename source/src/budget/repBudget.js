@@ -5,7 +5,7 @@
 App.Budget.rep = function() {
 	const f = new DocumentFragment();
 
-	// App.UI.DOM.appendNewElement("h1", f, `Reputation Budget`);
+	// App.UI.DOM.appendNewElement("h1", f, `声望预算`);
 
 	f.append(intro());
 	f.append(settings());
@@ -45,7 +45,7 @@ App.Budget.rep = function() {
 			V.temp.showEmptyBudgetEntries.rep = 0;
 		}
 		options.addOption("", "rep", V.temp.showEmptyBudgetEntries)
-			.addValue("Normal", 0).on().addValue("Show Empty Entries", 1);
+			.addValue("正常", 0).on().addValue("显示空条目", 1);
 		p.append(options.render());
 
 		return p;
@@ -59,7 +59,7 @@ App.Budget.rep = function() {
 			const p = document.createElement("p");
 			p.append(App.UI.DOM.passageLink("重置", "Rep Budget",
 				() => { V.lastWeeksRepErrors = []; }));
-			App.UI.DOM.appendNewElement("div", p, "Errors:", "error");
+			App.UI.DOM.appendNewElement("div", p, "错误：", "error");
 			for (const error of V.lastWeeksRepErrors) {
 				App.UI.DOM.appendNewElement("div", p, error, "error");
 			}

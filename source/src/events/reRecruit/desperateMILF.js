@@ -10,7 +10,7 @@ App.Events.recDesperateMILF = class recDesperateMILF extends App.Events.BaseEven
 	}
 
 	get eventName() {
-		return "Desperate MILF";
+		return "绝望的 MILF";
 	}
 
 	execute(node) {
@@ -22,7 +22,7 @@ App.Events.recDesperateMILF = class recDesperateMILF extends App.Events.BaseEven
 		const title = (V.PC.title !== 0) ? `Sir` : `Ma'am`;
 		let r = [];
 		if (slave.physicalAge > 50) {
-			r.push(`An old ${woman}`);
+			r.push(`一位年长的${woman}`);
 		} else if (slave.physicalAge > 30) {
 			r.push(`一位中年人 ${woman}`);
 		} else if (slave.physicalAge >= 18) {
@@ -44,11 +44,11 @@ App.Events.recDesperateMILF = class recDesperateMILF extends App.Events.BaseEven
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 

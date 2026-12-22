@@ -29,7 +29,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 		const arc = agent ? V.arcologies.find((a) => a.leaderID === agent.ID) : null;
 		p.className = "scene-intro";
 		p.textContent = `${He}正与你的代理人${SlaveFullName(agent)}${arc ? ` in ${arc.name}` : ``}. `;
-		p.appendChild(App.UI.DOM.link(`Recall ${him}`, () => {
+		p.appendChild(App.UI.DOM.link(`召回 ${him}`, () => {
 			removeJob(slave, slave.assignment, false);
 			refresh();
 		}));
@@ -93,7 +93,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 			span.appendChild(assignmentBlock());
 
 			if ((V.brothel + V.club + V.dairy + V.farmyard + App.Entity.facilities.servantsQuarters.capacity + V.masterSuite + V.spa + V.nursery + V.clinic + V.schoolroom + fcs.cellblock.capacity + V.arcade + V.HGSuite) > 0) {
-				span.append(`Transfer to: `);
+				span.append(`调往：`);
 				span.appendChild(App.UI.jobLinks.transfersFragment(slave.ID));
 			}
 	}
@@ -106,7 +106,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 
 	if (slave.assignment === Job.WHORE || slave.assignment === Job.BROTHEL) {
 		const div = document.createElement('div');
-		div.textContent = `Whoring Target: `;
+		div.textContent = `妓女目标： `;
 		span = document.createElement('span');
 		span.style.fontWeight = "bold";
 
@@ -114,15 +114,15 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 		if (!slave.whoreClass) {
 			span.textContent = `auto`;
 		} else if (slave.whoreClass === 1) {
-			span.textContent = `the lower class`;
+			span.textContent = `底层阶级`;
 		} else if (slave.whoreClass === 2) {
-			span.textContent = `the middle class`;
+			span.textContent = `中层阶级`;
 		} else if (slave.whoreClass === 3) {
-			span.textContent = `the upper class`;
+			span.textContent = `上层阶级`;
 		} else if (slave.whoreClass === 4) {
 			span.textContent = `millionaires`;
 		} else {
-			span.textContent = `THERE HAS BEEN AN ERROR`;
+			span.textContent = `发生了错误`;
 		}
 		div.append(span);
 		div.append(`. `);
@@ -132,11 +132,11 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 		el.append(div);
 
 		const links = [];
-		links.push({text: "Auto", whoreClass: 0});
-		links.push({text: "Lower Class", whoreClass: 1});
-		links.push({text: "Middle Class", whoreClass: 2});
-		links.push({text: "Upper Class", whoreClass: 3});
-		links.push({text: "Millionaires Class", whoreClass: 4});
+		links.push({text: "自动", whoreClass: 0});
+		links.push({text: "底层阶级", whoreClass: 1});
+		links.push({text: "中层阶级", whoreClass: 2});
+		links.push({text: "上层阶级", whoreClass: 3});
+		links.push({text: "百万富翁阶级", whoreClass: 4});
 		App.UI.DOM.appendNewElement("div", el, App.UI.DOM.generateLinksStrip(links.map(generateLink)), ["choices"]);
 	}
 
@@ -195,8 +195,8 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 				title.appendChild(document.createTextNode(`专为 ${target.slaveName} 服务。`));
 				linkText = `Change`;
 			} else if (slave.subTarget === -1) {
-				title.appendChild(document.createTextNode(`Serving as a Stud. `));
-				linkText = `Change role`;
+				title.appendChild(document.createTextNode(`作为种马`));
+				linkText = `更改角色`;
 			} else {
 				title.appendChild(document.createTextNode(`为你所有其他奴隶服务。`));
 				linkText = `选择一名特定的奴隶去屈服`;
@@ -235,14 +235,20 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 	 * @returns {Node}
 	 */
 	function tutorBlock() {
+	const tutorCn = {
+		HeadGirl: "首席女奴", Recruiter: "招募者", Bodyguard: "保镖", Madam: "老鸨", DJ: "DJ",
+		Nurse: "护士", Teacher: "教师", Attendant: "侍从", Matron: "保姆", Stewardess: "管家",
+		Milkmaid: "挤奶女工", Farmer: "农夫", Wardeness: "典狱长"
+	};
+
 		let el = App.UI.DOM.makeElement("div");
-		let title = App.UI.DOM.appendNewElement("div", el, `Private tutoring: `);
+		let title = App.UI.DOM.appendNewElement("div", el, `私人辅导： `);
 		let tutor = tutorForSlave(slave);
 
 		if (tutor === null) {
-			App.UI.DOM.appendNewElement("span", title, `none.`, ["bold"]);
+			App.UI.DOM.appendNewElement("span", title, `无。`, ["bold"]);
 		} else {
-			App.UI.DOM.appendNewElement("span", title, tutor + `.`, ["bold"]);
+			App.UI.DOM.appendNewElement("span", title, (tutorCn[tutor] || tutor) + `.`, ["bold"]);
 		}
 
 		if (tutor != null) {
@@ -254,11 +260,12 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 			list.push(keys);
 		}
 		const array = list.map((s) => {
+			const label = s === "None" ? "无" : (tutorCn[s] || s);
 			const reason = disableReasons(s);
 			if (reason?.length > 0) {
-				return App.UI.DOM.disabledLink(s, reason);
+				return App.UI.DOM.disabledLink(label, reason);
 			} else {
-				return App.UI.DOM.link(s, () => setTutor(s));
+				return App.UI.DOM.link(label, () => setTutor(s));
 			}
 		});
 		App.UI.DOM.appendNewElement("div", el, App.UI.DOM.generateLinksStrip(array), ["choices"]);
@@ -305,7 +312,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 
 		/**
 		 * @typedef {object} SexOption
-		 * @property {string} text "Link text"
+		 * @property {string} text "链接文本"
 		 * @property {App.Interact.BaseChoosePartnerRenderer|function():Node} [scene]
 		 * @property {string} [goto] if another passage is needed
 		 * @property {object} [updateSlave] update slave itself if needed, like {trust: 2}
@@ -324,14 +331,14 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 		if (slave.fuckdoll === 0) {
 			if (slave.vagina > -1) {
 				if (canDoVaginal(slave)) {
-					sexOptions.push({text: `Fuck ${him}`, scene: () => App.Interact.fVagina(slave)});
+					sexOptions.push({text: `操${him}`, scene: () => App.Interact.fVagina(slave)});
 					if (canDoAnal(slave)) {
-						sexOptions.push({text: `Use ${his} holes`, scene: () => App.Interact.fButt(slave)});
+						sexOptions.push({text: `使用${his}的洞`, scene: () => App.Interact.fButt(slave)});
 					}
 				} else {
 					sexOptions.push({
-						text: `Fuck ${him}`,
-						disabled: `如果你想fuck ${him}，可以移除 ${his} 的贞洁带`
+						text: `操${him}`,
+						disabled: `如果你想操 ${him}，可以移除 ${his} 的贞洁带`
 					});
 				}
 			}
@@ -341,7 +348,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 					if (V.pregInventions >= 1) {
 						sexOptions.push({text: `在${his}的产房秋千上操${him}`, scene: () => App.Interact.fMaternitySwing(slave)});
 						sexOptions.push({
-							text: `在${his}助手的帮助下fuck ${him}`,
+							text: `在${his}助手的帮助下操 ${him}`,
 							scene: () => App.Interact.fAssistedSex(slave)
 						});
 						sexOptions.push({text: `在你的黏液池里操${him}`, scene: () => App.Interact.fPoolSex(slave)});
@@ -350,71 +357,71 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 			}
 
 			if (canDoAnal(slave)) {
-				sexOptions.push({text: `Fuck ${his} ass`, scene: () => App.Interact.fAnus(slave)});
+				sexOptions.push({text: `操${his}的屁股`, scene: () => App.Interact.fAnus(slave)});
 			} else {
 				sexOptions.push({
-					text: `Fuck ${his} ass`,
-					disabled: `如果你想fuck ${his}的屁股，就解开${his}的贞操带`
+					text: `操${his}的屁股`,
+					disabled: `如果你想操 ${his}的屁股，就解开${his}的贞操带`
 				});
 			}
-			sexOptions.push({text: `Use ${his} mouth`, scene: () => App.Interact.fLips(slave)});
-			sexOptions.push({text: `Kiss ${him}`, scene: () => App.Interact.fKiss(slave)});
+			sexOptions.push({text: `使用${his}的嘴`, scene: () => App.Interact.fLips(slave)});
+			sexOptions.push({text: `亲吻${him}`, scene: () => App.Interact.fKiss(slave)});
 			if (hasAnyLegs(slave)) {
 				sexOptions.push({text: `让${him}为你跳舞`, scene: () => App.Interact.fDance(slave)});
 			}
 
 			sexOptions.push({text: `玩弄 ${his} 的乳房`, scene: () => App.Interact.fBoobs(slave)});
 
-			sexOptions.push({text: `Caress ${him}`, scene: () => App.Interact.fCaress(slave)});
+			sexOptions.push({text: `抚摸${him}`, scene: () => App.Interact.fCaress(slave)});
 
-			sexOptions.push({text: `Give ${him} a hug`, scene: () => App.Interact.fEmbrace(slave)});
+			sexOptions.push({text: `拥抱${him}`, scene: () => App.Interact.fEmbrace(slave)});
 			if (V.experimental.interactions) {
-				sexOptions.push({text: `Pat ${his} head`, scene: () => App.Interact.fPat(slave)});
+				sexOptions.push({text: `拍 ${his} 的头`, scene: () => App.Interact.fPat(slave)});
 			}
 			if (slave.race === "catgirl") {
-				sexOptions.push({text: `Pet ${him}`, scene: () => App.Interact.fPet(slave)});
+				sexOptions.push({text: `抚摸 ${him}`, scene: () => App.Interact.fPet(slave)});
 			}
 
-			sexOptions.push({text: `Grope ${his} boobs`, scene: () => App.Interact.fondleBoobs(slave)});
+			sexOptions.push({text: `摸 ${his} 的胸部`, scene: () => App.Interact.fondleBoobs(slave)});
 			if (slave.nipples === "fuckable" && V.PC.dick > 0) {
-				sexOptions.push({text: `Fuck ${his} nipples`, scene: () => App.Interact.fNippleFuck(slave)});
+				sexOptions.push({text: `摸 ${his} 的乳头`, scene: () => App.Interact.fNippleFuck(slave)});
 			}
 			if (slave.lactation > 0 && slave.boobs >= 2000 && slave.belly < 60000 && hasAnyArms(slave)) {
-				sexOptions.push({text: `Drink ${his} milk`, scene: () => App.Interact.fSuckle(slave)});
+				sexOptions.push({text: `喝 ${his} 的奶`, scene: () => App.Interact.fSuckle(slave)});
 			}
 
 			if (canDoAnal(slave)) {
-				sexOptions.push({text: `Grope ${his} butt`, scene: () => App.Interact.fondleButt(slave)});
+				sexOptions.push({text: `摸 ${his} 的屁股`, scene: () => App.Interact.fondleButt(slave)});
 			}
 
 			if (slave.vagina > -1) {
 				if (canDoVaginal(slave)) {
-					sexOptions.push({text: `Grope ${his} pussy`, scene: () => App.Interact.fondleVagina(slave)});
-					sexOptions.push({text: `Eat ${him} out`, scene: () => App.Interact.fLickPussy(slave)});
+					sexOptions.push({text: `摸 ${his} 的阴道`, scene: () => App.Interact.fondleVagina(slave)});
+					sexOptions.push({text: `吃 ${him} 的东西`, scene: () => App.Interact.fLickPussy(slave)});
 				}
 			}
 
 			if (slave.dick > 0) {
 				if (!(slave.chastityPenis)) {
-					sexOptions.push({text: `Grope ${his} dick`, scene: () => App.Interact.fondleDick(slave)});
+					sexOptions.push({text: `抚摸 ${his} 的阴茎`, scene: () => App.Interact.fondleDick(slave)});
 					if (isPlayerReceptive(slave) || isLeaderP(slave)) {
 						if (V.experimental.interactions) {
-							sexOptions.push({text: `Suck ${his} dick`, scene: () => App.Interact.fSuckDick(slave)});
+							sexOptions.push({text: `吸 ${his} 的阴茎`, scene: () => App.Interact.fSuckDick(slave)});
 						}
 						if (canPenetrate(slave)) {
-							sexOptions.push({text: `Ride ${his} dick`, scene: () => App.Interact.fDick(slave)});
+							sexOptions.push({text: `骑 ${his} 的阴茎`, scene: () => App.Interact.fDick(slave)});
 						}
 					}
 				} else {
 					sexOptions.push({
-						text: `Use ${his} dick`,
+						text: `使用 ${his} 的阴茎`,
 						disabled: `如果你想玩${his}的阴茎，可以取下${his}的阴茎贞操带`
 					});
 				}
 			}
 
 			if (hasAnyLegs(slave) && V.PC.dick > 0) {
-				sexOptions.push({text: `Get a footjob`, scene: () => App.Interact.fFeet(slave)});
+				sexOptions.push({text: `接受脚部按摩`, scene: () => App.Interact.fFeet(slave)});
 			}
 
 			if ( // TODO: Make these part-time assignments.
@@ -436,7 +443,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 
 				if (canImpreg(slave, V.PC, !fertKnown(slave)) || canFemImpreg(slave, V.PC, !fertKnown(slave))) {
 					sexOptions.push({
-						text: `Impregnate ${him} yourself`,
+						text: `让自己受孕 ${him}`,
 						scene: () => {
 							setImpreg();
 							return App.Interact.fPCImpreg(slave);
@@ -458,12 +465,12 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 						if ((slave.inflation < 3 && slave.pregKnown === 0 && slave.bellyImplant < 1500) || slave.inflation < 1) {
 							if (slave.inflationType === "milk" || slave.inflationType === "none") {
 								fillAssOptions.push({
-									text: `Milk`,
+									text: `牛奶`,
 									scene: () => App.Interact.fillUpButt(slave),
 									updateSlave: {inflationType: "milk", inflationMethod: 2}
 								});
 								fillFaceOptions.push({
-									text: `Milk`,
+									text: `牛奶`,
 									scene: () => App.Interact.fillUpFace(slave),
 									updateSlave: {inflationType: "milk", inflationMethod: 1}
 								});
@@ -471,11 +478,11 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 						}
 					} else {
 						fillAssOptions.push({
-							text: `Milk`,
+							text: `牛奶`,
 							disabled: `${dairyNameCaps}产出的奶不足，无法通过管道泵送`
 						});
 						fillFaceOptions.push({
-							text: `Milk`,
+							text: `牛奶`,
 							disabled: `${dairyNameCaps}产出的奶不足，无法通过管道泵送`
 						});
 					}
@@ -483,12 +490,12 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 						if ((slave.inflation < 3 && slave.pregKnown === 0 && slave.bellyImplant < 1500) || slave.inflation < 1) {
 							if (slave.inflationType === "cum" || slave.inflationType === "none") {
 								fillAssOptions.push({
-									text: `Cum`,
+									text: `精液`,
 									scene: () => App.Interact.fillUpButt(slave),
 									updateSlave: {inflationType: "cum", inflationMethod: 2}
 								});
 								fillFaceOptions.push({
-									text: `Cum`,
+									text: `精液`,
 									scene: () => App.Interact.fillUpFace(slave),
 									updateSlave: {inflationType: "cum", inflationMethod: 1}
 								});
@@ -496,11 +503,11 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 						}
 					} else {
 						fillAssOptions.push({
-							text: `Cum`,
+							text: `精液`,
 							disabled: `${dairyNameCaps} 没有产生足够的精液通过管道。`
 						});
 						fillFaceOptions.push({
-							text: `Cum`,
+							text: `精液`,
 							disabled: `${dairyNameCaps} 没有产生足够的精液通过管道。`
 						});
 					}
@@ -509,7 +516,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 					if ((slave.inflation < 3 && slave.pregKnown === 0 && slave.bellyImplant < 1500) || slave.inflation < 1) {
 						if (slave.inflationType === "water" || slave.inflationType === "none") {
 							fillAssOptions.push({
-								text: `Water`,
+								text: `水`,
 								scene: () => App.Interact.fillUpButt(slave),
 								updateSlave: {inflationType: "water", inflationMethod: 2}
 							});
@@ -517,21 +524,21 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 						if (V.boughtItem.toys.medicalEnema === 1) {
 							if (slave.inflationType === "aphrodisiac" || slave.inflationType === "none") {
 								fillAssOptions.push({
-									text: `Aphrodisiacs`,
+									text: `催情药`,
 									scene: () => App.Interact.fillUpButt(slave),
 									updateSlave: {inflationType: "aphrodisiac", inflationMethod: 2}
 								});
 							}
 							if (slave.inflationType === "curative" || slave.inflationType === "none") {
 								fillAssOptions.push({
-									text: `Curatives`,
+									text: `治疗性药物`,
 									scene: () => App.Interact.fillUpButt(slave),
 									updateSlave: {inflationType: "curative", inflationMethod: 2}
 								});
 							}
 							if (slave.inflationType === "tightener" || slave.inflationType === "none") {
 								fillAssOptions.push({
-									text: `Rectal tighteners`,
+									text: `肛门紧致器`,
 									scene: () => App.Interact.fillUpButt(slave),
 									updateSlave: {inflationType: "tightener", inflationMethod: 2}
 								});
@@ -543,7 +550,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 					if ((slave.inflation < 3 && slave.pregKnown === 0 && slave.bellyImplant < 1500) || slave.inflation < 1) {
 						if (slave.inflationType === "urine" || slave.inflationType === "none") {
 							fillAssOptions.push({
-								text: `Urine`,
+								text: `尿液`,
 								scene: () => App.Interact.fillUpButt(slave),
 								updateSlave: {inflationType: "urine", inflationMethod: 2}
 							});
@@ -636,12 +643,12 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 					});
 				}
 			}
-			sexOptions.push({text: `Abuse ${him}`, scene: () => App.Interact.fAbuse(slave)});
+			sexOptions.push({text: `虐待${him}`, scene: () => App.Interact.fAbuse(slave)});
 			if (V.seeIncest === 1 && totalRelatives(slave) > 0) {
 				const availableRelatives = getSlaves().filter(s => areRelated(s, slave) && isSlaveAvailable(s));
 				if (availableRelatives.size > 1) {
 					sexOptions.push({
-						text: `用${his}的近亲之一去fuck ${him}`,
+						text: `用${his}的近亲之一去操 ${him}`,
 						// @ts-ignore
 						scene: new App.Interact.fRelationChoosePartner(slave),
 					});
@@ -660,14 +667,14 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 				if (lover) {
 					if (isSlaveAvailable(lover)) {
 						sexOptions.push({
-							text: `用${him}、${his}、${relationshipTermShort(slave)}、${SlaveFullName(lover)}去fuck`,
+							text: `用${him}、${his}、${relationshipTermShort(slave)}、${SlaveFullName(lover)}去操`,
 							scene: () => App.Interact.fRelation(slave, lover)
 						});
 					} else if (lover.assignment === Job.AGENT) {
 						if (slave.broodmother < 2) {
 							sexOptions.push({
 								text: `把 ${him} 送去与你的特工 ${SlaveFullName(lover)} 同住`,
-								goto: `Agent Company`
+								goto: `特工公司`
 							});
 						} else {
 							sexOptions.push({text: `超级生育母体不能送去与你的代理人同住`});
@@ -685,7 +692,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 			}
 			if (slave.fetish !== Fetish.MINDBROKEN && slave.accent < 4 && ((canTalk(slave)) || hasAnyArms(slave))) {
 				sexOptions.push({text: `询问${him}关于${his}的感受`, scene: () => App.Interact.fFeelings(slave)});
-				sexOptions.push({text: `Make ${him} beg`, scene: () => App.Interact.fBeg(slave)});
+				sexOptions.push({text: `让${him}乞求`, scene: () => App.Interact.fBeg(slave)});
 			}
 			if (slave.devotion >= 100 && slave.relationship < 0 && slave.relationship > -3) {
 				sexOptions.push({
@@ -695,9 +702,9 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 			}
 			if ((V.policies.mixedMarriage === 1 || V.cheatMode === 1) && slave.relationship !== 5 && slave.relationship !== -3) {
 				if (V.marrying.includes(slave.ID)) {
-					sexOptions.push({text: `Marry ${him}`, disabled: `你本周末就要和 ${him} 结婚了`});
+					sexOptions.push({text: `与${him}结婚`, disabled: `你本周末就要和 ${him} 结婚了`});
 				} else {
-					sexOptions.push({text: `Marry ${him}`, goto: "FMarry"});
+					sexOptions.push({text: `与${him}结婚`, goto: "FMarry"});
 				}
 			}
 			if (V.pregnancyKnown === 1 && slave.pregKnown === 0 && (isFertile(slave, true) || slave.preg > 0)) {
@@ -723,23 +730,23 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 		const activeSlaveRepSacrifice = repGainSacrifice(slave, V.arcologies[0]);
 		if (activeSlaveRepSacrifice > 0) {
 			/*
-			TODO: fix this interaction. Consider that it "takes a week" but is not tied to endweek. Consider how easy it is to cheese for rep gains.
+			TODO: fix this interaction. Consider that it "需要一周时间" but is not tied to endweek. Consider how easy it is to cheese for rep gains.
 			 should probably be an assignment more than an interaction. - Pregmodder
 			 Make this a part-time assignment.
 			sexOptions.push({
 				text: `要求${him}向索奇奎察尔献上苦修`,
-				goto: `Aztec Slave Sacrifice Penance`,
+				goto: `阿兹特克奴隶献祭赎罪`,
 				note: `这将为你增加${activeSlaveRepSacrifice}声望`,
 			});*/
 			if (!FutureSocieties.isActive('FSPaternalist') && (slave.breedingMark === 0 || V.propOutcome === 0 || V.eugenicsFullControl === 1 || !FutureSocieties.isActive('FSRestart'))) {
 				sexOptions.push({
 					text: `在祭坛上献祭${him}`,
-					goto: `Aztec Slave Sacrifice Life`,
+					goto: `阿兹特克奴隶献祭生命`,
 					note: `这将杀死${him}，并为你赢得${activeSlaveRepSacrifice}声望`,
 				});
 			}
 		}
-		el.append(`Use ${him}: `);
+		el.append(`使用${him}： `);
 		el.appendChild(generateRows(sexOptions));
 
 		if (V.experimental.sexOverhaul) {
@@ -858,7 +865,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 			links.push(link);
 		}
 
-		el.append(`Fucktoy use preference: `);
+		el.append(`玩物使用偏好： `);
 		const hole = App.UI.DOM.appendNewElement('span', el, `${slave.toyHole}. `);
 		hole.style.fontWeight = "bold";
 
@@ -871,7 +878,7 @@ App.UI.SlaveInteract.work = function(slave, refresh) {
 		if (slave.dick > 0 && canPenetrate(slave)) {
 			appendLink('Dick', 'dick', true);
 		}
-		appendLink('No Preference', "all her holes", true);
+		appendLink('无偏好', "所有她的洞", true);
 
 		/**
 		 * @param {FucktoyLinkDesc} linkDesc

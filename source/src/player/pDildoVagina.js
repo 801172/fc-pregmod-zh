@@ -1,7 +1,7 @@
 App.UI.pDildoVagina = function() {
 	const r = new SpacedTextAccumulator();
 
-	r.push(`虽然还早，但你已经让 ${V.assistant.name} 清空了早晨的安排，为这个特别的活动让路。你决定你值得拥有许多奴隶定期享有的东西：是时候在你紧致的、处女的阴道中体验一些乐趣了。`);
+	r.push(`虽然还早，但你已经让 ${V.assistant.name} 清空了早晨的安排，为这个特别的活动让路。你决定你值得拥有许多奴隶定期享有的东西：是时候让你那紧绷、湿润的、处女的阴道，被粗暴地填满、被狠狠地抽插，体验前所未有的快感与屈辱了。`);
 	r.toParagraph();
 
 	const {
@@ -14,14 +14,14 @@ App.UI.pDildoVagina = function() {
 	} else {
 		r.push(`你打开一个你放在床头一段时间的盒子。里面是一个新的 dildo，它模仿的是你从经验中知道能给最紧的玩具带来极大快感的那一个。`);
 	}
-	r.push(`这绝不是你拥有的最大的性玩具，但当你想象它进入你紧绷的洞穴时，它突然显得非常宽大。它由最优质的材料精心制作而成，而当你${S.Concubine ? `take it from ${him} and` : ``} 仔细端详它，一阵期待的悸动流遍你的全身。`);
+	r.push(`这绝不是你拥有的最大的性玩具，但当你想象它进入你紧绷的洞穴时，它突然显得非常宽大。它由最优质的材料精心制作而成，而当你${S.Concubine ?`take it from ${him} and` : ``} 仔细端详它，一阵期待的悸动流遍你的全身。`);
 	r.toParagraph();
 
 	r.push(`就是现在：你的第一次。`);
 	r.toParagraph();
 
 	r.push(`${S.Concubine ? `${S.Concubine.slaveName} watches as you` : `你`} 走近主卧套房一面墙上安装的全身镜。`);
-	r.push(`你脱下床单，赤裸着站在镜子前片刻，欣赏着自己身体的${(V.PC.boobs > 300) || (V.PC.butt > 1) ? 'flawless curves' : (V.PC.title === 0 ? 'girlish slenderness' : 'masculine form')}。然后你坐下来，张开双腿，给自己一个清晰的视野，看着自己处女的阴道。你的心跳加速，但你的头脑清晰，专注于手头的任务。`);
+	r.push(`你扯掉身上的床单，一丝不挂地站在镜子前，凝视着自己身体的${(V.PC.boobs > 300) || (V.PC.butt > 1) ? 'flawless curves' : (V.PC.title === 0 ? 'girlish slenderness' : 'masculine form')}，那完美无瑕的曲线在灯光下泛着光泽。接着，你缓缓坐下，双腿张开，将那处尚未被玷污的私密之地完全暴露在眼前，湿润的褶皱微微张开，仿佛在等待着某种亵渎。你的心脏狂跳不止，血液涌向下体，但你的思绪却异常清醒，全神贯注于即将展开的残酷仪式。`);
 	r.toParagraph();
 
 	r.push(`慢慢地，你将 dildo 对准入口，感受到它光滑的表面挑逗着你敏感的褶皱。你有意识地移动，引导它进入体内，感受到它刺穿处女膜时的热度和紧绷感。这种感觉很强烈，但你坚持了下来，决心为自己赢得这一里程碑。当 dildo 的头部完全进入你的深处时，你发出一声满足的轻叹。你做到了：你<span class="virginity loss">破处了你的处女阴蒂.</span>`);

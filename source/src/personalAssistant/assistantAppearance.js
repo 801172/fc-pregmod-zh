@@ -120,7 +120,7 @@ globalThis.PersonalAssistantAppearance = function() {
 			} else if (V.suppository === 1 && paSeed === 2) {
 				r.push(`你的一名奴隶的可辨认小化身正${hisU}双膝跪在${himA}面前，任由那位亚马逊女战士用两根手指玩弄${hisU}的肛门。这名奴隶一定是从某个假阳具分配器那里摄入了${hisU}药物。就在你注视时，亚马逊女战士抬头望向你，眨了眨眼，然后把${hisA}整只手硬塞进挣扎的奴隶的屁股里。`);
 			} else if (masturbationAllowed === 1 && paSeed === 3) {
-				r.push(`${HeA} 正在 ${hisA} 的膝上拿着一个你奴隶的小型代表，给 ${himU} 一个强有力的 handjob。这个奴隶一定是在使用 penthouse 的许多振动器之一。奴隶达到高潮后瘫倒，精疲力尽。`);
+				r.push(`${HeA} 正在 ${hisA} 的膝上拿着一个你奴隶的小型代表，给 ${himU} 一个强有力的 手淫。这个奴隶一定是在使用 顶层公寓 的许多振动器之一。奴隶达到高潮后瘫倒，精疲力尽。`);
 			} else if (paSeed === 4) {
 				r.push(`一个可辨认的、代表你某位奴隶的小小影像正躺着，${hisU}的头枕在${hisA}的腿上。那位亚马逊女战士正在戳弄${himU}；那名奴隶一定是在接受检查。结束后，亚马逊女战士给${himU}做了一次有力的按摩，让那名奴隶如释重负地呻吟起来。`);
 			} else if (paSeed === 5 && V.invasionVictory > 0) {
@@ -255,7 +255,7 @@ globalThis.PersonalAssistantAppearance = function() {
 			if (V.assistant.fsOptions && V.assistant.fsAppearance !== "default") {
 				r.push(FSfunc());
 			} else {
-				r.push(`${HeA}的裸体除了头戴一顶花冠外，${hisA}的 modesty 仅由 ${hisA}巨大的肚子保护。偶尔会有液体从 ${hisA}的裆部流下，伴随着一个健康的婴儿。`);
+				r.push(`${HeA}的裸体除了头戴一顶花冠外，${hisA}的羞耻仅由${hisA}巨大的肚子保护。偶尔会有液体从${hisA}的裆部流下，伴随着一个健康的婴儿。`);
 			}
 			if (V.cockFeeder === 1 && paSeed === 1) {
 				r.push(`一个你奴隶的小型形象正在吮吸着${hisA}的乳头，${hisU}的腹部因乳汁而鼓胀。奴隶一定是在厨房里，正从食物分配器中获取餐食。女神注意到你在看着，微笑着，用${heA}将肿胀的奴隶抱到${hisA}的滋养乳房上。`);
@@ -318,7 +318,7 @@ globalThis.PersonalAssistantAppearance = function() {
 				} else if (V.assistant.market.relationship === "incestuous") {
 					r.push(`他们在互相玩医生游戏。${V.assistant.name}目前正在检查${hisA}的${sisterM}的阴道，确保一切正常。一旦${heA}完成检查，${heA}就会陈述${hisA}的诊断结果和所需的治疗方案。${HeA}弯下腰，面对${hisA}的${sisterM}，开始施用${hisA}的"治疗"。`);
 				} else {
-					r.push(`他们正在彼此玩过家家——所谓的“家”正是你的顶层公寓。${V.assistant.name}假装是你，而${hisA}的朋友则扮演${V.assistant.name}的角色。他们目前正忙着决定如何最好地摆放奴隶宿舍里的床铺。`);
+					r.push(`他们正在彼此玩着一场肮脏的扮演游戏——所谓的“家”，正是你的顶层公寓。${V.assistant.name}假扮成你，而${hisA}的朋友则扮演着${V.assistant.name}的角色。此刻，他们正激烈地争论着该如何最有效地安排奴隶宿舍里的床铺，那些床铺将被用来容纳那些被剥削、被羞辱的身体，每一张床都可能成为他们受尽折磨的囚笼。`);
 				}
 			} else {
 				r.push(`${HeA}正专注地看着你，等着帮上忙的机会。当${heA}对上你的目光时，${heA}羞涩地笑了笑，移开视线，随后又回望向你。`);
@@ -376,7 +376,7 @@ globalThis.PersonalAssistantAppearance = function() {
 			} else if (paSeed === 5 && V.invasionVictory > 0) {
 				r.push(`${HeA}正坐在一个你安保无人机代表的肩膀上。每隔一会儿，${heA}就会举起拳头大喊"为了人类帝国！"当${heA}看到你在看${himA}时，${heA}微笑着说道，"这家伙就像我的机器人伙伴，他最好了！"`);
 			} else if (paSeed === 6 && V.studio === 1) {
-				r.push(`你的一名奴隶的清晰小影像正骑在Sybian上，而${heA}用手持摄像机拍摄这一幕。这名奴隶一定是在用顶层公寓众多玩具中的一个，而${V.assistant.name}显然正把这段影像变成色情内容。`);
+				r.push(`你的一名奴隶的清晰小影像正骑在Sybian上，而${heA}用手持摄像机拍摄这一幕。这名奴隶一定是在使用顶层公寓众多玩具中的一个，而${V.assistant.name}显然正将这段影像制作成色情内容。`);
 			} else if (paSeed === 7 && V.assistant.market) {
 				r.push(`${HeA}身边跟着你的市场助理自己的精灵化身。`);
 				if (V.assistant.market.relationship === "cute") {
@@ -392,7 +392,7 @@ globalThis.PersonalAssistantAppearance = function() {
 					}
 					r.push(`躺着，彼此拥抱着懒洋洋地亲热。${V.assistant.name}将一条腿滑入${hisA}与${sisterM}的腿间，两人开始相互摩擦摇摆。两人在交合时越来越激情。`);
 				} else {
-					r.push(`两位仙女坐在虚拟花朵上，完成了她们的工作。事情处理完毕后，她们脱下衣服，各自取下一根花蕊，然后彻底舔舐。一旦涂抹好，她们将花蕊对准另一位仙女的阴道排列整齐。她们握着彼此的手，缓缓地沿着花蕊滑动。两人在一阵呻吟中到达底部，然后紧紧拥抱在一起。市场助理开始振动 ${hisM} 的翅膀，振动使她们俩都发出一声尖叫。${V.assistant.name} 对这种新的愉悦来源露出微笑，与市场助理接吻，两人同时拍打翅膀，发出只有她们能听到的节奏。`);
+					r.push(`两位仙女坐在虚拟花朵上，刚刚完成了她们的工作。事情处理完毕后，她们迅速脱光衣服，各自取下一根花蕊，然后用力地舔舐着花蕊的每一个角落，直到它们变得湿滑黏腻。一旦涂抹好，她们将花蕊对准另一位仙女的阴道，缓缓地滑入其中。她们紧握彼此的手，缓慢地沿着花蕊滑动，每一次摩擦都让她们的阴户颤抖不已。两人在一阵剧烈的呻吟中到达底部，阴户紧紧地包裹着花蕊，然后紧紧地拥抱在一起，彼此的阴毛互相摩擦，发出沙沙的声响。市场助理开始振动 ${hisM} 的翅膀，翅膀的剧烈振动让她们的阴户受到了极大的刺激，使她们俩都发出一声痛苦又愉悦的尖叫。${V.assistant.name} 对这种新的愉悦来源露出贪婪的微笑，张开嘴狠狠地咬住市场助理的嘴唇，两人同时拍打翅膀，翅膀的每一次扇动都伴随着她们阴户深处的剧烈抽搐，发出只有她们能听到的低沉而狂野的节奏。`);
 				}
 			} else {
 				r.push(`${HeA}坐在你书桌边缘，晃着${hisA}的双脚，哼着悦耳的曲调。${HeA}抬头看你，发现你正看着${himA}，便朝你露出一个灿烂美丽的大笑容。`);
@@ -416,7 +416,7 @@ globalThis.PersonalAssistantAppearance = function() {
 			} else if (paSeed === 5 && V.invasionVictory > 0) {
 				r.push(`${HeA}正坐在一个你安保无人机代表的肩膀上。每隔一会儿，${heA}就会举起拳头大喊"为了人类帝国！"当${heA}看到你在看${himA}时，${heA}微笑着说道，"这家伙就像我的机器人伙伴，他最好了！"`);
 			} else if (paSeed === 6 && V.studio === 1) {
-				r.push(`你的一名奴隶的清晰小影像正骑在Sybian上，而${heA}用手持摄像机拍摄这一幕。这名奴隶一定是在用顶层公寓众多玩具中的一个，而${V.assistant.name}显然正把这段影像变成色情内容。`);
+				r.push(`你的一名奴隶的清晰小影像正骑在Sybian上，而${heA}用手持摄像机拍摄这一幕。这名奴隶一定是在使用顶层公寓众多玩具中的一个，而${V.assistant.name}显然正将这段影像制作成色情内容。`);
 			} else if (paSeed === 7 && V.assistant.market) {
 				r.push(`${HeA}身边跟着你的市场助理自己的精灵化身。`);
 				if (V.assistant.market.relationship === "cute") {
@@ -485,7 +485,7 @@ globalThis.PersonalAssistantAppearance = function() {
 			} else if (paSeed === 5 && V.invasionVictory > 0) {
 				r.push(`${HeA}站在你的一架安保无人机的模型旁，轻轻抚摸着它。当${heA}看到你在看${himA}时，${heA}脸红了，说：“我喜欢这个。他在入侵期间表现得很好。他救了好多人。”`);
 			} else if (paSeed === 6 && V.studio === 1) {
-				r.push(`${HeA}正在观看你的一名奴隶的可识别的小型形象在自慰，一只手遮住${hisA}的眼睛，另一只手拿着手持摄像机以gonzo风格拍摄这一幕。这名奴隶一定是在使用顶层的众多振动器之一，而${V.assistant.name}显然将这个画面转制成色情内容。`);
+				r.push(`${HeA}正盯着你的一名奴隶的清晰小像在自慰，一只手遮住${hisA}的眼睛，另一只手则拿着手持摄像机，以gonzo风格拍摄这令人作呕的一幕。那奴隶肯定在使用顶层房间里的某个振动器，而${V.assistant.name}显然正将这画面转制成色情视频，镜头对准那颤动的阴茎、不断抽搐的睾丸，以及滑落的精液，将每一滴分泌物都拍得淋漓尽致。`);
 			} else if (paSeed === 7 && V.assistant.market) {
 				r.push(`${HeA}身边跟着你的市场助理自己的天使化身。`);
 				if (V.assistant.market.relationship === "cute") {
@@ -584,7 +584,7 @@ globalThis.PersonalAssistantAppearance = function() {
 				r.push(`${HeA} 经常随身携带一本记载着新奇色情咒语的法典。`);
 			}
 			if (V.cockFeeder === 1 && paSeed === 1) {
-				r.push(`${HeA}正不断凭空变出蛋糕片，把它们送入一个可辨认的、代表你某名奴隶喉咙的小小影像中，同时${hisU}的肚子鼓了起来。那名奴隶一定在楼下厨房里，正从食物分配器取餐。女巫注意到你在看，便变出一整块蛋糕并把它送过去，使那名奴隶的肚子胀大了一倍。`);
+				r.push(`${HeA}正不断凭空变出蛋糕片，将它们塞进一个清晰可辨的、象征你某名奴隶喉咙的微型模型中，伴随着${hisU}的肚子逐渐鼓胀。那名奴隶此刻必定在楼下厨房，正从食物分配器中狼吞虎咽地进食。女巫察觉到你在一旁窥视，便冷笑着变出一块完整的蛋糕，将其狠狠地塞入那奴隶的喉咙模型中，导致那奴隶的肚子瞬间膨胀至原来的两倍，仿佛里面装满了滚烫的肉块和黏腻的浆液，令人作呕的饱胀感从模型的每一个缝隙中溢出。`);
 			} else if (V.suppository === 1 && paSeed === 2) {
 				r.push(`一个你奴隶的明显缩略模型出现在 ${himA} 面前，因愉悦而扭动着，一条召唤出的触手正在探索 ${hisU} 的肛门。那个奴隶一定正在从一个假阴茎分配器中接受 ${hisU} 的药物。女巫注意到你在看，轻拍 ${hisA} 自己扭动的腹部，导致触手更深地躲入奴隶体内。`);
 			} else if (masturbationAllowed === 1 && paSeed === 3) {
@@ -594,7 +594,7 @@ globalThis.PersonalAssistantAppearance = function() {
 			} else if (paSeed === 5 && V.invasionVictory > 0) {
 				r.push(`${HeA} 正骑着一把扫帚，与你的一个安保无人机的化身一起，在拱顶城里执行巡逻路线。当 ${heA} 看到你在看 ${himA} 时，${heA} 咯咯笑着说：“我喜欢这一个。他在入侵期间表现得非常好。”`);
 			} else if (paSeed === 6 && V.studio === 1) {
-				r.push(`一个悬浮的摄像头正对准一个你奴隶的可辨认的小型形象，他正在手淫。这个奴隶一定正在使用顶层公寓的众多振动器之一，而${V.assistant.name}很可能隐形地拿着摄像头，将它的画面变成第一视角的色情片。`);
+				r.push(`一个悬浮的摄像头正对准你其中一个奴隶的清晰小人偶形象，他正用颤抖的手抚摸着自己勃起的阴茎，手指在龟头上来回滑动，分泌出黏稠的精液。这个奴隶一定正在使用顶层公寓里众多振动器中的一个，而${V.assistant.name}很可能隐形地操控着摄像头，将画面变成第一视角的色情片，镜头里尽是奴隶扭曲的面容、抽搐的肌肉和不断喷溅的体液。`);
 			} else if (paSeed === 7 && V.assistant.market) {
 				r.push(`${HeA}身边跟着你的市场助理那胖乎乎、戴着眼镜的化身。`);
 				if (V.assistant.market.relationship === "cute") {
@@ -721,7 +721,7 @@ globalThis.PersonalAssistantAppearance = function() {
 					case "eugenics":
 						r.push(`${HeA}正躺着，心不在焉地自慰。当${heA}注意到你在看时，`);
 						if (V.PC.vagina !== -1) {
-							r.push(`坐回去，为你的插入腾出充足的空间，${hisA}的erection。`);
+							r.push(`坐回去，为你在 ${hisA} 的勃起上插入腾出充足的空间。`);
 						} else {
 							r.push(`${HeA} 向你挥舞着 ${hisA} 鼓胀的阴茎，恳求你完成 ${himA} 的任务。`);
 						}
@@ -813,7 +813,7 @@ globalThis.PersonalAssistantAppearance = function() {
 				} else if (V.assistant.market.relationship === "incestuous") {
 					r.push(`市场助手正被${hisM}——一位极度怀孕的魁梧${sisterA}，${V.assistant.name}——骑在身下。${HeM}正托着${hisA}紧绷的腹部，而${heA}用${hisA}的双手把他们的双胞胎抱到${hisA}肿胀的乳房前。你很难不注意到${hisM}的睾丸已经变得多么饱满，${hisM}的阴茎又多么粗大。${HeM}情欲地呻吟着，${V.assistant.name}因高潮而挺动，随后又用一层精液涂满${hisA}的子宫。${V.assistant.name}轻轻哼了一声，因为${hisM}的阴茎在${himA}体内变得更大，而${hisM}的睾丸也为第二轮而膨胀起来。${HeM}正稳步走在${hisM}成为${hisM}（曾经的凡人${sisterA}）的梦魔恋人的道路上。`);
 				} else {
-					r.push(`市场助理温柔地以传教士式姿势 fucking ${V.assistant.name}。 ${HeM} 靠近他们一起高潮，锁住嘴唇，深情地吻 ${hisM} 的爱人。一旦他们都满足了，他们就依偎在一起，进行性交后的休息，并衷心感谢你赠予他们的真挚爱情。`);
+					r.push(`市场助理温柔地以传教士式姿势抚摸 ${V.assistant.name}。 ${HeM} 靠近他们一起达到高潮，锁住嘴唇，深情地吻 ${hisM} 的爱人。一旦他们都满足了，他们就依偎在一起，进行性爱后的休息，并衷心感谢你赠予他们的真挚爱情。`);
 				}
 			} else {
 				switch (V.assistant.fsAppearance) {
@@ -957,7 +957,7 @@ globalThis.PersonalAssistantAppearance = function() {
 				subjugationist: `${HisA}独特的${V.arcologies[0].FSSubjugationistRace}特征被${hisA}怪物的外貌进一步夸大。`,
 				"roman revivalist": `${HeA}穿着保守的斯托拉长袍，配上${hisA}怪物般的外表，让${himA}看起来像希腊半神女神。`,
 				"neoimperialist": `${HeA}穿着一套高科技战斗装甲，结合${hisA}怪物的外表，让${himA}看起来像某种恶魔般的异教皇帝。`,
-				"aztec revivalist": `${HeA} 穿着传统 huipil 长衫、长披风和头饰，更加凸显 ${hisA} 怪异的相貌。`,
+				"aztec revivalist": `${HeA} 穿着传统服饰、长披风和头饰，更加凸显 ${hisA} 怪异的相貌。`,
 				"egyptian revivalist": `${HeA}戴着黄金首饰和法老胡须，再加上${hisA}的动物特征，使${himA}看起来像一位埃及神明。`,
 				"edo revivalist": `${HeA}把${hisA}的外貌弄成了日本风格，让${himA}看起来像个恶魔。`,
 				"arabian revivalist": `${HeA}将${hisA}的外表塑造成神秘的阿拉伯风格，让${himA}看起来像个灯神。`,
@@ -1096,9 +1096,9 @@ globalThis.PersonalAssistantAppearance = function() {
 				"chinese revivalist": `${HisA}肿胀的臀部与孕肚在缀满花朵和刺绣的彩色丝绸长袍下几乎遮掩不住。`,
 				"antebellum revivalist": `臀部和乳房肿胀，腹部隆起明显怀孕的肚子。${HeA}戴着弗里吉亚帽，身着由邦联旗帜制成的长袍。一侧丰满的乳房刻意裸露出来。${HeA}是哥伦比亚，美洲的女神`,
 				"chattel religionist": `胸部丰满，腹部隆起怀孕的肚子。${HeA}被一圈光晕环绕，铂金色的长发如天使般飘逸，怀中抱着几个小天使。`,
-				"physical idealist": `身材修长且充满运动感，尽管怀着 ${hisA} 肥大的肚子。${HeA} 身体裸露，除了头戴一顶花冠，${hisA} 的 modesty 只有被 ${hisA} 流动的头发所保护。`,
+				"physical idealist": `身材修长且充满运动感，尽管怀着 ${hisA} 肥大的肚子。${HeA} 身体裸露，除了头戴一顶花冠，${hisA} 的羞涩仅由 ${hisA} 流动的头发所保护。`,
 				"hedonistic decadence": `面容柔软，体型丰腴。${HisA}的腹部非常肥胖，以至于一开始很难看出${heA}怀孕了。${HeA}除了头戴花冠外全身赤裸，${hisA}的 modesty 仅由${hisA}飘逸的长发保护。`,
-				"repopulation focus": `拥有肿胀的乳房和一个巨大的怀孕腹部。${HeA}除了头上的花冠外，全身赤裸，${hisA}的 modesty 仅由${hisA}飘逸的头发保护。`,
+				"repopulation focus": `拥有肿胀的乳房和一个巨大的怀孕腹部。${HeA}除了头上的花冠外，全身赤裸，${hisA}的羞耻仅由${hisA}飘逸的头发保护。`,
 				"eugenics": `拥有肿胀的臀部和乳房以及一个巨大的怀孕腹部。${HeA}非常美丽，骄傲地在${hisA}的乳房上佩戴着精英的标志。`,
 				"gender radicalist": `尽管如果没有圆隆的孕肚，${heA}几乎会显得雌雄莫辨。${HisA}的短发和飘逸长袍掩盖了其他任何女性特征。`,
 				"gender fundamentalist": `臀部和乳房肿胀，腹部隆起，怀有巨大的胎儿。 ${HeA} 除了头戴一顶玫瑰花冠外，全身赤裸，对 ${hisA} 辐射般的身体毫不遮掩。`,
@@ -1112,7 +1112,7 @@ globalThis.PersonalAssistantAppearance = function() {
 				"intellectual dependency": `有着隆起的臀部和乳房以及一个大大的怀孕的肚子。${HeA}除了头戴一顶花冠外全身赤裸，毫无羞耻感。`,
 				"slave professionalism": `${hisA}肿胀的臀部和孕肚被一件优雅的和服松松地裹着。${HeA}散发着经验丰富的气息。`,
 				"petite admiration": `${hisA}巨大的怀孕腹部完全主导着${hisA}矮小的身高。${HeA}除了头上的花环外赤裸着身体，${hisA}的 modesty 只有靠${hisA}飘逸的长发来保护。`,
-				"statuesque glorification": `拥有肿胀的乳房和巨大的怀孕腹部以适应${hisA}高大的身形。${HeA}除了头戴花冠外全身赤裸，${hisA}的 modesty 仅由 ${hisA} 流动的头发保护。`,
+				"statuesque glorification": `拥有肿胀的乳房和巨大的怀孕腹部以适应${hisA}高大的身形。${HeA}除了头戴花冠外全身赤裸，${hisA}的羞涩仅由${hisA}流动的头发保护。`,
 			},
 			"hypergoddess": {
 				"default": ``,
@@ -1443,13 +1443,13 @@ globalThis.PersonalAssistantAppearance = function() {
 					r.push(`随时听候差遣的奴隶。`);
 					return r.join(" ");
 				},
-				"subjugationist": `${HisA} 漫画般夸张的 ${V.arcologies[0].FSSubjugationistRace} 身体简直在 begging for a whipping，即使 ${heA} 没有做任何调皮和偷偷摸摸的事情，这也是罕见的。`,
+				"subjugationist": `${HisA} 漫画般夸张的 ${V.arcologies[0].FSSubjugationistRace} 身体简直在招惹抽打，即使 ${heA} 没有做出调皮或偷偷摸摸的事，这种情况也很少见。`,
 				"roman revivalist": `${HeA} 去塔尔塔罗斯折磨那些受刑者再合适不过了。`,
 				"neoimperialist": `${HeA}用高科技全息锁链把${himselfA}绑了起来，让人想起你牢区里锁着的、有着${hisA}恶魔般特征的奴隶。`,
 				"aztec revivalist": `${HeA}习惯随身携带一对仪式匕首，非常适合放血，甚至临时献祭。这是${heA}非常喜欢做的两件事。`,
 				"egyptian revivalist": `${HeA} 最近调整了 ${hisA} 的外貌，使其看起来像一名埃及奴隶；这种外貌加上刻意制造的叛逆性格，无疑会让 ${himA} 受到鞭打。`,
 				"edo revivalist": `${HeA} 用紧缚绳将${himselfA}紧紧绑住，不过鉴于${heA}仍能自由飞行，这些绳索效果不大。`,
-				"arabian revivalist": `${HeA} 穿上了 ${heA} 能想到的最 skimpy、最 slutty 的 outfit。${HeA} 只是 begging 被 stoned。`,
+				"arabian revivalist": `${HeA} 穿上了 ${heA} 能想到的最单薄、最暴露的服装。${HeA} 只是等着被灌醉。`,
 				"chinese revivalist": `${HeA}在${hisA}身上增加了许多穿孔，以便${himA}能被钩子悬挂而不是飞行。`,
 				"antebellum revivalist": `${HeA}选择了受撒旦教基督教意象启发的精瘦肌肉体型：暗红色的皮肤和像公牛一样巨大卷曲的角。`,
 				"chattel religionist": `${HeA}选择完全赤裸，暴露了穿过${hisA}乳头和阴蒂的宗教符号。`,

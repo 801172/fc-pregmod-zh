@@ -32,7 +32,7 @@ App.Intro.initNationalities = function() {
 				addTrinket("一把破旧的手枪");
 				break;
 			case "child soldier":
-				addTrinket("a combat knife");
+				addTrinket("一把战斗匕首");
 				break;
 			case "slaver":
 				addTrinket("一幅镶框的奴隶照片，底部潦草地写着她的售价");
@@ -229,7 +229,7 @@ App.Intro.initNationalities = function() {
 			};
 			if (i === 0) {
 				newArcology.direction = 0;
-				newArcology.name = "Arcology X-4";
+				newArcology.name = "生态穹顶 X-4";
 				newArcology.FSSupremacistDecoration = 20;
 				newArcology.FSSubjugationistDecoration = 20;
 				newArcology.FSGenderRadicalistDecoration = 20;
@@ -293,9 +293,9 @@ App.Intro.initNationalities = function() {
 			} else {
 				if (i < 4) {
 					/* X-4 is reserved for player's arcology, so X-1 is available */
-					newArcology.name = `Arcology X-${i}`;
+					newArcology.name = `超摩天大楼 X-${i}`;
 				} else {
-					newArcology.name = `Arcology X-${i+1}`;
+					newArcology.name = `超摩天大楼 X-${i+1}`;
 				}
 				newArcology.direction = seed.pluck();
 				newArcology.government = govtypes.random();

@@ -41,18 +41,18 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			} else {
 				r.push(`gestures`);
 			}
-			r.push(`${his} thanks dreamily.`);
+			r.push(`${his} 梦幻般地表示感谢。`);
 		} else {
 			r.push(
-				Spoken(slave, `"Thank you, ${Master},"`),
+				Spoken(slave, `"谢谢您，${Master}，"`),
 				`${he} ${say}s 简单地。`,
-				Spoken(slave, `"I deserve this,"`),
+				Spoken(slave, `"我应得这个，"`),
 				`${he}小声补充道，半是对${himself}说的。`
 			);
 		}
 		r.push(`随后${he}陷入沉默，`);
 		if (canSee(slave)) {
-			r.push(`stares at`);
+			r.push(`盯着`);
 		} else {
 			r.push(`faces`);
 		}
@@ -70,7 +70,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			}
 			if (V.dairyFeedersSetting > 1) {
 				if (canSee(slave)) {
-					r.push(`Looking at`);
+					r.push(`看着`);
 				} else {
 					r.push(`当 ${he} 将 ${his} 的嘴唇包住`);
 				}
@@ -86,7 +86,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		}
 		r.push(`${his}的泪水啪嗒啪嗒落在冷漠的金属上。当${he}就位后，${his}的肩膀垮了下来，${he}彻底放弃了。`);
 		if (!canTalk(slave)) {
-			r.push(`${He} mouths 'Goodbye.'`);
+			r.push(`${He} 喊道：‘再见。’`);
 		} else if (SlaveStatsChecker.checkForLisp(slave)) {
 			r.push(
 				Spoken(slave, `"'Bye,"`),
@@ -95,7 +95,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		} else {
 			r.push(
 				Spoken(slave, `"'Bye,"`),
-				`${he} whispers.`
+				`${he} 低语。`
 			);
 		}
 	} else if ((slave.sexualFlaw === SexualFlaw.BREEDER) && impregnator) {
@@ -107,7 +107,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			} else {
 				r.push(`gestures`);
 			}
-			r.push(`${his} thanks shakily.`);
+			r.push(`${his} 战战兢兢地说道。`);
 		} else {
 			r.push(
 				Spoken(slave, `"谢、谢谢你，${Master}，"`),
@@ -117,7 +117,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		}
 		r.push(`随后${he}陷入沉默，`);
 		if (canSee(slave)) {
-			r.push(`stares at`);
+			r.push(`盯着`);
 		} else if (hasAnyArms(slave)) {
 			r.push(`伸手触摸`);
 		} else {
@@ -130,7 +130,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			}
 			if (V.dairyFeedersSetting > 1) {
 				if (canSee(slave)) {
-					r.push(`Looking at`);
+					r.push(`看着`);
 				} else {
 					r.push(`Turning to`);
 				}
@@ -150,7 +150,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			if (canSee(slave)) {
 				r.push(`扭过头去看`);
 			} else {
-				r.push(`runs a hand down`);
+				r.push(`抚摸`);
 			}
 			r.push(`${his} 已经怀孕的肚子，看起来很不耐烦。`);
 			if (canTalk(slave)) {
@@ -166,7 +166,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			if (canSee(slave)) {
 				r.push(`扭过头去看`);
 			} else {
-				r.push(`runs a hand down`);
+				r.push(`抚摸`);
 			}
 			r.push(`${his}的肚子，看起来很是不耐烦。`);
 			if (!canTalk(slave)) {
@@ -242,7 +242,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		}
 		r.push(`${He} 毫不犹豫或`);
 		if (canSee(slave)) {
-			r.push(`glance back at`);
+			r.push(`回望`);
 		} else {
 			r.push(`表现出任何抵抗`);
 		}
@@ -267,7 +267,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			r.push(`${He} 颤抖着打手势，询问这是否是${he}将要待的地方。`);
 		}
 		if (canSee(slave)) {
-			r.push(`You nod, and ${he}`);
+			r.push(`你点头，${he}`);
 			if (canWalk(slave)) {
 				r.push(`走到机器旁。`);
 			} else {
@@ -319,7 +319,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		if (hasAnyArms(slave)) {
 			r.push(`${He}`);
 			if (slave.clothes !== "no clothing") {
-				r.push(`strips and`);
+				r.push(`剥离和`);
 			}
 			r.push(`爬进机器的怀抱。`);
 		} else {
@@ -329,7 +329,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			} else {
 				r.push(`into`);
 			}
-			r.push(`the machine.`);
+			r.push(`这台机器。`);
 		}
 		if (canTalk(slave)) {
 			r.push(
@@ -366,20 +366,20 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		if (V.MilkmaidID !== 0) {
 			r.push(`${S.Milkmaid.slaveName} 是`);
 		} else {
-			r.push(`you are`);
+			r.push(`你是`);
 		}
-		r.push(`obliged to`);
+		r.push(`有义务`);
 		if (!isAmputee(slave)) {
 			r.push(`制服${him}并绑住${him}，`);
 		} else {
-			r.push(`place ${him},`);
+			r.push(`放置 ${him},`);
 		}
 		r.push(`一边哀求啜泣，一边投入机器的怀抱。`);
 		if (canTalk(slave)) {
 			r.push(
 				Spoken(slave, `"请, ${Master}!"`),
 				`${he} begs.`,
-				Spoken(slave, `"Please no!`)
+				Spoken(slave, `"请不要！`)
 			);
 			if (V.dairyStimulatorsSetting > 1) {
 				r.push(Spoken(slave, `我——它会把我的——肛门弄得太宽，我以后就无法进行肛交了！`));
@@ -406,9 +406,9 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		if (V.MilkmaidID !== 0) {
 			r.push(`${S.Milkmaid.slaveName} 是`);
 		} else {
-			r.push(`you are`);
+			r.push(`你是`);
 		}
-		r.push(`obliged to`);
+		r.push(`有义务`);
 		if (!isAmputee(slave)) {
 			r.push(`制服${him}并绑住${him}，`);
 		} else {
@@ -420,7 +420,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			r.push(
 				Spoken(slave, `"请, ${Master}!"`),
 				`${he} begs.`,
-				Spoken(slave, `"Please no!`)
+				Spoken(slave, `"请不要！`)
 			);
 			if (V.dairyStimulatorsSetting > 1) {
 				r.push(Spoken(slave, `我、它会让我的肛门变得如此松弛，以至于我再也无法进行肛交了！我承、承诺从现在开始我会做个乖巧的小婊子！`));
@@ -465,7 +465,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			if (slave.lactation > 0) {
 				r.push(`Another`);
 			} else {
-				r.push(`A big soft`);
+				r.push(`一个巨大的柔软`);
 			}
 			r.push(`杯子贴在${his}前面小小的精液孔上。`);
 		}
@@ -476,9 +476,9 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 	} else {
 		r.push(`它将显示花哨的`);
 	}
-	r.push(`hardcore pornography featuring`);
+	r.push(`硬核色情作品包含`);
 	if (V.dairyFeedersSetting > 1) {
-		r.push(`throatfucking, cum swallowing,`);
+		r.push(`咽喉性交、吞精，`);
 	}
 	if (V.dairyPregSetting > 1 && impregnator) {
 		r.push(`无保护措施的阴道性交、怀孕、分娩，`);
@@ -489,7 +489,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 	if (slave.lactation > 0) {
 		r.push(`胸部扩张，女性被挤奶，`);
 	}
-	r.push(`and brutal sodomy.`);
+	r.push(`并残酷的肛交。`);
 	if (!canHear(slave) && !canSee(slave)) {
 		r.push(`当然，${he}不会享受这一切，只能完全任由贯穿${his}肉体的感觉摆布。`);
 	}
@@ -514,7 +514,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			if (V.dairyPregSetting > 1 && slave.vagina > -1 && slave.vagina < 3) {
 				r.push(`它`);
 			} else {
-				r.push(`The new machine`);
+				r.push(`新机器`);
 			}
 			r.push(`把${his}的屁股灌满润滑剂，然后插入${his}`);
 			if (slave.anus === 0) {
@@ -567,7 +567,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			if (!canTalk(slave)) {
 				r.push(`soundlessly`);
 			}
-			r.push(`scream and cry.`);
+			r.push(`尖叫和哭泣。`);
 		}
 	} else if (V.dairyPregSetting > 0 && slave.vagina > -1) {
 		if (slave.devotion > 95) {
@@ -594,13 +594,13 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 				r.push(`开始为自己的尺寸感到苦恼，随后放松下来并重新想起 ${himself}。${He} 微笑着向你表示 ${he} 能做到这一点。`);
 			}
 		} else if (slave.devotion > 60) {
-			r.push(`${He} tries to`);
+			r.push(`${He}试图`);
 			if (slave.skill.anal > 10) {
 				r.push(`应用${his}肛门训练，`);
 			} else {
 				r.push(`relax,`);
 			}
-			r.push(`但它对${his}的屁股如此无情地进行着性交，以至于${he}最终放弃了，完全放松下来。这就是机器所追求的效果；它撤回了 dildo，而在${his}的肛门还未来得及闭合之前，就用主仪器替换了它。尽管有准备，它还是如此巨大，以至于${he}开始`);
+			r.push(`但它对${his}的屁股如此无情地进行着性交，以至于${he}最终放弃了，完全放松下来。这就是机器所追求的效果；它撤回了@d0@，而在${his}的肛门还未来得及闭合之前，就用主仪器替换了它。尽管有准备，它还是如此巨大，以至于${he}开始`);
 			if (!canTalk(slave)) {
 				r.push(`silently`);
 			}
@@ -623,13 +623,13 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 			} else {
 				r.push(`relax,`);
 			}
-			r.push(`but it fucks ${his} butt so mercilessly that ${he} eventually gives up and relaxes completely. This is what the machine was aiming for; it withdraws the dildo, and before ${his} sphincter can close, it replaces it with the main instrument. Despite the preparation, it's so huge that ${he} begins to beg desperately as ${he} feels the head touch ${his} buttocks. ${His}`);
+			r.push(`but it fucks ${his} 以如此残酷的方式殴打 ${he} eventually gives up and relaxes completely. This is what the machine was aiming for; it withdraws the dildo, and before ${his}括约肌可以闭合，它用主仪器替换了它。尽管有准备，它还是太大了，${he} begins to beg desperately as ${he} 感受到头部触碰 ${his} 臀部。 ${His}`);
 			if (canTalk(slave)) {
 				r.push(`呜咽变成拖长的尖叫`);
 			} else {
 				r.push(`无声的呜咽化作挣扎`);
 			}
-			r.push(`正如 ${his} 的肛门容纳了那巨大的东西。当 ${he} 最终气喘吁吁地在 ${his} 的束缚中瘫倒时， dildo 开始撤出进行第一次抽插， ${he} 被痛苦的抽搐所折磨。`);
+			r.push(`正如 ${his} 的肛门容纳了那巨大的东西。当 ${he} 最终气喘吁吁地在 ${his} 的束缚中瘫倒时， @d0@ 开始撤出进行第一次抽插， ${he} 被痛苦的抽搐所折磨。`);
 		} else {
 			r.push(`${He}显然以为这就是${his}的屁股将要遭受的，并不喜欢这样。${He}大错特错。当${he}终于放松下来时，机器抽出假阳具，在${his}的括约肌闭合之前，用主器具替换了它。`);
 			if (canTalk(slave)) {
@@ -644,13 +644,13 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		}
 	} else if (V.dairyStimulatorsSetting > 0) {
 		if (slave.devotion > 95) {
-			r.push(`${He} 咽着口水，因为机器将一个大阴茎推入 ${his} 的臀部，并开始猛烈地 sodomize ${him}。`);
+			r.push(`${He} 咽着口水，因为机器将一个大阴茎推入 ${his}的臀部，并开始猛烈地sodomize${him}。`);
 		} else if (slave.devotion > 60) {
-			r.push(`${He} 哭泣着，因为机器将一个大阴茎推入 ${his} 的臀部，并开始猛烈地 sodomize ${him}。`);
+			r.push(`${He} 哭泣着，因为机器将一个大阴茎推入 ${his} 的臀部，并开始猛烈地肛交 ${him}。`);
 		} else if (slave.devotion > 20) {
-			r.push(`${He} 哭泣着，因为机器将一个大阴茎推入 ${his} 的臀部，并开始猛烈地 sodomize ${him}。`);
+			r.push(`${He} 哭泣着，因为机器将一个大阴茎推入 ${his} 的臀部，并开始猛烈地肛交 ${him}。`);
 		} else {
-			r.push(`${He} 在机器将一个大 dildo 推入 ${his} 的 butt 并开始猛烈地 sodomize ${him} 时哭泣。`);
+			r.push(`${He}在机器将一个大dildo推入${his}的butt并开始猛烈地sodomize${him} 时哭泣。`);
 		}
 	}
 	if (V.dairyFeedersSetting > 1) {
@@ -664,14 +664,14 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		} else if (slave.devotion > 20) {
 			r.push(`${His}的哭声戛然而止，操纵者强行撬开${his}的嘴，一根阴茎滑入${his}的喉咙，在里面摆弄了一阵，寻找能最大限度深入、同时让${he}还能用${his}鼻子呼吸的最佳位置。`);
 		} else {
-			r.push(`${He} cries hopelessly,`);
+			r.push(`${He}绝望地哭泣，`);
 			if (canTalk(slave)) {
 				r.push(
 					Spoken(slave, `"我、我永远都、都离不开这、这里了，对吧——"`),
-					`${His} noise`
+					`${His} 噪音`
 				);
 			} else {
-				r.push(`until ${his} sobbing`);
+				r.push(`直到${his}抽泣`);
 			}
 			r.push(`突然中断，因为操控者强行撬开${his}的下巴，一根阴茎滑入${his}的喉咙，在里面调整了一阵，寻找既能最大程度插入、又能让${he}仍能通过${his}鼻子呼吸的最佳位置。`);
 		}
@@ -686,14 +686,14 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 		} else if (slave.devotion > 20) {
 			r.push(`${His}的哭声戛然而止，因为机器把一根阳具塞进${him}嘴里让其吮吸。`);
 		} else {
-			r.push(`${He} cries hopelessly,`);
+			r.push(`${He}绝望地哭泣，`);
 			if (canTalk(slave)) {
 				r.push(
 					Spoken(slave, `"我、我永远都、都离不开这、这里了，对吧——"`),
 					`${His} noise`
 				);
 			} else {
-				r.push(`until ${his} sobbing`);
+				r.push(`直到${his}抽泣`);
 			}
 			r.push(`突然被切断，因为机器将一根阳具强行塞进${his}的嘴里。`);
 		}
@@ -710,7 +710,7 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 	if (V.dairyPregSetting > 1 && impregnator) {
 		r.push(`在${his}的阴道里的假阴茎射出精液、生育药物和旨在引起无法控制的自然润滑的药物，因此不会对${him}造成太严重的伤害。`);
 	} else if (V.dairyPregSetting > 0 && impregnator) {
-		r.push(`${his} 阴道内的 dildo 射出精液和生育药物`);
+		r.push(`${his}阴道内的dildo射出精液和生育药物`);
 	} else if (V.dairyPregSetting > 0 && slave.vagina > -1) {
 		r.push(`${his}阴道里的${V.dairyPregSetting > 1 ? 'massive ' : ''}假阳具射出药物，操着${him}的${V.dairyPregSetting ? 'relentlessly' : 'mechanically'}。`);
 	}
@@ -721,25 +721,25 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 	if (slave.devotion > 95) {
 		r.push(`${His} 双眼猛地睁大，${he}`);
 		if (canHear(slave)) {
-			r.push(`hears and`);
+			r.push(`他听到并`);
 		}
 		r.push(`感觉到注射的次数。${He}知道这些药物并非没有副作用，而${he}每分钟都被注射一整天的剂量。${He}鼓起${his}的决心，再次放松下来，依靠${his}知道你想让${him}接受这个命运的事实。`);
 	} else if (slave.devotion > 60) {
 		r.push(`${His} 双眼猛然睁大，${he} 因恐惧而僵住，此时 ${he}`);
 		if (canHear(slave)) {
-			r.push(`hears and`);
+			r.push(`他听到并`);
 		}
 		r.push(`感受到注射的次数。${He}知道这些药物并非没有副作用，而${he}每分钟都被注射一整天的正常剂量。${He}明显试图接受这一切，知道你想让${him}屈从于这种命运。`);
 	} else if (slave.devotion > 20) {
 		r.push(`从 ${his} 眼中涌出的泪水流得更快了，${he}`);
 		if (canHear(slave)) {
-			r.push(`hears and`);
+			r.push(`他听到并`);
 		}
 		r.push(`感受到注射的次数。${He}知道这些药物并非没有副作用，而${he}每分钟都被注射一整天的正常剂量。`);
 	} else {
 		r.push(`${He} 开始拼命挣扎，随着${he}`);
 		if (canHear(slave)) {
-			r.push(`hears and`);
+			r.push(`他听到并`);
 		}
 		r.push(`感受到注射的次数。${He}知道这些药物并非没有副作用，而${he}每分钟都被注射一整天的正常剂量。`);
 	}
@@ -749,12 +749,12 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 	if (slave.balls > 0) {
 		if (V.dairyStimulatorsSetting > 0) {
 			if (slave.dick > 0) {
-				r.push(`肛门 dildo 更猛烈地插入 ${him}。`);
+				r.push(`肛门dildo更猛烈地插入${him}。`);
 			} else {
 				r.push(`如果${he}有阴茎，它将被一个温暖的接收器抚摸，但${he}没有。挤奶器被迫毫无怜悯地强奸${his}的屁股，以迫使${him}射精。`);
 			}
 			if (V.dairyFeedersSetting > 1) {
-				r.push(`${He} 尽力在 ${his} 嘴里的 dildo 周围发出尖叫。`);
+				r.push(`${He} 尽力在 ${his}嘴里的dildo周围发出尖叫。`);
 			}
 		}
 		if (slave.scrotum > 0) {
@@ -775,27 +775,27 @@ App.Facilities.Dairy.industrialAssignmentScene = function(slave) {
 	}
 	r.push(`机器继续 fucking ${him}，即使 ${his} 达到高潮。`);
 	if (slave.devotion > 95) {
-		r.push(`${V.dairyFeedersSetting > 0 ? `Though it'很难说，它's possible ${he}'s smiling around the dildo in ${his} 嘴。 ` : ''}${He} 可能已经是个调教得如此彻底的性奴，以至于 ${he} can stand up to a life of nothing but drugs, milking, and an endless string of orgasms. To ease ${his} acclimation to ${his} 新生活，药物混合剂被调整，以 ${his} orgasm fades,`);
+		r.push(`${V.dairyFeedersSetting > 0 ? `Though it'很难说，它's possible ${he}'s smiling around the dildo in ${his} 嘴。 ` : ''}${He} 可能已经是个调教得如此彻底的性奴，以至于 ${he} 可以经受住只由毒品、挤奶和无尽的高潮组成的生活。为了缓解 ${his} 适应 ${his} 新生活，药物混合剂被调整，以 ${his}高潮消退，`);
 	} else if (slave.devotion > 60) {
-		r.push(`尽管 ${his} 试图强作勇敢，泪水开始从后面渗出 ${his} visor as ${he} realizes that there will be no respite from the penetration. The drug cocktail is adjusted as ${his} orgasm fades,`);
+		r.push(`尽管 ${his} 试图强作勇敢，泪水开始从后面渗出 ${his} visor as ${he}意识到无法摆脱渗透的侵袭。药物配方被调整为${his} orgasm fades,`);
 	} else if (slave.devotion > 20) {
 		r.push(`为了缓解 ${his} acclimation to ${his} 新生活，药物混合剂被调整，以 ${his} orgasm fades,`);
 	} else {
-		r.push(`To allow ${him} some rest despite ${his} 惊恐之中，药物混合剂随之调整，以 ${his} orgasm fades,`);
+		r.push(`允许 ${him} 一些休息尽管 ${his} 惊恐之中，药物混合剂随之调整，以 ${his} orgasm fades,`);
 	}
-	r.push(`to put ${him} to sleep. ${He} slumps against the machine as ${he} drops off.`);
+	r.push(`to put ${him} to sleep. ${He} 摔倒在机器旁 ${he}掉落。`);
 	if (hasAnyArms(slave)) {
 		r.push(`${His} 紧紧攥着你手的那只手终于松开了，之前攥得生疼。`);
 	}
 	if (V.dairyStimulatorsSetting > 1 && slave.anus < 4) {
-		r.push(`${His} 肛门尚未被撑开到足以承受所需的满功率设置，因此 ${he} is gently sodomized as ${he} sleeps to get ${his} 括约肌已经习惯了它的永久占据者。`);
+		r.push(`${His} 肛门尚未被撑开到足以承受所需的满功率设置，因此 ${he}被温柔地 sodomized 了 ${he} sleeps to get ${his} 括约肌已经习惯了它的永久占据者。`);
 	}
 	if (slave.belly < 1500) {
-		r.push(`${His} 腹部已经开始因大量射入的液体而鼓胀起来 ${his} throat and into ${his} stomach,`);
+		r.push(`${His} 腹部已经开始因大量射入的液体而鼓胀起来 ${his} 喉咙并进入 ${his} stomach,`);
 		if (slave.ovaries === 1) {
-			r.push(`inside ${his} womanhood and into ${his} womb, and`);
+			r.push(`inside ${his} 女性身份和进入 ${his} 子宫和`);
 		}
-		r.push(`up ${his} butt and into ${his} lower intestine.`);
+		r.push(`up ${his} 臀部和进入 ${his} 结肠。`);
 	}
 
 	r.push(`奶牛圈舍重归寂静。`);

@@ -17,10 +17,10 @@ App.checkVars = function() {
 				}
 				var objType = Object.prototype.toString.call(value);
 				if ("[object Date]" === objType) {
-					return '(object: Date, value: "' + value.toISOString() + '")';
+					return '(对象: 日期, 值: "' + value.toISOString() + '")';
 				}
 				if ("[object RegExp]" === objType) {
-					return "(object: RegExp, value: " + value.toString() + ")";
+					return "(对象: 正则表达式, 值: " + value.toString() + ")";
 				}
 				var opener, closer, result = [], indentText = "  ";
 				return indent || (indent = ""), ("[object Set]" === objType || value instanceof Set) && (value = Array.from(value)), Array.isArray(value) ? (opener = "[\n", closer = "\n" + indent + "]", value.forEach(function(p, i) {

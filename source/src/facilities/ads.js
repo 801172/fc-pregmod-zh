@@ -350,30 +350,30 @@ App.Ads.report = function(building, preview = false) {
 	function report() {
 		const frag = new DocumentFragment();
 		if (preview) {
-			App.UI.DOM.appendNewElement("h3", frag, "Asset size");
+			App.UI.DOM.appendNewElement("h3", frag, "资产规模");
 			frag.append(stacked());
 			frag.append(links("stacked"));
 
-			App.UI.DOM.appendNewElement("h3", frag, "Asset origin");
+			App.UI.DOM.appendNewElement("h3", frag, "资产来源");
 			frag.append(implanted());
 			frag.append(links("implanted"));
 
-			App.UI.DOM.appendNewElement("h3", frag, "Body mods");
+			App.UI.DOM.appendNewElement("h3", frag, "身体改造");
 			frag.append(modded());
 			frag.append(links("modded"));
 
 			if (V.seePreg !== 0) {
-				App.UI.DOM.appendNewElement("h3", frag, "Pregnancy");
+				App.UI.DOM.appendNewElement("h3", frag, "怀孕");
 				frag.append(preg());
 				frag.append(links("preg"));
 			}
 
-			App.UI.DOM.appendNewElement("h3", frag, "Age");
+			App.UI.DOM.appendNewElement("h3", frag, "年龄");
 			frag.append(age());
 			frag.append(links("age"));
 
 			if (V.seeDicks !== 0) {
-				App.UI.DOM.appendNewElement("h3", frag, "Genitalia");
+				App.UI.DOM.appendNewElement("h3", frag, "生殖器");
 				frag.append(XX());
 				frag.append(links("XX"));
 			}
@@ -452,7 +452,7 @@ App.Ads.report = function(building, preview = false) {
 				payBonus();
 				t.push(
 					`${building}提供`,
-					App.UI.DOM.makeElement("span", `wide`, (building === "brothel") ? "yellowgreen" : "green"),
+					App.UI.DOM.makeElement("span", `宽`, (building === "brothel") ? "yellowgreen" : "green"),
 					`各种苗条和丰满的奴隶。`
 				);
 			}
@@ -473,7 +473,7 @@ App.Ads.report = function(building, preview = false) {
 		} else if (adCampaign.spending > 0) {
 			if ((adCampaign.stacked === pref) && (girls === adCampaign.stacked)) {
 				payBonus();
-				t.push(`Its advertising for`);
+				t.push(`它的广告宣传`);
 				if (adCampaign.stacked === 1) {
 					t.push(`stacked`);
 				} else if (adCampaign.stacked === -1) {
@@ -482,7 +482,7 @@ App.Ads.report = function(building, preview = false) {
 				t.push(`女孩符合大多数顾客的偏好，且其中的女孩 ${building} matched its advertisements.`);
 				t.push(reputation(1));
 			} else if ((adCampaign.stacked === pref) && (girls !== adCampaign.stacked)) {
-				t.push(`Its advertising for`);
+				t.push(`它的广告宣传`);
 				if (adCampaign.stacked === 1) {
 					t.push(`stacked`);
 				} else if (adCampaign.stacked === -1) {
@@ -506,13 +506,13 @@ App.Ads.report = function(building, preview = false) {
 				t.push(`girls,`);
 				t.push(reputation(0));
 			} else if (girls !== pref) {
-				t.push(`Some customers were put off since the`);
+				t.push(`有些顾客感到反感，因为`);
 				if (girls === 1) {
 					t.push(`stacked`);
 				} else if (girls === -1) {
 					t.push(`trim`);
 				}
-				t.push(`girls there did not match their preferences for`);
+				t.push(`那里的女孩不符合他们对于`);
 				if (pref === 1) {
 					t.push(`stacked`);
 				} else if (pref === -1) {
@@ -529,7 +529,7 @@ App.Ads.report = function(building, preview = false) {
 				} else if (girls === -1) {
 					t.push(`trim`);
 				}
-				t.push(`girls in the ${building} match most customers' preferences for`);
+				t.push(`${building}的女孩最符合大多数顾客对于`);
 				if (pref === 1) {
 					t.push(`stacked`);
 				} else if (pref === -1) {
@@ -538,13 +538,13 @@ App.Ads.report = function(building, preview = false) {
 				t.push(`girls.`);
 				t.push(reputation(1));
 			} else {
-				t.push(`Some customers were put off since the`);
+				t.push(`有些顾客感到反感，因为`);
 				if (girls === 1) {
 					t.push(`stacked`);
 				} else if (girls === -1) {
 					t.push(`trim`);
 				}
-				t.push(`girls there did not match their preferences for`);
+				t.push(`那里的女孩不符合他们对于`);
 				if (pref === 1) {
 					t.push(`large`);
 				} else if (pref === -1) {
@@ -565,7 +565,7 @@ App.Ads.report = function(building, preview = false) {
 		const pref = App.Ads.Categories.preg.classifyLocalPreference();
 		let girls = adMgr.slavesMajority(App.Ads.Categories.preg);
 		if (V.debugMode === 1) {
-			t.push(App.UI.DOM.makeElement("div", `Girls: ${girls}, Pref: ${pref}, Ads: ${adCampaign.preg}`));
+			t.push(App.UI.DOM.makeElement("div", `女孩：${girls}，偏好：${pref}，广告：${adCampaign.preg}`));
 		}
 		if (V.seePreg === 1) {
 			// Ads
@@ -590,7 +590,7 @@ App.Ads.report = function(building, preview = false) {
 					payBonus();
 					t.push(
 						`这 ${building} offers a`,
-						App.UI.DOM.makeElement("span", `wide`, (building === "brothel") ? "yellowgreen" : "green"),
+						App.UI.DOM.makeElement("span", `宽`, (building === "brothel") ? "yellowgreen" : "green"),
 						`挑选腹部形态各异的奴隶。`
 					);
 				}
@@ -599,11 +599,11 @@ App.Ads.report = function(building, preview = false) {
 
 			// Girls
 			if (girls === -1) {
-				t.push(`Most of the slaves in the ${building} sport flat bellies.`);
+				t.push(`${building}的大多数奴隶腹部平坦。`);
 			} else if (girls === 1) {
-				t.push(`Most of the slaves in the ${building} sport gravid middles.`);
+				t.push(`${building}的大多数奴隶腹部因怀孕而隆起。`);
 			} else {
-				t.push(`The slaves in the ${building} vary in belly type.`);
+				t.push(`${building}的奴隶腹部类型各异。`);
 			}
 
 			// Results
@@ -611,7 +611,7 @@ App.Ads.report = function(building, preview = false) {
 			} else if (adCampaign.spending > 0) {
 				if ((adCampaign.preg === pref) && (girls === adCampaign.preg)) {
 					payBonus();
-					t.push(`Its advertising for`);
+					t.push(`它的广告宣传`);
 					if (adCampaign.preg === 1) {
 						t.push(`pregnant`);
 					} else if (adCampaign.preg === -1) {
@@ -620,7 +620,7 @@ App.Ads.report = function(building, preview = false) {
 					t.push(`女孩们符合大多数顾客的偏好，而 ${building} 里的女孩也与广告相符。`);
 					t.push(reputation(1));
 				} else if ((adCampaign.preg === pref) && (girls !== adCampaign.preg)) {
-					t.push(`Its advertising for`);
+					t.push(`它的广告宣传`);
 					if (adCampaign.preg === 1) {
 						t.push(`pregnant`);
 					} else if (adCampaign.preg === -1) {
@@ -729,7 +729,7 @@ App.Ads.report = function(building, preview = false) {
 				payBonus();
 				t.push(
 					`这 ${building} offers`,
-					App.UI.DOM.makeElement("span", `both`, (building === "brothel") ? "yellowgreen" : "green"),
+					App.UI.DOM.makeElement("span", `两者`, (building === "brothel") ? "yellowgreen" : "green"),
 					`一批经过重度改造的奴隶，以及一些身体更自然的奴隶。`
 				);
 			}
@@ -750,50 +750,50 @@ App.Ads.report = function(building, preview = false) {
 		} else if (adCampaign.spending > 0) {
 			if ((adCampaign.modded === pref) && (girls === adCampaign.modded)) {
 				payBonus();
-				t.push(`Its advertising for`);
+				t.push(`它的广告宣传`);
 				if (adCampaign.modded === 1) {
-					t.push(`heavily modified`);
+					t.push(`高度改装的`);
 				} else if (adCampaign.modded === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
 				t.push(`女孩符合大多数顾客的偏好，且其中的女孩 ${building} matched its advertisements.`);
 				t.push(reputation(1));
 			} else if ((adCampaign.modded === pref) && (girls !== adCampaign.modded)) {
-				t.push(`Its advertising for`);
+				t.push(`它的广告宣传`);
 				if (adCampaign.modded === 1) {
-					t.push(`heavily modified`);
+					t.push(`高度改装的`);
 				} else if (adCampaign.modded === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
 				t.push(`女孩符合大多数顾客的偏好，但那些 ${building} did not.`);
 				t.push(reputation(-1));
 			} else if ((girls === pref) && (girls !== adCampaign.modded)) {
 				t.push(`这`);
 				if (girls === 1) {
-					t.push(`heavily modified`);
+					t.push(`高度改装的`);
 				} else if (girls === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
 				t.push(`girls in the ${building} 与广告不符，但既然这里的女孩 ${building} matched most customers preferences for`);
 				if (pref === 1) {
-					t.push(`heavily modded`);
+					t.push(`高度改装的`);
 				} else if (pref === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
 				t.push(`girls,`);
 				t.push(reputation(0));
 			} else if (girls !== pref) {
-				t.push(`Some customers were put off since the`);
+				t.push(`有些顾客感到反感，因为`);
 				if (girls === 1) {
-					t.push(`heavily modified`);
+					t.push(`高度改装的`);
 				} else if (girls === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
-				t.push(`girls there did not match their preferences for`);
+				t.push(`那里的女孩不符合他们对于`);
 				if (pref === 1) {
-					t.push(`heavily modded`);
+					t.push(`高度改装的`);
 				} else if (pref === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
 				t.push(`girls.`);
 				t.push(reputation(-1));
@@ -802,30 +802,30 @@ App.Ads.report = function(building, preview = false) {
 			if (girls === pref) {
 				t.push(`这`);
 				if (girls === 1) {
-					t.push(`heavily modified`);
+					t.push(`高度改装的`);
 				} else if (girls === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
-				t.push(`girls in the ${building} match most customers' preferences for`);
+				t.push(`${building}的女孩最符合大多数顾客对于`);
 				if (pref === 1) {
-					t.push(`heavily modded`);
+					t.push(`高度改装的`);
 				} else if (pref === -1) {
-					t.push(`natural unmodded`);
+					t.push(`天然未改装的`);
 				}
 				t.push(`girls.`);
 				t.push(reputation(1));
 			} else {
-				t.push(`Some customers were put off since the`);
+				t.push(`有些顾客感到反感，因为`);
 				if (girls === 1) {
-					t.push(`heavily modified`);
+					t.push(`高度改装的`);
 				} else if (girls === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
-				t.push(`girls there did not match their preferences for`);
+				t.push(`那里的女孩不符合他们对于`);
 				if (pref === 1) {
-					t.push(`heavily modded`);
+					t.push(`高度改装的`);
 				} else if (pref === -1) {
-					t.push(`natural bodied`);
+					t.push(`天然身体的`);
 				}
 				t.push(`girls.`);
 				t.push(reputation(-1));
@@ -842,7 +842,7 @@ App.Ads.report = function(building, preview = false) {
 		const pref = App.Ads.Categories.assetOrigin.classifyLocalPreference();
 		let girls = adMgr.slavesMajority(App.Ads.Categories.assetOrigin);
 		if (V.debugMode === 1) {
-			t.push(App.UI.DOM.makeElement("div", `Girls: ${girls}, Pref: ${pref}, Ads: ${adCampaign.implanted}`));
+			t.push(App.UI.DOM.makeElement("div", `女孩：${girls}，偏好：${pref}，广告：${adCampaign.implanted}`));
 		}
 
 		// Ads
@@ -867,7 +867,7 @@ App.Ads.report = function(building, preview = false) {
 				payBonus();
 				t.push(
 					`这 ${building} offers`,
-					App.UI.DOM.makeElement("span", `both`, (building === "brothel") ? "yellowgreen" : "green"),
+					App.UI.DOM.makeElement("span", `两者`, (building === "brothel") ? "yellowgreen" : "green"),
 					`完全天然的姑娘，以及通过手术手段改善容貌的奴隶。`
 				);
 			}
@@ -878,9 +878,9 @@ App.Ads.report = function(building, preview = false) {
 		if (girls === 1) {
 			t.push(`Most of the slaves in the ${building} 经过了大量植入或手术强化。`);
 		} else if (girls === -1) {
-			t.push(`Most of the slaves in the ${building} have naturally pure bodies.`);
+			t.push(`${building}的大多数奴隶拥有天然纯净的身体。`);
 		} else {
-			t.push(`The slaves in the ${building} vary in body modification.`);
+			t.push(`${building}的奴隶身体改造情况各异。`);
 		}
 
 		// Results
@@ -888,50 +888,50 @@ App.Ads.report = function(building, preview = false) {
 		} else if (adCampaign.spending > 0) {
 			if ((adCampaign.implanted === pref) && (girls === adCampaign.implanted)) {
 				payBonus();
-				t.push(`Its advertising for`);
+				t.push(`它的广告宣传`);
 				if (adCampaign.implanted === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (adCampaign.implanted === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
 				t.push(`女孩符合大多数顾客的偏好，且其中的女孩 ${building} matched its advertisements.`);
 				t.push(reputation(1));
 			} else if ((adCampaign.implanted === pref) && (girls !== adCampaign.implanted)) {
-				t.push(`Its advertising for`);
+				t.push(`它的广告宣传`);
 				if (adCampaign.implanted === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (adCampaign.implanted === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
 				t.push(`女孩符合大多数顾客的偏好，但那些 ${building} did not.`);
 				t.push(reputation(-1));
 			} else if ((girls === pref) && (girls !== adCampaign.implanted)) {
 				t.push(`这`);
 				if (girls === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (girls === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
 				t.push(`girls in the ${building} 与广告不符，但既然这里的女孩 ${building} matched most customers preferences for`);
 				if (pref === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (pref === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
 				t.push(`girls,`);
 				t.push(reputation(0));
 			} else if (girls !== pref) {
-				t.push(`Some customers were put off since the`);
+				t.push(`有些顾客感到反感，因为`);
 				if (girls === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (girls === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
-				t.push(`girls there did not match their preferences for`);
+				t.push(`那里的女孩不符合他们对于`);
 				if (pref === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (pref === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
 				t.push(`girls.`);
 				t.push(reputation(-1));
@@ -940,30 +940,30 @@ App.Ads.report = function(building, preview = false) {
 			if (girls === pref) {
 				t.push(`这`);
 				if (girls === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (girls === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
-				t.push(`girls in the ${building} match most customers' preferences for`);
+				t.push(`${building}的女孩最符合大多数顾客对于`);
 				if (pref === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (pref === -1) {
-					t.push(`natural unmodded`);
+					t.push(`天然未改装的`);
 				}
 				t.push(`girls.`);
 				t.push(reputation(1));
 			} else {
-				t.push(`Some customers were put off since the`);
+				t.push(`有些顾客感到反感，因为`);
 				if (girls === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (girls === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
-				t.push(`girls there did not match their preferences for`);
+				t.push(`那里的女孩不符合他们对于`);
 				if (pref === 1) {
-					t.push(`implanted or surgically improved`);
+					t.push(`植入或手术改进的`);
 				} else if (pref === -1) {
-					t.push(`naturally pure`);
+					t.push(`天然纯净的`);
 				}
 				t.push(`girls.`);
 				t.push(reputation(-1));
@@ -980,7 +980,7 @@ App.Ads.report = function(building, preview = false) {
 		const pref = App.Ads.Categories.genitalia.classifyLocalPreference();
 		let girls = adMgr.slavesMajority(App.Ads.Categories.genitalia);
 		if (V.debugMode === 1) {
-			t.push(App.UI.DOM.makeElement("div", `Girls: ${girls}, Pref: ${pref}, Ads: ${adCampaign.XX}`));
+			t.push(App.UI.DOM.makeElement("div", `女孩：${girls}，偏好：${pref}，广告：${adCampaign.XX}`));
 		}
 		if (V.seeDicks !== 0) {
 			// Ads
@@ -1005,7 +1005,7 @@ App.Ads.report = function(building, preview = false) {
 					payBonus();
 					t.push(
 						`这 ${building} offers a`,
-						App.UI.DOM.makeElement("span", `mix`, (building === "brothel") ? "yellowgreen" : "green"),
+						App.UI.DOM.makeElement("span", `混合`, (building === "brothel") ? "yellowgreen" : "green"),
 						`of`
 					);
 					if (building === "brothel") {
@@ -1034,47 +1034,47 @@ App.Ads.report = function(building, preview = false) {
 					payBonus();
 					t.push(`它面向女孩的广告`);
 					if (adCampaign.XX === 1) {
-						t.push(`with pussies`);
+						t.push(`带有阴蒂的`);
 					} else if (adCampaign.XX === -1) {
-						t.push(`with dicks`);
+						t.push(`带有阴茎`);
 					}
 					t.push(`如广告所说，符合大多数顾客的偏好。`);
 					t.push(reputation(1));
 				} else if ((adCampaign.XX === pref) && (girls !== adCampaign.XX)) {
 					t.push(`它面向女孩的广告`);
 					if (adCampaign.XX === 1) {
-						t.push(`with pussies`);
+						t.push(`带有阴蒂的`);
 					} else if (adCampaign.XX === -1) {
-						t.push(`with dicks`);
+						t.push(`带有阴茎`);
 					}
 					t.push(`符合大多数顾客的喜好，但${building}里的女孩并不如宣传的那样。`);
 					t.push(reputation(-1));
 				} else if ((girls === pref) && (girls !== adCampaign.XX)) {
-					t.push(`The girls`);
+					t.push(`这些女孩`);
 					if (girls === 1) {
-						t.push(`with pussies`);
+						t.push(`带有阴蒂的`);
 					} else if (girls === -1) {
-						t.push(`with dicks`);
+						t.push(`带有阴茎`);
 					}
 					t.push(`${building}里的情况与广告不符，但由于${building}里的女孩符合大多数顾客对女孩的偏好`);
 					if (pref === 1) {
-						t.push(`with pussies,`);
+						t.push(`带有阴户，`);
 					} else if (pref === -1) {
-						t.push(`with dicks,`);
+						t.push(`带有阴茎，`);
 					}
 					t.push(reputation(0));
 				} else if (girls !== pref) {
 					t.push(`有些顾客因为姑娘们而失去了兴趣`);
 					if (girls === 1) {
-						t.push(`with female genitalia`);
+						t.push(`带有女性生殖器`);
 					} else if (girls === -1) {
-						t.push(`with male genitalia`);
+						t.push(`带有男性生殖器`);
 					}
 					t.push(`不符合他们对女孩的偏好`);
 					if (pref === 1) {
-						t.push(`with pussies.`);
+						t.push(`带有阴户。`);
 					} else if (pref === -1) {
-						t.push(`with dicks.`);
+						t.push(`带有阴茎。`);
 					}
 					t.push(reputation(-1));
 				}
@@ -1082,23 +1082,23 @@ App.Ads.report = function(building, preview = false) {
 				if (girls === pref) {
 					t.push(`在${building}里的女孩符合大多数顾客对女孩的偏好`);
 					if (girls === 1) {
-						t.push(`with female genitalia.`);
+						t.push(`带有女性生殖器。`);
 					} else if (girls === -1) {
-						t.push(`with male genitalia.`);
+						t.push(`带有男性生殖器。`);
 					}
 					t.push(reputation(1));
 				} else {
 					t.push(`有些顾客因为姑娘们而失去了兴趣`);
 					if (girls === 1) {
-						t.push(`with female genitalia`);
+						t.push(`带有女性生殖器`);
 					} else if (girls === -1) {
-						t.push(`with male genitalia`);
+						t.push(`带有男性生殖器`);
 					}
 					t.push(`不符合他们对女孩的偏好`);
 					if (pref === 1) {
-						t.push(`with pussies.`);
+						t.push(`带有阴户。`);
 					} else if (pref === -1) {
-						t.push(`with dicks.`);
+						t.push(`带有阴茎。`);
 					}
 					t.push(reputation(-1));
 				}
@@ -1150,8 +1150,8 @@ App.Ads.report = function(building, preview = false) {
 				payBonus();
 				t.push(
 					`${building}提供女孩`,
-					App.UI.DOM.makeElement("span", `both`, (building === "brothel") ? "yellowgreen" : "green"),
-					`young and mature.`
+					App.UI.DOM.makeElement("span", `两者`, (building === "brothel") ? "yellowgreen" : "green"),
+					`年轻和成熟。`
 				);
 			}
 			t.push(`大多数顾客对成熟女孩或年轻女孩都没有偏好。`);
@@ -1213,16 +1213,16 @@ App.Ads.report = function(building, preview = false) {
 				}
 			}
 			t.push(
-				`There is a`,
-				App.UI.DOM.makeElement("span", `perfect variety`, [(building === "brothel") ? "yellowgreen" : "green", "bold"]),
-				`of slave`
+				`有一个`,
+				App.UI.DOM.makeElement("span", `完美多样`, [(building === "brothel") ? "yellowgreen" : "green", "bold"]),
+				`奴隶`
 			);
 			if (building === "brothel") {
 				t.push(`whores`);
 			} else if (building === "club") {
 				t.push(`sluts`);
 			}
-			t.push(`working in the ${building}.`);
+			t.push(`在${building}工作。`);
 		} else {
 			if (building === "club") {
 				t.push(App.UI.DOM.makeElement("div", `${capFirstChar(V.clubName)} 提供的种类不足以满足所有访客。`));
@@ -1243,17 +1243,17 @@ App.Ads.report = function(building, preview = false) {
 		let t = [];
 		if (change > 0) {
 			if (preview) {
-				t.push(`The current campaign would <span class="green">increase</span> your reputation.`);
+				t.push(`当前活动会<span class="green">提高</span>你的声望。`);
 			} else {
 				repX(random(minBonus, maxBonus), building);
-				t.push(`你的 <span class="green">reputation</span> 因此略有上升。`);
+				t.push(`你的 <span class="green">声誉</span> 因此略有上升。`);
 			}
 		} else if (change < 0) {
 			if (preview) {
-				t.push(`The current campaign would <span class="red">lower</span> your reputation.`);
+				t.push(`当前活动会<span class="red">降低</span>你的声望。`);
 			} else {
 				repX(forceNeg(random(minBonus, maxBonus)), building);
-				t.push(`你的 <span class="red">reputation</span> 因此略有下降。`);
+				t.push(`你的 <span class="red">声誉</span> 因此略有下降。`);
 			}
 		} else if (change === 0) {
 			if (preview) {
@@ -1316,7 +1316,7 @@ App.Ads.report = function(building, preview = false) {
 				break;
 			case "implanted":
 				radioLink("Implants", `${building}AdsImplanted`, 1);
-				radioLink("All natural", `${building}AdsImplanted`, -1);
+				radioLink("纯天然", `${building}AdsImplanted`, -1);
 				radioLink("Variety", `${building}AdsImplanted`, 0);
 				break;
 			case "XX":

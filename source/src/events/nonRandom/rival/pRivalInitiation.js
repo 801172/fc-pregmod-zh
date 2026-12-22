@@ -25,7 +25,7 @@ App.Events.PRivalInitiation = class PRivalInitiation extends App.Events.BaseEven
 			choices.push(new App.Events.Result(`把${his}的屁眼开发好，再让公众使用它`, breakAss));
 		}
 		if (slave.balls > 0 && slave.boobs > 300 && V.seeExtreme === 1) {
-			choices.push(new App.Events.Result(`Publicly geld ${him}`, geld));
+			choices.push(new App.Events.Result(`公开阉割${him}`, geld));
 		}
 		if (isFertile(slave, !fertKnown(slave)) && !isMenstruating(slave) && V.seePreg === 1) {
 			choices.push(new App.Events.Result(`让公众使${him}受孕`, publicImpreg));
@@ -40,19 +40,19 @@ App.Events.PRivalInitiation = class PRivalInitiation extends App.Events.BaseEven
 			let r = [];
 			r.push(`尽管${he}以${his}全心恨着你，${he}却比大多数人更清楚不服从的奴隶会有什么下场。因此，当你向${him}讲述你的公关计划时，${he}甚至还没等你说出威胁就答应服从。${He}发现${himself}身穿漂亮的晚礼服，陪你前往生态建筑中最上等的场所。你们两人吃了一顿沉默得情有可原的饭，围观的人越来越多，都来色眯眯地盯着这位败落后沦为奴隶的奴隶主。在你预先约定的信号下，${he}站起身，迅速脱光衣服，俯下身`);
 			if (hasBothLegs(slave)) {
-				r.push(`${his} knees,`);
+				r.push(`${his} 膝盖，`);
 			} else {
-				r.push(`the ground,`);
+				r.push(`在地面，`);
 			}
 			r.push(`and`);
 			if (V.PC.dick !== 0) {
-				r.push(`sucks you off`);
+				r.push(`吸你精液`);
 				if (V.PC.vagina !== -1) {
 					r.push(`and`);
 				}
 			}
 			if (V.PC.vagina !== -1) {
-				r.push(`eats you out`);
+				r.push(`舔你`);
 			}
 			r.push(
 				r.pop() + ".",
@@ -76,9 +76,9 @@ App.Events.PRivalInitiation = class PRivalInitiation extends App.Events.BaseEven
 			if (hasBothLegs(slave)) {
 				r.push(`${his} knees,`);
 			} else {
-				r.push(`the ground,`);
+				r.push(`在地面，`);
 			}
-			r.push(`而且，在整个生态建筑群的众目睽睽之下，口奸了某个直到这周还是奴隶主的人 ${himself}. Behind them, ${getSlaves().atIndex(1).value.slaveName} is standing ready for ${his2} 转过身，你其他的所有奴隶都站在后面 ${him2}. Public opinion is divided; the precedent is universally agreed to be bad, but the punishment is generally thought to be terrible and deserved. Your slaves, however, are almost insufferably <span class="hotpink">pleased with you</span> for forcing ${slave.slaveName}, 他们仍将其视为奴隶主，来取悦他们。`);
+			r.push(`而且，在整个生态建筑群的众目睽睽之下，口奸了某个直到这周还是奴隶主的人 ${himself}. 他们身后， ${getSlaves().atIndex(1).value.slaveName}正准备对 ${his2} 转过身，你其他的所有奴隶都站在后面 ${him2}. Public opinion is divided; the precedent is universally agreed to be bad, but the punishment is generally thought to be terrible and deserved. Your slaves, however, are almost insufferably <span class="hotpink">pleased with you</span> for forcing ${slave.slaveName}, 他们仍将其视为奴隶主，来取悦他们。`);
 			getSlaves().forEach(s => {
 				seX(slave, "oral", s);
 				s.devotion += 10;
@@ -97,7 +97,7 @@ App.Events.PRivalInitiation = class PRivalInitiation extends App.Events.BaseEven
 			} else {
 				r.push(`strap-on`);
 			}
-			r.push(`forcing its way past ${his} virgin sphincter. Raping a virgin anus is not a new pleasure for you, but the usual shrieking, struggling and spasming is all the sweeter this time. <span class="green">Half the arcology</span> has used ${his} <span class="health dec">poor injured butthole</span> by the end of the day; ${he} <span class="gold">is learning to fear you,</span> and hates you <span class="mediumorchid">even more</span> if possible.`);
+			r.push(`强行突破 ${his}处女肛门。强奸处女肛门对你来说并非新鲜的快感，但此时通常的尖叫、挣扎和痉挛都显得格外甜美。<span class="green">半座弧形建筑</span>都曾使用过 ${his} <span class="health dec">poor injured butthole</span> by the end of the day; ${he} <span class="gold">is learning to fear you,</span> and hates you <span class="mediumorchid">even more</span> if possible.`);
 			slave.devotion -= 4;
 			slave.trust -= 5;
 			slave.anus = 3;
@@ -115,7 +115,7 @@ App.Events.PRivalInitiation = class PRivalInitiation extends App.Events.BaseEven
 			slave.balls = 0;
 			repX(2500, "event", slave);
 			healthDamage(slave, 10);
-			return `你宣布，既然${slave.slaveName}花了那么多钱和精力用昂贵激素把${himself}变成女孩，你将采取一项技术含量较低的手段，让${him}在这方面更进一步。一场自动手术在公众面前进行，民众得以欣赏一对非常大的睾丸被现代外科技术高效摘除的极具教育意义的景象。不同寻常的是，${he}没有接受全身麻醉，而是只用了局部止痛药，并被要求通过显示器观看，令${his}感到<span class="gold">愤怒</span>与<span class="mediumorchid">恐惧</span>。当烧灼器封住${his}硕大阴囊曾经垂挂的手术部位时，<span class="green">掌声</span>响起。${His}的阴茎看起来已经软了些。`;
+			return `你宣布，既然${slave.slaveName}花了那么多钱和精力用昂贵激素把${himself}变成女孩，你将采取一项技术含量较低的手段，让${him}在这方面更进一步。一场自动手术在公众面前进行，民众得以欣赏一对非常大的睾丸被现代外科技术高效摘除的极具教育意义的景象。不同寻常的是，${he}没有接受全身麻醉，而是只用了局部止痛药，并被要求通过显示器观看，令${his}感到<span class="gold">愤怒</span>与<span class="mediumorchid">恐惧</span>。当烧灼器封住${his}曾经垂挂巨大阴囊的手术部位时，<span class="green">掌声</span>响起。${His}的阴茎看起来已经软了些。`;
 		}
 
 		/** @returns {string} */

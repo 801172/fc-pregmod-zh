@@ -39,15 +39,15 @@ App.Events.RESSVocalDisobedience = class RESSVocalDisobedience extends App.Event
 		if (canSee(eventSlave)) {
 			r.push(`直视你的眼睛`);
 		} else {
-			r.push(`faces you`);
+			r.push(`面对你`);
 		}
-		r.push(`and asks`);
+		r.push(`并询问`);
 		if (SlaveStatsChecker.checkForLisp(eventSlave)) {
-			r.push(`boldly through ${his}`);
+			r.push(`大胆地通过 ${his}`);
 			if (eventSlave.lips > 70) {
 				r.push(`巨大而适合吮吸阴茎的嘴唇，`);
 			} else if (eventSlave.piercing.lips.weight+eventSlave.piercing.tongue.weight > 2) {
-				r.push(`inconvenient oral piercings,`);
+				r.push(`不方便的口腔穿刺，`);
 			} else {
 				r.push(`lisp,`);
 			}
@@ -116,7 +116,7 @@ App.Events.RESSVocalDisobedience = class RESSVocalDisobedience extends App.Event
 				r.push(`穿过${his}碍事的口部穿孔`);
 			}
 			r.push(
-				Spoken(eventSlave, `"Six, AAGHHH, seven, AAGHHH, seven"`),
+				Spoken(eventSlave, `"六，啊啊啊，七，啊啊啊，七"`),
 				`然后意识到${his}的错误并求饶——当然是徒劳的。你用粗暴的方式解决了${him}`
 			);
 			if (canDoVaginal(eventSlave)) {
@@ -150,14 +150,14 @@ App.Events.RESSVocalDisobedience = class RESSVocalDisobedience extends App.Event
 			} else if (eventSlave.piercing.lips.weight+eventSlave.piercing.tongue.weight > 2) {
 				r.push(`穿过${his}碍事的口部穿孔，`);
 			} else {
-				r.push(`through ${his} tears,`);
+				r.push(`通过 ${his} 的眼泪，`);
 			}
 			r.push(
 				Spoken(eventSlave, `“求你了，不要，${Master}，我会乖乖的——”`),
 				`但当机器在 ${his} 头部周围合拢时，话被截断了。它将提供 ${his}`
 			);
 			if (canDoAnal(eventSlave) && canDoVaginal(eventSlave)) {
-				r.push(`ass and pussy`);
+				r.push(`屁股和阴道`);
 			} else if (canDoAnal(eventSlave)) {
 				r.push(`ass`);
 			} else {
@@ -165,12 +165,12 @@ App.Events.RESSVocalDisobedience = class RESSVocalDisobedience extends App.Event
 			}
 			r.push(`向任何为本週剩余时间付钱的人，并保证 ${him} 有饭吃、被清洗干净。${His} 的世界将只剩下寂静、毫无特征的黑暗和鸡巴。<span class="cash inc">你从 ${him} 身上赚了一些钱，</span> 到夜晚结束时 ${his}`);
 			if (canDoAnal(eventSlave) && canDoVaginal(eventSlave)) {
-				r.push(`holes get`);
+				r.push(`孔洞得到`);
 			} else {
 				r.push(`hole gets`);
 			}
 			if ((canDoAnal(eventSlave) && eventSlave.anus === 0) || (canDoVaginal(eventSlave) && eventSlave.vagina === 0)) {
-				r.push(`well stretched.`);
+				r.push(`已被充分拉伸。`);
 			} else {
 				r.push(`<span class="lime">充分拉伸。</span>`);
 			}

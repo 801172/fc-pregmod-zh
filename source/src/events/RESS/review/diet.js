@@ -29,16 +29,16 @@ App.Events.RESSDiet = class RESSDiet extends App.Events.BaseEvent {
 		let r = [];
 		r.push(
 			App.UI.DOM.slaveDescriptionDialog(eventSlave),
-			`正在节食，而${he}也确实需要节食。但这并不会让${him}的日子好过一些。你的奴隶没有时间在吃饭上浪费。她们走进简陋的厨房，从杯子里喝下配给的那份奴隶食物，然后继续干活。`
+			`正在节食，而${he}也确实需要节食。但这并不会让${him}的日子好过一些。你的奴隶没有时间在吃饭上浪费。她们被拖进那间破旧的厨房，双腿颤抖着跪在冰冷的地砖上，喉咙被粗暴地塞进一个肮脏的陶杯，嘴里被迫咽下那碗黏腻发馊的奴隶食物，嘴角还残留着食物残渣，就被粗暴地推搡着赶出去继续干活，连喘息的时间都没有。`
 		);
 
 
 		if (eventSlave.preg > eventSlave.pregData.normalBirth/1.33) {
-			r.push(`Despite eating for`);
+			r.push(`尽管已经吃了`);
 			if (eventSlave.pregType <= 1) {
 				r.push(`two,`);
 			} else if (eventSlave.pregType >= 10) {
-				r.push(`far too many,`);
+				r.push(`太多太多，`);
 			} else {
 				r.push(num(eventSlave.pregType + 1),);
 			}
@@ -71,9 +71,9 @@ App.Events.RESSDiet = class RESSDiet extends App.Events.BaseEvent {
 			} else {
 				r.push(`但缓慢而犹豫。当你数到零时，你命令${him}去`);
 				if (hasAllLimbs(eventSlave)) {
-					r.push(`to all fours`);
+					r.push(`四肢着地`);
 				} else {
-					r.push(`on the ground`);
+					r.push(`在地上`);
 				}
 				r.push(`并狠狠扇了${his}那偷东西的一记耳光`);
 				if (V.seeRace === 1) {
@@ -96,9 +96,9 @@ App.Events.RESSDiet = class RESSDiet extends App.Events.BaseEvent {
 			if (eventSlave.belly >= 300000) {
 				r.push(`${his} ${belly} belly,`);
 			} else if (hasAllLimbs(eventSlave)) {
-				r.push(`all fours,`);
+				r.push(`四足着地，`);
 			} else {
-				r.push(`the ground,`);
+				r.push(`在地面，`);
 			}
 			r.push(`让${him}敞开，可供从后方使用。`);
 			if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
@@ -134,11 +134,11 @@ App.Events.RESSDiet = class RESSDiet extends App.Events.BaseEvent {
 
 		function regret() {
 			r = [];
-			r.push(`You meet ${him} in time for ${his} next meal and tell ${him} that you're aware of ${his} stealing. You indicate a table full of cups, and tell ${him} that ${he} 会把每一个杯子里的内容都吃掉; every day, until ${he} regrets being a glutton. ${He} gulps at the sight, but eagerly digs in. As ${his} 胃逐渐鼓胀，杯子迅速变空，你意识到自己可能犯了个错误。 ${He} finishes with`);
+			r.push(`你及时遇到 ${him}，正好赶上 ${his} 的下一顿饭，并告诉 ${him} 你知道 ${his} 正在偷窃。你指着一张摆满杯子的桌子，告诉 ${him} ${he} 会把每个杯子里的东西都吃掉；每天如此，直到 ${he} 后悔自己是个贪吃鬼。${He} 一看到这个场景就咽了口口水，但还是迫不及待地开始吃起来。随着 ${his} 的胃逐渐鼓胀，杯子迅速被清空，你意识到自己可能犯了个错误。${He} finishes with`);
 			if (eventSlave.belly >= 1500) {
 				r.push(`更加圆鼓鼓的`);
 			} else {
-				r.push(`a hugely bulging`);
+				r.push(`一个极度膨胀的`);
 			}
 			r.push(`肚子上，以及对你的所谓惩罚露出<span class="devotion dec">的微笑。</span>`);
 			eventSlave.devotion -= 5;
@@ -157,7 +157,7 @@ App.Events.RESSDiet = class RESSDiet extends App.Events.BaseEvent {
 			r = [];
 			r.push(`你与${him}见面，正好赶上${his}的下一顿饭，并告诉${him}你知道${his}在偷吃。你告诉${him}，你理解${his}需要吃东西，而且在本周剩下的时间里，你会仁慈地允许${him}尝试一种新饮食，${he}在这种饮食下可以吃${he}想吃的那么多。${He}欣喜若狂`);
 			if (canHear(eventSlave)) {
-				r.push(`to hear it,`);
+				r.push(`为了听到它，`);
 			} else if (canSee(eventSlave)) {
 				r.push(`当 ${he} 在附近的屏幕显示上读到它时，`);
 			} else {
@@ -165,7 +165,7 @@ App.Events.RESSDiet = class RESSDiet extends App.Events.BaseEvent {
 			}
 			r.push(`不过当 ${he} 得知 ${his} 仅有的食物选择只有精液时，这份快感便化作了极度的厌恶。它只是营养强化到刚好足以防止饥饿的程度。饥饿感最终战胜了厌恶，${he} 这一周大半时间都带着 <span class="devotion inc">心事重重</span> 的神情在 ${his}脸上四处走动，并且`);
 			if (eventSlave.belly >= 1500) {
-				r.push(`an even more`);
+				r.push(`更加`);
 			} else {
 				r.push(`a slightly`);
 			}
@@ -175,7 +175,7 @@ App.Events.RESSDiet = class RESSDiet extends App.Events.BaseEvent {
 			} else {
 				r.push(`thought`);
 			}
-			r.push(`of ejaculate.`);
+			r.push(`的射精。`);
 			eventSlave.devotion += 4;
 			eventSlave.fetish = "cumslut";
 			eventSlave.fetishKnown = 1;

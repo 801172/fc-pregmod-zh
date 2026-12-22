@@ -18,7 +18,7 @@
  *
  * @example
  * // equal to [[Go to town|Town]]
- * App.UI.passageLink("Go to town", "Town")
+ * App.UI.passageLink("去城镇", "Town")
  */
 App.UI.DOM.passageLink = function(linkText, passage, handler, tooltip = '', elementType = 'a') {
 	let res = document.createElement(elementType);
@@ -210,8 +210,8 @@ App.UI.DOM.linkReplace = function(linkText, newContent) {
  *
  * @example
  *  const div = document.createElement("div");
- *  const text = `Any text, including template literals`;
- *  div.append(App.UI.DOM.link("Link text", () => { // this link will be replaced with the given text
+ *  const text = `任何文本，包括模板字面量`;
+ *  div.append(App.UI.DOM.link("链接文本", () => { // this link will be replaced with the given text
  *      App.UI.DOM.replace(div, text);
  *  }));
  *
@@ -219,13 +219,13 @@ App.UI.DOM.linkReplace = function(linkText, newContent) {
  *      const div = document.createElement("div");
  * 		let condition = false;
  * 		if (condition) {
- *      	div.append(App.UI.DOM.link("Link text", () => {	// this link will then be replaced with second link
- * 				let text = `Some text`;
+ *      	div.append(App.UI.DOM.link("链接文本", () => {	// this link will then be replaced with second link
+ * 				let text = `一些文本`;
  *          	App.UI.DOM.replace(div, example);
  *      	}));
  * 		} else {
- *			div.append(App.UI.DOM.link("Different link text", () => {	// this link will be replaced with first link
-	 			let text = `Some other text`;
+ *			div.append(App.UI.DOM.link("其他链接文本", () => {	// this link will be replaced with first link
+	 			let text = `其他一些文本`;
  *          	App.UI.DOM.replace(div, example);
  *      	}));
  * 		}
@@ -381,7 +381,7 @@ App.UI.DOM.generateLinksStrip = function(links) {
  * @param {HTMLDivElement} [content]
  * @param {boolean} [collapsed]
  * @param {object} [extras]
- * @param {string} [extras.closeButtonText="Close Report"] if an empty string is provided then the close button will be disabled
+ * @param {string} [extras.closeButtonText="关闭报告"] if an empty string is provided then the close button will be disabled
  * @param {Function} [extras.callback] this function will be called each time the accordion is collased or expanded. It will be passed false for expanded and true for collapsed
  * @returns {DocumentFragment}
  */
@@ -393,7 +393,7 @@ App.UI.DOM.accordion = function(
 ) {
 	extras = extras ?? {};
 	App.Utils.assignMissingDefaults(extras, {
-		closeButtonText: "Close Report",
+		closeButtonText: "关闭报告",
 		callback: undefined,
 	});
 	const fragment = document.createDocumentFragment();
@@ -464,11 +464,11 @@ App.UI.DOM.updateToggleAllButtonText = function() {
 
 	if (anyOpenReports) {
 		toggleAllButtons.forEach((button) => {
-			button.textContent = "Close All Reports";
+			button.textContent = "关闭所有报告";
 		});
 	} else {
 		toggleAllButtons.forEach((button) => {
-			button.textContent = "Open All Reports";
+			button.textContent = "打开所有报告";
 		});
 	}
 };
@@ -550,24 +550,24 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 
 		const header = document.createElement("p");
 		header.classList.add("error");
-		App.UI.DOM.appendNewElement("div", header, `Please provide a text copy (or screenshot) of this error message starting with \`\`\` 并以底部的“错误消息结束”、存档文件以及任何其他相关信息结尾。`);
+		App.UI.DOM.appendNewElement("div", header, `请提供一段文本复制（或截图）的错误信息，从 `` 开始，并以底部的“错误消息结束”、存档文件以及任何其他相关信息结尾。`);
 		fragment.append(App.UI.DOM.makeElement("br"));
 		App.UI.DOM.appendNewElement("div", header, `\`\`\``);
 		fragment.append(App.UI.DOM.makeElement("br"));
-		App.UI.DOM.appendNewElement("div", header, `Apologies! An error has occurred. Please report this.`, ["bold"]);
+		App.UI.DOM.appendNewElement("div", header, `抱歉！发生了错误。请报告此问题。`, ["bold"]);
 		fragment.append(header);
 
 		const eventLabel = () => {
 			if (ex instanceof Error && "event" in ex) {
 				const eventErr = /** @type {Error & {event: string}} @see App.Events.runPassageEvent */(ex);
 				if (typeof eventErr.event === "string") {
-					return ` Event: ${eventErr.event};`;
+					return ` 事件: ${eventErr.event};`;
 				}
 			}
 			return ``;
 		};
 
-		App.UI.DOM.appendNewElement("p", fragment, `Passage: ${passage()};${eventLabel()} Version: ${Config.saves.version}`, ["bold"]);
+		App.UI.DOM.appendNewElement("p", fragment, `段落：${passage()}；${eventLabel()} 版本：${Config.saves.version}`, ["bold"]);
 
 		const error = document.createElement("p");
 		if (ex instanceof Error) {
@@ -582,7 +582,7 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 					body.append(div);
 				}
 			} else {
-				body.append("No stack available.");
+				body.append("没有可用的堆栈。");
 			}
 			error.append(body);
 		} else {
@@ -597,13 +597,13 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 
 		fragment.append(App.UI.DOM.makeElement("br"));
 
-		fragment.append(App.UI.DOM.makeElement("div", `End of error message`));
+		fragment.append(App.UI.DOM.makeElement("div", `错误信息结束`));
 
 		fragment.append(App.UI.DOM.makeElement("br"));
 
-		const reportDiv = App.UI.DOM.makeElement("div", `Please report this error `);
+		const reportDiv = App.UI.DOM.makeElement("div", `请报告此错误 `);
 
-		const reportLink = App.UI.DOM.makeElement("a", "here");
+		const reportLink = App.UI.DOM.makeElement("a", "此处");
 
 		reportLink.classList.add("link-external");
 		reportLink.href = "https://gitgud.io/pregmodfan/fc-pregmod/issues/";
@@ -622,10 +622,10 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 					() => { V.nextLink = passage(); }
 				),
 				App.UI.DOM.passageLink(
-					"Run BC from here and continue", "Backwards Compatibility"
+					"从此处运行 BC 并继续", "Backwards Compatibility"
 				),
 				App.UI.DOM.passageLink(
-					"Run BC from here and go to the main menu", "Backwards Compatibility",
+					"从此处运行 BC 并前往主菜单", "Backwards Compatibility",
 					() => { V.nextLink = "Main"; }
 				)
 			])
@@ -635,7 +635,7 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 
 		fragment.append(App.UI.DOM.makeElement(
 			"span",
-			`These may fix things or they may make things worse. Please create a save and report this error before trying these options. We suggest trying these in order; 每次尝试之间都从存档重新加载。`,
+			`这些可能修复问题，也可能让情况变得更糟。请创建一个存档并在尝试这些选项之前报告此错误。我们建议按顺序尝试这些选项；每次尝试之间都从存档重新加载。`,
 			["note"]
 		));
 
@@ -645,7 +645,7 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 	try {
 		if (!ex) {
 			// Create a new Error so we have access to a stacktrace.
-			return failSafe(new Error("No exception provided!"));
+			return failSafe(new Error("未提供异常！"));
 		}
 		return render();
 	} catch (ex) {
@@ -683,7 +683,7 @@ App.UI.DOM.makeCheckbox = function(arg) {
 
 /**
  * Draw a single medium-sized slave image, floating to the right of a block of text.
- * If you're rendering simple scene-wide art where the relationship between text and image location isn't important, @see App.Events.drawEventArt instead.
+ * If you'在渲染简单的全场景美术时，文本与图像位置之间的关系并非't important, @see App.Events.drawEventArt instead.
  * @param {ParentNode} node
  * @param {FC.HumanState} slave
  * @param {App.Art.SlaveArtBatch} [batchRenderer] an initialized batch renderer with the preamble already output; if omitted, the entire art block will be output inline

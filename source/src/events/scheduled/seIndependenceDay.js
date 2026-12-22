@@ -28,11 +28,11 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 
 		App.Events.addParagraph(node, r);
 
-		App.Events.addResponses(node, [new App.Events.Result(`Give a speech`, speech)]);
+		App.Events.addResponses(node, [new App.Events.Result(`发表演讲`, speech)]);
 
 		App.Events.addResponses(node, [new App.Events.Result(`支付一场盛大烟花表演的费用`, fireworks, `Costs ${cashFormat(fireworkCost)}`)]);
 		if (V.SF.Toggle && V.SF.Active >= 1) {
-			App.Events.addResponses(node, [new App.Events.Result(`Host a parade`, parade)]);
+			App.Events.addResponses(node, [new App.Events.Result(`举办游行`, parade)]);
 		}
 
 		function speech() {
@@ -52,7 +52,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 			} else if (arc.FSNeoImperialist >= lockHigh) {
 				r.push(`皇帝在${hisP}巨构建筑中要求绝对服从，就连男爵们也全神贯注地转向他们无可置疑的领主。`);
 			} else if (arc.FSAztecRevivalist >= lockHigh) {
-				r.push(`the Head`);
+				r.push(`首领`);
 				if (V.PC.title === 1) {
 					r.push(`Priest`);
 				} else {
@@ -60,7 +60,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 				}
 				r.push(`为了众神的荣耀，可能会要求坚定不移的信仰与牺牲。`);
 			} else if (arc.FSEgyptianRevivalist >= lockHigh) {
-				r.push(`the Living`);
+				r.push(`生者`);
 				if (V.PC.title === 1) {
 					r.push(`God`);
 				} else {
@@ -72,7 +72,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 				if (V.PC.title === 1) {
 					r.push(`皇帝与天照大神的后裔`);
 				} else {
-					r.push(`Amaterasu Reborn`);
+					r.push(`天照大神转世`);
 				}
 				r.push(`${heP}只要愿意，就能立刻获得${hisP}生态建筑群的完全关注。`);
 			} else if (arc.FSArabianRevivalist >= lockHigh) {
@@ -80,7 +80,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 				if (V.PC.title === 1) {
 					r.push(`Caliph`);
 				} else {
-					r.push(`Handmaiden of Allah`);
+					r.push(`真主的侍女`);
 				}
 				r.push(`${heP}只要愿意，就能立刻获得${hisP}生态建筑群的完全关注。`);
 			} else if (arc.FSChineseRevivalist >= lockHigh) {
@@ -162,11 +162,11 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 			} else if (arc.FSRomanRevivalist >= lockLow) {
 				r.push(`作为市政官，你拥有足够的威望，只要你不滥用这一特权，你的公民就会听你的话。`);
 			} else if (arc.FSNeoImperialist >= lockLow) {
-				r.push(`as the`);
+				r.push(`作为`);
 				if (V.PC.title === 1) {
-					r.push(`Lord and Master`);
+					r.push(`领主与主人`);
 				} else {
-					r.push(`Lord and Mistress`);
+					r.push(`领主与女主人`);
 				}
 				r.push(`在弧光城里，你赢得了足够的尊重，市民们会专心听你讲话——只要你不滥用这份特权。`);
 			} else if (arc.FSAztecRevivalist >= lockLow) {
@@ -178,7 +178,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 			} else if (arc.FSArabianRevivalist >= lockLow) {
 				r.push(`作为${(V.PC.title !== 1) ? "Sultana" : "Sultan"}，你拥有足够的威望，只要你不滥用这一特权，你的公民就会听你的。`);
 			} else if (arc.FSChineseRevivalist >= lockLow) {
-				r.push(`as the`);
+				r.push(`作为`);
 				if (V.PC.title === 1) {
 					r.push(`Emperor,`);
 				} else {
@@ -186,7 +186,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 				}
 				r.push(`你赢得了足够的尊重，只要你不滥用这一特权，你的市民就会听从你。`);
 			} else if (arc.FSAntebellumRevivalist >= lockLow) {
-				r.push(`as the`);
+				r.push(`作为`);
 				if (V.PC.title === 1) {
 					r.push(`Lord`);
 				} else {
@@ -204,7 +204,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 			} else if (arc.FSGenderFundamentalist >= lockLow) {
 				r.push(`作为女性守护者，你拥有足够的威望，只要你不滥用这项特权，你的公民就会听从你。`);
 			} else if (arc.FSPaternalist >= lockLow) {
-				r.push(`as the`);
+				r.push(`作为`);
 				if (V.PC.title === 1) {
 					r.push(`Benefactor`);
 				} else {
@@ -222,7 +222,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 			} else if (arc.FSPhysicalIdealist >= lockLow) {
 				r.push(`作为神躯的${HeP}，您享有足够的威望，只要不滥用这一特权，您的市民就会听从您。`);
 			} else if (arc.FSHedonisticDecadence >= lockLow) {
-				r.push(`as the`);
+				r.push(`作为`);
 				if (V.PC.title === 1) {
 					r.push(`Master`);
 				} else {
@@ -275,28 +275,28 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 			} else if (V.PC.career === "child soldier") {
 				r.push(`你分享了一段你短暂雇佣兵生涯中令人印象深刻的轶事；故事的寓意是你懂得如何保持冷静。从低语声中，你能看出他们怀疑敌人可能因为你的年龄而犹豫过。`);
 			} else if (V.PC.career === "slaver" || V.PC.career === "slave overseer") {
-				r.push(`You share`);
+				r.push(`你分享`);
 				if (arc.FSPaternalist > 60) {
-					r.push(`an amusing`);
+					r.push(`一个有趣的`);
 				} else {
-					r.push(`a cruelly amusing`);
+					r.push(`残酷有趣的`);
 				}
 				r.push(`一则来自你奴隶主背景的轶事；这个故事的寓意是，在必要时你绝不会吝惜鞭子。`);
 			} else if (V.PC.career === "slave tender") {
 				if (V.PC.actualAge >= 18) {
-					r.push(`You share`);
+					r.push(`你分享`);
 					if (arc.FSPaternalist > 60) {
-						r.push(`an amusing`);
+						r.push(`一个有趣的`);
 					} else {
-						r.push(`a cruelly amusing`);
+						r.push(`残酷有趣的`);
 					}
 					r.push(`这是你过去在奴隶牢栏干活时的一段轶事；其中的道理是，你能看出一个奴隶何时需要鞭子。`);
 				} else {
-					r.push(`You share some`);
+					r.push(`你分享一些`);
 					if (arc.FSPaternalist > 60) {
 						r.push(`amusing`);
 					} else {
-						r.push(`cruelly amusing`);
+						r.push(`残酷有趣的`);
 					}
 					r.push(`你在奴隶围栏中度过的时光里的一些轶事，表明你知道要打垮一个倔强奴隶需要什么。从低语声中你能听出，你本该更明确地表明自己站在笼子的奴隶主一边，而不是奴隶一边。`);
 				}
@@ -328,7 +328,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 				if (V.PC.actualAge <= V.minimumSlaveAge) {
 					r.push(`你开始分享自己在妓院卖身时的一段相当不堪的轶事，但当你发现人群想到像你这么年轻的人被迫做这种事就感到震惊厌恶时，便戛然而止。`);
 				} else {
-					r.push(`你分享了一段自己在妓院卖身时的相当不堪的轶事；故事的寓意是，掌握关键人物不可告人的小秘密能让你在人生中走得相当远。从低语声来看，人群似乎对像你这么年轻却如此见多识广的人感到有点不自在。`);
+					r.push(`你讲述了自己在妓院出卖身体时一段肮脏不堪的往事；故事的寓意是，掌握那些有权有势之人的肮脏秘密，能让你在人生中走得更远。从人群的窃窃私语中可以听出，他们似乎对一个年纪轻轻却如此老于世故、见尽人间丑恶的你感到有些不安与不适。`);
 				}
 			} else if (V.PC.career === "servant" || V.PC.career === "handmaiden" || (V.PC.career === "child servant" && V.PC.actualAge >= 18)) {
 				r.push(`你分享了已故主人一生中的一些精彩片段；故事的寓意是，你从一位领导者身上见识了如何领导……这对你的地位帮助不大。`);
@@ -347,13 +347,13 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 			}
 			r.push(`在向未来过渡时，你表达出信心，认为……，从而为有关你如何获得这座生态建筑城的传闻提供了新的燃料`);
 			if (V.PC.rumor === "wealth") {
-				r.push(`sufficient wealth`);
+				r.push(`足够的财富`);
 			} else if (V.PC.rumor === "diligence") {
 				r.push(`努力工作与勤勉`);
 			} else if (V.PC.rumor === "force") {
 				r.push(`充足的弹药`);
 			} else if (V.PC.rumor === "social engineering") {
-				r.push(`cultural development`);
+				r.push(`文化发展`);
 			} else {
 				r.push(`positivity`);
 			}
@@ -556,7 +556,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 				}
 			}
 			r.push(`你最后简要讲述了自由之城的建立、生态建筑的建设，以及公众所知的你获得所有权的经过，然后以响亮有力的结尾提醒公民，他们有自由决定自己在自由之城的故事接下来走向何方。你的演讲<span class="green">非常受欢迎。</span>`);
-			if ((["business kid", "child prostitute", "child servant", "child soldier", "child star", "nurse", "rich kid", "script kiddy", "slave tender", "street urchin", "worksite helper"].includes(V.PC.career) && V.PC.actualAge < 18) || V.PC.career === "handmaiden" || V.PC.career === "servant") {
+			if ((["商业少年", "儿童妓女", "童仆", "童兵", "童星", "nurse", "富家子弟", "脚本小子", "奴隶照料者", "街头乞丐", "工地助手"].includes(V.PC.career) && V.PC.actualAge < 18) || V.PC.career === "handmaiden" || V.PC.career === "servant") {
 				repX(500, "event");
 			} else {
 				repX(1000, "event");
@@ -569,7 +569,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 		function fireworks() {
 			const frag = new DocumentFragment();
 			r = [];
-			r.push(`当生态建筑外夜幕降临时，安装在顶层公寓阳台上的迫击炮会喷射出传统烟花表演。噪音和光亮<span class="green">令</span>你的市民欣喜，吓坏生态建筑里较愚蠢的奴隶，并在防御准备中发挥有用的辅助作用。生态建筑的雷达和激光传感器追踪烟花表演，借此机会用真实目标校准点防御系统。大家普遍认为这种事应该成为这里的一年一度传统，就像旧世界某些地方那样：旧观念并非全都不好。`);
+			r.push(`当生态建筑外夜幕降临时，安装在顶层公寓阳台上的迫击炮会喷射出传统烟花表演。噪音和光亮<span class="green">令</span>你的市民欣喜若狂，惊恐万状地尖叫着的生态建筑里那些愚蠢的奴隶们被吓得浑身发抖，而这场表演在防御准备中却发挥着极其有用的辅助作用。生态建筑的雷达和激光传感器密切追踪着这场烟花，借此机会用真实目标校准点防御系统。大家普遍认为这种事应该成为这里的一年一度的传统，就像旧世界某些地方那样：旧观念并非全都不好。`);
 			repX(5000, "event");
 			cashX(forceNeg(fireworkCost), "event");
 			App.Events.addParagraph(frag, r);
@@ -665,7 +665,7 @@ App.Events.SEIndependenceDay = class SEIndependenceDay extends App.Events.BaseEv
 				repChange += 1250;
 			}
 			// Maybe a random chance attack by the Daughters of Liberty if they haven'、如果他们还没被击败，或者他们有一个设法存活下来的牢房。袭击的规模可能取决于距离上次遭遇的时间。造成的伤害量主要取决于黑客是否's support was acquired, V.bodyguard'的战斗技巧，玩家's combat skill, SF upgrades and finally some RNG. If a low amount of damage is inflicted then there will be a low hit to rep and some criminals can be acquired or dealt with in the usual manner. Higher amounts of damage leads to higher hits to rep and a chance that fewer attackers will survive. Without a bodyguard there is a chance that PC may die or be held hostage with a chance of being killed if the rescue attempt is botched.
-			// I was thinking providing an option (potentially #result3) of giving a speech with it being a duplicate of the above speech just for completeness'然而，这样做会显得多余，除非提到攻击结果的几句话（即列出死亡或被俘的攻击者数量（可能为#result4）和死亡士兵的数量，以及几个可能的选项（可能为#result5）；竖立一座雕像或类似的东西来纪念他们，如果已经有一座雕像则将其添加上去，为他们的家庭提供支持。此外，造成的经济损失，V.保镖是否死亡或只是受伤，如果受伤，伤势有多严重。最后，一封结束信息，说明PC希望如何应对（可能为#result6）；例如，保持警惕，它's a one-off, act of war, '我们不会屈服于恐怖袭击', etc.
+			// I was thinking providing an option (potentially #result3) of giving a speech with it being a duplicate of the above speech just for completeness'然而，这样做会显得多余，除非提到攻击结果的几句话（即列出死亡或被俘的攻击者数量（可能为结果4）和死亡士兵的数量，以及几个可能的选项（可能为结果5）；竖立一座雕像或类似的东西来纪念他们，如果已经有一座雕像则将其添加上去，为他们的家庭提供支持。此外，造成的经济损失，V.保镖是否死亡或只是受伤，如果受伤，伤势有多严重。最后，一封结束信息，说明PC希望如何应对（可能为结果6）；例如，保持警惕，它's a one-off, act of war, '我们不会屈服于恐怖袭击', etc.
 			repX(repChange, "event");
 			App.Events.addParagraph(frag, r);
 			return frag;

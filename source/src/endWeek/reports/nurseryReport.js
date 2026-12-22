@@ -213,7 +213,7 @@ App.Facilities.Nursery.nurseryReport = function nurseryReport() {
 
 	const afterFrag = new DocumentFragment();
 	if (V.nurseryDecoration !== "standard") {
-		App.Events.addNode(afterFrag, [`${capFirstChar(V.nurseryName)}的${V.nurseryDecoration}氛围<span class="devotion inc">对你的保姆有轻微影响。</span>`], "p", ["indent"]);
+		App.Events.addNode(afterFrag, [`${capFirstChar(V.nurseryName)}的${fsDecoCn(V.nurseryDecoration)}氛围<span class="devotion inc">对你的保姆有轻微影响。</span>`], "p", ["indent"]);
 	}
 
 	App.EndWeek.saVars.flSex = new Set();

@@ -45,7 +45,7 @@ App.Art.GenAI.AccessoryPromptPart = class AccessoryPromptPart extends App.Art.Ge
 		}
 
 		if (this.slave.eyewear.includes("glasses")) {
-			accessories.push('clear glasses');
+			accessories.push('透明眼镜');
 		}
 
 		if (this.slave.mouthAccessory !== "none") {
@@ -60,7 +60,7 @@ App.Art.GenAI.AccessoryPromptPart = class AccessoryPromptPart extends App.Art.Ge
 	face() {
 		const parts = [];
 		if (this.slave.eyewear.includes("glasses")) {
-			parts.push('clear glasses');
+			parts.push('透明眼镜');
 		}
 
 		if (this.slave.mouthAccessory !== "none") {

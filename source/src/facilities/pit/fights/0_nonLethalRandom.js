@@ -2,7 +2,7 @@
 App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseFight {
 	fightDescription() {
 		const f = new DocumentFragment();
-		f.append("1-vs-1 fight between ", App.UI.DOM.slaveDescriptionDialog(getSlave(this.actors[0])), ` and `,
+		f.append("1 对 1 战斗之间", App.UI.DOM.slaveDescriptionDialog(getSlave(this.actors[0])), ` and `,
 			contextualIntro(getSlave(this.actors[0]), getSlave(this.actors[1]), true), ".");
 		return f;
 	}
@@ -52,10 +52,10 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 					r.push(`除了夺走他们的处女肛门，`);
 					break;
 				case "vaginal":
-					r.push(`except take virginities,`);
+					r.push(`除了夺取童贞，`);
 					break;
 				case "none":
-					r.push(`even take virginities,`);
+					r.push(`甚至夺取童贞，`);
 					break;
 				default:
 					throw new Error(`发现意外的 V.pit.virginities 值 '${that.params.virginities}'`);
@@ -207,13 +207,13 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 			function pregnancy() {
 				if (fighter.pregKnown || fighter.bellyPreg > 1500) {
 					if (fighter.bellyPreg > 750000) {
-						return `${His} monolithic pregnancy guarantees ${his} loss; not only is ${he} on the verge of splitting open, but it is an unmissable, indefensible target that threatens to drag ${him} to the ground. ${He} 连绕过那紧绷的隆起发动攻击都没有希望，更不用说阻止了 ${his} opponent. The fear of what would happen should ${his} adversary land a hit on ${his} belly also weighs upon ${his} 心思。`;
+						return `${His} 单一体妊娠保证 ${his} loss; not only is ${he} 即将裂开，但它是一个无法忽视、无法防御的目标，威胁着要将其拖入 ${him}摔到地面。${He} 连绕过那紧绷的隆起发动攻击都没有希望，更不用说阻止了 ${his} opponent. The fear of what would happen should ${his} adversary land a hit on ${his} belly also weighs upon ${his} 心思。`;
 					} else if (fighter.bellyPreg > 600000) {
 						return `${His} 巨大的孕肚几乎是必败无疑; ${he} can barely stand let alone fight. The worry of a solid hit striking ${his} life-swollen womb also weighs on ${his} 心思。`;
 					} else if (fighter.bellyPreg > 450000) {
 						return `${His}巨大的孕肚几乎注定会落败；它为${his}的对手提供了一个无法错过、无从防守的目标。`;
 					} else if (fighter.bellyPreg > 300000) {
-						return `${His} massive pregnancy obstructs ${his} movement and greatly hinders ${him}. ${He} struggles to think of how ${he} could even begin to defend ${his} bulk.`;
+						return `${His}巨大的孕肚妨碍了${his}的行动，也严重阻碍了${him}。${He}苦苦思索${he}究竟该如何保护${his}庞大的身躯。`;
 					} else if (fighter.bellyPreg > 150000) {
 						return `${His} 巨大的孕肚阻碍了 ${his} 的行动，并极大地拖慢了 ${him}。`;
 					} else if (fighter.bellyPreg > 100000) {
@@ -229,9 +229,9 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 					}
 				} else if (fighter.bellyImplant > 1500) {
 					if (fighter.bellyImplant > 750000) {
-						return `${His} monolithic, ${fighter.bellyImplant}cc implant-filled belly guarantees ${his} defeat; not only is ${he} on the verge of splitting open, but it is an unmissable, indefensible target that threatens to drag ${him} to the ground. ${He} 连绕过那紧绷的隆起发动攻击都没有希望，更不用说阻止了 ${his} 对手。`;
+						return `${His}庞大的，${fighter.bellyImplant}cc implant-filled belly guarantees ${his} defeat; not only is ${he} on the verge of splitting open, but it is an unmissable, indefensible target that threatens to drag ${him} to the ground. ${He} 连绕过那紧绷的隆起发动攻击都没有希望，更不用说阻止了 ${his} 对手。`;
 					} else if (fighter.bellyImplant > 600000) {
-						return `${His} titanic, ${fighter.bellyImplant}cc那塞满植入体的肚子几乎注定会落败; ${he} can barely stand let alone fight. Not only is it cripplingly heavy, unwieldy and an easy target, but ${he} 能感觉到它正绷紧着勉强容纳被强行灌入的大量填充物。`;
+						return `${His}巨大的，${fighter.bellyImplant}cc那塞满植入体的肚子几乎注定会落败; ${he} can barely stand let alone fight. Not only is it cripplingly heavy, unwieldy and an easy target, but ${he} 能感觉到它正绷紧着勉强容纳被强行灌入的大量填充物。`;
 					} else if (fighter.bellyImplant > 450000) {
 						return `${His}那巨大的、装填了${fighter.bellyImplant}cc植入物的肚子几乎等于必败无疑；它为${his}对手提供了一个无法错过、无法防守的目标。`;
 					} else if (fighter.bellyImplant > 300000) {
@@ -293,7 +293,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 				if (hasAnyProstheticLimbs(fighter) && !hasAnyQuadrupedLimbs(fighter)) {
 					const r = [];
 
-					r.push(`坑道灯在 ${his} 的 P-Limbs 义肢上闪着光。`);
+					r.push(`坑道灯在 ${his}的P-Limbs义肢上闪着光。`);
 
 					if (getLimbCount(fighter, 6) > 0) {
 						r.push(`${His}先进的赛博格义肢比天然肢体更快，力量也被放大，因此可以成为强有力的武器。`);
@@ -340,11 +340,11 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `surprised`, ["reputation", "inc"]),
+						App.UI.DOM.makeElement("span", `惊讶`, ["reputation", "inc"]),
 						` 被这场即兴摔跤比赛`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对突如其来的摔跤比赛感到惊讶，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
 						` is modest.`);
 				}
 			} else if (winnerDeadliness > (loserDeadliness + 1) && getArmCount(winner, 6) > 1) {
@@ -354,11 +354,11 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`the audience is `,
-						App.UI.DOM.makeElement("span", `very impressed`, ["reputation", "inc"]),
+						App.UI.DOM.makeElement("span", `印象深刻`, ["reputation", "inc"]),
 						` by the display.`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场展示印象深刻，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
 						` is quite good.`);
 				}
 			} else if (winnerDeadliness > (loserDeadliness + 1) && getArmCount(winner, 5) > 1) {
@@ -368,11 +368,11 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`the audience is `,
-						App.UI.DOM.makeElement("span", `very impressed`, ["reputation", "inc"]),
+						App.UI.DOM.makeElement("span", `印象深刻`, ["reputation", "inc"]),
 						` by the display.`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场展示印象深刻，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
 						` is quite good.`);
 				}
 			} else if (!canSee(winner)) {
@@ -383,11 +383,11 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `awestruck`, ["reputation", "inc"]),
+						App.UI.DOM.makeElement("span", `敬畏不已`, ["reputation", "inc"]),
 						`被盲目的${girl}的胜利所`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对盲眼${girl}的胜利感到震撼，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
 						` is enormous.`);
 				}
 			} else if (!canSee(loser)) {
@@ -397,11 +397,11 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `annoyed`, ["reputation", "dec"]),
+						App.UI.DOM.makeElement("span", `恼怒`, ["reputation", "dec"]),
 						`因这场战斗毫无抵抗。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众觉得这场打斗令人尴尬，而你的`,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "dec"]),
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "dec"]),
 						` is pitiful.`);
 				}
 			} else if (winnerDeadliness > (loserDeadliness + 3)) {
@@ -412,15 +412,15 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 					if (V.pit.audience === "free") {
 						r.push(`The audience is `,
-							App.UI.DOM.makeElement("span", `not very impressed`, ["reputation", "inc"]),
-							` by this execution.`);
+							App.UI.DOM.makeElement("span", `不太满意`, ["reputation", "inc"]),
+							`以这次处决。`);
 					} else if (V.pit.audience === "paid") {
 						r.push(`观众对这场处决并不太买账，而你的 `,
-							App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-							` is unimpressive.`);
+							App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+							`是令人失望的。`);
 					}
 				} else {
-					r.push(`${winner.slaveName}想要获胜，并且确信${he}会做到，但${he}并不特别清楚该如何实现。${He}谨慎地战斗，主要从远处攻击${loser.slaveName}。慢慢地，打击如雨点般落下，开始撕裂${loser.slaveName}的嘴唇，给${him2}造成流鼻血，还让${his2}的脸部出现淤青。意识到${he2}必须采取行动，${loser.slaveName}发起了一次绝望的反击，`, App.UI.DOM.makeElement("span", `dripping blood`, ["health",
+					r.push(`${winner.slaveName}想要获胜，并且确信${he}会做到，但${he}并不特别清楚该如何实现。${He}谨慎地战斗，主要从远处攻击${loser.slaveName}。慢慢地，打击如雨点般落下，开始撕裂${loser.slaveName}的嘴唇，给${him2}造成流鼻血，还让${his2}的脸部出现淤青。意识到${he2}必须采取行动，${loser.slaveName}发起了一次绝望的反击，`, App.UI.DOM.makeElement("span", `滴血`, ["health",
 						"dec"]), `随着${he2}的行动。正如${he2}所做的，${he2}设法让${his2}的面部挡在${winner.slaveName}的又一个不熟练的攻击路径上，并重重倒下。${He2}试图起身，但${winner.slaveName}通过简单地踢${him2}的下体结束了战斗。`);
 
 					healthDamage(winner, 20);
@@ -428,12 +428,12 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 					if (V.pit.audience === "free") {
 						r.push(`The audience is `,
-							App.UI.DOM.makeElement("span", `reasonably impressed`, ["reputation", "inc"]),
-							` by the beating.`);
+							App.UI.DOM.makeElement("span", `颇为欣赏`, ["reputation", "inc"]),
+							`以这次殴打。`);
 					} else if (V.pit.audience === "paid") {
 						r.push(`观众对这场痛打颇为印象深刻，而你的`,
-							App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-							` is reasonable.`);
+							App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+							`是合理的。`);
 					}
 				}
 			} else if (winner.belly > 60000 && loser.belly > 60000) {
@@ -445,11 +445,11 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `very impressed`, ["reputation", "dec"]),
+						App.UI.DOM.makeElement("span", `印象深刻`, ["reputation", "dec"]),
 						` by the showdown.`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场对决印象非常深刻，而你的`,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
 						` 很好。`);
 				}
 			} else if (winner.belly > 60000 && loser.belly < 30000) {
@@ -459,15 +459,15 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `impressed`, ["reputation", "dec"]),
+						App.UI.DOM.makeElement("span", `印象深刻`, ["reputation", "dec"]),
 						`为这场荒谬的胜利。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场荒唐的胜利印象深刻，而你的`,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is reasonably.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是合理的。`);
 				}
 			} else if (winner.skill.combat > 30 && loser.skill.combat > 30) {
-				const healthSpans = [App.UI.DOM.makeElement("span", `broken nose`, ["health", "dec"]),
+				const healthSpans = [App.UI.DOM.makeElement("span", `鼻梁断裂`, ["health", "dec"]),
 					App.UI.DOM.makeElement("span", `达到造成损伤的程度`, ["health", "dec"])];
 
 				r.push(`你一声令下，两名格斗者警惕地靠近彼此，双方都知道对方相当有实力。没过多久，他们便互有攻守，招式娴熟。${winner.slaveName} 处于下风，于是 ${he} 决定改变战斗的性质。试了三次之后，${he} 成功将 ${loser.slaveName} 摔倒在地，自己也受了`, healthSpans[0], ` 以 ${he} 的方式行事。${loser.slaveName} 尝试挣脱 ${himself2} 不完美的控制，却只换来 ${himself2} 一记击打面部。${He2} 愤怒了，而 ${winner.slaveName} 被迫扭动 ${his2} 的手臂 `, healthSpans[1], ` 在${he2}让${himself2}瘫软下来之前。`);
@@ -476,57 +476,57 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `very impressed`, ["reputation", "inc"]),
+						App.UI.DOM.makeElement("span", `印象深刻`, ["reputation", "inc"]),
 						` 由专家战斗。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场高手对决印象深刻，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
 						` is quite good.`);
 				}
 			} else if (winner.height - loser.height < -10) {
-				r.push(`${winner.slaveName}意识到${loser.slaveName}的翼展给${him2}带来了巨大的范围优势。${He}径直冲了上去，挨了几次击打但依然继续进攻。${loser.slaveName}看懂了${his2}对手的意图并后退，但坑很小，没有太多退避的空间。当${his2}的背部撞到垫墙时，${winner.slaveName}成功地击中了${his2}的腹部，让${loser.slaveName}喘不过气来，以至于${his2}膝盖侧面的一记重踢没有被防守。这导致`, App.UI.DOM.makeElement("span", `considerable damage,`, ["health",
+				r.push(`${winner.slaveName}意识到${loser.slaveName}的翼展给${him2}带来了巨大的范围优势。${He}径直冲了上去，挨了几次击打但依然继续进攻。${loser.slaveName}看懂了${his2}对手的意图并后退，但坑很小，没有太多退避的空间。当${his2}的背部撞到垫墙时，${winner.slaveName}成功地击中了${his2}的腹部，让${loser.slaveName}喘不过气来，以至于${his2}膝盖侧面的一记重踢没有被防守。这导致`, App.UI.DOM.makeElement("span", `相当大的损伤，`, ["health",
 					"dec"]), `丢下${him2}并结束战斗。`);
 
 				success = 0.25;
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `reasonably impressed`, ["reputation", "inc"]),
+						App.UI.DOM.makeElement("span", `颇为欣赏`, ["reputation", "inc"]),
 						` by the take-down.`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这次制服过程还算印象深刻，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is reasonable.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是合理的。`);
 				}
 			} else if (loser.piercing.eyebrow.weight > 0) {
-				r.push(`战斗开始得缓慢，两人互相试探。就在观众们感到无聊时，${loser.slaveName}被一记擦边击打到了眉毛。${His2}的刺穿物卡在了${winner.slaveName}的手套上并撕裂出来。${loser.slaveName}愤怒地追着${his2}的施暴者，流着血，刺穿物被遗落在垫子上。${winner.slaveName}原本可能有的任何内疚感都被这次攻击消除了，很快${winner.slaveName}甚至愿意继续利用这次成功，攻击那些被刺穿的身体部位。战斗以可怜的${loser.slaveName}在垫子上痛苦地扭动着结束，`, App.UI.DOM.makeElement("span", `leaking blood`, ["health",
+				r.push(`战斗开始得缓慢，两人互相试探。就在观众们感到无聊时，${loser.slaveName}被一记擦边击打到了眉毛。${His2}的刺穿物卡在了${winner.slaveName}的手套上并撕裂出来。${loser.slaveName}愤怒地追着${his2}的施暴者，流着血，刺穿物被遗落在垫子上。${winner.slaveName}原本可能有的任何内疚感都被这次攻击消除了，很快${winner.slaveName}甚至愿意继续利用这次成功，攻击那些被刺穿的身体部位。战斗以可怜的${loser.slaveName}在垫子上痛苦地扭动着结束，`, App.UI.DOM.makeElement("span", `渗血`, ["health",
 					"dec"]), ` 来自几处严重撕裂的地方。`);
 
 				success = 0.25;
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `reasonably impressed`, ["reputation", "inc"]),
+						App.UI.DOM.makeElement("span", `颇为欣赏`, ["reputation", "inc"]),
 						`为这血腥的场面。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场血腥奇观还算印象深刻，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is reasonable.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是合理的。`);
 				}
 			} else if (winner.muscles > 30) {
-				r.push(`${winner.slaveName}肌肉如此发达，以至于${he}实际上被${his}的体型所阻碍。${loser.slaveName}确实害怕${his}的力量，所以${he2}尽量远离${he2}能远离的地方。然而坑并不大，最终${winner.slaveName}还是设法触碰到了${him2}。${He}将${him2}拉下，然后一切都结束了，只剩下殴打。${loser.slaveName}对${his2}巨大的压迫者发起攻击，但${winner.slaveName}只需用一只手抓住，另一只手就能造成伤害。当${he2}放弃并变得无力时，${loser.slaveName}已经收集了`, App.UI.DOM.makeElement("span", `many minor injuries.`, ["health",
+				r.push(`${winner.slaveName}肌肉如此发达，以至于${he}实际上被${his}的体型所阻碍。${loser.slaveName}确实害怕${his}的力量，所以${he2}尽量远离${he2}能远离的地方。然而坑并不大，最终${winner.slaveName}还是设法触碰到了${him2}。${He}将${him2}拉下，然后一切都结束了，只剩下殴打。${loser.slaveName}对${his2}巨大的压迫者发起攻击，但${winner.slaveName}只需用一只手抓住，另一只手就能造成伤害。当${he2}放弃并变得无力时，${loser.slaveName}已经收集了`, App.UI.DOM.makeElement("span", `多处轻伤。`, ["health",
 					"dec"]));
 
 				success = 0.25;
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `reasonably impressed`, ["reputation", "inc"]),
+						App.UI.DOM.makeElement("span", `颇为欣赏`, ["reputation", "inc"]),
 						` 被这力量展示`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场力量展示相当印象深刻，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is reasonable.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是合理的。`);
 				}
 			} else if (loser.belly > 300000) {
 				r.push(`${winner.slaveName}想要赢到足够迫切的程度，以至于${he}采取了一条极其残酷的捷径来取得胜利。战斗一开始，${he}就迅速用膝盖狠狠顶了${loser.slaveName}的肚子。那极度肿胀的${loser.slaveName}重重地倒在地上，发出一声巨响，身体还在不停地晃动。${winner.slaveName}在一旁冷笑着看着挣扎的${loser.slaveName}，看着${he2}无法将${his2}那臃肿的身体从地上拉起来。`);
@@ -535,44 +535,44 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `not very impressed`, ["reputation", "inc"]),
-						` by this easy win.`);
+						App.UI.DOM.makeElement("span", `不太满意`, ["reputation", "inc"]),
+						`通过这个轻松的胜利。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场轻松的胜利印象不深，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is unimpressive.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是令人失望的。`);
 				}
 			} else if (loser.boobs > 1200) {
-				r.push(`${winner.slaveName} wants to win badly enough that ${he} takes an extremely simple shortcut to victory. The instant the fight starts, ${he} hits ${loser.slaveName} right in ${his2} huge tits, as hard as ${he} can. This is a sucker punch of the worst kind; ${loser.slaveName}'s boobs are so big that ${he2} 根本没有真正防御它们的机会。 ${He2} gasps with pain${hasAnyArms(loser) ? ` and wraps ${his2} ${hasBothArms(loser) ? `arms` : `arm`} around ${his2} aching bosom` : ``}, giving ${winner.slaveName} a clear opening to deliver a free and easy blow to the jaw that sends the poor top-heavy slave to the mat. Any chance of ${loser.slaveName} rising is extinguished by ${his2} breasts; it takes ${him2} 花了太久才鼓起劲试图站起来，以至于 ${winner.slaveName} can rain hits on ${him2} while ${he2} does.`);
+				r.push(`${winner.slaveName}想要赢到足够迫切的程度，${he}采取了一个极其简单的胜利捷径。战斗一开始，${he} hits ${loser.slaveName}就直接冲向${his2}巨大的胸部，力度之大，${he} can. This is a sucker punch of the worst kind; ${loser.slaveName}的胸部大到${he2} 根本没有真正防御它们的机会。 ${He2}痛苦地发出一声喘息${hasAnyArms(loser) ? ` and wraps ${his2} ${hasBothArms(loser) ? `arms` : `arm`} around ${his2} aching bosom` : ``}, giving ${winner.slaveName}一个明显的空档，可以轻松地击打下巴，将这个可怜的重心不稳的奴隶击倒在地。任何${loser.slaveName}重新站起来的机会都被${his2} breasts; it takes ${him2} 花了太久才鼓起劲试图站起来，以至于 ${winner.slaveName} can rain hits on ${him2} while ${he2} does.`);
 
 				success = 0.125;
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `not very impressed`, ["reputation", "inc"]),
-						` by this easy win.`);
+						App.UI.DOM.makeElement("span", `不太满意`, ["reputation", "inc"]),
+						`通过这个轻松的胜利。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场轻松的胜利印象不深，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is unimpressive.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是令人失望的。`);
 				}
 			} else if (loser.dick > 0) {
 				r.push(`${winner.slaveName}想要赢到足够迫切的程度，以至于${he}采取了一条极其不愉快的捷径来取得胜利。战斗一开始，${he}就疯狂地冲向${loser.slaveName}的眼睛${hasBothArms(winner) ? `, hands forming claws` : hasAnyArms(winner) ? `, ${his} hand forming a claw` : ``}. ${loser.slaveName} ${hasAnyArms(loser) ? `defends ${himself2} with ${his2} ${hasBothArms(loser) ? `arms` : `arm`}` : `tries to defend ${himself} as best ${he} can`}，就在这时${winner.slaveName}狠狠一脚踢中裆部。${loser.slaveName}直挺挺倒下，${his2}的嘴无声地一张一合，泪水从${his2}紧闭的双眼中渗出${hasAnyArms(loser)
 					? ` while ${his} ${hasBothArms(loser)
-						? `hands desperately shield`
-						: `hand desperately shields`} ${his2} outraged pussy`
+						? `双手拼命护住`
+						: `一只手拼命护住`} ${his2} outraged pussy`
 					: ``}。${winner.slaveName}随${him2}一同倒地，用一个简单的锁技锁住无力反抗的${girl2}的头。`);
 
 				success = 0.125;
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `not very impressed`, ["reputation", "inc"]),
-						` by this easy win.`);
+						App.UI.DOM.makeElement("span", `不太满意`, ["reputation", "inc"]),
+						`通过这个轻松的胜利。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场轻松的胜利印象不深，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is unimpressive.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是令人失望的。`);
 				}
 			} else if (loser.vagina > 0) {
 				r.push(`${winner.slaveName}想要赢到足够迫切的程度，以至于${he}采取了一条极其不愉快的捷径来取得胜利。战斗一开始，${he}就疯狂地冲向${loser.slaveName}的眼睛${hasBothArms(winner) ? `, hands forming claws` : hasAnyArms(winner) ? `, ${his} hand forming a claw` : ``}. ${loser.slaveName} ${hasAnyArms(loser) ? `defends ${himself2} with ${his2} ${hasBothArms(loser) ? `arms` : `arm`}` : `tries to defend ${himself} as best ${he} can`}，就在这时${winner.slaveName}狠狠一脚踢中裆部。${loser.slaveName}直挺挺倒下，${his2}的嘴无声地一张一合，泪水从${his2}紧闭的双眼中渗出${hasAnyArms(loser) ? ` while ${his} ${hasBothArms(loser) ? `hands` : `hand`} desperately shield${!hasBothArms(loser) ? `s` : ``} ${his2} outraged pussy` : ``}。${winner.slaveName}随${him2}一同倒地，用一个简单的锁技锁住无力反抗的${girl2}的头。`);
@@ -581,12 +581,12 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `not very impressed`, ["reputation", "inc"]),
-						` by this easy win.`);
+						App.UI.DOM.makeElement("span", `不太满意`, ["reputation", "inc"]),
+						`通过这个轻松的胜利。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场轻松的胜利印象不深，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is unimpressive.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是令人失望的。`);
 				}
 			} else {
 				r.push(`${winner.slaveName}想要赢到足够迫切的程度，以至于${he}采取了一条极其不愉快的捷径来取得胜利。战斗一开始，${he}就疯狂地冲向${loser.slaveName}的眼睛，双手形成利爪。${loser.slaveName}用${his2}的双臂保护${himself2}，这时${winner.slaveName}将紧握的拳头砸向${loser.slaveName}的喉咙。${loser.slaveName}踉跄后退，喘着粗气，眼泪从${his2}紧闭的眼睛里渗出。${winner.slaveName}趁${loser.slaveName}虚弱之际迅速绊倒并压住那个咳嗽的失败者。`);
@@ -595,12 +595,12 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				if (V.pit.audience === "free") {
 					r.push(`The audience is `,
-						App.UI.DOM.makeElement("span", `not very impressed`, ["reputation", "inc"]),
-						` by this easy win.`);
+						App.UI.DOM.makeElement("span", `不太满意`, ["reputation", "inc"]),
+						`通过这个轻松的胜利。`);
 				} else if (V.pit.audience === "paid") {
 					r.push(`观众对这场轻松的胜利印象不深，而你的 `,
-						App.UI.DOM.makeElement("span", `cut of the betting`, ["cash", "inc"]),
-						` is unimpressive.`);
+						App.UI.DOM.makeElement("span", `赌注抽成`, ["cash", "inc"]),
+						`是令人失望的。`);
 				}
 			}
 
@@ -625,7 +625,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 			const winnerPenetrates = orifice => `${He}把${loser.slaveName}的背按回垫子上，强迫${his2} ${hasBothLegs(loser) ? `legs apart` : !hasAnyLegs(loser) ? `hips steady` : `leg aside`}, and penetrates the loser's ${orifice}.`;
 			const loserProtest = `${canTalk(loser)
 				? `${loser.slaveName} 开始尖叫着抗议，要求停下 ${winner.slaveName} raping ${him2} pregnant, but ${winner.slaveName} grinds ${his2} face into the mat to shut ${him2} up`
-				: `${loser.slaveName} tries to gesture a protest before ${winner.slaveName} fills ${his2} ${fertKnown(loser) ? `fertile` : `potentially fertile`} ${loser.mpreg && that.params.virginities !== anal ? `asspussy` : `pussy`} with cum, but ${winner.slaveName} grabs ${his2} ${hasBothArms(loser) ? `hands and pins them` : hasAnyArms(loser) ? `hand and pins it` : `neck firmly`} to keep ${him2} from complaining`}.`;
+				: `${loser.slaveName} tries to gesture a protest before ${winner.slaveName} fills ${his2} ${fertKnown(loser) ? `fertile` : `可能具有生育能力`} ${loser.mpreg && that.params.virginities !== anal ? `asspussy` : `pussy`} with cum, but ${winner.slaveName} grabs ${his2} ${hasBothArms(loser) ? `用手抓住并用别针固定` : hasAnyArms(loser) ? `用手抓住并用别针固定它` : `牢牢抓住脖子`} to keep ${him2} from complaining`}.`;
 
 			const virginitySpan = App.UI.DOM.makeElement("span", ``, ["virginity", "loss"]);
 
@@ -708,7 +708,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 					r.push(`${He}把${loser.slaveName}的背按回垫子上，强迫${his2} ${hasBothLegs(loser) ? `legs apart` : !hasAnyLegs(loser) ? `hips steady` : `leg aside`},`);
 
 					if (winner.fetish === "pregnancy") {
-						virginitySpan.append(`take ${his2} virginity.`);
+						virginitySpan.append(`夺走${his2}的童贞。`);
 						r.push(`并兴高采烈地利用你的规则来 `, virginitySpan);
 					} else {
 						virginitySpan.append(`突破了${his2}处女的阴道。`);
@@ -726,7 +726,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 				} else if (loser.anus === 0 && canDoAnal(loser)) {
 					r.push(`${canTalk(loser)
 						? `${loser.slaveName} 开始尖叫着抗议，要求停下 ${winner.slaveName} raping ${him2} pregnant, but ${winner.slaveName} grinds ${his2} face into the mat to shut ${him2} up`
-						: `${loser.slaveName} tries to gesture a protest before ${winner.slaveName} fills ${his2} ${fertKnown(loser) ? `fertile` : `potentially fertile`} pussy with cum, but ${winner.slaveName} grabs ${his2} ${hasBothArms(loser) ? `hands and pins them` : hasAnyArms(loser) ? `hand and pins it` : `neck firmly`} to keep ${him2} from complaining`}.`);
+						: `${loser.slaveName} tries to gesture a protest before ${winner.slaveName} fills ${his2} ${fertKnown(loser) ? `fertile` : `可能具有生育能力`} pussy with cum, but ${winner.slaveName} grabs ${his2} ${hasBothArms(loser) ? `用手抓住并用别针固定` : hasAnyArms(loser) ? `用手抓住并用别针固定它` : `牢牢抓住脖子`} to keep ${him2} from complaining`}.`);
 
 					if (winner.fetish === "buttslut" || (canPenetrate(winner) && canImpreg(loser, winner, !fertKnown(loser)) && loser.mpreg && winner.fetish === "pregnancy")) {
 						if (canDoVaginal(loser)) {
@@ -741,7 +741,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 							loser.counter.vaginal++;
 							V.vaginalTotal++;
 						} else {
-							r.push(`并发现只有一個 pristine 的肛门等待着 ${him}。尊重 ${his2} 的处女肛门，${he} 把输家拖到 ${his2} 的膝盖上进行口交。`);
+							r.push(`并发现只有一個 原始的 的肛门等待着 ${him}。尊重 ${his2} 的处女肛门，${he} 把输家拖到 ${his2} 的膝盖上进行口交。`);
 
 							seX(loser, oral, winner, 'penetrative');
 						}
@@ -803,7 +803,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 							seX(loser, anal, winner, 'penetrative');
 						} else {
-							r.push(`并发现只有一個 pristine 的肛门等待着 ${him}。尊重 ${his2} 的处女肛门，${he} 把输家拖到 ${his2} 的膝盖上进行口交。`);
+							r.push(`并发现只有一個 原始的 的肛门等待着 ${him}。尊重 ${his2} 的处女肛门，${he} 把输家拖到 ${his2} 的膝盖上进行口交。`);
 
 							seX(loser, oral, winner, 'penetrative');
 						}
@@ -857,7 +857,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 					r.push(`${He}把${loser.slaveName}的背按回垫子上，强迫${his2} ${hasBothLegs(loser) ? `legs apart` : !hasAnyLegs(loser) ? `hips steady` : `leg aside`},`);
 
 					if (winner.fetish === "pregnancy") {
-						virginitySpan.append(`take ${his2} virginity.`);
+						virginitySpan.append(`夺走${his2}的童贞。`);
 						r.push(`并兴高采烈地利用你的规则来 `, virginitySpan);
 					} else {
 						virginitySpan.append(`突破了${his2}处女的阴道。`);
@@ -920,7 +920,18 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 			App.Events.addParagraph(parent, r);
 
-			App.Events.addParagraph(parent, [...rape(), ...rapeEffects()]);
+			/* 宗教 mod：三种存在的战败处理不同（真天使分"飞升/未飞升"两态） */
+			const religionDefile = (typeof App !== "undefined" && App.Religion && typeof App.Religion.pitDefile === "function")
+				? App.Religion.pitDefile(loser, winner) : null;
+			if (religionDefile) {
+				App.Events.addParagraph(parent, religionDefile);
+			} else {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.pitVictoryLines === "function") {
+					const vicLines = App.Religion.pitVictoryLines(winner, loser);
+					if (vicLines) { App.Events.addParagraph(parent, vicLines); }
+				}
+				App.Events.addParagraph(parent, [...rape(), ...rapeEffects()]);
+			}
 
 			r = [];
 			if (winner.skill.combat < 60) {
@@ -949,60 +960,60 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 				const {he: he2, his: his2, him: him2, girl: girl2} = getPronouns(loser);
 
 				if (winner.sexualFlaw === "malicious") {
-					r.push(`${winner.slaveName}活着就是为了折磨和侵犯奴隶。${He}将${loser.slaveName}用于${his} `, App.UI.DOM.makeElement("span", `pleasure`, ["devotion",
+					r.push(`${winner.slaveName}活着就是为了折磨和侵犯奴隶。${He}将${loser.slaveName}用于${his} `, App.UI.DOM.makeElement("span", `愉悦`, ["devotion",
 						"inc"]), ` 凶狠地扇打 ${him2}，掐 ${him2} 直到 ${he} 流血，并向观众炫耀。`);
 
 					if (V.pit.audience !== "none") {
-						repSpan.append(`greatly enjoys`);
-						r.push(`The audience `, repSpan, ` the depraved spectacle.`);
+						repSpan.append(`非常享受`);
+						r.push(`观众 `, repSpan, `这堕落的场面。`);
 
 						repX(50, "pit", winner);
 					}
 
 					winner.devotion++;
 				} else if (winner.sexualFlaw === "abusive") {
-					r.push(`${winner.slaveName}活着就是为了虐待和侵犯奴隶。${He}将${loser.slaveName}用于${his} `, App.UI.DOM.makeElement("span", `pleasure`, ["devotion",
+					r.push(`${winner.slaveName}活着就是为了虐待和侵犯奴隶。${He}将${loser.slaveName}用于${his} `, App.UI.DOM.makeElement("span", `愉悦`, ["devotion",
 						"inc"]), ` 无情地强奸${him2}，抽打${him2}直到${he2}变成深紫红色，并向旁观者炫耀。`);
 
 					if (V.pit.audience !== "none") {
-						repSpan.append(`greatly enjoys`);
-						r.push(`The audience `, repSpan, ` the depraved spectacle.`);
+						repSpan.append(`非常享受`);
+						r.push(`观众 `, repSpan, `这堕落的场面。`);
 
 						repX(50, "pit", winner);
 					}
 
 					winner.devotion++;
 				} else if (winner.energy > 95) {
-					r.push(`${winner.slaveName} 不必假装愿意强奸奴隶 ${girl2}。${He} 使用 ${loser.slaveName} 用于 ${his}`, App.UI.DOM.makeElement("span", `pleasure,`, ["devotion",
+					r.push(`${winner.slaveName} 不必假装愿意强奸奴隶 ${girl2}。${He} 使用 ${loser.slaveName} 用于 ${his}`, App.UI.DOM.makeElement("span", `愉悦，`, ["devotion",
 						"inc"]), ` 摸索${him2}，亲吻${his2}不情愿的嘴，并向观众炫耀。`);
 
 					if (V.pit.audience !== "none") {
-						repSpan.append(`greatly enjoys`);
-						r.push(`The audience `, repSpan, ` the depraved spectacle.`);
+						repSpan.append(`非常享受`);
+						r.push(`观众 `, repSpan, `这堕落的场面。`);
 
 						repX(50, "pit", winner);
 					}
 
 					winner.devotion++;
 				} else if (winner.fetish === "sadist" && winner.fetishStrength > 60) {
-					r.push(`${winner.slaveName} 不必假装愿意虐待和侵犯奴隶 ${girl2}。${He} 使用 ${loser.slaveName} 用于 ${his}`, App.UI.DOM.makeElement("span", `pleasure`, ["devotion",
+					r.push(`${winner.slaveName} 不必假装愿意虐待和侵犯奴隶 ${girl2}。${He} 使用 ${loser.slaveName} 用于 ${his}`, App.UI.DOM.makeElement("span", `愉悦`, ["devotion",
 						"inc"]), ` 残忍地扇打 ${him2}，掐 ${him2} 直到 ${he} 流血，并向观众炫耀。`);
 
 					if (V.pit.audience !== "none") {
-						repSpan.append(`greatly enjoys`);
-						r.push(`The audience `, repSpan, ` the depraved spectacle.`);
+						repSpan.append(`非常享受`);
+						r.push(`观众 `, repSpan, `这堕落的场面。`);
 
 						repX(50, "pit", winner);
 					}
 
 					winner.devotion++;
 				} else if (winner.devotion > 75) {
-					r.push(`${winner.slaveName}被奴役得如此彻底，以至于${he} `, App.UI.DOM.makeElement("span", `enjoys`, ["devotion",
+					r.push(`${winner.slaveName}被奴役得如此彻底，以至于${he} `, App.UI.DOM.makeElement("span", `享受`, ["devotion",
 						"inc"]), ` 赢得战斗并强奸 ${loser.slaveName}。`);
 
 					if (V.pit.audience !== "none") {
-						repSpan.append(`greatly enjoys`);
-						r.push(`The audience `, repSpan, ` the depraved spectacle.`);
+						repSpan.append(`非常享受`);
+						r.push(`观众 `, repSpan, `这堕落的场面。`);
 
 						repX(50, "pit", winner);
 					}
@@ -1013,12 +1024,12 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 					if (V.pit.audience !== "none") {
 						repSpan.append(`enjoys`);
-						r.push(`The audience `, repSpan, ` the spectacle.`);
+						r.push(`观众 `, repSpan, `这场面。`);
 
 						repX(25, "pit", winner);
 					}
 				} else {
-					r.push(`${winner.slaveName}不情愿，只是机械地顶入，以避免受到惩罚。 ${He} `, App.UI.DOM.makeElement("span", `resents`, ["devotion",
+					r.push(`${winner.slaveName}不情愿，只是机械地顶入，以避免受到惩罚。 ${He} `, App.UI.DOM.makeElement("span", `怨恨`, ["devotion",
 						"dec"]), ` 必须战斗和交配。`);
 
 					if (V.pit.audience !== "none") {
@@ -1041,7 +1052,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 				r.push(...winnerEffects(), ...loserEffects());
 
 				if (loser.fetish !== "masochist" && loser.fetish !== "humiliation" && loser.sexualFlaw !== "self hating" && loser.relationship && loser.relationship < 5 && winner.ID === loser.relationshipTarget) {
-					r.push(`战斗和强奸有 `, App.UI.DOM.makeElement("span", `damaged`, ["relationship",
+					r.push(`战斗和强奸有 `, App.UI.DOM.makeElement("span", `受损`, ["relationship",
 						"dec"]), ` 奴隶之间的关系。`);
 				}
 
@@ -1052,7 +1063,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 					const r = [];
 
 					if (winner.rivalry && loser.ID === winner.rivalryTarget) {
-						r.push(`${He} `, App.UI.DOM.makeElement("span", `relishes`, ["devotion",
+						r.push(`${He} `, App.UI.DOM.makeElement("span", `享受`, ["devotion",
 							"inc"]), `有机会虐待${he}所厌恶的${loser.slaveName}。`);
 
 						winner.devotion += 5;
@@ -1060,7 +1071,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 						if (winner.devotion > 20) {
 							r.push(`${He}接受不得不虐待${loser.slaveName}，并打算之后补偿${him2}。`);
 						} else {
-							r.push(`${He} `, App.UI.DOM.makeElement("span", `hates`, ["devotion",
+							r.push(`${He} `, App.UI.DOM.makeElement("span", `憎恨`, ["devotion",
 								"dec"]), ` 不得不虐待 ${loser.slaveName}。`);
 
 							winner.devotion -= 10;
@@ -1069,7 +1080,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 						if (winner.devotion > 20) {
 							r.push(`${He} 接受必须虐待 ${his} ${relativeTerm(winner, loser)}, ${loser.slaveName}，并计划之后向 ${him2} 补偿。`);
 						} else {
-							r.push(`${He} `, App.UI.DOM.makeElement("span", `hates`, ["devotion",
+							r.push(`${He} `, App.UI.DOM.makeElement("span", `憎恨`, ["devotion",
 								"dec"]), `不得不虐待${his} ${relativeTerm(winner, loser)}，${loser.slaveName}。`);
 
 							winner.devotion -= 10;
@@ -1077,7 +1088,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 					}
 
 					if (winner.fetish === "sadist" && winner.fetishStrength > 90 && winner.sexualFlaw !== "malicious" && winner.devotion > 20) {
-						r.push(`${He} noticed something while ${he} was raping ${loser.slaveName}; watching the way ${he2} 痛苦地扭动身体竟有种奇怪的满足感，因为 ${he} was making ${him2} suffer. ${winner.slaveName} cums powerfully at the mere thought; ${he} has become `, App.UI.DOM.makeElement("span", `对施加痛苦和折磨性成瘾。`, ["noteworthy"]));
+						r.push(`${He} noticed something while ${he} was raping ${loser.slaveName}; watching the way ${he2} 痛苦地扭动身体竟有种奇怪的满足感，因为 ${he} was making ${him2}受苦。${winner.slaveName} cums powerfully at the mere thought; ${he} has become `, App.UI.DOM.makeElement("span", `对施加痛苦和折磨性成瘾。`, ["noteworthy"]));
 
 						winner.sexualFlaw = "malicious";
 					} else if (winner.fetish === "masochist" && winner.fetishStrength > 90 && winner.sexualFlaw !== "self hating" && winner.devotion < 20) {
@@ -1085,11 +1096,11 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 						winner.sexualFlaw = "self hating";
 					} else if (winner.fetish === "dom" && winner.fetishStrength > 90 && winner.sexualFlaw !== "abusive" && winner.devotion > 20) {
-						r.push(`${He} noticed something while ${he} was raping ${loser.slaveName}; watching the way ${he2} cowered before ${hasAnyArms(winner) ? `${his} raised palm` : `${him}`} 竟有种奇特的满足感，伴随每次用力抽插而来的痛苦呻吟也是如此。 ${winner.slaveName} cums powerfully at the mere thought; ${he} has become `, App.UI.DOM.makeElement("span", `性虐待成性，从强迫 ${himself} 与其他奴隶发生关系的刺激中获得快感。`, ["noteworthy"]));
+						r.push(`${He} noticed something while ${he} was raping ${loser.slaveName}; watching the way ${he2} 躲在后面 ${hasAnyArms(winner) ? `${his} raised palm` : `${him}`} 竟有种奇特的满足感，伴随每次用力抽插而来的痛苦呻吟也是如此。 ${winner.slaveName} cums powerfully at the mere thought; ${he} has become `, App.UI.DOM.makeElement("span", `性虐待成性，从强迫 ${himself} 与其他奴隶发生关系的刺激中获得快感。`, ["noteworthy"]));
 
 						winner.sexualFlaw = "abusive";
 					} else if (winner.behavioralFlaw === "none" && random(1, 100) < 5 && winner.devotion < 20) {
-						r.push(`${He} 开始行动 `, App.UI.DOM.makeElement("span", `oddly`, ["flaw",
+						r.push(`${He} 开始行动 `, App.UI.DOM.makeElement("span", `奇怪地`, ["flaw",
 							"gain"]), `在战斗之后；不得不殴打并强奸另一个奴隶可能影响了${him}的心理状态。`);
 
 						winner.behavioralFlaw = "odd";
@@ -1100,27 +1111,27 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 				/** @returns {Array<string|HTMLElement>} */
 				function loserEffects() {
-					const trustSpan = App.UI.DOM.makeElement("span", `fears`, ["trust", "dec"]);
+					const trustSpan = App.UI.DOM.makeElement("span", `恐惧`, ["trust", "dec"]);
 
 					const r = [];
 
 					if (loser.sexualFlaw === "self hating") {
-						r.push(`${loser.slaveName} 感觉 ${he2} `, App.UI.DOM.makeElement("span", `deserved this.`, ["devotion",
+						r.push(`${loser.slaveName} 感觉 ${he2} `, App.UI.DOM.makeElement("span", `罪有应得。`, ["devotion",
 							"inc"]));
 
 						loser.devotion += 5;
 					} else if (loser.fetish === "masochist" && loser.fetishStrength > 60 && loser.fetishKnown) {
-						r.push(`${loser.slaveName} `, App.UI.DOM.makeElement("span", `gets off`, ["devotion",
+						r.push(`${loser.slaveName} `, App.UI.DOM.makeElement("span", `达到高潮`, ["devotion",
 							"inc"]), ` 因遭到殴打和猥亵。`);
 
 						loser.devotion += 5;
 					} else if (loser.fetish === "humiliation" && loser.fetishStrength > 60 && loser.fetishKnown) {
-						r.push(`${loser.slaveName} `, App.UI.DOM.makeElement("span", `enjoys`, ["devotion",
+						r.push(`${loser.slaveName} `, App.UI.DOM.makeElement("span", `享受`, ["devotion",
 							"inc"]), `公开被殴打和强奸的屈辱。`);
 
 						loser.devotion += 5;
 					} else if (loser.devotion < 50) {
-						r.push(`${loser.slaveName} `, App.UI.DOM.makeElement("span", `resents`, ["devotion",
+						r.push(`${loser.slaveName} `, App.UI.DOM.makeElement("span", `怨恨`, ["devotion",
 							"dec"]), ` 被殴打和猥亵，并且 `, trustSpan, ` 这还会再次发生。`);
 
 						loser.devotion -= 10;
@@ -1128,7 +1139,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 					}
 
 					if (loser.rivalry && winner.ID === loser.rivalryTarget) {
-						r.push(`${He2} is `, App.UI.DOM.makeElement("span", `embarrassed`, ["devotion",
+						r.push(`${He2} is `, App.UI.DOM.makeElement("span", `尴尬`, ["devotion",
 							"dec"]), `通过输给并被 ${winner.slaveName} 强奸，而 ${he2} 不喜欢 ${winner.slaveName}，以及`, trustSpan, ` 这还会再次发生。`);
 
 						loser.devotion -= 10;
@@ -1137,7 +1148,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 						if (loser.devotion > 20) {
 							r.push(`${He2} 接受 ${winner.slaveName} 必须强奸 ${him2}。`);
 						} else {
-							r.push(`${He2} `, App.UI.DOM.makeElement("span", `hates`, ["devotion",
+							r.push(`${He2} `, App.UI.DOM.makeElement("span", `憎恨`, ["devotion",
 								"dec"]), `不得不接受来自${winner.slaveName}的强奸，和`, trustSpan, ` 这还会再次发生。`);
 
 							loser.devotion -= 10;
@@ -1145,11 +1156,11 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 						}
 					} else if (areRelated(loser, winner)) {
 						if (loser.devotion > 20) {
-							r.push(`${He2} accepts ${his} ${relativeTerm(loser, winner)}, ${winner.slaveName}, having to rape ${him2}, but ${he2} `, trustSpan, ` 这还会再次发生。`);
+							r.push(`${He2} 接受 ${his} ${relativeTerm(loser, winner)}, ${winner.slaveName}, 必须强奸 ${him2}, 但 ${he2}`, trustSpan, ` 这还会再次发生。`);
 
 							loser.trust -= 10;
 						} else {
-							r.push(`${He2} `, App.UI.DOM.makeElement("span", `hates`, ["devotion",
+							r.push(`${He2} `, App.UI.DOM.makeElement("span", `憎恨`, ["devotion",
 								"dec"]), ` 必须接受来自 ${his} ${relativeTerm(loser, winner)}, ${winner.slaveName}, 和 的强奸。`, trustSpan, ` 这还会再次发生。`);
 
 							loser.devotion -= 10;
@@ -1162,7 +1173,7 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 							"gain"]));
 						loser.sexualFlaw = "self hating";
 					} else if (loser.behavioralFlaw === "none" && random(1, 100) < 5 && loser.devotion < 20) {
-						r.push(`${He2} 开始行动 `, App.UI.DOM.makeElement("span", `oddly`, ["flaw",
+						r.push(`${He2} 开始行动 `, App.UI.DOM.makeElement("span", `奇怪地`, ["flaw",
 							"gain"]), ` 战斗之后；失败和被强奸可能对 ${him2} 的心理造成了影响。`);
 
 						loser.behavioralFlaw = "odd";

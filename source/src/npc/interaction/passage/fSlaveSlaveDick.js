@@ -12,7 +12,7 @@ App.Interact.fSlaveSlaveDickChoosePartner = class extends App.Interact.BaseChoos
 
 	renderDetail(candidate, container) {
 		if (canImpreg(candidate, this.slave)) {
-			App.UI.DOM.appendNewElement("span", container, ` Fertile`, ["green"]);
+			App.UI.DOM.appendNewElement("span", container, ` 易孕`, ["green"]);
 		}
 	}
 };
@@ -86,7 +86,7 @@ App.Interact.fSlaveSlaveDick = function(slave, rapist) {
 	} else if (tooBigBreasts(slave)) {
 		r.push(`${his} 的乳房重量将 ${him} 无助地压在原地`);
 	} else if (tooBigButt(slave)) {
-		r.push(`${His}巨大的屁股将 ${his}的骨盆进一步向上推，看起来就像 ${he}在试图 fucking 空气。`);
+		r.push(`${His}巨大的屁股将 ${his}的骨盆进一步向上推，看起来就像 ${he}在试图fuck空气。`);
 	} else if (tooBigDick(slave)) {
 		r.push(`${His} 的巨大阴茎显然会是个挑战。`);
 	} else if (tooBigBalls(slave)) {
@@ -646,7 +646,7 @@ App.Interact.fSlaveSlaveDick = function(slave, rapist) {
 			}
 		}
 
-		if (incestMood === "Top" || incestMood === "二者" || !(isIncest)) {
+		if (incestMood === "Top" || incestMood ==="Both" || !(isIncest)) {
 			if (rapist.fetishKnown === 1) {
 				if (rapist.fetish === Fetish.SUBMISSIVE) {
 					r.push(`${rapist.slaveName}通常更喜欢在某个有`);
@@ -671,7 +671,7 @@ App.Interact.fSlaveSlaveDick = function(slave, rapist) {
 					} else {
 						r.push(`${dickSize} erection`);
 					}
-					r.push(`tied before ${him2}. 也许 ${he2} can delude ${himself2} 误以为这是针对⟦0⟧的否认扮演游戏 ${himself2} 并享受这具人肉假阳具，或者也许并不。`);
+					r.push(`tied before ${him2}. 也许 ${he2} can delude ${himself2} 误以为这是针对的否认扮演游戏 ${himself2} 并享受这具人肉假阳具，或者也许并不。`);
 				} else if (rapist.fetish === "sadist") {
 					r.push(`${rapist.slaveName} 是个虐待狂，看到一个人造阴茎绑在城镇上供 ${him2} 滥用和享受，让 ${him2} 几乎兴奋得喘不过气来。${he2} 对你充满虔诚的狂喜表情清楚地表明，${he2} 会享受 ${himself2}，不管过程如何`);
 					if (slave.clit >= 4) {

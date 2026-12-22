@@ -26,12 +26,12 @@ App.Desc.Player.pNotesButt = function(PC = V.PC) {
 					if (V.PC.buttImplant >= 1) {
 						r.push(`你的下身紧身裙也被迫围绕着你巨大的臀部拉伸，使得植入物变得非常明显。由于你的前部和后部都在努力从你那有弹性的裙子中挣脱出来，所以其中一部分经常会露出来。`);
 					} else {
-						r.push(`你的妓女裙也被迫围绕着你巨大的臀部拉伸，弯腰几乎是在邀请裙子一直滑到你的臀部。由于你前后都努力摆脱这件伸缩裙，通常会有一边或另一边露出来。`);
+						r.push(`你的妓女裙被迫紧紧裹住你那硕大的臀部，每当你弯下腰时，裙子便不由自主地向上滑动，直至露出你那丰满的臀部。前后都被这件伸缩裙紧紧束缚着，你不断挣扎着想要摆脱它，结果往往是裙边的一边或另一边不可避免地从你身体上滑落，暴露在空气中。`);
 					}
 				} else if (V.PC.butt >= 4) {
 					r.push(`你巨大的臀部几乎从你荡妇裙的底部溢出。`);
 				} else if (V.PC.butt >= 3) {
-					r.push(`你的 slutty 裙子被你丰满的屁股撑开了。`);
+					r.push(`你的性感短裙被你丰满的屁股撑开了。`);
 				}
 			} else {
 				if (V.PC.butt >= 5) {
@@ -43,7 +43,7 @@ App.Desc.Player.pNotesButt = function(PC = V.PC) {
 				} else if (V.PC.butt >= 4) {
 					r.push(`你的巨大臀部从你那淫荡的裤子顶部溢出。`);
 				} else if (V.PC.butt >= 3) {
-					r.push(`你的 slutty 裤子被你丰满的屁股撑开了。`);
+					r.push(`你的性感裤子被你丰满的屁股撑开了。`);
 				}
 			}
 		} else {
@@ -64,7 +64,7 @@ App.Desc.Player.pNotesButt = function(PC = V.PC) {
 						r.push(`你的雀斑在下背部和臀部裂谷处尤其密集。`);
 					}
 				} else {
-					r.push(`你的屁股完全吞没了你那条 slutty 短裤。你看起来像是穿着一条丁字裤，露出你的`);
+					r.push(`你的屁股完全吞没了你那条性感短裤。你看起来像是穿着一条丁字裤，露出你的`);
 					if (V.PC.markings === "freckles") {
 						r.push(`freckled`);
 					} else if (V.PC.markings === "heavily freckled") {
@@ -78,14 +78,14 @@ App.Desc.Player.pNotesButt = function(PC = V.PC) {
 					}
 				}
 			} else if (V.PC.butt >= 4) {
-				r.push(`你邋遢的短裤被你的臀部塞得满满的。你臀部的一半实际上在短裤里，另一半则 scandalously 地鼓了出来。`);
+				r.push(`你邋遢的短裤被你的臀部塞得满满的。你臀部的一半实际上在短裤里，另一半则 明显地 地鼓了出来。`);
 				if (V.PC.markings === "freckles") {
 					r.push(`你的下背部点缀着淡淡的雀斑，还有一道深谷般的臀沟。`);
 				} else if (V.PC.markings === "heavily freckled") {
 					r.push(`你的雀斑在下背部和臀沟的沟壑处尤其密集。`);
 				}
 			} else if (V.PC.butt >= 3) {
-				r.push(`你那 slutty 短裤被你丰满的臀部拉扯得紧紧的。它从每一个可能的缝隙中溢出。`);
+				r.push(`你那露骨的短裤被你丰满的臀部拉扯得紧紧的。它从每一个可能的缝隙中溢出。`);
 				if (V.PC.markings === "freckles") {
 					r.push(`你的下背部沿着臀缝分布着浅浅的雀斑。`);
 				} else if (V.PC.markings === "heavily freckled") {
@@ -104,7 +104,7 @@ App.Desc.Player.pNotesButt = function(PC = V.PC) {
 					if (V.PC.buttImplant >= 1) {
 						r.push(`你的定制苏格兰短裙也被迫在你巨大的臀部周围绷紧，使植入物相当明显。由于你的前面和后面都在努力挣脱这束缚的布料，其中一个或另一个探出来并不罕见。`);
 					} else {
-						r.push(`你的定制苏格兰短裙也被迫在你巨大的臀部周围绷紧，弯腰简直就是让它一路缩到腰胯。由于你的前面和后面都在挣扎着从紧绷的布料中挣脱，其中一处探出来并不罕见。`);
+						r.push(`你的定制苏格兰短裙被迫紧紧勒在你那巨大的臀部上，每一次弯腰都让布料几乎滑到你的胯骨处。你前襟与后襟都在拼命挣扎着从那束缚的布料中挣脱，时常会有一边的布料被撑开，露出你那被布料摩擦得发红的肌肤。`);
 					}
 				} else if (V.PC.butt >= 4) {
 					r.push(`你硕大的臀部几乎从定制苏格兰裙的下摆溢出来。`);

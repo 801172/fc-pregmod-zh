@@ -65,11 +65,11 @@ App.Corporate.writeLedger = function(ledger, week) {
 		const tbody = App.UI.DOM.appendNewElement('tbody', table);
 		createRow(tbody, "td", "Revenue", ledger.revenue);
 		if (V.cheatMode && ledger.foreignRevenue > 0) {
-			createRow(tbody, "td", "Including Neighbor Bonus", ledger.foreignRevenue);
+			createRow(tbody, "td", "包括邻近加成", ledger.foreignRevenue);
 		}
-		createRow(tbody, "td", "Operating Expenses", forceNeg(ledger.operations));
-		createRow(tbody, "td", "Slave Expenses", forceNeg(ledger.slaves));
-		createRow(tbody, "td", "Asset Expenses", forceNeg(ledger.development));
+		createRow(tbody, "td", "运营费用", forceNeg(ledger.operations));
+		createRow(tbody, "td", "奴隶费用", forceNeg(ledger.slaves));
+		createRow(tbody, "td", "资产费用", forceNeg(ledger.development));
 		if (V.cheatMode) {
 			createRow(tbody, "td", `经济${ledger.economicBoost < 0 ? "Expenses" : "Windfall"}`, ledger.economicBoost);
 		}
@@ -88,8 +88,8 @@ App.Corporate.writeLedger = function(ledger, week) {
 
 		createRow(tbody, "th", "Totals");
 		createRow(tbody, "td", "Liquidity", App.Corporate.getStored("Cash"), V.cheatMode ? makeCheatTextbox(App.Corporate.getStored("Cash")) : undefined);
-		createRow(tbody, "td", "Corporate Value", App.Corporate.calculateValue());
-		createRow(tbody, "td", "Dividend for Payout", App.Corporate.getStored("Dividend"), `Pays out on ${asDateString(V.week + V.dividendTimer, -1)},
+		createRow(tbody, "td", "公司价值", App.Corporate.calculateValue());
+		createRow(tbody, "td", "分红支付", App.Corporate.getStored("Dividend"), `Pays out on ${asDateString(V.week + V.dividendTimer, -1)},
 			${V.dividendTimer === 1	? `the end of this week` : `in ${V.dividendTimer} weeks`}
 		`);
 

@@ -41,13 +41,13 @@ App.Events.REFIBoobslut = class REFIBoobslut extends App.Events.BaseEvent {
 		t.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, subSlave, true), "."));
 		t.push(`这意味着在你吃工作午餐时，${he2}就坐在你旁边桌沿上，以至于`);
 		if (subSlave.belly >= 100000) {
-			t.push(`a nipple is`);
+			t.push(`一个乳头是`);
 		} else {
-			t.push(`${his2} nipples are`);
+			t.push(`${his2}的乳头是`);
 		}
 		t.push(`恰好位于嘴部高度。每当你感到口渴，你就凑过去`);
 		if (subSlave.nipples === "partially inverted" || subSlave.nipples === "inverted") {
-			t.push(`over, pop one out,`);
+			t.push(`结束了，拔出一个，`);
 		} else if (subSlave.nipples === "fuckable") {
 			t.push(`俯身，将舌头深深探入，`);
 		} else {
@@ -109,7 +109,7 @@ App.Events.REFIBoobslut = class REFIBoobslut extends App.Events.BaseEvent {
 			}
 			t.push(`${him}周围弥漫着明显的情欲气息。`);
 		}
-		t.push(`看来在你喝着的时候，${he}路过了`, contextualIntro(eventSlave, subSlave), `and found the`);
+		t.push(`看来在你喝着的时候，${he}路过了`, contextualIntro(eventSlave, subSlave), `并发现`);
 		if (canSee(eventSlave)) {
 			t.push(`sight`);
 		} else {
@@ -141,7 +141,7 @@ App.Events.REFIBoobslut = class REFIBoobslut extends App.Events.BaseEvent {
 						t.push(`${He} 是哑巴，所以 ${he} 用手势请求你给予乳头高潮。`);
 					}
 				} else {
-					t.push(`${He} can't form`);
+					t.push(`${He} 无法形成`);
 					if (!hasAnyArms(eventSlave)) {
 						t.push(`有言语能力但没有双手，因此 ${him} 花费了很长时间才艰难地表达出 ${he} 也想体验乳头高潮的愿望。`);
 					} else {
@@ -185,14 +185,14 @@ App.Events.REFIBoobslut = class REFIBoobslut extends App.Events.BaseEvent {
 				if (V.PC.boobs >= 300) {
 					t.push(`你，${his} 的背部紧贴着你的乳房并折磨`);
 				} else {
-					t.push(`you, and torment`);
+					t.push(`你，以及折磨`);
 				}
 			}
 			t.push(`${his} 胸部直到 ${he} 接近高潮。然后你得到 ${him} 上`);
 			if (hasBothLegs(eventSlave)) {
 				t.push(`${his} knees`);
 			} else {
-				t.push(`the floor`);
+				t.push(`地板`);
 			}
 			t.push(`并把${him}推向边缘，用`);
 			if (V.PC.dick !== 0) {
@@ -253,12 +253,12 @@ App.Events.REFIBoobslut = class REFIBoobslut extends App.Events.BaseEvent {
 			t = [];
 			t.push(`好的奴隶会根据主人的意愿而兴奋，而不是他们自己的愚蠢倾向。你在 ${he}能表达 ${his}对乳头游戏的兴趣之前叫来 ${eventSlave.slaveName}，`);
 			if (canDoVaginal(eventSlave) || (eventSlave.dick > 0 && !(eventSlave.chastityPenis))) {
-				t.push(`and let ${him} masturbate while`);
+				t.push(`并让 ${him} 在`);
 				if (V.PC.dick === 0) {
-					t.push(`eating you out,`);
+					t.push(`吃你阴茎,`);
 					seX(eventSlave, "oral", V.PC, "vaginal");
 				} else {
-					t.push(`sucking you off,`);
+					t.push(`吸你阴茎时，`);
 					seX(eventSlave, "oral", V.PC, "penetrative");
 				}
 				t.push(`将非哺乳性交与快感联系起来。`);

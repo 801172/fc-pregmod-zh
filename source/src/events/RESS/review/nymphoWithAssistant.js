@@ -24,7 +24,7 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 		} = getPronouns(eventSlave);
 		const belly = bellyAdjective(eventSlave);
 		const PC = V.PC;
-		const {himA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {himA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		App.Events.drawEventArt(node, eventSlave);
 
@@ -43,9 +43,9 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 		} else {
 			r.addToLast(`, on`);
 			if (hasAllLimbs(eventSlave)) {
-				r.push(`all fours`);
+				r.push(`四肢着地`);
 			} else {
-				r.push(`the ground`);
+				r.push(`地面`);
 			}
 		}
 		r.push(`在房间中央，四周都是机器 ${him}。${He} 有`);
@@ -53,16 +53,16 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 			if (eventSlave.vagina > 2) {
 				r.push(`两个巨大的 dildo 正在 ${his} 张开的 cunt,`);
 			} else if (eventSlave.vagina > 1) {
-				r.push(`一个大型 dildo 正在 working ${his} 阴道,`);
+				r.push(`一个大型性玩具正在 ${his} 阴道,`);
 			} else if (eventSlave.vagina > 0) {
-				r.push(`一个 dildo 正在 working ${his} 紧致的阴道,`);
+				r.push(`一个 假阴茎 正在 运作 ${his} 紧致的阴道,`);
 			}
 		}
 		if (canDoAnal(eventSlave)) {
 			if (eventSlave.anus > 2) {
 				r.push(`两个巨大的 dildo 正在 fucking ${his} 巨大的 butthole,`);
 			} else if (eventSlave.anus > 1) {
-				r.push(`一个大型 dildo 正在 fucking ${his} 肛门,`);
+				r.push(`一个大型性玩具正在插入 ${his} 的肛门,`);
 			} else if (eventSlave.anus > 0) {
 				r.push(`一个 dildo 正在 fucking ${his} 紧致的屁股,`);
 			}
@@ -76,9 +76,9 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 			r.push(`有一对在进出${his}的乳头,`);
 		}
 		if (hasAnyArms(eventSlave)) {
-			r.push(`is performing`);
+			r.push(`正在表演`);
 			if (!hasBothArms(eventSlave)) {
-				r.push(`a frantic handjob,`);
+				r.push(`疯狂的手淫，`);
 			} else {
 				r.push(`同时给两侧各打一次手枪，`);
 			}
@@ -93,7 +93,7 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 		if (eventSlave.skill.oral >= 60) {
 			r.push(`并且正利用 ${his} 出色的口交技巧再为两人口交。`);
 		} else if (eventSlave.skill.oral > 30) {
-			r.push(`and is taking a throatfuck from one more.`);
+			r.push(`还被又一个人操着喉咙。`);
 		} else {
 			r.push(`并正在给最后一个做口交。`);
 		}
@@ -107,13 +107,13 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 		}
 		r.push(`—— ${he} 试图微笑`);
 		if (hasAnyArms(eventSlave)) {
-			r.push(`and wave`);
+			r.push(`和波浪`);
 		}
 		r.addToLast(`.`);
 		r.toParagraph();
 		r.push(`多声部个人助理的来源变得清晰了：可能是由于不可救药的${eventSlave.slaveName}的要求，你诱人的个人助理正在为每台机器发声。当这个性欲旺盛的自慰者试图微笑`);
 		if (hasAnyArms(eventSlave)) {
-			r.push(`and wave`);
+			r.push(`和波浪`);
 		}
 		r.addToLast(`，简直是一片此起彼伏的“回去干活，婊子”“少笑，多吸”“受着吧，贱货”等等。${V.assistant.name}又一次在你耳边轻笑。“要加入吗，${properTitle()}？我确信我们能在哪儿腾出位置。”`);
 
@@ -122,7 +122,7 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 		const _cumSlaves = cumSlaves().filter(s => isSlaveAvailable(s) && canPenetrate(s)); // add additional filters
 		App.Events.addResponses(node, [
 			new App.Events.Result(`不，旁观，然后和${him}一起放松`, spectate),
-			new App.Events.Result(`Tour ${his} holes`, tour, virginityWarning()),
+			new App.Events.Result(`探索 ${his} 的洞`, tour, virginityWarning()),
 			_cumSlaves.length >= 5
 				? new App.Events.Result(`用奶牛场的榨精机替换这些机器`, replace, virginityWarning())
 				: new App.Events.Result(),
@@ -163,9 +163,9 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 			if (V.PC.dick === 0) {
 				r.push(`a strap-on.`);
 			} else {
-				r.push(`your dick.`);
+				r.push(`你的阴茎。`);
 			}
-			r.push(`不过，你此刻并不觉得特别有礼貌。 ${eventSlave.slaveName} writhes in anguish when ${he} 感到另一根阴茎强行挤过 ${his} 嘴唇上。 ${He} 试图放松却失去控制并抽搐起来; 深喉操弄毫不留情地继续，很快 ${he} is gagging desperately. Each of ${his} 洞都依次受到同样的对待; all ${he} 所能做的回应只是在原地扭来扭去，每当 ${his} mouth isn't totally full. ${He} has become <span class="devotion inc">more submissive to you.</span>`);
+			r.push(`不过，你此刻并不觉得特别有礼貌。 ${eventSlave.slaveName} 在痛苦中扭动，当 ${he} 感受到另一根阴茎强行挤过 ${his} 嘴唇时。 ${He} 试图放松却失去控制并抽搐起来；深喉操弄毫不留情地继续，很快 ${he} 就开始拼命干呕。${his} 每个洞都依次受到同样的对待；所有 ${he} 能做的回应只是在原地扭来扭去，每当 ${his} 嘴巴没有完全被填满时。${He} 已经变得 <span class="devotion inc"> 更加顺从于你。</span>`);
 			r.push(VCheck.Both(eventSlave, 1));
 			eventSlave.devotion += 4;
 			if (V.seeStretching === 1 && eventSlave.vagina === 1 && canDoVaginal(eventSlave)) {
@@ -196,7 +196,7 @@ App.Events.RESSNymphoWithAssistant = class RESSNymphoWithAssistant extends App.E
 		/** @returns {ContainerT} */
 		function replace() {
 			const r = new SpacedTextAccumulator();
-			r.push(`Some minutes later ${eventSlave.slaveName} 感觉到其中一根假阳具缩回，便扭动着表示抗议。 ${He}'s not long disappointed, though, as ${he} immediately feels it replaced by a turgid dick. You and ${V.assistant.name} stage-manage, and it isn't easy. Getting all the cocks into ${him} requires some creative choreography; 且不说即便是 ${his} well-used holes, it's hard just figuring out where everyone ought to stand. The cockmilked slaves are used to coming fast, and they do here, too, so there's also the necessity of switching them out periodically. Eventually you tire of the amusement and direct the Dairy bitches to clean up, which is no mean job, since ${eventSlave.slaveName} is by now lying in a pool of sweat and cum. But mostly cum. Despite the mess, everyone <span class="devotion inc">enjoys</span> themselves immensely.`);
+			r.push(`几分钟后，${eventSlave.slaveName} 感觉到其中一根假阳具缩回，便扭动着表示抗议。${He} 并没有等太久，因为 ${he} 立刻感觉到它被一根勃起的阴茎所取代。你和 ${V.assistant.name} 负责协调，这并不容易。要把所有阴茎都放进 ${him} 体内需要一些创意的编排；更不用说即便是 ${his} 那些经常被使用的洞穴，也很难弄清楚每个人应该站在哪里。被乳头挤奶的奴隶习惯于迅速射精，他们在这里也是如此，因此也需要定期更换他们。最终你对这种乐趣感到厌倦，命令乳牛女仆们清理现场，这可不是一件轻松的工作，因为 ${eventSlave.slaveName} 此时已经躺在汗水和精液的池子里了。但主要是精液。尽管场面混乱，但每个人 <span class="devotion inc"> 都 </span> 享受得非常尽兴。`);
 			if (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) {
 				r.push(`${He}肯定<span class="virginity loss">不再是处女了。</span>`);
 				eventSlave.vagina += 1;

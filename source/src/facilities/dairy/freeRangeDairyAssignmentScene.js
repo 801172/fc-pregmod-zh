@@ -47,7 +47,7 @@ App.Facilities.Dairy.freeRangeAssignmentScene = function(slave) {
 			}
 		} else if (slave.fetish === "pregnancy" && V.dairyPregSetting === 1) {
 			aroused = true;
-			r.push(`自动受孕装置目前处于活动状态。它们并不是在工业模式下运行，而是在更温和的模式下运行。每头可育的母牛的阴道里都插着一个连接在机械臂上的 dildo。这些 dildo 的尺寸范围很广。有些 dildo 很小，专门用于刺激敏感区域。其他母牛似乎更喜欢前臂长度的马阴茎，以获得更强烈的刺激。自动插入的速度也各不相同，但所有装置都会完全填满奴隶，确保一滴精液都不会漏出。有些母牛现在正在睡觉，它们各自的刺激器舒适地深埋在阴道中，将精液保留在正确的位置。每当一头母牛达到高潮时， sodomizers 可以以荒谬的速度插入，以促进受孕。看到所有这些可爱的孕肚，让${slave.slaveName}感到兴奋。`);
+			r.push(`自动受孕装置目前处于活动状态。它们并不是在工业模式下运行，而是在更温和的模式下运行。每头可育母牛的阴道里都插着一个连接在机械臂上的dildo。这些dildo的尺寸范围很广。有些dildo很小，专门用于刺激敏感区域。其他母牛似乎更喜欢前臂长度的马阴茎，以获得更强烈的刺激。自动插入的速度也各不相同，但所有装置都会完全填满奴隶，确保一滴精液都不会漏出。有些母牛现在正在睡觉，它们各自的刺激器舒适地深埋在阴道中，将精液保留在正确的位置。每当一头母牛达到高潮时，sodomizers可以以荒谬的速度插入，以促进受孕。看到所有这些可爱的孕肚，让${slave.slaveName}感到兴奋。`);
 			if (slave.sexualFlaw === "breeder" && potentiallyFertile) {
 				r.push(`${He} 也迫不及待地想要受孕。`);
 			}
@@ -84,7 +84,7 @@ App.Facilities.Dairy.freeRangeAssignmentScene = function(slave) {
 				if (cow.prostate !== 0) {
 					r.push(`${His2} 的肛门紧贴着 ${his2} 肛门处的假阴茎。自动肛交器加速运转，为 ${his2} 的前列腺提供有力的撞击。`);
 				} else {
-					r.push(`${He2} 没有 prostate，所以自动 sodomizer 被迫无情地猛击 ${him2} 以让 ${him2} 精液射出。`);
+					r.push(`${He2} 没有 前列腺，所以自动 施虐者 被迫无情地猛击 ${him2} 以让 ${him2} 精液射出。`);
 				}
 			} else if (V.MilkmaidID !== 0 && (S.Milkmaid.dick > 4 || S.Milkmaid.clit > 4) && canPenetrateAny(S.Milkmaid) && canDoAnal(cow)) {
 				r.push(`${S.Milkmaid.slaveName}迅速上前，插入${his2}的后庭，强力将${him2}推过高潮的边缘。`);
@@ -201,7 +201,7 @@ App.Facilities.Dairy.freeRangeAssignmentScene = function(slave) {
 	}
 	App.Events.addParagraph(node, r);
 	r = [];
-	r.push(`挤奶椅附带一个小型屏幕，为奶牛提供精神刺激。当然，内容非常色情。它还包括对正在挤奶的奶牛或其身体孔洞被插入的特写直播。${slave.slaveName} 选择 ${his} 喜欢的节目`);
+	r.push(`挤奶椅附带一个小型屏幕，为奶牛提供精神刺激。当然，内容极其色情，充满了令人羞耻的细节。它还包括对正在被挤奶的奶牛，或是其身体孔洞被强行插入的特写直播，画面中充满了黏液、喘息与挣扎。${slave.slaveName} 选择 ${his} 喜欢的节目`);
 	if (canSee(slave)) {
 		r.push(`to watch.`);
 	} else if (canHear(slave)) {
@@ -231,7 +231,7 @@ App.Facilities.Dairy.freeRangeAssignmentScene = function(slave) {
 	} else if (slave.fetish === "buttslut") {
 		r.push(`被肛交。`);
 		if (V.dairyStimulatorsSetting === 1) {
-			r.push(`乳制品刺激器与视频同步。自动肛交器的推动力与视频中阴茎或假阴茎的推动力完全相同。${slave.slaveName}对这种先进的色情内容感到震惊。感觉就像视频中被强奸的那个人就是${him}。`);
+			r.push(`乳制品刺激器与视频完全同步。自动肛交器以与视频中阴茎或假阴茎完全一致的方式进行着粗暴的插入与抽插。${slave.slaveName}被这种高度逼真的色情内容震惊得说不出话来。那种感觉就像是视频中被轮奸的那个人，其实就是自己——${him}。`);
 		}
 	} else if (slave.fetish === "dom") {
 		r.push(`支配着他们的性伴侣。`);
@@ -245,7 +245,7 @@ App.Facilities.Dairy.freeRangeAssignmentScene = function(slave) {
 		} else {
 			r.push(`怀孕期间被强奸。`);
 			if (V.dairyPregSetting > 0) {
-				r.push(`乳制品刺激器与视频同步。植入的阴茎在视频中以完全相同的方式插入。${slave.slaveName}对这种先进的色情内容感到震惊。感觉就像视频中是${him}被插入并射精在体内一样。`);
+				r.push(`乳制品刺激器与视频完全同步。植入的阴茎按照视频中那些真实的阴茎或假阴茎插入的方式精准地一寸寸深入。${slave.slaveName}震惊于这种高度逼真的色情内容。感觉就像视频中是${him}被强行贯穿，精液不断喷射进体内，充满每一个角落。`);
 			}
 		}
 	} else {
@@ -256,7 +256,7 @@ App.Facilities.Dairy.freeRangeAssignmentScene = function(slave) {
 
 	r.push(`性刺激可提高产量。`);
 	if (V.MilkmaidID === 0 && V.dairyStimulatorsSetting === 0) {
-		r.push(`不幸的是，你的乳制品工厂里既没有提供个人协助的挤奶女工，也没有安装自动 sodomizers。`);
+		r.push(`不幸的是，你的乳制品工厂里既没有提供个人协助的挤奶女工，也没有安装自动 挤奶机。`);
 	} else {
 		if (V.MilkmaidID !== 0) {
 			const {
@@ -286,11 +286,11 @@ App.Facilities.Dairy.freeRangeAssignmentScene = function(slave) {
 		 } else {
 				r.push(`以便为 ${his} 提供充分的刺激`);
 				if (slave.anus > 3) {
-					r.push(`张开的肛门，自动 sodomizer 装备着巨大的马形阴茎。它危险地摇晃着。`);
+					r.push(`张开的肛门，自动 施虐者 装备着巨大的马形阴茎。它危险地摇晃着。`);
 				} else if (slave.anus > 2) {
-					r.push(`经过大量使用过的臀部，自动 sodomizer 配备了一个巨大的阴茎。它有漂亮的条纹以提供额外刺激。`);
+					r.push(`经过大量使用过的臀部，自动 施虐者 配备了一个巨大的阴茎。它有漂亮的条纹以提供额外刺激。`);
 				} else {
-					r.push(`肛门，自动 sodomizer 配备了一个相当大的硅胶阴茎。`);
+					r.push(`肛门，自动 施虐者 配备了一个相当大的硅胶阴茎。`);
 				}
 				r.push(`润滑液从顶端的小孔中喷出，让这根人造阳具呈现出非常逼真的预先滴液外观。机械臂轻轻地将其推入 ${slave.slaveName} 的后庭。`);
 

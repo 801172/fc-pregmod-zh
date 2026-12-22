@@ -9,16 +9,16 @@ App.Art.GenAI.Ill.AgePromptPart = class AgePromptPart extends App.Art.GenAI.Prom
 		} else if (this.slave.visualAge < 10) {
 			ageTags = `loli`;
 		} else if (this.slave.visualAge < 18) {
-			ageTags = `loli, teen`;
+			ageTags = `萝莉，青少年`;
 		} else if (this.slave.visualAge < 25) {
 			ageTags = ``;
 		} else if (this.slave.visualAge < 40) {
 			ageTags = ``;
 		} else if (this.slave.visualAge < 60) {
 			if (this.isFeminine) {
-				ageTags = `mature female`;
+				ageTags = `成熟女性`;
 			} else {
-				ageTags = `mature male`;
+				ageTags = `成年男性`;
 			}
 		} else {
 			ageTags = `elderly`;

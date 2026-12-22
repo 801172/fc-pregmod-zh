@@ -52,13 +52,13 @@ App.Events.SEBurst = class SEBurst extends App.Events.BaseEvent {
 			if (slave.inflation !== 0) {
 				r.push(`血液和${slave.inflationType}漏出`);
 			} else {
-				r.push(`Blood leaks`);
+				r.push(`血液渗出`);
 			}
 			r.push(`从${his}后方喷出，${his}体腔被${his}消化道的内容物填满。${his}紧绷的腹部皮肤因不断积聚的压力而发红。当${he}咽下${his}最后一口气时，${he}向前倒下，${his}重量压在${his}紧绷的胃上。随着一阵喷涌，${he}破裂了，将${him}周围区域淹没在`);
 			if (slave.inflation !== 0) {
 				r.push(`血、内脏和${slave.inflationType}。`);
 			} else {
-				r.push(`blood and guts.`);
+				r.push(`血和内脏。`);
 			}
 			el.append(r.join(" "));
 			el.append(horrifiedSlaves(slave));
@@ -83,13 +83,13 @@ App.Events.SEBurst = class SEBurst extends App.Events.BaseEvent {
 			if (slave.inflation !== 0) {
 				r.push(`with ${slave.inflationType},`);
 			} else {
-				r.push(`as is,`);
+				r.push(`如你所见，`);
 			}
 			r.push(`所以对它拳打脚踢，看${his}痛苦的反应格外有趣。你重重一击打在${his}绷紧的肚子上，${he}就像世界上最糟糕的皮纳塔一样爆开，把${him}周围溅得到处都是`);
 			if (slave.inflation !== 0) {
 				r.push(`血、内脏和${slave.inflationType}。`);
 			} else {
-				r.push(`blood and guts.`);
+				r.push(`血和内脏。`);
 			}
 			r.push(`看来你需要一个新玩具来玩。`);
 			el.append(r.join(" "));
@@ -121,7 +121,7 @@ App.Events.SEBurst = class SEBurst extends App.Events.BaseEvent {
 				if (slave.inflation !== 0) {
 					r.push(`血、内脏和${slave.inflationType}。`);
 				} else {
-					r.push(`blood and guts.`);
+					r.push(`血和内脏。`);
 				}
 				r.push(`那不是你预料中会发生的事，而且你大概不该继续顶着${him}剩下的部分，而不是去清理干净。`);
 			} else {
@@ -129,7 +129,7 @@ App.Events.SEBurst = class SEBurst extends App.Events.BaseEvent {
 				if (slave.inflation !== 0) {
 					r.push(`血、内脏和${slave.inflationType}。`);
 				} else {
-					r.push(`blood and guts.`);
+					r.push(`血和内脏。`);
 				}
 				r.push(`你躺在那里，目瞪口呆地把${his}的尸体扶直在自己身上，对刚才发生的事难以置信。`);
 			}
@@ -149,8 +149,8 @@ globalThis.horrifiedSlaves = function(slave) {
 	const el = document.createElement("p");
 	const {his} = getPronouns(slave);
 	el.append(`关于那名已故奴隶和 ${his} 的悲惨下场，消息迅速传开，`);
-	App.UI.DOM.appendNewElement("span", el, "terrifying", "gold");
-	el.append(` your untrusting slaves.`);
+	App.UI.DOM.appendNewElement("span", el, "恐怖", "gold");
+	el.append(`你那些不信任的奴隶。`);
 	for (const bystander of getSlaves().values()) {
 		if (bystander.trust <= 50) {
 			if (slave.inflation > 0) {

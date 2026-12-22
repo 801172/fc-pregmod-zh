@@ -39,7 +39,7 @@ App.Events.RESSFrighteningDick = class RESSFrighteningDick extends App.Events.Ba
 
 		t.push("在机缘巧合之下，");
 		t.push(contextualIntro(V.PC, eventSlave, true));
-		t.push(`happens to be polishing your office one evening. Keeping every surface in the penthouse at a state of perfect shine is one of your servants' endless tasks, and your office is ${his} area of responsibility today. At the key moment, ${he}'正在擦拭一处腰部高度的区域，紧挨着通往你套间的门; and ${he}'蹲下身来，以便最舒适地擦拭这一处。 ${He} 正勤勉地工作着，并且格外留意着 ${he}'s doing. Meanwhile, and for completely unrelated reasons, you have just finished having fun inside said suite. You are naked, and your penis remains fully erect despite your having climaxed only moments before; you are in excellent physical and sexual condition and this happens frequently. You have decided to address a likewise unrelated matter in your office, and walk into it from your suite, naked and erect.`);
+		t.push(`正在某个晚上擦拭你的办公室。保持 penthouse 内每一处表面都完美光亮是你的仆人们无尽的任务之一，而你的办公室是 ${his}今日负责的区域。关键时刻，${he}'正在擦拭一处腰部高度的区域，紧挨着通往你套间的门; and ${he}'蹲下身来，以便最舒适地擦拭这一处。 ${He} 正勤勉地工作着，并且格外留意着 ${he}'s doing. Meanwhile, and for completely unrelated reasons, you have just finished having fun inside said suite. You are naked, and your penis remains fully erect despite your having climaxed only moments before; you are in excellent physical and sexual condition and this happens frequently. You have decided to address a likewise unrelated matter in your office, and walk into it from your suite, naked and erect.`);
 		App.Events.addParagraph(node, t);
 		t = [];
 
@@ -49,11 +49,11 @@ App.Events.RESSFrighteningDick = class RESSFrighteningDick extends App.Events.Ba
 
 		t.push(`${He} 尖叫着后退，然后向后摔倒，${his}`);
 		if (eventSlave.butt > 6) {
-			t.push("monstrous bottom");
+			t.push("怪物屁股");
 		} else if (eventSlave.butt > 3) {
-			t.push("healthy rear end");
+			t.push("健康的屁股");
 		} else {
-			t.push("cute butt");
+			t.push("可爱的小屁股");
 		}
 		t.push(
 			`啪的一声打在地板上。${he}用来擦拭的薄布飞了出去，带着责备的意味飘落到地上。${he}手脚并用地向后蹭了一小段，迟疑地抬头看着你，明显在回想${himself}，咽了两次口水，然后${say}s，`,
@@ -64,10 +64,10 @@ App.Events.RESSFrighteningDick = class RESSFrighteningDick extends App.Events.Ba
 		t = [];
 
 		App.Events.addResponses(node, [
-			new App.Events.Result("Polish this", polish),
+			new App.Events.Result("把这个擦亮", polish),
 			new App.Events.Result(`用鸡巴与${him}谈论${his}的问题`, coach),
 			canDoAnal(eventSlave) || canDoVaginal(eventSlave)
-				? new App.Events.Result(`Rape ${him}`, rape, virginityWarning())
+				? new App.Events.Result(`强暴${him}`, rape, virginityWarning())
 				: new App.Events.Result()
 		]);
 
@@ -82,9 +82,9 @@ App.Events.RESSFrighteningDick = class RESSFrighteningDick extends App.Events.Ba
 			} else if (eventSlave.lips > 10) {
 				t.push(`pretty`);
 			} else {
-				t.push(`disappointingly thin`);
+				t.push(`令人失望的瘦`);
 			}
-			t.push(`lips before starting to suck dick. Dissatisfied with ${his} reluctance, you order ${him} to open ${his} eyes and look up at you; ${he} obeys, the ${App.Desc.eyesColor(eventSlave, "", "orb", "orbs")} glittering with a little moisture as ${he} concentrates on breathing past your penis. You ask if your cock ${canTaste(eventSlave) ? "tastes" : "feels"} any different than usual. "Mmm hmm, M'," ${he} mumbles, producing a nice humming sensation against your cock. You tell ${him} that ${he}'s ${canTaste(eventSlave) ? "tasting" : "feeling"} another slave's ${eventSlave.vagina > -1 ? "pussy" : "ass"}. ${He} gags, but only slightly, and controls ${himself} immediately. Your dick is desensitized from vigorous use, and ${he} 必须吮吸很久，直到你托住后 ${his} 脑，一路顶到底，把精液直接射进 ${his} gullet. You tell ${him} ${he}'s a good ${desc}. "Thank you, ${Master}," ${he} ${say}s <span class="hotpink">submissively,</span> going back to ${his} polishing.`);
+			t.push(`开始舔舐阴茎前的嘴唇。对${his}的不情愿，你命令${him} to open ${his} eyes and look up at you; ${he}服从，${App.Desc.eyesColor(eventSlave, "", "orb", "orbs")}闪烁着一丝湿润，${he} concentrates on breathing past your penis. You ask if your cock ${canTaste(eventSlave) ? "tastes" : "feels"}和平时没什么不同。"嗯嗯，M'," ${he}低声咕哝，产生一种愉悦的嗡嗡感在你的阴茎上。你告诉${him} that ${he}'s ${canTaste(eventSlave) ? "tasting" : "feeling"}另一个奴隶的${eventSlave.vagina > -1 ? "pussy" : "ass"}. ${He} 咬了一下，但只是稍微动了一下，然后控制住 ${himself} 立刻。你的阴茎因为频繁使用而变得迟钝，而且 ${he} 必须吮吸很久，直到你托住后 ${his} 脑，一路顶到底，把精液直接射进 ${his} 喉咙。你告诉 ${him} ${he} 是个好 ${desc}。"谢谢， ${Master}," ${he} ${say}s <span class="hotpink">顺从地,</span> 回到 ${his} 擦拭。`);
 
 			seX(eventSlave, "oral", PC, "penetrative");
 			eventSlave.devotion += 5;
@@ -94,7 +94,7 @@ App.Events.RESSFrighteningDick = class RESSFrighteningDick extends App.Events.Ba
 		function coach() {
 			t = [];
 
-			t.push(`你在门口坐下，紧挨着${him}，拍了拍自己的大腿。${He}坐到你腿上，尽管明显不太情愿坐在你湿润的阴茎上，还是照做了。它轻松地嵌在${his}的下臀与大腿上部之间，${he}让${himself}安顿好，${his}尽力不去在意你那火热坚硬的肉棒紧贴在${his}臀缝上的感觉。你用双臂环住${him}，带着占有欲和支配感，但并不含情欲，然后告诉${him}，你担心${his}与阴茎的关系。${He}不安地挪动身子。"${Spoken(eventSlave, `Sorry, ${Master}, sorry I'我也好不到哪去，藏不住。我应该做个好${desc}，不要那样反应。我是说，往坏的方向。你吓到我了，但我没有't always react well to dick even when I'm not startled. I'll try harder.`)}" 这比你预想的更加悔悟和顺从，你进一步试探，问道 ${him} pointedly whether ${he}'s attracted to dicks now. "N-no," ${he} 承认了，只犹豫了片刻便想起诚实是对……最重要的规则 ${him} to follow. "${Spoken(eventSlave, `No, I don't like them. But I'll do my best to be a good sex slave anyway, ${Master}.`)}" Pleased, you tell ${him} that things will get easier for ${him}.`);
+			t.push(`你在门口坐下，紧挨着${him}，拍了拍自己的大腿。${He}坐到你腿上，尽管明显不太情愿坐在你湿润的阴茎上，还是照做了。它轻松地嵌在${his}的下臀与大腿上部之间，${he}让${himself}安顿好，${his}尽力不去在意你那火热坚硬的肉棒紧贴在${his}臀缝上的感觉。你用双臂环住${him}，带着占有欲和支配感，但并不含情欲，然后告诉${him}，你担心${his}与阴茎的关系。${He}不安地挪动身子。"${Spoken(eventSlave, `Sorry, ${Master}, sorry I'我也好不到哪去，藏不住。我应该做个好${desc}，不要那样反应。我是说，往坏的方向。你吓到我了，但我没有't always react well to dick even when I'm 不惊讶。我'll try harder.`)}" 这比你预想的更加悔悟和顺从，你进一步试探，问道 ${him} 明确地询问 ${he}'s attracted to dicks now. "N-no," ${he} 承认了，只犹豫了片刻便想起诚实是对……最重要的规则 ${him}要遵循的。"${Spoken(eventSlave, `No, I don't 喜欢它们。但我'll do my best to be a good sex slave anyway, ${Master}.`)}" Pleased, you tell ${him} 事情对 ${him}.`);
 			if (eventSlave.hormoneBalance >= 50) {
 				t.push(`目前 ${he} 正在接受的荷尔蒙治疗将逐渐改变 ${his} 的性取向，最终 ${he} 会对 ${he} 看到的每一个阴茎产生渴望。`);
 			} else if (eventSlave.aphrodisiacs > 0 || eventSlave.inflationType === "aphrodisiac") {
@@ -121,7 +121,7 @@ App.Events.RESSFrighteningDick = class RESSFrighteningDick extends App.Events.Ba
 			if (canDoVaginal(eventSlave)) {
 				t.push(`${his} ${eventSlave.vagina === 0 ? "virgin" : ""} 阴蒂。`);
 			} else if (eventSlave.dick > 0) {
-				t.push(`limp bitchclit.`);
+				t.push(`软塌塌的阴蒂。`);
 			} else {
 				t.push(`${his} buttocks.`);
 			}

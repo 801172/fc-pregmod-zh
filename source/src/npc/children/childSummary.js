@@ -136,15 +136,15 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `<span class="pink"> `;
 			}
 			if (child.hormoneBalance <= -500) {
-				r += `Absolutely masculine`;
+				r += `完全男性化`;
 			} else if (child.hormoneBalance <= -400) {
-				r += `Overwhelmingly masculine`;
+				r += `极度男性化`;
 			} else if (child.hormoneBalance <= -300) {
-				r += `Extremely masculine`;
+				r += `极其男性化`;
 			} else if (child.hormoneBalance <= -200) {
-				r += `Heavily masculine`;
+				r += `高度男性化`;
 			} else if (child.hormoneBalance <= -100) {
-				r += `Very masculine`;
+				r += `非常男性化`;
 			} else if (child.hormoneBalance <= -21) {
 				r += `Masculine`;
 			} else if (child.hormoneBalance <= 20) {
@@ -152,15 +152,15 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			} else if (child.hormoneBalance <= 99) {
 				r += `Feminine`;
 			} else if (child.hormoneBalance <= 199) {
-				r += `Very feminine`;
+				r += `非常女性化`;
 			} else if (child.hormoneBalance <= 299) {
-				r += `Heavily feminine`;
+				r += `高度女性化`;
 			} else if (child.hormoneBalance <= 399) {
-				r += `Extremely feminine`;
+				r += `极其女性化`;
 			} else if (child.hormoneBalance <= 499) {
-				r += `Overwhelmingly feminine`;
+				r += `极度女性化`;
 			} else if (child.hormoneBalance <= 500) {
-				r += `Absolutely feminine`;
+				r += `完全女性化`;
 			}
 			r += ` hormone balance.</span> `;
 		}
@@ -181,7 +181,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			longIntelligence(child);
 			longSexSkills(child);
 			if (child.skill.combat > 0) {
-				r += `Trained fighter. `;
+				r += `受过训练的战士。 `;
 			}
 			r += "</span> ";
 			longPrestige(child);
@@ -317,7 +317,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			if (child.devotion < -20) {
 				r += `<span class="defiant full">叛逆${V.summaryStats ? `[${child.trust}]` : ''}</span> `;
 			} else {
-				r += `<span class="trust prof-trusting">V信任 ${V.summaryStats ? `[${child.trust}]` : ''}</span> `;
+				r += `<span class="trust prof-trusting">信任${V.summaryStats ? `[${child.trust}]` : ''}</span> `;
 			}
 		}
 	}
@@ -393,7 +393,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if (canTalk(child)) {
 			switch (child.rules.speech) {
 				case "permissive":
-					r += `<strong>SpR:P</strong> `;
+					r += `<strong>言语:自由</strong> `;
 					break;
 				case "accent elimination":
 					r += `<strong>言语规则:无口音</strong> `;
@@ -402,7 +402,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 					r += `<strong>言语规则:LL</strong> `;
 					break;
 				default:
-					r += `<strong>SpR:R</strong> `;
+					r += `<strong>言语:严格</strong> `;
 					break;
 			}
 			r += " ";
@@ -446,7 +446,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `<strong>奖励:视情况</strong> `;
 				break;
 		}
-		r += `<strong>MaR:${App.Utils.releaseSummaryShort(child)}</strong> `;
+		r += `<strong>奖惩:${App.Utils.releaseSummaryShort(child)}</strong> `;
 	}
 
 	/**
@@ -527,14 +527,14 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `<span class="red">非常瘦${V.summaryStats ? `[${child.weight}]` : ''}.</span> `;
 			}
 		} else if (child.weight < -10) {
-			r += `Thin${V.summaryStats ? `[${child.weight}]` : ''}. `;
+			r += `瘦${V.summaryStats ? `[${child.weight}]` : ''}. `;
 		} else if (child.weight <= 10) {
-			r += `Trim${V.summaryStats ? `[${child.weight}]` : ''}. `;
+			r += `匀称${V.summaryStats ? `[${child.weight}]` : ''}. `;
 		} else if (child.weight <= 30) {
-			r += `Plush ${V.summaryStats ? `[${child.weight}]` : ''}. `;
+			r += `丰满 ${V.summaryStats ? `[${child.weight}]` : ''}. `;
 		} else if (child.weight <= 95) {
 			if (child.hips > 1 || FutureSocieties.isActive('FSHedonisticDecadence')) {
-				r += `Nicely chubby${V.summaryStats ? `[${child.weight}]` : ''}. `;
+				r += `恰到好处的胖${V.summaryStats ? `[${child.weight}]` : ''}. `;
 			} else {
 				r += `<span class="red">超重${V.summaryStats ? `[${child.weight}]` : ''}.</span> `;
 			}
@@ -628,25 +628,25 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `Dieting. `;
 				break;
 			case "fattening":
-				r += `Gaining weight. `;
+				r += `正在增重。 `;
 				break;
 			case "XX":
-				r += `Estrogen rich. `;
+				r += `雌激素丰富。 `;
 				break;
 			case "XY":
-				r += `Testosterone rich. `;
+				r += `睾酮丰富。 `;
 				break;
 			case "XXY":
-				r += `Futanari mix. `;
+				r += `人妖混合。 `;
 				break;
 			case "muscle building":
-				r += `Pumping iron. `;
+				r += `正在举铁。 `;
 				break;
 			case "slimming":
-				r += `Slimming down. `;
+				r += `正在减脂。 `;
 				break;
 			case "cum production":
-				r += `Cum production. `;
+				r += `关于生产。 `;
 				break;
 			case "cleansing":
 				r += `Cleansing. `;
@@ -770,7 +770,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `<strong>医生:Ster</strong> `;
 				break;
 			case "female hormone injections":
-				r += `<strong>医生:HormXX++</strong> `;
+				r += `<strong>医生:荷尔蒙XX++</strong> `;
 				break;
 			case "male hormone injections":
 				r += `<strong>医生：激素XY++</strong>`;
@@ -905,16 +905,16 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		}
 		r += `<span class="lightgreen">`;
 		if (child.curatives === 2) {
-			r += `On curatives. `;
+			r += `关于治疗药物。 `;
 		} else if (child.curatives === 1) {
-			r += `On preventatives. `;
+			r += `关于预防药物。 `;
 		}
 		r += `</span> `;
 		r += `<span class="lightblue">`;
 		if (child.aphrodisiacs > 0) {
 			r += `服用了 ${child.aphrodisiacs > 1 ? 'extreme' : ''} 剂催情药。 `;
 		} else if (child.aphrodisiacs === -1) {
-			r += `On anaphrodisiacs. `;
+			r += `关于抑制性欲的药物。 `;
 		}
 		r += `</span> `;
 		if (child.addict !== 0) {
@@ -922,36 +922,36 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		}
 		r += `<span class="lightsalmon">`;
 		if (child.hormones > 1) {
-			r += `Heavy female hormones. `;
+			r += `高剂量女性荷尔蒙。 `;
 		} else if (child.hormones > 0) {
-			r += `Female hormones. `;
+			r += `女性荷尔蒙。 `;
 		} else if (child.hormones < -1) {
-			r += `Heavy male hormones. `;
+			r += `高剂量男性荷尔蒙。 `;
 		} else if (child.hormones < 0) {
-			r += `Male hormones. `;
+			r += `男性荷尔蒙。 `;
 		}
 		r += `</span> `;
 		r += `<span class="mediumseagreen">`;
 		if (child.bellyImplant > -1) {
-			r += `Belly Implant. `;
+			r += `植入腹部。 `;
 		} else if (((child.preg <= -2) || (child.ovaries === 0)) && (child.vagina !== -1)) {
 			r += `Barren. `;
 		} else if (V.menstruation && !fertKnown(child) && (child.ovaries > 0 || child.mpreg > 0) && child.pubertyXX === 1 && child.physicalAge <= V.fertilityAge) {
-			r += `Not ovulating yet. `;
+			r += `尚未排卵。 `;
 		} else if (child.pubertyXX === 0 && (child.ovaries === 1 || child.mpreg === 1)) {
-			r += `Not ovulating yet. `;
+			r += `尚未排卵。 `;
 		} else if (child.ovaryAge >= 47 && (child.ovaries === 1 || child.mpreg === 1)) {
 			r += `Menopausal. `;
 		} else if (child.pregWeek < 0) {
 			r += `Postpartum. `;
 		} else if (child.contraceptives === 1) {
-			r += `On contraceptives. `;
+			r += `正在使用避孕措施。 `;
 		} else if ((child.preg === 0 || (child.preg > 0 && child.pregKnown === 0)) && (child.ovaries === 1 || child.mpreg === 1)) {
 			r += `Fertile. `;
 		} else if (child.pregKnown === 1 && child.pregWeek === 1) {
-			r += `May be pregnant. `;
+			r += `可能怀孕。 `;
 		} else if (child.pregKnown === 1 && child.preg >= 36) {
-			r += `Permanently pregnant. `;
+			r += `永久怀孕。 `;
 		} else if (child.pregKnown === 1) {
 			if (child.pregType < 2) {
 				r += `怀孕${Math.trunc(child.pregWeek)}周。 `;
@@ -962,7 +962,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				} else if (child.pregType >= 20) {
 					r += `一窝后代。 `;
 				} else if (child.pregType >= 10) {
-					r += `${child.pregType} babies. `;
+					r += `${child.pregType} 婴儿。 `;
 				} else if (child.pregType === 9) {
 					r += `nonuplets. `;
 				} else if (child.pregType === 8) {
@@ -1073,13 +1073,13 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `Latina. `;
 				break;
 			case "middle eastern":
-				r += `Middle Eastern. `;
+				r += `中东人。 `;
 				break;
 			case "black":
 				r += `Black. `;
 				break;
 			case "pacific islander":
-				r += `Pacific Islander. `;
+				r += `太平洋岛民。 `;
 				break;
 			case "malay":
 				r += `Malay. `;
@@ -1091,10 +1091,10 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `Semitic. `;
 				break;
 			case "southern european":
-				r += `Southern European. `;
+				r += `南欧人。 `;
 				break;
 			case "mixed race":
-				r += `Mixed race. `;
+				r += `混血。 `;
 				break;
 			default:
 				r += `${child.race.charAt(0).toUpperCase() + child.race.slice(1)}. `;
@@ -1749,22 +1749,22 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				}
 				break;
 			case "Ancient Chinese Revivalist":
-				r += `Chi Rev`;
+				r += `中国革命`;
 				break;
 			case "Ancient Egyptian Revivalist":
-				r += `Egy Rev`;
+				r += `埃及革命`;
 				break;
 			case "Arabian Revivalist":
-				r += `Ara Rev`;
+				r += `阿拉伯革命`;
 				break;
 			case "Aztec Revivalist":
-				r += `Azt Rev`;
+				r += `阿兹特克革命`;
 				break;
 			case "Edo Revivalist":
-				r += `Edo Rev`;
+				r += `江户革命`;
 				break;
 			case "Roman Revivalist":
-				r += `Rom Rev`;
+				r += `罗马革命`;
 				break;
 			case "":
 			case "none":
@@ -1786,16 +1786,16 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		r += `<span class="race">`;
 		switch (child.nationality) {
 			case "a Cook Islander":
-				r += `Cook Islander. `;
+				r += `库克群岛人。 `;
 				break;
 			case "a Liechtensteiner":
 				r += `Liechtensteiner. `;
 				break;
 			case "a New Zealander":
-				r += `New Zealander. `;
+				r += `新西兰人。 `;
 				break;
 			case "a Solomon Islander":
-				r += `Solomon Islander. `;
+				r += `所罗门群岛人。 `;
 				break;
 			case "Zimbabwean":
 				if (child.race === "white") {
@@ -1953,27 +1953,27 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			if ((child.dick > 8) && (child.balls > 8)) {
 				r += `Hyper dick & 睾丸。 `;
 			} else if ((child.dick > 5) && (child.balls > 5)) {
-				r += `Monster dick & 睾丸。 `;
+				r += `怪物阴茎 & 睾丸。 `;
 			} else if ((child.dick > 4) && (child.balls > 4)) {
 				r += `Huge dick & 睾丸。 `;
 			} else if ((child.dick > 3) && (child.balls > 3)) {
 				r += `Big dick & 睾丸。 `;
 			} else if (child.dick > 8) {
-				r += `Hyper dong. `;
+				r += `超大阴茎。 `;
 			} else if (child.dick > 5) {
-				r += `Monster dong. `;
+				r += `怪物阴茎。 `;
 			} else if (child.dick > 4) {
-				r += `Huge dick. `;
+				r += `巨大阴茎。 `;
 			} else if (child.dick > 3) {
-				r += `Big dick. `;
+				r += `大阴茎。 `;
 			} else if (child.balls > 8) {
-				r += `Hyper balls. `;
+				r += `超大球体。 `;
 			} else if (child.balls > 5) {
-				r += `Monstrous balls. `;
+				r += `怪异球体。 `;
 			} else if (child.balls > 4) {
-				r += `Huge balls. `;
+				r += `巨大球体。 `;
 			} else if (child.balls > 3) {
-				r += `Big balls. `;
+				r += `大球体。 `;
 			}
 			r += `</span> `;
 		}
@@ -1987,17 +1987,17 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		}
 		r += `<span class="pink">`;
 		if ((child.vagina > 3) && (child.anus > 3)) {
-			r += `Blown out holes. `;
+			r += `爆破孔洞。 `;
 		} else if ((child.vagina > 2) && (child.anus > 2)) {
-			r += `High mileage. `;
+			r += `高里程数。 `;
 		} else if (child.vagina > 3) {
-			r += `Cavernous pussy. `;
+			r += `洞穴般的阴道。 `;
 		} else if (child.vagina > 2) {
-			r += `Loose pussy. `;
+			r += `松弛的阴道。 `;
 		} else if (child.anus > 3) {
-			r += `Permagaped anus. `;
+			r += `永久性肛门。 `;
 		} else if (child.anus > 2) {
-			r += `Gaping anus. `;
+			r += `张开的肛门。 `;
 		}
 		r += `</span> `;
 	}
@@ -2030,7 +2030,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		} else if (child.face < -10) {
 			r += `<span class="red">面容-${V.summaryStats ? `[${child.face}]` : ''}</span> `;
 		} else if (child.face <= 10) {
-			r += `Face${V.summaryStats ? `[${child.face}]` : ''}`;
+			r += `面容${V.summaryStats ? `[${child.face}]` : ''}`;
 		} else if (child.face <= 40) {
 			r += `<span class="pink">面容+${V.summaryStats ? `[${child.face}]` : ''}</span> `;
 		} else if (child.face <= 95) {
@@ -2069,13 +2069,13 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if (child.lips > 95) {
 			r += `Facepussy`;
 		} else if (child.lips > 70) {
-			r += `Lips+++${V.summaryStats ? `[${child.lips}]` : ''}`;
+			r += `嘴唇+++${V.summaryStats ? `[${child.lips}]` : ''}`;
 		} else if (child.lips > 40) {
-			r += `Lips++${V.summaryStats ? `[${child.lips}]` : ''}`;
+			r += `嘴唇++${V.summaryStats ? `[${child.lips}]` : ''}`;
 		} else if (child.lips > 20) {
-			r += `Lips+${V.summaryStats ? `[${child.lips}]` : ''}`;
+			r += `嘴唇+${V.summaryStats ? `[${child.lips}]` : ''}`;
 		} else if (child.lips > 10) {
-			r += `Lips${V.summaryStats ? `[${child.lips}]` : ''}`;
+			r += `嘴唇${V.summaryStats ? `[${child.lips}]` : ''}`;
 		} else {
 			r += `<span class="red">嘴唇-${V.summaryStats ? `[${child.lips}]` : ''}</span> `;
 		}
@@ -2090,11 +2090,11 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		} else if (child.teeth === "gapped") {
 			r += `<span class="yellow">松弛</span> `;
 		} else if (child.teeth === "cosmetic braces") {
-			r += `Cos Braces`;
+			r += `美容牙套`;
 		} else if (child.teeth === "straightening braces") {
 			r += `Braces`;
 		} else if (child.teeth === "removable") {
-			r += `Rem Teeth`;
+			r += `缺牙`;
 		} else if (child.teeth === "pointy") {
 			r += `Fangs`;
 		} else if (child.teeth === "baby") {
@@ -2109,13 +2109,13 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	 */
 	function shortMuscles(child) {
 		if (child.muscles > 95) {
-			r += `Musc++${V.summaryStats ? `[${child.muscles}]` : ''}`;
+			r += `肌肉++${V.summaryStats ? `[${child.muscles}]` : ''}`;
 		} else if (child.muscles > 50) {
-			r += `Musc+${V.summaryStats ? `[${child.muscles}]` : ''}`;
+			r += `肌肉+${V.summaryStats ? `[${child.muscles}]` : ''}`;
 		} else if (child.muscles > 5) {
-			r += `Fit${V.summaryStats ? `[${child.muscles}]` : ''}`;
+			r += `健美${V.summaryStats ? `[${child.muscles}]` : ''}`;
 		} else if (child.muscles > -6) {
-			r += `Soft${V.summaryStats ? `[${child.muscles}]` : ''}`;
+			r += `柔软${V.summaryStats ? `[${child.muscles}]` : ''}`;
 		} else if (child.muscles > -31) {
 			if (!FutureSocieties.isActive('FSPhysicalIdealist')) {
 				r += `<span class="red">虚弱</span>${V.summaryStats ? `[${child.muscles}]` : ''}`;
@@ -2126,7 +2126,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			if (!FutureSocieties.isActive('FSPhysicalIdealist')) {
 				r += `<span class="red">虚弱+</span>${V.summaryStats ? `[${child.muscles}]` : ''}`;
 			} else {
-				r += `Soft+${V.summaryStats ? `[${child.muscles}]` : ''}`;
+				r += `软+${V.summaryStats ? `[${child.muscles}]` : ''}`;
 			}
 		} else {
 			r += `<span class="red">虚弱++</span>${V.summaryStats ? `[${child.muscles}]` : ''}`;
@@ -2255,7 +2255,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	function shortImplants(child) {
 		r += `<span class="pink">`;
 		if ((child.boobsImplant === 0) && (child.buttImplant === 0) && (child.waist >= -95) && (child.lipsImplant === 0) && (child.faceImplant <= 5) && (child.bellyImplant === -1)) {
-			r += `Natr`;
+			r += `天然`;
 		} else {
 			r += `Impl`;
 		}
@@ -2267,9 +2267,9 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	 */
 	function shortLactation(child) {
 		if (child.lactation === 1) {
-			r += `Lact`;
+			r += `泌乳`;
 		} else if (child.lactation === 2) {
-			r += `Lact++`;
+			r += `泌乳++`;
 		}
 	}
 
@@ -2302,13 +2302,13 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		} else if (child.actualAge >= 40) {
 			r += `Forties. `;
 		} else if (child.actualAge >= 35) {
-			r += `Late thirties. `;
+			r += `三十多岁。 `;
 		} else if (child.actualAge >= 30) {
-			r += `Early thirties. `;
+			r += `三十出头。 `;
 		} else if (child.actualAge >= 25) {
-			r += `Late twenties. `;
+			r += `二十多岁后期。 `;
 		} else if (child.actualAge >= 20) {
-			r += `Early twenties. `;
+			r += `二十出头。 `;
 		} else if (child.actualAge >= 19) {
 			r += `Nineteen. `;
 		} else if (child.actualAge >= 18) {
@@ -2323,21 +2323,21 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 
 		if (((child.geneMods.NCS === 0) || (child.visualAge >= child.physicalAge))) {
 			if (child.actualAge !== child.physicalAge) {
-				r += `${child.physicalAge}` + ` year old body. `;
+				r += `${child.physicalAge}` + `岁数的身躯。 `;
 			}
 			if (child.visualAge !== child.physicalAge) {
 				r += `Looks ` + `${child.visualAge}` + `. `;
 			}
 		} else {
 			// Now the rub. The use of physical Age for the year old body above, basically conflicts with the changes
-			// that NCS introduces, so here to *distinguish* the changes, we use visual age with the 'year old body'
+			// that NCS introduces, so here to *distinguish* the changes, we use visual age with the '岁身体'
 			// and appears, for exampChild release from incubator at age 10, Her summary would show, 'Age 0. 10
-			// year old body.' But if she'在获释几周后被给予NCS，而她's still before her first
+			// year old body.' 但如果她'在获释几周后被给予NCS，而她's still before her first
 			// birthday, it'll appear the same. But once her birthday fires, if we ran with the above code it would
-			// say: 'Age 1. 11 year old body.' ——不过这跟 NCS 的工作方式相冲突，因为她没有't
+			// say: '年龄 1。11 岁的躯体。' ——不过这跟 NCS 的工作方式相冲突，因为她没有't
 			// visually aged, so our change here makes it say '年龄 1 岁。看起来拥有 10 岁孩子的身体。'
 
-			r += `Appears to have a ` + `${child.visualAge}` + ` year old body. `;
+			r += `似乎拥有一个 ` + `${child.visualAge}` + `岁数的身躯。 `;
 		}
 		if (child.geneMods.NCS === 1) {
 			r += `(<span class="orange">NCS</span>) `;
@@ -2355,7 +2355,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		} else if (child.face < -10) {
 			r += `<span class="red">缺乏吸引力${V.summaryStats ? `[${child.face}]` : ''}</span> `;
 		} else if (child.face <= 10) {
-			r += `Average${V.summaryStats ? `[${child.face}]` : ''}`;
+			r += `平均${V.summaryStats ? `[${child.face}]` : ''}`;
 		} else if (child.face <= 40) {
 			r += `<span class="pink">有吸引力${V.summaryStats ? `[${child.face}]` : ''}</span> `;
 		} else if (child.face <= 95) {
@@ -2416,17 +2416,17 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		} else if (child.teeth === "gapped") {
 			r += `<span class="yellow">牙缝。</span> `;
 		} else if (child.teeth === "cosmetic braces") {
-			r += `Cosmetic braces. `;
+			r += `美容矫正器。 `;
 		} else if (child.teeth === "straightening braces") {
 			r += `Braces. `;
 		} else if (child.teeth === "removable") {
-			r += `Removable teeth. `;
+			r += `可拆卸的牙齿。 `;
 		} else if (child.teeth === "pointy") {
-			r += `Sharp fangs. `;
+			r += `锋利的獠牙。 `;
 		} else if (child.teeth === "baby") {
-			r += `Baby teeth. `;
+			r += `乳牙。 `;
 		} else if (child.teeth === "mixed") {
-			r += `Mixed teeth. `;
+			r += `混合牙齿。 `;
 		}
 	}
 
@@ -2437,7 +2437,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if (child.muscles > 95) {
 			r += `肌肉极其发达${V.summaryStats ? `[${child.muscles}]` : ''}. `;
 		} else if (child.muscles > 50) {
-			r += `Muscular${V.summaryStats ? `[${child.muscles}]` : ''}. `;
+			r += `肌肉${V.summaryStats ? `[${child.muscles}]` : ''}. `;
 		} else if (child.muscles > 5) {
 			r += `Fit${V.summaryStats ? `[${child.muscles}]` : ''}. `;
 		} else if (child.muscles > -6) {
@@ -2446,7 +2446,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			if (!FutureSocieties.isActive('FSPhysicalIdealist')) {
 				r += `<span class="red">虚弱${V.summaryStats ? `[${child.muscles}]` : ''}.</span> `;
 			} else {
-				r += `Weak${V.summaryStats ? `[${child.muscles}]` : ''}. `;
+				r += `弱${V.summaryStats ? `[${child.muscles}]` : ''}. `;
 			}
 		} else if (child.muscles > -96) {
 			if (!FutureSocieties.isActive('FSPhysicalIdealist')) {
@@ -2492,23 +2492,23 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		} else if ((child.boobs > 800) && (child.butt > 4)) {
 			r += `Big T&A. `;
 		} else if ((child.boobs < 500) && (child.butt < 3) && (child.weight <= 10) && (child.muscles <= 30)) {
-			r += `Girlish figure. `;
+			r += `少女般的身材。`;
 		} else if (child.boobs >= 12000) {
-			r += `Immobilizing tits. `;
+			r += `使胸部无法移动。 `;
 		} else if (child.boobs > 4000) {
-			r += `Monstrous tits. `;
+			r += `怪物般的胸部。 `;
 		} else if (child.boobs > 2000) {
-			r += `Huge tits. `;
+			r += `巨大的胸部。 `;
 		} else if (child.boobs > 800) {
-			r += `Big tits. `;
+			r += `较大的胸部。 `;
 		} else if (child.butt > 9) {
-			r += `Hyper ass. `;
+			r += `夸张的臀部。 `;
 		} else if (child.butt > 8) {
-			r += `Titanic ass. `;
+			r += `庞大的臀部。 `;
 		} else if (child.butt > 6) {
-			r += `Huge ass. `;
+			r += `巨大的臀部。 `;
 		} else if (child.butt > 4) {
-			r += `Big ass. `;
+			r += `较大的臀部。 `;
 		}
 		r += `</span> `;
 	}
@@ -2520,35 +2520,35 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		r += `<span class="red">`;
 		if (child.hips < -1) {
 			if (child.butt > 2 && (V.arcologies[0].FSTransformationFetishist < 20 || !FutureSocieties.isActive('FSTransformationFetishist')) && (V.arcologies[0].FSHedonisticDecadence < 20 || !FutureSocieties.isActive('FSHedonisticDecadence')) && (V.arcologies[0].FSAssetExpansionist < 20 || !FutureSocieties.isActive('FSAssetExpansionist'))) {
-				r += `Disproportionately big butt. `;
+				r += `臀部比例失调地过大。 `;
 			}
 		} else if (child.hips < 0) {
 			if (child.butt > 4 && (V.arcologies[0].FSTransformationFetishist < 20 || !FutureSocieties.isActive('FSTransformationFetishist')) && (V.arcologies[0].FSHedonisticDecadence < 20 || !FutureSocieties.isActive('FSHedonisticDecadence')) && (V.arcologies[0].FSAssetExpansionist < 20 || !FutureSocieties.isActive('FSAssetExpansionist'))) {
-				r += `Disproportionately big butt. `;
+				r += `臀部比例失调地过大。 `;
 			}
 		} else if (child.hips > 2) {
 			if (child.butt <= 8) {
-				r += `Disproportionately small butt. `;
+				r += `臀部比例失调地过小。 `;
 			}
 		} else if (child.hips > 1) {
 			if (child.butt <= 3 && ((!FutureSocieties.isActive('FSSlimnessEnthusiast')) || (child.boobs >= 500))) {
-				r += `Disproportionately small butt. `;
+				r += `臀部比例失调地过小。 `;
 			}
 		} else if (child.hips > 0) {
 			if (child.butt > 8) {
 				if ((V.arcologies[0].FSTransformationFetishist < 20 || !FutureSocieties.isActive('FSTransformationFetishist')) && (V.arcologies[0].FSHedonisticDecadence < 20 || !FutureSocieties.isActive('FSHedonisticDecadence')) && (V.arcologies[0].FSAssetExpansionist < 20 || !FutureSocieties.isActive('FSAssetExpansionist'))) {
-					r += `Disproportionately big butt. `;
+					r += `臀部比例失调地过大。 `;
 				}
 			} else if (child.butt <= 2 && ((!FutureSocieties.isActive('FSSlimnessEnthusiast')) || (child.boobs >= 500))) {
-				r += `Disproportionately small butt. `;
+				r += `臀部比例失调地过小。 `;
 			}
 		} else {
 			if (child.butt > 6) {
 				if ((V.arcologies[0].FSTransformationFetishist < 20 || !FutureSocieties.isActive('FSTransformationFetishist')) && (V.arcologies[0].FSHedonisticDecadence < 20 || !FutureSocieties.isActive('FSHedonisticDecadence')) && (V.arcologies[0].FSAssetExpansionist < 20 || !FutureSocieties.isActive('FSAssetExpansionist'))) {
-					r += `Disproportionately big butt. `;
+					r += `臀部比例失调地过大。 `;
 				}
 			} else if (child.butt <= 1 && ((!FutureSocieties.isActive('FSSlimnessEnthusiast')) || (child.boobs >= 500))) {
-				r += `Disproportionately small butt. `;
+				r += `臀部比例失调地过小。 `;
 			}
 		}
 		r += `</span> `;
@@ -2583,9 +2583,9 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if ((child.boobsImplant !== 0) || (child.buttImplant !== 0) || (child.lipsImplant !== 0) || (child.bellyImplant !== -1)) {
 			r += `Implants. `;
 		} else if ((child.faceImplant >= 30) || (child.waist < -95)) {
-			r += `Surgery enhanced. `;
+			r += `手术增强的。 `;
 		} else {
-			r += `All natural. `;
+			r += `纯天然的。 `;
 		}
 		r += `</span>`;
 	}
@@ -2595,9 +2595,9 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	 */
 	function longLactation(child) {
 		if (child.lactation === 1) {
-			r += `Lactating naturally. `;
+			r += `自然泌乳。 `;
 		} else if (child.lactation === 2) {
-			r += `Heavy lactation. `;
+			r += `泌乳量大。 `;
 		}
 	}
 
@@ -2609,11 +2609,11 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	// 	if (child.piercing.corset.weight === 0 && modScore.piercing < 3 && modScore.tat < 2) {
 	// 		return;
 	// 	} else if (modScore.total > 15 || (modScore.piercing > 8 && modScore.tat > 5)) {
-	// 		r += `Extensive body mods. `;
+	// 		r += `大量身体改造。 `;
 	// 	} else if (modScore.total > 7) {
-	// 		r += `Noticeable body mods. `;
+	// 		r += `明显的身体改造。 `;
 	// 	} else {
-	// 		r += `Light body mods. `;
+	// 		r += `轻度身体改造。 `;
 	// 	}
 	// }
 
@@ -2842,7 +2842,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		let SSkills = (child.skill.anal + child.skill.oral);
 		r += `<span class="skill">`;
 		if (((SSkills + child.skill.whoring + child.skill.entertainment) >= 400) && ((child.vagina < 0) || (child.skill.vaginal >= 100))) {
-			r += `Masterful Whore. `;
+			r += `技艺高超的妓女。 `;
 		} else {
 			SSkills += child.skill.vaginal;
 			if (SSkills > 180) {
@@ -2887,9 +2887,9 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if (child.prestige > 0) {
 			r += `<span class="green">`;
 			if (child.prestige > 2) {
-				r += `Extremely prestigious. `;
+				r += `极其声望卓著。 `;
 			} else if (child.prestige === 2) {
-				r += `Very prestigious. `;
+				r += `非常声望卓著。 `;
 			} else if (child.prestige === 1) {
 				r += `Prestigious. `;
 			}
@@ -2904,11 +2904,11 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if (child.porn?.prestige > 0) {
 			r += `<span class="green">`;
 			if (child.porn?.prestige > 2) {
-				r += `Porn star. `;
+				r += `色情明星。 `;
 			} else if (child.porn?.prestige === 2) {
-				r += `Porn slut. `;
+				r += `色情妓女。 `;
 			} else if (child.porn?.prestige === 1) {
-				r += `Porn amateur. `;
+				r += `色情新人。 `;
 			}
 			r += `</span> `;
 		}
@@ -3173,13 +3173,13 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				}
 			} else if (child.clitSetting === "anti-women") {
 				if (child.attrXX > 0) {
-					r += `SP:anti-women`;
+					r += `SP:反女性`;
 				} else {
 					r += `SP:monitoring`;
 				}
 			} else if (child.clitSetting === "anti-men") {
 				if (child.attrXY > 0) {
-					r += `SP:anti-men`;
+					r += `SP:反男性`;
 				} else {
 					r += `SP:monitoring`;
 				}
@@ -3190,9 +3190,9 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			} else if (child.clitSetting === "men") {
 				r += `SP:men`;
 			} else if (child.clitSetting === "anti-women") {
-				r += `SP:anti-women`;
+				r += `SP:反女性`;
 			} else if (child.clitSetting === "anti-men") {
-				r += `SP:anti-men`;
+				r += `SP:反男性`;
 			}
 		}
 	}
@@ -3390,14 +3390,14 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				if (child.fetishStrength > 95) {
 					r += `完全顺从${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else if (child.fetishStrength > 60) {
-					r += `Submissive${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
+					r += `顺从${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else {
 					r += `顺从倾向${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				}
 				break;
 			case "cumslut":
 				if (child.fetishStrength > 95) {
-					r += `Cumslut${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
+					r += `爱精液${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else if (child.fetishStrength > 60) {
 					r += `口欲固着${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else {
@@ -3408,14 +3408,14 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				if (child.fetishStrength > 95) {
 					r += `羞辱妓女${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else if (child.fetishStrength > 60) {
-					r += `Exhibitionist${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
+					r += `露骨${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else {
 					r += `对羞辱的兴趣${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				}
 				break;
 			case "buttslut":
 				if (child.fetishStrength > 95) {
-					r += `Buttslut${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
+					r += `爱臀${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else if (child.fetishStrength > 60) {
 					r += `肛门情结${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else {
@@ -3424,7 +3424,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				break;
 			case "boobs":
 				if (child.fetishStrength > 95) {
-					r += `Boobslut${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
+					r += `爱胸部${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else if (child.fetishStrength > 60) {
 					r += `对乳房的执着${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else {
@@ -3435,7 +3435,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				if (child.fetishStrength > 95) {
 					r += `完全施虐狂${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else if (child.fetishStrength > 60) {
-					r += `Sadist${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
+					r += `虐待狂${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else {
 					r += `施虐倾向${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				}
@@ -3444,7 +3444,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				if (child.fetishStrength > 95) {
 					r += `完全受虐狂${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else if (child.fetishStrength > 60) {
-					r += `Masochist${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
+					r += `受虐者${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else {
 					r += `受虐倾向${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				}
@@ -3453,7 +3453,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				if (child.fetishStrength > 95) {
 					r += `完全支配${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else if (child.fetishStrength > 60) {
-					r += `Dominant${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
+					r += `支配者${V.summaryStats ? `[${child.fetishStrength}]` : ''}. `;
 				} else {
 					r += `支配倾向${V.summaryStats ?`[${child.fetishStrength}]` : ''}. `;
 				}
@@ -3537,79 +3537,79 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	function longSmartFetish(child) {
 		if (child.fetishKnown === 1) {
 			if (child.clitSetting === "off") {
-				r += `SP off. `;
+				r += `SP关闭。`;
 			} else if (((child.fetish !== "submissive") || (child.fetishStrength <= 95)) && (child.clitSetting === "submissive")) {
-				r += `SP: submissive. `;
+				r += `SP:顺从。`;
 			} else if (((child.fetish !== "cumslut") || (child.fetishStrength <= 95)) && (child.clitSetting === "oral")) {
-				r += `SP: oral. `;
+				r += `SP:口交。`;
 			} else if (((child.fetish !== "humiliation") || (child.fetishStrength <= 95)) && (child.clitSetting === "humiliation")) {
-				r += `SP: humiliation. `;
+				r += `SP:羞辱。`;
 			} else if (((child.fetish !== "buttslut") || (child.fetishStrength <= 95)) && (child.clitSetting === "anal")) {
-				r += `SP: anal. `;
+				r += `SP:肛交。`;
 			} else if (((child.fetish !== "boobs") || (child.fetishStrength <= 95)) && (child.clitSetting === "boobs")) {
 				r += `SP: 乳房。 `;
 			} else if (((child.fetish !== "sadist") || (child.fetishStrength <= 95)) && (child.clitSetting === "sadist")) {
-				r += `SP: sadism. `;
+				r += `SP:施虐。`;
 			} else if (((child.fetish !== "masochist") || (child.fetishStrength <= 95)) && (child.clitSetting === "masochist")) {
-				r += `SP: masochism. `;
+				r += `SP:受虐。`;
 			} else if (((child.fetish !== "dom") || (child.fetishStrength <= 95)) && (child.clitSetting === "dom")) {
-				r += `SP: dominance. `;
+				r += `SP: 支配。 `;
 			} else if (((child.fetish !== "pregnancy") || (child.fetishStrength <= 95)) && (child.clitSetting === "pregnancy")) {
-				r += `SP: pregnancy. `;
+				r += `SP: 怀孕。 `;
 			} else if (((child.fetish !== "bestiality") || (child.fetishStrength <= 95)) && (child.clitSetting === "bestiality")) {
-				r += `SP: bestiality. `;
+				r += `SP: 动物性。 `;
 			} else if ((child.fetish !== Fetish.NONE) && (child.clitSetting === "vanilla")) {
-				r += `SP: vanilla. `;
+				r += `SP: 常规。 `;
 			} else if ((child.energy <= 95) && (child.clitSetting === "all")) {
-				r += `SP: all. `;
+				r += `SP: 全部。 `;
 			} else if ((child.energy > 5) && (child.clitSetting === "none")) {
-				r += `SP: none. `;
+				r += `SP: 无。 `;
 			} else if (!["anti-men", "anti-women", "men", "women"].includes(child.clitSetting)) {
-				r += `SP: monitoring. `;
+				r += `SP: 监控。 `;
 			}
 		} else {
 			switch (child.clitSetting) {
 				case "off":
-					r += `SP off. `;
+					r += `SP关闭。`;
 					break;
 				case "submissive":
-					r += `SP: submissive. `;
+					r += `SP:顺从。`;
 					break;
 				case "oral":
-					r += `SP: oral. `;
+					r += `SP:口交。`;
 					break;
 				case "humiliation":
-					r += `SP: humiliation. `;
+					r += `SP:羞辱。`;
 					break;
 				case "anal":
-					r += `SP: anal. `;
+					r += `SP:肛交。`;
 					break;
 				case "boobs":
 					r += `SP: 乳房。 `;
 					break;
 				case "sadist":
-					r += `SP: sadism. `;
+					r += `SP:施虐。`;
 					break;
 				case "masochist":
-					r += `SP: masochism. `;
+					r += `SP:受虐。`;
 					break;
 				case "dom":
-					r += `SP: dominance. `;
+					r += `SP: 支配。 `;
 					break;
 				case "pregnancy":
-					r += `SP: pregnancy. `;
+					r += `SP: 怀孕。 `;
 					break;
 				case "bestiality":
-					r += `SP: bestiality. `;
+					r += `SP: 动物性。 `;
 					break;
 				case "vanilla":
-					r += `SP: vanilla. `;
+					r += `SP: 常规。 `;
 					break;
 				case "all":
-					r += `SP: all. `;
+					r += `SP: 全部。 `;
 					break;
 				case "none":
-					r += `SP: none. `;
+					r += `SP: 无。 `;
 					break;
 			}
 		}
@@ -3623,13 +3623,13 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			if ((child.attrXX < 100) && (child.clitSetting === "women")) {
 				r += `SP: 女性。 `;
 			} else if ((child.attrXY < 100) && (child.clitSetting === "men")) {
-				r += `SP: men. `;
+				r += `SP: 男性。 `;
 			}
 		} else {
 			if (child.clitSetting === "women") {
 				r += `SP: 女性。 `;
 			} else if (child.clitSetting === "men") {
-				r += `SP: men. `;
+				r += `SP: 男性。 `;
 			}
 		}
 	}
@@ -3650,22 +3650,22 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `Odd. `;
 				break;
 			case "hates men":
-				r += `Hates men. `;
+				r += `憎恨男性。 `;
 				break;
 			case "hates women":
-				r += `Hates women. `;
+				r += `憎恨女性。 `;
 				break;
 			case "gluttonous":
-				r += `Stress eater. `;
+				r += `压力吸收者。 `;
 				break;
 			case "anorexic":
 				r += `Anorexic. `;
 				break;
 			case "devout":
-				r += `Devoutly religious. `;
+				r += `虔诚宗教信徒。 `;
 				break;
 			case "liberated":
-				r += `Mentally liberated. `;
+				r += `思想解放者。 `;
 				break;
 			default:
 				child.behavioralFlaw = "none";
@@ -3758,10 +3758,10 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `Fitness. `;
 				break;
 			case "adores women":
-				r += `Adores women. `;
+				r += `热爱女性。 `;
 				break;
 			case "adores men":
-				r += `Adores men. `;
+				r += `热爱男性。 `;
 				break;
 			case "insecure":
 				r += `Insecure. `;
@@ -3784,13 +3784,13 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	function longSexQuirk(child) {
 		switch (child.sexualQuirk) {
 			case "gagfuck queen":
-				r += `Gagfuck queen. `;
+				r += `终极高潮女王。 `;
 				break;
 			case "painal queen":
-				r += `Painal queen. `;
+				r += `帕伊纳尔女王。 `;
 				break;
 			case "strugglefuck queen":
-				r += `Strugglefuck queen. `;
+				r += `挣扎女王。 `;
 				break;
 			case "tease":
 				r += `Tease. `;
@@ -3808,7 +3808,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `Unflinching. `;
 				break;
 			case "size queen":
-				r += `Size queen. `;
+				r += `尺寸女王。 `;
 				break;
 			default:
 				child.sexualQuirk = "none";
@@ -3887,7 +3887,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			}
 			r += " ";
 		} else if (child.daughters > 1) {
-			r += `multiple daughters `;
+			r += `多个女儿 `;
 		}
 		if (child.sisters === 1) {
 			const sisters = getSlaves().find(s => areSisters(s, child) > 0)?.value;
@@ -3901,7 +3901,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 			}
 			r += " ";
 		} else if (child.sisters > 1) {
-			r += `multiple sisters `;
+			r += `多个姐妹 `;
 		}
 		if (child.relationship > 0 && handled !== 1) {
 			const rTarget = getSlaves().find(s => s.ID === child.relationshipTarget)?.value;
@@ -3942,7 +3942,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				} else if (child.rivalry <= 2) {
 					r += `${SlaveFullName(rival)}的对手`;
 				} else {
-					r += `Hates ${SlaveFullName(rival)}`;
+					r += `讨厌 ${SlaveFullName(rival)}`;
 				}
 				r += `</span> `;
 			}
@@ -4099,22 +4099,22 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	function longClothes(child) {
 		switch (child.clothes) {
 			case "a slave gown":
-				r += `Slave gown. `;
+				r += `奴隶礼服。 `;
 				break;
 			case "a mini dress":
-				r += `Mini dress. `;
+				r += `迷你连衣裙。 `;
 				break;
 			case "a ball gown":
-				r += `Ball gown. `;
+				r += `舞会礼服。 `;
 				break;
 			case "a schoolgirl outfit":
-				r += `Schoolgirl outfit. `;
+				r += `女学生装。`;
 				break;
 			case "a tank-top":
-				r += `Nice tank-top. `;
+				r += `不错的背心。`;
 				break;
 			case "a tube top":
-				r += `Nice tube top. `;
+				r += `不错的吊带背心。`;
 				break;
 			case "a t-shirt":
 				r += `T-shirt. `;
@@ -4134,67 +4134,67 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	function longCollar(child) {
 		switch (child.collar) {
 			case "uncomfortable leather":
-				r += `Leather collar. `;
+				r += `皮革项圈。`;
 				break;
 			case "tight steel":
-				r += `Steel collar. `;
+				r += `钢制项圈。`;
 				break;
 			case "preg biometrics":
-				r += `Pregnancy biometrics collar. `;
+				r += `怀孕生物计量项圈。`;
 				break;
 			case "cruel retirement counter":
-				r += `Cruel counter collar. `;
+				r += `残酷反向项圈。`;
 				break;
 			case "shock punishment":
-				r += `Shock collar. `;
+				r += `电击项圈。`;
 				break;
 			case "dildo gag":
-				r += `Dildo gag. `;
+				r += `玩偶堵嘴。 `;
 				break;
 			case "massive dildo gag":
 				r += `喉咙膨胀的 dildo 塞子。 `;
 				break;
 			case "neck corset":
-				r += `Neck corset. `;
+				r += `颈束. `;
 				break;
 			case "stylish leather":
-				r += `Stylish leather collar. `;
+				r += `时尚皮革项圈. `;
 				break;
 			case "satin choker":
-				r += `Satin choker. `;
+				r += `缎面吊带. `;
 				break;
 			case "silk ribbon":
-				r += `Silken ribbon. `;
+				r += `丝绸丝带. `;
 				break;
 			case "heavy gold":
-				r += `Gold collar. `;
+				r += `金质项圈. `;
 				break;
 			case "bowtie":
-				r += `Bowtie collar. `;
+				r += `领结项圈. `;
 				break;
 			case "pretty jewelry":
-				r += `Pretty collar. `;
+				r += `漂亮项圈. `;
 				break;
 			case "nice retirement counter":
-				r += `Nice counter collar. `;
+				r += `不错的项圈。`;
 				break;
 			case "bell collar":
-				r += `Bell collar. `;
+				r += `铃铛项圈。`;
 				break;
 			case "leather with cowbell":
-				r += `Cowbell collar. `;
+				r += `牛铃项圈。`;
 				break;
 			case "ancient Egyptian":
 				r += `Wesekh. `;
 				break;
 			case "ball gag":
-				r += `Ball gag. `;
+				r += `球形咬嘴器。`;
 				break;
 			case "bit gag":
-				r += `Bit gag. `;
+				r += `衔铁咬嘴器。`;
 				break;
 			case "porcelain mask":
-				r += `Porcelain mask. `;
+				r += `瓷面具。`;
 				break;
 		}
 	}
@@ -4208,22 +4208,22 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `Shapewear. `;
 				break;
 			case "a small empathy belly":
-				r += `Small fake belly. `;
+				r += `小型假腹部。`;
 				break;
 			case "a medium empathy belly":
-				r += `Medium fake belly. `;
+				r += `中型假腹部。`;
 				break;
 			case "a large empathy belly":
-				r += `Large fake belly. `;
+				r += `大假肚子。 `;
 				break;
 			case "a huge empathy belly":
-				r += `Huge fake belly. `;
+				r += `巨大假肚子。 `;
 				break;
 			case "a corset":
 				r += `Corset. `;
 				break;
 			case "an extreme corset":
-				r += `Extreme corsetage. `;
+				r += `极端束身。 `;
 				break;
 		}
 	}
@@ -4232,36 +4232,36 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	 * @param {FC.SlaveState} child
 	 */
 	function longLegs(child) {
-		if (child.legAccessory === "short stockings") {
-			r += `Short stockings. `;
+		if (child.legAccessory === "Short stockings") {
+			r += `短袜。 `;
 		} else if (child.legAccessory === "long stockings") {
-			r += `Long stockings. `;
+			r += `长袜。 `;
 		} else if (child.legAccessory === "stirrup thighhighs") {
-			r += `Stirrup thighhighs. `;
-		} else if (child.legAccessory === "stirrup pantyhose") {
-			r += `Stirrup pantyhose. `;
+			r += `骑马绑腿。 `;
+		} else if (child.legAccessory === "Stirrup pantyhose") {
+			r += `骑马连裤袜。 `;
 		} else if (child.legAccessory === "friendship anklets") {
-			r += `Friendship anklets.`;
+			r += `友谊脚链。`;
 		} else if (child.legAccessory === "beaded anklets") {
-			r += `A beaded anklets.`;
+			r += `一条珠饰脚链。`;
 		} else if (child.legAccessory === "leather anklets") {
-			r += `A leather anklets.`;
+			r += `一条皮革脚踝带。`;
 		} else if (child.legAccessory === "cuff anklets") {
-			r += `Cuff anklets.`;
+			r += `束脚踝带。`;
 		} else if (child.legAccessory === "gold anklets") {
-			r += `Gold anklets.`;
+			r += `金色脚踝带。`;
 		}else if (child.legAccessory === "silver anklets") {
-			r += `Silver anklets.`;
+			r += `银色脚踝带。`;
 		}else if (child.legAccessory === "wrap anklets") {
-			r += `Wrap anklets.`;
-		}else if (child.legAccessory === "toe ring anklets") {
-			r += `Toe ring anklets.`;
-		}else if (child.legAccessory === "sea shells anklets") {
-			r += `Sea shells anklets.`;
+			r += `裹脚链。`;
+		}else if (child.legAccessory === "Toe ring anklets") {
+			r += `脚趾环脚链。`;
+		}else if (child.legAccessory === "Sea shells anklets") {
+			r += `贝壳脚链。`;
 		}else if (child.legAccessory === "beaded flower anklets") {
-			r += `Beaded flowers anklets.`;
-		}else if (child.legAccessory === "leather spiked anklets"	){
-			r += `Leather spiked anklets.`;
+			r += `珠饰花脚链。`;
+		}else if (child.legAccessory === "Leather spiked anklets"	){
+			r += `皮革带刺脚踝链。`;
 		}
 	}
 
@@ -4274,7 +4274,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		} else if (child.shoes === "pumps") {
 			r += `Pumps. `;
 		} else if (child.shoes === "extreme heels") {
-			r += `Extreme heels. `;
+			r += `极端高跟鞋。 `;
 		} else if (child.shoes === "boots") {
 			r += `Boots. `;
 		} else if (child.heels === 1) {
@@ -4289,17 +4289,17 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	 */
 	function longChastity(child) {
 		if (child.chastityAnus === 1 && child.chastityPenis === 1 && child.chastityVagina === 1) {
-			r += `Full chastity. `;
+			r += `全身贞洁。 `;
 		} else if (child.chastityPenis === 1 && child.chastityVagina === 1) {
-			r += `Genital chastity. `;
+			r += `生殖器贞洁。 `;
 		} else if ((child.chastityAnus === 1 && child.chastityVagina === 1) || (child.chastityAnus === 1 && child.chastityPenis === 1)) {
-			r += `Combined chastity. `;
+			r += `综合贞洁。 `;
 		} else if (child.chastityVagina === 1) {
-			r += `Vaginal chastity. `;
+			r += `阴道贞洁。 `;
 		} else if (child.chastityPenis === 1) {
-			r += `Chastity cage. `;
+			r += `贞洁笼。 `;
 		} else if (child.chastityAnus === 1) {
-			r += `Anal chastity. `;
+			r += `肛门贞洁。 `;
 		}
 	}
 
@@ -4310,22 +4310,22 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if (child.vaginalAttachment === "none") {
 			switch (child.vaginalAccessory) {
 				case "bullet vibrator":
-					r += `Attached bullet vibrator. `;
+					r += `附带子弹振动器。 `;
 					break;
 				case "smart bullet vibrator":
-					r += `Attached smart bullet vibrator. `;
+					r += `附带智能子弹振动器。 `;
 					break;
 				case "dildo":
-					r += `Vaginal dildo. `;
+					r += `阴道 dildo。 `;
 					break;
 				case "large dildo":
-					r += `Large vaginal dildo. `;
+					r += `大型阴道 dildo。 `;
 					break;
 				case "huge dildo":
-					r += `Huge vaginal dildo. `;
+					r += `巨型阴道 dildo。 `;
 					break;
 				case "long dildo":
-					r += `Long vaginal dildo. `;
+					r += `长型阴道 dildo。 `;
 					break;
 				case "long, large dildo":
 					r += `长而大的阴道 dildo。 `;
@@ -4337,10 +4337,10 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		} else {
 			switch (child.vaginalAttachment) {
 				case "vibrator":
-					r += `Vibrating dildo. `;
+					r += `振动 dildo。 `;
 					break;
 				case "smart vibrator":
-					r += `Smart vibrating dildo. `;
+					r += `智能振动 dildo。 `;
 					break;
 			}
 			r += " ";
@@ -4353,13 +4353,13 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 	function longDickAcc(child) {
 		switch (child.dickAccessory) {
 			case "sock":
-				r += `Cock sock. `;
+				r += `鸡鸡袜。 `;
 				break;
 			case "bullet vibrator":
-				r += `Frenulum bullet vibrator. `;
+				r += ` frenulum 子弹振动器。 `;
 				break;
 			case "smart bullet vibrator":
-				r += `Smart frenulum bullet vibrator. `;
+				r += `智能包皮系带子弹振动器。 `;
 				break;
 		}
 	}
@@ -4373,30 +4373,30 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 				r += `Buttplug. `;
 				break;
 			case "large plug":
-				r += `Large buttplug. `;
+				r += `大型臀 plug。 `;
 				break;
 			case "huge plug":
-				r += `Huge buttplug. `;
+				r += `巨型臀 plug。 `;
 				break;
 			case "long plug":
-				r += `Long buttplug. `;
+				r += `长臀 plug。 `;
 				break;
 			case "long, large plug":
-				r += `Large, long buttplug. `;
+				r += `大型、长臀 plug。 `;
 				break;
 			case "long, huge plug":
-				r += `Enormous buttplug. `;
+				r += `巨大臀 plug。 `;
 				break;
 		}
 		switch (child.buttplugAttachment) {
 			case "tail":
-				r += `Attached tail. `;
+				r += `附加尾巴。 `;
 				break;
 			case "cat tail":
-				r += `Attached cat tail. `;
+				r += `附加猫尾巴。 `;
 				break;
 			case "fox tail":
-				r += `Attached fox tail. `;
+				r += `附加狐狸尾巴。 `;
 				break;
 		}
 	}
@@ -4408,7 +4408,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if (child.useRulesAssistant === 0) {
 			r += `<span class="lightgreen">RA-豁免</span> `;
 		} else if (abbreviate.rulesets === 2 && (child.currentRules !== undefined) && (child.currentRules.length > 0)) {
-			r += `Rules: ${V.defaultRules.filter(x => ruleApplied(child, x)).map(x => x.name).join(", ")}`;
+			r += `规则: ${V.defaultRules.filter(x => ruleApplied(child, x)).map(x => x.name).join(", ")}`;
 		}
 	}
 
@@ -4420,7 +4420,7 @@ App.Facilities.Nursery.ChildSummary = function (child) {
 		if (V.seeImages !== 1 || V.seeSummaryImages !== 1 || V.imageChoice === 1) {
 			r += `&nbsp;&nbsp;&nbsp;&nbsp;`;
 		}
-		r += `<span class="gray">${child.origin}</span> `;
+		r += `<span class="gray">${originCn(child.origin)}</span> `;
 	}
 
 	return ChildSummaryUncached(child);

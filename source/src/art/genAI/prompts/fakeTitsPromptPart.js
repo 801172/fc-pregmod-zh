@@ -7,7 +7,7 @@ App.Art.GenAI.FakeTitsPromptPart = class FakeTitsPromptPart extends App.Art.GenA
 			return [];
 		} else {
 			if (this.slave.boobsImplant > 1) {
-				return [`fake tits`];
+				return [`假乳房`];
 			}
 		}
 		return [];
@@ -18,7 +18,7 @@ App.Art.GenAI.FakeTitsPromptPart = class FakeTitsPromptPart extends App.Art.GenA
 	 */
 	negative() {
 		if (this.slave.boobsImplant === 0) {
-			return [`fake tits`]; // Space for negative prompt if needed NG
+			return [`假乳房`]; // Space for negative prompt if needed NG
 		}
 		return [];
 	}

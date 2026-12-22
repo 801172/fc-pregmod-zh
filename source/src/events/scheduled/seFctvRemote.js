@@ -67,7 +67,7 @@ App.Events.SEfctvRemote = class SEfctvRemote extends App.Events.BaseEvent {
 		} else {
 			r.push(`FCTV.`);
 		}
-		r.push(`你刚开始看一个随便的节目，就收到通知说有人来见你。看起来是某种技术人员，还带着一台小型多用途无人机。摄像头显示出${his}衬衫的背面，上面用大写字母写着“FCTV SERVICE”。难以置信。这些人怎么总能挑最糟糕的时间上门？`);
+		r.push(`你刚开始看一个随机的节目，就收到通知说有人来见你。看起来像是某种技术人员，还带着一台小型实用无人机。摄像头缓缓扫过，露出${his}的衬衫背面，上面用粗大、污秽的字母写着“FCTV SERVICE”。令人作呕。这些人怎么总能挑最糟糕的时间上门？`);
 		if (V.assistant.personality > 0) {
 			r.push(`你的助手耸了耸肩。你做了个手势，${heA}便让${him}进来了。`);
 		} else {
@@ -87,7 +87,7 @@ App.Events.SEfctvRemote = class SEfctvRemote extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, r);
 
 		r = [];
-		r.push(`${He}拆开新遥控器的包装，把${his}转回你面前，急切地演示你如何用它观看任何想看的节目。这可能是你扭转局面、反制FCTV并获得属于自己的特殊“客户支持”的机会。`);
+		r.push(`${He}撕开新遥控器的包装，将${his}猛地转回你面前，迫不及待地演示着你如何用它来观看任何你想看的节目。这可能是你反制FCTV、掌控局面，甚至获得专属“客户支持”的绝佳机会——那种让你彻底屈服、被彻底玩弄在股掌之间的特殊服务。`);
 		App.Events.addParagraph(node, r);
 
 		App.Events.addResponses(node, [new App.Events.Result(`"升级"科技，带来一点羞辱`, upgrade)]);
@@ -206,7 +206,7 @@ App.Events.SEfctvRemote = class SEfctvRemote extends App.Events.BaseEvent {
 				r.push(`hips`);
 			}
 			r.push(
-				`第二次。这一次，${he}迎接${his}顾客目光时稍显迟缓。无人机摄像头的画质很低，很难看清，但你觉得能在那里看到一个问题正在形成。当技术人员从${him2}身边经过并进入房间时，连你都能听到顾客倒吸一口凉气。`,
+				`第二次。这一次，${he}迎向${his}位顾客的目光时动作迟缓，眼神中透出一丝犹豫。无人机镜头模糊不清，但你隐约觉得，那双眼睛里正酝酿着某种疑问，仿佛在审视、在试探。当技术人员从${him2}身旁经过，踏入房间的瞬间，你甚至能听见顾客喉间猛然发出的惊呼，像是被什么刺痛了喉咙，气息凌乱，仿佛被某种不可名状的欲望攫住了呼吸。`,
 				Spoken(customer, `"Everything OK?"`),
 				`${tech.slaveName} 僵硬地转过身问道。`,
 				Spoken(tech, `"Uh, sure. Yeah."`),

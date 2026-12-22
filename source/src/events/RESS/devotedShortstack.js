@@ -45,9 +45,9 @@ App.Events.RESSDevotedShortstack = class RESSDevotedShortstack extends App.Event
 		}
 		if (eventSlave.belly >= 10000) {
 			if (eventSlave.bellyPreg >= 3000) {
-				t.push(`and heavily pregnant`);
+				t.push(`并且怀孕了`);
 			} else {
-				t.push(`and ${belly} bellied`);
+				t.push(`并且${belly}腹部隆起`);
 			}
 		} else if (eventSlave.bellyPreg >= 1500) {
 			t.push(`pregnant`);
@@ -208,7 +208,7 @@ App.Events.RESSDevotedShortstack = class RESSDevotedShortstack extends App.Event
 			}
 			t.push(`breasts`);
 			if (eventSlave.belly >= 1500) {
-				t.push(`and ${belly} belly`);
+				t.push(`并且${belly}腹部`);
 			}
 			t.push(`随着每一次向上深深顶入而弹跳。${His}娇小的身体因${his}巨大的快感而痉挛，当${he}高潮时，您必须把手臂绕到${his}的乳房下方，将${him}向上拉向自己，以免${his}瘫软的身体摔到地上。最终，您把${him}放回地面，饶有兴味地看着${he}蜷缩起来，因${his}的劳作而大口喘息。最终${he}稍微恢复了${his}的镇定，从${his}的恍惚中回过神来，<span class="hotpink">向您飞吻。</span>`);
 			eventSlave.devotion += 4;
@@ -260,7 +260,7 @@ App.Events.RESSDevotedShortstack = class RESSDevotedShortstack extends App.Event
 			} else if (PC.balls >= 9) {
 				t.push(`将你的巨量精液喷出 ${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}, 并勤奋地 ${he} 吞下一切。${He} 慢慢睁开 ${his} 眼睛，腹中充满了精液`);
 			} else {
-				t.push(`把你的精液射${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}, 并 ${he} 吞下一切。${He} 慢慢睁开 ${his} 眼睛，腹中充满了精液`);
+				t.push(`把你的精液射到${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}, 并 ${he} 吞下一切。${He} 慢慢睁开 ${his} 眼睛，腹中充满了精液`);
 			}
 			t.push(`以及对<span class="mediumaquamarine">${his}作为短期奴隶身份的新认识。`);
 			App.Events.addParagraph(frag, t);
@@ -275,15 +275,15 @@ App.Events.RESSDevotedShortstack = class RESSDevotedShortstack extends App.Event
 
 			t.push(`你告诉${him}，你觉得更矮小的奴隶更容易施虐，同时咧嘴大笑，而${his}的脸上则浮现出恐惧的表情。这表情很快变成震惊与痛苦，因为你张开手掌扇了${him}一记耳光，这一击的巨大力道让${him}踉跄不稳。几巴掌之后，你已经让${eventSlave.slaveName}`);
 			if (hasAllLimbs(eventSlave)) {
-				t.push(`all fours`);
+				t.push(`四肢着地`);
 			} else {
-				t.push(`the floor`);
+				t.push(`地板`);
 			}
 			t.push(`在你用一记接一记的打屁股惩罚 ${his} 的屁股时，苦苦哀求宽恕。当你突然猛推`);
 			if (PC.dick === 0) {
 				t.push(`a dildo`);
 			} else {
-				t.push(`your cock`);
+				t.push(`你的阴茎`);
 			}
 			t.push(`顶进${his}的屁股，${he}因剧痛而剧烈痉挛，${he}本能地试图逃开，却被你更高大、更强壮的身躯的重量和力量压制住。在接下来的十分钟里，${he}会遭到殴打和扼颈，只要${he}对这场残暴的肛奸表现出哪怕一丝象征性的反抗。很快，泪水顺着${his}短小的身体流下，${he}因每一次过分用力地刺入${his}肛门而颤抖。下次你决定操${him}的屁股时，${he}<span class="gold">被吓得顺从</span>，因为${he}明白自己几乎无法对你进行任何身体上的反抗。`);
 			eventSlave.trust -= 5;

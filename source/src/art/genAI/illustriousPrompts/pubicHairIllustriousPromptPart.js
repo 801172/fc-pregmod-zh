@@ -15,7 +15,7 @@ App.Art.GenAI.Ill.PubicHairPromptPart = class PubicHairPromptPart extends App.Ar
 			return []; // pubic region should be covered by clothes
 		}
 		const style = (this.slave.pubicHStyle === "bushy in the front and neat in the rear" ? "bushy" : this.slave.pubicHStyle); // less complicated prompt works better for the long style
-		return [`${this.slave.pubicHColor} ${style} pubic hair`];
+		return [`${this.slave.pubicHColor} ${style} 阴毛`];
 	}
 
 	/**

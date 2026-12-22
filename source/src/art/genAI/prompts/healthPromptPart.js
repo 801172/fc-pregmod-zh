@@ -7,9 +7,9 @@ App.Art.GenAI.HealthPromptPart = class HealthPromptPart extends App.Art.GenAI.Pr
 			return [];
 		}
 		if (this.slave.health.condition < -90) {
-			return [`(very sick, ill:1.1)`];
+			return [`(非常病重，生病:1.1)`];
 		} else if (this.slave.health.condition < -50) {
-			return [`sick, ill`];
+			return [`生病，病重`];
 		} else if (this.slave.health.condition < -10) {
 			return [`tired`];
 		} else if (this.slave.health.condition < 90) {
@@ -27,7 +27,7 @@ App.Art.GenAI.HealthPromptPart = class HealthPromptPart extends App.Art.GenAI.Pr
 			return [];
 		}
 		if (this.slave.health.condition > 50) {
-			return [`sick, ill`];
+			return [`生病，病重`];
 		}
 		return [];
 	}

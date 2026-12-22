@@ -26,8 +26,8 @@ App.Events.SEProjectNComplete = class SEProjectNComplete extends App.Events.Base
 		slave.earTColor = slave.hColor;
 		slave.tailColor = slave.hColor;
 
-		App.Events.addParagraph(node, [`终于到时候了。当你走进基因实验室时，尼斯科维茨带着罕见的微笑迎接你，带你来到 ${V.subjectDeltaName} 无意识漂浮着的培养管前。她早已不是曾经那团粉红色肉块，${V.subjectDeltaName} 现在是发育完全的类人生物，覆盖着一层美丽的雪白毛发，头顶长着抽动的尖猫耳。你能听到媒体的喧闹声，记者们不知怎么得知了 ${V.subjectDeltaName} 即将完成，几乎要撞破实验室的门，想好好看一眼。`]);
-		App.Events.addParagraph(node, [`“请注意，她不会天生就懂我们的语言。坦白说，我甚至不知道她到底能不能发出真正的人类语言。说实话，我也是第一次遇到这种情况。尽量别让任何相机凑到她面前，那很可能会吓到她。不管怎样，我想她准备好了。你呢？”`]);
+		App.Events.addParagraph(node, [`终于到了这一刻。当你踏入基因实验室时，尼斯科维茨露出罕见的微笑迎接你，带你走向那根培养管，其中 ${V.subjectDeltaName} 正无意识地漂浮着。她早已不是曾经那团粉红色的肉块，如今 ${V.subjectDeltaName} 已经完全成形，是一具人形生物，全身覆盖着一层美丽而雪白的毛发，头顶着一双不停抽搐、尖锐的猫耳，仿佛在躁动不安。你甚至能听到媒体的喧嚣，记者们不知通过什么途径得知了 ${V.subjectDeltaName} 已经接近完成，正疯狂地撞向实验室的大门，想要窥视那具刚刚诞生、浑身毛发闪耀、猫耳不停抖动的生物。`]);
+		App.Events.addParagraph(node, [`“请注意，她对我们的语言完全一无所知。坦白说，我甚至怀疑她能不能发出真正的人类语言，说实话，我也是第一次遇到这种情况。尽量别让任何相机靠近她的脸，否则她可能会被吓到。不管怎样，我想她已经准备好了。你呢？”`]);
 
 		App.Events.addResponses(node, [
 			new App.Events.Result(`领着${V.subjectDeltaName}走出实验室，替她向媒体讲话`, talkMedia),

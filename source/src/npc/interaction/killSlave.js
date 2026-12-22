@@ -169,7 +169,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 
 			function introReactionThreeWeeks() {
 				if (isDevoted) {
-					return `, at which concern covers ${his} features. You threatened ${him} three weeks ago; surely you're bluffing again – right?`;
+					return `, 在此关注涵盖 ${his} 特性。你威胁了 ${him} three weeks ago; surely you're bluffing again – right?`;
 				} else if (isAccepting) {
 					return `. ${He}看起来有些担心，但似乎也觉得你可能只是在虚张声势。毕竟你三周前确实威胁过${him}，所以这次威胁又怎么会不同样空洞呢？`;
 				} else if (isCareful) {
@@ -202,7 +202,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 
 		plannedFightsDiv.append(`${!slave.fuckdoll && slave.fetish !== Fetish.MINDBROKEN ? `You abruptly cut ${his} begging short once you` : `你改变了主意，就在你突然`}记住，${getSlave(V.pit.slaveFightingBodyguard).slaveName}这周已经在和你的保镖${S.Bodyguard.slaveName}拼命，赌上了${his}的性命。`);
 
-		App.UI.DOM.appendNewElement("div", plannedFightsDiv, App.UI.DOM.passageLink(`Cancel the fight`, V.returnTo, () => {
+		App.UI.DOM.appendNewElement("div", plannedFightsDiv, App.UI.DOM.passageLink(`取消战斗`, V.returnTo, () => {
 			V.pit.slaveFightingBodyguard = null;
 		}), ['margin-top']);
 
@@ -218,7 +218,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 		const combatLinkText = `让${him}在战斗中赢得${his}性命`;
 
 		links.push(
-			App.UI.DOM.link(`Kill ${him}`, () => {
+			App.UI.DOM.link(`杀死${him}`, () => {
 				App.UI.DOM.replace(linksDiv, kill);
 			}),
 			App.UI.DOM.link(`善待${him}`, () => {
@@ -273,7 +273,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 				killDiv.append(`You say nothing `);
 			}
 
-			killDiv.append(`as you continue ${qualifiedFS
+			killDiv.append(`当你继续 ${qualifiedFS
 				? `sharpening your ${weapon}.`
 				: `threading on a suppressor.`} ${slave.slaveName} ${!slave.fuckdoll && slave.fetish !== Fetish.MINDBROKEN
 				? `发出一声清晰可闻的如释重负的叹息，并开始对你千恩万谢，尽管 ${his} 道谢声戛然而止，因为传来了`
@@ -340,7 +340,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 								halfSisters.push(target.ID);
 								continue;
 							default:
-								throw new Error(`在 relations() 中发现意外值 '${areSisters(slave, target)}'`);
+								throw new Error(`在 关系() 中发现意外值 '${areSisters(slave, target)}'`);
 						}
 					}
 
@@ -439,7 +439,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 						const {him: him2, daughter: daughter2} = getPronouns(daughter);
 
 						App.Events.addParagraph(subDiv, [
-							`${His} ${daughter2} ${daughter.slaveName} 因你将 ${his} ${mother} 从 ${him2} 那里带走而 <span class="devotion dec">horrified</span>。`
+							`${His} ${daughter2} ${daughter.slaveName} 因你将 ${his} ${mother} 从 ${him2} 那里带走而 <span class="devotion dec">震惊</span>。`
 						]);
 
 						daughter.devotion -= 25;
@@ -512,7 +512,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 						arr.forEach(i => getSlave(i).devotion -= 25);
 
 						App.Events.addParagraph(subDiv, [
-							`${His} 姐妹们，${toSentence(arr.map(i => getSlave(i).slaveName))} 因你将她们的 ${sister} 从她们那里带走而 <span class="devotion dec">grief-stricken</span>。`
+							`${His} 姐妹们，${toSentence(arr.map(i => getSlave(i).slaveName))} 因你将她们的 ${sister} 从她们那里带走而 <span class="devotion dec">悲痛欲绝</span>。`
 						]);
 
 						return subDiv;
@@ -528,7 +528,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 						const {him: him2} = getPronouns(halfSister);
 
 						App.Events.addParagraph(subDiv, [
-							`${His} 半姐妹 ${halfSister.slaveName} 因你将 ${his} ${sister} 从 ${him2} 那里带走而 <span class="devotion dec">saddened</span>。`
+							`${His} 半姐妹 ${halfSister.slaveName} 因你将 ${his} ${sister} 从 ${him2} 那里带走而 <span class="devotion dec">悲伤</span>。`
 						]);
 
 						halfSister.devotion -= 20;
@@ -542,7 +542,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 						arr.forEach(i => getSlave(i).devotion -= 20);
 
 						App.Events.addParagraph(subDiv, [
-							`${His} 的妹妹们，${toSentence(arr.map(i => getSlave(i).slaveName))}，对你要从她们那里拿走 ${sister} 感到 <span class="devotion dec">saddened</span>。`
+							`${His} 的妹妹们，${toSentence(arr.map(i => getSlave(i).slaveName))}，对你要从她们那里拿走 ${sister} 感到 <span class="devotion dec">悲伤</span>。`
 						]);
 
 						return subDiv;
@@ -555,7 +555,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 						const subDiv = document.createElement("div");
 
 						App.Events.addParagraph(subDiv, [
-							`${target.slaveName} 因为 <span class="devotion dec">grief-stricken</span> 你杀死了 ${getPronouns(target).his} 最好的安慰和陪伴，这是在束缚生活中的一份珍贵礼物。`
+							`${target.slaveName} 因为 <span class="devotion dec">悲痛欲绝</span> 你杀死了 ${getPronouns(target).his} 最好的安慰和陪伴，这是在束缚生活中的一份珍贵礼物。`
 						]);
 
 						target.devotion -= target.relationship * 10;
@@ -586,7 +586,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 					const rival = getSlave(ID);
 
 					App.Events.addParagraph(subDiv, [
-						`${slave.slaveName} 的对手，${rival.slaveName}，对 ${getPronouns(rival).he} 不用再见到 ${him} 感到 <span class="devotion inc">pleased</span>。`
+						`${slave.slaveName} 的对手，${rival.slaveName}，对 ${getPronouns(rival).he} 不用再见到 ${him} 感到 <span class="devotion inc">满意</span>。`
 					]);
 
 					rival.devotion += rival.rivalry * 5;
@@ -656,7 +656,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 						slave.devotion -= 5;
 						slave.trust -= 10;
 
-						return `你告诉 ${him} 你决定今天放过 ${him}。${He} 只是困惑地看着你——你已经连续几周威胁 ${him}，却一直没有兑现。${He} 开始觉得你只是 <span class="devotion dec">full of it</span>，而且 <span class="trust dec">not to be trusted.</span>`;
+						return `你告诉 ${him} 你决定今天放过 ${him}。${He} 只是困惑地看着你——你已经连续几周威胁 ${him}，却一直没有兑现。${He} 开始觉得你只是 <span class="devotion dec">满嘴跑火车</span>，而且 <span class="trust dec">不可信</span>。`;
 					} else if (isAccepting) {
 						slave.devotion -= 7;
 						slave.trust -= 15;
@@ -673,7 +673,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 						slave.devotion -= 15;
 						slave.trust -= 25;
 
-						return `你告诉 ${him} that you've decided to spare ${him} today. ${He} simply scoffs and rolls ${his} eyes – of course you wouldn't; <span class="devotion dec">you're full of it.</span> You're obviously not a ${man} of your word, <span class="trust dec">而且不是个可信之人。</span>`;
+						return `你告诉 ${him} that you've decided to spare ${him} 今天。 ${He} 简单地嗤笑并滚开 ${his} eyes – of course you wouldn't; <span class="devotion dec">you're full of it.</span> You're obviously not a ${man} of your word, <span class="trust dec">而且不是个可信之人。</span>`;
 					}
 				}
 
@@ -745,7 +745,7 @@ App.UI.SlaveInteract.killSlave = function(slave) {
 						slave.devotion += 5;
 						slave.trust -= 7;
 
-						return `You've decided to give ${him} another chance, you tell ${him}. ${He} looks <span class="devotion inc">genuinely grateful</span> for another chance, but also <span class="trust dec">afraid</span> that ${he} might${canTalk(slave) ? ` say or` : ``} 做点什么来让你改变主意。`;
+						return `你告诉${him}，你已决定再给${him}一次机会。${He}看起来<span class="devotion inc">真心感激</span>能得到另一次机会，但也<span class="trust dec">害怕</span>，担心${he}可能${canTalk(slave) ? ` say or` : ``} 做点什么来让你改变主意。`;
 					}
 				}
 

@@ -25,43 +25,43 @@ App.UI.descriptionOptions = function() {
 		.customDescription("国籍会“偶尔”被提及。");
 
 	options.addOption("植入物的效果是", "showImplantEffects")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("服装主要是", "showClothing")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("详细的奴隶年龄信息是", "showAgeDetail")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("大致身高是", "showHeightCMs")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("美容性身体改造是", "showBodyMods")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("性经历是", "showSexualHistory")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("吸引力与性魅力评分为", "showScores")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("胸部的体积，以CC为单位", "showBoobCCs")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("身高和长度单位为", "showInches")
-		.addValueList([["Metric", 0], ["二者", 1], ["帝国", 2]]);
+		.addValueList([["公制", 0], ["二者", 1], ["帝国", 2]]);
 
 	options.addOption("潜在的体型（身高、乳房）是", "showPotentialSizes")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off()
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off()
 		.addComment("这还需要购买“基础基因测序仪”");
 
 	if (V.seeDicks > 0) {
 		options.addOption("阴茎和睾丸的大致尺寸为", "showDickCMs")
-			.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+			.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 	}
 
 	options.addOption("数字显示为", "showNumbers")
-		.addValueList([["整数", 2], ["二者", 1], ["Words", 0]]);
+		.addValueList([["整数", 2], ["二者", 1], ["文字", 0]]);
 
 	if (V.showNumbers === 1) {
 		options.addOption(`只有不超过${V.showNumbersMax}的数字才会以文字显示`, "showNumbersMax")

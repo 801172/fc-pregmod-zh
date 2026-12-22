@@ -25,12 +25,12 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 			masturbationAction = `摩擦 ${his} ${clitDesc(slave, true)}`;
 		} else if (canDoAnal(slave)) {
 			if (slave.prostate > 0) {
-				masturbationAction = `massaging ${his} prostate`;
+				masturbationAction = `按摩着 ${his}的前列腺`;
 			} else {
-				masturbationAction = `fingering ${his} anus`;
+				masturbationAction = `fingering ${his} 肛门`;
 			}
 		} else {
-			masturbationAction= `stimulating ${his} nipples`;
+			masturbationAction= `令人振奋的 ${his} nipples`;
 		}
 	}
 
@@ -41,7 +41,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 				r.push(`鄙视你，并且按原则倾向于怨恨你所做的一切，`);
 			} else if (slave.devotion <= 20) {
 				r.push(`${slave.slaveName}`);
-				r.push(`dislikes you,`);
+				r.push(`不喜欢你，`);
 			}
 			if (slave.sexualFlaw === "breeder" || (pfh && slave.fetishStrength > 90)) {
 				r.push(`但同时受孕和怀孕的想法对<span class="hotpink">来说是如此诱人</span>，以至于${he}尽管<span class="mediumaquamarine">对</span>心存感激，尽管${himself}。`);
@@ -80,7 +80,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 			}
 		} else {
 			if (pfh) {
-				r.push(`尽管你并未察觉自己对怀孕有何特别的喜爱, ${slave.slaveName} seems <span class="hotpink">奇怪地渴望</span> to cooperate with you. It quickly becomes obvious that ${he} is <span class="lightcoral">对怀孕着迷</span> and you've <span class="mediumaquamarine">帮助${him} discover this</span> about ${himself}.`);
+				r.push(`尽管你并未察觉自己对怀孕有何特别的喜爱, ${slave.slaveName} seems <span class="hotpink">奇怪地渴望</span> to cooperate with you. It quickly becomes obvious that ${he} is <span class="lightcoral">对怀孕着迷</span> and you've <span class="mediumaquamarine">帮助${him} 发现这个</span>关于 ${himself}.`);
 				slave.devotion += 1;
 				slave.trust += 1;
 				slave.fetishKnown = 1;
@@ -146,7 +146,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 		} else {
 			r.push(`尽管${slave.slaveName}疯狂扭动，徒劳地试图反抗，你还是把${him}放到长凳上，并拿出取样杯和注射器。由于没有四肢帮助${his}逃脱，${he}只能`);
 			if (!canSee(slave)) {
-				r.push(`blindly wait`);
+				r.push(`盲目地等待`);
 			} else {
 				r.push(`watch`);
 			}
@@ -154,7 +154,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 			if (slave.dick > 0) {
 				r.push(`你注射的血管扩张剂使${his}的阳具完全勃起，并且`);
 			}
-			r.push(`你的私人助理在你的指示下，开始刺激 ${him}. ${He} sobs in helpless despair as ${his} 僵硬的肉棒开始抽动，将极其浓稠精壮的液体灌满杯子 ${his} seed; ${he} frantically shakes ${his} 头部，脸上泪痕斑斑，你将注射器浸入杯中，拉出活塞，然后将其插入 ${his} exposed`);
+			r.push(`你的私人助理在你的指示下，开始刺激 ${him}. ${He}在无助的绝望中抽泣着，${his} 僵硬的肉棒开始抽动，将极其浓稠精壮的液体灌满杯子 ${his} seed; ${he}疯狂地摇晃着${his} 头部，脸上泪痕斑斑，你将注射器浸入杯中，拉出活塞，然后将其插入 ${his}暴露`);
 
 			if (slave.mpreg === 1) {
 				r.push(`ass,`);
@@ -187,7 +187,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 				) {
 					r.push(`就失去童贞的方式而言，这可真是够劲的一种。无需任何指示，${slave.slaveName}便握住${his}巨大的肉棒`);
 					if (hasBothArms(slave)) {
-						r.push(`in both hands`);
+						r.push(`双手持握`);
 					} else if (!hasAnyArms(slave)) {
 						r.push(`${he}用${his}的手臂残肢尽力而为`);
 					} else {
@@ -195,11 +195,11 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 					}
 					r.push(`然后把它绕过去送入，使头部处于`);
 					if (slave.mpreg === 1) {
-						r.push(`kissing ${his} 肛门。`);
+						r.push(`亲吻${his} 肛门。`);
 					} else {
 						r.push(`夹在${his}自己的阴唇之间。`);
 					}
-					r.push(`${He} 只表现出一点点犹豫，随后缓缓将 ${his} 的阴茎插入 ${his} 自己体内，<span class="lime">`);
+					r.push(`${He} 只表现出一点点犹豫，随后缓缓将 ${his} 的阴茎插入 ${his}自己体内，<span class="lime">`);
 					if (slave.mpreg === 1) {
 						r.push(`穿过${his}的处女后门，</span>`);
 					} else {
@@ -230,11 +230,11 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 				}
 				r.push(`在没有另一个伴侣可供摩擦发泄的情况下，${slave.slaveName} 不得不依靠`);
 				if (hasBothArms(slave)) {
-					r.push(`${his} own hands,`);
+					r.push(`${his}用自己双手，`);
 				} else {
 					r.push(`地砖${hasAnyArms(slave) ? ` and ${his} hand` : ``},`);
 				}
-				r.push(`bucking ${his} 臀部上抬抵住他们，将那根弧度惊人的肉棒顶入 ${his} own body with increasing desperation until ${his} whole body shudders; ${his} cock throbs as ${his}`);
+				r.push(`反抗 ${his} 臀部上抬抵住他们，将那根弧度惊人的肉棒顶入 ${his} 自己的身体，越来越绝望，直到 ${his} whole body shudders; ${his} 阴茎因为 ${his}`);
 				if (slave.mpreg === 1) {
 					r.push(`ass`);
 				} else {
@@ -263,16 +263,16 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 				if (slave.dick < 1) {
 					r.push(`由于${he}没有可以用来与${himself}性交的器官，你为${slave.slaveName}制造了一个特殊的玩具——一个通过柔性管连接到假阴茎的导尿管，内置微型泵以确保任何液体都能从假阴茎中排出。`);
 				} else if (slave.balls > 4) {
-					r.push(`由于 ${his} 的睾丸太大，没有其他选择的可能，你为 ${slave.slaveName} 准备了一个特殊的玩具——一个通过柔性管连接到假阴茎的自慰器，内置微型泵以确保自慰器中的任何液体都能排出。`);
+					r.push(`由于 ${his} 的睾丸过于硕大，根本无法容许任何其他选择，你为 ${slave.slaveName} 特制了一款专属于他的玩具——一个通过一条柔韧的管道连接至假阴茎的自慰器，内部嵌有一台微型泵，确保所有从自慰器中渗出的液体，都能顺畅地被抽吸至假阴茎末端，顺着那根管子流泻而出，毫不滞留。`);
 				} else {
-					r.push(`由于${he}的体型不够大，无法直接与${himself}发生性关系，你为${slave.slaveName}制作了一个特殊的玩具——一个通过柔性管连接到阴茎的高潮穴，内置微型泵以确保高潮穴中的任何液体都能排出。`);
+					r.push(`由于${he}的体型不够大，无法直接插进${himself}的体内，你为${slave.slaveName}特制了一款淫器——一个由柔韧导管连接至阴茎的高潮穴，内部嵌有微型泵，确保高潮穴中所有黏液、体液都被彻底抽吸出来，顺着导管流进阴茎，不留一丝残存。`);
 				}
 				if ((slave.vagina === 0 && slave.mpreg !== 1) || (slave.anus === 0 && slave.mpreg === 1)) {
 					r.push(`说到失去童贞的方式，这可真够厉害的。${slave.slaveName}兴奋地颤抖着，${he}则把那根合成阳具凑了过来`);
 					if (hasBothLegs(slave)) {
 						r.push(`between ${his} legs`);
 					} else {
-						r.push(`to ${his} groin`);
+						r.push(`to ${his} 阴部`);
 					}
 					r.push(`并缓缓将它<span class="lime">插入${his}的处子之身`);
 					if (slave.mpreg === 1) {
@@ -294,9 +294,9 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 					}
 					r.push(`尽可能地深入，显然在幻想${he}正把${his}自己的阴茎顶进${his}`);
 					if (slave.mpreg === 1) {
-						r.push(`winking anus.`);
+						r.push(`眨眼的肛门。`);
 					} else {
-						r.push(`dripping pussy.`);
+						r.push(`渗液的阴蒂。`);
 					}
 				}
 				if (slave.dick > 0) {
@@ -333,7 +333,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 			// TODO: if slave has lover/wife, let them "do the honors"
 			r.push(`你拿出一个样本容器和注射器；${slave.slaveName}明白了这个意思，立刻开始${masturbationAction}。当${he}射精时，${he}小心地将杯子接住。`);
 			if (hasBothArms(slave)) {
-				r.push(`with one hand`);
+				r.push(`用一只手`);
 			} else {
 				r.push(`in front of ${him}`);
 			}
@@ -343,7 +343,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 				if (hasBothLegs(slave)) {
 					r.push(`诱人地分开${his}双腿。`);
 				} else {
-					r.push(`presenting ${himself}.`);
+					r.push(`展示 ${himself}.`);
 				}
 				r.push(`你小心地将注射器插入 ${his}`);
 				if (slave.mpreg === 1) {
@@ -368,11 +368,11 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 			if (slave.dick > maxErectionSize(slave) && slave.balls <= 4 && slave.dick > 0) {
 				r.push(`由于${his}的阴茎尺寸，你需要给${him}注射血管扩张剂，以便${him}能够充分勃起，此时${his}的阻力最小。`);
 				if (slave.vagina === 0) {
-					r.push(`You instruct ${him} to fuck ${himself}; by this point, ${he}'s too far gone to object, even though obeying will rob ${him} of ${his} virginity. ${His}`);
+					r.push(`你告诉 ${him} to fuck ${himself}; by this point, ${he}'s too far gone to object, even though obeying will rob ${him} of ${his} virginity. ${His}`);
 					if (hasBothArms(slave)) {
-						r.push(`hands shake`);
+						r.push(`双手颤抖`);
 					} else {
-						r.push(`lip quivers`);
+						r.push(`嘴唇颤抖`);
 					}
 					r.push(`带着翻腾的情绪，${he}将${his}的阴茎向上抬起，小心翼翼地将其插入${his}自己的${his}<span class="lime">处女膜`);
 					if (slave.mpreg === 1) {
@@ -392,7 +392,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 					} else {
 						r.push(`lip quivers`);
 					}
-					r.push(`as ${he} lines ${his} cock up with ${his} own opening; ${he} 发出一声介于啜泣与呻吟之间的声音，同时 ${he} penetrates ${himself}.`);
+					r.push(`as ${he} lines ${his} cock up with ${his} own opening; ${he} 发出一声介于啜泣与呻吟之间的声音，同时 ${he} 穿透 ${himself}.`);
 				}
 				r.push(`没有另一个伴侣可以抵住，${slave.slaveName}不得不将${his}那根非凡的阴茎当作一个 dildo，将其滑入${his}越来越湿润的性器官中。羞耻与兴奋的强烈混合促使${him}迅速达到高潮，仅仅几分钟后，你就看到${his}的阴茎在${he}将一个婴儿植入${his}自己肚子时剧烈跳动。`);
 			} else {
@@ -401,7 +401,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 				} else if (slave.dick > 0) {
 					r.push(`${His}的阴茎几乎立刻就变得坚硬挺立，这一事实让${his}的脸庞上浮现出羞耻与兴奋交织的复杂情绪。`);
 				}
-				r.push(`你拿出一个样本容器和一支注射器; ${slave.slaveName} gets the idea and reluctantly begins ${masturbationAction}. 当 ${he} ejaculates, ${he} 小心翼翼地用一只手端着杯子，接住每一滴 ${his} seed. A moment later ${he} 将注射器浸入容器中，然后抽出活塞。 ${He} 犹豫着，或许是因为释放已经恢复了一些 ${his} self control to ${him}, but before ${he} 能做任何事来逃脱，你按下 ${him} 用一只手按住，将注射器送入 ${his}`);
+				r.push(`你拿出一个样本容器和一支注射器; ${slave.slaveName} gets the idea and reluctantly begins ${masturbationAction}. 当 ${he} 喷出， ${he} 小心翼翼地用一只手端着杯子，接住每一滴 ${his} 种子。片刻之后 ${he} 将注射器浸入容器中，然后抽出活塞。 ${He} 犹豫着，或许是因为释放已经恢复了一些 ${his}自我控制以 ${him}, 但在 ${he} 能做任何事来逃脱，你按下 ${him} 用一只手按住，将注射器送入 ${his}`);
 				if (slave.mpreg === 1) {
 					r.push(`anus,`);
 				} else {
@@ -417,7 +417,7 @@ App.Interact.fSlaveSelfImpreg = function(slave) {
 			}
 			r.push(`由于 ${he} 肯定会尽量让这件事变得困难，你选择了最简单的解决办法：`);
 			if (slave.dick > 0) {
-				r.push(`你拿起避孕套并将其戴到 ${his} penis; once ${he}'s sheathed, you instruct ${V.assistant.name}, using toys, to forcibly stimulate ${him} until ${he} 射精并取下避孕套。`);
+				r.push(`你拿起避孕套并将其戴到 ${his} penis; once ${he}收起之前，你指导 ${V.assistant.name}, 使用玩具，强行刺激 ${him} until ${he} 射精并取下避孕套。`);
 			} else {
 				r.push(`你拿起一根导尿管，把一端接到杯子上；将它插入${his}的尿道后，你指示${V.assistant.name}用玩具强行刺激${him}，直到${he}射精。`);
 			}

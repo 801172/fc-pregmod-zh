@@ -11,7 +11,7 @@ App.Art.GenAI.ExpressionPromptPart = class ExpressionPromptPart extends App.Art.
 
 		if (slave?.fuckdoll !== 0) {
 			if (slave?.fuckdoll < 50) {
-				return [`open mouth, clenched fists`]; // NG proxy for terrified for early adaptation
+				return [`张开嘴，紧握拳头`]; // NG proxy for terrified for early adaptation
 			} else {
 				return [];
 			}
@@ -20,35 +20,35 @@ App.Art.GenAI.ExpressionPromptPart = class ExpressionPromptPart extends App.Art.
 		} else {
 			let devotionPart;
 			if (this.slave.devotion < -50) {
-				devotionPart = `angry expression, hateful`;
+				devotionPart = `愤怒的表情，充满憎恨`;
 			} else if (this.slave.devotion < -20) {
 				devotionPart = `angry`;
 			} else if (this.slave.devotion < 51) {
 				devotionPart = null;
 			} else if (this.slave.devotion < 95) {
-				devotionPart = `smile, romantic`;
+				devotionPart = `微笑，浪漫`;
 			} else {
-				devotionPart = `smile, grin, passionate eyes, romantic`;
+				devotionPart = `微笑，咧嘴笑，充满激情的眼神，浪漫`;
 			}
 
 			let trustPart;
 			if (slave) {
 				if (slave.trust < -90) {
-					trustPart = `(scared expression:1.2), looking down, crying, tears`;
+					trustPart = `(害怕的表情:1.2)，低头，哭泣，流泪`;
 				}
 				if (slave.trust < -50) {
-					trustPart = `(scared expression:1.1), looking down, crying`;
+					trustPart = `(害怕的表情:1.1)，低头，哭泣`;
 				} else if (slave.trust < -20) {
-					trustPart = `scared expression, looking down`;
+					trustPart = `害怕的表情，低头`;
 				} else if (slave.trust < 51) {
-					trustPart = `looking at viewer`;
+					trustPart = `正在查看观众`;
 					if (!devotionPart) {
-						trustPart += `, neutral expression`;
+						trustPart += `，中性表情`;
 					}
 				} else if (slave.trust < 95) {
-					trustPart = `looking at viewer, confident, joy`;
+					trustPart = `看着观众，自信，喜悦`;
 				} else {
-					trustPart = `looking at viewer, confident, smirk, joy`;
+					trustPart = `看着观众，自信，得意，喜悦`;
 				}
 			}
 
@@ -78,13 +78,13 @@ App.Art.GenAI.ExpressionPromptPart = class ExpressionPromptPart extends App.Art.
 		}
 
 		if (slave?.fuckdoll !== 0) {
-			return [`smile, angry, confident`];
+			return [`微笑，愤怒，自信`];
 	   } else if (this.slave.fetish === Fetish.MINDBROKEN) {
-			return [`smile, angry, looking at viewer, confident`];
+			return [`微笑，愤怒，看着观众，自信`];
 		} else {
 			let devotionPart;
 			if (this.slave.devotion < -50) {
-				devotionPart = `smile, loving expression`;
+				devotionPart = `微笑，爱意表情`;
 			} else if (this.slave.devotion < -20) {
 				devotionPart = `smile`;
 			} else if (this.slave.devotion < 51) {
@@ -96,11 +96,11 @@ App.Art.GenAI.ExpressionPromptPart = class ExpressionPromptPart extends App.Art.
 			let trustPart;
 			if (slave) {
 				if (slave.trust < -50) {
-					trustPart = `looking at viewer, confident`;
+					trustPart = `看着观众，自信`;
 				} else if (slave.trust < -20) {
 					trustPart = null;
 				} else {
-					trustPart = `looking away`;
+					trustPart = `看向别处`;
 				}
 			}
 

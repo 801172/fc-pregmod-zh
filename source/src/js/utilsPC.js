@@ -42,7 +42,7 @@ globalThis.properMaster = function() {
  */
 globalThis.PlayerName = function() {
 	const names = V.PC.slaveSurname ? [V.PC.slaveName, V.PC.slaveSurname] : [V.PC.slaveName];
-	if ((V.surnameOrder !== 1 && ["Cambodian", "Chinese", "Ancient Chinese Revivalist", "Hungarian", "Japanese", "Edo Revivalist", "Korean", "Mongolian", "Taiwanese", "Vietnamese"].includes(V.PC.nationality)) || (V.surnameOrder === 2)) {
+	if ((V.surnameOrder !== 1 && ["Cambodian", "Chinese", "古汉语复兴者", "Hungarian", "Japanese", "江户复兴主义者", "Korean", "Mongolian", "Taiwanese", "Vietnamese"].includes(V.PC.nationality)) || (V.surnameOrder === 2)) {
 		names.reverse();
 	}
 	return names.join(" ");
@@ -56,70 +56,70 @@ globalThis.PCTitle = function() {
 
 	let title = PlayerName();
 	if (V.cheater === 1) {
-		titles.push(`${title} the Cheater`);
+		titles.push(`${title} 这个作弊者`);
 	} else if (V.arcologies[0].FSRestart > 10) {
-		titles.push(`${title} of the Societal Elite`);
+		titles.push(`${title} 社会精英之一`);
 	} else if (V.rep > 18000) {
-		titles.push(`${title} the Great`);
+		titles.push(`${title} 大帝`);
 	} else if (V.rep > 17000) {
-		titles.push(`the exalted ${title}`);
+		titles.push(`受尊崇的${title}`);
 	} else if (V.rep > 16000) {
-		titles.push(`the illustrious ${title}`);
+		titles.push(`杰出的${title}`);
 	} else if (V.rep > 15000) {
-		titles.push(`the prestigious ${title}`);
+		titles.push(`声望卓著的${title}`);
 	} else if (V.rep > 14000) {
-		titles.push(`the renowned ${title}`);
+		titles.push(`著名的${title}`);
 	} else if (V.rep > 13000) {
-		titles.push(`the famed ${title}`);
+		titles.push(`著名的${title}`);
 	} else if (V.rep > 12000) {
-		titles.push(`the celebrated ${title}`);
+		titles.push(`著名的${title}`);
 	} else if (V.rep > 11000) {
-		titles.push(`the honored ${title}`);
+		titles.push(`尊贵的${title}`);
 	} else if (V.rep > 10000) {
-		titles.push(`the acclaimed ${title}`);
+		titles.push(`受赞誉的${title}`);
 	} else if (V.rep > 9000) {
-		titles.push(`the eminent ${title}`);
+		titles.push(`杰出的${title}`);
 	} else if (V.rep > 8250) {
-		titles.push(`the prominent ${title}`);
+		titles.push(`显赫的${title}`);
 	} else if (V.rep > 7500) {
-		titles.push(`the distinguished ${title}`);
+		titles.push(`受尊敬的${title}`);
 	} else if (V.rep > 6750) {
-		titles.push(`the admired ${title}`);
+		titles.push(`受钦佩的${title}`);
 	} else if (V.rep > 6000) {
-		titles.push(`the esteemed ${title}`);
+		titles.push(`受敬重的${title}`);
 	} else if (V.rep > 5250) {
-		titles.push(`the respected ${title}`);
+		titles.push(`受尊重的${title}`);
 	} else if (V.rep > 4500) {
-		titles.push(`the known ${title}`);
+		titles.push(`已知的${title}`);
 	} else if (V.rep > 3750) {
-		titles.push(`the recognized ${title}`);
+		titles.push(`公认的${title}`);
 	} else if (V.rep > 3000) {
-		titles.push(`the rumored ${title}`);
+		titles.push(`传闻中的${title}`);
 	} else {
 		titles.push(title);
 	}
 
 	if (V.PC.slaveName === "FC Dev") {
-		titles.push("the Creator");
+		titles.push("创造者");
 	}
 
 	if (V.plot === 1) {
 		if (V.invasionVictory === 3) {
 			if (V.PC.title === 1) {
-				titles.push("Hero of the City");
+				titles.push("城市英雄");
 			} else {
-				titles.push("Heroine of the City");
+				titles.push("城市 heroine");
 			}
 		} else if (V.invasionVictory === 2) {
-			titles.push("Defender of the City");
+			titles.push("城市守护者");
 		}
 		if (V.daughtersVictory === 3) {
-			titles.push("Destroyer of the Daughters");
+			titles.push("女儿们的毁灭者");
 		} else if (V.daughtersVictory === 2) {
 			if (V.PC.title === 1) {
-				titles.push("Victor over the Daughters");
+				titles.push("女儿们的征服者");
 			} else {
-				titles.push("Victrix over the Daughters");
+				titles.push("女儿们的征服者");
 			}
 		}
 	}
@@ -127,44 +127,44 @@ globalThis.PCTitle = function() {
 	if (V.SF.Toggle && V.SF.FS.Tension > 100) {
 		switch (App.Mods.SF.fsIntegration.crisis()[1]) {
 			case 'MIGRATION':
-				titles.push("The Abandoned");
+				titles.push("被遗弃者");
 				break;
 			case 'Revolt':
-				titles.push("The Betrayed");
+				titles.push("被背叛者");
 				break;
 			case 'ANNIHILATION':
-				titles.push("The Runner");
+				titles.push("奔跑者");
 				break;
 			case 'OCCUPATION':
-				titles.push("The Occupied");
+				titles.push("被占领者");
 				break;
 			case 'ASSIMILATION':
-				titles.push("The Deceived");
+				titles.push("被欺骗者");
 				break;
 			case 'ISOLATION':
-				titles.push("The Ignored");
+				titles.push("被忽视者");
 				break;
 		}
 	}
 
 	if (V.mercenaries >= 5) {
 		if (V.mercenariesTitle === "Evocati") {
-			titles.push(`Princeps of the ${V.mercenariesTitle}`);
+			titles.push(`${V.mercenariesTitle}的元首`);
 		} else if (V.mercenariesTitle === "Knights") {
 			if (V.PC.title === 1) {
-				titles.push(`Lord Commander of the ${V.mercenariesTitle}`);
+				titles.push(`${V.mercenariesTitle}的领主指挥官`);
 			} else {
-				titles.push(`Lady Commander of the ${V.mercenariesTitle}`);
+				titles.push(`${V.mercenariesTitle}的女领主指挥官`);
 			}
 		} else if (V.mercenariesTitle === "Immortals") {
-			titles.push(`Tyrant of the ${V.mercenariesTitle}`);
+			titles.push(`${V.mercenariesTitle}的暴君`);
 		} else if (V.mercenariesTitle === "Black Eagles") {
-			titles.push(`Imperial Overlord of the ${V.mercenariesTitle}`);
+			titles.push(`${V.mercenariesTitle}的帝国霸主`);
 		} else {
-			titles.push(`Commander of the ${V.mercenariesTitle}`);
+			titles.push(`${V.mercenariesTitle}的指挥官`);
 		}
 	} else if (V.mercenaries >= 1) {
-		titles.push("Commander of the Mercenaries");
+		titles.push("佣兵指挥官");
 	}
 
 	if (V.dispensary === 1) {
@@ -176,201 +176,201 @@ globalThis.PCTitle = function() {
 	}
 
 	if (V.arcologies[0].FSSupremacist >= V.FSLockinLevel * 0.9) {
-		titles.push("Grand Champion of the Blood");
+		titles.push("血之大冠军");
 	} else if (V.arcologies[0].FSSupremacist >= V.FSLockinLevel * 0.6) {
-		titles.push("Champion of the Blood");
+		titles.push("血之冠军");
 	} else if (V.arcologies[0].FSSupremacist >= V.FSLockinLevel * 0.3) {
-		titles.push("Defender of the Blood");
+		titles.push("血之守护者");
 	}
 
 	if (V.arcologies[0].FSSubjugationist >= V.FSLockinLevel * 0.9) {
-		titles.push("Grand Overseer of the Inferior Race");
+		titles.push("劣等种族的大监督者");
 	} else if (V.arcologies[0].FSSubjugationist >= V.FSLockinLevel * 0.6) {
-		titles.push("Overseer of the Inferior Race");
+		titles.push("劣等种族监督者");
 	} else if (V.arcologies[0].FSSubjugationist >= V.FSLockinLevel * 0.3) {
-		titles.push("Subduer of the Inferior Race");
+		titles.push("劣等种族征服者");
 	}
 
 	if (V.arcologies[0].FSGenderRadicalist >= V.FSLockinLevel * 0.9) {
-		titles.push("Buttfucker of All Slaves");
+		titles.push("所有奴隶的肛交者");
 	} else if (V.arcologies[0].FSGenderRadicalist >= V.FSLockinLevel * 0.6) {
-		titles.push("Sodomizer of the Traps");
+		titles.push("陷阱的 sodomizer");
 	} else if (V.arcologies[0].FSGenderRadicalist >= V.FSLockinLevel * 0.3) {
 		if (V.PC.title === 1) {
-			titles.push("Penetrator of the Sissies");
+			titles.push("娘娘腔的穿透者");
 		} else {
-			titles.push("Penetratrix of the Sissies");
+			titles.push("娘娘腔的穿透者");
 		}
 	}
 
 	if (V.arcologies[0].FSGenderFundamentalist >= V.FSLockinLevel * 0.9) {
 		if (V.PC.title === 1) {
-			titles.push("Father to the City");
+			titles.push("城市的父亲");
 		} else {
-			titles.push("Mother to the City");
+			titles.push("城市的母亲");
 		}
 	} else if (V.arcologies[0].FSGenderFundamentalist >= V.FSLockinLevel * 0.6) {
-		titles.push("Defender of Women");
+		titles.push("女性的捍卫者");
 	} else if (V.arcologies[0].FSGenderFundamentalist >= V.FSLockinLevel * 0.3) {
-		titles.push("Restorer of Morals");
+		titles.push("道德的复兴者");
 	}
 
 	if (V.arcologies[0].FSPaternalist >= V.FSLockinLevel * 0.9) {
 		if (V.PC.title === 1) {
-			titles.push("Protector to All Slaves");
+			titles.push("所有奴隶的保护者");
 		} else {
-			titles.push("Protectrix to All Slaves");
+			titles.push("所有奴隶的保护者");
 		}
 	} else if (V.arcologies[0].FSPaternalist >= V.FSLockinLevel * 0.6) {
 		if (V.PC.title === 1) {
-			titles.push("Benefactor of Slaves");
+			titles.push("奴隶的恩主");
 		} else {
-			titles.push("Benefactrix of Slaves");
+			titles.push("奴隶的恩女主");
 		}
 	} else if (V.arcologies[0].FSPaternalist >= V.FSLockinLevel * 0.3) {
-		titles.push("Pursuer of Justice");
+		titles.push("正义的追求者");
 	}
 
 	if (V.arcologies[0].FSRepopulationFocus >= V.FSLockinLevel * 0.9) {
-		titles.push("the Savior of the Future");
+		titles.push("未来的救世主");
 	} else if (V.arcologies[0].FSRepopulationFocus >= V.FSLockinLevel * 0.6) {
-		titles.push("the Holder of the Future");
+		titles.push("未来的持有者");
 	} else if (V.arcologies[0].FSRepopulationFocus >= V.FSLockinLevel * 0.3) {
-		titles.push("the Repopulist");
+		titles.push("复兴者");
 	}
 
 	if (V.arcologies[0].FSDegradationist >= V.FSLockinLevel * 0.9) {
 		titles.push("权杖与鞭笞的持有者");
 	} else if (V.arcologies[0].FSDegradationist >= V.FSLockinLevel * 0.6) {
-		titles.push("Subduer of Slaves");
+		titles.push("奴隶的征服者");
 	} else if (V.arcologies[0].FSDegradationist >= V.FSLockinLevel * 0.3) {
-		titles.push("Pursuer of Justice");
+		titles.push("正义的追求者");
 	}
 
 	if (V.arcologies[0].FSIntellectualDependency >= V.FSLockinLevel * 0.9) {
-		titles.push("Sovereign of Bimbos");
+		titles.push("比姆博的君主");
 	} else if (V.arcologies[0].FSIntellectualDependency >= V.FSLockinLevel * 0.6) {
-		titles.push("Shepherd of the Slow");
+		titles.push("慢行的牧羊人");
 	} else if (V.arcologies[0].FSIntellectualDependency >= V.FSLockinLevel * 0.3) {
-		titles.push("Lover of Bimbos");
+		titles.push("比姆博的恋人");
 	}
 
 	if (V.arcologies[0].FSSlaveProfessionalism >= V.FSLockinLevel * 0.9) {
-		titles.push("the Mastermind");
+		titles.push("幕后主使");
 	} else if (V.arcologies[0].FSSlaveProfessionalism >= V.FSLockinLevel * 0.6) {
-		titles.push("the Genius");
+		titles.push("天才");
 	} else if (V.arcologies[0].FSSlaveProfessionalism >= V.FSLockinLevel * 0.3) {
-		titles.push("the Smart");
+		titles.push("聪明人");
 	}
 
 	if (V.arcologies[0].FSBodyPurist >= V.FSLockinLevel * 0.9) {
-		titles.push("the Purifier of the Breasts");
+		titles.push("乳房的净化者");
 	} else if (V.arcologies[0].FSBodyPurist >= V.FSLockinLevel * 0.6) {
-		titles.push("the Discerning");
+		titles.push("明辨者");
 	} else if (V.arcologies[0].FSBodyPurist >= V.FSLockinLevel * 0.3) {
-		titles.push("the Tasteful");
+		titles.push("有品味的人");
 	}
 
 	if (V.arcologies[0].FSAssetExpansionist >= V.FSLockinLevel * 0.9) {
-		titles.push("the Expander of the Breasts");
+		titles.push("乳房扩张者");
 	} else if (V.arcologies[0].FSAssetExpansionist >= V.FSLockinLevel * 0.6) {
-		titles.push("the Expander");
+		titles.push("扩张者");
 	} else if (V.arcologies[0].FSAssetExpansionist >= V.FSLockinLevel * 0.3) {
 		if (V.PC.title === 1) {
-			titles.push("the Implanter");
+			titles.push("植入者");
 		} else {
-			titles.push("the Implantrix");
+			titles.push("植入女者");
 		}
 	}
 
 	if (V.arcologies[0].FSStatuesqueGlorification >= V.FSLockinLevel * 0.9) {
 		if (V.PC.title === 1) {
-			titles.push("He Who Stands Above All");
+			titles.push("凌驾于一切之上者");
 		} else {
-			titles.push("She Who Stands Above All");
+			titles.push("凌驾于一切之上的她");
 		}
 	} else if (V.arcologies[0].FSStatuesqueGlorification >= V.FSLockinLevel * 0.6) {
-		titles.push("Agent of Growth");
+		titles.push("成长代理人");
 	} else if (V.arcologies[0].FSStatuesqueGlorification >= V.FSLockinLevel * 0.3) {
-		titles.push("height fetishist");
+		titles.push("高度恋者");
 	}
 
 	if (V.arcologies[0].FSPetiteAdmiration >= V.FSLockinLevel * 0.9) {
-		titles.push("Supporter of the Small");
+		titles.push("小型支持者");
 	} else if (V.arcologies[0].FSPetiteAdmiration >= V.FSLockinLevel * 0.6) {
-		titles.push("the Size Enthusiast");
+		titles.push("热衷于规模的人");
 	} else if (V.arcologies[0].FSPetiteAdmiration >= V.FSLockinLevel * 0.3) {
-		titles.push("height fetishist");
+		titles.push("高度恋者");
 	}
 
 	if (V.arcologies[0].FSPastoralist >= V.FSLockinLevel * 0.9) {
 		if (V.PC.title === 1) {
-			titles.push("the Master of Stock");
+			titles.push("股票大师");
 		} else {
-			titles.push("the Mistress of Stock");
+			titles.push("股票女主人");
 		}
 	} else if (V.arcologies[0].FSPastoralist >= V.FSLockinLevel * 0.6) {
-		titles.push("the Rancher");
+		titles.push("牧场主");
 	} else if (V.arcologies[0].FSPastoralist >= V.FSLockinLevel * 0.3) {
-		titles.push("the Farmer");
+		titles.push("农民");
 	}
 
 	if (V.arcologies[0].FSPhysicalIdealist >= V.FSLockinLevel * 0.9) {
-		titles.push("beloved of Brodin");
+		titles.push("布罗丁的宠儿");
 	} else if (V.arcologies[0].FSPhysicalIdealist >= V.FSLockinLevel * 0.6) {
 		if (V.PC.title === 1) {
-			titles.push("he of the godlike Body");
+			titles.push("拥有神一般体魄的人");
 		} else {
-			titles.push("she of the godlike Body");
+			titles.push("拥有神一般体魄的人");
 		}
 	} else if (V.arcologies[0].FSPhysicalIdealist >= V.FSLockinLevel * 0.3) {
-		titles.push("advancer of Gains");
+		titles.push("Gains 的推动者");
 	}
 
 	if (V.arcologies[0].FSHedonisticDecadence >= V.FSLockinLevel * 0.9) {
 		if (V.PC.title === 1) {
-			titles.push("Master of Softness");
+			titles.push("柔软的主宰");
 		} else {
-			titles.push("Lady of Softness");
+			titles.push("柔软的女士");
 		}
 	} else if (V.arcologies[0].FSHedonisticDecadence >= V.FSLockinLevel * 0.6) {
-		titles.push("Thickness Enthusiast");
+		titles.push("厚实的爱好者");
 	} else if (V.arcologies[0].FSHedonisticDecadence >= V.FSLockinLevel * 0.3) {
-		titles.push("the Feeder");
+		titles.push("喂养者");
 	}
 
 	if (V.arcologies[0].FSMaturityPreferentialist >= V.FSLockinLevel * 0.9) {
-		titles.push("Grand Preserver of MILFS");
+		titles.push("MILF 的伟大守护者");
 	} else if (V.arcologies[0].FSMaturityPreferentialist >= V.FSLockinLevel * 0.6) {
-		titles.push("Fucker of MILFS");
+		titles.push("MILF 的施虐者");
 	} else if (V.arcologies[0].FSMaturityPreferentialist >= V.FSLockinLevel * 0.3) {
 		if (V.PC.title === 1) {
-			titles.push("he of the notorious MILF preference");
+			titles.push("那个以 notorious MILF 偏好而闻名的人");
 		} else {
-			titles.push("she of the notorious MILF preference");
+			titles.push("那位因偏爱熟女而臭名昭著的她");
 		}
 	}
 
 	if (V.arcologies[0].FSYouthPreferentialist >= V.FSLockinLevel * 0.9) {
-		titles.push("Keeper of the Magnificent Young Harem");
+		titles.push("壮丽年轻后宫的守护者");
 	} else if (V.arcologies[0].FSYouthPreferentialist >= V.FSLockinLevel * 0.6) {
-		titles.push("Keeper of Virgins");
+		titles.push("处女守护者");
 	} else if (V.arcologies[0].FSYouthPreferentialist >= V.FSLockinLevel * 0.3) {
-		titles.push("the Virginbreaker");
+		titles.push("处女破坏者");
 	}
 
 	if (V.arcologies[0].FSChattelReligionistLaw === 1) {
-		titles.push("the Prophet");
+		titles.push("先知");
 	} else if (V.arcologies[0].FSChattelReligionist >= V.FSLockinLevel * 0.9) {
-		titles.push("Keeper of the Blade and Chalice");
+		titles.push("刀剑与圣杯的守护者");
 	} else if (V.arcologies[0].FSChattelReligionist >= V.FSLockinLevel * 0.6) {
-		titles.push("Champion of the Faith");
+		titles.push("信仰冠军");
 	} else if (V.arcologies[0].FSChattelReligionist >= V.FSLockinLevel * 0.3) {
-		titles.push("the Holy");
+		titles.push("圣者");
 	}
 
 	if (V.arcologies[0].FSRomanRevivalist >= V.FSLockinLevel * 0.9) {
-		titles.push("First Consul");
+		titles.push("首任执政官");
 	} else if (V.arcologies[0].FSRomanRevivalist >= V.FSLockinLevel * 0.6) {
 		titles.push("Aedile");
 	} else if (V.arcologies[0].FSRomanRevivalist >= V.FSLockinLevel * 0.3) {
@@ -379,21 +379,21 @@ globalThis.PCTitle = function() {
 
 	if (V.arcologies[0].FSNeoImperialist >= V.FSLockinLevel * 0.9) {
 		if (V.PC.title === 1) {
-			titles.push("Immortal Emperor");
+			titles.push("不朽皇帝");
 		} else {
-			titles.push("Immortal Empress");
+			titles.push("不朽女皇");
 		}
 	} else if (V.arcologies[0].FSNeoImperialist >= V.FSLockinLevel * 0.6) {
 		if (V.PC.title === 1) {
-			titles.push("His Highness");
+			titles.push("陛下");
 		} else {
-			titles.push("Her Highness");
+			titles.push("陛下");
 		}
 	} else if (V.arcologies[0].FSNeoImperialist >= V.FSLockinLevel * 0.3) {
 		if (V.PC.title === 1) {
-			titles.push("Lord and Master");
+			titles.push("领主与主人");
 		} else {
-			titles.push("Lord and Mistress");
+			titles.push("领主与女主人");
 		}
 	}
 
@@ -407,25 +407,25 @@ globalThis.PCTitle = function() {
 
 	if (V.arcologies[0].FSEgyptianRevivalist >= V.FSLockinLevel * 0.9) {
 		if (V.PC.title === 1) {
-			titles.push("the Living God");
+			titles.push("活神");
 		} else {
-			titles.push("the Living Goddess");
+			titles.push("活女神");
 		}
 	} else if (V.arcologies[0].FSEgyptianRevivalist >= V.FSLockinLevel * 0.6) {
 		titles.push("Pharaoh");
 	} else if (V.arcologies[0].FSEgyptianRevivalist >= V.FSLockinLevel * 0.3) {
 		if (V.PC.title === 1) {
-			titles.push("Prince of the Nile");
+			titles.push("尼罗河王子");
 		} else {
-			titles.push("Princess of the Nile");
+			titles.push("尼罗河公主");
 		}
 	}
 
 	if (V.arcologies[0].FSEdoRevivalist >= V.FSLockinLevel * 0.9) {
 		if (V.PC.title === 1) {
-			titles.push("Emperor and Descendant of Amaterasu");
+			titles.push("天照大神的皇帝与后裔");
 		} else {
-			titles.push("Amaterasu Reborn");
+			titles.push("天照大神转世");
 		}
 	} else if (V.arcologies[0].FSEdoRevivalist >= V.FSLockinLevel * 0.6) {
 		titles.push("Shogun");
@@ -437,7 +437,7 @@ globalThis.PCTitle = function() {
 		if (V.PC.title === 1) {
 			titles.push("Caliph");
 		} else {
-			titles.push("Handmaiden of Allah");
+			titles.push("真主的侍女");
 		}
 	} else if (V.arcologies[0].FSArabianRevivalist >= V.FSLockinLevel * 0.6) {
 		if (V.PC.title === 1) {
@@ -446,7 +446,7 @@ globalThis.PCTitle = function() {
 			titles.push("Sultana");
 		}
 	} else if (V.arcologies[0].FSArabianRevivalist >= V.FSLockinLevel * 0.3) {
-		titles.push("Beloved of Allah");
+		titles.push("真主的宠儿");
 	}
 
 	if (V.arcologies[0].FSChineseRevivalist >= V.FSLockinLevel * 0.9) {
@@ -463,64 +463,64 @@ globalThis.PCTitle = function() {
 		}
 	} else if (V.arcologies[0].FSChineseRevivalist >= V.FSLockinLevel * 0.3) {
 		if (V.PC.title === 1) {
-			titles.push("Governor of the Province");
+			titles.push("省长");
 		} else {
-			titles.push("Governess of the Province");
+			titles.push("省督");
 		}
 	}
 
 	if (V.arcologies[0].FSAntebellumRevivalist >= V.FSLockinLevel * 0.9) {
-		titles.push(`Reclaimer of the Cause and ${V.PC.title === 1 ? 'Lord' : 'Lady'} of ${V.arcologies[0].name}`);
+		titles.push(`事业的复兴者和${V.PC.title === 1 ? 'Lord' : 'Lady'}的${V.arcologies[0].name}`);
 	} else if (V.arcologies[0].FSAntebellumRevivalist >= V.FSLockinLevel * 0.6) {
 		titles.push(`${V.PC.title === 1 ? 'Lord' : 'Lady'} of ${V.arcologies[0].name}`);
 	} else if (V.arcologies[0].FSAntebellumRevivalist >= V.FSLockinLevel * 0.3) {
-		titles.push(`${V.PC.title === 1 ? 'Son' : 'Daughter'} of the South`);
+		titles.push(`${V.PC.title === 1 ? 'Son' : 'Daughter'}的南方`);
 	}
 
 	const facilities = App.Entity.facilities;
 	if (facilities.brothel.employeesIDs().size >= 15) {
 		if (V.PC.title === 1) {
-			titles.push("Procurator of the Brothel");
+			titles.push("妓院总管");
 		} else {
-			titles.push("Procuratrix of the Brothel");
+			titles.push("妓院总管（女）");
 		}
 	}
 
 	if (facilities.club.employeesIDs().size >= 15) {
-		titles.push("First on the Club");
+		titles.push("俱乐部首位");
 	}
 	if (facilities.dairy.employeesIDs().size >= 15) {
-		titles.push("Keeper of the Cattle");
+		titles.push("牧畜保管人");
 	}
 	if (cumSlaves().length >= 15) {
 		if (V.PC.title === 1) {
-			titles.push("Extractor of the Ejaculate");
+			titles.push("精液提取者");
 		} else {
-			titles.push("Extractrix of the Ejaculate");
+			titles.push("精液提取者（女）");
 		}
 	}
 	if (facilities.servantsQuarters.employeesIDs().size >= 15) {
 		if (V.PC.title === 1) {
-			titles.push("Director of the Servants");
+			titles.push("仆人主管");
 		} else {
-			titles.push("Directrix of the Servants");
+			titles.push("仆人主管（女）");
 		}
 	}
 	if (facilities.schoolroom.employeesIDs().size >= 10) {
 		if (V.PC.title === 1) {
-			titles.push("Educator of the Slaves");
+			titles.push("奴隶的教育者");
 		} else {
-			titles.push("Educatrix of the Slaves");
+			titles.push("奴隶的女教育者");
 		}
 	}
 	if (facilities.spa.employeesIDs().size >= 10) {
-		titles.push("Order of the Bath");
+		titles.push("浴袍勋章");
 	}
 	if (facilities.arcade.employeesIDs().size >= 15) {
-		titles.push("Comptroller of the Arcade");
+		titles.push("游乐园总管");
 	}
 	if (V.nurseryChildren >= 10) {
-		titles.push("Caretaker of the Youth");
+		titles.push("青年的监护人");
 	}
 
 	const schoolsPresent = [];
@@ -537,67 +537,67 @@ globalThis.PCTitle = function() {
 		titles.push(`${V.PC.title === 1 ? 'Benefactor' : 'Benefactrix'} of ${toSentence(schoolsPerfected)}`);
 	}
 	if (schoolsPresent.length > 0) {
-		titles.push(`Supporter of ${toSentence(schoolsPresent)}`);
+		titles.push(`支持者${toSentence(schoolsPresent)}`);
 	}
 
 	if (V.TFS.schoolProsperity >= 10) {
-		titles.push("Honorary Sibling of the Futanari Sisters");
+		titles.push("扶她姐妹的荣誉手足");
 	} else if (V.TFS.schoolPresent === 1) {
 		if (V.PC.title === 1) {
-			titles.push("Protector of the Futanari Sisters");
+			titles.push("双胞胎跨性别者的保护者");
 		} else {
-			titles.push("Protectrix of the Futanari Sisters");
+			titles.push("双胞胎跨性别者的女保护者");
 		}
 	}
 
 	if (slaveCount() > 50) {
 		if (V.PC.title === 1) {
-			titles.push("Master of Slaves");
+			titles.push("奴隶主");
 		} else {
-			titles.push("Mistress of Slaves");
+			titles.push("奴隶女主人");
 		}
 	} else if (slaveCount() > 40) {
-		titles.push("Holder of Slaves");
+		titles.push("奴隶持有者");
 	} else if (slaveCount() > 30) {
-		titles.push("Keeper of Slaves");
+		titles.push("奴隶守护者");
 	} else if (slaveCount() > 20) {
-		titles.push("Manager of Slaves");
+		titles.push("奴隶管理者");
 	} else if (slaveCount() > 10) {
-		titles.push("owner of slaves");
+		titles.push("奴隶拥有者");
 	}
 	const corpValue = App.Corporate.calculateValue();
 	if (corpValue > 500000) {
-		titles.push("Corporate Titan");
+		titles.push("企业巨头");
 	} else if (corpValue > 250000) {
-		titles.push("corporate innovator");
+		titles.push("企业创新者");
 	} else if (corpValue > 100000) {
-		titles.push("corporate founder");
+		titles.push("企业创始人");
 	} else if (corpValue > 0) {
 		if (V.PC.title === 1) {
-			titles.push("noted corporate businessman");
+			titles.push("知名企业商人");
 		} else {
-			titles.push("noted corporate businesswoman");
+			titles.push("知名企业女商人");
 		}
 	}
 
 	if (V.rep > 18000) {
 		if (V.PC.title === 1) {
-			titles.push("unquestioned Master of the Arcology");
+			titles.push("无可争议的弧ology大师");
 		} else {
-			titles.push("unquestioned Mistress of the Arcology");
+			titles.push("无可争议的弧ology女主人");
 		}
 	} else if (V.rep > 15000) {
 		if (V.PC.title === 1) {
-			titles.push("Lord of the Arcology");
+			titles.push("弧ology领主");
 		} else {
-			titles.push("Lady of the Arcology");
+			titles.push("弧ology女领主");
 		}
 	} else if (V.rep > 12000) {
-		titles.push("Ruler of the Arcology");
+		titles.push("弧ology统治者");
 	} else if (V.rep > 9000) {
-		titles.push("chief officer of the arcology");
+		titles.push("摩天大楼的首席官员");
 	} else {
-		titles.push("owner of the arcology");
+		titles.push("摩天大楼的所有者");
 	}
 
 	return toSentence(titles);
@@ -618,13 +618,13 @@ globalThis.IncreasePCSkills = function(input, increase = 1) {
 	let t = ``;
 
 	if (oldSkill < 10 && player.skill[input] >= 10) {
-		t += ` <span class="green">You have gained basic knowledge in ${input}.</span>`;
+		t += ` <span class="green">你已获得 ${input} 的基础知识。</span>`;
 	} else if (oldSkill < 30 && player.skill[input] >= 30) {
-		t += ` <span class="green">You have gained some knowledge in ${input}.</span>`;
+		t += ` <span class="green">你已获得 ${input} 的一些知识。</span>`;
 	} else if (oldSkill < 60 && player.skill[input] >= 60) {
-		t += ` <span class="green">You have become an expert in ${input}.</span>`;
+		t += ` <span class="green">你已成为<span class="green">的专家${input}.</span>`;
 	} else if (oldSkill < 100 && player.skill[input] >= 100) {
-		t += ` <span class="green">You have mastered ${input}.</span>`;
+		t += ` <span class="green">你已掌握 ${input}.</span>`;
 	}
 	return t;
 };
@@ -1016,14 +1016,14 @@ globalThis.isPlayerLusting = function(actor = V.PC) {
 
 /**
  * Param takes "classic" PC careers, and then function checks data to see if PC has that classic career or a 4.0 equivalent.
- * @param {"wealth"|"escort"|"servant"|"gang"|"BlackHat"|"capitalist"|"mercenary"|"engineer"|"medicine"|"slaver"|"celebrity"|"arcology owner"} category
+ * @param {"wealth"|"escort"|"servant"|"gang"|"BlackHat"|"capitalist"|"mercenary"|"engineer"|"medicine"|"slaver"|"celebrity"|"摩天生态城主"} category
  * @returns {boolean}
  */
 globalThis.isPCCareerInCategory = function(category) {
 	try {
 		return Object.values(App.Data.player.career.get(category)).includes(V.PC.career);
 	} catch {
-		console.log(`"${category}" not found in App.Data.player.career`);
+		console.log(`"${category}" 在 App.Data.player.career 中未找到`);
 		return false;
 	}
 };
@@ -1043,7 +1043,7 @@ globalThis.PCCareerTier = function(career = V.PC.career) {
 			}
 		}
 	}
-	console.log(`"${career}" not found in App.Data.player.career`);
+	console.log(`"${career}" 在 App.Data.player.career 中未找到`);
 	return "master";
 };
 
@@ -1057,16 +1057,16 @@ globalThis.PCCareerCategory = function(career = V.PC.career) {
 			return category;
 		}
 	}
-	console.log(`"${career}" not found in App.Data.player.career`);
+	console.log(`"${career}" 在 App.Data.player.career 中未找到`);
 	return career;
 };
 
 /** Returns warning text for the player being penetrated and also warns about losing virginities.
- * @param {string} [holes = "vaginal first"] (vaginal | anal | both | either | vaginal first)
+ * @param {string} [holes = "阴道初次"] (vaginal | anal | both | either | vaginal first)
  * @param {boolean} [escape = false] (true | false) is there a way to escape the penetration or it is unavoidable
  * @returns {string}
  */
-globalThis.PCPenetrationWarning = function(holes = "vaginal first", escape = false) {
+globalThis.PCPenetrationWarning = function(holes = "阴道初次", escape = false) {
 	let targets = [];
 	let virgins = [];
 	let result = "";
@@ -1091,23 +1091,23 @@ globalThis.PCPenetrationWarning = function(holes = "vaginal first", escape = fal
 		return result;
 	} else if (targets.length === 2) {
 		if (holes === "either") {
-			result = `This option ${action} 插入你的阴道或肛门。`;
+			result = `此选项 ${action} 插入你的阴道或肛门。`;
 		} else {
-			result = `This option ${action} 插入你的阴道和肛门。`;
+			result = `此选项 ${action} 插入你的阴道和肛门。`;
 		}
 	} else {
-		result = `This option ${action} penetrate your ${targets[0]}.`;
+		result = `此选项 ${action} 会穿透你的 ${targets[0]}。`;
 	}
 	if (virgins.length === 0) {
 		return result;
 	} else if (virgins.length === 2) {
 		if (holes === "either") {
-			result += `WARNING# This option ${action} 夺走你的阴道或肛门处女。`;
+			result += `警告# 此选项 ${action} 夺走你的阴道或肛门处女。`;
 		} else {
-			result += `WARNING# This option ${action} 夺走你的阴道和肛门处女。`;
+			result += `警告# 此选项 ${action} 夺走你的阴道和肛门处女。`;
 		}
 	} else {
-		result += `WARNING# This option ${action} take your ${virgins[0]} virginity.`;
+		result += `警告# 此选项 ${action} 取走你的 ${virgins[0]} 处女膜。`;
 	}
 	return result;
 };
@@ -1132,7 +1132,7 @@ globalThis.isPlayerReceptive = function(penetrator = null) {
 	} else if (V.PC.counter.anal * 2 > V.week) {
 		return true; // player is used to anal penetration
 	/** } else if (V.PC.counter.vaginal * 2 V.week) {
-		return true; // vaginal isn't only increased by penetration, but it's also increased by tribbing and cunnilingus */
+		return true; // vaginal isn't 不仅通过穿透增加，而且它's also increased by tribbing and cunnilingus */
 	} else if (isPlayerLusting() && (V.PC.anus > 0 || V.PC.vagina > 0)) {
 		return true; // player needs sex and has some penetrative experience
 	} else if (V.PC.preg > V.PC.pregData.normalBirth / 2 && V.PC.pregMood === 2) {
@@ -1300,7 +1300,7 @@ globalThis.softenRumors = (function() {
 			if (V.PC.badRumors.penetrative > Math.max(20, strength) && penetrativeSocialUse() > 75) {
 				V.PC.badRumors.penetrative -= [0, 0, 1].random();
 			}
-		} else if (V.PC.badRumors.penetrative > 1 && (jsRandom(0, 10 + penetrativeSocialUse()) > 20)) { //intended: doesn't go below 10 if there isn't a minimum social acceptance of penetration.
+		} else if (V.PC.badRumors.penetrative > 1 && (jsRandom(0, 10 + penetrativeSocialUse()) > 20)) { //intended: doesn't 不会低于 10 如果 there't a minimum social acceptance of penetration.
 			V.PC.badRumors.penetrative -= Math.min(strength, V.PC.badRumors.penetrative - 1);
 		}
 	}

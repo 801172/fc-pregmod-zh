@@ -6,8 +6,8 @@ App.Events.REBusyBrothel = class REBusyBrothel extends App.Events.BaseEvent {
 	}
 
 	execute(node) {
-		App.Events.addParagraph(node, [`${capFirstChar(V.brothelName)}人员充足，全天24小时进行繁忙的皮肉生意。自由城市里有如此多的性奴隶，妓院在性景观中占据着一个功能性的、近乎机械的部分。自由公民，有时甚至受宠的奴隶，会光顾妓院，从可选的“货品”中挑选，纾解性需求，然后离开。情感、陪伴和情绪需求则可在别处获得。`]);
-		App.Events.addParagraph(node, [`当然，${V.brothelName} 是生态建筑中同类场所里最好的一家。光顾它的市民可以期待得到技艺娴熟的奴隶的悉心照料。商品的品质、交付的效率，以及场所的清洁与声誉 <span class="reputation inc">都为你增光不少，</span>以至于你可以通过多种方式利用这繁荣的性交易。`]);
+		App.Events.addParagraph(node, [`${capFirstChar(V.brothelName)}人员充足，全天24小时进行着繁忙的皮肉生意。自由城市中性奴隶数量众多，妓院在性交易的版图中扮演着功能性、近乎机械的角色。自由市民，甚至偶尔受宠的奴隶都会光顾这里，从琳琅满目的“商品”中挑选出心仪的对象，满足自己兽性的欲望，然后心满意足地离开。至于情感的温度、陪伴的温暖与情绪的抚慰，都只能在别处寻找。`]);
+		App.Events.addParagraph(node, [`当然，${V.brothelName} 是生态建筑中同类场所里最好的一家。光顾它的市民可以期待被那些技艺娴熟的奴隶彻底支配和玩弄。商品的品质、交付的效率，以及场所的清洁与声誉 <span class="reputation inc">都为你增添了无上的光彩，</span>以至于你可以通过多种方式，将这繁荣的性交易转化为对你有利的筹码。`]);
 
 		repX(500, "event");
 
@@ -24,7 +24,7 @@ App.Events.REBusyBrothel = class REBusyBrothel extends App.Events.BaseEvent {
 				slave.devotion += 4;
 				slave.health.tired = 0;
 			}
-			return `流水线式性交易的问题在于，它往往会摧毁任何亲密感或乐趣。因此，你做一些简单的准备，关闭妓院一天，雇佣一些自由职业者来顶替。所有你的奴隶妓女都被允许睡懒觉，然后和你一起玩游戏，享受一些轻松的娱乐。奴隶们对你的慷慨感到惊讶，但她们玩得很开心。许多游戏都带有性主题。一天的嬉笑打闹无法完全扭转她们对性交易的功利看法，但她们<span class="devotion inc">感激你的努力。</span>`;
+			return `流水线式性交易的问题在于，它往往会彻底摧毁任何一丝亲密感或乐趣。因此，你做一些简单的准备，关闭妓院一天，雇佣一些自由职业者来顶替。你手下的所有奴隶妓女都被允许睡到自然醒，然后一整天都陪着你玩游戏、享受一些轻松的娱乐。这些奴隶对你的慷慨感到惊讶，但她们很快便沉浸在其中，玩得不亦乐乎。许多游戏都带有强烈的性暗示，甚至直接涉及身体的触碰与互动。一天的嬉笑打闹、尖叫与喘息，无法彻底扭转她们对性交易的功利看法，但她们<span class="devotion inc">仍然感激你的努力，甚至在某些时刻，她们的肌肤因兴奋而微微颤抖，湿润的私处渴望着你的触碰。</span>`;
 		}
 
 		/** @returns {string} */

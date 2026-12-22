@@ -59,19 +59,19 @@ App.Facilities.Farmyard.produceFood = function(slave) {
 			if (slave.health.illness === 1) {
 				health = `身体不适`;
 			} else if (slave.health.illness === 2) {
-				health = `a minor illness`;
+				health = `一种轻微的疾病`;
 			} else if (slave.health.illness === 3) {
-				health = `being sick`;
+				health = `生病`;
 			} else if (slave.health.illness === 4) {
-				health = `being very sick`;
+				health = `病得很重`;
 			} else if (slave.health.illness === 5) {
-				health = `a terrible illness`;
+				health = `一种可怕的疾病`;
 			}
 
 			if (slave.health.tired > 90) {
 				exhaustion = `exhaustion`;
 			} else if (slave.health.tired > 60) {
-				exhaustion = `being tired`;
+				exhaustion = `感到疲倦`;
 			}
 
 			text.push(`${He}本周表现更差，原因是<span class="health dec">${health}${slave.health.illness > 0 && slave.health.tired > 60 ? ` and ` : ``}${exhaustion}.</span>`);

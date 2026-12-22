@@ -49,9 +49,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 	/** @type {FC.UseSlave.Option[]} */
 	const contextual = [
 		{
-			link: `Keep kissing ${him}`,
+			link: `继续亲吻${him}`,
 			desc: contextualText.keepKissing(clone),
-			tooltip: `Because why stop?`,
+			tooltip: `为什么停下来？`,
 			prereq: () =>
 				clone.mouthAccessory === none &&
 				playerState.action === Action.KISSING &&
@@ -63,7 +63,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.keepKissing(clone),
 		},
 		{
-			link: `Stop kissing ${him}`,
+			link: `停止亲吻${him}`,
 			desc: contextualText.stopKissing(clone),
 			tooltip: `${His} 的嘴唇也能用其他方式取悦你。`,
 			prereq: () =>
@@ -77,7 +77,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.stopKissing(clone),
 		},
 		{
-			link: `Keep fucking ${him}`,
+			link: `继续操弄${him}`,
 			desc: contextualText.keepFucking(clone),
 			tooltip: `现在感觉太好了，停不下来。`,
 			prereq: () =>
@@ -91,7 +91,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.keepFucking(clone),
 		},
 		{
-			link: `Hold ${him} down`,
+			link: `按住${him}`,
 			desc: contextualText.holdDown(clone),
 			tooltip: `只要你能拦着，${He} 哪儿也别想去。`,
 			prereq: () =>
@@ -105,7 +105,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.holdDown(clone),
 		},
 		{
-			link: `Pull out of ${him}`,
+			link: `从${him}拔出`,
 			desc: contextualText.stopFucking(clone),
 			tooltip: `你随时可以把它放回去。${He}阻止不了你。`,
 			prereq: () =>
@@ -152,7 +152,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.stopOral(clone),
 		},
 		{
-			link: `Cum on ${his} face`,
+			link: `射在${his}脸上`,
 			desc: contextualText.cumOnFace(clone),
 			tooltip: `全射在${his}脸上。`,
 			prereq: () => playerState.lust - playerState.previousOrgasm >= 25 &&
@@ -169,7 +169,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 		{
 			link: `${V.PC.dick !== 0 ? `Cum in ${his} mouth` : `Have ${him} finish you with ${his} mouth`}`,
 			desc: contextualText.cumInMouth(clone),
-			tooltip: `${V.PC.dick !== 0 ? `Shoot your cum ${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}` : `${He} won'…不敢停下，直到你're satisfied.`}`,
+			tooltip: `${V.PC.dick !== 0 ? `Shoot your cum ${canPenetrateThroat(V.PC) ? `按住${his}喉咙` : `放进${his}嘴里`}` : `${He} won'…不敢停下，直到你're satisfied.`}`,
 			prereq: () => playerState.lust - playerState.previousOrgasm >= 25 &&
 				slaveState.sexAct === SexAct.ORAL,
 			effect: () => {
@@ -182,7 +182,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.cumInMouth(clone),
 		},
 		{
-			link: `Cum in ${his} pussy`,
+			link: `在${his}阴道里射精`,
 			desc: contextualText.cumInPussy(clone),
 			tooltip: `在${him}体内射精。填满${him}。你知道这会感觉很棒。`,
 			prereq: () =>
@@ -202,7 +202,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.cumInPussy(clone),
 		},
 		{
-			link: `Cum in ${his} ass`,
+			link: `在${his}肛门里射精`,
 			desc: contextualText.cumInAnus(clone),
 			tooltip: `把${his}的屁股弄得一团糟。让${him}认清${his}的位置。`,
 			prereq: () =>
@@ -223,7 +223,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.cumInAnus(clone),
 		},
 		{
-			link: `Make ${him} cum`,
+			link: `让${him}射精`,
 			desc: contextualText.makeSlaveCum(clone),
 			tooltip: `${He} 一直是个好奴隶，值得奖励。`,
 			prereq: () =>
@@ -267,7 +267,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.regularKiss(clone),
 		},
 		{
-			link: `Kiss ${him} passionately`,
+			link: `热烈地亲吻${him}`,
 			desc: faceText.passionateKiss(clone),
 			tooltip: `将${his}的身体贴向你，并亲吻${him}。`,
 			prereq: () => clone.mouthAccessory === none &&
@@ -283,7 +283,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.passionateKiss(clone),
 		},
 		{
-			link: `Kiss ${him} intimately`,
+			link: `亲密地亲吻${him}`,
 			desc: faceText.intimateKiss(clone),
 			tooltip: `分享一个浪漫的吻。`,
 			prereq: () => clone.mouthAccessory === none &&
@@ -303,7 +303,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			desc: faceText.slaveGivesOral(clone),
 			tooltip: `让${him}为你口交。`,
 			prereq: () =>
-				(clone.mouthAccessory === none || clone.mouthAccessory === "ring gag") &&
+				(clone.mouthAccessory === none || clone.mouthAccessory === "Ring gag") &&
 				playerState.bottomFree &&
 				!playerState.clothing.underwear &&
 				!playerState.isKneeling &&
@@ -323,9 +323,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.slaveGivesOral(clone),
 		},
 		{
-			link: `Go down on ${him}`,
+			link: `亲吻${him}的下体`,
 			desc: faceText.playerGivesOral(clone),
-			tooltip: `Give ${him} oral.`,
+			tooltip: `给${him}口交。`,
 			prereq: () =>
 				slaveState.clothing.bottom.isOff &&
 				!slave.chastityVagina &&
@@ -354,7 +354,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 	/** @type {FC.UseSlave.Option[]} */
 	const chest = [
 		{
-			link: `Grope ${his} chest`,
+			link: `抚摸${his}的胸部`,
 			desc: chestText.grope(clone),
 			tooltip: slave.boobs >= 300 ? `玩弄一下${his}的乳房。` : `轻抚${his}的胸口。`,
 			prereq: () => slaveState.topFree,
@@ -402,7 +402,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.suck(clone),
 		},
 		{
-			link: `Bite ${his} nipples`,
+			link: `咬${his}的乳头`,
 			desc: chestText.bite(clone),
 			tooltip: `让她们轻轻啃咬一下。`,
 			prereq: () => slaveState.topFree &&
@@ -440,7 +440,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 	/** @type {FC.UseSlave.Option[]} */
 	const crotch = [
 		{
-			link: `Grope ${his} pussy`,
+			link: `摸 ${his} 的阴道`,
 			desc: crotchText.gropePussy(clone),
 			tooltip: `稍微爱抚玩弄${his}的胯部。`,
 			prereq: () =>
@@ -458,7 +458,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.gropePussy(clone),
 		},
 		{
-			link: `Grope ${his} dick`,
+			link: `抚摸 ${his} 的阴茎`,
 			desc: crotchText.gropeDick(clone),
 			tooltip: `轻轻抚摸${his}的阴茎。`,
 			prereq: () =>
@@ -476,7 +476,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.gropeDick(clone),
 		},
 		{
-			link: `Grope ${his} ass`,
+			link: `抚摸${his}的屁股`,
 			desc: crotchText.gropeAss(clone),
 			tooltip: `抓住${his}的屁股好好揉捏一番。`,
 			prereq: () => slaveState.bottomFree,
@@ -490,7 +490,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.gropeAss(clone),
 		},
 		{
-			link: `Finger ${his} pussy`,
+			link: `用手指${his}阴蒂`,
 			desc: crotchText.fingerPussy(clone),
 			tooltip: `玩弄一下${his}的阴蒂，也许可以将手指滑入其中。来吧，你心里明白的。`,
 			prereq: () =>
@@ -509,7 +509,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.fingerPussy(clone),
 		},
 		{
-			link: `Finger ${his} asshole`,
+			link: `用手指${his}肛门`,
 			desc: crotchText.fingerAnus(clone),
 			tooltip: `稍微玩弄一下${his}的后门。来吧，你知道你想这么做。`,
 			prereq: () =>
@@ -527,7 +527,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.fingerAnus(clone),
 		},
 		{
-			link: `Take ${his} virginity`,
+			link: `夺取${his}的童贞`,
 			desc: crotchText.takeVirginity(clone),
 			tooltip: `让${him}记住${his}第一次被当作真正的性奴使用。`,
 			prereq: () =>
@@ -563,7 +563,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.takeVirginity(clone),
 		},
 		{
-			link: `Fuck ${his} pussy`,
+			link: `与${his}的阴蒂发生关系`,
 			desc: crotchText.fuckPussy(clone),
 			tooltip: `把你的 ${player.dick ? `dick` : `strapon`} into ${his} 小穴。`,
 			prereq: () =>
@@ -623,7 +623,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.takeAnalVirginity(clone),
 		},
 		{
-			link: `Fuck ${his} asshole`,
+			link: `与${his}的肛门发生关系`,
 			desc: crotchText.fuckAnus(clone),
 			tooltip: `把你的 ${player.dick ? `dick` : `strapon`} into ${his} 混蛋。`,
 			prereq: () =>
@@ -648,7 +648,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.fuckAnus(clone),
 		},
 		{
-			link: `Start a sixty-nine`,
+			link: `开始六十-nine`,
 			desc: crotchText.sixtyNine(clone),
 			tooltip: `彼此表达一些爱意。`,
 			prereq: () =>
@@ -722,7 +722,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.striptease(clone),
 		},
 		{
-			link: `Push ${him} down`,
+			link: `把${him}按下去`,
 			desc: generalText.pushDown(clone),
 			tooltip: `将${him}放在${his}膝上。`,
 			prereq: () => !slaveState.isKneeling &&
@@ -733,7 +733,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.pushDown(clone),
 		},
 		{
-			link: `Pull ${him} up`,
+			link: `把${him}拉上来`,
 			desc: generalText.pullUp(clone),
 			tooltip: `让${him}站起来。`,
 			prereq: () => slaveState.isKneeling &&
@@ -744,7 +744,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.pullUp(clone),
 		},
 		{
-			link: `Stand up`,
+			link: `站起来`,
 			desc: generalText.standUp(clone),
 			tooltip: `重新站起来。`,
 			prereq: () => playerState.isKneeling &&
@@ -766,7 +766,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.pullClose(clone),
 		},
 		{
-			link: `Push ${him} away`,
+			link: `推开${him}`,
 			desc: generalText.pushAway(clone),
 			tooltip: `让你们两人保持一些距离。`,
 			prereq: () => slaveState.close &&
@@ -800,7 +800,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.getOffLap(clone),
 		},
 		{
-			link: `Take ${him} to bed`,
+			link: `带${him}去睡觉`,
 			desc: generalText.goToBed(clone),
 			tooltip: `带${him}去一个更舒适的地方。`,
 			prereq: () => !playerState.isLaying &&
@@ -813,7 +813,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.goToBed(clone),
 		},
 		{
-			link: `Get out of bed`,
+			link: `起床`,
 			desc: generalText.getOutOfBed(clone),
 			tooltip: `以备你需要多一点机动性。`,
 			prereq: () => playerState.isLaying &&
@@ -854,7 +854,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 
 		if (V.active.hooved) {
 			general.push({
-				link: `Bring in ${getAnimal(V.active.hooved).articleAn} ${V.active.hooved}`,
+				link: `带${getAnimal(V.active.hooved).articleAn} ${V.active.hooved}进来`,
 				desc: generalText.bringInHooved(clone),
 				tooltip: `用稍大一点的东西让事情更有趣。`,
 				prereq: () => V.active.hooved !== null,
@@ -867,9 +867,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 
 		if (V.active.feline) {
 			general.push({
-				link: `Bring in ${getAnimal(V.active.feline).articleAn} ${V.active.feline}`,
+				link: `带${getAnimal(V.active.feline).articleAn} ${V.active.feline}进来`,
 				desc: generalText.bringInFeline(clone),
-				tooltip: `Have some fun with a furry ${getAnimal(V.active.feline).species === 'cat' ? `little` : ``} friend.`,
+				tooltip: `和毛茸茸的${getAnimal(V.active.feline).species === 'cat' ? 玩一玩`little` : ``} friend.`,
 				prereq: () => V.active.feline !== null,
 				effect: () => {
 					return;	// temporarily disabled
@@ -883,9 +883,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 	/** @type {FC.UseSlave.Option[]} */
 	const clothing = [
 		{
-			link: `Pull up ${his} dress`,
+			link: `拉起${his}的裙子`,
 			desc: clothingText.pullUpDress(clone),
-			tooltip: `For easier access.`,
+			tooltip: `便于取用。`,
 			prereq: () => clothes.includes("dress") && !slaveState.clothing.bottom.pulledDown,
 			effect: () => {
 				slaveState.clothing.bottom.pulledDown = true;
@@ -898,9 +898,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.pullUpDress(clone),
 		},
 		{
-			link: `Take off ${his} ${clone.clothes.replace('a ', '')}`,
+			link: `脱下 ${his} ${clone.clothes.replace('a ', '')}`,
 			desc: clothingText.removeClothing(clone),
-			tooltip: `Have ${him} take off ${his} outermost layer.`,
+			tooltip: `让${him}脱下${his}最外层。`,
 			prereq: () =>
 				clothes !== "no clothing" &&
 				!slaveState.clothing.top.isOff &&
@@ -918,9 +918,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeClothing(clone),
 		},
 		{
-			link: `Take off ${his} top`,
+			link: `脱下 ${his} 上衣`,
 			desc: clothingText.removeTop(clone),
-			tooltip: `For easier access to ${his} ${clone.boobs >= 300 ? `tits` : `chest`}.`,
+			tooltip: `便于访问 ${his} ${clone.boobs >= 300 ? `tits` : `chest`}.`,
 			prereq: () => !clothes.includes("dress") && !slaveState.clothing.top.isOff,
 			effect: () => {
 				slaveState.clothing.top.isOff = true;
@@ -936,9 +936,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeTop(clone),
 		},
 		{
-			link: `Take off ${his} bottoms`,
+			link: `脱下 ${his} 下装`,
 			desc: clothingText.removeBottom(clone),
-			tooltip: `For easier access to ${his} crotch.`,
+			tooltip: `便于访问 ${his} 阴部。`,
 			prereq: () => !clothes.includes("dress") && !slaveState.clothing.bottom.isOff,
 			effect: () => {
 				slaveState.clothing.bottom.isOff = true;
@@ -954,9 +954,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeBottom(clone),
 		},
 		{
-			link: `Take off ${his} bra`,
+			link: `脱下 ${his} 文胸`,
 			desc: clothingText.removeBra(clone),
-			tooltip: `Get ${his} bra out of the way.`,
+			tooltip: `把${his}的胸罩移开。`,
 			prereq: () => slaveState.topFree && slaveState.clothing.bra,
 			effect: () => {
 				slaveState.clothing.bra = false;
@@ -972,9 +972,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeBra(clone),
 		},
 		{
-			link: `Take off ${his} underwear`,
+			link: `脱下 ${his} 内裤`,
 			desc: clothingText.removeUnderwear(clone),
-			tooltip: `Get ${his} ${clone.vagina > -1 ? `panties` : `underwear`} out of the way.`,
+			tooltip: `获取 ${his} ${clone.vagina > -1 ? `panties` : `underwear`} out of the way.`,
 			prereq: () => slaveState.bottomFree && slaveState.clothing.underwear,
 			effect: () => {
 				slaveState.clothing.underwear = false;
@@ -990,9 +990,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeUnderwear(clone),
 		},
 		{
-			link: `Pull aside ${his} underwear`,
+			link: `把 ${his} 的内衣拉到一边`,
 			desc: clothingText.pullAsideUnderwear(clone),
-			tooltip: `Move ${his} ${clone.vagina > -1 ? `panties` : `underwear`} 挪开以便更容易接触到下面的东西。`,
+			tooltip: `移动 ${his} ${clone.vagina > -1 ? `panties` : `underwear`} 挪开以便更容易接触到下面的东西。`,
 			prereq: () => slaveState.bottomFree && slaveState.clothing.underwear,
 			effect: () => {
 				playerState.lust++;
@@ -1001,9 +1001,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.pullAsideUnderwear(clone),
 		},
 		{
-			link: `Give ${him} a ball gag`,
+			link: `给 ${him} 一个球形咬舌器`,
 			desc: clothingText.addMouthAccessory(clone),
-			tooltip: `In case ${he}'s being too mouthy – or just for fun.`,
+			tooltip: `以防${he}太多嘴——或者只是为了好玩。`,
 			prereq: () => clone.mouthAccessory === none,
 			effect: () => {
 				clone.mouthAccessory = "ball gag";
@@ -1013,7 +1013,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.addMouthAccessory(clone),
 		},
 		{
-			link: `Give ${him} a ring gag`,
+			link: `给 ${him} 一个环形咬舌器`,
 			desc: clothingText.addMouthAccessory(clone),
 			tooltip: `In case ${he}'太爱顶嘴，但你仍想接触到 ${his} ${canPenetrateThroat(V.PC) ? `throat` : `face`}.`,
 			prereq: () => clone.mouthAccessory === none,
@@ -1027,7 +1027,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 		{
 			link: `Take ${clone.mouthAccessory.includes("dildo") ? `out` : `off`} ${his} ${clone.mouthAccessory}`,
 			desc: clothingText.removeMouthAccessory(clone),
-			tooltip: `Give ${him} some respite.`,
+			tooltip: `给 ${him} 一些喘息的机会。`,
 			prereq: () => clone.mouthAccessory !== none,
 			effect: () => {
 				clone.mouthAccessory = none;
@@ -1037,9 +1037,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeMouthAccessory(clone),
 		},
 		{
-			link: `Take off ${his} vaginal chastity device`,
+			link: `取下${his}的阴道贞操装置`,
 			desc: clothingText.removeChastityVaginal(clone),
-			tooltip: `${He} won't be needing it.`,
+			tooltip: `${He} 不需要它了。`,
 			prereq: () => (clothes === "no clothing" || clothes.includes("dress")) &&
 				clone.chastityVagina === 1,
 			effect: () => {
@@ -1050,9 +1050,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeChastityVaginal(clone),
 		},
 		{
-			link: `Take off ${his} anal chastity device`,
+			link: `取下${his}的肛门贞操装置`,
 			desc: clothingText.removeChastityAnal(clone),
-			tooltip: `${He} won't be needing it.`,
+			tooltip: `${He} 不需要它了。`,
 			prereq: () => (clothes === "no clothing" || clothes.includes("dress")) &&
 				clone.chastityAnus === 1,
 			effect: () => {
@@ -1063,9 +1063,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeChastityAnal(clone),
 		},
 		{
-			link: `Take the chastity device off of ${his} dick`,
+			link: `取下${his}阴茎上的贞操装置`,
 			desc: clothingText.removeChastityPenis(clone),
-			tooltip: `${He} won't be needing it.`,
+			tooltip: `${He} 不需要它了。`,
 			prereq: () => (clothes === "no clothing" || clothes.includes("dress")) &&
 				clone.chastityPenis === 1,
 			effect: () => {
@@ -1076,9 +1076,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removeChastityPenis(clone),
 		},
 		{
-			link: `Take your shirt off`,
+			link: `脱掉你的衬衫`,
 			desc: clothingText.removePlayerTop(clone),
-			tooltip: `You won't be needing this.`,
+			tooltip: `你不需要这个。`,
 			prereq: () => !player.clothes.includes("dress") && !playerState.clothing.top.isOff,
 			effect: () => {
 				playerState.clothing.top.isOff = true;
@@ -1089,7 +1089,7 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removePlayerTop(clone),
 		},
 		{
-			link: `Take your pants off`,
+			link: `脱下裤子`,
 			desc: clothingText.removePlayerBottom(clone),
 			tooltip: `这些只会碍事。`,
 			prereq: () => !player.clothes.includes("dress") && !playerState.clothing.bottom.isOff,
@@ -1102,9 +1102,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removePlayerBottom(clone),
 		},
 		{
-			link: `Take off your bra`,
+			link: `脱下胸罩`,
 			desc: clothingText.removePlayerBra(slave),
-			tooltip: `Let them free!`,
+			tooltip: `放他们自由！`,
 			prereq: () => playerState.clothing.bra && playerState.clothing.top.isOff,
 			effect: () => {
 				playerState.clothing.bra = false;
@@ -1115,9 +1115,9 @@ App.UI.SlaveInteract.useSlave.options = function(player, clone, slave, playerSta
 			reaction: this.reactionText.removePlayerBra(slave),
 		},
 		{
-			link: `Take off your underwear`,
+			link: `脱下内衣`,
 			desc: clothingText.removePlayerUnderwear(clone),
-			tooltip: `For easier access.`,
+			tooltip: `便于取用。`,
 			prereq: () => playerState.clothing.underwear && playerState.clothing.bottom.isOff,
 			effect: () => {
 				playerState.clothing.underwear = false;

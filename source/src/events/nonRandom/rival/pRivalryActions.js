@@ -1402,7 +1402,7 @@ App.Events.pRivalryActions = function() {
 						hostageActor.fetishStrength = 100;
 						hostageActor.counter.vaginal += 40;
 						hostageActor.vagina = 4;
-						r.push(`一边咯咯笑着调情，一边有人揉捏抚摸着${his}松弛的身体，同时称量${his}的体重；${his}的肚子大得你已经分辨不出上面画了多少道计数记号了。“自你来到这里已经涨了55公斤；现在可真够大的，对吧？”`);
+						r.push(`一边咯咯笑着调情，一边有人粗暴地揉捏着${his}那松弛、油腻的身体，手指滑过他凸起的脂肪层，同时将${his}的体重压在秤上；${his}那巨大的肚子膨胀得几乎撑裂，皮肤上布满深浅不一的刻痕，早已无法分辨上面究竟有多少道计数标记。那人俯身凑近，鼻尖几乎贴上那滚烫的腹部，冷笑着说：“自你来到这里，已经涨了55公斤；现在可真够大的，对吧？”`);
 						switch (hostageActor.fetish) {
 							case "cumslut":
 								hostageActor.counter.oral += 70;
@@ -1616,7 +1616,7 @@ App.Events.pRivalryActions = function() {
 							SetBellySize(hostageActor);
 							discoverPregnancy(hostageActor);
 						}
-						r.push(`正在接受采访。${He}滔滔不绝地夸赞，知道有人一直关注${his}的安全和健康，这种感觉有多棒，作为一个传统的 ${hostageActor.actualAge < 16 ? `${girl}` : `${woman}`}, 以及有些人想要模糊性别界限是多么可怕。`);
+						r.push(`正在接受采访。${He}滔滔不绝地夸赞，知道有人一直关注${his}的安全和健康，这种感觉有多棒，作为一个传统的 ${hostageActor.actualAge < 16 ?`${girl}` : `${woman}`}, 以及有些人想要模糊性别界限是多么可怕。`);
 						break;
 					case "Gender Fundamentalism":
 						hostageActor.counter.anal += 10;
@@ -1710,7 +1710,7 @@ App.Events.pRivalryActions = function() {
 					case "Pastoralism":
 						hostageActor.muscles = 100;
 						hostageActor.counter.vaginal += 1;
-						r.push(`接受采访。${He} 滔滔不绝地讲述成为轮廓分明的女神感觉有多棒，以及有些人想把 ${girl}s 保持为肥胖${(V.seePreg !== 0) ? `, pregnant,` : ``} milky cows.`);
+						r.push(`接受采访。${He} 滔滔不绝地讲述成为轮廓分明的女神感觉有多棒，以及有些人想把 ${girl}s 保持为肥胖${(V.seePreg !== 0) ?`, pregnant,` : ``} milky cows.`);
 						break;
 					case "Cummunism":
 						hostageActor.boobs = 24300;
@@ -1893,7 +1893,7 @@ App.Events.pRivalryActions = function() {
 						r.push(`“在找 ${SlaveFullName(hostageActor)} 吗？很遗憾，我一想到你那肮脏的小手可能碰到 ${him} 就受不了，所以我把 ${him} 送得远远的。我当然会想念 ${him}，但我绝不会让你得到 ${him}。是不是气得够呛”`);
 						break;
 					case "Physical Idealism":
-						r.push(`"在寻找 ${SlaveFullName(hostageActor)}？太糟糕了，显然变得那么胖对心脏不好，谁会想到呢？肯定很想念玩弄那些褶皱；${he} 那么多晃动，当我与 ${him} 交配时。我应该去找到更多你认识的人，让他们变胖，继续我们的小游戏。"`);
+						r.push(`在寻找 ${SlaveFullName(hostageActor)}？真是可惜，显然变得那么胖对心脏可不好，谁会想到呢？肯定非常想念玩弄那些柔软的褶皱；${he} 的身体在交配时晃动得如此剧烈，当我狠狠插入 ${him} 的身体时，那柔软的肉感简直让我欲罢不能。我应该去找到更多你认识的人，让他们吃得胖胖的，继续我们这场充满快感的小游戏，让他们在羞辱与支配中颤抖，直到他们彻底崩溃。`);
 						break;
 					case "Hedonistic Decadence":
 						r.push(`“在找 ${SlaveFullName(hostageActor)} 吗？很遗憾，我一想到你那肮脏的小手可能碰到 ${him} 就受不了，所以我把 ${him} 送得远远的。我当然会想念 ${him}，但我绝不会让你得到 ${him}。是不是气得够呛”`);
@@ -3456,7 +3456,7 @@ App.Events.pRivalryActions = function() {
 		} else if ((V.rival.prosperity - V.rival.power) / V.arcologies[0].prosperity < 0.9) {
 			r.push(`开始感受到压力。`);
 		} else {
-			r.push(`is essentially undamaged; 你面前还有艰巨的工作。`);
+			r.push(`基本上完好无损；你面前还有艰巨的工作。`);
 		}
 		App.Events.addParagraph(node, r);
 
@@ -3483,11 +3483,11 @@ App.Events.pRivalryActions = function() {
 				if (random(1, 100) > 70) {
 					repX(-100, "war");
 					V.rival.power += 5;
-					jQuery(result).empty().append(`Since you are not so uncouth as to, for example, help fund a coup attempt, you fund traditional acts of corporate sabotage, including hacking, slander, and actual, physical thievery. There are some <span class="reputation dec">minor rumors</span> 认为你该负责，但它们被 <span class="positive">great pressure</span> 这些事件给你的敌人造成的。`);
+					jQuery(result).empty().append(`既然你并不那么粗鲁，比如说，不会去资助一场政变企图，那你资助的便是传统的公司破坏行为，包括黑客攻击、诽谤，以及实际的、身体上的盗窃。有一些 <span class="reputation dec">minor rumors</span> 认为你该负责，但它们被 <span class="positive">great pressure</span> 这些事件给你的敌人造成的。`);
 				} else {
 					repX(-500, "war");
 					V.rival.power += 2;
-					jQuery(result).empty().append(`Since you are not so uncouth as to, for example, help fund a coup attempt, you fund traditional acts of corporate sabotage, including hacking, slander, and actual, physical thievery. Unfortunately, you seem to be a step behind this week. Your enemy <span class="red">prevents</span> 挫败了你的许多攻击，甚至设法让几个小角色公开认罪，而这些 <span class="reputation dec">damage</span> your reputation.`);
+					jQuery(result).empty().append(`既然你并不像那些，例如帮助资助政变企图那样粗鲁，你资助的是传统的公司破坏行为，包括黑客攻击、诽谤和实际的、物理的盗窃。不幸的是，你u seem to be a step behind this week. Your enemy <span class="red">prevents</span> 挫败了你的许多攻击，甚至设法让几个小角色公开认罪，而这些 <span class="reputation dec">damage</span> your reputation.`);
 				}
 			}
 		));
@@ -3517,7 +3517,7 @@ App.Events.pRivalryActions = function() {
 						jQuery(result).empty().append(`随着所有外部补给线以及数条内部补给线被切断, ${hisR} 租户们面临着即将来临的毁灭，而且 <span class="positive">rise up</span> against their hapless landlord. ${HeR} will not be able to weather such a siege for long.`);
 					}
 				));
-				App.Events.addNode(link, [` 此选项之所以可用，是因为你拥有 <span class="skill player">societal connections,</span> and will economically devastate your rival`], "span", "note");
+				App.Events.addNode(link, [` 此选项之所以可用，是因为你拥有 <span class="skill player">社会关系</span>，并将经济上摧毁你的对手`], "span", "note");
 			}
 		}
 		if (V.PC.career === "mercenary" || V.PC.career === "arcology owner") {
@@ -3552,7 +3552,7 @@ App.Events.pRivalryActions = function() {
 						jQuery(result).empty().append(el);
 					}
 				));
-				App.Events.addNode(link, [` 此选项之所以可用，是因为你拥有 <span class="skill player">military background,</span> 并会立即结束冲突，而不会奴役你的对手`], "span", "note");
+				App.Events.addNode(link, [` 此选项之所以可用，是因为你拥有 <span class="skill player">军事背景</span>，并会立即结束冲突，而不会奴役你的对手`], "span", "note");
 			}
 		}
 
@@ -3616,7 +3616,7 @@ App.Events.pRivalryActions = function() {
 						jQuery(result).empty().append(el);
 					}
 				));
-				App.Events.addNode(link, [` 此选项之所以可用，是因为你拥有 <span class="skill player">your hacking mastery,</span> 并会立即结束冲突，有机会奴役你的对手`], "span", "note");
+				App.Events.addNode(link, [` 此选项之所以可用，是因为你拥有 <span class="skill player">你的黑客技艺，</span> 并会立即结束冲突，有机会奴役你的对手`], "span", "note");
 			}
 		}
 		return node;

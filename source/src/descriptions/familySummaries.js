@@ -36,7 +36,7 @@ App.Desc.family = (function() {
 		} else if (slaveID in V.missingTable) {
 			return missingSlaveAddress(V.missingTable[slaveID]);
 		} else {
-			return "another slave";
+			return "另一个奴隶";
 		}
 	}
 
@@ -121,7 +121,7 @@ App.Desc.family = (function() {
 
 		/* PC parentage */
 		if (slave.ID === V.PC.mother && slave.ID === V.PC.father) {
-			r.push(`${He} is <span class="lightgreen">both your mother and father;</span> ${he} impregnated ${himself} with you.`);
+			r.push(`${He} is <span class="lightgreen">both your mother and father;</span> ${he} 怀孕了 ${himself} 由你。`);
 		} else if (slave.ID === V.PC.mother) {
 			r.push(`${He}是<span class="lightgreen">你的母亲。</span>`);
 		} else if (slave.ID === V.PC.father) {
@@ -131,19 +131,19 @@ App.Desc.family = (function() {
 		if (slave.father === SID.PC && slave.mother === SID.PC) {
 			r.push(`${He}是<span class="lightgreen">你的孩子；</span>你自己怀上并生下了${him}。`);
 		} else if (slave.father === slave.mother && (slave.father > 0 || (slave.father in V.missingTable && V.showMissingSlaves))) {
-			r.push(`${He} was `, familySpan(`父亲和母亲都是 `, knownSlave(slave.father, allowLinks), `.`));
+			r.push(`${He} 是 `, familySpan(`父亲和母亲都是 `, knownSlave(slave.father, allowLinks), `.`));
 		}
 
 		if (slave.father === SID.PC && slave.mother !== SID.PC) {
 			r.push(`${He} 的<span class="lightgreen">你的孩子；</span>你让${his}的母亲怀了孕。`);
 		} else if ((slave.father > 0 || (slave.father in V.missingTable && V.showMissingSlaves)) && slave.father !== slave.mother) {
-			r.push(`${He} was `, familySpan(`fathered by `, knownSlave(slave.father, allowLinks), `'s`), ` virile dick.`);
+			r.push(`${He} was `, familySpan(`由 `, knownSlave(slave.father, allowLinks), `'s`), `健壮的阴茎。`);
 		}
 
 		if (slave.father !== SID.PC && slave.mother === SID.PC) {
 			r.push(`${He} 的<span class="lightgreen">你的孩子；</span>你生下了${him}。`);
 		} else if ((slave.mother > 0 || (slave.mother in V.missingTable && V.showMissingSlaves)) && slave.father !== slave.mother) {
-			r.push(`${He} was `, familySpan(`born from `, knownSlave(slave.mother, allowLinks), `'s`), ` fertile womb.`);
+			r.push(`${He} was `, familySpan(`由 `, knownSlave(slave.mother, allowLinks), `'s`), `肥沃的子宫。`);
 		}
 
 		let children = getSlaves().filter((s) => slave.ID === s.father && slave.ID === s.mother);
@@ -167,7 +167,7 @@ App.Desc.family = (function() {
 
 		children = getSlaves().filter((s) => slave.ID === s.mother && slave.ID !== s.father);
 		if (children.size > 2) {
-			r.push(He, familySpan(`gave birth to `, slaveListToText(children, allowLinks), `${isSoleParent ? " with other fathers" : ""}.`));
+			r.push(He, familySpan(`生下了 `, slaveListToText(children, allowLinks), `${isSoleParent ? " with other fathers" : ""}.`));
 		} else if (children.size > 1) {
 			r.push(He, familySpan(`生下了你的一对奴隶${isSoleParent ? " with other fathers" : ""}： `, slaveListToText(children, allowLinks), `.`));
 		} else if (children.size > 0) {
@@ -187,18 +187,18 @@ App.Desc.family = (function() {
 					if (mgmom.ID === SID.PC) {
 						r.push(`${He}是<span class="lightgreen">你的孙辈。你让自己怀上了${his}唯一的亲生父母。</span>`);
 					} else {
-						r.push(`${His} sole`, familySpan(`grandparent is `, conditionalSlaveLink(mgmom, allowLinks), `,`), `是生下${his}的唯一的生物学父母。`);
+						r.push(`${His} 独自`, familySpan(`祖父母是 `, conditionalSlaveLink(mgmom, allowLinks), `,`), `是生下${his}的唯一的生物学父母。`);
 					}
 				} else { // two grandparents
 					if (mgmom && mgmom.ID === SID.PC) {
 						r.push(`${He}是<span class="lightgreen">你的孙辈。你生下了${his}唯一的亲生父母。</span>`);
 					} else if (mgmom) {
-						r.push(`${His} sole`, familySpan(`grandmother is `, conditionalSlaveLink(mgmom, allowLinks), `,`), `是生下${his}的唯一的生物学父母。`);
+						r.push(`${His} sole`, familySpan(`祖母是 `, conditionalSlaveLink(mgmom, allowLinks), `,`), `是生下${his}的唯一的生物学父母。`);
 					}
 					if (mgdad && mgdad.ID === SID.PC) {
 						r.push(`${He}是<span class="lightgreen">你的孙辈。你是${his}唯一亲生父母的生父。</span>`);
 					} else if (mgdad) {
-						r.push(`${His} sole`, familySpan(`grandfather is `, conditionalSlaveLink(mgdad, allowLinks), `,`), `他是 ${his} 唯一的亲生父亲。`);
+						r.push(`${His} sole`, familySpan(`祖父是 `, conditionalSlaveLink(mgdad, allowLinks), `,`), `他是 ${his} 唯一的亲生父亲。`);
 					}
 				}
 			} else { // two parents means between one and four grandparents
@@ -206,7 +206,7 @@ App.Desc.family = (function() {
 					if (mgmom.ID === SID.PC) {
 						r.push(`${He}是<span class="lightgreen">你的孙辈。你让自己怀上了${his}的两位父母。</span>`);
 					} else {
-						r.push(`${His} sole `, familySpan(`grandparent is `, conditionalSlaveLink(mgmom, allowLinks), `.`));
+						r.push(`${His}唯一`, familySpan(`祖父母是 `, conditionalSlaveLink(mgmom, allowLinks), `.`));
 					}
 				} else {
 					// two grandparents can mean:
@@ -235,7 +235,7 @@ App.Desc.family = (function() {
 						if (mgmom.ID === SID.PC) {
 							pcout.push(`${He}是<span class="lightgreen">你的孙辈。你让${his}的母亲使你受孕。</span>`);
 						} else {
-							npcout.push(`${His} sole `, familySpan(`maternal grandparent is `, conditionalSlaveLink(mgmom, allowLinks), `.`));
+							npcout.push(`${His} sole `, familySpan(`外祖父母是 `, conditionalSlaveLink(mgmom, allowLinks), `.`));
 						}
 						didMGMom = didMGDad = true;
 					}
@@ -243,7 +243,7 @@ App.Desc.family = (function() {
 						if (pgmom.ID === SID.PC) {
 							pcout.push(`${He}是<span class="lightgreen">你的孙辈。你让${his}的父亲使你受孕。</span>`);
 						} else {
-							npcout.push(`${His} sole `, familySpan(`paternal grandparent is `, conditionalSlaveLink(pgmom, allowLinks), `.`));
+							npcout.push(`${His} sole `, familySpan(`内祖父母是 `, conditionalSlaveLink(pgmom, allowLinks), `.`));
 						}
 						didPGMom = didPGDad = true;
 					}
@@ -253,7 +253,7 @@ App.Desc.family = (function() {
 						if (mgdad.ID === SID.PC) {
 							pcout.push(`${He}是<span class="lightgreen">你的孙辈。你是${his}双亲的生父。</span>`);
 						} else {
-							npcout.push(`${His} sole `, familySpan(`grandfather is `, conditionalSlaveLink(mgdad, allowLinks), `.`));
+							npcout.push(`${His} sole `, familySpan(`祖父是 `, conditionalSlaveLink(mgdad, allowLinks), `.`));
 						}
 						didMGDad = didPGDad = true;
 					}
@@ -263,7 +263,7 @@ App.Desc.family = (function() {
 						if (mgmom.ID === SID.PC) {
 							pcout.push(`${He}是<span class="lightgreen">你的孙辈。你生下了${his}的两位父母。</span>`);
 						} else {
-							npcout.push(`${His} sole `, familySpan(`grandmother is `, conditionalSlaveLink(mgmom, allowLinks), `.`));
+							npcout.push(`${His} sole `, familySpan(`祖母是 `, conditionalSlaveLink(mgmom, allowLinks), `.`));
 						}
 						didMGMom = didPGMom = true;
 					}
@@ -273,28 +273,28 @@ App.Desc.family = (function() {
 						if (mgdad.ID === SID.PC) {
 							pcout.push(`${He}是<span class="lightgreen">你的孙辈。${his}的母亲是你生的。</span>`);
 						} else {
-							npcout.push(`${His} maternal `, familySpan(`grandfather is `, conditionalSlaveLink(mgdad, allowLinks), `.`));
+							npcout.push(`${His}母系`, familySpan(`祖父是 `, conditionalSlaveLink(mgdad, allowLinks), `.`));
 						}
 					}
 					if (mgmom && !didMGMom) {
 						if (mgmom.ID === SID.PC) {
 							pcout.push(`${He}是<span class="lightgreen">你的孙辈。你生下了${his}的母亲。</span>`);
 						} else {
-							npcout.push(`${His} maternal `, familySpan(`grandmother is `, conditionalSlaveLink(mgmom, allowLinks), `.`));
+							npcout.push(`${His} maternal `, familySpan(`祖母是 `, conditionalSlaveLink(mgmom, allowLinks), `.`));
 						}
 					}
 					if (pgdad && !didPGDad) {
 						if (pgdad.ID === SID.PC) {
 							pcout.push(`${He}是<span class="lightgreen">你的孙辈。${his}的父亲是你生的。</span>`);
 						} else {
-							npcout.push(`${His} paternal `, familySpan(`grandfather is `, conditionalSlaveLink(pgdad, allowLinks), `.`));
+							npcout.push(`${His}父系`, familySpan(`祖父是 `, conditionalSlaveLink(pgdad, allowLinks), `.`));
 						}
 					}
 					if (pgmom && !didPGMom) {
 						if (pgmom.ID === SID.PC) {
 							pcout.push(`${He}是<span class="lightgreen">你的孙辈。你生下了${his}的父亲。</span>`);
 						} else {
-							npcout.push(`${His} paternal `, familySpan(`grandmother is `, conditionalSlaveLink(pgmom, allowLinks), `.`));
+							npcout.push(`${His} paternal `, familySpan(`祖母是 `, conditionalSlaveLink(pgmom, allowLinks), `.`));
 						}
 					}
 
@@ -335,13 +335,13 @@ App.Desc.family = (function() {
 			/* grandchild - determines how many grandchildren the current slave has */
 			children = getSlaves().filter((s) => isGrandparentP(s, slave));
 			if (children.size > 0) {
-				r.push(`${He} has`);
+				r.push(`${He}有`);
 				if (children.size > 2) {
-					r.push(familySpan(`many grandchildren, `, slaveListToText(children, allowLinks), `, amongst your slaves.`));
+					r.push(familySpan(`有许多孙子孙女， `, slaveListToText(children, allowLinks), `，其中包括你的奴隶。`));
 				} else if (children.size > 1) {
-					r.push(familySpan(`two grandchildren, `, slaveListToText(children, allowLinks), `, amongst your slaves.`));
+					r.push(familySpan(`两个孙子女， `, slaveListToText(children, allowLinks), `，其中包括你的奴隶。`));
 				} else {
-					r.push(`a`, familySpan(`grandchild, `, slaveListToText(children, allowLinks), `, as your slave.`));
+					r.push(`a`, familySpan(`grandchild, `, slaveListToText(children, allowLinks), `, 作为你的奴隶。`));
 				}
 			}
 
@@ -371,21 +371,21 @@ App.Desc.family = (function() {
 			if (aunts.size > 0) {
 				r.push(`${He} has`);
 				if (aunts.size > 2) {
-					r.push(familySpan(`many aunts, `, slaveListToText(aunts, allowLinks), `.`));
+					r.push(familySpan(`许多姑姑， `, slaveListToText(aunts, allowLinks), `.`));
 				} else if (aunts.size > 1) {
-					r.push(familySpan(`two aunts, `, slaveListToText(aunts, allowLinks), `.`));
+					r.push(familySpan(`两个姑姑， `, slaveListToText(aunts, allowLinks), `.`));
 				} else {
-					r.push(familySpan(`an aunt, `, slaveListToText(aunts, allowLinks), `.`));
+					r.push(familySpan(`一个姑姑， `, slaveListToText(aunts, allowLinks), `.`));
 				}
 			}
 			if (uncles.size > 0) {
 				r.push(`${He} has`);
 				if (uncles.size > 2) {
-					r.push(familySpan(`many uncles, `, slaveListToText(uncles, allowLinks), `.`));
+					r.push(familySpan(`许多叔叔， `, slaveListToText(uncles, allowLinks), `.`));
 				} else if (uncles.size > 1) {
-					r.push(familySpan(`two uncles, `, slaveListToText(uncles, allowLinks), `.`));
+					r.push(familySpan(`两个叔叔， `, slaveListToText(uncles, allowLinks), `.`));
 				} else {
-					r.push(familySpan(`an uncle, `, slaveListToText(uncles, allowLinks), `.`));
+					r.push(familySpan(`一个叔叔， `, slaveListToText(uncles, allowLinks), `.`));
 				}
 			}
 
@@ -416,21 +416,21 @@ App.Desc.family = (function() {
 			if (nieces.size > 0) {
 				r.push(`${He} has`);
 				if (nieces.size > 2) {
-					r.push(familySpan(`many nieces, `, slaveListToText(nieces, allowLinks), `, who are your slaves.`));
+					r.push(familySpan(`许多侄女， `, slaveListToText(nieces, allowLinks), `，她们是你的奴隶。`));
 				} else if (nieces.size > 1) {
-					r.push(familySpan(`two nieces, `, slaveListToText(nieces, allowLinks), `, who are your slaves.`));
+					r.push(familySpan(`两个侄女， `, slaveListToText(nieces, allowLinks), `，她们是你的奴隶。`));
 				} else {
-					r.push(familySpan(`a niece, `, slaveListToText(nieces, allowLinks), `, who is your slave.`));
+					r.push(familySpan(`a niece, `, slaveListToText(nieces, allowLinks), `，她是你的奴隶。`));
 				}
 			}
 			if (nephews.size > 0) {
 				r.push(`${He} has`);
 				if (nephews.size > 2) {
-					r.push(familySpan(`many nephews, `, slaveListToText(nephews, allowLinks), `, who are your slaves.`));
+					r.push(familySpan(`许多侄儿， `, slaveListToText(nephews, allowLinks), `，她们是你的奴隶。`));
 				} else if (nephews.size > 1) {
-					r.push(familySpan(`two nephews, `, slaveListToText(nephews, allowLinks), `, who are your slaves.`));
+					r.push(familySpan(`两个侄儿， `, slaveListToText(nephews, allowLinks), `，她们是你的奴隶。`));
 				} else {
-					r.push(familySpan(`a nephew, `, slaveListToText(nephews, allowLinks), `, who is your slave.`));
+					r.push(familySpan(`a nephew, `, slaveListToText(nephews, allowLinks), `，她是你的奴隶。`));
 				}
 			}
 		} /* end distant relatives toggle check */
@@ -483,9 +483,9 @@ App.Desc.family = (function() {
 		if (areSisters(slave, V.PC) === 2 && relativeGender(slave) === "XX") {
 			r.push(`${He} is`);
 			if (sisters.size > 0) {
-				r.push(familySpan(`your ${sister} along with `, slaveListToText(sisters, allowLinks), `.`));
+				r.push(familySpan(`你的 ${sister} 连同 `, slaveListToText(sisters, allowLinks), `.`));
 			} else {
-				r.push(`<span class="lightgreen">your ${sister}.</span>`);
+				r.push(`<span class="lightgreen">你的 ${sister}.</span>`);
 			}
 			sisters = new Map(); // clear it so we don't output it a second time
 		}
@@ -505,9 +505,9 @@ App.Desc.family = (function() {
 		if (areSisters(slave, V.PC) === 3 && relativeGender(slave) === "XX") {
 			r.push(`${He} is`);
 			if (halfSisters.size > 0) {
-				r.push(familySpan(`your half-${sister} along with `, slaveListToText(halfSisters, allowLinks), `.`));
+				r.push(familySpan(`你的半 ${sister} 连同 `, slaveListToText(halfSisters, allowLinks), `.`));
 			} else {
-				r.push(`<span class="lightgreen">your half-${sister}.</span>`);
+				r.push(`<span class="lightgreen">你的半${sister}.</span>`);
 			}
 			halfSisters = new Map(); // clear it so we don't output it a second time
 		}
@@ -529,7 +529,7 @@ App.Desc.family = (function() {
 			if (twins.size > 2) {
 				r.push(familySpan(`shared a cramped womb with `, slaveListToText(twins, allowLinks), `.`));
 			} else if (twins.size > 1) {
-				r.push(`is `, familySpan(`one of a set of triplets; `, slaveListToText(twins, allowLinks)), ` complete the trio.`);
+				r.push(`is `, familySpan(`one of a set of triplets; `, slaveListToText(twins, allowLinks)), `完成三人组。`);
 			} else {
 				r.push(`is `, familySpan(`twins with `, conditionalSlaveLink(twins.atIndex(0).value, allowLinks), `.`));
 			}
@@ -539,7 +539,7 @@ App.Desc.family = (function() {
 		if (sisters.size > 0) {
 			const sister2 = getPronouns(sisters.atIndex(0).value).sister;
 			if (sisters.size > 1) {
-				r.push(familySpan(slaveListToText(sisters, allowLinks), ` are ${his} ${sister2}s.`));
+				r.push(familySpan(slaveListToText(sisters, allowLinks), ` 是 ${his} ${sister2}s.`));
 			} else {
 				r.push(familySpan(conditionalSlaveLink(sisters.atIndex(0).value, allowLinks), ` is ${his} ${sister2}.`));
 			}
@@ -559,9 +559,9 @@ App.Desc.family = (function() {
 		if (halfSisters.size > 0) {
 			const sister2 = getPronouns(halfSisters.atIndex(0).value).sister;
 			if (halfSisters.size > 1) {
-				r.push(familySpan(slaveListToText(halfSisters, allowLinks), ` are half-${sister2}s to ${him}.`));
+				r.push(familySpan(slaveListToText(halfSisters, allowLinks), `是${him}的半${sister2}`));
 			} else {
-				r.push(familySpan(conditionalSlaveLink(halfSisters.atIndex(0).value, allowLinks), ` is a half-${sister2} to ${him}.`));
+				r.push(familySpan(conditionalSlaveLink(halfSisters.atIndex(0).value, allowLinks), `是${him}的半${sister2}`));
 			}
 		}
 
@@ -569,9 +569,9 @@ App.Desc.family = (function() {
 		if (halfBrothers.size > 0) {
 			const sister2 = getPronouns(halfBrothers.atIndex(0).value).sister;
 			if (halfBrothers.size > 1) {
-				r.push(familySpan(slaveListToText(halfBrothers, allowLinks), ` are half-${sister2}s to ${him}.`));
+				r.push(familySpan(slaveListToText(halfBrothers, allowLinks), `是${him}的半${sister2}`));
 			} else if (halfBrothers.size > 0) {
-				r.push(familySpan(conditionalSlaveLink(halfBrothers.atIndex(0).value, allowLinks), ` is a half-${sister2} to ${him}.`));
+				r.push(familySpan(conditionalSlaveLink(halfBrothers.atIndex(0).value, allowLinks), `是${him}的半${sister2}`));
 			}
 		}
 
@@ -589,23 +589,23 @@ App.Desc.family = (function() {
 
 			/* cousin - determines how many cousins a slave has*/
 			if (cousins.size > 1) {
-				r.push(familySpan(slaveListToText(cousins, allowLinks), ` are cousins to ${him}.`));
+				r.push(familySpan(slaveListToText(cousins, allowLinks), `是${him}的表亲`));
 			} else if (cousins.size > 0) {
-				r.push(familySpan(conditionalSlaveLink(cousins.atIndex(0).value, allowLinks), ` is a cousin to ${him}.`));
+				r.push(familySpan(conditionalSlaveLink(cousins.atIndex(0).value, allowLinks), `是${him}的表亲`));
 			}
 		}
 
 		if (typeof slave.clone === "string") {
 			r.push(`${He} is`);
 			if (slave.cloneID === SID.PC) {
-				r.push(`your clone.`);
+				r.push(`你的克隆体。`);
 			} else {
-				r.push(`a clone of ${slave.clone}.`);
+				r.push(`是 ${slave.clone} 的克隆体。`);
 			}
 		}
 
 		if (V.debugMode) {
-			r.push(`${He} has ${numberWithPlural(slave.sisters, "sister")} and ${numberWithPlural(slave.daughters, "daughter")}.`);
+			r.push(`${He} 有 ${numberWithPlural(slave.sisters, "sister")} 和 ${numberWithPlural(slave.daughters, "daughter")}。`);
 		}
 
 		if (V.inbreeding && slave.inbreedingCoeff > 0) {
@@ -621,7 +621,7 @@ App.Desc.family = (function() {
 			} else {
 				r.push("slightly");
 			}
-			r.push(`inbred, with a CoI of ${slave.inbreedingCoeff}.`);
+			r.push(`近亲繁殖，血统系数为 ${slave.inbreedingCoeff}。`);
 		}
 
 		return r;
@@ -655,9 +655,9 @@ App.Desc.family = (function() {
 			if (V.PC.father === V.PC.mother) {
 				/* apparently we don't keep pronoun records in the missing parents table??? */
 				const himself = jsDef(parents.atIndex(0).value.pronoun) ? getPronouns(parents.atIndex(0).value).himself : "herself";
-				r.push(`<br>Your parent is `, familySpan(knownSlave(parents.atIndex(0).key, allowLinks), `,`), ` who impregnated ${himself} with you.`);
+				r.push(`<br>Your parent is `, familySpan(knownSlave(parents.atIndex(0).key, allowLinks), `,`), `是让你与 ${himself} 受孕的人。`);
 			} else {
-				r.push(`<br>You know one of your parents, `, familySpan(knownSlave(parents.atIndex(0).key, allowLinks), `.`));
+				r.push(`<br>你认识你的父母之一，`, familySpan(knownSlave(parents.atIndex(0).key, allowLinks), `.`));
 			}
 		}
 
@@ -668,21 +668,21 @@ App.Desc.family = (function() {
 			if (aunts.size > 0) {
 				r.push(`<br>你有`);
 				if (aunts.size > 2) {
-					r.push(familySpan(`many aunts, `, slaveListToText(aunts, allowLinks), `.`));
+					r.push(familySpan(`许多姑姑， `, slaveListToText(aunts, allowLinks), `.`));
 				} else if (aunts.size > 1) {
-					r.push(familySpan(`two aunts, `, slaveListToText(aunts, allowLinks), `.`));
+					r.push(familySpan(`两个姑姑， `, slaveListToText(aunts, allowLinks), `.`));
 				} else {
-					r.push(familySpan(`an aunt, `, slaveListToText(aunts, allowLinks), `.`));
+					r.push(familySpan(`一个姑姑， `, slaveListToText(aunts, allowLinks), `.`));
 				}
 			}
 			if (uncles.size > 0) {
 				r.push(`<br>你有`);
 				if (uncles.size > 2) {
-					r.push(familySpan(`many uncles, `, slaveListToText(uncles, allowLinks), `.`));
+					r.push(familySpan(`许多叔叔， `, slaveListToText(uncles, allowLinks), `.`));
 				} else if (uncles.size > 1) {
-					r.push(familySpan(`two uncles, `, slaveListToText(uncles, allowLinks), `.`));
+					r.push(familySpan(`两个叔叔， `, slaveListToText(uncles, allowLinks), `.`));
 				} else {
-					r.push(familySpan(`an uncle, `, slaveListToText(uncles, allowLinks), `.`));
+					r.push(familySpan(`一个叔叔， `, slaveListToText(uncles, allowLinks), `.`));
 				}
 			}
 		}
@@ -725,28 +725,28 @@ App.Desc.family = (function() {
 		}
 
 		if (sisters.size > 1) {
-			r.push(`<br>`, slaveListToText(sisters, allowLinks), ` are your sisters.`);
+			r.push(`<br>`, slaveListToText(sisters, allowLinks), `是你的姐妹。`);
 		} else if (sisters.size > 0) {
 			const {sister} = getPronouns(sisters.atIndex(0).value);
 			r.push(`<br>你的 ${sister} is `, familySpan(conditionalSlaveLink(sisters.atIndex(0).value, allowLinks), `.`));
 		}
 
 		if (brothers.size > 1) {
-			r.push(`<br>`, slaveListToText(brothers, allowLinks), ` are your brothers.`);
+			r.push(`<br>`, slaveListToText(brothers, allowLinks), `是你的兄弟。`);
 		} else if (brothers.size > 0) {
 			const {sister} = getPronouns(brothers.atIndex(0).value);
 			r.push(`<br>你的 ${sister} is `, familySpan(conditionalSlaveLink(brothers.atIndex(0).value, allowLinks), `.`));
 		}
 
 		if (halfSisters.size > 1) {
-			r.push(`<br>`, slaveListToText(halfSisters, allowLinks), ` are your half-sisters.`);
+			r.push(`<br>`, slaveListToText(halfSisters, allowLinks), `是你的同母异父姐妹。`);
 		} else if (halfSisters.size > 0) {
 			const {sister} = getPronouns(halfSisters.atIndex(0).value);
-			r.push(`<br>You have one half-${sister}, `, familySpan(conditionalSlaveLink(halfSisters.atIndex(0).value, allowLinks), `.`));
+			r.push(`<br>你有一半-${sister}, `, familySpan(conditionalSlaveLink(halfSisters.atIndex(0).value, allowLinks), `.`));
 		}
 
 		if (halfBrothers.size > 1) {
-			r.push(`<br>`, slaveListToText(halfBrothers, allowLinks), ` are your half-brothers.`);
+			r.push(`<br>`, slaveListToText(halfBrothers, allowLinks), `是你的同父异母兄弟。`);
 		} else if (halfBrothers.size > 0) {
 			const {sister} = getPronouns(halfBrothers.atIndex(0).value);
 			r.push(`<br>You have one half-${sister}, `, familySpan(conditionalSlaveLink(halfBrothers.atIndex(0).value, allowLinks), `.`));
@@ -754,7 +754,7 @@ App.Desc.family = (function() {
 
 		if (V.showDistantRelatives) {
 			if (cousins.size > 1) {
-				r.push(`<br>`, slaveListToText(cousins, allowLinks), ` are your cousins.`);
+				r.push(`<br>`, slaveListToText(cousins, allowLinks), `是你的表兄弟。`);
 			} else if (cousins.size > 0) {
 				r.push(`<br>You have one cousin, `, familySpan(conditionalSlaveLink(cousins.atIndex(0).value, allowLinks), `.`));
 			}
@@ -767,21 +767,21 @@ App.Desc.family = (function() {
 			if (nieces.size > 0) {
 				r.push(`<br>你有`);
 				if (nieces.size > 2) {
-					r.push(familySpan(`many nieces, `, slaveListToText(nieces, allowLinks), `, who are your slaves.`));
+					r.push(familySpan(`许多侄女， `, slaveListToText(nieces, allowLinks), `，她们是你的奴隶。`));
 				} else if (nieces.size > 1) {
-					r.push(familySpan(`two nieces, `, slaveListToText(nieces, allowLinks), `, who are your slaves.`));
+					r.push(familySpan(`两个侄女， `, slaveListToText(nieces, allowLinks), `，她们是你的奴隶。`));
 				} else {
-					r.push(familySpan(`a niece, `, slaveListToText(nieces, allowLinks), `, who is your slave.`));
+					r.push(familySpan(`a niece, `, slaveListToText(nieces, allowLinks), `，她是你的奴隶。`));
 				}
 			}
 			if (nephews.size > 0) {
 				r.push(`<br>你有`);
 				if (nephews.size > 2) {
-					r.push(familySpan(`many nephews, `, slaveListToText(nephews, allowLinks), `, who are your slaves.`));
+					r.push(familySpan(`许多侄儿， `, slaveListToText(nephews, allowLinks), `，她们是你的奴隶。`));
 				} else if (nephews.size > 1) {
-					r.push(familySpan(`two nephews, `, slaveListToText(nephews, allowLinks), `, who are your slaves.`));
+					r.push(familySpan(`两个侄儿， `, slaveListToText(nephews, allowLinks), `，她们是你的奴隶。`));
 				} else {
-					r.push(familySpan(`a nephew, `, slaveListToText(nephews, allowLinks), `, who is your slave.`));
+					r.push(familySpan(`a nephew, `, slaveListToText(nephews, allowLinks), `，她是你的奴隶。`));
 				}
 			}
 		}
@@ -789,27 +789,27 @@ App.Desc.family = (function() {
 		/* Player is sole parent */
 		let children = getSlaves().filter((s) => s.father === SID.PC && s.mother === SID.PC);
 		if (children.size > 0) {
-			r.push(`<br>You are the sole parent of ${num(children.size)} of your slaves, `, familySpan(slaveListToText(children, allowLinks), `.`));
+			r.push(`<br>你是你的${num(children.size)}名奴隶的唯一父母，`, familySpan(slaveListToText(children, allowLinks), `.`));
 		}
 		const isSoleParent = children.size > 0;
 
 		/* Player is Father, lists children you fathered */
 		children = getSlaves().filter((s) => s.father === SID.PC && s.mother !== SID.PC);
 		if (children.size > 0) {
-			r.push(`<br>You fathered ${num(children.size)} of your slaves${isSoleParent ? " with other mothers" : ''}, `, familySpan(slaveListToText(children, allowLinks), `.`));
+			r.push(`<br>你让 ${num(children.size)} 的奴隶${isSoleParent ? " with other mothers" : ''}, `, familySpan(slaveListToText(children, allowLinks), `.`));
 		}
 
 		/* Player is Mother, lists birthed children */
 		children = getSlaves().filter((s) => s.mother === SID.PC && s.father !== SID.PC);
 		if (children.size > 0) {
-			r.push(`<br>You gave birth to ${num(children.size)} of your slaves${isSoleParent ? " who had other fathers" : ''}, `, familySpan(slaveListToText(children, allowLinks), `.`));
+			r.push(`<br>你生下了你的${num(children.size)}名奴隶${isSoleParent ? " who had other fathers" : ''}，`, familySpan(slaveListToText(children, allowLinks), `.`));
 		}
 
 		/* Player is grandparent */
 		if (V.showDistantRelatives) {
 			children = getSlaves().filter((s) => isGrandparentP(s, V.PC));
 			if (children.size > 0) {
-				r.push(`<br>你有 ${num(children.size)} grandchildren as your slaves, `, familySpan(slaveListToText(children, allowLinks), `.`));
+				r.push(`<br>你有 ${num(children.size)} 孙子孙女作为你的奴隶， `, familySpan(slaveListToText(children, allowLinks), `.`));
 			}
 		}
 
@@ -818,7 +818,7 @@ App.Desc.family = (function() {
 		}
 
 		if (V.inbreeding && V.PC.inbreedingCoeff > 0) {
-			r.push(`You are`);
+			r.push(`你是`);
 			if (V.PC.inbreedingCoeff >= 0.5) {
 				r.push("extremely");
 			} else if (V.PC.inbreedingCoeff >= 0.25) {
@@ -830,7 +830,7 @@ App.Desc.family = (function() {
 			} else {
 				r.push("slightly");
 			}
-			r.push(`inbred, with a CoI of ${V.PC.inbreedingCoeff}.`);
+			r.push(`近亲繁殖，CoI 为 ${V.PC.inbreedingCoeff}。`);
 		}
 
 		return r;

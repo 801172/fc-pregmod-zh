@@ -22,7 +22,7 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 		let option;
 		const options = new App.UI.OptionsGroup();
 		if (fetus.age >= 2 || cheat) {
-			option = options.addOption(`Ova: ${genes.name}`, "name", genes);
+			option = options.addOption(`卵子：${genes.name}`, "name", genes);
 			if (cheat) {
 				option.showTextBox();
 			}
@@ -31,10 +31,10 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 				option.showTextBox();
 			}
 			if (V.geneticMappingUpgrade >= 1 || cheat) {
-				option = options.addOption(`Gender: ${geneToGender(genes.gender, {keepKaryotype: true, lowercase: false})}`, "gender", genes);
+				option = options.addOption(`性别：${geneToGender(genes.gender, {keepKaryotype: true, lowercase: false})}`, "gender", genes);
 				if (cheat) {
-					option.addValue("Female", "XX");
-					option.addValue("Male", "XY");
+					option.addValue("女性", "XX");
+					option.addValue("男性", "XY");
 				}
 				option = options.addOption(`父亲姓名：${(genes.fatherName) ? genes.fatherName : `name not registered`}; ID: ${genes.father}`, "father", genes);
 				if (cheat) {
@@ -44,7 +44,7 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 				if (cheat) {
 					option.showTextBox();
 				}
-				option = options.addOption(`Nationality: ${genes.nationality}`, "nationality", genes);
+				option = options.addOption(`国籍：${genes.nationality}`, "nationality", genes);
 				if (cheat) {
 					option.showTextBox();
 				}
@@ -104,17 +104,17 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 					option = options.addOption(`标记：${capFirstChar(genes.markings)}`, "markings", genes);
 					if (cheat) {
 						option.addValueList([
-							["None", "none"],
-							["Freckles", "freckles"],
-							["Heavily freckled", "heavily freckled"],
-							["Beauty mark", "beauty mark"],
-							["Birthmark", "birthmark"],
+							["无", "none"],
+							["雀斑", "freckles"],
+							["满脸雀斑", "heavily freckled"],
+							["beauty mark", "美人痣"],
+							["胎记", "birthmark"],
 						]);
 					}
 				}
 				if (cheat) {
 					const geneQuirks = App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(
-						"Show Genetic Quirks",
+						"显示基因特质",
 						() => jQuery(geneQuirks).empty().append(App.UI.SlaveInteract.geneticQuirks(genes, true, null, true))
 					));
 				} else {
@@ -128,7 +128,7 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 				}
 			} else {
 				if (fetus.age > 13) {
-					App.UI.DOM.appendNewElement("div", el, `Gender: ${genes.gender}`);
+					App.UI.DOM.appendNewElement("div", el, `性别：${genes.gender}`);
 				}
 				if (fetus.age > 5) {
 					App.UI.DOM.appendNewElement("div", el, `父亲 ID：${genes.father}`);
@@ -138,7 +138,7 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 				}
 			}
 			if (V.incubator.capacity > 0 || V.nurseryCribs > 0) {
-				App.UI.DOM.appendNewElement("div", el, `Reserved: ${fetus.reserve}`);
+				App.UI.DOM.appendNewElement("div", el, `预留：${fetus.reserve}`);
 			}
 
 			ovumSurgery();
@@ -157,13 +157,13 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 					let linkArray = [];
 					if ("tankSetting" in fetus) {
 						linkArray.push(App.UI.DOM.link(
-							`Inspect incubator settings`,
+							`查看孵化器设置`,
 							() => {
 								V.temp.AS = mother.ID;			// Undefined if mother is PC, but harmlessly so
 								V.temp.activeFetus = i;
 							},
 							[],
-							(mother === V.PC ? `Inspect PC Fetus Tank Settings` : `Inspect Fetus Tank Settings`)
+							(mother === V.PC ? `检查 PC 胎体坦克设置` : `检查胎体坦克设置`)
 						));
 						linkArray.push(App.UI.DOM.link(
 							`清除自定义孵化器设置`,
@@ -181,7 +181,7 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 								V.temp.activeFetus = i;
 							},
 							[],
-							(mother === V.PC ? `Inspect PC Fetus Tank Settings` : `Inspect Fetus Tank Settings`)
+							(mother === V.PC ? `检查 PC 胎体坦克设置` : `检查胎体坦克设置`)
 						));
 					}
 					App.UI.DOM.appendNewElement("div", el, App.UI.DOM.generateLinksStrip(linkArray));
@@ -247,7 +247,7 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 				}
 			}
 			if (abnormalitySpans.length > 0) {
-				div.append("Detected abnormalities: ");
+				div.append("检测到异常：");
 				App.Events.addNode(div, abnormalitySpans);
 			}
 			return div;
@@ -258,10 +258,10 @@ globalThis.analyzePregnancies = function(mother, cheat) {
 		 */
 		function ovumSurgery() {
 			if (canTerminate || canTransplant === 1) {
-				el.append(App.UI.DOM.makeElement("h2", "Surgical Options"));
+				el.append(App.UI.DOM.makeElement("h2", "手术选项"));
 				transplantAndTerminateButtons(mother, el, {
-					terminateText: "Terminate fetus",
-					transplantText: "Transplant fetus",
+					terminateText: "终止胎儿",
+					transplantText: "移植胎体",
 					fetus: fetus,
 				});
 			}
@@ -274,7 +274,7 @@ App.UI.analyzePregnancy = function() {
 	if (lastPassage() === "Incubator") {
 		V.storedLink = "Incubator";
 	} else if (lastPassage() === "Slave Interact") {
-		V.storedLink = "Slave Interact";
+		V.storedLink = "奴隶互动";
 	} else {
 		V.storedLink = "Main";
 	}
@@ -303,7 +303,7 @@ App.UI.analyzePregnancy = function() {
 
 	App.Events.addParagraph(node, [App.Desc.pregnancy(slave)]);
 
-	App.UI.DOM.appendNewElement("h2", node, "Overall statistics");
+	App.UI.DOM.appendNewElement("h2", node, "总体统计");
 	let p = App.UI.DOM.appendNewElement("p", node);
 	const cc = slave.pregKnown === 1 ? Math.round(slave.bellyPreg) : 0;
 	const safeCC = Math.round(slave.pregAdaptation * 2000);
@@ -318,7 +318,7 @@ App.UI.analyzePregnancy = function() {
 
 
 	if (slave.womb.length > 0 && slave.pregKnown === 1) {
-		App.UI.DOM.appendNewElement("h2", node, "Furthest developed pregnancy");
+		App.UI.DOM.appendNewElement("h2", node, "最成熟的妊娠");
 		App.UI.DOM.appendNewElement("p", node, `胎儿发育周数：${Math.trunc(slave.preg * 1000) / 1000}`);
 
 		p = App.UI.DOM.appendNewElement("p", node);
@@ -330,7 +330,7 @@ App.UI.analyzePregnancy = function() {
 						`将${his}的所有孩子从${V.incubator.name}移除`,
 						() => WombChangeReserveType(slave, "incubator", ""),
 						[],
-						"Analyze Pregnancy"
+						"分析怀孕"
 					));
 				}
 				if (incubatorReservations < WL && (reservedChildren + WL - incubatorReservations <= freeTanks)) {
@@ -341,7 +341,7 @@ App.UI.analyzePregnancy = function() {
 							WombChangeReserveType(slave, "", "incubator");
 						},
 						[],
-						"Analyze Pregnancy"
+						"分析怀孕"
 					));
 				} else if (incubatorReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.incubator.name}里没有足够的空余空间容纳${his}其余的孩子。`);
@@ -357,7 +357,7 @@ App.UI.analyzePregnancy = function() {
 						`将所有${his}的孩子从${V.nurseryName}移除`,
 						() => WombChangeReserveType(slave, "nursery", ""),
 						[],
-						"Analyze Pregnancy"
+						"分析怀孕"
 					));
 				}
 				if (nurseryReservations < WL && (FetusGlobalReserveCount("nursery") + WL - nurseryReservations <= freeCribs)) {
@@ -368,7 +368,7 @@ App.UI.analyzePregnancy = function() {
 							WombChangeReserveType(slave, "", "nursery");
 						},
 						[],
-						"Analyze Pregnancy"
+						"分析怀孕"
 					));
 				} else if (nurseryReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.nurseryName}里没有足够的空间容纳${his}其余的孩子们。`);
@@ -376,13 +376,13 @@ App.UI.analyzePregnancy = function() {
 				div.append(App.UI.DOM.generateLinksStrip(linkArray));
 			}
 		}
-		App.UI.DOM.appendNewElement("h2", node, "Deep scan");
+		App.UI.DOM.appendNewElement("h2", node, "深度扫描");
 		App.UI.DOM.appendNewElement("p", node, analyzePregnancies(slave, false));
 		transplantAndTerminateButtons(slave, node, {
-			terminateAllText: "Terminate all fetuses",
-			terminateText: "终止 #terminatable 个可终止的 #fetuses",
-			transplantAllText: "Transplant all fetuses",
-			transplantText: "移植 #transplantable 个可移植 #fetuses",
+			terminateAllText: "终止所有胎体",
+			terminateText: "终止 #可终止的 个可终止的 #胎儿",
+			transplantAllText: "移植所有胎体",
+			transplantText: "移植 #可移植 个可移植 #胎儿",
 		});
 	} else if (slave.preg === -3) { // special states
 		App.UI.DOM.appendNewElement("div", node, `未找到任何卵子。对象不育。`);

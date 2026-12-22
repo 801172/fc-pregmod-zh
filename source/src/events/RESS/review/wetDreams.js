@@ -78,7 +78,7 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 			if (canTalk(slave)) {
 				r.push(
 					Spoken(slave, `"我——我现在能让女孩怀孕了？${Master}，那意——意味着我得更加小心了。"`),
-					`${He} trails off.`
+					`${He}停顿了一下。`
 				);
 			} else {
 				r.push(`${He}把${his}双手放到${his}逐渐勃起的阴茎上，顶端形成了一滴前液。${He}抚摸着${himself}，同时${he}思索着${his}新的生殖能力。`);
@@ -110,35 +110,35 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 				}
 				r.push(`身体仰面放到沙发上。${He}`);
 				if (canSee(slave)) {
-					r.push(`watches you carefully`);
+					r.push(`密切关注着你`);
 				} else if (canHear(slave)) {
 					r.push(`听你的动静`);
 				} else {
-					r.push(`waits with trepidation`);
+					r.push(`满怀忐忑地等待`);
 				}
 				r.push(`当你仔细观察 ${his} 全部竖起时`);
 				if (slave.dick === 1) {
-					r.push(`tiny dick.`);
+					r.push(`小鸡鸡。`);
 				} else if (slave.dick === 2) {
-					r.push(`cute dick.`);
+					r.push(`可爱的小鸡鸡。`);
 				} else if (slave.dick === 3) {
 					r.push(`鸡巴。`);
 				} else if (slave.dick === 4) {
-					r.push(`big dick.`);
+					r.push(`大阴茎。`);
 				} else if (slave.dick === 5) {
-					r.push(`impressive dick.`);
+					r.push(`令人印象深刻的东西。`);
 				} else if (slave.dick === 6) {
-					r.push(`huge dick.`);
+					r.push(`巨大的阴茎。`);
 				} else if (slave.dick === 7) {
-					r.push(`gigantic dick`);
+					r.push(`巨大的阴茎`);
 				} else if (slave.dick === 8) {
-					r.push(`titanic dick`);
+					r.push(`巨型的阴茎`);
 				} else if (slave.dick === 9) {
-					r.push(`absurd dick`);
+					r.push(`荒谬的阴茎`);
 				} else if (slave.dick === 10) {
-					r.push(`inhuman dick`);
+					r.push(`非人的阴茎`);
 				} else {
-					r.push(`hypertrophied dick`);
+					r.push(` hypertrophied 阴茎`);
 				}
 				r.push(`你跨坐在${his}身上，把${him}按回去`);
 				if (slave.belly >= 1500) {
@@ -148,7 +148,7 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 					}
 					r.push(`belly`);
 				} else if (slave.boobs > 2000) {
-					r.push(`huge tits`);
+					r.push(`巨大的胸部`);
 				} else {
 					r.push(`chest`);
 				}
@@ -158,7 +158,7 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 				} else {
 					r.push(`belly`);
 				}
-				r.push(`in ${his} virile sperm. You turn around and order the exhausted ${girl} to clean ${himself} up and go back to ${his} assignment; ${he} <span class="devotion inc">complies meekly,</span> 明白拥有强健的阴茎在……毫无意义 ${his} position.`);
+				r.push(`在 ${his} 强壮的精液中。你转过身，命令筋疲力尽的 ${girl} 清理 ${himself} 并回去执行 ${his} 的任务；${he} <span class="devotion inc"> 温顺地服从了，</span> 明白拥有强健的阴茎在……毫无意义 ${his} 位置。`);
 				if (slave.fetish === Fetish.NONE) { // TODO: was coral, should probably be fetish gain.
 					r.push(`下次${he}走过你的办公室时，你不禁注意到${he}身上那逐渐勃起的阴茎。<span class="fetish dec"> 你展现出的支配姿态让${him}渴望被支配。</span>`);
 					slave.fetish = "submissive";
@@ -182,33 +182,33 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 				}
 				r.push(`身体面朝下趴到沙发上${(slave.belly >= 100000) ? ` as best you can` : ``}. ${He}`);
 				if (canSee(slave)) {
-					r.push(`watches you carefully`);
+					r.push(`密切关注着你`);
 				} else {
 					r.push(`听你的动静`);
 				}
 				r.push(`当你仔细观察 ${his} 全部竖起时`);
 				if (slave.dick === 1) {
-					r.push(`tiny dick.`);
+					r.push(`小鸡鸡。`);
 				} else if (slave.dick === 2) {
-					r.push(`cute dick.`);
+					r.push(`可爱的小鸡鸡。`);
 				} else if (slave.dick === 3) {
 					r.push(`鸡巴。`);
 				} else if (slave.dick === 4) {
-					r.push(`big dick.`);
+					r.push(`大阴茎。`);
 				} else if (slave.dick === 5) {
-					r.push(`impressive dick.`);
+					r.push(`令人印象深刻的东西。`);
 				} else if (slave.dick === 6) {
-					r.push(`huge dick.`);
+					r.push(`巨大的阴茎。`);
 				} else if (slave.dick === 7) {
-					r.push(`gigantic dick`);
+					r.push(`巨大的阴茎`);
 				} else if (slave.dick === 8) {
-					r.push(`titanic dick`);
+					r.push(`巨型的阴茎`);
 				} else if (slave.dick === 9) {
-					r.push(`absurd dick`);
+					r.push(`荒谬的阴茎`);
 				} else if (slave.dick === 10) {
-					r.push(`inhuman dick`);
+					r.push(`非人的阴茎`);
 				} else {
-					r.push(`hypertrophied dick`);
+					r.push(` hypertrophied 阴茎`);
 				}
 				r.push(`你骑上 ${his} 时，把 ${his} 的脸按进靠垫里`);
 				if (slave.butt > 6) {
@@ -248,7 +248,7 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 					}
 					r.push(`belly`);
 				}
-				r.push(`in ${his} virile sperm. You dismount and order the exhausted ${girl} to clean ${himself} 并在回到……之前把沙发…… ${his} assignment; ${he} <span class="devotion inc">complies meekly,</span> 明白拥有强健的阴茎在……毫无意义 ${his} position.`);
+				r.push(`在 ${his} 强健的精子中。你下马，命令疲惫的 ${girl} 清洁 ${himself} 并在回到……之前把沙发…… ${his} 任务；${he} <span class="devotion inc"> 温顺地服从了，</span> 明白拥有强健的阴茎在……毫无意义 ${his} 位置。`);
 				if (slave.fetish === Fetish.NONE) {
 					r.push(`下次${he}走过你的办公室时，你不禁注意到${he}身上那逐渐勃起的阴茎。<span class="fetish gain">你展现出的支配姿态让${him}渴望被支配。</span>`);
 					slave.fetish = "submissive";
@@ -280,35 +280,35 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 			}
 			r.push(`身体仰面放到沙发上。${He}`);
 			if (canSee(slave)) {
-				r.push(`watches you carefully`);
+				r.push(`密切关注着你`);
 			} else if (canHear(slave)) {
 				r.push(`听你的动静`);
 			} else {
-				r.push(`waits with trepidation`);
+				r.push(`满怀忐忑地等待`);
 			}
 			r.push(`当你仔细观察 ${his} 全部竖起时`);
 			if (slave.dick === 1) {
-				r.push(`tiny dick.`);
+				r.push(`小鸡鸡。`);
 			} else if (slave.dick === 2) {
-				r.push(`cute dick.`);
+				r.push(`可爱的小鸡鸡。`);
 			} else if (slave.dick === 3) {
 				r.push(`鸡巴。`);
 			} else if (slave.dick === 4) {
-				r.push(`big dick.`);
+				r.push(`大阴茎。`);
 			} else if (slave.dick === 5) {
-				r.push(`impressive dick.`);
+				r.push(`令人印象深刻的东西。`);
 			} else if (slave.dick === 6) {
-				r.push(`huge dick.`);
+				r.push(`巨大的阴茎。`);
 			} else if (slave.dick === 7) {
-				r.push(`gigantic dick.`);
+				r.push(`巨大的阴茎。`);
 			} else if (slave.dick === 8) {
-				r.push(`titanic dick.`);
+				r.push(`巨大的阴茎。`);
 			} else if (slave.dick === 9) {
-				r.push(`absurd dick.`);
+				r.push(`荒谬的阴茎。`);
 			} else if (slave.dick === 10) {
-				r.push(`inhuman dick.`);
+				r.push(`非人的阴茎。`);
 			} else {
-				r.push(`hypertrophied dick.`);
+				r.push(` hypertrophied 阴茎。`);
 			}
 			r.push(`你把 ${him} 按下去，跨坐在 ${his} 的阳具上，对准后缓缓压下。`);
 			if (V.PC.belly >= 1500) {
@@ -334,7 +334,7 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 				} else if (slave.belly >= 100000) {
 					r.push(`横过你的腹部以及 ${hers} 的下侧。`);
 				} else {
-					r.push(`across ${his} 胸口。`);
+					r.push(`跨过 ${his} 胸口。`);
 				}
 			}
 			r.push(`${He}小心翼翼地从你体内抽出${himself}，为失控而<span class="devotion inc">怯生生地</span>道歉，然后依偎到你身旁。第一次射在${his}${getWrittenTitle(slave)}的阴道里，作为${his}的第一次，与你建立了<span class="trust inc">特殊的羁绊</span>。`);
@@ -365,7 +365,7 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 			if (canTalk(slave)) {
 				r.push(
 					`begs,`,
-					Spoken(slave, `"我再也受不了了，${Master}！请 fucking 我！"`)
+					Spoken(slave, `我再也受不了了，${Master}！请fuck我！`)
 				);
 			} else {
 				r.push(`开始用可怜的手势卑微地恳求你插入${him}。`);
@@ -378,11 +378,11 @@ App.Events.RESSWetDreams = class RESSWetDreams extends App.Events.BaseEvent {
 			}
 			r.push(`抬起 ${his} 的屁股，开始缓慢地与 ${him} 发生关系，确保刺激 ${his} 的前列腺。当 ${he} 最终达到高潮时`);
 			if (V.PC.dick === 0) {
-				r.push(`${his} unabashed enjoyment`);
+				r.push(`${his}毫不掩饰的享受`);
 			} else {
 				r.push(`${his} 括约肌痉挛的力度`);
 			}
-			r.push(`sends you over as well. ${He}'s left in a confused haze; ${his} body tells ${him} to fuck, but you tell ${him} to get fucked. ${He} <span class="hotpink">sides with your decision</span> 并发誓要成为替你承受阴茎的那个人。`);
+			r.push(`也把你送了过去。${He}陷入困惑的迷雾中；${his}的身体告诉${him}去 fuck，但你告诉${him}去 get fucked。${He} <span class="hotpink">sides with your decision</span> 并发誓要成为替你承受阴茎的那个人。`);
 			if (slave.fetish === Fetish.NONE) {
 				r.push(`<span class="fetish dec">克服了${his}想通过肛交成为父亲的欲望，导致${him}成为了一个屁股奴隶。</span>`);
 				slave.fetish = "buttslut";

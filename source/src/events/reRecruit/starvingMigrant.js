@@ -11,7 +11,7 @@ App.Events.recStarvingMigrant = class recStarvingMigrant extends App.Events.Base
 	}
 
 	get eventName() {
-		return "Starving Migrant";
+		return "饥饿的移民";
 	}
 
 	execute(node) {
@@ -20,11 +20,11 @@ App.Events.recStarvingMigrant = class recStarvingMigrant extends App.Events.Base
 		const title = (V.PC.title !== 0) ? `Sir` : `Ma'am`;
 		let r = [];
 
-		r.push(`你的办公桌将一条视频消息标记为有潜力。这通电话来自自由城外的公共信息亭，这通常表明电话另一端的人是一名流浪者或难民，并且已经决定选择奴役而非其他出路。情况看来正是如此；${girl}骨瘦如柴，身穿破烂的碎布衣，并痛苦地颤抖着，同时${he}`);
+		r.push(`你的办公桌将一条视频消息标记为有潜力。这通电话来自自由城外的公共信息亭，这通常表明电话另一端的人是一名流浪者或难民，并且已经决定选择奴役而非其他出路。情况看来正是如此；${girl}骨瘦如柴，皮包骨的身躯几乎能看见脊椎的轮廓，身上穿着破烂不堪的旧布衣，每一块布料都沾满了污垢和血迹，整个人在镜头前颤抖不止，仿佛一阵风就能将他吹散，同时${he}`);
 		if (!canTalk(slave)) {
 			r.push(`以手势示意 ${his} 极度匮乏且愿意被奴役以摆脱困境，不过仅凭 ${his} 的外表就已经充分说明了 ${his} 的处境。`);
 		} else {
-			r.push(`explains ${his} situation.`);
+			r.push(`解释 ${his} 的情况。`);
 			r.push(Spoken(slave, `“求你了，${title.toLowerCase()}，让我做你的奴隶吧。你让我做什么都行，我只需要食物……我拼尽了一切才来到这里。再这样过几天，我就会死的。”`));
 		}
 		r.push(`随着旧世界的崩塌，饥荒已变得司空见惯；你推测 ${he} 来自你的生态建筑附近一个最近遭灾的地区。`);
@@ -32,11 +32,11 @@ App.Events.recStarvingMigrant = class recStarvingMigrant extends App.Events.Base
 		r = [];
 		r.push(`你打量着这个潜在的奴隶。虽然骨瘦如柴、显然不健康，而且勉强能站稳，${he} 还是足够机灵，在 ${his} 的严峻境况下设法来到了你的生态建筑，而 ${his} 消瘦的脸庞会是`);
 		if (slave.face > 80) {
-			r.push(`drop-dead gorgeous`);
+			r.push(`美得令人窒息`);
 		} else if (slave.face > 50) {
 			r.push(`beautiful`);
 		} else {
-			r.push(`rather pretty`);
+			r.push(`相当漂亮`);
 		}
 		r.push(`健康状况较好。康复${He}代价高昂，但可能成为宝贵资产。`);
 
@@ -45,11 +45,11 @@ App.Events.recStarvingMigrant = class recStarvingMigrant extends App.Events.Base
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 

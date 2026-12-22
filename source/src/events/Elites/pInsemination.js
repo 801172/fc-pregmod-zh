@@ -21,9 +21,9 @@ App.Events.PInsemination = class PInsemination extends App.Events.BaseEvent {
 			switch (V.EliteSires.splice(1, 1)[0]) {
 				case "moves":
 					if (V.PC.counter.moves === 0) {
-						r.push(`你来到一个颇为温文尔雅的男人公寓，他结交了一些非常有权势的人脉。你刚敲响门，就被迅速带出，回到生态建筑中去吃晚餐，并穿过水培花园进行浪漫散步。被护送回他的公寓后，他让你坐在沙发上，递给你一杯上好的葡萄酒。一晚愉快的寒暄过后，他带你上床，让你重新体会到做女人的感觉。第二天早上他甚至为你做了早餐！他送你到门口时，环住你的腰，深深吻了你，并告诉你，如果你在怀孕期间需要任何东西，他都会陪在他即将出生的孩子的母亲身边。`);
+						r.push(`你来到一个颇为温文尔雅的男人的公寓，他结交了一些非常有权势的人脉。你刚敲响门，就被迅速拽出，重新拖回生态建筑中，去吃晚餐，并穿过水培花园进行一场浪漫的散步。被护送回他的公寓后，他让你坐在沙发上，递给你一杯上好的葡萄酒。在漫长的夜晚中，他轻柔地抚摸你的手臂，用低沉的声音与你闲聊，直至你几乎沉醉其中。一晚愉快的寒暄过后，他带你走进卧室，粗暴地将你按倒在床上，用冰冷的指尖划过你的身体，让你重新体会到做女人的感觉。他甚至在第二天早上为你做了早餐！他送你到门口时，环住你的腰，将你的脸按在他的胸口，深深吻了你，喉间发出低沉的喘息，告诉你，如果你在怀孕期间需要任何东西，他都会陪在他即将出生的孩子的母亲身边。`);
 					} else {
-						r.push(`你来到那位绅士的公寓，却发现他正等着带你去另一次约会。度过愉快的夜晚和激烈的性爱之夜后，到了早晨你发现很难与他分别，但生态建筑所有者的工作优先，还有奴隶等着你关注。他送你走回顶层公寓，在告别时深深吻你，让你的奴隶们深感嫉妒。一个女孩可以习惯这样的生活，或者也许他甚至可以融入你的生活。不过你想，那需要的不仅仅是被搞大肚子，你一边想着一边揉着受精的肚子。`);
+						r.push(`你来到那位绅士的公寓，却发现他正等着带你去另一次约会。度过愉快的夜晚和充满激情的性爱之后，清晨你却难以离开他的怀抱，但作为生态建筑所有者，你的职责优先，还有那些奴隶正等着你的关注。他送你回顶层公寓，临别时深深吻着你，让你的奴隶们嫉妒得咬牙切齿。一个女孩可以渐渐习惯这样的生活，也许他甚至会彻底融入你的世界。不过，你心里明白，要他真正成为你生活的一部分，光靠怀孕是不够的，你一边想着，一边抚摸着那已经明显隆起、被精液滋润过的腹部，感受着里面不断蠕动的胎儿。`);
 					}
 					V.PC.counter.moves++;
 					break;
@@ -44,23 +44,23 @@ App.Events.PInsemination = class PInsemination extends App.Events.BaseEvent {
 					if (V.PC.counter.crazy === 0) {
 						r.push(`你来到那位相当古怪的深居简出科学家的公寓。一进屋，你开始解开上衣，却发现他`);
 						if (V.PC.career === "servant") {
-							r.push(`lifting your dress,`);
+							r.push(`提起你的裙子，`);
 						} else if (V.PC.career === "escort") {
-							r.push(`移除你那 slutty 的屁股,`);
+							r.push(`移除你那下流的屁股,`);
 						} else {
-							r.push(`lifting your skirt,`);
+							r.push(`提起你的短裙，`);
 						}
 						r.push(`拿出一根移液管，将某种东西注入你的阴道。他回到工作中，不高兴地挥手让你离开，说："去别处怀孕吧。"你离开时，比兴奋更感到困惑。`);
 					} else if (V.PC.counter.crazy === 1) {
-						r.push(`你再次来到疯狂科学家的公寓。一进门，你就发现他正在全神贯注地工作。你还没来得及开口，他就朝附近的手术台比划了一下。你小心翼翼地坐在上面，将双腿插入等待着的支架中，等待接下来的疯狂会发生什么。你不需要等太久，一根长长的金属杆就强行插入你的阴道，痛苦地穿过你的宫颈。你一边呻吟着，一边混合着不适和兴奋地等待着装置的启动。你没有时间准备，装置一启动，你就感到精液开始不受控制地流入你肥沃的子宫。几乎一分钟之后，阴茎状的注射器从你的体内退出，让你摇摇晃晃地站起身来。你的肚子因为他的"装载"而明显隆起，但随着精液持续从你的阴道流出，它逐渐变得有些膨胀。你努力穿回衣服，然后回到顶层公寓，希望没人看到你现在的样子。`);
+						r.push(`你再次来到疯狂科学家的公寓。一进门，你就发现他正全神贯注地忙碌着。你还没来得及开口，他就朝旁边的手术台比划了一下。你小心翼翼地爬上去，双腿被牢牢地固定在支架中，等待着接下来的疯狂。你没等太久，一根冰冷、坚硬的金属杆猛地刺入你的阴道，带着令人难以忍受的疼痛，强行穿过你的宫颈。你痛苦地呻吟着，身体不由自主地颤抖，混合着痛苦与兴奋的快感在你体内翻涌。你根本来不及做任何准备，装置瞬间启动，一股滚烫的精液不受控制地喷射进你的子宫，强烈的冲击感让你几乎要瘫软在地。整整一分钟，那股炽热的液体持续不断地灌入你的体内，直到那根阴茎状的注射器缓缓退出，你的身体才恢复一丝知觉。你踉跄着站起身，双腿发软，腹部因他的“装载”而明显隆起，精液不断从你的阴道中涌出，湿润的液体顺着大腿滑落。你咬紧牙关，艰难地将衣物重新穿回身上，努力掩饰自己狼狈的模样，然后拖着沉重的步伐，回到顶层公寓，祈祷没人会看到你此刻羞辱与狼狈交织的样子。`);
 					} else {
-						r.push(`你再次来到疯狂科学家的门前。推门而入后，你立刻注意到桌子已经摆好，正等着你系上安全带。他甚至没有正眼看你，但你知道他期望你做什么。一旦你坐上并感到舒适，你便惊呼一声，因为注射器刺入了你的身体。这次你有所准备，穿了一条裙子，没有穿内衣，还穿了一件能让你的中层房间伸展的衬衫。你开始挑逗自己的乳房，`);
+						r.push(`你又一次站在了那个疯狂科学家的门前。推开门的瞬间，你立刻察觉到桌上的一切都已经就绪，正等着你坐上去，系上那条冰冷的束缚带。他连看你一眼的兴趣都没有，但你清楚地知道，他正期待着你做出什么。你坐上那张冰冷的金属台，身体被牢牢固定，然后你感觉到一阵刺痛——注射器已经深深扎入你的身体，冰冷的液体顺着你的血管迅速蔓延。这次你可没那么傻，你早就准备好了：一条短裙，一丝不挂的下身，以及一件能让你腹部那片“中层房间”完全扩张的衬衫。你舔了舔嘴唇，抬起手，开始轻轻抚摸自己的乳房，手指在那柔软的肉团上滑动，一点点挤压、揉捏，仿佛在引诱着什么。`);
 						if (V.PC.dick !== 0) {
 							r.push(`erection`);
 						} else {
-							r.push(`erect clit`);
+							r.push(`竖起阴蒂`);
 						}
-						r.push(`as the machine pumps cum into you. Only once you've climaxed, and you look like you're nearly full-term, does the device stop pumping into you and you are allowed to right yourself. Slowly you waddle back to your penthouse, indifferent to who may see you; 你迫不及待地想泡个澡，排空，然后`);
+						r.push(`当机器将精液注入你体内。只有在你达到高潮，并且看起来几乎快要临产时，这个装置才会停止向你注入，并允许你调整姿势。慢慢地，你蹒跚地走动back to your penthouse, indifferent to who may see you; 你迫不及待地想泡个澡，排空，然后`);
 						if (V.PC.dick !== 0) {
 							r.push(`jack-off.`);
 						} else {
@@ -71,7 +71,7 @@ App.Events.PInsemination = class PInsemination extends App.Events.BaseEvent {
 					break;
 				case "virgin":
 					if (V.PC.counter.virgin === 0) {
-						r.push(`你再次来到那个安静年轻男子的公寓。他害羞地欢迎你进入后，你开始慢慢地脱衣服，他的脸泛起了深深的红晕，裤子也鼓了起来。你继续逗弄他，时不时地轻抚他的勃起。他抓住你的手，将你紧紧地拥入怀中。他毫无经验。你牵着他的手，带他到他的床上；你爬上去，仰面躺着，双腿张开对着他。最终成功脱掉他的裤子后，他爬到你身上，犹豫地进入了你。过了一段时间，他终于进入了状态；甚至成功地让你达到了高潮${(V.PC.dick !== 0) ? ", filling your condom with cum," : ""}，然后将他的精液深深注入你的阴道。当他躺在你身边时，你试图离开，但他让你留下来，想和你依偎一会儿。你允许他靠在你身上`);
+						r.push(`你再次来到那个安静年轻男子的公寓。他害羞地欢迎你进入后，你开始慢慢地脱衣服，他的脸泛起了深深的红晕，裤子也鼓了起来。你继续逗弄他，时不时地轻抚他的勃起，甚至用手指勾住他的阴茎，让他忍不住颤抖。他抓住你的手，将你紧紧地拥入怀中，像只无助的小猫一样依偎在你怀里。他毫无经验。你牵着他的手，带他到他的床上；你爬上去，仰面躺着，双腿张开对着他，露出湿滑的阴道，散发出诱人的香气。最终成功脱掉他的裤子后，他爬到你身上，犹豫地将阴茎对准你的阴道，慢慢插入，发出黏腻的摩擦声。过了一段时间，他终于进入了状态，开始有节奏地抽插，让你的身体随着他的动作剧烈颤抖；甚至成功地让你达到了高潮${(V.PC.dick !== 0) ? ", filling your condom with cum," : ""}，让你的双腿紧紧缠绕住他的腰，阴道紧紧收缩，将他的精液深深吸入，直到他忍不住喷射出滚烫的精液，一股股涌进你的阴道深处。当他躺在你身边时，你试图离开，但他让你留下来，想和你依偎一会儿。你允许他靠在你身上，感受他温热的呼吸喷在你的脖子上，他的手指轻轻滑过你的身体，仿佛在确认你是否还属于他。`);
 						if (V.PC.boobs >= 300) {
 							r.push(`breasts`);
 						} else {
@@ -91,18 +91,18 @@ App.Events.PInsemination = class PInsemination extends App.Events.BaseEvent {
 						if (V.PC.dick !== 0) {
 							r.push(`她带着淫荡的微笑跨坐在你身上，摘下你坚硬的阴茎上的避孕套。她帮你摆出一个位置，这样她既可以和你发生性关系，也可以被你性交。事情结束后，你的身体感到疼痛，但你的爱人高兴地按摩你指出的每一个疼痛的地方。当你准备出门时，她向你吹了一个吻。`);
 						} else {
-							r.push(`她以淫荡的微笑跨坐在你身上，深入你的阴道。和她做爱非常有趣（她成功地触碰了你身体上每一个让你兴奋的地方），虽然有点混乱，她注意到你离开时滴落在身上的精液。`);
+							r.push(`她用淫荡的微笑跨坐在你身上，肆意地将阴茎狠狠插入你的阴道深处。和她发生关系简直是一场疯狂的享乐（她几乎用身体的每一个部位都刺激了你最敏感的角落），虽然场面有些狼藉，她盯着你离开时从你阴户和大腿根部不断滴落的精液，嘴角露出令人作呕的笑意。`);
 						}
 					} else if (V.PC.counter.futa === 1) {
-						r.push(`You arrive once more at the apartment of the assertive girl with both sets of functional genitals. You immediately notice something off about her stance as she greets you and pulls you inside. As she guides you to her bed, you take note of the unusual bulge under her shapely asscheeks. Once she has you undressed and on her bed, she pauses and begins a seductive strip tease. She bends completely over as she reaches her bottoms, giving you a clear look at that bulge as she slips them off. Testicles; 她的蛋蛋比你记忆中大了三倍！ 她转过身，几乎用她那勃起的巨物扇到你脸上, "You like 'em? 我还没机会用过它们，所以咱们来玩点乐子吧！" she says seductively. She wastes no time in setting you up doggy style and plunging deep into your moist pussy. You gasp as her hefty balls slap against your thighs. She leans in close as she rails you, a hand sneaking around to your flat belly. You feel her cum, hard, into you, followed by an unusual sensation. She is literally filling you with cum! You gasp at the mounting pressure in your belly, now fully aware of what she was groping for. Turning to her, you find her a little disappointed; "I thought you'd get bigger..." 她托着自己的睾丸，低声嘀咕了几句。 "嗯，至少这次我的精液好像大多留在你里面了," she says, motioning to the cum steadily dripping from your vagina. Taking such an impressive load was quite enjoyable, you think to yourself as you make your exit.`);
+						r.push(`你再次来到那个自信女孩的公寓，她拥有两套功能齐全的生殖器。你立刻注意到她迎接你并把你拉进屋时的姿势有些不对劲。当她带你走向她的床时，你注意到她丰满的臀部下方有一个异常的隆起。当你被她脱光衣服并带到床上后，她停了下来，开始进行诱人的脱衣舞。她弯下腰去够她的裤子，让你清楚地看到那个隆起，然后脱下裤子。睾丸；她的蛋蛋比你记忆中大了三倍！她转过身，几乎用她那勃起的巨物扇到你脸上，"You like 'em? 我还没机会用过它们，所以咱们来玩点乐子吧！" 她诱惑地说。她没有浪费时间，立刻把你摆成狗的姿势，然后深入你的湿润的阴道。你惊叫起来，因为她的硕大睾丸拍打在你的大腿上。她靠近你，一边骑着你，一边有一只手悄悄地滑到你的平坦腹部。你感受到她坚硬的精液注入你的体内，接着是一种异常的感觉。她实际上正在用精液填满你！你因腹部不断增长的压力而惊叫，现在完全明白她之前摸索的目的是什么。转向她，你发现她有点失望；"我以为你会更大一点..." 她托着自己的睾丸，低声嘀咕了几句。"嗯，至少这次我的精液好像大多留在你里面了，" 她说，指着你阴道中不断滴落的精液。当你离开时，你心想，接受如此庞大的负荷真的很享受。`);
 					} else {
-						r.push(`你再次来到那个有两套功能性生殖器的自信女孩的公寓。敲门后不久，她就叫你进来，并带你进了卧室。你边走边脱衣服，渴望再次品尝她巨大的性器官。你没有失望；她的睾丸非常巨大，轻松达到她身体的大小。`);
+						r.push(`你再次来到那个拥有两套功能性生殖器的自信女孩的公寓。敲门后不久，她便热情地将你迎入屋内，引你走向卧室。你一边脱下衣物一边走着，迫不及待地想要再次感受她那庞大的性器。你并未失望——她的睾丸异常巨大，几乎与她的身体相称，饱满得令人难以置信，仿佛随时都会溢出黏稠的液体。`);
 						if (V.PC.balls >= 30) {
 							r.push(`"你的睾丸！超大量的精液很棒，对吧？我们会弄得一团糟的！"`);
 						} else {
 							r.push(`“喜欢吗？滑上来，咱们看看能弄出多大的乱子！”`);
 						}
-						r.push(`你努力地跨坐在她的睾丸上，但刚一坐稳，她第一次猛推就让你向前跌倒，与这位热情的双性人吻在了一起。她热情地向你顶撞，同时深情地吻着你；并早早地射精了。她高潮的强烈冲击力让你的子宫充满了肥沃的种子，迫使她的阴茎弹出，一直留在那里，像喷泉一样向上喷射精液，直到她的房间被精液浸透。她盯着你，为自己感到羞愧。她随后给你做了个口交，然后邀请你放松并享受一些美酒，以弥补自己过早射精的过错。你拍了拍她的睾丸，然后准备离开。你很快意识到这是一个错误，因为她随即达到高潮，将精液洒在你的背上。看来你离开前得先去洗个澡。`);
+						r.push(`你竭尽全力地跨坐在她的睾丸上，但刚一坐稳，她第一次猛推就将你整个人向前顶翻，让你直接与这位热情奔放的双性人锁上唇舌。她的嘴唇贪婪地缠上你的，同时她用大腿夹紧你的腰腹，疯狂地顶撞着你的身体。她几乎立刻就高潮了，强烈的快感让她整个人颤抖不止。她的高潮如洪水般涌出，带着滚烫的精液喷射进你的子宫，那股力量强劲得几乎将你撕裂。她的阴茎被这股力量弹出，一直留在你的体内，持续喷射着精液，如同一座喷泉般向上涌动，直到整个房间都被精液浸透，地板、墙壁、甚至空气都弥漫着浓烈的腥味。她瞪着你，脸上写满了羞愧，仿佛她刚刚做了一件无法原谅的事。她颤抖着将你的阴茎含入口中，一边吞咽着你的精液，一边轻声道歉，说她会为你准备一些美酒，让你放松一下，以此弥补她过早射精的过错。你轻轻拍了拍她的睾丸，起身准备离开。但你很快意识到，这是一场灾难——她随即再次高潮，喷出的精液如雨般洒在你的背上，每一滴都滚烫而粘稠，浸透你的衣衫，顺着脊背滑落。你只能苦笑，看来你得在离开前好好洗个澡，把这令人作呕的精液彻底冲干净。`);
 					}
 					V.PC.counter.futa++;
 					break;
@@ -122,7 +122,7 @@ App.Events.PInsemination = class PInsemination extends App.Events.BaseEvent {
 						}
 						r.push(`当她向上顶入你体内时，让你疯狂地渴望。你很快就开始因高潮而扭动，双臂环抱着她怀孕的腰身。她的孩子向你踢了几下，她加快了节奏，抓住你的臀部，用力顶入，深深刻在你的阴道中高潮。喘息着，你滑下她的身体，依偎在她身边，平复呼吸。"你生完孩子后看起来还不错，你知道吗？但显然，你怀我的孩子时看起来更好。我会把你的照片一直珍藏！"她笑着说，你起身时，她轻轻拍了拍你的屁股，送你离开。`);
 					} else {
-						r.push(`You arrive once more at the apartment of the heavily pregnant futa, though this time she takes a while to reach the door by the sound of it. When it opens, you are greeted by her usual smile and an octuplets-stuffed belly. She grabs your hand and pulls it to her taut middle. "Feel them kick! 里面有好多个，感觉太奇妙了！" You wrap your arms around your heavy lover for the evening and help her back to her bed, savoring the weight of her pregnancy. She stops you once she takes a seat and asks "My offer still stands, cutie. I assure you it feels amazing to be so full of babies." You shake your head "no"; being that pregnant would definitely impede your ability to run the arcology and even enjoy your slaves properly. She lies back, before shifting her weight to her side out of discomfort. Her belly is really big, and hangs low enough that reaching her needy cock is quite the challenge; you take a moment to think of a good position to receive her. You take her dick, and gently sliding yourself between her legs, fit it into your pussy. The two of you buck against each other as best you can; a struggle, seeing as you are bearing the weight of her children right now. You have no choice but to wrap your arms around the eagerly kicking mass${(V.PC.dick !== 0) ? ", 把你的阴茎夹在它和你自己之间," : ""} 你接近高潮时，感到下身一阵收紧，而她也深深地、猛烈地射进你的小穴。她的孩子们在你臂下蠕动，羊水破在你身上。你迅速解开纠缠，扶她站起来; you can't help but enjoy the feeling of her close contractions under your hand. She points you to her bathroom; "Water birth," she pants, struggling to not give birth where she stands. The tub is already prepared for her, so you help her into it. She refuses to let go of your hand, pleading "Join me?" You take her up on the offer and slide in behind her. You massage her taxed stomach as she struggles to bring her children into the world. A loud moan escapes her lips as the first of her children slips from her pussy and into your waiting hands. Setting her aside, you prepare for the next. After several hours, and a mutual shower, you and her recover together with her eight children; as thanks, you have one milky nipple all to yourself. When it's time to leave, she blows you a kiss and thanks you sincerely for helping her through this.`);
+						r.push(`你再次来到那个怀孕严重的futa的公寓，不过这一次，从声音听来，她似乎花了更长时间才走到门口。门一打开，你便看到了她惯常的微笑和那鼓胀着八胞胎的肚子。她抓住你的手，将它拉到她紧绷的腹部。“感觉他们踢动吧！里面有很多个，感觉太奇妙了！”你环抱着这位沉重的爱人，将她扶回床上，享受着她怀孕的重量。她一坐下就拦住了你，问道：“我的提议仍然有效，亲爱的。我向你保证，被这么多宝宝填满的感觉非常棒。”你摇了摇头“不”；怀孕到这种程度肯定会影响到你管理摩天大楼的能力，甚至无法好好享受你的奴隶。她躺下后，因不适而侧身。她的肚子真的很大，低垂到足以让到达她急需的阴茎变得相当困难；你花了一瞬间思考一个合适的姿势来接受她。你握住她的阴茎，轻轻滑到她双腿之间，将它插入你的阴道。你们俩尽自己所能地互相撞击；这是一场挣扎，因为你现在正承受着她孩子的重量。你别无选择，只能用双臂环抱住那充满活力踢动的腹部${(V.PC.dick !== 0) ? ", 把你的阴茎夹在它和你自己之间," : ""} 你接近高潮时，感到下身一阵收紧，而她也深深地、猛烈地射进你的小穴。她的孩子们在你臂下蠕动，羊水破在你身上。你迅速解开纠缠，扶她站起来；你忍不住享受着她紧缩的子宫在你手下的感觉。她指向浴室；“水生分娩，”她喘息着，努力不让自己在这里就生下孩子。浴缸已经为她准备好了，所以你帮助她走进去。她拒绝放开你的手，恳求道：“和我一起？”你接受了她的提议，滑到她身后。你按摩着她疲惫的腹部，帮助她将孩子带到这个世界。当第一个孩子从她的阴道滑出，落入你等待的手中时，她发出一声响亮的呻吟。将她放在一旁，你准备迎接下一个。几个小时后，你们一起洗了个澡，你和她以及她的八个孩子一起恢复了体力；作为感谢，你独享着她的一只乳头。当该离开时，她向你吹了个吻，并真诚地感谢你帮助她度过了这一关。`);
 					}
 					V.PC.counter.preggo++;
 			}

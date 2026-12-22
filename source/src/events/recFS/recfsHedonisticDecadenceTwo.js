@@ -29,10 +29,10 @@ App.Events.recFSHedonisticDecadenceTwo = class recFSHedonisticDecadenceTwo exten
 			His, He,
 			his, he, him
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = sexSlaveContractCost();
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这份申请很有意思，即便以那些想成为奴隶的人发来的信息标准来看也是如此。此人既没有生病，也未受虐待，而且说话直截了当。`);
@@ -47,8 +47,8 @@ App.Events.recFSHedonisticDecadenceTwo = class recFSHedonisticDecadenceTwo exten
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

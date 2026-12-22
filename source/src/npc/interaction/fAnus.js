@@ -82,7 +82,7 @@ App.Interact.fAnus = function(slave) {
 		}
 
 		if (slave.piercing.anus.weight > 1) {
-			text.push(`环绕着${his}肛门的环形穿刺环在你 sodomize ${him} 时应该会非常愉悦地按摩你。`);
+			text.push(`环绕着${his}肛门的环形穿刺环在你强暴${him}时应该会非常愉悦地按摩你。`);
 		} else if (slave.piercing.anus.weight === 1) {
 			text.push(`${His}的会阴穿孔上有一个大环，当你整根没入${his}的屁股时应该能感觉到它。`);
 		}

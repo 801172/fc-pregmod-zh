@@ -35,7 +35,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 		let section;
 		let linkArray;
 
-		App.UI.DOM.appendNewElement("h2", node, "Tank settings:");
+		App.UI.DOM.appendNewElement("h2", node, "培养槽设置：");
 
 		/* Age */
 		if (isFetus) {
@@ -58,7 +58,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
-					`Minimum Legal Age`,
+					`最低法定年龄`,
 					() => {
 						target = V.minimumSlaveAge;
 						tankSetting.targetAge = target;
@@ -68,7 +68,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			);
 			linkArray.push(
 				App.UI.DOM.link(
-					`Average Age of Fertility`,
+					`平均生育年龄`,
 					() => {
 						target = V.fertilityAge;
 						tankSetting.targetAge = target;
@@ -78,7 +78,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			);
 			linkArray.push(
 				App.UI.DOM.link(
-					`Average Age of Potency`,
+					`平均性成熟年龄`,
 					() => {
 						target = V.potencyAge;
 						tankSetting.targetAge = target;
@@ -88,7 +88,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			);
 			linkArray.push(
 				App.UI.DOM.link(
-					`Legal Adulthood`,
+					`法定成年年龄`,
 					() => {
 						target = 18;
 						tankSetting.targetAge = target;
@@ -116,9 +116,9 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			linkArray = [];
 
 			if (tankSetting.weight === 1) {
-				section.append(`Weight ${isFetus ? `will not be` : `is not being`} properly managed; 体重过度增加的可能性很大。`);
+				section.append(`体重 ${isFetus ? `will not be` : `is not being`} properly managed; 体重过度增加的可能性很大。`);
 			} else {
-				linkArray.push(makeLink(`Estimate only`, () => { tankSetting.weight = 1; }));
+				linkArray.push(makeLink(`仅估算`, () => { tankSetting.weight = 1; }));
 			}
 
 			if (tankSetting.weight === 2) {
@@ -128,7 +128,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			}
 
 			if (tankSetting.weight === 0) {
-				section.append(`体重管理系统 ${isFetus ? `will be` : `are`} offline; ${he} will likely be malnourished.`);
+				section.append(`体重管理系统 ${isFetus ? `will be` : `are`} offline; ${he} 很可能会营养不良。`);
 			} else {
 				linkArray.push(makeLink(`Disable`, () => { tankSetting.weight = 0; }));
 			}
@@ -146,13 +146,13 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			linkArray = [];
 
 			if (tankSetting.muscles === 2) {
-				section.append(`Strength levels ${isFetus ? `will be` : `are`} purposefully set higher than recommended; 可能会过度增肌。`);
+				section.append(`力量水平 ${isFetus ? `will be` : `are`} purposefully set higher than recommended; 可能会过度增肌。`);
 			} else {
 				linkArray.push(makeLink(`Overload`, () => { tankSetting.muscles = 2; }));
 			}
 
 			if (tankSetting.muscles === 1) {
-				section.append(`Musculature ${isFetus ? `will be` : `is`} being carefully managed; ${he} 获释时力量接近正常。`);
+				section.append(`肌肉组织 ${isFetus ? `will be` : `is`} being carefully managed; ${he} 获释时力量接近正常。`);
 			} else {
 				linkArray.push(makeLink(`Activate`, () => { tankSetting.muscles = 1; }));
 			}
@@ -188,7 +188,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			}
 
 			if (tankSetting.growthStims === 0) {
-				section.append(`生长刺激注射系统 ${isFetus ? `will be` : `are`} offline; ${he} will develop normally. `);
+				section.append(`生长刺激注射系统 ${isFetus ? `will be` : `are`} offline; ${he} 将会正常发育。`);
 			} else {
 				linkArray.push(makeLink(`Disable`, () => { tankSetting.growthStims = 0; }));
 			}
@@ -205,7 +205,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			linkArray = [];
 
 			if (tankSetting.reproduction === 2) {
-				section.append(`Hormone levels ${isFetus ? `will be` : `are`} purposefully set higher than recommended; 生殖系统可能过度活跃。`);
+				section.append(`激素水平 ${isFetus ? `will be` : `are`} purposefully set higher than recommended; 生殖系统可能过度活跃。`);
 			} else {
 				linkArray.push(makeLink(`Overload`, () => { tankSetting.reproduction = 2; }));
 			}
@@ -217,7 +217,7 @@ App.UI.inspectTankSettings = function(isFetus, isPCMother = false) {
 			}
 
 			if (tankSetting.reproduction === 0) {
-				section.append(`繁殖管理系统 ${isFetus ? `will be` : `are`} offline; ${he} will undergo normal puberty.`);
+				section.append(`繁殖管理系统 ${isFetus ? `will be` : `are`} offline; ${he}将经历正常的青春期。`);
 			} else {
 				linkArray.push(makeLink(`Disable`, () => { tankSetting.reproduction = 0; }));
 			}

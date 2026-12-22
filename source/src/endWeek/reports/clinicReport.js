@@ -119,21 +119,21 @@ App.EndWeek.clinicReport = function() {
 					improveCondition(slave, 1);
 				}
 				switch (slave.prestigeDesc) {
-					case "$他是自由城邦中著名的男妓，能要到最高价。":
+					case "$He is a famed Free Cities whore, and commands top prices.":
 						r.push(`${He} 尽 ${his} 所能帮助这位著名的妓女 ${slave.slaveName}，确保特别注意 ${his2} 磨损的孔洞。`);
 						improveCondition(slave, 2);
 						break;
-					case "$他是自由城邦中著名的骚货，能取悦任何人。":
+					case "$He is a famed Free Cities slut, and can please anyone.":
 						r.push(`${He}尽${his}所能帮助著名艺人${slave.slaveName}，确保${he2}能尽快展示自己。`);
 						improveCondition(slave, 2);
 						break;
-					case "$他因作为榨精者赢得最佳展示奖而被铭记。":
+					case "$He is remembered for winning best in show as a cockmilker.":
 						if (slave.balls > 4 && slave.dick !== 0) {
 							r.push(`${He} 尽 ${his} 最大努力帮助流着口水的 ${slave.slaveName}，特别关注 ${his2} 巨大的鸡巴和睾丸，并确保榨取 ${his2}`);
 							if (canAchieveErection(slave)) {
 								r.push(`erect`);
 							}
-							r.push(`dick hourly.`);
+							r.push(`每小时一次的阴茎。`);
 							improveCondition(slave, 4);
 							if (jsRandom(1, 100) > 65 && canTaste(S.Nurse)) {
 								if (S.Nurse.fetish === Fetish.NONE) {
@@ -153,7 +153,7 @@ App.EndWeek.clinicReport = function() {
 							}
 						}
 						break;
-					case "$她因作为奶牛赢得最佳展示奖而被铭记。":
+					case "$He is remembered for winning best in show as a dairy cow.":
 						if (slave.lactation > 0 && App.Medicine.fleshSize(slave, 'boobs') > 6000) {
 							r.push(`${He} 尽 ${his} 最大努力帮助漏奶的 ${slave.slaveName}，特别关注 ${his2} 巨大的乳房，并确保每小时榨取 ${him2} 一次。`);
 							improveCondition(slave, 4);
@@ -169,7 +169,7 @@ App.EndWeek.clinicReport = function() {
 							}
 						}
 						break;
-					case "$他作为繁育者，因赢得最佳展品奖而被人铭记。":
+					case "$He is remembered for winning best in show as a breeder.":
 						if (slave.bellyPreg >= 1500) {
 							r.push(`${He}尽${his}所能帮助怀孕的${slave.slaveName}，特别关注${his2}肿胀的腹部以及腹中生命的安危。`);
 							improveCondition(slave, 6);
@@ -201,7 +201,7 @@ App.EndWeek.clinicReport = function() {
 					r.push(`</div>`);
 				}
 				if (slave.pregKnown === 1 && slave.preg < slave.pregData.normalBirth && slave.pregControl === GestationDrug.FAST) {
-					r.push(`<div class="indent"><span class="slave-name">${slave.slaveName}</span> 把大部分${his2}时间花在卧床休养上，身体被快速妊娠剂和浓缩奴隶食物填满。${he2}能做的只有`);
+					r.push(`<div class="indent"><span class="slave-name">${slave.slaveName}</span>把大部分${his2}时间花在卧床休养上，身体被快速妊娠剂和浓缩奴隶食物填满。${he2}能做的只有`);
 					if (hasAnyArms(slave) && canSee(slave)) {
 						r.push(`看着并感受${his2}的肚子因孕育生命而越来越隆起。`);
 					} else if (canSee(slave)) {
@@ -228,7 +228,7 @@ App.EndWeek.clinicReport = function() {
 					}
 					r.push(`</div>`);
 				} else if (slave.preg > 2 && slave.pregKnown === 0) {
-					r.push(`在${his}的检查中，${he}发现${slave.slaveName} <span class="lime">怀孕了。</span>`);
+					r.push(`在${his}的检查中，${he}发现${slave.slaveName}<span class="lime">怀孕了。</span>`);
 					discoverPregnancy(slave, true);
 				}
 			}
@@ -362,39 +362,39 @@ App.EndWeek.clinicReport = function() {
 		const {He, he, his} = getPronouns(slave);
 		const remainReasons = [];
 		if (slave.health.illness > 0) {
-			remainReasons.push(`since ${he} is still sick`);
+			remainReasons.push(`由于${he}仍然生病`);
 		}
 		if (slave.health.shortDamage >= 20) {
-			remainReasons.push(`to recover from ${his} injuries`);
+			remainReasons.push(`为了从${his}的伤害中恢复`);
 		}
 		if (slave.health.condition < -20) {
-			remainReasons.push(`since ${his} health is still poor`);
+			remainReasons.push(`由于${his}的健康状况仍然不佳`);
 		} else if (slave.health.condition <= 40) {
-			remainReasons.push(`since ${his} health could be better`);
+			remainReasons.push(`由于${his}的健康状况可以更好`);
 		}
 		if (S.Nurse) {
 			if (slave.chem > 15 && V.clinicUpgradeFilters === 1) {
-				remainReasons.push(`to have unhealthy chemicals flushed from ${his} system`);
+				remainReasons.push(`将不健康的化学物质从 ${his} 体内排出`);
 			}
 			if (slave.pregKnown === 1 && (V.clinicSpeedGestation > 0 || slave.pregControl === GestationDrug.FAST)) {
-				remainReasons.push(`to hurry ${his} pregnancy along safely`);
+				remainReasons.push(`为了安全地加快${his}的怀孕进程`);
 			}
 			if (V.clinicObservePregnancy !== 0) {
 				const highRisk = (slave.pregAdaptation * 1000 < slave.bellyPreg && slave.geneMods.progenitor !== 1) || (slave.geneMods.rapidCellGrowth !== 1 && slave.bellyPreg >= 100000 && slave.belly > (slave.pregAdaptation * 3200) && (slave.bellyPreg >= 500000 || slave.wombImplant !== "restraint"));
 				const closeToGivingBirth = slave.preg > slave.pregData.normalBirth / 1.33;
 				if (highRisk || (V.clinicObservePregnancy === 1 && closeToGivingBirth)) {
-					remainReasons.push(`to wait for childbirth`);
+					remainReasons.push(`为了等待分娩`);
 				}
 			}
 			if (V.clinicInflateBelly > 0 && slave.bellyImplant >= 0 && (slave.bellyImplant <= (V.arcologies[0].FSTransformationFetishistResearch ? 800000 : 130000))) {
-				remainReasons.push(`as ${his} implants can still receive more filling`);
+				remainReasons.push(`因为 ${his} 的植入物仍可接受更多填充`);
 			}
 		}
 
 		if (remainReasons.length === 0) {
 			const reassignment = App.UI.DOM.appendNewElement("p", beforeFrag, '');
 			let r = [];
-			r.push(`<span class="slave-name">${slave.slaveName}</span> has been cured${(S.Nurse && V.clinicUpgradeFilters > 0) ? ' and purified' : ''},`);
+			r.push(`<span class="slave-name">${slave.slaveName}</span>已治愈${(S.Nurse && V.clinicUpgradeFilters > 0) ? ' and purified' : ''},`);
 			r.push(`<span class="noteworthy">`);
 			if (V.assignmentRecords[slave.ID]) {
 				const oldJob = V.assignmentRecords[slave.ID];
@@ -403,12 +403,12 @@ App.EndWeek.clinicReport = function() {
 					r.push(`and ${he} 正在休息，之后再选择另一项任务。`);
 				} else if (slave.assignment === Job.REST) {
 					if (oldJob !== Job.REST) {
-						r.push(`and since ${he} was unable to return to ${his} old task to ${oldJob}, ${his} 该任务已默认设为休息。`);
+						r.push(` 由于 ${he} was unable to return to ${his}旧任务到 ${oldJob}, ${his} 该任务已默认设为休息。`);
 					} else {
-						r.push(`so ${he} has returned to rest.`);
+						r.push(`因此${he}已返回休息。`);
 					}
 				} else {
-					r.push(`so ${he} goes back to ${slave.assignment}.`);
+					r.push(`所以 ${he} 返回了 ${slave.assignment}。`);
 				}
 			} else {
 				r.push(`so ${his} 该任务已默认设为休息。`);
@@ -423,12 +423,12 @@ App.EndWeek.clinicReport = function() {
 		if (V.showEWD !== 0 || (V.favSeparateReport === 1 && V.favorites.includes(slave.ID))) {
 			const slaveEntry = App.UI.DOM.makeElement("div", null, ["slave-report"]);
 			const artSpan = App.UI.DOM.appendNewElement("span", slaveEntry);
-			slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `is receiving treatment in ${V.clinicName}.`));
+			slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `${V.clinicName} 正在接受治疗。`));
 
 			let r = [];
 			r.push(He, App.SlaveAssignment.rest(slave));
 			if (remainReasons.length > 0) {
-				r.push(`${He} stays in the clinic ${toSentence(remainReasons)}.`);
+				r.push(`${He} 在诊所里待了 ${toSentence(remainReasons)}。`);
 			}
 			App.Events.addNode(slaveEntry, r, "div", "indent");
 			slaveEntry.append(App.SlaveAssignment.standardSlaveReport(slave, false));
@@ -449,12 +449,12 @@ App.EndWeek.clinicReport = function() {
 
 	if (restedSlaves > 0) {
 		const rested = App.UI.DOM.appendNewElement("p", afterFrag, '', ["indent"]);
-		rested.append((restedSlaves === 1) ? `One slave has` : `${restedSlaves} slaves have`, " been returned to ");
-		App.UI.DOM.appendNewElement("span", rested, `health${(S.Nurse && V.clinicUpgradeFilters > 0) ? ' and purity' : ''}`, "green");
+		rested.append((restedSlaves === 1) ? `一名奴隶` : `${restedSlaves} 名奴隶`, " 被送回了 ");
+		App.UI.DOM.appendNewElement("span", rested, `健康${(S.Nurse && V.clinicUpgradeFilters > 0) ? ' and purity' : ''}`, "green");
 		rested.append(` 并将在本周末之前出院。`);
 
 		if (V.clinicDecoration !== "standard") {
-			App.Events.addNode(afterFrag, [`${capFirstChar(V.clinicName)}'s ${V.clinicDecoration} atmosphere <span class="hotpink">在他们接受治疗期间对他们产生了影响。</span>`], "p", ["indent"]);
+			App.Events.addNode(afterFrag, [`${capFirstChar(V.clinicName)}'s ${fsDecoCn(V.clinicDecoration)} atmosphere <span class="hotpink">在他们接受治疗期间对他们产生了影响。</span>`], "p", ["indent"]);
 		}
 	}
 

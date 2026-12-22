@@ -104,7 +104,7 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 			if (subSlave.dick < 3) {
 				t.push(Spoken(eventSlave, `"你这个没用的小婊子。你那可怜的小阴茎难怪你会沦为奴隶。"`));
 			} else if (subSlave.balls === 0) {
-				t.push(Spoken(eventSlave, `"你这个可悲的小贱人。你的鸡鸡现在不硬了吧？你再也不会fuck任何人了，贱人。"`));
+				t.push(Spoken(eventSlave, `你这个可悲的小贱人。你的鸡鸡现在不硬了吧？你再也不会做爱任何人了，贱人。`));
 			} else {
 				t.push(Spoken(eventSlave, `“你这个又大又悲惨的傻逼。你有不错的鸡巴，对吧？可惜你现在只能用来夹鸡巴了。”`));
 			}
@@ -131,7 +131,7 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 		} else if (subSlave.intelligenceImplant >= 15) {
 			t.push(Spoken(eventSlave, `"你这个书呆子妓女。你以为你那些通过的课程能救你免于被强奸吗？"`));
 		} else {
-			t.push(Spoken(eventSlave, `"你这个愚蠢的贱人。可惜你从来没上过学，也许你本可以学到一些东西，而不是沦为一个fuck奴隶。"`));
+			t.push(Spoken(eventSlave, `你这个愚蠢的贱人。可惜你从来没上过学，也许你本可以学到一些东西，而不是沦为一个傻逼奴隶。`));
 		}
 
 		t.push(`${He}磨蹭着疲软的${subSlave.slaveName}，然后继续说道：“我感觉到你的`);
@@ -140,20 +140,20 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 		} else if (subSlave.butt > 2) {
 			t.push(`big`);
 		} else {
-			t.push(`tiny little`);
+			t.push(`小小的`);
 		}
 		t.push(`刚才臀部一紧。" ${He} 给了 ${subSlave.slaveName} 的`);
 		if (subSlave.balls > 0 && subSlave.scrotum > 0) {
 			t.push(`对睾丸轻轻一捏。`);
 		} else if (subSlave.dick > 0) {
-			t.push(`dick a gentle tug.`);
+			t.push(`阴茎轻轻一拉。`);
 		} else if (subSlave.vagina === -1) {
 			t.push(`对肛门轻柔按摩。`);
 		} else {
 			t.push(`阴唇轻柔按摩。`);
 		}
 		t.push(Spoken(eventSlave, `"${HeP}还没从后面fuck你呢，${heP}？这会很疼，你这个小贱货。${HeP}会把你按住，然后往里捅${hisP}。"`));
-		t.push(Spoken(eventSlave, (V.PC.dick !== 0) ? "huge cockhead" : "biggest strap-on"));
+		t.push(Spoken(eventSlave, (V.PC.dick !== 0) ? "巨大的龟头" : "最大的假阴茎"));
 		t.push(Spoken(eventSlave, `紧贴着这个紧致的小洞。"`));
 		t.push(`${He} 摸着颤抖的奴隶的处女肛门，小心不要插入。`);
 		t.push(Spoken(eventSlave, `"你将努力像一个乖巧的${girl2}一样放松。但那将会非常巨大。它会灼烧你。然后你会惊慌，挣扎，而${heP}会把你按住，一边尖叫一边哭泣，同时强奸你的屁股。"`));
@@ -177,7 +177,7 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 		App.Events.addParagraph(node, t);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`${He}'s not wrong`, analFuck, virginityWarning()),
+			new App.Events.Result(`${He}说得没错`, analFuck, virginityWarning()),
 			new App.Events.Result("这听起来像是经验之谈", turntables),
 		]);
 
@@ -210,11 +210,11 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 				t.push(`strap-on.`);
 			}
 			t.push(Spoken(eventSlave, `"你会惊慌，会挣扎，而${heP}会把你按住，一边让你尖叫哭泣，一边强奸你的屁股……"`));
-			t.push(`${eventSlave.slaveName} trails off as ${he} shakes with orgasm; ${he} doesn't say any more, but the <span class="hotpink">wild satisfaction</span>`);
+			t.push(`${eventSlave.slaveName} 逐渐消失 ${he} shakes with orgasm; ${he} 不再多言，但<span class="hotpink">野蛮的满足感</span>`);
 			if (canSee(eventSlave)) {
 				t.push(`在${his} ${App.Desc.eyesColor(subSlave)}中`);
 			} else {
-				t.push(`on ${his} face`);
+				t.push(`在 ${his} 的脸上`);
 			}
 			t.push(`${him}这么说。与此同时，${subSlave.slaveName}一团糟，但<span class="gold">恐惧地</span>赶紧服从你的命令去清理${himself2}，并隐藏${his2} <span class="mediumorchid">仇恨</span>，而${he2}小心翼翼地给${his2} <span class="lime">松弛的屁股灌肠。</span>`);
 			eventSlave.devotion += 5;
@@ -238,11 +238,11 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 			t.push(Spoken(eventSlave, `我第一次也不轻松。`));
 			t.push(`${He}在你滑到${him}身后时倒吸一口气，你的双手蜿蜒环上${his}`);
 			if (eventSlave.boobs > 2000) {
-				t.push(`massive tits`);
+				t.push(`巨大的乳房`);
 			} else if (eventSlave.boobs > 1000) {
-				t.push(`big boobs`);
+				t.push(`大胸部`);
 			} else if (eventSlave.boobs > 400) {
-				t.push(`prominent breasts`);
+				t.push(`突出的乳房`);
 			} else {
 				t.push(`chest`);
 			}
@@ -250,7 +250,7 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 			t.push(Spoken(eventSlave, `“${HeP}会按住你，把${hisP} ${(V.PC.dick !== 0) ? "huge cockhead" : "biggest strap-on"}直接抵在这个紧致的小洞上，”`));
 			t.push(`${he}对${subSlave.slaveName}说道。可怜的${girl2}不知所措，于是${he2}只是站着`);
 			if (canHear(subSlave)) {
-				t.push(`and listens,`);
+				t.push(`并倾听，`);
 			} else {
 				t.push(`still,`);
 			}
@@ -267,11 +267,11 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 			}
 			t.push(`against ${his}`);
 			if (eventSlave.anus > 2) {
-				t.push(`loose butthole`);
+				t.push(`松弛的肛门`);
 			} else if (eventSlave.anus > 1) {
-				t.push(`experienced ass`);
+				t.push(`有经验的臀部`);
 			} else {
-				t.push(`tight butthole`);
+				t.push(`紧致的肛门`);
 			}
 			t.push(`适合站立式肛交。`);
 			t.push(Spoken(eventSlave, `"你要像乖乖的小${girl2}那样尽力放松，"`));
@@ -300,12 +300,12 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 				t.push(`strap-on`);
 			}
 			t.push(`滑入${him}体内。你狠狠地抽了${his}的屁股一巴掌，并告诉${him}继续做。${He}摇摇头${his}，努力重新集中注意力，喘着气说，`);
-			t.push(Spoken(eventSlave, `"你会惊慌——而且——而且——哦——s-挣扎，而${heP}会把你按住，哦，疼，然后在你屁股上强暴你，哦，请${getWrittenTitle(eventSlave)}，你尖叫，哦，哭泣……哦……啊。"`));
-			t.push(`${He} feels your`);
+			t.push(Spoken(eventSlave, `"你会惊慌——而且——而且——哦——s-挣扎，而${heP}会狠狠把你压在身下，哦，好疼，然后一边粗暴地撕开你的屁股，一边用力插入，哦，请${getWrittenTitle(eventSlave)}，你尖叫着，哦，哭喊着……哦……啊，好疼……啊……"`));
+			t.push(`${He} 感受到你的`);
 			if (V.PC.dick !== 0) {
 				t.push(`滚烫的精液射进${his}的屁眼`);
 			} else {
-				t.push(`own orgasm`);
+				t.push(`自己的高潮`);
 			}
 			t.push(`而你的手松开了，它湿滑地从你身上滑落，`);
 			if ((eventSlave.dick > 0) && !canAchieveErection(eventSlave)) {
@@ -317,9 +317,9 @@ App.Events.RETSSadisticDescription = class RETSSadisticDescription extends App.E
 			}
 			t.push(`${He}小心翼翼地走向浴室清理，看起来比你进来时<span class="hotpink">顺从</span>得多。${subSlave.slaveName}仍盯着`);
 			if (canSee(subSlave)) {
-				t.push(`at you.`);
+				t.push(`在你身上.`);
 			} else {
-				t.push(`towards you.`);
+				t.push(`朝你而来。`);
 			}
 			t.push(`那里有一点<span class="gold">恐惧</span>，但也有一些<span class="hotpink">敬畏，</span>。`);
 			eventSlave.devotion += 5;

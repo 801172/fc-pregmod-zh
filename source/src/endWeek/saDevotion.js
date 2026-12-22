@@ -57,11 +57,11 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	function fuckdollDevotion(slave) {
 		r.push(`${He}被禁锢在一套服装中，这套服装将${his}对外部世界的感知限制为服装本身发出的音调指令，以及插入${his}中的东西`);
 		if (slave.vagina > -1) {
-			r.push(`mouth, vagina,`);
+			r.push(`嘴巴、阴道，`);
 		} else {
 			r.push(`mouth`);
 		}
-		r.push(`and anus.`);
+		r.push(`和肛门。`);
 		if (slave.sexualFlaw === SexualFlaw.SELFHATING) {
 			r.push(`${His}的自我憎恨<span class="trust dec">无法消除日益增长的恐惧</span>，这种恐惧源于${his}残存的一丝自保本能。`);
 			slave.trust -= 5;
@@ -93,7 +93,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	 *
 	 */
 	function hostageDevotion(slave) {
-		if (slave.origin === "你在成为生态城领主之前就认识 $him；你的对手曾试图利用 $him 来操纵你，但你救出了 $him." && slave.newGamePlus === 0 && V.rival.FS.name !== "Slave Professionalism" && V.rival.FS.name !== "Intellectual Dependency") {
+		if (slave.origin.includes("他在你成为生态城领主之前就认识你；你的对手曾试图利用他来操控你，但你救了他。") && slave.newGamePlus === 0 && V.rival.FS.name !== "Slave Professionalism" && V.rival.FS.name !== "Intellectual Dependency") {
 			let hostageSatisfied = false;
 			if (V.rival.FS.name === "Eugenics" && ((slave.pregType > (V.seeHyperPreg !== 1 ? 0 : 4) && slave.pregKnown) || slave.pregWeek < 0)) {
 				hostageSatisfied = true;
@@ -126,14 +126,14 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 					// empty for now
 				}
 			}
-			// TODO: "Youth Preferentialism" "Maturity Preferentialism" "Racial Subjugationism" "Cummunism"? Mostly just want their lover taken along, so that'd need to be set up in pHostageAcquisition.
-			// NOTE: "Eugenics" "Degradationism" "Transformation Fetishism" "Asset Expansionism" "Pastoralism" "Hedonistic Decadence" would want you to subject your other slaves to their whim.
-			if (V.rival.duration <= 10 || V.rival.FS.name === "Racial Supremacism" || V.rival.FS.name === "Paternalism") {
-				r.push(`你 <span class="trust inc">saved ${slave.slaveName} from a living nightmare</span> under your rival's rule. ${He} <span class="devotion inc">tries ${his} best to adapt to ${his} savior's wishes.</span>`);
+			// TODO: "青年偏好主义" "成熟偏好主义" "种族奴役主义" "Cummunism"? Mostly just want their lover taken along, so that'd need to be set up in pHostageAcquisition.
+			// NOTE: "Eugenics" "Degradationism" "身体改造恋物癖" "资产扩张主义" "Pastoralism" "享乐颓废主义" would want you to subject your other slaves to their whim.
+			if (V.rival.duration <= 10 || V.rival.FS.name === "Ethnic Supremacy" || V.rival.FS.name === "Paternalism") {
+				r.push(`你 <span class="trust inc">拯救了 ${slave.slaveName}从你对手统治下的活生生的噩梦</span>中。${He} <span class="devotion inc">试图 ${his} 最好地适应 ${his} 救世主的愿望。</span>`);
 				slave.devotion += 10;
 				slave.trust += 10;
 			} else if (hostageSatisfied) {
-				r.push(`Since you are <span class="trust inc">indulging</span> ${slave.slaveName}'s desires, ${he}`);
+				r.push(`既然你<span class="trust inc">沉溺于</span>${slave.slaveName}的欲望，${he}`);
 				if (slave.devotion <= 10) {
 					r.push(`<span class="devotion inc">likes you more.</span>`);
 					slave.devotion += 5;
@@ -143,11 +143,11 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				slave.trust += 5;
 			} else if (V.rival.duration > 20 && slave.devotion <= 20) {
 				if (gettingPersonalAttention) {
-					r.push(`You took everything from ${slave.slaveName} and <span class="devotion dec">${he} hates you for it.</span> Since you won't give ${him} what ${he} wants, ${he} <span class="defiant inc">continues to defy you.</span> 既然你在为以下对象注入如此浓厚的个人色彩： ${his} care, ${he} can't find it in ${him} to rebel as strongly.`);
+					r.push(`你夺走了 ${slave.slaveName} 和 <span class="devotion dec">${he} 因此憎恨你。</span> 既然你不愿意给予 ${him} 什么 ${he}想要的，${he} <span class="defiant inc">继续反抗你。</span> 既然你在为以下对象注入如此浓厚的个人色彩： ${his} 关心 ${he} 无法在 ${him} 内心找到足够的力量去强烈反抗。`);
 					slave.devotion -= 5;
 					slave.trust += 5;
 				} else {
-					r.push(`You took everything from ${slave.slaveName} and <span class="devotion dec">${he} hates you for it.</span> Since you won't give ${him} what ${he} wants, ${he} <span class="defiant inc">continues to defy you</span> no matter the repercussions.`);
+					r.push(`你夺走了${slave.slaveName}的一切，<span class="devotion dec">${he}因此憎恨你。</span>既然你不肯给${him}${he}想要的东西，${he}<span class="defiant inc">便会继续违抗你</span>，无论后果如何。`);
 					slave.devotion -= 25;
 					slave.trust += 25;
 				}
@@ -155,11 +155,11 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				// slave harassment will go under saRelationships.
 			} else if (V.rival.duration > 10 && slave.devotion <= 20) {
 				if (gettingPersonalAttention) {
-					r.push(`${He} is <span class="trust dec">horrified by you.</span> Your rival taught ${him} 大量关于你生态建筑中奴隶生活的内容，并沉溺于 ${his} deepest fantasies. ${slave.slaveName} considers being your pet <span class="devotion dec">a fate worse than death.</span> 既然你在为以下对象注入如此浓厚的个人色彩： ${his} care, maybe you aren't the monster ${he} thought you were. ${He} can't find it in ${him} 同样地憎恨和惧怕你。`);
+					r.push(`${He} 是 <span class="trust dec">被你吓坏了。</span> 你的对手教${him} 大量关于你生态建筑中奴隶生活的内容，并沉溺于 ${his} 最深的幻想。 ${slave.slaveName} considers being your pet <span class="devotion dec">a fate worse than death.</span> 既然你在为以下对象注入如此浓厚的个人色彩： ${his} 关心，也许你并不是那个怪物 ${he}以为你是。${He} 无法在 ${him} 同样地憎恨和惧怕你。`);
 					slave.devotion -= 3;
 					slave.trust -= 3;
 				} else {
-					r.push(`${He} is <span class="trust dec">horrified by you.</span> Your rival taught ${him} 大量关于你生态建筑中奴隶生活的内容，并沉溺于 ${his} deepest fantasies. ${slave.slaveName} considers being your pet <span class="devotion dec">a fate worse than death.</span>`);
+					r.push(`${He} 是 <span class="trust dec">被你吓坏了。</span> 你的对手教${him} 大量关于你生态建筑中奴隶生活的内容，并沉溺于 ${his} 最深的幻想。 ${slave.slaveName}认为成为你的宠物<span class="devotion dec">是一种比死亡更糟糕的命运。</span>`);
 					slave.devotion -= 15;
 					slave.trust -= 15;
 				}
@@ -175,38 +175,38 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		if (PC.preg > PC.pregData.normalBirth * .66) {
 			if (slave.devotion > 60) {
 				if (PC.pregMood === 2) {
-					r.push(`${He} is devoted to you and does ${his} 最好能满足你那苛刻的、受荷尔蒙驱使的性欲，无论你想从 ${him}. ${His} efforts to give ${himself} you to <span class="devotion inc">further ${his} submission</span> 对你。`);
+					r.push(`${He} 致力于你并做 ${his} 最好能满足你那苛刻的、受荷尔蒙驱使的性欲，无论你想从 ${him}. ${His} 努力给予 ${himself} 帮助你前往 <span class="devotion inc">further ${his} 提交</span> 对你。`);
 					slave.devotion += 2;
 				} else if (PC.pregMood === 1) {
-					r.push(`${He} is devoted to you and tries ${his} best to accommodate your needs and desires. Your hormonal mothering <span class="trust inc">leaves ${him} slightly more trusting</span> 对你。`);
+					r.push(`${He} 致力于你并努力 ${his} 以满足你的需求和欲望。你的荷尔蒙母性 <span class="trust inc">留下 ${him} 稍微更信任</span> 对你。`);
 					slave.trust += 2;
 				} else {
-					r.push(`${He} is devoted to you and tries ${his} 最好满足怀孕带来的任何需求与欲望。`);
+					r.push(`${He} 致力于你并努力 ${his} 最好满足怀孕带来的任何需求与欲望。`);
 				}
 			} else {
 				if (PC.pregMood === 2) {
-					r.push(`${He} is <span class="trust dec">horrified</span> of your aggressive sexual advances, forcing ${him} to <span class="devotion inc">bend to your will</span> 否则就会遭到荷尔蒙旺盛的孕妇的惩罚 ${playerPronouns.woman}.`);
+					r.push(`${He} 是 <span class="trust dec">震惊</span> 于你激进的性暗示，迫使 ${him} to <span class="devotion inc">屈从于你的意志</span> 否则就会遭到荷尔蒙旺盛的孕妇的惩罚 ${playerPronouns.woman}.`);
 					slave.devotion += 4;
 					slave.trust -= 4;
 				} else if (PC.pregMood === 1) {
-					r.push(`${He} happily <span class="devotion dec">takes advantage</span> 出于荷尔蒙催生的善意，尽管你的关怀 <span class="trust inc">builds ${his} trust in you.</span>`);
+					r.push(`${He} 愉快地<span class="devotion dec">利用</span> 出于荷尔蒙催生的善意，尽管你的关怀 <span class="trust inc">建立${his} 对你的信任.</span>`);
 					slave.devotion -= 4;
 					slave.trust += 4;
 				} else {
-					r.push(`${He} 注意到你孕态隆起的体形，并 <span class="devotion dec">begins testing just how much ${he} can get away with</span> while ${he} 能。`);
+					r.push(`${He} 注意到你孕态隆起的体形，并 <span class="devotion dec">开始测试你究竟可以容忍到何种程度 ${he} 可以</span>而 ${he} 能。`);
 					slave.devotion -= 3;
 				}
 			}
 			if (canPenetrate(slave) && PC.vagina > 0 && random(20, 99) < PC.energy) {
-				r.push(`有时你的渴望太过强烈， ${he} finds ${himself} 被命令当场操你,`);
+				r.push(`有时你的渴望太过强烈， ${he}找到${himself} 被命令当场操你,`);
 				if ((slave.rules.release.master === 1 && slave.trust >= -20) || disobedience(slave) > random(0, 99)) {
 					if (slave.rules.release.master === 1 && slave.trust >= -20) {
-						r.push(`which ${he} dutifully performs`);
+						r.push(`哪个 ${he} 勤勉地执行`);
 					} else {
-						r.push(`which ${he} eagerly does`);
+						r.push(`哪个 ${he} 欣然接受`);
 					}
 					if (PC.pregMood === 2) {
-						r.push(`performs, even if "once" quickly becomes "more".`);
+						r.push(`执行，即使 "once" 很快变成 "more"。`);
 						seX(PC, "vaginal", slave, "penetrative", 3);
 						PC.deferredNeed -= 10;
 					} else {
@@ -217,10 +217,10 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 					tryKnockMeUp(PC, 2, 0, slave); // for superfetation shenanigans
 				} else {
 					if (slave.rules.release.master === 1 && slave.trust < -20) {
-						r.push(`but ${he} finds ${himself} <span class="devotion dec">humiliated</span> when ${he} fails to get it up for you.`);
+						r.push(`但${he}发现，当${he}无法为你勃起时，${himself}<span class="devotion dec">感到羞辱</span>。`);
 						slave.devotion -= 2;
 					} else {
-						r.push(`but ${he} 不敢违反你定的规矩 ${him}.`);
+						r.push(`但 ${he} 不敢违反你定的规矩 ${him}.`);
 					}
 				}
 			}
@@ -228,27 +228,27 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		if (slave.counter.PCKnockedUp > 0) {
 			const pregCountFactor = (slave.counter.PCKnockedUp * 5);
 			if ((slave.devotion < -20 && slave.trust >= -20)) {
-				r.push(`${He} got you pregnant`);
+				r.push(`${He}让你怀孕了`);
 				if (slave.counter.PCKnockedUp > 1) {
-					r.push(`more than once`);
+					r.push(`不止一次`);
 				}
-				r.push(`and ${he} knows it. This is a <span class="devotion dec">huge boost to ${his} ego</span> and gives ${him} a slight edge on you.`);
+				r.push(`而${he}也心知肚明。这<span class="devotion dec">极大地提升了${his}的自尊</span>，并让${him}对你略占上风。`);
 				slave.devotion -= pregCountFactor;
 				if (slave.counter.PCChildrenFathered > 0) {
-					r.push(`Even better; you gave birth to ${his} child${slave.counter.PCChildrenFathered > 1 ? "ren" : ""}. 为了 ${him}, ${he} 是主导者，而你只是个等着被配种的母狗。 ${He} could create a scandal if ${he} started running ${his} mouth, something ${he} lords over you every chance ${he} gets under the assumption that <span class="defiant inc">you'll try to appease ${him} to keep ${him} quiet.</span>`);
+					r.push(`更棒的是；你生下了 ${his}孩子${slave.counter.PCChildrenFathered > 1 ? "ren" : ""}. 为了 ${him}, ${he} 是主导者，而你只是个等着被配种的母狗。 ${He}可能会引发丑闻，如果 ${he}开始跑动 ${his}嘴巴，某样东西 ${he}在每次机会上统治你 ${he}假设<span class="defiant inc">你会试图安抚 ${him}以保持 ${him}安静.</span>`);
 					slave.devotion -= (5 + pregCountFactor);
 					slave.trust += (5 + pregCountFactor);
 				}
 			} else if (slave.devotion > 20 && slave.trust > 50 && PC.pregSource === slave.ID) {
-				r.push(`${He} knocked you up`);
+				r.push(`${He} 怀孕了`);
 				if (slave.counter.PCKnockedUp > 1) {
 					r.push(r.pop() + ",");
-					r.push(`more than once,`);
+					r.push(`不止一次，`);
 				}
-				r.push(`and you've chosen to keep ${his} child${PC.pregType > 1 ? "ren" : ""}. This is thrilling for ${him}, since ${he} must hold <span class="trust inc">some value</span> to you. Personally, you could do with ${him} 对你过度保护一点就好了。`);
+				r.push(`并选择保留 ${his}孩子${PC.pregType > 1 ? "ren" : ""}。这对 ${him}, 自从 ${he}来说令人激动。你一定认为<span class="trust inc">某些价值</span>很重要。就个人而言，你可能需要 ${him} 对你过度保护一点就好了。`);
 				slave.trust += pregCountFactor;
 				if (slave.counter.PCChildrenFathered > 0) {
-					r.push(`Since you've beared child${slave.counter.PCChildrenFathered > 1 ? "ren" : ""} for ${him} already, you've created a <span class="devotion inc">lasting bound</span> with ${him}. You may not see ${him} 作为你的爱人，但你的行为已使这一关系更加稳固，并且 ${he} 非常乐意满足任何欲望 ${his} mate may have.`);
+					r.push(`既然你已经生育了孩子${slave.counter.PCChildrenFathered > 1 ? "ren" : ""} 因为 ${him} 已经，你已经与 <span class="devotion inc">持久绑定</span> ${him}. You may not see ${him} 作为你的爱人，但你的行为已使这一关系更加稳固，并且 ${he} 非常乐意满足任何欲望 ${his}，但你的配偶可能看到。`);
 					slave.devotion += (5 + pregCountFactor);
 				}
 			}
@@ -263,79 +263,79 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		if (slave.devotion <= 20) {
 			const intimidated = intimidationDegree(slave, PC);
 			if (intimidated >= 5) {
-				r.push(`${He} 觉得你极具威慑力，忍不住会 <span class="trust dec">involuntarily cower</span> when you are near.`);
+				r.push(`${He} 觉得你极具威慑力，忍不住会 <span class="trust dec">不由自主地蜷缩</span> when you are near.`);
 			} else if (intimidated > 0) {
-				r.push(`${He} finds you intimidating, putting ${him} <span class="trust dec">on edge</span> around you.`);
+				r.push(`${He}觉得你很可怕，使${him}在你身边<span class="trust dec">紧张不安</span>。`);
 			} else if (intimidated <= -5) {
-				r.push(`${He} finds you completely benign and <span class="trust inc">feels little threat</span> from you.`);
+				r.push(`${He}觉得你完全无害，<span class="trust inc">几乎感受不到来自你的威胁</span>。`);
 			} else if (intimidated < 0) {
-				r.push(`${He} doesn't find you very intimidating, allowing ${him} <span class="trust inc">to relax</span> around you.`);
+				r.push(`${He}并不觉得你很可怕，这让${him}在你身边<span class="trust inc">放松下来</span>。`);
 			}
 			slave.trust -= 1 * intimidated;
 		}
 		if (slave.devotion <= 20 && slave.devotion >= -50) {
 			if (slave.trust > 20 && slave.devotion <= -20) {
-				r.push(`${slave.slaveName} 不喜欢你，并且认为你不会惩罚 ${him} severely; ${his} <span class="devotion dec">regard for you is severely reduced</span> by this lack of respect.`);
+				r.push(`${slave.slaveName} 不喜欢你，并且认为你不会惩罚 ${him} 严重； ${his} <span class="devotion dec">对你的敬意严重降低</span> by this lack of respect.`);
 				slave.devotion -= 4;
 			} else if (slave.trust >= -20) {
-				r.push(`${slave.slaveName} neither likes nor fears you, and ${his} <span class="devotion dec">regard for you is reduced</span> by this lack of respect.`);
+				r.push(`${slave.slaveName}既不喜欢也不害怕你，而这种缺乏尊重使${his}<span class="devotion dec">对你的敬意降低</span>。`);
 				slave.devotion -= 2;
 			}
 		}
 		const effectiveInt = (slave.intelligence + slave.intelligenceImplant);
 		if (effectiveInt > 95) {
 			if (gettingPersonalAttention) {
-				r.push(`${slave.slaveName}'s <span class="intelligent">brilliant mind</span> 强烈抗拒奴役，但既然你在给予 ${him} 你能够弥补的个人关注 ${his} genius.`);
+				r.push(`${slave.slaveName}'s <span class="intelligent">卓越的头脑</span> 强烈抗拒奴役，但既然你在给予 ${him} 你能够弥补的个人关注 ${his} 天才。`);
 			} else {
 				if (slave.trust < -20) {
-					r.push(`${slave.slaveName}'s <span class="intelligent">brilliant mind</span> strongly resists slavery, but ${he} fears you deeply enough that ${he} consciously forces ${himself} 出于自保而服从。`);
+					r.push(`${slave.slaveName}'s <span class="intelligent">卓越智慧</span>强烈抵制奴隶制，但 ${he} 深深地害怕你到 ${he} 有意识地施加 ${himself} 出于自保而服从。`);
 				} else if (slave.trust > 20 && slave.devotion < -20) {
-					r.push(`${slave.slaveName}'s <span class="intelligent">brilliant mind</span> strongly <span class="devotion dec">rejects</span> being your slave and encourages ${him} to further <span class="defiant inc">undermine you.</span>`);
+					r.push(`${slave.slaveName}的<span class="intelligent">聪慧头脑</span>强烈<span class="devotion dec">排斥</span>成为你的奴隶，并促使${him}进一步<span class="defiant inc">削弱你。</span>`);
 					slave.devotion -= 3;
 					slave.trust += 2;
 				} else {
-					r.push(`${slave.slaveName}'s <span class="intelligent">brilliant mind</span> strongly <span class="devotion dec">resists</span> slavery and encourages ${him} to <span class="trust dec">fear you.</span>`);
+					r.push(`${slave.slaveName}的<span class="intelligent">聪慧头脑</span>强烈<span class="devotion dec">抗拒</span>奴役，并促使${him}<span class="trust dec">畏惧你。</span>`);
 					slave.devotion -= 2;
 					slave.trust -= 2;
 				}
 			}
 		} else if (effectiveInt > 50) {
 			if (gettingPersonalAttention) {
-				r.push(`${slave.slaveName}'s <span class="intelligent">highly acute mind</span> 天生抗拒奴役，但既然你给予 ${him} 你能够弥补的个人关注 ${his} intelligence.`);
+				r.push(`${slave.slaveName}'s <span class="intelligent">高度敏锐的头脑</span> 天生抗拒奴役，但既然你给予 ${him} 你能够弥补的个人关注 ${his} 智力。`);
 			} else {
 				if (slave.trust < -20) {
-					r.push(`${slave.slaveName}'s <span class="intelligent">highly acute mind</span> naturally resists slavery, but ${he} fears you deeply enough that ${he} consciously forces ${himself} 出于自保而服从。`);
+					r.push(`${slave.slaveName}'s <span class="intelligent">highly acute mind</span> naturally resists slavery, but ${he} 深深地害怕你到 ${he} 有意识地施加 ${himself} 出于自保而服从。`);
 				} else if (slave.trust > 20 && slave.devotion < -20) {
-					r.push(`${slave.slaveName}'s <span class="intelligent">highly acute mind</span> naturally <span class="devotion dec">rejects</span> being your slave and encourages ${him} to further <span class="defiant inc">work against you.</span>`);
+					r.push(`${slave.slaveName}的<span class="intelligent">极为敏锐的头脑</span>自然而然地<span class="devotion dec">拒绝</span>成为你的奴隶，并促使${him}进一步<span class="defiant inc">与你作对。</span>`);
 					slave.devotion -= 2;
 					slave.trust += 1;
 				} else {
-					r.push(`${slave.slaveName}'s <span class="intelligent">highly acute mind</span> naturally <span class="devotion dec">resists</span> slavery and encourages ${him} to <span class="trust dec">fear you.</span>`);
+					r.push(`${slave.slaveName}的<span class="intelligent">高度敏锐的头脑</span>天然<span class="devotion dec">抗拒</span>奴役，并促使${him} <span class="trust dec">畏惧你。</span>`);
 					slave.devotion -= 2;
 					slave.trust -= 2;
 				}
 			}
 		} else if (effectiveInt > 15) {
 			if (gettingPersonalAttention) {
-				r.push(`${slave.slaveName}'s <span class="intelligent">intelligent mind</span> 天生抗拒奴役，但既然你给予 ${him} 你能够弥补的个人关注 ${his} cleverness.`);
+				r.push(`${slave.slaveName}'s <span class="intelligent">聪明的头脑</span>天生抗拒奴役，但既然你给予 ${him} 你能够弥补的个人关注 ${his} 聪明才智。`);
 			} else {
 				if (slave.trust < -20) {
-					r.push(`${slave.slaveName}'s <span class="intelligent">intelligent mind</span> naturally resists slavery, but ${he} fears you deeply enough that ${he} consciously forces ${himself} 出于自保而服从。`);
+					r.push(`${slave.slaveName}'s <span class="intelligent">intelligent mind</span> naturally resists slavery, but ${he} 深深地害怕你到 ${he} 有意识地施加 ${himself} 出于自保而服从。`);
 				} else {
-					r.push(`${slave.slaveName}'s <span class="intelligent">intelligent mind</span> naturally <span class="devotion dec">resists</span> slavery.`);
+					r.push(`${slave.slaveName}的<span class="intelligent">聪慧头脑</span>天然<span class="devotion dec">抗拒</span>奴役。`);
 					slave.devotion -= 2;
 				}
 			}
 		} else if (effectiveInt < -95) {
-			r.push(`${slave.slaveName}'s <span class="stupid">moronic mind</span> naturally <span class="devotion inc">accepts</span> slavery, and ${he}'s imbecile enough to instinctively <span class="trust inc">trust you</span> to know what's best for ${him}.`);
+			r.push(`${slave.slaveName}的<span class="stupid">愚钝头脑</span>天然<span class="devotion inc">接受</span>奴役，而且${he}愚蠢到会本能地<span class="trust inc">信任你</span>，认为你知道什么对${him}最好。`);
 			slave.devotion += 2;
 			slave.trust += 2;
 		} else if (effectiveInt < -50) {
-			r.push(`${slave.slaveName}'s <span class="stupid">idiotic mind</span> naturally <span class="devotion inc">accepts</span> slavery, and ${he}'蠢到会本能地 <span class="trust inc">信任你</span> 知道什么's best.`);
+			r.push(`${slave.slaveName}'s <span class="stupid">愚钝头脑</span>天然<span class="devotion inc">接受</span>奴役，而且 ${he}'蠢到会本能地 <span class="trust inc">信任你</span> 知道什么's best.`);
 			slave.devotion += 1;
 			slave.trust += 1;
 		} else if (effectiveInt < -15) {
-			r.push(`${slave.slaveName}'s <span class="stupid">unintelligent mind</span> naturally <span class="devotion inc">accepts</span> slavery.`);
+			r.push(`${slave.slaveName}的<span class="stupid">不聪慧的头脑</span>天然<span class="devotion inc">接受</span>奴役。`);
 			slave.devotion += 1;
 		}
 	}
@@ -346,36 +346,36 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	 */
 	function FSImpacts(slave) {
 		if (V.arcologies[0].FSPaternalistLaw === 1) {
-			r.push(`你的生态建筑中完全家长制的社会鼓励 ${him} to <span class="trust inc">trust you.</span>`);
+			r.push(`你的生态建筑中完全家长制的社会鼓励 ${him} to <span class="trust inc">信任你</span>.`);
 			slave.trust += 1;
 		} else if (V.arcologies[0].FSPaternalist >= random(1, 120)) {
-			r.push(`你的生态建筑中的家长制文化鼓励 ${him} to <span class="trust inc">trust you.</span>`);
+			r.push(`你的生态建筑中的家长制文化鼓励 ${him} to <span class="trust inc">信任你</span>.`);
 			slave.trust += 1;
 		}
 		if (V.arcologies[0].FSChattelReligionistLaw === 1) {
-			r.push(`你作为神权拱城先知的地位鼓舞着 ${him} to <span class="trust inc">trust you.</span>`);
+			r.push(`你作为神权拱城先知的地位鼓舞着 ${him} to <span class="trust inc">信任你</span>.`);
 			slave.trust += 1;
 		} else if (V.arcologies[0].FSChattelReligionist >= random(1, 120)) {
-			r.push(`Your arcology's omnipresent religion encourages ${him} to <span class="trust inc">trust you.</span>`);
+			r.push(`你的生态建筑中无处不在的宗教促使${him} <span class="trust inc">信任你。</span>`);
 			slave.trust += 1;
 		}
 		if (FutureSocieties.isActive('FSRestart')) {
 			if (slave.bellyPreg >= 1500 && slave.devotion <= 20) {
 				if (slave.breedingMark === 1) {
-					r.push(`The mark prominently displayed across ${his} pregnant swell fills ${him} with an <span class="trust inc">undue sense of pride.</span>`);
+					r.push(`醒目地展示在${his}隆起的孕肚上的印记使${him}满怀一种<span class="trust inc">过度的自豪感。</span>`);
 					slave.trust += 5;
 				} else {
-					r.push(`在一个厌恶奴隶繁育的社会里，显怀会让你充满 ${him} with <span class="trust dec">fear</span> for ${himself} and ${his} unborn child.`);
+					r.push(`在一个厌恶奴隶繁育的社会里，显怀会让你充满 ${him} with <span class="trust dec">恐惧</span> for ${himself}和 ${his}未出生的孩子。`);
 					slave.trust -= 10;
 				}
 			} else if (slave.pregKnown === 1 && slave.devotion <= 20) {
-				r.push(`在一个厌恶奴隶繁育的社会里，怀孕会让你充满 ${him} with <span class="trust dec">worry</span> that you'll harm ${him} or ${his} unborn child.`);
+				r.push(`在一个厌恶奴隶繁育的社会里，怀孕会让你充满 ${him} with <span class="trust dec">担忧</span> that you'll harm ${him} or ${his}未出生的孩子。`);
 				slave.trust -= 5;
 			}
 		}
 		if (V.arcologies[0].FSChattelReligionistCreed === 1) {
 			if (V.nicaea.focus === "slaves") {
-				r.push(`The creed of ${V.nicaea.name} <span class="devotion inc">focuses on slaves</span> and is repeated constantly all around ${him}.`);
+				r.push(`${V.nicaea.name}的<span class="devotion inc">教义侧重于奴隶</span>，并在${him}各处不断被重复。`);
 				slave.devotion += V.nicaea.power;
 			}
 		}
@@ -389,13 +389,13 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		if (getSlave(slave.origBodyOwnerID) === undefined) {
 			slave.origBodyOwnerID = 0;
 			if (slave.devotion > 20) {
-				r.push(`${slave.slaveName} is somewhat saddened to see ${his} body leave forever.`);
+				r.push(`${slave.slaveName}看到${his}的身体永远离去，有些伤心。`);
 			} else if (slave.devotion >= -50) {
-				r.push(`${slave.slaveName} is <span class="devotion dec">disturbed</span> to find ${his} body is gone for good, damaging ${his} <span class="trust dec">ability to trust you.</span>`);
+				r.push(`${slave.slaveName}发现${his}的身体永远消失了，感到<span class="devotion dec">不安</span>，损害了${his} <span class="trust dec">信任你的能力。</span>`);
 				slave.devotion -= 30;
 				slave.trust -= 30;
 			} else {
-				r.push(`${slave.slaveName} is <span class="devotion dec">deeply upset</span> that ${he}'ll never see ${his} body again. With so little left, ${he} 很容易借……来复仇 <span class="defiant inc">completely rejecting your ownership of ${him}.</span>`);
+				r.push(`${slave.slaveName} is <span class="devotion dec">极度不安</span> that ${he}'ll never see ${his} 重新拥有身体。所剩无几， ${he} 很容易借……来复仇 <span class="defiant inc">completely rejecting your ownership of ${him} 喝。</span>`);
 				slave.devotion -= 50;
 				slave.trust = 100;
 			}
@@ -408,20 +408,20 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	function retirementToCitizenIsSoonThoughts(slave) {
 		r.push(`${He} 知道距离……还有不到一年 ${his} 从性奴役中退休并获得公民身份。`);
 		if (slave.devotion > 95) {
-			r.push(`自从 ${he} loves you, ${he} 对此前景百感交集，但 ${he} 更愿意将其视为你照顾 ${him}. It's ${his} favorite subject, and ${his} strong feelings about it`);
+			r.push(`自从 ${he}爱你， ${he} 对此前景百感交集，但 ${he} 更愿意将其视为你照顾 ${him}. 它是 ${his} 最喜欢的科目，和 ${his}对此有强烈的感觉`);
 			if (FutureSocieties.isActive('FSPaternalist')) {
-				r.push(`advances paternalistic ideals and <span class="reputation inc">improves your reputation.</span>`);
+				r.push(`提倡家长式理念，并<span class="reputation inc">提升你的声誉。</span>`);
 				FutureSocieties.Change("Paternalist", 2);
 			} else {
 				r.push(`<span class="reputation inc">improves your reputation.</span>`);
 				repX(V.FSSingleSlaveRep * 2, "retirement", slave);
 			}
 		} else if (slave.devotion >= -20) {
-			r.push(`The prospect of manumission <span class="devotion inc">encourages ${him} to submit to slavery</span> and <span class="trust inc">encourages ${him} to be optimistic.</span>`);
+			r.push(`获释的前景<span class="devotion inc">鼓励${him}服从奴役</span>，并<span class="trust inc">鼓励${him}保持乐观。</span>`);
 			slave.devotion += 2;
 			slave.trust += 2;
 		} else {
-			r.push(`The prospect of manumission encourages ${him} to <span class="trust inc">tolerate anything.</span>`);
+			r.push(`获释的前景鼓励${him}去<span class="trust inc">忍受一切。</span>`);
 			slave.trust += 2;
 		}
 	}
@@ -432,16 +432,16 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	function retirementToCitizenThoughts(slave) {
 		r.push(`${His} 从性奴役中退休并获得公民身份的日子即将到来。`);
 		if (slave.devotion > 95) {
-			r.push(`自从 ${he} loves you, ${he} 对此前景百感交集，但 ${he} 更愿意将其视为你照顾 ${him}. 这个`);
+			r.push(`自从 ${he}爱你， ${he} 对此前景百感交集，但 ${he} 更愿意将其视为你照顾 ${him}. 这个`);
 			if (FutureSocieties.isActive('FSPaternalist')) {
-				r.push(`advances paternalistic ideals and <span class="reputation inc">improves your reputation.</span>`);
+				r.push(`提倡家长式理念，并<span class="reputation inc">提升你的声誉。</span>`);
 				FutureSocieties.Change("Paternalist", 2);
 			} else {
 				r.push(`<span class="reputation inc">improves your reputation.</span>`);
 				repX(V.FSSingleSlaveRep, "retirement", slave);
 			}
 		} else if (slave.devotion >= -20) {
-			r.push(`The prospect of manumission <span class="devotion inc">cheers ${him} up</span> and <span class="trust inc">makes ${him} optimistic.</span>`);
+			r.push(`获释的前景<span class="devotion inc">使${him}振奋</span>，并<span class="trust inc">使${him}乐观。</span>`);
 			slave.devotion += 1;
 			slave.trust += 1;
 		} else {
@@ -455,12 +455,12 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	 */
 	function cruelRetirementIsSoonThoughts(slave) {
 		if (slave.devotion > 95) {
-			r.push(`自从 ${he} loves you, ${he} 不过，她拼命不去想这件事 ${he} 偶尔会无缘无故地突然哭起来。`);
+			r.push(`自从 ${he}爱你， ${he} 不过，她拼命不去想这件事 ${he} 偶尔会无缘无故地突然哭起来。`);
 		} else if (slave.devotion > 20) {
-			r.push(`To put it mildly, <span class="trust dec">${he} is terrified.</span>`);
+			r.push(`总而言之，<span class="trust dec">${he}感到非常害怕。</span>`);
 			slave.trust -= 3;
 		} else {
-			r.push(`${He} is filled with <span class="trust dec">terror</span> and <span class="devotion dec">horror.</span>`);
+			r.push(`${He}充满了<span class="trust dec">恐惧</span>和<span class="devotion dec">惊骇。</span>`);
 			slave.devotion -= 3;
 			slave.trust -= 3;
 		}
@@ -471,12 +471,12 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	 */
 	function cruelRetirementThoughts(slave) {
 		if (slave.devotion > 95) {
-			r.push(`自从 ${he} loves you, ${he} 不过，她尽量不去想这件事 ${he} occasionally seems preoccupied.`);
+			r.push(`自从 ${he}爱你， ${he} 不过，她尽量不去想这件事 ${he}偶尔似乎心事重重。`);
 		} else if (slave.devotion > 20) {
-			r.push(`The prospect <span class="trust dec">scares ${him}.</span>`);
+			r.push(`The prospect <span class="trust dec">scares ${him} 喝。</span>`);
 			slave.trust -= 2;
 		} else {
-			r.push(`The prospect <span class="trust dec">scares</span> and <span class="devotion dec">disgusts ${him}.</span>`);
+			r.push(`这一前景<span class="trust dec">吓到</span>，并<span class="devotion dec">令${him}厌恶。</span>`);
 			slave.devotion -= 2;
 			slave.trust -= 2;
 		}
@@ -501,10 +501,10 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 			}
 		} else if (V.policies.retirement.fate === "bioreactor") {
 			if (expectedTime < 2) {
-				r.push(`${He} knows that it'距离${his}永久纳入生态建筑还有不到一年's milk production systems.`);
+				r.push(`${He}知道它距离${his}永久纳入生态建筑还有不到一年's milk production systems.`);
 				cruelRetirementIsSoonThoughts(slave);
 			} else {
-				r.push(`${He} knows that ${his} 她离被永久纳入生态建筑群的产奶系统已经不远了。`);
+				r.push(`${He}知道 ${his} 她离被永久纳入生态建筑群的产奶系统已经不远了。`);
 				cruelRetirementThoughts(slave);
 			}
 		} else if (V.policies.retirement.fate === "arcade") {
@@ -512,7 +512,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				r.push(`${He} 知道距离……还有不到一年 ${he} 将被永久封存在一件只留有阴茎孔洞的紧身衣中。`);
 				cruelRetirementIsSoonThoughts(slave);
 			} else {
-				r.push(`${He} knows that ${his} 作为性爱玩偶的最终命运已不远矣。`);
+				r.push(`${He}知道 ${his} 作为性爱玩偶的最终命运已不远矣。`);
 				cruelRetirementThoughts(slave);
 			}
 		}
@@ -524,23 +524,23 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	function retirementThoughts(slave) {
 		if (slave.indenture > -1) {
 			if (slave.indenture <= 52) {
-				r.push(`${He} 知道距离……还有不到一年 ${his} indenture ends.`);
+				r.push(`${He} 知道距离……还有不到一年 ${his}契约结束。`);
 				if (slave.devotion > 95) {
-					r.push(`自从 ${he} loves you, ${he} 对这一前景心情复杂。`);
+					r.push(`自从 ${he}爱你， ${he} 对这一前景心情复杂。`);
 				} else if (slave.devotion >= -20) {
-					r.push(`The prospect of freedom <span class="devotion inc">encourages ${him} to submit to your orders</span> and <span class="trust inc">encourages ${him} to be optimistic.</span>`);
+					r.push(`自由的前景<span class="devotion inc">鼓励${him}服从你的命令</span>，并<span class="trust inc">鼓励${him}保持乐观。</span>`);
 					slave.devotion += 2;
 					slave.trust += 2;
 				} else {
-					r.push(`The prospect of freedom encourages ${him} to <span class="trust inc">tolerate anything.</span>`);
+					r.push(`自由的希望促使${him}<span class="trust inc">忍受一切。</span>`);
 					slave.trust += 2;
 				}
 			} else {
-				r.push(`The fact that ${he} 是契约仆役，而非永久奴隶，从未真正远离 ${his} 心思。`);
+				r.push(`的事实是 ${he} 是契约仆役，而非永久奴隶，从未真正远离 ${his} 心思。`);
 				if (slave.devotion > 95) {
-					r.push(`自从 ${he} loves you, ${he} 对最终获得自由心情复杂。`);
+					r.push(`自从 ${he}爱你， ${he} 对最终获得自由心情复杂。`);
 				} else if (slave.devotion >= -20) {
-					r.push(`The prospect of eventual freedom <span class="devotion inc">cheers ${him} up</span> and <span class="trust inc">makes ${him} optimistic.</span>`);
+					r.push(`最终获得自由的希望 <span class="devotion inc">使 ${him} 振作起来</span>，并 <span class="trust inc">让 ${him} 感到乐观。</span>`);
 					slave.devotion += 1;
 					slave.trust += 1;
 				} else {
@@ -550,10 +550,10 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 			}
 			if (slave.devotion <= 20) {
 				if (slave.indentureRestrictions >= 2) {
-					r.push(`${He}'s also <span class="trust inc">able to rely on the protection</span> of ${his} indenture.`);
+					r.push(`${He}也<span class="trust inc">能依靠</span>来自${his}契约奴役的保护。`);
 					slave.trust += 1;
 				} else if (slave.indentureRestrictions >= 1) {
-					r.push(`${He}'s also <span class="trust inc">able to trust the restrictions</span> that ${his} indenture places on ${his} treatment.`);
+					r.push(`${He}也<span class="trust inc">能够相信</span>${his}契约奴役对${his}待遇施加的限制。`);
 					slave.trust += 1;
 				}
 			}
@@ -564,79 +564,79 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 					if (V.policies.retirement.sex > 0) {
 						if (slave.counter.oral + slave.counter.anal + slave.counter.vaginal + slave.counter.penetrative + slave.counter.mammary >= V.policies.retirement.sex * 0.8) {
 							if (slave.devotion >= -20) {
-								r.push(`${He}'s <span class="devotion inc">more obedient</span> and <span class="trust inc">more tolerant,</span>`);
+								r.push(`${He}<span class="devotion inc">更顺从</span>且<span class="trust inc">更宽容，</span>`);
 								slave.devotion += 1;
 								slave.trust += 1;
 							} else {
-								r.push(`${He} does ${his} best to <span class="trust inc">stay strong,</span>`);
+								r.push(`${He}做${his} 最好<span class="trust inc">保持坚强,</span>`);
 								slave.trust += 1;
 							}
-							r.push(`since ${he} knows that ${his} 自由只差几千根鸡巴的距离。`);
+							r.push(`自从 ${he}知道 ${his} 自由只差几千根鸡巴的距离。`);
 						}
 					}
 					if (V.policies.retirement.milk > 0) {
 						if (slave.counter.milk >= V.policies.retirement.milk * 0.8) {
 							if (slave.devotion >= -20) {
-								r.push(`${He}'s <span class="devotion inc">more obedient</span> and <span class="trust inc">more tolerant,</span>`);
+								r.push(`${He}<span class="devotion inc">更顺从</span>且<span class="trust inc">更宽容，</span>`);
 								slave.devotion += 1;
 								slave.trust += 1;
 							} else {
-								r.push(`${He} does ${his} best to <span class="trust inc">stay strong,</span>`);
+								r.push(`${He}做${his} 最好<span class="trust inc">保持坚强,</span>`);
 								slave.trust += 1;
 							}
-							r.push(`since ${he} knows ${he} will be free if ${his} 乳房能多挤出一点奶水。`);
+							r.push(`自从 ${he}知道${he} will be free if ${his} 乳房能多挤出一点奶水。`);
 						}
 					}
 					if (V.policies.retirement.cum > 0) {
 						if (slave.counter.cum >= V.policies.retirement.cum * 0.8) {
 							if (slave.devotion >= -20) {
-								r.push(`${He}'s <span class="devotion inc">more obedient</span> and <span class="trust inc">more tolerant,</span>`);
+								r.push(`${He}<span class="devotion inc">更顺从</span>且<span class="trust inc">更宽容，</span>`);
 								slave.devotion += 1;
 								slave.trust += 1;
 							} else {
-								r.push(`${He} does ${his} best to <span class="trust inc">stay strong,</span>`);
+								r.push(`${He}做${his} 最好<span class="trust inc">保持坚强,</span>`);
 								slave.trust += 1;
 							}
-							r.push(`since ${he} knows ${he} will be free if ${his} 肉棒能多喷出一点精液。`);
+							r.push(`自从 ${he}知道${he} will be free if ${his} 肉棒能多喷出一点精液。`);
 						}
 					}
 					if (V.policies.retirement.births > 0) {
 						if (slave.counter.births >= V.policies.retirement.births * 0.6) {
 							if (slave.devotion >= -20) {
-								r.push(`${He}'s <span class="devotion inc">more obedient</span> and <span class="trust inc">more tolerant,</span>`);
+								r.push(`${He}<span class="devotion inc">更顺从</span>且<span class="trust inc">更宽容，</span>`);
 								slave.devotion += 1;
 								slave.trust += 1;
 							} else {
-								r.push(`${He} does ${his} best to <span class="trust inc">stay strong,</span>`);
+								r.push(`${He}做${his} 最好<span class="trust inc">保持坚强,</span>`);
 								slave.trust += 1;
 							}
-							r.push(`since ${he} knows ${he} 只需再成功孕育几次就能获得自由。`);
+							r.push(`自从 ${he}知道${he} 只需再成功孕育几次就能获得自由。`);
 						}
 					}
 					if (V.policies.retirement.kills > 0) {
 						if (slave.counter.pitKills >= V.policies.retirement.kills * 0.6) {
 							if (slave.devotion >= -20) {
-								r.push(`${He}'s <span class="devotion inc">more obedient</span> and <span class="trust inc">more tolerant,</span>`);
+								r.push(`${He}<span class="devotion inc">更顺从</span>且<span class="trust inc">更宽容，</span>`);
 								slave.devotion += 1;
 								slave.trust += 1;
 							} else {
-								r.push(`${He} does ${his} best to <span class="trust inc">stay strong,</span>`);
+								r.push(`${He}做${his} 最好<span class="trust inc">保持坚强,</span>`);
 								slave.trust += 1;
 							}
-							r.push(`since ${he} 知道在坑里再多杀一点就能赢 ${his} freedom.`);
+							r.push(`自从 ${he} 知道在坑里再多杀一点就能赢 ${his}自由。`);
 						}
 					}
 					if (V.policies.retirement.income > 0) {
 						if ((slave.lifetimeCashIncome - slave.lifetimeCashExpenses) >= V.policies.retirement.income * 0.6) {
 							if (slave.devotion >= -20) {
-								r.push(`${He}'s <span class="devotion inc">more obedient</span> and <span class="trust inc">more tolerant,</span>`);
+								r.push(`${He}<span class="devotion inc">更顺从</span>且<span class="trust inc">更宽容，</span>`);
 								slave.devotion += 1;
 								slave.trust += 1;
 							} else {
-								r.push(`${He} does ${his} best to <span class="trust inc">stay strong,</span>`);
+								r.push(`${He}做${his} 最好<span class="trust inc">保持坚强,</span>`);
 								slave.trust += 1;
 							}
-							r.push(`since ${he} knows ${he} can soon buy ${his} freedom if ${he} continues earning.`);
+							r.push(`因为${he}知道${he}很快就能买回${his}自由，只要${he}继续挣钱。`);
 						}
 					}
 				}
@@ -656,29 +656,29 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 			if (App.EndWeek.saVars.freeSexualEnergy === 3) {
 				r.push(`${He} 从你那里得到很多性关注,`);
 				if (isPlayerLusting()) {
-					r.push(`since you're constantly aroused,`);
+					r.push(`由于你总是处于兴奋状态，`);
 				} else {
 					r.push(`因为你根本没有足够多的专属性玩具供你消遣,`);
 				}
 				r.push(`and this <span class="devotion inc">`);
 				if (slave.devotion > 50) {
-					r.push(`intensifies ${his} love for you.</span>`);
+					r.push(`加剧${his} 对你的爱.</span>`);
 				} else {
-					r.push(`forces ${him} to get used to sex slavery.</span>`);
+					r.push(`迫使${him}逐渐习惯性奴役。</span>`);
 				}
 			} else if (App.EndWeek.saVars.freeSexualEnergy === 2) {
 				r.push(`${He} 从你那里得到一些性关注，因为你没有足够多的专属性玩具供你消遣，而这 <span class="devotion inc">`);
 				if (slave.devotion > 50) {
-					r.push(`builds ${his} closeness to you.</span>`);
+					r.push(`建立 ${his} 与你的亲密关系.</span>`);
 				} else {
-					r.push(`gets ${him} 习惯于做你的性奴。</span>`);
+					r.push(`获得 ${him} 习惯于做你的性奴。</span>`);
 				}
 			} else {
 				r.push(`${He} 偶尔从你那里得到一些性方面的关注，因为你几乎没有足够的专属玩物来供自己消遣, <span class="devotion inc">`);
 				if (slave.devotion > 50) {
-					r.push(`making ${him} feel closer to you.</span>`);
+					r.push(`让 ${him}感觉更接近你。</span>`);
 				} else {
-					r.push(`keeping ${him} aware ${he}'s 是你的性奴。</span>`);
+					r.push(`保持 ${him}知情 ${he}'s 是你的性奴。</span>`);
 				}
 			}
 			slave.devotion += App.EndWeek.saVars.freeSexualEnergy;
@@ -781,52 +781,52 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 			}
 			if (collectiveDevotionEffect === 1) {
 				if (collectiveTrustEffect === 1) {
-					r.push(`自从 ${he}'s ambivalent and fearful, the <span class="devotion inc">collective devotion</span> <span class="trust inc">and trust</span> of your slaves affect ${him} slightly.`);
+					r.push(`自从 ${he}'s 模棱两可且恐惧，<span class="devotion inc">集体奉献</span> <span class="trust inc">和信任</span>你的奴隶会影响 ${him}一点。`);
 				} else if (collectiveTrustEffect === 0) {
-					r.push(`自从 ${he}'s ambivalent about you, the <span class="devotion inc">collective devotion</span> your slaves feel for you affects ${him} slightly.`);
+					r.push(`自从 ${he}'s 对你模棱两可，<span class="devotion inc">集体奉献</span>你的奴隶对你的情感会影响 ${him}一点。`);
 				} else {
-					r.push(`自从 ${he}'s ambivalent about you, the <span class="devotion inc">collective devotion</span> your slaves feel for you affects ${him} slightly, but their <span class="trust dec">general fear</span> affects ${him} too.`);
+					r.push(`自从 ${he}'s 对你模棱两可，<span class="devotion inc">集体奉献</span>你的奴隶对你的情感会影响 ${him}略微，但他们的<span class="trust dec">普遍恐惧</span>会影响${him}也会影响。`);
 				}
 			} else if (collectiveDevotionEffect === 0) {
 				if (collectiveTrustEffect === 1) {
-					r.push(`自从 ${he}'s fearful of you, the <span class="trust inc">collective trust</span> your slaves place in you affects ${him} slightly.`);
+					r.push(`自从 ${he}对你感到恐惧，你奴隶们对你的<span class="trust inc">集体信任</span>会影响${him}一点。`);
 				} else if (collectiveTrustEffect === -1) {
-					r.push(`自从 ${he} doesn't trust you, the <span class="trust dec">collective fear</span> your slaves feel for you affects ${him} slightly.`);
+					r.push(`自从 ${he}不信任你，你奴隶们对你感到的<span class="trust dec">集体恐惧</span>会影响${him}一点。`);
 				}
 			} else {
 				if (collectiveTrustEffect === 1) {
-					r.push(`这 <span class="devotion dec">collective anger</span> your slaves feel reinforces ${his} own feelings, but their <span class="trust inc">collective trust</span> also affects ${him} slightly.`);
+					r.push(`这<span class="devotion dec">集体愤怒</span>你的奴隶们感到的会加强${his}自己的感受，但他们的<span class="trust inc">集体信任</span>也会影响${him}一点。`);
 				} else if (collectiveTrustEffect === 0) {
-					r.push(`这 <span class="devotion dec">collective anger</span> your slaves feel reinforces ${his} own feelings.`);
+					r.push(`这<span class="devotion dec">集体愤怒</span>你的奴隶们感到的会加强${his}自己的感受。`);
 				} else {
-					r.push(`这 <span class="devotion dec">collective anger</span> <span class="trust dec">and fear</span> your slaves feel reinforce ${his} own feelings.`);
+					r.push(`这<span class="devotion dec">集体愤怒</span><span class="trust dec">和恐惧</span>你的奴隶们感到的会加强${his}自己的感受。`);
 				}
 			}
 		}
 		if (assignmentVisible(slave)) {
 			if (V.arcade !== 0 || (V.dairy !== 0 && V.dairyRestraintsSetting >= 2)) {
 				if (slave.devotion <= 95) {
-					r.push(`${He} knows about`);
+					r.push(`${He} 知道`);
 					if (V.arcade !== 0) {
 						if (V.dairy !== 0 && V.dairyRestraintsSetting >= 2) {
-							r.push(`${V.arcadeName} and ${V.dairyName},`);
+							r.push(`${V.arcadeName}和 ${V.dairyName},`);
 						} else {
 							r.push(`${V.arcadeName},`);
 						}
 					} else {
 						r.push(`${V.dairyName},`);
 					}
-					r.push(`and <span class="trust dec">fears</span> that you might send ${him} there.`);
+					r.push(`而且<span class="trust dec">害怕</span>你可能会把${him}送到那里。`);
 					slave.trust -= 1;
 				} else {
-					r.push(`${He} 知道你其他的某些奴隶会遭遇可怕的工业命运，但 ${he} loves you so much that ${he} 尽量不去想这件事。`);
+					r.push(`${He} 知道你其他的某些奴隶会遭遇可怕的工业命运，但 ${he} 爱你到如此程度，以至于 ${he} 尽量不去想这件事。`);
 				}
 			}
 			if (App.EndWeek.saVars.slaveTortured !== "none") {
 				if (!getPersonalAttention(slave.ID, "torture")) {
 					if (canSee(slave) && slave.assignment === Job.FUCKTOY) {
 						if (slave.fetish === Fetish.SADIST) {
-							r.push(`${He} has <span class="devotion inc">fun</span> watching you spend your free time brutalizing a helpless slave. On the other hand, that ${he} could be next was a <span class="trust dec">little worrying.</span>`);
+							r.push(`${He}<span class="devotion inc">觉得</span>看着你花空闲时间虐待一个无助的奴隶很有趣。另一方面，${he}可能是下一个，这<span class="trust dec">有点令人担忧。</span>`);
 							slave.devotion++;
 							slave.trust -= 5;
 						} else {
@@ -844,7 +844,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 								r.push(`${He} can't help but feel a <span class="devotion dec">little jealous</span> 奴隶在你的办公室里被活活打死的`);
 								slave.devotion -= 2;
 							} else {
-								r.push(`What ${(slave.hears === -1) ? "little" : ""} ${he} 他听到从你的办公室里传出来的 <span class="devotion dec">deeply unsettling;</span> 一个遭受如此摧残的奴隶不该如此绝望地乞求更多。`);
+								r.push(`什么 ${(slave.hears === -1) ? "little" : ""} ${he} 他听到从你的办公室里传出来的 <span class="devotion dec">令人极度不安;</span> 一个遭受如此摧残的奴隶不该如此绝望地乞求更多。`);
 								if (slave.hears === -1) {
 									slave.devotion -= 5;
 								} else {
@@ -852,20 +852,20 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 								}
 							}
 						} else if (slave.fetish === Fetish.SADIST) {
-							r.push(`从你的办公室里传出的惊恐声响，给人一种如此 <span class="devotion inc">delightfully sadistic</span> ambiance to your penthouse.`);
+							r.push(`从你的办公室里传出的惊恐声响，给人一种如此 <span class="devotion inc">令人愉快地残忍</span> 的氛围，弥漫在你的公寓里。`);
 							slave.devotion++;
 						} else if (App.EndWeek.saVars.slaveTortured === "love") {
 							r.push(`一个深信不疑的奴隶被残忍殴打时发出的凄厉惨叫在顶层公寓中回荡，足以让人惊骇至极 ${him}.`);
 							if (slave.hears === -1) {
-								r.push(`If only ${he} 能听出实际情况有多糟糕。`);
+								r.push(`如果只${he} 能听出实际情况有多糟糕。`);
 								slave.trust -= 10;
 							} else {
 								slave.trust -= 15;
 							}
 						} else if (App.EndWeek.saVars.slaveTortured === "normal") {
-							r.push(`从你办公室传出的惊恐声响不断 ${him} <span class="trust dec">perpetually on edge.</span>`);
+							r.push(`从你办公室传出的惊恐声响不断 ${him} <span class="trust dec">总是提心吊胆。</span>`);
 							if (slave.hears === -1) {
-								r.push(`If only ${he} 能听出它们实际上有多糟。`);
+								r.push(`如果只${he} 能听出它们实际上有多糟。`);
 								slave.trust -= 5;
 							} else {
 								slave.trust -= 10;
@@ -881,31 +881,31 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 					r.push(`有传言说你喜欢被奴隶上，而且`);
 					if (slave.devotion < -50) {
 						r.push(r.pop() + ",");
-						r.push(`since ${he} is aware of ${his} skill at fucking, ${he} hopes that at some point <span class="defiant inc">you will submit to ${his} ${slave.clit >= 3 ? "clit" : "dick"}</span> and allow ${him} to <span class="devotion dec">vent ${his} anger by ${PC.vagina === -1 ? "buggering" : "screwing"} you mercilessly.</span>`);
+						r.push(`因为${he}知道${his}做爱的本领，${he}希望有朝一日<span class="defiant inc">你会屈服于${his} ${slave.clit >= 3 ? "clit" : "dick"}</span>，并允许${him}<span class="devotion dec">发泄${his}怒火，借${PC.vagina === -1 ? "buggering" : "screwing"}你无情地。</span>`);
 						slave.devotion -= 5;
 						slave.trust += 5;
 					} else if (slave.devotion < 20 && slave.trust > 20) {
-						r.push(`${he} is certain that at some point <span class="trust inc">you will come to ${him} 为了这一辈子难得一遇的性爱。</span>`);
+						r.push(`${he}确信在某个时刻<span class="trust inc">你会来到${him} 为了这一辈子难得一遇的性爱。</span>`);
 						slave.trust += 5;
 					} else if (slave.trust < -20) {
-						r.push(`${he} is <span class="trust dec">terrified</span> 以至于某天你会决定去侵犯 ${his} penis because of ${his} penetrative skill.`);
+						r.push(`${he} 是 <span class="trust dec">惊恐</span> 以至于某天你会决定去侵犯 ${his} penis because of ${his}插刺技巧。`);
 						slave.trust -= 2;
 					} else if (slave.devotion > 95) {
 						r.push(r.pop() + ",");
-						r.push(`although you aren't doing it with ${him}, ${he} worships you anyway.`);
+						r.push(`尽管你没有和${him}做那事，${he}仍然崇拜你。`);
 					} else if (slave.devotion <= 20) {
-						r.push(`<span class="trust inc">${he} is relieved</span> that you haven't chosen ${him} to be your sex toy.`);
+						r.push(`<span class="trust inc">${he}松了一口气</span>，因为你没有选择${him}做你的性玩具。`);
 						slave.trust++;
 					} else {
-						r.push(`${he} doesn't understand <span class="devotion dec">why you don't let ${him} ${PC.vagina === -1 ? "sodomize" : "fuck"} you</span> too.`);
+						r.push(`${he}不明白<span class="devotion dec">为什么你不让${him}${PC.vagina === -1 ? "sodomize" : "fuck"}也</span>你。`);
 						slave.devotion -= 2;
 					}
 				} else if (slave.toyHole === ToyHole.DICK) {
 					if (slave.devotion > 95 && slave.trust > 50) {
-						r.push(`<span class="trust dec">${He} feels guilty</span> 因为自己可能是围绕你的流言的源头。`);
+						r.push(`<span class="trust dec">${He}感到内疚</span>，因为自己可能是围绕你的流言的源头。`);
 						slave.trust -= 5;
 					} else if (slave.devotion < -50) {
-						r.push(`${He} considers <span class="trust inc">you ${his} bitch</span> and <span class="devotion dec">认为你理应承受围绕你的流言。</span>`);
+						r.push(`${He} considers <span class="trust inc">你 ${his} bitch</span> and <span class="devotion dec">认为你理应承受围绕你的流言。</span>`);
 						slave.trust += 5;
 						slave.devotion -= 5;
 					} else if (slave.devotion < -20 && slave.trust > 20) {
@@ -913,7 +913,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 						slave.trust += 2;
 						slave.devotion -= 2;
 					} else if (slave.trust < 20) {
-						r.push(`${He} is <span class="trust dec">worried</span> that you will blame ${him} 关于围绕你的谣言。`);
+						r.push(`${He} 担心你<span class="trust dec">会责怪</span> ${him} 关于围绕你的谣言。`);
 						slave.trust -= 2;
 					} else {
 						r.push(`${He} 假装对你周围的谣言一无所知，因为 <span class="trust inc">${he} is proud</span> 被允许进入你的身体。`);
@@ -926,23 +926,23 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 			r.push(`你的一些奴隶私下议论说你被强奸了。`);
 			if (slave.devotion <= -20) {
 				if (slave.fetish === Fetish.PREGNANCY && canImpreg(V.PC, slave, true, true)) {
-					r.push(`${He} 幻想自己能够做到 ${himself} and <span class="trust inc">put ${slave.counter.PCKnockedUp ? "another" : "a"} bastard in your womb.</span>`);
+					r.push(`${He} 幻想自己能够做到 ${himself} 和 <span class="trust inc">放 ${slave.counter.PCKnockedUp ? "another" : "a"} 子宫里的私生子.</span>`);
 				} else if (slave.fetish === Fetish.DOM || slave.fetish === Fetish.SADIST) {
-					r.push(`${He} 幻想自己能够做到 ${himself}, slowly <span class="trust inc">subduing and dominating you</span> under his power.`);
+					r.push(`${He} 幻想自己能够做到 ${himself}, 慢慢地<span class="trust inc">征服并支配你</span>在他的力量之下。`);
 				} else {
-					r.push(`${He} feels more <span class="trust inc">encouraged to challenge you</span> if given the opportunity.`);
+					r.push(`${He}感到<span class="trust inc">更受鼓舞</span>，如果有机会挑战你。`);
 				}
 				slave.trust += 10;
 			} else if (slave.devotion <= 20) {
-				r.push(`<span class="trust inc">${His} confidence increases</span> because ${he} thinks <span class="devotion dec">${he} 能够利用你的弱点。</span>`);
+				r.push(`<span class="trust inc">${His} 自信增加</span>因为 ${he} 认为<span class="devotion dec">${he} 能够利用你的弱点。</span>`);
 				slave.devotion -= 5;
 				slave.trust +=5;
 			} else if (slave.trust <= 50) {
-				r.push(`${He} feels <span class="trust dec">vulnerable</span> because <span class="devotion dec">${his} ${getWrittenTitle(slave)} can't even protect ${playerPronouns.himself}.</span>`);
+				r.push(`${He}感到<span class="trust dec">脆弱</span>，因为<span class="devotion dec">${his} ${getWrittenTitle(slave)}连${playerPronouns.himself}都保护不了。</span>`);
 				slave.devotion -=5;
 				slave.trust -=5;
 			} else {
-				r.push(`${He} 深知被侵犯是什么滋味，并且 <span class="devotion inc">${he} empathizes with you.</span>`);
+				r.push(`${He} 深知被侵犯是什么滋味，并且 <span class="devotion inc">${he} 理解你。</span>`);
 				slave.devotion++;
 			}
 		}
@@ -956,15 +956,15 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		if (slave.trust >= -20) {
 			if (slave.devotion > 95) {
 				if (slave.trust <= 20) {
-					r.push(`${slave.slaveName} loves you, so ${he} finds ${himself} <span class="trust inc">fearing you a little less.</span>`);
+					r.push(`${slave.slaveName}爱你，所以${he}觉得${himself}<span class="trust inc">没那么害怕你了。</span>`);
 					slave.trust += 1;
 				} else if (slave.trust <= 50) {
-					r.push(`${slave.slaveName} loves you, so ${he} finds ${himself} <span class="trust inc">trusting you a little more.</span>`);
+					r.push(`${slave.slaveName} 爱你，因此 ${he} 觉得 ${himself} <span class="trust inc">更信任你了一点。</span>`);
 					slave.trust += 1;
 				}
 			} else if (slave.devotion > 60) {
 				if (slave.trust <= 20) {
-					r.push(`${slave.slaveName} is devoted to you, so ${he} finds ${himself} <span class="trust inc">fearing you a little less.</span>`);
+					r.push(`${slave.slaveName} 对你忠心耿耿，因此 ${he} 觉得 ${himself} <span class="trust inc">对你的畏惧少了一点。</span>`);
 					slave.trust += 1;
 				}
 			} else if (slave.devotion < -50) {
@@ -972,28 +972,28 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 					r.push(`${slave.slaveName} 恨你，但也不怕你, <span class="defiant inc">bolstering ${his} 不服从。</span>`);
 					slave.trust += 5;
 				} else {
-					r.push(`${slave.slaveName} hates you, so ${he} finds ${himself} <span class="trust dec">trusting you a little less.</span>`);
+					r.push(`${slave.slaveName} 恨你，因此 ${he} 觉得 ${himself} <span class="trust dec">对你的信任少了一点。</span>`);
 					slave.trust -= 2;
 				}
 			}
 		}
 		if (slave.trust > 95) {
 			if (slave.devotion < -20) {
-				r.push(`${slave.slaveName} feels no threat from you, so ${he} finds it easy to <span class="devotion dec">express ${his} hatred of you.</span>`);
+				r.push(`${slave.slaveName} 感觉不到你的威胁，因此 ${he} 很容易 <span class="devotion dec">表达 ${his}对你的憎恨。</span>`);
 				slave.devotion -= 10;
 			} else if (slave.devotion <= 20) {
-				r.push(`${slave.slaveName} trusts you implicitly, so ${he} finds ${himself} <span class="devotion inc">hating you a little less.</span>`);
+				r.push(`${slave.slaveName} 无条件信任你，因此 ${he} 觉得 ${himself} <span class="devotion inc">对你的憎恨少了一点。</span>`);
 				slave.devotion += 1;
 			} else if (slave.devotion <= 50) {
-				r.push(`${slave.slaveName} trusts you implicitly, so ${he} finds ${himself} <span class="devotion inc">liking you a little more.</span>`);
+				r.push(`${slave.slaveName} 无条件信任你，因此 ${he} 觉得 ${himself} <span class="devotion inc">更喜欢你了一点。</span>`);
 				slave.devotion += 1;
 			}
 		} else if (slave.trust > 50) {
 			if (slave.devotion < -20) {
-				r.push(`${slave.slaveName} 觉得你没有威胁，因此很容易 ${him} to <span class="devotion dec">defy you.</span>`);
+				r.push(`${slave.slaveName} 觉得你没有威胁，因此很容易 ${him} 与 <span class="devotion dec">违抗你.</span>`);
 				slave.devotion -= 5;
 			} else if (slave.devotion <= 20) {
-				r.push(`${slave.slaveName} trusts you, so ${he} finds ${himself} <span class="devotion inc">hating you a little less.</span>`);
+				r.push(`${slave.slaveName} 信任你，因此 ${he} 觉得 ${himself} <span class="devotion inc">对你的憎恨少了一点。</span>`);
 				slave.devotion += 1;
 			}
 		} else if (slave.trust < -50) {
@@ -1020,13 +1020,13 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 	function statRebounding(slave) {
 		if (slave.tankBaby > 0) {
 			if (slave.devotion <= 95) {
-				r.push(`The tank's imprinting systems left a <span class="devotion inc">deep, subconscious`);
+				r.push(`培养槽的印刻系统留下了一种 <span class="devotion inc">深层的、潜意识的`);
 				if (slave.tankBaby === 2) {
 					r.push(`need`);
 				} else {
 					r.push(`desire`);
 				}
-				r.push(`</span> to serve ${his} owner.`);
+				r.push(`</span> 服务 ${his} 所有者。`);
 				slave.devotion += 2;
 			}
 		} else if (V.menstruation) {
@@ -1046,14 +1046,14 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		if (slave.sexualQuirk === SexualQuirk.UNFLINCHING) {
 			if (slave.devotion <= 95) {
 				if (slave.devotion < slave.oldDevotion) {
-					r.push(`${His} unflinching nature leads ${him} 去忘掉一些不愉快的事情 ${he}'s experienced this week, <span class="devotion inc">reducing their impact on ${his} feelings about you.</span>`);
+					r.push(`${His}不屈不挠的本性引导${him} 去忘掉一些不愉快的事情 ${he}'s experienced this week, <span class="devotion inc">reducing their impact on ${his}对你的感觉.</span>`);
 					slave.devotion += Math.trunc((slave.oldDevotion - slave.devotion) / 2);
 				}
 			}
 		} else if (slave.health.tired > 30) {
 			if (slave.devotion <= 50) {
 				if (slave.devotion < slave.oldDevotion) {
-					r.push(`对⟦0⟧做过的一些不那么令人愉快的事 ${him} this week slip ${his} tired mind, <span class="devotion inc">reducing their impact on ${his} feelings about you.</span>`);
+					r.push(`对做过的一些不那么令人愉快的事 ${him} 本周滑动 ${his}疲惫的头脑，<span class="devotion inc">减少其影响于${his} feelings about you.</span>`);
 					slave.devotion += Math.trunc((slave.oldDevotion - slave.devotion) / 4);
 				}
 			}
@@ -1061,7 +1061,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		if (slave.health.tired > 30) {
 			if (slave.trust >= -50) {
 				if (slave.trust < slave.oldTrust) {
-					r.push(`在 ${his} tired state, ${he} begins to recall things as <span class="trust dec">比实际情况更糟。</span>`);
+					r.push(`在 ${his} 疲劳状态， ${he}开始回忆起的事情比<span class="trust dec">实际情况更糟。</span>`);
 					slave.trust -= Math.trunc((slave.oldTrust - slave.trust) / 2);
 				}
 			}
@@ -1069,33 +1069,33 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 
 		// CAPS ON DEVOTION GAIN
 		if (slave.tankBaby === 1) {
-			r.push(`The incubation facility conditioned ${his} mind for total subservience to ${his} owner; ${he} cannot resist ${his} progress.`);
+			r.push(`孵化设施对${his}的思维进行了彻底服从${his} owner; ${he}的思维无法抵抗${his}的进步。`);
 		} else if (slave.tankBaby === 2) {
-			r.push(`The incubation facility conditioned ${his} mind for total reverence of ${his} owner; ${he} cannot resist ${his} progress.`);
+			r.push(`The incubation facility conditioned ${his}的思维进行了彻底崇敬${his} owner; ${he} cannot resist ${his} progress.`);
 		} else if (slave.devotion >= -20) {
 			if (slave.devotion >= (slave.oldDevotion + 5)) {
 				if (V.arcologies[0].FSChattelReligionist >= random(1, 100)) {
-					r.push(`The natural resilience of ${his} 心灵被⟦0⟧中无处不在的信仰与奴役的结合所征服 ${V.arcologies[0].name}, and ${he} does not resist ${his} 沿着通往完全臣服的道路前进。`);
+					r.push(`的自然韧性${his} 心灵被中无处不在的信仰与奴役的结合所征服 ${V.arcologies[0].name}, and ${he}不会抵抗${his} 沿着通往完全臣服的道路前进。`);
 				} else if (gettingPersonalAttention) {
 					r.push(`${He} 本周对你产生了如此多的敬意，以至于 ${his} 自然的反应是稍有反弹，但既然你给予了 ${him} 个人关注，你的魅力气场阻止了这一点。`);
 				} else if (slave.devotion < 95) {
-					r.push(`So many things served to drive ${him} into subservience this week that ${his} mind <span class="devotion dec">rebounds a little.</span>`);
+					r.push(`本周有太多事情驱使 ${him} 屈服顺从，以至于 ${his} 的内心 <span class="devotion dec">回弹了一些。</span>`);
 					slave.devotion = (slave.oldDevotion + 5);
 				}
 			}
 		} else {
 			if (slave.devotion >= (slave.oldDevotion + 5)) {
 				if (slave.behavioralFlaw === BehavioralFlaw.ARROGANT) {
-					r.push(`不过 ${he} made progress this week, <span class="devotion dec">it is limited by ${his} arrogance.</span>`);
+					r.push(`不过 ${he} 本周取得了进展，<span class="devotion dec">但受到 ${his} 骄傲.</span>`);
 					slave.devotion = (slave.oldDevotion + 5);
 				} else if (slave.behavioralFlaw === BehavioralFlaw.BITCHY && canTalk(slave)) {
-					r.push(`不过 ${he} made progress this week, <span class="devotion dec">it is limited by the independence ${he} 通过冷嘲热讽重新获得。</span>`);
+					r.push(`不过 ${he} 本周取得了进展，<span class="devotion dec">但受到独立性的限制 ${he} 通过冷嘲热讽重新获得。</span>`);
 					slave.devotion = (slave.oldDevotion + 5);
 				} else if (slave.behavioralFlaw === BehavioralFlaw.DEVOUT) {
-					r.push(`不过 ${he} made progress this week, <span class="devotion dec">it is limited by the independence ${he} regains through reliance on ${his} faith.</span>`);
+					r.push(`不过 ${he} made progress this week, <span class="devotion dec">it is limited by the independence ${he} 通过依赖于 ${his} 信仰.</span>`);
 					slave.devotion = (slave.oldDevotion + 5);
 				} else if (slave.behavioralFlaw === BehavioralFlaw.LIBERATED) {
-					r.push(`不过 ${he} made progress this week, <span class="devotion dec">it is limited by the independence ${he} retains due to ${his} 认为这是错误的道德信念。</span>`);
+					r.push(`不过 ${he} made progress this week, <span class="devotion dec">it is limited by the independence ${he} 由于 ${his} 认为这是错误的道德信念。</span>`);
 					slave.devotion = (slave.oldDevotion + 5);
 				}
 			}
@@ -1104,21 +1104,21 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		// CAPS ON TRUST GAIN
 		const trustCap = slave.oldTrust + 5;
 		if (slave.tankBaby === 1) {
-			r.push(`Any natural doubts ${he} has are overcome by ${his} conditioning in the incubation facility; ${he} cannot resist trusting ${his} owner.`);
+			r.push(`任何自然的疑虑 ${he} 都被克服了 ${his} conditioning in the incubation facility; ${he} 无法抗拒地信任 ${his} owner.`);
 		} else if (slave.trust >= trustCap) {
 			if (slave.trust >= -20) {
 				if (slave.devotion < -20 && slave.trust > 20) {
-					r.push(`Any doubts ${he} harbors are overcome by ${his} faith in ${himself}, and ${he} 决定认定你毫无威胁。`);
+					r.push(`任何疑虑 ${he} 都被克服了 ${his} 对 ${himself}, and ${he} 决定认定你毫无威胁。`);
 				} else if (V.arcologies[0].FSChattelReligionist >= random(1, 100)) {
-					r.push(`Any natural doubts ${he} harbors are overcome by ${his} belief in Chattel Religionism, and ${he} does not resist ${his} 在通往完全信任你的道路上取得了进展。`);
+					r.push(`Any natural doubts ${he} harbors are overcome by ${his} 对人畜宗教主义的信念，和 ${he} does not resist ${his} 在通往完全信任你的道路上取得了进展。`);
 				} else if (gettingPersonalAttention) {
-					r.push(`${He} 本周对你产生了如此多的信任，以至于 ${his} natural reaction is to doubt ${himself}, but since you're giving ${him} personal attention, ${he} decides to trust ${his} understanding of your will.`);
+					r.push(`${He} 本周对你产生了如此多的信任，以至于 ${his}自然的反应是怀疑${himself},但既然你给予${him}个人的关注, ${he}决定信任${his}对你的意志的理解。`);
 				} else if (slave.trust < 95) {
-					r.push(`${He} 本周对你产生了如此多的信任，以至于 ${he} <span class="trust dec">draws back a little</span> out of self-doubt.`);
+					r.push(`${He} 本周对你产生了如此多的信任，以至于 ${he}<span class="trust dec">因自我怀疑而退缩了一点</span>。`);
 					slave.trust = trustCap;
 				}
 			} else if (slave.behavioralFlaw === BehavioralFlaw.ODD && slave.collar !== "shock punishment") {
-				r.push(`不过 ${he} made progress this week, <span class="trust dec">it is limited by ${his} preoccupation with ${his} own oddities.</span>`);
+				r.push(`不过 ${he}本周有所进展, <span class="trust dec">但它受到 ${his}分心于 ${his} 你独特的特质。</span>`);
 				slave.trust = trustCap;
 			}
 		}
@@ -1132,7 +1132,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 		let energyPlus = 0;
 
 		if (slave.devotion > 100 && slave.trust > 100) {
-			r.push(`${His} perfect devotion and trust <span class="reputation inc">improve your reputation.</span>`);
+			r.push(`${His} 完美的忠诚与信任 <span class="reputation inc">提升了你的声望。</span>`);
 			repX(10 * (slave.devotion - 100), "slavesViewOfPC", slave);
 			repX(10 * (slave.trust - 100), "slavesViewOfPC", slave);
 			if (slave.energy <= 50 && App.Utils.sexAllowed(slave, PC)) {
@@ -1147,7 +1147,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				} else if (slave.energy <= 50 && App.Utils.sexAllowed(slave, PC)) {
 					energyPlus += Math.trunc(slave.devotion - 100);
 				} else {
-					r.push(`${His} extreme devotion <span class="reputation inc">improved your reputation.</span>`);
+					r.push(`${His} 极度的忠诚 <span class="reputation inc">提升了你的声望。</span>`);
 					repX(10 * (slave.devotion - 100), "slavesViewOfPC", slave);
 				}
 				slave.devotion = 100;
@@ -1160,12 +1160,12 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				if (slave.devotion < 100 && slave.devotion > 20) {
 					slave.devotion += Math.trunc(slave.trust - 100);
 				} else if (slave.devotion < -20) {
-					r.push(`${His} blatant disregard for your rule <span class="reputation dec">damages your reputation.</span>`);
+					r.push(`${His} 公然无视你的统治 <span class="reputation dec">损害了你的声望。</span>`);
 					repX(-30 * (slave.trust - 100), "slavesViewOfPC", slave);
 				} else if (slave.energy <= 50 && App.Utils.sexAllowed(slave, PC)) {
 					energyPlus += Math.trunc(slave.trust - 100);
 				} else {
-					r.push(`${His} extreme trust <span class="reputation inc">improved your reputation.</span>`);
+					r.push(`${His} 极度的信任 <span class="reputation inc">提升了你的声望。</span>`);
 					repX(10 * (slave.trust - 100), "slavesViewOfPC", slave);
 				}
 				slave.trust = 100;
@@ -1176,34 +1176,34 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 			}
 		}
 		if (energyPlus > 0) {
-			r.push(`${His} confidence in ${his} sexuality <span class="libido inc">improved ${his} low sex drive.</span>`);
+			r.push(`${His} 对 ${his} 性能力的信心 <span class="libido inc">改善了 ${his} 的低性欲。</span>`);
 			slave.energy += energyPlus;
 		}
 		if (slave.devotion > 95) {
-			r.push(`${slave.slaveName}'s <span class="devotion worship">worshipfulness is beyond improvement,</span> and ${his}`);
+			r.push(`${slave.slaveName}'s <span class="devotion worship">虔诚已无可提升，</span>且 ${his}`);
 		} else if (slave.devotion > 50) {
 			if (slave.devotion > slave.oldDevotion) {
-				r.push(`${slave.slaveName}'s <span class="devotion accept">devotion increased</span> and ${his}`);
+				r.push(`${slave.slaveName}'s <span class="devotion accept">忠诚增加</span>，并且 ${his}`);
 			} else if (slave.devotion === slave.oldDevotion) {
-				r.push(`${slave.slaveName}'s <span class="devotion ambivalent">devotion did not change</span> and ${his}`);
+				r.push(`${slave.slaveName} 的 <span class="devotion ambivalent">忠诚没有变化</span>，并且 ${his}`);
 			} else {
-				r.push(`${slave.slaveName}'s <span class="devotion resistant">devotion dropped</span> and ${his}`);
+				r.push(`${slave.slaveName}'s <span class="devotion resistant">忠诚下降</span>，并且 ${his}`);
 			}
 		} else if (slave.devotion >= -20) {
 			if (slave.devotion > slave.oldDevotion) {
-				r.push(`${slave.slaveName}'s <span class="devotion inc">regard for you increased</span> and ${his}`);
+				r.push(`${slave.slaveName} 的 <span class="devotion inc">对你的好感增加</span>，并且 ${his}`);
 			} else if (slave.devotion === slave.oldDevotion) {
-				r.push(`${slave.slaveName}'s <span class="noteworthy">regard for you did not change</span> and ${his}`);
+				r.push(`${slave.slaveName}的<span class="noteworthy">对你的好感没有变化</span>，并且${his}`);
 			} else {
-				r.push(`${slave.slaveName}'s <span class="devotion dec">regard for you dropped</span> and ${his}`);
+				r.push(`${slave.slaveName}的<span class="devotion dec">对你的好感下降</span>，并且${his}`);
 			}
 		} else {
 			if (slave.devotion > slave.oldDevotion) {
-				r.push(`${slave.slaveName}'s <span class="devotion inc">resistance dropped</span> and ${his}`);
+				r.push(`${slave.slaveName}'s <span class="devotion inc">抗拒下降</span>，并且 ${his}`);
 			} else if (slave.devotion === slave.oldDevotion) {
-				r.push(`${slave.slaveName}'s <span class="noteworthy">resistance did not change</span> and ${his}`);
+				r.push(`${slave.slaveName}的<span class="noteworthy">抗拒没有变化</span>，并且${his}`);
 			} else {
-				r.push(`${slave.slaveName}'s <span class="devotion dec">resistance increased</span> and ${his}`);
+				r.push(`${slave.slaveName}'s <span class="devotion dec">抗性增加</span>和 ${his}`);
 			}
 		}
 		if (slave.devotion < -20) {
@@ -1211,9 +1211,9 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				r.push(`<span class="defiant full">对你的恐惧已不复存在。</span>`);
 			} else if (slave.trust > 20) {
 				if (slave.trust > 20 && slave.trust > slave.oldTrust) {
-					r.push(`<span class="defiant inc">fear of you</span> dropped this week.`);
+					r.push(`<span class="defiant inc">对你的恐惧</span>本周下降了。`);
 				} else if (slave.trust > 20 && slave.trust === slave.oldTrust) {
-					r.push(`<span class="noteworthy">fear did not change</span> this week.`);
+					r.push(`<span class="noteworthy">的恐惧</span>本周没有变化。`);
 				} else {
 					r.push(`<span class="improvement">fear increased</span> this week.`);
 				}
@@ -1221,7 +1221,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				if (slave.trust > slave.oldTrust) {
 					r.push(`<span class="mediumaquamarine">fear dropped</span> this week.`);
 				} else if (slave.trust === slave.oldTrust) {
-					r.push(`<span class="noteworthy">fear did not change</span> this week.`);
+					r.push(`<span class="noteworthy">的恐惧</span>本周没有变化。`);
 				} else {
 					r.push(`<span class="trust dec">fear increased</span> this week.`);
 				}
@@ -1233,7 +1233,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				if (slave.trust > 20 && slave.trust > slave.oldTrust) {
 					r.push(`<span class="trust inc">trust improved</span> this week.`);
 				} else if (slave.trust > 20 && slave.trust === slave.oldTrust) {
-					r.push(`<span class="noteworthy">trust did not change</span> this week.`);
+					r.push(`<span class="noteworthy">的信任</span>本周没有变化。`);
 				} else {
 					r.push(`<span class="trust dec">trust dropped</span> this week.`);
 				}
@@ -1241,7 +1241,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 				if (slave.trust > slave.oldTrust) {
 					r.push(`<span class="trust inc">fear dropped</span> this week.`);
 				} else if (slave.trust === slave.oldTrust) {
-					r.push(`<span class="noteworthy">fear did not change</span> this week.`);
+					r.push(`<span class="noteworthy">的恐惧</span>本周没有变化。`);
 				} else {
 					r.push(`<span class="trust dec">fear increased</span> this week.`);
 				}
@@ -1299,7 +1299,7 @@ App.SlaveAssignment.devotion = function saDevotion(slave) {
 			}
 		}
 		if (V.debugMode) {
-			r.push(`(Devotion: ${slave.devotion - slave.oldDevotion}; Trust: ${slave.trust - slave.oldTrust})`);
+			r.push(`(虔诚: ${slave.devotion - slave.oldDevotion}; Trust: ${slave.trust - slave.oldTrust})`);
 		}
 	}
 

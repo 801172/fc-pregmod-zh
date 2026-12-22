@@ -4,13 +4,13 @@
 App.FSConformance = function() {
 	/** @type {Record<FC.FSHumanDevelopmentVector, [FC.FutureSocietyDeco, FC.FutureSocietyDeco]>} */
 	const decosForVector = {
-		[FSHumanVector.AGE]: ['Maturity Preferentialist', 'Youth Preferentialist'],
-		[FSHumanVector.HEIGHT]: ['Statuesque Glorification', 'Petite Admiration'],
-		[FSHumanVector.WEIGHT]: ['Hedonistic', 'Physical Idealist'],
-		[FSHumanVector.MODIFICATIONS]: ['Transformation Fetishist', 'Body Purist'],
-		[FSHumanVector.ASSETS]: ['Asset Expansionist', 'Slimness Enthusiast'],
-		[FSHumanVector.INTELLIGENCE]: ['Slave Professionalism', 'Intellectual Dependency'],
-		[FSHumanVector.GENDER]: ['Gender Radicalist', 'Gender Fundamentalist'],
+		[FSHumanVector.AGE]: ['成熟优先主义者', '青年优先主义者'],
+		[FSHumanVector.HEIGHT]: ['高挑健美颂扬', '娇小崇拜'],
+		[FSHumanVector.WEIGHT]: ['Hedonistic', '身体理想主义者'],
+		[FSHumanVector.MODIFICATIONS]: ['变形癖好者', '身体纯粹主义者'],
+		[FSHumanVector.ASSETS]: ['资产扩张主义者', '苗条爱好者'],
+		[FSHumanVector.INTELLIGENCE]: ['奴隶职业化', '智力依赖'],
+		[FSHumanVector.GENDER]: ['性别激进主义者', '性别原教旨主义者'],
 		[FSHumanVector.BREEDING]: ['Repopulationist', 'Eugenics'],
 		[FSHumanVector.LIFE_QUALITY]: ['Paternalist', 'Degradationist'],
 	};

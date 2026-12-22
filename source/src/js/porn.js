@@ -75,7 +75,7 @@ App.Porn.Genre = {};
 
 App.Porn.Genre.neglectful = {
 	fameVar: "neglectful",
-	fameName: "orgasm denial",
+	fameName: "禁欲",
 	focusName: "neglectful",
 	type: App.Porn.GenreType.paraphilia,
 	prestigeDesc1: "成千上万的人享受过 $him 无视 $his 自身快感的景象",
@@ -93,8 +93,8 @@ App.Porn.Genre.neglectful = {
 
 App.Porn.Genre.cumAddict = {
 	fameVar: "cumAddict",
-	fameName: "cum addiction",
-	focusName: "cum addict",
+	fameName: "性瘾",
+	focusName: "瘾君子",
 	type: App.Porn.GenreType.paraphilia,
 	prestigeDesc1: "数千人曾享受观看$him为了精液做任何事。",
 	prestigeDesc2: "$His 许多粉丝喜欢看到 $him 为了精液做任何事",
@@ -111,14 +111,14 @@ App.Porn.Genre.cumAddict = {
 
 App.Porn.Genre.analAddict = {
 	fameVar: "analAddict",
-	fameName: "anal addiction",
-	focusName: "anal addict",
+	fameName: "肛交成瘾",
+	focusName: "肛交成瘾",
 	type: App.Porn.GenreType.paraphilia,
 	prestigeDesc1: "成千上万的人乐于看 $him 为了 $his 屁眼里的鸡巴而做任何事",
 	prestigeDesc2: "$His 的许多粉丝喜欢看 $him 为了让阴茎插进 $his 的屁股而做任何事",
 	prestigeDesc3: "数以百万计的人对 $his 熟悉的肛门景象非常了解",
 	// eslint-disable-next-line jsdoc/require-jsdoc
-	hitText: function(slave) { return `${getPronouns(slave).His} 对于把东西往 ${getPronouns(slave).his} 肛门里塞的极度痴迷让 ${getPronouns(slave).him} 受到喜欢 hardcore 肛交的观众热烈欢迎。`; },
+	hitText: function(slave) { return `${getPronouns(slave).His} 对于把东西往 ${getPronouns(slave).his} 肛门里塞的极度痴迷让 ${getPronouns(slave).him} 受到喜欢重口味肛交的观众热烈欢迎。`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	trinketShotDesc: function(slave) { return `展示${getPronouns(slave).him}被一系列巨大的阴茎插入${getPronouns(slave).his}的肛门。`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
@@ -130,7 +130,7 @@ App.Porn.Genre.analAddict = {
 App.Porn.Genre.attentionWhore = {
 	fameVar: "attentionWhore",
 	fameName: "exhibition",
-	focusName: "attention whore",
+	focusName: "寻求关注者",
 	type: App.Porn.GenreType.paraphilia,
 	prestigeDesc1: "成千上万的人乐于看$him为博关注不惜一切",
 	prestigeDesc2: "$His许多粉丝喜欢看$him为了博取关注而做任何事",
@@ -147,8 +147,8 @@ App.Porn.Genre.attentionWhore = {
 
 App.Porn.Genre.breastGrowth = {
 	fameVar: "breastGrowth",
-	fameName: "breast expansion",
-	focusName: "breast growth",
+	fameName: "乳房增大",
+	focusName: "乳房增长",
 	type: App.Porn.GenreType.paraphilia,
 	prestigeDesc1: "数千人享受追踪$his乳房的成长",
 	prestigeDesc2: "$His众多粉丝很喜欢看$his的胸部越来越大。",
@@ -183,7 +183,7 @@ App.Porn.Genre.abusive = {
 
 App.Porn.Genre.malicious = {
 	fameVar: "malicious",
-	fameName: "sexual torture",
+	fameName: "性虐待",
 	focusName: "malicious",
 	type: App.Porn.GenreType.paraphilia,
 	prestigeDesc1: "成千上万的人享受过 $him 因 $he 造成的痛苦而高潮",
@@ -201,8 +201,8 @@ App.Porn.Genre.malicious = {
 
 App.Porn.Genre.selfHating = {
 	fameVar: "selfHating",
-	fameName: "self hating",
-	focusName: "self hating",
+	fameName: "自我憎恨",
+	focusName: "自我憎恨",
 	type: App.Porn.GenreType.paraphilia,
 	prestigeDesc1: "成千上万的人享受过观看 $him 愉快地受苦",
 	prestigeDesc2: "$His 许多粉丝很享受 $his 的痛苦",
@@ -389,7 +389,7 @@ App.Porn.Genre.masochist = {
 
 App.Porn.Genre.pregnancy = {
 	fameVar: "pregnancy",
-	fameName: "pregnancy fetish",
+	fameName: "怀孕癖",
 	focusName: "pregnancy",
 	type: App.Porn.GenreType.fetish,
 	prestigeDesc1: "成千上万的人享受过 $his 对怀孕的喜爱",
@@ -507,7 +507,7 @@ App.Porn.Genre.loli = {
 
 App.Porn.Genre.gainer = {
 	fameVar: "gainer",
-	fameName: "weight gain",
+	fameName: "体重增加",
 	focusName: "gainer",
 	type: App.Porn.GenreType.general,
 	prestigeDesc1: "成千上万的人享受过 $him 进食并增重的景象",
@@ -525,7 +525,7 @@ App.Porn.Genre.gainer = {
 
 App.Porn.Genre.stud = {
 	fameVar: "stud",
-	fameName: "big dick",
+	fameName: "大阴茎",
 	focusName: "stud",
 	type: App.Porn.GenreType.general,
 	prestigeDesc1: "数千人享受观看$his勃起的场面",
@@ -621,7 +621,7 @@ App.Porn.Genre.fucker = {
 
 App.Porn.Genre.clitFucker = {
 	fameVar: "clitFucker",
-	fameName: "clitoral penetrative",
+	fameName: "阴蒂穿透",
 	focusName: "dickclit",
 	type: App.Porn.GenreType.general,
 	prestigeDesc1: "成千上万的人都曾享受过观看$him用仅有的$his阴蒂钻入阴道和肛门的场面。",
@@ -642,7 +642,7 @@ App.Porn.Genre.clitFucker = {
 App.Porn.Genre.deepThroat = {
 	fameVar: "deepThroat",
 	fameName: "deepthroat",
-	focusName: "gagfuck queen",
+	focusName: " gagfuck 皇后",
 	type: App.Porn.GenreType.quirk,
 	prestigeDesc1: "成千上万的人喜欢$he被深喉时发出的声音",
 	prestigeDesc2: "$His的许多粉丝喜欢听$he被深喉时发出的声音",
@@ -652,7 +652,7 @@ App.Porn.Genre.deepThroat = {
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	trinketShotDesc: function(slave) { return `展示${getPronouns(slave).him}被口交`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
-	valid: function(slave) { return slave.sexualQuirk === "gagfuck queen"; },
+	valid: function(slave) { return slave.sexualQuirk ==="gagfuck queen"; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	uiName: function() { return capFirstChar(this.focusName); }
 };
@@ -660,7 +660,7 @@ App.Porn.Genre.deepThroat = {
 App.Porn.Genre.struggleFuck = {
 	fameVar: "struggleFuck",
 	fameName: "unwilling",
-	focusName: "strugglefuck queen",
+	focusName: "挣扎 皇后",
 	type: App.Porn.GenreType.quirk,
 	prestigeDesc1: "成千上万的人享受过 $he 在性爱中挣扎的样子",
 	prestigeDesc2: "$His众多粉丝很享受$he在性爱中挣扎得多么完美。",
@@ -677,8 +677,8 @@ App.Porn.Genre.struggleFuck = {
 
 App.Porn.Genre.painal = {
 	fameVar: "painal",
-	fameName: "hardcore anal",
-	focusName: "painal queen",
+	fameName: "硬核肛交",
+	focusName: "疼痛 皇后",
 	type: App.Porn.GenreType.quirk,
 	prestigeDesc1: "成千上万的人喜欢看$his的屁眼被撑到极限",
 	prestigeDesc2: "$His的许多粉丝喜欢看$his的后穴被撑到极限",
@@ -731,7 +731,7 @@ App.Porn.Genre.romantic = {
 
 App.Porn.Genre.pervert = {
 	fameVar: "pervert",
-	fameName: "really perverted",
+	fameName: "非常变态",
 	focusName: "perverted",
 	type: App.Porn.GenreType.quirk,
 	prestigeDesc1: "成千上万的人享受过 $his 最变态的癖好",
@@ -758,7 +758,7 @@ App.Porn.Genre.caring = {
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	hitText: function(slave) { return `${getPronouns(slave).His} sincere devotion to ${getPronouns(slave).his} 伴侣的快感吸引了那些喜欢看情侣做爱的观众。`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
-	trinketShotDesc: function(slave) { return `showing ${getPronouns(slave).him} bringing ${getPronouns(slave).his} partner to orgasm`; },
+	trinketShotDesc: function(slave) { return `展示${getPronouns(slave).him}让${getPronouns(slave).his}伴侣达到高潮`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	valid: function(slave) { return slave.sexualQuirk === "caring"; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
@@ -770,13 +770,13 @@ App.Porn.Genre.unflinching = {
 	fameName: "unspeakable",
 	focusName: "unflinching",
 	type: App.Porn.GenreType.quirk,
-	prestigeDesc1: "Thousands have enjoyed $他愿意做那些在体面场合不便重复提及的事",
-	prestigeDesc2: "$His many fans relish $他愿意做任何事，什么都愿意做",
-	prestigeDesc3: "Millions are intimately familiar with $他愿意做那些在体面场合不便重复提及的事",
+	prestigeDesc1: "Thousands have enjoyed $his",
+	prestigeDesc2: "他的许多粉丝都喜欢他愿意做任何事，什么都愿意做",
+	prestigeDesc3: "Millions are intimately familiar with $his",
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	hitText: function(slave) { return `${getPronouns(slave).His} 愿意做任何事的态度，会吸引那些喜欢绝不该向他人提起的行为的人。`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
-	trinketShotDesc: function(slave) { return `showing ${getPronouns(slave).him} doing something unmentionable`; },
+	trinketShotDesc: function(slave) { return `展示${getPronouns(slave).him}做某件难以启齿的事`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	valid: function(slave) { return slave.sexualQuirk === "unflinching"; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
@@ -785,16 +785,16 @@ App.Porn.Genre.unflinching = {
 
 App.Porn.Genre.sizeQueen = {
 	fameVar: "sizeQueen",
-	fameName: "huge insertion",
-	focusName: "size queen",
+	fameName: "巨大的插入",
+	focusName: "尺寸 皇后",
 	type: App.Porn.GenreType.quirk,
 	prestigeDesc1: "Thousands have enjoyed the sight of $his holes filled to their limits",
-	prestigeDesc2: "$他的众多粉丝热衷于看到 $his holes filled to their limits",
-	prestigeDesc3: "数百万人都对……的景象十分熟悉 $his holes filled to their limits",
+	prestigeDesc2: "他的众多粉丝热衷于看到他的洞被填到极限",
+	prestigeDesc3: "数百万人都对……的景象十分熟悉 $他的洞穴被填到极限",
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	hitText: function(slave) { return `${getPronouns(slave).His} 一心要把尽可能最大的东西塞进 ${getPronouns(slave).his} 孔洞吸引了那些对巨型插入感兴趣的观众。`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
-	trinketShotDesc: function(slave) { return `showing ${getPronouns(slave).his} belly bulging from within`; },
+	trinketShotDesc: function(slave) { return `展示${getPronouns(slave).his}从内部鼓起的腹部`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	valid: function(slave) { return slave.sexualQuirk === "size queen"; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
@@ -809,16 +809,16 @@ App.Porn.Genre.general = {
 	focusName: "porn",
 	type: App.Porn.GenreType.generic,
 	prestigeDesc1: "Thousands have enjoyed the sight of $him being used",
-	prestigeDesc2: "$他的众多粉丝热衷于看到 $him being used",
+	prestigeDesc2: "他的众多粉丝热衷于看到他被使用",
 	prestigeDesc3: "数百万人都对……的景象十分熟悉 $him mid-coitus",
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	hitText: function(slave) { return ``; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
-	trinketShotDesc: function(slave) { return `showing ${getPronouns(slave).him} mid-coitus`; },
+	trinketShotDesc: function(slave) { return `展示${getPronouns(slave).him}正在性交`; },
 	// eslint-disable-next-line jsdoc/require-jsdoc
 	valid: function(slave) { return true; /* anyone can do generic porn */ },
 	// eslint-disable-next-line jsdoc/require-jsdoc
-	uiName: function() { return "Smut is smut"; }
+	uiName: function() { return "色情就是色情"; }
 };
 
 /**
@@ -864,7 +864,7 @@ App.Porn.getGenresByType = function(type) {
 App.Porn.genreChoiceLinks = function(slave, callback) {
 	let makeLink = (genre) => {
 		if (slave.porn.focus === genre.focusName) {
-			return App.UI.DOM.disabledLink(genre.uiName(), [`Current focus`]);
+			return App.UI.DOM.disabledLink(genre.uiName(), [`当前焦点`]);
 		} else {
 			return App.UI.DOM.link(genre.uiName(), (s, g) => {
 				s.porn.focus = g.focusName;
@@ -876,9 +876,9 @@ App.Porn.genreChoiceLinks = function(slave, callback) {
 	};
 	let links = this.getAllGenres().filter((g) => g.valid(slave)).map(makeLink);
 	if (slave.porn.focus === "none") {
-		links.push(App.UI.DOM.disabledLink("No focus", [`Already has no focus`]));
+		links.push(App.UI.DOM.disabledLink("无焦点", [`已经没有焦点`]));
 	} else {
-		links.push(App.UI.DOM.link("No focus", (s) => {
+		links.push(App.UI.DOM.link("无焦点", (s) => {
 			s.porn.focus = "none";
 			if (callback) {
 				callback(s);

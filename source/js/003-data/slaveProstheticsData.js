@@ -191,7 +191,7 @@ App.Data.prosthetics = {
 		costs: 15000
 	},
 	combatT2: {
-		name: `战斗尾巴，类型“Stinger”`,
+		name: `战斗尾巴，类型“刺针”`,
 		adjust: 70,
 		craft: 70,
 		research: 140,

@@ -14,25 +14,25 @@ App.Art.GenAI.AndroidPromptPart = class AndroidPromptPart extends App.Art.GenAI.
 			if (this.helper.hasLora("Cybernetics") && hasAnyProstheticLimbs(this.slave)) {
 				parts.push(this.helper.lora("Cybernetics", 0.7));
 				if (hasBothProstheticArms(this.slave) && hasBothProstheticLegs(this.slave)) {
-					parts.push(`full cyborg`);
+					parts.push(`全机械人`);
 				}
 				if (this.isFeminine) {
-					parts.push(`female cyborg`);
+					parts.push(`女性机械人`);
 				} else if (this.isMasculine) {
-					parts.push(`male cyborg`);
+					parts.push(`男性机械人`);
 				}
 				if (hasBothProstheticArms(this.slave)) {
-					parts.push(`cyber arms`);
+					parts.push(`赛博手臂`);
 				}
 				if (hasBothProstheticLegs(this.slave)) {
-					parts.push(`cyber legs`);
+					parts.push(`赛博腿`);
 				}
 			}
 			if (hasBothProstheticArms(this.slave)) {
-				parts.push(`mechanical arms`);
+				parts.push(`机械手臂`);
 			}
 			if (hasBothProstheticLegs(this.slave)) {
-				parts.push(`mechanical legs`);
+				parts.push(`机械腿`);
 			}
 		}
 		if (this.helper.hasLora('RobotDog0903') && isQuadrupedal(this.slave)) {
@@ -54,9 +54,9 @@ App.Art.GenAI.AndroidPromptPart = class AndroidPromptPart extends App.Art.GenAI.
 			if (!hasBothProstheticArms(this.slave) && !hasBothProstheticLegs(this.slave)) {
 				// they have no prosthetics so we don't need to worry about prompt bleeding
 			} else if (!hasBothProstheticArms(this.slave)) {
-				parts.push(`mechanical arms`);
+				parts.push(`机械手臂`);
 			} else if (!hasBothProstheticLegs(this.slave)) {
-				parts.push(`mechanical legs`);
+				parts.push(`机械腿`);
 			}
 		}
 		return parts;

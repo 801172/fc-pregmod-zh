@@ -11,8 +11,8 @@ App.UI.SlaveInteract.geneticMods = function(slave) {
 		}
 		options.addOption(capFirstChar(obj.title), key, slave.geneMods)
 			.addComment(capFirstChar(obj.description))
-			.addValue("off", 0).off()
-			.addValue("on", 1).on();
+			.addValue("关闭", 0).off()
+			.addValue("开启", 1).on();
 	}
 	el.append(options.render());
 	return el;

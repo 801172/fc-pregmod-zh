@@ -5,7 +5,7 @@ App.Art.GenAI.MusclesPromptPart = class MusclesPromptPart extends App.Art.GenAI.
 	positive() {
 		if (this.helper.isXLOrPony()) {
 			if (this.slave.muscles > 95) {
-				return ['huge muscles'];
+				return ['巨大的肌肉'];
 			} else if (this.slave.muscles > 50) {
 				return ['muscles'];
 			} else if (this.slave.muscles > 30) {
@@ -13,7 +13,7 @@ App.Art.GenAI.MusclesPromptPart = class MusclesPromptPart extends App.Art.GenAI.
 			}
 		}
 		if (this.slave.muscles > 95) {
-			return [`(very muscular:1.3), bodybuilder`];
+			return [`(非常健壮:1.3)，健美运动员`];
 		} else if (this.slave.muscles > 50) {
 			return [`(muscular:1.3)`];
 		} else if (this.slave.muscles > 30) {
@@ -25,7 +25,7 @@ App.Art.GenAI.MusclesPromptPart = class MusclesPromptPart extends App.Art.GenAI.
 		} else if (this.slave.muscles > -95) {
 			return [`soft`];
 		} else {
-			return [`frail, weak`];
+			return [`虚弱，无力`];
 		}
 	}
 

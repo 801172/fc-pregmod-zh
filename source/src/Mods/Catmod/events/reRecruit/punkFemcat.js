@@ -13,7 +13,7 @@ App.Events.recPunkFemcat = class recPunkFemcat extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Punk Femcat";
+		return "朋克女猫";
 	}
 
 	execute(node) {
@@ -34,11 +34,11 @@ App.Events.recPunkFemcat = class recPunkFemcat extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -49,7 +49,7 @@ App.Events.recPunkFemcat = class recPunkFemcat extends App.Events.BaseEvent {
 			let r = [];
 			cashX(forceNeg(contractCost), "slaveTransfer", slave);
 			r.push(`你迅速填好文书，把低等身份的猫${girl}的合法所有权转到自己名下，赶在其他人注意到这只不幸的猫${girl}有多容易被抢走之前。你来到关押${he}的当地警卫站，告诉年轻的${woman}你要把${him}带出监狱。${he}显然不信，在你读取${his}的数据时怒视着你，并骂你是`);
-			r.push(Spoken(slave, `"monkey fucker",`));
+			r.push(Spoken(slave, `"猴子fucker",`));
 			r.push(`在让人把这个多嘴的猫堵上嘴之前，它还在喋喋不休地说着什么系统性的猫压迫和财阀统治。${his}的尖牙咬进你让一名军官塞进${his}嘴里并紧紧铐住的口球，你告诉守卫们把${him}牢牢捆住，直到你卖掉${him}的那名奴隶贩子到来。有一名守卫微笑着说过这是他的荣幸，同时瞥了一眼被捆住的猫奴隶。`);
 			App.Events.addNode(el, r);
 			el.appendChild(App.UI.newSlaveIntro(slave));
@@ -61,7 +61,7 @@ App.Events.recPunkFemcat = class recPunkFemcat extends App.Events.BaseEvent {
 			let r = [];
 			cashX(cost, "slaveTransfer");
 			r.push(`你迅速填好文书，把低等身份的猫${girl}的合法所有权转到自己名下，赶在其他人注意到这只不幸的猫${girl}有多容易被抢走之前。你来到关押${he}的当地警卫站，告诉年轻的${woman}你要把${him}带出监狱。${he}显然不信，在你读取${his}的数据时怒视着你，并骂你是`);
-			r.push(Spoken(slave, `"monkey fucker",`));
+			r.push(Spoken(slave, `"猴子fucker",`));
 			r.push(`在让人把这个多嘴的猫堵上嘴之前，它还在喋喋不休地说着什么系统性的猫压迫和财阀统治。${his}的尖牙咬进你让一名军官塞进${his}嘴里并紧紧铐住的口球，你告诉守卫们把${him}牢牢捆住，直到你卖掉${him}的那名奴隶贩子到来。有一名守卫微笑着说过这是他的荣幸，同时瞥了一眼被捆住的猫奴隶。`);
 			App.Events.addNode(el, r);
 			return el;

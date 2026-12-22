@@ -115,7 +115,7 @@ App.Neighbor.Display = class {
 			let frag = document.createDocumentFragment();
 			let gov;
 			if (arcID === 0) {
-				gov = App.UI.DOM.appendNewElement("div", frag, "Your arcology; ");
+				gov = App.UI.DOM.appendNewElement("div", frag, "你的生态建筑； ");
 			} else {
 				gov = App.UI.DOM.appendNewElement("div", frag, capFirstChar(arcology.government) + '; ');
 			}

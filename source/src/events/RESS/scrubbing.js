@@ -22,7 +22,7 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 		const belly = bellyAdjective(eventSlave);
 
 		let artDiv = document.createElement("div"); // named container so we can replace it later
-		App.Events.drawEventArt(artDiv, eventSlave, "an apron"); // changed to an apron in conversion
+		App.Events.drawEventArt(artDiv, eventSlave, "一条围裙"); // changed to an apron in conversion
 		node.appendChild(artDiv);
 
 		let r = [];
@@ -46,7 +46,7 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 		} else if (eventSlave.belly >= 10000) {
 			r.push(`全部，并且带有${his}`);
 			if (eventSlave.bellyPreg >= 8000) {
-				r.push(`advanced pregnancy`);
+				r.push(`妊娠晚期`);
 			} else if (eventSlave.bellyImplant >= 8000) {
 				r.push(`${belly} belly`);
 			}
@@ -59,9 +59,9 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 		} else if (eventSlave.belly >= 5000) {
 			r.push(`全部，并且带有${his}`);
 			if (eventSlave.bellyPreg >= 3000) {
-				r.push(`growing pregnancy`);
+				r.push(`怀孕的增长`);
 			} else if (eventSlave.bellyImplant >= 3000) {
-				r.push(`bulging belly`);
+				r.push(`怀孕晚期`);
 			}
 			r.push(r.pop() + ",");
 			r.push(`两侧也没有遮盖。`);
@@ -70,9 +70,9 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 		}
 		r.push(`${He}却在地板上卖力地干活，跪在`);
 		if (hasAllLimbs(eventSlave)) {
-			r.push(`all fours,`);
+			r.push(`四足着地，`);
 		} else {
-			r.push(`the ground,`);
+			r.push(`在地面，`);
 		}
 		if (eventSlave.belly >= 150000) {
 			r.push(`费力配合${his}`);
@@ -91,17 +91,17 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 			}
 			r.push(`不适地顶进地板，试图用`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`both hands`);
+				r.push(`双手`);
 			} else {
-				r.push(`${his} whole arm`);
+				r.push(`${his} 整条手臂`);
 			}
 			r.push(`用刷子来回刷洗。`);
 		} else if (eventSlave.weight > 190) {
 			r.push(`${his} 的肚子在 ${him} 身下拖行，使用`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`both hands`);
+				r.push(`双手`);
 			} else {
-				r.push(`${his} whole arm`);
+				r.push(`${his} 整条手臂`);
 			}
 			r.push(`用刷子来回刷洗。`);
 		} else if (eventSlave.belly >= 10000) {
@@ -109,31 +109,31 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 			if (eventSlave.bellyPreg >= 8000) {
 				r.push(`pregnancy`);
 			} else if (eventSlave.bellyImplant >= 8000) {
-				r.push(`distended middle`);
+				r.push(`腹部隆起`);
 			}
 			r.push(`几乎贴着地面，用双手来回推动刷子。`);
 		} else if (eventSlave.weight > 130) {
 			r.push(`四肢着地，${his}的肚子几乎贴地，用`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`both hands`);
+				r.push(`双手`);
 			} else {
-				r.push(`${his} whole arm`);
+				r.push(`${his} 整条手臂`);
 			}
 			r.push(`用刷子来回刷洗。`);
 		} else if (eventSlave.weight > 95) {
 			r.push(`${his}肥大的肚子几乎垂到地面，用`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`both hands`);
+				r.push(`双手`);
 			} else {
-				r.push(`${his} whole arm`);
+				r.push(`${his} 整条手臂`);
 			}
 			r.push(`用刷子来回刷洗。`);
 		} else {
 			r.push(`using`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`both hands`);
+				r.push(`双手`);
 			} else {
-				r.push(`${his} whole arm`);
+				r.push(`${his} 整条手臂`);
 			}
 			r.push(`用刷子来回刷洗。`);
 		}
@@ -150,7 +150,7 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 			canDoAnal(eventSlave) || canDoVaginal(eventSlave)
 				? new App.Events.Result(`给${him}一个更大的烂摊子去处理`, mess, virginityWarning())
 				: new App.Events.Result(),
-			new App.Events.Result(`Enjoy the view`, view),
+			new App.Events.Result(`欣赏美景`, view),
 		]);
 
 		function responseIntro(){
@@ -159,7 +159,7 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 			if (eventSlave.weight > 190 || eventSlave.belly >= 100000) {
 				r.push(`struggles`);
 			} else {
-				r.push(`scrambles hurriedly`);
+				r.push(`慌乱地翻找`);
 			}
 			r.push(`在你进来时走到${his}英尺处，问道`);
 			if (!canTalk(eventSlave)) {
@@ -188,9 +188,9 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 			}
 			r.push(`困惑不解，随后当${he}找到时倒吸一口气`);
 			if (V.PC.dick === 0) {
-				r.push(`your fingers`);
+				r.push(`你的手指`);
 			} else {
-				r.push(`your cockhead`);
+				r.push(`你的龟头`);
 			}
 			r.push(`顶在${his}的菊花上。你专横地命令${his}继续干下去，${he}很快明白了你的意图。${He}来回擦洗着，喘着气呻吟着，而你随着${his}的节奏操着${him}的屁股`);
 			if (V.PC.dick === 0) {
@@ -223,9 +223,9 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 			}
 			r.push(`困惑不解，随后当${he}找到时倒吸一口气`);
 			if (V.PC.dick === 0) {
-				r.push(`your fingers`);
+				r.push(`你的手指`);
 			} else {
-				r.push(`your cockhead`);
+				r.push(`你的龟头`);
 			}
 			r.push(`描摹着${his}的阴唇。你专横地命令${him}继续，${he}很快明白了你的意图。${He}前后摩擦着，喘息呻吟，而你随着${his}的节奏操${him}`);
 			if (V.PC.dick === 0) {
@@ -237,15 +237,15 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 			}
 			r.push(`当${he}需要够到新的位置时，你甚至会小心地跟着${him}挪动。等${he}完事时${his}`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`arms are`);
+				r.push(`手臂`);
 			} else {
-				r.push(`arm is`);
+				r.push(`手臂`);
 			}
 			r.push(`非常疲倦且 ${his}`);
 			if (hasBothLegs(eventSlave)) {
-				r.push(`legs are`);
+				r.push(`双腿`);
 			} else {
-				r.push(`leg is`);
+				r.push(`腿`);
 			}
 			r.push(`挣扎着抱住 ${him}。${His} 对你的顺从 <span class="devotion inc">已经增加。</span>`);
 			r.push(VCheck.Vaginal(eventSlave, 1));
@@ -256,7 +256,7 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 		function mess() {
 			// replace slave art
 			$(artDiv).empty();
-			App.Events.drawEventArt(artDiv, eventSlave, "body oil");
+			App.Events.drawEventArt(artDiv, eventSlave, "身体油");
 
 			r = [];
 			r.push(...responseIntro());
@@ -282,9 +282,9 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 				} else {
 					r.push(`cheeks`);
 				}
-				r.push(`and molest ${his}`);
+				r.push(`并骚扰${his}`);
 				if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
-					r.push(`pussy and ass.`);
+					r.push(`屁股和屁股缝。`);
 				} else if (canDoVaginal(eventSlave)) {
 					r.push(`小穴。`);
 				} else {
@@ -293,9 +293,9 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 			} else {
 				r.push(`将你的阴茎插入 ${his}`);
 				if (!canDoVaginal(eventSlave)) {
-					r.push(`now-slick butthole`);
+					r.push(`现在润滑的屁股缝`);
 				} else {
-					r.push(`now-slick pussy`);
+					r.push(`现在润滑的屁股`);
 					if (canDoAnal(eventSlave)) {
 						r.push(`然后是${his}放松的肛门`);
 					}
@@ -356,7 +356,7 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 					if (eventSlave.fetishKnown === 1) {
 						r.push(`${He}毫不犹豫地冲向你结实的后背，用${his}的舌头亲吻你的肚脐。${He}高兴地用令人惊讶的热情按摩着你的腹部，随着你孩子的成长，它变得极度兴奋。`);
 						if (V.PC.pregType > 1) {
-							r.push(`ren begin`);
+							r.push(`ren 开始`);
 						} else {
 							r.push(`begins`);
 						}
@@ -365,7 +365,7 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 					} else {
 						r.push(`${He}毫不犹豫地冲向你结实的后背，用${his}的舌头亲吻你的肚脐。${He}高兴地用令人惊讶的热情按摩着你的腹部，随着你孩子的成长，它变得明显兴奋。`);
 						if (V.PC.pregType > 1) {
-							r.push(`ren begin`);
+							r.push(`ren 开始`);
 						} else {
 							r.push(`begins`);
 						}
@@ -375,7 +375,7 @@ App.Events.RESSScrubbing = class RESSScrubbing extends App.Events.BaseEvent {
 				} else {
 					r.push(`${He} 勤勉地这样做，确保不错过`);
 					if (V.showInches === 2) {
-						r.push(`an inch`);
+						r.push(`一英寸`);
 					} else {
 						r.push(`a centimeter`);
 					}

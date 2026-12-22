@@ -21,7 +21,7 @@ App.Mods.SecExp.barracks = (function() {
 		let text;
 
 		node.append(`虽然这在${V.arcologies[0].name}许多市民眼中十分碍眼，但兵营依然傲然矗立在你面前。`);
-		App.UI.DOM.appendNewElement("h1", node, "Upgrades", ["underline"]);
+		App.UI.DOM.appendNewElement("h1", node, "升级", ["underline"]);
 		switch (V.SecExp.buildings.barracks.size) {
 			case 0: r.push("该建筑相对较小，只能容纳有限数量的单元。"); break;
 			case 1: r.push("建筑已扩建，现在可以更舒适地容纳更多单位。"); break;
@@ -92,7 +92,7 @@ App.Mods.SecExp.barracks = (function() {
 			}
 
 			if (reasons.length > 0 || sectionSF) {
-				const capSF = capFirstChar(V.SF.Lower || "the Special Force");
+				const capSF = capFirstChar(V.SF.Lower || "特别部队");
 				if (reasons.length > 0) {
 					App.UI.DOM.appendNewElement("div", node, `上校说${capSF}也许能提供协助，前提是${toSentence(reasons)}。`);
 				}
@@ -104,7 +104,7 @@ App.Mods.SecExp.barracks = (function() {
 						App.UI.reload();
 					}
 					));
-					App.UI.DOM.appendNewElement("span", node, `Costs ${cashFormat(cost)}`, ["cash", "dec"]);
+					App.UI.DOM.appendNewElement("span", node, `花费 ${cashFormat(cost)}`, ["cash", "dec"]);
 				}
 			} else {
 				App.UI.DOM.appendNewElement("div", node, "你已经将兵营扩建到了最大规模。");
@@ -193,8 +193,8 @@ App.Mods.SecExp.barracks = (function() {
 			App.UI.DOM.appendNewElement("div", node, "你已将教化设施改进到了极限。");
 		}
 
-		App.UI.DOM.appendNewElement("h1", node, "Units", "underline");
-		node.append(`${App.Mods.SecExp.battle.activeUnits()}/${App.Mods.SecExp.battle.maxUnits()} are active, totalling ${num(App.Mods.SecExp.unit.squads().reduce((acc, t) => acc += t.troops, 0))} troops `);
+		App.UI.DOM.appendNewElement("h1", node, "单位", "underline");
+		node.append(`${App.Mods.SecExp.battle.activeUnits()}/${App.Mods.SecExp.battle.maxUnits()} 正在行动，总兵力 ${num(App.Mods.SecExp.unit.squads().reduce((acc, t) => acc += t.troops, 0))} 人`);
 		if (App.Mods.SecExp.battle.activeUnits() <= 2 * App.Mods.SecExp.battle.deploySpeed()) {
 			node.append(`并且全都可以部署。`);
 		} else {
@@ -208,8 +208,8 @@ App.Mods.SecExp.barracks = (function() {
 		}
 
 		const options = new App.UI.OptionsGroup();
-		options.addOption("Unit descriptions are", "unitDescriptions", V.SecExp.settings)
-			.addValue("Abbreviated", 1).on().addValue("Summarized", 0).off();
+		options.addOption("单位描述为", "unitDescriptions", V.SecExp.settings)
+			.addValue("缩写", 1).on().addValue("摘要", 0).off();
 		node.append(options.render());
 		if (App.Mods.SecExp.battle.activeUnits() >= App.Mods.SecExp.battle.maxUnits()) {
 			App.UI.DOM.appendNewElement("div", node, "你已达到单位数量上限。你必须解散一个单位或扩建兵营，才能组建新单位。");
@@ -231,7 +231,7 @@ App.Mods.SecExp.barracks = (function() {
 			const r = new DocumentFragment();
 			switch (u) {
 				case "slaves":
-					App.UI.DOM.appendNewElement("div", r, `你可以自由地将杂役奴隶编成战斗单位。目前你有 ${num(V.menials)} 名可用奴隶，而 ${num(App.Mods.SecExp.Manpower.employedSlave)} 名已被用作士兵。在所有战斗中你总共损失了 ${num(V.SecExp.units.slaves.dead)} 名。`);
+					App.UI.DOM.appendNewElement("div", r, `你可以随意将那些卑微的奴隶编组为战斗部队。现在你手头有 ${num(V.menials)} 名奴隶可供调配，而 ${num(App.Mods.SecExp.Manpower.employedSlave)} 名已经沦为士兵，被派遣上战场。在你经历的所有战斗中，你一共失去了 ${num(V.SecExp.units.slaves.dead)} 名奴隶，他们的血肉早已被敌人的刀剑撕裂，化作战场上的残肢断臂。`);
 					break;
 				case "militia":
 					App.UI.DOM.appendNewElement("div", r, `你创立了 ${V.arcologies[0].name} 自由民兵。现在你可以将市民组织成战斗单位。`);

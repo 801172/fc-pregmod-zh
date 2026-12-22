@@ -14,7 +14,7 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 		const FSArray = FutureSocieties.activeFSes(V.arcologies[0]);
 		const FS = (FSArray.length > 0) ? FSArray.random() : "none";
 
-		r.push(`夜晚，生态建筑中最好的居住区域会不断提供各种精选娱乐活动。谁该受邀参加什么活动，永远是一场社交争夺，而你在其中占据最显赫的位置，基本超然于公民们对认可和影响力的争夺之外。几乎一切活动都会邀请你，因为住在这里的人都知道得到生态建筑所有者青睐的价值。当然，你的派对邀请函是生态建筑中最有价值的社交货币之一，而 ${V.assistant.name} 最重要的职责之一，就是帮你管理这些邀请，不浪费你的宝贵时间。你其实没必要参加自己的派对，因为几乎所有人都乐意在顶层豪宅的娱乐区露面，无论是否……`);
+		r.push(`夜晚，生态建筑中最豪华的居住区域不断上演着各种精选的娱乐活动，每一场都伴随着奢华与欲望的交织。谁该受邀参加哪场派对，永远是一场激烈的社交角力，而你则高高在上，置身事外，俯视着那些为了获得你的青睐而争先恐后、低声下气的市民。几乎所有的活动都会向你发出邀请，因为住在这里的每一个人都清楚，能得到生态建筑所有者的关注和认可，意味着什么。当然，你的派对邀请函是整个生态建筑中最炙手可热的社交筹码之一，而 ${V.assistant.name} 的首要职责之一，就是帮你妥善管理这些邀请，以免你浪费一分一秒的宝贵时间。其实，你根本不必亲自出席自己的派对，因为几乎每个人都会争先恐后地出现在顶层豪宅的娱乐区，哪怕你根本不在场，他们也愿意跪在你的影子下，只为了被你看到一眼。`);
 		r.push(`${V.PC.title === 1 ? 'proprietor' : 'proprietress'}确实在场。`);
 		App.Events.addParagraph(node, r);
 		r = [];
@@ -22,7 +22,7 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 		if (FutureSocieties.isActive('FSPastoralist')) {
 			r.push(`milk`);
 		} else if (FutureSocieties.isActive('FSRestart')) {
-			r.push(`finest alcohol`);
+			r.push(`最好的酒精`);
 		} else {
 			r.push(`alcohol`);
 		}
@@ -54,7 +54,7 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 				r.push(`一位漂亮开朗的年轻女子`);
 				break;
 			case "FSDegradationist":
-				r.push(`a confident girl`);
+				r.push(`一个自信的女孩`);
 				break;
 			case "FSBodyPurist":
 				r.push(`一个外表干净的年轻女子`);
@@ -68,23 +68,23 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 				} else if (V.minimumSlaveAge < 18) {
 					r.push(`一个漂亮的少女`);
 				} else {
-					r.push(`a nice looking girl`);
+					r.push(`一个面容姣好的女孩`);
 				}
 				break;
 			case "FSMaturityPreferentialist":
 				r.push(`一位迷人的成熟女性`);
 				break;
 			case "FSSlimnessEnthusiast":
-				r.push(`a slim young thing`);
+				r.push(`一个苗条的年轻人`);
 				break;
 			case "FSAssetExpansionist":
 				r.push(`身材曲线优美的年轻女子`);
 				break;
 			case "FSPastoralist":
-				r.push(`a hot little lady`);
+				r.push(`一个性感的小女人`);
 				break;
 			case "FSPhysicalIdealist":
-				r.push(`a hot little amazon`);
+				r.push(`一个性感的小亚马逊`);
 				break;
 			case "FSHedonisticDecadence":
 				r.push(`一个丰满的小可爱`);
@@ -105,7 +105,7 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 				r.push(`一位漂亮、肤色晒得健康的女士`);
 				break;
 			case "FSEdoRevivalist":
-				r.push(`a proper Edo lady`);
+				r.push(`一个地道的江户女子`);
 				break;
 			case "FSArabianRevivalist":
 				r.push(`一位美丽的阿拉伯公主`);
@@ -114,21 +114,21 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 				r.push(`一位美丽的中国女士`);
 				break;
 			case "FSIntellectualDependency":
-				r.push(`a cute party girl`);
+				r.push(`一个可爱的派对女孩`);
 				break;
 			case "FSSlaveProfessionalism":
-				r.push(`an elegant woman`);
+				r.push(`一位优雅的女士`);
 				break;
 			case "FSPetiteAdmiration":
 				r.push(`一位讨人喜欢的矮个年轻女士`);
 				break;
 			case "FSStatuesqueGlorification":
-				r.push(`a towering figure`);
+				r.push(`一个高大的人物`);
 				break;
 			default:
 				r.push(`一位漂亮的年轻女子`);
 		}
-		r.push(`悄悄凑到你身边。她开始自我介绍，但你与拱顶都市相连的好处之一就是你总是知道每个人是谁，于是你叫出了她的名字，而人们始终没能学会不为此感到佩服。她滔滔不绝地谈论你最近的一些`);
+		r.push(`悄悄贴上你的身体，几乎要将鼻尖抵在你的颈侧。她开始自我介绍，但你与拱顶都市相连的好处之一，就是你永远清楚每个人的身份。你轻声说出她的名字，语气中带着一种令人无法抗拒的熟悉与掌控感，那种令人窒息的自信让她的呼吸都为之停滞。人们始终学不会不为此感到震惊与敬畏。她滔滔不绝地谈论你最近的一些`);
 		if (FS !== "none") {
 			r.push(FutureSocieties.displayAdj(FS));
 		}
@@ -234,7 +234,7 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 			default:
 				r.push(`相当卖力地与你调情，却不逾越公民与生态建筑所有者之间的任何界限。`);
 		}
-		r.push(`她显然被你吸引了；即使是最老练的女演员也很难骗过你，她的呼吸有些急促，瞳孔略微放大，脸红得很可爱。但她也不是傻瓜。与${PCTitle()}的一次随性幽会会给她带来巨大的社会地位提升。`);
+		r.push(`她显然对你产生了强烈的欲望；即使是最老练的女演员也难以掩饰这种反应，她的呼吸急促而紊乱，瞳孔因兴奋而明显扩张，脸颊泛起诱人的红晕，仿佛被你灼烧般娇羞。但她并非毫无城府，她清楚地知道，与${PCTitle()}的一次随意交媾，不仅能满足她肉体的饥渴，更将为她带来巨大的社会地位提升与权势的攀升。`);
 		App.Events.addParagraph(node, r);
 
 		const choices = [
@@ -390,7 +390,7 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 					r.push(`你必须仰起脖子才能看清她的全貌。`);
 					break;
 				default:
-					r.push(`a hot young body.`);
+					r.push(`一个性感的年轻身体。`);
 			}
 			r.push(`像她这样的市民通常很享受一次激烈的性交，因为定期被性奴的猛烈撞击所屈服会引发丑闻。如果你被发现拥有她，所受到的谴责并不多，而且当她被你按在床铺上时，她显得异常渴望${(V.PC.dick === 0) ? " and pull on your usual harness" : ""}。当你插入她体内时，她用力地向你摩擦，发出呻吟声，过了一会儿，她甚至更强烈地乞求你继续，于是你将她翻转过来，像对待一只母狗一样骑在她身上，让她尖叫起来。`);
 			if (S.Concubine) {
@@ -429,93 +429,93 @@ App.Events.RECitizenHookup = class RECitizenHookup extends App.Events.BaseEvent 
 			switch (FS) {
 				case "FSSubjugationist":
 				case "FSSupremacist":
-					r.push(`superior body`);
+					r.push(`优越的身材`);
 					break;
 				case "FSGenderRadicalist":
-					r.push(`tits and stiff dick`);
+					r.push(`胸部和坚硬的阴茎`);
 					break;
 				case "FSGenderFundamentalist":
 					r.push(`femininity`);
 					break;
 				case "FSRepopulationFocus":
 					if (repopHookupPregnant === 1) {
-						r.push(`fecund body`);
+						r.push(`丰腴的身躯`);
 					} else {
 						r.push(`随时可被配种的身体`);
 					}
 					break;
 				case "FSRestart":
-					r.push(`perfect body`);
+					r.push(`完美的身躯`);
 					break;
 				case "FSPaternalist":
-					r.push(`appealing body`);
+					r.push(`有吸引力的身躯`);
 					break;
 				case "FSDegradationist":
-					r.push(`dominant form`);
+					r.push(`占主导地位的形态`);
 					break;
 				case "FSBodyPurist":
-					r.push(`natural body`);
+					r.push(`自然的身躯`);
 					break;
 				case "FSTransformationFetishist":
-					r.push(`fake butt`);
+					r.push(`假臀`);
 					break;
 				case "FSYouthPreferentialist":
-					r.push(`young body`);
+					r.push(`年轻的身躯`);
 					break;
 				case "FSMaturityPreferentialist":
-					r.push(`mature body`);
+					r.push(`成熟的身躯`);
 					break;
 				case "FSSlimnessEnthusiast":
-					r.push(`slender body`);
+					r.push(`纤细的身材`);
 					break;
 				case "FSAssetExpansionist":
-					r.push(`curvaceous form`);
+					r.push(`曲线优美的体型`);
 					break;
 				case "FSPastoralist":
-					r.push(`milk-fed plushness`);
+					r.push(`丰满柔软的身材`);
 					break;
 				case "FSPhysicalIdealist":
-					r.push(`muscular body`);
+					r.push(`肌肉发达的身体`);
 					break;
 				case "FSHedonisticDecadence":
-					r.push(`plump body`);
+					r.push(`丰腴的体型`);
 					break;
 				case "FSChattelReligionist":
-					r.push(`divine sexuality`);
+					r.push(`神圣的性感`);
 					break;
 				case "FSRomanRevivalist":
-					r.push(`elegant form`);
+					r.push(`优雅的身形`);
 					break;
 				case "FSNeoImperialist":
-					r.push(`chiseled body`);
+					r.push(`雕刻般的身材`);
 					break;
 				case "FSAztecRevivalist":
-					r.push(`well-built form`);
+					r.push(`健硕的体型`);
 					break;
 				case "FSEgyptianRevivalist":
-					r.push(`beautiful tanned body`);
+					r.push(`美丽的晒黑身体`);
 					break;
 				case "FSArabianRevivalist":
 				case "FSChineseRevivalist":
 				case "FSEdoRevivalist":
-					r.push(`graceful form`);
+					r.push(`优雅的身形`);
 					break;
 				case "FSIntellectualDependency":
-					r.push(`extreme horniness`);
+					r.push(`极度的性欲`);
 					break;
 				case "FSSlaveProfessionalism":
-					r.push(`experienced body`);
+					r.push(`有经验的身体`);
 					break;
 				case "FSPetiteAdmiration":
-					r.push(`tiny form`);
+					r.push(`娇小的身形`);
 					break;
 				case "FSStatuesqueGlorification":
-					r.push(`towering form`);
+					r.push(`高大的身形`);
 					break;
 				default:
-					r.push(`hot young body`);
+					r.push(`性感的年轻身体`);
 			}
-			r.push(`对所有人来说都显而易见。信息很明确，当你当着生态建筑显要市民的面带她前往那里时，你的贵宾成了全场焦点。自然，这件事传开了，明确表明为了 <span class="green">进一步接受 ${FS !== "none" ? FutureSocieties.displayAdj(FS) : "societal"} 原则，你没有什么不会做。</span>`);
+			r.push(`对所有人来说都显而易见。信息很明确，当你当着生态建筑显要市民的面，拽着她赤裸的身躯，一路拖行至那个地方时，你的贵宾成了全场最肮脏的焦点。自然，这件事迅速在人群中传开，每个人都能清楚地明白，为了 <span class="green"> 进一步接受 ${FS !== "none" ? FutureSocieties.displayAdj(FS) : "societal"} 原则，你甚至会撕开她的皮肉，踩碎她的骨头，将她的血肉奉献给那些渴望看到她屈辱的人群。</span>`);
 
 			App.Events.addParagraph(frag, r);
 			return frag;

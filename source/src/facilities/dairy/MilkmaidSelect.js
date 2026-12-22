@@ -4,8 +4,8 @@ App.Facilities.MilkmaidSelect = function() {
 	const f = document.createDocumentFragment();
 
 	if (S.Milkmaid) {
-		f.append(`${SlaveFullName(S.Milkmaid)}正在作为你的 Milkmaid，照顾你的牲畜，帮助它们产奶${V.seeDicks > 0 ? ' and semen' : ''}。 `);
-		f.append(App.UI.DOM.link("Remove Milkmaid", () => {
+		f.append(`${SlaveFullName(S.Milkmaid)}正在作为你的奶女仆，照顾你的牲畜，帮助它们产奶${V.seeDicks > 0 ? ' and semen' : ''}。`);
+		f.append(App.UI.DOM.link("移除挤奶女工", () => {
 			removeJob(S.Milkmaid, Job.MILKMAID);
 		},
 		[], "Dairy"

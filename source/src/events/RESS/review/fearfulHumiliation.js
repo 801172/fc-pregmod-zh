@@ -66,7 +66,7 @@ App.Events.RESSFearfulHumiliation = class RESSFearfulHumiliation extends App.Eve
 				} else {
 					r.push(`即使 ${he} 的阴道已满，仍达到高潮`);
 				}
-				r.push(`with the shame,`);
+				r.push(`带着羞耻，`);
 				if (V.PC.dick === 0) {
 					r.push(`${his} 肛门紧贴着你插入并抽动的 strapon。`);
 				} else {
@@ -91,7 +91,7 @@ App.Events.RESSFearfulHumiliation = class RESSFearfulHumiliation extends App.Eve
 		}
 
 		function tactic() {
-			let r = []; // TODO: redo art with "nicest clothing"
+			let r = []; // TODO: redo art with "最漂亮的衣服"
 			r.push(`你吩咐${him}梳洗干净，并穿上${his}最好的衣服。${He}困惑地照做了，又更加不解地发现你要带${him}去一家小酒吧共度美好的夜晚。你们一起分享`);
 			if (canTaste(eventSlave)) {
 				r.push(`tasty`);
@@ -101,7 +101,7 @@ App.Events.RESSFearfulHumiliation = class RESSFearfulHumiliation extends App.Eve
 			r.push(`用餐，听一位年长奴隶在小舞台上演奏动听的音乐。演出结束时，你俯身向 ${eventSlave.slaveName} ${his} 下达当晚的真正命令。${He} 吓得僵住，但最终还是挪着 ${his} 的脚步走上舞台，在所有顾客面前脱光衣服，说道`);
 			if (!canTalk(eventSlave)) {
 				r.push(
-					`in embarrassed gestures,`,
+					`以尴尬的姿态，`,
 					Spoken(eventSlave, `"请使用我吧，我很便宜。"`)
 				);
 			} else {

@@ -15,7 +15,7 @@ App.Facilities.Schoolroom.schoolroom = class Schoolroom extends App.Facilities.F
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Schoolroom";
 	}
@@ -80,7 +80,7 @@ App.Facilities.Schoolroom.schoolroom = class Schoolroom extends App.Facilities.F
 		const res = FS[V.schoolroomDecoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 V.schoolroomDecoration 值 '${V.schoolroomDecoration}'。`);
+			throw new Error(`在 decorations() 中发现未知的 V.schoolroomDecoration 值 '${fsDecoCn(V.schoolroomDecoration)}'。`);
 		}
 
 		return res;
@@ -90,7 +90,7 @@ App.Facilities.Schoolroom.schoolroom = class Schoolroom extends App.Facilities.F
 	get expand() {
 		return {
 			desc: `${this.facility.nameCaps} 有空间在 ${numberWithPluralOne(V.schoolroom, "slave")} 学习期间收容他们。那里 ${this.facility.hostedSlaves() === 1 ? `is ${num(this.facility.hostedSlaves())} slave` : `are ${num(this.facility.hostedSlaves())} slaves`} learning in ${V.schoolroomName}.`,
-			removeSlave: "take classes",
+			removeSlave: "上课",
 		};
 	}
 

@@ -135,7 +135,7 @@ App.Corporate.dissolve = function() {
 	toDeleteCorp.forEach(id => delete V.corp[id]);
 
 	if (App.Corporate.getStored("Market") === 1) {
-		App.Arcology.cellUpgrade(V.building, App.Arcology.Cell.Market, "Corporate Market", "Markets");
+		App.Arcology.cellUpgrade(V.building, App.Arcology.Cell.Market, "企业市场", "Markets");
 		App.Corporate.setStored("Market", 0);
 	}
 };
@@ -180,7 +180,7 @@ App.Corporate.earnRevenue = function(cost, locality) {
 	let current = App.Corporate.ledger.current;
 	let key = `${locality}Revenue`;
 	if (!(key in current)) {
-		throw Error(`Unknown locality '${locality}'`);
+		throw Error(`未知地区 '${locality}'`);
 	}
 	current[key] += cost;
 	App.Corporate.setStored("Cash", App.Corporate.getStored("Cash") + cost);
@@ -196,7 +196,7 @@ App.Corporate.chargeDividend = function(cost, weekLedger) {
 	}
 	cost = Math.trunc(cost);
 	if (weekLedger == null) {
-		throw Error("No weekLedger provided");
+		throw Error("未提供周账簿");
 	}
 	App.Corporate.setStored("Dividend", App.Corporate.getStored("Dividend") + cost);
 	App.Corporate.setStored("Cash", App.Corporate.getStored("Cash") - cost);
@@ -263,7 +263,7 @@ App.Corporate.buySlaves = function(division, count) {
 	division = asDivision(division);
 	let purchasePrice = App.Corporate.slaveMarketPurchaseValue(division, count);
 	if (App.Corporate.getStored("Cash") < purchasePrice) {
-		throw Error("Attempted purchase without enough money");
+		throw Error("资金不足时尝试购买");
 	}
 
 	App.Corporate.chargeAsset(purchasePrice, "slaves");
@@ -305,7 +305,7 @@ App.Corporate.transferSlaves = function(fromDivision, toDivision, count) {
 	// TODO: validate the from and to departments are directly connected.
 
 	if (fromDivision.heldSlaves < count) {
-		throw Error(`Tried to move ${count} slaves out of ${fromDivision.name}, but it only had ${fromDivision.heldSlaves}`);
+		throw Error(`试图将 ${count} 名奴隶从 ${fromDivision.name} 转移出去，但只有 ${fromDivision.heldSlaves}`);
 	}
 
 	fromDivision.heldSlaves -= count;

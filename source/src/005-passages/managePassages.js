@@ -1,8 +1,8 @@
 new App.DomPassage("Main",
 	() => {
-		V.nextButton = "END WEEK";
+		V.nextButton = "结束本周";
 		V.nextLink = "End Week";
-		App.UI.StoryCaption.encyclopedia = "How to Play";
+		App.UI.StoryCaption.encyclopedia = "如何游玩";
 
 		return App.MainView.full();
 	}, ["jump-to-safe", "jump-from-safe"]
@@ -16,7 +16,7 @@ new App.DomPassage("Manage Penthouse",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "What the Upgrades Do";
+		App.UI.StoryCaption.encyclopedia = "升级的作用";
 		return App.UI.managePenthouse();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
@@ -25,7 +25,7 @@ new App.DomPassage("Manage Personal Affairs",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Being in Charge";
+		App.UI.StoryCaption.encyclopedia = "负责";
 		return App.UI.managePersonalAffairs();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
@@ -56,7 +56,7 @@ new App.DomPassage("retire",
 
 new App.DomPassage("Change Language",
 	() => {
-		V.nextButton = "Confirm changes";
+		V.nextButton = "确认更改";
 		V.nextLink = "Main";
 		return App.Arcology.changeLanguage();
 	}, ["jump-from-safe"]
@@ -65,7 +65,7 @@ new App.DomPassage("Change Language",
 new App.DomPassage("Neighbor Arcology Cheat",
 	() => {
 		V.nextButton = "Continue";
-		V.nextLink = "MOD_编辑邻近生态建筑作弊数据类型清理";
+		V.nextLink = "MOD_Edit Neighbor Arcology Cheat Datatype Cleanup";
 		return App.UI.Cheat.neighbors();
 	}
 );
@@ -74,7 +74,7 @@ new App.DomPassage("Manage Corporation",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "The Corporation";
+		App.UI.StoryCaption.encyclopedia = "公司";
 		return App.Corporate.manage();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
@@ -90,7 +90,7 @@ new App.DomPassage("Policies",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Future Societies";
+		App.UI.StoryCaption.encyclopedia = "未来社会";
 		return App.UI.policies();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
@@ -151,7 +151,7 @@ new App.DomPassage("Club Advertisement",
 
 new App.DomPassage("Coursing Association",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		return App.UI.coursingAssociation();
 	}, ["jump-from-safe"]
@@ -178,14 +178,14 @@ new App.DomPassage("The Black Market",
 		V.nextButton = "Back";
 		V.nextLink = "Main";
 		V.returnTo = "Main";
-		App.UI.StoryCaption.encyclopedia = "The Black Market";
+		App.UI.StoryCaption.encyclopedia = "黑市";
 		return App.UI.blackMarket();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
 
 new App.DomPassage("FirebaseTour",
 	() => {
-		V.nextButton = "Return to Operations";
+		V.nextButton = "返回操作";
 		V.nextLink = "Firebase";
 		return App.UI.firebaseTour();
 	}
@@ -203,7 +203,7 @@ new App.DomPassage("Gene Lab",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Manage Penthouse";
-		App.UI.StoryCaption.encyclopedia = "The Pharmaceutical Fab";
+		App.UI.StoryCaption.encyclopedia = "制药工厂";
 		return App.UI.geneLab();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
@@ -220,7 +220,7 @@ new App.DomPassage("Implant Manufactory",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Manage Penthouse";
-		App.UI.StoryCaption.encyclopedia = "The Pharmaceutical Fab";
+		App.UI.StoryCaption.encyclopedia = "制药工厂";
 		return App.UI.implantManufactory();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
@@ -229,7 +229,7 @@ new App.DomPassage("Organ Farm",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Manage Penthouse";
-		App.UI.StoryCaption.encyclopedia = "The Pharmaceutical Fab";
+		App.UI.StoryCaption.encyclopedia = "制药工厂";
 		return App.UI.organFarm();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
@@ -254,7 +254,7 @@ new App.DomPassage("Firebase",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Special Force";
+		App.UI.StoryCaption.encyclopedia = "特别部队";
 		return App.UI.FireBase();
 	}, ["jump-to-safe", "jump-from-safe"]
 );
@@ -271,7 +271,7 @@ new App.DomPassage("Media Studio",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Manage Penthouse";
-		App.UI.StoryCaption.encyclopedia = "Media Hub";
+		App.UI.StoryCaption.encyclopedia = "媒体中心";
 		return App.UI.mediaStudio();
 	}, ["jump-to-safe", "jump-from-safe"]
 );

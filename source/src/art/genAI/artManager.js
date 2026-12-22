@@ -211,7 +211,7 @@ App.Art.GenAI.UI.ArtManager = class {
 
 					this.reactiveSpecific.setImage(slave, imageData?.data?.images?.lowRes, imageData?.id?.toString() || `unknownId-${Math.random()}`, isEventImage);
 				})
-				.catch(e => console.error("Unexpected refresh error", e));
+				.catch(e => console.error("出现意外刷新错误", e));
 		}
 	};
 
@@ -264,7 +264,7 @@ App.Art.GenAI.UI.ArtManager = class {
 			try {
 				await App.Art.GenAI.staticImageDB.removeImage(deletionId);
 			} catch (e) {
-				// it's valid to delete an image that can't be fetched (maybe the browser data is cleared or whatever)
+				// it'删除一张可以……的图片是合法的't be fetched (maybe the browser data is cleared or whatever)
 			}
 			slave.custom.aiImageIds = [...slave.custom.aiImageIds.slice(0, idx), ...slave.custom.aiImageIds.slice(idx + 1)];
 			if (slave.custom.aiImageIds.length === 0) {

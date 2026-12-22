@@ -81,21 +81,21 @@ App.SlaveAssignment.whore = function(slave) {
 		beauty = slave.sexAmount;
 		incomeStats.customers = beauty;
 		if (App.EndWeek.saVars.effectiveWhoreClass[slave.ID] === 4) {
-			customers = "extremely wealthy";
+			customers = "极其富有";
 			FuckResult = Math.trunc(slave.sexQuality * App.EndWeek.saVars.whorePriceAdjustment.topClass);
 		} else if (App.EndWeek.saVars.effectiveWhoreClass[slave.ID] === 3) {
-			customers = "upper class";
+			customers = "上层阶级";
 			FuckResult = Math.trunc(slave.sexQuality * App.EndWeek.saVars.whorePriceAdjustment.upperClass);
 		} else if (App.EndWeek.saVars.effectiveWhoreClass[slave.ID] === 2) {
-			customers = "middle class";
+			customers = "中产阶级";
 			FuckResult = Math.trunc(slave.sexQuality * App.EndWeek.saVars.whorePriceAdjustment.middleClass);
 		} else if (App.EndWeek.saVars.effectiveWhoreClass[slave.ID] === 1) {
-			customers = "lower class";
+			customers = "下层阶级";
 			FuckResult = Math.trunc(slave.sexQuality * App.EndWeek.saVars.whorePriceAdjustment.lowerClass);
 		} else {
 			customers = "ERROR";
 			FuckResult = 1;
-			console.log("effectiveWhoreClass 出错，对象：" + slave.slaveName + ", expected 1-4, got: ", App.EndWeek.saVars.effectiveWhoreClass[slave.ID], "whoreClass:", slave.whoreClass, slave.assignment, slave);
+			console.log("effectiveWhoreClass 出错，对象：" + slave.slaveName + ", 预期 1-4, 实际得到: ", App.EndWeek.saVars.effectiveWhoreClass[slave.ID], "whoreClass:", slave.whoreClass, slave.assignment, slave);
 		}
 		// Minimum whore cost is 1, regardless of price scaling
 		FuckResult = Math.max(FuckResult, 1);
@@ -106,15 +106,15 @@ App.SlaveAssignment.whore = function(slave) {
 	 */
 	function jobPreface(slave) {
 		if (slave.devotion > 95 || slave.energy > 95) {
-			r += `enthusiastically sells`;
+			r += `热情地出售`;
 		} else if (slave.devotion > 50) {
-			r += `willingly sells`;
+			r += `乐意出售`;
 		} else if (slave.devotion > 20) {
-			r += `obediently sells`;
+			r += `顺从地出售`;
 		} else if (slave.trust < -20) {
-			r += `reluctantly sells`;
+			r += `不情愿地出售`;
 		} else {
-			r += `is forced to sell`;
+			r += `被迫出售`;
 		}
 		r += ` ${his} 身体。`;
 	}
@@ -180,11 +180,11 @@ App.SlaveAssignment.whore = function(slave) {
 						if (slave.assignment === Job.WHORE) {
 							r += ` Working`;
 						} else {
-							r += ` Living and working`;
+							r += `生活和工作`;
 						}
 						r += ` 离开妓院后，${he}落入${SlaveFullName(madam)}的`;
 						if (madamBonus < 0.1) {
-							r += `completely inept`;
+							r += `完全无能`;
 						} else if (madamBonus < 0.2) {
 							r += `unskilled`;
 						} else if (madamBonus < 0.3) {
@@ -222,15 +222,15 @@ App.SlaveAssignment.whore = function(slave) {
 	 * @param {FC.SlaveState} slave
 	 */
 	function usageCountDescriptions(slave) {
-		r += ` ${His} appearance`;
+		r += ` ${His} 外观`;
 		if (App.EndWeek.saVars.maxWhoreClass[slave.ID] > App.EndWeek.saVars.effectiveWhoreClass[slave.ID]) {
 			let customers2;
 			if (App.EndWeek.saVars.maxWhoreClass[slave.ID] === 4) {
-				customers2 = "extremely wealthy";
+				customers2 = "极其富有";
 			} else if (App.EndWeek.saVars.maxWhoreClass[slave.ID] === 3) {
-				customers2 = "upper class";
+				customers2 = "上层阶级";
 			} else if (App.EndWeek.saVars.maxWhoreClass[slave.ID] === 2) {
-				customers2 = "middle class";
+				customers2 = "中产阶级";
 			} else {
 				customers2 = "ERROR";
 			}
@@ -241,7 +241,7 @@ App.SlaveAssignment.whore = function(slave) {
 			r += ` instead`;
 		}
 		if (beauty > 160) {
-			r += `, so many that `;
+			r += `, 多到 `;
 			if (canDoVaginal(slave) && canDoAnal(slave)) {
 				r += `${his}的每个洞都`;
 			} else if (canDoVaginal(slave) || canDoAnal(slave)) {
@@ -251,15 +251,15 @@ App.SlaveAssignment.whore = function(slave) {
 			}
 			r += ` 经常被多个阴茎填充`;
 		} else if (beauty > 140) {
-			r += `, so many that ${he} spent much of ${his} time getting gangbanged`;
+			r += `，多到${he}把${his}大部分时间都花在被轮奸上`;
 		} else if (beauty > 120) {
-			r += `, so many that customers often `;
+			r += `, 数量如此之多以至于顾客常常 `;
 			if (canDoAnal(slave) || canDoVaginal(slave)) {
 				r += `spitroasted`;
 			} else {
 				r += `double-teamed`;
 			}
-			r += ` the slut`;
+			r += `那个荡妇`;
 		} else if (beauty > 100) {
 			r += `，数量多到${he}经常同时与多名顾客发生性关系`;
 		} else if (beauty > 70) {
@@ -304,7 +304,7 @@ App.SlaveAssignment.whore = function(slave) {
 	 */
 	function mentalEffects(slave) {
 		if (slave.behavioralQuirk === BehavioralQuirk.SINFUL) {
-			r += ` ${slave.slaveName} <span class="devotion inc">暗自享受</span> ${him} 出卖 ${his} 身体是多么罪恶和堕落。`;
+			r += ` ${slave.slaveName}<span class="devotion inc">暗自享受</span>${him} 出卖 ${his} 身体是多么罪恶和堕落。`;
 			slave.devotion += 1;
 		} else if (slave.behavioralQuirk === BehavioralQuirk.CUTTING) {
 			r += ` ${slave.slaveName} <span class="devotion inc">公开享受</span> 妓女直接、坦率的语言，并以尖锐的评论取悦顾客，即使他们在与 ${him} 交配时也是如此。`;
@@ -330,13 +330,13 @@ App.SlaveAssignment.whore = function(slave) {
 			if (slave.health.illness === 1) {
 				r += ` 感觉身体不适`;
 			} else if (slave.health.illness === 2) {
-				r += ` somewhat ill`;
+				r += `略感不适`;
 			} else if (slave.health.illness === 3) {
 				r += ` sick`;
 			} else if (slave.health.illness === 4) {
-				r += ` very sick`;
+				r += `非常生病`;
 			} else if (slave.health.illness === 5) {
-				r += ` terribly ill`;
+				r += `病得很重`;
 			}
 			if (slave.health.illness > 0 && slave.health.tired > 60) {
 				r += ` and`;
@@ -386,7 +386,7 @@ App.SlaveAssignment.whore = function(slave) {
 
 		if (slave.assignment !== window.Job.BROTHEL) {
 			if (slave.curatives > 0 || slave.inflationType === InflationLiquid.CURATIVE) {
-				r += ` The drugs `;
+				r += ` 这些药物 `;
 				if (slave.inflationType === InflationLiquid.CURATIVE) {
 					r += `${he}怀在${his}腹中`;
 				} else {
@@ -437,7 +437,7 @@ App.SlaveAssignment.whore = function(slave) {
 						if (!injury) {
 							r += `${He}的性能力如此之强，以至于${he}能够承受只能进行阴道和口交所带来的压力。`;
 						} else {
-							r += ` 被限制在阴道和口腔的 stress 对 ${him} 来说 <span class="health dec"> 很困难。</span>`;
+							r += `被限制在阴道和口腔的 stress 对 ${him}来说 <span class="health dec"> 很困难。</span>`;
 						}
 					} else if (canP) {
 						if (!injury) {
@@ -449,7 +449,7 @@ App.SlaveAssignment.whore = function(slave) {
 						if (!injury) {
 							r += `${He}的性能力如此之强，以至于${he}能够承受只能进行口交所带来的压力。`;
 						} else {
-							r += ` 被限制只能口交的压力 <span class="health dec">对 ${him} 来说很沉重。</span>`;
+							r += `被限制只能口交的压力 <span class="health dec">对 ${him} 来说很沉重。</span>`;
 						}
 					}
 				}
@@ -462,24 +462,24 @@ App.SlaveAssignment.whore = function(slave) {
 					injuryChance = jsRandom(1, 80);
 				}
 				if (injuryChance > 80) {
-					slave.minorInjury = "sore ass";
+					slave.minorInjury = "疼痛的屁股";
 					r += `与一个粗心的顾客进行粗暴的肛交，让${him}留下了<span class="health dec">${slave.minorInjury}。</span>`;
 					r += minorInjuryResponse(slave);
 				} else if (injuryChance > 60) {
-					slave.minorInjury = "black eye";
-					r += ` 一名暴力的顾客给 ${him} 留下了 <span class="health dec">${slave.minorInjury}。</span>`;
+					slave.minorInjury = "黑眼圈";
+					r += ` 一名暴力的顾客给 ${him}留下了 <span class="health dec">${slave.minorInjury}。</span>`;
 					r += minorInjuryResponse(slave);
 				} else if (injuryChance > 40) {
-					slave.minorInjury = "split lip";
+					slave.minorInjury = "嘴唇裂开";
 					r += ` 一名施虐的顾客给 ${him} 留下了 <span class="health dec">${slave.minorInjury}。</span>`;
 					r += minorInjuryResponse(slave);
 				} else if (injuryChance > 20) {
-					slave.minorInjury = "bad bruise";
+					slave.minorInjury = "淤青严重";
 					r += ` 一名粗鲁的顾客给 ${him} 留下了 <span class="health dec">${slave.minorInjury}。</span>`;
 					r += minorInjuryResponse(slave);
 				} else {
-					slave.minorInjury = "sore muscle";
-					r += ` 持续不断的性爱劳作让 ${him} 落得一个 <span class="health dec">${slave.minorInjury}。</span>`;
+					slave.minorInjury = "酸痛的肌肉";
+					r += ` 持续不断的性爱劳作让 ${him}落得一个 <span class="health dec">${slave.minorInjury}。</span>`;
 				}
 			}
 		}
@@ -487,7 +487,7 @@ App.SlaveAssignment.whore = function(slave) {
 		if (canDoVaginal(slave)) {
 			if (slave.vagina === 0) {
 				if (slave.aphrodisiacs > 1 || slave.inflationType === InflationLiquid.APHRO) {
-					r += ` ${His}的初夜被卖给出价最高者，赚得${cashFormat(beauty * 10)}。${He}体内满是催情药，以至于${he} <span class="devotion inc">很享受这次经历。</span> <span class="virginity loss">${His}的小穴如今已被开苞。</span>`;
+					r += ` ${His}的初夜被卖给出价最高者，赚得${cashFormat(beauty * 10)}。${He}体内满是催情药，以至于${he}<span class="devotion inc">很享受这次经历。</span> <span class="virginity loss">${His}的小穴如今已被开苞。</span>`;
 					slave.devotion += 4;
 					slave.vagina = 1;
 				} else if (slave.devotion > 20) {
@@ -601,7 +601,7 @@ App.SlaveAssignment.whore = function(slave) {
 					slave.skill.whoring += skillIncrease;
 					r += ` ${He} <span class="skill inc">作为妓女获得经验，</span>并更擅长 `;
 					if (slave.skill.whoring <= 30) {
-						r += `basic street smarts.`;
+						r += `基本的街头智慧。`;
 					} else if (slave.skill.whoring <= 60) {
 						r += `引导客户转向更有利可图的性行为。`;
 					} else {
@@ -630,13 +630,13 @@ App.SlaveAssignment.whore = function(slave) {
 			if (canDoVaginal(slave)) {
 				r += `whose`;
 			} else {
-				r += `and despite `;
+				r += `尽管 `;
 				if (slave.vagina < 0) {
-					r += `${his} lack of a`;
+					r += `${his} 缺乏`;
 				} else {
 					r += `${his}的难以接近`;
 				}
-				r += ` front hole, ${his}`;
+				r += ` 前面的洞，${his}`;
 			}
 			r += ` 身体能索要 <span class="cash inc">高价。</span> 当 ${he} 不 `;
 			if (canDoVaginal(slave) && jsRandom(1, 4) === 1) {
@@ -656,7 +656,7 @@ App.SlaveAssignment.whore = function(slave) {
 				}
 				r += ` 把鸡插入某个富裕的洞中，`;
 			} else if (beauty > 70 && jsRandom(1, 3) === 1) {
-				r += `getting gangbanged,`;
+				r += `被群殴，`;
 			} else if (jsRandom(1, 2) === 1) {
 				r += `进行${his}的其中一项 `;
 				if (slave.prestige > 1 || slave.porn.prestige > 2) {
@@ -1031,7 +1031,7 @@ App.SlaveAssignment.whore = function(slave) {
 			if (arcologyInfo.fsActive('FSRepopulationFocus')) {
 				r += `在 ${arcology.name} 的新文化中， ${his} 的怀孕使 ${him} 成为一个有利可图的妓女`;
 				if (App.Data.misc.fakeBellies.includes(slave.bellyAccessory) || slave.bellyImplant >= 1500) {
-					r += `, even if it's not real`;
+					r += `, 即使它不是真实的`;
 				}
 				r += `.`;
 			} else if (arcology.FSRepopulationFocusPregPolicy === 1 && slave.bellyPreg >= 1500) {
@@ -1417,7 +1417,7 @@ App.SlaveAssignment.whore = function(slave) {
 		} else if (slave.assignment === window.Job.BROTHEL) {
 			cashX(cash, "slaveAssignmentBrothel", slave);
 		} else {
-			cashX(cash, "在未登记建筑中的卖淫收入", slave);
+			cashX(cash, "slaveAssignmentWhore", slave);
 		}
 		incomeStats.income += cash;
 	}
@@ -1617,7 +1617,7 @@ App.SlaveAssignment.whore = function(slave) {
 			} else {
 				r += ` ${slave.slaveName}注意到${his} <span class="change positive">腹部肿胀了</span>`;
 			}
-			r += ` from all the `;
+			r += `来自所有 `;
 			if (slave.cervixImplant === 1) {
 				r += `vaginal`;
 			} else if (slave.cervixImplant === 2) {
@@ -1663,9 +1663,9 @@ App.SlaveAssignment.whore = function(slave) {
 				}
 			} else {
 				if (vignette.effect > 0) {
-					cashX(cashVign, "未登记建筑中的卖淫收入小插曲", slave);
+					cashX(cashVign, "slaveAssignmentWhoreVign", slave);
 				} else if (vignette.effect < 0) {
-					cashX(forceNeg(cashVign), "未登记建筑中的卖淫支出小插曲", slave);
+					cashX(forceNeg(cashVign), "slaveAssignmentWhoreVign", slave);
 				}
 			}
 			incomeStats.income += cashVign;
@@ -1754,11 +1754,11 @@ App.SlaveAssignment.whore = function(slave) {
 		if (jsRandom(0, 99) < pregChance) {
 			let customerDesc = `a customer`;
 			if (fertileUseCount > 100) {
-				customerDesc = `scores of customers`;
+				customerDesc = `众多顾客`;
 			} else if (fertileUseCount > 50) {
-				customerDesc = `many customers`;
+				customerDesc = `许多顾客`;
 			} else if (fertileUseCount > 10) {
-				customerDesc = `several customers`;
+				customerDesc = `几位顾客`;
 			} else if (fertileUseCount > 1) {
 				customerDesc = `customers`;
 			}
@@ -1782,7 +1782,7 @@ App.SlaveAssignment.whore = function(slave) {
 				chance *= 1.1;
 			}
 			if (jsRandom(0, 999) < chance) { // Ends up being about 1% at 7DL of cum -> 3.2% at 700DL of cum, but will be lower as it relies on the previous preg event not triggering.
-				App.EndWeek.saVars.addPregEvent(slave, slave.ID, `由于 ${his} 攻势猛烈的精子抵达 ${his} 肥沃的 ${slave.mpreg === 1 ? `anal womb` : `womb`}, <span class="pregnant">${he} has become pregnant with ${his} own child.</span>`);
+				App.EndWeek.saVars.addPregEvent(slave, slave.ID, `由于 ${his} 攻势猛烈的精子抵达 ${his} 肥沃的 ${slave.mpreg === 1 ? `anal womb` : `womb`}, <span class="pregnant">${he} 已经怀孕了 ${his} 自己的孩子。</span>`);
 			}
 		}
 	}

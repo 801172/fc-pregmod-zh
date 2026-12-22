@@ -77,13 +77,13 @@ App.Intro.summary = function() {
 	}
 
 	const tabBar = new App.UI.Tabs.TabBar("IntroSummary");
-	tabBar.addTab("World", "world", worldContent());
-	tabBar.addTab("Display", "display", App.Intro.display(true));
-	tabBar.addTab("Content & Flavor", "content-and-flavor", App.Intro.contentAndFlavor(true));
-	tabBar.addTab("Slaves", "slaves", slavesContent());
-	tabBar.addTab("Player Character", "player", App.UI.Player.design());
-	tabBar.addTab("Mods", "mods", modContent());
-	tabBar.addTab("Import / Export", "import-export", importExportContent());
+	tabBar.addTab("世界", "world", worldContent());
+	tabBar.addTab("显示", "display", App.Intro.display(true));
+	tabBar.addTab("内容与风味", "content-and-flavor", App.Intro.contentAndFlavor(true));
+	tabBar.addTab("奴隶", "slaves", slavesContent());
+	tabBar.addTab("玩家角色", "player", App.UI.Player.design());
+	tabBar.addTab("模组", "mods", modContent());
+	tabBar.addTab("导入/导出", "import-export", importExportContent());
 	el.append(tabBar.render());
 
 	return el;
@@ -110,7 +110,7 @@ App.Intro.summary = function() {
 				"返回生态建筑选择",
 				() => {},
 				[],
-				"Takeover Target"
+				"接管目标"
 			)
 		);
 
@@ -119,7 +119,7 @@ App.Intro.summary = function() {
 		if (App.Intro.getNondefaultOptionsAsJSON() !== "{}") {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Restore defaults",
+					"恢复默认设置",
 					() => {
 						App.Intro.arcDefault();
 						App.UI.reload();
@@ -170,7 +170,7 @@ App.Intro.summary = function() {
 				V.PC.voice = 2;
 			}
 			if (V.PC.eye.right.vision === 1 || V.PC.eye.left.vision === 1) {
-				V.PC.eyewear = "corrective glasses";
+				V.PC.eyewear = "矫正眼镜";
 			}
 			if (V.PC.physicalAge >= 14) {
 				if (V.PC.balls > 0) {
@@ -237,7 +237,7 @@ App.Intro.summary = function() {
 		};
 		linkArray.push(
 			App.UI.DOM.link(
-				"Cheat Start",
+				"作弊开局",
 				() => {
 					cheatStart();
 				},
@@ -248,7 +248,7 @@ App.Intro.summary = function() {
 		);
 		linkArray.push(
 			App.UI.DOM.link(
-				"Limited Cheat Start",
+				"受限作弊开局",
 				() => {
 					continueNormal();
 					V.temp.limitedCheatStart = true;
@@ -280,7 +280,7 @@ App.Intro.summary = function() {
 		const el = new DocumentFragment();
 		el.append(App.Intro.economy(true));
 
-		App.UI.DOM.appendNewElement("h2", el, "The Free City");
+		App.UI.DOM.appendNewElement("h2", el, "自由城市");
 		let options = new App.UI.OptionsGroup();
 
 		options.addOption(`除了你自己的生态建筑外，自由城还有<strong>${V.neighboringArcologies}</strong>座生态建筑。`, "neighboringArcologies")
@@ -289,28 +289,28 @@ App.Intro.summary = function() {
 		if (V.targetArcology.fs === "New") {
 			options.addOption(`自由城位于<strong>${V.terrain}</strong>地形上。`, "terrain")
 				.addValueList([
-					["Urban", "urban"],
-					["Rural", "rural"],
-					["Ravine", "ravine"],
-					["Marine", "marine"],
-					["Oceanic", "oceanic"]
+					["城市", "urban"],
+					["乡村", "rural"],
+					["沟壑", "ravine"],
+					["海洋", "marine"],
+					["远洋", "oceanic"]
 				]);
 
 			if (V.terrain !== "oceanic") {
-				options.addOption(`自由城位于 <strong>${V.continent}</strong>。`, "continent")
-					.addValue("North America").addCallback(() => V.language = "English")
-					.addValue("South America").addCallback(() => V.language = "Spanish")
-					.addValue("Brazil").addCallback(() => V.language = "Portuguese")
-					.addValue("Western Europe").addCallback(() => V.language = "English")
-					.addValue("Central Europe").addCallback(() => V.language = "German")
-					.addValue("Eastern Europe").addCallback(() => V.language = "Russian")
-					.addValue("Southern Europe").addCallback(() => V.language = "Italian")
-					.addValue("Scandinavia").addCallback(() => V.language = "Norwegian")
-					.addValue("the Middle East").addCallback(() => V.language = "Arabic")
-					.addValue("Africa").addCallback(() => V.language = "Arabic")
-					.addValue("Asia").addCallback(() => V.language = "Chinese")
-					.addValue("Australia").addCallback(() => V.language = "English")
-					.addValue("Japan").addCallback(() => V.language = "Japanese")
+				options.addOption(`自由城位于 <strong>${App.Data.misc.continentNames[V.continent] || V.continent}</strong>。`, "continent")
+					.addValue("北美洲", "North America").addCallback(() => V.language = "English")
+					.addValue("南美洲", "South America").addCallback(() => V.language = "Spanish")
+					.addValue("巴西", "Brazil").addCallback(() => V.language = "Portuguese")
+					.addValue("西欧", "Western Europe").addCallback(() => V.language = "English")
+					.addValue("中欧", "Central Europe").addCallback(() => V.language = "German")
+					.addValue("东欧", "Eastern Europe").addCallback(() => V.language = "Russian")
+					.addValue("南欧", "Southern Europe").addCallback(() => V.language = "Italian")
+					.addValue("斯堪的纳维亚", "Scandinavia").addCallback(() => V.language = "Norwegian")
+					.addValue("中东", "the Middle East").addCallback(() => V.language = "Arabic")
+					.addValue("非洲", "Africa").addCallback(() => V.language = "Arabic")
+					.addValue("亚洲", "Asia").addCallback(() => V.language = "Chinese")
+					.addValue("澳大利亚", "Australia").addCallback(() => V.language = "English")
+					.addValue("日本", "Japan").addCallback(() => V.language = "Japanese")
 					.pulldown();
 			}
 		} else {
@@ -322,7 +322,7 @@ App.Intro.summary = function() {
 			options.addCustom(App.UI.DOM.combineNodes(`你的巨构城市的通用语是 `, App.UI.DOM.makeElement("strong", fsRecord.language), ` 由于其先进的${fsRecord.adj}社会。`));
 		} else {
 			options.addOption("你的巨构城市的通用语是", "language")
-				.addValueList(["English", "Spanish", "Arabic"]).showTextBox();
+				.addValueList([["英语", "English"], ["西班牙语", "Spanish"], ["阿拉伯语", "Arabic"]]).showTextBox();
 		}
 
 		options.addOption(`自由城最多可发展出<strong>${V.FSCreditCount}</strong>个未来社会。`, "FSCreditCount")
@@ -337,28 +337,28 @@ App.Intro.summary = function() {
 		const el = new DocumentFragment();
 		let options = new App.UI.OptionsGroup();
 
-		options.addOption("The Special Force Mod is", "Toggle", V.SF)
-			.addValue("Enabled", 1).on().addValue("Disabled", 0).off();
-		options.addComment(`此模组最初由 anon1888 制作，后由 SFanon 扩展，提供一个后期特殊（最初是安保，但改为特殊以减少与 CrimeAnon 的独立安保扩展（SecExp）模组的混淆）部队，该部队在第 72 周后触发。\n\t\t在与基础游戏的官方更新发生冲突时，此模组内容为非官方内容。`);
+		options.addOption("特种部队模组", "Toggle", V.SF)
+			.addValue("已启用", 1).on().addValue("已禁用", 0).off();
+		options.addComment(`此模组最初由 anon1888 制作，后由 SFanon 扩展，提供一个后期特殊（最初是安保，但改为特殊以减少与 CrimeAnon 的独立安保扩展（SecExp）模组的混淆）部队，该部队在第 72 周后触发。\\n\\t\\t在与基础游戏的官方更新发生冲突时，此模组内容为非官方内容。`);
 
-		options.addOption("The Security Expansion Mod is", "secExpEnabled")
-			.addValue("Enabled", 1).on().addValue("Disabled", 0).off()
+		options.addOption("安防扩展模组", "secExpEnabled")
+			.addValue("已启用", 1).on().addValue("已禁用", 0).off()
 			.addGlobalCallback(() => { App.Mods.SecExp.Obj.Init(); });
 		options.addComment(`该模组为摩天大楼引入了安全和犯罪机制，以及攻击和战斗。\n\t\t该模组可以在任何时候激活，但如果在游戏后期才激活，可能会导致游戏平衡性出现问题。`);
 
-		options.addOption("Catmod is", "seeCats")
-			.addValue("Enabled", 1).on().addValue("Disabled", 0).off();
-		options.addComment(`这个模组让你可以开启自己的后期生物工程项目，重点是制造具有实用功能的猫娘以供娱乐消遣。这是任何沉迷动漫的亿万富翁的终极梦想。启用后，必须通过基因实验室中昂贵的升级手动激活生物工程，才能看到该模组的任何内容。`);
+		options.addOption("猫模组", "seeCats")
+			.addValue("已启用", 1).on().addValue("已禁用", 0).off();
+		options.addComment(`这个模组让你可以开启自己的后期生物工程项目，重点是制造具备高度功能性、可供娱乐与支配的猫娘。这是任何沉迷动漫、渴望掌控生命的亿万富翁的终极幻想。启用后，必须通过基因实验室中昂贵的升级，手动激活生物工程，才能看到该模组的任何内容。`);
 
 		// Food system is experimental again
-		// options.addOption("The food mod is", "enabled", V.mods.food)
-		// 	.addValue("Enabled", true).on().addValue("Disabled", false).off();
+		// options.addOption("食物模组", "enabled", V.mods.food)
+		// 	.addValue("已启用", true).on().addValue("已禁用", false).off();
 		// options.addComment("此模组将启用食物供应与需求。此模组可随时激活/停用。");
 
 		// TODO: Move me to scenarios/scenario starts in the future. Right now I just have no place better to be. - Pregmodder
 		if (V.menstruation === 1) {
-			options.addOption("Contraceptives are", "contraceptivesBan", V.scenarios)
-				.addValue("Banned", 1).on().addValue("Not Banned", 0).off();
+			options.addOption("避孕药具", "contraceptivesBan", V.scenarios)
+				.addValue("禁止", 1).on().addValue("未禁止", 0).off();
 			options.addComment(`一种避孕药完全无法获得的情景。留意月经周期，否则就要面对处理小意外的后果；堕胎和守贞都会让你付出代价。在完全隐藏周期提示的情况下游玩，证明你是经期侦探大师！`);
 		}
 
@@ -373,39 +373,39 @@ App.Intro.summary = function() {
 
 		options.addOption("被奴役的皇室王朝", "realRoyalties")
 			.addValueList([
-				["Historical", 1],
-				["Random", 0]
+				["历史", 1],
+				["随机", 0]
 			]);
 
 		options.addOption("用于排列奴隶姓名的方案是", "surnameOrder")
 			.addValueList([
-				["Country of origin", 0],
-				["Name Surname", 1],
-				["Surname Name", 2]
+				["原产国", 0],
+				["名 姓", 1],
+				["姓 名", 2]
 			]);
 
 		options.addOption("连续繁殖导致奴隶素质低于平均水平", "inbreeding")
-			.addValue("Enabled", 1).on().addValue("Disabled", 0).off();
+			.addValue("已启用", 1).on().addValue("已禁用", 0).off();
 
 		el.append(options.render());
 
-		App.UI.DOM.appendNewElement("h2", el, "Age");
+		App.UI.DOM.appendNewElement("h2", el, "年龄");
 		options = new App.UI.OptionsGroup();
 
-		options.addOption("Slave aging", "seeAge")
-			.addValue("Enabled", 1).on().addValue("庆祝生日，但不增长年龄。", 2).addValue("Disabled", 0).off();
+		options.addOption("奴隶衰老", "seeAge")
+			.addValue("已启用", 1).on().addValue("庆祝生日，但不增长年龄。", 2).addValue("已禁用", 0).off();
 
-		options.addOption("Slave age distribution", "pedoMode").addComment("在萝莉模式下，大多数新奴隶年龄未满18岁。可能不适用于自定义奴隶和特定事件中的奴隶。")
-			.addValue("Loli mode", 1, () => V.minimumSlaveAge = 5).addValue("Normal mode", 0);
+		options.addOption("奴隶年龄分布", "pedoMode").addComment("在萝莉模式下，大多数新奴隶年龄未满18岁。可能不适用于自定义奴隶和特定事件中的奴隶。")
+			.addValue("萝莉模式", 1, () => V.minimumSlaveAge = 5).addValue("普通模式", 0);
 
-		options.addOption("Hero slave lolifier", "lolifier").addComment("献给那些对 lolimode 版本不满意的人。")
-			.addValue("Enabled", 1).on().addValue("Disabled", 0).off();
+		options.addOption("英雄奴隶萝莉化", "lolifier").addComment("献给那些对 萝莉模式 版本不满意的人。")
+			.addValue("已启用", 1).on().addValue("已禁用", 0).off();
 
 		V.minimumSlaveAge = Math.clamp(V.minimumSlaveAge, 3, 18);
 		options.addOption("游戏中出现的奴隶年龄不会低于", "minimumSlaveAge").showTextBox();
 
 		options.addOption(`对年龄小于${V.minimumSlaveAge}的奴隶的猥亵是`, "extremeUnderage")
-			.addValue("Permitted", 1).on().addValue("Forbidden", 0).off();
+			.addValue("允许", 1).on().addValue("禁止", 0).off();
 
 		V.retirementAge = Math.clamp(V.retirementAge, V.minimumSlaveAge + 1, 120);
 		options.addOption("初始退休年龄将为", "retirementAge")
@@ -421,11 +421,11 @@ App.Intro.summary = function() {
 		V.potencyAge = Math.clamp(V.potencyAge, 3, 18);
 		options.addOption("如果奴隶年龄低于此值，将无法使他人怀孕", "potencyAge").showTextBox();
 
-		options.addOption("Age penalties are", "AgePenalty").addComment("因年龄导致的工作和职业惩罚。")
-			.addValue("Enabled", 1).on().addValue("Disabled", 0).off();
+		options.addOption("年龄惩罚为", "AgePenalty").addComment("因年龄导致的工作和职业惩罚。")
+			.addValue("已启用", 1).on().addValue("已禁用", 0).off();
 
 		options.addOption("子女随年龄成长设置为", "loliGrow")
-			.addValue("Enabled", 1).on().addValue("Disabled", 0).off();
+			.addValue("已启用", 1).on().addValue("已禁用", 0).off();
 
 		el.append(options.render());
 
@@ -443,13 +443,13 @@ App.Intro.summary = function() {
 		const textareaElement = App.UI.DOM.makeElement("textarea", App.Intro.getNondefaultOptionsAsJSON());
 
 		App.UI.DOM.appendNewElement("div", el,
-			App.UI.DOM.link("Export game options", () => {
+			App.UI.DOM.link("导出游戏选项", () => {
 				textareaElement.value = App.Intro.getNondefaultOptionsAsJSON();
 			})
 		);
 		App.UI.DOM.appendNewElement("div", el,
 			App.UI.DOM.link(
-				"Import game options",
+				"导入游戏选项",
 				() => {
 					const optionsFromJSON = Serial.parse(textareaElement.value);
 					const tooltipsEnabled = V.tooltipsEnabled;
@@ -897,7 +897,7 @@ App.Intro.summary = function() {
 				V.PC.voice = 2;
 			}
 			if (V.PC.eye.right.vision === 1 || V.PC.eye.left.vision === 1) {
-				V.PC.eyewear = "corrective glasses";
+				V.PC.eyewear = "矫正眼镜";
 			}
 			if (V.PC.physicalAge >= 14) {
 				if (V.PC.balls > 0) {
@@ -967,7 +967,7 @@ App.Intro.summary = function() {
 			} else {
 				V.PC.rules.living = "luxurious";
 			}
-		} else if (["celebrity", "child star", "rich kid", "rising star", "trust fund", "wealth"].includes(V.PC.career)) {
+		} else if (["celebrity", "童星", "富家子弟", "新星", "信托基金", "wealth"].includes(V.PC.career)) {
 			V.PC.rules.living = "normal";
 		} else {
 			V.PC.rules.living = "spare";
@@ -982,24 +982,24 @@ App.Intro.summary = function() {
  */
 App.Intro.economy = function(isIntro) {
 	const el = new DocumentFragment();
-	App.UI.DOM.appendNewElement("h2", el, "Economy");
+	App.UI.DOM.appendNewElement("h2", el, "经济");
 
 	let options = new App.UI.OptionsGroup();
 
 	options.addOption("难度设置当前为", "baseDifficulty")
-		.addValue("Very Easy", 1, () => V.economy = 200)
-		.addValue("Easy", 2, () => V.economy = 125)
-		.addValue("Default Difficulty", 3, () => V.economy = 100)
-		.addValue("Hard", 4, () => V.economy = 80)
-		.addValue("Very Hard", 5, () => V.economy = 67);
+		.addValue("非常简单", 1, () => V.economy = 200)
+		.addValue("简单", 2, () => V.economy = 125)
+		.addValue("默认难度", 3, () => V.economy = 100)
+		.addValue("困难", 4, () => V.economy = 80)
+		.addValue("非常困难", 5, () => V.economy = 67);
 
 	V.localEcon = V.economy;
-	options.addOption("Economic climate: ", "economy")
-		.addValue("Very Easy", 200).customDescription("还不算真正糟糕。暂时不。")
-		.addValue("Easy", 125).customDescription("情况变得有些严峻。")
-		.addValue("Default Difficulty", 100).customDescription("Very serious.")
-		.addValue("Hard", 80).customDescription("It won't be pretty.")
-		.addValue("Very Hard", 67).customDescription("这是最后一舞。");
+	options.addOption("经济环境：", "economy")
+		.addValue("非常简单", 200).customDescription("还不算真正糟糕。暂时不。")
+		.addValue("简单", 125).customDescription("情况变得有些严峻。")
+		.addValue("默认难度", 100).customDescription("非常严重。")
+		.addValue("困难", 80).customDescription("这不会很美观。")
+		.addValue("非常困难", 67).customDescription("这是最后一舞。");
 
 	if (V.difficultySwitch === 1) {
 		V.econAdvantage = -2;
@@ -1007,11 +1007,11 @@ App.Intro.economy = function(isIntro) {
 	if (V.difficultySwitch === 0) {
 		V.econRate = 0;
 	}
-	options.addOption("Economic forecast", "econRate").addComment("部分经济内容要求将此设置得比原版更难")
-		.addValue("Vanilla", 0, () => V.difficultySwitch = 0)
-		.addValue("Easy", 1, () => V.difficultySwitch = 1)
+	options.addOption("经济预测", "econRate").addComment("部分经济内容要求将此设置得比原版更难")
+		.addValue("香草", 0, () => V.difficultySwitch = 0)
+		.addValue("简单", 1, () => V.difficultySwitch = 1)
 		.addValue("默认值", 2, () => V.difficultySwitch = 1)
-		.addValue("Hard", 4, () => V.difficultySwitch = 1);
+		.addValue("困难", 4, () => V.difficultySwitch = 1);
 
 	/* Not functional yet
 	All the things you need to run your arcology are getting more expensive
@@ -1036,21 +1036,21 @@ App.Intro.economy = function(isIntro) {
 	if (isIntro) {
 		if (!V.customVariety) {
 			options.addCustomOption("你正在使用标准化的奴隶贸易渠道。")
-				.addButton("自定义奴隶贸易", () => { V.customVariety = 1; V.customWA = 0; }, "Customize Slave Trade");
+				.addButton("自定义奴隶贸易", () => { V.customVariety = 1; V.customWA = 0; }, "自定义奴隶贸易");
 
 			options.addOption("", "internationalTrade")
-				.addValue("Allow intercontinental trade", 1).on().customDescription("奴隶贸易是 <strong>国际性的，</strong> 因此可获得的奴隶种类更为丰富。")
+				.addValue("允许洲际贸易", 1).on().customDescription("奴隶贸易是 <strong>国际性的，</strong> 因此可获得的奴隶种类更为丰富。")
 				.addValue("将贸易限制为大陆范围", 0).off().customDescription("奴隶贸易是 <strong>洲内的，</strong> 因此可获得的奴隶种类较为有限。");
 
 			if (V.internationalTrade === 1) {
 				options.addOption("国际奴隶种类为", "internationalVariety")
-					.addValue("Normalized national variety", 1).customDescription("<strong>已归一化，</strong>因此小国出现的频率几乎会和大国一样多。")
+					.addValue("标准化国家多样性", 1).customDescription("<strong>已归一化，</strong>因此小国出现的频率几乎会和大国一样多。")
 					.addValue("半写实的国家多样性", 0).customDescription("<strong>半写实，</strong>因此人口更多的国家会更常见。");
 			}
 		} else {
 			options.addCustomOption("国籍分布已自定义。")
-				.addButton("调整奴隶贸易", () => { V.customWA = 0; V.customVariety = 1; }, "Customize Slave Trade")
-				.addButton("Stop customizing", () => { delete V.customVariety; });
+				.addButton("调整奴隶贸易", () => { V.customWA = 0; V.customVariety = 1; }, "自定义奴隶贸易")
+				.addButton("停止自定义", () => { delete V.customVariety; });
 		}
 	}
 

@@ -56,7 +56,7 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 	function intro() {
 		let el = document.createElement('div');
 
-		App.UI.DOM.appendNewElement("h3", el, `Slave Labels`);
+		App.UI.DOM.appendNewElement("h3", el, `奴隶标签`);
 		App.UI.DOM.appendNewElement("p", el, `为这名奴隶分配常用标签，以便快速整理庞大的奴隶群体。`);
 
 		return el;
@@ -94,9 +94,9 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 	function labelGroupsList(groups) {
 		let el = document.createElement('div');
 
-		App.UI.DOM.appendNewElement("h3", el, `Groups:`);
+		App.UI.DOM.appendNewElement("h3", el, `分组：`);
 
-		const createGroup = App.UI.DOM.makeElement("button", "Create Group");
+		const createGroup = App.UI.DOM.makeElement("button", "创建分组");
 		createGroup.onclick = () => {
 			editGroupDialog(groups, null);
 		};
@@ -126,11 +126,11 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 		const groupActionLinkArray = [];
 		if (editable) {
 			// Down and up are swapped, because we ascend the list
-			groupActionLinkArray.push(App.UI.DOM.link("Up", () => {
+			groupActionLinkArray.push(App.UI.DOM.link("上移", () => {
 				changeGroupIndex(groups, group, groups.indexOf(group) - 1);
 				refresh();
 			}));
-			groupActionLinkArray.push(App.UI.DOM.link("Down", () => {
+			groupActionLinkArray.push(App.UI.DOM.link("下移", () => {
 				changeGroupIndex(groups, group, groups.indexOf(group) + 1);
 				refresh();
 			}));
@@ -138,7 +138,7 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 				editGroupDialog(groups, group);
 			}));
 		}
-		groupActionLinkArray.push(App.UI.DOM.link("Label Distribution", () => {
+		groupActionLinkArray.push(App.UI.DOM.link("标签分布", () => {
 			StatisticsDialog(group);
 		}));
 		const groupActionLinks = document.createElement('span');
@@ -218,17 +218,17 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 		let groupObj = group;
 		if (group === null) {
 			groupObj = {
-				name: "New Group",
+				name: "新建群组",
 				mode: "multi",
 				labels: []
 			};
 		}
 
-		Dialog.create(creates ? `Create Label Group` : `编辑标签组：${groupObj.name}`, "reminders");
+		Dialog.create(creates ? `创建标签群组` : `编辑标签组：${groupObj.name}`, "reminders");
 		const displayDiv = document.createElement("div");
 
 		let nameEl = document.createElement('p');
-		nameEl.append("Group Name: ");
+		nameEl.append("组名： ");
 		nameEl.appendChild(App.UI.DOM.makeTextBox(
 			groupObj.name,
 			v => {
@@ -242,7 +242,7 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 
 		if (groupObj.mode === "exclusive") {
 			modeEl.appendChild(App.UI.DOM.link(
-				`Allow Multiple Labels`,
+				`允许多个标签`,
 				() => {
 					groupObj.mode = "multi";
 					editGroupDialog(groups, groupObj);
@@ -275,7 +275,7 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 
 		if (creates) {
 			let addEl = document.createElement('p');
-			const addGroupBtn = App.UI.DOM.makeElement("button", "Add Group");
+			const addGroupBtn = App.UI.DOM.makeElement("button", "添加分组");
 			addGroupBtn.onclick = () => {
 				groups.push(groupObj);
 				Dialog.close();
@@ -285,7 +285,7 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 			displayDiv.appendChild(addEl);
 		} else {
 			let deleteEl = document.createElement('p');
-			const deleteGroupBtn = App.UI.DOM.makeElement("button", "Delete Group");
+			const deleteGroupBtn = App.UI.DOM.makeElement("button", "删除分组");
 			deleteGroupBtn.onclick = () => {
 				const index = groups.indexOf(groupObj);
 				if (index === -1) { return; }
@@ -372,7 +372,7 @@ App.UI.SlaveInteract.slaveLabels = function(slave, refresh) {
 		 * @type {FC.SlaveLabelGroup}
 		 */
 		const raGroup = {
-			name: "Ungrouped RA Label (System)",
+			name: "未分组的 RA 标签（系统）",
 			mode: "multi",
 			labels: [...allLabels]
 		};

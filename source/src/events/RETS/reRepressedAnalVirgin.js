@@ -48,22 +48,22 @@ App.Events.RETSAnalRepressedVirgin = class RETSAnalRepressedVirgin extends App.E
 		t.push(contextualIntro(V.PC, subSlave, true));
 		t.push(`这周一直是个非常乖的 ${girl2}，所以当 ${his2}`);
 		if (subSlave.anus > 2) {
-			t.push(`loose asshole`);
+			t.push(`松散的屁股`);
 		} else if (subSlave.anus > 1) {
-			t.push(`big butthole`);
+			t.push(`大屁股`);
 		} else {
-			t.push(`tight anus`);
+			t.push(`紧缩的肛门`);
 		}
 		t.push(`在一次长时间的检查刚开始时引起了你的注意，你决定对${him2}仁慈一些，并用${pDick ? "your cock" : "a strap-on"}继续完成其余的检查。`);
 		t.push(contextualIntro(V.PC, eventSlave, true));
 		t.push(`是检查日程上的下一位，当${he}走进你的办公室时，是为了`);
 		if (canSee(eventSlave)) {
-			t.push(`sight of`);
-			t.push(App.UI.DOM.combineNodes(contextualIntro(eventSlave, subSlave), "'s back and rear"));
+			t.push(`视线`);
+			t.push(App.UI.DOM.combineNodes(contextualIntro(eventSlave, subSlave), "的背部和臀部"));
 		} else {
 			t.push(`${subSlave.slaveName}的声音`);
 		}
-		t.push(`as ${he2} lazily rides ${his2} ${getWrittenTitle(subSlave)}. 你一直坐在沙发上，和那个顺从的 ${girl2} as ${he2} rides you, for a good half hour. Poor ${subSlave.slaveName} 在你开始时正憋得难受，而且 ${he2}'s climaxed already; ${he2}'s 此刻感到十分投入而放松，并且正在 ${his2} best to get you off, too. When you finally come, ${he2} moans ${his2} thanks into your mouth nonverbally, breaks your lip lock, gives you a peck on the nose, and climbs off you. As ${he2} does, ${he2} lifts ${his2} ass off your ${pDick ? "cock" : "strap-on"}, ${his2}`);
+		t.push(`as ${he2} 懒洋洋地骑着 ${his2} ${getWrittenTitle(subSlave)}。你一直坐在沙发上，和那个顺从的 ${girl2} 一起，as ${he2} 骑着你，持续了整整半个小时。Poor ${subSlave.slaveName} 在你开始时正憋得难受，而且 ${he2} 已经达到了高潮；${he2} 此刻感到十分投入而放松，并且正在 ${his2} 最佳状态来让你也达到高潮。当你终于高潮时，${he2} 悄悄地在你嘴里发出 ${his2} 的感谢声，打破了你们的唇吻，亲了下你的鼻子，然后从你身上爬了下来。As ${he2} 爬下来时，${he2} 抬起了 ${his2} 的屁股，离开了你的 ${pDick ? "cock" : "strap-on"}，${his2}`);
 		if (subSlave.anus > 2) {
 			t.push(`张开的肛门滴着${pDick ? "cum" : "lube"}，遍布在${his2}${subSlave.skin}的腿上。`);
 		} else if (subSlave.anus > 1) {
@@ -71,11 +71,11 @@ App.Events.RETSAnalRepressedVirgin = class RETSAnalRepressedVirgin extends App.E
 		} else {
 			t.push(`依然紧致的后门迅速从你身上滑开，明显沾着 ${pDick ? `cum` : `lube`}.`);
 		}
-		t.push(`你没有对 ${him2} 太用力 fuck，但`);
+		t.push(`你没有对 ${him2} 太用力地 fuck，但`);
 		if (pDick) {
 			t.push(`you're`);
 		} else {
-			t.push(`your strap-ons are`);
+			t.push(`你的 strapon 是`);
 		}
 		t.push(`不小，${he2} 走路时有点小心翼翼，${he2} 朝浴室走去。${eventSlave.slaveName} 赤身裸体地站在那里接受检视，看着 ${subSlave.slaveName} 排出 ${he2}，惊得张大了嘴。${He} 显然对肛交并不熟悉。`);
 		App.Events.addParagraph(node, t);
@@ -104,7 +104,7 @@ App.Events.RETSAnalRepressedVirgin = class RETSAnalRepressedVirgin extends App.E
 
 			t.push(`你告诉 ${him} that ${his} butt is for lovemaking, just like ${subSlave.slaveName}'s. ${He} looks horrified. You clear ${his} schedule and sit ${him} down on the couch (${he} 小心地避开你与 ${subSlave.slaveName} embraced) 然后再继续你的一天。 ${subSlave.slaveName} 是你今天第一次检查，所以 ${eventSlave.slaveName} 一连几个小时无事可做，只能坐在那里`);
 			if (canSee(eventSlave)) {
-				t.push(`watch you.`);
+				t.push(`看着你。`);
 			} else {
 				t.push(`听从你的行动。`);
 			}
@@ -148,9 +148,9 @@ App.Events.RETSAnalRepressedVirgin = class RETSAnalRepressedVirgin extends App.E
 			} else if ((eventSlave.dick > 0) && !canAchieveErection(eventSlave)) {
 				t.push(`与 ${his} 柔软的阴茎玩耍，`);
 			} else if (eventSlave.dick > 0) {
-				t.push(`jack off,`);
+				t.push(`手淫，`);
 			} else if (eventSlave.clit > 0) {
-				t.push(`rub ${his} clit,`);
+				t.push(`揉 ${his} 阴蒂，`);
 			} else if (eventSlave.vagina === -1) {
 				t.push(`疯狂地揉搓${his}的会阴，`);
 			} else if (eventSlave.chastityVagina === 1) {
@@ -180,7 +180,7 @@ App.Events.RETSAnalRepressedVirgin = class RETSAnalRepressedVirgin extends App.E
 		function pounding() {
 			t = [];
 			t.push(`你告诉${him}，${his}的屁股是你的财产，就像${subSlave.slaveName}的一样。${He}看起来<span class="trust dec">惊恐万分。</span>你继续说道，让${him}把你的财产带过来。${He}跌跌撞撞地走过来，哀求着，`);
-			t.push(Spoken(eventSlave, `"P-请，fuck我，${master}，请不要对我屁股做事情。它会很痛的。`));
+			t.push(Spoken(eventSlave, `"P-请，fuck我，${master}，请不要对我屁股做事情。它会很痛的。"`));
 			if (eventSlave.preg > eventSlave.pregData.normalBirth / 2) {
 				t.push(`而且我——我真的怀孕了。`);
 			} else if (eventSlave.pregKnown === 1) {
@@ -189,9 +189,9 @@ App.Events.RETSAnalRepressedVirgin = class RETSAnalRepressedVirgin extends App.E
 			t.push(t.pop() + `"`);
 			t.push(`你把${him}按倒在书桌上，在${him}的臀部拍了一巴掌，警告${him}闭嘴。${He}照做了，不过当你开始揉捏${his}的屁股、朝${his}未曾被开垦过的后门探去时，${he}还是发出了一点尖细的叫声。当${he}感觉到`);
 			if (pDick) {
-				t.push(`your lubed cockhead`);
+				t.push(`你润滑的龟头`);
 			} else {
-				t.push(`a lubed strap-on`);
+				t.push(`一个润滑的假阴茎`);
 			}
 			t.push(`滑入${his}的臀部之间，然后抵住${his}的肛门，${he}爆发出来，`);
 			t.push(Spoken(eventSlave, `"求你了，不要，${master}！求你别碰我的——啊啊！噢！"`));
@@ -228,17 +228,17 @@ App.Events.RETSAnalRepressedVirgin = class RETSAnalRepressedVirgin extends App.E
 
 			t.push(`你让${him}坐到沙发上听。${He}照做了，小心地避开你和${subSlave.slaveName}拥抱过的地方。你解释说${subSlave.slaveName}是个经验丰富的肛交奴隶，你喜欢在那里和${him2}做爱。你指出${subSlave.slaveName}有多享受${himself2}（${eventSlave.slaveName}刻意避开`);
 			if (canSee(eventSlave)) {
-				t.push(`looking at`);
+				t.push(`看着`);
 			} else {
 				t.push(`facing`);
 			}
 			t.push(`沙发上的潮湿痕迹（这是证据），并告诉${him}肛交可以非常愉快。${He}`);
 			if (canSee(eventSlave)) {
-				t.push(`looks at`);
+				t.push(`看着`);
 			} else {
-				t.push(`listens to`);
+				t.push(`聆听`);
 			}
-			t.push(`you uncomprehendingly,`);
+			t.push(`你茫然地，`);
 			if (eventSlave.belly >= 5000) {
 				t.push(`${his} 的手放在 ${his} 圆润的腹部上，`);
 			}

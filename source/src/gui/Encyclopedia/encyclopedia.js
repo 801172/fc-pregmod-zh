@@ -5,25 +5,25 @@
 App.Encyclopedia.ui = function(article) {
 	const f = document.createElement("div");
 	if (article !== "Table of Contents") {
-		App.UI.DOM.appendNewElement("div", f, App.Encyclopedia.link("Table of Contents"), ["center"]);
+		App.UI.DOM.appendNewElement("div", f, App.Encyclopedia.link("目录"), ["center"]);
 	}
 	App.UI.DOM.appendNewElement("h2", f, article, ["center"]);
 	f.append(App.Encyclopedia.renderArticle(article));
 
-	if (!["How to Play", "Table of Contents", "Credits"].includes(article)) { // special pages where we don't show related links
+	if (!["如何游玩", "目录", "Credits"].includes(article)) { // special pages where we don't show related links
 		if (![
-			"Being in Charge", "Body", "Fetishes", "Mods/Pregmod", "Inflation",
-			"Leadership Positions", "Loli Mode", "Lore", "Obtaining Slaves", "Paraphilias",
-			"Playing Free Cities", "Skills", "Slave Assignments", "Slave Modification", "Slaves",
-			"Terrain Types", "The X-Series Arcology"
+			"负责", "Body", "Fetishes", "Mods/Pregmod", "Inflation",
+			"领导职位", "萝莉模式", "Lore", "获得奴隶", "Paraphilias",
+			"游玩自由城市", "Skills", "奴隶分配", "奴隶修改", "Slaves",
+			"地形类型", "X系列生态穹顶"
 		].includes(article)) { // pages asking the player to click a link for more information have no section heading
-			App.UI.DOM.appendNewElement("h3", f, "Related Links", ["center"]);
+			App.UI.DOM.appendNewElement("h3", f, "相关链接", ["center"]);
 		}
 		f.append(App.Encyclopedia.renderCategory(article));
 	}
 	const bottomLinks = [];
 	if (article !== "Table of Contents") {
-		bottomLinks.push(App.Encyclopedia.link("Table of Contents"));
+		bottomLinks.push(App.Encyclopedia.link("目录"));
 		if (article !== "Credits") {
 			bottomLinks.push(App.Encyclopedia.link("Credits"));
 		}

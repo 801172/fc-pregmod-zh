@@ -12,7 +12,7 @@ App.Events.recHeldPOW = class recHeldPOW extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Held POW";
+		return "被俘虏的战俘";
 	}
 
 	execute(node) {
@@ -25,7 +25,7 @@ App.Events.recHeldPOW = class recHeldPOW extends App.Events.BaseEvent {
 
 		r.push(`当你翻查战俘营数据库以寻找任何有价值的东西时，你发现了一份关于`);
 		if (slave.actualAge > 17) {
-			r.push(`rather attractive`);
+			r.push(`相当有吸引力`);
 		} else if (slave.actualAge > 12) {
 			r.push(`teenage`);
 		} else {
@@ -61,11 +61,11 @@ App.Events.recHeldPOW = class recHeldPOW extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -114,7 +114,7 @@ App.Events.recHeldPOW = class recHeldPOW extends App.Events.BaseEvent {
 			slave.fetishStrength = 100;
 			slave.fetishKnown = 0;
 			slave.vaginaLube = 0;
-			slave.collar = "shock punishment";
+			slave.collar = "休克惩罚";
 			slave.energy = 0;
 			if (slave.actualAge < 13) {
 				slave.career = "a child soldier";

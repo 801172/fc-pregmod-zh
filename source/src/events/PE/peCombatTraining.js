@@ -29,7 +29,7 @@ App.Events.PECombatTraining = class PECombatTraining extends App.Events.BaseEven
 		App.Events.addParagraph(node, r);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Instruct ${him}`, instruct),
+			new App.Events.Result(`指示${him}`, instruct),
 			new App.Events.Result(`向${him}承诺，若${he}有所进步，便给予性方面的奖励`, reward, willTake()),
 		]);
 
@@ -44,7 +44,7 @@ App.Events.PECombatTraining = class PECombatTraining extends App.Events.BaseEven
 			let r = [];
 			r.push(`通过监视画面，你告诉${S.Bodyguard.slaveName}，如果${he}在下一组靶子上取得好成绩，${he}就可以拥有${his}性释放的选择。${He}拼命集中注意力，试图忽略${his}逐渐升起的性欲，同时${he}想象着享受`);
 			if (S.Bodyguard.fetish === Fetish.NONE) {
-				r.push(`passionate sexual`);
+				r.push(` 热情的性`);
 			} else if (S.Bodyguard.fetish === "boobs") {
 				r.push(`breast`);
 			} else {

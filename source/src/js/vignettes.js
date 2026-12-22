@@ -220,7 +220,7 @@ globalThis.GetVignette = function(slave) {
 				case "buttslut":
 					if (canDoAnal(slave)) {
 						vignettes.push({
-							text: `${he} 从一位顾客那里获得了回头客，这位顾客直到 ${he} 让他们尝试 fucking ${hers} 之前，都不知道他们有多喜欢 fucking buttholes,`,
+							text: `${he} 从一位顾客那里获得了回头客，这位顾客直到 ${he} 让他们尝试 ${hers} 之前，都不知道他们有多喜欢肛交。`,
 							type: "cash",
 							effect: 1,
 						});
@@ -1090,7 +1090,7 @@ globalThis.GetVignette = function(slave) {
 				effect: 1,
 			});
 		}
-		if (slave.prestigeDesc === "$He曾是一名二线女演员，但后来陷入困境并染上毒瘾，最近因债务而被奴役。") {
+		if (slave.prestigeDesc ==="$He was once a B-list actress, but fell on hard times and drug addiction and was recently enslaved due to debt.") {
 			vignettes.push({
 				text: `${he}模仿${he}曾饰演过的角色之一，来取悦${his}的一名粉丝，`,
 				type: "rep",
@@ -2266,7 +2266,7 @@ globalThis.GetVignette = function(slave) {
 				case "buttslut":
 					if (canDoAnal(slave)) {
 						vignettes.push({
-							text: `${he} 从一位公民那里获得了额外的感激，这位公民在 ${he} 让他们尝试 fucking ${hers} 之前，根本不知道自己有多么喜欢 fucking buttholes,`,
+							text: `${he} 从一位公民那里获得了额外的感激，这位公民在 ${he} 让他们尝试 ${hers} 之前，根本不知道自己有多么喜欢肛交。`,
 							type: "rep",
 							effect: 1,
 						});
@@ -3142,7 +3142,7 @@ globalThis.GetVignette = function(slave) {
 				effect: 1,
 			});
 		}
-		if (slave.prestigeDesc === "$He曾是一名二线女演员，但后来陷入困境并染上毒瘾，最近因债务而被奴役。") {
+		if (slave.prestigeDesc ==="$He was once a B-list actress, but fell on hard times and drug addiction and was recently enslaved due to debt.") {
 			vignettes.push({
 				text: `${he}模仿${he}曾饰演过的角色之一，来取悦${his}的一名粉丝，`,
 				type: "rep",
@@ -4704,7 +4704,7 @@ globalThis.GetVignette = function(slave) {
 			});
 		} else if (arcInfo.fsActive('FSDegradationist')) {
 			vignettes.push({
-				text: `尽管被命令休息，但 ${he} 因为你的 arcology 的堕落本质而遭受了很多折磨和痛苦，`,
+				text: `尽管被命令休息，但 ${he} 因为你的弧ology的堕落本质而遭受了很多折磨和痛苦，`,
 				type: "health",
 				effect: -1,
 			});

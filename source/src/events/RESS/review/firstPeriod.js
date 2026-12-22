@@ -38,13 +38,13 @@ App.Events.RESSFirstPeriod = class RESSFirstPeriod extends App.Events.BaseEvent 
 			`出现在你办公室门口，不确定${he}是否该打扰你。${He}跌跌撞撞地穿过门口，双手放在${his}`
 		);
 		if (slave.weight >= 95) {
-			r.push(`fat belly,`);
+			r.push(`肥胖的肚子，`);
 		} else if (slave.belly >= 2000) {
-			r.push(`bloated belly,`);
+			r.push(`膨胀的肚子，`);
 		} else if (slave.weight >= 30) {
-			r.push(`chubby belly,`);
+			r.push(`圆润的肚子，`);
 		} else {
-			r.push(`flat belly,`);
+			r.push(`平坦的肚子，`);
 		}
 		r.push(`随后走上前，站到你的书桌前。${His}的胸口因惊慌的过度换气而起伏不定。可怜的${girl}不知为何吓坏了。`);
 		App.Events.addParagraph(node, r);
@@ -52,7 +52,7 @@ App.Events.RESSFirstPeriod = class RESSFirstPeriod extends App.Events.BaseEvent 
 		r.push(`你逼问${him}，为什么${he}会这样表现。`);
 		if (canTalk(slave)) {
 			r.push(
-				Spoken(slave, `"My belly, ${Master},"`),
+				Spoken(slave, `"我的肚子，${Master}，"`),
 				`${he}抱歉地${say}。`,
 				Spoken(slave, `"很疼，我也不知道为什么。最近才开始的。"`)
 			);
@@ -81,7 +81,7 @@ App.Events.RESSFirstPeriod = class RESSFirstPeriod extends App.Events.BaseEvent 
 			if (canTalk(slave)) {
 				r.push(
 					Spoken(slave, `"我——我现在是个女人了？${capFirstChar(Master)}，那——那意味着，我现在能怀孕了。"`),
-					`${He} trails off.`
+					`${He}停顿了一下。`
 				);
 			} else {
 				r.push(`${He} 把 ${his} 的手放回 ${his} 的肚子上，${his} 脸上露出欣喜的神情。${He} 做了一个类似圆鼓鼓肚子的手势。`);
@@ -111,11 +111,11 @@ App.Events.RESSFirstPeriod = class RESSFirstPeriod extends App.Events.BaseEvent 
 			}
 			r.push(`你引导${him}到沙发旁，让${him}仰躺在${his}的背上，以便你能进入${him}。${He}在${he}感觉到你的阴茎进入${his}时崩溃了。`);
 			if (slave.vagina === 0) {
-				r.push(`delightfully tight, virgin`);
+				r.push(`令人愉快地紧绷，处女`);
 			} else if (slave.vagina === 1) {
-				r.push(`deliciously tight`);
+				r.push(`美味地紧致`);
 			} else if (slave.vagina === 2) {
-				r.push(`well experienced`);
+				r.push(`经验丰富`);
 			} else {
 				r.push(`fucked-out`);
 			}
@@ -135,7 +135,7 @@ App.Events.RESSFirstPeriod = class RESSFirstPeriod extends App.Events.BaseEvent 
 			WombImpregnate(slave, slave.pregType, SID.PC, 1);
 			discoverPregnancy(slave);
 			r.push(`${He}极为享受${himself}，但${he}再次失控，当${he}感觉到你的精液在${him}里时，意识到${he} ${slave.pregKnown === 1 ? `will` : `might`} 在接下来的几个月里发现 ${himself} 怀上你的孩子而肚子一天天大起来。`);
-			r.push(`${He} has become <span class="devotion inc">more submissive</span> to your will now that ${his} very first egg has been <span class="${slave.pregKnown === 1 ? `pregnant` : ``}">fertilized by ${his} ${getWrittenTitle(slave)}.</span>`);
+			r.push(`${He} 已经变得<span class="devotion inc">更加顺从</span>，现在${his} 首个蛋已被 <span class="${slave.pregKnown === 1 ? `pregnant` : ``}">fertilized by ${his} ${getWrittenTitle(slave)}.</span>`);
 			r.push(VCheck.Vaginal(slave, 1));
 
 			if (restoreChastity) {
@@ -155,17 +155,17 @@ App.Events.RESSFirstPeriod = class RESSFirstPeriod extends App.Events.BaseEvent 
 			} else if (slave.chastityAnus === 1) { // anal chastity, swap for vaginal
 				r.push(`几个迅速的动作，你取下${his}的肛门贞操带，换上一条包裹住${his}阴道的贞操带。${He}倒吸一口气，因为${he}感觉到它紧紧贴住${his}的阴部。`);
 			} else if (slave.chastityVagina === 1) { // vaginal chastity, don't remove
-				r.push(`You bring your hand to ${his} 贞操带，夸张地假装你可能会将其取下，随后又“重新考虑”并把你的手抽回。`);
+				r.push(`你将手伸向${his}的贞操带，夸张地假装你可能会将其取下，随后又“重新考虑”并把你的手抽回。`);
 			} else { // no chastity, give vaginal
-				r.push(`你迅速掏出一条贞操带，把它锁在 ${him}. ${He} gasps as ${he} feels it hug close to ${his} 小穴。`);
+				r.push(`你迅速掏出一条贞操带，把它锁在${him}。${He}惊呼，${he}感受到它紧紧地贴着${his}的小穴。`);
 			}
-			r.push(`You explain that ${he} 刚刚成为女人，因此，她将一直被人从后面干，直到您决定是时候让她成为 ${him} to become pregnant.`);
+			r.push(`你解释说${he}刚刚成为女人，因此，她将一直被人从后面干，直到你决定是时候让她成为${him}以怀孕。`);
 			if (canTalk(slave)) {
 				r.push(Spoken(slave, `"你不想让我怀孕，${Master}？"`));
 			} else {
-				r.push(`${He} rubs a hand across ${his} 胃里。`);
+				r.push(`${He}用手抚摸着${his}的胃部。`);
 			}
-			r.push(`你把 ${him} over to the couch, set ${him} on your lap, and teasingly call ${him} a buttslut. Every so often you graze a finger around ${his} chastity belt, noting how much ${his} body wants you in ${him}, 但你只有在那个可怜过度兴奋的奴隶`);
+			r.push(`你把 ${him} 抱到沙发上，把 ${him} 放在你腿上，然后调皮地称呼 ${him} 为一个屁股奴隶。每隔一会儿，你用手指轻轻抚摸 ${his} 的贞操带，注意到 ${his} 的身体多么渴望你进入 ${him}，但你只有在那个可怜的、过度兴奋的奴隶`);
 			if (canTalk(slave)) {
 				r.push(
 					`${say}s,`,
@@ -174,21 +174,21 @@ App.Events.RESSFirstPeriod = class RESSFirstPeriod extends App.Events.BaseEvent 
 			} else {
 				r.push(`开始用可怜的手势卑微地乞求你插入 ${him}.`);
 			}
-			r.push(`You snicker, but remind ${him} that no matter how much ${he} wants to be knocked up, ${his} belt will direct all the dicks ${he} takes into ${his} rear. You line up and insert your`);
+			r.push(`你窃笑着，但提醒${him}，无论${he}多想被搞大肚子，${his}的贞操带都会把所有${he}承受的鸡巴引导进${his}的后庭。你排好位置，插入你的`);
 			if (V.PC.dick === 0) {
 				r.push(`strap-on`);
 			} else {
 				r.push(`cock`);
 			}
-			r.push(`with ${his} ass and begin fucking ${him}, all the while reminding ${him} that ${he} will not be getting pregnant. When ${he} finally orgasms,`);
+			r.push(`插入${his}的屁股，开始干${him}，同时提醒${him}，${he}不会怀孕。当${he}终于高潮时，`);
 			if (V.PC.dick === 0) {
-				r.push(`${his} unabashed enjoyment`);
+				r.push(`${his}毫不掩饰的享受`);
 			} else {
-				r.push(`the strength of ${his} spasming sphincter`);
+				r.push(`${his}痉挛的括约肌的力量`);
 			}
-			r.push(`sends you over as well. ${He}'s left in a confused haze; ${his} body tells ${him} to get pregnant, but you tell ${him} to take it anally. ${He} <span class="devotion inc">sides with your decision</span> 并发誓要做你的肛交荡妇。`);
+			r.push(`也送你过去的时候。${He} 处于困惑的迷糊状态；${his} 的身体告诉 ${him} 要怀孕，但你告诉 ${him} 要从肛门接受。${He} <span class="devotion inc"> 赞同你的决定</span> 并发誓要做你的肛交荡妇。`);
 			if (slave.fetish === Fetish.NONE) { // TODO: text and the original "coral" color suggests fetish loss here, perhaps pregnancy.
-				r.push(`<span class="fetish loss">Overcoming ${his} 因肛交而产生成为母亲的冲动 ${him} to become a buttslut.</span>`);
+				r.push(`<span class="fetish loss">克服 ${his} 因肛交而产生成为母亲的冲动 ${him} 以成为屁股奴隶。</span>`);
 				slave.fetish = "buttslut";
 				slave.fetishStrength = 10;
 			}

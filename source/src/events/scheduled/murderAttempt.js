@@ -15,7 +15,7 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 		V.murderAttemptWeek = V.week + 26 + Math.floor(Math.random() * 26);
 		// disable Continue
 		V.nextButton = " ";
-		const perceptiveCareers = ["escort", "gang", "hoodlum", "mercenary", "prostitute", "street urchin"];
+		const perceptiveCareers = ["escort", "gang", "hoodlum", "mercenary", "prostitute", "街头乞丐"];
 		// event unique
 		const variation = jsEither(["trade", "slave", "drug", "military"]);
 		let isSincere = Math.random() > 0.6;
@@ -36,7 +36,7 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 					break;
 			}
 		}
-		const companyName = ["RealTec", "Horizons Unlimited", "Dix Trade", "TA Technology"].random() + ["", " Inc."].random();
+		const companyName = ["RealTec", "无限地平线", "迪克斯贸易", "TA科技"].random() + ["", " Inc."].random();
 		const {he, He, his, him, woman, himself} = getPronouns((FutureSocieties.isActive('FSGenderFundamentalist') || V.seeDicks > random(0, 99))
 			? {pronoun: App.Data.Pronouns.Kind.male} : {pronoun: App.Data.Pronouns.Kind.female});
 		const {womanPC} = getPronouns(V.PC).appendSuffix("PC");
@@ -53,16 +53,16 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 			r.push(`其中一项是来自一家名为${companyName}的公司的请求，希望进行私人会面，以提出某种`);
 			switch (variation) {
 				case "trade":
-					r.push("business venture.");
+					r.push("商业冒险。");
 					break;
 				case "slave":
-					r.push("unique slave trade.");
+					r.push("独特的奴隶贸易。");
 					break;
 				case "drug":
 					r.push("新药的交易。");
 					break;
 				case "military":
-					r.push("military endeavor.");
+					r.push("军事行动。");
 					break;
 			}
 			r.push("尽管他们对这一商业机会的细节说得极为含糊，但他们拥有来自多家信誉良好的企业的推荐，这些企业位于");
@@ -88,19 +88,19 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 			switch (variation) {
 				case "trade":
 					yesText = "新生意总是好的";
-					noText = "profitable business venture";
+					noText = "有利可图的商业冒险";
 					break;
 				case "slave":
 					yesText = "独特的奴隶总是很有趣";
-					noText = "special slave";
+					noText = "特殊奴隶";
 					break;
 				case "drug":
 					yesText = "公众无法获得的特殊药物总是很有趣";
-					noText = "new drug";
+					noText = "新型毒品";
 					break;
 				case "military":
 					yesText = "能为你的雇佣兵找到有利可图的用途总是好事";
-					noText = "profitable military venture";
+					noText = "有利可图的军事冒险";
 					break;
 			}
 			App.Events.addResponses(fragment, [
@@ -114,7 +114,7 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 
 			let r = [];
 			r.push(`${capFirstChar(V.assistant.name)}安排几天后在您的私人办公室会面；这有些反常，因为这类会面通常在更中立但安全性较低的地点进行，不过${companyName}坚持如此。`);
-			if (["capitalist", "engineer", "escort", "mercenary", "recruit", "slave overseer", "slaver"].includes(V.PC.career)) {
+			if (["capitalist", "engineer", "escort", "mercenary", "recruit", "奴隶监工", "slaver"].includes(V.PC.career)) {
 				r.push("你应该为任何情况做好准备；以防万一出岔子，有备无患。");
 			} else {
 				r.push("你其实没什么可抱怨的；这对你来说更轻松，而且如果什么也没成，也更便宜。");
@@ -122,7 +122,7 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 			App.Events.addParagraph(fragment, r);
 
 			r = [];
-			r.push(`到了会面的时候，一名${woman}来到顶层公寓的入口处，在你通过显示器观看${him}时，你的一名奴隶将其护送至你的办公室。这位${woman}相貌明显平平无奇，仿佛你把所有本职工作做得不错、却并未出类拔萃的商人凑在一起，取出了完美的平均值。如此竭力显得平庸的人，必定绝非平庸之辈。`);
+			r.push(`到了会面的时候，一名${woman}来到顶层公寓的入口处，在你通过显示器观看${him}时，你的一名奴隶赤裸着身子，舔舐着嘴角，将那名男子拖拽至你的办公室。这位${woman}相貌明显平平无奇，仿佛你把所有本职工作做得不错、却并未出类拔萃的商人凑在一起，取出了完美的平均值。他的眼神里带着恐惧与屈辱，双腿微微颤抖，仿佛随时都会被你撕裂。如此竭力显得平庸的人，必定绝非平庸之辈，而是一个被驯服得完美无缺的奴隶，等待着你用鞭子与欲望将其彻底碾碎。`);
 			App.Events.addParagraph(fragment, r);
 
 			// determines type of deal
@@ -183,7 +183,7 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 			paragraphStart.push(`接下来的几个小时里，${he}一直绕圈子说话，时不时做出夸张的手势，却没什么实质内容，以至于开始让你感到无聊。`);
 			if (perceptionChance()) {
 				paragraphStart.push(`也就是说，直到${his}的一个大幅动作把什么东西掉进了你的饮料里。当你为此质问${him}时，${he}拔出武器，在你反应过来之前射中了你。`);
-				if (V.PC.physicalImpairment > 1) { // If you're this fucked, you're already dead.
+				if (V.PC.physicalImpairment > 1) { // If you'你他妈的're already dead.
 					paragraphStart.push(`你的死亡瞬间来临；你的身体渴望终于屈服。`);
 				} else if (V.PC.career === "gang") {
 					paragraphStart.push(`不过你还是笑到了最后，因为你拔出自己的武器，将${him}击倒在地。`);
@@ -213,11 +213,11 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 				App.Events.addParagraph(fragment, paragraphStart);
 				paragraphStart = [];
 				if (healthCheck(V.PC) > -(assassindamage / 2)) {
-					paragraphStart.push(`No! You're not going out like this! 你凝聚起最后的力量，把你的医学知识付诸实践，在昏过去之前成功止住了血。`);
+					paragraphStart.push(`不！你不能这样死去！你凝聚起最后的力量，把你的医学知识付诸实践，在昏过去之前成功止住了血。`);
 					App.Events.addParagraph(fragment, paragraphStart);
 					pcSurvivesAssassinationAttempt(fragment, assassindamage);
 				} else {
-					paragraphStart.push(`No! 你'不能就这样出去！你鼓起最后的力量，考验自己的医学知识，但出血就是止不't stop. If you were in better health, maybe it would have made a difference, but that doesn't matter any more. All you can do is let death take you into its cold embrace.`);
+					paragraphStart.push(`不！你不能就这样出去！你鼓起最后的力量，考验自己的医学知识，但出血就是止不住。如果你的身体状况更好，也许情况会有所不同，但现在这一切都不再重要了。你唯一能做的，就是让死亡将你冰冷地拥入怀中。`);
 					LocalGameOverCall(fragment, paragraphStart);
 				}
 			} else if (S.Bodyguard) { // A BG with medical knowledge or smart enough to comprehend yours can also save you.
@@ -234,32 +234,32 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 					if (App.Data.Careers.Leader.nurse.includes(S.Bodyguard.career)) {
 						paragraphStart.push(`是一名训练有素的医疗专业人员，并管理着`);
 					} else if (S.Bodyguard.skill.nurse >= 150) {
-						paragraphStart.push(`uses the skills ${heBG} picked up as a Nurse`);
+						paragraphStart.push(`运用了${heBG}当护士时学到的技能`);
 					} else {
-						paragraphStart.push(`puts ${hisBG} brilliant mind to work and manages`);
+						paragraphStart.push(`动用了${hisBG}的聪明才智，成功`);
 					}
 					if (healthCheck(V.PC) > -(assassindamage / 2)) {
-						paragraphStart.push(`to stop the bleeding before it's too late. The last thing you see before you black out is ${hisBG} smiling face.`);
+						paragraphStart.push(`在还来得及之前止住了血。你昏迷前看到的最后画面，是${hisBG}的笑脸。`);
 						App.Events.addParagraph(fragment, paragraphStart);
 						pcSurvivesAssassinationAttempt(fragment, assassindamage);
 					} else {
-						paragraphStart.push(`to stop the bleeding, but it's too late for you. You were just too worn down to put up the fight needed to survive and you pass on as ${heBG} 拼命地试图让你复苏时，你离世了。`);
+						paragraphStart.push(`阻止出血，但已经太迟了。你已经太虚弱，无法继续战斗以求生存，当${heBG}拼命地试图让你复苏时，你离开了人世。`);
 						LocalGameOverCall(fragment, paragraphStart);
 					}
 				} else if (V.PC.skill.medicine >= 60 && (S.Bodyguard.skill.nurse >= 50 || S.Bodyguard.intelligence + S.Bodyguard.intelligenceImplant >= 15)) {
 					App.Events.addParagraph(fragment, paragraphStart);
 					paragraphStart = [];
-					paragraphStart.push(`No! You're not going out like this! 你鼓起最后的力量指示 ${S.Bodyguard.slaveName} how to stop the bleeding.`);
+					paragraphStart.push(`不！你不能就这样离开！你鼓起最后的力量，指示${S.Bodyguard.slaveName}如何止血。`);
 					if (healthCheck(V.PC) > -(assassindamage / 2)) {
 						paragraphStart.push(`${HeBG} 明白该怎么做，并在你失去意识之前设法稳住了你的情况。`);
 						App.Events.addParagraph(fragment, paragraphStart);
 						pcSurvivesAssassinationAttempt(fragment, assassindamage);
 					} else {
-						paragraphStart.push(`${HeBG} 明白该怎么做，但你糟糕的健康状况和逐渐模糊的意识引发了并发症，这 ${heBG} just can't handle. You pass on as ${heBG} begins to panic and breakdown over ${hisBG} failure.`);
+						paragraphStart.push(`${HeBG}明白该怎么做，但你糟糕的健康状况和逐渐模糊的意识引发了并发症，这${heBG}根本无法承受。当${heBG}开始因${hisBG}的失败而惊慌失措、崩溃时，你离开了人世。`);
 						LocalGameOverCall(fragment, paragraphStart);
 					}
 				} else if (V.PC.skill.medicine >= 60 && canTalk(V.PC)) {
-					paragraphStart.push(`你用尽最后一丝力气呼唤 ${S.Bodyguard.slaveName}, telling ${himBG} how to stabilize you.`);
+					paragraphStart.push(`你用尽最后一丝力气呼唤 ${S.Bodyguard.slaveName}, 告诉 ${himBG} 如何稳定你的状态。`);
 					if (canHear(S.Bodyguard)) {
 						paragraphStart.push(`你无从得知 ${heBG} 最终做成了这件事，不过这对你肯定没什么帮助。`);
 					} else {
@@ -267,11 +267,11 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 					}
 					LocalGameOverCall(fragment, paragraphStart);
 				} else {
-					paragraphStart.push(`${S.Bodyguard.slaveName} is forced to watch you bleed out, incapable of doing anything to save you. The last sound you hear is the discharge of ${hisBG} weapon.`);
+					paragraphStart.push(`${S.Bodyguard.slaveName}被迫看着你流血至死，却无能为力。你听到的最后声音是${hisBG}的武器开火声。`);
 					LocalGameOverCall(fragment, paragraphStart);
 				}
 			} else {
-				paragraphStart.push(`You weakly try to stop the bleeding, but as your strength fades, you realize there's no hope. All you can do is let death take you into its cold embrace.`);
+				paragraphStart.push(`你虚弱地试图止血，但随着力气渐渐消散，你意识到已经没有希望了。你能做的只有让死亡将你拥入冰冷的怀抱。`);
 				LocalGameOverCall(fragment, paragraphStart);
 			}
 		}
@@ -382,7 +382,7 @@ App.Events.MurderAttempt = class MurderAttempt extends App.Events.BaseEvent {
 
 		function poisoned(fragment, paragraphStart) {
 			let r = paragraphStart;
-			r.push(`过了一会儿，${he} 结束了 ${his} 那看似没完没了的推销，开始收拾东西，并告诉你如果有兴趣就给 ${him} 打电话。你当然不会；如果你想听某人滔滔不绝几个小时却什么也没说，你大可以去听听附近某个旧世界县的一场政治辩论。`);
+			r.push(`过了一会儿，${he} 结束了 ${his} 那似乎永无止境的推销，开始收拾东西，并告诉你如果有兴趣就给 ${him} 打电话。你当然不会；如果你想听某人嘴上滔滔不绝几个小时，却连一句像样的话都不说，你大可以去听听附近某个旧世界县的一场政治辩论。`);
 			App.Events.addParagraph(fragment, r);
 			r = [];
 			r.push("几个小时后，你开始感到不对劲。又过了几分钟，你倒下了。在救援到达之前很久，你就已经死了。后来的尸检表明你的死因是中毒。");
@@ -578,13 +578,13 @@ App.Events.MurderAttemptFollowup = class MurderAttemptFollowup extends App.Event
 					nationality: V.PC.nationality,
 					race: race
 				});
-				slave.origin = "你们曾在同一个班，而且在交往 $他成为你的奴隶，让你感到无尽的满足。";
+				slave.origin = "你们曾在同一个班，而且在交往 $him，让你感到无尽的满足。";
 				slave.behavioralFlaw = "arrogant";
-				relation = "your former schoolmate";
+				relation = "你以前的同学";
 				contractCost = 50000;
 			} else if (type === "star") {
 				slave = GenerateNewSlave('XX');
-				slave.origin = "You bought $他在一场非法交易中被奴役。";
+				slave.origin = "You bought $his。";
 				slave.voice = 3;
 				slave.skill.entertainment = 60;
 				slave.face = 96 + Math.floor(Math.random() * 5); // Math.random() is always < 1, so range is 0<=x<=4
@@ -593,12 +593,12 @@ App.Events.MurderAttemptFollowup = class MurderAttemptFollowup extends App.Event
 				slave.waist = Math.clamp(slave.waist, -50, 10);
 				slave.career = "an actress";
 				slave.prestige = 2;
-				slave.prestigeDesc = "$他曾是音乐界的一颗新星，却因你的命令而被非法奴役。";
-				relation = "the former rising star";
+				slave.prestigeDesc = "$He，却因你的命令而被非法奴役。";
+				relation = "昔日的明星";
 				contractCost = 250000;
 			}
 			let r = [];
-			r.push(`Today ${relation}, whose enslavement you purchased, arrives at your penthouse complete with forged documents and no connections to their past life. You promptly send the agreed-upon ${cashFormat(contractCost)} 交给专业奴隶公司。`);
+			r.push(`今天，${relation}——你购买了其奴役权的人——带着伪造的文件抵达你的公寓，与过去的生活毫无关联。你立刻将约定好的 ${cashFormat(contractCost)} 交给专业的奴隶公司。`);
 			cashX(forceNeg(contractCost), "slaveTransfer", slave);
 			r.push(App.UI.newSlaveIntro(slave));
 			return r;
@@ -609,11 +609,11 @@ App.Events.MurderAttemptFollowup = class MurderAttemptFollowup extends App.Event
 			let r = [];
 			const failChance = 10 - (V.PC.skill.warfare / 20);
 			if (random(1, 100) > failChance) {
-				r.push(`After several months of fighting, the new Free City in the old world is finally established. While small scale conflicts will likely continue for years to come, local forces can easily manage them, leaving external forces, like your own mercenaries, to withdraw with their spoils. For your participation you get ${cashFormatColor(1000000)} 以及数百名新的奴隶，可充实你的苦力储备。`);
+				r.push(`经过数月的战斗，旧世界的新自由城市终于建立。虽然未来几年内小规模冲突可能还会持续，但地方力量可以轻松应对，让外部势力，比如你自己的雇佣兵，带着战利品撤退。作为你参与的回报，你得到了 ${cashFormatColor(1000000)} 以及数百名新的奴隶，可以充实你的苦力储备。`);
 				cashX(1000000, "event");
 				V.menials += 500;
 			} else {
-				r.push(`The coalition of forces you'd joined to establish a new Free City in the old world admitted defeat this week. The target nation-state'的军队证明并不像你的盟友以为的那样老朽，而且他们've fended off the Free Cities' 暂时是雇佣军。当然，你的盟友们都把联军的失策归咎于彼此's resources, a debate you have no interest and no stakes in. In the end, this war proved to be a waste of your time. Luckily you didn'没在战争上投入太多，所以只花了你${cashFormatColor(40000, true)}和一些<span class='reputation dec'>reputation.</span>`);
+				r.push(`你加入的联盟本周承认失败。目标国家的军队证明并不像你的盟友以为的那样老朽，而且他们已经击退了自由城市的暂时雇佣军。当然，你的盟友们都把联军的失策归咎于彼此的资源，而你对此毫无兴趣也毫无利害关系。最终，这场战争证明只是浪费你的时间。幸运的是你没有在战争上投入太多，所以只花了你${cashFormatColor(40000, true)}和一些<span class='reputation dec'>声誉.</span>`);
 				cashX(-40000, "event");
 				repX(forceNeg(V.rep / 8), "event");
 			}

@@ -22,7 +22,7 @@ App.EndWeek.FSDevelopments = function() {
 		const descriptor = (V.FSGotRepCredits === 1) ? FSRepDescriptors[0] : FSRepDescriptors[Math.trunc(V.FSGotRepCredits / (V.FSCreditCount - 1) * FSRepDescriptors.length - 1)];
 		let ordinalName = ordinalNames[V.FSGotRepCredits - 1];
 		if (V.FSGotRepCredits === V.FSCreditCount - 1) {
-			ordinalName += " and final";
+			ordinalName += "和最终";
 		}
 		r.push(`<span class="yellow">你的名声如此${descriptor}，以至于${arc.name}的社会已准备好开始接受一种${ordinalName}的社会方向。</span>`);
 		V.FSGotRepCredits += 1;
@@ -76,7 +76,7 @@ App.EndWeek.FSDevelopments = function() {
 		V.FCTV.receiver++;
 	}
 
-	const propagandaEffects = App.Mods.SecExp.propagandaEffects("social engineering");
+	const propagandaEffects = App.Mods.SecExp.propagandaEffects("社会工程");
 	r.push(propagandaEffects.text);
 	broadProgress += propagandaEffects.effect;
 
@@ -256,14 +256,14 @@ App.EndWeek.FSDevelopments = function() {
 
 		App.Events.addParagraph(el, r);
 		r = [];
-		const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix('一个');
+		const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix('A');
 		r.push(`凭借${hisA} ${V.assistant.appearance}的外貌，${V.assistant.name}在公众面前呈现的身体模型十分协调`);
 		if (seed === 2) {
-			r.push(`very well`);
+			r.push(`非常好`);
 		} else if (seed === 1) {
 			r.push(`well`);
 		}
-		r.push(`with society.`);
+		r.push(`与社会。`);
 	}
 
 	/* Progress overflow into influence */

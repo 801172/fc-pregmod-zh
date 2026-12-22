@@ -16,7 +16,7 @@ App.Desc.waist = function(slave) {
 		belly = bellyAdjective(slave);
 	}
 
-	r.push(`${He} has`);
+	r.push(`${He}有`);
 	if (slave.waist > 95) {
 		r.push(`一个严重<span class="red">男性化的腰</span>，毁了${his}`);
 		if (slave.weight > 30) {
@@ -24,7 +24,7 @@ App.Desc.waist = function(slave) {
 		} else if (slave.weight < -30) {
 			r.push(`尽管${he}如此纤瘦，身材依旧出众。`);
 		} else {
-			r.push(`figure.`);
+			r.push(`人物。`);
 		}
 		if (slave.belly >= 1500) {
 			if (slave.belly < 300000) {
@@ -67,7 +67,7 @@ App.Desc.waist = function(slave) {
 		} else if (slave.weight < -30) {
 			r.push(`尽管${he}很瘦，却颇有男子气概。`);
 		} else {
-			r.push(`mannish.`);
+			r.push(`男性化。`);
 		}
 		if (slave.belly >= 1500) {
 			if (slave.belly < 150000) {
@@ -106,16 +106,16 @@ App.Desc.waist = function(slave) {
 	} else if (slave.waist > 10) {
 		r.push(`一条<span class="red">不迷人的腰</span>，遮掩着${his}`);
 		if (slave.physicalAge <= 25) {
-			r.push(`girlish`);
+			r.push(`女性化`);
 		} else {
-			r.push(`womanly`);
+			r.push(`女性气质`);
 		}
 		if (slave.weight > 30) {
 			r.push(`身材，凸显出${he}有多胖。`);
 		} else if (slave.weight < -30) {
 			r.push(`尽管${he}如此纤瘦，身材依旧出众。`);
 		} else {
-			r.push(`figure.`);
+			r.push(`人物。`);
 		}
 		r.push(...normalWaistBelly());
 	} else if (slave.waist >= -10) {
@@ -128,7 +128,7 @@ App.Desc.waist = function(slave) {
 		if (slave.weight > 30) {
 			frag += `，不过自从 ${he} 发胖后，它看起来宽了些`;
 		} else if (slave.weight < -30) {
-			frag += `, though it looks narrower since ${he}'s thin`;
+			frag += `，不过由于${he}很瘦，它看起来更窄了`;
 		}
 		frag += `.`;
 		r.push(frag);
@@ -136,16 +136,16 @@ App.Desc.waist = function(slave) {
 	} else if (slave.waist >= -40) {
 		r.push(`一个漂亮的<span class="pink">女性化腰</span>，让${him}有了`);
 		if (slave.physicalAge <= 25) {
-			r.push(`girlish`);
+			r.push(`女性化`);
 		} else {
-			r.push(`womanly`);
+			r.push(`女性气质`);
 		}
 		if (slave.weight > 30) {
 			r.push(`尽管有${his}额外体重，仍保持身材。`);
 		} else if (slave.weight < -30) {
 			r.push(`身材，凸显出${he}有多瘦。`);
 		} else {
-			r.push(`figure.`);
+			r.push(`人物。`);
 		}
 		r.push(...normalWaistBelly());
 	} else if (slave.waist >= -95) {
@@ -155,7 +155,7 @@ App.Desc.waist = function(slave) {
 		} else if (slave.weight < -30) {
 			r.push(`身形因${he}有多瘦而更加突出。`);
 		} else {
-			r.push(`figure.`);
+			r.push(`人物。`);
 		}
 		if (slave.belly >= 1500) {
 			if (slave.belly < 5000) {
@@ -177,7 +177,7 @@ App.Desc.waist = function(slave) {
 		} else if (slave.weight < -30) {
 			r.push(`由于 ${he} 如此瘦削，这一身形显得更加可笑。`);
 		} else {
-			r.push(`figure.`);
+			r.push(`人物。`);
 		}
 		if (slave.belly >= 1500) {
 			if (slave.belly < 2000) {
@@ -266,7 +266,7 @@ App.Desc.waist = function(slave) {
 			} else {
 				r.push(`meter`);
 			}
-			r.push(`in both directions.`);
+			r.push(`朝两个方向。`);
 			if (slave.preg > 3) {
 				if (slave.belly > (slave.pregAdaptation * 1000)) {
 					r.push(`${His}的腰被${his}过度膨胀的子宫撑得极大，子宫拼命寻找更多空间，从背后几乎看不见${his}原本的腰线。`);
@@ -277,9 +277,9 @@ App.Desc.waist = function(slave) {
 		} else {
 			r.push(`${His} ${belly} 的肚子在 ${his} 纤细的腰围周围怪异凸出，并继续`);
 			if (slave.belly >= 1000000) {
-				r.push(`quite the distance`);
+				r.push(`相当远的距离`);
 			} else {
-				r.push(`over half a`);
+				r.push(`超过一半的`);
 				if (V.showInches === 2) {
 					r.push(`yard`);
 				} else {

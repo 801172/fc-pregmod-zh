@@ -35,7 +35,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 		} else if (V.HeadGirlID !== 0) {
 			r.push(`你的首席女孩，${S.HeadGirl.slaveName}`);
 		} else if (V.assistant.name === "your personal assistant") {
-			r.push(`Your personal assistant`);
+			r.push(`您的个人助理`);
 		} else {
 			r.push(`你的私人助理，${capFirstChar(V.assistant.name)}`);
 		}
@@ -44,9 +44,9 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 		App.Events.addParagraph(node, r);
 
 		r = [];
-		r.push(`You're at your desk as ${he} arrives; ${his} predecessor passes ${him} on the way out. ${eventSlave.slaveName} 在门口停顿了片刻，随后决定给你表演一番。 ${He} spreads ${his} legs until ${his}`);
+		r.push(`你正坐在书桌前，而${he} arrives; ${his}前任正在离开时经过${him} 正在离开。 ${eventSlave.slaveName} 在门口停顿了片刻，随后决定给你表演一番。 ${He} spreads ${his}双腿直到${his}`);
 		if (eventSlave.shoes === "heels") {
-			r.push(`heels click against`);
+			r.push(`高跟鞋敲击`);
 		} else if (eventSlave.shoes === "extreme heels") {
 			r.push(`可笑的高跟鞋敲击着`);
 		} else if (eventSlave.shoes === "none") {
@@ -74,45 +74,45 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 		}
 		if (eventSlave.belly >= 750000) {
 			if (eventSlave.bellyPreg > 0) {
-				r.push(`grotesquely pregnant`);
+				r.push(`畸形怀孕`);
 			} else {
-				r.push(`grotesquely inflated`);
+				r.push(`畸形膨胀`);
 			}
 		} else if (eventSlave.belly >= 600000) {
 			if (eventSlave.bellyPreg > 0) {
-				r.push(`dangerously pregnant`);
+				r.push(`危险怀孕`);
 			} else {
-				r.push(`dangerously distended`);
+				r.push(`危险膨胀`);
 			}
 		} else if (eventSlave.belly >= 450000) {
 			if (eventSlave.bellyPreg > 0) {
-				r.push(`immensely pregnant`);
+				r.push(`极度怀孕`);
 			} else {
-				r.push(`immensely distended`);
+				r.push(`极度膨胀`);
 			}
 		} else if (eventSlave.belly >= 150000) {
 			if (eventSlave.bellyPreg > 0) {
-				r.push(`massively pregnant`);
+				r.push(`巨大怀孕`);
 			} else {
-				r.push(`massively distended`);
+				r.push(`巨大膨胀`);
 			}
 		} else if (eventSlave.belly >= 120000) {
 			if (eventSlave.bellyPreg > 0) {
-				r.push(`enormously pregnant`);
+				r.push(`极其怀孕`);
 			} else {
-				r.push(`greatly gravid`);
+				r.push(`非常怀孕`);
 			}
 		} else if (eventSlave.belly >= 10000) {
 			if (eventSlave.bellyPreg > 3000) {
-				r.push(`heavily pregnant`);
+				r.push(`严重怀孕`);
 			} else if (eventSlave.bellyImplant > 3000) {
-				r.push(`very gravid`);
+				r.push(`非常怀孕`);
 			} else {
 				r.push(`taut`);
 			}
 		} else if (eventSlave.belly >= 5000) {
 			if (eventSlave.bellyPreg > 3000) {
-				r.push(`very pregnant`);
+				r.push(`非常怀孕的`);
 			} else if (eventSlave.bellyImplant > 3000) {
 				r.push(`gravid`);
 			} else {
@@ -120,14 +120,14 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			}
 		} else if (eventSlave.belly >= 1500) {
 			if (eventSlave.bellyPreg > 0) {
-				r.push(`slightly pregnant`);
+				r.push(`略微怀孕`);
 			} else if (eventSlave.bellyImplant > 0) {
-				r.push(`slightly distended`);
+				r.push(`略微膨胀`);
 			} else {
 				r.push(`bloated`);
 			}
 		}
-		r.push(`form. ${He}'s good at this, so you let ${him} continue;`);
+		r.push(`表单。${He}'s good at this, so you let ${him} continue;`);
 		if (eventSlave.clothes !== "no clothing") {
 			r.push(`${his}的衣服迅速在${his}脚边堆成一堆。`);
 		} else {
@@ -139,7 +139,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 		} else if (eventSlave.dick > 0) {
 			r.push(`因即将得到而坚硬如石`);
 			if ((eventSlave.toyHole === "dick" || V.policies.sexualOpenness === 1) && canPenetrate(eventSlave)) {
-				r.push(`to fuck`);
+				r.push(`去 fuck`);
 			} else {
 				r.push(`fucked by`);
 			}
@@ -168,11 +168,11 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 		} else {
 			r.push(`${He} 让 ${his} 的胸部贴着它上下摩擦，`);
 		}
-		r.push(`and licks ${his}`);
+		r.push(`并舔舐${his}`);
 		if (eventSlave.lips > 70) {
-			r.push(`ridiculous lips`);
+			r.push(`荒谬的嘴唇`);
 		} else if (eventSlave.lips > 40) {
-			r.push(`lewd lips`);
+			r.push(`淫秽的嘴唇`);
 		} else {
 			r.push(`lips`);
 		}
@@ -207,7 +207,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 		r.push(`${He}把离你最近的那边臀部拨开，让你清楚地看到${his}`);
 		if (canDoVaginal(eventSlave)) {
 			if (eventSlave.vagina >= 10) {
-				r.push(`gaping birth hole`);
+				r.push(`张开的产道`);
 				if (eventSlave.belly >= 100000) {
 					r.push(`而且几乎脱垂的子宫颈`);
 				}
@@ -223,11 +223,11 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			}
 		} else {
 			if (eventSlave.anus > 2) {
-				r.push(`lewd anal slit.`);
+				r.push(`淫秽的肛门裂口。`);
 			} else if (eventSlave.anus > 1) {
-				r.push(`loose asshole.`);
+				r.push(`松垮的肛门。`);
 			} else {
-				r.push(`tight anus.`);
+				r.push(`紧缩的肛门。`);
 			}
 			r.push(`${He} 紧握它然后放松，紧握它然后放松，对 ${his} 的屁股洞眨着眼 ${his} ${getWrittenTitle(eventSlave)} ，像个好用的肛交奴隶。`);
 		}
@@ -235,21 +235,21 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 
 		let choices = [];
 		if (canDoVaginal(eventSlave)) {
-			choices.push(new App.Events.Result(`Make love`, loveVagina, (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) ? `此选项将夺走${his}的童贞` : null));
-			choices.push(new App.Events.Result(`Pound that pussy`, poundVagina, (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) ? `此选项将夺走${his}的童贞` : null));
+			choices.push(new App.Events.Result(`做爱`, loveVagina, (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) ? `此选项将夺走${his}的童贞` : null));
+			choices.push(new App.Events.Result(`猛干那小穴`, poundVagina, (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) ? `此选项将夺走${his}的童贞` : null));
 		}
 		if (canDoAnal(eventSlave)) {
-			choices.push(new App.Events.Result(`Make butt love`, loveButt, (eventSlave.anus === 0 && canDoAnal(eventSlave)) ? `此选项将剥夺 ${his} 的肛门处女膜` : null));
-			choices.push(new App.Events.Result(`Pound that ass`, poundButt, (eventSlave.anus === 0 && canDoAnal(eventSlave)) ? `此选项将剥夺 ${his} 的肛门处女膜` : null));
+			choices.push(new App.Events.Result(`肛交`, loveButt, (eventSlave.anus === 0 && canDoAnal(eventSlave)) ? `此选项将剥夺 ${his} 的肛门处女膜` : null));
+			choices.push(new App.Events.Result(`猛干那屁股`, poundButt, (eventSlave.anus === 0 && canDoAnal(eventSlave)) ? `此选项将剥夺 ${his} 的肛门处女膜` : null));
 		}
 		if (isPlayerReceptive(eventSlave) && canPenetrate(eventSlave)) {
-			choices.push(new App.Events.Result(`Invite ${him} 'in'`, invitation, PCPenetrationWarning())); // TODO: This response needs to be reviewed (or gated) after PC body is implemented
+			choices.push(new App.Events.Result(`邀请 ${him}“进来”`, invitation, PCPenetrationWarning())); // TODO: This response needs to be reviewed (or gated) after PC body is implemented
 		}
 		App.Events.addResponses(node, choices);
 
 		function loveResponse(genitalText, genitalCondition) {
 			r = [];
-			r.push(`There's a glint`);
+			r.push(`有一丝闪光`);
 			if (canSee(eventSlave)) {
 				r.push(`在${his}眼中，正如${he}所见`);
 			} else if (canHear(eventSlave)) {
@@ -273,29 +273,29 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			} else {
 				r.push(`托住${his}可爱的小臀部，`);
 			}
-			r.push(`briefly tease ${his}`);
+			r.push(`短暂地挑逗${his}`);
 			if (genitalCondition > 2) {
 				if (genitalText === "sex") {
-					r.push(`loose pussy`);
+					r.push(`松垮的阴道`);
 				} else {
 					r.push(`gaping asshole`);
 				}
 			} else if (genitalCondition > 1) {
 				if (genitalText === "sex") {
-					r.push(`ready pussy`);
+					r.push(`准备就绪`);
 				} else {
-					r.push(`ready asshole`);
+					r.push(`准备好了，蠢货`);
 				}
 			} else {
 				if (genitalText === "sex") {
-					r.push(`fresh pussy`);
+					r.push(`新鲜的阴道`);
 				} else {
-					r.push(`inexperienced asshole`);
+					r.push(`缺乏经验的混蛋`);
 				}
 			}
 			r.push(`用一根手指，然后双手在${his}身上游走`);
 			if (eventSlave.waist < -95) {
-				r.push(`cartoonishly narrow`);
+				r.push(`卡通般狭窄的`);
 			} else if (eventSlave.waist < -10) {
 				r.push(`wasp`);
 			} else if (eventSlave.waist < 10) {
@@ -303,7 +303,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			} else {
 				r.push(`thick`);
 			}
-			r.push(`waist and up ${his}`);
+			r.push(`腰部以上 ${his}`);
 			if (eventSlave.belly >= 100000 || (eventSlave.weight <= 130 && eventSlave.belly >= 1500)) {
 				r.push(belly);
 				if (eventSlave.bellyPreg >= 1500) {
@@ -311,19 +311,19 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 				}
 				r.push(`belly`);
 			} else if (eventSlave.weight > 130) {
-				r.push(`fat gut`);
+				r.push(`肥硕的腹部`);
 			} else if (eventSlave.muscles > 30) {
-				r.push(`ripped abs`);
+				r.push(`肌肉分明的腹肌`);
 			} else if (eventSlave.weight > 30) {
-				r.push(`fat belly`);
+				r.push(`肥胖的肚子`);
 			} else if (eventSlave.weight > 10) {
-				r.push(`plush stomach`);
+				r.push(`柔软的腹部`);
 			} else if (eventSlave.weight >= -10) {
-				r.push(`taut stomach`);
+				r.push(`紧绷的腹部`);
 			} else {
-				r.push(`skinny body`);
+				r.push(`瘦削的身体`);
 			}
-			r.push(`to rest`);
+			r.push(`休息`);
 			if (eventSlave.boobs > 2000) {
 				r.push(`被埋在${his}巨大的乳房之下。`);
 			} else if (eventSlave.boobs > 800) {
@@ -335,19 +335,19 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			}
 			r.push(`尽管 ${his} 镇定，${he} 对你即兴的按摩轻叹，对你的`);
 			if (V.PC.belly >= 5000) {
-				r.push(`pregnancy pushing`);
+				r.push(`怀孕隆起`);
 			} else if (V.PC.boobs >= 300) {
-				r.push(`erect nipples brushing`);
+				r.push(`挺立的乳头摩擦`);
 			} else if (V.PC.title === 0) {
-				r.push(`flat chest pressing`);
+				r.push(`平坦的胸部挤压`);
 			} else {
-				r.push(`muscular chest pressing`);
+				r.push(`肌肉发达的胸部挤压`);
 			}
 			r.push(`抵着${his}的背，并在你的……时颤抖`);
 			if (V.PC.dick === 0) {
 				r.push(`strap-on`);
 			} else {
-				r.push(`stiff prick`);
+				r.push(`僵硬的阴茎`);
 			}
 			r.push(`停在${his}双腿之间`);
 			if (V.PC.vagina !== -1 && V.PC.dick !== 0) {
@@ -395,7 +395,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 				r.push(`而且<span class="trust inc">恳切地请求</span>再多给一些。`);
 			} else {
 				r.push(`而<span class="trust inc">诚恳地问道，</span>`);
-				r.push(Spoken(eventSlave, `"More please, ${Master}."`));
+				r.push(Spoken(eventSlave, `"请再多一点，${Master}。"`));
 			}
 			eventSlave.trust += 4;
 			r.push(VCheck.Vaginal(eventSlave, 1));
@@ -434,7 +434,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 				r.push(`而且<span class="trust inc">恳切地请求</span>再多给一些。`);
 			} else {
 				r.push(`而<span class="trust inc">诚恳地问道，</span>`);
-				r.push(Spoken(eventSlave, `"More please, ${Master}."`));
+				r.push(Spoken(eventSlave, `"请再多一点，${Master}。"`));
 			}
 			eventSlave.trust += 4;
 			r.push(VCheck.Anal(eventSlave, 1));
@@ -459,7 +459,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			} else {
 				r.push(`chest`);
 			}
-			r.push(`crashing into ${his}`);
+			r.push(`撞向${his}`);
 			if (eventSlave.weight > 160) {
 				r.push(`rippling`);
 			} else if (eventSlave.weight > 95) {
@@ -473,7 +473,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			} else {
 				r.push(`soft`);
 			}
-			r.push(`back, forcing ${his}`);
+			r.push(`返回，强行${his}`);
 			if (eventSlave.belly >= 1500) {
 				r.push(belly);
 				if (eventSlave.bellyPreg >= 1500) {
@@ -498,7 +498,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			if (eventSlave.vagina > 2) {
 				r.push(`尽管这对${him}来说并不新鲜。`);
 			} else if (eventSlave.vagina > 1) {
-				r.push(`veteran pussy notwithstanding.`);
+				r.push(`尽管是老手的阴蒂。`);
 			} else if (eventSlave.vagina === 0) {
 				r.push(`甚至<span class="virginity loss>失去${his}童贞。</span>`);
 			} else {
@@ -506,7 +506,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			}
 			r.push(`你从第一下就狠狠抽送${him}，明确表示你是在取乐，让${him}别无选择，只能紧抓门框努力承受。起初${he}被痛苦地压在门上，但${he}设法`);
 			if (eventSlave.belly >= 5000) {
-				r.push(`shift ${his} ${belly}`);
+				r.push(`转换键${his} ${belly}`);
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`pregnancy`);
 				} else {
@@ -549,7 +549,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			if (eventSlave.anus > 2) {
 				r.push(`尽管这对${him}来说并不新鲜。`);
 			} else if (eventSlave.anus > 1) {
-				r.push(`veteran asshole notwithstanding.`);
+				r.push(`尽管是老手的肛门。`);
 			} else if (eventSlave.anus === 0) {
 				r.push(`因<span class="virginity loss">失去${his}处女膜而恶化。</span>`);
 			} else {
@@ -591,7 +591,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 
 		function invitation() {
 			r = [];
-			r.push(`There's a glint`);
+			r.push(`有一丝闪光`);
 			if (canSee(eventSlave)) {
 				r.push(`在${his}眼中，正如${he}所见`);
 			} else if (canHear(eventSlave)) {
@@ -630,11 +630,11 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			}
 			r.push(`在让你弯下腰之前，将${his} ${hasBothArms(eventSlave) ? `hands` : `hand`} to your`);
 			if (V.PC.title === 0) {
-				r.push(`wide hips`);
+				r.push(`宽胯`);
 			} else {
-				r.push(`masculine hips`);
+				r.push(`阳刚的臀部`);
 			}
-			r.push(`and mounting you.`);
+			r.push(`并骑上你。`);
 			if (eventSlave.belly >= 100000) {
 				r.push(`当 ${his} ${belly} 的重量压下来时，你哼了一声`);
 				if (eventSlave.bellyPreg >= 1500) {
@@ -901,7 +901,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 					}
 					r.push(`这种感觉令你因快感而颤抖。`);
 					if (V.PC.dick !== 0) {
-						r.push(`Your erection firmly`);
+						r.push(`你的勃起坚定地`);
 						if (V.PC.belly >= 10000) {
 							r.push(`顶入你小腹的下方，`);
 						} else {
@@ -991,7 +991,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 					}
 					r.push(`将${his}的大鸡巴滑入你紧窄的后穴，那种感觉让你因快感和些许疼痛而颤抖。${He}给你时间适应${his}的尺寸，然后才继续。`);
 					if (V.PC.dick !== 0) {
-						r.push(`Your erection firmly`);
+						r.push(`你的勃起坚定地`);
 						if (V.PC.belly >= 10000) {
 							r.push(`顶入你小腹的下方，`);
 						} else {
@@ -1013,7 +1013,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 						} else {
 							r.push(`${his}那根傲人的阴茎带来的愉悦 `);
 						}
-						r.push(`stretches you perfectly.`);
+						r.push(`完美地拉伸你。`);
 					} else if (V.PC.career === "escort") {
 						r.push(`你愉悦地颤抖，随着${his}那根令人赞叹的鸡巴滑入你被撑开的`);
 						if (V.PC.vagina === 0) {
@@ -1080,7 +1080,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 					}
 					r.push(`将${his}令人印象深刻的阴茎滑入你紧绷的臀部，让你感到极大的拉伸。你将手放在下腹部，感受到${his}阴茎在你体内深处的隆起。${He}给你一点时间适应${his}的尺寸，然后再继续，尽管这不会帮上什么忙。`);
 					if (V.PC.dick !== 0) {
-						r.push(`Your erection firmly`);
+						r.push(`你的勃起坚定地`);
 						if (V.PC.belly >= 10000) {
 							r.push(`顶入你小腹的下方，`);
 						} else {
@@ -1171,7 +1171,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 					}
 					r.push(`几乎把你撑坏。${He} 考虑抽身退出，但你拍了拍下腹部的鼓起，催促 ${him} 继续。${He} 尽 ${his} 最大努力让你舒服些，不过这也帮不上多大忙。`);
 					if (V.PC.dick !== 0) {
-						r.push(`Your erection firmly`);
+						r.push(`你的勃起坚定地`);
 						if (V.PC.belly >= 10000) {
 							r.push(`顶入你小腹的下方，`);
 						} else {
@@ -1186,15 +1186,15 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 			} else if (eventSlave.dick === 7) {
 				let bigDick ="";
 				if (eventSlave.dick === 7) {
-					bigDick = "gigantic dick";
+					bigDick = "巨大的阴茎";
 				} else if (eventSlave.dick === 8) {
-					bigDick = "titanic dick";
+					bigDick = "巨型的阴茎";
 				} else if (eventSlave.dick === 9) {
-					bigDick = "absurd dick";
+					bigDick = "荒谬的阴茎";
 				} else if (eventSlave.dick === 10) {
-					bigDick = "inhuman dick";
+					bigDick = "非人的阴茎";
 				} else {
-					bigDick = "hypertrophied dick";
+					bigDick = " hypertrophied 阴茎";
 				}
 				if (V.PC.vagina !== -1) {
 					if (V.PC.newVag === 1) {
@@ -1274,7 +1274,7 @@ App.Events.RESSShiftDoorframe = class RESSShiftDoorframe extends App.Events.Base
 					}
 					r.push(`威胁着要毁掉你。${He} 考虑着抽出去，但 ${he} 把你填得如此彻底，你的肛门不肯放开 ${him}。终于适应了卡在体内的巨物后，你赞许地拍了拍下腹的隆起，催促 ${him} 继续。花了一些时间才充分热起来以承受 ${him}，但那种感觉难以想象。`);
 					if (V.PC.dick !== 0) {
-						r.push(`Your erection firmly`);
+						r.push(`你的勃起坚定地`);
 						if (V.PC.belly >= 10000) {
 							r.push(`顶入你小腹的下方，`);
 						} else {

@@ -13,7 +13,7 @@ App.Events.recPunkSissycat = class recPunkSissycat extends App.Events.BaseEvent 
 	}
 
 	get eventName() {
-		return "Punk Sissycat";
+		return "朋克娘娘腔";
 	}
 
 	execute(node) {
@@ -21,7 +21,7 @@ App.Events.recPunkSissycat = class recPunkSissycat extends App.Events.BaseEvent 
 		const {He, he, his, him, himself, girl, woman} = getPronouns(slave);
 		let r = [];
 
-		r.push(`After having released the Project N technologies to the public, other wealthy elites across the globe have used them to build up their own harems of cat toys, or simply to sell the rare and treasured slavegirls to those with such specific tastes. Owing to the nature of their creation, nearly all catgirls in existence are slaves, and typically only owned by the wealthy and prestigious. However, in some rare cases, catgirls have been made free, released by curious or affectionate owners, or even been born to other free catgirls, and minuscule populations of free catfolk have made their homes in some Free Cities. Unfortunately, they tend to do quite poorly as free citizens.`);
+		r.push(`在向公众发布N计划技术后，全球其他富有精英利用这些技术建立起自己的猫娘玩物后宫，或干脆将稀有而珍贵的奴隶女孩卖给有此类特殊癖好的人。由于她们的创造本质，现存几乎所有的猫娘都是奴隶，通常只为富有显赫之人所拥有。然而，在极少数情况下，猫娘也会获得自由——被好奇或溺爱的主人释放，甚至由其他自由猫娘所生——一些自由城市中也有极少数的自由猫族定居。不幸的是，他们作为自由公民往往过得相当艰难。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`一方面，自由猫通常极其贫穷，她们小社区里的其他猫也同样一贫如洗。另一方面，她们猫科的天性使她们尖酸刻薄、地盘意识强，有时甚至公然好斗，这种作风在自由城市文化中对贫穷公民往往没有好结果。但你自己就是一座生态建筑的女头目，所以这对你来说完全没问题。今天，你的助手通知你，你自己生态建筑中的一名自由猫${girl}公民设法让${himself}惹上了当局的麻烦，这使得${his}这个朋克混蛋可以被廉价且合法地奴役。你靠在办公椅上，随意浏览着事件相关视频：那是生态建筑最贫困街区发生的一起涉及破坏公物和轻微盗窃的小事，因${he}对你的守卫态度傲慢而升级。视频播放到第五分钟时，逮捕警官正让戴着手铐的猫${girl}抬起${his}尾巴，把${his}屁股对准镜头，其中一人还用力捏着一瓣屁股，力道大到让猫${girl}的臀肉在${he}穿着的紧身黑色牛仔裤里鼓出来，挤在他的手指之间。就在你权衡${he}是否值得奴役时，这只朋克猫说了些嘴硬的话，结果第二名警官狠狠一巴掌扇在${his}另一瓣屁股上，让${him}挨了个结实。当${his}的屁股遭到粗暴对待时，${his}裤子前裆那令人难堪地抽动着的鼓起，是表明这只猫其实是“雄性”的唯一真正迹象。`);
@@ -34,11 +34,11 @@ App.Events.recPunkSissycat = class recPunkSissycat extends App.Events.BaseEvent 
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -49,7 +49,7 @@ App.Events.recPunkSissycat = class recPunkSissycat extends App.Events.BaseEvent 
 			let r = [];
 			cashX(forceNeg(contractCost), "slaveTransfer", slave);
 			r.push(`你迅速填好文件，将那只低地位猫${girl}'的法定所有权转给你自己，赶在别人注意到抢走这只不幸的猫${girl} up for themselves. Making your way to the local guard station where ${he} 它被关押着，你告诉那个年轻的 ${woman} you're taking ${him} out of jail. Obviously not buying it, ${he} glowers at you as you take ${his} readings and calls you a`);
-			r.push(Spoken(slave, `"monkey fucker",`));
+			r.push(Spoken(slave, `"猴子fucker",`));
 			r.push(`在让人把这个多嘴的猫堵上嘴之前，它还在喋喋不休地说着什么系统性的猫压迫和财阀统治。${his}的尖牙咬进你让一名军官塞进${his}嘴里并紧紧铐住的口球，你告诉守卫们把${him}牢牢捆住，直到你卖掉${him}的那名奴隶贩子到来。有一名守卫微笑着说过这是他的荣幸，同时瞥了一眼被捆住的猫奴隶。`);
 			App.Events.addNode(el, r);
 			el.appendChild(App.UI.newSlaveIntro(slave));
@@ -61,7 +61,7 @@ App.Events.recPunkSissycat = class recPunkSissycat extends App.Events.BaseEvent 
 			let r = [];
 			cashX(cost, "slaveTransfer");
 			r.push(`你迅速填好文件，将那只低地位猫${girl}'的法定所有权转给你自己，赶在别人注意到抢走这只不幸的猫${girl} up for themselves. Making your way to the local guard station where ${he} 它被关押着，你告诉那个年轻的 ${woman} you're taking ${him} out of jail. Obviously not buying it, ${he} glowers at you as you take ${his} readings and calls you a`);
-			r.push(Spoken(slave, `"monkey fucker",`));
+			r.push(Spoken(slave, `"猴子fucker",`));
 			r.push(`在让人把这个多嘴的猫堵上嘴之前，它还在喋喋不休地说着什么系统性的猫压迫和财阀统治。${his}的尖牙咬进你让一名军官塞进${his}嘴里并紧紧铐住的口球，你告诉守卫们把${him}牢牢捆住，直到你卖掉${him}的那名奴隶贩子到来。有一名守卫微笑着说过这是他的荣幸，同时瞥了一眼被捆住的猫奴隶。`);
 			App.Events.addNode(el, r);
 			return el;

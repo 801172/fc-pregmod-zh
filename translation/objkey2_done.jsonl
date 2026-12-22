@@ -1,0 +1,10 @@
+{"file": "src/descriptions/arcologyDescription.js", "key": ", 而郁郁葱葱的外部水培舱则赋予它一种生机勃勃的气息", "en": ", while verdant exterior hydroponics bays lend it an air of growth", "raw": ", while verdant exterior hydroponics bays lend it ", "status": "ok"}
+{"file": "src/descriptions/arcologyDescription.js", "key": ", 不过其最高点由一座高耸优雅的尖塔封顶", "en": ", though its highest point is capped by a tall, elegant spire", "raw": ", though its highest point is capped by a tall, el", "status": "ok"}
+{"file": "src/descriptions/arcologyDescription.js", "key": ", 其最高处冠以一座高耸壮丽的尖塔", "en": ", its highest point capped by a tall, magnificent spire", "raw": ", its highest point capped by a tall, magnificent ", "status": "ok"}
+{"file": "src/descriptions/arcologyDescription.js", "key": ", 巨大的屁股、树干般的鸡巴和巨石般大小的睾丸", "en": ", massive asses, trunk-like cocks and boulder-sized balls", "raw": ", massive asses, trunk-like cocks and boulder-size", "status": "ok"}
+{"file": "src/player/managePersonalAffairs.js", "key": ", 对一位生态建筑所有者来说相当不体面的事", "en": ", something rather unbecoming for an arcology owner", "raw": ", something rather unbecoming for an arcology owne", "status": "ok"}
+{"file": "src/player/managePersonalAffairs.js", "key": "; 如果愿意，现在隐藏你的怀孕还不算太晚。.", "en": null, "raw": "; it isn't too late to hide your pregnancy if desi", "status": "rejected"}
+{"file": "src/art/genAI/illustriousPrompts/naturalLanguageAnimaPromptPart.js", "key": "深米色", "en": "dark beige", "raw": "dark beige", "status": "ok"}
+{"file": "src/art/genAI/uiOptions.js", "key": "注意: 使用非 pony 模型可能会得到非常糟糕的结果。 ", "en": null, "raw": "Note: Using non pony models will likely return ver", "status": "rejected"}
+{"file": "src/endWeek/player/prPregnancy.js", "key": "以及对又一次高潮分娩的期待 ", "en": null, "raw": "and the anticipation of another orgasmic birth", "status": "rejected"}
+{"file": "src/npc/descriptions/genericDescriptions.js", "key": "充满牛奶的 ", "en": null, "raw": "milk laden", "status": "rejected"}

@@ -1,0 +1,655 @@
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 413, "zh": "出生后不久，$He就被封进催熟舱直到$he成年。$He只知道若$him不听从$his主人，等待$him的只有恐怖。", "why": "长度异常 6.33", "status": "rejected"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 414, "zh": "出生后不久，$He就被封存在一个老旧的舱体中，直到$he成年。$He对外界的了解仅限于舱体灌输给$him的内容。", "why": "长度异常 3.50", "status": "rejected"}
+{"file": "src/endWeek/saDevotion.js", "k": 9, "zh": "他在成为生态城领主之前就认识$him；你的对手曾试图利用$him来操控你，但你救了$him。", "why": "长度异常 3.29", "status": "rejected"}
+{"file": "src/endWeek/saRelationships.js", "k": 18, "zh": "他在成为生态城领主之前就认识$him；你的对手曾试图利用$him来操控你，但你救了$him。", "why": "长度异常 3.29", "status": "rejected"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 12, "zh": "$He是一名被奴役的自由之女会成员。", "why": null, "status": "ok"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 22, "zh": "$He是一名被奴役的自由之女会成员。", "why": null, "status": "ok"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 24, "zh": "$He是一名被奴役的自由之女会成员。", "why": null, "status": "ok"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 36, "zh": "$He是一名被奴役的自由之女会成员。", "why": null, "status": "ok"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 38, "zh": "$He是一名被奴役的自由之女会成员。", "why": null, "status": "ok"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 44, "zh": "他曾是你的奴隶，但你释放了$him，$He用参与针对你的政变来偿还你。它失败了，$He再次成为你的财产。", "why": "长度异常 0.41", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 168, "zh": "他曾经是一个王国的公主，直到$his的家族被推翻，$he被卖给你以换取援助。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 179, "zh": "$He曾是一个王国的王储，直到$his的家族被推翻，$he被卖给你以换取援助。", "why": null, "status": "ok"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 188, "zh": "他曾经是一个王国的女王，直到$his的丈夫被推翻，$he被卖给你以换取信用点。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/events/scheduled/seRecruiterSuccess.js", "k": 2, "zh": "他为了获得更好的生存机会而接受了奴役，胜过 $He 作为移民时所拥有的。", "why": null, "status": "ok"}
+{"file": "src/events/scheduled/seRecruiterSuccess.js", "k": 7, "zh": "他服从奴役，因为这是他获得变性手术的唯一途径，将他变成一名女性。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/interaction/siRecords.js", "k": 42, "zh": "他，从弃尸场买下了他。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 251, "zh": "他的许多粉丝都喜欢他愿意做任何事，什么都愿意做", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 258, "zh": "他的众多粉丝热衷于看到 $his holes filled to their limits", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 265, "zh": "他的众多粉丝热衷于看到 $him 被使用", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/markets/specificMarkets/prestigiousSlave.js", "k": 164, "zh": "他出生时是王室千金，但他的家族在他年幼时就被推翻了。他以优等成绩毕业于世界最著名的奴隶学校。", "why": "缺宏 $daughter", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 2, "zh": "$He是曾是一名女仆，有着令人不安的偏执倾向。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 20, "zh": "他 在庇护下长大，性格顺从，这使 $He 很容易成为被奴役的目标。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 29, "zh": "$He是一名前雇佣兵，在拜占庭自由城的权力游戏中最终站在了失败的一方。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 35, "zh": "$He有美丽的凯尔特战士纹身，呈菘蓝色。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 50, "zh": "你获得$He时，$He刚从奴隶市场出来。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 61, "zh": "$He 曾是一位抗议奴隶制存在的名人，但如今已成为奴隶 $himself.", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 62, "zh": "他的过去作为著名奴隶制反对者的身份使得 $him 特别受人青睐。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 79, "zh": "$He 有一处抽象的花卉和藤蔓纹身，从 $his 左膝延伸至 $his 骨盆处，用来遮盖手术疤痕。 $His 全名、血型和医疗过敏信息以矩阵条码形式印在每只手腕上。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 83, "zh": "他曾经是个奴隶贩子，直到$he被野心勃勃的下属背叛，并被卖为奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 100, "zh": "他身上有几处“部落”风格的纹身，纹在 $his 臂膀上，那是 $He 被奴役之前留下的。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 104, "zh": "他出身富裕，但 $He 卖掉 $himself 进入奴隶制以满足 $his 渴望顺从男人并支配女人。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 125, "zh": "他被卖入奴隶制，是在他的父亲被政治对手杀害之后。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 137, "zh": "$He生来就是奴隶，从未体验过别的生活。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 146, "zh": "他是一名前角斗士，曾下过赌注，赌上了$his自由并输了。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 158, "zh": "他是一名蛰居者，在……去世后债务累积到足以被卖为奴隶。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 178, "zh": "$He是一名忍者，狂热地忠于$his master.", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 219, "zh": "$He曾是一名俄罗斯毒枭的保镖，在那名毒枭因可卡因过量死亡后被卖为奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 228, "zh": "$He有一张斯拉夫面孔，颧骨高耸，下颌结实而尖削。 $He是一名技艺娴熟的武术家。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 233, "zh": "$He was sold into slavery on a legal technicality.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 255, "zh": "他是个娇生惯养的前富家 $girl，被多位前主人因 $his 态度抛弃。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 296, "zh": "他的乳房上纹着他的植入记录，显示曾多次追加植入物。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 301, "zh": "曾任某位富人后宫中的首席女孩，$he习惯于掌管他人。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 326, "zh": "$He has a large yakuza tattoo over $his shoulder, depicting roses and koi fishes swimming upstream.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 342, "zh": "$He有一个樱花纹身，纹在$his前臂。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 365, "zh": "$He grew up in a well-to-do family and discovered $his fetish for servitude in college, and $he decided to become the world's best slave and slave trainer in one.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 396, "zh": "$He was formerly owned by someone who fancied themselves a geneticist, where $he acquired permanently discolored hair and odd fetishes.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 401, "zh": "短而竖起，还有一绺齐肩长的发缕从 $his 两侧太阳穴垂下，左右各一绺", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 402, "zh": "他有一道垂直的伤疤穿过$his右眼，是个浅尝辄止的艺术家，也是个产卵性癖者。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 408, "zh": "他是一名曾服役的士兵，在失去 $his leg to an IED 后被卖入奴隶制。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 452, "zh": "他的右大腿上以花体字写着“操我”。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 453, "zh": "$He有相当普通的后腰纹身。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 467, "zh": "$He 是一位前任女学生会主席，对……有恋物癖 $his 自己的堕落。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 476, "zh": "$He有着公主般的气质。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 479, "zh": "他把自己卖身为奴，试图满足自己的强烈性欲。", "why": "缺宏 $himself", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 487, "zh": "他后脑勺上有一道伤疤，被他的头发遮住了。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 499, "zh": "$He是永久性的、无可挽回的催情药成瘾者。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 502, "zh": "$He 是从一个偏远原始的村庄被卖为奴隶的。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 517, "zh": "$He友好、聪明且敏捷。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 527, "zh": "他身上有一个爪印纹身，位于他的左臀部。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 533, "zh": "$He lived a hard life before becoming a slave.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 539, "zh": "他有许多伤疤，其中一道位于他的左眼上方。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 551, "zh": "$He chose to be a slave because the romanticized view of it $he had turned $him on.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 559, "zh": "$He has fetishes for wedgies, spanking and herms.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 563, "zh": "$He 被迫沦为奴隶，并被相当残酷地驯服了。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 597, "zh": "$He有一张心形脸，颧骨很高。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 614, "zh": "$He was previously owned by a creative sadist, who has left a variety of mental scars on $him.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 622, "zh": "他是个隐士，直到$he成了奴隶，因为无聊便顺从了这一切。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 631, "zh": "$He有一对花臂纹身。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 632, "zh": "$He身上有许多伤疤，而且擅长照料植物。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 647, "zh": "他戴着一条狗项圈，上面的灯指示他的兴奋度，并且在被获得时戴着阴道贞操带。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 668, "zh": "$He有短鼻子，而且非常聪明。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 676, "zh": "$He有一张心形脸，还有许多伤疤。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 685, "zh": "他是专门为你调教出来的，并相信 $himself 疯狂地爱着你。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 695, "zh": "$He可能原本来自一个岛国。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 724, "zh": "$He被一位苏丹掳为奴隶，苏丹将$him作为礼物送给了一位测量员。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 737, "zh": "A previous owner cultivated $his desire to escape slavery for his own amusement.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 751, "zh": "他 sold $himself 进入奴隶制后，在一次怀孕惊吓后，渴望放弃对 $his 生活的控制，将其交给更适合经营它的人。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 762, "zh": "$He 要么有受虐倾向，要么有自残习惯，或者两者兼有。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 773, "zh": "他体内植入了GPS追踪器，用于查找$him，以防$his习惯跟踪漂亮女孩的癖好占了上风。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 776, "zh": "他出身于富裕的旧家族，卖掉了$himself into slavery to satisfy $his obsession with the practice, believing $his family would buy $him back out of slavery later.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 785, "zh": "他身上有一圈精美繁复的藤蔓状纹身，环绕着 $his 右踝。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 801, "zh": "一位意志如铁、新近被俘的著名反自由城市游击队人物, $he仍坚定地坚守关于人性本善、经济限制与一夫一妻制的传统信念。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 813, "zh": "相比之下容易激动、带有少女气且甜美 $his natural brother, Martin, $he 有动听的歌声。 $He 若被允许，会经常祈祷。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 875, "zh": "他的名字以流畅的花体文身刻在 $his 上背部。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 878, "zh": "$He因诈骗和盗窃被判处奴役作为惩罚。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 895, "zh": "他苍白的皮肤上有些许雀斑，而且他的乳头是深棕的。他过去性压抑，而且过去讨厌肛交。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 900, "zh": "$He是在中西非被俘的。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 917, "zh": "$He has tattoo of cobra wrapping around $his neck, which head with wide open maw and inflated hood tattooed right at $his throat.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 918, "zh": "$He has a streak of ritual scars resembling some very complex snake skin pattern running down $his spine from nape to tail-bone.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 932, "zh": "他有一个小小的、咧嘴笑的丑角纹身，位于 $his 内侧大腿。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 948, "zh": "他有一道很长的横向疤痕，位于 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 990, "zh": "$He是一名热情的高中毕业生，渴望让$his老师感到骄傲，通过成为任何主人所知的最伟大的奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 994, "zh": "A former headmistress, $He was sentenced to slavery after $He was caught training $his students to be lesbian trophy slaves.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1016, "zh": "他被卖给了他的前任主人，来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1028, "zh": "他被卖给了他的前任主人，来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1039, "zh": "他的阴部经过了大范围的手术改造。 他的阴唇又大又肿，向外突出将近一英寸， $his crotch。 他的阴户中心呈精致的粉红色，但 $his 大阴唇边缘呈深色，几乎发黑。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1042, "zh": "$He是武术奴隶锦标赛的冠军。 $His previous owner won $him in a bet.", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1051, "zh": "他有一处飘落樱花花瓣的纹身，位于$his back，starting at $his shoulder blades，down to $his butt。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1052, "zh": "他有一道小疤痕，位于$his右手上。$He在参加全国剑道锦标赛决赛时受伤，并决定保留这道伤疤，以提醒$him of $his成就。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1059, "zh": "$He was caught and enslaved while working undercover.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1075, "zh": "尽管对$his kind的需求很大，$he显然直到最近才躲过被奴役的命运。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1093, "zh": "他全身都纹着一幅详细的地图 $his arteries which, combined with $his albinism, gives $him a quasi-translucent quality.", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1094, "zh": "$His eyes are unsettling; though $his irises are a pale grey color, in some lights the whole eye takes on a red cast.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1097, "zh": "$He 来到自由城市逃离农场生活后不久便成了奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1107, "zh": "The pale skin between $his tan lines is lightly freckled.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1152, "zh": "$He是相当出汗，常常把$he所穿的衣服都浸透。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1178, "zh": "$He 的头上纹着一个条形码。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1179, "zh": "$His皮肤完美得不自然，完全没有瑕疵。 $He散发着一种不自然的健康与韧性。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1187, "zh": "$He是一名反奴隶制极端组织的被奴役成员。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1206, "zh": "他是一名以对日本媒体的热爱而闻名的NEET。受后宫动漫的影响，$he将奴役视为一种摆脱因书呆子气和缺乏社交能力而产生的疏离感的方式。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1224, "zh": "你见到$He时，$He看起来相当平庸、虚弱且不修边幅。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 3, "zh": "$He 是一名终身的家奴，始终努力做一个完美的女人，尽管 $his dick.", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 85, "zh": "$He 曾无家可归，为了食物愿意做任何事，最终这导致了 $him 成为一名 $slave。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 155, "zh": "他有着纤细且完全女性化的身材，除了他的大脚和大耳朵。他非常聪明，学识渊博。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 159, "zh": "$He自愿成为奴隶，当时$he年满18岁。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 180, "zh": "他身上有一处黑寡妇沙漏图案的纹身，位于 $his ballsack.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 193, "zh": "$He has a raised circuitry pattern on the nape of $his neck.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 210, "zh": "Good-hearted but much more gruff than $his natural sister, Elisa, $He shares her beautiful singing voice. $He prays quite often, if allowed to.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 227, "zh": "一旦 $He 曾是一名生态建筑保安官，被诱入催情剂成瘾并被女性化 $his boss (and former wife)，to whom $He 被卖为奴隶，以支付 $her 离婚后的配偶赡养费。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 237, "zh": "他有一枚抛光银质的大警徽，用几根杠铃钉直接固定在皮肤上，就在其正上方他的左乳头。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 284, "zh": "$He身上纹着挑逗诱人的话语纹身，乞求他人前来品尝 $his addictive milk.", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 301, "zh": "他身上有一处血红色的仿烙印纹身，位于 $his 左侧臀 cheek。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 302, "zh": "他上方的皮肤上有一处几乎消退的痘痕，位于$his左眉上方，那是最后的印记，来自$his尴尬的过去。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 306, "zh": "他将$himself卖身为奴，以逃离无聊的生活。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 323, "zh": "他后颈有花瓣纹身沿着脊背延伸，最终停在他臀裂之间。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 324, "zh": "他的红色阴毛被蜡塑成心形。$His bottom lids上画着明亮的蓝色眼影。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 362, "zh": "$He has two neon-blue butterflies tattooed on $his right temple and one more right above $his right eyebrow; a bright blue, luminescent tattoo of an oriental dragon is intertwining with floral tattoos on $his right leg.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 173, "zh": "你把他从弃尸场弄出来，已经完全垮了。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 217, "zh": "你从绑匪的奴隶市场买下$him，所以$he很可能是被迫沦为奴隶的。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 220, "zh": "你购买了 $his 的契约，只要期限未满，$him 就归你所有。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 222, "zh": "你在追奴猎人重新抓回他之后，从他们的奴隶市场买了 $him，而 $his 原主人没有支付他们的费用。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 253, "zh": "你从未成年掠袭者的奴隶市场将$him买下", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 271, "zh": "你买了$him刚从新的奴隶女孩学校出来之后，$he被重新训练成一名奴隶女孩。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 272, "zh": "你买了她刚从奴隶女孩学校出来，紧接着 $his majority.", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 279, "zh": "他身上纹着运营奴隶女孩学校的那家公司的简洁标志，纹在 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 282, "zh": "你买了他紧接着从乌托邦孤儿院领养他 $his graduation.", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 293, "zh": "他身上有一串条形码，那是他在生长研究所当试验对象时，被纹在$his左脸颊上的，用来识别$him的。", "why": "缺宏 $he", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 313, "zh": "他身上纹着圣克莱弗预备学校的校徽，纹在 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 325, "zh": "$He身上有……的臀部形状标志École des Enculées that created $him tattooed on $his左脸颊。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 328, "zh": "你买了他刚从高强度的体操学院出来，紧接着他的成年礼。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 401, "zh": "他身上纹着一颗简单的粉色心形，位于他的右太阳穴。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 432, "zh": "他身上刺有希波吕忒学院的剑与鹰徽记在$his左肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 434, "zh": "你买了他身上的刺青来自自由新大学，紧接着他的毕业。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 443, "zh": "他身上刺有自由新大学的抽象徽记在$his左肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 448, "zh": "你从监狱拍卖会上买了 $his 的生命。$He 因在体内藏匿走私违禁品而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 453, "zh": "你从监狱拍卖会上买了 $his 的生命。$He 因向敌对自由城市的势力走私武器而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 458, "zh": "你从监狱拍卖会上买了 $his 的生命。$He 因向自由城市走私毒品而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 463, "zh": "你从监狱拍卖会上买了 $his 的生命。$He 因向自由城市走私货物而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 468, "zh": "你以监狱拍卖的方式购买了 $his 年寿命。$He 因倒卖赃物而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 473, "zh": "你以监狱拍卖的方式购买了 $his 年寿命。$He 因涉及帮派的谋杀而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 480, "zh": "你以监狱拍卖的方式购买了 $his 年寿命。$He 因帮派相关的勒索当地商户而入狱。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 487, "zh": "你以监狱拍卖的方式购买了 $his 年寿命。$He 因帮派相关殴打一名当地商人而入狱。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 494, "zh": "你以监狱拍卖的方式购买了 $his 年寿命。$He 因参与帮派相关的多起当地仓库劫掠而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 501, "zh": "你以监狱拍卖的方式购买了 $his 年寿命。$He 因参与帮派相关的毒品分销而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 507, "zh": "你以监狱拍卖的方式购买了 $his 年寿命。$He 因一系列备受瞩目的谋杀案而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 512, "zh": "你以监狱拍卖的方式购买了 $his 年寿命。$He 因一起备受瞩目的暗杀而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 517, "zh": "你以监狱拍卖的方式购买了 $his 的生命。$He 因多次谋杀而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 522, "zh": "你以监狱拍卖的方式购买了 $his 的生命。$He 因过失杀人而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 527, "zh": "你以监狱拍卖的方式购买了 $his 的生命。$He 因企图谋杀一位重要人物而被关押。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 533, "zh": "你以监狱拍卖的方式购买了 $his 的生命。$He 是一名在潜入自由城时被俘的间谍。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 543, "zh": "你以监狱拍卖的方式购买了 $his 的生命。$He 是一名士兵，因犯下难以言喻的暴行而入狱，即便以这个末日般的奴隶贸易社会的标准来看也是如此。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 559, "zh": "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名特种作战军官，因情报有误而行动，最终被俘。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 564, "zh": "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名敌方狙击手，在 $his 连队败于你的军事实力后被俘。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 569, "zh": "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名敌方机枪手，在其连队败于你的军事实力后被俘。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 574, "zh": "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名敌方士兵，在其连队败于你的军事实力后被俘。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 579, "zh": "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名敌方普通兵，在其连队败于你的军事实力后被俘。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 68, "zh": "$He有小小的纹身在$his后颈上，是一手输掉的牌。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 70, "zh": "$He有小小的纹身在$his后颈上，是一手输掉的牌。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 71, "zh": "你赢了一场与$his母亲的性邂逅，她是在牌局上赢钱后生下了他，这场赌博最终成了你的负担。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 72, "zh": "$He has a small tattoo of a poor hand of cards on the nape of $his neck.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 73, "zh": "你赢了$him在牌局上，这是你成为生态建筑主人之前、作为闲散富人生活的一段纪念。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 74, "zh": "$He有小小的纹身在$his后颈上，图案是一手赢牌的纸牌。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 77, "zh": "有时在商业交易中利用自己的身体会带来回报，而有时你最终会背上孩子的负担。 $He 就是后者的结果。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 78, "zh": "为了敲定一笔生意，一位客户要求你让她怀孕。 $He 是那段露水情缘的最终产物。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 79, "zh": "你获得了在你身为成功风险投资家的职业生涯末期怀上了$him。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 80, "zh": "$He的后颈上纹着一个著名的公司标志。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 84, "zh": "有时在商业交易中利用自己的身体会带来回报，而有时你最终会背上孩子的负担。 $He 就是后者的结果。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 85, "zh": "为了敲定一笔生意，一位客户要求你让她怀孕。 $He 是那段露水情缘的最终产物。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 86, "zh": "你 acquired 在你身为崭露头角的企业家的职业生涯末期怀上了$him。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 87, "zh": "$He把你的生意标志纹在了$his后颈上。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 89, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记起。不用说，一旦你的肚子开始因$him而隆起，你就不得不暂时转做佣兵团的文职工作。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 90, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记起。不用说，一旦你的肚子开始因$him而隆起，你就不得不暂时转做佣兵团的文职工作。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 92, "zh": "你在他作为一名知名私人军事承包商的职业生涯最后阶段获得了他。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 93, "zh": "$He颈后有一个私人军事公司纹章的小纹身。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 96, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记住。不用说，一旦你的肚子开始因$him而膨胀，你进一步晋升的机会变得相当渺茫。", "why": "长度异常 0.45", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 97, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记起。不用说，一旦你的肚子开始因$him而膨胀，你进一步晋升的机会变得相当渺茫。", "why": "长度异常 0.45", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 99, "zh": "你 acquired 在你作为雇佣兵的职业生涯最后阶段，$him", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 100, "zh": "$He颈后有一个私人军事公司纹章的小纹身。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 103, "zh": "一次新鲜的捕获曾制服了你，并对你为所欲为。你将$him作为痛苦的提醒，让你永不再放松警惕。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 105, "zh": "你奴役生涯的最后阶段，你亲自留着$him", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 106, "zh": "他把你那枚小小的奴役徽记纹在了后面 $his left ear.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 110, "zh": "一次新的捕获曾一度压制你并对你为所欲为。你保留$him作为痛苦的提醒，让你时刻提防身后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 112, "zh": "你得以保留$him作为你离开奴隶团伙时的临别礼物。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 113, "zh": "他身上纹着你曾为之工作的那个组织的小小的奴役徽记，位于他左耳后方。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 115, "zh": "你孕育了$him，是在一位对你的工作印象深刻、奖赏你一个你永远难忘之夜的生态建筑业主之后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 116, "zh": "你孕育$him，是在一位对你的工作印象深刻、奖赏你一个你永远难忘之夜的男性生态建筑业主之后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 117, "zh": "你孕育$him，是在一位对你的工作印象深刻、奖赏你一个你永远难忘之夜的女生态建筑业主之后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 118, "zh": "你收到$him作为一位对你的工作印象深刻的生态建筑业主所赠的礼物。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 119, "zh": "他把你以前那家生态建筑工程公司的几何标志激光纹在……的后颈上 $his颈。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 123, "zh": "你是在任务圆满完成、与同事们一起庆祝的时候，受孕了 $him。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 125, "zh": "你收到了 $him 作为礼物，酬谢你为建筑公司带来的所有工作。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 126, "zh": "他后颈上激光纹着你曾合作过的建筑公司的标志。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 128, "zh": "$He是在一次成功的雌雄同体自我繁殖实验后受孕的。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 129, "zh": "$He是在你职业生涯早期一次失败的避孕实验后受孕的。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 130, "zh": "$He是你要与一名可爱护士婚外情的产物，这名护士曾在不止一个方面帮助过你。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 131, "zh": "你留下了 $him after $his 主人没有支付你为他做手术的账单 $him.", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 132, "zh": "他把你的个人符号纹在了$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 134, "zh": "$He是在一次成功的雌雄同体自我繁殖实验后受孕的。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 135, "zh": "$He 是一场失败代孕计划的产物。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 136, "zh": "$He是 you 与一位共事过的可爱护士私情的结晶。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 137, "zh": "你得以留下 $him，因为 $he被当作不受欢迎的抵债品交给了诊所。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 138, "zh": "他背上纹着你曾工作过的诊所的标志，纹在$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 140, "zh": "$He是在对雌雄同体自我繁殖进行一些自我实验后受孕的。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 141, "zh": "当你决定摆弄 IFV 工具时，$He 在你的子宫里扎根了。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 142, "zh": "你提供了 $his 受孕所需的精子，但客户在孩子出生后反悔了，所以你主动提出照顾 $him.", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 143, "zh": "你得以留下 $him，因为 $he被当作不受欢迎的抵债品交给了诊所。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 144, "zh": "他背上纹着你曾工作过的诊所的标志，纹在$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 146, "zh": "$He 是在一夜狂欢和一场醉酒打赌后怀上的。 $He 几乎毁了你的职业生涯。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 147, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 148, "zh": "$He 是在一夜狂欢和避孕套破裂后怀上的。 $He 差点毁了你的职业生涯。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 149, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 150, "zh": "$He 是在一夜狂欢和避孕套破裂后怀上的。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 151, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 152, "zh": "$He 是你明星生涯时期的骨肉皮之一。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 156, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 158, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈部。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 160, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 161, "zh": "$He 是你明星生涯时期的骨肉皮之一。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 165, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 167, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 169, "zh": "$He 的后背纹着你的签名，周围环绕着爱心，纹在 $his 颈后。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 170, "zh": "$He当时是你当红时期的一个狂热粉丝。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 173, "zh": "一位客户支付了你一大笔信用点，就为了证明你确实能操自己。 $He 就是那个收益丰厚的夜晚的产物。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 174, "zh": "他身上纹着你的专属徽记，位置在 $his 左胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 177, "zh": "他是你与一名客户无保护性行为的结果。多年后，他的母亲追踪到了你，逼迫你收留他。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 178, "zh": "他怒气冲冲地把你的名字纹在了他右肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 179, "zh": "$He曾是一名同行陪侍，很受你欢迎。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 180, "zh": "$He身上纹着你的专属徽记，位置在$his左胸。$He在与你合演色情片后纹了这个纹身。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 182, "zh": "一位顾客付给你一大笔信用点，为了证明你真的能操自己。 $He 是那一夜的产物。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 183, "zh": "他身上纹有你的身份号码。他的右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 185, "zh": "他身上纹有你的身份号码。$his右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 186, "zh": "$He 是一次与客人发生无保护性行为的结果。 多年后，$His 母亲追踪到了你 $his birth to force $him upon you.", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 187, "zh": "他怒气冲冲地把你的名字纹在了他右肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 188, "zh": "$He是一名同为妓女的同行，你经常和$him同住。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 191, "zh": "一位顾客付给你一大笔信用点，为了证明你真的能操自己。 $He 是那一晚的结果，令所有人惊讶。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 192, "zh": "他身上纹有你的身份号码。$his 右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 194, "zh": "他身上纹有你的身份号码。$his右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 195, "zh": "$He 是一次与客人发生无保护性行为的结果。 $His 母亲把你的孩子遗弃在妓院门口。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 196, "zh": "他身上纹有你的身份号码。$his右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 197, "zh": "$He曾是一名同行性工作者，对你而言就像父母一样。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 198, "zh": "$He曾是一名未成年的同行性工作者，你经常和$him一起玩耍。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 202, "zh": "$He 是在大赚一笔后，一夜吸毒和未采取保护措施性行为的结果。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 203, "zh": "$He 是你所弄怀孕的其中一个性玩具生下的孩子。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 204, "zh": "你俘虏了$him是在你向拱顶都市过渡期间", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 205, "zh": "他身上纹着你从前帮派的标记，纹在 $his neck.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 208, "zh": "不得不用性来换取恩惠并不罕见，而在 $his 情况，你最终得到的远比你预想的多。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 210, "zh": "你在他向生态建筑过渡期间，把$him从帮派手中……", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 211, "zh": "他身上纹着你曾混过的帮派的标志，刻在$his的脖子上。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 217, "zh": "他身上纹着你曾交往过的帮派的标志，纹在$his脖子上。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 222, "zh": "$He 是你已故主人的另一名仆从。 $He 他在你的子宫里待了九个月，拜你的主人所赐。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 224, "zh": "他是你已故主人的另一名仆从。 $He 帮助你生下了 $his 的孩子。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 225, "zh": "$He 是你已故主人的另一名仆从。", "why": null, "status": "ok"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 413, "zh": "出生后不久，$He就被封进催熟舱直到$he成年。$He只知道若$him不听从$his主人，等待$him的只有恐怖。", "why": "长度异常 6.33", "status": "rejected"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 414, "zh": "他出生后不久就被封存在一个老旧的舱体内，直到他成年。他对外界的了解仅限于舱体灌输给他的信息。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/endWeek/saDevotion.js", "k": 9, "zh": "他在成为生态城领主之前就认识$him；你的对手曾试图利用$him来操控你，但你救了$him。", "why": "长度异常 3.29", "status": "rejected"}
+{"file": "src/endWeek/saRelationships.js", "k": 18, "zh": "他在成为生态城领主之前就认识$him；你的对手曾试图利用$him来操控你，但你救了$him。", "why": "长度异常 3.29", "status": "rejected"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 44, "zh": "他曾是你的奴隶，但你释放了$him，$He用参与对你发动政变的方式作为回报。它失败了，$He再次成为你的财产。", "why": "长度异常 0.44", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 168, "zh": "他曾经是一个王国的公主，直到$his的家族被推翻，$he被卖给你以换取援助。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 188, "zh": "他曾经是一个王国的女王，直到$his的丈夫被推翻，$he被卖给你以换取信用点。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/events/scheduled/seRecruiterSuccess.js", "k": 7, "zh": "他服从奴役，因为这是他获得变性手术的唯一途径，将他变成一名女性。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/interaction/siRecords.js", "k": 42, "zh": "他，从弃尸场买下了他。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 251, "zh": "他的许多粉丝都喜欢他愿意做任何事，什么都愿意做", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 258, "zh": "他的众多粉丝热衷于看到 $his holes filled to their limits", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 265, "zh": "他的众多粉丝热衷于看到 $him being used", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/markets/specificMarkets/prestigiousSlave.js", "k": 164, "zh": "他出生时是王室千金，但他的家族在他年幼时就被推翻了。他以优等成绩毕业于世界最著名的奴隶学校。", "why": "缺宏 $daughter", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 20, "zh": "他 在庇护下长大，性格顺从，这使 他 很容易成为被奴役的目标。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 62, "zh": "他的过去作为著名奴隶制反对者的身份使得 $him 特别受青睐。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 125, "zh": "他被卖入奴隶制之后，$his 父亲被政治对手杀害。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 146, "zh": "他是一名前角斗士，曾下过赌注，赌上了$his自由却输了。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 158, "zh": "他是一名蛰居者，在……去世后债务累积到足以被卖为奴隶。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 233, "zh": "$He was sold into slavery on a legal technicality.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 296, "zh": "他的乳房上纹着他的植入记录，显示曾多次追加植入物。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 326, "zh": "$He has a large yakuza tattoo over $his shoulder, depicting roses and koi fishes swimming upstream.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 365, "zh": "$He grew up in a well-to-do family and discovered $his fetish for servitude in college, and $he decided to become the world's best slave and slave trainer in one.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 396, "zh": "$He was formerly owned by someone who fancied themselves a geneticist, where $he acquired permanently discolored hair and odd fetishes.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 408, "zh": "他是一名曾服役的士兵，在失去 $his leg to an IED 后被卖入奴隶制。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 452, "zh": "他的右大腿上以花体字写着“操我”。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 479, "zh": "他把自己卖身为奴，试图满足他惊人的性欲。", "why": "缺宏 $himself", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 487, "zh": "他后脑勺上有一道伤疤，被他的头发遮住了。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 527, "zh": "他身上有一个爪印纹身，位于他的左臀部。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 533, "zh": "$He lived a hard life before becoming a slave.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 539, "zh": "他有许多伤疤，其中一道位于他的左眼上方。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 551, "zh": "$He chose to be a slave because the romanticized view of it $he had turned $him on.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 559, "zh": "$He has fetishes for wedgies, spanking and herms.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 614, "zh": "$He was previously owned by a creative sadist, who has left a variety of mental scars on $him.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 647, "zh": "他戴着一条狗项圈，上面的灯指示他的兴奋度，并且在被获得时戴着阴道贞操带。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 685, "zh": "他是专门为你调教出来的，并相信 $himself 疯狂地爱着你。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 737, "zh": "A previous owner cultivated $his desire to escape slavery for his own amusement.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 773, "zh": "他体内植入了GPS追踪器，用于查找$him，以防$his习惯跟踪漂亮女孩的癖好占了上风。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 776, "zh": "他出身于富裕的旧家族，卖掉了$himself into slavery to satisfy $his obsession with the practice, believing $his family would buy $him back out of slavery later.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 785, "zh": "他身上有一圈精美繁复的藤蔓状纹身，环绕着 $his 右踝。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 875, "zh": "他的名字以流畅的花体文身刻在 $his upper back.", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 895, "zh": "他苍白的皮肤上有些许雀斑，而且他的乳头是深棕的。他过去性压抑，而且过去讨厌肛交。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 917, "zh": "$He has tattoo of cobra wrapping around $his neck, which head with wide open maw and inflated hood tattooed right at $his throat.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 918, "zh": "$He has a streak of ritual scars resembling some very complex snake skin pattern running down $his spine from nape to tail-bone.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 932, "zh": "他有一个小小的、咧嘴笑的丑角纹身，位于 $his 内侧大腿。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 948, "zh": "他有一道很长的横向疤痕，位于 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 994, "zh": "A former headmistress, $He was sentenced to slavery after $He was caught training $his students to be lesbian trophy slaves.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1016, "zh": "他被卖给了他的前主人，来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1028, "zh": "他被卖给了他的前任主人，来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1039, "zh": "他的阴部经过了大范围的手术改造。 他的阴唇又大又肿，向外突出将近一英寸， $his crotch。 他的阴户中心呈精致的粉红色，但 $his 大阴唇边缘呈深色，几乎发黑。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1051, "zh": "他有一处飘落樱花花瓣的纹身，位于$his back，starting at $his shoulder blades，down to $his butt。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1059, "zh": "$He was caught and enslaved while working undercover.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1093, "zh": "他全身都纹着一幅详细的地图 $his arteries which, combined with $his albinism, gives $him a quasi-translucent quality.", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1094, "zh": "$His eyes are unsettling; though $his irises are a pale grey color, in some lights the whole eye takes on a red cast.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1107, "zh": "The pale skin between $his tan lines is lightly freckled.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 155, "zh": "他有着纤细且完全女性化的身材，除了他的大脚和大耳朵。他非常聪明，学识渊博。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 180, "zh": "他身上有一处黑寡妇沙漏图案的纹身，位于 $his ballsack.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 193, "zh": "$He has a raised circuitry pattern on the nape of $his neck.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 210, "zh": "Good-hearted but much more gruff than $his natural sister, Elisa, $He shares her beautiful singing voice. $He prays quite often, if allowed to.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 237, "zh": "他有一枚抛光银质的大警徽，用几根杠铃钉直接固定在皮肤上，就在其正上方 $his 左乳头。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 301, "zh": "他身上有一处血红色的仿烙印纹身，位于 $his 左侧臀 cheek。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 302, "zh": "他上方的皮肤上有一处几乎消退的痘痕，位于$his左眉上方，那是最后的印记，来自$his尴尬的过去。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 323, "zh": "他后颈有花瓣纹身沿着脊背延伸，最终停在他臀裂之间。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 362, "zh": "$He has two neon-blue butterflies tattooed on $his right temple and one more right above $his right eyebrow; a bright blue, luminescent tattoo of an oriental dragon is intertwining with floral tattoos on $his right leg.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 173, "zh": "你把他从弃尸场弄出来，已经完全垮了。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 272, "zh": "你买了她刚从奴隶女孩学校出来，紧接着 $his majority.", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 279, "zh": "他身上纹着运营奴隶女孩学校的那家公司的简洁标志，纹在 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 282, "zh": "你买了他紧接着从乌托邦孤儿院领养他 $his graduation.", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 293, "zh": "他身上有一串条形码，那是他在生长研究所当试验对象时，被纹在$his左脸颊上的，用来识别$him的。", "why": "缺宏 $he", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 313, "zh": "他身上纹着圣克莱弗预备学校的校徽，纹在 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 328, "zh": "你买了他刚从高强度的体操学院出来，紧接着他的成年礼。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 401, "zh": "他身上纹着一颗简单的粉色心形，位于他的右太阳穴。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 432, "zh": "他身上刺有希波吕忒学院的剑与鹰徽记在$his左肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 434, "zh": "你买了他身上的刺青来自自由新大学，紧接着他的毕业。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 443, "zh": "他身上刺有自由新大学的抽象徽记在$his左肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 72, "zh": "$He has a small tattoo of a poor hand of cards on the nape of $his neck.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 80, "zh": "$He的后颈上纹着一个著名的公司标志。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 92, "zh": "你在他作为一名知名私人军事承包商的职业生涯最后阶段获得了他", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 93, "zh": "$He颈后有一个私人军事公司纹章的小纹身。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 96, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记住。不用说，一旦你的肚子开始因$him而膨胀，你进一步晋升的机会变得相当渺茫。", "why": "长度异常 0.45", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 97, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记住。不用说，一旦你的肚子开始因$him而膨胀，你进一步晋升的机会变得相当渺茫。", "why": "长度异常 0.45", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 100, "zh": "$He颈后有一个私人军事公司纹章的小纹身。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 106, "zh": "他把你那枚小小的奴役徽记纹在了后面 $his left ear.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 113, "zh": "他身上纹着你曾为之工作的那个组织的小小的奴役徽记，位于他左耳后方。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 119, "zh": "他把你以前那家生态建筑工程公司的几何标志激光纹在……的后颈上 $his neck.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 126, "zh": "他后颈上激光纹着你曾合作过的建筑公司的标志。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 132, "zh": "他把你的个人符号纹在了$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 138, "zh": "他背上纹着你曾工作过的诊所的标志，纹在$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 144, "zh": "他背上纹着你曾工作过的诊所的标志，纹在$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 174, "zh": "他身上纹着你的专属徽记，位置在 $his 左胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 177, "zh": "他是你与一名客户无保护性行为的结果。多年后，他的母亲追踪到了你，逼迫你收留他。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 178, "zh": "他怒气冲冲地把你的名字纹在了他右肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 183, "zh": "他身上纹有你的身份号码。$his右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 185, "zh": "他身上纹有你的身份号码。$his 右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 187, "zh": "他怒气冲冲地把你的名字纹在了他右肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 192, "zh": "他身上纹有你的身份号码。$his右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 194, "zh": "他身上纹有你的身份号码。他的右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 196, "zh": "他身上纹有你的身份号码。他的右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 205, "zh": "他身上纹着你从前帮派的标记，纹在 $his neck.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 211, "zh": "他身上纹着你曾混过的帮派的标志，刻在$his脖子上。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 217, "zh": "他身上纹着你曾交往过的帮派的标志，纹在$his脖子上。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 413, "zh": "出生后不久，$He就被封进催熟舱直到$he成年。$He只知道若$him不听从$his主人，等待$him的只有恐怖。", "why": "长度异常 6.33", "status": "rejected"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 414, "zh": "他出生后不久就被封印在老化舱中，直到他成年。他对外界的了解仅限于舱体灌输给他的信息。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/endWeek/saDevotion.js", "k": 9, "zh": "他在成为生态城领主之前就认识$him；你的对手曾试图利用$him来操控你，但你救了$him。", "why": "长度异常 3.29", "status": "rejected"}
+{"file": "src/endWeek/saRelationships.js", "k": 18, "zh": "他在成为生态城领主之前就认识$him；你的对手曾试图利用$him来操控你，但你救了$him。", "why": "长度异常 3.29", "status": "rejected"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 44, "zh": "他曾是你的奴隶，但你释放了$him，$He用参与针对你的政变来偿还你。它失败了，$He再次成为你的财产。", "why": "长度异常 0.41", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 168, "zh": "他曾在某个王国是公主，直到$his家族被推翻，$he被卖给你以换取援助。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 188, "zh": "他曾在一片王国中是女王，直到$his的丈夫被推翻，$he被卖给你以换取信用点。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/events/scheduled/seRecruiterSuccess.js", "k": 7, "zh": "他服从奴役，因为这是他获得变性手术的唯一途径，将他变成一名女性。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/interaction/siRecords.js", "k": 42, "zh": "他，从弃尸场买下了他。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 251, "zh": "他的许多粉丝都喜欢他愿意做任何事，什么都愿意做", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 258, "zh": "他的众多粉丝热衷于看到 $his holes filled to their limits", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 265, "zh": "他的众多粉丝热衷于看到 $him 被使用", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/markets/specificMarkets/prestigiousSlave.js", "k": 164, "zh": "他出生时是王室千金，但他的家族在他年幼时就被推翻了。他以优等成绩毕业于世界最著名的奴隶学校。", "why": "缺宏 $daughter", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 20, "zh": "他 在庇护下长大，性格顺从，这使 他 很容易成为被奴役的目标。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 62, "zh": "他的过去作为著名奴隶制反对者的身份使得 $him 特别受人青睐。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 146, "zh": "他是一名前角斗士，曾下过赌注，赌上了$his自由却输了。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 158, "zh": "他是一名蛰居者，在……去世后债务累积到足以被卖为奴隶。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 233, "zh": "$He was sold into slavery on a legal technicality.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 296, "zh": "他的乳房上纹着他的植入记录，显示曾多次追加植入物。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 326, "zh": "$He has a large yakuza tattoo over $his shoulder, depicting roses and koi fishes swimming upstream.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 365, "zh": "$He grew up in a well-to-do family and discovered $his fetish for servitude in college, and $he decided to become the world's best slave and slave trainer in one.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 396, "zh": "$He was formerly owned by someone who fancied themselves a geneticist, where $he acquired permanently discolored hair and odd fetishes.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 408, "zh": "他是一名曾服役的士兵，在失去 $his leg to an IED 后被卖入奴隶制。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 452, "zh": "他的右大腿上以花体字写着“操我”。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 479, "zh": "他把自己卖身为奴，试图满足他难以抑制的性欲。", "why": "缺宏 $himself", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 487, "zh": "他后脑勺上有一道伤疤，被他的头发遮住了。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 527, "zh": "他身上有一个爪印纹身，位于他的左臀部。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 533, "zh": "$He lived a hard life before becoming a slave.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 539, "zh": "他有许多伤疤，其中一道位于他的左眼上方。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 551, "zh": "$He chose to be a slave because the romanticized view of it $he had turned $him on.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 559, "zh": "$He has fetishes for wedgies, spanking and herms.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 614, "zh": "$He was previously owned by a creative sadist, who has left a variety of mental scars on $him.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 647, "zh": "他戴着一条狗项圈，上面的灯指示他的兴奋度，并且在被获得时戴着阴道贞操带。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 685, "zh": "他是专门为你调教出来的，并相信 $himself 疯狂地爱着你。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 737, "zh": "A previous owner cultivated $his desire to escape slavery for his own amusement.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 773, "zh": "$He 体内植入了GPS追踪器，用于查找 $him，以防 $his 跟踪漂亮女孩的癖好占了上风，$him。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 776, "zh": "他出身于富裕的旧家族，卖掉了$himself into slavery to satisfy $his obsession with the practice, believing $his family would buy $him back out of slavery later.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 785, "zh": "他身上有一圈精美繁复的藤蔓状纹身，环绕着 $his 右踝。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 875, "zh": "他的名字以流畅的花体文身刻在 $his 上背部。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 895, "zh": "他苍白的皮肤上有些许雀斑，而且他的乳头是深棕的。他过去性压抑，而且过去讨厌肛交。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 917, "zh": "$He has tattoo of cobra wrapping around $his neck, which head with wide open maw and inflated hood tattooed right at $his throat.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 918, "zh": "$He has a streak of ritual scars resembling some very complex snake skin pattern running down $his spine from nape to tail-bone.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 932, "zh": "他有一个小小的、咧嘴笑的丑角纹身，位于 $his 内侧大腿。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 948, "zh": "他有一道很长的横向疤痕，位于 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 994, "zh": "A former headmistress, $He was sentenced to slavery after $He was caught training $his students to be lesbian trophy slaves.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1016, "zh": "他被卖给了他的前任主人，来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1028, "zh": "他被卖给了他的前主人，来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1039, "zh": "他的阴部经过了大范围的手术改造。 他的阴唇又大又肿，向外突出将近一英寸， $His 阴部。 他的阴户中心呈精致的粉红色，但 $His 大阴唇边缘呈深色，几乎发黑。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1051, "zh": "他有一处飘落樱花花瓣的纹身，位于$his back，starting at $his shoulder blades，down to $his butt。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1059, "zh": "$He was caught and enslaved while working undercover.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1093, "zh": "他全身都纹着一幅详细的地图 $his arteries which, combined with $his albinism, gives $him a quasi-translucent quality.", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1094, "zh": "$His eyes are unsettling; though $his irises are a pale grey color, in some lights the whole eye takes on a red cast.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1107, "zh": "The pale skin between $his tan lines is lightly freckled.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 155, "zh": "他有着纤细且完全女性化的身材，除了他的大脚和大耳朵。他非常聪明，学识渊博。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 180, "zh": "他身上有一处黑寡妇沙漏图案的纹身，位于 $his ballsack.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 193, "zh": "$He has a raised circuitry pattern on the nape of $his neck.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 210, "zh": "Good-hearted but much more gruff than $his natural sister, Elisa, $He shares her beautiful singing voice. $He prays quite often, if allowed to.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 237, "zh": "$He has a large police badge made of polished silver pinned right to the skin with several barbell piercings just above $his left nipple.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 301, "zh": "他身上有一处血红色的仿烙印纹身，位于 $his 左侧臀 cheek。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 302, "zh": "他上方的皮肤上有一处几乎消退的痘痕，位于$his左眉上方，那是最后的印记，来自$his尴尬的过去。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 323, "zh": "$He有纹身的花瓣从$his后颈沿着$his背部延伸，最终停在$his臀部之间。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 362, "zh": "$He has two neon-blue butterflies tattooed on $his right temple and one more right above $his right eyebrow; a bright blue, luminescent tattoo of an oriental dragon is intertwining with floral tattoos on $his right leg.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 173, "zh": "你把他从弃尸场弄出来，已经完全垮了。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 272, "zh": "你买了她刚从奴隶女孩学校出来，紧接着 $his majority.", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 279, "zh": "他身上纹着运营奴隶女孩学校的那家公司的简洁标志，纹在 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 282, "zh": "你买了他紧接着从乌托邦孤儿院领养他 $his graduation.", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 293, "zh": "他身上有条条形码，那是他在生长研究所当试验对象时，被纹在$his左脸颊上的，用来识别$him的。", "why": "缺宏 $he", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 313, "zh": "他身上纹着圣克莱弗预备学校的校徽，纹在 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 328, "zh": "你买了他刚从高强度的体操学院出来，紧接着他的成年礼。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 401, "zh": "他身上纹着一颗简单的粉色心形，位于他的右太阳穴。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 432, "zh": "他身上刺有希波吕忒学院的剑与鹰徽记在$his左肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 434, "zh": "你买了他身上的刺青来自自由新大学，紧接着他的毕业。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 443, "zh": "他身上刺有自由新大学的抽象徽记在$his左肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 72, "zh": "$He has a small tattoo of a poor hand of cards on the nape of $his neck.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 80, "zh": "$He的后颈上纹着一个著名的公司标志。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 92, "zh": "你在他作为一名知名私人军事承包商的职业生涯最后阶段获得了他", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 93, "zh": "$He颈后有一个私人军事公司纹章的小纹身。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 96, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记住。不用说，一旦你的肚子开始因$him而膨胀，你进一步晋升的机会变得相当渺茫。", "why": "长度异常 0.45", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 97, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记住。不用说，一旦你的肚子开始因$him而膨胀，你进一步晋升的机会变得相当渺茫。", "why": "长度异常 0.45", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 100, "zh": "$He颈后有一个私人军事公司纹章的小纹身。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 106, "zh": "他把你那枚小小的奴役徽记纹在了后面 $his left ear.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 113, "zh": "他身上纹着你曾为之工作的那个组织的小小的奴役徽记，位于他左耳后方。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 119, "zh": "他把你以前那家生态建筑工程公司的几何标志激光纹在……的后颈上 $his neck.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 126, "zh": "他后颈上激光纹着你曾合作过的建筑公司的标志。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 132, "zh": "他把你的个人符号纹在了$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 138, "zh": "他背上纹着你曾工作过的诊所的标志，纹在$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 144, "zh": "他背上纹着你曾工作过的诊所的标志，纹在$his neck：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 174, "zh": "他身上纹着你的专属徽记，位置在 $his 左胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 177, "zh": "他是你与一名客户无保护性行为的结果。多年后，他的母亲追踪到了你，逼迫你收留他。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 178, "zh": "他怒气冲冲地把你的名字纹在了他右肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 183, "zh": "他身上纹有你的身份号码。$his 右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 185, "zh": "他身上纹有你的身份号码。$his 右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 187, "zh": "他怒气冲冲地把你的名字纹在了他右肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 192, "zh": "他身上纹有你的身份号码。$his 右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 194, "zh": "他身上纹有你的身份号码。$his右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 196, "zh": "他身上纹有你的身份号码。$his 右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 205, "zh": "他身上纹着你从前帮派的标记，纹在 $his neck.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 211, "zh": "他身上纹着你曾混过的帮派的标志，刻在$his脖子上。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 217, "zh": "他身上纹着你曾交往过的帮派的标志，纹在$his脖子上。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 413, "zh": "出生后不久，$He就被封进催熟舱直到$he成年。$He只知道若不听从$his主人，等待$him的将是恐怖的下场。", "why": "长度异常 6.22", "status": "rejected"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 414, "zh": "他出生后不久就被封存在一个老旧的舱体内，直到他成年。他对外界的了解仅限于舱体灌输给他的信息。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/endWeek/saDevotion.js", "k": 9, "zh": "他在成为生态城领主之前就认识$him；你的对手曾试图利用$him来操控你，但你救了$him。", "why": "长度异常 3.29", "status": "rejected"}
+{"file": "src/endWeek/saRelationships.js", "k": 18, "zh": "他在成为生态城领主之前就认识$him；你的对手曾试图利用$him来操控你，但你救了$him。", "why": "长度异常 3.29", "status": "rejected"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 44, "zh": "他曾是你的奴隶，但你释放了$him，$He用参与对你发动政变来偿还你。它失败了，$He再次成为你的财产。", "why": "长度异常 0.41", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 168, "zh": "他曾在某个王国是位公主，直到$his家族被推翻，$he被卖给你以换取援助。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 188, "zh": "他曾经是一个王国的女王，直到$his的丈夫被推翻，$he被卖给你以换取信用点。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/events/scheduled/seRecruiterSuccess.js", "k": 7, "zh": "他服从奴役，因为这是他获得变性手术的唯一途径，将他变成一名女性。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/interaction/siRecords.js", "k": 42, "zh": "他，从弃尸场买下了他。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 251, "zh": "他的许多粉丝都喜欢他愿意做任何事，什么都愿意做", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 258, "zh": "他的众多粉丝热衷于看到 $his holes filled to their limits", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/js/porn.js", "k": 265, "zh": "他的众多粉丝热衷于看到 $him 被使用", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/markets/specificMarkets/prestigiousSlave.js", "k": 164, "zh": "他出生时是王室千金，但他的家族在他年幼时就被推翻了。他以优等成绩毕业于世界最著名的奴隶学校。", "why": "缺宏 $daughter", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 20, "zh": "他 在庇护下长大，性格顺从，这使 $He 很容易成为被奴役的目标。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 62, "zh": "他的过去作为著名奴隶制反对者的身份使得 $him 特别受人青睐。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 146, "zh": "他是一名前角斗士，曾下过赌注，赌上了$his自由却输了。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 158, "zh": "他是一名蛰居者，在……去世后债务累积到足以被卖为奴隶。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 233, "zh": "$He was sold into slavery on a legal technicality.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 296, "zh": "他的乳房上纹着他的植入记录，显示曾多次追加植入物。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 326, "zh": "$He has a large yakuza tattoo over $his shoulder, depicting roses and koi fishes swimming upstream.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 365, "zh": "$He grew up in a well-to-do family and discovered $his fetish for servitude in college, and $he decided to become the world's best slave and slave trainer in one.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 396, "zh": "$He was formerly owned by someone who fancied themselves a geneticist, where $he acquired permanently discolored hair and odd fetishes.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 408, "zh": "他是一名曾服役的士兵，在失去 $his leg to an IED 后被卖入奴隶制。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 452, "zh": "他的右大腿上以花体字写着“操我”。", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 479, "zh": "他把自己卖身为奴，试图满足他惊人的性欲。", "why": "缺宏 $himself", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 487, "zh": "他后脑勺上有一道伤疤，被他的头发遮住了。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 527, "zh": "他身上有一个爪印纹身，位于他的左臀部。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 533, "zh": "$He lived a hard life before becoming a slave.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 539, "zh": "他有许多伤疤，其中一道位于他的左眼上方。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 551, "zh": "$He chose to be a slave because the romanticized view of it $he had turned $him on.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 559, "zh": "$He has fetishes for wedgies, spanking and herms.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 614, "zh": "$He was previously owned by a creative sadist, who has left a variety of mental scars on $him.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 647, "zh": "他戴着一条狗项圈，上面的灯指示他的兴奋度，并且在被获得时戴着阴道贞操带。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 685, "zh": "他是专门为你调教出来的，并相信 $himself 疯狂地爱着你。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 737, "zh": "A previous owner cultivated $his desire to escape slavery for his own amusement.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 776, "zh": "他出身于富裕的旧家族，卖掉了$himself into slavery to satisfy $his obsession with the practice, believing $his family would buy $him back out of slavery later.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 785, "zh": "他身上有一圈精美繁复的藤蔓状纹身，环绕着 $his 右踝。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 875, "zh": "他的名字以流畅的花体文身刻在 $his upper back.", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 895, "zh": "他苍白的皮肤上有些许雀斑，而且他的乳头是深棕的。他过去性压抑，而且过去讨厌肛交。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 917, "zh": "$He has tattoo of cobra wrapping around $his neck, which head with wide open maw and inflated hood tattooed right at $his throat.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 918, "zh": "$He has a streak of ritual scars resembling some very complex snake skin pattern running down $his spine from nape to tail-bone.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 932, "zh": "他有一个小小的、咧嘴笑的丑角纹身，位于 $his 内侧大腿。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 948, "zh": "他有一道很长的横向疤痕，位于 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 994, "zh": "A former headmistress, $He was sentenced to slavery after $He was caught training $his students to be lesbian trophy slaves.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1016, "zh": "他被卖给了他的前任主人，来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1028, "zh": "他被卖给了他的前任主人，来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1051, "zh": "他有一处飘落樱花花瓣的纹身，位于$his back，starting at $his shoulder blades，down to $his butt。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1059, "zh": "$He was caught and enslaved while working undercover.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1093, "zh": "他全身都纹着一幅详细的地图 $his arteries which, combined with $his albinism, gives $him a quasi-translucent quality.", "why": "缺宏 $His", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1094, "zh": "$His eyes are unsettling; though $his irises are a pale grey color, in some lights the whole eye takes on a red cast.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1107, "zh": "The pale skin between $his tan lines is lightly freckled.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 155, "zh": "他有着纤细且完全女性化的身材，除了他的大脚和大耳朵。他非常聪明，学识渊博。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 180, "zh": "他身上有一处黑寡妇沙漏图案的纹身，位于 $his ballsack.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 193, "zh": "$He has a raised circuitry pattern on the nape of $his neck.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 210, "zh": "Good-hearted but much more gruff than $his natural sister, Elisa, $He shares her beautiful singing voice. $He prays quite often, if allowed to.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 237, "zh": "他有一枚抛光银质的大警徽，用几根杠铃钉直接固定在皮肤上，就在其正上方他的左乳头。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 301, "zh": "他身上有一处血红色的仿烙印纹身，位于 $his 左侧臀 cheek。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 302, "zh": "他上方的皮肤上有一处几乎消退的痘痕，位于$his左眉上方，那是最后的印记，来自$his尴尬的过去。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 362, "zh": "$He has two neon-blue butterflies tattooed on $his right temple and one more right above $his right eyebrow; a bright blue, luminescent tattoo of an oriental dragon is intertwining with floral tattoos on $his right leg.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 173, "zh": "你把他从弃尸场弄出来，已经完全垮了。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 272, "zh": "你买了她刚从奴隶女孩学校出来，紧接着 $his majority.", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 279, "zh": "他身上纹着运营奴隶女孩学校的那家公司的简洁标志，纹在 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 282, "zh": "你买了他紧接着从乌托邦孤儿院领养他 $his graduation.", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 293, "zh": "他身上有一串条形码，那是他在生长研究所当试验对象时，被纹在$his左脸颊上的，用来识别$him的。", "why": "缺宏 $he", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 313, "zh": "他身上纹着圣克莱弗预备学校的校徽，纹在 $his 左脸颊。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 328, "zh": "你买了他刚从高强度的体操学院出来，紧接着他的成年礼。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 401, "zh": "他身上纹着一颗简单的粉色心形在他的右太阳穴。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 432, "zh": "他身上刺有希波吕忒学院的剑与鹰徽记在$his左肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 434, "zh": "你买了他身上的刺青来自自由新大学，紧接着他的毕业。", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 443, "zh": "他身上刺有自由新大学的抽象徽记在$his左肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 72, "zh": "$He has a small tattoo of a poor hand of cards on the nape of $his neck.", "why": "无中文", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 80, "zh": "$He的后颈上纹着一个著名的公司标志。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 92, "zh": "你在他作为一名知名私人军事承包商的职业生涯最后阶段获得了他", "why": "缺宏 $him", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 93, "zh": "$He颈后有一个私人军事公司纹章的小纹身。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 96, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记住。不用说，一旦你的肚子开始因$him而膨胀，你进一步晋升的机会变得相当渺茫。", "why": "长度异常 0.45", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 97, "zh": "毒品与酒精混合起来，效力可能十分强劲；那之后的夜晚有时很难记住。不用说，一旦你的肚子开始因$him而膨胀，你进一步晋升的机会变得相当渺茫。", "why": "长度异常 0.45", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 100, "zh": "$He颈后有一个私人军事公司纹章的小纹身。", "why": "缺宏 $his", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 106, "zh": "他把你那枚小小的奴役徽记纹在了后面 $his left ear.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 113, "zh": "他身上纹着你曾为之工作的那个组织的小小的奴役徽记，位于他左耳后方。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 119, "zh": "他把你以前那家生态建筑工程公司的几何标志激光纹在……的后颈上 $his neck.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 126, "zh": "他后颈上激光纹着你曾合作过的建筑公司的标志。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 132, "zh": "他把你的个人符号纹在了$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 138, "zh": "他背上纹着你曾工作过的诊所的标志，纹在$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 144, "zh": "他背上纹着你曾工作过的诊所的标志，纹在$his颈后：肉眼看不见，但在医学影像上却清晰可见。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 174, "zh": "他身上纹着你的专属徽记，位置在 $his 左胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 177, "zh": "他是你与一名客户无保护性行为的结果。多年后，他的母亲追踪到了你，逼迫你收留他。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 178, "zh": "他怒气冲冲地把你的名字纹在了他右肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 183, "zh": "他身上纹有你的身份号码。他的右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 185, "zh": "他身上纹有你的身份号码。他的右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 187, "zh": "他怒气冲冲地把你的名字纹在了他右肩。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 192, "zh": "他身上纹有你的身份号码。$his右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 194, "zh": "他身上纹有你的身份号码。$his右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 196, "zh": "他身上纹有你的身份号码。他的右胸。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 205, "zh": "他身上纹着你从前帮派的标记，纹在 $his neck.", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 211, "zh": "他身上纹着你曾混过的帮派的标志，刻在$his颈上。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 217, "zh": "他身上纹着你曾交往过的帮派的标志，纹在$his脖子上。", "why": "缺宏 $He", "status": "rejected"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 413, "zh": "出生后不久，就被封进催熟舱直到成年。他只知道若不听从主人，等待他的只有恐怖。", "why": "长度异常 4.22", "status": "rejected"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 414, "zh": "出生后不久，他便被封存在一个老旧的舱体内，直到他成年。他对外界的了解仅限于舱体灌输给他的信息。", "why": null, "status": "ok"}
+{"file": "src/endWeek/saDevotion.js", "k": 9, "zh": "他在你成为生态城领主之前就认识你；你的对手曾试图利用他来操控你，但你救了他。", "why": null, "status": "ok"}
+{"file": "src/endWeek/saRelationships.js", "k": 18, "zh": "他在你成为生态城领主之前就认识你；你的对手曾试图利用他来操控你，但你救了他。", "why": null, "status": "ok"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 44, "zh": "他曾是你的奴隶，但你释放了他，他为此向你发动了一次政变。政变失败了，他再次成为你的奴隶。", "why": "长度异常 0.35", "status": "rejected"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 168, "zh": "他曾是一个王国的公主，直到他的家族被推翻，他被卖给你以换取援助。", "why": null, "status": "ok"}
+{"file": "src/events/RE/reRoyalBlood.js", "k": 188, "zh": "他曾是一个王国的女王，直到他的丈夫被推翻，她被卖给你以换取信用点。", "why": null, "status": "ok"}
+{"file": "src/events/scheduled/seRecruiterSuccess.js", "k": 7, "zh": "他服从奴役，因为这是他获得变性手术的唯一途径，以将自己变成一名女性。", "why": null, "status": "ok"}
+{"file": "src/data/backwardsCompatibility/updateSlaveObject.js", "k": 413, "zh": "出生后不久，就被封进催熟舱直到成年。他只知道若不听从主人，等待他的只有恐怖。", "why": null, "status": "ok"}
+{"file": "src/events/nonRandom/daughters/pCoupAttempt.js", "k": 44, "zh": "他曾是你的奴隶，但你释放了他，他为此发动了一次针对你的政变。失败后，他再次成为你的财产。", "why": null, "status": "ok"}
+{"file": "src/interaction/siRecords.js", "k": 42, "zh": "你从弃尸场买下了他，完全破碎。", "why": null, "status": "ok"}
+{"file": "src/js/porn.js", "k": 251, "zh": "他的许多粉丝都喜欢他愿意做任何事，什么都愿意做", "why": null, "status": "ok"}
+{"file": "src/js/porn.js", "k": 258, "zh": "他的众多粉丝热衷于看到他的洞被填到极限", "why": null, "status": "ok"}
+{"file": "src/js/porn.js", "k": 265, "zh": "他的众多粉丝热衷于看到他被使用", "why": null, "status": "ok"}
+{"file": "src/markets/specificMarkets/prestigiousSlave.js", "k": 164, "zh": "他出生时是王室千金，但他的家族在她年幼时就被推翻了。她以优等成绩毕业于世界最著名的奴隶学校。", "why": "缺宏 $daughter", "status": "rejected"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 20, "zh": "他在庇护下长大，性格顺从，这使他很容易成为被奴役的目标。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 62, "zh": "他过去作为著名奴隶制反对者的身份使得他尤其受人青睐。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 146, "zh": "他曾是一名角斗士，曾下过赌注，赌上了自由却输了。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 158, "zh": "他曾是一名蛰居者，在父母去世后债务累积到足以被卖为奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 233, "zh": "他因法律上的一个技术性漏洞被卖为奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 296, "zh": "他的胸部纹着植入记录，显示曾多次追加植入物。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 326, "zh": "他有一个巨大的黑道纹身覆盖在肩上，描绘着玫瑰和逆流而上的锦鲤。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 365, "zh": "他出身富裕家庭，在大学时期发现自己对服从有特殊的癖好，于是他决定成为世界上最出色的奴隶和奴隶训练师。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 396, "zh": "他此前归一个自诩为遗传学家的人所有，在那里他永久性地染上了变色的头发和古怪的性癖。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 408, "zh": "他曾是一名士兵，在失去一条腿后被卖入奴隶贸易。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 452, "zh": "他的右大腿上以花体字写着“操我”。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 479, "zh": "他把自己卖身为奴，试图满足那难以抑制的性欲。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 487, "zh": "他后脑勺上有一道伤疤，被头发遮住了。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 527, "zh": "他身上有一个爪印纹身，位于左臀部。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 533, "zh": "他过着艰苦的生活，直到成为奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 539, "zh": "他有许多伤疤，其中一道位于他的左眼上方。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 551, "zh": "他选择成为奴隶，是因为对奴隶制抱有一种浪漫化的看法，这让他兴奋。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 559, "zh": "他对拉内裤勒裆、打屁股和双性人有癖好。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 614, "zh": "他之前的主人是一个富有创意的施虐狂，在他身上留下了各种心理创伤。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 647, "zh": "他戴着一条狗项圈，上面的灯指示他的兴奋度，并且在被获得时戴着阴道贞操带。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 685, "zh": "他是专门为你调教出来的，并相信自己疯狂地爱着你。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 737, "zh": "A previous owner cultivated 他为了自娱自乐而逃离奴役的欲望。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 776, "zh": "他出身于富裕的旧家族，卖掉了自己沦为奴隶以满足他对这种做法的痴迷，相信自己的家族之后会将他从奴隶身份中赎出。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 785, "zh": "他身上有一圈精美繁复的藤蔓状纹身，环绕着右脚踝。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 875, "zh": "他的名字以流畅的花体文身刻在上背部。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 895, "zh": "他苍白的皮肤上有些许雀斑，而且他的乳头是深棕的。他过去性压抑，而且过去讨厌肛交。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 917, "zh": "他纹着一条盘绕的眼镜蛇，蛇头张着大嘴、兜帽鼓起，正纹在脖子上。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 918, "zh": "他有一道仪式疤痕，形似极其复杂的蛇皮花纹，一路向下延伸到脊柱，从后颈延伸到尾骨。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 932, "zh": "他有一个小小的、咧嘴笑的丑角纹身，位于大腿内侧。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 948, "zh": "他有一道很长的横向疤痕，位于左脸颊。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 994, "zh": "一位前任女校长，他被判为奴隶，因为他被发现训练他的学生成为女同性恋炫耀奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1016, "zh": "他被卖给了之前的主人，是从公共奴隶市场买来的，他可能是被绑架或以其他方式被迫沦为奴隶的。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1028, "zh": "他被卖给了之前的主人，来自公共奴隶市场，可能是被绑架或以其他方式被迫沦为奴隶的。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1051, "zh": "他有一处飘落樱花花瓣的纹身，位于背部，从肩胛骨开始，一直延伸到臀部。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1059, "zh": "他在卧底工作时被捕并沦为奴隶。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1093, "zh": "他全身都纹着一幅详细的地图，血管的纹路结合他天生的白化病，让他看起来近乎透明。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1094, "zh": "他的眼睛令人不安；尽管虹膜是淡灰色的，在某些光线下，整只眼睛会泛出红色。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "k": 1107, "zh": "苍白的皮肤在晒痕之间布满了淡淡的雀斑。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 155, "zh": "他有着纤细且完全女性化的身材，除了他那双大脚和大耳朵。他非常聪明，学识渊博。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 180, "zh": "他身上有一处黑寡妇沙漏图案的纹身，位于他的睾丸上。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 193, "zh": "他的后颈上有一处凸起的电路图案，位于他的脖子上。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 210, "zh": "善良但比他天然的妹妹伊丽莎更粗犷，他拥有她美妙的歌喉。若被允许，他会经常祈祷。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 237, "zh": "他有一枚抛光银质的大警徽，用几根杠铃钉直接固定在皮肤上，就在其左乳头正上方。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 301, "zh": "他身上有一处血红色的仿烙印纹身，位于左臀 cheek。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 302, "zh": "他上方的皮肤上有一处几乎消退的痘痕，位于左眉上方，那是最后的印记，来自他尴尬的过去。", "why": null, "status": "ok"}
+{"file": "src/npc/databases/slavesDatabase_XY.js", "k": 362, "zh": "他纹着两只霓虹蓝色的蝴蝶，位于右侧太阳穴，还有一只就在正上方的右眉骨；一条明亮的蓝色发光东方龙纹身与花卉纹身交织在右腿上。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 173, "zh": "你把他从弃尸场弄出来，已经完全垮了。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 272, "zh": "你买了他刚从奴隶女孩学校出来，紧接着他成年之后。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 279, "zh": "他身上纹着运营奴隶女孩学校的那家公司的简洁标志，纹在左脸颊上。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 282, "zh": "你买了他，就在他毕业之后，从乌托邦孤儿院领养的。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 293, "zh": "他身上左脸颊纹着一条条形码，那是他在生长研究所当试验对象时被识别的标记。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 313, "zh": "他身上纹着圣克莱弗预备学校的校徽，纹在左脸颊。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 328, "zh": "你买了他刚从高强度的体操学院出来，紧接着他成年之后。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 401, "zh": "他身上纹着一颗简单的粉色心形，位于右太阳穴。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 432, "zh": "他身上刺有希波吕忒学院的剑与鹰徽记在左肩。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 434, "zh": "你买了他身上的刺青来自自由新大学，紧接着毕业。", "why": null, "status": "ok"}
+{"file": "src/npc/generate/generateMarketSlave.js", "k": 443, "zh": "他身上刺有自由新大学的抽象徽记在左肩。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 72, "zh": "他的后颈上有一个小小的纹身，是一手臭牌。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 80, "zh": "他的后颈上纹着一个著名的公司标志。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 92, "zh": "你在他作为知名私人军事承包商的职业生涯最后阶段获得了他。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 93, "zh": "他颈后有一个私人军事公司纹章的小纹身。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 96, "zh": "毒品与酒精混合起来，效力可能十分强劲；随之而来的那个夜晚有时很难记住。不用说，一旦你的肚子开始因他而膨胀，你进一步晋升的机会便变得相当渺茫。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 97, "zh": "毒品与酒精混合起来，效力可能十分强劲；随之而来的那个夜晚有时很难记起。不用说，一旦你的肚子开始因他而膨胀，你进一步晋升的机会便变得相当渺茫。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 100, "zh": "他颈后有一个私人军事公司纹章的小纹身。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 106, "zh": "他把你那枚小小的奴役徽记纹在了左耳后方。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 113, "zh": "他身上纹着你曾为之工作的那个组织的小小的奴役徽记，位于左耳后方。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 119, "zh": "他把你以前那家生态建筑工程公司的几何标志激光纹在后颈上。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 126, "zh": "他后颈上激光纹着你曾合作过的建筑公司的标志。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 132, "zh": "他把你的个人符号纹在了脖子的背面：肉眼看不见，但在医学影像上却清晰可见。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 138, "zh": "他背上纹着你曾工作过的诊所的标志，纹在脖子上：肉眼看不见，但在医学影像上却清晰可见。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 144, "zh": "他背上纹着你曾工作过的诊所的标志，纹在脖子上：肉眼看不见，但在医学影像上却清晰可见。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 174, "zh": "他身上纹着你的专属徽记，位置在左胸。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 177, "zh": "他是你与一名客户无保护性行为的结果。多年后，他的母亲追踪到你，逼迫你收留他。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 178, "zh": "他怒气冲冲地把你的名字纹在了右肩。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 183, "zh": "他身上纹有你的身份号码，纹在右胸。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 185, "zh": "他身上纹有你的身份号码，纹在右胸。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 187, "zh": "他怒气冲冲地把你的名字纹在了右肩。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 192, "zh": "他身上纹有你的身份号码，纹在右胸。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 194, "zh": "他身上纹有你的身份号码，纹在右胸。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 196, "zh": "他身上纹有你的身份号码，纹在右胸。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 205, "zh": "他身上纹着你从前帮派的标记，纹在脖子上。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 211, "zh": "他身上纹着你曾混过的帮派的标志，纹在脖子上。", "why": null, "status": "ok"}
+{"file": "src/npc/startingGirls/startingGirls.js", "k": 217, "zh": "他身上纹着你曾交往过的帮派的标志，纹在脖子上。", "why": null, "status": "ok"}

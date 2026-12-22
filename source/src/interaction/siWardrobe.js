@@ -63,7 +63,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 			frag.append(clothes());
 		}
 
-		App.UI.DOM.appendNewElement("h3", frag, `Shopping`);
+		App.UI.DOM.appendNewElement("h3", frag, `购物`);
 		frag.append(shopping());
 
 		return frag;
@@ -96,7 +96,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		}
 
 
-		App.UI.DOM.appendNewElement("h3", frag, `Shopping`);
+		App.UI.DOM.appendNewElement("h3", frag, `购物`);
 		frag.append(shopping());
 
 		return frag;
@@ -114,20 +114,20 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 	function filtersDOM() {
 		const el = document.createElement("p");
 		el.classList.add("filter-row");
-		el.append("Filters: ");
+		el.append("筛选： ");
 
 		const niceFilters = new Map([
-			[false, "Nice"],
-			[true, "Harsh"],
+			[false, "体面"],
+			[true, "粗陋"],
 		]);
 		el.append(filterButtons(niceFilters, "harsh"));
 
 		const exposureFilters = new Map([
-			[0, "Modest"],
-			[1, "Normal"],
-			[2, "Slutty"],
-			[3, "Humiliating"],
-			[4, "Practically nude"],
+			[0, "朴素"],
+			[1, "普通"],
+			[2, "放荡"],
+			[3, "羞辱"],
+			[4, "实际上赤裸"],
 		]);
 		el.append(filterButtons(exposureFilters, "exposure"));
 
@@ -140,7 +140,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		el.append(filterButtons(FSFilters, "FSLoves"));
 
 		// clear filters
-		const resetButton = App.UI.DOM.makeElement("button", "Reset Filters");
+		const resetButton = App.UI.DOM.makeElement("button", "重置筛选");
 		resetButton.onclick = () => {
 			T.filters = {};
 			refresh();
@@ -179,13 +179,13 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		const label = document.createElement('div');
 		label.append(`奴隶自行选择${his}的服装：`);
 
-		App.UI.DOM.appendNewElement("span", label, slave.choosesOwnClothes ? "Allowed" : "Forbidden", ["bold"]);
+		App.UI.DOM.appendNewElement("span", label, ["禁止", "允许"][slave.choosesOwnClothes ? 1 : 0], ["bold"]);
 
 		el.appendChild(label);
 
 		linkArray.push(
 			App.UI.DOM.link(
-				`Allow`,
+				`允许`,
 				() => {
 					slave.choosesOwnClothes = 1;
 					refresh();
@@ -195,7 +195,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 
 		linkArray.push(
 			App.UI.DOM.link(
-				`Forbid`,
+				`禁止`,
 				() => {
 					slave.choosesOwnClothes = 0;
 					refresh();
@@ -211,7 +211,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 
 	function customOutfit() {
 		let el = document.createElement('div');
-		el.append(`Set custom outfit: `);
+		el.append(`设置自定义服装： `);
 
 		const outfitSel = document.createElement("select");
 
@@ -245,7 +245,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 			el.append(outfitSel);
 		}
 
-		el.append(App.UI.DOM.link("New Outfit", () => {}, [], "Outfit Designer"));
+		el.append(App.UI.DOM.link("新服装", () => {}, [], "服装设计师"));
 
 		return el;
 	}
@@ -257,7 +257,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		if (slave.fuckdoll === 0 || isPC) {
 			// First Row
 			label = document.createElement('div');
-			label.append(`Clothes: `, App.UI.DOM.spanWithTooltip(slave.clothes, itemTooltip(slave.clothes, "clothes"), ["bold"]));
+			label.append(`服装： `, App.UI.DOM.spanWithTooltip(slave.clothes, itemTooltip(slave.clothes, "clothes"), ["bold"]));
 
 			if (V.seeImages === 1 && V.imageChoice === 1 && slave.clothes !== "no clothing") {
 				// Color options
@@ -274,7 +274,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		}
 
 		label = document.createElement('div');
-		label.append(`Collar: `, App.UI.DOM.spanWithTooltip(slave.collar, itemTooltip(slave.collar, "collar"), ["bold"]));
+		label.append(`项圈： `, App.UI.DOM.spanWithTooltip(slave.collar, itemTooltip(slave.collar, "collar"), ["bold"]));
 		if (facilityControlledAspects.has(FacilityControlledAspect.COLLAR)) {
 			clothingDiv.appendChild(label);
 			App.UI.DOM.appendNewElement("div", clothingDiv, ` ${His} 的项圈由 ${his} 指派管理。`, ["note", "indent"]);
@@ -358,7 +358,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		const el = document.createElement('div');
 
 		const label = document.createElement('div');
-		label.append(`Mask: `, App.UI.DOM.spanWithTooltip(slave.faceAccessory, itemTooltip(slave.faceAccessory, "faceAccessory"), ["bold"]));
+		label.append(`面罩： `, App.UI.DOM.spanWithTooltip(slave.faceAccessory, itemTooltip(slave.faceAccessory, "faceAccessory"), ["bold"]));
 
 		if (facilityControlledAspects.has(FacilityControlledAspect.FACE_ACCESSORY)) {
 			el.appendChild(label);
@@ -387,7 +387,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		links.appendChild(generateRows(sortedMap, "faceAccessory", true));
 		el.appendChild(links);
 
-		if (slave.eyewear === "corrective glasses" || slave.eyewear === "glasses" || slave.eyewear === "blurring glasses" || slave.faceAccessory === "porcelain mask") {
+		if (slave.eyewear === "corrective glasses" || slave.eyewear === "glasses" || slave.eyewear === "blurring glasses" || slave.faceAccessory === "Porcelain mask") {
 			// Color options
 			links = document.createElement('div');
 			links.className = "choices";
@@ -444,7 +444,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		// App.Desc.armwear(slave)
 
 		const label = document.createElement('div');
-		label.append(`Arm accessory: `, App.UI.DOM.spanWithTooltip(slave.armAccessory, itemTooltip(slave.armAccessory, "armAccessory"), ["bold"]));
+		label.append(`手臂配件： `, App.UI.DOM.spanWithTooltip(slave.armAccessory, itemTooltip(slave.armAccessory, "armAccessory"), ["bold"]));
 
 		// Choose her own
 		if (slave.armAccessory !== "none") {
@@ -463,7 +463,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 
 	function shoes() {
 		const el = document.createElement('div');
-		const label = App.UI.DOM.appendNewElement("div", el, `Shoes: `);
+		const label = App.UI.DOM.appendNewElement("div", el, `鞋子： `);
 
 		label.append(App.UI.DOM.spanWithTooltip(slave.shoes, itemTooltip(slave.shoes, "shoes"), ["bold"]));
 
@@ -471,7 +471,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 			// Choose her own
 			if (slave.shoes !== `none`) {
 				let choiceOptionsMap = [];
-				choiceOptionsMap.push({text: `None`, updateSlave: {shoes: `none`}});
+				choiceOptionsMap.push({text: `无`, updateSlave: {shoes: `none`}});
 				label.appendChild(generateRows(choiceOptionsMap, "shoes", false));
 			}
 		*/
@@ -493,7 +493,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 
 		if (V.seeImages === 1 && V.imageChoice === 1 && slave.shoes !== "none") {
 			// Color options
-			links = App.UI.DOM.appendNewElement("div", el, `Color: `, "choices");
+			links = App.UI.DOM.appendNewElement("div", el, `颜色： `, "choices");
 			links.appendChild(colorOptions("shoeColor"));
 		}
 
@@ -502,7 +502,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 
 	function legAccessory() {
 		const el = document.createElement('div');
-		const label = App.UI.DOM.appendNewElement("div", el, `Leg accessory: `);
+		const label = App.UI.DOM.appendNewElement("div", el, `腿部饰品： `);
 
 		label.append(App.UI.DOM.spanWithTooltip(slave.legAccessory, itemTooltip(slave.legAccessory, "legAccessory"), ["bold"]));
 
@@ -539,7 +539,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 
 		let el = document.createElement('div');
 
-		let label = App.UI.DOM.appendNewElement("div", el, `Belly accessory: `);
+		let label = App.UI.DOM.appendNewElement("div", el, `腹部饰品： `);
 
 		label.append(App.UI.DOM.spanWithTooltip(slave.bellyAccessory, itemTooltip(slave.bellyAccessory, "bellyAccessory"), ["bold"]));
 
@@ -573,7 +573,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		const el = document.createElement('div');
 
 		const label = document.createElement('div');
-		label.append(`Anal accessory: `, App.UI.DOM.spanWithTooltip(slave.buttplug, itemTooltip(slave.buttplug, "buttplug"), ["bold"]));
+		label.append(`肛门配件: `, App.UI.DOM.spanWithTooltip(slave.buttplug, itemTooltip(slave.buttplug, "buttplug"), ["bold"]));
 
 		if (facilityControlledAspects.has(FacilityControlledAspect.BUTTPLUG)) {
 			el.appendChild(label);
@@ -632,7 +632,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		const el = document.createElement('div');
 
 		const label = document.createElement('div');
-		label.append(`Anal accessory attachment: `, App.UI.DOM.spanWithTooltip(slave.buttplugAttachment, itemTooltip(slave.buttplugAttachment, "buttplugAttachment"), ["bold"]));
+		label.append(`肛门配件附件: `, App.UI.DOM.spanWithTooltip(slave.buttplugAttachment, itemTooltip(slave.buttplugAttachment, "buttplugAttachment"), ["bold"]));
 		if (slave.buttplugAttachment !== `none`) {
 			label.append(" ", noneLink("buttplugAttachment"));
 		}
@@ -646,7 +646,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		const el = document.createElement('div');
 
 		const label = document.createElement('div');
-		label.append(`Vaginal accessory: `, App.UI.DOM.spanWithTooltip(slave.vaginalAccessory, itemTooltip(slave.vaginalAccessory, "vaginalAccessory"), ["bold"]));
+		label.append(`阴道配件: `, App.UI.DOM.spanWithTooltip(slave.vaginalAccessory, itemTooltip(slave.vaginalAccessory, "vaginalAccessory"), ["bold"]));
 
 		if (facilityControlledAspects.has(FacilityControlledAspect.VAGINAL_ACCESSORY)) {
 			el.appendChild(label);
@@ -713,7 +713,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 
 		let el = document.createElement('div');
 		const label = document.createElement('div');
-		label.append(`Vaginal accessory attachment: `, App.UI.DOM.spanWithTooltip(slave.vaginalAttachment, itemTooltip(slave.vaginalAttachment, "vaginalAttachment"), ["bold"]));
+		label.append(`阴道配件附件: `, App.UI.DOM.spanWithTooltip(slave.vaginalAttachment, itemTooltip(slave.vaginalAttachment, "vaginalAttachment"), ["bold"]));
 
 		if (facilityControlledAspects.has(FacilityControlledAspect.VAGINAL_ATTACHMENT)) {
 			el.appendChild(label);
@@ -734,7 +734,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		const el = document.createElement('div');
 
 		const label = document.createElement('div');
-		label.append(`Dick accessory: `, App.UI.DOM.spanWithTooltip(slave.dickAccessory, itemTooltip(slave.dickAccessory, "dickAccessory"), ["bold"]));
+		label.append(`阴茎配件: `, App.UI.DOM.spanWithTooltip(slave.dickAccessory, itemTooltip(slave.dickAccessory, "dickAccessory"), ["bold"]));
 
 		if (facilityControlledAspects.has(FacilityControlledAspect.DICK_ACCESSORY)) {
 			el.appendChild(label);
@@ -784,30 +784,30 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		const el = document.createElement('div');
 
 		const label = document.createElement('div');
-		label.append(`Chastity devices: `);
+		label.append(`贞洁装置: `);
 
 		/** @type {string} */
 		let chastityDevice;
 		if (slave.choosesOwnChastity === 1) {
 			chastityDevice = `选择${his}自己的贞洁`;
 		} else if (slave.chastityAnus === 1 && slave.chastityPenis === 1 && slave.chastityVagina === 1) {
-			chastityDevice = `full chastity`;
+			chastityDevice = `完全贞洁`;
 		} else if (slave.chastityPenis === 1 && slave.chastityVagina === 1) {
-			chastityDevice = `genital chastity`;
+			chastityDevice = `贞洁器官`;
 		} else if (slave.chastityAnus === 1 && slave.chastityPenis === 1) {
-			chastityDevice = `combined chastity cage`;
+			chastityDevice = `组合贞洁笼`;
 		} else if (slave.chastityAnus === 1 && slave.chastityVagina === 1) {
-			chastityDevice = `combined chastity belt`;
+			chastityDevice = `组合贞洁带`;
 		} else if (slave.chastityVagina === 1) {
-			chastityDevice = `chastity belt`;
+			chastityDevice = `贞洁带`;
 		} else if (slave.chastityPenis === 1) {
-			chastityDevice = `chastity cage`;
+			chastityDevice = `贞洁笼`;
 		} else if (slave.chastityAnus === 1) {
-			chastityDevice = `anal chastity`;
+			chastityDevice = `肛门贞洁`;
 		} else if (slave.chastityAnus === 0 && slave.chastityPenis === 0 && slave.chastityVagina === 0) {
 			chastityDevice = `none`;
 		} else {
-			chastityDevice = `THERE HAS BEEN AN ERROR `;
+			chastityDevice = `发生了错误 `;
 		}
 
 		label.append(App.UI.DOM.spanWithTooltip(chastityDevice, itemTooltip(chastityDevice, "chastity"), ["bold"]));
@@ -820,7 +820,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 			if (slave.chastityAnus !== 0 || slave.chastityPenis !== 0 || slave.chastityVagina !== 0) {
 				label.append(" ",
 					App.UI.DOM.link(
-						`None`,
+						`无`,
 						() => {
 							Object.assign(
 								slave,
@@ -910,7 +910,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 		if (slave[update]) {
 			el.appendChild(
 				App.UI.DOM.link(
-					` Reset`,
+					` 重置`,
 					() => {
 						delete slave[update];
 						refresh();
@@ -961,7 +961,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 				} else if (item) {
 					switch (item.exposure) {
 						case 4:
-							desc.push("Might as well be naked.");
+							desc.push("还不如赤裸裸。");
 							break;
 						case 3:
 							desc.push("Humiliating.");
@@ -989,12 +989,12 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 				if (item.heelHeight === 0) {
 					desc.push("无论怎样都没有任何影响。");
 				} else if (item.heelHeight > 20) {
-					desc.push(`增加身高，有天然双腿且抗拒的奴隶会怨恨并害怕穿戴它们，而不抗拒的奴隶会变得更加恐惧(unless masochistic) and obedient. Heel height: ${item.heelHeight}cm.`);
+					desc.push(`增加身高，有天然双腿且抗拒的奴隶会怨恨并害怕穿戴它们，而不抗拒的奴隶会变得更加恐惧（除非是受虐狂）且顺从。鞋跟高度：${item.heelHeight}厘米。`);
 				} else {
-					desc.push(`Increases height, resistant slaves with natural legs resent wearing them. Heel height: ${item.heelHeight}cm.`);
+					desc.push(`增加身高，天然腿的顽固奴隶会抗拒穿戴。跟高：${item.heelHeight}cm。`);
 				}
 				if (item.platformHeight > 0) {
-					desc.push(`Platform height: ${item.platformHeight}cm.`);
+					desc.push(`平台高度：${item.platformHeight}cm。`);
 				}
 				break;
 			case "bellyAccessory":
@@ -1008,12 +1008,12 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 				} else if (item.vibrates === 1) {
 					desc.push("增加虔诚度，但削弱恋物癖和性欲。");
 				} else if (item.width >= 3) {
-					desc.push("Stretches vagina into a cavernous one, on smaller vaginas size queens get much more devoted, masochists and submissives much more devoted and fearful and anyone else becomes much less devoted and trusting. Might cause miscarriage.");
+					desc.push("将阴道扩张成宽敞的洞穴状。对于较小的阴道，尺寸控会变得更加忠诚；受虐狂和顺从者会变得更加忠诚且恐惧；其他人则会大幅降低忠诚度和信任度。可能导致流产。");
 				} else if (item.width === 2) {
 					desc.push("将阴道撑大至松弛状，对紧致的阴道会提高服从度和恐惧感。");
 				} else if (item.width === 1) {
 					if (item.length >= 2) {
-						desc.push("Stretches vagina from virgin to tight, might remove hatred of penetration. Makes size queens happy while others less trusting.");
+						desc.push("将阴道从未经人事扩张到紧致，可能消除对插入的厌恶。让尺寸控感到满意，但其他人会降低信任度。");
 					} else {
 						desc.push("将阴道从处女状态撑大至紧致状态，可能消除对插入的厌恶。");
 					}
@@ -1026,7 +1026,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 					desc.push("将肛门撑松，对紧致的肛门会增加服从和恐惧。");
 				} else if (item.width === 1) {
 					if (item.length >= 2) {
-						desc.push("Stretches butthole from virgin to tight, might remove hatred of penetration. Makes size queens happy.");
+						desc.push("将肛门从未经人事扩张到紧致，可能消除对插入的厌恶。让尺寸控感到满意。");
 					} else {
 						desc.push("将肛门从处女状态撑成紧致状态，可能消除对肛交的厌恶。");
 					}
@@ -1063,7 +1063,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 							lovers.push(App.Data.FutureSociety.records[FS].noun);
 						}
 						if (lovers.length > 0) {
-							desc.push(`${toSentence(lovers)} will ${value} this look.`);
+							desc.push(`${toSentence(lovers)} 会如何看待 ${value}。`);
 						}
 					}
 				}
@@ -1137,7 +1137,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 
 	function noneLink(slaveSlot) {
 		return App.UI.DOM.link(
-			`None`,
+			`无`,
 			() => {
 				slave[slaveSlot] = "none";
 				refresh();

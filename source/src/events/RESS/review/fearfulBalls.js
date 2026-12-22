@@ -40,13 +40,13 @@ App.Events.RESSFearfulBalls = class RESSFearfulBalls extends App.Events.BaseEven
 		r.push(`用于放置阴茎的容器。尽管它们几乎是一个过于显而易见的解释，但很难避免 ${his} 对 ${his} 性腺的保留作为 ${his} 行为问题的可能解释。它们确实有助于 ${his} 不够完美的女性荷尔蒙平衡。`);
 		r.toParagraph();
 
-		r.push(`It's time for ${his} routine inspection, and ${he}'s 赤身裸体地站在你面前。 ${He} certainly doesn't find ${his} sexually vulnerable position arousing; ${he}'s totally flaccid. The physical manifestations of ${his} 就摆在你面前，而且毫无防备。`);
+		r.push(`现在是${his}的例行检查时间，${he}赤身裸体地站在你面前。${He}当然不会觉得${his}这种性暴露的姿势有吸引力；${he}的阴茎完全软了下来。${his}的生理特征就摆在你面前，而且毫无防备。`);
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
 			new App.Events.Result(`以阉割威胁 ${him}`, threaten),
 			new App.Events.Result(`用痛苦强迫服从`, pain),
-			new App.Events.Result(`Geld ${him} gradually`, geld),
+			new App.Events.Result(`逐步阉割${him}`, geld),
 		]);
 
 		function threaten() {
@@ -67,7 +67,7 @@ App.Events.RESSFearfulBalls = class RESSFearfulBalls extends App.Events.BaseEven
 				} else {
 					r.push(Master);
 				}
-				r.addToLast(Spoken(eventSlave, `! Please let me keep them! Please!"`));
+				r.addToLast(Spoken(eventSlave, `! 请让我保留它们！请！"`));
 			}
 			r.push(`你耐心地告知 ${him}，${he} 可以——暂时可以，只要 ${he} 是个乖巧的小 ${girl}。${He} 倒退着逃出房间，一边鞠躬、磕头，一边不住地感谢你，反复说着绝望的 <span class="trust dec"> 承诺会好好表现。</span>`);
 			eventSlave.trust -= 5;
@@ -91,13 +91,13 @@ App.Events.RESSFearfulBalls = class RESSFearfulBalls extends App.Events.BaseEven
 			} else {
 				r.push(`鸡巴，开始拼命地为你口交`);
 				if (V.PC.vagina !== -1) {
-					r.push(`and eat you out`);
+					r.push(`并舔舐你`);
 				}
 				r.push(`你让${him}干了一会儿活，随后觉得无聊，便朝${his}的脸颊狠狠扇了几巴掌。你把精液射在${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}`);
 			}
-			r.push(`and then stand,`);
+			r.push(`然后站立，`);
 			if (canSee(eventSlave)) {
-				r.push(`brandishing the knife.`);
+				r.push(`挥舞着刀子。`);
 			} else {
 				r.push(`挥刀在空中划过。`);
 			}
@@ -108,7 +108,7 @@ App.Events.RESSFearfulBalls = class RESSFearfulBalls extends App.Events.BaseEven
 			}
 			r.push(`惊恐万分，但 ${he} 保持不动。${His} 的私处已经麻木到 ${he} 不得不`);
 			if (canSee(eventSlave)) {
-				r.push(`look down`);
+				r.push(`向下看`);
 			} else {
 				r.push(`让${his}的手抚过${his}的阴囊`);
 			}

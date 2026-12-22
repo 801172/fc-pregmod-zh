@@ -1,15 +1,15 @@
-App.Markets["Prestigious Slave"] = function() {
+App.Markets["尊贵的奴隶"] = function() {
 	let slave;
 	let seed;
 	const el = document.createElement("span");
 	const options = [
-		"porn star",
-		"trophy wife",
-		"sports star",
-		"young model",
+		"色情明星",
+		"奖杯妻子",
+		"体育明星",
+		"年轻模特",
 		"albino",
 		"old-timer",
-		"b-list actress",
+		"二流女演员",
 		"politician",
 		"princess",
 		"arcology",
@@ -17,14 +17,14 @@ App.Markets["Prestigious Slave"] = function() {
 	];
 	const dickOptions = [
 		"d herm",
-		"d young herm",
+		"年轻的赫尔姆",
 		"d pornstar",
-		"d trophy husband",
-		"d sports star",
-		"d young model",
+		"奖杯丈夫",
+		"体育明星",
+		"年轻模特",
 		"d albino",
 		"d old-timer",
-		"d b-list actress",
+		"二流女演员",
 		"d politician",
 		"d princess",
 		"d arcology",
@@ -55,7 +55,7 @@ App.Markets["Prestigious Slave"] = function() {
 				seed = v;
 				reload();
 			}));
-			App.UI.DOM.appendNewElement("span", frag, App.UI.DOM.link(" Refresh slave", reload));
+			App.UI.DOM.appendNewElement("span", frag, App.UI.DOM.link("刷新奴隶", reload));
 		}
 		slave = makeSlave(seed);
 		const cost = slaveCost(slave);
@@ -66,7 +66,7 @@ App.Markets["Prestigious Slave"] = function() {
 				"p",
 				frag,
 				App.UI.DOM.link(
-					`Place that bid`,
+					`出那个价`,
 					() => {
 						cashX(forceNeg(cost), "slaveTransfer", slave);
 						jQuery("#slave-markets").empty().append(App.UI.newSlaveIntro(slave));
@@ -201,7 +201,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.skill.combat = 40;
 				slave.pubicHStyle = "waxed";
 				slave.underArmHStyle = "waxed";
-				slave.sexualFlaw = either("hates anal", "hates oral", "hates penetration");
+				slave.sexualFlaw = either("厌恶肛交", "厌恶口交", "厌恶插入");
 				slave.behavioralFlaw = "arrogant";
 				slave.custom.desc = "$He不太聪明，喜欢用武力解决问题。";
 				break;
@@ -239,7 +239,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.prestige = 1;
 				slave.prestigeDesc = "$He 是天生的白化病患者，由于对身体异常标本的需求巨大，很快就被奴役了。";
 				slave.geneticQuirks.albinism = 2;
-				// slave.albinismOverride = {skin: "pure white", eyeColor: "pale grey", hColor: "white"};
+				// slave.albinismOverride = {skin: "纯白色", eyeColor: "苍白的灰色", hColor: "white"};
 				slave.albinismOverride = makeAlbinismOverride(slave.race); // use standard override instead of custom; preserved original method for recordkeeping
 				applyGeneticColor(slave);
 				slave.career = "a slave";
@@ -344,7 +344,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.pubicHStyle = "waxed";
 				slave.underArmHStyle = "waxed";
 				slave.addict = 20;
-				slave.sexualFlaw = either("hates anal", "hates oral", "hates penetration");
+				slave.sexualFlaw = either("厌恶肛交", "厌恶口交", "厌恶插入");
 				slave.behavioralFlaw = either("anorexic", "arrogant", "bitchy", "odd");
 				slave.custom.desc = "$He有时会忘记$himself，举止仿佛$he仍是即将成名的明星。";
 				break;
@@ -382,7 +382,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave = GenerateNewSlave("XX", {maxAge: 18, disableDisability: 1});
 				slave.origin = "你在拍卖会上买下了 $him。";
 				slave.prestige = 3;
-				slave.prestigeDesc = "$He 出生时是 $daughter 的皇室成员，但 $his 的家族在 $he 年幼时就被推翻了。$He 是世界最著名奴隶学校毕业的优等生。";
+				slave.prestigeDesc = "$He出生时是王室千金，但$his的家族在$he年幼时就被推翻了。$He以优等成绩毕业于世界最著名的奴隶学校。";
 				slave.career = "a slave";
 				slave.boobs += 100;
 				slave.butt += 1;
@@ -448,16 +448,16 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.piercing.nose.weight = 2;
 				slave.piercing.eyebrow.weight = 2;
 				slave.piercing.navel.weight = 2;
-				slave.boobsTat = "rude words";
-				slave.buttTat = "rude words";
-				slave.vaginaTat = "rude words";
-				slave.dickTat = "rude words";
-				slave.lipsTat = "rude words";
+				slave.boobsTat = "粗俗的词语";
+				slave.buttTat = "粗俗的词语";
+				slave.vaginaTat = "粗俗的词语";
+				slave.dickTat = "粗俗的词语";
+				slave.lipsTat = "粗俗的词语";
 				slave.anusTat = "rude words";
-				slave.shouldersTat = "rude words";
-				slave.armsTat = "rude words";
-				slave.legsTat = "rude words";
-				slave.stampTat = "rude words";
+				slave.shouldersTat = "粗俗的词语";
+				slave.armsTat = "粗俗的词语";
+				slave.legsTat = "粗俗的词语";
+				slave.stampTat = "粗俗的词语";
 				slave.skill.vaginal = 15;
 				slave.skill.penetrative = 100;
 				slave.skill.oral = 15;
@@ -576,7 +576,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.sexualFlaw = "none";
 				slave.behavioralFlaw = "none";
 				slave.sexualQuirk = either("caring", "perverted", "romantic", "tease");
-				slave.behavioralQuirk = either("adores men", "adores women", "advocate", "confident", "cutting", "funny");
+				slave.behavioralQuirk = either("爱慕男性", "爱慕女性", "advocate", "confident", "cutting", "funny");
 				slave.custom.desc = "$He对$his异于常人的生理构造非常坦然。";
 				break;
 			case "d pornstar":
@@ -692,7 +692,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.skill.combat = 40;
 				slave.pubicHStyle = "waxed";
 				slave.underArmHStyle = "waxed";
-				slave.sexualFlaw = either("hates anal", "hates oral", "hates penetration");
+				slave.sexualFlaw = either("厌恶肛交", "厌恶口交", "厌恶插入");
 				slave.behavioralFlaw = "arrogant";
 				slave.custom.desc = "$He不太聪明，喜欢用武力解决问题。";
 				break;
@@ -723,7 +723,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.pubicHStyle = "waxed";
 				slave.underArmHStyle = "waxed";
 				slave.sexualFlaw = either("judgemental");
-				slave.behavioralFlaw = either("anorexic", "arrogant", "hates women");
+				slave.behavioralFlaw = either("anorexic", "arrogant", "憎恨女人");
 				slave.custom.desc = "$He 举手投足带着熟练的优雅，仿佛潜意识里仍把 $himself 想象在 T 台上。";
 				break;
 			case "d albino":
@@ -732,7 +732,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.prestige = 1;
 				slave.prestigeDesc = "$He 是天生的白化病患者，由于对身体异常标本的需求巨大，很快就被奴役了。";
 				slave.geneticQuirks.albinism = 2;
-				// slave.albinismOverride = {skin: "pure white", eyeColor: "pale grey", hColor: "white"};
+				// slave.albinismOverride = {skin: "纯白色", eyeColor: "苍白的灰色", hColor: "white"};
 				slave.albinismOverride = makeAlbinismOverride(slave.race); // use standard override instead of custom; preserved original method for recordkeeping
 				applyGeneticColor(slave);
 				slave.career = "a slave";
@@ -841,7 +841,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.pubicHStyle = "waxed";
 				slave.underArmHStyle = "waxed";
 				slave.addict = 20;
-				slave.sexualFlaw = either("hates anal", "hates oral", "hates penetration");
+				slave.sexualFlaw = either("厌恶肛交", "厌恶口交", "厌恶插入");
 				slave.behavioralFlaw = either("anorexic", "arrogant", "bitchy", "odd");
 				slave.custom.desc = "$He有时会忘记$himself，举止仿佛$he仍是即将成名的明星。";
 				break;
@@ -876,7 +876,7 @@ App.Markets["Prestigious Slave"] = function() {
 				slave = GenerateNewSlave("XY", {maxAge: 18, disableDisability: 1});
 				slave.origin = "你在拍卖会上买下了 $him。";
 				slave.prestige = 3;
-				slave.prestigeDesc = "$He 出生在王室家族，但 $his 的家族在 $he 年幼时便遭到了推翻。$He 是世界最著名奴隶学校毕业的优等生。";
+				slave.prestigeDesc = "$He出生于王室，但$his的家族在$he年幼时就被推翻了。$He以优等成绩毕业于世界最著名的奴隶学校。";
 				slave.career = "a slave";
 				slave.boobs += 100;
 				slave.butt += 1;
@@ -933,16 +933,16 @@ App.Markets["Prestigious Slave"] = function() {
 				slave.piercing.nose.weight = 2;
 				slave.piercing.eyebrow.weight = 2;
 				slave.piercing.navel.weight = 2;
-				slave.boobsTat = "rude words";
-				slave.buttTat = "rude words";
-				slave.vaginaTat = "rude words";
-				slave.dickTat = "rude words";
-				slave.lipsTat = "rude words";
+				slave.boobsTat = "粗俗的词语";
+				slave.buttTat = "粗俗的词语";
+				slave.vaginaTat = "粗俗的词语";
+				slave.dickTat = "粗俗的词语";
+				slave.lipsTat = "粗俗的词语";
 				slave.anusTat = "rude words";
-				slave.shouldersTat = "rude words";
-				slave.armsTat = "rude words";
-				slave.legsTat = "rude words";
-				slave.stampTat = "rude words";
+				slave.shouldersTat = "粗俗的词语";
+				slave.armsTat = "粗俗的词语";
+				slave.legsTat = "粗俗的词语";
+				slave.stampTat = "粗俗的词语";
 				slave.skill.penetrative = 100;
 				slave.skill.oral = 15;
 				slave.skill.anal = 15;

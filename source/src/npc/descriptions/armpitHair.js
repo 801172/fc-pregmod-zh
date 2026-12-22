@@ -39,7 +39,7 @@ App.Desc.armpitHair = function(slave) {
 		if (!hasBothArms(slave)) {
 			r.push(`since`);
 			if (hasAnyArms(slave)) {
-				r.push(`at least half`);
+				r.push(`至少一半`);
 			} else {
 				r.push(`it`);
 			}
@@ -58,7 +58,7 @@ App.Desc.armpitHair = function(slave) {
 			} else {
 				r.push(`arm`);
 			}
-			r.push(`at all times.`);
+			r.push(`始终。`);
 		}
 	}
 

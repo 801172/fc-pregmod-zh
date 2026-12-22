@@ -16,7 +16,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		const links = [];
 		links.push(
 			App.UI.DOM.link(
-				`Exclude`,
+				`排除`,
 				() => {
 					slave.custom.aiAutoRegenExclude = 1;
 					refresh();
@@ -26,7 +26,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 
 		links.push(
 			App.UI.DOM.link(
-				`Include`,
+				`包含`,
 				() => {
 					slave.custom.aiAutoRegenExclude = 0;
 					refresh();
@@ -34,7 +34,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 			)
 		);
 
-		label.append(`Exclude ${him} from automatic image generation: `);
+		label.append(`从自动图像生成中排除 ${him}： `);
 		App.UI.DOM.appendNewElement("span", label, slave.custom.aiAutoRegenExclude ? "Excluded" : "Included", ["bold"]);
 
 		el.appendChild(label);
@@ -52,7 +52,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		 */
 		function posePrompt() {
 			let el = document.createElement('p');
-			el.append(`Override ${his} pose prompt: `);
+			el.append(`覆盖 ${his} 的姿势提示： `);
 			el.appendChild(
 				App.UI.DOM.makeTextBox(
 					slave.custom.aiPrompts.pose,
@@ -65,7 +65,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 
 			let choices = document.createElement('div');
 			choices.className = "choices";
-			choices.appendChild(App.UI.DOM.makeElement('span', ` This prompt will replace the default body pose prompts. Example: 'kneeling, arms behind back'. If you are using OpenPose, make sure your selected pose and pose prompt agree.`, 'note'));
+			choices.appendChild(App.UI.DOM.makeElement('span', ` 此提示词将替换默认的身体姿势提示词。示例：'kneeling, arms behind back'。如果你使用 OpenPose，请确保所选姿势与姿势提示词一致。`, 'note'));
 			el.appendChild(choices);
 			return el;
 		}
@@ -73,7 +73,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		/** Add HTML for overriding positive expression prompt */
 		function expressionPositivePrompt() {
 			let el = document.createElement('p');
-			el.append(`Override ${his} positive expression prompt: `);
+			el.append(`覆盖 ${his} 的正面表情提示： `);
 			el.appendChild(
 				App.UI.DOM.makeTextBox(
 					slave.custom.aiPrompts.expressionPositive,
@@ -86,7 +86,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 
 			let choices = document.createElement('div');
 			choices.className = "choices";
-			choices.appendChild(App.UI.DOM.makeElement('span', ` This prompt will replace the default positive facial expression prompts. Example: 'smile, grin, loving expression'.`, 'note'));
+			choices.appendChild(App.UI.DOM.makeElement('span', ` 此提示词将替换默认的正面面部表情提示词。示例：'smile, grin, loving expression'。`, 'note'));
 			el.appendChild(choices);
 			return el;
 		}
@@ -94,7 +94,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		/** Add HTML for overriding negative expression prompt */
 		function expressionNegativePrompt() {
 			let el = document.createElement('p');
-			el.append(`Override ${his} negative expression prompt: `);
+			el.append(`覆盖 ${his} 的负面表情提示： `);
 			el.appendChild(
 				App.UI.DOM.makeTextBox(
 					slave.custom.aiPrompts.expressionNegative,
@@ -107,7 +107,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 
 			let choices = document.createElement('div');
 			choices.className = "choices";
-			choices.appendChild(App.UI.DOM.makeElement('span', ` This prompt will replace the default negative facial expression prompts. Example: 'angry'.`, 'note'));
+			choices.appendChild(App.UI.DOM.makeElement('span', ` 此提示词将替换默认的负面面部表情提示词。示例：'angry'。`, 'note'));
 			el.appendChild(choices);
 			return el;
 		}
@@ -115,7 +115,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		/** Add HTML for custom face prompt tags */
 		function facePrompt() {
 			let el = document.createElement('p');
-			el.append(`Add face prompt tags: `);
+			el.append(`添加面部提示标签： `);
 			el.appendChild(
 				App.UI.DOM.makeTextBox(
 					slave.custom.aiPrompts.facePrompt,
@@ -128,7 +128,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 
 			let choices = document.createElement('div');
 			choices.className = "choices";
-			choices.appendChild(App.UI.DOM.makeElement('span', ` Tags specified here will be appended to the face prompt used by the face detailer pass. Use comma-separated tags, e.g. 'freckles, rosy cheeks'.`, 'note'));
+			choices.appendChild(App.UI.DOM.makeElement('span', ` 此处指定的标签将追加到面部细节处理阶段使用的面部提示词中。请使用逗号分隔的标签，例如 'freckles, rosy cheeks'。`, 'note'));
 			el.appendChild(choices);
 			return el;
 		}
@@ -138,7 +138,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		 */
 		function positivePrompt() {
 			let el = document.createElement('p');
-			el.append(`Add positive prompts: `);
+			el.append(`添加正面提示：`);
 			el.appendChild(
 				App.UI.DOM.makeTextBox(
 					slave.custom.aiPrompts.positive,
@@ -161,7 +161,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		 */
 		function negativePrompt() {
 			let el = document.createElement('p');
-			el.append(`Add negative prompts: `);
+			el.append(`添加负面提示：`);
 			el.appendChild(
 				App.UI.DOM.makeTextBox(
 					slave.custom.aiPrompts.negative,
@@ -185,8 +185,8 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		function overrideToggle() {
 			let el = document.createElement('p');
 			let options = new App.UI.OptionsGroup();
-			options.addOption(`Override dynamic prompts: `, `aiPromptsOverwrite`, slave.custom)
-				.addValue("True", true).on().addValue("False", false).off();
+			options.addOption(`覆盖动态提示词： `, `aiPromptsOverwrite`, slave.custom)
+				.addValue("真", true).on().addValue("假", false).off();
 			el.appendChild(options.render());
 			return el;
 		}
@@ -198,7 +198,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		if ((V.imageChoice === 6 && (V.debugMode === 1 || slave.custom.aiPrompts)) || (V.seeCustomImagesOnly && V.aiCustomImagePrompts)) {
 			promptDiv.append(genAIPrompt());
 		} else if (V.imageChoice === 6) {
-			promptDiv.append(App.UI.DOM.link("Show AI Prompts", f => {
+			promptDiv.append(App.UI.DOM.link("显示 AI 提示词", f => {
 				$(promptDiv).empty().append(genAIPrompt());
 			}));
 		}
@@ -217,12 +217,12 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 					negativePrompt(),
 					overrideToggle(),
 				);
-				customDiv.append(App.UI.DOM.link("Disable Prompt Customization", f => {
+				customDiv.append(App.UI.DOM.link("禁用提示词自定义", f => {
 					delete slave.custom.aiPrompts;
 					refresh();
 				}));
 			} else {
-				customDiv.append(App.UI.DOM.link("Customize AI Prompts", f => {
+				customDiv.append(App.UI.DOM.link("自定义 AI 提示词", f => {
 					slave.custom.aiPrompts = new App.Entity.SlaveCustomAIPrompts();
 					refresh();
 				}));
@@ -240,11 +240,11 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		let el = document.createElement('p');
 
 		let prompt = buildPrompt(slave);
-		el.appendChild(document.createElement('h5')).textContent = `Positive prompt`;
+		el.appendChild(document.createElement('h5')).textContent = `正面提示`;
 		el.appendChild(document.createElement('kbd')).textContent = prompt.positive();
-		el.appendChild(document.createElement('h5')).textContent = `Negative prompt`;
+		el.appendChild(document.createElement('h5')).textContent = `负面提示`;
 		el.appendChild(document.createElement('kbd')).textContent = prompt.negative();
-		el.appendChild(document.createElement('h5')).textContent = `Face prompt`;
+		el.appendChild(document.createElement('h5')).textContent = `面部提示`;
 		el.appendChild(document.createElement('kbd')).textContent = prompt.face();
 
 		return el;
@@ -259,7 +259,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		let container = document.createElement('div');
 
 		let el = document.createElement('p');
-		el.append(`Assign ${him} a custom pose using OpenPose: `);
+		el.append(`使用 OpenPose 为 ${him} 指定自定义姿势： `);
 
 		const select = document.createElement('select');
 		[
@@ -285,13 +285,13 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 			let note = document.createElement('span');
 			note.className = "note";
 			note.append(`Place OpenPose file in the `);
-			note.appendChild(App.UI.DOM.makeElement('kbd', 'resources\\poses'));
-			note.append(` folder. Enter the filename without extension in the space provided and press enter. For example, for a file with the path `);
+			note.appendChild(App.UI.DOM.makeElement('kbd', '资源\\\\姿势'));
+			note.append(`文件夹。在所提供的空格中输入不带扩展名的文件名并按回车键。例如，对于路径为 `);
 			note.appendChild(App.UI.DOM.makeElement('kbd', `\\bin\\resources\\poses\\standing_devoted.png`));
 			note.append(`, choose `);
 			note.appendChild(App.UI.DOM.makeElement('kbd', 'PNG'));
-			note.append(` then enter `);
-			note.appendChild(App.UI.DOM.makeElement('kbd', 'standing_devoted'));
+			note.append(` 然后输入 `);
+			note.appendChild(App.UI.DOM.makeElement('kbd', '忠诚'));
 			note.append(`.`);
 
 			choices.appendChild(note);
@@ -311,7 +311,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 							error.textContent = "";
 						})
 						.catch(r => {
-							error.textContent = "Unable to fetch the requested resource. Your browser may prohibit local file access, or you may have mistyped the filename.";
+							error.textContent = "无法获取所请求的资源。您的浏览器可能禁止访问本地文件，或者您可能输入错了文件名。";
 						});
 					if (!c.aiPose) {
 						c.aiPose = new App.Entity.SlaveCustomAIPose();
@@ -366,7 +366,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 
 		el.appendChild(
 			App.UI.DOM.link(
-				` Reset`,
+				` 重置`,
 				() => {
 					slave.custom.aiPose = null;
 					refresh();
@@ -387,9 +387,9 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 	function aiFaceReplaceForm() {
 		const replaceFormContainer = document.createElement('div');
 
-		const header = App.UI.DOM.makeElement("div", "Face Replacer", ["bold"]);
+		const header = App.UI.DOM.makeElement("div", "面部替换", ["bold"]);
 		const form = document.createElement("form");
-		const instructions = App.UI.DOM.makeElement("div", "Only in Auto1111. Select 3-5 images for best results. Then click \"upload\" to confirm. All images are used for face replacement, the main image will be used for IP-Adapter if you use SD 1.5 or SDXL.", "note");
+		const instructions = App.UI.DOM.makeElement("div", "仅在 Auto1111 中可用。选择 3-5 张图片以获得最佳效果。然后点击 \"upload\" 确认。所有图片都用于面部替换，如果你使用 SD 1.5 或 SDXL，主图将用于 IP-Adapter。", "note");
 
 		const formUpload = document.createElement("input");
 		formUpload.type = "file";
@@ -397,10 +397,10 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 		formUpload.id = "headshot-files";
 		formUpload.name = "headshot-files";
 		formUpload.multiple = true;
-		const formSubmit = App.UI.DOM.makeElement("button", "Upload");
+		const formSubmit = App.UI.DOM.makeElement("button", "上传");
 		formSubmit.type = "submit";
 
-		const deleteAllButton = App.UI.DOM.makeElement("button", "Delete All");
+		const deleteAllButton = App.UI.DOM.makeElement("button", "全部删除");
 		deleteAllButton.addEventListener('click', async (e) => {
 			e.preventDefault();
 			await App.Art.GenAI.reactiveImageDB.setHeadshotImages(slave.ID, [], undefined);
@@ -423,7 +423,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 				reader.onload = async () => {
 					const b64 = reader.result;
 					if (typeof b64 !== "string") {
-						throw new Error(`Error reading ${name ?? "blob"}. Expected string, but got ${typeof reader.result}`);
+						throw new Error(`读取 ${name ?? "blob"} 时出错。应为字符串，但得到了 ${typeof reader.result}`);
 					}
 
 					resolve(b64);
@@ -484,7 +484,7 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 				delImageButton.addEventListener("click", async (e) => {
 					e.preventDefault();
 
-					if (window.confirm("Are you sure you want to delete this image?")) {
+					if (window.confirm("您确定要删除这张图像吗？")) {
 						const newImages = headshots.images.filter((_, idx) => idx !== picIdx);
 						if (newImages?.length > 0 ){
 							if (!newImages.some((img) => img.isMain)) {
@@ -505,11 +505,11 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 				displayImage.classList.add("displayImg");
 
 				const setMainButton = App.UI.DOM.makeElement("button", pic.isMain ? "🌟" : "Set");
-				setMainButton.title = "Set as main face image";
+				setMainButton.title = "设为主脸图像";
 
 				if (pic.isMain) {
 					setMainButton.disabled = pic.isMain;
-					setMainButton.title = "Main face image";
+					setMainButton.title = "主脸图像";
 				}
 				setMainButton.addEventListener("click", async () => {
 					const newImages = headshots.images.map((img, idx) => {
@@ -546,13 +546,13 @@ App.Art.GenAI.UI.SlaveInteract.custom = (slave, refresh) => {
 	let container = document.createElement('div');
 
 	container.append(
-		App.UI.DOM.makeElement('h4', `Image generation AI (eg. Stable Diffusion)`, null),
+		App.UI.DOM.makeElement('h4', `图像生成 AI（例如 Stable Diffusion）`, null),
 		App.UI.DOM.generateLinksStrip([
-			App.UI.DOM.link("Export an archive of all the current images", async () => {
+			App.UI.DOM.link("导出所有当前图像的存档", async () => {
 				if (slave.custom.aiDisplayImageIdx === -1) { return; }
 				await App.Art.GenAI.Archiving.downloadCharacter(clone(slave));
 			}),
-			App.UI.DOM.link("Import an archive and replaces all images", async () => {
+			App.UI.DOM.link("导入存档并替换所有图像", async () => {
 				function refresh() {
 					App.UI.reload();
 				}

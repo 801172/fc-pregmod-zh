@@ -22,7 +22,7 @@ App.Art.GenAI.UI.QueueOverlay = class {
 			oldQueueOverlay?.remove();
 			App.Art.GenAI.sdQueue.unregisterStatusChangeCallback(this.queueChangeCallback);
 			App.Art.GenAI.sdQueue.unregisterProgressChangeCallback(this.progressChangeCallback);
-			console.warn("QueueOverlay initialized multiple times");
+			console.warn("QueueOverlay 被多次初始化");
 		}
 
 		// Queue container
@@ -158,7 +158,7 @@ App.Art.GenAI.UI.QueueOverlay = class {
 		/** @type {FC.SlaveState | undefined} */
 		const slave = getSlave(slaveID);
 
-		const name = slave !== undefined ? SlaveFullName(slave) : `Slave ID: ${slaveID}`;
+		const name = slave !== undefined ? SlaveFullName(slave) : `从属 ID：${slaveID}`;
 
 		// if possible show link
 		if (slave && document.body.classList.contains("jump-from-safe")) {

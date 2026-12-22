@@ -43,10 +43,10 @@ App.Events.recFSMaturityPreferentialist = class recFSMaturityPreferentialist ext
 			his, he, him, himself, woman, women
 		} = getPronouns(slave);
 		const {title: Master} = getEnunciation(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = sexSlaveContractCost();
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这一份确实罕见。这是一份个人档案，你强忍住去查看${V.assistant.name}是不是出了故障、误交了一份求职申请的冲动。档案中描绘的那位美丽年长${woman}附上了一份简历，列出了${his}的技能，还精心挑选了一组照片：${him}化着精致妆容、穿着时尚商务裙的得体照片，以及完全赤裸的对镜自拍，连瑕疵也一览无余。出于好奇，你拨打了视频电话，对方立刻接听。看来，${he}早已预料到的“个人境况”正迫使${him}接受奴役。不过，${He}提前几周就得到了消息，似乎利用这段时间找到了一位能善待${women}（${his}岁）的生态建筑业主，然后尽可能让${himself}显得更有吸引力，希望你能留下${him}。`);
@@ -58,8 +58,8 @@ App.Events.recFSMaturityPreferentialist = class recFSMaturityPreferentialist ext
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}
@@ -85,7 +85,7 @@ App.Events.recFSMaturityPreferentialist = class recFSMaturityPreferentialist ext
 
 		function sell() {
 			cashX(cost, "slaveTransfer");
-			return `${He} 以及买方的经纪人同时到达。 ${He} 优雅地接受这次失败，并尽力配合他 ${he} 能。 ${He} 带着一丝希望，向你投来一个询问的眼神; you take pity, and tell ${him} ${he} won't be going far. ${He}'即将受雇于这座生态建筑中较好的熟女妓院之一。 ${He}'明天会被操十次，没错，但 ${he}'ll be well treated when ${he} doesn't have dicks in ${him}.`;
+			return `${He}以及买方的经纪人同时到达。${He}优雅地接受这次失败，并尽力配合他${he}能做的。${He}带着一丝希望，向你投来一个询问的眼神；你心生怜悯，告诉${him}${he}不会走得太远。${He}即将受雇于这座生态建筑中较好的熟女妓院之一。${He}明天会被操十次，没错，但${he}会得到良好的对待，当${he}没有阴茎在${him}体内时。`;
 		}
 	}
 };

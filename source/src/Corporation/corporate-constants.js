@@ -57,8 +57,8 @@ App.Corporate.InitConstants = function() {
 		name: The generic name of the company that is being purchased. This will have "the" put in front of it, so it must fit with the sentence "{name}将被购买。"
 		cost: How much, in thousands, it will cost to purchase this company. Default: 50.
 		text: An object with the flavor text of the event.
-			trouble: A description of the company and its troubles. Will be in the sentence "第一个公司是 {trouble}"
-			acquire: The text that will be shown when the player chooses to acquire the company. Will be in the sentence "你获得了 {name}{acquire}".
+			trouble: A description of the company and its troubles. Will be in the sentence "第一个公司是 {麻烦}"
+			acquire: The text that will be shown when the player chooses to acquire the company. Will be in the sentence "你获得了 {名称}{获得}".
 		result: The functional result of acquiring this company.
 			development: The number of developments that will be added to this division.
 			slaves: the number of activeSlaves that will be added to this division. If the division doesn'没有足够空间存放它们，你必须在周末前购买更多开发项目，否则它们会被卖掉。*警告* 如果该部门不能设置 activeSlave（例如 Acquiring 部门），请不要提供此属性\n\n\t== 获取 ==\n\t获取型部门会产生新奴隶。它始终可以向市场出售，但不能从市场购买。\n\tslaveValue：当奴隶成为 Held 奴隶时增加多少价值。\n\tacquiring：（center/range）每周可以获取一名奴隶的开发项目百分比。\n\tmercenaryHelp：（object）如果存在，定义你的雇佣兵（不是 SF）如何以及何时协助该部门获取奴隶。\n\tlevel：雇佣兵必须高于什么等级才能协助。\n\tcost：雇佣兵每高于 level 一级，该部门为此协助支付多少费用，以千为单位。\n\tnextDivision：（list）获取的奴隶可以直接送往的部门 id。注意，如果这些部门中的任何一个可以向列表中的部门发送奴隶，则该部门会阻止此部门向其发送。例如，如果 A->[B,C] 且 B->C，那么 A->C 只有在 B *尚未* 建立时才能发生。一旦 B 建立，来自 A 的奴隶必须经过 A->B->C，不能跳过到 C。\n\n\t== 处理 ==\n\t处理型部门会提高奴隶的价值。它始终可以从市场购买并向市场出售。\n\taddedValue：当奴隶成为 Held 奴隶时增加多少价值。\n\tprocessing：（center/range）每周成为 Held 奴隶的活跃奴隶百分比。\n\tslaveProcessType：（text object）用于表示对奴隶完成处理时的动词。它将用于解释奴隶何时从 processed 转为 held。\n\tpresent：该部门可以 {break} 5 名奴隶。\n\tpast：该部门 {broke} 5 名奴隶。\n\tslaveProcessDescription：描述对该部门进行何种处理的描述性短语's slaves.
@@ -83,8 +83,8 @@ App.Corporate.InitConstants = function() {
 	App.Corporate.divisionList = [
 		new App.Corporate.Division.Acquiring( {
 			'id': 'Extra',
-			'name': 'Extralegal Enslavement',
-			'focusDescription': 'capturing and enslaving prisoners',
+			'name': '非法奴役',
+			'focusDescription': '捕获并奴役战俘',
 			'sizeCost': 20,
 			'slaveValue': 10,
 			'acquiring': {
@@ -109,10 +109,10 @@ App.Corporate.InitConstants = function() {
 			],
 			'merger': [
 				{
-					'name': 'mercenary company',
+					'name': '雇佣兵公司',
 					'cost': 50,
 					'text': {
-						'trouble': 'a troubled mercenary company. After a spate of failed operations, the rank and file deposed their management and are now looking to merge with a better-run organization. The old leadership did not engage in enslavement activities, but the mercenaries have decided to turn their talents towards slaving for profit in conflict zones.',
+						'trouble': '一家陷入困境的雇佣兵公司。在接连数次行动失败后，普通士兵罢免了管理层，如今正寻求与一家经营更完善的组织合并。旧领导层并未从事奴役活动，但雇佣兵们已决定在冲突地区利用自己的才能牟利贩奴。',
 						'acquire': ' 并帮助他们更顺利地转向冲突地区的奴役业务。'
 					},
 					'result': {
@@ -123,8 +123,8 @@ App.Corporate.InitConstants = function() {
 		}),
 		new App.Corporate.Division.Acquiring( {
 			'id': 'Legal',
-			'name': 'Legal Enslavement',
-			'focusDescription': 'legal enslavement',
+			'name': '法律奴役',
+			'focusDescription': '法律奴役',
 			'sizeCost': 25,
 			'slaveValue': 15,
 			'acquiring': {
@@ -146,10 +146,10 @@ App.Corporate.InitConstants = function() {
 			],
 			'merger': [
 				{
-					'name': 'telemarketing firm',
+					'name': '电话营销公司',
 					'cost': 50,
 					'text': {
-						'trouble': 'an old world telemarketing firm. In an attempt to survive in the changing economy, it turned its focus towards convincing desperate, ignorant, or stupid people from the old world to accept voluntary enslavement, through a variety of entrapment procedures. It failed to make the transition successfully, but you could certainly continue its operations under your aegis.',
+						'trouble': '一家旧世界电话营销公司。为了在不断变化的经济中生存，它转而通过各种陷阱手段，说服旧世界中绝望、无知或愚蠢的人接受自愿奴役。它未能成功完成转型，但你完全可以在自己的庇护下继续其业务。',
 						'acquire': ' 并清除冗员，使这家企业符合自由城市的经营模式。'
 					},
 					'result': {
@@ -160,8 +160,8 @@ App.Corporate.InitConstants = function() {
 		}),
 		new App.Corporate.Division.Processing( {
 			'id': 'Break',
-			'name': 'Slave Breaking',
-			'focusDescription': 'breaking slaves',
+			'name': '驯服奴隶',
+			'focusDescription': '驯服奴隶',
 			'sizeCost': 10,
 			'addedValue': 5,
 			'processing': {
@@ -181,12 +181,12 @@ App.Corporate.InitConstants = function() {
 				'past': 'broke'
 			},
 			'slaveProcessDescription': {
-				'present': 'attempting to break',
+				'present': '试图驯服',
 				'future': 'break',
 				'past': 'broken',
 				'market': {
-					single: 'slave that needs breaking',
-					plural: 'slaves that need breaking'
+					single: '需要驯服的奴隶',
+					plural: '需要驯服的奴隶'
 				}
 			},
 			'nextDivision': [
@@ -196,7 +196,7 @@ App.Corporate.InitConstants = function() {
 			],
 			'merger': [
 				{
-					'name': 'slave breaking facility',
+					'name': '奴隶破除设施',
 					'cost': 50,
 					'text': {
 						'trouble': 'a small slave breaking firm. Despite a great need for obedient slaves the owner of this little establishment was unable to turn a profit. The facility has everything a self-respecting slave-breaker could ever need; it seems the owner simply lacked the right character to apply effective breaking techniques. Your corporation knows perfectly well what it takes to achieve obedience and the assets can be put to great use.',
@@ -211,8 +211,8 @@ App.Corporate.InitConstants = function() {
 		}),
 		new App.Corporate.Division.Processing( {
 			'id': 'Surgery',
-			'name': 'Slave Modifications',
-			'focusDescription': 'physical slave modifications',
+			'name': '奴隶改造',
+			'focusDescription': '身体奴隶改造',
 			'sizeCost': 20,
 			'addedValue': 8,
 			'processing': {
@@ -229,11 +229,11 @@ App.Corporate.InitConstants = function() {
 			},
 			'slaveProcessType': {
 				'present': 'modify',
-				'past': 'finished working on'
+				'past': '已完成工作'
 			},
 			'slaveProcessDescription': {
-				'present': 'working on',
-				'future': 'work on',
+				'present': '正在工作',
+				'future': '工作',
 				'past': 'improved',
 				'market': {
 					single: '身体还需要做些改造的奴隶',
@@ -246,11 +246,11 @@ App.Corporate.InitConstants = function() {
 			],
 			'merger': [
 				{
-					'name': 'medical clinic',
+					'name': '医疗诊所',
 					'cost': 50,
 					'text': {
 						'trouble': "一家小型医疗诊所。医疗事故仍然是旧世界外科医生的一大麻烦来源。一位整形外科医生刚刚在一桩关于植入物破裂的重大诉讼中败诉。他's希望带着他的库存和员工，转型到一个更开明的地区。",
-						'acquire': " and the surgeon decides to retire on the proceeds of the sale, wishing your corporation well. It was a smart decision; 他靠那笔钱就能退休去自由城邦，而远程手术正在压低外科医生的工资。"
+						'acquire': " 并且外科医生决定用这笔钱退休，祝愿你的公司好运。这是一个明智的决定；他靠那笔钱就能退休去自由城邦，而远程手术正在压低外科医生的工资。"
 					},
 					'result': {
 						'development': 3,
@@ -261,8 +261,8 @@ App.Corporate.InitConstants = function() {
 		}),
 		new App.Corporate.Division.Processing( {
 			'id': 'Train',
-			'name': 'Slave Training',
-			'focusDescription': 'training slaves',
+			'name': '奴隶训练',
+			'focusDescription': '训练奴隶',
 			'sizeCost': 25,
 			'addedValue': 11,
 			'processing': {
@@ -286,8 +286,8 @@ App.Corporate.InitConstants = function() {
 				'future': 'train',
 				'past': 'trained',
 				'market': {
-					single: 'slave that needs slave training',
-					plural: 'slaves that need slave training'
+					single: '需要接受奴隶训练的奴隶',
+					plural: '需要接受奴隶训练的奴隶们'
 				}
 			},
 			'nextDivision': [
@@ -295,7 +295,7 @@ App.Corporate.InitConstants = function() {
 			],
 			'merger': [
 				{
-					'name': 'slave training firm',
+					'name': '奴隶培训机构',
 					'cost': 50,
 					'text': {
 						'trouble': "一家小型奴隶训练公司。奴隶训练是出了名难做的生意，因为货品的成熟期可能极其漫长，而且如果训练算不上非常成功，价格提升可能微乎其微。那里's这家企业本身没有任何问题，只是遇到了现金流瓶颈，需要与像你这样资金雄厚的组织合并。",
@@ -310,8 +310,8 @@ App.Corporate.InitConstants = function() {
 		}),
 		new App.Corporate.Division.Working( {
 			'id': 'Arcade',
-			'name': 'Sex Arcades',
-			'focusDescription': 'operating sex arcades',
+			'name': '性游乐场',
+			'focusDescription': '经营性游乐场',
 			'sizeCost': 5,
 			'attrition': {
 				'center': 0.05,
@@ -333,16 +333,16 @@ App.Corporate.InitConstants = function() {
 			'slaveWorkDescription': {
 				'present': 'exploiting',
 				'future': 'exploit',
-				'past': 'wore out',
-				'market': 'fresh slave'
+				'past': '磨损',
+				'market': '新奴隶'
 			},
 			'merger': [
 				{
 					'name': 'café',
 					'cost': 50,
 					'text': {
-						'trouble': "a quaint maid café. The prime location together with a popular concept should make for a bustling enterprise, and yet the owner is looking to get out of the business, hoping to salvage some of his savings. Sadly, there was a lack of capital to employ attractive servant slave maids. While someone might very well be more than willing to come in and invest in some better slaves, the place is so cheap you could easily replace the furniture and use the current assets to create a new arcade location for your corporation instead.",
-						'acquire': ". The old owner wishes his slaves luck under the new management, not knowing your plans for the place. A new sex arcade under your corporate umbrella will open shortly."
+						'trouble': "一家别致的女仆咖啡馆。优越的地段加上受欢迎的概念本应带来兴旺的生意，然而店主却打算退出这一行，希望能挽回部分积蓄。遗憾的是，缺少资金来雇用有吸引力的女仆奴隶。虽然很可能有人非常愿意接手并投资购买更好的奴隶，但这个地方如此便宜，你完全可以轻松更换家具，并利用现有资产为你的公司打造一个新的街机厅场所。",
+						'acquire': "。旧店主祝愿他的奴隶们在新管理层下好运，却不知道你对这个地方的计划。你公司旗下的一家新性爱街机厅将很快开业。"
 					},
 					'result': {
 						'development': 5,
@@ -353,8 +353,8 @@ App.Corporate.InitConstants = function() {
 		}),
 		new App.Corporate.Division.Working( {
 			'id': 'Menial',
-			'name': 'Menial Services',
-			'focusDescription': 'offering menial services',
+			'name': '杂务服务',
+			'focusDescription': '提供杂务服务',
 			'sizeCost': 6.5,
 			'attrition': {
 				'center': 0.05,
@@ -376,15 +376,15 @@ App.Corporate.InitConstants = function() {
 			'slaveWorkDescription': {
 				'present': 'exploiting',
 				'future': 'exploit',
-				'past': 'wore out',
-				'market': 'menial slave'
+				'past': '磨损',
+				'market': '杂务奴隶'
 			},
 			'merger': [
 				{
-					'name': 'slaveholding firm',
+					'name': '奴隶主企业',
 					'cost': 50,
 					'text': {
-						'trouble': "a minor slaveholding company. A major deal with a troubled government just fell through, and they had depended on it going through to an unwise degree. They need to merge with a larger slaving concern immediately, but there's nothing at all wrong with their significant inventory of slaves.",
+						'trouble': "一家小型蓄奴公司。他们与一个陷入困境的政府达成的一笔大交易刚刚告吹，而他们此前对这笔交易顺利完成的依赖程度达到了不明智的地步。他们需要立即与一家更大的奴隶贸易商合并，但他们的庞大奴隶库存本身没有任何问题。",
 						'acquire': ", 将其倒霉的员工变现，并把其库存并入你的公司。"
 					},
 					'result': {
@@ -397,7 +397,7 @@ App.Corporate.InitConstants = function() {
 		new App.Corporate.Division.Working( {
 			'id': 'Dairy',
 			'name': 'Dairy',
-			'focusDescription': 'milking slaves',
+			'focusDescription': '榨取奴隶',
 			'sizeCost': 15,
 			'attrition': {
 				'center': 0.05,
@@ -418,7 +418,7 @@ App.Corporate.InitConstants = function() {
 			'slaveWorkDescription': {
 				'present': 'milking',
 				'future': 'milk',
-				'past': 'ran dry',
+				'past': '枯竭了',
 				'market': 'cow'
 			},
 			'merger': [
@@ -427,7 +427,7 @@ App.Corporate.InitConstants = function() {
 					'cost': 50,
 					'text': {
 						'trouble': "一个奶牛场。为什么一个传统的奶牛场会成为目标让你困惑了一瞬间，但很快你就明白整个家庭负债累累，买下农场并开始挤奶农民显然是一个明智之举'的大乳房女儿们，作为你公司乳品产业的一大补充。",
-						'acquire': " and your new slaves for the corporation. The family is not happy with your plans, but their approval is not required, you care only for their fluids."
+						'acquire': " 以及你为公司带来的新奴隶。这家人对你的计划并不满意，但他们的同意并非必需，你只在乎他们的体液。"
 					},
 					'result': {
 						'development': 3,
@@ -438,8 +438,8 @@ App.Corporate.InitConstants = function() {
 		}),
 		new App.Corporate.Division.Working( {
 			'id': 'Whore',
-			'name': 'Escort Service',
-			'focusDescription': 'whoring out slaves',
+			'name': '护送服务',
+			'focusDescription': '贩卖奴隶',
 			'sizeCost': 20,
 			'attrition': {
 				'center': 0.05,
@@ -458,18 +458,18 @@ App.Corporate.InitConstants = function() {
 				'corporateCash': 50,
 			},
 			'slaveWorkDescription': {
-				'present': 'whoring out',
-				'future': 'whore out',
-				'past': 'lost their appeal',
-				'market': 'trained whore'
+				'present': '贩卖',
+				'future': '出卖',
+				'past': '失去了吸引力',
+				'market': '训练有素的妓女'
 			},
 			'merger': [
 				{
 					'name': 'brothel',
 					'cost': 50,
 					'text': {
-						'trouble': "a little brothel. With slave whores becoming the dominant force in sexual services, the current madam lost her passion for the business. She's getting up there in age and has run a tight ship for many years, so she deemed it the right time to bow out. All you need to do to add a new brothel location for your corporation is sign at the dotted line before anyone else has a chance to bite.",
-						'acquire': " before anyone else can make an offer. The madam is surprised by your speed, but happily signs over the brothel."
+						'trouble': "一家小妓院。随着奴隶妓女成为性服务的主导力量，现任老鸨对这门生意失去了热情。她年事已高，多年来一直管理得井井有条，因此认为现在是退出的合适时机。你只需在别人有机会抢先之前签下虚线处，就能为你的公司新增一处妓院。",
+						'acquire': " 在任何人来得及出价之前。老鸨对你的速度感到惊讶，但还是很高兴地签下了妓院转让协议。"
 					},
 					'result': {
 						'development': 3,

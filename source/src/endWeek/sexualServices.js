@@ -315,12 +315,12 @@ App.EndWeek.computeSexualServicesModel = function(renderContainer) {
 		table.style.border = "1";
 		const titleRow = App.UI.DOM.appendNewElement("tr", table);
 		titleRow.style.textAlign = "center";
-		const tcl = App.UI.DOM.appendNewElement("th", titleRow, "Client's class");
+		const tcl = App.UI.DOM.appendNewElement("th", titleRow, "客户的阶层");
 		tcl.style.textAlign = "right";
-		App.UI.DOM.appendNewElement("th", titleRow, "Lower");
-		App.UI.DOM.appendNewElement("th", titleRow, "Middle");
-		App.UI.DOM.appendNewElement("th", titleRow, "Upper");
-		App.UI.DOM.appendNewElement("th", titleRow, "Top");
+		App.UI.DOM.appendNewElement("th", titleRow, "更低");
+		App.UI.DOM.appendNewElement("th", titleRow, "中层");
+		App.UI.DOM.appendNewElement("th", titleRow, "上层");
+		App.UI.DOM.appendNewElement("th", titleRow, "顶层");
 
 		/**
 		 *
@@ -341,14 +341,14 @@ App.EndWeek.computeSexualServicesModel = function(renderContainer) {
 		}
 
 		numericRow("Demand", lowerClassSexDemandRef, middleClassSexDemandRef, upperClassSexDemandRef, topClassSexDemandRef);
-		numericRow("Brothel Supply", sjv.brothel.lowerClass, sjv.brothel.middleClass, sjv.brothel.upperClass, sjv.brothel.topClass);
+		numericRow("妓院物资", sjv.brothel.lowerClass, sjv.brothel.middleClass, sjv.brothel.upperClass, sjv.brothel.topClass);
 		if (clubSupply.lowerClass || clubSupply.middleClass) {
-			numericRow("Club Supply", clubSupply.lowerClass, clubSupply.middleClass);
+			numericRow("俱乐部物资", clubSupply.lowerClass, clubSupply.middleClass);
 		}
 		if (arcadeSupply.lowerClass || arcadeSupply.middleClass || arcadeSupply.upperClass) {
-			numericRow("Arcade Supply", arcadeSupply.lowerClass, arcadeSupply.middleClass, arcadeSupply.upperClass);
+			numericRow("游戏厅物资", arcadeSupply.lowerClass, arcadeSupply.middleClass, arcadeSupply.upperClass);
 		}
-		numericRow("NPC Supply", V.NPCSexSupply.lowerClass, V.NPCSexSupply.middleClass, V.NPCSexSupply.upperClass, V.NPCSexSupply.topClass);
+		numericRow("NPC物资", V.NPCSexSupply.lowerClass, V.NPCSexSupply.middleClass, V.NPCSexSupply.upperClass, V.NPCSexSupply.topClass);
 		numericRow("Unsatisfied", lowerClassSexDemand, middleClassSexDemand, upperClassSexDemand, topClassSexDemand);
 	}
 };

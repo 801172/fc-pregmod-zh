@@ -184,7 +184,7 @@ App.Events.RESSPAFlirting = class RESSPAFlirting extends App.Events.BaseEvent {
 					break;
 				case "preggololi":
 					r.push(`${girl}？" ${heA} 脆弱地说。"如果你觉得我这么可爱，为什么不舔我的阴部呢？"`);
-					spokenResponse = Spoken(eventSlave, `"哦不，我快要被一个 slutty ${loliA} 支配了，"`);
+					spokenResponse = Spoken(eventSlave, `哦不，我快要被一个浪荡的 ${loliA} 支配了，`);
 					break;
 				case "angel":
 					r.push(`${girl}？”${heA}幸福地说，“我要向你展示神圣的技巧！”`);
@@ -245,7 +245,7 @@ App.Events.RESSPAFlirting = class RESSPAFlirting extends App.Events.BaseEvent {
 					} else {
 						r.push(`face-down,`);
 					}
-					r.push(`与两台 fuckmachine 一起猛烈撞击`);
+					r.push(`与两台 撞击机 一起猛烈撞击`);
 					if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
 						r.push(`${him}: 一个在阴道里，一个在肛门里。`);
 						seX(eventSlave, "vaginal", "assistant", "penetrative");
@@ -264,7 +264,7 @@ App.Events.RESSPAFlirting = class RESSPAFlirting extends App.Events.BaseEvent {
 						r.push(`${eventSlave.slaveName}的化身的阴户。在下面，奴隶${himself}正在从装有异常巨大阴茎的性机器中接受阴道性交。`);
 						seX(eventSlave, "vaginal", "assistant", "penetrative");
 					} else {
-						r.push(`${eventSlave.slaveName}的化身的屁股。在下面，奴隶${himself}正在用一个 absurdly 大的 dildo 的 fuckmachine 进行肛交。`);
+						r.push(`${eventSlave.slaveName}的化身的屁股。在下面，奴隶${himself}正在用一个 荒谬地 大的 假阴茎 的 撞击机 进行肛交。`);
 						seX(eventSlave, "anal", "assistant", "penetrative");
 					}
 					break;
@@ -662,7 +662,7 @@ App.Events.RESSPAFlirting = class RESSPAFlirting extends App.Events.BaseEvent {
 				r.push(`巴掌雨点般落在${eventSlave.slaveName}的虚拟形象上，同时它亲吻并舔舐着${his}的小腿。“好主意，${properTitle()}，”${heA}说道，而那名奴隶的虚拟形象虚弱地挥了挥手，因为${his}的嘴正忙着。`);
 				seX(eventSlave, "oral", "assistant", "penetrative");
 			} else if (eventSlave.fetish === "dom") {
-				r.push(`被一个${eventSlave.slaveName}的化身 fucking。"非常好的主意，${properTitle()}，" ${heA}说，奴隶的化身愉快地挥手。`);
+				r.push(`被一个${eventSlave.slaveName}的化身狠狠地教训一顿。"非常好的主意，${properTitle()}，" ${heA}说，奴隶的化身愉快地挥手。`);
 				seX(eventSlave, "penetrative", "assistant", "anal");
 			} else if (eventSlave.fetish === Fetish.SUBMISSIVE) {
 				r.push(`还有一群${himself}的复制体。他们正在轮奸${eventSlave.slaveName}的一个化身。“好主意，${properTitle()}，”${heA}说道，那个奴隶的化身虚弱地挥了挥手。`);
@@ -674,7 +674,7 @@ App.Events.RESSPAFlirting = class RESSPAFlirting extends App.Events.BaseEvent {
 					seX(eventSlave, "vaginal", "assistant", "penetrative", 5);
 				}
 			} else if (eventSlave.fetish === "boobs") {
-				r.push(`亲吻并吮吸 ${eventSlave.slaveName} 的化身的乳房。"Excellent idea, ${properTitle()}," ${heA} 突然打断说道，奴隶的化身挥了挥手。`);
+				r.push(`亲吻并吮吸 ${eventSlave.slaveName} 的化身的乳房。"好主意，${properTitle()}，" ${heA} 突然打断说道，奴隶的化身挥了挥手。`);
 				seX(eventSlave, "mammary", "assistant", "penetrative");
 			} else if (eventSlave.fetish === "pregnancy") {
 				switch (V.assistant.appearance) {

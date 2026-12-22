@@ -64,7 +64,7 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 		r.push(`与一位潜在投资者会面后返回途中，一个不幸的错误转弯把你带到了生态建筑中相当破败的区域。不知为何，你感到明显的不适。`);
 
 		if (!canWalk(V.PC)) {
-			r.push(`You stifle a`);
+			r.push(`你压抑住一个`);
 			if (isPCCareerInCategory("mercenary") || isPCCareerInCategory("slaver") || V.PC.title === 1 || V.PC.skill.combat >= 45) {
 				r.push(`swear`);
 			} else {
@@ -123,7 +123,7 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 				r.push(`转身面对袭击者。${He} 可能持有刀，但你绝不会不战而屈。尽管你奋力抵抗，${he} 还是压制住了你，把刀架在了你暴露的喉咙上。`);
 			}
 		} else {
-			r.push(`You stifle a`);
+			r.push(`你压抑住一个`);
 			if (V.PC.title === 1 || V.PC.skill.combat >= 45) {
 				r.push(`swear`);
 			} else {
@@ -328,15 +328,15 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 				r = [];
 				r.push(`你能感受到${his}的阴茎头在挑逗你的`);
 				if (V.PC.vagina === 0) {
-					r.push(`virgin pussy; you grit your teeth knowing what will come next. Without mercy, ${he} <span class="red">tears through your hymen</span> and forces ${himself} as deep as your tight pussy lets him. You choke back a sob as ${he} struggles to hilt ${himself} in you. ${He} must have undergone surgery or something because there is no way your body can handle such a monster. You're in agony already - you can't fathom what will happen when ${he} loses ${his} patience.`);
+					r.push(`virgin pussy; you grit your teeth knowing what will come next. Without mercy, ${he} <span class="red">撕裂你的处女膜</span>并迫使${himself} 你紧紧地夹住他，让他深入到你最深处。你忍住一声抽泣 ${he}挣扎着握住${himself} 在你身上。${He} 必须接受过手术或者什么的，因为你的身体不可能承受这样的怪物。你已经痛不欲生了——你无法想象当 ${he}失去了 ${his}耐心。`);
 				} else {
-					r.push(`pussy lips; you hope it feels bigger than it really is. As ${he} 它挣扎着强行进入你体内，你后悔动了这个念头。 ${He} 一定是做过手术之类的，因为 ${he} fills you completely. You feel weak just from ${him} sticking it in, you can't fathom what will happen once ${he} 开始抽插。`);
+					r.push(`pussy lips; you hope it feels bigger than it really is. As ${he} 它挣扎着强行进入你体内，你后悔动了这个念头。 ${He} 一定是做过手术之类的，因为 ${he}填满了你。仅仅从 ${him}插入的那一刻起，你就无法想象一旦 ${he} 开始抽插。`);
 				}
 				r.push(`你很快就明白了，${he}毫不浪费时间，一上来就慢慢开始。${He}猛烈地将${his}硕大的鸡巴深深撞进你体内，每一次抽插都仿佛要顶穿你的子宫颈。${He}加快了${his}节奏，像野兽一样操着你。`);
 				if (V.PC.preg < 1) {
 					if (random(1, 100) > 60) {
 						r.push(`他的手抬到你的唇边，强行把什么东西塞进你嘴里。`);
-						r.push(Spoken(rapist, `"Swallow it."`));
+						r.push(Spoken(rapist, `咽下去。`));
 						r.push(`你服从了，只希望尽快结束这一切。`);
 						V.PC.forcedFertDrugs += 3;
 					}
@@ -351,7 +351,7 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 				if (V.PC.preg >= 20 || V.PC.belly >= 5000) {
 					r.push(Spoken(rapist, `"现在你的 ${(V.PC.pregType > 1) ? `children` : `child`} 就会知道真正男人的精子是什么样了！”`));
 				}
-				r.push(`${He}把你扑倒在地，你的 pussy 因为 ${his} 的巨大 shaft 而张开，漏出 ${his} 巨大的 load 淋满你自己。等你解开束缚时，${he} 已经不见了。`);
+				r.push(`${He}把你扑倒在地，你的 pussy 因为 ${his}的巨大 shaft 而张开，漏出 ${his}巨大的 load 淋满你自己。等你解开束缚时，${he} 已经不见了。`);
 				App.Events.addParagraph(node, r);
 				r = [];
 				r.push(`加强生态建筑的安保是明智之举。或者在你离开顶层公寓时带上一名守卫。这种事竟然发生在你身上。你不能允许这种侮辱再次发生，`);
@@ -364,9 +364,9 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 				if (canGetPregnant(V.PC)) {
 					r.push(`不知为何，你的身体感到非常满足，尽管`);
 					if (V.PC.vagina === 0) {
-						r.push(`what transpired...`);
+						r.push(`发生了的事情...`);
 					} else {
-						r.push(`not climaxing...`);
+						r.push(`没有高潮...`);
 					}
 					r.push(`被如此强势的人配种就是这种感觉吗？你应该立刻做一次妊娠测试，确保${he}没有让你怀孕。`);
 					knockMeUp(V.PC, 100, 0, -10);
@@ -586,7 +586,7 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 				r.push(`${He}向你飞吻，同时${he}把塞子塞进${his}的阴道，重新穿好衣服，然后朝${his}的路走去。等你解开束缚时，${he}早已不见了。`);
 				App.Events.addParagraph(node, r);
 				r = [];
-				r.push(`加强你的生态建筑的安保是明智之举，或者在你离开顶层公寓时带上一名守卫。你不能允许这样的羞辱再次发生，也不需要承受某个混蛋在你想要退休时试图夺取你的财产的压力，但如果有机会，你不介意对${him}为所欲为。`);
+				r.push(`加强你的生态建筑的安保是明智之举，或者在你离开顶层公寓时带上一名守卫。你不能允许这样的羞辱再次发生，也不需要承受某个混蛋在你想要退休时试图夺取你的财产的压力，但如果有机会，你不介意将${him}狠狠地踩在脚下，撕开她的衣服，用粗暴的手掌抚摸她颤抖的肌肤，将她的双腿分开，狠狠地插入她的体内，让她在你的支配下发出痛苦的呻吟，直到她彻底屈服于你。`);
 				App.Events.addParagraph(node, r);
 			}
 		} else {
@@ -596,7 +596,7 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 			node.append(App.Desc.longSlave(rapist, {market: "generic"}));
 			const choices = [];
 			if (V.cash >= contractCost) {
-				choices.push(new App.Events.Result(`Enslave ${him}`, enslave));
+				choices.push(new App.Events.Result(`奴役 ${him}`, enslave));
 				choices.push(new App.Events.Result(`判处${him}在枷锁中示众一天，然后奴役${him}`, stocks));
 				if (V.arcade > 0) {
 					choices.push(new App.Events.Result(`将 ${him} 奴役，并判处 ${him} 在街机厅待一个月`, arcade));
@@ -660,7 +660,7 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 		function arcade() {
 			V.nextButton = "Continue";
 			generatePronouns(rapist);
-			assignJob(rapist, "被关在拱廊里");
+			assignJob(rapist, "be confined in the arcade");
 			rapist.sentence = 4;
 			cashX(forceNeg(contractCost), "slaveTransfer", rapist);
 			newSlave(rapist);/* skip New Slave Intro */
@@ -672,7 +672,7 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 			const el = new DocumentFragment();
 			const r = [];
 			generatePronouns(rapist);
-			assignJob(rapist, "work in the dairy");
+			assignJob(rapist, "在乳制品工厂工作");
 			cashX(forceNeg(contractCost), "slaveTransfer", rapist);
 			r.push(`你迅速而谨慎地完成了法律手续和生物特征扫描。那个白痴会醒过来`);
 			if (V.dairyStimulatorsSetting > 1) {
@@ -691,11 +691,11 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 			const el = new DocumentFragment();
 			const actions = [`${V.seeBestiality ? 'getting fucked by' : 'putting on shows with'}种动物`];
 			if (V.farmyardShows < 2) {
-				actions.push(`working the fields`);
+				actions.push(`在田地里劳作`);
 			}
 			const r = [];
 			generatePronouns(rapist);
-			assignJob(rapist, "work as a farmhand");
+			assignJob(rapist, "作为农场工人工作");
 			cashX(forceNeg(contractCost), "slaveTransfer", rapist);
 			r.push(`你迅速而谨慎地完成了法律手续和生物识别扫描。那个白痴会在${V.farmyardName}醒来，在那里${he}将在余下的${his}天里${toSentence(actions)}。`);
 			newSlave(rapist);/* skip New Slave Intro */
@@ -722,7 +722,7 @@ App.Events.pRaped = class pRaped extends App.Events.BaseEvent {
 					rapist.devotion -= 25;
 					rapist.trust -= 25;
 					cashX(forceNeg(contractCost), "slaveTransfer", rapist);
-					r.push(`You want ${him} to suffer for what ${he} tried to pull on you. You make sure ${he} is fully awake as ${he} 被绑在自动手术台上，趁着这段时间粗暴地抚摸 ${his} balls. You take great pleasure in watching ${him} struggle as ${his} testicles are removed. Once ${he} 能再次站起来后，就被送到顶层公寓接受基础奴隶训导。`);
+					r.push(`你想让${him}为${he}对你所做的一切付出代价。你确保${he}完全清醒，当${he}被绑在自动手术台上时，趁机粗暴地抚摸${his}的睾丸。你非常享受看着${him}挣扎，看着${his}的睾丸被移除。一旦${he}能够再次站起来，就会被送到顶层公寓接受基础奴隶训导。`);
 					r.push(App.UI.newSlaveIntro(rapist));
 					App.Events.addNode(el, r);
 					return el;

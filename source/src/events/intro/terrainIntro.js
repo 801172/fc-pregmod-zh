@@ -15,18 +15,18 @@ App.Intro.terrainIntro = function() {
 
 	App.Events.addParagraph(node, [`自由城市坐落于法治足够薄弱或足够宽松、允许一小块地区脱离的地方，也坐落于创始人买得起一片土地来建设的地方。`]);
 
-	App.Events.addParagraph(node, [`因此，许多自由城市都位于偏远的乡村地带。在这样的地区建立自由城市很容易，通常只需原属国漠不关心甚至默许纵容即可脱离。毕竟，潜在的商业利益巨大，而失去未充分利用的土地只有在道德层面上才算得上重大损失。`]);
+	App.Events.addParagraph(node, [`因此，许多自由城市都坐落于偏远、荒芜的乡野之地。在这些地方建立自由城市轻而易举，通常只要原属国漠不关心，甚至暗中纵容便可实现独立。毕竟，潜在的商业利益巨大，而失去那些未被充分利用的土地，不过是在道德上略感惋惜罢了。`]);
 
 	App.Events.addParagraph(node, [`一些自由城市位于水上。虽然大陆架上的一些浅海区域蕴藏着宝贵资源，但另一些区域则被忽视。生态建筑是如此庞大的结构，完全可以将它们设计成漂浮并锚定在海床上。`]);
 
-	App.Events.addParagraph(node, [`最后，少数自由城市是从旧世界城市中切割出来的。城市衰败使许多城市的中心地带非常适合这么做。许多旧世界国家抵制这种分离，但这种最稀有、最小、最密集的自由城市可以为其周边国家带来巨大的经济优势。`]);
+	App.Events.addParagraph(node, [`最后，少数自由城市是从旧世界城市中被暴力切割出来的。城市衰败使许多城市的中心地带腐烂至极，仿佛熟透的果实般任人采摘。许多旧世界国家竭力抵制这种分离，但这种最稀有、最小、最密集的自由城市，却能为周边国家带来巨大的经济优势，就像剥开一层层腐肉，露出里面鲜嫩的血肉。`]);
 
 	App.UI.DOM.appendNewElement("p", node, `你的生态建筑位于哪种自由城市？`, ["intro", "question"]);
 
 	/** @type {FC.ArcologyLocation[]} */
 	const locations = [
 		{
-			name: `Urban`,
+			name: `城市`,
 			value: "urban",
 			market: `<span class="noteworthy">低</span>的奴隶最低价值，以及奴隶的初始<span class="noteworthy">熊市</span>。`,
 			commerce: `<span class="positive">高</span>与旧世界通商的便利度。`,
@@ -37,18 +37,18 @@ App.Intro.terrainIntro = function() {
 			],
 		},
 		{
-			name: `Rural`,
+			name: `乡村`,
 			value: "rural",
 			market: `<span class="noteworthy">高</span>的奴隶最低价值，以及奴隶的初始<span class="noteworthy">牛市</span>。`,
 			commerce: `与旧世界贸易的中等便利程度。`,
 			refugees: `对难民和其他绝望人群的中等接触机会。`,
-			culture: `Moderate cultural independence.`,
+			culture: `中等文化独立性。`,
 			notes: [
 				`广泛分布的巨型建筑群，拥有众多制造业部门。`,
 			],
 		},
 		{
-			name: `Ravine`,
+			name: `沟壑`,
 			value: "ravine",
 			market: `<span class="noteworthy">高</span>的奴隶最低价值，以及奴隶的初始<span class="noteworthy">牛市</span>。`,
 			commerce: `<span class="warning">低</span>与旧世界通商的便利度。`,
@@ -59,7 +59,7 @@ App.Intro.terrainIntro = function() {
 			],
 		},
 		{
-			name: `Marine`,
+			name: `海洋`,
 			value: "marine",
 			market: `适中的奴隶最低价值，以及初期平衡的奴隶市场。`,
 			commerce: `与旧世界贸易的中等便利程度。`,
@@ -70,7 +70,7 @@ App.Intro.terrainIntro = function() {
 			],
 		},
 		{
-			name: `Oceanic`,
+			name: `远洋`,
 			value: "oceanic",
 			market: `<span class="noteworthy">高</span>的奴隶最低价值，以及奴隶的初始<span class="noteworthy">牛市</span>。`,
 			commerce: `与旧世界贸易的中等便利程度。`,
@@ -99,7 +99,7 @@ App.Intro.terrainIntro = function() {
 
 		App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(
 			location.name,
-			"Location Intro",
+			"Terrain Intro",
 			() => V.terrain = location.value,
 		));
 

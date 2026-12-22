@@ -50,11 +50,11 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 	assignmentBasedBackground(slave) {
 		const societyStyles = {
 			FSRomanRevivalist: "column, marble \\(stone\\), greco-roman architecture, frescoed walls",
-			FSNeoImperialist: "军事化装饰、瓷砖、黑色地板、黑色墙壁",
+			FSNeoImperialist: "militaristic decoration, tiles, black floor, black walls",
 			FSEgyptianRevivalist: "column, sandstone, ancient egyptian",
 			FSEdoRevivalist: "ancient japan, wooden beam, tatami",
 			FSArabianRevivalist: "arabic decoration, arched doorways, lantern",
-			FSChineseRevivalist: "中国古代装饰、木梁、红色木柱",
+			FSChineseRevivalist: "ancient chinese decoration, wooden beam, red wooden pillar",
 			FSAztecRevivalist: "mesoamerican architecture, aztec decoration",
 			FSAntebellumRevivalist: "antebellum architecture, crystal chandeliers, patterned wallpaper",
 		};
@@ -76,11 +76,11 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 				break;
 			case Job.ARCADE:
 				useEnv = true;
-				parts.push("束缚、铁链、手铐、脚镣、颈环, (bondage), (from side), fellatio, vaginal, sex, 2boys, 阴茎、墙洞、身上沾精、乳房沾精、霓虹灯、昏暗走廊");
+				parts.push("restrained, chain, handcuffs, ankle cuffs, neck ring, (bondage), (from side), fellatio, vaginal, sex, 2boys, penis, glory hole, cum on body, cum on breasts, neon lights, dark hallway");
 				break;
 			case Job.GLORYHOLE:
 				useEnv = true;
-				parts.push("隔墙口交洞, 口交, 手交, 双手手交, 射精, 射在身体上");
+				parts.push("glory hole, fellatio, handjob, double handjob, cum, cum on body");
 				break;
 			case Job.ARENA: // training
 			case Job.PIT: // fighting
@@ -89,23 +89,23 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 				break;
 			case Job.BROTHEL:
 				useEnv = true;
-				parts.push("粉色灯光, 室内, 情人旅馆, 卧室, 床, 夜晚");
+				parts.push("pink light, indoors, love hotel, bedroom, bed, night");
 				break;
 			case Job.MADAM:
 				useEnv = true;
-				parts.push("粉色灯光, 室内, 情人旅馆, 大厅");
+				parts.push("pink light, indoors, love hotel, main hall");
 				break;
 			case Job.CELLBLOCK:
 			case Job.CONFINEMENT:
-				parts.push("囚犯, 牢房, 监狱, 看守所, 拘留室, 室内, 地下, 暗室");
+				parts.push("prisoner, prison cell, prison, jail, jail cell, indoors, underground, dark room");
 				break;
 			case Job.WARDEN:
-				parts.push("暗室, 高科技指挥室, 电脑屏幕, 监狱, 牢房");
+				parts.push("dark room, high-tech command room, computer screen, prison, prison cell");
 				break;
 			case Job.CLASSES:
 			case Job.SCHOOL:
 				useEnv = true;
-				parts.push("教室, 课桌, 书桌, 学校椅子, 侧面");
+				parts.push("classroom, school desk, desk, school chair, from side");
 				break;
 			case Job.TEACHER:
 				useEnv = true;
@@ -121,7 +121,7 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 				break;
 			case Job.CLUB:
 				useEnv = true;
-				parts.push("派对, 舞池, 霓虹灯, 迪斯科球, 人群, 群交, 性爱, 口交, 身上的精液, 3boys, penis");
+				parts.push("party, dance floor, neon lights, disco ball, crowd, orgy, sex, fellatio, cum on body, 3boys, penis");
 				break;
 			case Job.DJ:
 				useEnv = true;
@@ -132,7 +132,7 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 				break;
 			case Job.PUBLIC:
 				useEnv = true;
-				parts.push("户外, 人群, 街道, 群交, 性爱, 口交, 身上的精液, 3boys, penis");
+				parts.push("outdoors, crowd, street, orgy, sex, fellatio, cum on body, 3boys, penis");
 				break;
 			case Job.CONCUBINE:
 			case Job.MASTERSUITE:
@@ -142,7 +142,7 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 				break;
 			case Job.BODYGUARD:
 				useEnv = true;
-				parts.push("室内, 豪华公寓, 卧室, 持枪, 手枪");
+				parts.push("indoors, luxurious apartment, bedroom, holding gun, handgun");
 				break;
 			case Job.MILKED:
 			case Job.DAIRY:
@@ -166,7 +166,7 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 			case Job.SPA:
 			case Job.ATTENDANT:
 				useEnv = true;
-				parts.push("温泉, 木墙, 室内, 瀑布, 雾气, 水中");
+				parts.push("onsen, wooden wall, indoors, waterfall, fog, in water");
 				break;
 			case Job.REST:
 				parts.push("bedroom");
@@ -225,26 +225,26 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 	clothBasedBackground(slave) {
 		switch (slave.clothes) {
 			case "a ball gown":
-			case "a courtesan dress":
-			case "a halter top dress":
+			case "a servant's dress":
+			case "a dress":
 			case "a mini dress":
-			case "a slave gown":
+			case "a slave robe":
 			case "a gothic lolita dress":
-			case "an evening dress":
+			case "evening gown":
 			case "a maternity dress":
 				return "ballroom, marble floor, dancing crowd";
-			case "a bimbo outfit":
-			case "a bunny outfit":
+			case "a silly outfit":
+			case "a bunny girl outfit":
 			case "clubslut netting":
-			case "a slutty outfit":
-			case "a tube top":
-			case "a tube top and thong":
+			case "a sexy outfit":
+			case "a dress":
+			case "a thong":
 			case "leather pants":
 			case "leather pants and a tube top":
 			case "leather pants and pasties":
 			case "no clothing":
 				return this.randomizer("club");
-			case "a biyelgee costume":
+			case "a dirndl":
 			case "a dirndl":
 			case "a klan robe":
 			case "lederhosen":
@@ -252,11 +252,11 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 			case "a confederate army uniform":
 				return "outdoor, folk festival, dancing crowd";
 			case "a bra":
-			case "a button-up shirt":
+			case "a blouse":
 			case "a button-up shirt and panties":
 			case "a skimpy loincloth":
 			case "a sports bra":
-			case "a striped bra":
+			case "a thong":
 			case "a sweater":
 			case "a sweater and cutoffs":
 			case "a sweater and panties":
@@ -265,11 +265,11 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 			case "a t-shirt and panties":
 			case "a t-shirt and thong":
 			case "a tank-top":
-			case "a tank-top and panties":
+			case "a tank-top":
 			case "a thong":
 			case "an oversized t-shirt":
 			case "an oversized t-shirt and boyshorts":
-			case "attractive lingerie":
+			case "a thong":
 			case "attractive lingerie for a pregnant woman":
 			case "boyshorts":
 			case "cutoffs":
@@ -277,7 +277,7 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 			case "kitty lingerie":
 			case "cutoffs and a t-shirt":
 			case "panties":
-			case "panties and pasties":
+			case "thong":
 			case "pasties":
 			case "striped panties":
 			case "striped underwear":
@@ -322,14 +322,14 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 			case "a military uniform":
 			case "conservative clothing":
 			case "nice business attire":
-			case "slutty business attire":
-				return "办公室，质朴的室内，办公椅，办公桌，书架";
+			case "sexy business attire":
+				return "office, rustic interior, office chair, office desk, bookshelf";
 			case "a nice maid outfit":
-			case "a slutty maid outfit":
-			case "an apron":
+			case "sexy maid costume":
+			case "apron":
 				return "modern kitchen, kitchen";
 			case "a nice nurse outfit":
-			case "a slutty nurse outfit":
+			case "sexy nurse costume":
 				return "hospital, clinice, examination room";
 			case "a police uniform":
 				return "street, night, police cruiser, flashing lights";
@@ -341,7 +341,7 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 			case "battledress":
 				return "outdoor, airfield, fighter jet";
 			case "harem gauze":
-			case "slutty jewelry":
+			case "sexy jewelry":
 				return "arabian room, silk curtains, sandstone";
 			case "restrictive latex":
 			case "shibari ropes":
@@ -352,8 +352,8 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 			case "a red army uniform":
 			case "a Santa dress":
 			case "a schutzstaffel uniform":
-			case "a slutty klan robe":
-			case "a slutty pony outfit":
+			case "a klan robe":
+			case "leather pants":
 			case "a slutty schutzstaffel uniform":
 			case "body oil":
 			case "chains":
@@ -382,7 +382,7 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 			bathing: [
 				"wet skin, beach, palms, sunset",
 				"wet skin, tropical setting, corals",
-				"湿润的皮肤，摩天大楼，城市天际线，按摩浴缸，部分浸在水中",
+				"wet skin, skyscraper, city skyline, jacuzzi, partially under water",
 				"wet skin, indoor pool",
 				"wet skin, pool mediterranean mansion",
 				"tropical waterfall, resort, wood floor, sunset",
@@ -393,15 +393,15 @@ App.Art.GenAI.Ill.LocationPromptPart = class LocationPromptPart extends App.Art.
 				"grungy bar, counter, beverages",
 				"vintage bar, counter, beverages",
 				"rooftop bar, counter, beverages",
-				"海滩酒吧，沙子，日落，吧台，饮品",
+				"beach bar, sand, sunset, counter, beverages",
 			],
 			penthouse: [
-				`${livingString}, vintage interior`,
-				`${livingString}, vintage interior, bed`,
-				`${livingString}, modern interior`,
-				`${livingString}, modern interior, bed`,
-				`${livingString}, futuristic interior, neon glow`,
-				`${livingString}, futuristic interior, neon glow, bed`,
+				`${livingString}，复古内饰`,
+				`${livingString}，复古内饰，床`,
+				`${livingString}，现代内饰`,
+				`${livingString}, 现代风格内部，床`,
+				`${livingString}, 未来风格内部，霓虹灯闪烁`,
+				`${livingString}, 未来风格内部，霓虹灯闪烁，床`,
 			],
 		};
 		const items = data[type];

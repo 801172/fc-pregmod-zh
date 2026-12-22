@@ -42,12 +42,12 @@ App.Events.recFSAntebellumRevivalist = class recFSAntebellumRevivalist extends A
 			He,
 			his, he, him, woman
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		const contractCost = 1000;
 		const cost = slaveCost(slave) - contractCost;
 
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 
 		r = [];
@@ -59,8 +59,8 @@ App.Events.recFSAntebellumRevivalist = class recFSAntebellumRevivalist extends A
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}
@@ -77,7 +77,7 @@ App.Events.recFSAntebellumRevivalist = class recFSAntebellumRevivalist extends A
 
 		function sell() {
 			cashX(cost, "slaveTransfer");
-			return `${He}一到就被立刻推上舞台，台前是一小群衣着考究、准备好参加奴隶拍卖的市民。这些潜在的主人将拍卖牌朝舞台举起，拍卖师则精神抖擞地回应。几分钟后，随着价格迅速攀升，胜者出现，拍卖师宣布：“成交！”还没等这名新奴隶反应过来，${he}就被一位看起来心满意足的绅士带走了。`;
+			return `${He}一到就被粗暴地推上舞台，台前是一小群衣着考究、准备参加奴隶拍卖的市民。这些潜在的主人将拍卖牌高高举起，指向舞台，而拍卖师则带着令人作呕的兴奋神情，用尖锐刺耳的声音回应。几分钟后，随着价格像污血般迅速攀升，一位满脸贪婪的胜者终于现身，拍卖师嘶吼着宣布：“成交！”还没等这名新奴隶反应过来， ${he}就被一位满脸淫笑、眼神中充满兽欲的绅士粗暴地拖走，他的手指紧紧掐住奴隶的脖子，将其拽离舞台，仿佛那不过是一块肮脏的肉，被随意丢弃。`;
 		}
 	}
 };

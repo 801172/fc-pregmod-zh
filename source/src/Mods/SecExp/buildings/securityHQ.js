@@ -90,7 +90,7 @@ App.Mods.SecExp.secHub = (function() {
 		if (V.SecExp.buildings.secHub.menials > 0) {
 			App.UI.DOM.appendNewElement("div", node,
 				App.UI.DOM.link(
-					"Match the requirement",
+					"符合要求",
 					() => {
 						if (V.menials >= App.Mods.SecExp.Check.reqMenials() - V.SecExp.buildings.secHub.menials) {
 							V.menials -= App.Mods.SecExp.Check.reqMenials() - V.SecExp.buildings.secHub.menials;
@@ -142,7 +142,7 @@ App.Mods.SecExp.secHub = (function() {
 
 		if (V.SecExp.core.authority > 12000) {
 			App.Events.addParagraph(node, []);
-			App.UI.DOM.appendNewElement("h2", node, `Cold Data Storage Facility:`);
+			App.UI.DOM.appendNewElement("h2", node, `冷数据存储设施：`);
 			if (App.Mods.SecExp.Check.reqMenials() <= 10) {
 				App.UI.DOM.appendNewElement("div", node, "人员数量无法再减少。");
 			} else {
@@ -151,7 +151,7 @@ App.Mods.SecExp.secHub = (function() {
 					r.push("你已为安保总部档案安装了一座冷藏设施，数据保存能力为");
 				}
 				if (V.SecExp.buildings.secHub.coldstorage > 6) {
-					r.push("three years.");
+					r.push("三年。");
 				} else {
 					let cost;
 					let authorityGate = 19500;
@@ -160,31 +160,31 @@ App.Mods.SecExp.secHub = (function() {
 					const note = `会将所需奴隶数量降低${targetValue > 0 ? "a further" : ""}10名，但会增加维护费。其余奴隶在处理犯罪时会更有效率。`;
 					if (V.SecExp.buildings.secHub.coldstorage === 6) {
 						cost = 2400000;
-						r.push("two years.");
-						text.push("three years.");
+						r.push("两年。");
+						text.push("三年。");
 					} else if (V.SecExp.buildings.secHub.coldstorage === 5) {
 						cost = 1200000;
-						r.push("one year.");
-						text.push("two years.");
+						r.push("一年。");
+						text.push("两年。");
 					} else if (V.SecExp.buildings.secHub.coldstorage === 4) {
 						cost = 900000;
-						r.push("nine months.");
-						text.push("one year.");
+						r.push("九个月。");
+						text.push("一年。");
 					} else if (V.SecExp.buildings.secHub.coldstorage === 3) {
 						authorityGate = 18000;
 						cost = 600000;
-						r.push("six months.");
-						text.push("nine months.");
+						r.push("六个月。");
+						text.push("九个月。");
 					} else if (V.SecExp.buildings.secHub.coldstorage === 2) {
 						authorityGate = 16000;
 						cost = 300000;
-						r.push("three months.");
-						text.push("six months.");
+						r.push("三个月。");
+						text.push("六个月。");
 					} else if (V.SecExp.buildings.secHub.coldstorage === 1) {
 						authorityGate = 14000;
 						cost = 100000;
-						r.push("one month.");
-						text.push("three months.");
+						r.push("一个月。");
+						text.push("三个月。");
 					} else if (V.SecExp.buildings.secHub.coldstorage === 0) {
 						authorityGate = 12000;
 						cost = 50000;
@@ -204,15 +204,15 @@ App.Mods.SecExp.secHub = (function() {
 
 		App.Events.addParagraph(node, []);
 		const tabBar = new App.UI.Tabs.TabBar("SecExpSecurityHQ");
-		tabBar.addTab("Security and crime", "SecurityCrime", SecurityCrime());
-		tabBar.addTab("Reconnaissance and readiness", "ReconReadiness", ReconReadiness());
+		tabBar.addTab("安全与犯罪", "SecurityCrime", SecurityCrime());
+		tabBar.addTab("侦察与战备", "ReconReadiness", ReconReadiness());
 		node.append(tabBar.render());
 
 		return node;
 
 		function SecurityCrime() {
 			const z = new DocumentFragment();
-			App.UI.DOM.appendNewElement("h2", z, `Security`);
+			App.UI.DOM.appendNewElement("h2", z, `安保`);
 			if (V.SecExp.buildings.secHub.upgrades.security.nanoCams === 0) {
 				z.append(
 					makeLink("安装纳米摄像头系统",
@@ -226,7 +226,7 @@ App.Mods.SecExp.secHub = (function() {
 
 			if (V.SecExp.buildings.secHub.upgrades.security.cyberBots === 0) {
 				App.UI.DOM.appendNewElement("div", z,
-					makeLink("Buy cybersecurity algorithms",
+					makeLink("购买网络安全算法",
 						7500,
 						"将使安保的休息点提高10点，但需要在总部额外安排5名奴隶，并增加维护费用。其余奴隶处理犯罪时会更有效率。",
 						"cyberBots")
@@ -259,7 +259,7 @@ App.Mods.SecExp.secHub = (function() {
 				}
 			}
 
-			App.UI.DOM.appendNewElement("h2", z, `Crime`);
+			App.UI.DOM.appendNewElement("h2", z, `犯罪`);
 			if (V.SecExp.buildings.secHub.upgrades.crime.advForensic === 0) {
 				App.UI.DOM.appendNewElement("div", z,
 					makeLink("安装先进法医设备",
@@ -295,7 +295,7 @@ App.Mods.SecExp.secHub = (function() {
 
 				if (V.SecExp.buildings.secHub.upgrades.crime.worldProfiler === 0) {
 					App.UI.DOM.appendNewElement("div", z,
-						makeLink("Install worldwide profilers",
+						makeLink("安装全球追踪器",
 							15000,
 							"将把犯罪等级上限降低15点，但总部需要额外10名奴隶，并增加维护费用。其余奴隶在处理犯罪方面将更有效率。",
 							"worldProfiler")
@@ -308,10 +308,10 @@ App.Mods.SecExp.secHub = (function() {
 		}
 		function ReconReadiness() {
 			const z = new DocumentFragment();
-			App.UI.DOM.appendNewElement("h2", z, `Reconnaissance`);
+			App.UI.DOM.appendNewElement("h2", z, `侦察`);
 			if (V.SecExp.buildings.secHub.upgrades.intel.sensors === 0) {
 				App.UI.DOM.appendNewElement("div", z,
-					makeLink("Install perimeter sensors",
+					makeLink("安装边界传感器",
 						5000,
 						"会增强侦察能力，但总部需要额外5名奴隶，并增加维护费。其余奴隶在处理犯罪时会更有效率。",
 						"sensors")
@@ -343,7 +343,7 @@ App.Mods.SecExp.secHub = (function() {
 				}
 			}
 
-			App.UI.DOM.appendNewElement("h2", z, `Readiness`);
+			App.UI.DOM.appendNewElement("h2", z, `准备状态`);
 			App.UI.DOM.appendNewElement("div", z, `你最多可以部署${App.Mods.SecExp.battle.deploySpeed()}个单位，目前有${App.Mods.SecExp.battle.activeUnits()}个活跃单位。`);
 			if (V.SecExp.buildings.secHub.upgrades.readiness.pathways === 0) {
 				App.UI.DOM.appendNewElement("div", z,
@@ -405,7 +405,7 @@ App.Mods.SecExp.secHub = (function() {
 			if (V.SecExp.core[variable] <= 20) {
 				text.push(`为 ${isSecurity ? "dangerously" : "very"} 低。`);
 			} else if (V.SecExp.core[variable] <= 40) {
-				text.push("is low.");
+				text.push("偏低。");
 			} else if (V.SecExp.core[variable] <= 60) {
 				text.push(`是 ${isSecurity ? "decent" : "average"}。`);
 			} else if (V.SecExp.core[variable] <= 80) {

@@ -42,7 +42,7 @@ App.UI.foodMarket.buyLinks = () => {
 	}
 
 	div.append(App.UI.DOM.generateLinksStrip(links));
-	div.append(` of food.`);
+	div.append(`的食物。`);
 
 	return div;
 };
@@ -88,7 +88,7 @@ App.UI.foodMarket.sellLinks = () => {
 	}
 
 	div.append(App.UI.DOM.generateLinksStrip(links));
-	div.append(` of food.`);
+	div.append(`的食物。`);
 
 	return div;
 };
@@ -123,7 +123,7 @@ App.UI.foodMarket.foodStorageUpgrades = () => {
 	const text = new SpacedTextAccumulator(div);
 	text.push(`你有可储存${massFormat(V.farmyardUpgrades.foodStorage * 1000)}食物的空间。任何产出但没有储存空间的粮食都会立即出售。`);
 	text.toParagraph();
-	text.push(`Buy an extra`);
+	text.push(`购买额外的`);
 	const costPerTon = Math.trunc((100 + (V.farmyardUpgrades.foodStorage / 10)));
 	const links = [];
 
@@ -145,7 +145,7 @@ App.UI.foodMarket.foodStorageUpgrades = () => {
 
 	text.push(App.UI.DOM.generateLinksStrip(links));
 
-	text.push(`of food storage.`);
+	text.push(`食物储存。`);
 
 	text.toChildren();
 	return div;
@@ -155,7 +155,7 @@ App.UI.foodMarket.main = () => {
 	const frag = new DocumentFragment();
 
 	if (V.useTabs === 0) {
-		frag.append(App.UI.DOM.makeElement("h2", "The Food Market"));
+		frag.append(App.UI.DOM.makeElement("h2", "食品市场"));
 	}
 
 	frag.append(
@@ -173,7 +173,7 @@ App.UI.foodMarket.main = () => {
 
 		div.append(
 			`如果你愿意，你可以将食品市场完全拆除，让你的市民自谋生路。`,
-			App.UI.DOM.makeElement("div", App.UI.DOM.link(`Dismantle`, () => {
+			App.UI.DOM.makeElement("div", App.UI.DOM.link(`拆除`, () => {
 				V.mods.food.market = false;
 				repX(forceNeg(8500), "food");
 				App.UI.reload();

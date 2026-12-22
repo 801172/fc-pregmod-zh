@@ -10,7 +10,7 @@ App.Events.recOrphanFemboy = class recOrphanFemboy extends App.Events.BaseEvent 
 	}
 
 	get eventName() {
-		return "Orphan Femboy";
+		return "孤儿女郎";
 	}
 
 	execute(node) {
@@ -22,7 +22,7 @@ App.Events.recOrphanFemboy = class recOrphanFemboy extends App.Events.BaseEvent 
 		r.push(`一封关于在弧区孤儿院举办“开放参观日”的邀请函出现在你的收件箱里，促使你在日程中腾出些时间前去看看。这家机构由一家活跃于众多自由城市的善意非营利组织运营，确实收容了不少孤儿（既有本地的，也有从旧世界的混乱中拯救出来的），在教育和为他们寻找新家方面做得非常出色。不过，考虑到时局如此，经营这里的人终究还是抱有一种……现实的态度。因此，为了让孤儿院维持下去，那些一直未被收养、直到成年的人会被卖为奴隶。在法律上，这种做法很容易安排，因为任何孤儿的生命债务都会随着年岁逐年累积，几乎自动就让他们超过了可被奴役的界限。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`知道等待自己的是什么，设施里的教师会相应地训练学生，并试图向即将年满十八岁的人灌输服从与接受。临时带到你面前的这个年轻人据说是个好学生，对课程也接受得很快。他至今未被收养的原因很明显——这个十八岁的少年身材相对矮小，面容又过于漂亮阴柔，无法吸引想给家里添个男孩的人。但对你来说，他正合用途。稍加训练，这个少年就会成为极好的扶她。你走近他，对这个即将成为奴隶的少年问了几句，发现他紧张但相当服从命令。为试探他的底线，你让他在原地立刻脱下裤子，露出他身上有一处一点也不小——他的阴茎。当你问他觉得自己成为扶她怎么样时，他起初哑口无言，在你逼视下才结结巴巴地说出，`);
+		r.push(`知道等待自己的是什么，设施里的教师会相应地训练学生，并试图向即将年满十八岁的人灌输服从与接受。临时带到你面前的这个年轻人据说是个好学生，对课程也接受得很快。他至今未被收养的原因很明显——这个十八岁的少年身材相对矮小，面容又过于漂亮阴柔，无法吸引想给家里添个男孩的人。但对你来说，他正合用途。稍加训练，这个少年就会成为极好的扶她。你走近他，对这个即将成为奴隶的少年问了几句，发现他紧张但相当服从命令。为试探他的底线，你让他在原地立刻脱下裤子，露出他身上有一处一点也不小——他的阴茎，那根坚硬的肉棒直挺挺地杵在那儿，带着一股湿漉漉的黏液，仿佛随时准备喷射。当你问他觉得自己成为扶她怎么样时，他起初哑口无言，在你逼视下才结结巴巴地说出，`);
 		r.push(Spoken(slave, `"我——呃，我会尽力的，${title.toLowerCase()}！"`));
 		r.push(App.UI.DOM.makeElement("span", `满意之后，你不再管他，并与一名管理员简短讨论，管理员将这名年轻人——或者更确切地说是扶他——的要价定为${cashFormat(1500)}。`, "note"));
 
@@ -32,7 +32,7 @@ App.Events.recOrphanFemboy = class recOrphanFemboy extends App.Events.BaseEvent 
 		const contractCost = 1500;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
@@ -86,8 +86,8 @@ App.Events.recOrphanFemboy = class recOrphanFemboy extends App.Events.BaseEvent 
 			slave.intelligence = random(-50, 50);
 			slave.career = "an orphan";
 			slave.fetish = "humiliation";
-			slave.behavioralQuirk = either("adores men", "adores women", "funny", "insecure");
-			slave.sexualQuirk = either("caring", "gagfuck queen", "strugglefuck queen", "tease", "unflinching");
+			slave.behavioralQuirk = either("爱慕男性", "爱慕女性", "funny", "insecure");
+			slave.sexualQuirk = either("caring", " gagfuck 皇后", "挣扎 皇后", "tease", "unflinching");
 			return slave;
 		}
 	}

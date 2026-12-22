@@ -34,7 +34,7 @@ App.Events.CMRESSCatLove = class CMRESSCatLove extends App.Events.BaseEvent {
 			App.Events.addParagraph(node, t);
 
 			t = [];
-			t.push(`${eventSlave.slaveName} ${himself}醒目地展示在图像底部猫人们的中央，他们全都仰望着你，脸上挂着大大的、充满崇拜的笑容，尖耳朵竖得高高的。明亮的金色色调让它看起来像宗教圣像，但环绕你的不是光环，而是两根结构复杂的基因管；尼斯科维茨博士和其他几位面容枯瘦的科学家面孔像天使一样悬浮在你周围。它制作得极其精良，甚至还镶嵌了几样闪闪发光的小东西，似乎是${eventSlave.slaveName}随手能找到的东西。`);
+			t.push(`${eventSlave.slaveName} ${himself}醒目地展示在图像底部猫人们的中央，他们全都仰望着你，脸上挂着大大的、充满崇拜的笑容，尖耳朵竖得高高的，几乎要戳到你的脸。明亮的金色色调让它看起来像宗教圣像，但环绕你的不是光环，而是两根结构复杂的基因管，管壁上还沾着黏液和血迹，仿佛刚刚从某个实验中取出；尼斯科维茨博士和其他几位面容枯瘦的科学家面孔像天使一样悬浮在你周围，他们的眼窝深陷，嘴角裂开，露出森白的牙齿，仿佛随时会扑过来撕咬你。它制作得极其精良，甚至还镶嵌了几样闪闪发光的小东西，似乎是${eventSlave.slaveName}随手能找到的东西，那些东西上还沾着干涸的体液，散发着腐臭的气味，让人作呕。`);
 			if (canTalk(eventSlave)) {
 				t.push(
 					Spoken(eventSlave, `"我，呃，想给你做点好东西，${title}……"`),
@@ -178,7 +178,7 @@ App.Events.CMRESSCatLove = class CMRESSCatLove extends App.Events.BaseEvent {
 				t.push(`心中充满了<span class="trust inc">安全感</span>和<span class="devotion inc">来自${his}心底的爱。</span>`);
 				addTrinket(`cat clay sculpture`, {name: eventSlave.slaveName, id:eventSlave.ID});
 			} else if (eventSlave.intelligence + eventSlave.intelligenceImplant > 35) {
-				t.push(`从 ${his} 手中接过画得漂亮的图片，用你的私钥一拧打开展示柜，把它放进去。${eventSlave.slaveName} 花了一会儿才反应过来发生了什么，然后惊愕地喵了一声，张开 ${his} 的嘴，又半喵了一声，结结巴巴地说。${canTalk(eventSlave) ? `"你——你真的那么喜欢吗，${title}？" ${He} 发出吱吱声，随后，泪水在 ${his} 眼角泛起，猛地扑上来，紧紧而温暖地环抱住你的腰。` : `Incapable of saying anything further, ${he} 只是猛地扑向你，紧紧抱住你，勒得你的肋骨几乎都要被挤碎，泪水在 ${his} 目光。`} ${He}心中充满了那种<span class="trust inc">安全感</span>和<span class="devotion inc">来自${his}心底的爱</span>，而这只源于真挚的爱慕。`);
+				t.push(`从 ${his} 手中接过画得漂亮的图片，用你的私钥一拧打开展示柜，把它放进去。${eventSlave.slaveName} 花了一会儿才反应过来发生了什么，然后惊愕地喵了一声，张开 ${his} 的嘴，又半喵了一声，结结巴巴地说。${canTalk(eventSlave) ?`"你——你真的那么喜欢吗，${title}？" ${He} 发出吱吱声，随后，泪水在 ${his} 眼角泛起，猛地扑上来，紧紧而温暖地环抱住你的腰。` : `Incapable of saying anything further, ${he} 只是猛地扑向你，紧紧抱住你，勒得你的肋骨几乎都要被挤碎，泪水在 ${his} 目光。`} ${He}心中充满了那种<span class="trust inc">安全感</span>和<span class="devotion inc">来自${his}心底的爱</span>，而这只源于真挚的爱慕。`);
 				addTrinket(`cat drawing`, {name: eventSlave.slaveName, id:eventSlave.ID});
 			} else {
 				t.push(`从 ${his} 手中接过手工纸做的心形，用私人钥匙一拧打开展示柜，把它放了进去。${eventSlave.slaveName} 看看你，看看展示柜，又看看你，然后突然放声大哭。`);

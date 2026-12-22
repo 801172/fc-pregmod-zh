@@ -1,0 +1,619 @@
+{"file": "src/004-base/facility.js", "text": "无法重建 JobIDMap：", "words": ["JobIDM"]}
+{"file": "src/arcologyBuilding/manufacturing.js", "text": "标准 Fuckdoll", "words": ["Fuckdo"]}
+{"file": "src/arcologyBuilding/shops.js", "text": "and eagerly beckons you to join. Your martial skill is well known, and he'并未失望。你're familiar with the forms, and join them seamlessly. Much later, when the exercise is done, the students are extremely", "words": ["becko", "classma", "discov", "eager", "exact", "exerci", "extreme", "famili"]}
+{"file": "src/arcologyBuilding/shops.js", "text": "and gives you a doubtful, questioning glance, politely asking whether you can join with credit to yourself, all without words. You nod and pick up the forms, having a basic familiarity with them. They", "words": ["aski", "cred", "doubtf", "familiari", "glan", "havi", "polite", "questioni"]}
+{"file": "src/data/dataUtils.js", "text": "assignMissingDefaults() 要求第 1 个位置的参数为对象", "words": ["assignMissingDefaul"]}
+{"file": "src/data/patches/patch.js", "text": "releaseID，但存档仍然不会", "words": ["release"]}
+{"file": "src/data/patches/patch.js", "text": "releaseID 2000 无法使用，跳过它并改用 2001", "words": ["release"]}
+{"file": "src/data/patches/releases/1259_genePoolRecord.js", "text": "将 V.genePool 从数组改为对象；添加 App.Entity.GenePoolRecord", "words": ["Enti", "GenePoolReco", "genePo"]}
+{"file": "src/data/patches/releases/1259_genePoolRecord.js", "text": "将 V.genePool 从数组改为对象", "words": ["genePo"]}
+{"file": "src/data/patches/releases/1260_incubatorTankIndices.js", "text": "添加 V.incubator.tanks 的索引，使其与 V.slaves 和 V.cribs 相匹配", "words": ["incubat", "slav"]}
+{"file": "src/data/patches/releases/1260_incubatorTankIndices.js", "text": "正在添加 V.incubator.tankIndices", "words": ["incubat", "tankIndic"]}
+{"file": "src/data/patches/releases/1262_HeroSlaveIDReassignment.js", "text": "英雄奴隶系统已重做，每个数据库都有自己的 ID 范围；这确保修复 V.heroSlavesPurchased 中的 ID", "words": ["heroSlavesPurchas"]}
+{"file": "src/data/patches/releases/1263_renameIncubatorUpgrades.js", "text": "在进一步推进设施改造工作之前，必须将 V.incubator.upgrade 移至 V.incubator.upgrades。", "words": ["incubat", "upgra", "upgrad"]}
+{"file": "src/data/patches/releases/1264_fixBrokenSerialization.js", "text": "一些旧存档错误地将 'undefined' 序列化为 '[ \"(revive:eval)\", \"undefined\" ]'", "words": ["revi", "undefin"]}
+{"file": "src/data/patches/releases/1265_fixSlavesBeingDetecedAsTankSlaves.js", "text": "从除 TankSlaveStates 之外的所有 HumanStates 中移除 incubatorSettings", "words": ["HumanStat", "TankSlaveStat", "incubatorSettin"]}
+{"file": "src/data/patches/releases/1267_fixEyeColorsInFetuses.js", "text": "若胎儿因 getGenePoolRecord() 中的错误而缺少眼睛颜色，则为其添加眼睛颜色", "words": ["getGenePoolReco"]}
+{"file": "src/data/patches/releases/1268_convertServantsQuarters.js", "text": "将 V.servantsQuarters 转换为对象", "words": ["servantsQuarte"]}
+{"file": "src/data/patches/releases/1269_consolidateDetachedSlaves.js", "text": "将已分离的奴隶移入 V.detached", "words": ["detach"]}
+{"file": "src/data/patches/releases/1270_consolidateVariables.js", "text": "将大多数临时变量移至 V.transistion", "words": ["transisti"]}
+{"file": "src/data/patches/releases/1280_fertKnownAndFriends.js", "text": "为 fertKnown 和 pregKnown 添加控制器，并添加展示政策", "words": ["fertKno", "pregKno"]}
+{"file": "src/data/patches/releases/1281_trinketDataRefactor.js", "text": "正在转换V.trinkets的数据结构", "words": ["trinkets"]}
+{"file": "src/data/patches/releases/1288_leakyProxy.js", "text": "移除从 ReportSlave 代理中泄漏的变量", "words": ["ReportSla"]}
+{"file": "src/data/patches/releases/1294_aiSpectrum.js", "text": "为 Stable Diffusion WebUI Forge - Neo 添加 Spectrum Integrated 加速选项。", "words": ["Diffusi", "Integrat", "Spectr", "Stab"]}
+{"file": "src/data/patches/releases/1296_aiAnimaAndShift.js", "text": "为 Stable Diffusion 添加 Anima 基础模型、Anima Turbo LoRA 开关、AI 自定义画师选项，以及 Shift（蒸馏 CFG 比例）配置。", "words": ["Diffusi", "Stab"]}
+{"file": "src/data/patches/releases/1302_originalArtPack.js", "text": "使用原始 NoX/Deepmurk 内嵌矢量包绘制奴隶（BaroqueDress 的作品就在那里）", "words": ["BaroqueDre", "Deepmu"]}
+{"file": "src/debugging/profileEvents.js", "text": "Passage 事件分析器", "words": ["Passa"]}
+{"file": "src/descriptions/officeDescription.js", "text": "你的阴蒂已经长大到可以用来fuck别人了，", "words": ["fuck"]}
+{"file": "src/descriptions/officeDescription.js", "text": "丰满的臀 cheeks", "words": ["chee"]}
+{"file": "src/endWeek/saChoosesOwnJob.js", "text": "<span class=\"job change\">decides to whore,</span> 因为做妓女比做公务员还要羞耻。", "words": ["decid"]}
+{"file": "src/endWeek/saChoosesOwnJob.js", "text": "<span class=\"job change\">decides to whore,</span> 因为妓女被肛交的次数比谁都多。", "words": ["decid"]}
+{"file": "src/endWeek/saChoosesOwnJob.js", "text": "<span class=\"job change\">heads to the streets</span> 尽情享受怀孕妓女所受到的关注。", "words": ["stree"]}
+{"file": "src/endWeek/saChoosesOwnJob.js", "text": "<span class=\"job change\">heads to the streets</span> 为周围明显怀孕的女性数量添砖加瓦。", "words": ["stree"]}
+{"file": "src/endWeek/saChoosesOwnJob.js", "text": "<span class=\"job change\">decides to be a whore,</span> 在这个开明的生态建筑中，一个奴隶能拥有的体面职位。", "words": ["decid"]}
+{"file": "src/endWeek/saDiet.js", "text": "Fuckdoll 服装配有易于连接的储精器，可以收集多余的精液。", "words": ["Fuckdo"]}
+{"file": "src/endWeek/saRecruitGirls.js", "text": "在fuck某人肛门时。", "words": ["fuck"]}
+{"file": "src/endWeek/saRecruitGirls.js", "text": "在fuck某人肛门时。", "words": ["fuck"]}
+{"file": "src/endWeek/saRelationships.js", "text": "更适合使用 strapon", "words": ["strap"]}
+{"file": "src/endWeek/saRules.js", "text": "从不满足，因为fuckpit里有这么多动作。", "words": ["fuckpit"]}
+{"file": "src/endWeek/saTakeClasses.js", "text": "tutorLessons 错误 未知技能", "words": ["tutorLesso"]}
+{"file": "src/endWeek/saWhore.js", "text": "effectiveWhoreClass 出错，对象：", "words": ["effectiveWhoreCla"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "<span class=\"red\">One of your menial slaves</span> 本周作为自由公民退休。", "words": ["meni", "slav"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "<span class=\"red\">One of your menial slaves</span> 本周作为自由公民退休。", "words": ["meni", "slav"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "<span class=\"red\">One menial slave</span> 本周由你拱顶城中的另一位奴隶主安排作为自由公民退休。", "words": ["meni"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "<span class=\"red\">One menial slave</span> 本周由你拱顶城中的另一位奴隶主安排作为自由公民退休。", "words": ["meni"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "Your middle class is <span class=\"red\">sexually frustrated</span> 并且宁愿住在别处。", "words": ["frustrat", "midd", "sexual"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "Your middle class is <span class=\"green\">sexually satiated</span> 而他们的幸福吸引着其他人。", "words": ["midd", "satiat", "sexual"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "Your upper class is <span class=\"red\">sexually frustrated</span> 并且宁愿住在别处。", "words": ["frustrat", "sexual"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "Your upper class is <span class=\"green\">sexually satiated</span> 而他们的幸福吸引着其他人。", "words": ["satiat", "sexual"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "Your millionaires are <span class=\"red\">sexually frustrated</span> 并且宁愿住在别处。", "words": ["frustrat", "millionair", "sexual"]}
+{"file": "src/endWeek/economics/arcmgmt.js", "text": "Your millionaires are <span class=\"green\">sexually satiated</span> 而他们的幸福吸引着其他人。", "words": ["millionair", "satiat", "sexual"]}
+{"file": "src/endWeek/economics/persBusiness.js", "text": "错误，dataGain 为 NaN", "words": ["dataGa"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "principle, though you choose the opposite; 你丰腴的身形表明有奴隶让你怀了孕，一个巨大的", "words": ["choo", "opposi", "princip", "thou"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "principle; 你丰腴的身形不仅暴露了你愿意被插入，还暴露了你的", "words": ["princip"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "breach of eugenics. Your citizens are <span class=\"red\">livid</span> 对你的行为感到不满，并呼吁你下台。", "words": ["brea", "citize", "eugeni"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "既然公众都知道你以优生学的名义怀有身孕，社会便视你为未来的承载者，并且 <span class=\"green\">celebrates</span> your contributions to society.", "words": ["celebrat", "contributio", "socie"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "principle, though you choose the opposite; 你丰腴的身形表明有奴隶让你怀了孕，一个巨大的", "words": ["choo", "opposi", "princip", "thou"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "principle; 你丰腴的身形不仅暴露了你愿意被插入，还暴露了你的", "words": ["princip"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "breach of the eugenics you are pushing for. Your citizens are <span class=\"red\">disgusted</span> 既因为你的身体，也因为你缺乏投入。", "words": ["brea", "citize", "disgust", "eugeni", "pushi"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "由于公众都知道你以优生学的名义怀有身孕，社会将你视为现代性的承载者，并且 <span class=\"green\">commends</span> your contributions to society.", "words": ["commen", "contributio", "socie"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "大多数显赫的女性所有者出于原则避免被插入，但你的生态建筑如此重视母性，以至于 <span class=\"green\">pleased</span> 与你拥抱青春期的荷尔蒙并怀上孩子的决定; 他们只能希望你继续怀孕。", "words": ["pleas"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "and got knocked up. Either way, the constant spread of rumors and doubts over your self-control make it <span class=\"red\">更难维护自己的声誉。</span>", "words": ["Eith", "consta", "contr", "doub", "knock", "rumo", "spre"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "大多数显赫的女性主人原则上都避免被插入，但你的生态建筑如此重视母性，因此它更 <span class=\"green\">pleased</span> 看重你的奉献，而非对你的", "words": ["pleas"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "principle, though you choose the opposite; 你丰腴的体态表明是一个奴隶让你怀了孕,", "words": ["choo", "opposi", "princip", "thou"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "principle; 你丰满的身材暴露了你愿意被插入的意愿,", "words": ["princip"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "making it <span class=\"red\">更难维护自己的声誉。</span>", "words": ["maki"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">frowns</span> 对于被一个前妓女掌管感到不满。", "words": ["frow"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">is mortified</span> 对于被一个沉迷性事的少年妓女掌管感到不满。", "words": ["mortifi"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">frowns</span> over being run by an ex-", "words": ["frow"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">frowns</span> 而不是由一名前帮派头目掌管，无论他们曾经多么强大。", "words": ["frow"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">dislikes</span> 被某个下三滥的恶棍经营着，无论多少 \"street cred\" they may have once held.", "words": ["dislik", "stre"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">dislikes</span> 被一个如此擅长挖掘秘密的人经营着，尤其是当他们过去曾为出价最高者做这种事时。", "words": ["dislik"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">dislikes</span> 被一个如此擅长挖掘秘密的人经营着，尤其是当他们只是图个乐子时。", "words": ["dislik"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">dislikes</span> 被一个对乐趣抱有如此鲁莽且破坏性想法的人经营着。", "words": ["dislik"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "You are actively starring in pornographic videos. While they are rather exclusive, <span class=\"red\">但仍有一些会泄露到公众之中,</span> harming your image.", "words": ["active", "exclusi", "harmi", "pornograph", "rath", "starri", "vide"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 关于你如何为国家的防御提供保障，新罗马的所有公民都应如此。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">strongly approves</span> 关于你的财富与繁荣，这些目标适合", "words": ["approv", "strong"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 关于你的年事渐长，这符合阿兹特克关于人民需要经验丰富的领导者的古老理想。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 关于你没有女班长作为顾问和助手。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 你依赖女班长作为顾问和助手。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">greatly disapproves</span> 你在战争艺术上的软弱。", "words": ["disapprov", "great"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 你未受过适当的战争艺术训练。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 拥有一位受过战争艺术训练的领袖。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 你强烈的军国主义和精锐雇佣兵，因为你的帝国征服传统将军事成功置于一切之上。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">strongly approves</span> 你的巨大财富与繁荣，这正是一位", "words": ["approv", "strong"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> of your poverty; 人们认为帝国统治者手头现金如此之少是完全不合适的，这显示出你统治的软弱。", "words": ["disapprov", "pover"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">greatly disapproves</span> of your weakness in combat. The core duty of any Imperial noble is to fight, and your failure to understand the art of war is an unacceptable weakness.", "words": ["Imperi", "comb", "disapprov", "failu", "great", "unacceptab", "understa", "weakne"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 你缺乏战争艺术的训练，因为战斗是任何帝国贵族的首要职责。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> of having a leader who is a capable warrior. Your strength in battle is proof of your indisputable right to rule.", "words": ["approv", "batt", "capab", "havi", "indisputab", "lead", "streng", "warri"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">strongly approves</span> 拥有琳琅满目的不同种族，这推进了古埃及世界主义性奴役的理想。", "words": ["approv", "strong"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 未能通过提供数量与你的声誉相称的公仆或俱乐部奴隶来促进文化发展。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 通过提供数量与你的声誉相称的公仆和俱乐部奴隶来促进文化发展。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 你的后宫规模太小，使你感到主人套房里的泄欲玩具或奴隶数量不足以匹配你的声誉。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 你的后宫规模使你感到，主人套房里的泄欲玩具和奴隶数量足以匹配你的声誉。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 由于你未能按照适当的帝国管理要求依靠一位女班长,", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 由于你按照适当的帝国管理要求依靠了一位女班长,", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "<span class=\"red\">disapproves</span> 由于你未能维持一名招募官来扩张中原王国,", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "<span class=\"green\">approves</span> 由于你维持了一名招募官来扩张中原王国,", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "and <span class=\"red\">disapproves</span> 因为您未能像正规帝国宫殿应有的那样配备一名贴身侍卫。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "and <span class=\"green\">approves</span> 因为您像正规帝国宫殿应有的那样配备了一名贴身侍卫。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 因为您缺少女仆和仆役，与您所谓的南方贵族身份不相称。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 因为您雇佣的家政工人数量。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 同时推崇战前复兴主义与奴役主义。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 同时推崇战前复兴主义与至上主义。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Society is in <span class=\"green\">awe</span> 凭借你那规模庞大的奴隶群。", "words": ["Socie"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Society is <span class=\"green\">impressed</span> 凭借你拥有的奴隶数量。", "words": ["Socie", "impress"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Society holds <span class=\"green\">great respect</span> 因为您拥有的奴隶数量。", "words": ["Socie", "respe"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 关于您拥有的奴隶数量。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">slightly approves</span> 关于您拥有的奴隶数量。", "words": ["approv", "slight"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Society finds it <span class=\"green\">strange</span> 以您这样的身份，却只拥有这么少的奴隶。", "words": ["Socie", "stran"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Society at large is <span class=\"green\">envious</span> 因为您在奴役方面拥有非凡的技能与才能。", "words": ["Socie", "envio"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">admires</span> 像您这样的专家级奴隶贩子。", "words": ["admir"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">appreciates</span> 像您这样技艺娴熟的奴隶贩子。", "words": ["appreciat"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">respects</span> 像您这样称职的奴隶贩子。", "words": ["respec"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Society is <span class=\"red\">disappointed</span> 关于您对奴隶行业缺乏了解。", "words": ["Socie", "disappoint"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">dislikes</span> your ignorance of slaving.", "words": ["dislik", "ignoran", "slavi"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Society experiences <span class=\"red\">secondhand embarrassment</span> 当它目睹你作为奴隶贩子的才能时。", "words": ["Socie", "embarrassme", "experienc", "secondha"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Society is <span class=\"red\">shocked and amused</span> 你是个如此笨手笨脚的奴隶贩子。", "words": ["Socie", "amus", "shock"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 你的强制绝育奴隶的政策，尤其是当这些政策扼杀了他们体内孕育的生命时。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\"> approves</span> 你的奴隶优生政策，让人们逐渐接受更彻底的优生学。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "你带到这个世上的孩子数量 <span class=\"green\">pleases</span> your citizens.", "words": ["citize", "pleas"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "You are on the Slave Shelter's public list of abusive slaveowners. Society <span class=\"red\">disapproves</span> 对你冒犯这样一家备受推崇的慈善机构。", "words": ["Shelt", "Socie", "abusi", "disapprov", "publ", "slaveowne"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "You are on the Slave Shelter's public list of abusive slaveowners. Your citizens find this hilarious, and <span class=\"green\">approve</span> 对你占了一群傻瓜的便宜。", "words": ["Shelt", "abusi", "appro", "citize", "hilario", "publ", "slaveowne"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "While they can't stop what happens to slaves outside of your arcology, they can <span class=\"red\">disapprove and protest</span> 你允许一个在精神与肉体上施虐的养牛场在你的生态建筑中设立分部。", "words": ["arcolo", "disappro", "happe", "outsi", "prote", "slav"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"green\">approves</span> 对你苛待奴隶婴儿的行为。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "The Societal Elite <span class=\"red\">strongly disapproves</span> 你为下层阶级创造了生育并出售婴儿的经济激励，从而阻碍了人们对你新社会的接受。", "words": ["Societ", "disapprov", "strong"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">strongly disapproves</span> 你为下层阶级创造了生育并出售婴儿的经济激励，从而阻碍了人们对你新社会的接受。", "words": ["disapprov", "strong"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">greatly despises</span> 你对奴隶婴儿的虐待。", "words": ["despis", "great"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "社会 <span class=\"red\">disapproves</span> 你对未来人口的虐待，阻碍了人们接受你的新社会。", "words": ["disapprov"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Your citizens <span class=\"red\">disapprove</span> 你对奴隶儿童的虐待。", "words": ["citize", "disappro"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Your cultural openness <span class=\"green\">helps your reputation,</span> 因为很少有公民对你宽容的做法有异议。", "words": ["cultur", "openne", "reputati"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "你要求非精英阶层缴纳额外税款或接受绝育的法律 <span class=\"red\">agitates</span> some of your citizens, but they don't matter. Only your <span class=\"green\">pleased</span> elite do.", "words": ["agitat", "citize", "matt", "pleas"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "你的政策通过新商业带来的蓬勃繁荣 <span class=\"green\">builds your reputation,</span> 因为几乎每个公民都有可满足其渴望的东西。", "words": ["buil", "reputati"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "你为保护残障人士所设立的保护措施 <span class=\"green\">adds to your reputation,</span> 因为每位公民最终都会发现自己能从中受益。", "words": ["reputati"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "你关于奴隶性欲的市场法规 <span class=\"red\">outrages</span> 你的公民寻求性奴隶，因为只有对性不感兴趣的奴隶可供选择。", "words": ["outrag"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "Some citizens <span class=\"red\">criticize</span> 你近期的决定，假设它们可能是用下半身而不是脑子做出的。", "words": ["citize", "critici"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "催情剂成瘾者神经质的本性导致一些市民 <span class=\"red\">distrust</span> you.", "words": ["distru"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "共有 <span class=\"red\">severe and devastating rumors</span> 关于你的传闻在生态建筑中扩散。", "words": ["devastati", "rumo", "seve"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "共有 <span class=\"red\">severe rumors</span> 关于你的传闻在生态建筑中扩散。", "words": ["rumo", "seve"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "共有 <span class=\"red\">bad rumors</span> 关于你的传闻在生态建筑中扩散。", "words": ["rumo"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "共有 <span class=\"red\">rumors</span> 关于你的传闻在生态建筑中扩散。", "words": ["rumo"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "共有 <span class=\"red\">minor rumors</span> 关于你的传闻在生态建筑中扩散。", "words": ["rumo"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "招待自由城市新闻网络会带来 <span class=\"green\">approval</span> 来自那些仍将新闻自由视为美德的人。", "words": ["approv"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "The Societal Elite <span class=\"red\">正在公开议论你的失败。</span> 安抚他们符合你的最佳利益。", "words": ["Societ"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "The Societal Elite <span class=\"red\">are avoiding you.</span> 重新赢得他们的好感是个好主意，除非你想就此消失。", "words": ["Societ", "avoidi"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "The Societal Elite <span class=\"red\">停止在你身边交谈。</span> 你也许该多考虑一下自己的行为。", "words": ["Societ"]}
+{"file": "src/endWeek/economics/reputation.js", "text": "The Societal Elite <span class=\"red\">对你的一些行为提出质疑。</span>", "words": ["Societ"]}
+{"file": "src/endWeek/events/retire.js", "text": "你输入一个命令，Fuckdoll 立刻", "words": ["Fuckdo"]}
+{"file": "src/endWeek/events/retire.js", "text": "你把 Fuckdoll 向后推到沙发上，并输入一条命令，强迫它进入桥式姿势。", "words": ["Fuckdo"]}
+{"file": "src/endWeek/events/retire.js", "text": "它的阴蒂被完全硬化，其前面的孔变得湿润并泛红。你骑在上面直到高潮，Fuckdoll 大量的液体为每一次摩擦动作增添淫荡的声音。", "words": ["Fuckdo"]}
+{"file": "src/endWeek/events/retire.js", "text": "它的阴茎被迫达到完美的硬度。它的管道已经被绑住，以防止任何不体面的污染，允许你骑在它上面直到你满意为止。当你完成后，Fuckdoll 被允许变软。它没有达到高潮。", "words": ["Fuckdo"]}
+{"file": "src/endWeek/player/prDiet.js", "text": "它也让人兴奋起来；<span class=\"change positive\">你的pussy不再那么干了。</span>", "words": ["pussy"]}
+{"file": "src/endWeek/player/prDrugs.js", "text": "你经常被侵扰着围绕着被粗暴对待的想法 <span class=\"libido inc\">围绕着被粗暴地fuck的想法所侵扰。</span>", "words": ["fuck"]}
+{"file": "src/endWeek/player/prDrugs.js", "text": "每天早晚，你都习惯<span class=\"coral\">把sag-B-gone按摩进乳房，</span>这虽然能自我满足，但似乎没有其他效果。", "words": ["gone"]}
+{"file": "src/endWeek/player/prHealth.js", "text": "催情药戒断的影响正在侵蚀你，促使你 <span class=\"health dec\">self-destructive behavior.</span>", "words": ["behavi", "destructi"]}
+{"file": "src/endWeek/player/prPregnancy.js", "text": "你的<span class=\"change positive\">pussy变得非常湿润。</span>", "words": ["pussy"]}
+{"file": "src/endWeek/reports/brothelReport.js", "text": "真的很喜欢fuck它们。", "words": ["fuck"]}
+{"file": "src/endWeek/reports/brothelReport.js", "text": "真的很喜欢fuck它们。", "words": ["fuck"]}
+{"file": "src/endWeek/reports/masterSuiteReport.js", "text": "<span class=\"fetish gain\">在经历了fuckpit中虐待狂的精致性虐待并多次达到高潮后，学会了受虐主义。</span>", "words": ["fuckpit"]}
+{"file": "src/endWeek/reports/masterSuiteReport.js", "text": "大量好斗的精子占据了这个fuckpit，渴望寻找任何未被占用、并且希望是肥沃的洞穴作为庇护所。", "words": ["fuckp"]}
+{"file": "src/endWeek/reports/masterSuiteReport.js", "text": "激烈的。你的奴隶几乎所有时间都在fuckpit里，一堆人在一起做爱。", "words": ["fuckpit"]}
+{"file": "src/endWeek/reports/masterSuiteReport.js", "text": "相对正常；奴隶们在fuckpit里闲荡时，想怎么互相取乐就怎么来。", "words": ["fuckpit"]}
+{"file": "src/endWeek/reports/masterSuiteReport.js", "text": "乳汁分泌如此之多，以至于fuckpit最底层变成了一池乳汁。", "words": ["fuckpit"]}
+{"file": "src/endWeek/reports/penthouseReport.js", "text": "fuck技能", "words": ["fuck"]}
+{"file": "src/endWeek/reports/personalAttention.js", "text": "你刚刚没心情去 fucking", "words": ["fucki"]}
+{"file": "src/events/debugEvent.js", "text": "（例如，\"App.Events.RESSMuscles\"）", "words": ["Even", "RESSMuscl"]}
+{"file": "src/events/Elites/pInsemination.js", "text": "as the machine pumps cum into you. Only once you've climaxed, and you look like you're nearly full-term, does the device stop pumping into you and you are allowed to right yourself. Slowly you waddle ", "words": ["Slow", "allow", "climax", "devi", "indiffere", "machi", "near", "penthou"]}
+{"file": "src/events/intro/acquisition.js", "text": "他们正在建造一个漂亮年轻 Shemale 妓女的马厩。其中几个还在这里。她们都对男性非常有吸引力，并且擅长取悦他们。", "words": ["Shema"]}
+{"file": "src/events/intro/acquisition.js", "text": "他们的私人奴隶都是Fuckdolls，一些被永久地包裹在先进乳胶服中的奴隶，被改造成活生生的性玩具。其中几个还在这里。", "words": ["Fuckdol"]}
+{"file": "src/events/intro/customizeSlaveTrade.js", "text": "一个 10th percent", "words": ["perce"]}
+{"file": "src/events/intro/customizeSlaveTrade.js", "text": "默认值 (Balanced)", "words": ["Balanc"]}
+{"file": "src/events/intro/genderIntro.js", "text": "面向偏爱带把女孩的《Free Cities》。", "words": ["Citi"]}
+{"file": "src/events/intro/introSummary.js", "text": "Catmod 模组", "words": ["Catm"]}
+{"file": "src/events/intro/pcAppearance.js", "text": "如果使用自定义头衔，请选择 Master 或 Mistress 来设定头衔的性别。请务必将你的 \"s\" 替换为 \"th\"，这样你的口齿不清头衔才能正确显示口齿不清效果。", "words": ["Mast", "Mistre"]}
+{"file": "src/events/intro/pcAppearance.js", "text": "怀孕进度（pregMood 在 24+ 周时生效）—— -2：不孕，0：未怀孕，1 - 42：怀孕中，43+：分娩中。", "words": ["pregMo"]}
+{"file": "src/events/nonRandom/pregnancyNotice.js", "text": "; Father: 你", "words": ["Fath"]}
+{"file": "src/events/nonRandom/daughters/pUndergroundRailroad.js", "text": "民众理解这项惩罚的必要性，尽管他们 <span class=\"reputation dec\">disturbed</span> 这样的事情竟然会发生在你的公寓里。幸存的奴隶们 <span class=\"trust dec\">terrified</span> 在示众时……但至少你可以确信，他们会记住辜负你的代价。", "words": ["disturb", "terrifi"]}
+{"file": "src/events/nonRandom/peacekeepers/pPeacekeepersInfluence.js", "text": "这个slutty的小性恶魔出现了。", "words": ["slutty"]}
+{"file": "src/events/nonRandom/rival/pHostageAcquisition.js", "text": "看看他们对我的胸和屁股做了什么！ They ruined them!", "words": ["ruin"]}
+{"file": "src/events/nonRandom/rival/pHostageAcquisition.js", "text": "离我远点，你这个疯子！ 自己创立宗教，亵渎神明！ You think yourself a proph-", "words": ["yourse"]}
+{"file": "src/events/nonRandom/rival/pRivalryActions.js", "text": "is essentially undamaged; 你面前还有艰巨的工作。", "words": ["essential", "undamag"]}
+{"file": "src/events/nonRandom/rival/pRivalryActions.js", "text": "Since you are not so uncouth as to, for example, help fund a coup attempt, you fund traditional acts of corporate sabotage, including hacking, slander, and actual, physical thievery. There are some <s", "words": ["actu", "attem", "corpora", "examp", "hacki", "includi", "physic", "pressu"]}
+{"file": "src/events/nonRandom/rival/pRivalryActions.js", "text": "Since you are not so uncouth as to, for example, help fund a coup attempt, you fund traditional acts of corporate sabotage, including hacking, slander, and actual, physical thievery. Unfortunately, yo", "words": ["Unfortunate", "actu", "attem", "behi", "corpora", "dama", "examp", "hacki"]}
+{"file": "src/events/nonRandom/rival/pRivalryActions.js", "text": "此选项之所以可用，是因为你拥有 <span class=\"skill player\">societal connections,</span> and will economically devastate your rival", "words": ["connectio", "devasta", "economical", "societ"]}
+{"file": "src/events/nonRandom/rival/pRivalryActions.js", "text": "此选项之所以可用，是因为你拥有 <span class=\"skill player\">military background,</span> 并会立即结束冲突，而不会奴役你的对手", "words": ["backgrou", "milita"]}
+{"file": "src/events/nonRandom/rival/pRivalryActions.js", "text": "此选项之所以可用，是因为你拥有 <span class=\"skill player\">your hacking mastery,</span> 并会立即结束冲突，有机会奴役你的对手", "words": ["hacki", "maste"]}
+{"file": "src/events/PE/peAssociatesPublicSlut.js", "text": "你也会拿起她留出来供想利用她当妓女的女士使用的新款 strapon，迫不及待地从盒子里撕下来。", "words": ["strap"]}
+{"file": "src/events/PE/peAssociatesPublicSlut.js", "text": "不过，你确实伸手去拿了一个专门为想使用他的妓女准备的新款 strapon，迫不及待地从盒子里撕下来。", "words": ["strap"]}
+{"file": "src/events/PE/UnderageConcubine.js", "text": "We're married! 而且相当乐意，谢谢！", "words": ["marri"]}
+{"file": "src/events/PESS/pessTiredCollectrix.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/PESS/pessTiredCollectrix.js", "text": "使用 strapon 进行 fuck", "words": ["strap"]}
+{"file": "src/events/RE/reAnalPunishment.js", "text": "你穿上了你惩罚尺寸的 strapon。", "words": ["strap"]}
+{"file": "src/events/RE/reBoomerang.js", "text": "While I wouldn'不能说我爱过他，但我觉得因为他所做的一切，我必须保护他们安全。我能'……我甚至不敢想，要是他们把我带走，我会落到什么下场。", "words": ["woul"]}
+{"file": "src/events/RE/reBoomerang.js", "text": "They said, since I'我臀部宽大，我'd be a 'buttslave'.", "words": ["buttsla"]}
+{"file": "src/events/RE/REBusyBrothel.js", "text": "妓院里性交易将免费的消息像野火一样传播开来。为了控制整天进出妓院的人群，必须采取安全措施，尽管随着时间的推移，人群逐渐减少。到上午中旬，所有提供的孔洞都被彻底地fuck过，只有那些热衷于这种事物的人才会留下来。到中午，妓院已经变成了真正的精液污水池，而且味道也像这样。尽管如此，免费的性交易是通往 <span class=\"reputation inc\">公众认可,</span> 的捷径，尽管你确实", "words": ["fuck"]}
+{"file": "src/events/RE/reCitizenHookup.js", "text": "暗示她的贞洁（pudicitia），也就是她的纯洁，若与像你这样有权势的人发生性关系，反而会有所增进。", "words": ["pudicit"]}
+{"file": "src/events/RE/reMilfTourist.js", "text": "来fuck我吧。会很有趣的！\"", "words": ["fuck"]}
+{"file": "src/events/RE/reNickname.js", "text": "uuli\", \"帕果帕果\", \"Samoan\", \"Savai", "words": ["Samo"]}
+{"file": "src/events/RE/reRelationshipAdvice.js", "text": "为了fuck你的屁股。\"", "words": ["fuck"]}
+{"file": "src/events/RE/reRelationshipAdvice.js", "text": "为了blow你。\"", "words": ["blow"]}
+{"file": "src/events/RE/reRelationshipAdvice.js", "text": "在公共场合fuck你。", "words": ["fuck"]}
+{"file": "src/events/RE/reRelationshipAdvice.js", "text": "为了成为你的bottom。\"", "words": ["bott"]}
+{"file": "src/events/RE/reRelationshipAdvice.js", "text": "为了fuck你。\"", "words": ["fuck"]}
+{"file": "src/events/RE/reRelationshipAdvice.js", "text": "fuck你的屁股。", "words": ["fuck"]}
+{"file": "src/events/RE/reRelativeRecruiter.js", "text": "fucking 你的其他奴隶", "words": ["fucki"]}
+{"file": "src/events/RE/reReputedDaughter.js", "text": "当他们得知发生了什么后，你的其他奴隶 <span class=\"devotion inc\"> glad that you'd protect them</span> 免遭诬陷，不过那些更叛逆的人觉得 <span class=\"defiant inc\"> 他们可以利用你的仁慈。</span>", "words": ["prote"]}
+{"file": "src/events/RE/reStandardPunishment.js", "text": "harness（ harness 通常翻译为“ harness ”，但此处可能指某种装备或装置，保留原词。）", "words": ["harne"]}
+{"file": "src/events/RE/incest/reSiblingRevenge.js", "text": "穿上 strapon，", "words": ["strap"]}
+{"file": "src/events/recETS/recetsDesperateBroodmother.js", "text": "t 生成一个真正的孩子，除非最低奴隶年龄为3岁或更小，否则 \"generateRelatedSlave\" 会抛出错误。然而，我们必须在这里创建一个带有代词的虚拟孩子，以便 IDE 和编译器", "words": ["generateRelatedSla"]}
+{"file": "src/events/RECI/butthole.js", "text": "淫荡地 flexing", "words": ["flexi"]}
+{"file": "src/events/RECI/butthole.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RECI/milf.js", "text": "成为fuckslave真的提升了我的自尊心。", "words": ["fuckslave"]}
+{"file": "src/events/RECI/milf.js", "text": "你刚刚fuck过的肛门。", "words": ["fuck"]}
+{"file": "src/events/RECI/orientation.js", "text": "给你 strapon 吸吮", "words": ["strap"]}
+{"file": "src/events/RECI/orientation.js", "text": "你的 strapon。", "words": ["strap"]}
+{"file": "src/events/RECI/orientation.js", "text": "你的 strapon。", "words": ["strap"]}
+{"file": "src/events/REFI/rePregnancy.js", "text": "使用 strapon", "words": ["strap"]}
+{"file": "src/events/REFI/rePregnancy.js", "text": "使用 strapon", "words": ["strap"]}
+{"file": "src/events/REFS/refsAntebellumArtifact.js", "text": "你被一位位于里士满以外的 arcology 拥有者联系，他的文化才刚刚开始成形。讽刺的是，尽管他的位置，他却对南北战争复兴主义毫无兴趣，而是在建立一个新的江户帝国。因此，他收购了许多邦联著名的物品并准备出售。其中一件物品尤其令人渴望：一把 Colt Model 1855 左轮手枪，罗伯特·E·李的私人佩枪，上面的定制雕刻表明了它的身份。", "words": ["arcolo"]}
+{"file": "src/events/REFS/refsEdoArtifact.js", "text": "你购买了这把古代的 katana 和 wakizashi，并将它们放在你的办公室中显眼的位置，乐于支持这位奇怪男子保护宫本墓地的高尚目标。访客们<span class=\"reputation inc\">面对真正的历史心生敬畏</span>，而你发现支持你复兴江户日本愿景的人越来越多。", "words": ["kata", "wakizas"]}
+{"file": "src/events/REFS/refsEdoArtifact.js", "text": "你购买了那把古老的 katana 和 wakizashi，开始联系你的江户复兴派人士，希望能找到一位配得上它们、并且愿意支付的武士大师...", "words": ["kata", "wakizas"]}
+{"file": "src/events/REFS/refsEgyptianArtifact.js", "text": "一位试图重现古埃及文化的生态建筑城（arcology）所有者（他的生态建筑城恰好位于开罗城外的沙漠之中）已经探索并洗劫了一系列墓葬，收集了大量文物。凭借他手中过剩的稀有文物，他愿意以一定的费用出让其他从全球各地获得的文物。他正在出售克利奥帕特拉的半身像，这件半身像最初是从安大略省附近一座濒临坍塌的博物馆海外购得，并经过了精心修复。毫无疑问，他开的价格过高，但这对你的新兴埃及社会来说可能是个福音。", "words": ["arcolo"]}
+{"file": "src/events/REFS/refsRomanArtifact.js", "text": "一群因地震而流离失所的意大利难民最近在试图寻找庇护所时，在一个新形成的峡谷中发现了一项具有历史意义的文物。这群绝望的人发现了传说中的尤利乌斯·凯撒的剑——克罗切亚·莫尔斯（Crocea Mors），也就是“黄死”。这个发现的消息是通过一位有志于自由城市考古的学者传给你的，他在护送他的佣兵枪杀了这组人之后，愿意将这件文物卖给他认为会尊重这一发现并妥善保存它的弧形城市：比如你的弧形城市。", "words": ["Croc"]}
+{"file": "src/events/reRecruit/orphanFemboy.js", "text": "gagfuck 皇后", "words": ["gagfu"]}
+{"file": "src/events/reRecruit/repoHousekeeper.js", "text": "$He曾是兄弟会房屋的管家和fuck玩具，后来被收债人收走并卖给了你。", "words": ["fuck"]}
+{"file": "src/events/RESS/ageDifferenceOldPC.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/ageDifferenceYoungPC.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/bondageGear.js", "text": "穿戴 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/bondageGear.js", "text": "穿戴 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/bondageGear.js", "text": "穿戴 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/coolerLockin.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/devotedVirgin.js", "text": "听到其他奴隶被fuck的声音，听起来真的很有趣。", "words": ["fuck"]}
+{"file": "src/events/RESS/devotedVirgin.js", "text": "了解到其他许多奴隶被fuck的样子，似乎让这显得非常有趣。", "words": ["fuck"]}
+{"file": "src/events/RESS/injectionsPlease.js", "text": "阴蒂增强？我知道我是个性奴，这是被fuck的地方，但我想给那些傲慢的婊子一个她们永远忘不了的教训。", "words": ["fuck"]}
+{"file": "src/events/RESS/injectionsPlease.js", "text": "肛门增大药物？如果每个人都一看到我就想fuck我的大屁股，我会非常高兴！", "words": ["fuck"]}
+{"file": "src/events/RESS/injectionsPlease.js", "text": "boob growth drugs？如果每个人都一看到我就立刻想到触摸和吸吮和与我丰满的 bimbo 乳房交配，我会非常高兴！", "words": ["grow"]}
+{"file": "src/events/RESS/languageLesson.js", "text": "“ strapon，天啊，\",", "words": ["strap"]}
+{"file": "src/events/RESS/languageLesson.js", "text": "“ strapon，天啊，\",", "words": ["strap"]}
+{"file": "src/events/RESS/meanGirls.js", "text": "在他们身上使用 strapon。", "words": ["strap"]}
+{"file": "src/events/RESS/milkgasm.js", "text": "你的 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/milkgasm.js", "text": "使用 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/milkgasm.js", "text": "使用 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/milkgasm.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/mindbrokenMorning.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/nightVisit.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/nightVisit.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/PAFlirting.js", "text": "\"哦不，我要被 fucking 到发疯了，\"", "words": ["fucki"]}
+{"file": "src/events/RESS/review/araAra.js", "text": "男人们排队付钱来fuck我！", "words": ["fuck"]}
+{"file": "src/events/RESS/review/birthdaySex.js", "text": "这根小阴茎非但不是劣势，反而印证了那句俗话 \"size doesn't matter\"是真实的。以令人印象深刻的灵巧，奴隶移动身体，使小阴茎头触碰到你阴道内的所有敏感部位。你甚至没有意识到，<span class=\"virginity loss\">you are no longer a virgin.</span>", "words": ["long", "matt", "virg"]}
+{"file": "src/events/RESS/review/birthdaySex.js", "text": "这根小阴茎足以证明那句俗话 \"size doesn't matter\" is true. With great skill, the slave moves so that the tiny glans touches many sensitive points inside your vagina. You hardly even realize it, but <span class=\"vir", "words": ["hard", "insi", "long", "matt", "poin", "reali", "sensiti", "touch"]}
+{"file": "src/events/RESS/review/confidentTanning.js", "text": "一路进入一个可fuck的乳房，并用手指照顾另一个。", "words": ["fuck"]}
+{"file": "src/events/RESS/review/desperatelyHorny.js", "text": "喷射的 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/review/desperatelyHorny.js", "text": "高潮来自 strapon 的震动，以及与贱人交配的愉悦。", "words": ["strap"]}
+{"file": "src/events/RESS/review/desperatelyHorny.js", "text": "高潮来自 strapon 的震动，以及肛交贱人的愉悦。", "words": ["strap"]}
+{"file": "src/events/RESS/review/desperateNull.js", "text": ", 拉上 strapon,", "words": ["strap"]}
+{"file": "src/events/RESS/review/gapedAsshole.js", "text": "在脸朝下即将被fuck时，感到一点点害怕。", "words": ["fuck"]}
+{"file": "src/events/RESS/review/hugelyPregnant.js", "text": "振动的 strapon,", "words": ["strap"]}
+{"file": "src/events/RESS/review/hugelyPregnant.js", "text": "振动的 strapon,", "words": ["strap"]}
+{"file": "src/events/RESS/review/hugelyPregnant.js", "text": "被粗暴地 fucking", "words": ["fucki"]}
+{"file": "src/events/RESS/review/hugelyPregnant.js", "text": "振动的 strapon,", "words": ["strap"]}
+{"file": "src/events/RESS/review/hugeNaturals.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/review/ignorantHorny.js", "text": "我现在非常需要，拜托撕掉我的贞操带并疯狂地fuck我。\"", "words": ["fuck"]}
+{"file": "src/events/RESS/review/ignorantHorny.js", "text": "你的 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/review/ignorantHorny.js", "text": "squirt 精液。", "words": ["squi"]}
+{"file": "src/events/RESS/review/ignorantHorny.js", "text": "dribble 射精。", "words": ["dribb"]}
+{"file": "src/events/RESS/review/implantInspection.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/review/likeMe.js", "text": "\"他们说要让你喜欢上我。当我问他们怎么做到时，他们说要你让我fuck我。\"", "words": ["fuck"]}
+{"file": "src/events/RESS/review/looseButtslut.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/review/millenary.js", "text": "你决定，奴隶的第1000次fuck应该代表性地展示性奴役。所以，你", "words": ["fuck"]}
+{"file": "src/events/RESS/review/millenary.js", "text": "穿上 strapon，", "words": ["strap"]}
+{"file": "src/events/RESS/review/objectifyingVisit.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/review/shiftDoorframe.js", "text": "hypertrophied 阴茎", "words": ["hypertrophi"]}
+{"file": "src/events/RESS/review/soreShoulders.js", "text": "穿上 strapon，", "words": ["strap"]}
+{"file": "src/events/RESS/review/transitionAnxiety.js", "text": "被用 strapon 进行性交，", "words": ["strap"]}
+{"file": "src/events/RESS/review/transitionAnxiety.js", "text": "穿上 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/review/unhappyVirgin.js", "text": "戴上 strapon 并", "words": ["strap"]}
+{"file": "src/events/RESS/review/usedWhore.js", "text": "因高潮颤抖并取下你的 strapon", "words": ["strap"]}
+{"file": "src/events/RESS/review/wetDreams.js", "text": "hypertrophied 阴茎", "words": ["hypertrophi"]}
+{"file": "src/events/RESS/review/wetDreams.js", "text": "hypertrophied 阴茎", "words": ["hypertrophi"]}
+{"file": "src/events/RESS/review/wetDreams.js", "text": "hypertrophied 阴茎。", "words": ["hypertrophi"]}
+{"file": "src/events/RETS/reBoobCollision.js", "text": "穿上 strapon，", "words": ["strap"]}
+{"file": "src/events/RETS/reBoobCollision.js", "text": "穿上 strapon，", "words": ["strap"]}
+{"file": "src/events/RETS/reCockmilkInterception.js", "text": "相当 modest cock,", "words": ["mode"]}
+{"file": "src/events/RETS/reCockmilkInterception.js", "text": "怪物 erecting 招手", "words": ["erecti"]}
+{"file": "src/events/RETS/reIncestuousNursing.js", "text": "你 complacently.", "words": ["complacent"]}
+{"file": "src/events/RETS/reIncestuousNursing.js", "text": "\"W-we是你的fuckslaves，甜心，\"", "words": ["fuckslav"]}
+{"file": "src/events/RETS/reRepressedAnalVirgin.js", "text": "你的 strapon 是", "words": ["strap"]}
+{"file": "src/events/RETS/reSadisticDescription.js", "text": "\"你这个可悲的小贱人。你的鸡鸡现在不硬了吧？你再也不会fuck任何人了，贱人。\"", "words": ["fuck"]}
+{"file": "src/events/RETS/reSadisticDescription.js", "text": "\"你这个愚蠢的贱人。可惜你从来没上过学，也许你本可以学到一些东西，而不是沦为一个fuck奴隶。\"", "words": ["fuck"]}
+{"file": "src/events/scheduled/seCoursing.js", "text": "规则已经向野兔们解释清楚了：如果他们能不被释放出来的lurchers抓住并强奸，成功到达广场的另一边，他们就会被释放。", "words": ["lurchers"]}
+{"file": "src/events/scheduled/seIndependenceDay.js", "text": "然而，这样做会显得多余，除非提到攻击结果的几句话（即列出死亡或被俘的攻击者数量（可能为#result4）和死亡士兵的数量，以及几个可能的选项（可能为#result5）；竖立一座雕像或类似的东西来纪念他们，如果已经有一座雕像则将其添加上去，为他们的家庭提供支持。此外，造成的经济损失，V.保镖是否死亡或只是受伤，如果受伤，伤势有多严重。最后，一封结束信息，说明PC希望如何应对（可能为#result6）", "words": ["result"]}
+{"file": "src/events/scheduled/seNicaeaCouncil.js", "text": "在第二个问题上，有支持圣洁卖淫、神圣的公共妓女以及纯粹私人后宫的倡导者。无论最终决定如何，Chattel Religionism都将一如既往地支持并鼓吹奴隶们扮演所有这些角色。这一决定对Chattel Religionist公民的影响将至关重要。问题是，教义是否应当鼓励自由人去嫖娼、与公共妓女发生关系，还是购买并拥有自己的性奴隶，甚至尊重那些拥有大批后宫的权贵？奴隶们在被强调的任务上的表现效率将因", "words": ["Chatt"]}
+{"file": "src/events/schools/resFailure.js", "text": "$He 是 The Cattle Ranch 一家失败的地方牧场赠送给你的珍贵种公牛。", "words": ["Catt"]}
+{"file": "src/facilities/ads.js", "text": "你的 <span class=\"green\">reputation</span> 因此略有上升。", "words": ["reputati"]}
+{"file": "src/facilities/ads.js", "text": "你的 <span class=\"red\">reputation</span> 因此略有下降。", "words": ["reputati"]}
+{"file": "src/facilities/arcade/arcade.js", "text": "你决定本周将最不受欢迎的囚犯转化为标准的Fuckdoll。", "words": ["Fuckdo"]}
+{"file": "src/facilities/arcade/arcade.js", "text": "游戏厅有自动的 Fuckdollification 功能，你可以在每周结束时决定将你最不受欢迎的奴隶进行转换。", "words": ["Fuckdollificati"]}
+{"file": "src/facilities/brothel/brothelAssignmentScene.js", "text": "\"其他奴隶告诉我，那里的妓女整天整夜都被fuck入肛门。听起来挺好玩的。\"", "words": ["fuck"]}
+{"file": "src/facilities/brothel/brothelAssignmentScene.js", "text": "\"其他奴隶告诉我，那里的妓女整天整夜都被fuck入肛门。听起来挺好玩的。\"", "words": ["fuck"]}
+{"file": "src/facilities/dairy/dairy.js", "text": "The milking machines are fascinating: 它们被包裹在装饰性雕刻中，使奴隶们看起来仿佛被中国传统描绘的狮子、熊和龙所拥抱。", "words": ["fascinati", "machin", "milki"]}
+{"file": "src/facilities/dairy/dairy.js", "text": "looks like a medical facility at first glance. Transformation is just as much a priority as production: 这里就有手术和药物注射机器。", "words": ["Transformati", "facili", "glan", "medic", "priori", "producti"]}
+{"file": "src/facilities/dairy/dairy.js", "text": "is comfortable and well-kept. While designed for towering cows, accommodations for large udders allow even the shortest of cattle to make use of the machinery; 即使它们需要帮助才能到达。", "words": ["accommodatio", "catt", "comfortab", "design", "machine", "shorte", "toweri", "udde"]}
+{"file": "src/facilities/farmyard/food/food.js", "text": "App.Facilities.Farmyard.foodSell() 被传入的食物数量超过了可用食物量。", "words": ["Faciliti", "Farmya", "foodSe"]}
+{"file": "src/facilities/farmyard/food/food.js", "text": "App.Facilities.Farmyard.foodBuy() 被传入的数量大于 App.Facilities.Farmyard.foodStorageAvailable()", "words": ["Faciliti", "Farmya", "foodB", "foodStorageAvailab"]}
+{"file": "src/facilities/masterSuite/masterSuite.js", "text": "然而，套房真正的焦点是这个fuckpit。这个位于地板中央的阶梯式凹陷处", "words": ["fuckp"]}
+{"file": "src/facilities/masterSuite/masterSuite.js", "text": "其中大多数人都无法摆脱（或无法逃脱）正常的机器挤奶，因此每当有人触碰他们时，他们那柔软、充满的乳房就会喷出乳汁。最底层的fuckpit是一个乳池。", "words": ["fuckpit"]}
+{"file": "src/facilities/masterSuite/masterSuite.js", "text": "里面有几个看起来很孤独的性玩具，被靠垫远远地 outnumber 了。", "words": ["outnumb"]}
+{"file": "src/facilities/masterSuite/masterSuite.js", "text": "舒适，配有大量易于清洁的皮革以及充足的器具、玩具和润滑剂，让与bimbo奴隶的性爱尽可能有趣。", "words": ["bimbo"]}
+{"file": "src/facilities/penthouse/HGSelect.js", "text": "/Consort; 在履行正常首席女奴职责之外，还负责侍奉和提供慰藉", "words": ["Conso"]}
+{"file": "src/facilities/penthouse/managePenthouse.js", "text": "厨房使用了可以通过肛交奴隶的dildo吸收的药物，这些dildo会射出药品。", "words": ["dildo"]}
+{"file": "src/facilities/pit/fights/0_nonLethalRandom.js", "text": "这 depraved 的场面。", "words": ["deprav"]}
+{"file": "src/facilities/pit/fights/0_nonLethalRandom.js", "text": "这 depraved 的场面。", "words": ["deprav"]}
+{"file": "src/facilities/pit/fights/0_nonLethalRandom.js", "text": "这 depraved 的场面。", "words": ["deprav"]}
+{"file": "src/facilities/pit/fights/0_nonLethalRandom.js", "text": "这 depraved 的场面。", "words": ["deprav"]}
+{"file": "src/facilities/pit/fights/0_nonLethalRandom.js", "text": "这 depraved 的场面。", "words": ["deprav"]}
+{"file": "src/facilities/surgery/surgeryPassageUpper.js", "text": "%ADJ %NOUN，%VOLUME CCs，会填满 %ACUP。", "words": ["VOLU"]}
+{"file": "src/gui/Encyclopedia/encyclopediaBeingInCharge.js", "text": "你的<span class='reputation inc'>声望</span>当然已经相当可观了。侧边栏中记录的<span class='reputation inc'>声望</span>特指你作为奴隶主的<span class='reputation inc'>声望</span>。可以通过一些奢侈的行为来提升它，以展示你的慷慨和奢华。一些随机事件可以增加它，但提升你<span class='r", "words": ["arcolo"]}
+{"file": "src/gui/Encyclopedia/encyclopediaBeingInCharge.js", "text": "随着你的<span class='reputation inc'>声望</span>的发展，你可能会有机会引导你 arcology 社会的未来。成功做到这一点将反过来增加你的<span class='reputation inc'>声望</span>，这将使你能够进一步塑造社会。妥善管理社会的发展将对你的<span class='reputation inc'>声望</span>产生递归效应，并可", "words": ["arcolo"]}
+{"file": "src/gui/Encyclopedia/encyclopediaBeingInCharge.js", "text": "]), `Overall, consumer drugs are weaker by comparison as a trade off for the improved health benefits. This does not mean they are necessarily worse, however; 它们见效更慢，但更稳定，并且能在奴隶级注射剂已不再合理的时候继续发挥其益处。`],", "words": ["Overa", "benefi", "comparis", "consum", "heal", "howev", "improv", "necessari"]}
+{"file": "src/gui/Encyclopedia/encyclopediaFacilites.js", "text": "我是 Val Banaszewski，我是 FCHW 的乳制品及乳制品相关主题的撰稿人。那么，我为什么这么做，你又为什么应该关注呢？人类的母乳永远不可能像", "words": ["Banaszews"]}
+{"file": "src/gui/Encyclopedia/encyclopediaFacilites.js", "text": "Free Cities Husbandry Weekly, 2032 年 2 月 2 日", "words": ["Citi", "Husband", "Week"]}
+{"file": "src/gui/Encyclopedia/encyclopediaFetish.js", "text": "升级为可来回运动的 strapon、 strapon 药物分配器升级、肛交配件，并成为 painal queen。", "words": ["pain", "strap"]}
+{"file": "src/gui/Encyclopedia/encyclopediaFetish.js", "text": "或如果已有特殊体质则移除这些缺陷。有阴道的屁股奴隶喜欢佩戴贞洁带，所有屁股奴隶都喜欢臀部增强和肛门 rejuvenation 手术。屁股奴隶不介意缺乏荷尔蒙女性化。这种癖好会增加对 XY 的吸引力。", "words": ["rejuvenati"]}
+{"file": "src/gui/Encyclopedia/encyclopediaFetish.js", "text": "升级为阴茎形状的食品分配器、精液饮食，以及成为被 gagfuck 的女王。", "words": ["gagfu"]}
+{"file": "src/gui/Encyclopedia/encyclopediaFetish.js", "text": "gagfuck 皇后", "words": ["gagfu"]}
+{"file": "src/gui/Encyclopedia/encyclopediaFutureSocities.js", "text": "它由四到五个社会阶层组成: 奴隶、低等公民、精选奴隶、精英公民，以及社会精英: a group of individuals with vast connections and wealth attracted by the promises of a society built around them. Low class citizens are encouraged to face test", "words": ["arou", "attract", "citize", "connectio", "encourag", "faili", "individua", "promis"]}
+{"file": "src/gui/Encyclopedia/encyclopediaGuide.js", "text": "在你掌握了基础之后，它会大大加快进度，但现在先把它关掉; it's easy to miss a lot of stuff if you set it up without a bit of experience. Go through your girls one by one and experiment with their options, but anyone who's <span c", "words": ["Accepti", "anyo", "experien", "experime", "optio", "throu", "witho"]}
+{"file": "src/gui/Encyclopedia/encyclopediaGuide.js", "text": "隐藏 SecExp 详情", "words": ["SecE"]}
+{"file": "src/gui/Encyclopedia/encyclopediaGuide.js", "text": "与大多数其他未来社会不同，优生学极大地改变了游戏的基调和机制。在尝试优生学之前，建议先熟悉《Free Cities》以及未来社会的整体玩法。本指南将帮助你了解启用优生学时涉及的一些机制差异。", "words": ["Citi"]}
+{"file": "src/gui/Encyclopedia/encyclopediaGuide.js", "text": "通过将影响力授予社会精英，你可以加入他们，但代价是失去对你的弧ology的控制。与其他未来社会不同，当你接受优生学时，你将把对自身弧ology的绝对控制权让渡给社会精英。作为交换，他们通过自己的人脉为你提供显著的增益，包括弧ology升级和医疗程序的折扣、债务保护，以及提前接触先进技术如克隆和器官植入。", "words": ["ology"]}
+{"file": "src/gui/Encyclopedia/encyclopediaGuide.js", "text": "社会精英也充当你的 <strong>Barons</strong>; 从机制角度来看，它们的作用方式大致相同。", "words": ["Baro"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "— St. Croix, Marianne，《数字货币：综述》，", "words": ["Marian"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "请扩充这段内容。我不擅长写设定。—— DCoded", "words": ["DCod"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "如果你想得到简单的建议，那就是：在自由城市中，裸背fuck你的奴隶，但如果你去旧世界，记得戴套。", "words": ["fuck"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "— 托尔斯泰因， Jens Learned,", "words": ["Learn"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "与许多传统畜牧术语一样，“gingering”一词在自由城市中的含义正慢慢偏离其在旧世界的原始定义。在畜牧业中，尤其是马匹养殖中，gingering 是一种几近绝迹的做法：将一种刺激性化合物（传统上为姜，因此得名）置入动物身体的某个孔洞内，通常是肛门，目的是让动物因不适而高抬脚步、精神抖擞，总体上表现得精力充沛。尽管有时会在展示和比赛中使用，但通常的用途是让动物在出售时显得更有价值。", "words": ["gingeri"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "有时也会采用更传统的 gingering 方法。许多新奴隶在给予肛门刺激物以缓解不适区域时，自然会露出臀部。奴隶市场的新手可能会误以为这是性放纵，但很少有经验丰富的经纪人会被误导，这也是为什么很少有经验丰富的经纪人真正反对 gingering。", "words": ["gingeri"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "嗯，好的。我的名字是Candace Ass，我20岁，我是Petal这里的一名奴隶妓女。嗯，还有什么？", "words": ["Canda"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "如果你在我说话的时候狠狠地fuck我，可以吗？我，呃，现在脑子一片空白，根本没法思考。我想我也可以含着——但那样我就没法说话了？这里，求求你，快点插进来——哦，好，好！对，就是这样！呃……是的。[咯咯笑]感觉舒服多了，谢谢你！", "words": ["fuck"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "呃，我不能谈论这个？但，呃，她当然和我发生了关系。这不是什么大秘密。大多数服用了药物并接受过训练的性奴隶都需要性，非常多。所以如果我们只服务一个人，我们就得乞求。在这里工作很舒服，我不需要经常乞求。哦！而且这也是 Mistress 选中我的名字和风格的时候。因为我的皮肤非常白皙，我的肛门被漂白成粉色，我就是粉色！粉色的头发，粉色的嘴唇，粉色的指甲，粉色的项圈，粉色的高跟鞋，粉色的屁股。糖果臀！", "words": ["Mistre"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "是的，先生，我的妻子Perseverance。她在那儿，先生，在广场的另一边。就是那个穿着和我一样的人。她的乳房更大，但目前并没有怀孕。[指向]", "words": ["Perseveran"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "求求你，先生！求你 fucking 我，先生！", "words": ["fucki"]}
+{"file": "src/gui/Encyclopedia/encyclopediaLore.js", "text": "我明白了。奴隶，我想了解更多关于弧形建筑群的事情。你将陪同我参观它。如果你在参观过程中回答我的问题，当你的项圈需要时，我会fuck你。", "words": ["fuck"]}
+{"file": "src/gui/Encyclopedia/encyclopediaMods.js", "text": "本版本游戏包含若干可选模组和 Pregmod 专属功能。欲了解更多信息，请选择下方具体条目：", "words": ["Pregm"]}
+{"file": "src/gui/Encyclopedia/encyclopediaMods.js", "text": "Initially the force will not be very profitable, but once it expands, it can become so. The speed at which this happens, and the degree of profitability, depends both on your orders to the force and t", "words": ["Barrac", "Initial", "acti", "assistan", "beco", "corporati", "degr", "depen"]}
+{"file": "src/gui/Encyclopedia/encyclopediaMods.js", "text": "表示弧ology的安全程度，市民在街头被刺杀、杀害或被抢劫的可能性，以及更广泛的问题，如危险的政治组织、恐怖组织等。它会影响许多方面，但其主要任务是应对", "words": ["ology"]}
+{"file": "src/gui/Encyclopedia/encyclopediaMods.js", "text": "弧ology所有者", "words": ["ology"]}
+{"file": "src/gui/Encyclopedia/encyclopediaObtainingSlaves.js", "text": "这些奴隶中的大多数是由 /d/ 上的匿名网友提交到游戏中的。如果你想提交奴隶以加入游戏，可以在 GitGud 开发站点进行。", "words": ["GitG"]}
+{"file": "src/gui/Encyclopedia/encyclopediaRAActivationEditor.js", "text": "一种特殊的布尔型 getter，用于检查奴隶是否具有给定的指派", "words": ["gett"]}
+{"file": "src/gui/Encyclopedia/encyclopediaSlaveFlaws.js", "text": "gagfuck 皇后", "words": ["gagfu"]}
+{"file": "src/gui/Encyclopedia/encyclopediaSlaveLeaders.js", "text": "我的名字是Danni Diemen，今天我来谈谈自由城市中最漂亮的女孩。没错，DJ们！当一个奴隶婊子说，“亲爱的，我不是那种女孩”，她在撒谎。她是个奴隶，她就是那种女孩！所以，随你的便吧。", "words": ["Diem"]}
+{"file": "src/gui/Encyclopedia/encyclopediaSlaveQuirks.js", "text": ", 而且每个奴隶可以拥有两种怪癖 (一种性怪癖和一种行为怪癖), just like flaws. Quirks may appear randomly, but the most reliable way to give slaves quirks is to soften flaws.", "words": ["Quir", "appe", "quir", "random", "reliab", "slav", "soft"]}
+{"file": "src/gui/Encyclopedia/encyclopediaSlaveRelationships.js", "text": "《Free Cities》中的所有关系都是一对一的，这是 Twine 的限制。", "words": ["Citi"]}
+{"file": "src/gui/Encyclopedia/encyclopediaX-SeriesArcology.js", "text": "毒品fuck机器：", "words": ["fuck"]}
+{"file": "src/gui/Encyclopedia/encyclopediaX-SeriesArcology.js", "text": "恭喜您购买 Caduceus 型号远程手术单元。这是奴隶外科改造领域的终极之作。", "words": ["Caduce"]}
+{"file": "src/gui/Encyclopedia/encyclopediaX-SeriesArcology.js", "text": "用户手册，远程手术单元型号‘Caduceus’", "words": ["Caduce"]}
+{"file": "src/gui/mainMenu/AlphaDisclaimer.js", "text": "这是一个alpha版本。", "words": ["alpha"]}
+{"file": "src/gui/options/options.js", "text": "Catmod 目前是", "words": ["Catm"]}
+{"file": "src/gui/options/options.js", "text": "这将启用一个选项，可将奴隶导出为奴隶机器人（PNG角色卡），兼容SillyTavern，用于基于LLM的角色扮演。该功能可在“记录”标签页中使用。角色卡可以重新导入Free Cities游戏。", "words": ["SillyTave"]}
+{"file": "src/gui/options/options.js", "text": "这将在奴隶互动中启用聊天标签页。它使用你选择的 LLM OpenAPI 端点。（不要使用 OPENAI，使用 Oobabooga、KoboldCPP 等）", "words": ["KoboldC", "OPEN", "Oobaboo", "OpenA"]}
+{"file": "src/gui/options/options.js", "text": "兼容 OpenAI 的自托管端点网址。", "words": ["Open"]}
+{"file": "src/gui/options/options.js", "text": "允许一个足够大的阴蒂来评估true in canPenetrate()", "words": ["canPenetra"]}
+{"file": "src/gui/options/options.js", "text": "canPenetrate() 最初是按拥有阴茎来构建的，所以没有阴茎时并非所有场景都说得通。还可能导致尴尬的怀孕。", "words": ["canPenetra"]}
+{"file": "src/gui/options/options.js", "text": "如果 Deepmurk 服装的美术尚未被报告，请在控制台记录", "words": ["Deepmu"]}
+{"file": "src/gui/options/options.js", "text": "这将允许在规则助手的成长目标设置器中使用 JavaScript 表达式。", "words": ["JavaScri"]}
+{"file": "src/gui/options/stableDiffusionInstallationGuide.js", "text": "Stable Diffusion LoRA 安装指南", "words": ["Diffusi", "Stab"]}
+{"file": "src/gui/options/stableDiffusionInstallationGuide.js", "text": "ComfyUI 安装指南", "words": ["Comfy"]}
+{"file": "src/gui/options/stableDiffusionInstallationGuide.js", "text": "ComfyUI 安装指南", "words": ["Comfy"]}
+{"file": "src/gui/options/stableDiffusionInstallationGuide.js", "text": "ComfyUI 自定义工作流指南", "words": ["Comfy"]}
+{"file": "src/gui/options/stableDiffusionInstallationGuide.js", "text": "ComfyUI 自定义工作流指南", "words": ["Comfy"]}
+{"file": "src/interaction/prostheticConfig.js", "text": "附加 \"Kraken\" 战斗附肢", "words": ["Krak"]}
+{"file": "src/interaction/slChat.js", "text": "⚠️ AI 响应无效！请检查你的自托管 LLM 后端（Ooobabooga、KBCPP）以及你的 IP 地址/权限", "words": ["Ooobaboo"]}
+{"file": "src/interaction/slChat.js", "text": "⚠️ 连接 AI 出错！⚠️ 请检查你的自托管 LLM 后端（Ooobabooga、KBCPP）以及你的 IP 地址/权限", "words": ["Ooobaboo"]}
+{"file": "src/interaction/universalRules.js", "text": "Charlotte Bettysdóttir 和 Daniel Bettysson", "words": ["Bettyss", "Charlot", "Dani"]}
+{"file": "src/interaction/universalRules.js", "text": "Charlotte Smith-Jones 和 Daniel Smith-Jones", "words": ["Charlot", "Dani"]}
+{"file": "src/interaction/universalRules.js", "text": "Charlotte Smith Jones 和 Daniel Smith Jones", "words": ["Charlot", "Dani"]}
+{"file": "src/interaction/universalRules.js", "text": "Charlotte Jones Smith 和 Daniel Jones Smith", "words": ["Charlot", "Dani"]}
+{"file": "src/interaction/main/mainLinks.js", "text": "和 Consort", "words": ["Conso"]}
+{"file": "src/interaction/main/mainLinks.js", "text": "和 Consort", "words": ["Conso"]}
+{"file": "src/interaction/main/walkPast.js", "text": "一起服用他们的药物；他们选择了挨着彼此的fuckmachines并", "words": ["fuckmachines"]}
+{"file": "src/interaction/main/walkPastList.js", "text": "仅供测试使用，此页面列出或可以生成所有“走过”场景。“Vagina”如果没有阴道，将使用肛门。", "words": ["Vagi"]}
+{"file": "src/interaction/policies/breederProposal.js", "text": "Then why waste our time? You disappoint us, but don't worry; 你很快就会怀上孩子的。", "words": ["disappoi"]}
+{"file": "src/interaction/policies/breederProposal.js", "text": "我们已阅读你的提案，并提出以下条件: You are not well liked among us, and your medical records show you are quite capable of carrying a child. If you will carry our children, we will grant your proposal, otherwise, lea", "words": ["capab", "carryi", "childr", "medic", "otherwi", "propos", "recor"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "putOnLap反应测试2", "words": ["putOnLap"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "putOnLap反应测试3", "words": ["putOnLap"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "getOffLap 反应测试 2", "words": ["getOffL"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "getOffLap 反应测试 3", "words": ["getOffL"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "bringInFeline反应测试 1", "words": ["bringInFeline"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "bringInFeline反应测试 2", "words": ["bringInFeline"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "bringInFeline反应测试 3", "words": ["bringInFeline"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "bringInFeline反应测试 4", "words": ["bringInFeline"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "pullUpDress反应测试 2", "words": ["pullUpDress"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "pullUpDress反应测试 3", "words": ["pullUpDress"]}
+{"file": "src/interaction/useSlave/useSlaveText.js", "text": "pullUpDress反应测试 4", "words": ["pullUpDress"]}
+{"file": "src/js/displayVariables.js", "text": "<h1>Story $variables (<code>State.variables</code>):</h1><p><em>不 $variables currently set…</em></p>", "words": ["current", "variabl"]}
+{"file": "src/js/extendedFamilyModeJS.js", "text": "与 slave1 的关系（即，如果 slave2 是 slave1 的[\"女儿\"]", "words": ["slave"]}
+{"file": "src/js/findSlave.js", "text": "(输入其出身或过去职业的片段，例如, \"shelter\" or \"lawyer\")", "words": ["lawy", "shelt"]}
+{"file": "src/js/ibcJS.js", "text": "无法直接访问V.genePool，因为它不", "words": ["genePo"]}
+{"file": "src/js/modification.js", "text": "Fucktoy的最爱Fuckhole。", "words": ["Fuckho"]}
+{"file": "src/js/modification.js", "text": "Fucktoy的最爱Fuckhole。", "words": ["Fuckho"]}
+{"file": "src/js/porn.js", "text": "gagfuck 皇后", "words": ["gagfu"]}
+{"file": "src/js/rulesAssistantOptions.js", "text": "geldings 的激素", "words": ["geldin"]}
+{"file": "src/js/rulesAssistantOptions.js", "text": "shemales 的激素", "words": ["shemal"]}
+{"file": "src/js/rulesAssistantOptions.js", "text": "ballslaves 的激素", "words": ["ballslav"]}
+{"file": "src/js/rulesAssistantOptions.js", "text": "使用 OpenPose 指定自定义姿势：", "words": ["OpenPo"]}
+{"file": "src/js/slaveCostJS.js", "text": "Butt Implant: 将军", "words": ["Impla"]}
+{"file": "src/js/slaveCostJS.js", "text": "Boob Size: Inconceivable: 将军", "words": ["Inconceivab"]}
+{"file": "src/js/slaveListing.js", "text": "和 Consort", "words": ["Conso"]}
+{"file": "src/js/slaveListing.js", "text": "和 Consort", "words": ["Conso"]}
+{"file": "src/js/utilsMisc.js", "text": "isPlayer：人类是数字或未定义", "words": ["isPlay"]}
+{"file": "src/js/utilsMisc.js", "text": "isChild：人类 是数字或未定义", "words": ["isChi"]}
+{"file": "src/js/utilsMisc.js", "text": "isTankSlave：human 是数字或未定义", "words": ["isTankSla"]}
+{"file": "src/js/utilsMisc.js", "text": "currentPassage 必须是字符串", "words": ["currentPassa"]}
+{"file": "src/js/utilsSlave.js", "text": "一个 trophy 丈夫", "words": ["trop"]}
+{"file": "src/js/utilsSlave.js", "text": "一位 trophy wife", "words": ["trop"]}
+{"file": "src/markets/specificMarkets/eliteSlave.js", "text": "gagfuck 皇后", "words": ["gagfu"]}
+{"file": "src/markets/specificMarkets/schoolFutanari.js", "text": "这是一个宽敞的圆形房间，地面有一个浅浅的凹陷，里面铺满了枕头，裸体的futa（双性人）正在那里进行性行为。嘴巴、乳头、乳房、阴茎、阴道和肛门之间的所有可能互动都在发生，大多数参与者同时进行多项互动。他们都非常、非常漂亮，通过较大的胸部、臀部和阴茎更容易区分年长的futa，而不是通过他们看起来的年龄。年长的futa通常在上位，但这绝不是规则，他们经常喜欢交换位置。", "words": ["futa"]}
+{"file": "src/markets/specificMarkets/schoolFutanari.js", "text": "无法回忆起具体细节，但你清楚地记得自己和那里每一个futa都发生过关系，至少有一次是被他们粗暴地fuck过，甚至可能被轮奸。当得知自己竟然在那里待了这么久，你感到震惊，但作为arcology所有者的忧虑，似乎已经不再像从前那样压得你喘不过气来。", "words": ["fuck", "futa"]}
+{"file": "src/markets/theMarket/buySlaves.js", "text": "marketType 未设置", "words": ["marketTy"]}
+{"file": "src/Mods/Catmod/events/SoSassassin.js", "text": "“Bhalwi al-假的 傻瓜 心脏，狗东西。”刺客啐了一口，朝你扑过来。", "words": ["Bhal"]}
+{"file": "src/Mods/Catmod/events/SoSassassin.js", "text": "“Bhalwi al-假的 傻瓜 心脏，狗东西。”刺客啐了一口，朝你扑过来。", "words": ["Bhal"]}
+{"file": "src/Mods/Catmod/events/SoSassassin.js", "text": "“Bhalwi al-假的 傻瓜 心脏，狗东西。”刺客啐了一口，朝你扑过来。", "words": ["Bhal"]}
+{"file": "src/Mods/Catmod/events/SoSSniper.js", "text": "“今天，塞赫麦特的一名仆人在试图刺杀一名享乐主义的新世界富豪时殉难。敌人俘虏了我们的一员——迟早我们会救出他们，或者也许他们会醒来发现背后插着一把匕首。很快，他们就会明白把一名圣子纳入麾下——哪怕作为奴隶——是多么严重的错误。Abna Sakhmat damk-”你关掉了报告。这差不多就是你需要看到的全部内容。", "words": ["Sakhm"]}
+{"file": "src/Mods/Catmod/events/SoSSniper.js", "text": "“今天，塞赫麦特的一名仆人在试图刺杀一名享乐主义的新世界富豪时殉难。敌人俘虏了我们的一员——迟早我们会救出他们，或者也许他们会醒来发现背后插着一把匕首。很快，他们就会明白把一名圣子纳入麾下——哪怕作为奴隶——是多么严重的错误。Abna Sakhmat damk-”你关掉了报告。这差不多就是你需要看到的全部内容。", "words": ["Sakhm"]}
+{"file": "src/Mods/Catmod/events/SoSSniper.js", "text": "“今天，塞赫麦特的一名仆人在试图刺杀一名享乐主义的新世界富豪时殉难。敌人俘虏了我们的一员——迟早我们会救出他们，或者也许他们会醒来发现背后插着一把匕首。很快，他们就会明白把一名圣子纳入麾下——哪怕作为奴隶——是多么严重的错误。Abna Sakhmat damk-”你关掉了报告。这差不多就是你需要看到的全部内容。", "words": ["Sakhm"]}
+{"file": "src/Mods/Catmod/events/nonRandom/bodypuristprotest.js", "text": "一小群愤怒的男女举着写着“BEAST FUCKER”的牌子和维特鲁威人的徽章。", "words": ["FUCK"]}
+{"file": "src/Mods/Catmod/events/nonRandom/bodypuristriot.js", "text": "一群愤怒的男女拿着警棍和步枪。有些人举着写着“BEAST FUCKER”的牌子，或是维特鲁威男人的象征，又或是涂着橙色太阳的标志，你认出那是塞赫迈特之子的标志。", "words": ["FUCK"]}
+{"file": "src/Mods/Catmod/events/nonRandom/projectNBubbles.js", "text": "Bubbles 是个好名字", "words": ["Bubbl"]}
+{"file": "src/Mods/Catmod/events/nonRandom/projectNBubbles.js", "text": "你告诉Nieskowitz你喜欢科学家们选的名字。他点了两下头，在记事本上记了些什么，然后继续研究delta实验体——或者说，泡泡。", "words": ["delta"]}
+{"file": "src/Mods/Catmod/events/nonRandom/projectNInitialized.js", "text": "第二天，你与生态建筑内的多位知名记者举行了一场新闻发布会，介绍了你为 N 项目组建的研究团队，以及该项目打造世界上第一个完全自然猫娘的意图。尽管你完全没有成果可展示，项目也仍处于纯理论阶段，到场的记者们却对这一消息表现出明显的<span class=\"green\">兴奋</span>；接下来的几个小时你都在回答概念性问题，这些内容会在接下来的几天里在生态建筑媒体上播出，这<span class=\"", "words": ["Nieskowi"]}
+{"file": "src/Mods/Catmod/events/nonRandom/projectNMoMoney.js", "text": "经过数周的理论设计与规划，N 项目生物工程师们终于准备好了成果，要向你汇报。团队负责人 Nieskowitz 医生在你走进实验室时，将一块整洁的写字板塞进你手中，上面密密麻麻写满了技术资料，他用一种近乎轻蔑的语气告诉你，他既有好消息，也有坏消息。", "words": ["Nieskowi"]}
+{"file": "src/Mods/Catmod/events/nonRandom/projectNMoMoney.js", "text": "“不幸的是，事情并不全是彩虹和阳光。”Nieskowitz 继续说道，“事实证明，这项工作可不便宜。最初的注资让我们置办好了材料，也给团队发了一笔不错的薪水，但要把你的这个梦想变成现实，我们还需要多得多的设备。我们需要顶级的基因测序仪、用于精密物理操作的自动化操作工具、大量新的消毒人员，以及设备与 AI 的完全整合以实现持续监控……”", "words": ["Nieskowi"]}
+{"file": "src/Mods/Catmod/events/nonRandom/projectNTechRelease.js", "text": "将 Project N 的技术据为己有，以形成对猫娘生产的垄断", "words": ["Proje"]}
+{"file": "src/Mods/Catmod/events/reRecruit/punkFemcat.js", "text": "\"猴子fucker\",", "words": ["fuck"]}
+{"file": "src/Mods/Catmod/events/reRecruit/punkFemcat.js", "text": "\"猴子fucker\",", "words": ["fuck"]}
+{"file": "src/Mods/Catmod/events/reRecruit/punkSissycat.js", "text": "\"猴子fucker\",", "words": ["fuck"]}
+{"file": "src/Mods/Catmod/events/reRecruit/punkSissycat.js", "text": "\"猴子fucker\",", "words": ["fuck"]}
+{"file": "src/Mods/Catmod/events/scheduled/vatcatboy.js", "text": "$He 是由 Nieskowitz 博士和你基因实验室的科学团队培育出的培养槽猫男孩。", "words": ["Nieskowi"]}
+{"file": "src/Mods/Catmod/events/scheduled/vatcatgirl.js", "text": "$He 是由 Nieskowitz 博士和你基因实验室的科学团队培育出的培养槽猫女。", "words": ["Nieskowi"]}
+{"file": "src/Mods/SpecialForce/FirebaseTour.js", "text": "赤裸着，戴着沉重的电击项圈以强迫服从。大多数人眼神狂乱，充满恐惧，或眼神呆滞，因精神崩溃而失去意识，还有许多人身上留有虐待的痕迹。很少有奴隶在这里长期停留，士兵们的变态快感导致了巨大的人员更替和“损坏”奴隶的流失。士兵们的极端放纵无处不在。醉醺醺的士兵们到处蹒跚，殴打那些太慢而无法避开他们的人。其他人则躺在地上，因大量药物滥用而失去知觉。有些人赤身裸体，将奴隶按在四处散落的长椅上，随心所欲地用他们", "words": ["strap"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "现在在 Firebase 里看到的许多色情片和电影，都会出现明显的人妖，以及一些非常逼真的伪娘和娘娘腔。它们都被描绘成在性和非性方面臣服于男女两性的强大角色，甚至偶尔还有扶她。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "多亏了守卫，Firebase 带来的许多阴茎女奴隶被秘密地提供丰厚的报酬，以强迫另一名阴茎女奴隶进行肛交。在日常洗澡时，奴隶们被按小组排列在淋浴墙边，每人都会得到一块肥皂，她们被戏谑地告诫不能让肥皂掉在地上，否则会遭到严厉惩罚。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "在车库最长的墙上，一幅卡通风格的电影插图栩栩如生地描绘出一个极度淫秽、令人作呕的场景；Firebase 中使用的每辆战斗车辆都被画成拥有巨大阴茎状的炮塔，它们全都以极快的速度喷射着滚烫的、燃烧的精液，这些精液如火焰般喷涌而出，狠狠击中敌方的车辆和防御工事，所到之处立刻融化成一滩黏腻的液体，发出令人作呕的焦糊味。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "Firebase中出现了一种重新定义性取向的强烈趋势，因为许多加入你服务的士兵公开表示自己是同性恋、双性恋或泛性恋。Futanari（一种性别转换的幻想）转变选项也席卷了公众心理，因为你的同性恋、女同性恋以及双性恋/泛性恋人员纷纷投身于Futanari运动。你可以在环境中频繁出现的公开裸体和公开性行为中，看到他们手术后的成果。特别值得注意的是Firebase中对性别的表达和认同；每一位被充分晋升的", "words": ["Futana"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "Firebase 周围张贴的海报上描绘着姿态撩人的裸体女性，光滑的平板电脑上充满了大量深邃的阴道奶油，到处都在传递。女兵们还被发放了免费的旧版浪漫经典纸质书。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "向在场的奴隶发放制服，其中具有阴性的奴隶穿着简单的实用主义监狱连衣裙，而具有阳性的奴隶则穿着简单的实用主义连体工作服。每个笼子中都包含一本《Free Cities》图文小说合集，其中详细描述了一位性别原教旨主义奴隶的性露骨经历。", "words": ["Citi"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "车库最长的那面墙上有一幅卡通风格的动态画面插图，描绘了一个相当淫秽而奢靡的场景；Firebase 使用的每一辆战斗车辆都被描绘成在游行，以整齐的车队行列驶过生态建筑，形成一股无穷无尽、纪律严明的装甲洪流，显然正前往下一场胜利。装甲纵队两侧是一长群妇女，她们赤裸着身体，皮肤上涂满黏腻的彩色颜料，撕裂的裙摆下露出丰腴的双腿，手中抛撒着各种各样的彩色花朵，花瓣沾着她们被汗水浸湿的私密处，随风飘散，如同淫", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "家长主义的核心是在自由城市存在的背景下改善和拯救人类生命，而你为自己通过空中力量向上校提供了这一强大理念的直接体现而感到自豪。上校已收到她专属的OMEGA系列MEDIVAC V/STOL飞机。这块飞行巨石极难制造，因为它被设计为尽管体重巨大也能迅速抵达交战中的麻烦区域，尽管体型庞大也能在临时着陆区快速降落，并且尽管是轻装甲飞机也能承受猛烈火力和极端天气以撤离伤员。该OMEGA系列变体可接收数百名伤", "words": ["MEDIV"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "Firebase 中那些骄傲的奴隶主们常常将空闲时间奉献给研究和使用他们手中掌握的奴隶改良材料；畅销的奴隶训练书籍、带有性暗示的奴隶服装、专为提升服从性而设计的营养餐计划，都是你军中那些沉迷于奴隶主爱好的人常用的工具。尤其引人注目的是那些专门面向奴隶的礼物，比如由奴隶亲手撰写的带有羞辱内容的赠书，或是为那些渴望惊喜的奴隶准备的随机礼盒，里面可能装满了各种用于羞辱、支配或刺激的物品，如皮鞭、锁链、润", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "众多奴隶捕获无人机都装备了实用的轻型网络战套件，旨在接管附近的敌方和民用设备，以显示或广播简单的信息; 未受保护的PDA、电脑、智能手机、收音机、通讯珠等都会被劫持，用来传达诸如以下之类的安抚性言论： \"PLEASE SURRENDER\", \"DON'T SHOOT\", or \"WE'RE HERE TO HELP\".", "words": ["PLEA", "SURREND"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "众多奴隶捕获无人机都装备了实用的轻型网络战套件，旨在接管附近的敌方和民用设备，以显示或广播简单的信息; 未受保护的PDA、电脑、智能手机、收音机、通讯珠等被劫持，用来传播诸如以下贬低性言论 \"SURRENDER BITCH\", \"DON'T BOTHER\", or \"RESISTING MAKES IT WORSE\".", "words": ["BOTH", "RESISTI", "SURREND"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "在弧光城的Firebase入口场地内，有一片看似宁静的微型森林。 (or jungle) 然而，对于来犯的敌人而言，这里绝谈不上安宁。几片高草丛或厚泥地、成排的花丛灌木、生机勃勃的沼泽，或是繁花树丛形成的凹地中，可能藏有竹签陷阱、绊线炸药、天然掠食者，乃至隐蔽的枪手巢穴。出入的部队可以安全地沿一条绕开所有这些的、布设炸药的、由狙击手把守的道路通行，但你的敌人就没这么幸运了。", "words": ["jung"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "有些民族会改变他们所使用的技术，而你们的人民则被技术所改造。那座明亮得几乎刺眼的改造塔傲慢地矗立在公共区域入口之前，散发着令人无法移开目光的淫秽光辉。塔内，那些配备着精密手术器械与独立AI操作系统的机械臂在头顶嗡嗡作响，仿佛无数只冷血的昆虫在窥视着每一个进入者，它们的种类繁多，令人头晕目眩。每一个进入其中的人都会在整整一个小时后被拖出来，身体早已被彻底撕裂、重塑，无论是轻微的皮肉翻转，还是彻底的骨", "words": ["Firebase"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "车库里弥漫着一股“艺术性”的暗流。涂鸦随处可见：墙上、桌上，甚至日常使用的许多机械工具和器具上。每个月底，所有墙面都会用白漆刷掉，为新创作腾出空间。这里雇用的每位车库员工都在车库的各个部分以及其中几辆车上施展过技术与美学艺术，使用各种油漆、喷雾、粉笔和模板，而车库储备了数量可观的相关用品。此外，任何哪怕稍有损坏或过时的家具或设备也会立即更换，这意味着车库看起来总是“崭新”。当然，车库里一直播放着响", "words": ["Lega"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "Firebase 的飞行器有一个许多其他飞行器没有的特点：每架飞行器的整个前部都写满了醒目而大胆的嘲讽语，由该飞行器的飞行员热情地喷漆而成。当然，这些“留言”从飞行器内部看是透明的，完全不会妨碍飞行员的视野，但对你的敌人来说，这些幼稚的嘲讽往往是他们死前看到的最后一样东西，甚至在他们被撕裂、内脏飞溅、血肉模糊之际，仍能看清那些喷在飞行器上的挑衅字句，仿佛在嘲笑他们临死前的惨状。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "在自由城周边的领地内，几处不起眼却古老得令人作呕的洞穴构造被建立起来，其岩壁粗糙、洞口隐蔽，从洞中蜿蜒而出的地下隧道如同阴暗的血管，深入地底。如果驻守其中的 Firebase 前哨侦察兵感到无聊，他们甚至会用血或尿液在洞壁上刻下粗劣的符文，仿佛在向某种未知的存在献祭。这些洞穴不仅是监听哨，监控着所有进出生态建筑群的动静，更布满了致命的引爆装置，一旦有敌人靠近，便会在瞬间引爆，将入侵者撕成血肉模糊的", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "Firebase 的人口体型极为瘦削，几乎到了骨感的地步。从厨师到飞行员，再到步兵，所有人员都对自己的身体进行了极端的尺寸缩减；抽脂手术几乎成为了一种全民信仰，而胸部和臀部的切除手术更是随处可见，血肉模糊的手术台上，哀嚎声此起彼伏。为了促使新兵接受这种极端的瘦身观念， Firebase 用高额的现金奖金和残酷的同伴压力施加影响，那些不听话的人，常常被当众鞭打，直到他们自愿躺上手术台。在这里，“苗条", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "Firebase 中的许多设备屏幕都被臀部和胸部填满，真正高挑的奴隶女孩在各种类型的色情片中担任主角。有些屏幕则被“大货”填满，因为身材魁梧的男性演员用他们巨大的装备在各种姿势下与他们的伴侣互动。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "牛奶的气味已经缓慢而浓郁地扩散到整个 Firebase，尤其是在公共区域北部边缘的露天牧场附近。这里供应了 Firebase 餐食中使用的大半牛奶。数十头形态各异、珍贵的奴隶牛被整齐地排列在可调节的挤奶架上，由来自弧形建筑各地的愉快而经验老到的农民进行服务。来访的士兵只要亲自用手挤奶，就能获得一瓶刚刚从自己手中挤出的温热牛奶（或精液），并被允许以任何姿势与一头精选的牛进行性交。这是一个极富吸引力的", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "Firebase 已经听到了农业的召唤，并做出了回应。在 Firebase 的每一个场所，人类乳汁都被当作饮料、酒精添加剂或关键烹饪原料使用。人类精液也十分流行，精明的消费者可以将其加入自己的沙拉酱、乳制品增稠剂、蛋糕奶油、调味料等。挤奶 hucows 已经成为一种流行的爱好，有时甚至会举办完整的挤奶比赛。最后，你满意地注意到，许多完成合同并退役的士兵在回到平民生活时，常常选择自己成为牧场主。你深", "words": ["Fireba", "huco"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "每个笼子中都有一对哑铃和一本被丢弃的《Free Cities》健美杂志，里面包含训练计划、健身文章和肌肉女色情内容。每天，每个被俘者都会被带出笼子，根据杂志中的内容从记忆中完成一套训练，如果他们失败或拒绝，就会受到惩罚。", "words": ["Citi"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "Crossfit 一直是你 Firebase 子文化中广受欢迎的兴趣之一，现在，你的人员有了一个值得探索这一兴趣的合适环境。这个场地布置了大量用于有氧、体操和运动挑战的设备和设施，以便在短时间内举办各种比赛。参赛者在高强度的训练中汗水淋漓，肌肉在极限下绷紧，每一次跳跃、每一次俯卧撑都伴随着喘息和喘息间的喘息，仿佛在进行一场场残酷的肉体较量。这里甚至设有供有限观众观看的看台、解说员的播音室和洗手间，", "words": ["Crossf", "Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "自然，住在这里的军方雇员已经学会了让生活更轻松; 在非执勤时，甚至有时在执勤时，你都能看到他们中有人穿着轻薄 & 透气的衣服，手腕上绑着零食袋，随时空闲小憩用的记忆海绵枕头外套，手臂上绑着装满药物的自动注射针活塞，配有内置平板电脑的舒适触觉操控机械化轮椅， & speakers & 冷藏箱，或其他与休闲相关的随身用品。", "words": ["speake"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "豪华游轮一直是您 Firebase 亚文化中广受欢迎的爱好，如今，您的人员终于有了一个可以尽情探索这一爱好的理想场所。在 Firebase 入口外，一座人工湖被精心打造出来，湖中停泊着一艘小巧但内部装潢奢华、设备齐全的高级游艇。每天，这艘游艇慵懒地绕着湖面缓缓航行，船舱内充满了 Firebase 内部无法找到的稀有娱乐项目，这些娱乐内容千变万化，不断变换，令人欲罢不能。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "祈祷和禁食在 Firebase 已经成为常规活动，据你所知，这种虔诚是发自内心的。你令人兴奋的新宗教填补了战士们通过杀戮、吸毒和纵欲无法满足的空虚。对许多人来说，它提供了安慰，而对于那些不问太多问题的人，它也提供了答案。为了不面对火葬，你们阵亡者的遗体被仪式性地埋葬，以确保他们顺利进入来世。每周都会举行仪式，让社区成员一起冥想精神层面的问题，而且你的信仰教义在基础训练中与传统课程一起被持续教授。士", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "上校获授了一枚明确无误且举世无双的职权徽记——一把大师级工艺打造的 SPATHI 剑，以近乎不可摧毁的金属锻造，并借助一台她现在也拥有的机器打磨得极为锋利。剑上内置通信阵列、全息投影仪、充电端口和指纹扫描器；当除上校以外的人握持时，指纹扫描器会对其释放电击。它还配有一尘不染的剑鞘，以及配套的金制月桂花冠和精致亚麻托加袍，进一步使她能够以罗马传统中的绝对权威与正统性指挥 Firebase 的军团。", "words": ["Fireba", "SPAT"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "在这里服役的所有奴隶都来自你的生态建筑之外，是在从 Firebase 发起的多次军事远征中俘虏的。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "所有新奴隶都在特别建造的 Paedagogia 中接受再教育，正忙着学习拉丁方言以及罗马人的举止和习俗。", "words": ["Paedagog"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "附近的无人机舱区被称作“De Spelunca Harpyis”，里面存放着迅捷致命的“机械鹰身女妖”无人机，它们拥有风格化的翅膀，随时可以部署。", "words": ["Harpy", "Spelun"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "车库，又名 Stabula Machinis，充斥着机械师们对你的车辆进行检查、升级和维修的噪音，确保罗马工程依然是世界上最出色的。", "words": ["Machin", "Stabu"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "机库，又名 Aer Navale，充斥着机械师们对你的飞行器进行检查、升级和维修的噪音，而坚定的 nauta caeli 正在为下一次飞行做准备，以确保你的统治地位。", "words": ["Nava"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "你还能看到零星几位显赫的市民在附近的摊贩间流连，那些摊贩兜售着从先前任务和突袭中夺来的战利品和掠获物。当然，这些货物并非由军团士兵亲自售卖，因为这种低贱的差事有失他们的身份。任务结束后，你的士兵们还会去 Thermae——一个受欢迎的放松和社交场所，那里弥漫着汗水与体液的气味，士兵们在蒸汽氤氲的浴室中互相抚摸、舔舐，甚至用武器彼此羞辱，以彰显自己的地位。", "words": ["Therm"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "偶尔，你的一位显赫公民会在基地里四处转悠，视察士兵、要求进行体能训练，甚至组织锦标赛。在军事化的帝国社会中，观看精锐士兵竞技是一种流行的消遣，而 Firebase 的成功战绩让你的新帝国公民欣喜不已。", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "你部队的武器和盔甲仿照古代阿兹特克军队中奥托米人的样式，每名士兵都获赠一柄现代化的huitzauhqui战棒。", "words": ["huitzauhqui"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "机库，也被称为舒神庙，充满了reu-reiopes对你的飞行器进行检查、升级和修理的噪音。如今连天空也由他们的法老统治。", "words": ["reiopes"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "附近的无人机舱区被称为“Karasu No Su”，里面是升级了喷火器的Q版迦楼罗，随时可以部署。", "words": ["Kara"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "与此同时，当地的Dar al-Shifa作为治疗与强化之所，为你的junud提供尖端现代医学的奇迹以及更传统的疗法。", "words": ["junud"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "附近被称为“Eash Alrukh”的无人机舱区，存放着坚固而强大的“小型 阿尔鲁赫”无人机，它们带有风格化的机翼，随时可以部署。", "words": ["Alru"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "战前复兴主义：有时当上校在 Firebase 放松或只是巡视时，你会看到她身着军官制服，长外套敞开，露出底下那件宽松的低领白衬衫，下摆塞进她灰色的裤子里。她的乳头顶破了薄纱面料，柔软的肌肤在布料下微微颤动，仿佛能透过那层轻薄的布料感受到她的呼吸。她身边常伴着一群奴隶，负责传达命令或替她打理杂务；每当她弯腰时，他们便竭力不去直视她衬衫下那饱满的胸部，以及那两团柔软的乳头在布料下若隐若现的轮廓。为适应", "words": ["Fireba"]}
+{"file": "src/Mods/SpecialForce/SpecialForceFS.js", "text": "兵营以前对性别隔离持漫不经心的态度 (就像自由城邦的一些私人军队惯常做的那样), but no more. As per Old World regulations, The Barracks now has very clearly defined 'Male', 'Female', and 'Other' Dormitories, Restrooms, and Locker Rooms. Th", "words": ["Barrac", "Dormitori", "Fema", "Lock", "Restroo", "boundari", "bullet", "clear"]}
+{"file": "src/Mods/SpecialForce/events/SpecialForceIntro.js", "text": "当你说话时，你仔细留意市民们通过通讯设备表达的意见。这些意见普遍积极——他们清楚地知道应该感谢谁，才能让他们继续生存并保持主导地位。你同时也留意着自己因奴隶的服侍而产生的兴奋感。你的一些小动作向市民们传达了正在发生的事情，而又不至于太过明显。Free Cities 的商务礼仪尊重在被微妙服侍的同时进行商务活动（而你在如此公开且重要的广播中这样做，也表明了你对此事的重视程度），但达到高潮则会被视为严", "words": ["Citi"]}
+{"file": "src/Mods/SpecialForce/events/SpecialForceIntro.js", "text": "她的眼睛闪过一丝光芒。'听起来像是一个很好的 fucking 时间。'", "words": ["fucki"]}
+{"file": "src/neighbor/neighborDescription.js", "text": "以公开市民在奴隶女孩的肛门fuck她们直到她们高潮而臭名昭著", "words": ["fuck"]}
+{"file": "src/npc/importSlave.js", "text": "未从这张角色卡中找到 Free Cities 数据。它可能已损坏？", "words": ["Citi"]}
+{"file": "src/npc/agent/agentCompany.js", "text": "我迫不及待想在你那热乎的小屁股上fuck你，", "words": ["fuck"]}
+{"file": "src/npc/children/childSummary.js", "text": "<strong>医生:HormXX++</strong>", "words": ["Horm"]}
+{"file": "src/npc/children/childSummary.js", "text": "Monster dick & 睾丸。", "words": ["Monst"]}
+{"file": "src/npc/children/childSummary.js", "text": "frenulum 子弹振动器。", "words": ["frenul"]}
+{"file": "src/npc/children/childSummary.js", "text": "智能 frenulum 子弹振动器。", "words": ["frenul"]}
+{"file": "src/npc/children/longChildDescription.js", "text": "<span class=\"pink\">extremely muscular,</span> 有着轮廓分明的胸肌、强健有力的臀肌和厚实的斜方肌", "words": ["extreme", "muscul"]}
+{"file": "src/npc/children/longChildDescription.js", "text": "<span class=\"pink\">quite muscular,</span> 拥有线条分明的腹肌、强壮的肩膀和轮廓清晰的背阔肌", "words": ["muscul"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "他曾是一名角斗士，曾下过赌注 $his freedom and lost.", "words": ["freed"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "他曾是一名蛰居者，在……去世后债务累积到足以被卖为奴隶 $his parents.", "words": ["paren"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "$He has a tribal tattoo from 他的右肘向上越过肩膀再横跨过去 $his back.", "words": ["tatt", "trib"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "$He是一名忍者，狂热地忠于$his master.", "words": ["mast"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "$He has a red star tattoo on 他的背上，以及一个锤子与镰刀图案在 $his right buttock.", "words": ["butto", "tatt"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "他有语癖，会导致 $him to say \"ho, ho, ho\" frequently.", "words": ["frequent"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "Formerly used solely for titfucking, 在经历之后，他很快变成了花痴 \"proper\" sex.", "words": ["Former", "prop", "sole", "titfucki"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "$His breasts are tattooed with 他的植入记录，显示曾多次追加植入物。", "words": ["breas", "tattoo"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "$He \"Charity\" 以花体字纹在……的背部 $his neck.", "words": ["Chari"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "$His left leg is artificial, and $he has a number of scars on 他的大腿和肩膀，还有一处烧伤，靠近 $his temple.", "words": ["artifici", "numb", "temp"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "$He sold 自己沦为奴隶，试图满足 $his incredible sex drive.", "words": ["incredib"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "在……的背面有一道伤疤 $his head, concealed by $his hair.", "words": ["conceal"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "他身上有一个爪印纹身，位于 $his left buttock.", "words": ["butto"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "他选择成为奴隶，是因为对奴隶制抱有一种浪漫化的看法 $he had turned $him on.", "words": ["turn"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "$He has piercings along 他的锁骨和束腰穿孔，配上垂下的红色缎带 $his lower back and thighs.", "words": ["piercin", "thig"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "A previous owner cultivated 他为了自娱自乐而逃离奴役的欲望。", "words": ["cultivat", "previo"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "Beatrice (不行。 525)", "words": ["Beatri"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "他出身于富裕的旧家族，卖掉了 $himself into slavery to satisfy $his obsession with the practice, believing $his family would buy 后来又把他从奴役中赎了出来。", "words": ["believi", "fami", "obsessi", "practi", "satis", "slave"]}
+{"file": "src/npc/databases/slavesDatabase_XX.js", "text": "他的左臀瓣上纹着一个小盾牌，上面写着 \"Daughter of Liberty\" with a large red \"not\" symbol added over it.", "words": ["Daught", "Liber", "symb"]}
+{"file": "src/npc/descriptions/describeTattoos.js", "text": "对空值的 sodomize。", "words": ["sodomi"]}
+{"file": "src/npc/descriptions/descriptionWidgets.js", "text": ", true), ` 或 `, showQuirk(", "words": ["showQui"]}
+{"file": "src/npc/descriptions/descriptionWidgets.js", "text": "), `并将经历持续的`, showQuirk(", "words": ["showQui"]}
+{"file": "src/npc/descriptions/descriptionWidgets.js", "text": "), `但`, showQuirk(", "words": ["showQui"]}
+{"file": "src/npc/descriptions/mind.js", "text": "仅凭外观无法判断一个Fuckdoll的智力或倾向，但最新的记录表明这个Fuckdoll", "words": ["Fuckdo"]}
+{"file": "src/npc/descriptions/belly/belly.js", "text": "对于一个 Fuckdoll 来说，这些能力大大降低，因为它几乎总是被束缚、静止，或两者皆有。", "words": ["Fuckdo"]}
+{"file": "src/npc/descriptions/crotch/crotch.js", "text": "阴茎被 Fuckdoll 套装的系统痛苦地保持坚硬。它被紧密地包裹在套装保护材料形成的避孕套状延伸部分中，防止其感受到任何真实的快感。", "words": ["Fuckdo"]}
+{"file": "src/npc/descriptions/crotch/crotch.js", "text": "被困在腹部上方，被 Fuckdoll 服的保护材料所束缚", "words": ["Fuckdo"]}
+{"file": "src/npc/descriptions/crotch/crotch.js", "text": "前部孔洞完全裸露，因为 Fuckdoll 套装的保护材料留出了空间。", "words": ["Fuckdo"]}
+{"file": "src/npc/descriptions/crotch/vagina.js", "text": "一条 strapon。", "words": ["strap"]}
+{"file": "src/npc/descriptions/style/clothing.js", "text": "一种专为长期穿着设计的先进奴隶服装。这套服装的穿着者受到保护、冷却、给药，并完全受控。它还会消除除服装系统和插入 Fuckdoll 的物体所传递的命令以外的所有感官刺激。。。。。。", "words": ["Fuckdo"]}
+{"file": "src/npc/descriptions/style/clothing.js", "text": "正面用大写字母横印着“BUTTSLUT”。", "words": ["BUTTSL"]}
+{"file": "src/npc/descriptions/style/clothing.js", "text": "正面用大写字母横印着“CUMSLUT”。", "words": ["CUMSL"]}
+{"file": "src/npc/descriptions/style/footwear.js", "text": "高个getae穿着足袋袜。", "words": ["getae"]}
+{"file": "src/npc/descriptions/style/footwear.js", "text": "高个getae穿着足袋袜。", "words": ["getae"]}
+{"file": "src/npc/descriptions/style/hair.js", "text": "尾巴，可用于使用 Fuckdoll 时作为把手", "words": ["Fuckdo"]}
+{"file": "src/npc/generate/generateGenetics.js", "text": "validGeneticEyeColor 收到的是 'undefined' 而不是字符串！正在将眼睛颜色设为 'brown'", "words": ["undefin", "validGeneticEyeCol"]}
+{"file": "src/npc/generate/generateMarketSlave.js", "text": "Thin trainees are fattened up; 肥胖的受训者被减瘦。", "words": ["fatten", "traine"]}
+{"file": "src/npc/generate/newSlaveIntro.js", "text": "$He，出于 naïve infatuation with you.", "words": ["infatuati"]}
+{"file": "src/npc/interaction/fAnus.js", "text": "你穿上 strapon，让一些唾液落在它的头部", "words": ["strap"]}
+{"file": "src/npc/interaction/fButt.js", "text": "在公开出售之前，先去一趟fuckhole。", "words": ["fuckho"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "是我的小处女屁股。我迫不及待想第一次从后面 fucking 你——不知道会不会疼。", "words": ["fucki"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "其他的奴隶在fuck我的肛门，", "words": ["fuck"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "我fuck其他奴隶，每当我想象用婴儿填满他们时，我就射得非常厉害，", "words": ["fuck"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "我的家人fuck我的肛门，", "words": ["fuck"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "我的家人fuck我，怀孕和被fuck是惊人的，", "words": ["fuck"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "我fuck我的家人，每当我想象用婴儿填满他们时，我就射得非常厉害，", "words": ["fuck"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "我的家人fuck我，我喜欢想象如果我的肚子因怀孕而隆起会是什么样子，", "words": ["fuck"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "“其实，我并不太在意，被fuck也不错。”", "words": ["fuck"]}
+{"file": "src/npc/interaction/fFeelings.js", "text": "我 — I'm fucking my mother,", "words": ["fucki", "moth"]}
+{"file": "src/npc/interaction/FFuckdollAnal.js", "text": "你决定使用 Fuckdoll 的", "words": ["Fuckdo"]}
+{"file": "src/npc/interaction/FFuckdollAnal.js", "text": "另一个奴隶将清理 Fuckdoll。", "words": ["Fuckdo"]}
+{"file": "src/npc/interaction/FFuckdollImpreg.js", "text": "你决定使用 Fuckdoll 肥沃的子宫来孕育一个孩子。", "words": ["Fuckdo"]}
+{"file": "src/npc/interaction/FFuckdollImpreg.js", "text": "另一个奴隶将清理 Fuckdoll。", "words": ["Fuckdo"]}
+{"file": "src/npc/interaction/FFuckdollImpreg.js", "text": "另一个奴隶将清理 Fuckdoll。", "words": ["Fuckdo"]}
+{"file": "src/npc/interaction/FFuckdollOral.js", "text": "你决定使用 Fuckdoll 的", "words": ["Fuckdo"]}
+{"file": "src/npc/interaction/FFuckdollVaginal.js", "text": "你决定使用 Fuckdoll 的", "words": ["Fuckdo"]}
+{"file": "src/npc/interaction/FFuckdollVaginal.js", "text": "另一个奴隶将清理 Fuckdoll。", "words": ["Fuckdo"]}
+{"file": "src/npc/interaction/fPCImpreg.js", "text": "社会 <span class=\"reputation dec\">is disgusted</span> 通过这种堕落的繁殖方式。", "words": ["disgust"]}
+{"file": "src/npc/interaction/fRelation.js", "text": "无论你接下来选择哪个洞穴。他们很少中断亲密的接吻，两人在沙发上形成一个充满各种有趣部位的爱的实体。他们是性奴隶，你正在fuck他们，但他们也是彼此非常舒适的恋人，", "words": ["fuck"]}
+{"file": "src/npc/interaction/slaveOnSlaveFeeding/fSlaveFeed.js", "text": "在穿上 strapon 的时候，", "words": ["strap"]}
+{"file": "src/npc/slaveBot/generateSlaveBot.js", "text": "未从这张角色卡中找到 Free Cities 数据。它可能已损坏？", "words": ["Citi"]}
+{"file": "src/npc/slaveBot/slaveBotGreetings.js", "text": "\"I was just noticing how much my butt has changed. I check it every day, but I hadn't really looked at it in a while, you know? 以前是那么紧，而现在", "words": ["chang", "look", "notici", "real"]}
+{"file": "src/npc/startingGirls/startingGirls.js", "text": "只在这里使用，以便 App.Data.StartingGirlsNonNumericPresets.genes 不会", "words": ["StartingGirlsNonNumericPrese"]}
+{"file": "src/npc/startingGirls/startingGirlsPassage.js", "text": "Warning: 有亲属关系的奴隶会互相影响对你的看法，如果没有被适当驯服，可能会变得难以控制。", "words": ["Warni"]}
+{"file": "src/personalAssistant/assistantAppearance.js", "text": "她们互相手淫，因为这对这些淫荡的小 Shemale 来说，已经是接近纯洁友谊的亲密行为。她们天真地聊天，仿佛她们并没有在公开地互相手淫。", "words": ["Shema"]}
+{"file": "src/player/doctorConsultation.js", "text": "t want to know what you get up to up there in the penthouse\" : \"他们不该", "words": ["penthou"]}
+{"file": "src/player/electiveSurgery.js", "text": "\"哦，还有，多亏了你的领导，我 <span class=\"red\">再也买不到价格合理的植入体了。</span> So thanks for that.\"", "words": ["than"]}
+{"file": "src/player/electiveSurgery.js", "text": "\"哦，还有，你应该知道我们现在有大量植入体正在生产，所以 <span class=\"green\">they're quite cheap</span> these days. So thanks, I guess...\"", "words": ["than"]}
+{"file": "src/player/electiveSurgery.js", "text": "\"Ah! 而且你应该知道，目前植入体短缺 <span class=\"red\">driving up their price.</span> 我想现在就是这种情况吧。..\"", "words": ["drivi"]}
+{"file": "src/player/electiveSurgery.js", "text": "Well we can'真正重塑植入物。它们're just round. And since your boobs are all implant, well, what shape do you expect them to be?", "words": ["expe", "impla"]}
+{"file": "src/player/electiveSurgery.js", "text": "Eh? What is that? Some sort of net? 等等，你想把那东西放进你的乳房里。..? Huh. So it preserves their shape? 好吧，让我赶紧去问问外科医生。", "words": ["preserv"]}
+{"file": "src/player/electiveSurgery.js", "text": "Been having a bit of fun? Can'不是说我喜欢这样。这也意味着我们可以't work on it. Empty out and come back.", "words": ["havi"]}
+{"file": "src/player/electiveSurgery.js", "text": "If you keep this up you'要舒展身体。而当那发生时，我们'能把你治好，让你再来一次！That'这才是重点，对吧？我不't really get the fetish...", "words": ["feti", "real"]}
+{"file": "src/player/managePersonalAffairs.js", "text": "我可能有一个解决你性烦恼的办法。我找到了一家可以定制生产 strapon 等产品的玩具店，我可以通过连接并控制它。利用它的多种设置，我能够让你和你的伴侣都获得最大满足' 快感，远胜任何简单的蛋形振动器所能带来的。", "words": ["strap"]}
+{"file": "src/player/MpregSelf.js", "text": "你张开双腿摆成一个宽大的\"M\"形，仿佛正在准备妇科检查。你不能允许奴隶进入你体内而让自己显得低贱，因此你小心翼翼地将粗壮的注射器放在你巨大的睾丸之间，缓缓地将其插入你的阴道。调整着你的握持，你继续推进；当你感觉到那凸起的插头状尖端敲击着子宫入口时，你无法抑制地发出一声呻吟。被彻底穿透后，你躺下并给你的奴隶下达指令：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你用双手将那个活", "words": ["fucki"]}
+{"file": "src/player/MpregSelf.js", "text": "你张开双腿摆成一个宽大的\"M\"形，仿佛正在准备妇科检查。你不能允许奴隶进入你体内而让自己显得低贱，因此你小心翼翼地将粗壮的注射器放在你硕大的睾丸之间，缓缓地将其插入你的阴道。调整着你的握持，你继续推进；当你感觉到那凸起的插头状尖端敲击着子宫入口时，你无法抑制地发出一声呻吟。被彻底穿透后，你躺下并给你的奴隶下达指令：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你用双手将那个活", "words": ["fucki"]}
+{"file": "src/player/MpregSelf.js", "text": "你张开双腿，摆成一个宽大的\"M\"形，仿佛在准备妇科检查。你不能让奴隶进入你体内，所以你小心地将粗大的注射器放在你硕大的睾丸下方，缓慢地将其推入你的阴道。调整好握持姿势后，你继续推进；当你感觉到类似阴茎的尖端敲击子宫入口时，你忍不住发出一声呻吟。被彻底穿透后，你躺下并给你的奴隶下达指示：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你把活塞推进去。用力推，我希望注射器在你完成时", "words": ["fucki"]}
+{"file": "src/player/MpregSelf.js", "text": "你张开双腿，摆出一个宽大的\"M\"形，仿佛在准备妇科检查。你不能让奴隶进入你体内而让自己显得卑微，因此你小心地将粗壮的注射器放在你的睾丸下方，缓慢地将其插入你的阴道。调整好握持姿势，你继续推进；当你感觉到注射器的阴茎状尖端敲击你子宫入口时，你无法抑制地发出一声呻吟。被彻底穿透后，你躺下并给奴隶下达指令：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你把那个活塞推进去。我希望你完", "words": ["fucki"]}
+{"file": "src/player/MpregSelf.js", "text": "你张开双腿摆成一个宽大的\"M\"形，仿佛正在准备妇科检查。你不能允许奴隶进入你体内而让自己显得低贱，因此你小心翼翼地将粗壮的注射器放在你巨大的睾丸之间，缓缓地将其插入你的阴道。调整着你的握持，你继续推进；当你感觉到那凸起的插头状尖端敲击着子宫入口时，你无法抑制地发出一声呻吟。被彻底穿透后，你躺下并给你的奴隶下达指令：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你用双手将那个活", "words": ["fucki"]}
+{"file": "src/player/MpregSelf.js", "text": "你张开双腿摆成一个宽大的\"M\"形，仿佛正在准备妇科检查。你不能允许奴隶进入你体内而让自己显得低贱，因此你小心翼翼地将粗壮的注射器放在你硕大的睾丸之间，缓缓地将其插入你的阴道。调整着你的握持，你继续推进；当你感觉到那凸起的插头状尖端敲击着子宫入口时，你无法抑制地发出一声呻吟。被彻底穿透后，你躺下并给你的奴隶下达指令：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你用双手将那个活", "words": ["fucki"]}
+{"file": "src/player/MpregSelf.js", "text": "你张开双腿，摆成一个宽大的\"M\"形，仿佛在准备妇科检查。你不能让奴隶进入你体内，所以你小心地将粗大的注射器放在你硕大的睾丸下方，缓慢地将其推入你的阴道。调整好握持姿势后，你继续推进；当你感觉到类似阴茎的尖端敲击子宫入口时，你忍不住发出一声呻吟。被彻底穿透后，你躺下并给你的奴隶下达指示：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你把活塞推进去。用力推，我希望注射器在你完成时", "words": ["fucki"]}
+{"file": "src/player/MpregSelf.js", "text": "你张开双腿，摆出一个宽大的\"M\"形，仿佛在准备妇科检查。你不能让奴隶进入你体内而让自己显得卑微，因此你小心地将粗壮的注射器放在你的睾丸下方，缓慢地将其插入你的阴道。调整好握持姿势，你继续推进；当你感觉到注射器的阴茎状尖端敲击你子宫入口时，你无法抑制地发出一声呻吟。被彻底穿透后，你躺下并给奴隶下达指令：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你把那个活塞推进去。我希望你完", "words": ["fucki"]}
+{"file": "src/player/pcSurgeryDegradation.js", "text": "I honestly couldn'不能没有我的一对。", "words": ["coul", "honest"]}
+{"file": "src/player/pcSurgeryDegradation.js", "text": "I'd 这几天放轻松些，你的身体需要一段时间才能从手术中恢复。离开前你想休息多久都可以。如果你需要我，或者想要我，我'll be around.", "words": ["arou"]}
+{"file": "src/player/pcSurgeryDegradation.js", "text": "我'在接下来的一周里，你得悠着点，你的身体需要一段时间来适应没有阴茎的状态，并从所有那些令人痛苦的变化中慢慢恢复。但如果你觉得这样会让你感觉好些，你确实是个非常漂亮的女性，你的身体曲线和肌肤触感都让我难以忘怀。在离开之前，如果你想休息多久都行，你可以躺在那里，让我轻轻抚摸你，让你的身心都得到放松。如果你需要我，或者更确切地说，如果你渴望我，我随时都在这里，随时愿意满足你每一个欲望。'll be a", "words": ["arou"]}
+{"file": "src/player/pDildoAss.js", "text": "Panting, you press forward, pushing the glass phallus deeper into your ass. It hurts, more than you expected, but also excites you. With each thrust, you open yourself wider, giving the dildo access t", "words": ["Panti", "acce", "befo", "contra", "deep", "excit", "expect", "forwa"]}
+{"file": "src/player/personalAttentionSelect.js", "text": "gagfuck 皇后", "words": ["gagfu"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a octet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下这样一个怪物，更别说在它之后再生出另外七个了。", "words": ["babi", "insi", "oversiz", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a quintet of massive children. They're heavy and rest uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说五个了。", "words": ["childr", "insi", "massi", "quint", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a sextet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说在它之后再生出另外五个了。", "words": ["babi", "insi", "oversiz", "sext", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a septet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说在它之后再生出另外六个了。", "words": ["babi", "insi", "oversiz", "sept", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a quartet of massive children. They're heavy and rest uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说四个了。", "words": ["childr", "insi", "massi", "quart", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a quintet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说生下它之后再挤出另外四个了。", "words": ["babi", "insi", "oversiz", "quint", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a sextet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说在它之后再生出另外五个了。", "words": ["babi", "insi", "oversiz", "sext", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a trio of massive children. They're heavy and rest uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说三个了。", "words": ["childr", "insi", "massi", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a quartet of massive children. They're heavy and situated uncomfortably inside you; 你绝无可能生下一个这样的庞然大物，更不用说在生下它之后再挤出另外三个了。", "words": ["childr", "insi", "massi", "quart", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a quintet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说生下它之后再挤出另外四个了。", "words": ["babi", "insi", "oversiz", "quint", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a trio of massive children. They're heavy and rest uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说三个了。", "words": ["childr", "insi", "massi", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a quartet of oversized babies. They're heavy and situated uncomfortably inside you; 你绝无可能生下一个这样的庞然大物，更不用说在生下它之后再挤出另外三个了。", "words": ["babi", "insi", "oversiz", "quart", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a pair of massive children. They're heavy and rest uncomfortably inside you; 你绝无可能生下一个这样的庞然大物，更不用说两个了。", "words": ["childr", "insi", "massi", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a trio of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的巨婴，更别说之后再生出另外两个了。", "words": ["babi", "insi", "oversiz", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBelly.js", "text": "Your womb is laden with a pair of massive children. They're heavy and situated uncomfortably inside you; 你绝无可能生下一个这样的庞然大物，更不用说两个了。", "words": ["childr", "insi", "massi", "situat", "uncomfortab"]}
+{"file": "src/player/desc/pLongBody.js", "text": "<span class=\"red\">have let yourself go; 你太超重了。</span>", "words": ["yourse"]}
+{"file": "src/player/desc/pLongCrotch.js", "text": "你的主人每天多次fuck你；他", "words": ["fuck"]}
+{"file": "src/player/desc/pNotesBelly.js", "text": "偶尔，其中一个bottom能够击中你的前列腺，不过你并不太在意，除非他们持续攻击，让你无法抑制自己的高潮。在会议中，你最不想做的就是突然高潮并在衣服上射精。", "words": ["bottom"]}
+{"file": "src/player/desc/pNotesBelly.js", "text": "You don't even bother to try to cover your full-term sized pregnancy, opting to just let it hang out of your old clothing. Every action you take is exhausting; 不过你的奴隶们完全有能力满足你的每一个欲望。", "words": ["acti", "both", "clothi", "exhausti", "opti", "pregnan"]}
+{"file": "src/player/desc/pNotesButt.js", "text": "你不得不把你的性感短裤改大，以容纳你巨大的臀部。然而，它仍然夸张地溢出，令人 scandalously。", "words": ["scandalous"]}
+{"file": "src/pregmod/blackMarket.js", "text": ", `Childhood Fertility Induced NCS (诱导性幼态持续复合症，或称经生育力改造的X综合征).`, [", "words": ["Childho", "Fertili", "Induc"]}
+{"file": "src/pregmod/blackMarket.js", "text": "s age — 她那时不可能超过六岁！ And looked ready to birth full sized triplets, no less. To top it all off, she did not look stressed by it at all, which was just amazing, given her size. The man said that he inve", "words": ["amazi", "incubato", "invent", "look", "mode", "occupa", "stress", "subsyst"]}
+{"file": "src/pregmod/editGenetics.js", "text": "正常，挺拔，下垂， torpedo-shaped（ torpedo-shaped ），向下，宽距", "words": ["shap", "torpe"]}
+{"file": "src/pregmod/editGenetics.js", "text": "无法直接访问V.genePool，因为它不", "words": ["genePo"]}
+{"file": "src/pregmod/eliteBreedingExam.js", "text": "奴隶不能穿着 Fuckdoll 服装、不育或已经怀孕。", "words": ["Fuckdo"]}
+{"file": "src/pregmod/FCTV/channels/channel-00-news.js", "text": "<p>这段似乎更像是一段对话。两位主持人坐在同一张沙发上。Samuel Klein，一个有着深金色头发和迷人微笑的英俊男子，似乎被他的搭档所掩盖。受欢迎的奴隶主播Jules可能只是看起来像另一个美丽的面孔和身材，但正是她敏锐的机智和稳健的倡导精神让她成名。她戴着惯常的奴隶主播项圈，丰满的天然乳房只被标准的FCNN乳贴遮盖，让那挺括的肌肤自由地摇曳。在这档节目中，她的下半身被展示出来；通常会被桌子遮", "words": ["Samu"]}
+{"file": "src/pregmod/FCTV/channels/channel-06-modern-dairy.js", "text": "<p>最终，Bess走到了走廊的尽头，看到一个几乎赤裸的奴隶，肌肉明显，看起来像是一个挤奶女工。“你好，女士，你一定是Bess。我的名字是Anabell，我是这里的挤奶女工。欢迎来到第三奶场！”</p>", "words": ["Anabe"]}
+{"file": "src/pregmod/FCTV/channels/channel-08-extreme-pregnancy.js", "text": "目前播放的是“Extreme Gestation for Fun and Profit”（以趣味和盈利方式体验极端妊娠）系列节目的预览，由Millie主持。节目似乎将涵盖从极端妊娠到母性植入物的各种内容，甚至暗示某种医疗技术，可以让男性通过肛门怀孕，详细展示如何将精液注入直肠，让胚胎在肠道内生长，甚至描述男性如何在怀孕期间承受剧烈的腹痛与排便失控的羞辱过程。", "words": ["Extre", "Gestati", "Prof"]}
+{"file": "src/pregmod/FCTV/channels/channel-10-game-shows.js", "text": "目前正在播放一档竞技类节目《<i>Cum and Cream Challenge.</i>》。节目有一个简短的开场片段，展示了各种男女选手在各种淫秽且肮脏的体液竞赛中竞争。节目切换到一个标题画面，字母以白色体液拼写出来：\"CUM and CREAM CHALLENGE\"。文字的书写方式足够混乱，以至于于于于于", "words": ["CHALLEN", "Challen"]}
+{"file": "src/pregmod/FCTV/channels/channel-10-game-shows.js", "text": "<p>明迪继续说道，毫不掩饰她的一只手正狠狠地塞进比基尼底裤里，手指在湿润的私处来回摩擦，发出黏腻的声响。“多亏了Arcology Imperiales的拥有者、了不起的皮卡德博士，我们今晚的挑战可以使用三名极棒的性奴隶！”她一边说着，一边将手指抽出来，沾满黏液的指尖在空气中挥舞，仿佛在展示某种令人作呕的战利品。</p>", "words": ["Arcolo"]}
+{"file": "src/pregmod/FCTV/channels/channel-10-game-shows.js", "text": "<p>\"没错，迈克，我甚至没有意识到有什么是可能的，而你知道我有多热爱这项运动！我真的很想计划一次旅行去参观 Imperiales，如果 <i>Cum and Cream</i> 再获得一个赛季！所有在场的粉丝们，如果你们想看到我下个赛季被塞得发疯，继续支持这个节目！\"</p>", "words": ["Imperial"]}
+{"file": "src/pregmod/FCTV/channels/channel-12-drama-series-about-a-girl.js", "text": "<p>Cathy 将目光落在面前的菜单上。从远处看，它与普通的纸质菜单并无二致，但当她走近，才发现那是一块柔韧的触摸屏。她轻轻滑动屏幕，每一页都浮现各式各样的菜肴，页面边缘则有卡通风格的牛奴扭动着身体，仿佛在跳着下流的舞蹈。她点开一道菜，屏幕上立刻弹出一个窗口，播放着那道菜的视频——画面中，一头头奶牛被逼迫着做出各种下流的动作，而窗口旁边则附有一栏诱人的标签，鼓励顾客去观看那些奶牛是如何被羞辱、被", "words": ["Phar"]}
+{"file": "src/pregmod/FCTV/channels/channel-12-drama-series-about-a-girl.js", "text": "<p>一扇窗户打开了，播放着制作蛋糕的奶牛的视频。一头怀孕的奶牛奴隶用 strapon 殽着一头年轻但同样怀孕的奶牛。年轻奶牛的眼神呆滞而涣散。年长的奴隶发出一声渴望的低吼，开始加快速度，丰满的乳房随着每一次撞击摇晃。菜单礼貌地附带了一段说明，告知这些奶牛是《年轻与丰腴》节目中的女演员。如果有人心怀不善，可以说“哺乳萝莉”这个标签在技术上是正确的，但显然远远不足以描述这个视频。</p>", "words": ["strap"]}
+{"file": "src/pregmod/FCTV/channels/channel-12-drama-series-about-a-girl.js", "text": "<p>她旁边的桌子上放着一盘奶酪凝乳。桌子左侧立着一块牌子，上面印着“免费试吃”。显然有人觉得这个描述不够充分，便用笔以亮粉色字母加上了“我自己做的！”字样。盘子旁边是一个空包装袋，上面用欢快的字体写着“Lolimommy 奶酪凝乳”。包装袋上有一张可爱又变形的 Tabby 图片，写着“新鲜的会吱吱响”。</p>", "words": ["Lolimom"]}
+{"file": "src/pregmod/FCTV/channels/channel-12-drama-series-about-a-girl.js", "text": "<p>凯茜紧紧抱着她的毛绒玩具，不安地环顾过道。斯科特用胳膊肘碰了碰她。“去拿一瓶 From the Source，应该就在乳交区。”她把毛绒玩具抱得更紧了些，然后沿着过道走去。</p>", "words": ["Sour"]}
+{"file": "src/pregmod/FCTV/channels/channel-12-drama-series-about-a-girl.js", "text": "<p>乍一看，客厅似乎与旧世界家居装饰杂志上的场景差别不大。家具做工精良且舒适，但明显是为体型更为健壮的人设计的。书籍和杂志散落在几张咖啡桌和边桌上面。一本旧版的<i>Milkers Monthly</i>摊开着，展示着一头奶奴演示如何使用裂隙振动器的视频。远处墙壁上的架子上摆着许多雕像，它们的黄铜雕像都拥有被固定住的乳房。而在尽头处，还有一条来自学校挤奶比赛的冠军奖状。</p>", "words": ["Milke"]}
+{"file": "src/pregmod/FCTV/channels/channel-14-variety-entertainment.js", "text": "<p>\"Iluvutu。\" 她试图用嘴唇裹住他的阴茎，试图用这种方式回应他。他的阴茎在她口中剧烈地抽动，震颤的快感几乎让她无法承受，她的嘴角和鼻孔都开始渗出黏稠的精液，顺着脸颊滑落。杰森猛地从她口中抽离，拖着裤子走进厨房，留下她满脸、满嘴都是他的精液。杰西卡艰难地咽下嘴里的液体，眼神迷离地望着他的背影，含糊不清地问：“你去哪儿？”</p>", "words": ["Iluvu"]}
+{"file": "src/pregmod/FCTV/channels/channel-14-variety-entertainment.js", "text": "目前正在播放一部关于春药好处的《Free Cities》纪录片，已经快播到一半了。一段由注射器、栓剂和液体瓶的离题镜头组成的蒙太奇穿插着非常兴奋、出汗的奴隶们互相磨蹭的画面，接着又切回主持人那里，她是一位美丽的年轻女子，有着长长的棕色头发，身穿紧身的红色连衣裙和配套的高跟鞋。她的裙子几乎像第二层皮肤一样，自豪地展示出她肯定没有穿任何内衣或内裤，但仍留下大量想象空间，增加了她的诱惑魅力。她和一位穿着", "words": ["Citi"]}
+{"file": "src/pregmod/FCTV/channels/channel-14-variety-entertainment.js", "text": "<p>\"请 fucking 我。\"修女低声哀求。\"请。我需要。我的……它灼烧着。\"</p>", "words": ["fucki"]}
+{"file": "src/pregmod/FCTV/channels/channel-16-adult-variety.js", "text": "今天的演出似乎是一部西部片，名为“Steerswood”。阳光炙烤着一位年轻的印度女子，她站在一个脚手架上，脖子上套着绞索。她的双臂被紧紧地绑在背后，使她的双手虽然自由，却无法触及任何东西。绳子挤压着她的乳房，使它们比平时更加突出，她必须踮起脚尖以避免被绞索勒死。她周围有三个显然住在镇上的女人，她们似乎对这位印度女孩感到愤怒。", "words": ["Steerswo"]}
+{"file": "src/pregmod/FCTV/channels/channel-16-adult-variety.js", "text": "<p> 女孩扭动，但 Dakota 和 Annie 跳入其中，用大范围的刷子和大刷子进行清洗。\"让她阴毛和肛门保持干净，供顾客使用，\" Dakota 嘲笑说。\"像妓女的洞一样干净，\" Annie 修正道。</p>", "words": ["Dako"]}
+{"file": "src/zz1-last/setupEventHandlers.js", "text": "无法重建 JobIDMap：", "words": ["JobIDM"]}

@@ -262,7 +262,7 @@ App.Interact.fEmbrace = function(slave) {
 			} else if (!canTalk(slave)) {
 				text.push(`${He}比划着表示${he}爱你。`);
 			} else if (slave.accent >= 3) {
-				text.push(`${He} does ${his} best to communicate devotion with ${his} ${App.Desc.eyesColor(slave)}, since ${he}'s not confident in ${his} ability to express it in ${V.language}.`);
+				text.push(`${He}尽${his}最大努力通过${his} ${App.Desc.eyesColor(slave)}来传达忠诚，因为${he}对于${his}用${V.language}表达这种情感的能力并不自信。`);
 			} else {
 				text.push(`${Spoken(slave, `"我爱你，${Master}，" ${he} `)} ${say}s elatedly.`);
 			}

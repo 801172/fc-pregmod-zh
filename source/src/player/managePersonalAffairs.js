@@ -17,7 +17,7 @@ App.UI.managePersonalAffairs = function() {
 	if (V.cheatMode) {
 		if (V.cheatMode === 1) {
 			App.UI.DOM.appendNewElement("div", frag,
-				App.UI.DOM.passageLink("Cheat Edit Player", "Cheat Edit Actor", () => {
+				App.UI.DOM.passageLink("作弊编辑玩家", "Cheat Edit Actor", () => {
 					App.Verify.playerState(V.PC, "PC");
 					V.temp.cheatActor = clone(V.PC);
 				}),
@@ -26,7 +26,7 @@ App.UI.managePersonalAffairs = function() {
 		}
 	}
 
-	App.UI.DOM.appendNewElement("h1", frag, `Personal Affairs`);
+	App.UI.DOM.appendNewElement("h1", frag, `私人事务`);
 
 	App.UI.DOM.drawPCRight(frag);
 
@@ -52,7 +52,7 @@ App.UI.managePersonalAffairs = function() {
 	frag.append(skills());
 
 	if (V.debugMode === 1) {
-		App.UI.DOM.appendNewElement("h3", frag, `Recent Sex Acts`);
+		App.UI.DOM.appendNewElement("h3", frag, `近期性行为`);
 		const recentDiv = App.UI.DOM.appendNewElement('div', frag);
 		App.Events.addNode(recentDiv, App.Desc.recentSexualHistory(V.PC));
 	}
@@ -70,7 +70,7 @@ App.UI.managePersonalAffairs = function() {
 
 		let text = [];
 
-		App.UI.DOM.appendNewElement("h2", appearanceDiv, `Appearance`);
+		App.UI.DOM.appendNewElement("h2", appearanceDiv, `外貌`);
 
 		text.push(`你从繁忙的日常生活中暂停片刻`);
 		if (onBedRest(PC)) {
@@ -80,7 +80,7 @@ App.UI.managePersonalAffairs = function() {
 				text.push(`撑起身体坐直，思考`);
 			}
 		} else {
-			text.push(`to return to ${V.masterSuite ? V.masterSuiteName : `your room`} to consider`);
+			text.push(`返回 ${V.masterSuite ? V.masterSuiteName : `your room`} to consider`);
 		}
 		text.push(`关于你自己的一些事情。`);
 		App.Events.addParagraph(appearanceDiv, text);
@@ -112,13 +112,13 @@ App.UI.managePersonalAffairs = function() {
 
 		function pcAIPrompts() {
 			const aiDiv = document.createElement('div');
-			App.UI.DOM.appendNewElement('h4', aiDiv, 'AI Prompt Customization');
+			App.UI.DOM.appendNewElement('h4', aiDiv, 'AI 提示词自定义');
 
 			const promptDiv = App.UI.DOM.makeElement('div');
 			if (V.debugMode === 1 || PC.custom.aiPrompts) {
 				promptDiv.append(pcGenAIPrompt());
 			} else {
-				promptDiv.append(App.UI.DOM.link("Show AI Prompts", () => {
+				promptDiv.append(App.UI.DOM.link("显示 AI 提示词", () => {
 					$(promptDiv).empty().append(pcGenAIPrompt());
 				}));
 			}
@@ -127,7 +127,7 @@ App.UI.managePersonalAffairs = function() {
 			const customDiv = App.UI.DOM.makeElement('div');
 			if (PC.custom.aiPrompts) {
 				let pEl = document.createElement('p');
-				pEl.append('Add positive prompts: ');
+				pEl.append('添加正面提示：');
 				pEl.appendChild(App.UI.DOM.makeTextBox(
 					PC.custom.aiPrompts.positive,
 					v => {
@@ -144,7 +144,7 @@ App.UI.managePersonalAffairs = function() {
 				customDiv.append(pEl);
 
 				let nEl = document.createElement('p');
-				nEl.append('Add negative prompts: ');
+				nEl.append('添加负面提示：');
 				nEl.appendChild(App.UI.DOM.makeTextBox(
 					PC.custom.aiPrompts.negative,
 					v => {
@@ -177,12 +177,12 @@ App.UI.managePersonalAffairs = function() {
 				fEl.appendChild(fChoices);
 				customDiv.append(fEl);
 
-				customDiv.append(App.UI.DOM.link("Disable Prompt Customization", () => {
+				customDiv.append(App.UI.DOM.link("禁用提示词自定义", () => {
 					delete PC.custom.aiPrompts;
 					App.UI.reload();
 				}));
 			} else {
-				customDiv.append(App.UI.DOM.link("Customize AI Prompts", () => {
+				customDiv.append(App.UI.DOM.link("自定义 AI 提示词", () => {
 					PC.custom.aiPrompts = new App.Entity.SlaveCustomAIPrompts();
 					App.UI.reload();
 				}));
@@ -194,11 +194,11 @@ App.UI.managePersonalAffairs = function() {
 		function pcGenAIPrompt() {
 			let el = document.createElement('p');
 			let prompt = buildPrompt(PC);
-			el.appendChild(document.createElement('h5')).textContent = 'Positive prompt';
+			el.appendChild(document.createElement('h5')).textContent = '正面提示';
 			el.appendChild(document.createElement('kbd')).textContent = prompt.positive();
-			el.appendChild(document.createElement('h5')).textContent = 'Negative prompt';
+			el.appendChild(document.createElement('h5')).textContent = '负面提示';
 			el.appendChild(document.createElement('kbd')).textContent = prompt.negative();
-			el.appendChild(document.createElement('h5')).textContent = 'Face prompt';
+			el.appendChild(document.createElement('h5')).textContent = '面部提示';
 			el.appendChild(document.createElement('kbd')).textContent = prompt.face();
 			return el;
 		}
@@ -210,7 +210,7 @@ App.UI.managePersonalAffairs = function() {
 			const text = [];
 
 			if (V.doctor.state > 0) {
-				text.push(App.UI.DOM.passageLink(`Consult your doctor`, "Doctor Consultation", () => {
+				text.push(App.UI.DOM.passageLink(`咨询你的医生`, "Doctor Consultation", () => {
 				}));
 			} else {
 				text.push(App.UI.DOM.passageLink(`寻找当地医生`, "Doctor Consultation", () => {
@@ -253,7 +253,7 @@ App.UI.managePersonalAffairs = function() {
 		 * @returns {HTMLDivElement} a constructed div with links to change the player's appearance
 		 */
 		function salon() {
-			salonDiv.append(App.UI.DOM.passageLink(`Change your appearance`, "Personal Appearance",));
+			salonDiv.append(App.UI.DOM.passageLink(`更改你的外观`, "Personal Appearance",));
 			return salonDiv;
 		}
 
@@ -261,7 +261,7 @@ App.UI.managePersonalAffairs = function() {
 		 * @returns {HTMLDivElement} a constructed div with links to change the player's outfit
 		 */
 		function wardrobe() {
-			wardrobeDiv.append(App.UI.DOM.passageLink(`Change your outfit`, "Personal Wardrobe",));
+			wardrobeDiv.append(App.UI.DOM.passageLink(`更换你的服装`, "Personal Wardrobe",));
 			return wardrobeDiv;
 		}
 	}
@@ -284,8 +284,8 @@ App.UI.managePersonalAffairs = function() {
 		const fatheredDiv = document.createElement("div");
 		const breedingDiv = document.createElement("div");
 
-		App.UI.DOM.appendNewElement("h2", reputationDiv, `Reputation`);
-		App.UI.DOM.appendNewElement("h3", reputationDiv, `Name`);
+		App.UI.DOM.appendNewElement("h2", reputationDiv, `声望`);
+		App.UI.DOM.appendNewElement("h3", reputationDiv, `名称`);
 
 		reputationDiv.append(
 			`在正式场合，你会被宣布为${PCTitle()}。不过在奴隶面前，你更愿意被称作${properMaster()}。`,
@@ -303,7 +303,7 @@ App.UI.managePersonalAffairs = function() {
 		const links = [];
 
 		if (PC.preg > 0 && V.pregnancyMonitoringUpgrade) {
-			links.push(App.UI.DOM.passageLink(`Inspect pregnancy`, 'Analyze PC Pregnancy'));
+			links.push(App.UI.DOM.passageLink(`检查怀孕`, 'Analyze PC Pregnancy'));
 		}
 
 		if (PC.preg >= 0 && (PC.ovaries || PC.mpreg) && PC.ovaryAge < 47) {
@@ -345,7 +345,7 @@ App.UI.managePersonalAffairs = function() {
 		function customTitle() {
 			if (!PC.customTitle) {
 				textBoxDiv.append(
-					`Custom title: `,
+					`自定义标题： `,
 					App.UI.DOM.makeTextBox(PC.customTitle || '', (title) => {
 						if (!title) {
 							title = '';
@@ -391,10 +391,10 @@ App.UI.managePersonalAffairs = function() {
 			const {he, him} = getPronouns(V.PC);
 			options.addOption("", "pronoun", V.PC)
 				.addValue("她/她的", App.Data.Pronouns.Kind.female)
-				.addValue("He/Him", App.Data.Pronouns.Kind.male)
+				.addValue("他/他", App.Data.Pronouns.Kind.male)
 				.addValue("它", App.Data.Pronouns.Kind.neutral);
-			//	.addValue("They/Them", App.Data.Pronouns.Kind.epicene) - TODO: epicene pronouns have verb tense problems ("they is...")
-			//	.addValue("Custom", App.Data.Pronouns.Kind.custom) - TODO: custom pronoun mechanism is incomplete/broken right now
+			//	.addValue("他们/他们", App.Data.Pronouns.Kind.epicene) - TODO: epicene pronouns have verb tense problems ("他们...")
+			//	.addValue("自定义", App.Data.Pronouns.Kind.custom) - TODO: custom pronoun mechanism is incomplete/broken right now
 			pronounsDiv.append("你偏好的代词是 ", App.UI.DOM.linkReplace(`${he}/${him}.`, options.render()));
 			return pronounsDiv;
 		}
@@ -405,7 +405,7 @@ App.UI.managePersonalAffairs = function() {
 		 */
 		function renamePlayer() {
 			newNameDiv.append(
-				`New name: `,
+				`新名字： `,
 				App.UI.DOM.makeTextBox(PC.slaveName, (name) => {
 					V.PC.slaveName = name;
 					repX(-500, "event");
@@ -414,7 +414,7 @@ App.UI.managePersonalAffairs = function() {
 				}),
 			);
 
-			renamePlayerDiv.append(App.UI.DOM.linkReplace(`Rename yourself`, newNameDiv));
+			renamePlayerDiv.append(App.UI.DOM.linkReplace(`更改你的名字`, newNameDiv));
 			App.UI.DOM.appendNewElement("span", renamePlayerDiv, ` 会消耗你一些声望`, ['note']);
 
 			return renamePlayerDiv;
@@ -425,7 +425,7 @@ App.UI.managePersonalAffairs = function() {
 		 * @returns {HTMLDivElement}
 		 */
 		function rumors() {
-			App.UI.DOM.appendNewElement("h3", rumorsDiv, `Rumors`);
+			App.UI.DOM.appendNewElement("h3", rumorsDiv, `谣言`);
 
 			App.Events.addNode(rumorsDiv, [getPlayerRumors()]);
 
@@ -458,7 +458,7 @@ App.UI.managePersonalAffairs = function() {
 		 * @returns {HTMLDivElement} a div with a link that shows the player's family tree
 		 */
 		function family() {
-			App.UI.DOM.appendNewElement("h3", familyDiv, `Family`);
+			App.UI.DOM.appendNewElement("h3", familyDiv, `家庭`);
 
 			familyDiv.append(App.UI.DOM.linkReplace(`调出你的家谱档案`, renderFamilyTree(getSlaves().asArray(), SID.PC)));
 
@@ -477,7 +477,7 @@ App.UI.managePersonalAffairs = function() {
 			const links = [];
 
 			const miniSceneSpan = App.UI.DOM.appendNewElement("span", pregnancyDiv);
-			const abortLink = App.UI.DOM.link(`Abort the child`, () => {
+			const abortLink = App.UI.DOM.link(`终止妊娠`, () => {
 				TerminatePregnancy(V.PC);
 
 				// App.UI.DOM.linkReplace does not support handlers afaik
@@ -486,19 +486,19 @@ App.UI.managePersonalAffairs = function() {
 				App.UI.DOM.replace(drugsDiv, drugs);
 			});
 
-			App.UI.DOM.appendNewElement("h2", pregnancyDiv, `Contraceptives and Fertility`);
+			App.UI.DOM.appendNewElement("h2", pregnancyDiv, `避孕与生育`);
 
 			if (PC.labor === 1) {
 				text.push(`你开始感到宫缩；你很快就要分娩了。`);
 			} else if (PC.preg >= 39) {
 				text.push(`你的预产期临近了，但你的 ${PC.pregType > 1 ? `children don't` : `child doesn't`} 似乎还不太想出来呢。`);
 
-				text.push(miniSceneSpan, App.UI.DOM.link(`Induce childbirth`, () => {
+				text.push(miniSceneSpan, App.UI.DOM.link(`引产`, () => {
 					V.PC.labor = 1;
 					App.UI.DOM.replace(pregnancyDiv, pregnancy);
 				}));
 			} else if (PC.preg >= 8) {
-				text.push(`你目前是 ${num(PC.preg)} ${PC.preg > 1 ? `weeks` : `week`} pregnant${V.PC.pregSource !== SID.PC && V.PC.pregSource !== SID.ELITE ? ", 对一位生态建筑所有者来说相当不体面的事" : ""}.`);
+				text.push(`你目前是 ${num(PC.preg)} ${PC.preg > 1 ? `weeks` : `week`} 怀孕${V.PC.pregSource !== SID.PC && V.PC.pregSource !== SID.ELITE ? ", something rather unbecoming for an arcology owner" : ""}.`);
 
 				if (V.scenarios.contraceptivesBan === 0) {
 					if (!FutureSocieties.isActive('FSRestart', arcology) || V.eugenicsFullControl === 1 || (V.PC.pregSource !== SID.PC && V.PC.pregSource !== SID.ELITE)) {
@@ -516,7 +516,7 @@ App.UI.managePersonalAffairs = function() {
 					}
 				}
 			} else if (PC.preg >= 4) {
-				miniSceneSpan.append(`你的月经推迟了，所以你做的第一件事就是检测自己是否可能怀孕。验孕结果确认`, App.UI.DOM.makeElement("span", `you are pregnant. `, ['pregnant']));
+				miniSceneSpan.append(`你的月经推迟了，所以你做的第一件事就是检测自己是否可能怀孕。验孕结果确认`, App.UI.DOM.makeElement("span", `你怀孕了。`, ['pregnant']));
 
 				discoverPregnancy(V.PC, true);
 				if (V.scenarios.contraceptivesBan === 0) {
@@ -532,14 +532,14 @@ App.UI.managePersonalAffairs = function() {
 				if (V.scenarios.contraceptivesBan === 1) {
 					transplantAndTerminateButtons(V.PC, div, {
 						transplantAllText: "把这事推给别人",
-						transplantText: `移出 #transplantable 个你的胎儿`,
+						transplantText: `移出 #可移植 个你的胎儿`,
 					});
 				} else {
 					transplantAndTerminateButtons(V.PC, div, {
 						terminateAllText: "服用一些紧急避孕药",
-						terminateText: `终止 #terminatable 个你的胎儿`,
+						terminateText: `终止 #可终止的 个你的胎儿`,
 						transplantAllText: "把这事推给别人",
-						transplantText: `移出 #transplantable 个你的胎儿`,
+						transplantText: `移出 #可移植 个你的胎儿`,
 					});
 				}
 				text.push(div);
@@ -618,7 +618,7 @@ App.UI.managePersonalAffairs = function() {
 		 * @returns {HTMLDivElement} a div with a detailed count of births the player has had
 		 */
 		function births() {
-			const babies = count => count === 1 ? `${count} baby` : `${count} babies`;
+			const babies = count => count === 1 ? `${count} 婴儿` : `${count} 婴儿`;
 
 			if (PC.vagina !== -1) {
 				App.UI.DOM.appendNewElement("div", birthsDiv, `你总共生育了：`);
@@ -692,7 +692,7 @@ App.UI.managePersonalAffairs = function() {
 						);
 
 						if (unownedSlaves > 0) {
-							innerSpan.append(`, as well as ${numberWithPlural(unownedSlaves, 'slave')} you don't currently own`);
+							innerSpan.append(`，以及你目前尚未拥有的${numberWithPlural(unownedSlaves, 'slave')}`);
 						}
 
 						innerSpan.append(`.`);
@@ -715,12 +715,12 @@ App.UI.managePersonalAffairs = function() {
 
 			const partners = new Map([
 				[SID.PC, "you"],
-				[SID.CITIZEN, `citizens of ${arcology.name}`],
-				[SID.FORMERMASTER, `your former master`],
-				[SID.ARCOWNER, `another arcology owner`],
-				[SID.ELITE, `members of the Societal Elite`],
-				[SID.ANIMAL, `your animals`],
-				[SID.FUTA, `members of the Futanari Sisters`],
+				[SID.CITIZEN, `公民${arcology.name}`],
+				[SID.FORMERMASTER, `你的前主人`],
+				[SID.ARCOWNER, `另一位弧形生态城所有者`],
+				[SID.ELITE, `社会精英成员`],
+				[SID.ANIMAL, `你的动物`],
+				[SID.FUTA, `人妖姐妹成员`],
 				[SID.RAPIST, `rapists`],
 			]);
 
@@ -730,11 +730,11 @@ App.UI.managePersonalAffairs = function() {
 				}
 			}
 
-			const link = App.UI.DOM.link(`${num(slaves.length)} of your slaves`, () => {
+			const link = App.UI.DOM.link(`你的 ${num(slaves.length)} 名奴隶`, () => {
 				const innerDiv = document.createElement("div");
 
 				innerDiv.append(
-					`You have slept with ${other.length > 0 ? `${toSentence(other)}，以及 `: ``}`,
+					`你与 ${other.length > 0 ? `${toSentence(other)}，以及 `: ``}`,
 					ownedSlavesSpan
 				);
 
@@ -745,7 +745,7 @@ App.UI.managePersonalAffairs = function() {
 				text.push(
 					`You've had sex with`,
 					link,
-					`so far.`,
+					`到目前为止。`,
 				);
 			} else if (other.length > 0) {
 				text.push(`你还没有和任何奴隶发生过性关系。`);
@@ -754,7 +754,7 @@ App.UI.managePersonalAffairs = function() {
 			}
 
 			if (other.length > 0) {
-				text.push(`你有 ${slaves.length > 0 ? `also` : ``} had sex with ${toSentence(other)}${slaves.length > 0 ? `` : `, though`}.`);
+				text.push(`你有 ${slaves.length > 0 ? `also` : ``} 与...发生过关系${toSentence(other)}${slaves.length > 0 ? `` : `, though`}.`);
 			}
 
 			App.Events.addNode(partnersDiv, text);
@@ -771,13 +771,13 @@ App.UI.managePersonalAffairs = function() {
 			let fathered = '';
 
 			if (PC.counter.slavesFathered > 0) {
-				fathered = ` and fathered ${num(PC.counter.slavesFathered)} new ${PC.counter.slavesFathered > 1 ? `slaves` : `slave`}`;
+				fathered = ` 并使其怀孕了 ${num(PC.counter.slavesFathered)}新的 ${PC.counter.slavesFathered > 1 ? `slaves` : `slave`}`;
 			}
 
 			if (PC.dick > 0) {
-				text.push(`You've knocked up ${num(PC.counter.slavesKnockedUp)} fertile slave ${PC.counter.slavesKnockedUp > 1 ? `girls` : `girl`}${fathered} 迄今为止作为生态建筑所有者。`);
+				text.push(`你让 ${num(PC.counter.slavesKnockedUp)}有生育能力的奴隶 ${PC.counter.slavesKnockedUp > 1 ? `girls` : `girl`}${fathered} 迄今为止作为生态建筑所有者。`);
 			} else {
-				text.push(`在你变性之前，你曾让 ${num(PC.counter.slavesKnockedUp)} fertile slave ${PC.counter.slavesKnockedUp > 1 ? `girls` : `girl`}${fathered}.`);
+				text.push(`在你变性之前，你曾让 ${num(PC.counter.slavesKnockedUp)}有生育能力的奴隶 ${PC.counter.slavesKnockedUp > 1 ? `girls` : `girl`}${fathered}.`);
 			}
 
 			App.Events.addNode(knockedUpDiv, text);
@@ -792,9 +792,9 @@ App.UI.managePersonalAffairs = function() {
 			const text = [];
 
 			if (PC.dick > 0) {
-				text.push(`You've fathered ${num(PC.counter.slavesFathered)} new ${PC.counter.slavesFathered > 1 ? `slaves` : `slave`} 迄今为止作为生态建筑所有者。`);
+				text.push(`你已经当父亲了 ${num(PC.counter.slavesFathered)}新的 ${PC.counter.slavesFathered > 1 ? `slaves` : `slave`} 迄今为止作为生态建筑所有者。`);
 			} else {
-				text.push(`Before your sex change, you fathered ${num(PC.counter.slavesFathered)} new ${PC.counter.slavesFathered > 1 ? `slaves` : `slave`}.`);
+				text.push(`在你变性之前，你作为父亲有了${num(PC.counter.slavesFathered)}名新的${PC.counter.slavesFathered > 1 ? `slaves` : `slave`}.`);
 			}
 
 			App.Events.addNode(fatheredDiv, text);
@@ -812,11 +812,11 @@ App.UI.managePersonalAffairs = function() {
 				text.push(
 					`你目前没有为社会精英孕育孩子。`,
 					App.UI.DOM.generateLinksStrip([
-						App.UI.DOM.link(`List your womb as available`, () => {
+						App.UI.DOM.link(`将你的子宫列为可用`, () => {
 							V.playerBred = 1;
 							App.UI.DOM.replace(breedingDiv, breeding);
 						}),
-						App.UI.DOM.link(`Sign up for artificial insemination`, () => {
+						App.UI.DOM.link(`报名接受人工授精`, () => {
 							V.playerBred = 2;
 							App.UI.DOM.replace(breedingDiv, breeding);
 						})
@@ -826,13 +826,13 @@ App.UI.managePersonalAffairs = function() {
 				text.push(`你的子宫专用于孕育社会精英的子嗣。`);
 
 				if (PC.counter.birthElite > 0) {
-					text.push(App.UI.DOM.link(`List your womb as unavailable`, () => {
+					text.push(App.UI.DOM.link(`将你的子宫列为不可用`, () => {
 						V.playerBred = 0;
 
 						App.UI.DOM.replace(breedingDiv, breeding);
 					}));
 				} else {
-					text.push(App.UI.DOM.disabledLink(`List your womb as unavailable`, [
+					text.push(App.UI.DOM.disabledLink(`将你的子宫列为不可用`, [
 						'在退出繁育计划之前，你必须为社会精英至少生育一个孩子。'
 					]));
 				}
@@ -848,7 +848,7 @@ App.UI.managePersonalAffairs = function() {
 	 * @returns {HTMLDivElement} a div allowing the player to change their diet
 	 */
 	function diet() {
-		App.UI.DOM.appendNewElement("h2", dietDiv, `Diet`);
+		App.UI.DOM.appendNewElement("h2", dietDiv, `饮食`);
 
 		const text = [];
 		const links = [];
@@ -858,17 +858,17 @@ App.UI.managePersonalAffairs = function() {
 		}
 
 		if (PC.diet === "healthy") {
-			text.push(`You are eating healthy.`);
+			text.push(`你正在吃健康的食物。`);
 		} else if (PC.diet === "restricted") {
 			text.push(`你正在减少进食以减轻体重。`);
 		} else if (PC.diet === "fattening") {
 			text.push(`你正在增加进食量以增加体重。`);
 		} else if (PC.diet === "muscle building" || PC.diet === "slimming") {
-			text.push(`你正在吃高能量食物，并花费 ${PC.muscles > 0 ? "extra " : ""}time in the gym.`);
+			text.push(`你正在吃高能量食物，并花费 ${PC.muscles > 0 ? "extra " : ""}时间在健身房里。`);
 		} else if (PC.diet === "exotic") {
 			text.push(`你正在食用异域食物以提升你在床上的精力。`);
 		} else if (PC.diet === "medicinal") {
-			text.push(`You are eating medicinal foods to ${PC.health.condition < 90 ? "better" : "solidify"} your health.`);
+			text.push(`你正在食用药膳来${PC.health.condition < 90 ? "better" : "solidify"}你的健康。`);
 		} else if (PC.diet === "corrective") {
 			text.push(`自动喂食器正在控制你的进食份量，以矫正你的体重。`);
 		} else if (PC.diet === "cum production") {
@@ -884,17 +884,17 @@ App.UI.managePersonalAffairs = function() {
 		} else if (PC.diet === "fertility") {
 			text.push(`你正在食用旨在提高生育力的混合食品。`);
 		} else if (PC.diet === "weaning") {
-			text.push(`You are on a special diet to wean you of your slave food dependency. You must stick with it until completion for it to have any lasting effect; 中途放弃意味着你得从头再来。`);
+			text.push(`你正在接受一种特殊饮食，以帮助你摆脱对奴隶食物的依赖。你必须坚持到底，直到完成，才能产生任何持久的效果；中途放弃意味着你得从头再来。`);
 		}
 
 		// I hate everything about what comes after this line.
-		const onDiet = "You are on this diet";
+		const onDiet = "你正在节食";
 		if (PC.diet === "healthy") {
 			links.push(App.UI.DOM.disabledLink(`Healthy`, [
 				`${onDiet}`,
 			]));
 		} else {
-			links.push(App.UI.DOM.link(`Healthy`, () => {
+			links.push(App.UI.DOM.link(`健康`, () => {
 				PC.diet = "healthy";
 				App.UI.DOM.replace(dietDiv, diet);
 			}));
@@ -905,112 +905,112 @@ App.UI.managePersonalAffairs = function() {
 					`${onDiet}`,
 				]));
 			} else if (PC.health.condition < 90 || PC.chem >= 10) {
-				links.push(App.UI.DOM.link(`Cleanse`, () => {
+				links.push(App.UI.DOM.link(`净化`, () => {
 					PC.diet = "cleansing";
 					App.UI.DOM.replace(dietDiv, diet);
 				}));
 			} else {
 				links.push(App.UI.DOM.disabledLink(`Cleanse`, [
-					`You are already healthy`,
+					`你已经健康了`,
 				]));
 			}
 		}
 		if (PC.diet === "restricted") {
-			links.push(App.UI.DOM.disabledLink(`Lose weight`, [
+			links.push(App.UI.DOM.disabledLink(`减肥`, [
 				`${onDiet}`,
 			]));
 		} else if (PC.weight >= -95) {
-			links.push(App.UI.DOM.link(`Lose weight`, () => {
+			links.push(App.UI.DOM.link(`减肥`, () => {
 				PC.diet = "restricted";
 				App.UI.DOM.replace(dietDiv, diet);
 			}));
 		} else {
-			links.push(App.UI.DOM.disabledLink(`Lose weight`, [
-				`You have nothing left to lose`,
+			links.push(App.UI.DOM.disabledLink(`减肥`, [
+				`你已经没有什么可失去的了`,
 			]));
 		}
 		if (!canEatFood(PC) && V.feeder === 1) {
 			if (PC.diet === "corrective") {
-				links.push(App.UI.DOM.disabledLink(`Correct weight`, [
+				links.push(App.UI.DOM.disabledLink(`调整体重`, [
 					`${onDiet}`,
 				]));
 			} else if (PC.weight > 10 || PC.weight < -10) {
-				links.push(App.UI.DOM.link(`Correct weight`, () => {
+				links.push(App.UI.DOM.link(`调整体重`, () => {
 					PC.diet = "corrective";
 					App.UI.DOM.replace(dietDiv, diet);
 				}));
 			} else {
-				links.push(App.UI.DOM.disabledLink(`Correct weight`, [
-					`You are already a healthy weight`,
+				links.push(App.UI.DOM.disabledLink(`调整体重`, [
+					`你的体重已经很健康了`,
 				]));
 			}
 		}
 		if (PC.diet === "fattening") {
-			links.push(App.UI.DOM.disabledLink(`Gain weight`, [
+			links.push(App.UI.DOM.disabledLink(`增重`, [
 				`${onDiet}`,
 			]));
 		} else if (PC.weight <= 195) {
-			links.push(App.UI.DOM.link(`Gain weight`, () => {
+			links.push(App.UI.DOM.link(`增重`, () => {
 				PC.diet = "fattening";
 				App.UI.DOM.replace(dietDiv, diet);
 			}));
 		} else {
-			links.push(App.UI.DOM.disabledLink(`Gain weight`, [
-				`You can't risk getting any fatter`,
+			links.push(App.UI.DOM.disabledLink(`增重`, [
+				`你不能再冒险变胖了`,
 			]));
 		}
 		if (PC.diet === "muscle building") {
-			links.push(App.UI.DOM.disabledLink(`Build muscle`, [
+			links.push(App.UI.DOM.disabledLink(`增肌`, [
 				`${onDiet}`,
 			]));
 		} else if (PC.muscles < 100 && !isAmputee(PC) && !onBedRest(PC)) {
-			links.push(App.UI.DOM.link(`Build muscle`, () => {
+			links.push(App.UI.DOM.link(`增肌`, () => {
 				PC.diet = "muscle building";
 				App.UI.DOM.replace(dietDiv, diet);
 			}));
 		} else if (isAmputee(PC)) {
-			links.push(App.UI.DOM.disabledLink(`Build muscle`, [
+			links.push(App.UI.DOM.disabledLink(`增肌`, [
 				`没有四肢你没法锻炼`,
 			]));
 		} else if (onBedRest(PC)) {
-			links.push(App.UI.DOM.disabledLink(`Build muscle`, [
+			links.push(App.UI.DOM.disabledLink(`增肌`, [
 				`你现在的状况不适合锻炼`,
 			]));
 		} else {
-			links.push(App.UI.DOM.disabledLink(`Build muscle`, [
-				`You can't get any stronger`,
+			links.push(App.UI.DOM.disabledLink(`增肌`, [
+				`你无法再变得更强壮了`,
 			]));
 		}
 		if (PC.diet === "slimming") {
-			links.push(App.UI.DOM.disabledLink(`Slim down`, [
+			links.push(App.UI.DOM.disabledLink(`瘦身`, [
 				`${onDiet}`,
 			]));
 		} else if (PC.muscles > 0 && canWalk(PC) && !onBedRest(PC)) {
-			links.push(App.UI.DOM.link(`Slim down`, () => {
+			links.push(App.UI.DOM.link(`瘦身`, () => {
 				PC.diet = "slimming";
 				App.UI.DOM.replace(dietDiv, diet);
 			}));
 		} else if (onBedRest(PC)) {
-			links.push(App.UI.DOM.disabledLink(`Build muscle`, [
+			links.push(App.UI.DOM.disabledLink(`增肌`, [
 				`你现在的身体状况不适合做有氧运动`,
 			]));
 		} else if (!canWalk(PC)) {
-			links.push(App.UI.DOM.disabledLink(`Slim down`, [
+			links.push(App.UI.DOM.disabledLink(`瘦身`, [
 				`你可以'如果可以，别专注于有氧运动't walk`,
 			]));
 		} else {
-			links.push(App.UI.DOM.disabledLink(`Slim down`, [
+			links.push(App.UI.DOM.disabledLink(`瘦身`, [
 				`你已经没有多余的肌肉可以流失了`,
 			]));
 		}
 		if (!canEatFood(PC)) {
 			if (PC.balls > 0 && V.cumProDiet === 1) {
 				if (PC.diet === "cum production") {
-					links.push(App.UI.DOM.disabledLink(`Cum production`, [
+					links.push(App.UI.DOM.disabledLink(`精液产量`, [
 						`${onDiet}`,
 					]));
 				} else {
-					links.push(App.UI.DOM.link(`Cum production`, () => {
+					links.push(App.UI.DOM.link(`精液产量`, () => {
 						PC.diet = "cum production";
 						App.UI.DOM.replace(dietDiv, diet);
 					}));
@@ -1024,10 +1024,10 @@ App.UI.managePersonalAffairs = function() {
 					]));
 				} else if (!isFertile(PC) || (PC.preg !== 0 && !superFetKnown)) {
 					links.push(App.UI.DOM.disabledLink(`Fertility`, [
-						`You can't get pregnant`,
+						`你无法怀孕`,
 					]));
 				} else {
-					links.push(App.UI.DOM.link(`Fertility`, () => {
+					links.push(App.UI.DOM.link(`生育力`, () => {
 						PC.diet = "fertility";
 						App.UI.DOM.replace(dietDiv, diet);
 					}));
@@ -1035,32 +1035,32 @@ App.UI.managePersonalAffairs = function() {
 			}
 			if (V.feeder === 1) {
 				if (PC.diet === "XX") {
-					links.push(App.UI.DOM.disabledLink(`Estrogen enriched`, [
+					links.push(App.UI.DOM.disabledLink(`富雌激素`, [
 						`${onDiet}`,
 					]));
 				} else {
-					links.push(App.UI.DOM.link(`Estrogen enriched`, () => {
+					links.push(App.UI.DOM.link(`富雌激素`, () => {
 						PC.diet = "XX";
 						App.UI.DOM.replace(dietDiv, diet);
 					}));
 				}
 				if (PC.diet === "XY") {
-					links.push(App.UI.DOM.disabledLink(`Testosterone enriched`, [
+					links.push(App.UI.DOM.disabledLink(`富睾酮`, [
 						`${onDiet}`,
 					]));
 				} else {
-					links.push(App.UI.DOM.link(`Testosterone enriched`, () => {
+					links.push(App.UI.DOM.link(`富睾酮`, () => {
 						PC.diet = "XY";
 						App.UI.DOM.replace(dietDiv, diet);
 					}));
 				}
 				if (V.dietXXY === 1 && PC.balls > 0 && (PC.ovaries === 1 || PC.mpreg === 1)) {
 					if (PC.diet === "XXY") {
-						links.push(App.UI.DOM.disabledLink(`Herm hormone blend`, [
+						links.push(App.UI.DOM.disabledLink(`雌雄同体激素混合剂`, [
 							`${onDiet}`,
 						]));
 					} else {
-						links.push(App.UI.DOM.link(`Herm hormone blend`, () => {
+						links.push(App.UI.DOM.link(`雌雄同体激素混合剂`, () => {
 							PC.diet = "XXY";
 							App.UI.DOM.replace(dietDiv, diet);
 						}));
@@ -1073,7 +1073,7 @@ App.UI.managePersonalAffairs = function() {
 					`${onDiet}`,
 				]));
 			} else {
-				links.push(App.UI.DOM.link(`Exotic`, () => {
+				links.push(App.UI.DOM.link(`异域风情`, () => {
 					PC.diet = "exotic";
 					App.UI.DOM.replace(dietDiv, diet);
 				}));
@@ -1083,7 +1083,7 @@ App.UI.managePersonalAffairs = function() {
 					`${onDiet}`,
 				]));
 			} else {
-				links.push(App.UI.DOM.link(`Medicinal`, () => {
+				links.push(App.UI.DOM.link(`药用`, () => {
 					PC.diet = "medicinal";
 					App.UI.DOM.replace(dietDiv, diet);
 				}));
@@ -1106,7 +1106,7 @@ App.UI.managePersonalAffairs = function() {
 		const pregDrugsDiv = document.createElement("div");
 		const aphrodisiacDiv = document.createElement("div");
 
-		App.UI.DOM.appendNewElement("h2", drugsDiv, `Drugs`);
+		App.UI.DOM.appendNewElement("h2", drugsDiv, `药物`);
 
 		drugsDiv.append(playerDrugs());
 		if (PC.hormones !== 0 || V.consumerDrugs !== 0) {
@@ -1123,18 +1123,18 @@ App.UI.managePersonalAffairs = function() {
 		 * @returns {HTMLDivElement} a div listing hormonal drugs
 		 */
 		function hormones() {
-			App.UI.DOM.appendNewElement("h3", hormonesDiv, `Hormones`);
+			App.UI.DOM.appendNewElement("h3", hormonesDiv, `激素`);
 			if (PC.hormones !== 0) {
 				const linkDiv = App.UI.DOM.makeElement("div", null, ['indent']);
-				hormonesDiv.append(`You are currently taking ${PC.hormones === 1 ? "female" : "male"} 激素。`);
+				hormonesDiv.append(`你目前正在服用 ${PC.hormones === 1 ? "female" : "male"} 激素。`);
 				if (V.consumerDrugs !== 1) {
-					linkDiv.append(App.UI.DOM.link(`Stop filling your prescription`, () => {
+					linkDiv.append(App.UI.DOM.link(`停止配药`, () => {
 						V.PC.hormones = 0;
 						App.UI.DOM.replace(drugsDiv, drugs);
 					}));
 					App.UI.DOM.appendNewElement("div", linkDiv, `你需要去看医生才能开始新的处方。`, ["indent", "note"]);
 				} else {
-					linkDiv.append(App.UI.DOM.link(`Stop taking them`, () => {
+					linkDiv.append(App.UI.DOM.link(`停止服用`, () => {
 						V.PC.hormones = 0;
 						App.UI.DOM.replace(drugsDiv, drugs);
 					}));
@@ -1143,11 +1143,11 @@ App.UI.managePersonalAffairs = function() {
 			} else {
 				const links = [];
 				hormonesDiv.append(`你目前没有服用任何激素。 `);
-				links.push(App.UI.DOM.link(`Male hormones`, () => {
+				links.push(App.UI.DOM.link(`男性激素`, () => {
 					V.PC.hormones = -1;
 					App.UI.DOM.replace(drugsDiv, drugs);
 				}));
-				links.push(App.UI.DOM.link(`Female hormones`, () => {
+				links.push(App.UI.DOM.link(`女性激素`, () => {
 					V.PC.hormones = 1;
 					App.UI.DOM.replace(drugsDiv, drugs);
 				}));
@@ -1166,8 +1166,8 @@ App.UI.managePersonalAffairs = function() {
 			const slaveDrugsDiv = document.createElement("div");
 
 			if (PC.drugs !== "no drugs") {
-				playerDrugsDiv.append(`You are currently using ${PC.drugs}.`);
-				playerDrugsDiv.append(App.UI.DOM.link(` Stop taking them`, () => {
+				playerDrugsDiv.append(`你目前正在使用 ${PC.drugs}。`);
+				playerDrugsDiv.append(App.UI.DOM.link(` 停止服用`, () => {
 					V.PC.drugs = "no drugs";
 					App.UI.DOM.replace(drugsDiv, drugs);
 				}));
@@ -1178,12 +1178,12 @@ App.UI.managePersonalAffairs = function() {
 				playerDrugsDiv.append(`你没有使用任何药物。`);
 			}
 
-			App.UI.DOM.appendNewElement("h3", playerDrugsDiv, `Consumer-grade`);
+			App.UI.DOM.appendNewElement("h3", playerDrugsDiv, `民用级`);
 			playerDrugsDiv.append(consumerDrugs());
 			if (V.consumerDrugs === 0 && V.dispensary === 1 && PC.skill.medicine >= 100) {
 				playerDrugsDiv.append(buyConsumerDrugs());
 			}
-			App.UI.DOM.appendNewElement("h3", playerDrugsDiv, `Slave-grade`);
+			App.UI.DOM.appendNewElement("h3", playerDrugsDiv, `奴隶级`);
 			playerDrugsDiv.append(slaveDrugs());
 
 			return playerDrugsDiv;
@@ -1210,8 +1210,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.boobs < 50000) {
 							addApplyDrugLink(ConsumerDrug.GROW_BREAST);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Breast enhancers`, [
-								`Breasts are too big for the patches to work`,
+							links.push(App.UI.DOM.disabledLink(`胸部增大剂`, [
+								`乳房太大，贴片无法生效`,
 							]));
 						}
 					}
@@ -1219,8 +1219,8 @@ App.UI.managePersonalAffairs = function() {
 						if (App.Medicine.fleshSize(PC, 'boobs') > 100) {
 							addApplyDrugLink(ConsumerDrug.REDUCE_BREAST);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Breast reducers`, [
-								`Already flat enough`,
+							links.push(App.UI.DOM.disabledLink(`乳房缩小器`, [
+								`已经足够平坦`,
 							]));
 						}
 					}
@@ -1228,8 +1228,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.butt < 20) {
 							addApplyDrugLink(ConsumerDrug.GROW_BUTT);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Butt enhancers`, [
-								`Butt is too large for the patches to work`,
+							links.push(App.UI.DOM.disabledLink(`臀部增大剂`, [
+								`臀部太大，贴片无法生效`,
 							]));
 						}
 					}
@@ -1237,8 +1237,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.butt - PC.buttImplant > 0) {
 							addApplyDrugLink(ConsumerDrug.REDUCE_BUTT);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Butt reducers`, [
-								`No ass left to lose`,
+							links.push(App.UI.DOM.disabledLink(`臀部缩小器`, [
+								`没有剩余的臀部可以减掉`,
 							]));
 						}
 					}
@@ -1246,8 +1246,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.lips < 100 || (PC.lips <= 85 && V.seeExtreme !== 1)) {
 							addApplyDrugLink(ConsumerDrug.GROW_LIP);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Lip enhancers`, [
-								`Lips cannot grow larger`,
+							links.push(App.UI.DOM.disabledLink(`嘴唇增大剂`, [
+								`嘴唇无法再变大`,
 							]));
 						}
 					}
@@ -1255,8 +1255,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.lips - PC.lipsImplant > 0) {
 							addApplyDrugLink(ConsumerDrug.REDUCE_LIP);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Lip reducers`, [
-								`No lip left to give`,
+							links.push(App.UI.DOM.disabledLink(`唇部缩小器`, [
+								`没有剩余的唇部可供给予`,
 							]));
 						}
 					}
@@ -1266,16 +1266,16 @@ App.UI.managePersonalAffairs = function() {
 								if (PC.dick < 30) {
 									addApplyDrugLink(ConsumerDrug.GROW_PENIS);
 								} else {
-									links.push(App.UI.DOM.disabledLink(`Penis enlargers`, [
-										`Penis is too large for the patches to work`,
+									links.push(App.UI.DOM.disabledLink(`阴茎增大剂`, [
+										`阴茎太大，贴片无法生效`,
 									]));
 								}
 							} else {
 								if (PC.clit < 5) {
 									addApplyDrugLink(ConsumerDrug.GROW_CLIT);
 								} else {
-									links.push(App.UI.DOM.disabledLink(`Clit enlargers`, [
-										`Clit can't get any bigger`,
+									links.push(App.UI.DOM.disabledLink(`阴蒂增大器`, [
+										`阴蒂无法再变大了`,
 									]));
 								}
 							}
@@ -1286,16 +1286,16 @@ App.UI.managePersonalAffairs = function() {
 							if (PC.dick > 1) {
 								addApplyDrugLink(ConsumerDrug.REDUCE_PENIS);
 							} else {
-								links.push(App.UI.DOM.disabledLink(`Penis reducers`, [
-									`Dick cannot possibly get smaller`,
+								links.push(App.UI.DOM.disabledLink(`阴茎缩小器`, [
+									`阴茎不可能再变小了`,
 								]));
 							}
 						} else if (PC.vagina >= 0) {
 							if (PC.clit > 0) {
 								addApplyDrugLink(ConsumerDrug.REDUCE_CLIT);
 							} else {
-								links.push(App.UI.DOM.disabledLink(`Clit reducers`, [
-									`Clit cannot possibly get smaller`,
+								links.push(App.UI.DOM.disabledLink(`阴蒂缩小器`, [
+									`阴蒂不可能再变小了`,
 								]));
 							}
 						}
@@ -1305,8 +1305,8 @@ App.UI.managePersonalAffairs = function() {
 							if (PC.balls < 125) {
 								addApplyDrugLink(ConsumerDrug.GROW_TESTICLE);
 							} else {
-								links.push(App.UI.DOM.disabledLink(`Testicle enlargers`, [
-									`Balls are too large for the patches to work`,
+								links.push(App.UI.DOM.disabledLink(`睾丸增大器`, [
+									`球球太大，贴片无法起效`,
 								]));
 							}
 						}
@@ -1316,8 +1316,8 @@ App.UI.managePersonalAffairs = function() {
 							if (PC.balls > 1) {
 								addApplyDrugLink(ConsumerDrug.REDUCE_TESTICLE);
 							} else {
-								links.push(App.UI.DOM.disabledLink(`Testicle reducers`, [
-									`Balls cannot possibly get smaller`,
+								links.push(App.UI.DOM.disabledLink(`睾丸缩小器`, [
+									`球球不可能再变小了`,
 								]));
 							}
 						}
@@ -1361,14 +1361,14 @@ App.UI.managePersonalAffairs = function() {
 			function buyConsumerDrugs() {
 				const drugsCash = 20000;
 				buyDrugsDiv.append(
-					App.UI.DOM.link(`Purchase a prescription drug license`, () => {
+					App.UI.DOM.link(`购买处方药执照`, () => {
 						V.consumerDrugs = 1;
 						cashX(forceNeg(drugsCash), "capEx");
 
 						App.UI.DOM.replace(drugsDiv, drugs);
 					}),
 				);
-				App.UI.DOM.appendNewElement("span", buyDrugsDiv, ` Will cost you ${(cashFormat(drugsCash))}`, ['note']);
+				App.UI.DOM.appendNewElement("span", buyDrugsDiv, ` 将花费你 ${(cashFormat(drugsCash))}`, ['note']);
 
 				return buyDrugsDiv;
 			}
@@ -1396,7 +1396,7 @@ App.UI.managePersonalAffairs = function() {
 							addApplyDrugLink(Drug.PSYCHOSTIM);
 						} else {
 							links.push(App.UI.DOM.disabledLink(`Psychostimulants`, [
-								`Cannot improve intelligence further this way`,
+								`无法再用这种方式提升智力`,
 							]));
 						}
 					}
@@ -1407,8 +1407,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.boobs < 50000) {
 							addApplyDrugLink(Drug.HYPERBREAST);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Hyper breast injections`, [
-								`Breasts are too big for the drugs to work`,
+							links.push(App.UI.DOM.disabledLink(`超大乳房注射`, [
+								`乳房太大，药物无法起效`,
 							]));
 						}
 					}
@@ -1421,8 +1421,8 @@ App.UI.managePersonalAffairs = function() {
 						addApplyDrugLink(Drug.INTENSIVEBREAST);
 					}
 				} else {
-					links.push(App.UI.DOM.disabledLink(`Breast injections`, [
-						`Breasts are too big for the drugs to work`,
+					links.push(App.UI.DOM.disabledLink(`乳房注射`, [
+						`乳房太大，药物无法起效`,
 					]));
 				}
 				if (arcology.FSSlimnessEnthusiastResearch === 1) {
@@ -1430,8 +1430,8 @@ App.UI.managePersonalAffairs = function() {
 						if (App.Medicine.fleshSize(PC, 'boobs') > 100) {
 							addApplyDrugLink(Drug.REDISTBREAST);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Breast redistributors`, [
-								`Already flat enough`,
+							links.push(App.UI.DOM.disabledLink(`乳房再分配器`, [
+								`已经足够平坦`,
 							]));
 						}
 					}
@@ -1439,15 +1439,15 @@ App.UI.managePersonalAffairs = function() {
 
 				if (V.dispensary) {
 					if (PC.drugs !== Drug.GROWNIPPLE) {
-						if (["inverted", "partially inverted", "cute", "tiny", "puffy", "flat"].includes(PC.nipples)) {
+						if (["inverted", "部分内陷", "cute", "tiny", "puffy", "flat"].includes(PC.nipples)) {
 							addApplyDrugLink(Drug.GROWNIPPLE);
 						} else if (PC.nipples === "huge") {
-							links.push(App.UI.DOM.disabledLink(`Nipple enhancers`, [
-								`Nipples cannot get any larger`,
+							links.push(App.UI.DOM.disabledLink(`乳头增强器`, [
+								`乳头无法再变大了`,
 							]));
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Nipple enhancers`, [
-								`Will not affect your nipples`,
+							links.push(App.UI.DOM.disabledLink(`乳头增强器`, [
+								`不会影响你的乳头`,
 							]));
 						}
 					}
@@ -1457,8 +1457,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.nipples === "huge" || PC.nipples === "puffy" || PC.nipples === "cute") {
 							addApplyDrugLink(Drug.ATROPHYNIPPLE);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Nipple atrophiers`, [
-								`Will not affect your nipples`,
+							links.push(App.UI.DOM.disabledLink(`乳头萎缩器`, [
+								`不会影响你的乳头`,
 							]));
 						}
 					}
@@ -1469,8 +1469,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.butt < 20) {
 							addApplyDrugLink(Drug.HYPERBUTT);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Hyper butt injections`, [
-								`Ass cannot grow larger`,
+							links.push(App.UI.DOM.disabledLink(`超强臀部注射`, [
+								`臀部无法增大`,
 							]));
 						}
 					}
@@ -1483,7 +1483,7 @@ App.UI.managePersonalAffairs = function() {
 						addApplyDrugLink(Drug.INTENSIVEBUTT);
 					}
 				} else {
-					links.push(App.UI.DOM.disabledLink(`Butt injections`, [
+					links.push(App.UI.DOM.disabledLink(`臀部注射`, [
 						`屁股太大，药物不起作用`,
 					]));
 				}
@@ -1492,8 +1492,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.butt - PC.buttImplant > 0) {
 							addApplyDrugLink(Drug.REDISTBUTT);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Butt redistributors`, [
-								`No ass left to lose`,
+							links.push(App.UI.DOM.disabledLink(`臀部再分配器`, [
+								`没有剩余的臀部可以减掉`,
 							]));
 						}
 					}
@@ -1504,8 +1504,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.lips <= 95 || (PC.lips <= 85 && V.seeExtreme !== 1)) {
 							addApplyDrugLink(Drug.GROWLIP);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Lip injections`, [
-								`Lips cannot grow larger`,
+							links.push(App.UI.DOM.disabledLink(`嘴唇注射`, [
+								`嘴唇无法再变大`,
 							]));
 						}
 					}
@@ -1515,8 +1515,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.lips - PC.lipsImplant > 0) {
 							addApplyDrugLink(Drug.ATROPHYLIP);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Lip atrophiers`, [
-								`No lip left to give`,
+							links.push(App.UI.DOM.disabledLink(`嘴唇萎缩`, [
+								`没有剩余的唇部可供给予`,
 							]));
 						}
 					}
@@ -1528,19 +1528,19 @@ App.UI.managePersonalAffairs = function() {
 							if (PC.dick < 30) {
 								addApplyDrugLink(Drug.HYPERPENIS);
 							} else {
-								links.push(App.UI.DOM.disabledLink(`Hyper penis enhancement`, [
-									`Dick cannot grow larger`,
+								links.push(App.UI.DOM.disabledLink(`阴茎过度增大增强`, [
+									`阴茎无法增大`,
 								]));
 							}
 						} /** else {
 							if (PC.clit < 5) {
-								links.push(App.UI.DOM.link(`Hyper clitoris enhancement`, () => {
+								links.push(App.UI.DOM.link(`超级阴蒂强化`, () => {
 									PC.drugs = "hyper penis enhancement";
 									App.UI.DOM.replace(drugsDiv, drugs);
 								}));
 							} else {
-								links.push(App.UI.DOM.disabledLink(`Hyper clitoris enhancement`, [
-									`Clit cannot grow larger`,
+								links.push(App.UI.DOM.disabledLink(`超级阴蒂强化`, [
+									`阴蒂无法增大`,
 								]));
 							}
 						} */
@@ -1555,7 +1555,7 @@ App.UI.managePersonalAffairs = function() {
 							addApplyDrugLink(Drug.INTENSIVEPENIS);
 						}
 					} else {
-						links.push(App.UI.DOM.disabledLink(`Penis enhancement`, [
+						links.push(App.UI.DOM.disabledLink(`阴茎增大增强`, [
 							`鸡巴太大，药物不起作用`,
 						]));
 					}
@@ -1568,8 +1568,8 @@ App.UI.managePersonalAffairs = function() {
 							addApplyDrugLink(Drug.INTENSIVECLIT);
 						}
 					} else {
-						links.push(App.UI.DOM.disabledLink(`Clitoris enhancement`, [
-							`Clit cannot grow larger`,
+						links.push(App.UI.DOM.disabledLink(`阴蒂增大增强`, [
+							`阴蒂无法增大`,
 						]));
 					}
 				}
@@ -1578,8 +1578,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.dick > 1) {
 							addApplyDrugLink(Drug.ATROPHYPENIS);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Penile atrophiers`, [
-								`Dick cannot possibly get smaller`,
+							links.push(App.UI.DOM.disabledLink(`阴茎萎缩`, [
+								`阴茎不可能再变小了`,
 							]));
 						}
 					}
@@ -1587,8 +1587,8 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.clit > 0) {
 							addApplyDrugLink(Drug.ATROPHYCLIT);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Clitoral atrophiers`, [
-								`Clit cannot possibly get smaller`,
+							links.push(App.UI.DOM.disabledLink(`阴蒂萎缩`, [
+								`阴蒂不可能再变小了`,
 							]));
 						}
 					}
@@ -1653,8 +1653,8 @@ App.UI.managePersonalAffairs = function() {
 						if (canImproveHeight(PC)) {
 							addApplyDrugLink(Drug.GROWTHSTIM);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Growth stimulants`, [
-								`Your body just cannot grow any more`,
+							links.push(App.UI.DOM.disabledLink(`生长刺激剂`, [
+								`你的身体已经无法再生长了`,
 							]));
 						}
 					}
@@ -1670,7 +1670,7 @@ App.UI.managePersonalAffairs = function() {
 						if (PC.visualAge > 18) {
 							addApplyDrugLink(Drug.ANTIAGE);
 						} else {
-							links.push(App.UI.DOM.disabledLink(`Anti-aging cream`, [
+							links.push(App.UI.DOM.disabledLink(`抗衰老乳霜`, [
 								`仅靠乳霜所能达到的效果有限`,
 							]));
 						}
@@ -1708,10 +1708,10 @@ App.UI.managePersonalAffairs = function() {
 		function pregDrugs() {
 			const text = [];
 
-			App.UI.DOM.appendNewElement("h3", pregDrugsDiv, `Pregnancy Drugs`);
+			App.UI.DOM.appendNewElement("h3", pregDrugsDiv, `怀孕药物`);
 			pregDrugsDiv.append(`你目前正在服用分娩抑制剂以推迟分娩。`);
 			text.push(
-				App.UI.DOM.link(`Stop taking them`, () => {
+				App.UI.DOM.link(`停止服用`, () => {
 					PC.pregControl = "none";
 					App.UI.DOM.replace(appearanceDiv, appearance);
 					App.UI.DOM.replace(drugsDiv, drugs);
@@ -1728,7 +1728,7 @@ App.UI.managePersonalAffairs = function() {
 		function aphrodisiacs() {
 			const text = [];
 
-			App.UI.DOM.appendNewElement("h3", aphrodisiacDiv, `Aphrodisiacs`);
+			App.UI.DOM.appendNewElement("h3", aphrodisiacDiv, `催情药`);
 			if (PC.aphrodisiacs > 0) {
 				if (PC.addict > 10) {
 					text.push(`你很享受催情药以及使用它们的乐趣。`);
@@ -1739,16 +1739,16 @@ App.UI.managePersonalAffairs = function() {
 				}
 				if (random(1, 100) > PC.addict * 4) {
 					text.push(
-						App.UI.DOM.link(`Stop taking them`, () => {
+						App.UI.DOM.link(`停止服用`, () => {
 							PC.aphrodisiacs = 0;
 							App.UI.DOM.replace(appearanceDiv, appearance);
 							App.UI.DOM.replace(drugsDiv, drugs);
 						})
 					);
 				} else {
-					const addicted = ["Yeah right", "How about not?", "Maybe later...", "Tomorrow seems better...", "Yeah, no", "Not happening", "Would rather not", "Feels too good", "No stopping it"];
+					const addicted = ["对，没错", "那就不怎么样？", "也许以后吧...", "明天似乎更好...", "是的，不", "不会发生", "宁愿不", "感觉太好了", "无法阻止它"];
 					text.push(
-						App.UI.DOM.disabledLink(`Stop taking them`, [
+						App.UI.DOM.disabledLink(`停止服用`, [
 							`${jsEither(addicted)}`,
 						])
 					);
@@ -1756,7 +1756,7 @@ App.UI.managePersonalAffairs = function() {
 			} else if (PC.aphrodisiacs < 0) {
 				text.push(`你目前正在使用抑欲剂来克制你的性欲。`);
 				text.push(
-					App.UI.DOM.link(`Stop taking them`, () => {
+					App.UI.DOM.link(`停止服用`, () => {
 						PC.aphrodisiacs = 0;
 						App.UI.DOM.replace(appearanceDiv, appearance);
 						App.UI.DOM.replace(drugsDiv, drugs);
@@ -1765,7 +1765,7 @@ App.UI.managePersonalAffairs = function() {
 			} else if (PC.addict > 10) {
 				text.push(`你目前被那个该死的婊子私人助理断了催情剂。`);
 				text.push(
-					App.UI.DOM.link(`Override your decision`, () => {
+					App.UI.DOM.link(`推翻你的决定`, () => {
 						PC.aphrodisiacs = 1;
 						App.UI.DOM.replace(appearanceDiv, appearance);
 						App.UI.DOM.replace(drugsDiv, drugs);
@@ -1775,7 +1775,7 @@ App.UI.managePersonalAffairs = function() {
 				text.push(`你没有服用任何催情剂。`);
 				if (PC.addict > 0) {
 					text.push(
-						App.UI.DOM.link(`But you could be...`, () => {
+						App.UI.DOM.link(`但你可能……`, () => {
 							PC.aphrodisiacs = 1;
 							App.UI.DOM.replace(appearanceDiv, appearance);
 							App.UI.DOM.replace(drugsDiv, drugs);
@@ -1783,7 +1783,7 @@ App.UI.managePersonalAffairs = function() {
 					);
 				} else {
 					text.push(
-						App.UI.DOM.link(`Start taking them`, () => {
+						App.UI.DOM.link(`开始服用`, () => {
 							PC.aphrodisiacs = 1;
 							App.UI.DOM.replace(appearanceDiv, appearance);
 							App.UI.DOM.replace(drugsDiv, drugs);
@@ -1804,7 +1804,7 @@ App.UI.managePersonalAffairs = function() {
 	 * @returns {HTMLDivElement} a div with options related to the players lactation or lack thereof
 	 */
 	function lactation() {
-		App.UI.DOM.appendNewElement("h2", lactationDiv, `Lactation`);
+		App.UI.DOM.appendNewElement("h2", lactationDiv, `泌乳`);
 
 		const text = [];
 
@@ -1815,14 +1815,14 @@ App.UI.managePersonalAffairs = function() {
 				text.push(
 					`你正与顶层公寓的挤奶女工们共度时光，并快速 ¤ from your efforts.`,
 					App.UI.DOM.generateLinksStrip([
-						App.UI.DOM.disabledLink(`Stop milking yourself`, [
+						App.UI.DOM.disabledLink(`停止自己挤奶`, [
 							`你的乳房会不受控制地漏奶。`
 						]),
-						App.UI.DOM.link(`Stop using the milkers`, () => {
+						App.UI.DOM.link(`停止使用挤奶器`, () => {
 							V.PC.rules.lactation = "maintain";
 							App.UI.DOM.replace(lactationDiv, lactation);
 						}),
-						App.UI.DOM.disabledLink(`Use the penthouse milkers`, [
+						App.UI.DOM.disabledLink(`使用顶层挤奶器`, [
 							`你已经在出售你的母乳了。`
 						])
 					])
@@ -1831,13 +1831,13 @@ App.UI.managePersonalAffairs = function() {
 				text.push(
 					`你别无选择，只能定期排空自己。`,
 					App.UI.DOM.generateLinksStrip([
-						App.UI.DOM.disabledLink(`Stop milking yourself`, [
+						App.UI.DOM.disabledLink(`停止自己挤奶`, [
 							`你的乳房会不受控制地漏奶。`
 						]),
-						App.UI.DOM.disabledLink(`Keep yourself milked`, [
+						App.UI.DOM.disabledLink(`保持挤奶状态`, [
 							`你需要这样做才能保持舒适。`
 						]),
-						App.UI.DOM.link(`Use the penthouse milkers`, () => {
+						App.UI.DOM.link(`使用顶层挤奶器`, () => {
 							V.PC.rules.lactation = "sell";
 							App.UI.DOM.replace(lactationDiv, lactation);
 						}),
@@ -1851,15 +1851,15 @@ App.UI.managePersonalAffairs = function() {
 				text.push(
 					`你正与顶层公寓的挤奶女工们共度时光，并快速 ¤ from your efforts.`,
 					App.UI.DOM.generateLinksStrip([
-						App.UI.DOM.link(`Stop milking yourself`, () => {
+						App.UI.DOM.link(`停止自己挤奶`, () => {
 							V.PC.rules.lactation = "none";
 							App.UI.DOM.replace(lactationDiv, lactation);
 						}),
-						App.UI.DOM.link(`Stop using the milkers`, () => {
+						App.UI.DOM.link(`停止使用挤奶器`, () => {
 							V.PC.rules.lactation = "maintain";
 							App.UI.DOM.replace(lactationDiv, lactation);
 						}),
-						App.UI.DOM.disabledLink(`Use the penthouse milkers`, [
+						App.UI.DOM.disabledLink(`使用顶层挤奶器`, [
 							`你已经在出售你的母乳了。`
 						])
 					])
@@ -1868,14 +1868,14 @@ App.UI.managePersonalAffairs = function() {
 				text.push(
 					`你正花时间维持自己的泌乳。`,
 					App.UI.DOM.generateLinksStrip([
-						App.UI.DOM.link(`Stop milking yourself`, () => {
+						App.UI.DOM.link(`停止自己挤奶`, () => {
 							V.PC.rules.lactation = "none";
 							App.UI.DOM.replace(lactationDiv, lactation);
 						}),
-						App.UI.DOM.disabledLink(`Keep yourself milked`, [
+						App.UI.DOM.disabledLink(`保持挤奶状态`, [
 							`你已经在维持泌乳了。`
 						]),
-						App.UI.DOM.link(`Use the penthouse milkers`, () => {
+						App.UI.DOM.link(`使用顶层挤奶器`, () => {
 							V.PC.rules.lactation = "sell";
 							App.UI.DOM.replace(lactationDiv, lactation);
 						}),
@@ -1885,14 +1885,14 @@ App.UI.managePersonalAffairs = function() {
 				text.push(
 					`你目前顺其自然。`,
 					App.UI.DOM.generateLinksStrip([
-						App.UI.DOM.disabledLink(`Stop milking yourself`, [
+						App.UI.DOM.disabledLink(`停止自己挤奶`, [
 							`你目前没有在挤自己的奶。`
 						]),
-						App.UI.DOM.link(`Keep yourself milked`, () => {
+						App.UI.DOM.link(`保持挤奶状态`, () => {
 							V.PC.rules.lactation = "maintain";
 							App.UI.DOM.replace(lactationDiv, lactation);
 						}),
-						App.UI.DOM.link(`Use the penthouse milkers`, () => {
+						App.UI.DOM.link(`使用顶层挤奶器`, () => {
 							V.PC.rules.lactation = "sell";
 							App.UI.DOM.replace(lactationDiv, lactation);
 						}),
@@ -1905,14 +1905,14 @@ App.UI.managePersonalAffairs = function() {
 			if (PC.rules.lactation === "induce") {
 				text.push(
 					`你正花时间刺激乳房和乳头以促使分泌乳汁。`,
-					App.UI.DOM.link(`Lose interest.`, () => {
+					App.UI.DOM.link(`失去兴趣。`, () => {
 						V.PC.rules.lactation = "none";
 						App.UI.DOM.replace(lactationDiv, lactation);
 					})
 				);
 			} else {
 				text.push(
-					App.UI.DOM.link(`Sounds fun!`, () => {
+					App.UI.DOM.link(`听起来很有趣！`, () => {
 						V.PC.rules.lactation = "induce";
 						App.UI.DOM.replace(lactationDiv, lactation);
 					})
@@ -1926,10 +1926,10 @@ App.UI.managePersonalAffairs = function() {
 	}
 
 	/**
-	 * @returns {HTMLDivElement} a div with text related to `Elite Breeder Qualifications`
+	 * @returns {HTMLDivElement} a div with text related to `精英繁育者资格`
 	 */
 	function breederExam() {
-		App.UI.DOM.appendNewElement("h2", breederExamDiv, `Elite Breeder Qualifications`);
+		App.UI.DOM.appendNewElement("h2", breederExamDiv, `精英繁育者资格`);
 
 		breederExamDiv.append(App.Interact.eliteBreedingExam());
 
@@ -1948,7 +1948,7 @@ App.UI.managePersonalAffairs = function() {
 		const betterToyDiv = document.createElement("div");
 		const inflateImplantsDiv = document.createElement("div");
 
-		App.UI.DOM.appendNewElement("h2", pervertDiv, `Perversions`);
+		App.UI.DOM.appendNewElement("h2", pervertDiv, `变态性癖`);
 
 		pervertDiv.append(
 			checkOutThisStrapon(),
@@ -1987,9 +1987,9 @@ App.UI.managePersonalAffairs = function() {
 							text.push(`这是最安全的选择，因为肛交不会让你怀孕。`);
 						}
 					}
-					links.push(App.UI.DOM.disabledLink(`Prefer anal sex`, ["You already perfer anal sex"]));
+					links.push(App.UI.DOM.disabledLink(`偏好肛交`, ["你已经更偏爱肛交了"]));
 				} else {
-					links.push(App.UI.DOM.link(`Prefer anal`, () => {
+					links.push(App.UI.DOM.link(`偏好肛交`, () => {
 						PC.preferredHole = 0;
 						App.UI.DOM.replace(preferredHoleDiv, preferredHole);
 					}));
@@ -2005,9 +2005,9 @@ App.UI.managePersonalAffairs = function() {
 							text.push(`这有点冒险，因为你可能会怀孕。`);
 						}
 					}
-					links.push(App.UI.DOM.disabledLink(`Prefer vaginal sex`, ["You already perfer vaginal sex"]));
+					links.push(App.UI.DOM.disabledLink(`偏好阴道性交`, ["你已经更偏爱阴道性交了"]));
 				} else {
-					links.push(App.UI.DOM.link(`Prefer vaginal sex`, () => {
+					links.push(App.UI.DOM.link(`偏好阴道性交`, () => {
 						PC.preferredHole = 1;
 						App.UI.DOM.replace(preferredHoleDiv, preferredHole);
 					}));
@@ -2033,9 +2033,9 @@ App.UI.managePersonalAffairs = function() {
 						// not a virgin
 						text.push(`你会使用当下有兴致的那处。`);
 					}
-					links.push(App.UI.DOM.disabledLink(`Use either hole`, ["You already have no preference"]));
+					links.push(App.UI.DOM.disabledLink(`使用任意一个洞`, ["你已经没有任何偏好"]));
 				} else {
-					links.push(App.UI.DOM.link(`Use either hole`, () => {
+					links.push(App.UI.DOM.link(`使用任意一个洞`, () => {
 						PC.preferredHole = -1;
 						App.UI.DOM.replace(preferredHoleDiv, preferredHole);
 					}));
@@ -2053,8 +2053,8 @@ App.UI.managePersonalAffairs = function() {
 
 			if (V.boughtItem.toys.smartStrapon === 0 && V.PC.dick === 0 && V.PC.lusty > 0 && V.assistant.personality > 0 && V.cash >= 8000) {
 				text.push(
-					`"${properTitle()}," ${V.assistant.announcedName} chimes in, "I may have a solution to your sexual frustrations. I've located a toy shop that custom produces strap-ons, among other things, that I can connect with and control. Using its multiple settings, I'能够让你和你的伴侣都获得最大满足' 快感，远胜任何简单的蛋形振动器所能带来的。" 这个价格有点离谱，要 ${(cashFormat(8000))}, 但至少送货会很快。`,
-					App.UI.DOM.link(`Order the customized smart strap-on`, () => {
+					`"${properTitle()}," ${V.assistant.announcedName}插话道，"我可能有一个解决你性烦恼的办法。我找到了一家可以定制生产 strapon 等产品的玩具店，我可以通过连接并控制它。利用它的多种设置，我能够让你和你的伴侣都获得最大满足' 快感，远胜任何简单的蛋形振动器所能带来的。" 这个价格有点离谱，要 ${(cashFormat(8000))}, 但至少送货会很快。`,
+					App.UI.DOM.link(`订购定制的智能假阳具绑带`, () => {
 						V.boughtItem.toys.smartStrapon = 1;
 						cashX(forceNeg(8000), "capEx");
 						App.UI.DOM.replace(betterToyDiv, checkOutThisStrapon);
@@ -2096,7 +2096,7 @@ App.UI.managePersonalAffairs = function() {
 			let bloating = document.createElement('div');
 			if (PC.inflation > 0) {
 				let intro = document.createElement('span');
-				intro.textContent = "Required Bloating";
+				intro.textContent = "所需膨胀";
 				intro.style.textDecoration = "underline";
 				bloating.append(intro);
 
@@ -2106,17 +2106,17 @@ App.UI.managePersonalAffairs = function() {
 				requirement.style.fontWeight = "bold";
 				requirement.id = "inflate";
 				if (PC.inflation === 3) {
-					requirement.textContent = `he is required to keep 2 gallons of ${PC.inflationType} in him at all times`;
+					requirement.textContent = `他必须时刻在体内保留2加仑的${PC.inflationType}`;
 				} else if (PC.inflation === 2) {
-					requirement.textContent = `he is required to keep 4 liters of ${PC.inflationType} in him at all times`;
+					requirement.textContent = `他必须时刻在体内保留4升的${PC.inflationType}`;
 				} else if (PC.inflation === 1) {
-					requirement.textContent = `he is required to keep 2 liters of ${PC.inflationType} in him at all times`;
+					requirement.textContent = `他必须时刻在体内保留2升的${PC.inflationType}`;
 				}
 				bloating.append(requirement);
 				bloating.append(". ");
 
 				let link = App.UI.DOM.link(
-					`Deflate`,
+					`放气`,
 					() => {
 						deflate(PC);
 					},
@@ -2136,18 +2136,18 @@ App.UI.managePersonalAffairs = function() {
 			if (V.dairyPiping && (cumSlaves().length > 0 || arcology.FSPastoralistLaw === 1)) {
 				if (PC.skill.cumTap === 0) {
 					text.push(
-						`The tap connected to ${V.dairyName} has a variety of attachments, one of which being a very tantalizing dick-shaped nozzle. It looks like it would be a perfect fit for you, if you were curious, that is.`,
-						App.UI.DOM.passageLink(`No one is looking...`, 'FSelf'),
+						`连接${V.dairyName}的水龙头配有各种附件，其中之一是形状如阳具、极其诱人的喷嘴。如果你好奇的话，它看起来会非常适合你。`,
+						App.UI.DOM.passageLink(`没人在看……`, 'FSelf'),
 					);
 				} else {
 					text.push(
-						`The tap connected to ${V.dairyName} is calling to you. Begging to let it fill you with cum again. If you wanted to try and go bigger, that is.`,
-						App.UI.DOM.passageLink(`Sounds fun!`, 'FSelf'),
+						`连接${V.dairyName}的水龙头在召唤你，恳求你让它再次用精液填满你。前提是你想尝试变得更大。`,
+						App.UI.DOM.passageLink(`听起来很有趣！`, 'FSelf'),
 					);
 					if (canGetPregnant(V.PC)) {
 						text.push(
 							`|`,
-							App.UI.DOM.link(`You only want to get pregnant`, () => {
+							App.UI.DOM.link(`你只想怀孕`, () => {
 								V.PC.preg = 1;
 								V.PC.pregSource = SID.GENERIC;
 								V.PC.pregType = setPregType(V.PC);
@@ -2166,15 +2166,15 @@ App.UI.managePersonalAffairs = function() {
 				if (PC.vagina > 0 || PC.anus > 0)
 				if (PC.skill.cumTap === 0) {
 					text.push(
-						`The tap connected to ${V.dairyName} has a variety of attachments, one of which being a very tantalizing dick-shaped nozzle. It looks like it would be a perfect fit for you, if you were curious, that is.`,
-						App.UI.DOM.passageLink(`No one is looking...`, 'FSelf'),
+						`连接${V.dairyName}的水龙头配有各种附件，其中之一是形状如阳具、极其诱人的喷嘴。如果你好奇的话，它看起来会非常适合你。`,
+						App.UI.DOM.passageLink(`没人在看……`, 'FSelf'),
 					);
 				} else {
 					text.push(
-						`The tap connected to ${V.dairyName} is calling to you. Begging to let it fill you with cum again. If you wanted to try and go bigger, that is.`,
-						App.UI.DOM.passageLink(`Sounds fun!`, 'FSelf');
+						`连接${V.dairyName}的水龙头在召唤你，恳求你让它再次用精液填满你。前提是你想尝试变得更大。`,
+						App.UI.DOM.passageLink(`听起来很有趣！`, 'FSelf');
 						if (canGetPregnant(PC)) {
-							App.UI.DOM.link(`You only want to get pregnant`, () => {
+							App.UI.DOM.link(`你只想怀孕`, () => {
 								PC.preg = 1;
 								PC.pregSource = SID.GENERIC;
 								PC.pregKnown = 1;
@@ -2205,31 +2205,31 @@ App.UI.managePersonalAffairs = function() {
 				if (V.PC.counter.birthSelf > 0) {
 					text.push(
 						`还有谁能比你更适合让你受孕呢？`,
-						App.UI.DOM.passageLink(`Impregnate yourself`, 'MpregSelf'),
+						App.UI.DOM.passageLink(`让自己受孕`, 'MpregSelf'),
 					);
 				} else {
 					text.push(
-						`You have an empty vagina, a working set of balls, and a strong craving for a hot creampie. Who better to give it to you than you?`,
-						App.UI.DOM.passageLink(`Grab an extra syringe`, 'MpregSelf'),
+						`你有一个空着的阴道、一对能用的球球，以及对炽热内射的强烈渴望。还有谁能比你自己更适合给你这个呢？`,
+						App.UI.DOM.passageLink(`多拿一支注射器`, 'MpregSelf'),
 					);
 				}
 			}
 			/*
 			if ((canImpreg(PC, PC) || canFemPreg(PC, PC)) && PC.counter.birthSelf > 0) {
 				text.push(
-					`Who better to impregnate you than you?`,
-					App.UI.DOM.passageLink(`Impregnate yourself`, 'MpregSelf'),
+					`还有谁能比你自己更适合让你受孕呢？`,
+					App.UI.DOM.passageLink(`让自己受孕`, 'MpregSelf'),
 				);
 			} else if (PC.balls > 0 && PC.energy > 20) {
 				if (PC.vagina >= 0) {
 					text.push(
-						`You have a${PC.vagina > 0 ? "n empty" : " tingling feeling in your"} vagina, a working set of balls, and a strong craving for a hot creampie. Who better to give it to you than you?`,
-						App.UI.DOM.passageLink(`Grab an extra syringe`, 'MpregSelf'),
+						`你有一个${PC.vagina > 0 ? "n empty" : " tingling feeling in your"}阴道，一副功能正常的睾丸，还有对滚烫内射的强烈渴望。还有谁比你更适合给自己呢？`,
+						App.UI.DOM.passageLink(`多拿一支注射器`, 'MpregSelf'),
 					);
 				} else if (PC.anus > 0) {
 					text.push(
-						`You have an empty anus, a working set of balls, and a strong craving for a hot creampie. Who better to give it to you than you?`,
-						App.UI.DOM.passageLink(`Grab an extra syringe`, 'MpregSelf'),
+						`你有一个空着的肛门，一副功能正常的睾丸，还有对滚烫内射的强烈渴望。还有谁比你更适合给自己呢？`,
+						App.UI.DOM.passageLink(`多拿一支注射器`, 'MpregSelf'),
 					);
 				}
 			}
@@ -2247,38 +2247,38 @@ App.UI.managePersonalAffairs = function() {
 			const text = [];
 			const links = [];
 			const hasFillableBellyImplant = PC.bellyImplant >= 0;
-			const hasFillableBoobsImplant = PC.boobsImplant > 0 && ["fillable", "advanced fillable", "hyper fillable"].includes(PC.boobsImplantType);
-			const hasFillableButtImplant = PC.buttImplant > 0 && ["fillable", "advanced fillable", "hyper fillable"].includes(PC.buttImplantType) && PC.cervixImplant === 0; // Forced impossible due to butt implants not being compatible.
+			const hasFillableBoobsImplant = PC.boobsImplant > 0 && ["fillable", "高级可填充", "超可填充"].includes(PC.boobsImplantType);
+			const hasFillableButtImplant = PC.buttImplant > 0 && ["fillable", "高级可填充", "超可填充"].includes(PC.buttImplantType) && PC.cervixImplant === 0; // Forced impossible due to butt implants not being compatible.
 
 			text.push(`你安装了一个宫颈微型泵，并拥有可在植入物之间输送其填充物的血管系统。`);
 			if (PC.cervixImplantTarget !== "none") {
-				text.push(`It is currently pumping fresh filler`);
+				text.push(`当前正在注入新鲜填充物`);
 				if (PC.cervixImplantTarget === "all") {
-					text.push(`throughout your body.`);
+					text.push(`贯穿你的全身。`);
 				} else if (PC.cervixImplantTarget === "TnA") {
-					text.push(`to your tits and ass.`);
+					text.push(`到你的胸部和臀部。`);
 				} else if (PC.cervixImplantTarget === "mombod") {
 					text.push(`在你的腹部与乳房之间，以模拟怀孕时的增长。`);
 				} else if (PC.cervixImplantTarget === "bottomHeavy") {
 					text.push(`主要输送到你的臀部，同时在腹部积聚一部分。`);
 				} else if (PC.cervixImplantTarget === "boobsImplant") {
-					text.push(`straight to your breasts.`);
+					text.push(`直奔你的胸部。`);
 				} else if (PC.cervixImplantTarget === "buttImplant") {
-					text.push(`straight to your ass.`);
+					text.push(`直接送到你的屁股上。`);
 				} else if (PC.cervixImplantTarget === "bellyImplant") {
-					text.push(`right into your belly.`);
+					text.push(`直接进入你的肚子。`);
 				}
 			} else {
 				text.push(`它目前并未为任何植入物制造新的填充物。`);
 			}
 
-			const implantTarget = "Your current setting";
+			const implantTarget = "你当前的设置";
 			if (PC.cervixImplantTarget === "none") {
 				links.push(App.UI.DOM.disabledLink(`Offline`, [
 					`${implantTarget}`,
 				]));
 			} else {
-				links.push(App.UI.DOM.link(`Offline`, () => {
+				links.push(App.UI.DOM.link(`离线`, () => {
 					PC.cervixImplantTarget = "none";
 					App.UI.DOM.replace(inflateImplantsDiv, adjustCervixImplant);
 				}));
@@ -2294,7 +2294,7 @@ App.UI.managePersonalAffairs = function() {
 							`${implantTarget}`,
 						]));
 					} else {
-						links.push(App.UI.DOM.link(`Belly`, () => {
+						links.push(App.UI.DOM.link(`腹部`, () => {
 							PC.cervixImplantTarget = "bellyImplant";
 							App.UI.DOM.replace(inflateImplantsDiv, adjustCervixImplant);
 						}));
@@ -2306,7 +2306,7 @@ App.UI.managePersonalAffairs = function() {
 							`${implantTarget}`,
 						]));
 					} else {
-						links.push(App.UI.DOM.link(`Breasts`, () => {
+						links.push(App.UI.DOM.link(`乳房`, () => {
 							PC.cervixImplantTarget = "boobsImplant";
 							App.UI.DOM.replace(inflateImplantsDiv, adjustCervixImplant);
 						}));
@@ -2318,7 +2318,7 @@ App.UI.managePersonalAffairs = function() {
 							`${implantTarget}`,
 						]));
 					} else {
-						links.push(App.UI.DOM.link(`Butt`, () => {
+						links.push(App.UI.DOM.link(`臀部`, () => {
 							PC.cervixImplantTarget = "buttImplant";
 							App.UI.DOM.replace(inflateImplantsDiv, adjustCervixImplant);
 						}));
@@ -2326,11 +2326,11 @@ App.UI.managePersonalAffairs = function() {
 				}
 				if (hasFillableBoobsImplant && hasFillableButtImplant) {
 					if (PC.cervixImplantTarget === "TnA") {
-						links.push(App.UI.DOM.disabledLink(`Tits and ass`, [
+						links.push(App.UI.DOM.disabledLink(`胸部与臀部`, [
 							`${implantTarget}`,
 						]));
 					} else {
-						links.push(App.UI.DOM.link(`Tits and ass`, () => {
+						links.push(App.UI.DOM.link(`胸部与臀部`, () => {
 							PC.cervixImplantTarget = "TnA";
 							App.UI.DOM.replace(inflateImplantsDiv, adjustCervixImplant);
 						}));
@@ -2338,11 +2338,11 @@ App.UI.managePersonalAffairs = function() {
 				}
 				if (hasFillableBellyImplant && hasFillableBoobsImplant) {
 					if (PC.cervixImplantTarget === "mombod") {
-						links.push(App.UI.DOM.disabledLink(`Belly and breasts`, [
+						links.push(App.UI.DOM.disabledLink(`腹部与乳房`, [
 							`${implantTarget}`,
 						]));
 					} else {
-						links.push(App.UI.DOM.link(`Belly and breasts`, () => {
+						links.push(App.UI.DOM.link(`腹部与乳房`, () => {
 							PC.cervixImplantTarget = "mombod";
 							App.UI.DOM.replace(inflateImplantsDiv, adjustCervixImplant);
 						}));
@@ -2350,11 +2350,11 @@ App.UI.managePersonalAffairs = function() {
 				}
 				if (hasFillableButtImplant && hasFillableBellyImplant) {
 					if (PC.cervixImplantTarget === "bottomHeavy") {
-						links.push(App.UI.DOM.disabledLink(`Butt and belly`, [
+						links.push(App.UI.DOM.disabledLink(`臀部与腹部`, [
 							`${implantTarget}`,
 						]));
 					} else {
-						links.push(App.UI.DOM.link(`Butt and belly`, () => {
+						links.push(App.UI.DOM.link(`臀部与腹部`, () => {
 							PC.cervixImplantTarget = "bottomHeavy";
 							App.UI.DOM.replace(inflateImplantsDiv, adjustCervixImplant);
 						}));
@@ -2366,7 +2366,7 @@ App.UI.managePersonalAffairs = function() {
 							`${implantTarget}`,
 						]));
 					} else {
-						links.push(App.UI.DOM.link(`Everything`, () => {
+						links.push(App.UI.DOM.link(`全部`, () => {
 							PC.cervixImplantTarget = "all";
 							App.UI.DOM.replace(inflateImplantsDiv, adjustCervixImplant);
 						}));
@@ -2408,7 +2408,7 @@ App.UI.managePersonalAffairs = function() {
 		function wedding() {
 			const text = [];
 
-			App.UI.DOM.appendNewElement("h2", weddingDiv, `Wedding`);
+			App.UI.DOM.appendNewElement("h2", weddingDiv, `婚礼`);
 
 			text.push(`你计划这个周末举行婚礼; you are`);
 
@@ -2417,14 +2417,14 @@ App.UI.managePersonalAffairs = function() {
 			} else if (V.weddingPlanned === 2) {
 				text.push(`sharing`);
 			} else if (V.weddingPlanned === 3) {
-				text.push(`knocking up`);
+				text.push(`怀孕`);
 			} else {
-				throw new Error(`Invalid V.weddingPlanned value of '${V.weddingPlanned}' in managePersonalAffairs()`);
+				throw new Error(`在 managePersonalAffairs() 中，V.weddingPlanned 的值 '${V.weddingPlanned}' 无效`);
 			}
 
 			text.push(
 				marryingList(),
-				App.UI.DOM.link(`Cancel it`, () => {
+				App.UI.DOM.link(`取消`, () => {
 					V.weddingPlanned = 0;
 					V.marrying = [];
 
@@ -2443,7 +2443,7 @@ App.UI.managePersonalAffairs = function() {
 				const listSpan = document.createElement("span");
 
 				listSpan.append(
-					App.UI.DOM.toSentence(V.marrying.map(id => App.UI.DOM.passageLink(SlaveFullName(getSlave(id)), 'Slave Interact'))),
+					App.UI.DOM.toSentence(V.marrying.map(id => App.UI.DOM.passageLink(SlaveFullName(getSlave(id)), "Slave Interact"))),
 					`.`,
 				);
 
@@ -2467,45 +2467,45 @@ App.UI.managePersonalAffairs = function() {
 			} else if (V.FCTV.pcViewership.frequency === 4) {
 				text.push(`你确保每月至少收看一次FCTV。`);
 			} else {
-				text.push(`You don't watch FCTV.`);
+				text.push(`你没有观看 FCTV。`);
 			}
 
 			if (V.FCTV.pcViewership.frequency === 1) {
-				links.push(App.UI.DOM.disabledLink(`Watch every week`, [
+				links.push(App.UI.DOM.disabledLink(`每周观看`, [
 					`你已经每周都在观看了。`,
 				]));
 			} else {
-				links.push(App.UI.DOM.link(`Watch every week`, () => {
+				links.push(App.UI.DOM.link(`每周观看`, () => {
 					V.FCTV.pcViewership.frequency = 1;
 					App.UI.DOM.replace(FCTVDiv, FCTV);
 				}));
 			}
 			if (V.FCTV.pcViewership.frequency === 2) {
-				links.push(App.UI.DOM.disabledLink(`Watch every other week`, [
+				links.push(App.UI.DOM.disabledLink(`每两周观看`, [
 					`你已经每隔一周观看一次了。`,
 				]));
 			} else {
-				links.push(App.UI.DOM.link(`Watch every other week`, () => {
+				links.push(App.UI.DOM.link(`每两周观看`, () => {
 					V.FCTV.pcViewership.frequency = 2;
 					App.UI.DOM.replace(FCTVDiv, FCTV);
 				}));
 			}
 			if (V.FCTV.pcViewership.frequency === 4) {
-				links.push(App.UI.DOM.disabledLink(`Watch once a month`, [
+				links.push(App.UI.DOM.disabledLink(`每月观看一次`, [
 					`你已经每月观看一次了。`,
 				]));
 			} else {
-				links.push(App.UI.DOM.link(`Watch once a month`, () => {
+				links.push(App.UI.DOM.link(`每月观看一次`, () => {
 					V.FCTV.pcViewership.frequency = 4;
 					App.UI.DOM.replace(FCTVDiv, FCTV);
 				}));
 			}
 			if (V.FCTV.pcViewership.frequency === -1) {
-				links.push(App.UI.DOM.disabledLink(`Ignore it`, [
+				links.push(App.UI.DOM.disabledLink(`忽略它`, [
 					`你已经不再观看了。`,
 				]));
 			} else {
-				links.push(App.UI.DOM.link(`Ignore it`, () => {
+				links.push(App.UI.DOM.link(`忽略它`, () => {
 					V.FCTV.pcViewership.frequency = -1;
 					App.UI.DOM.replace(FCTVDiv, FCTV);
 				}));
@@ -2514,7 +2514,7 @@ App.UI.managePersonalAffairs = function() {
 			if (V.saveImported > 0 && !V.FCTV.remote) {
 				text.push(
 					`你知道电视应该配个遥控器。`,
-					App.UI.DOM.link(`Buy one yourself`, () => {
+					App.UI.DOM.link(`自己买一个`, () => {
 						V.FCTV.remote = 1;
 
 						cashX(forceNeg(100 * V.upgradeMultiplierTrade), "capEx");
@@ -2537,16 +2537,16 @@ App.UI.managePersonalAffairs = function() {
 	 * @returns {HTMLDivElement} a div listing the current skill levels of the player
 	 */
 	function skills() {
-		App.UI.DOM.appendNewElement("h2", skillsDiv, `Personal Skills`);
+		App.UI.DOM.appendNewElement("h2", skillsDiv, `个人技能`);
 
 		skillsDiv.append(`你思考着哪些技能可能对管理你的生态建筑有用。`);
 
-		App.UI.DOM.appendNewElement("div", skillsDiv, `Trading: ${getPlayerTradingSkill()}`);
-		App.UI.DOM.appendNewElement("div", skillsDiv, `Warfare: ${getPlayerWarfareSkill()}`);
-		App.UI.DOM.appendNewElement("div", skillsDiv, `Slaving: ${getPlayerSlavingSkill()}`);
-		App.UI.DOM.appendNewElement("div", skillsDiv, `Engineering: ${getPlayerEngineeringSkill()}`);
-		App.UI.DOM.appendNewElement("div", skillsDiv, `Medicine: ${getPlayerMedicineSkill()}`);
-		App.UI.DOM.appendNewElement("div", skillsDiv, `Hacking: ${getPlayerHackingSkill()}`);
+		App.UI.DOM.appendNewElement("div", skillsDiv, `贸易：${getPlayerTradingSkill()}`);
+		App.UI.DOM.appendNewElement("div", skillsDiv, `战争：${getPlayerWarfareSkill()}`);
+		App.UI.DOM.appendNewElement("div", skillsDiv, `奴役：${getPlayerSlavingSkill()}`);
+		App.UI.DOM.appendNewElement("div", skillsDiv, `工程：${getPlayerEngineeringSkill()}`);
+		App.UI.DOM.appendNewElement("div", skillsDiv, `医学：${getPlayerMedicineSkill()}`);
+		App.UI.DOM.appendNewElement("div", skillsDiv, `黑客技术：${getPlayerHackingSkill()}`);
 
 		return skillsDiv;
 
@@ -2555,27 +2555,27 @@ App.UI.managePersonalAffairs = function() {
 		 */
 		function getPlayerTradingSkill() {
 			if (PC.skill.trading >= 100) {
-				return `You are a master at economics and trading.`;
+				return `你是经济学和贸易方面的大师。`;
 			} else if (PC.skill.trading >= 80) {
-				return `You are an expert at economics and trading.`;
+				return `你是经济学和贸易方面的专家。`;
 			} else if (PC.skill.trading >= 60) {
-				return `You are skilled in economics and trading.`;
+				return `你精通经济学和贸易。`;
 			} else if (PC.skill.trading >= 40) {
-				return `You know some things about economics and trading.`;
+				return `你对经济学和贸易略知一二。`;
 			} else if (PC.skill.trading >= 20) {
-				return `You are a beginner in economics.`;
+				return `你是经济学的初学者。`;
 			} else if (PC.skill.trading >= 0) {
-				return `You know only the basics of trading.`;
+				return `你只懂贸易的基础知识。`;
 			} else if (PC.skill.trading >= -20) {
-				return `You know how to haggle a little.`;
+				return `你懂得一点讨价还价。`;
 			} else if (PC.skill.trading >= -40) {
-				return `You know how to shop around.`;
+				return `你懂得货比三家。`;
 			} else if (PC.skill.trading >= -60) {
-				return `You know not to pay sticker price.`;
+				return `你知道不该按标价付钱。`;
 			} else if (PC.skill.trading >= -80) {
-				return `People always give you discounts, but you never save any money.`;
+				return `人们总是给你打折，但你从来都省不下钱。`;
 			} else {
-				return `They said it was a bear market, so where are the bears?`;
+				return `他们说这是熊市，那熊在哪儿呢？`;
 			}
 		}
 
@@ -2584,27 +2584,27 @@ App.UI.managePersonalAffairs = function() {
 		 */
 		function getPlayerWarfareSkill() {
 			if (PC.skill.warfare >= 100) {
-				return `You are a master of warfare.`;
+				return `你是战争的大师。`;
 			} else if (PC.skill.warfare >= 80) {
-				return `You are an expert at tactics and strategy.`;
+				return `你是战术与战略方面的专家。`;
 			} else if (PC.skill.warfare >= 60) {
-				return `You are skilled in combat.`;
+				return `你擅长战斗。`;
 			} else if (PC.skill.warfare >= 40) {
-				return `You know some things about combat.`;
+				return `你对战斗略知一二。`;
 			} else if (PC.skill.warfare >= 20) {
-				return `You are a beginner in tactics and strategy.`;
+				return `你在战术与战略方面还是个新手。`;
 			} else if (PC.skill.warfare >= 0) {
-				return `You know only the basics of fighting.`;
+				return `你只懂战斗的基础知识。`;
 			} else if (PC.skill.warfare >= -20) {
-				return `You know how to hold a gun.`;
+				return `你知道怎么握枪。`;
 			} else if (PC.skill.warfare >= -40) {
-				return `You know how to stab with a knife.`;
+				return `你知道怎么用刀刺人。`;
 			} else if (PC.skill.warfare >= -60) {
-				return `Go for the throat?`;
+				return `直接攻击要害？`;
 			} else if (PC.skill.warfare >= -80) {
-				return `Just kick them in the balls, right?`;
+				return `踢他们裆部就行，对吧？`;
 			} else {
-				return `People like you are usually the first raped in a war.`;
+				return `像你这样的人在战争中通常最先被强奸。`;
 			}
 		}
 
@@ -2613,27 +2613,27 @@ App.UI.managePersonalAffairs = function() {
 		 */
 		function getPlayerSlavingSkill() {
 			if (PC.skill.slaving >= 100) {
-				return `You are a master slaver.`;
+				return `你是个精通奴隶买卖的大师。`;
 			} else if (PC.skill.slaving >= 80) {
-				return `You are an expert at enslaving.`;
+				return `你是个擅长奴役的专家。`;
 			} else if (PC.skill.slaving >= 60) {
-				return `You are skilled in slaving.`;
+				return `你擅长奴役。`;
 			} else if (PC.skill.slaving >= 40) {
-				return `You know some things about getting slaves.`;
+				return `你对获取奴隶有些了解。`;
 			} else if (PC.skill.slaving >= 20) {
-				return `You are a beginner in slaving.`;
+				return `你是奴役的初学者。`;
 			} else if (PC.skill.slaving >= 0) {
-				return `You know only the basics of slaving.`;
+				return `你只懂奴役他人的基础知识。`;
 			} else if (PC.skill.slaving >= -20) {
-				return `You know how to avoid becoming a slave.`;
+				return `你知道如何避免沦为奴隶。`;
 			} else if (PC.skill.slaving >= -40) {
-				return `You know to read contracts before you sign them.`;
+				return `你知道签合同前要先阅读。`;
 			} else if (PC.skill.slaving >= -60) {
-				return `You know to be careful.`;
+				return `你知道要小心。`;
 			} else if (PC.skill.slaving >= -80) {
-				return `You know better than to trust anyone.`;
+				return `你懂得不该信任任何人。`;
 			} else {
-				return `It would be easy to enslave you.`;
+				return `奴役你将易如反掌。`;
 			}
 		}
 
@@ -2642,25 +2642,25 @@ App.UI.managePersonalAffairs = function() {
 		 */
 		function getPlayerEngineeringSkill() {
 			if (PC.skill.engineering >= 100) {
-				return `You are a master engineer.`;
+				return `你是个精通工程的大师。`;
 			} else if (PC.skill.engineering >= 80) {
-				return `You are an expert at engineering.`;
+				return `你是一名工程专家。`;
 			} else if (PC.skill.engineering >= 60) {
-				return `You are skilled in engineering.`;
+				return `你在工程方面技艺高超。`;
 			} else if (PC.skill.engineering >= 40) {
-				return `You know some things about engineering.`;
+				return `你对工程学有些了解。`;
 			} else if (PC.skill.engineering >= 20) {
-				return `You are a beginner in engineering.`;
+				return `你是一名工程新手。`;
 			} else if (PC.skill.engineering >= 0) {
-				return `You know only the basics of engineering.`;
+				return `你只懂工程学的基础知识。`;
 			} else if (PC.skill.engineering >= -20) {
-				return `You can build a gingerbread house that doesn't collapse.`;
+				return `你能搭一座不会塌的姜饼屋。`;
 			} else if (PC.skill.engineering >= -40) {
-				return `You can tie a tight knot, does that count?`;
+				return `你会打紧结，这算吗？`;
 			} else if (PC.skill.engineering >= -60) {
 				return `Glue is your friend; lots of it.`;
 			} else if (PC.skill.engineering >= -80) {
-				return `You know better than to even try to build something.`;
+				return `你明智到根本不会尝试建造东西。`;
 			} else {
 				return `You can cook; 这有点像在建造什么东西，对吧？`;
 			}
@@ -2671,27 +2671,27 @@ App.UI.managePersonalAffairs = function() {
 		 */
 		function getPlayerMedicineSkill() {
 			if (PC.skill.medicine >= 100) {
-				return `You are a master surgeon.`;
+				return `你是一名外科手术大师。`;
 			} else if (PC.skill.medicine >= 80) {
-				return `You are an expert at medicine and surgery.`;
+				return `你是医学和外科专家。`;
 			} else if (PC.skill.medicine >= 60) {
-				return `You are skilled in surgery.`;
+				return `你在外科手术方面技艺高超。`;
 			} else if (PC.skill.medicine >= 40) {
-				return `You know some things about medicine.`;
+				return `你对医学有些了解。`;
 			} else if (PC.skill.medicine >= 20) {
-				return `You are a beginner in medicine.`;
+				return `你是一名医学新手。`;
 			} else if (PC.skill.medicine >= 0) {
-				return `You know the basics of treating injuries.`;
+				return `你知道处理伤势的基础知识。`;
 			} else if (PC.skill.medicine >= -20) {
-				return `You can stop a wound from getting infected.`;
+				return `你能防止伤口感染。`;
 			} else if (PC.skill.medicine >= -40) {
-				return `Gauze is your friend. Just keep wrapping.`;
+				return `纱布是你的好帮手，多缠几圈就行。`;
 			} else if (PC.skill.medicine >= -60) {
-				return `You know how to apply a band-aid.`;
+				return `你知道怎么贴创可贴。`;
 			} else if (PC.skill.medicine >= -80) {
-				return `Cure-alls are wonderful. Why aren't they sold in stores, though?`;
+				return `万灵药真是神奇。可为什么商店里不卖呢？`;
 			} else {
-				return `Alcohol makes pain go away, right?`;
+				return `酒精能止痛，对吧？`;
 			}
 		}
 
@@ -2700,27 +2700,27 @@ App.UI.managePersonalAffairs = function() {
 		 */
 		function getPlayerHackingSkill() {
 			if (PC.skill.hacking >= 100) {
-				return `You are a master of hacking.`;
+				return `你是一名黑客大师。`;
 			} else if (PC.skill.hacking >= 80) {
-				return `You are an expert at hacking.`;
+				return `你是一名黑客专家。`;
 			} else if (PC.skill.hacking >= 60) {
-				return `You are skilled in hacking.`;
+				return `你擅长黑客技术。`;
 			} else if (PC.skill.hacking >= 40) {
-				return `You know some things about hacking.`;
+				return `你对黑客技术有所了解。`;
 			} else if (PC.skill.hacking >= 20) {
-				return `You are a beginner in hacking.`;
+				return `你是黑客技术的初学者。`;
 			} else if (PC.skill.hacking >= 0) {
-				return `You know only the basics of hacking.`;
+				return `你只懂黑客技术的基础知识。`;
 			} else if (PC.skill.hacking >= -20) {
-				return `You know how to click a mouse.`;
+				return `你知道怎么用鼠标点击。`;
 			} else if (PC.skill.hacking >= -40) {
-				return `Enter does something?`;
+				return `按下Enter会做些什么？`;
 			} else if (PC.skill.hacking >= -60) {
-				return `Where is the "any" key?`;
+				return `“任意键”在哪里？`;
 			} else if (PC.skill.hacking >= -80) {
-				return `You can push the power button, good job.`;
+				return `你会按电源键，干得不错。`;
 			} else {
-				return `This black box thingy is magical.`;
+				return `这个叫黑盒子的东西真神奇。`;
 			}
 		}
 	}

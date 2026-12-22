@@ -54,7 +54,7 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 		}
 		r.push(`下来见你。${He}是裸体的，它在你的办公室里脱了衣服，与你对视`);
 		if (eventSlave.trust > 60) {
-			r.push(`confidently, trusting`);
+			r.push(`自信地，信任地`);
 		} else {
 			r.push(`有些犹豫，不太确定`);
 		}
@@ -62,7 +62,7 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Inspect ${him} normally`, normally),
+			new App.Events.Result(`按常规检查${him}`, normally),
 			new App.Events.Result(`检查 ${him}，然后将 ${him} 留在外面供公众使用`, leave),
 			(eventSlave.fetishKnown === 1 && eventSlave.fetish !== Fetish.NONE)
 				? new App.Events.Result(`像${he}喜欢的那样操${him}`, like)
@@ -104,9 +104,9 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 			} else if (eventSlave.vagina === -1) {
 				r.push(`让你看见${his}双腿之间那毫无特征、如同人偶般的部位，`);
 			} else {
-				r.push(`spreads ${his} pussy,`);
+				r.push(`散开${his}的 pussy，`);
 			}
-			r.push(`turns around and`);
+			r.push(`转身并`);
 			if (eventSlave.butt > 5) {
 				r.push(`掰开${his}巨大的臀部，露出`);
 			} else if (eventSlave.butt > 2) {
@@ -116,11 +116,11 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 			}
 			r.push(`${his}`);
 			if (eventSlave.anus > 2) {
-				r.push(`whorish rear pussy,`);
+				r.push(`肮脏的后部 pussy，`);
 			} else if (eventSlave.anus > 1) {
-				r.push(`inviting backdoor,`);
+				r.push(`邀请后门,`);
 			} else {
-				r.push(`tight anus,`);
+				r.push(`紧缩的肛门,`);
 			}
 			r.push(`眨了一下，然后挺直，完成。`);
 			eventSlave.trust += 5;
@@ -132,9 +132,9 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 			const r = new SpacedTextAccumulator();
 			r.push(`你对不寻常的情况毫不在意，对${his}的裸体进行了正常的检查。检查完毕后，你从座位上站起来，拿出一条短皮带。${His}的呼吸加快了，因为你开始绑住${his}`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`hands and pull them`);
+				r.push(`用手拉它们`);
 			} else if (hasAnyArms(eventSlave)) {
-				r.push(`hand and pulls it`);
+				r.push(`用手拉它`);
 			} else {
 				r.push(`身体并拉过 ${him}`);
 			}
@@ -176,7 +176,7 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 						r.push(`<span class="bold">然后尽${he}所能转过身，向他献上${his} ${canDoAnal(eventSlave) ? "backdoor" : "warm hole"}，恳求他把鸡巴塞进${canDoAnal(eventSlave) ? `up ${his} ass`: `in ${his} vagina since he can't use ${his} ass`}.</span>`);
 						break;
 					case "boobs":
-						r.push(`<span class="bold">and swings ${his} torso from side to side, bouncing ${his} breasts around lewdly.</span>`);
+						r.push(`<span class="bold">并左右摇摆${his}的躯干，淫荡地晃动着${his}的乳房。</span>`);
 						mammaryCount += jsRandom(2, 7);
 						break;
 					case "pregnancy":
@@ -188,31 +188,31 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 						r.push(`<span class="bold">并挑衅他过来干 ${him}.</span>`);
 						break;
 					case "masochist":
-						r.push(`<span class="bold">并且运用了一点逆反心理，开始求他不要打她屁股 ${his} helpless behind.</span>`);
+						r.push(`<span class="bold">并且运用了一点逆反心理，开始求他不要打她屁股 ${his} 无助地在后面。</span>`);
 						break;
 					case "bestiality":
-						r.push(`<span class="bold">and begs him to treat ${him} like the bitch ${he} 是。</span>`);
+						r.push(`<span class="bold">并恳求他像对待 ${he} 这样的母狗一样对待 ${him}。</span>`);
 						break;
 					default:
-						r.push(`<span class="bold">and implores him to fuck ${him}.</span>`);
+						r.push(`<span class="bold">并恳求他去 fucking ${him}.</span>`);
 				}
 				if (
 					V.seeBestiality === 1 && jsRandom(1, 10) === 5 &&
 					(canDoVaginal(eventSlave) || canDoAnal(eventSlave) || canDoOral(eventSlave))
 				) { // 1 out of 10 chance
 					if (jsRandom(1, 2) === 1) { // 50/50 chance
-						r.push(`<span class="bold">Before the man gets to ${him} 反而是一群狗产生了兴趣。</span>`);
-						r.push(`它们为了谁先上而互相争斗了一会儿，并且在之前 ${he} knows it ${his} ${canDoVaginal(eventSlave) ? "vagina" : canDoAnal(eventSlave) ? "anus" : "mouth"} is being fucked by a dog.`);
+						r.push(`<span class="bold">在男人到达 ${him} 之前，反而是一群狗产生了兴趣。</span>`);
+						r.push(`它们为了谁先上而互相争斗了一会儿，并且在之前 ${he}知道${his} ${canDoVaginal(eventSlave) ? "vagina" : canDoAnal(eventSlave) ? "anus" : "mouth"}正在被狗干。`);
 						const isViolent = jsRandom(0, 1);
-						r.push(`第一只狗完事后，它的结消退下来，另一只狗中的一只 ${isViolent ? `<span class="health dec">violently</span> ` : ""}takes its place.`);
+						r.push(`第一只狗完事后，它的结消退下来，另一只狗中的一只 ${isViolent ? `<span class="健康减少">violently</span> ` : ""}takes its place.`);
 						if (isViolent) {
 							healthDamage(eventSlave, 1);
 						}
 						bestialityCount += jsRandom(4, 10);
 					} else {
-						r.push(`Before the man gets to ${him} 一只狗产生了兴趣，开始嗅闻 ${his} ${canDoVaginal(eventSlave) ? "vagina" : canDoAnal(eventSlave) ? "anus" : "mouth"}.`);
+						r.push(`男人到达${him} 一只狗产生了兴趣，开始嗅闻 ${his} ${canDoVaginal(eventSlave) ? "vagina" : canDoAnal(eventSlave) ? "anus" : "mouth"}.`);
 						const isViolent = jsRandom(0, 1);
-						r.push(`舔了几下后，那只狗爬了上去 ${him}${isViolent ? ` <span class="health dec">violently</span>` : ""}.`);
+						r.push(`舔了几下后，那只狗爬了上去 ${him}${isViolent ? ` <span class="健康减少">violently</span>` : ""}.`);
 						if (isViolent) {
 							healthDamage(eventSlave, 1);
 						}
@@ -256,25 +256,25 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 					eventSlave.fetish = Fetish.BESTIALITY;
 					eventSlave.fetishKnown = 1;
 					eventSlave.fetishStrength = 10;
-					r.push(`被这么多动物干过，唤醒了她内心深处的某种东西 ${eventSlave.slaveName}. ${He} realizes that <span class="fetish gain">${he} enjoys doing depraved things with ${his} animal friends.</span>`);
+					r.push(`被这么多动物干过，唤醒了她内心深处的某种东西 ${eventSlave.slaveName}. ${He}之前，<span class="fetish gain">意识到${he}喜欢和${his} 动物朋友.</span>`);
 				} else if (eventSlave.fetish === Fetish.BESTIALITY) {
-					r.push(`<span class="fetish inc">Being fucked by dogs increases ${his} depravity.</span>`);
+					r.push(`<span class="fetish inc">被狗干会增加${his}的堕落度。</span>`);
 					eventSlave.fetishStrength += jsRandom(3, 6);
 				}
 			}
 			// describe the outcome
-			r.push(`You detail another slave to fetch ${him} after the public loses interest. A couple of hours later, you catch sight of ${him} 一瘸一拐地走向淋浴间，浑身凌乱不堪。 ${His} ${eventSlave.skin} 脸上和胸口溅满了精液, ${he}'s got`);
+			r.push(`你让另一个奴隶去取 ${him}，在公众失去兴趣之后。几个小时后，你看到 ${him} 一瘸一拐地走向淋浴间，浑身凌乱不堪。 ${His} ${eventSlave.skin} 脸上和胸口溅满了精液, ${he}身上满是`);
 			if (eventSlave.dick > 0) {
 				if (eventSlave.vagina > 0) {
-					r.push(`${his} own ejaculate${canDoVaginal(eventSlave) ? ", cum, and ": " and "}pussyjuice`);
+					r.push(`${his} 自己的精液${canDoVaginal(eventSlave) ? ", cum, and ": " and "}阴道分泌物`);
 				} else {
-					r.push(`${his} own ejaculate`);
+					r.push(`${his} 自己的精液`);
 				}
 			} else {
-				r.push(`${canDoVaginal(eventSlave) ? "cum and ": ""}pussyjuice`);
+				r.push(`${canDoVaginal(eventSlave) ? "cum and ": ""}的精液`);
 			}
-			const holeDesc = canDoVaginal(eventSlave) ? canDoAnal(eventSlave) ? "holes are" : "vagina is" : "butthole is";
-			r.push(`all over ${his} thighs${canDoVaginal(eventSlave) || canDoAnal(eventSlave) ? `, and ${his} well-fucked ${holeDesc} dripping semen` : ``}. ${He}'s certainly worked hard <span class="reputation inc">improving your reputation.</span>`);
+			const holeDesc = canDoVaginal(eventSlave) ? canDoAnal(eventSlave) ? "holes are" : "阴道是" : "肛门是";
+			r.push(`，在${his}大腿上${canDoVaginal(eventSlave) || canDoAnal(eventSlave) ? `, and ${his} well-fucked ${holeDesc} dripping semen` : ``}. ${He}，显然已经努力<span class="reputation inc">提升了你的声誉.</span>`);
 			r.toParagraph();
 			return r.container();
 		}
@@ -283,9 +283,9 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 			let didVaginal = false;
 			let didAnal = false;
 			const r = new SpacedTextAccumulator();
-			r.push(`${He}'……丝毫不惊讶，当你朝……勾了勾手指 ${him} after a brief inspection, and skips over, looking excited. It's not in vain.`);
+			r.push(`${He}'……丝毫不惊讶，当你朝……勾了勾手指 ${him}，在简短的检查之后，兴奋地跳过了。这并非徒劳。`);
 			if (eventSlave.fetish === Fetish.SUBMISSIVE) {
-				r.push(`You shove ${him} 横放在阳台长椅的靠背上，然后拿 ${him} as ${he} moans with pleasure, happy you're using ${his} 身体。 ${He} pays no attention to the <span class="reputation inc">mildly appreciative</span> stares from passersby.`);
+				r.push(`你推着 ${him} 横放在阳台长椅的靠背上，然后拿 ${him} as ${he}高兴地呻吟着，因为你正在使用 ${his} 身体。 ${He}对路人的<span class="reputation inc">mildly appreciative</span>注视毫不在意。`);
 				repX(250, "event", eventSlave);
 				if (canDoVaginal(eventSlave)) {
 					didVaginal = true;
@@ -293,16 +293,16 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 					didAnal = true;
 				}
 			} else if (eventSlave.fetish === "cumslut") {
-				r.push(`You push ${him} down to ${his} knees and`);
+				r.push(`你把${him}往下按，让${his}跪下，然后`);
 				if (V.PC.dick !== 0) {
-					r.push(`shove your cock ${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}`);
+					r.push(`把你的阴茎推入 ${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}`);
 					if (V.PC.vagina !== -1) {
-						r.push(`so far ${he} 几乎能用尖端够到你的小穴 ${his} tongue`);
+						r.push(`那么深 ${he} 几乎能用尖端够到你的小穴 ${his}舌头`);
 					}
 				} else {
-					r.push(`ride ${his} face`);
+					r.push(`骑着${his}的脸`);
 				}
-				r.addToLast(`. ${He} pays no attention to the <span class="reputation inc">mildly appreciative</span> 路人投来的注视，一边呻吟着埋进你 ${he} pleasures your`);
+				r.addToLast(`. ${He}对路人的<span class="reputation inc">mildly appreciative</span>注视毫不在意，一边呻吟着埋进你 ${he}取悦你`);
 				if (V.PC.dick !== 0) {
 					r.push(`鸡巴。`);
 				} else {
@@ -311,13 +311,13 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 				repX(250, "event", eventSlave);
 				seX(eventSlave, "oral", V.PC, "penetrative");
 			} else if (eventSlave.fetish === "humiliation") {
-				r.push(`你坐在阳台长椅上，拉过 ${him} down to sit on your`);
+				r.push(`你坐在阳台长椅上，拉过 ${him}下来坐在你的`);
 				if (V.PC.dick === 0) {
 					r.push(`strap-on,`);
 				} else {
 					r.push(`cock,`);
 				}
-				r.push(`and then pull ${his} 双腿尽量张大，同时你操着 ${him}, displaying everything to the whole balcony`);
+				r.push(`然后拉 ${his} 双腿尽量张大，同时你操着 ${him}, 向整个阳台展示一切`);
 				if (eventSlave.belly >= 120000) {
 					r.addToLast(`; ${his} ${belly} 然而，肚子垂得极低，挡住了视线`);
 				} else {
@@ -327,7 +327,7 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 						}
 					}
 				}
-				r.addToLast(`. ${He} <span class="devotion inc">laps up</span> the <span class="reputation inc">openly aroused</span> stares from ${his} growing audience.`);
+				r.addToLast(`. ${He} <span class="devotion inc">舔舐着</span> <span class="reputation inc">毫不掩饰的兴奋</span>目光，这些目光来自${his}不断壮大的观众。`);
 				repX(500, "event", eventSlave);
 				eventSlave.devotion += 3;
 				if (canDoVaginal(eventSlave)) {
@@ -336,26 +336,26 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 					didAnal = true;
 				}
 			} else if (eventSlave.fetish === "buttslut") {
-				r.push(`You shove ${him} 隔着阳台长椅的椅背，操 ${his} ass as ${he} moans with pleasure, happy you're using ${his} favorite hole. ${He} pays no attention to the <span class="reputation inc">mildly appreciative</span> stares from passersby, too focused on ${his} well-filled rectum to care.`);
+				r.push(`你隔着阳台长椅的椅背推了推${him}，操着${his}的屁股，${he}愉悦地呻吟着，高兴你正在使用${his}最喜欢的洞。${He}对路人的<span class="reputation inc">mildly appreciative</span>目光毫不在意，太专注于${his}被填满的直肠了。`);
 				repX(250, "event", eventSlave);
 				didAnal = true;
 			} else if (eventSlave.fetish === "boobs") {
-				r.push(`You push ${him} down to ${his} knees and`);
+				r.push(`你把${him}往下按，让${his}跪下，然后`);
 				if (V.PC.dick !== 0) {
-					r.push(`press your cock between ${his} tits.`);
+					r.push(`把你的鸡巴压进${his}的双乳之间。`);
 				} else {
-					r.push(`ride ${his} 乳房。`);
+					r.push(`骑${his}的乳房。`);
 				}
-				r.push(`${He} pays no attention to the <span class="reputation inc">mildly appreciative</span> 路人的目光，享受着你的`);
+				r.push(`${He}对路人的<span class="reputation inc">mildly appreciative</span>目光毫不在意，享受着你的`);
 				if (V.PC.dick !== 0) {
-					r.push(`dick pounding ${his}`);
+					r.push(`阴茎猛烈撞击${his}`);
 					if (eventSlave.nipples !== "fuckable") {
 						r.push(`乳沟。`);
 					} else {
 						r.push(`breast.`);
 					}
 				} else {
-					r.push(`cunt rubbing against one of ${his}`);
+					r.push(`阴道摩擦着${his}`);
 					if (eventSlave.nipples !== "fuckable") {
 						r.push(`hard`);
 					} else {
@@ -366,15 +366,15 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 				repX(250, "event", eventSlave);
 				seX(eventSlave, "mammary", V.PC, "penetrative");
 			} else if (eventSlave.fetish === "pregnancy") {
-				r.push(`You shove ${him} 隔着阳台长椅的椅背，低声说 ${his} ear that you're going to breed ${him} in public. ${He} pays no attention to the <span class="reputation inc">mildly appreciative</span> 路人投来的目光，光是想到这点就已兴奋得顾不上在意。`);
+				r.push(`你隔着阳台长椅的椅背推了推${him}，低声在${his}耳边说你打算在公共场合繁殖${him}。${He}对路人的<span class="reputation inc">mildly appreciative</span>目光毫不在意，光是想到这点就已兴奋得顾不上在意。`);
 				if (!canDoVaginal(eventSlave)) {
-					r.push(`It's ${his} butt you'正在重新进行性行为，但 ${he} 不't let that disrupt ${his} fantasy.`);
+					r.push(`这是${his}的屁股，但你正在重新进行性行为，但 ${he} 不让那破坏 ${his} 的幻想。`);
 				} else if (V.PC.dick === 0) {
-					r.push(`The phallus in ${him} is a strap-on, but ${he} doesn't let that disrupt ${his} fantasy.`);
+					r.push(`${him}体内的阳具是穿戴式的，但${he}不会让这破坏${his}的幻想。`);
 				} else if (eventSlave.pregKnown === 1) {
-					r.push(`${He}'s already knocked up, but ${he} doesn't let that disrupt ${his} 想着怀上更多孩子的幻想。`);
+					r.push(`${He}已经怀孕了，但 ${he} 不让那破坏 ${his} 想着怀上更多孩子的幻想。`);
 				} else if (!isFertile(eventSlave, true)) {
-					r.push(`${He}'s not fertile, but ${he} doesn't let that disrupt ${his} fantasy.`);
+					r.push(`${He}不能生育，但${he}不会让这破坏${his}的幻想。`);
 				}
 				repX(250, "event", eventSlave);
 				if (canDoVaginal(eventSlave)) {
@@ -383,17 +383,17 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 					didAnal = true;
 				}
 			} else if (eventSlave.fetish === "dom") {
-				r.push(`You shove ${him} 背靠着墙，让你`);
+				r.push(`你把${him}背靠着墙，让你`);
 				if (V.PC.dick !== 0) {
 					r.push(`cock`);
 				} else {
 					r.push(`strap-on`);
 				}
-				r.push(`inside ${him} while ${he} wraps ${his} 双腿缠上你，牢牢抓住 ${his} butt, and hauling ${him} off the wall again, holding ${him} in midair`);
+				r.push(`进入${him}，同时${he}用${his}的双腿缠住你，牢牢抓住${his}的屁股，并把${him}从墙上拉回来，将${him}悬在半空中`);
 				if (eventSlave.belly >= 600000) {
-					r.push(`(though ${his} ${belly} belly is resting on the ground)`);
+					r.push(`（尽管${his} ${belly}的肚子正贴着地面）`);
 				}
-				r.addToLast(`. ${He} pays no attention to the <span class="reputation inc">mildly appreciative</span> 路人投来的目光，一心只想着拼命操弄 ${he} possibly can.`);
+				r.addToLast(`.${He} pays no attention to the <span class="reputation inc">mildly appreciative</span> 路人投来的目光，一心只想着拼命操弄 ${he}可能可以。`);
 				repX(250, "event", eventSlave);
 				if (canDoVaginal(eventSlave)) {
 					didVaginal = true;
@@ -407,7 +407,7 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 				} else {
 					r.push(`cock,`);
 				}
-				r.push(`and then hand ${him} 一块平板电脑，上面显示着附近牢房的监控画面。 ${He} ignores the <span class="reputation inc">mildly appreciative</span> stares from passersby as you fuck ${him}, 被平板上的虐待和强奸场景深深吸引， ${his} trembling hands.`);
+				r.push(`然后交给 ${him} 一块平板电脑，上面显示着附近牢房的监控画面。 ${He} 忽视了路人<span class="reputation inc">mildly appreciative</span>投来的目光，继续进行你的行为 ${him}, 被平板上的虐待和强奸场景深深吸引， ${his}颤抖的手。`);
 				repX(250, "event", eventSlave);
 				if (canDoVaginal(eventSlave)) {
 					didVaginal = true;
@@ -415,23 +415,23 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 					didAnal = true;
 				}
 			} else if (eventSlave.fetish === "masochist") {
-				r.push(`You spin ${him} around cruelly, jerking ${him} 背靠着你的躯干，把`);
+				r.push(`你旋转 ${him} 残忍地扭动，猛地一扯 ${him} 背靠着你的躯干，把`);
 				if (V.PC.dick === 0) {
 					r.push(`strap-on`);
 				} else {
 					r.push(`cock`);
 				}
-				r.push(`up ${his} butthole without bending ${him} over first. ${He} ignores the <span class="reputation inc">mildly appreciative</span> stares from passersby as you fuck ${him}, 沉溺于站立式粗暴肛交带来的美妙剧痛中，无暇顾及。`);
+				r.push(`up ${his} 无需弯曲的屁股洞 ${him} 先过。 ${He} ignores the <span class="reputation inc">mildly appreciative</span> stares from passersby as you fuck ${him}, 沉溺于站立式粗暴肛交带来的美妙剧痛中，无暇顾及。`);
 				repX(250, "event", eventSlave);
 				didAnal = true;
 			} else {
-				r.push(`You appeal to ${his} uncomplicated tastes by letting ${him} 你坐在阳台长椅上，双手悠闲地`);
+				r.push(`你通过让${him}坐在阳台长椅上，双手悠闲地，来迎合${his}简单直接的品味`);
 				if (eventSlave.nipples !== "fuckable") {
-					r.push(`playing with`);
+					r.push(`玩弄`);
 				} else {
 					r.push(`fingering`);
 				}
-				r.push(`${his} nipples as ${he} rocks ${his} hips against you. ${He} pays no attention to the <span class="reputation inc">mildly appreciative</span> 路人的注视，集中在你的脸上，在你对此作出反应时微笑着 ${his} efforts.`);
+				r.push(`${his}乳头随着${he}将${his}臀部抵在你身上而起伏。${He}对<span class="reputation inc">mildly appreciative</span>路人的注视毫不在意，只专注于你的脸，在你对此作出反应时微笑着${his}努力。`);
 				repX(250, "event", eventSlave);
 				if (canDoVaginal(eventSlave)) {
 					didVaginal = true;
@@ -445,10 +445,10 @@ App.Events.RESSDevotedExhibition = class RESSDevotedExhibition extends App.Event
 				r.push(VCheck.Vaginal(eventSlave, 1));
 			}
 			if (eventSlave.fetishStrength === 100 || eventSlave.fetish === Fetish.NONE) {
-				r.push(`自从 ${he}'s totally sure of what gets ${him} 脱下，而你知道这种公开展示也让人 ${him} <span class="trust inc">trust you.</span>`);
+				r.push(`自从${he}完全清楚什么能让${him}脱下，而你知道这种公开展示也让人${him}，<span class="trust inc">信任你。</span>`);
 				eventSlave.trust += 5;
 			} else {
-				r.push(`自从 ${he}'s developing ${his} kinks, this public display of ${his} sexual identity <span class="lightcoral">advances ${his} fetish.</span>`);
+				r.push(`自从${he}开始发展${his}的癖好，这种对${his}性取向的公开展示<span class="lightcoral">推动了${his}的癖好。</span>`);
 				eventSlave.fetishStrength += 4;
 			}
 			r.toParagraph();

@@ -34,7 +34,7 @@ App.Events.RECelebrityAddictionDebt = class RECelebrityAddictionDebt extends App
 			if (V.cash < 15000) {
 				choices.push(new App.Events.Result(null, null, `不幸的是，你没有足够的资金在这场特定的拍卖中保持竞争力。`));
 			} else {
-				choices.push(new App.Events.Result(`Attend the Auction`, attendAuction));
+				choices.push(new App.Events.Result(`参加拍卖会`, attendAuction));
 			}
 			App.Events.addResponses(t.container(), choices);
 
@@ -49,7 +49,7 @@ App.Events.RECelebrityAddictionDebt = class RECelebrityAddictionDebt extends App
 				disableDisability: 1
 			});
 
-			slave.career = slave.actualAge < 16 ? "a child actress" : "an actress";
+			slave.career = slave.actualAge < 16 ? "一个童星" : "一名女演员";
 			slave.prestige = 2;
 
 			slave.devotion = random(-80, -60);
@@ -148,7 +148,7 @@ App.Events.RECelebrityAddictionDebt = class RECelebrityAddictionDebt extends App
 				cashX(-slave.slaveCost, "slaveTransfer", slave);
 
 				t.push(`It's a rough auction; a number of rabid fans stretch their wallets as thin as they will go, but in the end, yours stretches further. You return to your penthouse and eagerly await the delivery of your prize.`);
-				t.push(`当 ${he} arrives at your penthouse, ${he}'s shoved stark naked into your office by a manager who's clearly got better things to do. It's obvious that ${his} health is failing rapidly; 靠得这么近，你能清楚地看到成瘾正在侵蚀的痕迹 ${him}. 医疗护理应该足以维持 ${him} alive with a little effort, though. Unsurprisingly, instead of asking you for help, ${he} 要求你拿出最强的催情药，还没完全意识到这与之前有多大不同 ${his} new situation is from ${his} old one. It's going to take a lot of work to turn the addiction-riddled mess in front of you into even a halfway decent sex slave.`);
+				t.push(`当 ${he}抵达你的公寓，${he}'的被经理人粗暴地推进你的办公室，而这位经理人显然还有更重要的事情要做。很明显，${his} health is failing rapidly; 靠得这么近，你能清楚地看到成瘾正在侵蚀的痕迹 ${him}. 医疗护理应该足以维持 ${him}只要稍微努力一下就能活过来。不出所料，他并没有向你求助，而是${he} 要求你拿出最强的催情药，还没完全意识到这与之前有多大不同 ${his}的新情况来自${his}旧情况。你面前这个满身毒瘾的烂摊子，要花很多功夫才能变成一个勉强合格的性奴。`);
 
 				t.toParagraph();
 

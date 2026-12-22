@@ -11,12 +11,12 @@ App.Events.PSnatchAndGrab = class PSnatchAndGrab extends App.Events.BaseEvent {
 		V.eventResults.snatch = 0;
 
 		App.Events.addParagraph(node, [`${capFirstChar(V.assistant.name)} 转达了你的佣兵首领的一条隐秘消息。`]);
-		App.Events.addParagraph(node, [`“${properTitle()}，我刚通过一些老朋友得知了一个……商机。有一个未注册的实验室在做非法基因治疗工作。至少有两个机构盯上了他们，我就是这么听说的。据说他们正在收拾东西准备搬走。我相信我和我的人能截下那批货。问题是，为了让这事办成，我得付一大笔贿赂，而且今天就得付。我们会让你作为平等合伙人加入，现在只要${cashFormat(10000)}现金。一份份额大概应该能落到一个实验室小白鼠头上。你入伙还是不入伙？”`]);
+		App.Events.addParagraph(node, [`“${properTitle()}，我刚通过一些老朋友得知了一个……商机。有个未注册的实验室在搞非法的基因治疗，据说他们正在偷偷转移设备和实验样本，准备撤离。至少有两个机构已经盯上了他们，我就是从那里听说的。我相信我跟我的人可以截下他们的运输车队，把那些实验材料和数据据为己有。但问题是，为了这事能成，我今天就得先付一大笔贿赂，而且金额不低。现在，我可以让你成为这个行动的平等合伙人，只要现在给我${cashFormat(10000)}现金。一份股份，大概就相当于一个实验室里的‘小白鼠’身上那点可怜的报酬。你，是想加入，还是退出？”`]);
 		if (V.assistant.personality === 1) {
 			const {
 				HeA,
 				heA, hisA, himselfA
-			} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+			} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 			r.push(`${capFirstChar(V.assistant.name)}的${V.assistant.appearance}头像出现在你桌上，紧挨着那条消息。`);
 			switch (V.assistant.appearance) {
 				case "monstergirl":
@@ -79,7 +79,7 @@ App.Events.PSnatchAndGrab = class PSnatchAndGrab extends App.Events.BaseEvent {
 
 		const choices = [
 			new App.Events.Result(`出资支持抢掠行动`, bankroll),
-			new App.Events.Result(`Politely decline`, decline)
+			new App.Events.Result(`礼貌拒绝`, decline)
 		];
 		App.Events.addResponses(node, choices);
 

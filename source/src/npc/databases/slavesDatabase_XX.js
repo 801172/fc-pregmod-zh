@@ -13,7 +13,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900001,
 		slaveName: "Rose",
 		birthName: "Rose",
-		origin: "$他曾是一名女仆，有着令人不安的偏执倾向。",
+		origin: "$He是曾是一名女仆，有着令人不安的偏执倾向。",
 		actualAge: 24,
 		physicalAge: 24,
 		visualAge: 24,
@@ -87,7 +87,7 @@ App.Data.HeroSlaves.XX = [
 		/* Added career to match origin. Made age explicit. Added accent. -DerangedLoner */
 		ID: 900003,
 		slaveName: "Jewels",
-		origin: "$他在庇护下长大，性格顺从，这使他 $很容易成为被奴役的目标。",
+		origin: "他在庇护下长大，性格顺从，这使他很容易成为被奴役的目标。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -116,7 +116,7 @@ App.Data.HeroSlaves.XX = [
 		/* Added origin, made some assumptions about $his background, changed fetish to submissive, added arrogant flaw -BoneyM*/
 		ID: 900004,
 		slaveName: "Reine",
-		origin: "$他是一名前雇佣兵，在拜占庭自由城的权力游戏中最终站在了失败的一方。",
+		origin: "$He是一名前雇佣兵，在拜占庭自由城的权力游戏中最终站在了失败的一方。",
 		actualAge: 28,
 		physicalAge: 28,
 		visualAge: 28,
@@ -148,11 +148,11 @@ App.Data.HeroSlaves.XX = [
 		fetish: "submissive",
 		fetishStrength: 100,
 		behavioralFlaw: "arrogant",
-		custom: {tattoo: "$他有美丽的凯尔特战士纹身，呈菘蓝色。"},
+		custom: {tattoo: "$He有美丽的凯尔特战士纹身，呈菘蓝色。"},
 		career: "a mercenary"
 	},
 	{
-		/* Tat should be lower back, "Wears a leather collar, a Scarab clitoris g-string, Tortoise shell leather harness, and a pair of black thigh high boots"*/
+		/* Tat should be lower back, "戴着皮质项圈、圣甲虫阴蒂丁字裤、玳瑁纹皮革束带，以及一双黑色过膝长靴"*/
 		/* Corrected piercings -BoneyM*/
 		ID: 900005,
 		slaveName: "Luna",
@@ -191,7 +191,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900006,
 		slaveName: "Skye",
 		birthName: "Skye",
-		origin: "$你获得他时，他刚从奴隶市场出来 $him.",
+		origin: "你获得$He时，$He刚从奴隶市场出来。",
 		actualAge: 19,
 		physicalAge: 19,
 		visualAge: 19,
@@ -229,9 +229,9 @@ App.Data.HeroSlaves.XX = [
 		ID: 900007,
 		slaveName: "Piggy",
 		birthName: "Chloë",
-		origin: "$他曾是一位抗议奴隶制存在的名人，但如今已成为奴隶 $himself.",
+		origin: "$He 曾是一位抗议奴隶制存在的名人，但如今已成为奴隶 $himself.",
 		prestige: 2,
-		prestigeDesc: "$他过去作为著名奴隶制反对者的身份使得 $him especially desirable.",
+		prestigeDesc: "他过去作为著名奴隶制反对者的身份使得他尤其受人青睐。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -261,7 +261,7 @@ App.Data.HeroSlaves.XX = [
 		fetishStrength: 100,
 		fetishKnown: 1,
 		behavioralFlaw: "bitchy",
-		career: "an actress"
+		career: "一名女演员"
 	},
 	{
 		/* Pretty face, barcodes on wrists, fighter*/
@@ -299,7 +299,7 @@ App.Data.HeroSlaves.XX = [
 		attrXX: 80,
 		attrXY: 40,
 		behavioralFlaw: "odd",
-		custom: {tattoo: "$他有一处抽象的花卉和藤蔓纹身，从 $his left knee to $他的骨盆处延伸，用来遮盖手术疤痕。 $他的全名、血型和医疗过敏信息以矩阵条码形式印在每只手腕上。"}
+		custom: {tattoo: "$He 有一处抽象的花卉和藤蔓纹身，从 $his 左膝延伸至 $his 骨盆处，用来遮盖手术疤痕。 $His 全名、血型和医疗过敏信息以矩阵条码形式印在每只手腕上。"}
 	},
 	{
 		/* Set birth name to 'unknown', tweaked obedience downwards, corrected tattoo's, added combat skill, clothes and shoes, arrogant -BoneyM*/
@@ -308,7 +308,7 @@ App.Data.HeroSlaves.XX = [
 		slaveName: "Cuntbitch",
 		birthName: "",
 		birthSurname: "",
-		origin: "$He was a slave trader until $他被野心勃勃的下属背叛，并被卖为奴隶。",
+		origin: "他曾经是个奴隶贩子，直到$he被野心勃勃的下属背叛，并被卖为奴隶。",
 		actualAge: 31,
 		physicalAge: 31,
 		visualAge: 31,
@@ -357,7 +357,7 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		behavioralFlaw: "arrogant",
 		piercing: {nipple: {weight: 2}, lips: {weight: 2}, vagina: {weight: 1}},
-		custom: {tattoo: "$他身上有几处“部落”风格的纹身，纹在 $his arms from before $his enslavement."},
+		custom: {tattoo: "他身上有几处“部落”风格的纹身，纹在 $his 臂膀上，那是 $He 被奴役之前留下的。"},
 		career: "a slaver"
 	},
 	{
@@ -366,7 +366,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900010,
 		slaveName: "Catherine",
 		birthName: "Catherine",
-		origin: "$他出身富裕，但 $he sold $himself into slavery to slake $他渴望顺从男人并支配女人。",
+		origin: "他出身富裕，但 $He 卖掉 $himself 进入奴隶制以满足 $his 渴望顺从男人并支配女人。",
 		actualAge: 20,
 		physicalAge: 20,
 		visualAge: 20,
@@ -409,7 +409,7 @@ App.Data.HeroSlaves.XX = [
 				vision: 1
 			}
 		},
-		career: "from an upper class family"
+		career: "出身于上层阶级家庭"
 	},
 	{
 		ID: 900011,
@@ -452,7 +452,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900012,
 		slaveName: "Erica",
 		birthName: "Erica",
-		origin: "$He was sold into slavery after $他的父亲被政治对手杀害。",
+		origin: "他被卖入奴隶制之后，$his 父亲被政治对手杀害。",
 		actualAge: 19,
 		physicalAge: 19,
 		visualAge: 19,
@@ -495,7 +495,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900013,
 		slaveName: "Sylvia",
 		birthName: "Sylvia",
-		origin: "$他生来就是奴隶，从未体验过别的生活。",
+		origin: "$He生来就是奴隶，从未体验过别的生活。",
 		actualAge: 26,
 		physicalAge: 26,
 		visualAge: 26,
@@ -530,7 +530,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900014,
 		slaveName: "Eryma",
 		birthName: "Eryma",
-		origin: "$他曾是一名角斗士，曾下过赌注 $his freedom and lost.",
+		origin: "他曾是一名角斗士，曾下过赌注，赌上了自由却输了。",
 		career: "a soldier",
 		actualAge: 24,
 		physicalAge: 24,
@@ -566,7 +566,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900015,
 		slaveName: "Amber",
 		birthName: "Amber",
-		origin: "$他曾是一名蛰居者，在……去世后债务累积到足以被卖为奴隶 $his parents.",
+		origin: "他曾是一名蛰居者，在父母去世后债务累积到足以被卖为奴隶。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -624,7 +624,7 @@ App.Data.HeroSlaves.XX = [
 		energy: 100,
 		attrXY: 40,
 		behavioralFlaw: "arrogant",
-		custom: {tattoo: "$He has a tribal tattoo from $他的右肘向上越过肩膀再横跨过去 $his back."}
+		custom: {tattoo: "他右肘到肩膀再到背部都有部落纹身。"}
 	},
 	{
 		/* shinobi*/
@@ -634,7 +634,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900017,
 		slaveName: "Kiki",
 		birthName: "Kiki",
-		origin: "$他是一名忍者，狂热地忠于 $his master.",
+		origin: "$He是一名忍者，狂热地忠于$his master.",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -743,7 +743,7 @@ App.Data.HeroSlaves.XX = [
 		attrXX: 80,
 		attrXY: 40,
 		fetishKnown: 1,
-		behavioralFlaw: "hates men"
+		behavioralFlaw: "憎恨男性"
 	},
 	{
 		/* Snarky*/
@@ -787,7 +787,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900021,
 		slaveName: "Valentina",
 		birthName: "Valentina",
-		origin: "$他曾是一名俄罗斯毒枭的保镖，在那名毒枭因可卡因过量死亡后被卖为奴隶。",
+		origin: "$He曾是一名俄罗斯毒枭的保镖，在那名毒枭因可卡因过量死亡后被卖为奴隶。",
 		nationality: "Russian",
 		actualAge: 29,
 		physicalAge: 29,
@@ -824,8 +824,8 @@ App.Data.HeroSlaves.XX = [
 		fetish: "buttslut",
 		fetishKnown: 1,
 		custom: {
-			tattoo: "$He has a red star tattoo on $他的背上，以及一个锤子与镰刀图案在 $his right buttock.",
-			desc: "$他有一张斯拉夫面孔，颧骨高耸，下颌结实而尖削。 $他是一名技艺娴熟的武术家。"
+			tattoo: "他背部有红色五角星纹身，右臀部有锤子和镰刀纹身。",
+			desc: "$He有一张斯拉夫面孔，颧骨高耸，下颌结实而尖削。 $He是一名技艺娴熟的武术家。"
 		},
 		faceShape: "masculine",
 		career: "a bodyguard"
@@ -837,7 +837,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900022,
 		slaveName: "Maria",
 		birthName: "Maria",
-		origin: "$他因法律上的一个技术性漏洞被卖为奴隶。",
+		origin: "他因法律上的一个技术性漏洞被卖为奴隶。",
 		actualAge: 28,
 		physicalAge: 28,
 		visualAge: 28,
@@ -876,7 +876,7 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		sexualFlaw: "hates penetration",
 		piercing: {nipple: {weight: 1}, vagina: {weight: 2}},
-		career: "from a middle class family"
+		career: "出身于中产阶级家庭"
 	},
 	{
 		/* Tweaked devotion up, added arrogant -BoneyM*/
@@ -920,7 +920,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900024,
 		slaveName: "Elise",
 		birthName: "Elise",
-		origin: "$He is a spoiled former rich $被多位前主人抛弃的女孩，原因是 $his attitude.",
+		origin: "他是个娇生惯养的前富家 $girl，被多位前主人因 $his 态度抛弃。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -982,9 +982,9 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		behavioralFlaw: "odd",
 		sexualFlaw: "hates penetration",
-		custom: {desc: '$他有语癖，会导致 $him to say "ho, ho, ho" frequently.'},
+		custom: {desc: '他有一个语言上的口癖，导致他频繁地说“呵呵呵”。'},
 		weight: 35,
-		clothes: "a Santa dress"
+		clothes: "一套圣诞老人服装"
 	},
 	{
 		/* heterochromia*/
@@ -1037,7 +1037,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900027,
 		slaveName: "Belle",
 		birthName: "Belle",
-		origin: 'Formerly used solely for titfucking, $在经历之后，他很快变成了花痴 "proper" sex.',
+		origin: '过去仅用于乳头性交，$他 在体验了“真正的”性行为后迅速变成了性瘾者。',
 		actualAge: 19,
 		physicalAge: 19,
 		visualAge: 19,
@@ -1066,7 +1066,7 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetishKnown: 1,
 		behavioralFlaw: "odd",
-		custom: {tattoo: "$His breasts are tattooed with $他的植入记录，显示曾多次追加植入物。"},
+		custom: {tattoo: "他的胸部纹着植入记录，显示曾多次追加植入物。"},
 		sexualFlaw: "crude",
 	},
 	{
@@ -1076,7 +1076,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900028,
 		slaveName: "Sophia",
 		birthName: "Sophia",
-		origin: "曾任某位富人后宫中的首席女孩, $他习惯于掌管他人。",
+		origin: "曾任某位富人后宫中的首席女孩，$he习惯于掌管他人。",
 		actualAge: 27,
 		physicalAge: 27,
 		visualAge: 27,
@@ -1180,7 +1180,7 @@ App.Data.HeroSlaves.XX = [
 		energy: 100,
 		attrXY: 40,
 		fetishKnown: 1,
-		custom: {tattoo: "$他有一个巨大的黑道纹身覆盖在 $他的肩上，描绘着玫瑰和逆流而上的锦鲤。"}
+		custom: {tattoo: "他有一个巨大的黑道纹身覆盖在肩上，描绘着玫瑰和逆流而上的锦鲤。"}
 	},
 	{
 		/* permashackles*/
@@ -1216,7 +1216,7 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {vagina: {weight: 1}},
 		custom: {tattoo: '$He has a barcode tattooed on $his abdomen, and "cut here" lines on $his arms and legs.'},
-		sexualFlaw: "self hating"
+		sexualFlaw: "自我憎恨"
 	},
 	{
 		/* red contacts*/
@@ -1252,8 +1252,8 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetishKnown: 1,
 		custom: {
-			tattoo: "$他有一个樱花纹身，纹在 $his forearm.",
-			desc: "$He is unnaturally flexible."
+			tattoo: "$He有一个樱花纹身，纹在$his前臂。",
+			desc: "$He 的身体异常柔软。"
 		}
 	},
 	{
@@ -1333,14 +1333,14 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetishKnown: 1,
 		piercing: {nipple: {weight: 1}, lips: {weight: 1}, tongue: {weight: 1}},
-		custom: {tattoo: '$他 "Charity" 以花体字纹在……的背部 $his neck.'}
+		custom: {tattoo: '$He "Charity" 以花体字纹在……的背部 $his neck.'}
 	},
 	{
 		/* Changed eyes to grey, reduced height and weight, added origin, smart piercing, entertain and whore skill (representing theoretical knowledge from being a trainer), added ear piercings -BoneyM*/
 		ID: 900035,
 		slaveName: "Riya",
 		birthName: "Riya",
-		origin: "$他在富裕家庭长大，并发现 $自己在大学里对奴役有恋物癖，而且 $他决定成为世界上最优秀的奴隶兼奴隶训练师。",
+		origin: "他出身富裕家庭，在大学时期发现自己对服从有特殊的癖好，于是他决定成为世界上最出色的奴隶和奴隶训练师。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -1408,7 +1408,7 @@ App.Data.HeroSlaves.XX = [
 		},
 		attrXY: 40,
 		fetishKnown: 1,
-		custom: {desc: "$He has a scar on $his abdomen from kidney surgery in $his youth."},
+		custom: {desc: "$He 的 $his 腹部有一道来自 $his 青年时期肾手术的伤疤。"},
 		sexualFlaw: "crude",
 		scar: {
 			"stomach": {
@@ -1463,7 +1463,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900038,
 		slaveName: "Kino",
 		birthName: "Kino",
-		origin: "$他此前归一个自诩为遗传学家的人所有，在那里 $他永久性地染上了变色的头发和古怪的性癖。",
+		origin: "他此前归一个自诩为遗传学家的人所有，在那里他永久性地染上了变色的头发和古怪的性癖。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -1479,7 +1479,7 @@ App.Data.HeroSlaves.XX = [
 		origSkin: "spray tanned",
 		hLength: 10,
 		// @ts-expect-error custom hair style
-		hStyle: "短而竖起，还有一绺齐肩长的发缕从 $他的两侧太阳穴垂下，左右各一绺",
+		hStyle: "短而竖起，还有一绺齐肩长的发缕从 $his 两侧太阳穴垂下，左右各一绺",
 		boobs: 650,
 		vagina: 1,
 		vaginaLube: 1,
@@ -1495,7 +1495,7 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetishKnown: 1,
 		custom: {
-			desc: "$He has a vertical scar through $他的右眼，是个浅尝辄止的艺术家，也是个产卵性癖者。"
+			desc: "他有一道垂直的伤疤穿过$his右眼，是个浅尝辄止的艺术家，也是个产卵性癖者。"
 		},
 		eye: {
 			origColor: "blue-green",
@@ -1526,7 +1526,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900039,
 		slaveName: "Vivienne",
 		birthName: "Vivienne",
-		origin: "$他曾是一名士兵，在失去 $his leg to an IED.",
+		origin: "他曾是一名士兵，在失去一条腿后被卖入奴隶贸易。",
 		actualAge: 39,
 		physicalAge: 39,
 		visualAge: 39,
@@ -1559,7 +1559,7 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 1,
 		fetishKnown: 1,
 		backTat: "$He has a military tattoo on $his back.",
-		custom: {desc: "$His left leg is artificial, and $he has a number of scars on $他的大腿和肩膀，还有一处烧伤，靠近 $his temple."},
+		custom: {desc: "他的左腿是假肢，他大腿和肩膀上有数道伤疤，太阳穴附近还有烧伤。"},
 		career: "a soldier",
 		leg: {
 			left: {
@@ -1677,7 +1677,7 @@ App.Data.HeroSlaves.XX = [
 		underArmHStyle: "bushy",
 		clothes: "a comfortable bodysuit",
 		vaginalAccessory: "large dildo",
-		buttplug: "large plug"
+		buttplug: "大型插头"
 	},
 	{
 		/* Corrected tattoo syntax, changed skin to freckled, eyes to green, increased height -BoneyM*/
@@ -1716,8 +1716,8 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetish: "cumslut",
 		fetishKnown: 1,
-		legsTat: "$他的右大腿上以花体字写着“操我”。",
-		stampTat: "$他有一个相当普通的后腰纹身。"
+		legsTat: "他的右大腿上以花体字写着“操我”。",
+		stampTat: "$He有相当普通的后腰纹身。"
 	},
 	{
 		/* big clit*/
@@ -1759,7 +1759,7 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 75,
 		attrXX: 75,
 		fetishKnown: 1,
-		custom: {desc: "$He has a feminine personality despite $his deep voice."},
+		custom: {desc: "$He 尽管有 $his 沉稳的嗓音，却有着女性化的性格。"},
 		areolae: 2,
 		nipples: "huge",
 		voice: 1,
@@ -1773,7 +1773,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900044,
 		slaveName: "Anneliese",
 		birthName: "Anneliese",
-		origin: "$他是一位前任女学生会主席，对……有恋物癖 $his own degradation.",
+		origin: "$He 是一位前任女学生会主席，对……有恋物癖 $his 自己的堕落。",
 		actualAge: 31,
 		physicalAge: 31,
 		visualAge: 31,
@@ -1807,7 +1807,7 @@ App.Data.HeroSlaves.XX = [
 		fetish: "humiliation",
 		fetishKnown: 1,
 		piercing: {nipple: {weight: 1}, vagina: {weight: 2}, ear: {weight: 1}},
-		custom: {desc: "$他有着公主般的气质。"}
+		custom: {desc: "$He有着公主般的气质。"}
 	},
 	{
 		/* compulsive masturbation*/
@@ -1816,7 +1816,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900045,
 		slaveName: "Riley",
 		birthName: "Riley",
-		origin: "$He sold $自己沦为奴隶，试图满足 $his incredible sex drive.",
+		origin: "他把自己卖身为奴，试图满足那难以抑制的性欲。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -1853,7 +1853,7 @@ App.Data.HeroSlaves.XX = [
 			nipple: {weight: 1}, lips: {weight: 2}, tongue: {weight: 2}, vagina: {weight: 1}, genitals: {weight: 1}
 		},
 		custom: {
-			desc: "$在……的背面有一道伤疤 $his head, concealed by $his hair."
+			desc: "他后脑勺上有一道伤疤，被头发遮住了。"
 		},
 		career: "a student"
 	},
@@ -1892,7 +1892,7 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetishKnown: 1,
 		custom: {
-			desc: "$他是一个永久性的、无可挽回的催情药成瘾者。"
+			desc: "$He是永久性的、无可挽回的催情药成瘾者。"
 		},
 	},
 	{
@@ -1901,7 +1901,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900047,
 		slaveName: "Aveline",
 		birthName: "Aveline",
-		origin: "$他是从一个偏远原始的村庄被卖为奴隶的。",
+		origin: "$He 是从一个偏远原始的村庄被卖为奴隶的。",
 		actualAge: 34,
 		physicalAge: 34,
 		visualAge: 34,
@@ -1963,7 +1963,7 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {ear: {weight: 1}},
 		custom: {
-			desc: "$他友好、聪明且敏捷。"
+			desc: "$He友好、聪明且敏捷。"
 		},
 	},
 	{
@@ -2001,8 +2001,8 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		behavioralFlaw: "odd",
 		custom: {
-			tattoo: "$他身上有一个爪印纹身，位于 $his left buttock.",
-			desc: '$He constantly uses "pussy" and "kitty" puns when permitted.'
+			tattoo: "他身上有一个爪印纹身，位于左臀部。",
+			desc: '$He在获准时会不断使用"pussy"和"kitty"的谐音双关。'
 		},
 		clothes: "kitty lingerie"
 	},
@@ -2012,7 +2012,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900050,
 		slaveName: "Thorn",
 		birthName: "Thorn",
-		origin: "$他在成为奴隶之前过着艰苦的生活。",
+		origin: "他过着艰苦的生活，直到成为奴隶。",
 		actualAge: 32,
 		physicalAge: 32,
 		visualAge: 32,
@@ -2034,7 +2034,7 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetish: "submissive",
 		custom: {
-			desc: "$他有许多伤疤，其中一道位于 $his blind left eye."
+			desc: "他有许多伤疤，其中一道位于他的左眼上方。"
 		},
 		eye: {
 			left: {
@@ -2099,7 +2099,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900052,
 		slaveName: "Sammy",
 		birthName: "Sammy",
-		origin: "$他选择成为奴隶，是因为对奴隶制抱有一种浪漫化的看法 $he had turned $him on.",
+		origin: "他选择成为奴隶，是因为对奴隶制抱有一种浪漫化的看法，这让他兴奋。",
 		actualAge: 19,
 		physicalAge: 19,
 		visualAge: 19,
@@ -2133,7 +2133,7 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {ear: {weight: 1}},
 		custom: {
-			desc: "$他对拉内裤勒裆、打屁股和双性人有癖好。"
+			desc: "他对拉内裤勒裆、打屁股和双性人有癖好。"
 		},
 		career: "a student"
 	},
@@ -2143,7 +2143,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900053,
 		slaveName: "Klara",
 		birthName: "Klara",
-		origin: "$他被迫沦为奴隶，并被相当残酷地驯服了。",
+		origin: "$He 被迫沦为奴隶，并被相当残酷地驯服了。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -2173,8 +2173,8 @@ App.Data.HeroSlaves.XX = [
 		intelligence: -30,
 		attrXY: 40,
 		fetishKnown: 1,
-		leg: {right: {brand: {"right buttock": "Cum slut"}}},
-		custom: {tattoo: '"bitch whore" is tattooed on $his inner left thigh.'},
+		leg: {right: {brand: {"right buttock": "妓女"}}},
+		custom: {tattoo: '“贱人妓女”被纹在$他的左大腿内侧。'},
 		career: "a refugee"
 	},
 	{
@@ -2275,11 +2275,11 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		behavioralFlaw: "arrogant",
 		custom: {
-			tattoo: "$He has a henna tattoo on $他的左前臂，以及一只蝴蝶纹身位于 $his right calf.",
-			desc: "$他有一张心形脸，颧骨很高。"
+			tattoo: "他左前臂有纹身，右小腿有蝴蝶纹身。",
+			desc: "$He有一张心形脸，颧骨很高。"
 		},
 		faceShape: "cute",
-		sexualQuirk: "size queen"
+		sexualQuirk: "尺寸女王"
 	},
 	{
 		/* masochist*/
@@ -2319,7 +2319,7 @@ App.Data.HeroSlaves.XX = [
 		fetish: "masochist",
 		behavioralFlaw: "bitchy",
 		piercing: {ear: {weight: 2}, nose: {weight: 1}, genitals: {weight: 1}},
-		custom: {desc: "$He has piercings along $他的锁骨和束腰穿孔，配上垂下的红色缎带 $his lower back and thighs."},
+		custom: {desc: "他沿着锁骨有穿刺，还有束身衣穿刺，红色丝带从他的背部和大腿延伸下来。"},
 		height: 168
 	},
 	{
@@ -2328,7 +2328,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900059,
 		slaveName: "Mikayla",
 		birthName: "Mikayla",
-		origin: "$他之前的主人是一个富有创意的施虐狂，在他身上留下了各种心理创伤 $him.",
+		origin: "他之前的主人是一个富有创意的施虐狂，在他身上留下了各种心理创伤。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -2360,7 +2360,7 @@ App.Data.HeroSlaves.XX = [
 		piercing: {
 			nipple: {weight: 1}, vagina: {weight: 1}, ear: {weight: 1}, genitals: {weight: 1}
 		},
-		custom: {desc: "$He is extremely claustrophobic."}
+		custom: {desc: "$He 非常怕密闭空间。"}
 	},
 	{
 		/* toned, snuff, fighter*/
@@ -2368,7 +2368,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900060,
 		slaveName: "Xendra",
 		birthName: "Xendra",
-		origin: "$He was a hermit until $他成了奴隶，因为无聊便顺从了这一切。",
+		origin: "他是个隐士，直到$he成了奴隶，因为无聊便顺从了这一切。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -2412,8 +2412,8 @@ App.Data.HeroSlaves.XX = [
 		behavioralFlaw: "bitchy",
 		piercing: {ear: {weight: 1}},
 		custom: {
-			tattoo: "$他有一对花臂纹身。",
-			desc: "$他身上有许多伤疤，而且擅长照料植物。"
+			tattoo: "$He有一对花臂纹身。",
+			desc: "$He身上有许多伤疤，而且擅长照料植物。"
 		},
 		career: "a shut-in"
 	},
@@ -2454,8 +2454,8 @@ App.Data.HeroSlaves.XX = [
 		piercing: {nipple: {weight: 1}, genitals: {weight: 2, smart: true}},
 		clitSetting: "off",
 		custom: {
-			tattoo: '$他 "Use Backdoor"纹身在$his的阴道上方，以及部落纹身，"Anal Slut" on $his back.',
-			desc: "$他戴着一条狗项圈，上面的灯指示 $他的兴奋度，并且在被获得时戴着阴道贞操带 $him."
+			tattoo: '$He "Use Backdoor"纹身在$his的阴道上方，以及部落纹身，"Anal Slut" on $his back.',
+			desc: "他戴着一条狗项圈，上面的灯指示他的兴奋度，并且在被获得时戴着阴道贞操带。"
 		},
 		height: 183
 	},
@@ -2509,7 +2509,7 @@ App.Data.HeroSlaves.XX = [
 		},
 		custom: {
 			tattoo: "$He has many girly tattoos.",
-			desc: "$He loves hair play."
+			desc: "$He 喜欢玩头发。"
 		}
 	},
 	{
@@ -2518,7 +2518,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900063,
 		slaveName: "Emily",
 		birthName: "Emily",
-		origin: "Before $he was made a slave, $他曾是一名富有且受欢迎的优等生。",
+		origin: "在他成为奴隶之前，他是一个富裕、受欢迎的优等生。",
 		actualAge: 19,
 		physicalAge: 19,
 		visualAge: 19,
@@ -2545,8 +2545,8 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetishKnown: 1,
 		behavioralFlaw: "arrogant",
-		custom: {desc: "$他的鼻子很短，非常聪明。"},
-		career: "a student from a private school"
+		custom: {desc: "$He有短鼻子，而且非常聪明。"},
+		career: "来自私立学校的學生"
 	},
 	{
 		/* Fixed customDesc syntax, changed eye color, added piercings, increased waist -BoneyM*/
@@ -2586,10 +2586,10 @@ App.Data.HeroSlaves.XX = [
 		piercing: {
 			lips: {weight: 1}, tongue: {weight: 1}, ear: {weight: 1}, eyebrow: {weight: 1}
 		},
-		custom: {desc: "$他有一张心形脸，还有许多伤疤。"},
+		custom: {desc: "$He有一张心形脸，还有许多伤疤。"},
 		faceShape: "cute",
 		hips: 3,
-		markings: "beauty mark"
+		markings: "美人痣"
 	},
 	{
 		/* First slave that didn't need fixing -BoneyM*/
@@ -2628,7 +2628,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900066,
 		slaveName: "Ervona",
 		birthName: "Ervona",
-		origin: "$他是专门为你调教出来的，并相信 $自己疯狂地爱着你。",
+		origin: "他是专门为你调教出来的，并相信自己疯狂地爱着你。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -2659,7 +2659,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900067,
 		slaveName: "Koko",
 		birthName: "Koko",
-		origin: "$他可能原本来自一个岛国。",
+		origin: "$He可能原本来自一个岛国。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -2688,7 +2688,7 @@ App.Data.HeroSlaves.XX = [
 		attrXY: 40,
 		fetishKnown: 1,
 		piercing: {ear: {weight: 1}},
-		custom: {desc: "$He is trim and fit."}
+		custom: {desc: "$He 身形匀称且健康。"}
 	},
 	{
 		/* Changed eyes -BoneyM*/
@@ -2762,7 +2762,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900070,
 		slaveName: "Fatiah",
 		birthName: "Fatiah",
-		origin: "$他被一位苏丹掳为奴隶，苏丹将他作为礼物 $送给了一位测量员。",
+		origin: "$He被一位苏丹掳为奴隶，苏丹将$him作为礼物送给了一位测量员。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -2811,7 +2811,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900071,
 		slaveName: "No Name",
 		birthName: "No Name",
-		origin: "A previous owner cultivated $他为了自娱自乐而逃离奴役的欲望。",
+		origin: "一位前任主人培养了他为了自娱自乐而逃离奴役的欲望。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -2845,7 +2845,7 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {nipple: {weight: 1}, genitals: {weight: 2, smart: true}},
 		clitSetting: "oral",
-		custom: {desc: "$He is fit and athletic."},
+		custom: {desc: "$He身强力壮，体格健硕。"},
 		behavioralFlaw: "arrogant",
 		hips: 1
 	},
@@ -2856,7 +2856,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900072,
 		slaveName: "Sara",
 		birthName: "Sara",
-		origin: "$He sold $在一次怀孕惊吓后将自己卖身为奴，希望放弃对 $将自己的生活交给更适合经营它的人。",
+		origin: "他 sold $himself 进入奴隶制后，在一次怀孕惊吓后，渴望放弃对 $his 生活的控制，将其交给更适合经营它的人。",
 		actualAge: 21,
 		physicalAge: 21,
 		visualAge: 21,
@@ -2895,8 +2895,8 @@ App.Data.HeroSlaves.XX = [
 		fetish: "masochist",
 		fetishKnown: 1,
 		custom: {
-			tattoo: "$他 $his medical allergies tattooed around $his wrist.",
-			desc: "$他要么有受虐倾向，要么有自残习惯，或者两者兼有。"
+			tattoo: "$He $his medical allergies tattooed around $his wrist.",
+			desc: "$He 要么有受虐倾向，要么有自残习惯，或者两者兼有。"
 		},
 		career: "unemployed"
 	},
@@ -2936,16 +2936,16 @@ App.Data.HeroSlaves.XX = [
 		attrXX: 80,
 		attrXY: 40,
 		fetishKnown: 1,
-		custom: {desc: "$他体内植入了GPS追踪器，用于查找 $him in case $他跟踪漂亮女孩的癖好占了上风， $him."}
+		custom: {desc: "$He 体内植入了GPS追踪器，用于查找 $him，以防 $his 跟踪漂亮女孩的癖好占了上风，$him。"}
 	},
 	{
 		/* contraception but breeder naturally, well trained*/
 		/* Fetish was 'arrogant', changed it to flaw. Added origin, whore and entertain skill: { Changed eye color, corrected tattoo syntax, pierced ears, reduced weight -BoneyM*/
 		/* Added career to match origin. -DerangedLoner */
 		ID: 900074,
-		slaveName: "Beatrice (不行。 525)",
+		slaveName: "贝娅特丽丝 (不行。 525)",
 		birthName: "Beatrice",
-		origin: "$他出身于富裕的旧家族，卖掉了 $himself into slavery to satisfy $his obsession with the practice, believing $his family would buy $后来又把他从奴役中赎了出来。",
+		origin: "他出身于富裕的旧家族，卖掉了自己沦为奴隶以满足他对这种做法的痴迷，相信自己的家族之后会将他从奴隶身份中赎出。",
 		actualAge: 23,
 		physicalAge: 23,
 		visualAge: 23,
@@ -2984,7 +2984,7 @@ App.Data.HeroSlaves.XX = [
 		behavioralFlaw: "arrogant",
 		piercing: {ear: {weight: 1}},
 		custom: {
-			tattoo: "$他身上有一圈精美繁复的藤蔓状纹身，环绕着 $his right ankle."
+			tattoo: "他身上有一圈精美繁复的藤蔓状纹身，环绕着右脚踝。"
 		},
 		career: "from an upper class family"
 	},
@@ -3037,7 +3037,7 @@ App.Data.HeroSlaves.XX = [
 		slaveName: "Elisa",
 		birthName: "Elisa",
 		birthSurname: "Kennedy",
-		origin: "一位意志如铁、新近被俘的著名反自由城市游击队人物, $他仍坚定地坚守关于人性本善、经济限制与一夫一妻制的传统信念。",
+		origin: "一位意志如铁、新近被俘的著名反自由城市游击队人物, $he仍坚定地坚守关于人性本善、经济限制与一夫一妻制的传统信念。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -3049,7 +3049,7 @@ App.Data.HeroSlaves.XX = [
 		height: 145,
 		nationality: "Irish",
 		race: "white",
-		eye: {origColor: "bright blue"},
+		eye: {origColor: "明亮的蓝色"},
 		origHColor: "white-blonde",
 		pubicHColor: "white-blonde",
 		origSkin: "extremely pale",
@@ -3070,7 +3070,7 @@ App.Data.HeroSlaves.XX = [
 		fetish: "submissive",
 		behavioralFlaw: "arrogant",
 		sexualFlaw: "hates penetration",
-		custom: {desc: "相比之下容易激动、带有少女气且甜美 $his natural brother, Martin, $他的歌声很动听。 $若被允许，他会经常祈祷。"},
+		custom: {desc: "性格活泼、娇气，与$他的自然兄弟马丁相比显得甜美，$他拥有一副动人的歌喉。$他如果被允许的话，经常会祈祷。"},
 		career: "a soldier",
 		mother: -9997,
 		father: -9996
@@ -3164,7 +3164,7 @@ App.Data.HeroSlaves.XX = [
 			navel: {weight: 1}
 		},
 		custom: {
-			desc: "Amongst the scars that decorate $他的身体，在顶部可以辨认出一个心形 $his right hand."
+			desc: "在装饰着他身体的伤疤之中，可以辨认出一个位于他右手顶部的心形伤疤。"
 		},
 		arm: {
 			left: {
@@ -3284,7 +3284,7 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {genitals: {weight: 2, smart: true}},
 		clitSetting: "submissive",
-		custom: {tattoo: "$他的名字以流畅的花体文身刻在 $his upper back. "}
+		custom: {tattoo: "他的名字以流畅的花体文身刻在上背部。"}
 	},
 	{
 		/* huge nips*/
@@ -3292,7 +3292,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900081,
 		slaveName: "'Asspussy' Miss Julie O",
 		birthName: "Leah",
-		origin: "$他因诈骗和盗窃被判处奴役作为惩罚。",
+		origin: "$He因诈骗和盗窃被判处奴役作为惩罚。",
 		actualAge: 42,
 		physicalAge: 42,
 		visualAge: 42,
@@ -3308,7 +3308,7 @@ App.Data.HeroSlaves.XX = [
 		origSkin: "pale",
 		hLength: 40,
 		// @ts-expect-error custom hair style
-		hStyle: "fashionable for a Free Cities 3rd 年级教师，头发紧挽成髻",
+		hStyle: "在自由城市中，一名三年级教师时髦地将头发扎成一个紧绷的发髻",
 		pubicHStyle: "bushy",
 		waist: -55,
 		vagina: 2,
@@ -3342,7 +3342,7 @@ App.Data.HeroSlaves.XX = [
 		piercing: {anus: {weight: 2}, ear: {weight: 1}, genitals: {weight: 2, smart: true}},
 		clitSetting: "anal",
 		custom: {
-			desc: "$他苍白的皮肤上有些许雀斑，而且 $his nipples are dark tan. $他过去性压抑，而且过去讨厌肛交。"
+			desc: "他苍白的皮肤上有些许雀斑，而且他的乳头是深棕的。他过去性压抑，而且过去讨厌肛交。"
 		},
 		career: "a criminal"
 	},
@@ -3351,7 +3351,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900082,
 		slaveName: "Golden Cobra",
 		birthName: "Auyala",
-		origin: "$他是在中西非被俘的。",
+		origin: "$He是在中西非被俘的。",
 		actualAge: 23,
 		physicalAge: 23,
 		visualAge: 23,
@@ -3368,14 +3368,14 @@ App.Data.HeroSlaves.XX = [
 		overrideArmHColor: 1,
 		overridePubicHColor: 1,
 		eye: {origColor: "green"},
-		origHColor: "golden blonde with copper streaks",
+		origHColor: "带铜色挑染的金金色头发",
 		eyebrowHColor: "blonde",
 		pubicHColor: "blonde",
 		underArmHColor: "blonde",
 		origSkin: "brown",
 		hLength: 35,
 		// @ts-expect-error custom hair style
-		hStyle: "shoulder-length, plaited in cornrow braids; 一条细辫垂在一旁，上面装饰着几根彩色羽毛和一颗来历不明的骇人獠牙 $his left eye",
+		hStyle: "肩长，编成玉米行辫；一条细长的辫子装饰着几根色彩鲜艳的羽毛和一颗来源不明的可怕獠牙，垂挂在$他左眼旁边",
 		pubicHStyle: "in a strip",
 		waist: -55,
 		boobs: 1450,
@@ -3403,8 +3403,8 @@ App.Data.HeroSlaves.XX = [
 		piercing: {nipple: {weight: 2}, ear: {weight: 1}, genitals: {weight: 2, smart: true}},
 		clitSetting: "women",
 		custom: {
-			tattoo: "$他纹着一条盘绕的眼镜蛇 $他的脖子上正纹着一个张着大嘴、兜帽鼓起的蛇头 $his throat.",
-			desc: "$他有一道仪式疤痕，形似极其复杂的蛇皮花纹，一路向下延伸 $他的脊柱从后颈延伸到尾骨。"
+			tattoo: "他纹着一条盘绕的眼镜蛇，蛇头张着大嘴、兜帽鼓起，正纹在脖子上。",
+			desc: "他有一道仪式疤痕，形似极其复杂的蛇皮花纹，一路向下延伸到脊柱，从后颈延伸到尾骨。"
 		},
 		career: "a soldier"
 	},
@@ -3454,8 +3454,8 @@ App.Data.HeroSlaves.XX = [
 		piercing: {genitals: {weight: 2, smart: true}},
 		clitSetting: "all",
 		custom: {
-			tattoo: "$他有一个小小的、咧嘴笑的丑角纹身，位于 $his inner thigh.",
-			desc: "In place of $他左手小指上有一道很大的粉色疤痕，横跨整个背面 $his hand."
+			tattoo: "他有一个小小的、咧嘴笑的丑角纹身，位于大腿内侧。",
+			desc: "他的左手小指位置被一块巨大的粉红色疤痕取代，这块疤痕横贯他手背的整个背面。"
 		},
 		arm: {
 			left: {
@@ -3494,7 +3494,7 @@ App.Data.HeroSlaves.XX = [
 		origSkin: "pale",
 		hLength: 60,
 		// @ts-expect-error custom hair style
-		hStyle: "tied back into two braids",
+		hStyle: "向后扎成两条辫子",
 		boobs: 800,
 		butt: 2.5,
 		face: 15,
@@ -3513,7 +3513,7 @@ App.Data.HeroSlaves.XX = [
 		shoes: "heels",
 		attrXY: 40,
 		fetish: "cumslut",
-		custom: {desc: "$他有一道很长的横向疤痕，位于 $his left cheek."},
+		custom: {desc: "他有一道很长的横向疤痕，位于左脸颊。"},
 		scar: {
 			"left cheek": {
 				burn: 0,
@@ -3543,7 +3543,7 @@ App.Data.HeroSlaves.XX = [
 		overrideBrowHColor: 1,
 		overrideArmHColor: 1,
 		overridePubicHColor: 1,
-		origHColor: "black with deep red highlights",
+		origHColor: "黑色带深红色挑染",
 		eyebrowHColor: "red",
 		pubicHColor: "red",
 		underArmHColor: "red",
@@ -3578,7 +3578,7 @@ App.Data.HeroSlaves.XX = [
 			nipple: {weight: 1}, lips: {weight: 1}, ear: {weight: 2}, nose: {weight: 1}, navel: {weight: 1}, genitals: {weight: 1}
 		},
 		custom: {
-			tattoo: "$He has been heavily tattooed, with $his chest, thighs, and both arms covered in various punk-style pieces. The biggest and most impressive piece is the large logo of a legendary late 20th century punk band."
+			tattoo: "$He身上纹满了大量纹身，$his的胸部、大腿和双臂上布满了各种朋克风格的纹身图案。其中最引人注目的是一幅巨大的传奇20世纪末朋克乐队的标志。"
 		},
 	},
 	{
@@ -3666,14 +3666,14 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {genitals: {weight: 2, smart: true}},
 		clitSetting: "humiliation",
-		custom: {desc: "$他是一名热情的高中毕业生，渴望让 $通过成为任何主人所知的最伟大的奴隶，让他的老师感到骄傲。"},
+		custom: {desc: "$He是一名热情的高中毕业生，渴望让$his老师感到骄傲，通过成为任何主人所知的最伟大的奴隶。"},
 		career: "a student"
 	},
 	{
 		ID: 900088,
 		slaveName: "Miss Maree",
 		birthName: "Tina",
-		origin: "A former headmistress, $he was sentenced to slavery after $he was caught training $他的学生成为女同性恋炫耀奴隶。",
+		origin: "一位前任女校长，他被判为奴隶，因为他被发现训练他的学生成为女同性恋炫耀奴隶。",
 		actualAge: 42,
 		physicalAge: 42,
 		visualAge: 42,
@@ -3718,7 +3718,7 @@ App.Data.HeroSlaves.XX = [
 		behavioralFlaw: "hates men",
 		sexualFlaw: "crude",
 		piercing: {ear: {weight: 1}},
-		custom: {desc: "$He absolutely detests men."},
+		custom: {desc: "$He极度厌恶男性。"},
 		career: "a principal"
 	},
 	{
@@ -3726,7 +3726,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900089,
 		slaveName: "'Milkmaid' Megan",
 		birthName: "Megan",
-		origin: "$He was sold to $他之前的主人来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。",
+		origin: "他被卖给了之前的主人，是从公共奴隶市场买来的，他可能是被绑架或以其他方式被迫沦为奴隶的。",
 		actualAge: 34,
 		physicalAge: 34,
 		visualAge: 34,
@@ -3781,7 +3781,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900090,
 		slaveName: "Horsepussy",
 		birthName: "Amber",
-		origin: "$He was sold to $他之前的主人来自公共奴隶市场，他可能是被绑架或以其他方式被迫沦为奴隶的。",
+		origin: "他被卖给了之前的主人，来自公共奴隶市场，可能是被绑架或以其他方式被迫沦为奴隶的。",
 		actualAge: 35,
 		physicalAge: 35,
 		visualAge: 35,
@@ -3821,7 +3821,7 @@ App.Data.HeroSlaves.XX = [
 		clitSetting: "vanilla",
 		custom: {
 			tattoo: "$His nickname, 'Horsepussy,' is tattooed on $his forehead.",
-			desc: "$他的阴部经过了大范围的手术改造。 $他的阴唇又大又肿，向外突出将近一英寸， $his crotch. $他的阴户中心呈精致的粉红色，但 $他的大阴唇边缘呈深色，几乎发黑。",
+			desc: "他的阴部经过了大范围的手术改造。 他的阴唇又大又肿，向外突出将近一英寸， $His 阴部。 他的阴户中心呈精致的粉红色，但 $His 大阴唇边缘呈深色，几乎发黑。",
 		},
 		labia: 3
 	},
@@ -3830,7 +3830,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900091,
 		slaveName: "Sakura",
 		birthName: "Mei",
-		origin: "$他是武术奴隶锦标赛的冠军。 $His previous owner won $him in a bet.",
+		origin: "$他是武术奴隶锦标赛的冠军。 $他的前主人在一次赌局中赢了$他。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -3864,8 +3864,8 @@ App.Data.HeroSlaves.XX = [
 		piercing: {genitals: {weight: 2, smart: true}},
 		clitSetting: "submissive",
 		custom: {
-			tattoo: "$他有一处飘落樱花花瓣的纹身，位于 $his back, starting at $his shoulder blades, down to $his butt.",
-			desc: "$他有一道小疤痕，位于……的背面 $his right hand. $他在参加全国剑道锦标赛决赛时受伤，并决定保留这道伤疤，以提醒 $him of $his achievements."
+			tattoo: "他有一处飘落樱花花瓣的纹身，位于背部，从肩胛骨开始，一直延伸到臀部。",
+			desc: "他有一道小疤痕，位于$his右手上。$He在参加全国剑道锦标赛决赛时受伤，并决定保留这道伤疤，以提醒$him of $his成就。"
 		},
 		career: "a kunoichi"
 	},
@@ -3876,7 +3876,7 @@ App.Data.HeroSlaves.XX = [
 		birthName: "Li",
 		slaveSurname: "Zhao",
 		birthSurname: "Zhao",
-		origin: "$他在卧底工作时被捕并沦为奴隶。",
+		origin: "他在卧底工作时被捕并沦为奴隶。",
 		actualAge: 35,
 		physicalAge: 35,
 		visualAge: 35,
@@ -3920,8 +3920,8 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {genitals: {weight: 2, smart: true}},
 		clitSetting: "all",
-		custom: {desc: "$He was once a skilled police investigator. Even at $his age, $他修长迷人的双腿证明了 $he still retains $他天生的力量与美貌。"},
-		career: "a police detective"
+		custom: {desc: "$他曾经是一名技艺高超的警察调查员。即使在$他的年龄，他修长迷人的双腿证明了$他仍然保留着他天生的力量与美貌。"},
+		career: "一名警察侦探"
 	},
 	{
 		/* Made age explicit. The unknown birth name and surname are odd for a recently enslaved girl, but fitting with her career. -DerangedLoner */
@@ -3929,7 +3929,7 @@ App.Data.HeroSlaves.XX = [
 		slaveName: "'Virago' Kissa",
 		birthName: "",
 		birthSurname: "",
-		origin: "尽管对⟦0⟧的需求很大 $his kind, $显然他直到最近才躲过被奴役的命运。",
+		origin: "尽管对$his kind的需求很大，$he显然直到最近才躲过被奴役的命运。",
 		career: "a wanderer",
 		actualAge: 18,
 		physicalAge: 18,
@@ -3984,13 +3984,13 @@ App.Data.HeroSlaves.XX = [
 		albinismOverride: {
 			eyeColor: "pale grey",
 			hColor: "white",
-			skin: "extremely pale"
+			skin: "极其苍白"
 		},
 		piercing: {genitals: {weight: 2, smart: true}},
 		clitSetting: "oral",
 		custom: {
-			tattoo: "$他全身都纹着一幅详细的⟦0⟧地图 $his arteries which, combined with $his albinism, gives $him a quasi-translucent quality.",
-			desc: "$His eyes are unsettling; though $他的虹膜是淡灰色的，在某些光线下，整只眼睛会泛出红色。"
+			tattoo: "他全身都纹着一幅详细的地图，血管的纹路结合他天生的白化病，让他看起来近乎透明。",
+			desc: "他的眼睛令人不安；尽管虹膜是淡灰色的，在某些光线下，整只眼睛会泛出红色。"
 		},
 	},
 	{
@@ -3998,7 +3998,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900094,
 		slaveName: "Annabelle",
 		birthName: "Annabelle",
-		origin: "$他逃离农场生活来到自由城市后不久便成了奴隶。",
+		origin: "$He 来到自由城市逃离农场生活后不久便成了奴隶。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -4030,7 +4030,7 @@ App.Data.HeroSlaves.XX = [
 		},
 		attrXY: 40,
 		behavioralFlaw: "hates women",
-		custom: {desc: "The pale skin between $他的晒痕上有些淡淡的雀斑。"},
+		custom: {desc: "苍白的皮肤在晒痕之间布满了淡淡的雀斑。"},
 		markings: "freckles",
 		career: "a farmer"
 	},
@@ -4070,7 +4070,7 @@ App.Data.HeroSlaves.XX = [
 		vaginaLube: 1,
 		anus: 3,
 		ovaries: 1,
-		leg: {right: {brand: {"right buttock": "your initials"}}},
+		leg: {right: {brand: {"right buttock": "你的姓名首字母"}}},
 		skill: {
 			vaginal: 100,
 			oral: 100,
@@ -4161,7 +4161,7 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {ear: {weight: 1}},
 		custom: {
-			desc: "$他出汗很多，常常把衣服都浸透。 $he is wearing."
+			desc: "$He是相当出汗，常常把$he所穿的衣服都浸透。"
 		},
 	},
 	{
@@ -4230,8 +4230,8 @@ App.Data.HeroSlaves.XX = [
 		},
 		clitSetting: "all",
 		custom: {
-			tattoo: "$他的顶部纹着一个条形码。 $his head.",
-			desc: "$他的皮肤完美得不自然，完全没有瑕疵。 $他散发着一种不自然的健康与韧性。"
+			tattoo: "$He 的头上纹着一个条形码。",
+			desc: "$His皮肤完美得不自然，完全没有瑕疵。 $He散发着一种不自然的健康与韧性。"
 		},
 	},
 	{
@@ -4262,7 +4262,7 @@ App.Data.HeroSlaves.XX = [
 		ID: 900103,
 		slaveName: "'DoL Toy' Allie",
 		birthName: "Aliana",
-		origin: "$他是一名反奴隶制极端组织的被奴役成员。",
+		origin: "$He是一名反奴隶制极端组织的被奴役成员。",
 		actualAge: 33,
 		physicalAge: 33,
 		visualAge: 33,
@@ -4306,15 +4306,15 @@ App.Data.HeroSlaves.XX = [
 		fetishKnown: 1,
 		piercing: {genitals: {weight: 2, smart: true}},
 		clitSetting: "submissive",
-		custom: {tattoo: '$他的左臀瓣上纹着一个小盾牌，上面写着 "Daughter of Liberty" with a large red "not" symbol added over it.'},
-		career: "a political activist"
+		custom: {tattoo: '他的左臀部有一块小盾牌的纹身，上面刻着“自由之女”字样，上面还加了一个大红色的“不”符号。'},
+		career: "一名政治活动家"
 	},
 		{
 		/* Name spelling discrepancy is intentional. -Serene*/
 		ID: 900104,
 		slaveName: "'Hikikomori' Hana",
 		birthName: "Hannah",
-		origin: "$He was a NEET known for $his love of Japanese media. Influenced by harem anime, $他将奴役视为一种摆脱疏离感的方式 $他的书呆子气和社交能力的缺乏。",
+		origin: "他是一名以对日本媒体的热爱而闻名的NEET。受后宫动漫的影响，$he将奴役视为一种摆脱因书呆子气和缺乏社交能力而产生的疏离感的方式。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -4363,7 +4363,7 @@ App.Data.HeroSlaves.XX = [
 		sexualFlaw: "crude",
 		piercing: {ear: {weight: 1}},
 		career: "a shut-in",
-		custom: {desc: "$你见到他时，他看起来相当平庸、虚弱且不修边幅 $him."},
+		custom: {desc: "你见到$He时，$He看起来相当平庸、虚弱且不修边幅。"},
 		eyewear: "corrective glasses",
 		eye: {
 			left: {

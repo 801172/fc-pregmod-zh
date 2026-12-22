@@ -27,16 +27,16 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 			He, His,
 			he, his, him, himself, girl,
 		} = getPronouns(slave);
-		const {himA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {himA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {title: Master, say: say} = getEnunciation(slave);
 		App.Events.drawEventArt(node, slave);
 		V.pregInventorID = slave.ID;
 		let r = [];
 
 		r.push(
-			`Your broodmother,`,
+			`你的族母，`,
 			App.UI.DOM.combineNodes(App.UI.DOM.slaveDescriptionDialog(slave), `,`),
-			`请求见你，于是你让人把 ${him} 带到办公室。你的杂役仆从花了好几分钟才安全地把 ${him} 带出来，因为 ${his} 庞大、臃肿${(V.seeRace === 1) ? `, ${slave.race}` : ``} 子宫因承载过重而被拉伸得非常薄，如果突然将 ${he} 放下，可能会对 ${his} 的身体造成巨大冲击，甚至导致 ${him} 爆裂。不过，你和你的造婴师此时已经习惯了这种情况，而你的仆人们正努力将 ${him} 放在办公室中央柔软的地毯上，以免给 ${his} 的肚子带来过多压力，此时 ${he} 向你投来了挑逗的目光`);
+			`请求见你，于是你让人把${him}带到办公室。你的杂役仆从花了好几分钟才安全地把${him}带出来，因为${his}庞大、臃肿${(V.seeRace === 1) ? `, ${slave.race}` : ``} 子宫因承载过重而被拉伸得非常薄，如果突然将 ${he} 放下，可能会对 ${his} 的身体造成巨大冲击，甚至导致 ${him} 爆裂。不过，你和你的造婴师此时已经习惯了这种情况，而你的仆人们正努力将 ${him} 放在办公室中央柔软的地毯上，以免给 ${his} 的肚子带来过多压力，此时 ${he} 向你投来了挑逗的目光`);
 		if (!hasAnyArms(slave)) {
 			r.push(`grin.`);
 		} else {
@@ -70,7 +70,7 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 			if (hasAnyArms(slave)) {
 				r.push(`${He} 向你打手势，表示${he}想回报你赐予${him} ${his}的恩惠。`);
 				if (slave.broodmother > 0) {
-					r.push(`permanently hyperpregnant`);
+					r.push(`永久性怀孕`);
 				} else {
 					r.push(`life-swollen`);
 				}
@@ -78,7 +78,7 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 			} else {
 				r.push(`你的私人助理开口了，大概是在回应你奴隶的一个非语言暗示。${He}解释说，你的奴隶想报答你赐予${him}以${his} `);
 				if (slave.broodmother > 0) {
-					r.push(`permanently hyperpregnant`);
+					r.push(`永久性怀孕`);
 				} else {
 					r.push(`life-swollen`);
 				}
@@ -123,9 +123,9 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 				if (V.PC.dick !== 0) {
 					r.push(`把你的精液射进${his}`);
 					if (slave.vagina >= 10) {
-						r.push(`gaping pussy,`);
+						r.push(`张开的阴道，`);
 					} else if (slave.vagina > 3) {
-						r.push(`loose pussy,`);
+						r.push(`松弛的阴道，`);
 					} else if (slave.vagina >= 1) {
 						r.push(`vagina,`);
 					} else {
@@ -187,7 +187,7 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 			if (V.PC.dick !== 0) {
 				r.push(`wraps ${his}`);
 				if (slave.lips > 95) {
-					r.push(`plush mouth pussy`);
+					r.push(`柔软嘴唇的阴道`);
 				} else if (slave.lips > 70) {
 					r.push(`厚实的、适合吮吸阴茎的嘴唇`);
 				} else if (slave.lips > 20) {
@@ -195,7 +195,7 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 				} else {
 					r.push(`薄薄的、近乎孩童般的嘴唇`);
 				}
-				r.push(`around your penis.`);
+				r.push(`在你的阴茎周围。`);
 				if (canTalk(slave)) {
 					r.push(`在${his}的啧啧吮吸之间，${he}勉强挤出足够清晰的话语，让你大致了解到${he}觉得哪些花样能让与极度怀孕的奴隶做爱更有趣。`);
 				} else {
@@ -224,7 +224,7 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 					r.push(
 						Spoken(slave, `"确保继续给我你的精液，"`),
 						`${he} ${say}s 挑逗地。`,
-						Spoken(slave, `"I'm eating for a`),
+						Spoken(slave, `"我正在为一个`),
 						App.UI.DOM.makeElement("span", Spoken(slave, `lot`), "note"),
 						Spoken(slave, `毕竟超过两个。"`)
 					);
@@ -241,7 +241,7 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 					r.push(
 						Spoken(slave, `"确保继续给我你的阴道分泌物，"`,),
 						`${he} ${say}s 挑逗地。`,
-						Spoken(slave, `"I'm eating for a`),
+						Spoken(slave, `"我正在为一个`),
 						App.UI.DOM.makeElement("span", Spoken(slave, `lot`), "note"),
 						Spoken(slave, `毕竟超过两个。"`)
 					);
@@ -309,7 +309,7 @@ App.Events.rePregInventorInvite = class rePregInventorInvite extends App.Events.
 			if (V.PC.dick !== 0) {
 				r.push(`你的阴茎顶端。`);
 			} else {
-				r.push(`your fingers.`);
+				r.push(`你的手指。`);
 			}
 			App.Events.addParagraph(frag, r);
 			r = [];

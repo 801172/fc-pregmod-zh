@@ -12,7 +12,7 @@ App.Events.recDesperateBirth = class recDesperateBirth extends App.Events.BaseEv
 	}
 
 	get eventName() {
-		return "Desperate Birth";
+		return "绝望的诞生";
 	}
 
 	execute(node) {
@@ -46,7 +46,7 @@ App.Events.recDesperateBirth = class recDesperateBirth extends App.Events.BaseEv
 		const contractCost = 1000;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
@@ -59,7 +59,7 @@ App.Events.recDesperateBirth = class recDesperateBirth extends App.Events.BaseEv
 			r.push(`你迅速完成了法律手续和生物识别扫描，然后`);
 			if (App.Entity.facilities.clinic.hasFreeSpace) {
 				r.push(`匆忙把${him}送往${V.clinicName}，`);
-				slave.assignment = "在诊所接受治疗";
+				slave.assignment = "get treatment in the clinic";
 			} else {
 				r.push(`把 ${him} 放上床，`);
 			}

@@ -7,15 +7,15 @@ App.Art.GenAI.WaistPromptPart = class WaistPromptPart extends App.Art.GenAI.Prom
 			return [];
 		}
 		if (this.slave.waist > 95) {
-			return [`very wide waist`];
+			return [`非常宽的腰围`];
 		} else if (this.slave.waist > 10) {
-			return [`wide waist`];
+			return [`宽腰围`];
 		} else if (this.slave.waist > -40) {
 			return [];
 		} else if (this.slave.waist > -95) {
-			return [`narrow waist`];
+			return [`细腰`];
 		} else {
-			return [`(narrow waist:1.1)`];
+			return [`(细腰:1.1)`];
 		}
 	}
 
@@ -24,11 +24,11 @@ App.Art.GenAI.WaistPromptPart = class WaistPromptPart extends App.Art.GenAI.Prom
 	 */
 	negative() {
 		if (this.slave.waist > 30) {
-			return [`narrow waist`];
+			return [`细腰`];
 		} else if (this.slave.waist > -30) {
 			return [];
 		} else if (this.slave.waist > -95) {
-			return [`wide waist`];
+			return [`宽腰围`];
 		}
 	}
 };

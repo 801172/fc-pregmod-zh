@@ -14,7 +14,7 @@ App.Events.recEmbryoAppropriation = class recEmbryoAppropriation extends App.Eve
 	}
 
 	get eventName() {
-		return "Embryo Appropriation";
+		return "胚胎征用";
 	}
 
 	execute(node) {
@@ -46,11 +46,11 @@ App.Events.recEmbryoAppropriation = class recEmbryoAppropriation extends App.Eve
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -151,15 +151,15 @@ App.Events.recEmbryoAppropriation = class recEmbryoAppropriation extends App.Eve
 					break;
 				case "white":
 					if (["German", "Polish", "Danish", "Estonian", "Latvian", "Lithuanian"].includes(slave.nationality)) {
-						eyeColor(["light grey", "blue", "blue", "blue", "blue", "blue", "blue", "brown", "brown", "green"]);
+						eyeColor(["浅灰色", "blue", "blue", "blue", "blue", "blue", "blue", "brown", "brown", "green"]);
 					} else if (["Icelandic", "Norwegian"].includes(slave.nationality)) {
-						eyeColor(["light grey", "blue", "blue", "blue", "blue", "blue", "blue", "blue", "brown", "green"]);
+						eyeColor(["浅灰色", "blue", "blue", "blue", "blue", "blue", "blue", "blue", "brown", "green"]);
 					} else if (["Swedish", "Finnish"].includes(slave.nationality)) {
-						eyeColor(["light grey", "blue", "blue", "blue", "blue", "blue", "blue", "blue", "blue", "blue", "brown", "green"]);
+						eyeColor(["浅灰色", "blue", "blue", "blue", "blue", "blue", "blue", "blue", "blue", "blue", "brown", "green"]);
 					} else if (["Irish", "Scottish"].includes(slave.nationality)) {
-						eyeColor(["light grey", "blue", "blue", "blue", "brown", "brown", "green", "green", "green"]);
+						eyeColor(["浅灰色", "blue", "blue", "blue", "brown", "brown", "green", "green", "green"]);
 					} else {
-						eyeColor(["light grey", "blue", "blue", "blue", "blue", "blue", "blue", "brown", "brown", "brown", "green"]);
+						eyeColor(["浅灰色", "blue", "blue", "blue", "blue", "blue", "blue", "brown", "brown", "brown", "green"]);
 					}
 					break;
 				case "latina":
@@ -168,7 +168,7 @@ App.Events.recEmbryoAppropriation = class recEmbryoAppropriation extends App.Eve
 				case "indo-aryan":
 					if (["Iranian", "Pakistani", "Tajik", "Kazakh", "Kurdish", "Azerbaijani", "Syrian", "Kyrgyz", "Afghan", "Mongolian", "Turkmen", "Turkish", "Uzbek"].includes(slave.nationality) || (jsRandom(1, 8) === 1)) {
 						if (jsRandom(1, 10) === 1) {
-							eyeColor(["light grey", "blue", "blue", "brown", "green", "green"]);
+							eyeColor(["浅灰色", "blue", "blue", "brown", "green", "green"]);
 						} else {
 							eyeColor(["brown", "brown", "brown", "brown", "brown", "brown", "green"]);
 						}
@@ -177,7 +177,7 @@ App.Events.recEmbryoAppropriation = class recEmbryoAppropriation extends App.Eve
 					}
 					break;
 				case "catgirl":
-					eyeColor(["light grey", "blue", "blue", "brown", "brown", "brown", "green"]);
+					eyeColor(["浅灰色", "blue", "blue", "brown", "brown", "brown", "green"]);
 					break;
 				case "asian":
 					eyeColor(["blue", "brown", "green"]);

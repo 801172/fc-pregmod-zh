@@ -16,12 +16,12 @@ App.UI.facilityRedecoration = function() {
 	// dummy variable to make sure the first option is selected by default
 	const currentSelected = {value: "none"};
 	let option = options.addOption(`将所有设施的装饰值设为`, "value", currentSelected)
-		.addValue("(Select option)", "none")
-		.addValue("Standard", "standard");
+		.addValue("(选择选项)", "none")
+		.addValue("标准", "standard");
 	if (decorationNames.length > 0) {
 		option.addValueList(decorationNames);
 		if (decorationNames.length > 1) {
-			option.addValue("Distribute Evenly", "even");
+			option.addValue("平均分配", "even");
 		}
 	}
 	option.addGlobalCallback(value => {
@@ -54,7 +54,7 @@ App.UI.facilityRedecoration = function() {
 
 	for (const facility of activeFacilities) {
 		options.addOption(`${facility.name}的装饰风格是`, "decoration", facility)
-			.addValue("Standard", "standard")
+			.addValue("标准", "standard")
 			.addValueList(decorationNames)
 			.addGlobalCallback(value => {
 				if (value !== "standard") {

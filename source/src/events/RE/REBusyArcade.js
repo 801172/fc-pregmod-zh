@@ -23,7 +23,7 @@ App.Events.REBusyArcade = class REBusyArcade extends App.Events.BaseEvent {
 		} = getPronouns(slave);
 		const {title: Master} = getEnunciation(slave);
 
-		App.Events.addParagraph(node, [`你街机厅里的奴隶并不会被永久禁锢在设施中，因为一直让他们保持同一姿势会对他们的健康造成负面影响。他们会被放出来锻炼、进食、洗浴和睡觉，但除此之外不会。你偶尔会在他们这样做时巡视他们，以确保他们严酷的生活没有对他们造成不适当的困难。有一天你正这样做时，${contextualIntro(V.PC, slave)}把${himself}猛地摔在你面前的地上，就在${he}看见你的瞬间。`]);
+		App.Events.addParagraph(node, [`你街机厅里的奴隶并不会被永久禁锢在设施中，因为一直让他们保持同一姿势会对他们的健康造成负面影响。他们会被放出来锻炼、进食、洗浴和睡觉，但除此之外不会。你偶尔会在他们这样做时巡视他们，以确保他们严酷的生活没有对他们造成不适当的困难。有一天你正这样做时，${contextualIntro(V.PC, slave)}猛地将${himself}的身子砸在你面前的地上，就在${he}看到你的瞬间，那具身体重重地撞在地上，发出一声湿漉漉的闷响，仿佛从体内挤出的体液在地面蔓延开来，污秽而黏腻。`]);
 
 		let r = [];
 		r.push(`面朝地面，${he}`);
@@ -37,23 +37,23 @@ App.Events.REBusyArcade = class REBusyArcade extends App.Events.BaseEvent {
 			r.push(`说 ${he} 再也承受不了了。${He} 卑微地恳求你放 ${him} 离开街机厅，并承诺如果你照做，就会做一个完美的性奴。`);
 		} else {
 			if (SlaveStatsChecker.checkForLisp(slave)) {
-				r.push(`lisps through tears`);
+				r.push(`含泪结巴地说`);
 			} else {
 				r.push(`sobs,`);
 			}
-			r.push(`"${Master}, ${Spoken(slave, "求你了，我受不了了。放我出去吧。我什么都愿意做")}, ${Master}. I'll love you forever, ${Master} — ${Spoken(slave, "只要别让我再回到里面去")} that wall."`);
+			r.push(`"${Master}, ${Spoken(slave, "求你了，我受不了了。放我出去吧。我什么都愿意做")}, ${Master}。我会永远爱你，${Master} — ${Spoken(slave, "只要别让我再回到里面去")}那面墙。"`);
 		}
 		App.Events.addParagraph(node, r);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Accept ${his} pledge`, accept),
-			new App.Events.Result("Refuse", refuse),
+			new App.Events.Result(`接受${his}的效忠誓言`, accept),
+			new App.Events.Result("拒绝", refuse),
 		]);
 
 		/** @returns {string} */
 		function accept() {
 			slave.devotion = 45;
-			removeJob(slave, "被关在拱廊里");
+			removeJob(slave, "be confined in the arcade");
 			return `当你接受时，${slave.slaveName}不解地抬头看着你，期待你纠正自己或揭示这是个残酷的玩笑。当你两者都没做时，${he}痉挛般地爬起身，在${he}哭泣时亲吻你的脚，然后抱住你的膝盖抽泣。${He}因这次缓刑而如此宽慰，以至于${he}现在正处于<span class="devotion inc">对你虔诚效忠</span>的边缘，并会出于被送回拱廊的近乎瘫痪的恐惧而服从。`;
 		}
 

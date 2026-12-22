@@ -36,7 +36,7 @@ App.Events.RESlaveMarriage = class RESlaveMarriage extends App.Events.BaseEvent 
 			`进入你的办公室`
 		);
 		if (hasAnyArms(groomSlave) && hasAnyArms(brideSlave)) {
-			r.push(`holding hands.`);
+			r.push(`牵手。`);
 		} else {
 			r.push(`尽管身体条件有限，仍尽力彼此靠近。`);
 		}
@@ -53,7 +53,7 @@ App.Events.RESlaveMarriage = class RESlaveMarriage extends App.Events.BaseEvent 
 		App.Events.addParagraph(node, r);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Of course`, yes));
+		choices.push(new App.Events.Result(`当然`, yes));
 		choices.push(new App.Events.Result(`否`, no));
 		App.Events.addResponses(node, choices);
 
@@ -62,7 +62,7 @@ App.Events.RESlaveMarriage = class RESlaveMarriage extends App.Events.BaseEvent 
 		function yes() {
 			const frag = new DocumentFragment();
 			let r = [];
-			r.push(`你询问他们是否了解自由城市的奴隶婚姻仪式，他们点了点头，不敢再做更多表示。你给他们几分钟时间穿上你提供的特殊服装。当他们回来时，身上穿着设计成旧世界婚纱样式的蕾丝内衣，但什么也遮不住。`);
+			r.push(`你询问他们是否了解自由城市的奴隶婚姻仪式，他们点了点头，连动都不敢动。你给了他们几分钟时间，让他们穿上你准备好的特殊服装。他们回来时，身上套着一袭蕾丝内衣，那款式仿照旧世界的婚纱，但完全不遮掩任何部位，柔软的蕾丝贴着肌肤，仿佛在羞辱他们，暴露他们的羞耻与无助。`);
 
 			App.Events.addParagraph(frag, r);
 			r = [];
@@ -108,9 +108,9 @@ App.Events.RESlaveMarriage = class RESlaveMarriage extends App.Events.BaseEvent 
 			if (groomSlave.belly >= 1500) {
 				r.push(`${His}`);
 				if (groomSlave.preg > 0) {
-					r.push(`growing pregnancy`);
+					r.push(`怀孕的增长`);
 				} else {
-					r.push(`rounded middle`);
+					r.push(`圆润的腹部`);
 				}
 				r.push(`从 ${his} 的内衣缝隙中明显鼓出。`);
 			}
@@ -159,9 +159,9 @@ App.Events.RESlaveMarriage = class RESlaveMarriage extends App.Events.BaseEvent 
 			if (brideSlave.belly >= 1500) {
 				r.push(`${His2}`);
 				if (brideSlave.preg > 0) {
-					r.push(`growing pregnancy`);
+					r.push(`怀孕的增长`);
 				} else {
-					r.push(`rounded middle`);
+					r.push(`圆润的腹部`);
 				}
 				r.push(`从 ${his2} 的内衣缝隙中明显鼓出。`);
 			}
@@ -170,13 +170,13 @@ App.Events.RESlaveMarriage = class RESlaveMarriage extends App.Events.BaseEvent 
 			r = [];
 			r.push(`仪式很简单。他们两人匍匐在地，恳求你的恩准。你表示准许，并递给他们每人一枚简单的金戒指，戴在小指上，以昭示他们结合的低劣。接着，他们各自把戒指交给对方，然后亲吻。你宣布他们成为奴隶配偶，并把沙发提供给他们作为蜜月之用；他们<span class="trust inc">连声道谢</span>，泪水在眼眶里不断涌出。看到这一幕总是令人感动`);
 			if (groomSlave.bellyPreg >= 5000 && brideSlave.bellyPreg >= 5000) {
-				r.push(`two pregnant slaves`);
+				r.push(`两个怀孕的奴隶`);
 				if (hasAnyArms(brideSlave) && hasAnyArms(groomSlave)) {
 					r.push(`fingering`);
 				} else {
 					r.push(`fucking`);
 				}
-				r.push(`each other`);
+				r.push(`彼此`);
 			} else {
 				r.push(`a 69`);
 			}
@@ -197,7 +197,7 @@ App.Events.RESlaveMarriage = class RESlaveMarriage extends App.Events.BaseEvent 
 			groomSlave.relationship = 5;
 			brideSlave.relationship = 5;
 
-			App.Events.refreshEventArt([groomSlave, brideSlave], "attractive lingerie");
+			App.Events.refreshEventArt([groomSlave, brideSlave], "有吸引力的内衣");
 
 			App.Events.addParagraph(frag, r);
 			return frag;

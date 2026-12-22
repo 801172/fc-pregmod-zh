@@ -10,7 +10,7 @@ App.UI.SlaveInteract.SlaveBot.createSlaveBot = (slave) => {
 
 	App.UI.SlaveInteract.SlaveBot.exportFile(slave)
 		.then((file) => {
-			p.innerText = `Character Card for ${SlaveFullName(slave)}:`;
+			p.innerText = `角色卡 for ${SlaveFullName(slave)}:`;
 			const fileUrl = window.URL.createObjectURL(file);
 			const img = document.createElement("img");
 			img.setAttribute("src", fileUrl);
@@ -147,7 +147,7 @@ App.UI.SlaveInteract.SlaveBot.Png = class Png {
 
 		// Compare stored CRC to actual
 		if (crc !== CRC32.buf(chunkData, CRC32.str(chunkType))) {
-			throw new Error('PNG decode Error: CRC for "' + chunkType + '" 标头无效，文件可能已损坏');
+			throw new Error('PNG 解码错误：CRC for "' + chunkType + '" 标头无效，文件可能已损坏');
 		}
 
 		return {
@@ -396,14 +396,14 @@ App.UI.SlaveInteract.SlaveBot.createCharacterDataFromSlave = (slave) => {
 		data: {
 			alternate_greetings: alternateGreetings,
 			character_version: "main",
-			creator: `FreeCities ${App.Version.pmod} System Generated`,
-			creator_notes: `FreeCities ${App.Version.pmod} System Generated Slave Bot`,
+			creator: `FreeCities ${App.Version.pmod}系统生成`,
+			creator_notes: `FreeCities ${App.Version.pmod} 系统生成的奴隶机器人`,
 			description: Generate.description(slave) + Generate.relationships(slave) + Generate.standardPrompt(),
 			first_mes: Generate.firstMessage(slave),
 			mes_example: "",
 			name: slave.slaveName,
 			personality: Generate.personality(slave) + "\nStewardess 管理负责打扫顶层公寓的仆人。",
-			scenario: `{{char}} and {{user}} exist in the slaveholding arcology of ${V.arcologies[0].name}.`,
+			scenario: `{{char}} 和 {{user}} 位于 ${V.arcologies[0].name}.`,
 			system_prompt: "",
 			extensions: {
 				freecitiesJSON: toJson(slave),  // This is full defintions export of slave using prior FC method
@@ -433,12 +433,12 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 	let descParts = [];
 
 	// NAME
-	r.push(`Name: ${SlaveFullName(slave)}`);
+	r.push(`姓名: ${SlaveFullName(slave)}`);
 
 	// RELATIONSHIP
-	r.push(`\r\nRelationship: ${slave.slaveName} is {{user}}'s `);
+	r.push(`\\r\\n关系: ${slave.slaveName} is {{user}}'s `);
 	// Slave age (consider visible age)
-	r.push(`${slave.actualAge} year old `);
+	r.push(`${slave.actualAge} 岁的 `);
 
 	// Devotion
 	if (slave.fetish !== Fetish.MINDBROKEN) {
@@ -460,7 +460,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 
 		// Trust
 		if (slave.trust < -95) {
-			r.push("abjectly terrified ");
+			r.push("极度恐惧的 ");
 		} else if (slave.trust < -50) {
 			r.push("terrified ");
 		} else if (slave.trust < -20) {
@@ -479,14 +479,14 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 			if (slave.devotion < -20) {
 				r.push("defiant ");
 			} else {
-				r.push("profoundly trusting ");
+				r.push("极度信任的 ");
 			}
 		}
 	} else {
 		r.push("mindbroken ");
 	}
 
-	// Slave's Title, ex:"pregnant big bottomed busty milky hourglass broodmother"
+	// Slave's Title, ex:"怀孕的、大屁股、巨乳、乳汁充盈的沙漏身材母体"
 	if (slave.fuckdoll > 0) {
 		r.push("Fuckdoll");
 	} else {
@@ -502,56 +502,56 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 	if (slave.fuckdoll > 0) {
 		r.push(`blinded, `);
 	} else if (!canSee(slave)) {
-		r.push(`${slave.eye.origColor} eyes, is blind, `);
+		r.push(`${slave.eye.origColor} 眼睛，是盲的， `);
 	} else {
-		r.push(`${slave.eye.origColor} eyes, `);
+		r.push(`${slave.eye.origColor} 眼睛， `);
 	}
 
 	if (slave.fuckdoll > 0) {
 		r.push("mute, "); // Add fuckdoll additions (ADAPTATION) to any of above skipped descriptors here NG
 	} else {
 		// Skin
-		r.push(`${slave.skin} skin, `);
+		r.push(`${slave.skin} 皮肤， `);
 
 		// Slave intelligence: Ignore average, include mindbroken
 		if (slave.fetish === Fetish.MINDBROKEN) {
 			r.push("mindbroken, ");
 		} else if (slave.intelligence < -95) {
-			r.push("borderline retarded, ");
+			r.push("接近白痴的，");
 		} else if (slave.intelligence < -50) {
-			r.push("very dumb, ");
+			r.push("非常愚蠢， ");
 		} else if (slave.intelligence > 95) {
 			r.push("brilliant, ");
 		} else if (slave.intelligence > 50) {
-			r.push("very smart, ");
+			r.push("非常聪明， ");
 		}
 
 		// Beauty
 		if (slave.face < -40) {
-			r.push(`${slave.faceShape} ugly face, `);
+			r.push(`${slave.faceShape} 丑陋的脸， `);
 		} else if (slave.face > 50) {
-			r.push(`${slave.faceShape} gorgeous face, `);
+			r.push(`${slave.faceShape} 漂亮的脸， `);
 		} else if (slave.face > 10) {
-			r.push(`${slave.faceShape} very pretty face, `);
+			r.push(`${slave.faceShape} 非常漂亮的脸， `);
 		} else {
-			r.push(`${slave.faceShape} face, `);
+			r.push(`${slave.faceShape} 面部特征， `);
 		}
 
 		// Hairstyle
 		if (slave.hLength > 100) {
-			r.push("very long ");
+			r.push("非常长 ");
 		} else if (slave.hLength > 30) {
 			r.push("long ");
 		} else if (slave.hLength > 10) {
 			r.push("short ");
 		} else if (slave.hLength > 0) {
-			r.push("very short ");
+			r.push("非常短 ");
 		}
 		r.push(`${slave.hColor} `);
 
 		// Add "hair" to hairstyles that need it to make sense (e.g. "messy" becomes "messy hair" but "dreadlocks" stays as is)
 		if (["braided", "curled", "eary", "bun", "messy bun", "tails", "drills", "luxurious", "messy", "neat", "permed", "bangs", "hime", "strip", "up", "trimmed", "undercut", "double buns", "chignon"].includes(slave.hStyle)) {
-			r.push(`${slave.hStyle} hair, `);
+			r.push(`${slave.hStyle} 头发， `);
 		} else {
 			r.push(`${slave.hStyle}, `);
 		}
@@ -559,9 +559,9 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 		// Start conditional descriptions
 		// Education (bimbo/hindered, well educated)
 		if (slave.intelligenceImplant < 10) {
-			descParts.push("vapid bimbo with no education");
+			descParts.push("肤浅的空头小姐，没有受过教育");
 		} else if (slave.intelligenceImplant > 25) {
-			descParts.push("very well educated");
+			descParts.push("受过良好教育");
 		}
 	}
 
@@ -576,57 +576,57 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 	if (slave.weight < -95) {
 		descParts.push(`emaciated`);
 	} else if (slave.weight < -30) {
-		descParts.push(`very skinny`);
+		descParts.push(`非常瘦`);
 	} else if (slave.weight > 95) {
-		descParts.push(`very fat`);
+		descParts.push(`非常胖`);
 	} else if (slave.weight > 30) {
 		descParts.push(`plump`);
 	}
 
 	// Boobs. Ignore Average. Add lactation? NG
 	if (slave.boobs < 300) {
-		descParts.push(`flat chested`);
+		descParts.push(`胸部平坦`);
 	} else if (slave.boobs < 500) {
-		descParts.push(`small breasts`);
+		descParts.push(`胸部较小`);
 	} else if (slave.boobs > 1400) {
-		descParts.push(`massive breasts that impede movement`);
+		descParts.push(`妨碍行动的硕大乳房`);
 	} else if (slave.boobs > 800) {
-		descParts.push(`large breasts`);
+		descParts.push(`胸部丰满`);
 	}
 
 	// Butt. Ignore average
 	if (slave.butt <= 1) {
-		descParts.push(`flat butt`);
+		descParts.push(`臀部平坦`);
 	} else if (slave.butt > 7) {
-		descParts.push(`gigantic ass`);
+		descParts.push(`臀部巨大`);
 	} else if (slave.butt > 3) {
-		descParts.push(`big ass`);
+		descParts.push(`臀部较大`);
 	}
 
 	// Musculature
 	if (slave.muscles < -31) {
-		descParts.push(`very weak`);
+		descParts.push(`非常虚弱`);
 	} else if (slave.muscles > 50) {
-		descParts.push(`very muscular`);
+		descParts.push(`非常健壮`);
 	}
 
 	// Check amputee (add missing just arms/legs)
 	if (isAmputee(slave)) {
-		descParts.push(`missing both arms and both legs`);
+		descParts.push(`失去了双臂和双腿`);
 	}
 
 	// Check pregnant
 	if (slave.preg > 30) {
-		descParts.push(`very pregnant`);
+		descParts.push(`怀孕非常严重`);
 	} else if (slave.preg > 20) {
 		descParts.push(`pregnant`);
 	}
 
 	// Check teeth
 	if (slave.teeth === "straightening braces" || slave.teeth === "cosmetic braces") {
-		descParts.push(`braces on teeth`);
+		descParts.push(`牙齿上有矫正器`);
 	} else if (slave.teeth === "removable") {
-		descParts.push(`has dentures`);
+		descParts.push(`佩戴假牙`);
 	}
 
 	if (descParts.length > 0) {
@@ -637,32 +637,32 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 	// BACKGROUND
 	if (!slave.fuckdoll && slave.fetish !== Fetish.MINDBROKEN) {
 		if (slave.career === "a slave") {
-			r.push(`\r\nBackground: ${slave.slaveName} 已被奴役的时间长达 ${he} can remember`);
+			r.push(`\\r\\n背景： ${slave.slaveName} 已被奴役的时间长达 ${he} 能够记住`);
 		} else {
-			r.push(`\r\nBackground: Prior to enslavement, ${slave.slaveName} was ${slave.career}`);
+			r.push(`\\r\\n背景：在被奴役之前， ${slave.slaveName} 是 ${slave.career}`);
 		}
 	}
 
 	// ASSIGNMENT
-	r.push(`\r\nAssignment: ${slave.assignment}`);
+	r.push(`\\r\\n任务： ${slave.assignment}`);
 
 	if (!slave.fuckdoll) {
 		// FETISH
 		// Paraphilias listed and prompted
 		if (slave.sexualFlaw === SexualFlaw.CUMADDICT) {
-			r.push(`\r\nFetish: pathologically addicted to cum`);
+			r.push(`\r\n癖好：病态地沉迷于精液`);
 		} else if (slave.sexualFlaw === SexualFlaw.ANALADDICT) {
-			r.push(`\r\nFetish: pathologically addicted to anal sex`);
+			r.push(`\r\n癖好：病态地沉迷于肛交`);
 		} else if (slave.sexualFlaw === SexualFlaw.NEGLECT) {
-			r.push(`\r\nTrait: only considers ${his} partner's pleasure`);
+			r.push(`\\r\\n特质：只考虑 ${his} 伴侣的愉悦`);
 		} else if (slave.sexualFlaw === SexualFlaw.ATTENTION) {
-			r.push(`\r\nTrait: pathologically narcissistic`);
+			r.push(`\r\n特质：病态地自恋`);
 		} else if (slave.sexualFlaw === SexualFlaw.BREASTEXP) {
-			r.push(`\r\nFetish: pathologically addicted to breast augmentation`); // is this right
+			r.push(`\r\n癖好：病态地沉迷于隆胸`); // is this right
 		} else if (slave.sexualFlaw === SexualFlaw.SELFHATING) {
-			r.push(`\r\nTrait: pathologically masochistic`);
+			r.push(`\r\n特质：病态地受虐`);
 		} else if (slave.sexualFlaw === SexualFlaw.ABUSIVE || slave.sexualFlaw === SexualFlaw.MALICIOUS) {
-			r.push(`\r\nTrait: sociopathic, delights in abusing others`); // Are above the same for purposes of LLM
+			r.push(`\r\n特质：病态反社会人格，以虐待他人为乐`); // Are above the same for purposes of LLM
 		}
 
 		// Explain sex/entertainment skill level. Leave off average. Check virgin status.
@@ -672,66 +672,66 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 		if (slave.vagina === 0) {
 			abilParts.push("virgin");
 		} else if (slave.skill.whoring < 10) {
-			abilParts.push("sexually unskilled");
+			abilParts.push("性技巧生疏");
 		} else if (slave.skill.whoring > 100) {
-			abilParts.push("renowned whore");
+			abilParts.push("著名妓女");
 		} else if (slave.skill.whoring > 61) {
-			abilParts.push("expert whore");
+			abilParts.push("妓女专家");
 		}
 
 		if (slave.skill.entertainment > 100) {
-			abilParts.push(`renowned entertainer`);
+			abilParts.push(`著名表演者`);
 		} else if (slave.skill.entertainment > 61) {
-			abilParts.push(`expert entertainer`);
+			abilParts.push(`表演专家`);
 		}
 		if (abilParts.length > 0) {
-			r.push(`\r\nAbilities: ${abilParts.join(', ')}`);
+			r.push(`\\r\\n能力： ${abilParts.join(', ')}`);
 		}
 	}
 
 	// WEARING
-	r.push(`\r\nWearing: ${slave.clothes}`);
+	r.push(`\\r\\n穿着： ${slave.clothes}`);
 	if (slave.collar !== "none") {
-		r.push(`, ${slave.collar} collar`);
+		r.push(`, ${slave.collar} 项圈`);
 	}
 
 	// GENITALS
 	// Front
 	r.push("\r\nGenitals: ");
 	if (slave.dick === 0 && slave.vagina === -1) { // null slave
-		r.push("No genitals");
+		r.push("无生殖器");
 	} else if (slave.vagina < 0) { // has a dick
 		if (slave.dick < 1) {
-			r.push("tiny penis");
+			r.push("小阴茎");
 		} else if (slave.dick > 8) {
-			r.push("absurdly large penis");
+			r.push("荒谬般巨大的阴茎");
 		} else if (slave.dick > 5) {
-			r.push("large penis");
+			r.push("巨大的阴茎");
 		} else {
 			r.push("penis");
 		}
 	} else if (slave.vagina === 0) { // has a pussy
-		r.push("virgin pussy");
+		r.push("处女的阴道");
 	} else if (slave.vagina < 2) {
-		r.push("tight pussy");
+		r.push("紧致的阴道");
 	} else if (slave.vagina > 6) {
-		r.push("cavernous pussy");
+		r.push("洞穴般的阴道");
 	} else if (slave.vagina > 3) {
-		r.push("loose pussy");
+		r.push("松弛的阴道");
 	} else {
 		r.push("pussy");
 	}
 	// Back
 	if (slave.anus === 0) {
-		r.push(", virgin anus");
+		r.push(", 处女的肛门");
 	} else if (slave.vagina > 3) {
-		r.push(", loose anus");
+		r.push(", 松弛的肛门");
 	}
 	// PHair
 	if (slave.pubicHStyle === "hairless" || slave.pubicHStyle === "bald") {
-		r.push(", no pubic hair");
+		r.push(", 没有阴毛");
 	} else {
-		r.push(`, pubic hair ${slave.pubicHStyle}`);
+		r.push(`, 阴毛 ${slave.pubicHStyle}`);
 	}
 	// RULES
 	let rulesParts = [];
@@ -739,22 +739,22 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 	if (!slave.fuckdoll) {
 		// Speech (also check for mute)
 		if (slave.voice === 0) {
-			rulesParts.push(`Mute and cannot speak`);
+			rulesParts.push(`被禁言且无法说话`);
 		} else if (slave.rules.speech === "restrictive") {
-			rulesParts.push(`Not allowed to speak`);
+			rulesParts.push(`不允许说话`);
 		}
 		// Masturbation rules, also check for ability to molest other slaves (release cases?)
 		if (slave.rules.release.masturbation === 0) {
-			rulesParts.push(`Not allowed to masturbate`);
+			rulesParts.push(`不允许自慰`);
 		}
 		// How they address the user, if not mute
 		if (slave.voice !== 0) {
-			rulesParts.push(`Addresses {{user}} as ${properMaster()}`);
+			rulesParts.push(`称呼{{user}}为 ${properMaster()}`);
 		}
 	}
 
 	if (rulesParts.length > 0) {
-		r.push(`\r\nRules: ${rulesParts.join(', ')}`);
+		r.push(`\\r\\n规则： ${rulesParts.join(', ')}`);
 	}
 
 	// TATTOOS - Too much context for impact?
@@ -762,20 +762,20 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 
 	if (!slave.fuckdoll) {
 		if (slave.armsTat) {
-			tattooParts.push(`${slave.armsTat} arm tattoo`);
+			tattooParts.push(`${slave.armsTat} 手臂纹身`);
 		}
 		if (slave.legsTat) {
-			tattooParts.push(`${slave.legsTat} leg tattoo`);
+			tattooParts.push(`${slave.legsTat}腿部纹身`);
 		}
 		if (slave.bellyTat) {
-			tattooParts.push(`${slave.bellyTat} belly tattoo`);
+			tattooParts.push(`${slave.bellyTat}腹部纹身`);
 		}
 		if (slave.boobsTat) {
-			tattooParts.push(`${slave.boobsTat} breast tattoo`);
+			tattooParts.push(`${slave.boobsTat}胸部纹身`);
 		}
 
 		if (tattooParts.length > 0) {
-			r.push(`\r\nTattoos: ${tattooParts.join(', ')}`);
+			r.push(`\\r\\n纹身： ${tattooParts.join(', ')}`);
 		}
 	}
 
@@ -791,16 +791,16 @@ App.UI.SlaveInteract.SlaveBot.Generate.description = (slave) => {
 		chasParts.push(`anus`);
 	}
 	if (chasParts.length > 0) {
-		r.push(`\r\nChastity device covers: ${chasParts.join(', ')}`);
+		r.push(`\\r\\n贞洁装置覆盖物： ${chasParts.join(', ')}`);
 	}
 
 	// PROSTHETICS
 	if (hasBothProstheticArms(slave) && hasBothProstheticLegs(slave)) {
-		r.push(`\r\n${slave.slaveName} has android arms and legs`);
+		r.push(`\r\n${slave.slaveName}拥有机械手臂和双腿`);
 	} else if (hasBothProstheticArms(slave)) {
-		r.push(`\r\n${slave.slaveName} has android arms`);
+		r.push(`\r\n${slave.slaveName}拥有机械手臂`);
 	} else if (hasBothProstheticLegs(slave)) {
-		r.push(`\r\n${slave.slaveName} has android legs`);
+		r.push(`\r\n${slave.slaveName}拥有机械双腿`);
 	}
 	return r.join("");
 };
@@ -820,15 +820,15 @@ App.UI.SlaveInteract.SlaveBot.Generate.relationships = (slave) => {
 		const lover = slave.relationship > 0 ? getSlave(slave.relationshipTarget) : null;
 		if (lover) {
 			if (slave.relationship > 4) {
-				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}'s wife`);
+				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}的老婆`);
 			} else if (slave.relationship > 3) {
-				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}'s lover`);
+				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}的情人`);
 			} else if (slave.relationship > 2) {
-				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}'s girlfriend`);
+				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}的女友`);
 			} else if (slave.relationship > 1) {
-				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}'s friend with benefits`);
+				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}的性朋友`);
 			} else {
-				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}'s friend`);
+				r.push(`\r\n${SlaveFullName(lover)} is ${slave.slaveName}的朋友`);
 			}
 		}
 	}
@@ -838,11 +838,11 @@ App.UI.SlaveInteract.SlaveBot.Generate.relationships = (slave) => {
 		const rival = slave.rivalry > 0 ? getSlave(slave.rivalryTarget) : null;
 		if (rival) {
 			if (slave.rivalry <= 1) {
-				r.push(`\r\n${slave.slaveName} dislikes ${SlaveFullName(rival)}`);
+				r.push(`\r\n${slave.slaveName} 不喜欢 ${SlaveFullName(rival)}`);
 			} else if (slave.rivalry <= 2) {
-				r.push(`\r\n${slave.slaveName} hates ${SlaveFullName(rival)}`);
+				r.push(`\r\n${slave.slaveName} 讨厌 ${SlaveFullName(rival)}`);
 			} else {
-				r.push(`\r\n${slave.slaveName} bitterly hates ${SlaveFullName(rival)}`);
+				r.push(`\r\n${slave.slaveName} 深深地讨厌 ${SlaveFullName(rival)}`);
 			}
 		}
 	}
@@ -857,7 +857,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.standardPrompt = () => {
 	let r = [];
 
 	// PERMANENT CHAR PROMPT PART - Does not rely on any slave attributes, but leaving with .join and (slave) passthrough for future conditionals
-	r.push(`\r\n{{user}} is the owner of ${V.arcologies[0].name}, 《Free Cities》虚构蓄奴世界中的一座生态建筑。 `);
+	r.push(`\r\n{{user}} is the owner of ${V.arcologies[0].name}，《Free Cities》虚构蓄奴世界中的一座生态建筑。`);
 	r.push(App.UI.SlaveInteract.SlaveBot.Generate.playerSummary());
 	r.push(`\r\n{{user}} has authority over his subjects, including training and conditioning slaves for sexual servitude. This is accomplished through coercion, punishment, and other conditioning.\r\nRespond and roleplay only for {{char}} and other NPC.`);
 
@@ -876,9 +876,9 @@ App.UI.SlaveInteract.SlaveBot.Generate.firstMessage = (slave) => {
 
 	// Trust switches
 	if (slave.fuckdoll > 0) {
-		r.push(`{{char}} is lead in, encased in ${his} fuckdoll suit. `);
+		r.push(`{{char}} 被投入，包裹在 ${his} 玩偶装。 `);
 		if (slave.fuckdoll < 50) {
-			r.push(`${His} twitching hands and slight movement shows ${he} is still fighting the adaptation process, but is unable to move. `);
+			r.push(`${His}抽搐的双手和轻微的动弹表明${he}仍在与适应过程抗争，但无法移动。`);
 		} else {
 			r.push(`${He} is eerily still. `);
 		}
@@ -886,24 +886,24 @@ App.UI.SlaveInteract.SlaveBot.Generate.firstMessage = (slave) => {
 		r.push("{{char}} comes in, ");
 
 		if (slave.trust < -95) {
-			r.push(`appearing abjectly terrified, barely able to control ${his} terror. `);
+			r.push(`显得极度恐惧，几乎无法控制${his}的恐惧。`);
 		} else if (slave.trust < -50) {
-			r.push(`appearing terrified, barely concealing ${his} fear. `);
+			r.push(`显得十分恐惧，几乎无法掩饰${his}的害怕。`);
 		} else if (slave.trust < -20) {
-			r.push("looking frightened. ");
+			r.push("看起来害怕。 ");
 		} else if (slave.trust < 20) {
-			r.push("looking fearful. ");
+			r.push("看起来恐惧。 ");
 		} else if (slave.trust <= 50) {
-			r.push("appearing cautious. ");
+			r.push("显得谨慎。 ");
 		} else if (slave.trust < 95) {
 			if (slave.devotion < -20) {
-				r.push("boldly approaching my desk. ");
+				r.push("大胆地走向我的桌子。 ");
 			} else {
-				r.push("trustingly approaching my desk. ");
+				r.push("信任地走近我的桌子。 ");
 			}
 		} else {
 			if (slave.devotion < -20) {
-				r.push(`defiantly approaching my desk, ${his} head held high. `);
+				r.push(`昂着${his}的头，挑衅地走近我的办公桌。`);
 			} else {
 				r.push(`一种深沉信任的安详神情，挂在 ${his} 脸上。 `);
 			}
@@ -913,7 +913,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.firstMessage = (slave) => {
 		if (slave.devotion < -95) {
 			r.push(`${His} 充满恨意的面孔几乎难以控制。 `);
 		} else if (slave.devotion < -50) {
-			r.push(`${His} 不过，她对我以及这些检查的厌恶是显而易见的。 ${he} manages a neutral face. `);
+			r.push(`${His} 不过，她对我以及这些检查的厌恶是显而易见的。 ${he} 保持中立的表情。 `);
 		} else if (slave.devotion < -20) {
 			r.push(`${He} 似乎只是勉强前来，尽可能地避开我。 `);
 		} else if (slave.devotion <= 20) {
@@ -921,9 +921,9 @@ App.UI.SlaveInteract.SlaveBot.Generate.firstMessage = (slave) => {
 		} else if (slave.devotion <= 50) {
 			r.push(`${His} 态度上能够接受，明白检查是一周中的正常环节。`);
 		} else if (slave.devotion <= 95) {
-			r.push(`${He} looks very pleased to have ${properMaster()}'的注意，闪耀着虔诚。 `);
+			r.push(`${He}看起来非常高兴能有 ${properMaster()}'的注意，闪耀着虔诚。 `);
 		} else {
-			r.push(`${He} 对于有机会拥有……显得容光焕发 ${his} precious ${properMaster()}'的注意力，散发着崇敬般的虔诚。`);
+			r.push(`${He} 对于有机会拥有……显得容光焕发 ${his} 珍贵 ${properMaster()}'的注意力，散发着崇敬般的虔诚。`);
 		}
 	}
 	r.push("\r\n");
@@ -932,7 +932,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.firstMessage = (slave) => {
 	if (slave.voice === 0 || slave.rules.speech === "restrictive") {
 		r.push(`{{char}} is silent, waiting for {{user}} to act.`);
 	} else {
-		r.push(`{{char}} looks forward and speaks, "${properMaster()}，我该如何为您服务？"`);
+		r.push(`{{char}} 看向前方并说道，"${properMaster()}，我该如何为您服务？"`);
 	}
 
 	return r.join("");
@@ -946,7 +946,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.personality = (slave) => {
 	let r = [];
 	r.push("\r\n{{char}} is {{user}}'s ");
 	// Slave age (consider visible age)
-	r.push(`${slave.actualAge} year old `);
+	r.push(`${slave.actualAge} 岁的 `);
 
 	// Devotion
 	if (slave.fetish !== Fetish.MINDBROKEN) {
@@ -1020,7 +1020,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.playerSummary = () => {
 	} else if (PC.nationality === "Zimbabwean" && PC.race === "white") {
 		r.push(`a Rhodesian `);
 	} else if (PC.nationality === "Vatican") {
-		r.push(`${PC.race} Vatican `);
+		r.push(`${PC.race} 教廷 `);
 	} else {
 		r.push(`${PC.race} ${PC.nationality} `);
 	}
@@ -1035,9 +1035,9 @@ App.UI.SlaveInteract.SlaveBot.Generate.playerSummary = () => {
 	if (PC.markings === "freckles") {
 		r.push(`freckled `);
 	} else if (PC.markings === "heavily freckled") {
-		r.push(`heavily freckled `);
+		r.push(`满脸雀斑的 `);
 	}
-	r.push(`${PC.skin} skin, `);
+	r.push(`${PC.skin} 皮肤， `);
 
 	r.push(App.Desc.Player.face(PC) + " ");
 
@@ -1047,7 +1047,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.playerSummary = () => {
 	} else if (PC.visualAge < PC.actualAge) {
 		ageDifference = `{{user}} 已采取措施让自己看起来更年轻 ${PC.visualAge}.`;
 	}
-	r.push(`{{user}} is ${PC.actualAge} years old.`, ageDifference);
+	r.push(`{{user}} 是 ${PC.actualAge} 岁。`, ageDifference);
 
 	return r.join("");
 };
@@ -1500,7 +1500,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.lorebookPA = (startId) => {
 			keys: ["personal assistant", V.assistant.name], // PA name
 			secondary_keys: [], // not used
 			comment: "PersonalAssistant",
-			content: `${capFirstChar(V.assistant.name)} is your AI personal assistant, helping you manage your slaves and business holdings. They appear as a ${V.assistant.appearance}.`,
+			content: `${capFirstChar(V.assistant.name)}是你的AI私人助理，帮助你管理奴隶和商业资产。其形象为${V.assistant.appearance}。`,
 			constant: false, // selectively applied
 			selective: false,
 			insertion_order: 100,
@@ -1523,7 +1523,7 @@ App.UI.SlaveInteract.SlaveBot.Generate.lorebookPA = (startId) => {
 			keys: ["personal assistant"], // PA name
 			secondary_keys: [], // not used
 			comment: "noPersonalAssistant",
-			content: `Your computerized personal assistant is not advanced enough to actively manage the penthouse.`,
+			content: `你的计算机化私人助手还不够先进，无法主动管理顶层公寓。`,
 			constant: false, // selectively applied
 			selective: false,
 			insertion_order: 100,

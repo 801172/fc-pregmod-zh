@@ -150,7 +150,7 @@ App.UI.SlaveInteract.chat = function(slave) {
 			});
 
 			const data = await response.json();
-			console.log("AI Response:", data);
+			console.log("AI回应：", data);
 
 			if (data && data.choices && data.choices.length > 0) {
 				return data.choices[0].message.content.trim();

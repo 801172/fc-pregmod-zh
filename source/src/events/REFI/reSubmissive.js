@@ -50,10 +50,10 @@ App.Events.REFISubmissive = class REFISubmissive extends App.Events.BaseEvent {
 		if (canMove(subSlave)) {
 			t.push(`leaves`);
 		} else {
-			t.push(`is taken from`);
+			t.push(`被取走`);
 		}
 		t.push(`你的办公室，${his2}脸上带着平静的神情，经过`);
-		t.push(App.UI.DOM.combineNodes(contextualIntro(subSlave, eventSlave, true), ", who is"));
+		t.push(App.UI.DOM.combineNodes(contextualIntro(subSlave, eventSlave, true), ", 是"));
 		if (isAmputee(eventSlave)) {
 			t.push(`无肢地倚靠在附近。${He}已经`);
 		} else if (!hasAnyLegs(eventSlave)) {
@@ -112,7 +112,7 @@ App.Events.REFISubmissive = class REFISubmissive extends App.Events.BaseEvent {
 		if (canMove(subSlave)) {
 			t.push(`passed`);
 		} else {
-			t.push(`was carried`);
+			t.push(`被带走`);
 		}
 		t.push(`在你支配${subSlave.slaveName}的时候。`);
 		if (hasAnyArms(eventSlave)) {
@@ -138,13 +138,13 @@ App.Events.REFISubmissive = class REFISubmissive extends App.Events.BaseEvent {
 				if (hasBothLegs(eventSlave)) {
 					t.push(`${his} knees.`);
 				} else {
-					t.push(`the floor.`);
+					t.push(`地板上。`);
 				}
 				t.push(`你告诉 ${him}，一个合格的 sub 永远会做 ${his} dom 想要的事，并让 ${him} 顺从地在你身旁等候了一段时间。`);
 			}
 			t.push(`然后，你毫无铺垫地再次站起身，并`);
 			if (V.PC.dick === 0) {
-				t.push(`ride ${his} face,`);
+				t.push(`骑在 ${his} 脸上，`);
 			} else if (canPenetrateThroat(V.PC)) {
 				t.push(`throatfuck ${him},`);
 			} else {
@@ -169,7 +169,7 @@ App.Events.REFISubmissive = class REFISubmissive extends App.Events.BaseEvent {
 				if (V.PC.dick === 0) {
 					t.push(`你穿戴的假阳具。`);
 				} else {
-					t.push(`your dick.`);
+					t.push(`你的阴茎。`);
 				}
 				t.push(VCheck.Vaginal(eventSlave, 1));
 			} else if (canDoAnal(eventSlave) && eventSlave.anus > 0) {
@@ -177,19 +177,19 @@ App.Events.REFISubmissive = class REFISubmissive extends App.Events.BaseEvent {
 				if (V.PC.dick === 0) {
 					t.push(`你穿戴的假阳具。`);
 				} else {
-					t.push(`your dick.`);
+					t.push(`你的阴茎。`);
 				}
 				t.push(VCheck.Anal(eventSlave, 1));
 			} else {
 				if (V.PC.dick !== 0) {
-					t.push(`suck you off`);
+					t.push(`吸你`);
 					if (V.PC.vagina !== -1) {
-						t.push(`and eat you out`);
+						t.push(`并舔舐你`);
 					}
 				} else {
-					t.push(`eat you out`);
+					t.push(`请你吃饭`);
 				}
-				t.push(`at ${his} own pace.`);
+				t.push(`以${his}自己的节奏。`);
 				seX(eventSlave, "oral", V.PC, "penetrative");
 			}
 			t.push(`你确保${he}始终扮演主动角色。你会留意${him}，经过这次纠正，<span class="devotion inc">${he}会变得更加顺从。</span>`);

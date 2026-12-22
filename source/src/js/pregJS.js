@@ -471,7 +471,7 @@ globalThis.tryKnockMeUp = function(mother, chance, hole, father) {
 				chance = -10000;
 			}
 			if (mother.contraceptives === 1) {
-				chance -= 350; // Allows making sperm so potent that they can overpower contraceptives. Shouldn't be possible at this value, but why stop a player from tweaking this if it's their thing?
+				chance -= 350; // Allows making sperm so potent that they can overpower contraceptives. Shouldn'在此数值下不可能，但如果……为什么要阻止玩家调整这个呢's their thing?
 			}
 			if (mother.eggType !== father.ballType) { // Special case for fantasy races to create half-breeds.
 				chance -= 20;
@@ -657,13 +657,13 @@ globalThis.visiblyPregnant = function(actor, naked=false) {
 		}
 
 		// Fake belly hides real belly
-		if (actor.bellyAccessory === '一个巨大的共情孕肚' && actor.belly < 10000) {
+		if (actor.bellyAccessory ==='a huge empathy belly' && actor.belly < 10000) {
 			return false;
 		}
-		if (actor.bellyAccessory === '一个大型共情孕肚' && actor.belly < 5000) {
+		if (actor.bellyAccessory ==='a large empathy belly' && actor.belly < 5000) {
 			return false;
 		}
-		if (actor.bellyAccessory === '一个中等共情肚' && actor.belly < 2500) {
+		if (actor.bellyAccessory ==='a medium empathy belly' && actor.belly < 2500) {
 			return false;
 		}
 	}

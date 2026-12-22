@@ -9,7 +9,7 @@ App.Events.RESSServantMaid = class RESSServantMaid extends App.Events.BaseEvent 
 				s => s.fetish !== Fetish.MINDBROKEN,
 				s => s.devotion <= 20,
 				s => [Job.QUARTER, Job.HOUSE].includes(s.assignment),
-				s => ["a nice maid outfit", "一个 slutty 的女仆装"].includes(s.clothes),
+				s => ["a nice maid outfit", "一个性感的女仆装"].includes(s.clothes),
 			]
 		];
 	}
@@ -30,7 +30,7 @@ App.Events.RESSServantMaid = class RESSServantMaid extends App.Events.BaseEvent 
 			`今天被安排打扫你的办公室。${He} 在你办公室门口停顿了片刻，直到明确你不会立刻使用 ${him} 后才走进来。`
 		]);
 		r.push(`${He} 开始尽职地${his}打扫，在您的办公室里忙乱地擦洗除尘、来回穿梭。${His} 近乎疯狂的办公室消毒让您有充足机会打量 ${him}，当 ${he} 在您面前来回走动时，您的目光久久停留在 ${his} 的身体上。`);
-		if (eventSlave.clothes === "一个 slutty 的女仆装") {
+		if (eventSlave.clothes === "a slutty maid outfit") {
 			r.push(`${His}的女仆制服几乎无法遮掩${his}的身材，一件薄薄的白色衬衫将${his}的乳房与空气隔开。相关的裙子同样肤浅，更多是为了方便进入奴隶的洞穴，而不是提供任何的端庄。`);
 			if (getLimbCount(eventSlave, 102) > 2) {
 				r.push(`尽管${his}的动作大多只是${he}擦拭某处表面时${his}手腕的轻轻一抖，或是${he}擦净地板时${his}身体的扭动，但${his} P-Limbs 仍会持续发出一连串细微的机械声响。它们为${him}提供${he}清除哪怕最微小污渍所需的协调能力，但大量陀螺仪、伺服机构和其他为维持这种协调而不断运转的机械部件，使这一过程远非无声。`);
@@ -43,7 +43,7 @@ App.Events.RESSServantMaid = class RESSServantMaid extends App.Events.BaseEvent 
 			} else if (eventSlave.boobs > 800) {
 				r.push(`${His} 的胸部在 ${his} 衬衫的轻微遮掩下依然显得丰满而引人注目。它们常常在 ${he} 试图弯下腰清理桌子底部时，因挤压到桌面而给 ${him} 带来困扰。这种挣扎竟然出奇地充满性吸引力——尽管也带着几分幽默。`);
 			} else if (eventSlave.muscles > 30) {
-				r.push(`凭借${his}惊人的肌肉力量，${he}能够进行深度清洁，这是其他奴隶难以比拟的。作为弧形建筑的主人，你接触到了许多独特的情况，但你怀疑你的同行中很少有人见过穿着性感女仆装的奴隶用一只伸出的手臂抬起沙发，另一只手臂则在暴露出来的地面下进行清扫。`);
+				r.push(`凭借${his}惊人的肌肉力量，${he}能够进行极其彻底的清洁，这种程度是其他奴隶难以企及的。作为弧形建筑的主人，你接触到了许多独特且令人震惊的情况，但你怀疑你的同行中几乎没人见过穿着性感女仆装的奴隶，用一只伸展的手臂将沉重的沙发高高举起，另一只手臂则在暴露出来的地面上用力摩擦，带着黏腻的汗水与污渍，仿佛在用身体的每一个部位进行最彻底的清扫，甚至在地面留下自己湿润的痕迹。`);
 			} else if (eventSlave.energy > 95) {
 				r.push(`尽管${his}目前的职责平淡无奇，但很明显，在${his}清洁期间，${he}一直在压抑${his}巨大的性欲。`);
 				if (eventSlave.dick > 0) {
@@ -73,7 +73,7 @@ App.Events.RESSServantMaid = class RESSServantMaid extends App.Events.BaseEvent 
 			} else if (eventSlave.boobs > 800) {
 				r.push(`${His} 的乳房非常大，而且在 ${his} 的连衣裙褶皱和蕾丝下依然清晰可见。它们经常让 ${him} 难以应对，因为当 ${he} 尝试从下方爬过去清洁桌面底部时，它们会压在桌面上。这种挣扎出乎意料地具有性吸引力——尽管不乏幽默感。`);
 			} else if (eventSlave.muscles > 30) {
-				r.push(`凭借${his}惊人的肌肉，${he}能完成少有其他奴隶能匹敌的深度清洁。作为生态建筑的主人，生活让你见识到许多独特的场面，但你怀疑同行中很少有人见过一名穿着朴素女仆装的奴隶用一只伸出的手臂抬起沙发，同时用另一只手清扫其下露出的地面。`);
+				r.push(`凭借${his}惊人的肌肉，${he}能完成少有其他奴隶能匹敌的深度清洁。作为生态建筑的主人，生活让你见识到许多独特的场面，但你怀疑同行中很少有人见过一名穿着朴素女仆装的奴隶，用一只伸出的手臂将沉重的沙发高高抬起，露出其下肮脏的地面，同时用另一只手沾满汗水与灰尘，用力地将那些污秽彻底扫净，甚至在角落里抠出隐藏的排泄物与黏液，发出令人作呕的声响。`);
 			} else if (eventSlave.energy > 95) {
 				r.push(`尽管${his}目前的职责平淡无奇，但很明显，在${his}清洁期间，${he}一直在压抑${his}巨大的性欲。`);
 				if (eventSlave.dick > 0) {
@@ -105,7 +105,7 @@ App.Events.RESSServantMaid = class RESSServantMaid extends App.Events.BaseEvent 
 			r.push(`你缓慢地上下打量${eventSlave.slaveName}，然后告知${him}，${he}还有一项职责要履行。`);
 			App.Events.addResponses(frag, [
 				canDoAnal(eventSlave)
-					? new App.Events.Result(`用灌肠器清理 ${his} 的肛门并 fucking 它`, enema, eventSlave.anus === 0 ? `此选项将剥夺 ${his} 的肛门处女膜` : null)
+					? new App.Events.Result(`用灌肠器清理 ${his} 的肛门并fuck它`, enema, eventSlave.anus === 0 ? `此选项将剥夺 ${his} 的肛门处女膜` : null)
 					: new App.Events.Result(),
 				new App.Events.Result(`让${him}把你舔干净`, lick),
 
@@ -181,7 +181,7 @@ App.Events.RESSServantMaid = class RESSServantMaid extends App.Events.BaseEvent 
 				} else {
 					r.push(`阴茎，并用${his}舌头在表面四处游走`);
 					if (V.PC.vagina !== -1) {
-						r.push(`在转向${his}时，将同样的湿润服务 lavishly 送到你的阴道上`);
+						r.push(`在转向${his}时，将同样的湿润服务慷慨地送到你的阴道上`);
 					}
 				}
 				r.push(`这种夸张的${his}顺从表现，让${him}比以往更加确信${his}对你的<span class="devotion inc">臣服</span>。`);

@@ -22,16 +22,16 @@ App.UI.doctorConsultation = function() {
 
 	if (V.doctor.state > 1) {
 		App.Events.addParagraph(frag, [
-			`You head to the private clinic to meet with your doctor for another medical examination. After a short wait, and a payment of <span class="cash">${cashFormat(price)},</span> you're directed to your doctor'检查室赴约。"这么快又回来了？我们'只要你们继续给钱，我们很乐意继续提供药物和建议; the owner wants to buy a new organ farm, after all. Have to say I am a bit jealous of our neighbor'昂贵的新玩具——我是说，你能怪我吗？我们在这里找到的玩具通常都卡在某个地方${V.PC.actualAge < V.minimumSlaveAge ? "——啊！算了！你这个年纪的人不应该'不该听到那种话，而且不，我不'不想知道你在顶层公寓上面搞什么名堂" : "他们不该't be, if you catch my drift. You can only take so much of that before you start to question your career decisions. Oh, and good luck ever looking at them the same way again"}."`
+			`你前往私人诊所，与医生进行另一次体检。等待片刻，并支付<span class="cash">后${cashFormat(price)},</span> you're directed to your doctor'检查室赴约。"这么快又回来了？我们'只要你们继续给钱，我们很乐意继续提供药物和建议; the owner wants to buy a new organ farm, after all. Have to say I am a bit jealous of our neighbor'昂贵的新玩具——我是说，你能怪我吗？我们在这里找到的玩具通常都卡在某个地方${V.PC.actualAge < V.minimumSlaveAge ? "— Ah! Never mind! Someone your age shouldn't be hearing things like that, and no, I don't want to know what you get up to up there in the penthouse" : "他们不该't be, if you catch my drift. You can only take so much of that before you start to question your career decisions. Oh, and good luck ever looking at them the same way again"}."`
 		]);
 	} else if (V.doctor.state > 0) {
 		App.Events.addParagraph(frag, [
-			`You head to the private clinic to meet with your doctor for a medical examination. After a short wait, and a payment of <span class="cash">${cashFormat(price)},</span> you'被转介给你的医生'的诊室进行预约。 "${V.PC.health.condition < 20 || V.PC.health.illness > 1 || V.PC.addict > 10 ? "Well, you'我也有过风光的时候，没't you? 不过你算是来对地方了，这里能让你恢复状态" : "你看起来状态不错，不过还是看看检查结果怎么说吧"}. 上秤吧，咱们把这事儿赶紧办完。"`
+			`你前往私人诊所，与医生进行体检。等待片刻，并支付<span class="cash">后${cashFormat(price)},</span> you'被转介给你的医生'的诊室进行预约。 "${V.PC.health.condition < 20 || V.PC.health.illness > 1 || V.PC.addict > 10 ? "Well, you've seen better days, haven't you? Came to the right place to be put back in order, though" : "你看起来状态不错，不过还是看看检查结果怎么说吧"}. 上秤吧，咱们把这事儿赶紧办完。"`
 		]);
 		V.doctor.state = 2;
 	} else {
 		App.Events.addParagraph(frag, [
-			`You make your way to ${arcology.name}'s主要医疗馆，馆内设有全生态建筑中最大的私人诊所，你打算找一位主治医生来照看你的健康状况。 ${hedonisticDecadenceActive ? "由于你的市民组成日益古怪，要等上好一阵子才能轮到你，所以你有充足的时间办理登记，顺便看看来往的人群" : "诊所运转得像一台上了油的机器，你刚登记完"} before your name is called. As you enter the exam room, you're greeted by an imposing, rather harried-looking ${womanU}, "Welcome, ${PlayerName()}.${V.PC.actualAge < V.minimumSlaveAge ? `" ${HeU} 短暂地白了你一眼，随即意识到什么 ${heU} did. "Apologies, I just thought you'd be a little older... never mind.` : ""} 从现在起由我担任你的医生，首次就诊免费，之后的每次就诊将收取 <span class="noteworthy">${cashFormat(price)}，</span>所以请务必记住这一点。首先，请你站上这台秤，以便我们开始检查？"`
+			`你前往 ${arcology.name}'s主要医疗馆，馆内设有全生态建筑中最大的私人诊所，你打算找一位主治医生来照看你的健康状况。 ${hedonisticDecadenceActive ? "There is a substantial wait before you're seen, owing to the increasingly eccentric people that make up your citizenry, so you have plenty of time to deal with registering and enjoy a little people-watching" : "诊所运转得像一台上了油的机器，你刚登记完"}在你的名字被叫到之前。当你进入考场时，你看到一个令人印象深刻的、看起来相当焦急的${womanU}, "欢迎， ${PlayerName()}.${V.PC.actualAge < V.minimumSlaveAge ? `" ${HeU} 短暂地白了你一眼，随即意识到什么 ${heU} did. "Apologies, I just thought you'd be a little older... never mind.` : ""} 从现在起由我担任你的医生，首次就诊免费，之后的每次就诊将收取 <span class="noteworthy">${cashFormat(price)}，</span>所以请务必记住这一点。首先，请你站上这台秤，以便我们开始检查？`
 		]);
 		V.doctor.state = 1;
 	}
@@ -59,13 +59,13 @@ App.UI.doctorConsultation = function() {
 		if (PCH.condition < -90) {
 			r.push(`<span class="red">天哪，你病得很重。</span> We can stabilize you, but after that, go home and rest. Eat well, keep your spirits up, and maybe pray a little. If you feel you are dying, call us at once.`);
 		} else if (PCH.condition < -50) {
-			r.push(`<span class="red">You're very unhealthy.</span> After I treat you, go home and rest. Eat well, keep your spirits up, and get some rest. If it persists, come back at once.`);
+			r.push(`<span class="red">你的身体状况很差。</span> 我给你治疗完后，回家休息吧。吃好喝好，保持精神，好好休养。如果症状持续，立刻回来。`);
 		} else if (PCH.condition < -20) {
-			r.push(`<span class="red">You're rather unhealthy.</span> Get lots of rest and whatever light exercise you can manage. If it gets worse, come back at once, don't wait.`);
+			r.push(`<span class="red">你的身体状况相当差。</span> 多休息，并尽量做些轻度运动。如果情况恶化，立刻回来，不要拖延。`);
 		} else if (PCH.condition <= 20) {
 			r.push(`<span class="yellow">You are in fair health.</span> 有点令人担忧，但暂时还没什么大问题。`);
 		} else if (PCH.condition <= 50) {
-			r.push(`<span class="green">Your health is good,</span> but not great. Nothing to worry about, as long as it doesn't start dipping.`);
+			r.push(`<span class="green">你的健康状况良好，</span>但算不上很好。没什么可担心的，只要它不开始下滑就行。`);
 		} else if (PCH.condition <= 90) {
 			r.push(`<span class="green">Your health is great;</span> 继续做你正在做的事就行。`);
 		} else {
@@ -80,13 +80,13 @@ App.UI.doctorConsultation = function() {
 			}
 		}
 
-		r.push(`On the physical side,`);
+		r.push(`在物理层面，`);
 		if (V.PC.weight > 190) {
-			r.push(`you are <span class="red">much too fat.</span>`);
+			r.push(`你<span class="red">太胖了。</span>`);
 			if (hedonisticDecadenceActive) {
-				r.push(`But who isn't these days?" ${HeU} sighs, patting ${hisU} own growing gut. "总之，减点体重对你有好处。`);
+				r.push(`但如今谁不是这样呢？" ${HeU} 叹了口气，轻拍 ${hisU} own growing gut. "总之，减点体重对你有好处。`);
 			} else if (PCH.condition < -20) {
-				r.push(`All that weight is quite literally crushing you. This is why your health is in decline.`);
+				r.push(`这些重量简直是在实实在在地压垮你。这正是你的健康状况在走下坡路的原因。`);
 			} else {
 				r.push(`你可能把健康管理得足够好，以至于骗自己以为没事，但总有一天会找上你，到那时就会急转直下。`);
 			}
@@ -95,7 +95,7 @@ App.UI.doctorConsultation = function() {
 			if (hedonisticDecadenceActive) {
 				r.push(`But who isn't these days?" ${HeU} sighs, patting ${hisU} own growing gut. "总之，稍加锻炼并注意饮食，即使体重偏高也能保持健康。`);
 			} else if (PCH.condition < -20) {
-				r.push(`Poor health coupled with obesity puts you at serious risk of heart failure. Think about that before each meal.`);
+				r.push(`健康状况不佳加上肥胖，会让你面临严重的心力衰竭风险。每餐之前都想想这一点。`);
 			} else {
 				r.push(`你或许把自己的健康管理得还算不错，但体重随时可能引发并发症，一旦发生，你可能很难恢复过来，进而导致后续更多问题。`);
 			}
@@ -104,18 +104,18 @@ App.UI.doctorConsultation = function() {
 			if (hedonisticDecadenceActive) {
 				r.push(`But who isn't these days?" ${HeU} sighs, patting ${hisU} own growing gut. "总之，稍加锻炼并注意饮食，就能防范并发症。`);
 			} else if (PCH.condition < -20) {
-				r.push(`Your weight is not a good mix with your overall health. You'll find yourself plagued with complications that will steadily drag you further and further down.`);
+				r.push(`您的体重与整体健康状况不太相称。您会发现自己饱受各种并发症的困扰，这些并发症会不断把您拖入越来越糟糕的境地。`);
 			} else {
-				r.push(`With your overall health, I think you should manage fine despite the weight. You may hit a snag here and there, but you're fit enough to bounce back. If you don't, however, we'll be here to patch you up.`);
+				r.push(`以你目前的整体健康状况，我觉得尽管体重偏高，你应该也能应付得来。你可能会偶尔遇到点小问题，但你的身体足够强健，能够恢复过来。不过如果你恢复不了，我们会在这里给你治疗。`);
 			}
 		} else if (V.PC.weight > 95) {
-			r.push(`you are getting rather fat.`);
+			r.push(`你变得相当胖了。`);
 			if (hedonisticDecadenceActive) {
 				r.push(`But who isn't these days?" ${HeU} sighs, patting ${hisU} own growing gut. "总之，只是希望你考虑一下自己未来的健康，仅此而已。`);
 			} else if (PCH.condition < -20) {
 				r.push(`虽然任何并发症都仍然较轻微，但你糟糕的健康状况会让它们出现得比你希望的频繁得多。`);
 			} else {
-				r.push(`You're healthy enough that it isn't a concern though. And even if anything happens due to your weight, you're fit enough to shrug it off.`);
+				r.push(`不过你足够健康，所以这不是问题。而且就算你的体重引发什么状况，你的体格也足以扛过去。`);
 			}
 		} else if (V.PC.weight < -95) {
 			r.push(`you are <span class="red">very malnourished.</span>`);
@@ -125,31 +125,31 @@ App.UI.doctorConsultation = function() {
 				r.push(`这无疑是你近期健康问题的一个主要因素。`);
 			}
 		} else if (V.PC.weight < -30) {
-			r.push(`you are a bit thin.`);
+			r.push(`你有点瘦。`);
 			if (PCH.condition < -20) {
-				r.push(`I recommend putting on a little weight until your health improves. Having to work it off afterwards will help solidify your wellbeing as well.`);
+				r.push(`我建议你稍微增点重，直到健康状况好转。之后再把体重减下来，也有助于巩固你的健康。`);
 			}
 		} else {
-			r.push(`your weight is fine.`);
+			r.push(`你的体重正常。`);
 		}
 
 		if (V.PC.preg > 0) {
 			if (V.PC.actualAge <= 12 && V.PC.actualAge < V.minimumSlaveAge) {
 				if (V.PC.pregKnown) {
 					if (isInduced(V.PC)) {
-						r.push(r.pop() + `" ${HeU} seems to be trying ${hisU} hardest to avoid looking at you, "You're fully dilated, but at your age, odds aren't in your favor for a successful natural birth. If you'd consent, I'll have you prepped for a cesarean at once.`);
+						r.push(r.pop() + `" ${HeU} 似乎正努力 ${hisU} 最力避免看向你，"你已经完全扩张了，但以你的年龄，自然分娩成功的几率并不高。如果你同意的话，我立刻会让你准备剖腹产。`);
 					} else if (V.dangerousPregnancy === 1) {
 						if ((V.PC.belly > (V.PC.pregAdaptation * 3200)) || V.PC.bellyPreg >= 500000) {
-							r.push(r.pop() + `" ${HeU} 在检查了你这具变成子宫的身体后，看上去快要吐了, "This is going to haunt my dreams. How, why? I can't understand what would propel a child to do this to themselves. I have no advice for you other than taking residency here until whatever happens, happens. I just hope there's something left to salvage...`);
+							r.push(r.pop() + `" ${HeU}在检查了你这具变成子宫的身体后，看上去快要吐了,"This is going to haunt my dreams. How, why? I can't understand what would propel a child to do this to themselves. I have no advice for you other than taking residency here until whatever happens, happens. I just hope there's something left to salvage...`);
 						} else if ((V.PC.bellyPreg >= V.PC.pregAdaptation * 2200) || (V.PC.womb.find((ft) => ft.genetics.geneticQuirks.polyhydramnios === 2 && ft.age >= 20))) {
 							r.push(r.pop() + `" ${HeU} 对着你那未成年身体上沉重垂挂的隆起物龇牙咧嘴, "Your body is about at the limit of what it can handle. The best I can tell you is to try to not move around if you can help it. When further complications arise, please seek us out fast.`);
 						} else if (V.PC.bellyPreg > V.PC.pregAdaptation * 1000) {
 							r.push(r.pop() + `" ${HeU} 对着你未成年身体上伸出的隆起物龇牙咧嘴, "This was truly inevitable. Kids shouldn't be having kids. Their bodies just can't handle it. The best I can tell you is to avoid strenuous activities, get lots of rest, and keep to a healthy diet. It's only going to become more complicated from here.`);
 						} else {
-							r.push(r.pop() + `" ${HeU} glances uncomfortably at your stomach, "Your pregnancy is progressing smoothly, for now. But children aren't ready to make babies, so please take it easy.`);
+							r.push(r.pop() + `" ${HeU} 不安地看了你一眼，"你的怀孕目前进展顺利。但孩子还不能生育，所以请务必小心。`);
 						}
 					} else {
-						r.push(r.pop() + `" ${HeU} glances uncomfortably at your stomach, "Your pregnancy is progressing smoothly, for now. But children aren't ready to make babies, so please take it easy.`);
+						r.push(r.pop() + `" ${HeU} 不安地看了你一眼，"你的怀孕目前进展顺利。但孩子还不能生育，所以请务必小心。`);
 					}
 				} else {
 					r.push(`你的尿液样本显示你怀孕了。.. <span class="pregnancy">pregnant.</span> If someone took advantage of you, you can tell us, you know. This is a safe place. Or, um, have you been 'experimenting'? 不，不，我不想知道你有没有做过。`);
@@ -165,7 +165,7 @@ App.UI.doctorConsultation = function() {
 						} else if ((V.PC.bellyPreg >= V.PC.pregAdaptation * 2200) || (V.PC.womb.find((ft) => ft.genetics.geneticQuirks.polyhydramnios === 2 && ft.age >= 20))) {
 							r.push(`Hmm, your body is struggling to bear the weight in your womb. Try to stay put as much as you can and don't move around too much. No strenuous activities, either! 尤其是在把你弄成这副样子之后还'乱来'！`);
 						} else if (V.PC.bellyPreg > V.PC.pregAdaptation * 1000) {
-							r.push(`Hmm, your body is starting to have a bit of trouble, it seems. Just take it easy and you shouldn't run into any complications.`);
+							r.push(`嗯，你的身体似乎开始有点吃不消了。只要放轻松，应该不会出现任何并发症。`);
 						} else {
 							r.push(`你的孕期进展顺利。`);
 						}
@@ -179,14 +179,14 @@ App.UI.doctorConsultation = function() {
 			} else {
 				if (V.PC.pregKnown) {
 					if (isInduced(V.PC)) {
-						r.push(`I didn't want to say anything at the moment, but you're fully dilated, and I'm pretty sure the baby is coming out even as we speak. Should we, take care of that for you, or...?`);
+						r.push(`我刚才不想说什么，但你现在完全开张了，我相当确定宝宝马上就要出来了。我们要现在帮你接生，还是……？`);
 					} else if (V.dangerousPregnancy === 1) {
 						if ((V.PC.belly > (V.PC.pregAdaptation * 3200)) || V.PC.bellyPreg >= 500000) {
-							r.push(`I'll never not be disturbed by this. Assuming your womb just doesn't burst on its own, try to stay as still as you can and, um, avoid pointy objects?`);
+							r.push(`我永远都会觉得这事令人不安。假设你的子宫不会自己撑破，尽量别乱动，还有，呃，避开尖锐物品？`);
 						} else if ((V.PC.bellyPreg >= V.PC.pregAdaptation * 2200) || (V.PC.womb.find((ft) => ft.genetics.geneticQuirks.polyhydramnios === 2 && ft.age >= 20))) {
 							r.push(`Hmm, your belly is pretty tight. Try to stay put as much as you can and don't move around too much. No strenuous activities, either! 如果你真的需要做“那个”，就慢慢来。`);
 						} else if (V.PC.bellyPreg > V.PC.pregAdaptation * 1000) {
-							r.push(`Hmm, your belly is a little tight. Just take it easy and your pregnancy will progress without trouble.`);
+							r.push(`嗯，你的肚子有点紧。只要放轻松，妊娠应该会顺利进展。`);
 						} else {
 							r.push(`你的孕期进展顺利。`);
 						}
@@ -200,10 +200,10 @@ App.UI.doctorConsultation = function() {
 			}
 		}
 		if ((V.PC.bellyPreg >= V.PC.pregAdaptation * 2200) || (V.PC.womb.find((ft) => ft.genetics.geneticQuirks.polyhydramnios === 2 && ft.age >= 20))) {
-			r.push(`We have drugs that can delay birth to an extent, helping to avoid miscarriage and premature birth in at-risk mothers. With what I've seen, you're eligible for them. They aren't the healthiest things to take, however, and there are serious issues if you accidentally forget to stop taking them to allow for birth when you're due.`);
+			r.push(`我们有一些能在一定程度上延迟分娩的药物，可帮助高危孕妇避免流产和早产。根据我看到的情况，你符合用药条件。不过，这些药并不是什么健康的东西，而且如果你不小心忘了在预产期停药以便分娩，会出严重问题。`);
 		}
 		if (V.PC.preg > V.PC.pregData.normalBirth / 1.42 && V.PC.hips === -2 && V.PC.hipsImplant === 0) {
-			r.push(`Your hips are a bit too narrow for birth and, assuming you manage, you will end up splitting your pelvis. You could take these tablets to boost the amount of relaxin in your system in an effort to widen your hips, but long term use will cause more problems than it's worth. It's up to you if you want to take them or just opt for a cesarean section.`);
+			r.push(`你的髋部对于分娩来说有点太窄了，就算你能撑过去，最后也会骨盆裂开。你可以服用这些药片来增加体内的松弛素，以尝试拓宽髋部，但长期使用会得不偿失。要不要服用，还是直接选择剖腹产，由你决定。`);
 		}
 
 		// injuries
@@ -212,34 +212,34 @@ App.UI.doctorConsultation = function() {
 		}
 
 		if (V.PC.hears === -1) {
-			r.push(`Hearing could be better...`);
+			r.push(`听力可能可以更好...`);
 		} else {
-			r.push(`Hearing is fine...`);
+			r.push(`听力很好...`);
 		}
 		if (anyVisionEquals(V.PC, 1)) {
-			r.push(`Eyesight is poor...`);
+			r.push(`视力较差...`);
 			// Do something with laser eye surgery here?
 		} else {
-			r.push(`Eyesight, fine...`);
+			r.push(`视力良好...`);
 		}
 
 		if (V.PC.energy > 95) {
 			if (V.PC.actualAge <= 12) {
-				r.push(`Anaphrodisiacs. I'm prescribing them to you. You are way too young to be doing things like that. Now I feel dirty thanks to you.`);
+				r.push(`抑欲药。我给你开这个。你年纪太小，不该做那种事。现在因为你，我都觉得自己肮脏了。`);
 			} else {
 				r.push(`I noticed your orgasm during the cancer screening. You've lost control of your sex drive, haven't you? 如果你想恢复镇定，我可以给你开抑制性欲的药物。`);
 			}
 		}
 
 		if (V.PC.addict > 3 || V.PC.aphrodisiacs > 0 || V.PC.inflationType === "aphrodisiac") {
-			r.push(`The urinalysis tells me you've been hitting the aphrodisiacs. I hope you know the risks involved with that. I'm sure you do, but if you ever need any assistance with it, we do have detox pills available.`);
+			r.push(`尿检告诉我你一直在服用催情药。我希望你知道其中的风险。我确信你知道，但如果你需要任何帮助，我们确实有排毒药片可用。`);
 		}
 
 		if (V.PC.chem > 5) {
 			if (canEatFood(V.PC)) {
-				r.push(`You've got some <span class="red">carcinogen buildup</span> according to your blood test. Whatever it is that you are doing to cause this, you should know that it is taking years off your life. It's hard to get rid of too, which is the real problem, but I think there is a diet that can help deal with it. Or at least there was, I don't know how easy it is to obtain the ingredients anymore.`);
+				r.push(`根据你的血液检测，你体内有一些<span class="red">致癌物堆积</span>。不管是什么导致这种情况，你应该知道这会让你少活好几年。而且它也很难清除，这才是真正的问题，不过我想有一种饮食可以帮助应对。或者说曾经有，我不知道现在获取那些食材还有多容易。`);
 			} else {
-				r.push(`You've got some <span class="red">carcinogen buildup</span> according to your blood test. Your diet will neutralize most of it, given time. Still, you should probably cut back on whatever it is you're doing.`);
+				r.push(`根据你的血液检测，你体内有一些<span class="red">致癌物堆积</span>。假以时日，你的饮食会中和掉大部分。不过，你大概还是应该减少你正在做的那些事。`);
 			}
 		}
 
@@ -289,7 +289,7 @@ App.UI.doctorConsultation = function() {
 		 * @returns {HTMLDivElement} a div that lets the player choose what player grade drugs to take/stop taking
 		 */
 		function playerDrugs() {
-			App.UI.DOM.appendNewElement("h3", playerDrugsDiv, `Drugs`);
+			App.UI.DOM.appendNewElement("h3", playerDrugsDiv, `药物`);
 			const text = [];
 			const links = [];
 
@@ -304,16 +304,16 @@ App.UI.doctorConsultation = function() {
 			};
 
 			if (V.PC.drugs === Drug.NONE) {
-				playerDrugsDiv.append(`You are not using any pharmaceutical drugs. Start taking: `);
+				playerDrugsDiv.append(`你目前没有使用任何药物。开始使用： `);
 			} else {
-				playerDrugsDiv.append(`You are planning on taking ${V.PC.drugs}. Instead take: `);
+				playerDrugsDiv.append(`你计划使用${V.PC.drugs}。请改用： `);
 			}
 
 			if (V.PC.drugs !== ConsumerDrug.GROW_BREAST) {
 				if (V.PC.boobs < 10000) {
 					addApplyDrugLink(ConsumerDrug.GROW_BREAST);
 				} else {
-					links.push(App.UI.DOM.disabledLink(`Breast enhancers`, [
+					links.push(App.UI.DOM.disabledLink(`胸部增大剂`, [
 						`"你的背肯定已经在疼了吧？我不建议再弄得更大了，反正贴片也不会有效。"`,
 					]));
 				}
@@ -327,7 +327,7 @@ App.UI.doctorConsultation = function() {
 				if (V.PC.butt < 8) {
 					addApplyDrugLink(ConsumerDrug.GROW_BUTT);
 				} else {
-					links.push(App.UI.DOM.disabledLink(`Butt enhancers`, [
+					links.push(App.UI.DOM.disabledLink(`臀部增大剂`, [
 						`"你活动起来是不是有点困难了？我不建议再继续加大了，反正贴片也不会有效果。"`,
 					]));
 				}
@@ -341,7 +341,7 @@ App.UI.doctorConsultation = function() {
 				if (V.PC.lips <= 85) {
 					addApplyDrugLink(ConsumerDrug.GROW_LIP);
 				} else {
-					links.push(App.UI.DOM.disabledLink(`Lip enhancers`, [
+					links.push(App.UI.DOM.disabledLink(`嘴唇增大剂`, [
 						`"我能听出你用那嘴唇组织词语有多困难。我不会成为让你失去说话能力的人。"`,
 					]));
 				}
@@ -356,7 +356,7 @@ App.UI.doctorConsultation = function() {
 					if (V.PC.dick < 6) {
 						addApplyDrugLink(ConsumerDrug.GROW_PENIS);
 					} else {
-						links.push(App.UI.DOM.disabledLink(`Penis enlargers`, [
+						links.push(App.UI.DOM.disabledLink(`阴茎增大剂`, [
 							`"你感到头晕目眩主要是因为你现在尺寸的大小，所以变得更大只会让情况更糟。"`,
 						]));
 					}
@@ -372,8 +372,8 @@ App.UI.doctorConsultation = function() {
 					if (V.PC.balls < 30) {
 						addApplyDrugLink(ConsumerDrug.GROW_TESTICLE);
 					} else {
-						links.push(App.UI.DOM.disabledLink(`Testicle enlargers`, [
-							`I could diagnose you with elephantiasis and nobody would bat an eye over it. Really though, nothing I can say would help the patches actually work on you at that size.`,
+						links.push(App.UI.DOM.disabledLink(`睾丸增大器`, [
+							`我完全可以诊断你患了象皮病，没人会眨一下眼。不过说真的，以你现在的体型，我说什么也没法让那些贴片在你身上真正起效。`,
 						]));
 					}
 				}
@@ -387,7 +387,7 @@ App.UI.doctorConsultation = function() {
 				if (V.PC.ovaries === 1 || V.PC.mpreg === 1) {
 					addApplyDrugLink(ConsumerDrug.ENHANCE_FERTILITY);
 				} else {
-					links.push(App.UI.DOM.disabledLink(`Fertility supplements`, [
+					links.push(App.UI.DOM.disabledLink(`生育补充剂`, [
 						`把药给一个连产卵所需器官都没有的人，纯属浪费药物。`,
 					]));
 				}
@@ -414,13 +414,13 @@ App.UI.doctorConsultation = function() {
 		 * @returns {HTMLDivElement} a div that lets the player take/stop taking hormonal drugs
 		 */
 		function hormones() {
-			App.UI.DOM.appendNewElement("h3", hormonesDiv, `Hormones`);
+			App.UI.DOM.appendNewElement("h3", hormonesDiv, `激素`);
 			const text = [];
 			const links = [];
 
 			if (V.PC.hormones !== 0) {
-				hormonesDiv.append(`You are planning to use ${V.PC.hormones === 1 ? "female" : "male"} hormones this week. `);
-				links.push(App.UI.DOM.link(`Decide against it`, () => {
+				hormonesDiv.append(`你计划本周使用${V.PC.hormones === 1 ? "female" : "male"}激素。 `);
+				links.push(App.UI.DOM.link(`决定不这么做`, () => {
 					V.PC.hormones = 0;
 					App.UI.DOM.replace(drugsDiv, drugs);
 				}));
@@ -428,13 +428,13 @@ App.UI.doctorConsultation = function() {
 				hormonesDiv.append(`你不打算服用人工激素。 `);
 			}
 			if (V.PC.hormones > -1) {
-				links.push(App.UI.DOM.link(`Start male hormones`, () => {
+				links.push(App.UI.DOM.link(`开始使用雄性激素`, () => {
 					V.PC.hormones = -1;
 					App.UI.DOM.replace(drugsDiv, drugs);
 				}));
 			}
 			if (V.PC.hormones < 1) {
-				links.push(App.UI.DOM.link(`Start female hormones`, () => {
+				links.push(App.UI.DOM.link(`开始使用雌性激素`, () => {
 					V.PC.hormones = 1;
 					App.UI.DOM.replace(drugsDiv, drugs);
 				}));
@@ -450,21 +450,21 @@ App.UI.doctorConsultation = function() {
 		 * @returns {HTMLDivElement} a div that lets the player toggle the use of labor suppressors
 		 */
 		function pregDrugs() {
-			App.UI.DOM.appendNewElement("h3", pregDrugsDiv, `Pregnancy Drugs`);
+			App.UI.DOM.appendNewElement("h3", pregDrugsDiv, `怀孕药物`);
 			const text = [];
 
 			if (V.PC.pregControl === "none") {
 				pregDrugsDiv.append(`有人建议你开始服用劳动抑制剂。 `);
 				text.push(
-					App.UI.DOM.link(`Follow ${hisU} advice`, () => {
+					App.UI.DOM.link(`遵循 ${hisU} 的建议`, () => {
 						V.PC.pregControl = "labor suppressors";
 						App.UI.DOM.replace(drugsDiv, drugs);
 					})
 				);
 			} else {
-				pregDrugsDiv.append(`You're taking labor suppressors to ${V.PC.preg >= V.PC.pregData.normalBirth ? "delay giving birth" : "prevent giving birth prematurely"}. `);
+				pregDrugsDiv.append(`你正在给${V.PC.preg >= V.PC.pregData.normalBirth ? "delay giving birth" : "prevent giving birth prematurely"}服用劳动抑制剂。`);
 				text.push(
-					App.UI.DOM.link(`Decide against it`, () => {
+					App.UI.DOM.link(`决定不这么做`, () => {
 						V.PC.pregControl = "none";
 						App.UI.DOM.replace(drugsDiv, drugs);
 					})
@@ -483,12 +483,12 @@ App.UI.doctorConsultation = function() {
 		function anaphrodisiacs() {
 			const text = [];
 
-			App.UI.DOM.appendNewElement("h3", anaphrodisiacDiv, `Anaphrodisiacs`);
+			App.UI.DOM.appendNewElement("h3", anaphrodisiacDiv, `抑欲剂`);
 
 			if (V.PC.aphrodisiacs < 0) {
 				anaphrodisiacDiv.append(`你打算服用性欲抑制剂来克制自己的性欲。 `);
 				text.push(
-					App.UI.DOM.link(`Decide against it`, () => {
+					App.UI.DOM.link(`决定不这么做`, () => {
 						V.PC.aphrodisiacs = 0;
 						App.UI.DOM.replace(drugsDiv, drugs);
 					})
@@ -496,7 +496,7 @@ App.UI.doctorConsultation = function() {
 			} else {
 				anaphrodisiacDiv.append(`有人给你开了性欲抑制剂的处方，以应对你的慕男狂。 `);
 				text.push(
-					App.UI.DOM.link(`Take ${hisU} offer`, () => {
+					App.UI.DOM.link(`接受 ${hisU} 的提议`, () => {
 						V.PC.aphrodisiacs = -1;
 						App.UI.DOM.replace(drugsDiv, drugs);
 					})
@@ -514,27 +514,27 @@ App.UI.doctorConsultation = function() {
 		function slaveFoodCure() {
 			const text = [];
 
-			App.UI.DOM.appendNewElement("h3", weaningDiv, `Diet`);
+			App.UI.DOM.appendNewElement("h3", weaningDiv, `饮食`);
 			weaningDiv.append(`你有机会再次吃到真正的食物了。 `);
 			if (V.PC.preg > 0) {
-				text.push(App.UI.DOM.disabledLink(`Start the process`, [
+				text.push(App.UI.DOM.disabledLink(`开始流程`, [
 					`在你怀孕期间允许你开始这种饮食是不道德的。`,
 				]));
 			} else if (V.PC.health.condition <= 20) {
-				text.push(App.UI.DOM.disabledLink(`Start the process`, [
+				text.push(App.UI.DOM.disabledLink(`开始流程`, [
 					`以你目前的身体状况，这种饮食会对你的健康产生有害影响。`,
 				]));
 			} else if (V.PC.health.illness > 1) {
-				text.push(App.UI.DOM.disabledLink(`Start the process`, [
-					`This diet will decimate your health, and with you ill, well... It won't end well.`,
+				text.push(App.UI.DOM.disabledLink(`开始流程`, [
+					`这种饮食会严重损害你的健康，而当你生病时……结果不会很好。`,
 				]));
 			} else if (V.PC.weight < -10) {
-				text.push(App.UI.DOM.disabledLink(`Start the process`, [
-					`Put on a little weight first. I'd hate to see you starve to death or be forced to give up halfway.`,
+				text.push(App.UI.DOM.disabledLink(`开始流程`, [
+					`先稍微增点重。我可不想看到你饿死，或者被迫半途而废。`,
 				]));
 			} else {
 				text.push(
-					App.UI.DOM.link(`Start the process`, () => {
+					App.UI.DOM.link(`开始流程`, () => {
 						V.PC.diet = "weaning";
 						App.UI.DOM.replace(drugsDiv, drugs);
 					})
@@ -554,7 +554,7 @@ App.UI.doctorConsultation = function() {
 	function healthBoost() {
 		const text = [];
 
-		text.push(`${HeU} 用注射器快速给你扎一针。 "${V.PC.actualAge > 12 ? `Here's a little something to <span class="health inc">help your health.</span> 只是快速提提神，但也许能让你重回正轨` : `That's a good ${girlP}, that wasn't so bad, was it? Here, have a lollipop to feel better. As for the shot, it should <span class="health inc">improve your health a little,</span> 希望能让你走上康复之路`}."`);
+		text.push(`${HeU} 用注射器快速给你扎一针。 "${V.PC.actualAge > 12 ? `这里有个小东西可以<span class="health inc">帮助你的健康。</span> 只是快速提提神，但也许能让你重回正轨` : `That's a good ${girlP}, that wasn't so bad, was it? Here, have a lollipop to feel better. As for the shot, it should <span class="健康公司">improve your health a little,</span> 希望能让你走上康复之路`}."`);
 		improveCondition(V.PC, 5);
 
 		App.Events.addNode(treatDiv, text);
@@ -569,7 +569,7 @@ App.UI.doctorConsultation = function() {
 	function treatIllness() {
 		const text = [];
 
-		text.push(`${HeU} hands you a pill bottle. "${V.PC.actualAge > 12 ? `These should <span class="health inc">把那个病控制住。</span> 随餐服用，一天三次，等药吃完的时候你应该会感觉好多了。` : `早餐、午餐和晚餐时各服一粒，好吗？ 继续这样吃，直到全部吃完，那就 <span class="health inc">疾病不应再让你感觉那么难受了。</span> 也一定要把它们全部吃完！ 仅仅因为你开始感觉好转，并不意味着你已经痊愈了`}."`);
+		text.push(`${HeU} hands you a pill bottle. "${V.PC.actualAge > 12 ? `这些应该<span class="健康公司">把那个病控制住。</span> 随餐服用，一天三次，等药吃完的时候你应该会感觉好多了。` : `早餐、午餐和晚餐时各服一粒，好吗？ 继续这样吃，直到全部吃完，那就 <span class="健康公司">疾病不应再让你感觉那么难受了。</span> 也一定要把它们全部吃完！ 仅仅因为你开始感觉好转，并不意味着你已经痊愈了`}."`);
 		V.PC.health.illness = Math.max(0, V.PC.health.illness-2);
 
 		App.Events.addNode(illnessDiv, text);

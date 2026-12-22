@@ -29,7 +29,7 @@ App.Medicine.Surgery.Reactions.Shoulders = class extends App.Medicine.Surgery.Si
 
 
 App.Medicine.Surgery.Procedures.BroadenShoulders = class extends App.Medicine.Surgery.Procedure {
-	get name() { return this._slave.shouldersImplant === 0 ? "将肩膀结构改得更宽" : "高级宽肩手术"; }
+	get name() { return this._slave.shouldersImplant === 0 ? "Restructure shoulders more broadly" : "高级宽肩手术"; }
 
 	get healthCost() { return 40; }
 
@@ -41,7 +41,7 @@ App.Medicine.Surgery.Procedures.BroadenShoulders = class extends App.Medicine.Su
 };
 
 App.Medicine.Surgery.Procedures.NarrowShoulders = class extends App.Medicine.Surgery.Procedure {
-	get name() { return this._slave.shouldersImplant === 0 ? "将肩膀结构改得更窄" : "高级缩肩手术"; }
+	get name() { return this._slave.shouldersImplant === 0 ? "Restructure shoulders more narrowly" : "高级缩肩手术"; }
 
 	get healthCost() { return 40; }
 

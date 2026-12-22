@@ -8,7 +8,7 @@ App.Facilities.RecruiterSelect = function() {
 	let specializations = document.createElement("div");
 	let r = [];
 
-	App.UI.DOM.appendNewElement("h1", f, "Recruiter Management");
+	App.UI.DOM.appendNewElement("h1", f, "招募者管理");
 	if (S.Recruiter) {
 		const {He, he, his} = getPronouns(S.Recruiter);
 
@@ -20,10 +20,10 @@ App.Facilities.RecruiterSelect = function() {
 				App.UI.DOM.appendNewElement("span", f, `. `);
 				App.UI.DOM.appendNewElement("span", f, `由于你尚未选择另一个要影响的生态建筑，你的招募者的才能正在白白浪费。选择一个影响目标来运用这些才能。`, "red");
 			} else {
-				App.UI.DOM.appendNewElement("span", f, ` to ${externalArcology.name}. `);
+				App.UI.DOM.appendNewElement("span", f, ` 向 ${externalArcology.name}。 `);
 			}
 		}
-		f.append(App.UI.DOM.link("Remove Recruiter", () => {
+		f.append(App.UI.DOM.link("移除招募者", () => {
 			removeJob(S.Recruiter, Job.RECRUITER);
 		},
 		[], "Main"
@@ -47,39 +47,39 @@ App.Facilities.RecruiterSelect = function() {
 			f.append("他们会任命招聘者为性爱大使。 ");
 		}
 
-		r.push(App.UI.DOM.link(`Desperate whores`, () => {
-			V.recruiterTarget = "desperate whores";
+		r.push(App.UI.DOM.link(`绝望的妓女`, () => {
+			V.recruiterTarget = "绝望的妓女";
 			App.UI.reload();
 		}));
-		r.push(App.UI.DOM.link("Young migrants", () => {
-			V.recruiterTarget = "young migrants";
+		r.push(App.UI.DOM.link("年轻移民", () => {
+			V.recruiterTarget = "年轻移民";
 			App.UI.reload();
 		}));
-		r.push(App.UI.DOM.link("Recent divorcees", () => {
-			V.recruiterTarget = "recent divorcees";
+		r.push(App.UI.DOM.link("近期离异者", () => {
+			V.recruiterTarget = "最近离婚的人";
 			App.UI.reload();
 		}));
 
 		if (V.seeDicks !== 100 && V.seePreg !== 0) {
-			r.push(App.UI.DOM.link("Expectant mothers", () => {
-				V.recruiterTarget = "expectant mothers";
+			r.push(App.UI.DOM.link("孕妇", () => {
+				V.recruiterTarget = "怀孕的妇女";
 				App.UI.reload();
 			}));
 		}
 		if (V.seeDicks !== 0) {
-			r.push(App.UI.DOM.link("Dissolute sissies", () => {
-				V.recruiterTarget = "dissolute sissies";
+			r.push(App.UI.DOM.link("放荡的伪娘", () => {
+				V.recruiterTarget = "堕落的娘娘腔";
 				App.UI.reload();
 			}));
-			r.push(App.UI.DOM.link("Reassignment candidates", () => {
-				V.recruiterTarget = "reassignment candidates";
+			r.push(App.UI.DOM.link("性别重置候选人", () => {
+				V.recruiterTarget = "再分配候选人";
 				App.UI.reload();
 			}));
 		}
 		if (V.arcologies.length > 1) {
-			r.push(App.UI.DOM.link("Other arcologies' cultures", () => {
+			r.push(App.UI.DOM.link("其他生态建筑的文化", () => {
 				V.oldRecruiterTarget = V.recruiterTarget;
-				V.recruiterTarget = "other arcologies";
+				V.recruiterTarget = "其他摩天城市";
 				App.UI.reload();
 			}));
 		}
@@ -254,22 +254,22 @@ App.Facilities.RecruiterSelect = function() {
 			f.append(`拥有 ${V.recruiterIdleNumber} 名性奴隶`);
 		} else if (V.recruiterIdleRule === "facility") {
 			const idleTarget = App.Utils.recruiterFacilitySpace();
-			f.append(`match facility expansion, `);
+			f.append(`匹配设施扩建， `);
 			if (idleTarget > 20) {
 				f.append(`${idleTarget} positions.`);
 			} else {
-				f.append("20 positions (rule minimum).");
+				f.append("20个位置（规则最低）。");
 			}
 		} else {
-			f.append("always recruit");
+			f.append("始终招募");
 		}
 
 		r = [];
-		r.push(App.UI.DOM.link("Always recruit", () => {
+		r.push(App.UI.DOM.link("始终招募", () => {
 			V.recruiterIdleRule = "always";
 			App.UI.reload();
 		}));
-		r.push(App.UI.DOM.link("Facilities & leadership", () => {
+		r.push(App.UI.DOM.link("设施与领导层", () => {
 			V.recruiterIdleRule = "facility";
 			App.UI.reload();
 		}));

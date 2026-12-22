@@ -27,8 +27,8 @@ App.Events.PMilitia = class PMilitia extends App.Events.BaseEvent {
 		if (V.arcologyUpgrade.drones === 1) {
 			responses.push(new App.Events.Result(`武装你自己和你的无人机`, armDrones, `这将花费 ${cashFormat(dronesTooCost)}`));
 		}
-		responses.push(new App.Events.Result(`Arm yourself`, armOnlySelf, `这将花费 ${cashFormat(selfAloneCost)}`));
-		responses.push(new App.Events.Result(`Ignore this foolishness`, ignore));
+		responses.push(new App.Events.Result(`拿起武器`, armOnlySelf, `这将花费 ${cashFormat(selfAloneCost)}`));
+		responses.push(new App.Events.Result(`无视这种愚蠢行为`, ignore));
 
 		App.Events.addResponses(node, responses);
 

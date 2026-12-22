@@ -1414,38 +1414,38 @@ App.Update.backwardsCompatibility = function() {
 		div = App.UI.DOM.appendNewElement("div", f, `正在更新基因库记录... `);
 		App.Update.genePoolRecords(div);
 
-		div = App.UI.DOM.appendNewElement("div", f, `Updating global variables... `);
+		div = App.UI.DOM.appendNewElement("div", f, `正在更新全局变量...`);
 		App.Update.globalVariables(div);
 
 		div = App.UI.DOM.appendNewElement("div", f, `正在检查奴隶记录类型，更新索引…… `);
 		App.Update.slaveIndices(div);
 
-		div = App.UI.DOM.appendNewElement("div", f, `Updating player character... `);
+		div = App.UI.DOM.appendNewElement("div", f, `正在更新玩家角色...`);
 		App.Update.playerCharacter(div);
 
-		div = App.UI.DOM.appendNewElement("div", f, `Updating slave records... `);
+		div = App.UI.DOM.appendNewElement("div", f, `正在更新奴隶记录...`);
 		App.Update.slaveRecords(div);
 
-		div = App.UI.DOM.appendNewElement("div", f, `Updating human records... `);
+		div = App.UI.DOM.appendNewElement("div", f, `正在更新人类记录...`);
 		App.Update.humanRecords(div);
 
 		div = App.UI.DOM.appendNewElement("div", f, `正在更新规则助手数据... `);
 		App.Update.RAassistantData(div);
 
-		div = App.UI.DOM.appendNewElement("div", f, `Updating mods... `);
+		div = App.UI.DOM.appendNewElement("div", f, `正在更新模组...`);
 		App.Update.mods(div);
 
-		div = App.UI.DOM.appendNewElement("div", f, `Updating arcology information... `);
+		div = App.UI.DOM.appendNewElement("div", f, `正在更新生态建筑信息...`);
 		App.Update.arcology(div);
 
-		div = App.UI.DOM.appendNewElement("div", f, `正在清理旧的FCNN头条新闻……`);
+		div = App.UI.DOM.appendNewElement("div", f, `正在清理旧的FCTV头条新闻……`);
 		App.Update.FCNN(div);
 
 		div = App.UI.DOM.appendNewElement("div", f, `正在检查旧变量…… `);
 		App.Update.autoshred(div);
 
 		// leave this at the bottom of BC
-		div = App.UI.DOM.appendNewElement("div", f, `Cleaning up... `);
+		div = App.UI.DOM.appendNewElement("div", f, `正在清理...`);
 		App.Update.cleanUp(div);
 
 		App.UI.SlaveSummary.settingsChanged();
@@ -2265,123 +2265,123 @@ App.Update.globalVariables = function(node) {
 
 			if (V.arcologies[0].FSSubjugationist !== null && !Number.isFinite(V.arcologies[0].FSSubjugationist)) {
 				V.arcologies[0].FSSubjugationist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSSubjugationist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSSubjugationist 的 FS 值 NaN 问题`);
 			}
 			if (V.arcologies[0].FSGenderRadicalist !== null && !Number.isFinite(V.arcologies[0].FSGenderRadicalist)) {
 				V.arcologies[0].FSGenderRadicalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSGenderRadicalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSGenderRadicalist 的 FS 值 NaN 问题`);
 			}
 			if (V.arcologies[0].FSRestart !== null && !Number.isFinite(V.arcologies[0].FSRestart)) {
 				V.arcologies[0].FSRestart = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSRestart`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSRestart 的 FS 值 NaN 问题`);
 			}
 			if (V.arcologies[0].FSRepopulationFocus !== null && !Number.isFinite(V.arcologies[0].FSRepopulationFocus)) {
 				V.arcologies[0].FSRepopulationFocus = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSRepopulationFocus`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSRepopulationFocus 的 FS 值 NaN 问题`);
 			}
 			if (V.arcologies[0].FSSupremacist !== null && !Number.isFinite(V.arcologies[0].FSSupremacist)) {
 				V.arcologies[0].FSSupremacist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSSupremacist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSSupremacist 的 FS 值 NaN 问题`);
 			}
 			if (V.arcologies[0].FSBodyPurist !== null && !Number.isFinite(V.arcologies[0].FSBodyPurist)) {
 				V.arcologies[0].FSBodyPurist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSBodyPurist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSBodyPurist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSPaternalist !== null && !Number.isFinite(V.arcologies[0].FSPaternalist)) {
 				V.arcologies[0].FSPaternalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSPaternalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSPaternalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSSlimnessEnthusiast !== null && !Number.isFinite(V.arcologies[0].FSSlimnessEnthusiast)) {
 				V.arcologies[0].FSSlimnessEnthusiast = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSSlimnessEnthusiast`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSSlimnessEnthusiast 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSGenderFundamentalist !== null && !Number.isFinite(V.arcologies[0].FSGenderFundamentalist)) {
 				V.arcologies[0].FSGenderFundamentalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSGenderFundamentalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSGenderFundamentalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSMaturityPreferentialist !== null && !Number.isFinite(V.arcologies[0].FSMaturityPreferentialist)) {
 				V.arcologies[0].FSMaturityPreferentialist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSMaturityPreferentialist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSMaturityPreferentialist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSYouthPreferentialist !== null && !Number.isFinite(V.arcologies[0].FSYouthPreferentialist)) {
 				V.arcologies[0].FSYouthPreferentialist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSYouthPreferentialist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSYouthPreferentialist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSTransformationFetishist !== null && !Number.isFinite(V.arcologies[0].FSTransformationFetishist)) {
 				V.arcologies[0].FSTransformationFetishist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSTransformationFetishist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSTransformationFetishist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSHedonisticDecadence !== null && !Number.isFinite(V.arcologies[0].FSHedonisticDecadence)) {
 				V.arcologies[0].FSHedonisticDecadence = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSHedonisticDecadence`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSHedonisticDecadence 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSPhysicalIdealist !== null && !Number.isFinite(V.arcologies[0].FSPhysicalIdealist)) {
 				V.arcologies[0].FSPhysicalIdealist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSPhysicalIdealist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSPhysicalIdealist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSPastoralist !== null && !Number.isFinite(V.arcologies[0].FSPastoralist)) {
 				V.arcologies[0].FSPastoralist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSPastoralist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSPastoralist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSAssetExpansionist !== null && !Number.isFinite(V.arcologies[0].FSAssetExpansionist)) {
 				V.arcologies[0].FSAssetExpansionist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSAssetExpansionist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSAssetExpansionist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSDegradationist !== null && !Number.isFinite(V.arcologies[0].FSDegradationist)) {
 				V.arcologies[0].FSDegradationist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSDegradationist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSDegradationist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSRomanRevivalist !== null && !Number.isFinite(V.arcologies[0].FSRomanRevivalist)) {
 				V.arcologies[0].FSRomanRevivalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSRomanRevivalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSRomanRevivalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSNeoImperialist !== null && !Number.isFinite(V.arcologies[0].FSNeoImperialist)) {
 				V.arcologies[0].FSNeoImperialist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSNeoImperialist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSNeoImperialist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSChattelReligionist !== null && !Number.isFinite(V.arcologies[0].FSChattelReligionist)) {
 				V.arcologies[0].FSChattelReligionist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSChattelReligionist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSChattelReligionist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSChineseRevivalist !== null && !Number.isFinite(V.arcologies[0].FSChineseRevivalist)) {
 				V.arcologies[0].FSChineseRevivalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSChineseRevivalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSChineseRevivalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSArabianRevivalist !== null && !Number.isFinite(V.arcologies[0].FSArabianRevivalist)) {
 				V.arcologies[0].FSArabianRevivalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSArabianRevivalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSArabianRevivalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSEdoRevivalist !== null && !Number.isFinite(V.arcologies[0].FSEdoRevivalist)) {
 				V.arcologies[0].FSEdoRevivalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSEdoRevivalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSEdoRevivalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSEgyptianRevivalist !== null && !Number.isFinite(V.arcologies[0].FSEgyptianRevivalist)) {
 				V.arcologies[0].FSEgyptianRevivalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSEgyptianRevivalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSEgyptianRevivalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSAztecRevivalist !== null && !Number.isFinite(V.arcologies[0].FSAztecRevivalist)) {
 				V.arcologies[0].FSAztecRevivalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSAztecRevivalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSAztecRevivalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSAntebellumRevivalist !== null && !Number.isFinite(V.arcologies[0].FSAntebellumRevivalist)) {
 				V.arcologies[0].FSAntebellumRevivalist = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSAntebellumRevivalist`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSAntebellumRevivalist 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSIntellectualDependency !== null && !Number.isFinite(V.arcologies[0].FSIntellectualDependency)) {
 				V.arcologies[0].FSIntellectualDependency = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSIntellectualDependency`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSIntellectualDependency 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSSlaveProfessionalism !== null && !Number.isFinite(V.arcologies[0].FSSlaveProfessionalism)) {
 				V.arcologies[0].FSSlaveProfessionalism = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSSlaveProfessionalism`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSSlaveProfessionalism 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSPetiteAdmiration !== null && !Number.isFinite(V.arcologies[0].FSPetiteAdmiration)) {
 				V.arcologies[0].FSPetiteAdmiration = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSPetiteAdmiration`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSPetiteAdmiration 的 NaN FS 值问题`);
 			}
 			if (V.arcologies[0].FSStatuesqueGlorification !== null && !Number.isFinite(V.arcologies[0].FSStatuesqueGlorification)) {
 				V.arcologies[0].FSStatuesqueGlorification = 10;
-				App.UI.DOM.appendNewElement("div", node, `Fixed NaN FS value for FSStatuesqueGlorification`);
+				App.UI.DOM.appendNewElement("div", node, `修复了 FSStatuesqueGlorification 的 NaN FS 值`);
 			}
 			// Cat Mod
 			if (V.arcologies[0].FSBodyPuristCatLaw === undefined) {
@@ -2437,21 +2437,21 @@ App.Update.globalVariables = function(node) {
 			V.trinkets = new Map([]);
 			switch (V.PC.career) {
 				case "arcology owner":
-					V.trinkets.set("a miniature model of your first arcology", {});
+					V.trinkets.set("你第一座生态建筑的微缩模型", {});
 					break;
 				case "wealth":
-					V.trinkets.set("a collection of diplomas from expensive schools", {});
+					V.trinkets.set("一整套来自昂贵学校的文凭", {});
 					break;
 				case "trust fund":
-					V.trinkets.set("a diploma from your expensive boarding school", {});
+					V.trinkets.set("你昂贵寄宿学校的文凭", {});
 					break;
 				case "rich kid":
-					V.trinkets.set("an extensive collection of pricey Old World trading cards.", {});
+					V.trinkets.set("一大批昂贵的旧世界集换式卡牌收藏。", {});
 					break;
 				case "capitalist":
 				case "entrepreneur":
 				case "business kid":
-					V.trinkets.set("a framed low denomination piece of paper money from your native country", {});
+					V.trinkets.set("一张装裱起来的来自你祖国的低面额纸币", {});
 					break;
 				case "mercenary":
 					V.trinkets.set("a battered old assault rifle", {});
@@ -2463,76 +2463,76 @@ App.Update.globalVariables = function(node) {
 					V.trinkets.set("a combat knife", {});
 					break;
 				case "slaver":
-					V.trinkets.set("a framed picture of a slave with her sale price scrawled across the bottom", {});
+					V.trinkets.set("一幅装裱起来的奴隶照片，底部潦草地写着她的售价", {});
 					break;
 				case "slave overseer":
-					V.trinkets.set("a framed picture of slave pens you used to lord over", {});
+					V.trinkets.set("一幅装裱起来的奴隶圈舍照片，那是你曾经统治的地方", {});
 					break;
 				case "slave tender":
-					V.trinkets.set("a framed picture of you hosing down a slave for market", {});
+					V.trinkets.set("一幅装裱起来的你用水冲洗奴隶准备上市的照片", {});
 					break;
 				case "engineer":
-					V.trinkets.set("an artist's impression of an early arcology design", {});
+					V.trinkets.set("早期生态建筑设计的艺术家构想图", {});
 					break;
 				case "construction":
-					V.trinkets.set("the blueprints of a proto-arcology you helped construct", {});
+					V.trinkets.set("你参与建造的原型生态建筑的蓝图", {});
 					break;
 				case "worksite helper":
-					V.trinkets.set("the hardhat you used to wear around worksites", {});
+					V.trinkets.set("你过去在工地常戴的安全帽", {});
 					break;
 				case "medicine":
 					V.trinkets.set("a framed postsurgical x-ray", {});
 					break;
 				case "medical assistant":
-					V.trinkets.set("your personal set of surgical tools", {});
+					V.trinkets.set("你的一套个人手术工具", {});
 					break;
 				case "nurse":
-					V.trinkets.set("a framed picture of you outside the clinic you worked in", {});
+					V.trinkets.set("你在曾工作的诊所外的装裱照片", {});
 					break;
 				case "celebrity":
-					V.trinkets.set("a framed copy of the first news story featuring yourself", {});
+					V.trinkets.set("第一篇报道你的新闻的装裱剪报", {});
 					break;
 				case "rising star":
-					V.trinkets.set("a framed poster of the first movie you starred in", {});
+					V.trinkets.set("你主演的第一部电影的装裱海报", {});
 					break;
 				case "child star":
-					V.trinkets.set("a copy of the movie that gave you fame", {});
+					V.trinkets.set("让你成名的电影拷贝", {});
 					break;
 				case "BlackHat":
-					V.trinkets.set("a news clipping of your first successful live hack", {});
+					V.trinkets.set("你首次成功实时黑客行动的新闻剪报", {});
 					break;
 				case "hacker":
-					V.trinkets.set("an old USB stick that ruined a corporation", {});
+					V.trinkets.set("毁掉一家公司的旧U盘", {});
 					break;
 				case "script kiddy":
-					V.trinkets.set("a CD containing your first foray into scripting", {});
+					V.trinkets.set("收录你首次尝试脚本编写的CD", {});
 					break;
 				case "escort":
-					V.trinkets.set("a copy of the first porno you starred in", {});
+					V.trinkets.set("你主演的第一部色情片的拷贝", {});
 					break;
 				case "prostitute":
-					V.trinkets.set("a nude pinup of you from the brothel you used to work in", {});
+					V.trinkets.set("你过去工作的妓院里你的裸体写真", {});
 					break;
 				case "child prostitute":
 					V.trinkets.set("a pair of your used underwear", {});
 					break;
 				case "servant":
-					V.trinkets.set("a framed picture of your late Master", {});
+					V.trinkets.set("你已故主人的装裱照片", {});
 					break;
 				case "handmaiden":
-					V.trinkets.set("a framed picture of your late Master's family", {});
+					V.trinkets.set("你已故主人一家的装裱照片", {});
 					break;
 				case "child servant":
-					V.trinkets.set("a framed picture of your late Master patting your head", {});
+					V.trinkets.set("你已故主人抚摸你头的装裱照片", {});
 					break;
 				case "gang":
-					V.trinkets.set("your favorite handgun, whose sight has instilled fear in many", {});
+					V.trinkets.set("你最喜欢的手枪，它的准星曾让许多人胆寒", {});
 					break;
 				case "hoodlum":
-					V.trinkets.set("a hood ornament stolen from a fancy Old World vehicle", {});
+					V.trinkets.set("从一辆豪华的旧世界载具上偷来的引擎盖装饰", {});
 					break;
 				case "street urchin":
-					V.trinkets.set("your trusty knife, whose kept you safe many a night", {});
+					V.trinkets.set("你那把可靠的刀，曾在许多夜晚护你周全", {});
 					break;
 			}
 		} else if (Array.isArray(V.trinkets)) {
@@ -3176,7 +3176,7 @@ App.Update.human = (actor, slaveType, node=undefined) => {
 
 	const baseKeys = Object.keys((actor.ID === -1) ? new App.Entity.PlayerState() : new App.Entity.SlaveState());
 
-	// console.log(`Checking HumanState with ID '${actor.ID}' for unexpected keys`);
+	// console.log(`正在检查 ID 为 '${actor.ID}' 的 HumanState 是否存在意外键`);
 	Object.keys(actor).forEach((key) => {
 		if (!baseKeys.includes(key)) {
 			if (key === "napkin") { return; } // TODO:@franklygeorge filter this until the way napkin gifts work is changed. Maybe make it more dynamic? Adding other gifts to `src/events/RESS/review/aGift.js`?
@@ -3185,7 +3185,7 @@ App.Update.human = (actor, slaveType, node=undefined) => {
 			if (["incubatorSettings", "incubatorPregAdaptationPower", "incubatorPregAdaptationInWeek"].includes(key)) { return; }
 
 			App.Update.logIssue(
-				`${slaveLoc} with ID "${actor.ID}" has an unhandled property "${key}" with the value of "${actor[key]}".`,
+				`${slaveLoc} ID 为 "${actor.ID}" 有一个未处理的属性 "${key}"，其值为 "${actor[key]}".`,
 				undefined,
 				node
 			);

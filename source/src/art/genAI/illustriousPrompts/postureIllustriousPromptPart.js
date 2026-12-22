@@ -14,11 +14,11 @@ App.Art.GenAI.Ill.PosturePromptPart = class PosturePromptPart extends App.Art.Ge
 		let expressiveSex = false;
 
 		if (isAmputee(this.slave)) {
-			parts.push(`on chair`); // posture change prevents genning arms/legs, looks more natural
+			parts.push(`在椅子上`); // posture change prevents genning arms/legs, looks more natural
 		} else if (isQuadrupedal(this.slave)) {
-			parts.push(`all fours`);
+			parts.push(`四肢着地`);
 		} else if (!hasAnyLegs(this.slave)) {
-			parts.push(`sitting, on chair`); // no knees to kneel on
+			parts.push(`坐在椅子上`); // no knees to kneel on
 		} else if (!canStand(this.slave) || slave?.fuckdoll !== 0) {
 			parts.push("kneeling");
 		} else {
@@ -107,9 +107,9 @@ App.Art.GenAI.Ill.PosturePromptPart = class PosturePromptPart extends App.Art.Ge
 					parts.push("covering crotch, covering breasts");
 				} else {
 					if (this.slave.devotion < -20) {
-						parts.push(`from side, crossed arms`);
+						parts.push(`侧面，双臂交叉`);
 					} else {
-						parts.push(`crossed arms`);
+						parts.push(`双臂交叉`);
 					}
 				}
 			} else if (expressiveSex) {	// these are only valid for not hating and expressive sex work slaves
@@ -119,12 +119,12 @@ App.Art.GenAI.Ill.PosturePromptPart = class PosturePromptPart extends App.Art.Ge
 				} else if (this.slave.devotion < 96) {
 					// willing
 					if (slave?.vagina !== -1) {
-						parts.push(`spread pussy`);
+						parts.push(`张开大腿`);
 					}
 				} else {
 					// excited
 					if (slave?.vagina !== -1) {
-						parts.push(`spread pussy, masturbation`);
+						parts.push(`张开大腿，手淫`);
 					}
 				}
 			}
@@ -133,7 +133,7 @@ App.Art.GenAI.Ill.PosturePromptPart = class PosturePromptPart extends App.Art.Ge
 		if (slave?.fuckdoll !== 0) {
 			// do nothing
 		} else if (slave?.trust < -50) {
-			parts.push(`trembling, head down`);
+			parts.push(`颤抖，低头`);
 		} else if (slave?.trust < -20) {
 			parts.push(`trembling`);
 		}

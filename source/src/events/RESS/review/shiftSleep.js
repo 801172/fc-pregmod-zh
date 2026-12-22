@@ -223,7 +223,7 @@ App.Events.RESSShiftSleep = class RESSShiftSleep extends App.Events.BaseEvent {
 			if (eventSlave.dick > 0 && !canAchieveErection(eventSlave)) {
 				r.push(`一枚蛋形振动器。你把它塞到${him}和坐垫之间，给${his}疲软的阴茎一些刺激。`);
 			} else if (eventSlave.dick > 4) {
-				r.push(`一个巨大的 onahole。你把它放在 ${him} 和垫子之间，让 ${he} 可以使用它。`);
+				r.push(`一个巨大的性玩具。你把它放在 ${him} 和垫子之间，让 ${he} 可以使用它。`);
 			} else if (eventSlave.dick > 0) {
 				r.push(`一个阴道扩张器。你把它放在 ${him} 和垫子之间，让 ${he} 可以fuck它。`);
 			} else if (eventSlave.clit > 1) {
@@ -303,7 +303,7 @@ App.Events.RESSShiftSleep = class RESSShiftSleep extends App.Events.BaseEvent {
 			if (eventSlave.dick > 0 && !canAchieveErection(eventSlave)) {
 				r.push(`一枚蛋形振动器。你把它塞到${him}和坐垫之间，给${his}疲软的阴茎一些刺激。`);
 			} else if (eventSlave.dick > 4) {
-				r.push(`一个巨大的 onahole。你把它放在 ${him} 和垫子之间，让 ${he} 可以使用它。`);
+				r.push(`一个巨大的性玩具。你把它放在 ${him} 和垫子之间，让 ${he} 可以使用它。`);
 			} else if (eventSlave.dick > 0) {
 				r.push(`一个阴道扩张器。你把它放在 ${him} 和垫子之间，让 ${he} 可以fuck它。`);
 			} else if (eventSlave.clit > 1) {

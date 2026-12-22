@@ -9,9 +9,9 @@ App.Desc.nails = function(slave) {
 	if (!hasAnyArms(slave)) {
 		return `${He} 没有手，因此也没有指甲。`;
 	} else if (slave.nails === 1) {
-		return `${His} nails are long and elegant.`;
+		return `${His}的指甲修长优雅。`;
 	} else if (slave.nails === 2) {
-		return `${His} nails are color-coordinated with ${his} ${slave.hColor} hair.`;
+		return `${His}的指甲与${his}${hairColorCn(slave.hColor)}的头发颜色相配。`;
 	} else if (slave.nails === 3) {
 		return `${His} 指甲尖锐，呈爪状。`;
 	} else if (slave.nails === 4) {
@@ -21,13 +21,13 @@ App.Desc.nails = function(slave) {
 	} else if (slave.nails === 6) {
 		return `${His} 指甲鲜艳夺目。`;
 	} else if (slave.nails === 7) {
-		return `${His} 指甲鲜艳夺目，颜色与 ${his} ${slave.hColor} hair.`;
+		return `${His} 指甲鲜艳夺目，颜色与 ${his} ${hairColorCn(slave.hColor)} 头发。`;
 	} else if (slave.nails === 8) {
 		return `${His} 指甲闪亮，呈金属质感。`;
 	} else if (slave.nails === 9) {
-		return `${His} 指甲闪亮、呈金属质感，并且与……颜色相配 ${his} ${slave.hColor} hair.`;
+		return `${His} 指甲闪亮、呈金属质感，并且与……颜色相配 ${his} ${hairColorCn(slave.hColor)} 头发。`;
 	} else {
-		return `${His} nails are neatly clipped.`;
+		return `${His}的指甲被整齐地修剪过。`;
 	}
 };
 
@@ -42,17 +42,17 @@ App.Desc.makeup = function(slave) {
 	} else if (slave.makeup === 2) {
 		return `${He}化着昂贵奢华的妆容。`;
 	} else if (slave.makeup === 3) {
-		return `${His}的妆容与${his}的${slave.hColor}色头发色调相配。`;
+		return `${His}的妆容与${his}的${hairColorCn(slave.hColor)}色头发色调相配。`;
 	} else if (slave.makeup === 4) {
 		return `${He}化着典型而俗艳的站街女妆容。`;
 	} else if (slave.makeup === 5) {
 		return `${He}化着惹眼的霓虹妆。`;
 	} else if (slave.makeup === 6) {
-		return `${His} 的霓虹妆容与 ${his} ${slave.hColor} 头发颜色相协调。`;
+		return `${His} 的霓虹妆容与 ${his} ${hairColorCn(slave.hColor)} 头发颜色相协调。`;
 	} else if (slave.makeup === 7) {
 		return `${He}化着昂贵、带金属光泽的妆容。`;
 	} else if (slave.makeup === 8) {
-		return `${His}金属妆容与${his}的${slave.hColor}头发色彩相配。`;
+		return `${His}金属妆容与${his}的${hairColorCn(slave.hColor)}头发色彩相配。`;
 	} else if (slave.lipsTat === "permanent makeup") {
 		return `${His} 的脸看起来涂着非常厚重、性感的妆容，但仔细一看，这些妆容实际上是纹在脸上的。`;
 	} else {
@@ -73,40 +73,40 @@ App.Desc.eyes = function(slave, descType = DescType.NORMAL) {
 
 	if (getBestVision(slave) === 0) {
 		if (!hasAnyEyes(slave)) {
-			r += `${His} gaze is empty`;
+			r += `${His} 的目光空洞`;
 		} else if (getLeftEyeType(slave) === 2 && getRightEyeType(slave) === 2) {
-			r += `${He} has ${App.Desc.eyesColor(slave, "colored glass")}`;
+			r += `${He}有 ${App.Desc.eyesColor(slave, "colored glass")}`;
 		} else {
 			const HC = hasVisibleHeterochromia(slave) ? 1 : 0;
 			if (hasBothEyes(slave)) {
-				r += `${His} eyes are dull`;
+				r += `${His} 的眼睛黯淡无光`;
 			} else {
-				r += `${His} eye is dull`;
+				r += `${His} 的眼睛黯淡无光`;
 			}
 			if (descType === DescType.MARKET && V.PC.skill.medicine >= 50 || V.PC.skill.slaving >= 50) {
 				r += `, unfocused`;
 				if (HC) {
 					r += `, heterochromatic,`;
 				}
-				r += ` and clearly nonfunctional`;
+				r += `且显然无法运作`;
 			} else {
 				if (HC) {
 					r += `, heterochromatic,`;
 				}
-				r += ` and unfocused`;
+				r += `且目光涣散`;
 			}
 		}
 		r += `, `;
 		if (slave.fetish === Fetish.MINDBROKEN) {
-			r += `fitting for vacant expression constantly adorning ${his} face; ${he} 缺乏形成高阶思维的能力，完全依赖他人代为思考 ${him}.`;
+			r += `适合空洞表情的常驻装饰${his} 脸； ${he} 缺乏形成高阶思维的能力，完全依赖他人代为思考 ${him}.`;
 		} else if (slave.intelligence > 95) {
-			r += `but ${his} facial expressions reveal ${he} is incisive, quick, cunning; `;
+			r += `但 ${his} 表情揭示 ${he} 是敏锐、迅速、狡猾的； `;
 			if (slave.intelligence + slave.intelligenceImplant >= 130) {
-				r += `with ${his} education, ${he} is so far <span class="deepskyblue">beyond brilliant</span> that ${he} is nearly peerless. `;
+				r += `以${his}的学历，${he}<span class="deepskyblue">才华横溢</span>得几乎无人能及，${he}近乎无与伦比。 `;
 			} else if (slave.intelligence + slave.intelligenceImplant <= 95) {
-				r += `with ${his} miseducation, however, ${he} is merely <span class="orangered">highly intelligent.</span> `;
+				r += `然而，由于${his}所受的误人教育，${he}不过是<span class="orangered">非常聪明</span>。 `;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `${he} is both <span class="deepskyblue">brilliant</span> and `;
+				r += `${he} 既 <span class="deepskyblue">聪明绝顶</span> 又 `;
 				if (slave.intelligenceImplant >= 30) {
 					r += `well `;
 				}
@@ -114,127 +114,127 @@ App.Desc.eyes = function(slave, descType = DescType.NORMAL) {
 			} else if (slave.intelligenceImplant <= -15) {
 				// placeholder as this is a technical impossibility for now
 			} else {
-				r += `${he} is so <span class="deepskyblue">brilliant</span> that ${his} `;
+				r += `${he} 是如此 <span class="deepskyblue">聪明绝顶</span> 以至于 ${his} `;
 				if (slave.intelligenceImplant > 0) {
 					r += `meager`;
 				} else {
-					r += `lack of`;
+					r += `缺乏`;
 				}
-				r += ` education is unimportant. `;
+				r += `教育是不重要的。`;
 			}
 		} else if (slave.intelligence > 50) {
 			if (slave.intelligence + slave.intelligenceImplant > 95) {
-				r += `but ${his} facial expressions reveal ${he} is incisive, quick, cunning; with ${his} education, ${he} can be considered <span class="deepskyblue">brilliant.</span> `;
+				r += `但 ${his} 表情揭示 ${he} 是敏锐、机敏、狡猾；具有 ${his} 教育， ${he} 可以被认为是 <span class="deepskyblue">聪明绝顶</span> `;
 			} else if (slave.intelligence + slave.intelligenceImplant <= 50) {
-				r += `but ${his} face is alive with intelligence; with ${his} miseducation, however, ${he} performs merely <span class="orangered">above average.</span> `;
+				r += `但 ${his} 的面容充满智慧；具有 ${his} 错误教育，然而， ${he} 的表现仅仅是 <span class="orangered">高于平均水平</span> `;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `but ${his} face is alive with intelligence; ${he} is both <span class="deepskyblue">highly intelligent</span> and `;
+				r += `但 ${his} 的面容充满智慧； ${he} 既 <span class="deepskyblue">极其聪明</span> 又 `;
 				if (slave.intelligenceImplant >= 30) {
 					r += `well `;
 				}
 				r += `educated. `;
 			} else {
-				r += `but ${his} face is alive with intelligence; ${he} is so <span class="deepskyblue">highly intelligent</span> that ${his} `;
+				r += `但 ${his} 的面容充满智慧； ${he} 是如此 <span class="deepskyblue">高度聪明</span> 以至于 ${his} `;
 				if (slave.intelligenceImplant > 0) {
 					r += `meager`;
 				} else if (slave.intelligenceImplant <= -15) {
 					r += `miseducation`;
 				} else {
-					r += `lack of`;
+					r += `缺乏`;
 				}
-				r += ` education is unimportant. `;
+				r += `教育是不重要的。`;
 			}
 		} else if (slave.intelligence > 15) {
 			if (slave.intelligence + slave.intelligenceImplant > 50) {
-				r += `but ${his} face is alive with intelligence; with ${his} education, ${he} can be considered <span class="deepskyblue">highly intelligent.</span> `;
+				r += `但 ${his} 的面容充满智慧；具有 ${his} 教育， ${he}可以被认为 <span class="deepskyblue">高度聪明.</span>`;
 			} else if (slave.intelligence + slave.intelligenceImplant <= 15) {
-				r += `but ${his} facial expressions reveal ${his} cleverness; with ${his} miseducation, however, ${he} performs merely <span class="orangered">averagely.</span> `;
+				r += `但 ${his} 表情揭示 ${his} 聪明；与 ${his} 错误教育，然而， ${he}仅仅执行 <span class="orangered">一般.</span>`;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `but ${his} facial expressions reveal ${his} cleverness; ${he} is of <span class="deepskyblue">above average intelligence</span> and `;
+				r += `但 ${his} 表情揭示 ${his} 聪明； ${he}是高于平均水平的智力<span class="deepskyblue">高于平均水平的智力</span>和`;
 				if (slave.intelligenceImplant >= 30) {
 					r += `well `;
 				}
 				r += `educated. `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `but ${his} facial expressions reveal ${his} cleverness; ${he} is of <span class="deepskyblue">above average intelligence</span> despite ${his} miseducation. `;
+				r += `但 ${his} 表情揭示 ${his} 聪明； ${he}是高于平均水平的智力<span class="deepskyblue">高于平均水平的智力</span>尽管${his} 错误教育。 `;
 			} else {
-				r += `but ${his} facial expressions reveal ${his} cleverness; ${he} is of <span class="deepskyblue">above average intelligence</span> despite being undereducated. `;
+				r += `但 ${his} 表情揭示 ${his} 聪明； ${he}具有 <span class="deepskyblue">高于平均水平的智力</span> 尽管受教育程度不高。`;
 			}
 		} else if (slave.intelligence >= -15) {
 			if (slave.intelligence + slave.intelligenceImplant > 15) {
-				r += `but ${his} facial expressions reveal ${his} cleverness; with ${his} education, ${he} can be considered of <span class="deepskyblue">above average intelligence.</span> `;
+				r += `但 ${his} 表情揭示 ${his} 聪明；与 ${his} 教育， ${he}可以被认为具有 <span class="deepskyblue">高于平均水平的智力.</span>`;
 			} else if (slave.intelligence + slave.intelligenceImplant < -15) {
-				r += `but ${his} facial expressions reveal ${his} alertness; with ${his} miseducation, however, ${he} exhibits <span class="orangered">below average intelligence.</span> `;
+				r += `但 ${his} 表情揭示 ${his} 机警；带有 ${his} 错误教育，然而， ${he}表现出<span class="orangered">低于平均水平的智力。</span>`;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `but ${his} facial expressions reveal ${his} alertness; ${he} 智力中等，因为身为 `;
+				r += `但 ${his} 表情揭示 ${his} 机警； ${he} 智力中等，因为身为 `;
 				if (slave.intelligenceImplant >= 30) {
 					r += `well `;
 				}
 				r += `educated. `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `but ${his} facial expressions reveal ${his} alertness; ${he} is of average intelligence even with ${his} miseducation. `;
+				r += `但 ${his} 表情揭示 ${his} 机警； ${he} 的智力一般，即使有 ${his} 错误教育。 `;
 			} else {
-				r += `but ${his} facial expressions reveal ${his} alertness; ${he} 智力平平，且受教育不足。 `;
+				r += `但 ${his} 表情揭示 ${his} 机警； ${he} 智力平平，且受教育不足。 `;
 			}
 		} else if (slave.intelligence >= -50) {
 			if (slave.intelligence + slave.intelligenceImplant >= -15) {
-				r += `but ${his} facial expressions reveal ${his} alertness; with ${his} education, ${he} 可被视为智力中等。 `;
+				r += `但 ${his} 表情揭示 ${his} 机警；带有 ${his} 教育， ${he} 可被视为智力中等。 `;
 			} else if (slave.intelligence + slave.intelligenceImplant < -50) {
-				r += `but ${his} facial expressions reveal ${he} is rather dim; with ${his} miseducation, however, ${he} may as well be <span class="orangered">an idiot.</span> `;
+				r += `但 ${his} 表情揭示 ${he} 的智力有些低下；有 ${his} 错误教育，然而， ${he} 与其说是 <span class="orangered"> 一个聪明人。</span> `;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `but ${his} facial expressions reveal ${he} is rather dim; ${he} is of <span class="orangered">below average intelligence</span> despite having been `;
+				r += `但 ${his} 表情揭示 ${he} 相当昏暗； ${he} 的智力在 <span class="orangered"> 低于平均水平 </span> 尽管曾经接受过 `;
 				if (slave.intelligenceImplant >= 30) {
 					r += `thoroughly `;
 				}
 				r += `educated. `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `but ${his} facial expressions reveal ${he} is rather dim; ${he} is <span class="orangered">below average intelligence</span> before taking ${his} miseducation into account. `;
+				r += `但 ${his} 表情揭示 ${he} 相当昏暗； ${he} 的智力在 <span class="orangered"> 低于平均水平 </span> 在服用 <span class="orangered"> 之前 ${his} 误教育的因素考虑在内。`;
 			} else {
-				r += `but ${his} facial expressions reveal ${he} is rather dim; ${he} is of <span class="orangered">below average intelligence</span> and is poorly educated. `;
+				r += `但 ${his} 表情揭示 ${he} 相当昏暗； ${he} 的智力在 <span class="orangered"> 低于平均水平 </span> 并且受教育程度很差。`;
 			}
 		} else if (slave.intelligence >= -95) {
 			if (slave.intelligence + slave.intelligenceImplant >= -50) {
-				r += `but ${his} facial expressions reveal ${he} is rather dim; even with ${his} education, ${he} can only be considered of <span class="orangered">below average intelligence.</span> `;
+				r += `但 ${his} 表情揭示 ${he} 的智力有些低下；即使有 ${his} 教育， ${he}只能被认为<span class="orangered">低于平均水平的智力.</span>`;
 			} else if (slave.intelligence + slave.intelligenceImplant < -95) {
-				r += `but ${his} facial expressions reveal ${he} is as dull as ${his} eyes; with ${his} miseducation, however, ${he} may as well be <span class="orangered">a complete moron.</span> `;
+				r += `但 ${his} 表情揭示 ${he} 与……一样迟钝 ${his} 眼睛；带有 ${his} 错误教育，然而， ${he}也许可以称作<span class="orangered">一个彻头彻尾的傻瓜.</span>`;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `but ${his} facial expressions reveal ${he} is as dull as ${his} eyes; ${he} is <span class="orangered">quite stupid</span> despite having `;
+				r += `但 ${his} 表情揭示 ${he} 与……一样迟钝 ${his} 眼睛； ${he}尽管拥有<span class="orangered">相当愚蠢</span>`;
 				if (slave.intelligenceImplant >= 30) {
-					r += `an advanced`;
+					r += `先进的`;
 				} else {
 					r += `some`;
 				}
 				r += ` education. `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `but ${his} facial expressions reveal ${he} is as dull as ${his} eyes; ${he} is <span class="orangered">so stupid</span> ${his} miseducation had little effect. `;
+				r += `但 ${his} 表情揭示 ${he} 与……一样迟钝 ${his} 眼睛； ${he}是<span class="orangered">非常愚蠢</span>${his}错误的教育影响甚微。`;
 			} else {
-				r += `but ${his} facial expressions reveal ${he} is as dull as ${his} eyes; ${he} is <span class="orangered">quite stupid</span> and ignorant. `;
+				r += `但 ${his} 表情揭示 ${he} 与……一样迟钝 ${his} 眼睛； ${he}是<span class="orangered">相当愚蠢</span>且无知的。`;
 			}
 		} else {
-			r += `不过你怀疑即便这样也不会有太大差别 ${he} could see; `;
+			r += `不过你怀疑即便这样也不会有太大差别 ${he} 可以看到； `;
 			if (slave.intelligence + slave.intelligenceImplant >= -95) {
-				r += `even with ${his} education, ${he} is still <span class="orangered">really stupid.</span>`;
+				r += `即便有${his}的学历，${he}仍然<span class="orangered">非常愚蠢</span>。`;
 			} else if (slave.intelligence + slave.intelligenceImplant < -115) {
-				r += `with ${his} miseducation, ${he} may as well be <span class="orangered">brain dead</span> given how long it takes for ${him} to form a coherent thought. `;
+				r += `由于${his}所受的误人教育，${he}简直可以算是<span class="orangered">脑死亡</span>，因为${him}要花那么久才能形成一个连贯的想法。 `;
 			} else if (slave.intelligenceImplant > 0) {
-				r += `${he} is <span class="orangered">a moron,</span> 但不知怎的仍记得所受教育的基础内容。 `;
+				r += `${he} 是 <span class="orangered"> 个傻瓜，</span> 但不知怎的仍记得所受教育的基础内容。 `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `${he} is such <span class="orangered">a moron</span> that ${his} miseducation is completely unapparent. `;
+				r += `${he}是如此的<span class="orangered">蠢货</span>，以至于${his}所受的误人教育完全看不出来。 `;
 			} else {
-				r += `${he} is <span class="orangered">a moron,</span> and ignorant to boot. `;
+				r += `${he}是<span class="orangered">一个傻瓜,</span>而且极其无知。`;
 			}
 		}
 	} else {
 		if (slave.fetish === Fetish.MINDBROKEN) {
-			r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} dull and vacant; ${he} 缺乏进行高阶思维的能力。`;
+			r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"}迟钝而空洞；${he} 缺乏进行高阶思维的能力。`;
 		} else if (slave.intelligence > 95) {
-			r += `${His} ${App.Desc.eyeColor(slave)}-eyed gaze is incisive, quick, cunning; `;
+			r += `${His} ${App.Desc.eyeColor(slave)}目光敏锐、迅速而狡猾； `;
 			if (slave.intelligence + slave.intelligenceImplant >= 130) {
-				r += `with ${his} education, ${he} is so far <span class="deepskyblue">beyond brilliant</span> that ${he} is nearly peerless. `;
+				r += `以${his}的学历，${he}<span class="deepskyblue">才华横溢</span>得几乎无人能及，${he}近乎无与伦比。 `;
 			} else if (slave.intelligence + slave.intelligenceImplant <= 95) {
-				r += `with ${his} miseducation, however, ${he} is merely <span class="orangered">highly intelligent.</span> `;
+				r += `然而，由于${his}所受的误人教育，${he}不过是<span class="orangered">非常聪明</span>。 `;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `${he} is both <span class="deepskyblue">brilliant</span> and `;
+				r += `${he} 既 <span class="deepskyblue">聪明绝顶</span> 又 `;
 				if (slave.intelligenceImplant >= 30) {
 					r += `well `;
 				}
@@ -242,118 +242,118 @@ App.Desc.eyes = function(slave, descType = DescType.NORMAL) {
 			} else if (slave.intelligenceImplant <= -15) {
 				// placeholder as this is a technical impossibility for now
 			} else {
-				r += `${he} is so <span class="deepskyblue">brilliant</span> that ${his} `;
+				r += `${he} 是如此 <span class="deepskyblue">聪明绝顶</span> 以至于 ${his} `;
 				if (slave.intelligenceImplant > 0) {
 					r += `meager`;
 				} else {
-					r += `lack of`;
+					r += `缺乏`;
 				}
-				r += ` education is unimportant. `;
+				r += `教育是不重要的。`;
 			}
 		} else if (slave.intelligence > 50) {
 			if (slave.intelligence + slave.intelligenceImplant > 95) {
-				r += `${His} ${App.Desc.eyeColor(slave)}-eyed gaze is incisive, quick, cunning; with ${his} education, ${he} can be considered <span class="deepskyblue">brilliant.</span> `;
+				r += `${His} ${App.Desc.eyeColor(slave)}目光敏锐、迅速而狡猾；凭借 ${his} 教育，${he} 可以被认为是 <span class="deepskyblue">聪明绝顶</span> `;
 			} else if (slave.intelligence + slave.intelligenceImplant <= 50) {
-				r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} alive with intelligence; with ${his} miseducation, however, ${he} performs merely <span class="orangered">above average.</span> `;
+				r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} 充满智慧；充满 ${his} 错误教育，然而， ${he} 的表现仅仅是 <span class="orangered">高于平均水平</span> `;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} alive with intelligence; ${he} is both <span class="deepskyblue">highly intelligent</span> and `;
+				r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} 充满智慧； ${he} 既 <span class="deepskyblue">极其聪明</span> 又 `;
 				if (slave.intelligenceImplant >= 30) {
 					r += `well `;
 				}
 				r += `educated. `;
 			} else {
-				r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} alive with intelligence; ${he} is so <span class="deepskyblue">highly intelligent</span> that ${his} `;
+				r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} 充满智慧； ${he} 是如此 <span class="deepskyblue">高度聪明</span> 以至于 ${his} `;
 				if (slave.intelligenceImplant > 0) {
 					r += `meager`;
 				} else if (slave.intelligenceImplant <= -15) {
 					r += `miseducation`;
 				} else {
-					r += `lack of`;
+					r += `缺乏`;
 				}
-				r += ` education is unimportant. `;
+				r += `教育是不重要的。`;
 			}
 		} else if (slave.intelligence > 15) {
 			r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} `;
 			if (slave.intelligence + slave.intelligenceImplant > 50) {
-				r += `alive with intelligence; with ${his} education, ${he} can be considered <span class="deepskyblue">highly intelligent.</span> `;
+				r += `充满智慧；带有 ${his} 教育， ${he}可以被认为 <span class="deepskyblue">高度聪明.</span>`;
 			} else if (slave.intelligence + slave.intelligenceImplant <= 15) {
-				r += `clever; with ${his} miseducation, however, ${he} performs merely <span class="orangered">averagely.</span> `;
+				r += `聪明；带有 ${his} 错误教育，然而， ${he}仅仅执行 <span class="orangered">一般.</span>`;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `clever; ${he} is of <span class="deepskyblue">above average intelligence</span> and `;
+				r += `聪明； ${he}是高于平均水平的智力<span class="deepskyblue">高于平均水平的智力</span>和`;
 				if (slave.intelligenceImplant >= 30) {
 					r += `well `;
 				}
 				r += `educated. `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `clever; ${he} is of <span class="deepskyblue">above average intelligence</span> despite ${his} miseducation. `;
+				r += `聪明； ${he}是高于平均水平的智力<span class="deepskyblue">高于平均水平的智力</span>尽管${his} 错误教育。 `;
 			} else {
-				r += `clever; ${he} is of <span class="deepskyblue">above average intelligence</span> despite being undereducated. `;
+				r += `聪明； ${he}具有 <span class="deepskyblue">高于平均水平的智力</span> 尽管受教育程度不高。`;
 			}
 		} else if (slave.intelligence >= -15) {
 			r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} `;
 			if (slave.intelligence + slave.intelligenceImplant > 15) {
-				r += `clever; with ${his} education, ${he} can be considered of <span class="deepskyblue">above average intelligence.</span> `;
+				r += `聪明；带有 ${his} 教育， ${he}可以被认为具有 <span class="deepskyblue">高于平均水平的智力.</span>`;
 			} else if (slave.intelligence + slave.intelligenceImplant < -15) {
-				r += `alert; with ${his} miseducation, however, ${he} exhibits <span class="orangered">below average intelligence.</span> `;
+				r += `警觉；带有 ${his} 错误教育，然而， ${he}表现出<span class="orangered">低于平均水平的智力。</span>`;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `alert; ${he} 智力中等，因为身为 `;
+				r += `警觉； ${he} 智力中等，因为身为 `;
 				if (slave.intelligenceImplant >= 30) {
 					r += `well `;
 				}
 				r += `educated. `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `alert; ${he} is of average intelligence even with ${his} miseducation. `;
+				r += `警觉； ${he} 的智力一般，即使有 ${his} 错误教育。 `;
 			} else {
-				r += `alert; ${he} 智力平平，且受教育不足。 `;
+				r += `警觉； ${he} 智力平平，且受教育不足。 `;
 			}
 		} else if (slave.intelligence >= -50) {
 			r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} `;
 			if (slave.intelligence + slave.intelligenceImplant >= -15) {
-				r += `alert; with ${his} education, ${he} 可被视为智力中等。 `;
+				r += `警觉；带有 ${his} 教育， ${he} 可被视为智力中等。 `;
 			} else if (slave.intelligence + slave.intelligenceImplant < -50) {
-				r += `dim; with ${his} miseducation, however, ${he} may as well be <span class="orangered">an idiot.</span> `;
+				r += `昏暗；带有 ${his} 错误教育，然而， ${he} 与其说是 <span class="orangered"> 一个聪明人。</span> `;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `dim; ${he} is of <span class="orangered">below average intelligence</span> despite having been `;
+				r += `昏暗； ${he} 的智力在 <span class="orangered"> 低于平均水平 </span> 尽管曾经接受过 `;
 				if (slave.intelligenceImplant >= 30) {
 					r += `thoroughly `;
 				}
 				r += `educated. `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `dim; ${he} is <span class="orangered">below average intelligence</span> before taking ${his} miseducation into account. `;
+				r += `昏暗； ${he} 的智力在 <span class="orangered"> 低于平均水平 </span> 在服用 <span class="orangered"> 之前 ${his} 误教育的因素考虑在内。`;
 			} else {
-				r += `dim; ${he} is of <span class="orangered">below average intelligence</span> and is poorly educated. `;
+				r += `昏暗； ${he} 的智力在 <span class="orangered"> 低于平均水平 </span> 并且受教育程度很差。`;
 			}
 		} else if (slave.intelligence >= -95) {
 			r += `${His} ${App.Desc.eyesColor(slave, "", "eye", "eyes", false)} ${hasBothEyes(slave) ? "are" : "is"} `;
 			if (slave.intelligence + slave.intelligenceImplant >= -50) {
-				r += `dim; even with ${his} education, ${he} can only be considered of <span class="orangered">below average intelligence.</span> `;
+				r += `昏暗；即使有 ${his} 教育， ${he}只能被认为<span class="orangered">低于平均水平的智力.</span>`;
 			} else if (slave.intelligence + slave.intelligenceImplant < -95) {
-				r += `dull; with ${his} miseducation, however, ${he} may as well be <span class="orangered">a complete moron.</span> `;
+				r += `暗淡；带有 ${his} 错误教育，然而， ${he}也许可以称作<span class="orangered">一个彻头彻尾的傻瓜.</span>`;
 			} else if (slave.intelligenceImplant >= 15) {
-				r += `dull; ${he} is <span class="orangered">quite stupid</span> despite having `;
+				r += `暗淡； ${he}尽管拥有<span class="orangered">相当愚蠢</span>`;
 				if (slave.intelligenceImplant >= 30) {
-					r += `an advanced`;
+					r += `先进的`;
 				} else {
 					r += `some`;
 				}
 				r += ` education. `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `dull; ${he} is <span class="orangered">so stupid</span> ${his} miseducation had little effect. `;
+				r += `暗淡； ${he}是<span class="orangered">非常愚蠢</span>${his}错误的教育影响甚微。`;
 			} else {
-				r += `dull; ${he} is <span class="orangered">quite stupid</span> and ignorant. `;
+				r += `暗淡； ${he}是<span class="orangered">相当愚蠢</span>且无知的。`;
 			}
 		} else {
-			r += `${His} ${App.Desc.eyeColor(slave)}-eyed gaze betrays near-total insensibility; `;
+			r += `${His} ${App.Desc.eyeColor(slave)}目光透露出近乎完全的麻木； `;
 			if (slave.intelligence + slave.intelligenceImplant >= -95) {
-				r += `even with ${his} education, ${he} is still <span class="orangered">really stupid.</span> `;
+				r += `即便有${his}的学历，${he}仍然<span class="orangered">非常愚蠢</span>。 `;
 			} else if (slave.intelligence + slave.intelligenceImplant < -115) {
-				r += `with ${his} miseducation, ${he} may as well be <span class="orangered">brain dead</span> given how long it takes for ${him} to form a coherent thought. `;
+				r += `由于${his}所受的误人教育，${he}简直可以算是<span class="orangered">脑死亡</span>，因为${him}要花那么久才能形成一个连贯的想法。 `;
 			} else if (slave.intelligenceImplant > 0) {
-				r += `${he} is <span class="orangered">a moron,</span> 但不知怎的仍记得所受教育的基础内容。 `;
+				r += `${he} 是 <span class="orangered"> 个傻瓜，</span> 但不知怎的仍记得所受教育的基础内容。 `;
 			} else if (slave.intelligenceImplant <= -15) {
-				r += `${he} is such <span class="orangered">a moron</span> that ${his} miseducation is completely unapparent. `;
+				r += `${he}是如此的<span class="orangered">蠢货</span>，以至于${his}所受的误人教育完全看不出来。 `;
 			} else {
-				r += `${he} is <span class="orangered">a moron,</span> and ignorant to boot. `;
+				r += `${he}是<span class="orangered">一个傻瓜,</span>而且极其无知。`;
 			}
 		}
 	}
@@ -365,7 +365,7 @@ App.Desc.eyes = function(slave, descType = DescType.NORMAL) {
  * @returns {string} Slave's age and health
  */
 App.Desc.ageAndHealth = function(slave) {
-	"use strict";
+	"使用严格模式";
 	const H = slave.health;
 	const {
 		he, him, his, He, boy, woman
@@ -377,11 +377,11 @@ App.Desc.ageAndHealth = function(slave) {
 	let birthday = "";
 	if (V.seeAge !== 0) {
 		if (slave.birthWeek === 51) {
-			birthday = `; ${his} birthday is next week`;
+			birthday = `; ${his}生日是在下周`;
 		} else if (slave.birthWeek === 0) {
-			birthday = `; ${his} birthday was this past week`;
+			birthday = `; ${his}生日是在上周`;
 		} else {
-			birthday = `; ${his} birthday is in ${52 - slave.birthWeek} weeks`;
+			birthday = `; ${his}生日在 ${52 - slave.birthWeek}周后`;
 		}
 	}
 
@@ -425,7 +425,7 @@ App.Desc.ageAndHealth = function(slave) {
 
 			if (H.longDamage > 5) {
 				if (H.shortDamage > 5 && H.condition >= 0) {
-					and = `and `;
+					and = `并且`;
 				}
 
 				if (H.longDamage >= 70) {
@@ -441,7 +441,7 @@ App.Desc.ageAndHealth = function(slave) {
 
 			if (H.condition < 0) {
 				if (H.shortDamage > 5 || H.longDamage > 5) {
-					and = `and `;
+					and = `并且`;
 				}
 
 				if (H.condition < -80 && H.shortDamage !== 0 && H.longDamage !== 0) {
@@ -488,7 +488,7 @@ App.Desc.ageAndHealth = function(slave) {
 		} else if (slave.birthWeek >= 52 && V.seeAge) {
 			r += `本周就要满${age}岁了，`;
 		} else if (slave.actualAge < 3) {
-			r += `is an infant, only `;
+			r += `是一名婴儿，只有 `;
 			if (V.showAgeDetail) {
 				if (slave.actualAge === 0) {
 					r += `${0 + V.week - slave.weekAcquired} 周大${birthday}。 `;
@@ -507,7 +507,7 @@ App.Desc.ageAndHealth = function(slave) {
 				}
 			}
 		} else if (slave.actualAge < 5) {
-			r += `is a toddler, `;
+			r += `是一名幼儿， `;
 			if (V.showAgeDetail) {
 				r += `${num(slave.actualAge)}岁${birthday}。 `;
 			} else {
@@ -521,7 +521,7 @@ App.Desc.ageAndHealth = function(slave) {
 				r += `只有${num(slave.actualAge)}岁。`;
 			}
 		} else if (slave.actualAge < 16) {
-			r += `is almost a child, `;
+			r += `几乎是个孩子， `;
 			if (V.showAgeDetail) {
 				r += `${num(slave.actualAge)}岁${birthday}。 `;
 			} else {
@@ -568,9 +568,9 @@ App.Desc.ageAndHealth = function(slave) {
 				r += `在 ${num(slave.actualAge)} 岁时${birthday}。`;
 			} else {
 				if (slave.actualAge < 50) {
-					r += `in ${his} forties. `;
+					r += `处于${his}四十多岁。 `;
 				} else if (slave.actualAge < 60) {
-					r += `in ${his} fifties. `;
+					r += `处于${his}五十多岁。 `;
 				} else if (slave.actualAge < 70) {
 					r += `对奴隶而言极其年老，已是 ${his} 六十多岁。`;
 				} else if (slave.actualAge < 80) {
@@ -623,13 +623,13 @@ App.Desc.ageAndHealth = function(slave) {
 			}
 			r += ` ${He} 看起来 ${slave.visualAge} 岁，而且 ${he} `;
 			if (slave.visualAge <= 8) {
-				r += `已诱发<span class="orange">NCS</span>，无论${he}活多久，都将永远拥有${bodyNCS}的身体。`;
+				r += `已诱发<span class="orange">神经丛刺激</span>，无论${he}活多久，都将永远拥有${bodyNCS}的身体。`;
 			} else if (slave.visualAge < 13) {
 				r += `已诱导<span class="orange">NCS</span>，并将在${his}的余生中拥有${bodyNCS}的身体。`;
 			} else if (slave.visualAge < 20) {
 				r += `目前${his}仍然拥有青少年的身体，但随着${his} <span class="orange">NCS,</span> ${he}，${boy}的年龄最终会退化，看起来又像一个小${boy}。`;
 			} else {
-				r += `仍有着成年人的身体，但 ${his} <span class="orange">NCS</span> 有 `;
+				r += `仍有着成年人的身体，但 ${his}<span class="orange">NCS</span> 有`;
 				if (slave.physicalAge - slave.visualAge <= 5) {
 					r += `尚未真正开始让${his}的外表年轻化。`;
 				} else if (slave.physicalAge - slave.visualAge <= 10) {
@@ -637,7 +637,7 @@ App.Desc.ageAndHealth = function(slave) {
 				} else if (slave.physicalAge - slave.visualAge <= 20) {
 					r += `显然帮助${his}减去了十多岁的年龄。 `;
 				} else {
-					r += `intensely youthened ${him}. `;
+					r += `被强烈年轻化了${him}。 `;
 				}
 			}
 		} else if (slave.physicalAge !== slave.visualAge) {
@@ -646,7 +646,7 @@ App.Desc.ageAndHealth = function(slave) {
 				if (V.geneticMappingUpgrade > 0) {
 					r += `由于${his}的幼态特征，`;
 				} else {
-					r += `Oddly enough, `;
+					r += `奇怪的是， `;
 				}
 				r += `${he} 仍然像一位大约 ${slave.visualAge} 岁的年轻 ${boy}。`;
 				neoteny = true;
@@ -674,7 +674,7 @@ App.Desc.ageAndHealth = function(slave) {
 					} else if (slave.visualAge < 30) {
 						r += `就像${he}还在${his}二十几岁的时候一样。`;
 					} else if (slave.visualAge < 35) {
-						r += `barely thirty. `;
+						r += `才三十出头。 `;
 					} else if (slave.visualAge < 40) {
 						r += `仍处于${his}三十多岁。`;
 					} else if (slave.visualAge < 45) {
@@ -682,23 +682,23 @@ App.Desc.ageAndHealth = function(slave) {
 					} else if (slave.visualAge < 50) {
 						r += `仍然停留在${his}四十多岁。`;
 					} else if (slave.visualAge < 55) {
-						r += `barely fifty. `;
+						r += `勉强五十。`;
 					} else if (slave.visualAge < 60) {
 						r += `仍然停留在${his}五十多岁。`;
 					} else if (slave.visualAge < 65) {
-						r += `barely sixty. `;
+						r += `勉强六十。`;
 					} else if (slave.visualAge < 70) {
 						r += `仍处于${his}六十多岁。 `;
 					} else if (slave.visualAge < 75) {
-						r += `barely seventy. `;
+						r += `勉强七十。`;
 					} else if (slave.visualAge < 80) {
 						r += `仍处于${his}七十多岁。 `;
 					} else if (slave.visualAge < 85) {
-						r += `barely eighty. `;
+						r += `勉强八十。`;
 					} else if (slave.visualAge < 90) {
 						r += `仍然停留在${his}八十多岁。`;
 					} else if (slave.visualAge < 95) {
-						r += `barely ninety. `;
+						r += `勉强九十。`;
 					} else if (slave.visualAge < 100) {
 						r += `仍然停留在${his}九十多岁。`;
 					} else {
@@ -710,35 +710,35 @@ App.Desc.ageAndHealth = function(slave) {
 					} else if (slave.visualAge < 20) {
 						r += `像个刚成年的成年人。`;
 					} else if (slave.visualAge < 25) {
-						r += `just over twenty. `;
+						r += `刚刚超过二十。`;
 					} else if (slave.visualAge < 30) {
-						r += `nearly thirty. `;
+						r += `将近三十。`;
 					} else if (slave.visualAge < 35) {
-						r += `just over thirty. `;
+						r += `刚过三十。 `;
 					} else if (slave.visualAge < 40) {
-						r += `nearly forty. `;
+						r += `快四十了。 `;
 					} else if (slave.visualAge < 45) {
-						r += `just over forty. `;
+						r += `刚过四十。 `;
 					} else if (slave.visualAge < 50) {
-						r += `nearly fifty. `;
+						r += `快五十了。 `;
 					} else if (slave.visualAge < 55) {
-						r += `just over fifty. `;
+						r += `刚过五十。 `;
 					} else if (slave.visualAge < 60) {
-						r += `nearly sixty. `;
+						r += `快六十了。 `;
 					} else if (slave.visualAge < 65) {
-						r += `just over sixty. `;
+						r += `刚过六十。 `;
 					} else if (slave.visualAge < 70) {
-						r += `nearly seventy. `;
+						r += `快七十了。 `;
 					} else if (slave.visualAge < 75) {
-						r += `just over seventy. `;
+						r += `刚刚超过七十。 `;
 					} else if (slave.visualAge < 80) {
-						r += `nearly eighty. `;
+						r += `将近八十。 `;
 					} else if (slave.visualAge < 85) {
-						r += `just over eighty. `;
+						r += `刚刚超过八十。 `;
 					} else if (slave.visualAge < 90) {
-						r += `nearly ninety. `;
+						r += `将近九十。 `;
 					} else if (slave.visualAge < 95) {
-						r += `just over ninety. `;
+						r += `刚刚超过九十。 `;
 					} else {
 						r += `一个古老的${slave.visualAge}。 `;
 					}
@@ -749,7 +749,7 @@ App.Desc.ageAndHealth = function(slave) {
 			}
 		}
 	} else {
-		r += `Fuckdoll没有外部迹象显示${his}的健康状况或年龄，但当查询时，${his}的系统报告说${he}是`;
+		r += `性爱玩偶没有外部迹象显示${his}的健康状况或年龄，但当查询时，${his}的系统报告说${he}是`;
 		if (H.health < -90) {
 			r += `<span class="red">健康状况极其糟糕，</span>`;
 		} else if (H.health < -50) {
@@ -847,7 +847,7 @@ App.Desc.mods = function(slave, surface) {
  * @returns {string} Description of slave's limbs
  */
 App.Desc.limbs = function(slave) {
-	"use strict";
+	"使用严格模式";
 	let r = ``;
 	const {
 		he, his, He, him
@@ -931,13 +931,13 @@ App.Desc.limbs = function(slave) {
 		if (slave.am p === -1) {
 			r += `${slave.slaveName}是一名<span class="pink">四肢截肢者,</span>但${he}配备了现代义肢，使${him}能够过上相对正常的生活。`;
 		} else if (slave.am p === -2) {
-			r += `${slave.slaveName} 是一名 <span class="pink">四肢截肢者，</span> 但 ${he} 装备了为性行为定制的 P-Limbs。${His} 的指尖可以振动，${his} 的手指关节经过设计以防止夹伤，而 ${his} 的手可以释放润滑剂。`;
+			r += `${slave.slaveName} 是一名 <span class="pink">四肢截肢者，</span> 但 ${he}装备了为性行为定制的阴茎-阴部肢体。${His} 的指尖可以振动，${his} 的手指关节经过设计以防止夹伤，而 ${his} 的手可以释放润滑剂。`;
 		} else if (slave.am p === -3) {
-			r += `${slave.slaveName} 是一名 <span class="pink">四肢截肢者，</span> 但 ${he} 装备了外观自然的 P-Limbs。它们覆盖着一种非常接近真实 ${slave.skin} 皮肤的材料，伺服系统也进行了降噪处理。`;
+			r += `${slave.slaveName} 是一名 <span class="pink">四肢截肢者，</span> 但 ${he} 装备了外观自然的机械义肢。它们覆盖着一种非常接近真实 ${slave.skin} 皮肤的材料，伺服系统也进行了降噪处理。`;
 		} else if (slave.am p === -4) {
 			r += `${slave.slaveName}是一名<span class="pink">四肢截肢者，</span>但${he}装备了为战斗定制的P肢。它们经过硬化、强化，反应更灵敏，并且暗藏电击指节和可伸展的前臂刀刃。`;
 		} else if (slave.am p === -5) {
-			r += `${slave.slaveName} 是一名 <span class="pink">四肢截肢者，</span> 但 ${he} 装备了先进的赛博义肢 P-Limbs。这是战斗效能与愉悦工具的终极融合，能够执行多种功能。它们可以通过 ${his} 振动的手增强性体验，并通过坚硬而灵活的人造肌肉提高 ${his} 的战斗技能。它们还拥有先进的仿生皮肤，能够发送电脉冲，从而产生刺激或极端疼痛。`;
+			r += `${slave.slaveName} 是一名 <span class="pink">四肢截肢者，</span> 但 ${he} 装备了先进的赛博义肢。这是战斗效能与愉悦工具的终极融合，能够执行多种功能。它们可以通过 ${his} 振动的手增强性体验，并通过坚硬而灵活的人造肌肉提高 ${his} 的战斗技能。它们还拥有先进的仿生皮肤，能够发送电脉冲，从而产生刺激或极端疼痛。`;
 		} else if (slave.am p > 0) {
 			r += `${slave.slaveName} 是 <span class="pink"> 四肢截肢者，</span> 这让 ${him} 成了一个方便的仅躯干性玩具。`;
 		} else {
@@ -956,19 +956,19 @@ App.Desc.limbs = function(slave) {
 		if (!hasAnyArms(slave)) {
 			r += `${his} 的双臂 `;
 		} else if (!hasLeftArm(slave)) {
-			r += `${his} left arm `;
+			r += `${his} 左臂 `;
 		} else if (!hasRightArm(slave)) {
-			r += `${his} right arm `;
+			r += `${his} 右臂 `;
 		}
 		if ((!hasBothArms(slave)) && (!hasBothLegs(slave))) {
-			r += `and `;
+			r += `并且`;
 		}
 		if (!hasAnyLegs(slave)) {
 			r += `${his} 的双腿 `;
 		} else if (!hasLeftLeg(slave)) {
-			r += `${his} left leg `;
+			r += `${his} 左腿 `;
 		} else if (!hasRightLeg(slave)) {
-			r += `${his} right leg `;
+			r += `${his} 右腿 `;
 		}
 		if (((hasAnyArms(slave)) && (hasBothLegs(slave))) || ((hasBothArms(slave)) && (hasAnyLegs(slave)))) {
 			r += `已经变成了一截残肢。`;
@@ -1026,7 +1026,7 @@ App.Desc.inscrip = function(slave) {
  */
 App.Desc.oppositeSides = function(surface) {
 	let parts = {};
-	if (["ear", "cheek", "shoulder", "breast", "upper arm", "lower arm", "hand", "wrist", "testicle", "buttock", "thigh", "calf", "ankle", "foot"].includes(surface) || surface.startsWith("left ") || surface.startsWith("right ")) {
+	if (["ear", "cheek", "shoulder", "breast", "上臂", "下臂", "hand", "wrist", "testicle", "buttock", "thigh", "calf", "ankle", "foot"].includes(surface) || surface.startsWith("left ") || surface.startsWith("right ")) {
 		// set up a left part and a right to check for a mirror brand or marking
 		if (surface.startsWith("left ") || surface.startsWith("right ")) {
 			// find root word
@@ -1064,26 +1064,26 @@ App.Desc.extraMarks = function(slave, markType) {
 	if (["brand", "scar"].includes(markType)) {
 		for (const bodyPart of slaveMarks) {
 			if (![
-				"left ear", "right ear",
-				"left cheek", "right cheek",
+				"左耳", "右耳",
+				"左脸颊", "右脸颊",
 				"lips", "neck",
-				"left shoulder", "right shoulder",
-				"left breast", "right breast",
-				"left upper arm", "right upper arm",
-				"left lower arm", "right lower arm",
-				"left hand", "right hand",
-				"left wrist", "right wrist",
-				"back", "lower back",
+				"左肩", "右肩",
+				"左胸", "右胸",
+				"左上臂", "右上臂",
+				"左下臂", "右下臂",
+				"左手", "右手",
+				"左腕", "右腕",
+				"back", "下背部",
 				"penis",
-				"left testicle", "right testicle",
-				"pubic mound",
+				"左睾丸", "右睾丸",
+				"阴阜",
 				"belly",
-				"left buttock", "right buttock",
+				"左臀部", "右臀部",
 				"anus", "asshole",
-				"left thigh", "right thigh",
-				"left calf", "right calf",
-				"left ankle", "right ankle",
-				"left foot", "right foot"
+				"左大腿", "右大腿",
+				"左小腿", "右小腿",
+				"左脚踝", "右脚踝",
+				"左脚", "右脚"
 			].includes(bodyPart)) {
 				extras[bodyPart] = slave[markType][bodyPart];
 			}
@@ -1115,23 +1115,23 @@ App.Desc.shortLimbs = function(slave) {
 			case 2:
 				return limb + "P-Limb ";
 			case 3:
-				return limb + "Sex P-Limb ";
+				return limb + "性能力肢体 ";
 			case 4:
-				return limb + "Beauty P-Limb ";
+				return limb + "魅力肢体 ";
 			case 5:
-				return limb + "Combat P-Limb ";
+				return limb + "战斗肢体 ";
 			case 6:
-				return limb + "Cyber P-Limb ";
+				return limb + "赛博 P-Limb ";
 			case 7:
 				return limb + "Quad-Feline ";
 			case 8:
 				return limb + "Quad-Canine ";
 			case 9:
-				return limb + "Combat Feline ";
+				return limb + "战斗猫 ";
 			case 10:
-				return limb + "Combat Canine ";
+				return limb + "战斗犬 ";
 			default:
-				return "unknown ID: " + id;
+				return "未知 ID: " + id;
 		}
 	}
 
@@ -1179,13 +1179,13 @@ App.Desc.longLimbs = function(slave) {
 			r += "Amputee. ";
 			break;
 		case 2:
-			r += "Double Amputee. ";
+			r += "双截肢。 ";
 			break;
 		case 3:
-			r += "Triple Amputee. ";
+			r += "三截肢。 ";
 			break;
 		case 4:
-			r += "Quadruple Amputee. ";
+			r += "四截肢。 ";
 			break;
 	}
 
@@ -1260,35 +1260,35 @@ App.Desc.longLimbs = function(slave) {
 					r += "cyber ";
 					break;
 				case 7:
-					r += "quadruped feline ";
+					r += "四足猫 ";
 					break;
 				case 8:
-					r += "quadruped canine ";
+					r += "四足犬类 ";
 					break;
 				case 9:
-					r += "feline combat ";
+					r += "猫科战斗 ";
 					break;
 				case 10:
-					r += "canine combat ";
+					r += "犬科战斗 ";
 					break;
 				case 11:
-					r += "quadruped bovine ";
+					r += "四足牛科 ";
 					break;
 				case 12:
-					r += "quadruped vulpine ";
+					r += "四足狐类 ";
 					break;
 				case 13:
-					r += "quadruped equine ";
+					r += "四足马科 ";
 					break;
 			}
 			if (count > 1) {
-				r += "prosthetic limbs. ";
+				r += "义肢。 ";
 			} else {
-				r += "prosthetic limb. ";
+				r += "义肢。 ";
 			}
 		} else {
 			// only reachable with count > 1
-			r += "mixed prosthetic limbs. ";
+			r += "混合义肢。 ";
 		}
 	}
 
@@ -1312,130 +1312,130 @@ App.Desc.sexualHistory = function(slave) {
 	const {He, he, His, his} = getPronouns(slave);
 	const weeksOwned = V.week - slave.weekAcquired;
 
-	let r = `${He} has been with you `;
+	let r = `${He} 一直和你在一起 `;
 	if (slave.weekAcquired <= 0) {
-		r += `since before you owned the arcology, `;
+		r += `自你拥有这座生态建筑之前起，`;
 	} else if (slave.weekAcquired === 1) {
 		r += `自从你首次控制这座生态建筑以来, `;
 	} else {
-		r += `for ${years(Math.max(weeksOwned, 1))}, `;
+		r += `为 ${years(Math.max(weeksOwned, 1))}, `;
 	}
 
 	const sexTypes = ["mammary", "vaginal", "anal", "penetrative", "oral", "bestiality", "publicUse"];
 	const totalSex = sexTypes.reduce((res, el) => res += slave.counter[el], 0);
 	if (totalSex > 0) {
-		r += `and has been fucked about ${num(totalSex)} times, including `;
+		r += `而且已被操了${num(totalSex)}次，包括`;
 		const sexNames = {
-			mammary: "mammary",
-			vaginal: "vanilla",
-			anal: "anal",
-			penetrative: "penetrating",
-			oral: "oral",
-			bestiality: "bestial",
-			publicUse: "citizen",
+			mammary: "乳交",
+			vaginal: "阴道性交",
+			anal: "肛交",
+			penetrative: "插入",
+			oral: "口交",
+			bestiality: "兽交",
+			publicUse: "市民",
 		};
 		r += sexTypes.filter((t) => slave.counter[t] > 0)
 			.map((t) => `${num(slave.counter[t])} ${sexNames[t]}`)
-			.reduce((res, ch, i, arr) => res + (i === arr.length - 1 ? ' and ' : ', ') + ch);
-		r += ` sexual encounters. `;
+			.reduce((res, ch, i, arr) => res + (i === arr.length - 1 ? ' 和 ' : ', ') + ch);
+		r += `性经历。 `;
 	} else {
-		r += `且几乎没有或完全没有性经验 ${slave.weekAcquired > 0 ? "as your slave" : "in your new arcology"} yet. `;
+		r += `且几乎没有或完全没有性经验 ${slave.weekAcquired > 0 ? "as your slave" : "在你的新生态建筑里"} 还未。 `;
 	}
 
 	if (weeksOwned > 0) {
 		const sexDescriptions = {
-			mammary: `${he}'s put ${his} tits to work`,
-			vaginal: `${his} pussy has been fucked`,
-			anal: `${he}'s been buttfucked`,
-			penetrative: `${he}'s pounded a hole`,
-			oral: `${he}'s sucked something off`,
-			bestiality: `${he}'s fucked an animal`,
-			publicUse: `${he}'s fucked one of your citizens`,
+			mammary: `${he} 把 ${his} 的胸部派上了用场`,
+			vaginal: `${his} 的阴道被操过`,
+			anal: `${he} 被肛交过`,
+			penetrative: `${he} 把某物捅出了一个洞`,
+			oral: `${he} 吸过某物`,
+			bestiality: `${he} 跟动物发生了关系`,
+			publicUse: `${he} 跟你的市民发生了关系`,
 		};
 		const getSexTypeScaled = (t) => slave.counter[t] * ((t === "oral") ? 0.5 : 1.0);
 		const biggestSexType = sexTypes.reduce((res, el) => (getSexTypeScaled(el) > getSexTypeScaled(res)) ? el : res);
 		const frequency = (weeksOwned * 112) / slave.counter[biggestSexType];
 		if (frequency < 4.5) {
-			r += `Remarkably, this means ${sexDescriptions[biggestSexType]} `;
+			r += `令人惊讶的是，这意味着 ${sexDescriptions[biggestSexType]} `;
 			if (frequency < 1) {
-				r += `more than once every hour `;
+				r += `每小时不止一次 `;
 			} else if (frequency < 1.5) {
-				r += `about once every hour `;
+				r += `大约每小时一次 `;
 			} else {
-				r += `about once every ${num(Math.round(frequency), true)} hours `;
+				r += `大约每 ${num(Math.round(frequency), true)} 小时 `;
 			}
-			r += `${he}'s spent awake. `;
+			r += `${he} 保持清醒。 `;
 		}
 	}
 
 	if (slave.counter.reHymen > 0) {
-		r += `${His} hymen has been regenerated ${numberWithPluralOne(slave.counter.reHymen, "time")}. `;
+		r += `${His} 的处女膜已经再生了 ${numberWithPluralOne(slave.counter.reHymen, "time")} 次。 `;
 	}
 
 	if (slave.lactation > 0 && slave.counter.milk < 20) {
 		r += `${He} 已产出少量乳汁`;
 		if (slave.counter.cum > 0) {
-			r += ` and about ${num(slave.counter.cum)} deciliters of cum`;
+			r += `以及大约 ${num(slave.counter.cum)} 分升的精液`;
 		}
 		r += `. `;
 	} else if (slave.counter.milk > 1) {
-		r += `${He} has given about ${num(slave.counter.milk)} liters of milk`;
+		r += `${He} 已经产出了大约 ${num(slave.counter.milk)} 升乳汁`;
 		if (slave.counter.cum > 0) {
-			r += ` and about ${num(slave.counter.cum)} deciliters of cum`;
+			r += `以及大约 ${num(slave.counter.cum)} 分升的精液`;
 		}
 		r += `. `;
 	}
 
 	if (slave.counter.birthsTotal > 0) {
-		r += `${He} has given birth a total of ${numberWithPluralOne(slave.counter.birthsTotal, "time")}; `;
+		r += `${He}总共已经生过孩子${numberWithPluralOne(slave.counter.birthsTotal, "time")}; `;
 		if (slave.counter.birthsTotal === slave.counter.births) {
 			if (slave.counter.births === 1) {
-				r += `it happened `;
+				r += `发生了`;
 			} else if (slave.counter.births === 2) {
-				r += `both of them happened `;
+				r += `两者都发生了 `;
 			} else {
-				r += `all of them happened `;
+				r += `全部都发生了 `;
 			}
 		} else if (slave.counter.births === 1) {
-			r += `one of them happened `;
+			r += `其中一个发生了 `;
 		} else if (slave.counter.births > 1) {
-			r += `${num(slave.counter.births)} of them happened `;
+			r += `${num(slave.counter.births)} 个发生了 `;
 		} else if (slave.counter.birthsTotal === 1) {
-			r += `it did not happen `;
+			r += `它没有发生 `;
 		} else {
-			r += `none of them happened `;
+			r += `一个都没有发生 `;
 		}
-		r += `within the walls of ${V.arcologies[0].name}. `;
+		r += `在 ${V.arcologies[0].name} 的城墙内。 `;
 	}
 
 	if (slave.counter.abortions > 0) {
-		r += `${He} has had a total of ${numberWithPluralOne(slave.counter.abortions, "abortion")}. `;
+		r += `${He} 总共已经发生了 ${numberWithPluralOne(slave.counter.abortions, "abortion")}。 `;
 	}
 
 	if (slave.counter.miscarriages > 0) {
-		r += `${He} has had a total of ${numberWithPluralOne(slave.counter.miscarriages, "miscarriage")}. `;
+		r += `${He} 总共拥有 ${numberWithPluralOne(slave.counter.miscarriages, "miscarriage")}。`;
 	}
 
 	if (slave.counter.slavesKnockedUp > 0 || slave.counter.slavesFathered > 0 || slave.counter.PCKnockedUp > 0) {
 		let PCChildrenFatheredCount = getSlaves().filter(s => s.father === slave.ID && s.mother === SID.PC).size; // The slave is also the father of the children transferred from the PC's womb to other slave's one.
 		r += `<span class="relationship">`;
 		if (slave.counter.slavesKnockedUp > 0) {
-			r += `${He}'s knocked up ${numberWithPluralOne(slave.counter.slavesKnockedUp, "other slave girl")} `;
+			r += `${He} 怀孕了 ${numberWithPluralOne(slave.counter.slavesKnockedUp, "other slave girl")} `;
 			if (slave.counter.slavesFathered > 0) {
-				r += `and fathered ${numberWithPluralOne(slave.counter.slavesKnockedUp, "new slave")} `;
+				r += `并生下了 ${numberWithPluralOne(slave.counter.slavesKnockedUp, "new slave")} `;
 			}
-			r += `for you. `;
+			r += `为你准备的。 `;
 		} else if (slave.counter.slavesFathered > 0) {
-			r += `${He}'s fathered ${numberWithPluralOne(slave.counter.slavesFathered, "new slave")} for you. `;
+			r += `${He}的父亲为你生下了${numberWithPluralOne(slave.counter.slavesFathered, "new slave")}。`;
 		}
 		if (slave.counter.PCKnockedUp > 0) {
-			r += `${He}'s managed to knock you up ${numberWithPluralOne(slave.counter.PCKnockedUp, "time")}`;
+			r += `${He}居然成功让你怀孕了${numberWithPluralOne(slave.counter.PCKnockedUp, "time")}`;
 			if (slave.counter.PCChildrenFathered > 0) {
-				r += ` and is the father of ${slave.counter.PCChildrenFathered} of your children`;
+				r += `并且是您 ${slave.counter.PCChildrenFathered} 个孩子的父亲`;
 			}
 			r += `. `;
 		} else if (PCChildrenFatheredCount > 0) {
-			r += `${He}'s the father of ${PCChildrenFatheredCount} of your children.`;
+			r += `${He} 是你孩子的父亲。${PCChildrenFatheredCount} 你的孩子。`;
 		}
 		r += `</span>`;
 	}
@@ -1456,7 +1456,7 @@ App.Desc.recentSexualHistory = function(slave) {
 				if (partnerSlave) {
 					text.push(contextualIntro(slave, partnerSlave, true));
 				} else {
-					text.push(`Slave Not Found ${partner}:`);
+					text.push(`未找到奴隶 ${partner}:`);
 				}
 			} else if (Number(partner) === V.PC.ID) {
 				text.push(`你:`);
@@ -1469,7 +1469,7 @@ App.Desc.recentSexualHistory = function(slave) {
 			}
 		}
 	} else {
-		text.push(`No recent sexual history.`);
+		text.push(`没有近期的性历史记录。`);
 	}
 	return text;
 };
@@ -1482,7 +1482,7 @@ App.Desc.faceAccessory = function(slave) {
 	const {He, his} = getPronouns(slave);
 	switch (slave.faceAccessory) {
 		case "porcelain mask":
-			return `${He} 戴着精美的瓷面具，以遮掩⟦0⟧。 ${his} unsightly facial features.`;
+			return `${He} 戴着精美的瓷面具，以遮掩。 ${his}面部特征令人难以直视。`;
 		case "cat ears":
 			return `${He} 戴着一对可爱的猫耳。`;
 	}
@@ -1497,25 +1497,25 @@ App.Desc.mouthAccessory = function(slave) {
 	let r = ``;
 	switch (slave.mouthAccessory) {
 		case "ball gag":
-			r += `${He} is wearing a mouth filling, `;
+			r += `${He} 正在佩戴口腔填充物，`;
 			if (slave.makeup === 3 || slave.makeup === 6 || slave.makeup === 8) {
-				r += `${slave.hColor} `;
+				r += `${hairColorCn(slave.hColor)} `;
 			} else {
 				r += `red `;
 			}
-			r += `ball-shaped gag that prevents ${him} from uttering a word while keeping ${him} uncomfortably aware of ${his} status.`;
+			r += `球形口塞使 ${him} 一个字也说不出来，同时让 ${him} 一直不舒服地意识到 ${his} 的处境。`;
 			break;
 		case "bit gag":
-			r += `${He} 戴着一个撑开下颌的棒状口塞，同样阻止⟦0⟧合上⟦1⟧的下颌。它还在⟦2⟧中固定着一个环形口塞。 ${him} from speaking while keeping ${him} uncomfortably aware of ${his} status.`;
+			r += `${He} 戴着一个撑开下颌的棒状口塞，同样阻止合上的下颌。它还在中固定着一个环形口塞。 ${him}嘴巴闭合的同时说话${him} 不自在地意识到 ${his} 状态。`;
 			break;
 		case "dildo gag":
-			r += `${He} 戴着一条结实的皮革项圈，向上延伸以限制 ${his} jaw as well. It holds a ring gag in ${his} 口中，其中插入一根朝向内侧、前端深入下方的巨大假阳具 ${his} throat. It can be removed to facefuck ${him}.`;
+			r += `${He} 戴着一条结实的皮革项圈，向上延伸以限制 ${his}下颚处。它里面含着一个戒指项圈${his} 口中，其中插入一根朝向内侧、前端深入下方的巨大假阳具 ${his}喉咙。可以取下进行面部性交${him}.`;
 			break;
 		case "massive dildo gag":
-			r += `${He} 戴着一条结实的皮革项圈，向上延伸以限制 ${his} jaw as well. It acts as an anchor for an enormous inward-facing dildo that reaches deep down ${his} throat. The sheer size of the phallus forces ${his} 嘴巴张到最大，而且明显鼓出 ${his} throat. Fortunately for ${him}, it is designed to allow ${him} to be able to breathe through ${his} nose; though when removed, the poor ${girl} finds ${himself} incapable of closing ${his} mouth for some time.`;
+			r += `${He} 戴着一条结实的皮革项圈，向上延伸以限制 ${his}下颚处。它作为巨大内向式器具的锚点，深入内部${his}喉部。这个阴茎的巨大尺寸迫使${his} 嘴巴张到最大，而且明显鼓出 ${his}喉部。幸运的是对于${him}, 它的设计是为了允许 ${him}能够通过${his}鼻子呼吸；不过当移除后，可怜的${girl} 发现 ${himself} 无法关闭 ${his}嘴巴需要一段时间才能恢复。`;
 			break;
 		case "ring gag":
-			r += `${His} ring gag uncomfortably keeps ${him} from closing ${his} mouth; drool visibly pools around ${his} tongue, and trickles down ${his} chin unless ${he} can keep ${his} head back.`;
+			r += `${His}环形咬舌器不适地保持${him} 从关闭 ${his}嘴巴张开；口水明显在${his}舌头周围积聚，并沿着${his} 除非下巴 ${he} 可以保持 ${his} 头部回退。`;
 			break;
 	}
 	return r;
@@ -1542,7 +1542,7 @@ App.Desc.geneticQuirkAssessment = function(slave) {
 	 */
 	function showQuirk(text, quirk, carrier=false) {
 		if (App.Data.geneticQuirks.get(quirk) === undefined) {
-			throw new Error(`Unknown quirk "${quirk}"! The quirk must exist in App.Data.geneticQuirks to be valid`);
+			throw new Error(`未知特征 "${quirk}"！该特征必须存在于 App.Data.geneticQuirks 中才能生效`);
 		}
 		let span = App.UI.DOM.makeElement("span", text);
 
@@ -1568,101 +1568,101 @@ App.Desc.geneticQuirkAssessment = function(slave) {
 
 	if (V.geneticMappingUpgrade >= 1) {
 		if (slave.geneticQuirks.albinism === 2) {
-			r.push(`${He} is an`, showQuirk("albino", "albinism"));
+			r.push(`${He} 是一个`, showQuirk("albino", "albinism"));
 			r.addToLast(`.`);
 		} else if (slave.geneticQuirks.albinism === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a carrier of the`, showQuirk("albinism", "albinism", true), `gene.`);
+			r.push(`${He} 是`, showQuirk("albinism", "albinism", true), `基因的携带者。`);
 		}
 		if (slave.geneticQuirks.dwarfism === 2 && slave.geneticQuirks.gigantism === 2) {
-			r.push(`${He} has both`, showQuirk("dwarfism", "dwarfism"), `and`, showQuirk("gigantism", "gigantism"));
+			r.push(`${He} 同时具有`, showQuirk("dwarfism", "dwarfism"), `和`, showQuirk("gigantism", "gigantism"));
 			r.addToLast(`.`);
 		} else if (slave.geneticQuirks.dwarfism === 2) {
-			r.push(`${He} has`, showQuirk("dwarfism", "dwarfism"));
+			r.push(`${He}有`, showQuirk("dwarfism", "dwarfism"));
 			r.addToLast(`.`);
 		} else if (slave.geneticQuirks.gigantism === 2) {
-			r.push(`${He} has`, showQuirk("gigantism", "gigantism"));
+			r.push(`${He}有`, showQuirk("gigantism", "gigantism"));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.dwarfism === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a carrier of the`, showQuirk("dwarfism", "dwarfism", true), `gene.`);
+			r.push(`${He} 是`, showQuirk("dwarfism", "dwarfism", true), `基因的携带者。`);
 		}
 		if (slave.geneticQuirks.gigantism === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a carrier of the`, showQuirk("gigantism", "gigantism", true), `gene.`);
+			r.push(`${He} 是`, showQuirk("gigantism", "gigantism", true), `基因的携带者。`);
 		}
 		if (slave.geneticQuirks.progeria >= 2) {
-			r.push(`${He} has`, showQuirk("progeria", "progeria"));
-			r.addToLast(`${slave.geneticQuirks.neoteny === 3 ? ", 但尚未成为问题" : ""}.`);
+			r.push(`${He}有`, showQuirk("progeria", "progeria"));
+			r.addToLast(`${slave.geneticQuirks.neoteny === 3 ? ", but it hasn't become a problem yet" : ""}.`);
 			if (slave.geneticQuirks.neoteny >= 2) {
-				r.push(`Oddly enough, ${he} also possesses`, showQuirk("neotenic", "neoteny"), `特质，但它们不会有机会表达。`);
+				r.push(`出人意料的是，${he}也拥有`, showQuirk("neotenic", "neoteny"), `特质，但它们不会有机会表达。`);
 			}
 		} else if (slave.geneticQuirks.neoteny >= 2) {
-			r.push(`${He} has a genetic makeup that ${slave.geneticQuirks.neoteny === 2 ? "renders" : "will render"} ${him}`, showQuirk("neotenic", "neoteny"));
+			r.push(`${He}拥有${["将会使", "会使"][slave.geneticQuirks.neoteny === 2 ? 1 : 0]}的基因构成${him}`, showQuirk("neotenic", "neoteny"));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.progeria === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a carrier of the`, showQuirk("progeria", "progeria", true), `gene.`);
+			r.push(`${He} 是`, showQuirk("progeria", "progeria", true), `基因的携带者。`);
 		}
 		if (slave.geneticQuirks.neoteny === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} 是可能产生……的特质的携带者`, showQuirk("neotenous", "neoteny", true), `development if expressed.`);
+			r.push(`${He} 是可能产生……的特质的携带者`, showQuirk("neotenous", "neoteny", true), `如果表达的话，会导致发育异常。`);
 		}
 		if (typeof slave.geneticQuirks.heterochromia === "string") {
-			r.push(`${He} has a gene that makes ${his}`, showQuirk("eyes two different colors", "heterochromia"));
+			r.push(`${He}拥有使${his}的基因`, showQuirk("双眼颜色不同", "heterochromia"));
 			r.addToLast(`.`);
 		} else if (slave.geneticQuirks.heterochromia === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a carrier of the`, showQuirk("heterochromia", "heterochromia", true), `gene.`);
+			r.push(`${He} 是`, showQuirk("heterochromia", "heterochromia", true), `基因的携带者。`);
 		}
 		if (slave.geneticQuirks.androgyny === 2) {
-			r.push(`${He} has a hormonal condition resulting in`, showQuirk("androgyny", "androgyny"));
+			r.push(`${He}有一种荷尔蒙状况导致`, showQuirk("androgyny", "androgyny"));
 			r.addToLast(`.`);
 		} else if (slave.geneticQuirks.androgyny === 1 && V.geneticMappingUpgrade >= 3) {
 			r.push(`${He} 是导致……的基因的携带者`, showQuirk("androgyny", "androgyny", true));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.pFace === 2) {
-			r.push(`${He} 具有一种与……相关的极其罕见的特质`, showQuirk("perfect facial beauty", "pFace"));
+			r.push(`${He} 具有一种与……相关的极其罕见的特质`, showQuirk("完美的面部美貌", "pFace"));
 			r.addToLast(`.`);
 			if (slave.geneticQuirks.uFace === 2) {
-				r.push(`Oddly enough, ${he} also possesses a conflicting trait for`, showQuirk("raw facial ugliness", "uFace"));
+				r.push(`奇怪的是，${he} 还拥有一个与之相冲突的特质`, showQuirk("原始的面部丑陋", "uFace"));
 				r.addToLast(`; 两者相互抵消，趋于平均。`);
 			}
 		} else if (slave.geneticQuirks.uFace === 2) {
-			r.push(`${He} 拥有一种极其罕见的特质，该特质与某些`, showQuirk("ugliest mugs", "uFace"), `in history.`);
+			r.push(`${He} 拥有一种极其罕见的特质，该特质与某些`, showQuirk("最丑的马克杯", "uFace"), `在历史上。`);
 		}
 		if (slave.geneticQuirks.pFace === 1 && slave.geneticQuirks.uFace === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} 是一种自相矛盾的特质组合的携带者，这种组合可能导致两种结果中的任意一种`, showQuirk("perfect facial beauty", "pFace", true), ` or `, showQuirk("raw facial ugliness", "uFace", true));
+			r.push(`${He} 是一种自相矛盾的特质组合的携带者，这种组合可能导致两种结果中的任意一种`, showQuirk("完美的面部美貌", "pFace", true), ` 或 `, showQuirk("原始的面部丑陋", "uFace", true));
 			r.addToLast(`.`);
 		} else if (slave.geneticQuirks.pFace === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} 是某种特质组合的携带者，这种组合可能导致`, showQuirk("perfect facial beauty", "pFace", true));
+			r.push(`${He} 是某种特质组合的携带者，这种组合可能导致`, showQuirk("完美的面部美貌", "pFace", true));
 			r.addToLast(`.`);
 		} else if (slave.geneticQuirks.uFace === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} 是某种特质组合的携带者，这种组合可能导致`, showQuirk("raw facial ugliness", "uFace", true));
+			r.push(`${He} 是某种特质组合的携带者，这种组合可能导致`, showQuirk("原始的面部丑陋", "uFace", true));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.potent === 2) {
-			r.push(`${He} is naturally`, showQuirk("potent", "potent"));
-			r.addToLast(`${isVirile(slave) ? " and excels at impregnation" : ""}.`);
+			r.push(`${He} 是自然地`, showQuirk("potent", "potent"));
+			r.addToLast(`${["", "，并且擅长让人受孕"][isVirile(slave) ? 1 : 0]}.`);
 		} else if (slave.geneticQuirks.potent === 1 && V.geneticMappingUpgrade >= 3) {
 			r.push(`${He} 是某种遗传状况的携带者，该状况会导致……增加`, showQuirk("potency", "potent", true));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.fertility === 2 && slave.geneticQuirks.hyperFertility === 2) {
-			r.push(`${He} 具有一种独特的遗传状况，会导致`, showQuirk("inhumanly high", "hyperFertility"), showQuirk("fertility", "fertility"));
+			r.push(`${He} 具有一种独特的遗传状况，会导致`, showQuirk("异常高", "hyperFertility"), showQuirk("fertility", "fertility"));
 			if (slave.ovaries === 1 || slave.mpreg === 1) {
 				r.addToLast(`; 高风险性交会导致多胎妊娠。`);
 			} else {
 				r.addToLast(`.`);
 			}
 		} else if (slave.geneticQuirks.hyperFertility === 2) {
-			r.push(`${He} is prone to`, showQuirk("extreme fertility", "hyperFertility"));
+			r.push(`${He} 容易`, showQuirk("极度多产", "hyperFertility"));
 			if (slave.ovaries === 1 || slave.mpreg === 1) {
 				r.push(`并且很可能会经历多胎妊娠。`);
 			} else {
 				r.addToLast(`.`);
 			}
 		} else if (slave.geneticQuirks.fertility === 2) {
-			r.push(`${He} is naturally`, showQuirk("fertile", "fertility"));
+			r.push(`${He} 是自然地`, showQuirk("fertile", "fertility"));
 			if (slave.ovaries === 1 || slave.mpreg === 1) {
-				r.push(`and prone to having twins.`);
+				r.push(`并且容易生双胞胎。`);
 			} else {
 				r.addToLast(`.`);
 			}
@@ -1676,40 +1676,40 @@ App.Desc.geneticQuirkAssessment = function(slave) {
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.superfetation === 2) {
-			r.push(`${He} 具有一种罕见的遗传缺陷，会导致`, showQuirk("pregnancy to not block ovulation", "superfetation"));
+			r.push(`${He} 具有一种罕见的遗传缺陷，会导致`, showQuirk("怀孕不会阻止排卵", "superfetation"));
 			if (slave.broodmother !== 0) {
-				r.addToLast(`; not that it matters with ${his} broodmother implant superseding it.`);
+				r.addToLast(`; 不过这并不重要，因为 ${his} 蜂后植入物取代了它。`);
 			} else if (isFertile(slave, true)) {
 				r.addToLast(`; ${he} 完全有可能在已经怀孕的情况下再次受孕。`);
 			} else {
-				r.addToLast(`; not that it matters when ${he} can't get pregnant.`);
+				r.addToLast(`; 不过这并不重要，当 ${he} 无法怀孕时。`);
 			}
 		} else if (slave.geneticQuirks.superfetation === 1 && V.geneticMappingUpgrade >= 3) {
 			r.push(`${He} 是一种会导致以下问题的基因缺陷携带者：`, showQuirk("superfetation", "superfetation", true));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.polyhydramnios === 2 || (slave.geneticQuirks.polyhydramnios === 1 && V.geneticMappingUpgrade >= 3)) {
-			r.push(showQuirk("Polyhydramnios", "polyhydramnios", true), `runs in ${his} family.`);
+			r.push(showQuirk("Polyhydramnios", "polyhydramnios", true), `在 ${his} 家族中出现。`);
 		}
 		if (slave.geneticQuirks.uterineHypersensitivity === 2) {
-			r.push(`${He} 拥有一种罕见的遗传特征，会导致`, showQuirk("uterine hypersensitivity", "uterineHypersensitivity"));
+			r.push(`${He} 拥有一种罕见的遗传特征，会导致`, showQuirk("子宫高敏感性", "uterineHypersensitivity"));
 			if (slave.ovaries === 1 || slave.mpreg === 1) {
 				r.addToLast(`; 怀孕和分娩对其而言将极其愉悦 ${him}.`);
 			} else {
 				r.addToLast(`; it has little effect on those unable to bear children.`);
 			}
 		} else if (slave.geneticQuirks.uterineHypersensitivity === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} 是一种遗传性状的携带者，该性状会导致`, showQuirk("uterine hypersensitivity", "uterineHypersensitivity", true));
+			r.push(`${He} 是一种遗传性状的携带者，该性状会导致`, showQuirk("子宫高敏感性", "uterineHypersensitivity", true));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.macromastia === 3 && slave.geneticQuirks.gigantomastia === 3) {
-			r.push(`${He} has dormant`, showQuirk("extreme", "macromastia"), showQuirk("gigantomastia", "gigantomastia"));
+			r.push(`${He} 携带潜伏的`, showQuirk("extreme", "macromastia"), showQuirk("gigantomastia", "gigantomastia"));
 			r.addToLast(`; 激素影响可能使其活化。`);
 		} else if (slave.geneticQuirks.macromastia === 2 && slave.geneticQuirks.gigantomastia === 2) {
-			r.push(`${He} has an abnormal strain of`, showQuirk("gigantomastia", "gigantomastia"), `and will experience constant`, showQuirk("excessive breast growth", "macromastia"));
+			r.push(`${He} 携带异常的`, showQuirk("gigantomastia", "gigantomastia"), `并将经历持续的`, 显示特质("乳房过度发育", "macromastia"));
 			r.addToLast(`.`);
 		} else if (slave.geneticQuirks.gigantomastia >= 2) {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (slave.geneticQuirks.gigantomastia === 3) {
 				r.push(`dormant`, showQuirk("gigantomastia", "gigantomastia"));
 				r.addToLast(`; 激素影响可能使其活化。`);
@@ -1717,7 +1717,7 @@ App.Desc.geneticQuirkAssessment = function(slave) {
 				r.push(showQuirk("gigantomastia", "gigantomastia"), `并会出现乳房过度发育。`);
 			}
 		} else if (slave.geneticQuirks.macromastia >= 2) {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (slave.geneticQuirks.macromastia === 3) {
 				r.push(`dormant`, showQuirk("macromastia", "macromastia"));
 				r.addToLast(`; 激素影响可能使其活化。`);
@@ -1734,11 +1734,11 @@ App.Desc.geneticQuirkAssessment = function(slave) {
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.galactorrhea >= 2) {
-			r.push(`${He} is predisposed to`, showQuirk("galactorrhea", "galactorrhea"));
+			r.push(`${He} 易患`, showQuirk("galactorrhea", "galactorrhea"));
 			if (slave.geneticQuirks.galactorrhea === 2 && slave.lactation > 0) {
-				r.addToLast(`, not that it matters when ${he} is already lactating.`);
+				r.addToLast(`，不过既然 ${he} 已经在泌乳，这一点也就不重要了。`);
 			} else {
-				r.push(`and will likely begin lactating inappropriately ${slave.geneticQuirks.galactorrhea === 2 ? "sooner or later" : "later in life"}.`);
+				r.push(`并且很可能会开始不合时宜地泌乳 ${["在以后的人生中", "迟早"][slave.geneticQuirks.galactorrhea === 2 ? 1 : 0]}。`);
 			}
 		} else if (slave.geneticQuirks.galactorrhea === 1 && V.geneticMappingUpgrade >= 3) {
 			r.push(`${He} 是一种携带可导致以下情况的基因的携带者`, showQuirk("galactorrhea", "galactorrhea", true));
@@ -1746,53 +1746,53 @@ App.Desc.geneticQuirkAssessment = function(slave) {
 		}
 		if (slave.geneticQuirks.wellHung === 2) {
 			if (slave.physicalAge <= 16 && slave.hormoneBalance < 100 && slave.dick > 0) {
-				r.push(`${He} is likely to experience an`, showQuirk("inordinate amount of penile growth", "wellHung"), `during ${his} physical development.`);
+				r.push(`${He} 很可能会经历`, showQuirk("异常大量的阴茎生长", "wellHung"), `在${his}身体发育期间。`);
 			} else if (slave.dick > 0) {
-				r.push(`${He} is`, showQuirk("predisposed to having an enormous dick", "wellHung"));
+				r.push(`${He} 是`, showQuirk("容易拥有巨大的阴茎", "wellHung"));
 				r.addToLast(`, 尽管它不太可能自然生长得比现在更大。`);
 			} else {
-				r.push(`${He} is`, showQuirk("predisposed to having an enormous dick", "wellHung"));
-				r.addToLast(`, or would be, if ${he} had one.`);
+				r.push(`${He} 是`, showQuirk("容易拥有巨大的阴茎", "wellHung"));
+				r.addToLast(`, 或者会，如果${he}有阴茎的话。`);
 			}
 		} else if (slave.geneticQuirks.wellHung === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} 是一种会导致以下疾病的基因携带者：`, showQuirk("enhanced penile development", "wellHung", true));
+			r.push(`${He} 是一种会导致以下疾病的基因携带者：`, showQuirk("增强的阴茎发育", "wellHung", true));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.rearLipedema === 2) {
-			r.push(`${His} body uncontrollably`, showQuirk(`builds fat on ${his} rear`, "rearLipedema"));
-			r.addToLast(`, resulting in constant growth.`);
+			r.push(`${His}身体无法控制地`, showQuirk(`在${his}臀部堆积脂肪`, "rearLipedema"));
+			r.addToLast(`, 导致持续增长。`);
 		} else if (slave.geneticQuirks.rearLipedema === 1 && V.geneticMappingUpgrade >= 3) {
 			r.push(`${He} 是一种会导致以下问题的基因缺陷携带者：`, showQuirk(`lipedema`, "rearLipedema", true));
 			r.addToLast(`.`);
 		}
 		if (slave.geneticQuirks.wGain === 2 && slave.geneticQuirks.wLoss === 2) {
-			r.push(`${He} has irregular`, showQuirk("leptin", "wGain"), showQuirk("production", "wLoss"), `并且体重会发生变化。`);
+			r.push(`${He} 有不规则的`, showQuirk("leptin", "wGain"), showQuirk("production", "wLoss"), `并且体重会发生变化。`);
 		} else if (slave.geneticQuirks.wGain === 2) {
-			r.push(`${He} has`, showQuirk("hyperleptinemia", "wGain"), `并且很容易增重。`);
+			r.push(`${He}有`, showQuirk("hyperleptinemia", "wGain"), `并且很容易增重。`);
 		} else if (slave.geneticQuirks.wLoss === 2) {
-			r.push(`${He} has`, showQuirk("hypoleptinemia", "wLoss"), `并且很容易减重。`);
+			r.push(`${He}有`, showQuirk("hypoleptinemia", "wLoss"), `并且很容易减重。`);
 		}
 		if (slave.geneticQuirks.wGain === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a`, showQuirk("hyperleptinemia", "wGain", true), `carrier.`);
+			r.push(`${He} 是`, showQuirk("hyperleptinemia", "wGain", true), `的携带者。`);
 		}
 		if (slave.geneticQuirks.wLoss === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a`, showQuirk("hypoleptinemia", "wLoss", true), `carrier.`);
+			r.push(`${He} 是`, showQuirk("hypoleptinemia", "wLoss", true), `的携带者。`);
 		}
 		if (slave.geneticQuirks.mGain === 2 && slave.geneticQuirks.mLoss === 2) {
-			r.push(`${He} 存在严重的基因缺陷，导致`, showQuirk("easily developed", "mGain"), `but`, showQuirk("constantly dwindling", "mLoss"), `muscle mass.`);
+			r.push(`${He} 存在严重的基因缺陷，导致`, showQuirk("容易发展", "mGain"), `但`, 显示特质("持续减少的", "mLoss"), `肌肉质量。`);
 		} else if (slave.geneticQuirks.mGain === 2) {
-			r.push(`${He} has`, showQuirk("myotonic hypertrophy", "mGain"), `并且很容易增长肌肉量。`);
+			r.push(`${He}有`, showQuirk("肌强直性肥大", "mGain"), `并且很容易增长肌肉量。`);
 		} else if (slave.geneticQuirks.mLoss === 2) {
-			r.push(`${He} has`, showQuirk("myotonic dystrophy", "mLoss"), `并且会迅速流失肌肉量。`);
+			r.push(`${He}有`, showQuirk("肌强直性肌营养不良", "mLoss"), `并且会迅速流失肌肉量。`);
 		}
 		if (slave.geneticQuirks.mGain === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a`, showQuirk("myotonic hypertrophy", "mGain", true), `carrier.`);
+			r.push(`${He} 是`, showQuirk("肌强直性肥大", "mGain", true), `的携带者。`);
 		}
 		if (slave.geneticQuirks.mLoss === 1 && V.geneticMappingUpgrade >= 3) {
-			r.push(`${He} is a`, showQuirk("myotonic dystrophy", "mLoss", true), `carrier.`);
+			r.push(`${He} 是`, showQuirk("肌强直性肌营养不良", "mLoss", true), `的携带者。`);
 		}
 		if (slave.genes === "XY" && !V.seeDicksAffectsPregnancy) {
-			r.push(`Analysis of ${his} sperm shows that ${he} has a ${slave.spermY}% chance of fathering a son.`);
+			r.push(`对 ${his} 精子显示， ${he} 的分析显示其 ${slave.spermY}% 的几率生出儿子。`);
 		}
 	}
 	r.toParagraph();
@@ -1815,15 +1815,15 @@ App.Desc.flower = function(slave) {
 	} else if (slave.pregType > 3 && slave.pregKnown === 1) {
 		return `一朵粉红的莲花，美丽而丰饶。`;
 	} else if (slave.energy > 95) {
-		return `a flamboyant tiger lily.`;
+		return `一株艳丽的老虎百合。`;
 	} else if (slave.actualAge > 40) {
-		return `an elegant, mature orchid.`;
+		return `一株优雅、成熟的兰花。`;
 	} else if (slave.actualAge < 20) {
-		return `an innocent little peony.`;
+		return `一朵无辜的小牡丹。`;
 	} else if (slave.boobs > 2000) {
-		return `a huge round sunflower.`;
+		return `一朵巨大的圆形向日葵。`;
 	} else {
-		return `a nice red rose.`;
+		return `一朵漂亮的红色玫瑰。`;
 	}
 };
 
@@ -1835,9 +1835,9 @@ App.Desc.image = function(slave) {
 	if (slave.dick > 0 && slave.balls === 0) {
 		return `sodomy.`;
 	} else if (slave.dick > 0) {
-		return `stiff pricks.`;
+		return `僵硬的刺。`;
 	} else if (slave.skill.oral >= 100) {
-		return `oral sex.`;
+		return `口交。`;
 	} else if (slave.boobs > 1000) {
 		return `boobs.`;
 	} else if (slave.vagina === -1) {

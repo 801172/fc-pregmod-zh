@@ -36,12 +36,12 @@ App.Events.PCoupBetrayal = class PCoupBetrayal extends App.Events.BaseEvent {
 		}
 		ageSlaveWeeks(traitorActor, weeks);
 
-		r.push(`You are awakened in the middle of the night by a jolt that shakes the entire arcology, accompanied by a distant boom. It is followed by the wail of the arcology's alarm systems, and then finally by a faint crackle that grows to a constant chatter of gunfire. You rush to the video feeds to see what is going on. The Daughters of Liberty have not only succeeded in locking down your arcology with them outside of it, but have effectively cornered themselves against it. A PMC group has their retreat cut off and is steadily bleeding their numbers. It is a rather short, if not spectacular, battle.`);
+		r.push(`半夜，一阵震动整个生态建筑的猛晃将你惊醒，伴随着远处传来的一声巨响。随后是生态建筑警报系统的尖啸，最后是一阵微弱的噼啪声，逐渐变成持续不断的枪声。你冲向视频监控，想看看发生了什么。自由之女不仅成功把你的生态建筑封锁起来、自己留在外面，实际上还把自己逼到了生态建筑边上。一支PMC部队的退路被切断，人数正不断被消耗。这场战斗相当短暂，尽管算不上壮观。`);
 
 		App.Events.addParagraph(node, r);
 		r = [];
 
-		r.push(`<span class="yellow">自由之女已被彻底击溃。</span> ${V.arcologies[0].name} has been slightly damaged in the crossfire, but even as the last pockets of resistance are cleaned up, your citizens begin repairs themselves. The effect on your reputation is <span class="reputation inc">immensely positive,</span> 因为你未动一根手指就赢了，而这座生态建筑'的繁荣，如果说有什么影响，反而受益了。然而，PMC拿走了最大的一份's share of the loot.`);
+		r.push(`<span class="yellow">自由之女已被彻底击溃。</span> ${V.arcologies[0].name} 在交火中受到了轻微损坏，但即使在最后的抵抗力量被清除后，你的市民们已经开始自行进行修复。对你声誉的影响是 <span class="reputation inc">极其积极的,</span> 因为你未动一根手指就赢了，而这座生态建筑'的繁荣，如果说有什么影响，反而受益了。然而，PMC拿走了最大的一份's share of the loot.`);
 
 		cashX(-10000, "war");
 		V.arcologies[0].prosperity = Math.trunc(V.arcologies[0].prosperity*0.9);

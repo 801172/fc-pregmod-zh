@@ -31,7 +31,7 @@ App.Events.RESSInconvenientLabia = class RESSInconvenientLabia extends App.Event
 			if (eventSlave.boobs >= 650) {
 				App.Events.drawEventArt(node, eventSlave, "穿着短裤和运动内衣");
 			} else {
-				App.Events.drawEventArt(node, eventSlave, "sport shorts");
+				App.Events.drawEventArt(node, eventSlave, "运动短裤");
 			}
 		} else {
 			App.Events.drawEventArt(node, eventSlave, "腿套和背心");
@@ -111,7 +111,7 @@ App.Events.RESSInconvenientLabia = class RESSInconvenientLabia extends App.Event
 			} else if (eventSlave.weight > 160) {
 				r.push(`ponderous`);
 			} else if (eventSlave.weight > 130) {
-				r.push(`big, soft`);
+				r.push(`大而柔软`);
 			} else if (eventSlave.weight > 95) {
 				r.push(`plump`);
 			} else if (eventSlave.weight > 10) {
@@ -143,23 +143,23 @@ App.Events.RESSInconvenientLabia = class RESSInconvenientLabia extends App.Event
 			} else {
 				r.push(`small`);
 			}
-			r.push(`breasts against`);
+			r.push(`胸部贴着`);
 			const bust = V.PC.boobsImplant !== 0 ? "balloons" : "bust";
 			if (V.PC.boobs >= 1400) {
-				r.push(`your enormous ${bust}.`);
+				r.push(`你巨大的${bust}。`);
 			} else if (V.PC.boobs >= 1200) {
-				r.push(`your huge ${bust}.`);
+				r.push(`你巨大的${bust}。`);
 			} else if (V.PC.boobs >= 1000) {
-				r.push(`your big ${bust}.`);
+				r.push(`你大的${bust}。`);
 			} else if (V.PC.boobs >= 300) {
 				r.push(`yours.`);
 			} else if (V.PC.title === 0) {
-				r.push(`your flat ones.`);
+				r.push(`你平坦的那些。`);
 			} else {
-				r.push(`your manly chest.`);
+				r.push(`你的胸膛。`);
 			}
 			r.push(`不久之后，被 ${his} 心爱的 ${getWrittenTitle(eventSlave)} 亲吻拥抱着的 ${him} 便在你怀里像个荡妇般放浪起来，而 ${he} 背靠着墙，随后把 ${his} 双腿缠上你的腰间，让 ${his} 小穴贴上你的`);
-			const body = eventSlave.bellyPreg >= 3000 ? "gravid bulk" : "distended body";
+			const body = eventSlave.bellyPreg >= 3000 ? "gravid bulk" : "膨胀的身体";
 			if (V.PC.dick === 0) {
 				r.push(`own.`);
 				if (eventSlave.belly >= 5000) {
@@ -167,7 +167,7 @@ App.Events.RESSInconvenientLabia = class RESSInconvenientLabia extends App.Event
 				}
 				r.push(`${He} 在你夹住 ${his} 疼痛的阴道时痛苦地呻吟，`);
 			} else {
-				r.push(`stiff prick.`);
+				r.push(`僵硬的家伙。`);
 				if (eventSlave.preg > eventSlave.pregData.normalBirth/2) {
 					r.push(`你把双手移到 ${him} 下方，以便更好地托住 ${his} ${body}。`);
 				}

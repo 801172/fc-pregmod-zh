@@ -23,10 +23,10 @@ App.Events.recCcsDA = class recCcsDA extends App.Events.BaseEvent {
 		} = getPronouns(slave);
 		let r = [];
 
-		r.push(`在你每天的新闻下载中，作为一个小的补充信息，你看到又一个新宗教（实际上就是邪教）在自由之城中如杂草般涌现后，几乎不可避免地迎来了它的结局。即使有最有魅力的领袖，狂热的理想主义或无尽的贪婪通常都会迅速终结各种自封的教堂、寺庙和圣地。在这个案例中，邪教领袖成功地仓促逃跑了，留下了他的债权人和被欺骗的信徒。大量收债人被派出去，将"宗教场所"的内容和该男子所住的豪华公寓中的物品运走。`);
+		r.push(`在你每日新闻下载中，作为一个小小的补充信息，你看到又一个新兴宗教（严格来说就是邪教）在自由之城中如杂草般疯长后，几乎不可避免地迎来了它的结局。即使拥有最具魅力的领袖，狂热的理想主义或无尽的贪婪通常都会迅速终结那些自封的教堂、寺庙和圣地。在这个案例中，这位邪教领袖成功地仓促逃离，丢下了他的债主和被欺骗的信徒。大量收债人被派出去，将“宗教场所”内的所有东西，以及这位男子所居住的豪华公寓中的物品，一一搬走。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`Wondering what sorts of strange paraphernalia or weird sex toys the grifter might have kept himself amused with, you casually select the feed of one of the surveillance cameras that overlooks the area. And indeed, the contents of many boxes being carried out of there do have a certain perverted look to them, prompting you to zoom in — 就在这时，一个年轻漂亮、几乎一丝不挂的`);
+		r.push(`想知道这个骗子可能为了自娱自乐而保留了哪些奇怪的器具或奇怪的性玩具，你随意选择了一个俯瞰该区域的监控摄像头画面。确实，从那里运出的许多箱子内容看起来都有些淫秽，促使你放大画面——就在这时，一个年轻漂亮、几乎一丝不挂的`);
 		if (slave.actualAge >= 18) {
 			r.push(`${woman}`);
 		} else if (slave.actualAge >= 13) {
@@ -53,11 +53,11 @@ App.Events.recCcsDA = class recCcsDA extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 

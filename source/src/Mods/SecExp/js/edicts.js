@@ -52,7 +52,7 @@ App.Mods.SecExp.edicts = function() {
 			}
 		};
 		const data = new Map([
-			["Alternative rent payment", {
+			["替代租金支付", {
 				repeal: [
 					{
 						text: "你正允许市民用杂役奴隶而非现金来支付房租。",
@@ -73,7 +73,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Enslavement rights", {
+			["奴役权利", {
 				repeal: [
 					{
 						text: "你是唯一有权判定一个人是否为奴隶的权威。",
@@ -94,7 +94,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Private Data marketization", {
+			["私人数据市场化", {
 				repeal: [
 					{
 						text: "你在把公民的私人数据卖给出价最高的人。",
@@ -115,7 +115,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Propaganda Campaign Boost", {
+			["宣传运动增强", {
 				repeal: [
 					{
 						text: "你正强迫居民阅读关于拱城的精选教育材料。",
@@ -157,7 +157,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Trade tariffs", {
+			["贸易关税", {
 				repeal: [
 					{
 						text: "所有在你的生态建筑中转的货物都必须缴纳中转费。",
@@ -178,7 +178,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Slave mistreatment watch", {
+			["奴隶虐待监督", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -200,7 +200,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Religious activities subsidy", {
+			["宗教活动补贴", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -222,7 +222,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Immigration limits", {
+			["移民限制", {
 				repeal: [
 					{
 						text: "你对生态建筑每周能接纳的人数设定了严格上限。",
@@ -244,7 +244,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Open borders", {
+			["开放边境", {
 				repeal: [
 					{
 						text: "你大幅降低了成为公民的要求。",
@@ -323,7 +323,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Legionaries traditions", {
+			["军团传统", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -345,7 +345,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Neo-Imperial traditions", {
+			["新帝国传统", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -367,7 +367,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Southron traditions", {
+			["南方传统", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -389,7 +389,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Pharaonic traditions", {
+			["法老传统", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -411,7 +411,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Eagle warriors traditions", {
+			["鹰战士传统", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -433,7 +433,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Ronin traditions", {
+			["浪人传统", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -455,7 +455,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Mamluks traditions", {
+			["马穆鲁克传统", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -477,7 +477,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Sun Tzu Teachings", {
+			["孙子兵法", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -505,14 +505,14 @@ App.Mods.SecExp.edicts = function() {
 		const r = [];
 		let showFS = 0;
 		for (const [name, detail] of data) {
-			if (["Immigration limits", "Open Borders"].includes(name) && !r.includes(name)) {
-				App.UI.DOM.appendNewElement("h2", c, "Immigration");
+			if (["移民限制", "开放边境"].includes(name) && !r.includes(name)) {
+				App.UI.DOM.appendNewElement("h2", c, "移民");
 				r.push(name);
 			} else if (name === "Weapons Law" && !r.includes(name)) {
-				App.UI.DOM.appendNewElement("h2", c, "Weapons");
+				App.UI.DOM.appendNewElement("h2", c, "武器");
 				r.push(name);
 			} else if (V.FSAnnounced && ["traditions", "Teachings"].includes(name) && !showFS) {
-				App.UI.DOM.appendNewElement("h2", c, "Future Societies");
+				App.UI.DOM.appendNewElement("h2", c, "未来社会");
 				showFS = 1;
 			}
 			App.UI.DOM.appendNewElement("p", c, genMenu(name, detail));
@@ -522,25 +522,25 @@ App.Mods.SecExp.edicts = function() {
 	function Military() {
 		const soliderWages = function() {
 			switch (V.SecExp.edicts.defense.soldierWages) {
-				case 0: return "below market rates";
-				case 1: return "at market rates";
-				case 2: return "above market rates";
+				case 0: return "低于市场价格";
+				case 1: return "市场价格";
+				case 2: return "高于市场价格";
 			}
 		};
 		const militiaStatus = function() {
 			switch (V.SecExp.edicts.defense.militia) {
-				case 0: return "Not Founded";
+				case 0: return "尚未成立";
 				case 1: return "Disbanded";
-				case 2: return "Volunteers only";
+				case 2: return "仅限志愿者";
 				case 3: return "Conscription";
-				case 4: return "Obligatory military service";
-				case 5: return "Militarized Society";
+				case 4: return "义务兵役";
+				case 5: return "军事化社会";
 			}
 		};
 		const sfSupport = function() {
 			const x = [];
 			if (V.SecExp.edicts.SFSupportLevel === 0) {
-				x.push("no support");
+				x.push("无支持");
 			} else {
 				if (V.SecExp.edicts.SFSupportLevel >= 1) {
 					x.push("为安全总部提供了先进设备");
@@ -552,7 +552,7 @@ App.Mods.SecExp.edicts = function() {
 					x.push("向安保部门分配部队");
 				}
 				if (V.SecExp.edicts.SFSupportLevel >= 4) {
-					x.push("its full support");
+					x.push("完全支持");
 				}
 				if (V.SecExp.edicts.SFSupportLevel === 5) {
 					x.push("协助安装了其定制网络的本地版本");
@@ -560,7 +560,7 @@ App.Mods.SecExp.edicts = function() {
 			}
 			return toSentence(x);
 		};
-		const capSF = capFirstChar(V.SF.Lower || "the Special Force");
+		const capSF = capFirstChar(V.SF.Lower || "特别部队");
 		const data = new Map([
 			[`士兵的工资为 ${soliderWages()}`, {
 				implement: [
@@ -598,7 +598,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Slave Officers", {
+			["奴隶军官", {
 				repeal: [
 					{
 						text: "你信任的奴隶被允许领导拱城的防御部队。",
@@ -619,7 +619,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Mercenary subsidy", {
+			["雇佣兵补贴", {
 				repeal: [
 					{
 						text: "愿意移民到你的生态建筑中的雇佣兵将获得租金折扣。",
@@ -640,7 +640,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			[`Militia Status (${militiaStatus()})`, {
+			[`民兵状态 (${militiaStatus()})`, {
 				implement: [
 					{
 						text: `为组建生态建筑的公民军打下基础。`,
@@ -651,7 +651,7 @@ App.Mods.SecExp.edicts = function() {
 						note: "将允许招募和训练公民。"
 					},
 					{
-						text: `disband the militia.`,
+						text: `解散民兵。`,
 						conditional: V.SecExp.edicts.defense.militia > 1,
 						set: function() {
 							V.SecExp.edicts.defense.militia = 1;
@@ -698,7 +698,7 @@ App.Mods.SecExp.edicts = function() {
 					},
 				]
 			}],
-			["Military exemption", {
+			["军事豁免", {
 				repeal: [
 					{
 						text: "你允许市民通过每周缴费来免除兵役。",
@@ -719,7 +719,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Revised minimum requirements", {
+			["修订最低要求", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -785,7 +785,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Special militia privileges", {
+			["特殊民兵特权", {
 				repeal: [
 					{
 						text: "加入民兵的公民免缴租金。",
@@ -806,7 +806,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Special slaves privileges", {
+			["特殊奴隶特权", {
 				repeal: [
 					{
 						text: "进入军队的奴隶被允许拥有物质财产。",
@@ -827,7 +827,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Special mercenary privileges", {
+			["特殊雇佣兵特权", {
 				repeal: [
 					{
 						text: "签约雇佣兵可以领取战斗所获战利品的一部分。",
@@ -848,7 +848,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Slave martial schools", {
+			["奴隶武技学院", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -870,7 +870,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Elite officers", {
+			["精英军官", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -892,7 +892,7 @@ App.Mods.SecExp.edicts = function() {
 					}
 				]
 			}],
-			["Live targets drills", {
+			["活体目标训练", {
 				tag: ["bold", "lime"],
 				repeal: [
 					{
@@ -972,7 +972,7 @@ App.Mods.SecExp.edicts = function() {
 		const r = [];
 		for (const [name, detail] of data) {
 			if (V.SF.Toggle && V.SF.Active >= 1 && name === "SF Assistance" && !r.includes(name)) {
-				App.UI.DOM.appendNewElement("h1", c, "Special Force:", ["underline"]);
+				App.UI.DOM.appendNewElement("h1", c, "特种部队：", ["underline"]);
 				r.push(name);
 			}
 			App.UI.DOM.appendNewElement("p", c, genMenu(name, detail));
@@ -982,15 +982,15 @@ App.Mods.SecExp.edicts = function() {
 
 	const count = (x) => V.SecExp[x].victories + V.SecExp[x].losses;
 	const node = new DocumentFragment();
-	App.UI.DOM.appendNewElement("h1", node, `Edicts`);
+	App.UI.DOM.appendNewElement("h1", node, `法令`);
 	App.UI.DOM.appendNewElement("div", node, `通过任何法令都会消耗${cashFormat(5000)}和一些权威。随着生态建筑的发展，会有更多法令可用。`, ["note"]);
 	const tabBar = new App.UI.Tabs.TabBar("SecExpEdicts");
 	tabBar.addTab("社会", "社会", Society());
 	if (count("battles") > 0 || count("rebellions") > 0 || V.mercenaries > 0) {
-		tabBar.addTab("Military", "Military", Military());
+		tabBar.addTab("军事", "Military", Military());
 	}
 	if (V.SecExp.core.authority < 1000) {
-		App.UI.DOM.appendNewElement("div", node, "Not enough Authority.", ["red", "note"]);
+		App.UI.DOM.appendNewElement("div", node, "权威不足。", ["red", "note"]);
 	}
 	node.append(tabBar.render());
 	return node;

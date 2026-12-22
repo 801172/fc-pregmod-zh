@@ -75,12 +75,12 @@ App.EndWeek.brothelReport = function() {
 			}
 			if (FLsFetish === 1) {
 				r.push(`${He}并不介意先试用一下${himself}这件商品；不久之后，${his}的女孩们就明显看出${he}`);
-				r.push(App.UI.DOM.makeElement("span", `真的很喜欢 fucking 它们。`, "fetish-gain"));
+				r.push(App.UI.DOM.makeElement("span", `真的很喜欢操它们。`, "fetish-gain"));
 			} else if (FLsFetish === 2) {
 				r.push(`${He}确保在${his}的监督下，所有妓女每天早上都已热身并准备好接受性交，而${he}`);
-				r.push(App.UI.DOM.makeElement("span", `真的很喜欢 fucking 它们。`, ["fetish", "inc"]));
+				r.push(App.UI.DOM.makeElement("span", `真的很喜欢fuck它们。`, ["fetish", "inc"]));
 			}
-			const improve = App.UI.DOM.makeElement("span", "improve", ["cash", "inc"]);
+			const improve = App.UI.DOM.makeElement("span", "提升", ["cash", "inc"]);
 			if (S.Madam.skill.whoring <= 10) {
 				r.push(`尽管${S.Madam.slaveName}尽了${his}最大努力管理妓院，但由于${his}缺乏技巧，${he}也做不了什么。`);
 			} else if (S.Madam.skill.whoring <= 30) {
@@ -165,17 +165,17 @@ App.EndWeek.brothelReport = function() {
 					r.push(`${He} 特别关照 ${his} ${relativeTerm(S.Madam, slave)}，${slave.slaveName}，确保 ${he2} 得到良好对待，并炫耀 ${his2} 的手艺。`);
 					slave.trust++;
 				}
-				if (slave.prestigeDesc === "$He 是自由之城中著名的妓女，价格昂贵。") {
+				if (slave.prestigeDesc ==="$He is a famed Free Cities whore, and commands top prices.") {
 					r.push(`${He} 确保提升 ${slave.slaveName} 的地位，这位著名的妓女，以利用 ${his2} 的受欢迎程度。`);
-				} else if (slave.prestigeDesc === "$He 是自由之城中著名的妓女，可以取悦任何人。") {
+				} else if (slave.prestigeDesc ==="$He is a famed Free Cities slut, and can please anyone.") {
 					r.push(`${He}特意力捧著名艺人${slave.slaveName}，以利用${his2}的人气。`);
-				} else if (slave.prestigeDesc === "$He 因作为奶牛赢得最佳展品而被人铭记。") {
+				} else if (slave.prestigeDesc ==="$He is remembered for winning best in show as a dairy cow.") {
 					if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 						if (slave.muscles > 60 && slave.weight < 30 && slave.lactation > 0 && (slave.boobs - slave.boobsImplant) > 6000) {
 							r.push(`${He}展示着，即便是${slave.slaveName}这样的奶牛也能达到身体的完美。`);
 						} else {
 							if (slave.muscles < 30) {
-								r.push(`An unmuscled,`);
+								r.push(`一个没有肌肉的，`);
 							} else {
 								r.push(`一个`);
 							}
@@ -186,7 +186,7 @@ App.EndWeek.brothelReport = function() {
 							if (slave.lactation > 0) {
 								r.push(`cow`);
 							} else if ((slave.boobs - slave.boobsImplant) > 6000) {
-								r.push(`mass of titflesh`);
+								r.push(`一团胸部的肉`);
 							} else {
 								r.push(`slave`);
 							}
@@ -204,43 +204,43 @@ App.EndWeek.brothelReport = function() {
 							}
 						}
 					}
-				} else if (slave.prestigeDesc === "$He 因在榨精比赛中赢得全场最佳而被人铭记。") {
+				} else if (slave.prestigeDesc ==="$He is remembered for winning best in show as a cockmilker.") {
 					if (FutureSocieties.isActive('FSGenderFundamentalist')) {
 						/* this needs review - doesn't fit right. An XY slave would be expected to be masculine. */
 						if (slave.balls === 0 && slave.dick === 0 && slave.vagina > -1) {
 							r.push(`${He} uses ${slave.slaveName} 作为一个例子，说明即使是像 ${him2} 这样有着巨大睾丸的怪胎，也能被恢复成合适的女性气质。`);
 						} else {
-							r.push(`${He} tries to hide ${slave.slaveName}, '她的身体因公然违背传统女性气质而臭名昭著。`);
+							r.push(`${He}试图隐藏 ${slave.slaveName}, '她的身体因公然违背传统女性气质而臭名昭著。`);
 						}
 					} else {
 						if (((slave.balls > 5) && (slave.dick !== 0)) || ((slave.balls > 4) && (slave.dick !== 0) && (slave.prostate > 1))) {
-							r.push(`${He} shows off ${slave.slaveName}'通过套上避孕套来承接大量精液 ${his2} dick and teasing ${him2} till ${he2} bursts it. The show draws multiple clients that want to play with ${his2} 尺寸过大的阳具并享受狼藉高潮的客人。`);
+							r.push(`${He}炫耀${slave.slaveName}'通过套上避孕套来承接大量精液 ${his2}阴茎和调戏${him2}直到${he2}爆出来。这个表演吸引了多个客户想要和${his2} 尺寸过大的阳具并享受狼藉高潮的客人。`);
 						} else {
-							r.push(`${He} would love to show off ${slave.slaveName}'s copious loads, but`);
+							r.push(`${He}很想炫耀${slave.slaveName}大量的精液，但`);
 							if (slave.dick === 0) {
-								r.push(`${slave.slaveName} doesn't have a dick.`);
+								r.push(`${slave.slaveName} 没有阴茎。`);
 							} else if (slave.balls === 0) {
-								r.push(`${slave.slaveName}'s not producing cum.`);
+								r.push(`${slave.slaveName} 没有产生精液。`);
 							} else {
 								r.push(`${slave.slaveName}'的高潮就是不够狼藉。`);
 							}
 						}
 					}
-				} else if (slave.prestigeDesc === "$他作为繁育者，因赢得最佳展品奖而被人铭记。") {
+				} else if (slave.prestigeDesc ==="$He is remembered for winning best in show as a breeder.") {
 					if (slave.bellyPreg >= 5000) {
 						r.push(`${He} makes sure ${slave.slaveName}'其日益隆起的孕肚得到了妥善照料，哪怕这意味着在准妈妈需要休息时赶走潜在顾客。`);
 					} else if (canGetPregnant(slave, !fertKnown(slave))) {
-						r.push(`${He} makes sure to play off ${slave.slaveName}'凭借名声与生育力，引诱潜在顾客成为认领 ${his2} 子宫、用自己的孩子将其填满的人。`);
+						r.push(`${He}确保要利用${slave.slaveName}'凭借名声与生育力，引诱潜在顾客成为认领 ${his2} 子宫、用自己的孩子将其填满的人。`);
 					} else {
-						r.push(`${He} would love to play off of ${slave.slaveName}'s fame and fertility, but unfortunately ${he2}`);
+						r.push(`${He}很想利用${slave.slaveName}的名声和生育能力，但不幸的是${he2}`);
 						if (slave.pregKnown === 1 && slave.bellyPreg < 1500) {
 							r.push(`已经怀孕，但孕期尚短，还看不出来。`);
 						} else if (slave.pregKnown === 1 && slave.bellyPreg < 5000) {
 							r.push(`已经怀孕了，但还不足以令人兴奋。`);
 						} else if (isMenstruating(slave)) {
-							r.push(`is menstruating this week.`);
+							r.push(`这周正在月经期间。`);
 						} else {
-							r.push(`is unable to get knocked up.`);
+							r.push(`无法怀孕。`);
 						}
 					}
 				}
@@ -264,9 +264,9 @@ App.EndWeek.brothelReport = function() {
 				App.Events.addParagraph(
 					beforeFrag,
 					[
-						`${He} whores ${himself} because ${he} 没有足够的妓女来维持管理 ${him} busy, and makes`,
+						`${He}妓女${himself} 因为 ${he} 没有足够的妓女来维持管理 ${him} 忙碌，并且让`,
 						App.UI.DOM.makeElement("span", `${cashFormat(S.Madam.lastWeeksCashIncome)}.`, ["cash", "inc"]),
-						`${He} can charge more for ${his} 时间，因为许多市民觉得与夫人做爱很色情。`
+						`${He} 可以对 收取更多费用${his} 时间，因为许多市民觉得与夫人做爱很色情。`
 					]
 				);
 				profits += V.cash - oldCash;
@@ -283,7 +283,7 @@ App.EndWeek.brothelReport = function() {
 		if (SL === 1) {
 			whoreNumber.append(`有一名奴隶妓女在此接客： ${V.brothelName}.`);
 		} else {
-			whoreNumber.append(`共有 ${SL} slave whores working out of ${V.brothelName}.`);
+			whoreNumber.append(`共有 ${SL} 的奴隶妓女工作${V.brothelName}.`);
 		}
 		beforeFrag.append(whoreNumber);
 	}
@@ -296,7 +296,7 @@ App.EndWeek.brothelReport = function() {
 		if ((V.favSeparateReport === 1 && V.favorites.includes(madam.ID)) || V.showEWD) {
 			const madamEntry = App.UI.DOM.makeElement("div", '', ["slave-report"]);
 			const artSpan = App.UI.DOM.appendNewElement("span", madamEntry);
-			madamEntry.append(App.SlaveAssignment.saSlaveIntro(madam, `is serving as the Madam.`));
+			madamEntry.append(App.SlaveAssignment.saSlaveIntro(madam, `正在担任夫人。`));
 			madamEntry.append(App.SlaveAssignment.standardSlaveReport(madam, false));
 			App.SlaveAssignment.appendSlaveArt(artSpan, madam);
 			slaveReports.push({
@@ -361,7 +361,7 @@ App.EndWeek.brothelReport = function() {
 				const {He} = getPronouns(slave);
 				const slaveEntry = App.UI.DOM.makeElement("div", null, ["slave-report"]);
 				const artSpan = App.UI.DOM.appendNewElement("span", slaveEntry);
-				slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `is working out of ${V.brothelName}.`));
+				slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `正在${V.brothelName}工作。`));
 
 				App.Events.addNode(
 					slaveEntry,
@@ -415,10 +415,10 @@ App.EndWeek.brothelReport = function() {
 		b.totalExpenses = b.whoreCosts + b.adsCosts + b.maintenance;
 		b.profit = b.totalIncome - b.totalExpenses;
 
-		App.Events.addNode(afterFrag, [`${brothelNameCaps} makes you <span class="cash inc">${cashFormat(profits)}</span> this week.`], "p", ["indent"]);
+		App.Events.addNode(afterFrag, [`${brothelNameCaps} 让你 <span class="cash inc">${cashFormat(profits)}</span> 这周。`], "p", ["indent"]);
 
 		if (V.brothelDecoration !== "standard") {
-			App.Events.addNode(afterFrag, [`${brothelNameCaps}'s customers enjoyed <span class="reputation inc">fucking whores in ${V.brothelDecoration} surroundings.</span>`], "p", ["indent"]);
+			App.Events.addNode(afterFrag, [`${brothelNameCaps}的顾客喜欢<span class="reputation inc">在${fsDecoCn(V.brothelDecoration)}环境中操妓女。</span>`], "p", ["indent"]);
 		}
 
 		// Brothel stats

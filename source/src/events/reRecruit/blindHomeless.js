@@ -11,7 +11,7 @@ App.Events.recBlindHomeless = class recBlindHomeless extends App.Events.BaseEven
 	}
 
 	get eventName() {
-		return "Homeless Blind";
+		return "无家可归的盲人";
 	}
 
 	execute(node) {
@@ -47,11 +47,11 @@ App.Events.recBlindHomeless = class recBlindHomeless extends App.Events.BaseEven
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -74,7 +74,7 @@ App.Events.recBlindHomeless = class recBlindHomeless extends App.Events.BaseEven
 
 			r.push(`${He}配合着，生物识别扫描仪一丝不苟地记录下${his}每一个细节，这些细节不属于一个人，而属于一件人类财产。${He}自愿地将${his}的生物特征签名作为${his}自愿奴役的证明。然而，当买家的代理人到来将${him}带走时，${he}却变得不安起来。`);
 			r.push(Spoken(slave, `"他们会有食物吗？"`));
-			r.push(`${he} asks plaintively. You tell ${him} yes, all ${he} can hold, ${he}'已经被一个奴隶奶场买下。 ${He}'会被养肥并被迫怀孕 ${his} pregnancy to term, since it'll enhance ${his} milk production; 而在那之后的几周内, ${he}'ll be impregnated again. And again. But ${he} 将不会流落街头了。`);
+			r.push(`${he}恳求地问道。你告诉${him}是的，所有${he}都能容纳，${he}已经被一个奴隶奶场买下。${He}会被养肥并被迫怀孕${his}妊娠到足月，因为这会增加${his}的产奶量；而在那之后的几周内，${he}会被再次受孕。而且还会再次受孕。但${he}将不会流落街头了。`);
 
 			App.Events.addNode(el, r);
 			return el;

@@ -185,7 +185,7 @@ App.Facilities.Facility = class Facility {
 						expandFacility(5, Math.trunc(cost));
 					}));
 					if (options.length > 0) {
-						linkArray.push(App.UI.DOM.linkReplace(`Additional options`, link));
+						linkArray.push(App.UI.DOM.linkReplace(`附加选项`, link));
 					}
 					div.append(App.UI.DOM.generateLinksStrip(linkArray));
 				}
@@ -221,7 +221,7 @@ App.Facilities.Facility = class Facility {
 		const div = document.createElement("div");
 
 		if (this.upgrades.length > 0) {
-			App.UI.DOM.appendNewElement("h2", div, `Upgrades`);
+			App.UI.DOM.appendNewElement("h2", div, `升级`);
 
 			this._upgrades.forEach(u => {
 				const upgrade = new App.Upgrade(u.property, u.tiers, u.object);
@@ -242,7 +242,7 @@ App.Facilities.Facility = class Facility {
 		const div = document.createElement("div");
 
 		if (this.rules.length > 0 && this.rules.some(rule => rule.prereqs.every(prereq => prereq === true))) {
-			App.UI.DOM.appendNewElement("h2", div, `Rules`);
+			App.UI.DOM.appendNewElement("h2", div, `规则`);
 
 			this._rules.forEach(rule => {
 				if (rule.prereqs.every(prereq => prereq === true)) {
@@ -306,7 +306,7 @@ App.Facilities.Facility = class Facility {
 		const div = document.createElement("div");
 
 		if (this.menials) {
-			App.UI.DOM.appendNewElement("h2", div, `Menials`);
+			App.UI.DOM.appendNewElement("h2", div, `杂役`);
 			App.UI.DOM.appendNewElement("div", div, this.menials, ['margin-bottom']);
 		}
 
@@ -323,7 +323,7 @@ App.Facilities.Facility = class Facility {
 		const div = document.createElement("div");
 
 		if (this.stats) {
-			App.UI.DOM.appendNewElement("h2", div, `Statistics`);
+			App.UI.DOM.appendNewElement("h2", div, `统计`);
 			App.UI.DOM.appendNewElement("div", div, this.stats, ['margin-bottom']);
 		}
 
@@ -340,7 +340,7 @@ App.Facilities.Facility = class Facility {
 		const div = document.createElement("div");
 
 		if (this.ads) {
-			App.UI.DOM.appendNewElement("h2", div, `Advertising`);
+			App.UI.DOM.appendNewElement("h2", div, `广告`);
 			App.UI.DOM.appendNewElement("div", div, this.ads, ['margin-bottom']);
 		}
 
@@ -356,7 +356,7 @@ App.Facilities.Facility = class Facility {
 	_makeSlaves() {
 		const div = document.createElement("div");
 
-		App.UI.DOM.appendNewElement("h2", div, `Slaves`);
+		App.UI.DOM.appendNewElement("h2", div, `奴隶`);
 		App.UI.DOM.appendNewElement("div", div, this.slaves || App.UI.SlaveList.stdFacilityPage(this.facility, true), ['margin-bottom']);
 
 		App.UI.SlaveList.ScrollPosition.restore();
@@ -373,7 +373,7 @@ App.Facilities.Facility = class Facility {
 	_makeRename() {
 		const div = document.createElement("div");
 
-		App.UI.DOM.appendNewElement("h2", div, `Rename`);
+		App.UI.DOM.appendNewElement("h2", div, `重命名`);
 		App.UI.DOM.appendNewElement("div", div, App.Facilities.rename(this.facility, () => this.refresh()));
 
 		return div;

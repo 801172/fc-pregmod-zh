@@ -17,60 +17,60 @@
 App.Data.Markets = {
 	low: [
 		{
-			title: "Corporate Market",
+			title: "企业市场",
 			marketType: "corporate",
 			get note() { return `来自你公司的奴隶${V.corp.Market === 1 ? ` 以折扣价格购入。` : ``}`; },
-			encyclopedia: "The Corporation",
+			encyclopedia: "公司",
 			get requirements() { return (V.corp.Incorporated === 1); }
 		},
 		{
-			title: "The Flesh Heap",
+			title: "肉堆",
 			marketType: "heap",
 			note: `残破被弃的奴隶。近乎无用，但价格低廉。收到投诉后不再接受批量订单。`,
-			encyclopedia: "The Flesh Heap",
+			encyclopedia: "肉堆",
 			bulkAvailable: false
 		},
 		{
 			title: "从血肉堆订购一个定制空壳奴隶",
-			marketType: `Husk Slave`,
+			marketType: `空壳奴隶`,
 			note: `抵达时需要使用。`,
-			encyclopedia: "The Flesh Heap",
+			encyclopedia: "肉堆",
 			bulkAvailable: false,
 			get requirements() { return (V.bodyswapAnnounced === 1); }
 		},
 		{
-			title: "Kidnappers' Market",
+			title: "绑架者市场",
 			marketType: "kidnappers",
 			note: `奴隶往往品质低且抗拒。`,
-			encyclopedia: "Kidnapped Slaves",
+			encyclopedia: "被绑架的奴隶",
 			get requirements() { return (V.rep > 500) ? true : `你的声望不足以购买被绑架的奴隶。`; }
 		},
 		{
-			title: "Runaway Hunters' Market",
+			title: "逃亡猎人市场",
 			marketType: "hunters",
 			note: "奴隶往往技艺娴熟但桀骜不驯。",
-			encyclopedia: "Kidnapped Slaves",
+			encyclopedia: "被绑架的奴隶",
 			get requirements() { return (V.rep > 1000) ? true : `你的声望不足以购买被夺回的奴隶。`; }
 		},
 		{
-			title: "Indentures Market",
+			title: "契约市场",
 			marketType: "indentures",
 			note: "临时奴役及治疗方面的限制。",
-			encyclopedia: "Indentured Servants",
+			encyclopedia: "契约劳工",
 			get requirements() { return (V.rep > 1500) ? true : `你的声望不足以购买契约仆役。`; }
 		},
 		{
-			title: "Raiders' Market",
+			title: "掠夺者市场",
 			marketType: "raiders",
 			note: "奴隶一成年就会被立即卖掉。",
-			encyclopedia: "Kidnapped Slaves",
+			encyclopedia: "被绑架的奴隶",
 			get requirements() { return (V.rep > 2000) ? true : `你的声望不足以购买青少年奴隶。`; }
 		},
 		{
-			title: "Raiders' Black Market",
-			marketType: "underage raiders",
-			note: "Very young slaves.",
-			encyclopedia: "Kidnapped Slaves",
+			title: "掠夺者黑市",
+			marketType: "未成年掠夺者",
+			note: "非常年幼的奴隶。",
+			encyclopedia: "被绑架的奴隶",
 			get requirements() {
 				if (V.pedoMode === 0 && V.minimumSlaveAge > 13) {
 					return false;
@@ -82,21 +82,21 @@ App.Data.Markets = {
 			}
 		},
 		{
-			title: "Trainers' Market",
+			title: "训练师市场",
 			marketType: "trainers",
 			note: "奴隶往往品质良好且顺从。",
 			encyclopedia: "Stables",
 			get requirements() { return (V.rep > 4000) ? true : `你的声望不足以购买受过训练的奴隶。`; }
 		},
 		{
-			title: "Wetware CPUs",
+			title: "湿件CPU",
 			marketType: "wetware",
 			note: "身体残破但头脑敏锐。需要一些精心照料，但能以折扣价提供出色的训练。",
-			encyclopedia: "Wetware CPUs",
+			encyclopedia: "湿件CPU",
 			get requirements() { return !FutureSocieties.isActive('FSPaternalist') ? true : `你社会的家长式性质阻止了虐待性的湿件CPU制造商在你的巨构建筑内运营。`; }
 		},
 		{
-			title: "Prisoner Sale",
+			title: "奴隶出售",
 			get marketType() { return V.prisonCircuit[V.prisonCircuitIndex]; },
 			get note() {
 				switch (V.prisonCircuit[V.prisonCircuitIndex]) {
@@ -136,81 +136,81 @@ App.Data.Markets = {
 	],
 	schools: [
 		{
-			title: "The Slavegirl School",
+			title: "奴隶女仆学校",
 			marketType: "TSS",
 			note: "训练有素、性格直率的奴隶。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 100); }
 		},
 		{
-			title: "The Utopian Orphanage",
+			title: "乌托邦孤儿院",
 			marketType: "TUO",
-			note: "Intelligent, unspoiled slaves.",
-			encyclopedia: "Slave Schools",
+			note: "聪明、未经玷污的奴隶。",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 100); }
 		},
 		{
-			title: "Growth Research Institute",
+			title: "成长研究机构",
 			marketType: "GRI",
 			note: "训练不佳但身材极佳的奴隶。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 100); }
 		},
 		{
-			title: "St. Claver Preparatory",
+			title: "圣克莱弗预备学校",
 			marketType: "SCP",
 			note: "受过基础训练且植入体可靠的奴隶。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 100); }
 		},
 		{
-			title: "The Cattle Ranch",
+			title: "养牛场",
 			marketType: "TCR",
 			note: "经精神调教的放养奶牛娘。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 100); }
 		},
 		{
-			title: "The Hippolyta Academy",
+			title: "希波吕忒学院",
 			marketType: "HA",
 			note: "体格强壮、技艺精湛的高品质奴隶。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 100); }
 		},
 		{
 			title: "《被操学院》",
 			marketType: "LDE",
 			note: "奴隶被优化并训练用于肛交。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 0); }
 		},
 		{
-			title: "The Gymnasium-Academy",
+			title: "体操学院",
 			marketType: "TGA",
 			note: "训练有素的带屌奴隶。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 0); }
 		},
 		{
-			title: "The Futanari Sisters",
+			title: "扶她姐妹会",
 			marketType: "TFS",
 			note: "技艺高超、极具女性气质的雌雄同体者。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			get requirements() { return (V.seeDicks !== 0); }
 		},
 		{
-			title: "Nueva Universidad de Libertad",
+			title: "新自由大学",
 			marketType: "NUL",
 			note: "没有生殖器的双性奴隶。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 		},
 	],
 	high: [
 		{
 			title: "收留一名收容所奴隶",
-			marketType: "Slave Shelter",
+			marketType: "奴隶庇护所",
 			note: "以象征性费用提供慈善病例。",
-			encyclopedia: "Discarded Slaves",
+			encyclopedia: "被遗弃的奴隶",
 			bulkAvailable: false,
 			get requirements() {
 				if (FutureSocieties.isActive('FSDegradationist')) {
@@ -230,17 +230,17 @@ App.Data.Markets = {
 		},
 		{
 			title: "咨询家产清算人",
-			marketType: "Household Liquidator",
+			marketType: "家庭清仓者",
 			note: "以极高的价格提供彼此关系亲密的奴隶。",
-			encyclopedia: "Household Liquidations",
+			encyclopedia: "家庭资产清算",
 			bulkAvailable: false,
 			get requirements() { return (V.rep > 8000) ? true : `你的声望不足以咨询家庭资产清算人。`; }
 		},
 		{
 			title: "下达特殊订单",
-			marketType: "Custom Slave",
+			marketType: "自定义奴隶",
 			note: "可自定义，但非常昂贵。",
-			encyclopedia: "Kidnapped Slaves",
+			encyclopedia: "被绑架的奴隶",
 			bulkAvailable: false,
 			get requirements() { return (V.rep > 10000) ? true : `你的声望不足以订购定制奴隶。`; }
 		},
@@ -248,31 +248,31 @@ App.Data.Markets = {
 			title: "下达履约订单",
 			marketType: "JobFulfillmentCenterOrder",
 			note: "以一定代价担任领导职务。",
-			encyclopedia: "The Job Fulfillment Center",
+			encyclopedia: "工作满足中心",
 			bulkAvailable: false,
 			get requirements() { return (V.rep > 10000); }
 		},
 		{
 			title: "参加一场名贵奴隶的拍卖会",
-			marketType: "Prestigious Slave",
-			note: "Variable and expensive.",
-			encyclopedia: "Slave Schools",
+			marketType: "尊贵的奴隶",
+			note: "价格不固定且昂贵。",
+			encyclopedia: "奴隶学校",
 			bulkAvailable: false,
 			get requirements() { return (V.rep > 12000) ? true : `你的声望不足以竞拍名贵奴隶。`; }
 		},
 		{
 			title: "参加其他精英的库存拍卖会",
-			marketType: "Elite Slave",
+			marketType: "精英奴隶",
 			note: "数量有限且非常昂贵。",
-			encyclopedia: "Slave Schools",
+			encyclopedia: "奴隶学校",
 			bulkAvailable: false,
 			get requirements() { return (V.propOutcome === 1); }
 		},
 		{
 			title: "收购其他奴隶主的存货",
-			marketType: "Special Slave",
-			note: "Variable and expensive.",
-			encyclopedia: "Pre-Owned Slaves",
+			marketType: "特殊奴隶",
+			note: "价格不固定且昂贵。",
+			encyclopedia: "二手奴隶",
 			bulkAvailable: false,
 			get requirements() { return (V.rep > 14000) ? true : `你的声望不足以获取其他奴隶主的存货。`; }
 		},

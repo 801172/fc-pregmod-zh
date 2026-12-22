@@ -231,7 +231,7 @@ App.EndWeek.arcadeReport = function() {
 			fuckdolls.sort((a, b) => b.sexAmount - a.sexAmount);
 			for (const fuckdoll of fuckdolls) {
 				const {he} = getPronouns(fuckdoll);
-				App.UI.DOM.appendNewElement("div", afterFrag, `${fuckdoll.slaveName}是劣质商品，所以${he}已被转化为一个Fuckdoll。`, "indent");
+				App.UI.DOM.appendNewElement("div", afterFrag, `${fuckdoll.slaveName}是劣质商品，所以${he}已被转化为一个玩偶。`, "indent");
 				removeSlave(fuckdoll);
 				V.fuckdolls++;
 				V.fuckdollsSold++;
@@ -240,7 +240,7 @@ App.EndWeek.arcadeReport = function() {
 				}
 			}
 		} else {
-			App.UI.DOM.appendNewElement("div", afterFrag, `没有奴隶在 Fuckdoll 转换过程中通过质量检查。 ${arcadeNameCaps} 这周将会人满为患。`, "indent");
+			App.UI.DOM.appendNewElement("div", afterFrag, `没有奴隶在 Fuckdoll 转换过程中未通过质量检查。 ${arcadeNameCaps} 这周将会人满为患。`, "indent");
 		}
 	}
 

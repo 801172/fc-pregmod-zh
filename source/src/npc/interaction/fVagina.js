@@ -26,7 +26,7 @@ App.Interact.fVagina = function(slave) {
 	} else if (slave.vagina === 1) {
 		r.push(`操 ${his} 紧缩的阴道。`);
 	} else if (slave.vagina === 0) {
-		r.push(`take ${his} virginity.`);
+		r.push(`带走 ${his}处女膜。`);
 	}
 
 	if (slave.vaginaTat === "tribal patterns") {
@@ -196,16 +196,16 @@ App.Interact.fVagina = function(slave) {
 
 	if (slave.vagina === 0 && canDoVaginal(slave)) {
 		if (slave.fetish === Fetish.MINDBROKEN) {
-			r.push(`${He} 愚蠢地接受你的命令，并将 ${his} 处女阴部呈现在你面前以供破处${(V.PC.dick === 0) ? `, 漫不经心地看着你戴上假阳具` : ``}. 由于 ${he} 已经精神崩溃，<span class="virginity loss"> 失去 ${his} 的童贞 </span> 除了 ${his} 的阴道之外，对 ${him} 的任何部位都没有影响。`);
+			r.push(`${He} 愚蠢地接受你的命令，并将 ${his} 处女阴部呈现在你面前以供破处${(V.PC.dick === 0) ? `, 漫不经心地看着你戴上假阳具` : ``}. 由于 ${he}已经精神崩溃，<span class="virginity loss">失去了 ${his}的童贞 </span> 除了 ${his} 的阴道之外，对 ${him} 的任何部位都没有影响。`);
 		} else if (slave.devotion > 20) {
-			r.push(`${He}默不作声地接受你的命令，并将${his}的处女阴部呈现在你面前以供破处${(V.PC.dick === 0) ? `, 看着你戴上假阳具，带着几分忐忑` : ``}。你轻柔地滑入${his}的阴道，然后逐渐加大抽插${him}的力度。不久，${he}便在你猛烈的撞击下大声呻吟。由于${he}已经被彻底征服，这次与${his}${getWrittenTitle(slave)}<span class="devotion inc">的新结合增强了${his}对你的虔诚。</span><span class="virginity loss">${His}的阴道已经被开发。</span>${He}期待着${his}的阴道再次被你操干。`);
+			r.push(`${He}默不作声地接受你的命令，并将${his}的处女阴部呈现在你面前以供破处${(V.PC.dick === 0) ? `, 看着你戴上假阳具，带着几分忐忑` : ``}。你轻柔地滑入${his}的阴道，然后逐渐加大抽插${him}的力度。不久，${he}便在你猛烈的撞击下大声呻吟。由于${he}已经被彻底征服，这次与${his}${getWrittenTitle(slave)}<span class="devotion inc">的新结合增强了${his}对你虔诚。</span><span class="virginity loss">${His}的阴道已经被开发。</span>${He}期待着${his}的阴道再次被你操干。`);
 			slave.devotion += 10;
 		} else if (slave.devotion >= -20) {
 			r.push(`${He}显然很不高兴把${his}的珍贵明珠输给了你；这大概不是${he}想象中的${his}第一次真正性爱的样子。`);
 			if (V.PC.dick === 0) {
 				r.push(`${His} 下唇因恐惧而颤抖，看着 ${he} 你戴上 strapon 并移动去 fuck ${his} 的处女洞。`);
 			}
-			r.push(`You gently ease into ${his} 小穴，然后逐渐加大抽插的力度 ${him}. 不久之后, ${he}'s moaning as you pound away. Nevertheless, this new connection with ${his} ${getWrittenTitle(slave)} <span class="devotion inc">increases ${his} devotion to you.</span> <span class="virginity loss">${His} pussy has been broken in,</span> and ${he} is <span class="trust dec">fearful</span> 那种性爱仍将继续痛苦下去。`);
+			r.push(`你温柔地进入 ${his} 小穴，然后逐渐加大抽插的力度 ${him}. 不久之后, ${he}'s moaning as you pound away. Nevertheless, this new connection with ${his} ${getWrittenTitle(slave)} <span class="devotion inc">increases ${his} devotion to you.</span> <span class="virginity loss">${His} pussy has been broken in,</span> and ${he} is <span class="trust dec">fearful</span> 那种性爱仍将继续痛苦下去。`);
 			slave.devotion += 4;
 			slave.trust -= 4;
 		} else {
@@ -215,26 +215,26 @@ App.Interact.fVagina = function(slave) {
 			} else {
 				r.push(`your cock`);
 			}
-			r.push(`opens ${his} fresh, tight hole. You force your way into ${his} pussy and continue thrusting into ${him}. ${He} sobs and cries with horror as you pound away. The rape <span class="devotion dec">decreases ${his} devotion to you.</span> <span class="virginity loss">${His} pussy has been broken in,</span> and ${he} <span class="trust dec">fears further abuse.</span>`);
+			r.push(`撑开${his}鲜嫩紧致的洞。你强行闯入${his}的小穴，继续在${him}体内抽插。${He}在你猛力冲撞时惊恐地抽泣哭喊。这次强奸<span class="devotion dec">降低了${his}对你的忠诚。</span> <span class="virginity loss">${His}的小穴已被破处，</span>而${he}<span class="trust dec">害怕再次遭到虐待。</span>`);
 			slave.devotion -= 4;
 			slave.trust -= 4;
 		}
 		slave.vagina++;
 	} else if (slave.fetish === Fetish.MINDBROKEN) {
-		r.push(`自从 ${his} mind is gone, ${he}'s yours to use as a human sex doll. You throw ${him} 俯身靠在沙发上，用……自娱 ${him} for a while; ${his} body retains its instinctual responses, at least. You finish inside ${him} 然后把你的玩物留给其他奴隶去清理和维护。`);
+		r.push(`自从 ${his} 精神已经崩溃， ${he}'s yours to use as a human sex doll. You throw ${him} 俯身靠在沙发上，用……自娱 ${him} for a while; ${his} 身体仍然保留着本能反应，至少是这样。你完事在 ${him} 然后把你的玩物留给其他奴隶去清理和维护。`);
 	} else if (isAmputee(slave)) {
 		r.push(`既然${he}是四肢截肢者，${he}就归你当作人类性玩具使用。你设定${him}`);
 		if (V.PC.dick !== 0) {
 			if (slave.belly >= 300000) {
 				r.push(`在${his}巨大的肚子上，以及`);
 				if (fSpeed > 75) {
-					r.push(`狠狠地 fucking ${him}，`);
+					r.push(`狠狠地操 ${him}，`);
 				} else if (fSpeed > 50) {
 					r.push(`fuck ${him} 坚定而有力地，`);
 				} else if (fSpeed > 25) {
 					r.push(`fuck ${him} 稳定而有控制地，`);
 				} else {
-					r.push(`温柔地 fucking ${him}，`);
+					r.push(`温柔地 ${him}，`);
 				}
 				r.push(`一边动作，一边用双臂控制着${him}。`);
 			} else {
@@ -285,9 +285,9 @@ App.Interact.fVagina = function(slave) {
 		} else if (fSpeed > 50) {
 			r.push(`用力而猛烈地捶打${him}。`);
 		} else if (fSpeed > 25) {
-			r.push(`fuck ${him} steadily.`);
+			r.push(`fuck ${him} 稳定地。`);
 		} else {
-			r.push(`温柔地 fucking ${him}。`);
+			r.push(`温柔地 ${him}。`);
 		}
 	} else if (tooBigBreasts(slave)) {
 		r.push(`你让${him}趴在沙发上安顿下来。这个姿势通过${his}巨大的乳房的重量将${him}压住，把${his}的脸埋进垫子中。${His}的乳房起到了锚点的作用，让你可以以${him}的狗式姿势进行，而${him}几乎不需要做任何贡献。这个姿势完全掩盖了${his}的反应，除了随着你动作，乳房的肉团从${his}的躯干两侧突出并有节奏地晃动。`);
@@ -298,7 +298,7 @@ App.Interact.fVagina = function(slave) {
 		} else if (fSpeed > 25) {
 			r.push(`fuck ${him} steadily.`);
 		} else {
-			r.push(`温柔地 fucking ${him}。`);
+			r.push(`温柔地 ${him}。`);
 		}
 	} else if (tooBigButt(slave)) {
 		r.push(`你让${him}躺在沙发上，面朝上。这个姿势用${his}巨大的臀部重量压住${him}，使${him}陷入垫子中。${His}的臀部作为锚点，让你可以以传教士姿势与${him}交合，而${him}几乎没有任何参与。这让你能清楚地看到${his}的反应，以及随着你动作，${his}臀部两侧突出的臀肉有节奏地晃动。`);
@@ -309,7 +309,7 @@ App.Interact.fVagina = function(slave) {
 		} else if (fSpeed > 25) {
 			r.push(`fuck ${him} steadily.`);
 		} else {
-			r.push(`温柔地 fucking ${him}。`);
+			r.push(`温柔地 ${him}。`);
 		}
 	} else if (tooBigBalls(slave)) {
 		r.push(`你让${him}趴在沙发上，狗仔式。这个姿势用${his}巨大的睾丸重量压住${him}。${His}的睾丸作为锚点，让你可以以狗仔式与${him}交合，而不用担心被${his}巨大的睾丸击中。这个姿势让${his}的睾丸完全静止地躺在沙发上，因此你不用担心它们会妨碍你。`);
@@ -320,7 +320,7 @@ App.Interact.fVagina = function(slave) {
 		} else if (fSpeed > 25) {
 			r.push(`fuck ${him} steadily.`);
 		} else {
-			r.push(`温柔地 fucking ${him}。`);
+			r.push(`温柔地 ${him}。`);
 		}
 	} else if (slave.fetish === Fetish.SUBMISSIVE && slave.fetishStrength > 60 && slave.fetishKnown === 1 && V.PC.dick !== 0) {
 		r.push(`${He}走过来，带着一丝顺从的微笑，为你张开${himself}。在${he}摆好姿势后，你在书桌旁的沙发上要了${him}。`);
@@ -720,7 +720,7 @@ App.Interact.fVagina = function(slave) {
 			} else {
 				r.push(`你缓慢而温柔地fuck${him}，`);
 			}
-			r.push(`and ${he} gasps and`);
+			r.push(`and ${he} 气喘吁吁地 `);
 			if (fSpeed > 50) {
 				r.push(`whines.`);
 			} else {
@@ -1142,7 +1142,7 @@ App.Interact.fVagina = function(slave) {
 		}
 
 		if (canMove(slave) && V.postSexCleanUp > 0) {
-			r.push(`${He} uses`);
+			r.push(`${He}使用`);
 			if (slave.vagina > 0) {
 				r.push(`快速冲洗以清洁${his}`);
 				if (slave.vagina < 2) {

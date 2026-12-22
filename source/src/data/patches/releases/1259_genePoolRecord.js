@@ -1,6 +1,6 @@
 App.Patch.register({
 	releaseID: 1259,
-	descriptionOfChanges: "将 V.genePool 从数组改为对象；添加 App.Entity.GenePoolRecord",
+	descriptionOfChanges: "将 V.基因库 从数组改为对象；添加 App.Entity.基因库记录",
 	pre: (div) => {
 		App.Patch.log("Adding V.genePoolDefaults");
 		// we use a static copy of App.Entity.GenePoolRecord here as it may have changed since this patch was released
@@ -309,7 +309,7 @@ App.Patch.register({
 		};
 
 		/** @type {FC.GenePoolRecord[]} */
-		App.Patch.log("将 V.genePool 从数组改为对象");
+		App.Patch.log("将 V.基因库 从数组改为对象");
 		// @ts-ignore
 		const GenePoolArray = /** @type {FC.GenePoolRecord[]} */ (_.cloneDeep(V.genePool));
 		// @ts-expect-error V.genePoolDefaults is a read only property

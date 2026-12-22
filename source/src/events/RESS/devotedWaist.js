@@ -64,26 +64,26 @@ App.Events.RESSDevotedWaist = class RESSDevotedWaist extends App.Events.BaseEven
 			} else if (canDoVaginal(eventSlave)) {
 				t.push(`展现 ${his} 时的曲线美`);
 				if (eventSlave.vagina > 3) {
-					t.push("gaping cunt.");
+					t.push("张开的阴道。");
 				} else if (eventSlave.vagina > 2) {
-					t.push("loose cunt.");
+					t.push("松垮的阴道。");
 				} else if (eventSlave.vagina > 1) {
-					t.push("slutty pussy.");
+					t.push("荡妇的阴道。");
 				} else if (eventSlave.vagina > 0) {
-					t.push("tight pussy.");
+					t.push("紧缩的阴道。");
 				} else {
 					t.push("处女的小穴。");
 				}
 			} else if (canDoAnal(eventSlave)) {
 				t.push(`展现 ${his} 时的曲线美`);
 				if (eventSlave.anus > 2) {
-					t.push("gaping asshole.");
+					t.push("张开的肛门。");
 				} else if (eventSlave.anus > 1) {
-					t.push("slutty asshole.");
+					t.push("荡妇的肛门。");
 				} else if (eventSlave.anus > 0) {
-					t.push("tight asshole.");
+					t.push("紧绷的肛门。");
 				} else {
-					t.push("virgin asshole.");
+					t.push("处女的肛门。");
 				}
 			} else {
 				t.push("curviness.");
@@ -134,9 +134,9 @@ App.Events.RESSDevotedWaist = class RESSDevotedWaist extends App.Events.BaseEven
 			} else if (eventSlave.vagina > -1) {
 				t.push(`${eventSlave.chastityPenis === 1 ? "chaste" : ""} 妓女，`);
 			} else if (eventSlave.balls > 1 && eventSlave.scrotum > 0) {
-				t.push("dangling balls,");
+				t.push("下垂的睾丸，");
 			} else {
-				t.push("featureless groin,");
+				t.push("无特征的阴囊，");
 			}
 			t.push(`还有${eventSlave.chastityAnus ? "off-limits rear" : "butt"}丰腴裸露的身姿。你的外貌连同你的活体配饰<span class="green">提升了你的声望。</span>在享用了一顿精致餐食和跳了几支舒缓的舞之后，领班宣布这家场所今晚已成为（自由城市定义下的）沙龙。那些较为保守的夫妇鱼贯离场后，留下的人便开始公开性交；`);
 			if (canDoAnal(eventSlave) || canDoVaginal(eventSlave)) {

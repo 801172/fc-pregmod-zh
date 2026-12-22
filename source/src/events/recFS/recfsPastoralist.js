@@ -20,7 +20,7 @@ App.Events.recFSPastoralist = class recFSPastoralist extends App.Events.BaseEven
 		}
 		const slave = GenerateNewSlave("XX", pram);
 		generateSalonModifications(slave);
-		slave.origin = "$He 提供 $himself 作为自愿奴役的选项，选择你作为 $his 的新主人，因为你善待 lactating 女孩。";
+		slave.origin = "$He提供$himself作为自愿奴役的选项，选择你作为$his的新主人，因为你善待哺乳的女孩子。";
 		setHealth(slave, jsRandom(-20, 20), undefined, undefined, 0, 0);
 		slave.devotion = random(-15, 15);
 		slave.trust = random(5, 15);
@@ -39,16 +39,16 @@ App.Events.recFSPastoralist = class recFSPastoralist extends App.Events.BaseEven
 			his, he, him, himself, woman
 		} = getPronouns(slave);
 		const {say} = getEnunciation(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 
 		App.Events.addParagraph(node, r);
 		r = [];
 
 		r.push(
-			`这通电话来自一个公共电话亭，这通常表明电话那头的人是个流浪者，决定用奴役代替无家可归。在这个案例中确实如此，不过 ${woman} 并没有太狼狈；${his} 情况一定是最近才发生的。${He} 请求被奴役，带着大多数这类人在最后自由时光里所经历的那种令人窒息的悲伤。`,
-			Spoken(slave, `"I'm pregnant,"`),
+			`这通电话来自一个公共电话亭，这通常意味着电话那头的人是个流浪汉，选择用奴隶身份取代无家可归的命运。这一次也不例外，但 ${woman} 看起来并不十分落魄；看来 ${his} 的处境应该只是最近才发生的。${He} 用一种令人窒息的悲痛语气请求被奴役，这种悲痛是大多数这类人最后自由时刻所经历的那种——仿佛灵魂被撕裂，身体在颤抖，眼中流露出被彻底剥夺一切的绝望。`,
+			Spoken(slave, `"我怀孕了，"`),
 			`${he}含泪${say}。`,
 			Spoken(slave, `"我知道我没那么漂亮，${(V.PC.title !== 0) ? "sir" : "ma'am"}。但是，"`),
 			`而${he}让${his}可观的胸部映入眼帘，`,
@@ -62,8 +62,8 @@ App.Events.recFSPastoralist = class recFSPastoralist extends App.Events.BaseEven
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

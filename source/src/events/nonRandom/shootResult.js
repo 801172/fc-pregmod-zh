@@ -8,7 +8,7 @@ App.Events.PShootResult = class PShootResult extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Shoot Result";
+		return "射击结果";
 	}
 
 	execute(node) {
@@ -17,10 +17,10 @@ App.Events.PShootResult = class PShootResult extends App.Events.BaseEvent {
 		r.push(`你乘坐租来的垂直起降豪华轿车被送到主人的生态建筑。他的生态建筑顶部向外张开，形成一块平坦空间，上面有一座被草坪环绕的经典乔治亚式宅邸。在对少数几位富有的与会者进行简短招待后，主人请大家注意。“女士们，先生们，”他说，“我今天想在这里庆祝许多本不该被允许废止的事物回归。”`);
 		App.Events.addParagraph(node, r);
 		r =[];
-		r.push(`他带领队伍走向一片宽阔的草坪，草坪一侧放着一张长长的桌子，桌上整齐地摆放着几把帅气的单管散弹枪。他继续说道："过一会儿，一些非常优质的牲畜将被牵到这里。它们被告知，如果能从草坪的一侧跑到另一侧，就会被释放。"他眨了眨眼，"当然，这些枪里装的是电击弹。无论你打下什么，都可以带回家。"`);
+		r.push(`他领着队伍走向一片宽阔的草坪，草坪一侧放着一张长长的桌子，桌上整齐地摆放着几把帅气的单管散弹枪，枪身泛着冷光，仿佛在等待着什么。他继续说道：“过一会儿，一些非常优质的牲畜将被牵到这里。它们被告知，如果能从草坪的一侧跑到另一侧，就会被释放。”他眨了眨眼，嘴角勾起一抹意味深长的笑，“当然，这些枪里装的是电击弹。无论你打下什么，都可以带回家——不过别担心，它们不会死，只是会被电得全身抽搐，瘫软在地，任你处置。”他伸手轻轻抚摸着枪管，语气低沉而充满诱惑，“你想怎么玩，就怎么玩。”`);
 		App.Events.addParagraph(node, r);
 		r =[];
-		r.push(`一群赤裸的奴隶走向草坪，沿着边缘的环形装置被锁链固定，他们都有着苍白或浅色的皮肤——也许是为了更好地展示伤痕。但除此之外，他们极其多样化，每个人在某种程度上都异常地强壮。当你和你的同伙准备就绪后，你的主人会朝空中开一枪，然后所有被锁链束缚的奴隶同时被释放。你很容易击中他们中的任何一个，但你只有一发子弹。`);
+		r.push(`一群赤裸的奴隶被驱赶到草坪上，沿着边缘的环形装置被锁链牢牢固定，他们都有着苍白或浅色的皮肤——也许是为了更好地展示那些尚未形成的伤痕。但除此之外，他们极其多样化，每个人在某种程度上都异常地强壮，肌肉隆起，皮肤紧绷，仿佛随时准备承受残酷的折磨。当你和你的同伙准备就绪后，你的主人会朝空中开一枪，然后所有被锁链束缚的奴隶同时被释放，他们发出低沉的呻吟，身体因长期束缚而僵硬，汗水顺着脊背滑落。你很容易击中他们中的任何一个，但你只有一发子弹，必须慎重选择目标。`);
 		App.Events.addParagraph(node, r);
 		IncreasePCSkills('warfare', 2);
 
@@ -43,7 +43,7 @@ App.Events.PShootResult = class PShootResult extends App.Events.BaseEvent {
 					slave.origSkin = "light brown";
 					break;
 				case "white":
-					slave.origSkin = either("pale", "very pale");
+					slave.origSkin = either("pale", "非常苍白");
 					break;
 				case "latina":
 				case "indo-aryan":
@@ -57,7 +57,7 @@ App.Events.PShootResult = class PShootResult extends App.Events.BaseEvent {
 					slave.origSkin = "light olive";
 					break;
 				case "asian":
-					slave.origSkin = either("light", "fair", "pale", "very pale");
+					slave.origSkin = either("light", "fair", "pale", "非常苍白");
 					break;
 				case "southern european":
 					slave.origSkin = either("light", "fair");
@@ -268,7 +268,7 @@ App.Events.PShootResult = class PShootResult extends App.Events.BaseEvent {
 			if (V.showInches === 2) {
 				r.push(`a foot`);
 			} else {
-				r.push(`thirty centimeters`);
+				r.push(`三十厘米`);
 			}
 			r.push(`疲软的鸡巴上。你的电击弹与${V.assistant.name}相连，每当${he}试图起身时，${V.assistant.name}就会再次击中${him}。与此同时，一名健壮的奴隶成功穿过了草坪，随着${hisU}的解放手续办完，喜极而泣。冷漠充满了你那位仰卧猎物的双眼，${he}只是面朝下静静地趴着。不过，${He}服从命令翻身过来，让你看看自己得到了什么。${He}显然是长期精心进行激素治疗的成果。${He}没有植入物，却长着丰满的乳房、女性化的臀部、好看的屁股、丰满的嘴唇和一根巨大的鸡巴。当你操${his}的小穴，接着操${his}的肛门时，${he}甚至勃起了一根巨大的阳具，说明${he}甚至没有靠激素治疗来维持这套不同寻常的特征。`);
 			newSlave(slave);// skip New Slave Intro

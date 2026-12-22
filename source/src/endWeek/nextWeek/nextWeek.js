@@ -563,7 +563,7 @@ App.EndWeek.nextWeek = function() {
 
 	if (V.autosave !== 0) {
 		// @ts-ignore
-		Save.browser.auto.save("Week Start Autosave");
+		Save.browser.auto.save("周开始自动保存");
 	}
 
 	if (V.SF.Toggle && V.SF.FS.Tension > 100) {
@@ -573,7 +573,7 @@ App.EndWeek.nextWeek = function() {
 
 	// regenerate old slave images; the reactive strategy handles this on week end
 	if (V.imageChoice === 6 && V.aiAutoGen && V.aiAutoGenFrequency > 0 && V.aiCachingStrategy !== 'reactive') {
-		// executing this between DOM loads still picks up the "temporary-images" tag of the event passages, so we'll queue auto regeneration for a DOM to load without the tag. (We'不是从“Main”通道调用此内容以确保它不't over-called by reloading saves)
+		// executing this between DOM loads still picks up the "temporary-images" tag of the event passages, so we'将会为 DOM 排队自动再生，以便在没有该标签的情况下加载。（我们'不是从“Main”通道调用此内容以确保它不't over-called by reloading saves)
 		(async () => {
 			const sleep = () => new Promise(r => setTimeout(r, 100));
 			while (isTemporaryImage()) {

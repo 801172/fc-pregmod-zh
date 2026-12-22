@@ -21,7 +21,7 @@ globalThis.slaveExpenses = function(slave) {
 	div = document.createElement("div");
 	div.classList.add("double-indent");
 
-	App.UI.DOM.appendNewElement("span", div, "Predicted expense", "underline");
+	App.UI.DOM.appendNewElement("span", div, "预计支出", "underline");
 	div.append(": ");
 	div.append(App.UI.DOM.cashFormat(-individualCosts));
 	frag.append(div);
@@ -31,13 +31,13 @@ globalThis.slaveExpenses = function(slave) {
 		if (slave.lastWeeksCashIncome > 0) {
 			div = document.createElement("div");
 			div.classList.add("indent");
-			App.UI.DOM.appendNewElement("span", div, `Income: `);
+			App.UI.DOM.appendNewElement("span", div, `收入： `);
 			div.append(App.UI.DOM.cashFormat(slave.lastWeeksCashIncome));
 			frag.append(div);
 
 			div = document.createElement("div");
 			div.classList.add("double-indent");
-			App.UI.DOM.appendNewElement("span", div, `Total`, "underline");
+			App.UI.DOM.appendNewElement("span", div, `总计`, "underline");
 			App.UI.DOM.appendNewElement("span", div, `: `);
 			div.append(App.UI.DOM.cashFormat(slave.lastWeeksCashIncome - individualCosts));
 			frag.append(div);
@@ -66,7 +66,7 @@ globalThis.slaveImpactLongTerm = function(slave) {
 
 	// Background and original cost
 	if (slave.origin !== "") {
-		App.UI.DOM.appendNewElement("div", frag, pronounsForSlaveProp(slave, slave.origin), "indent");
+		App.UI.DOM.appendNewElement("div", frag, pronounsForSlaveProp(slave, originCn(slave.origin)), "indent");
 	}
 	div = document.createElement("div");
 	div.classList.add("indent");
@@ -101,12 +101,12 @@ globalThis.slaveImpactLongTerm = function(slave) {
 			text = `在 ${his} `;
 			if (weeksOwned > 0) {
 				if (weeksOwned === 1) {
-					text += `week`;
+					text += `周`;
 				} else {
-					text += `${weeksOwned} weeks`;
+					text += `${weeksOwned} 周`;
 				}
 			} else {
-				text += `time`;
+				text += `时间`;
 			}
 			// Time spent as your agent in another arcology will not be accounted for here.
 			text += ` 与您同在生态建筑中，${he} 已花费 `;
@@ -127,12 +127,12 @@ globalThis.slaveImpactLongTerm = function(slave) {
 			text = `在 ${his} `;
 			if (weeksOwned > 0) {
 				if (weeksOwned === 1) {
-					text += `week`;
+					text += `周`;
 				} else {
-					text += `${weeksOwned} weeks`;
+					text += `${weeksOwned} 周`;
 				}
 			} else {
-				text += `time`;
+				text += `时间`;
 			}
 			// Time spent as your agent in another arcology will not be accounted for here.
 			text += ` 与您同在生态建筑中，${he} 已赚取 `;
@@ -149,15 +149,15 @@ globalThis.slaveImpactLongTerm = function(slave) {
 		// Lifetime total
 		div = document.createElement("div");
 		div.classList.add("indent");
-		div.append(`Overall, `);
+		div.append(`总的来说，`);
 		if ((income + cost + expense) > 0) {
-			div.append(`you have made `);
+			div.append(`你已经完成了 `);
 			div.append(App.UI.DOM.cashFormat(income + cost + expense));
 			div.append(` 来自 ${his} 劳作的净收入。`);
 		} else if ((income + cost + expense) === 0) {
 			div.append(`${he}的支出与收入持平。`);
 		} else {
-			div.append(`${he} has cost you `);
+			div.append(`${he} 已花费了你 `);
 			const cash = App.UI.DOM.cashFormat(income + cost + expense);
 			cash.textContent += `.`;
 			div.append(cash);
@@ -217,15 +217,15 @@ globalThis.slaveImpactLongTerm = function(slave) {
 				/* lowercasedonkey: TODO: I don't like how vague my placeholder is. Probably need to set up some kind of sliding scale to describe how much rep (roughly) she has made or lost. Need to get a sense of common ranges. */
 				div = document.createElement("div");
 				div.classList.add("indent");
-				div.append(`Overall, ${he} has `);
+				div.append(`总体而言，${he} `);
 				if (repTotal === 0) {
-					div.append(`had no impact on `);
+					div.append(`对 `);
 				} else if (repTotal > 0) {
-					App.UI.DOM.appendNewElement("span", div, `increased `, "green");
+					App.UI.DOM.appendNewElement("span", div, `增加了 `, "green");
 				} else if (repTotal < 0) {
-					App.UI.DOM.appendNewElement("span", div, `decreased `, "red");
+					App.UI.DOM.appendNewElement("span", div, `减少了 `, "red");
 				}
-				div.append(`your reputation.`);
+				div.append(`你的声望。`);
 				p.append(div);
 			}
 		}

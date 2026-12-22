@@ -10,88 +10,88 @@ App.Desc.arms = function(slave) {
 
 	if (hasAnyNaturalArms(slave)) {
 		if (slave.weight > 190) {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (hasBothNaturalArms(slave)) {
-				r.push(`hugely thick arms`);
+				r.push(`极其粗壮的双臂`);
 			} else {
-				r.push(`a hugely thick arm`);
+				r.push(`一条极其粗壮的臂`);
 			}
-			r.push(`with sagging fat`);
+			r.push(`布满松弛的脂肪`);
 			if (slave.muscles > 5) {
-				r.push(`rolls and`);
+				r.push(`滚动和`);
 			} else {
 				r.push(`rolls.`);
 			}
 		} else if (slave.weight > 160) {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (hasBothNaturalArms(slave)) {
-				r.push(`thick arms`);
+				r.push(`粗壮的双臂`);
 			} else {
-				r.push(`a thick arm`);
+				r.push(`一条粗壮的臂`);
 			}
-			r.push(`with drooping fat`);
+			r.push(`带有下垂脂肪的`);
 			if (slave.muscles > 5) {
-				r.push(`folds and`);
+				r.push(`褶皱和`);
 			} else {
 				r.push(`folds.`);
 			}
 		} else if (slave.weight > 130) {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (hasBothNaturalArms(slave)) {
 				if (slave.muscles > 5) {
-					r.push(`plump arms with`);
+					r.push(`丰满的胳膊带着`);
 				} else {
-					r.push(`plump arms.`);
+					r.push(`丰满的胳膊。`);
 				}
 			} else {
 				if (slave.muscles > 5) {
-					r.push(`a plump arm with`);
+					r.push(`一条丰满的胳膊带着`);
 				} else {
-					r.push(`a plump arm.`);
+					r.push(`一条丰满的胳膊。`);
 				}
 			}
 		} else if (slave.weight > 97) {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (hasBothNaturalArms(slave)) {
 				if (slave.muscles > 5) {
-					r.push(`chubby arms with`);
+					r.push(`圆润的胳膊带着`);
 				} else {
-					r.push(`chubby arms.`);
+					r.push(`圆润的胳膊。`);
 				}
 			} else {
 				if (slave.muscles > 5) {
-					r.push(`a chubby arm with`);
+					r.push(`一只圆润的手臂带着`);
 				} else {
-					r.push(`a chubby arm.`);
+					r.push(`一只圆润的手臂。`);
 				}
 			}
 		} else if (slave.muscles > 5) {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (hasBothNaturalArms(slave)) {
-				r.push(`normal arms`);
+				r.push(`普通的手臂`);
 			} else {
-				r.push(`a normal arm`);
+				r.push(`一条普通的手臂`);
 			}
-			r.push(`with`);
+			r.push(`有着`);
 		}
 
 		if (slave.muscles > 95) {
 			if (slave.weight > 95) {
 				r.push(`隐藏在${his}柔软皮肉下的巨大肌肉。`);
 			} else {
-				r.push(`huge muscles.`);
+				r.push(`巨大的肌肉。`);
 			}
 		} else if (slave.muscles > 30) {
 			if (slave.weight > 95) {
 				r.push(`藏在${his}柔软皮肉下的明显肌肉。`);
 			} else {
-				r.push(`obvious muscles.`);
+				r.push(`明显的肌肉。`);
 			}
 		} else if (slave.muscles > 5) {
 			if (slave.weight > 30) {
 				r.push(`隐藏在${his}柔软皮肉下的结实肌肉。`);
 			} else {
-				r.push(`toned muscles.`);
+				r.push(`线条分明的肌肉。`);
 			}
 		} else {
 			// little muscle to them.

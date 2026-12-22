@@ -48,7 +48,7 @@ App.Events.petsNurseMolestation = class petsNurseMolestation extends App.Events.
 			r.push(`${He} 正在兴奋地用力撞击，双手粗暴地玩弄 ${his} 病人的裸露乳房。`);
 			seX(S.Nurse, "penetrative", subSlave, "mammary");
 		} else {
-			r.push(`${He} 正用一只手 fingerfuck ${his} 的病人，另一只手则疯狂地自慰。`);
+			r.push(`${He} 正用一只手玩弄 ${his} 的病人，另一只手则疯狂地自慰。`);
 			seX(S.Nurse, "penetrative", subSlave, "anal");
 		}
 		r.push(`在纵情的呻吟中，${he}显然没有意识到${he}正被人看着。${subSlave.slaveName}反常地安静。你默默查询了诊所的系统，得知${he2}正处于治疗性镇静状态。这里使用的先进疗法通常能在奴隶被轻度镇静以便让其发挥作用时更快地改善奴隶的健康。${S.Nurse.slaveName}显然决定利用几乎失去意识的${subSlave.slaveName}来满足${his}自己的欲望。`);
@@ -85,9 +85,9 @@ App.Events.petsNurseMolestation = class petsNurseMolestation extends App.Events.
 			let r = [];
 			r.push(`你猛推${S.Nurse.slaveName}，迫使${him}发出一声惊叫，${he}向前撞进${subSlave.slaveName}的`);
 			if (subSlave.boobs > 2000) {
-				r.push(`helpfully pillowlike bosom,`);
+				r.push(`有助于支撑的胸部，`);
 			} else if (subSlave.boobs > 500) {
-				r.push(`healthy tits,`);
+				r.push(`健康的乳房，`);
 			} else {
 				r.push(`chest,`);
 			}
@@ -152,20 +152,20 @@ App.Events.petsNurseMolestation = class petsNurseMolestation extends App.Events.
 			let r = [];
 			r.push(`你通过抚摸 ${his} 向 ${S.Nurse.slaveName} 宣告自己的到来`);
 			if (subSlave.butt > 7) {
-				r.push(`absurd butt.`);
+				r.push(`荒谬的屁股。`);
 			} else if (subSlave.butt > 3) {
-				r.push(`generous buttocks.`);
+				r.push(`慷慨的臀部。`);
 			} else {
-				r.push(`cute behind.`);
+				r.push(`可爱的小屁股。`);
 			}
 			r.push(`${He} 惊跳起来，发出一声短促的惊叫，随着你继续揉捏按摩 ${his} ${S.Nurse.skin} 的臀部，这声惊叫渐渐变成了充满性期待的呻吟。${He} 又开始抽送，但很小心，轻柔得 ${he} 不必停下来让你插入`);
 			if (V.PC.dick !== 0) {
 				r.push(`你的坚硬阴茎进入 ${his}`);
 				if (canDoVaginal(S.Nurse)) {
-					r.push(`hot cunt.`);
+					r.push(`热乎乎的屁股。`);
 					seX(S.Nurse, "vaginal", V.PC, "penetrative");
 				} else {
-					r.push(`willing anus.`);
+					r.push(`愿意接受的肛门。`);
 					seX(S.Nurse, "anal", V.PC, "penetrative");
 				}
 				if (V.PC.vagina !== -1) {
@@ -174,10 +174,10 @@ App.Events.petsNurseMolestation = class petsNurseMolestation extends App.Events.
 			} else {
 				r.push(`两根手指伸入${his}`);
 				if (canDoVaginal(S.Nurse)) {
-					r.push(`hot cunt.`);
+					r.push(`热乎乎的屁股。`);
 					seX(S.Nurse, "vaginal", V.PC, "penetrative");
 				} else {
-					r.push(`willing anus.`);
+					r.push(`愿意接受的肛门。`);
 					seX(S.Nurse, "anal", V.PC, "penetrative");
 				}
 				r.push(`${his}的一只手此刻已腾出，绕到你们之间，转而取悦你。它的食指和无名指滑入你的褶皱间，落在湿润通道两侧，带来美妙的触感，中指则开始探入其中。`);

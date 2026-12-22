@@ -36,8 +36,8 @@ App.Events.RESSEliteBreederPlease = class RESSEliteBreederPlease extends App.Eve
 		r.toParagraph();
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Agree`, agree, `此选项花费${cashFormat(5000)}，如果${he}被认为不值得繁殖，将使${him}绝育`),
-			new App.Events.Result(`Refuse`, refuse),
+			new App.Events.Result(`同意`, agree, `此选项花费${cashFormat(5000)}，如果${he}被认为不值得繁殖，将使${him}绝育`),
+			new App.Events.Result(`拒绝`, refuse),
 		]);
 
 		return r.container();
@@ -58,7 +58,7 @@ App.Events.RESSEliteBreederPlease = class RESSEliteBreederPlease extends App.Eve
 		function refuse() {
 			const r = [];
 
-			r.push(`You admire ${his} enthusiasm, and you tell ${him} as much, at which ${he} beams. ${His} 当你接着说下去时，她的脸色沉了下来 ${him} that, at least for now, ${he} isn't going to be one of your breeders. Though ${he} tries (and fails) to hide the disappointment on ${his} face, ${he} 点了点头，微微鞠了一躬，然后转身回去继续做 ${he} was doing earlier.`);
+			r.push(`你赞赏${his}的热忱，并告诉${him}这一点，${he}听了很高兴。${His}当你接着说下去时，她的脸色沉了下来${him}，至少现在，${he}不会成为你的繁殖者之一。虽然${he}试图（但失败了）隐藏${his}脸上失望的神情，${he}点了点头，微微鞠了一躬，然后转身回去继续做${he}之前正在做的事情。`);
 
 			return r;
 		}

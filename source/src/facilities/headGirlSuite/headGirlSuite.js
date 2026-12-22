@@ -10,9 +10,9 @@ App.Facilities.HGSuite.headGirlSuite = class HeadGirlSuite extends App.Facilitie
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Head Girl Suite";
+		App.UI.StoryCaption.encyclopedia = "女仆长套房";
 
 		this.subSlave = this.facility.employees()[0];
 	}
@@ -58,12 +58,12 @@ App.Facilities.HGSuite.headGirlSuite = class HeadGirlSuite extends App.Facilitie
 					options: [
 						{
 							get text() { return `现任女班长将继续担任女班长。`; },
-							link: `Don't alternate`,
+							link: `不要轮换`,
 							value: 0,
 						},
 						{
 							get text() { return `住在${V.HGSuiteName}的两个奴隶是平等的，每周会轮流担任头女孩和头女孩的 bitch。`; },
-							link: `Have them alternate`,
+							link: `让他们轮换`,
 							value: 1,
 							handler: () => {
 								V.HGSuiteSurgery = 0;

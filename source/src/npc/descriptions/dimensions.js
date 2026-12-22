@@ -8,7 +8,7 @@ App.Desc.dimensions = function(slave) {
 
 	r.push(height());
 
-	r.push(`and`);
+	r.push(`，并且`);
 
 	r.push(weight());
 
@@ -38,22 +38,22 @@ App.Desc.dimensions = function(slave) {
 	 */
 	function height() {
 		const averageHeight = Height.mean(slave);
-		const age = slave.physicalAge < 16 ? ` for ${his} age` : ``;
-		const legs = !hasAnyLegs(slave) ? `, or would be if ${he} had legs,` : ``;
+		const age = slave.physicalAge < 16 ? `对于 ${his} 的年龄` : ``;
+		const legs = !hasAnyLegs(slave) ? `, 或者如果 ${he} 有腿的话` : ``;
 		const r = [];
 
-		r.push("is");
+		r.push("是");
 
 		if (slave.height <= (averageHeight + 5) && slave.height >= (averageHeight - 5)) {
 			r.push(`中等身高的${age}`);
 		} else if (slave.height < (averageHeight - 15)) {
-			r.push(`petite${age}`);
+			r.push(`娇小${age}`);
 		} else if (slave.height < (averageHeight - 5)) {
-			r.push(`short${age}`);
+			r.push(`矮小${age}`);
 		} else if (slave.height > (averageHeight + 15)) {
-			r.push(`very tall${age}`);
+			r.push(`，非常高${age}`);
 		} else if (slave.height > (averageHeight + 5)) {
-			r.push(`tall${age}`);
+			r.push(`高挑${age}`);
 		}
 		if (V.showHeightCMs === 1) {
 			r.push(`在${heightToEitherUnit(slave.height)}${legs}`);
@@ -66,7 +66,7 @@ App.Desc.dimensions = function(slave) {
 	 * @returns {string}
 	 */
 	function potentialHeight() {
-		const legs = !hasAnyLegs(slave) ? `, that is if ${he} had legs.` : `.`;
+		const legs = !hasAnyLegs(slave) ? `, 要是 ${he} 有腿的话。` : `.`;
 		const showHeight = (V.showHeightCMs === 1) ? ` 最高至 ${heightToEitherUnit(slave.natural.height - slave.height)}` : "";
 		return `${He}预计会${showHeight}更高${legs}`;
 	}
@@ -79,62 +79,62 @@ App.Desc.dimensions = function(slave) {
 		const r = [];
 		if (slave.weight > 190) {
 			if (FutureSocieties.isActive('FSHedonisticDecadence')) {
-				r.push(either(`perfectly curvy.`, `perfectly plush.`));
+				r.push(either(`曲线完美。`, `柔软完美。`));
 			} else {
-				r.push(`<span class="red">${either(`dangerously fat`, `dangerously overweight`, `extremely obese`)}.</span>`);
+				r.push(`<span class="red">${either(`极度肥胖`, `极度超重`, `极端肥胖`)}.</span>`);
 			}
 		} else if (slave.weight > 160) {
 			if (FutureSocieties.isActive('FSHedonisticDecadence')) {
-				r.push(either(`spectacularly curvy.`, `spectacularly plush.`));
+				r.push(either(`曲线惊人。`, `柔软惊人。`));
 			} else {
-				r.push(`<span class="red">${either(`extremely fat`, `extremely overweight`, `very obese`)}.</span>`);
+				r.push(`<span class="red">${either(`极度肥胖`, `极度超重`, `非常肥胖`)}.</span>`);
 			}
 		} else if (slave.weight > 130) {
 			if (FutureSocieties.isActive('FSHedonisticDecadence')) {
-				r.push(either(`amazingly curvy.`, `amazingly plush.`));
+				r.push(either(`令人惊叹的曲线。`, `令人惊叹的柔软。`));
 			} else {
-				r.push(`<span class="red">${either(`obese`, `very fat`, `very overweight`)}.</span>`);
+				r.push(`<span class="red">${either(`肥胖`, `很胖`, `严重超重`)}.</span>`);
 			}
 		} else if (slave.weight > 95) {
 			if (FutureSocieties.isActive('FSHedonisticDecadence')) {
 				if (slave.hips > 1) {
-					r.push(`${either(`extremely curvy`, `extremely plush`)}, ${his} huge hips complementing ${his} plushness perfectly.`);
+					r.push(`${either(`曲线极度夸张`, `极其丰满`)}, ${his} 宽大的臀部与 ${his} 的柔软度完美无瑕。`);
 				} else {
-					r.push(`${either(`extremely curvy`, `extremely plush`)}.`);
+					r.push(`${either(`曲线极度夸张`, `极其丰满`)}.`);
 				}
 			} else if (slave.hips > 1) {
-				r.push(`${either(`extremely curvy`, `extremely plush`)}, but ${his} 巨大的臀部让额外的体重在@上显得迷人 ${him}.`);
+				r.push(`${either(`曲线极度夸张`, `极其丰满`)}, 但 ${his} 巨大的臀部让额外的体重在@上显得迷人 ${him}.`);
 			} else {
-				r.push(`<span class="red">${either(`carrying a lot of extra weight`, `fat`, `overweight`)}.</span>`);
+				r.push(`<span class="red">${either(`负重很多`, `肥胖`, `超重`)}.</span>`);
 			}
 		} else if (slave.weight > 30) {
 			if (FutureSocieties.isActive('FSHedonisticDecadence')) {
 				if (slave.hips > 1) {
-					r.push(`${either(`quite curvy`, `very plush`)}, ${his} motherly hips adding to ${his} soft appeal.`);
+					r.push(`${either(`相当曲线`, `非常丰满`)}, ${his}母性的臀部增添着@${his} 软萌魅力。`);
 				} else {
-					r.push(`${either(`quite curvy`, `very plush`)}.`);
+					r.push(`${either(`相当曲线`, `非常丰满`)}.`);
 				}
 			} else if (slave.hips > 1) {
-				r.push(`${either(`quite curvy`, `very plush`)}, but ${his} 母性的臀部让额外的体重在@上显得迷人 ${him}.`);
+				r.push(`${either(`相当曲线`, `非常丰满`)}, 但 ${his} 母性的臀部让额外的体重在@上显得迷人 ${him}.`);
 			} else {
-				r.push(`<span class="red">${either(`carrying extra weight`, `chubby`)}.</span>`);
+				r.push(`<span class="red">${either(`负重偏多`, `微胖`)}.</span>`);
 			}
 		} else if (slave.weight > 10) {
-			r.push(either(`nicely plush.`, `pleasingly curvy.`));
+			r.push(either(`恰到好处的柔软。`, `令人愉悦的曲线。`));
 		} else if (slave.weight >= -10) {
-			r.push(either(`a healthy weight.`, `对${his}的体型而言颇具吸引力的体重。`, `不胖也不瘦。`));
+			r.push(either(`健康的体重。`, `对${his}的体型而言颇具吸引力的体重。`, `不胖也不瘦。`));
 		} else if (slave.weight >= -30) {
-			r.push(either(`appealingly skinny.`, `pleasingly thin.`));
+			r.push(either(`颇具吸引力的瘦削。`, `令人愉悦的纤瘦。`));
 		} else if (slave.weight >= -95) {
 			if (slave.hips > 1) {
-				r.push(`${either(`quite skinny`, `very thin`)}, but ${his} wide hips make the gap between ${his} thighs very noticeable.`);
+				r.push(`${either(`相当纤瘦`, `非常瘦`)}, 但 ${his}宽大的臀部使@${his}大腿之间的间隙非常显眼。`);
 			} else if (slave.hips < -1) {
-				r.push(`${either(`quite skinny`, `very thin`)}, but ${his} trim hips make ${him} look like a model.`);
+				r.push(`${either(`相当纤瘦`, `非常瘦`)}, 但 ${his}修长的臀部使@${him}看起来像模特。`);
 			} else {
-				r.push(`<span class="red">${either(`rail thin`, `too skinny`, `underweight`)}.</span>`);
+				r.push(`<span class="red">${either(`骨瘦如柴`, `过于瘦削`, `体重不足`)}.</span>`);
 			}
 		} else {
-			r.push(`<span class="red">${either(`dangerously skinny`, `emaciated`)}.</span>`);
+			r.push(`<span class="red">${either(`瘦得危险`, `骨瘦如柴`)}.</span>`);
 		}
 		return r.join(" ");
 	}
@@ -248,7 +248,7 @@ App.Desc.dimensions = function(slave) {
 			if (slave.weight > 95) {
 				r.push(`隐藏在脂肪层下的陷阱。`);
 			} else {
-				r.push(`traps.`);
+				r.push(`陷阱。`);
 			}
 		} else if (slave.muscles > 50) {
 			r.push(`<span class="pink">相当肌肉发达，</span>腹肌线条分明，肩膀强壮，还有轮廓分明的`);
@@ -262,23 +262,23 @@ App.Desc.dimensions = function(slave) {
 			if (slave.weight > 95) {
 				r.push(`肌肉隐藏在脂肪层之下。`);
 			} else {
-				r.push(`muscles.`);
+				r.push(`肌肉。`);
 			}
 		} else if (slave.muscles > 5) {
 			r.push(`<span class="pink">体格健壮，</span>却仍显女性气质，只有隐约可见的`);
 			if (slave.weight > 30) {
 				r.push(`肌肉隐藏在脂肪层之下。`);
 			} else {
-				r.push(`muscles.`);
+				r.push(`肌肉。`);
 			}
 		} else if (slave.muscles > -6) {
 			r.push(`<span class="pink">柔软而富有女性气质，</span>看不出明显肌肉。`);
 		} else if (slave.muscles > -31) {
 			r.push(`<span class="pink">相当虚弱，</span>几乎没有肌肉。`);
 		} else if (slave.muscles > -96) {
-			r.push(`<span class="pink">非常虚弱；</span> ${he}连日常事务都难以应付。`);
+			r.push(`<span class="pink">非常虚弱；</span>${he}连日常事务都难以应付。`);
 		} else {
-			r.push(`<span class="red">虚弱；</span> ${he}几乎撑不住${himself}了。`);
+			r.push(`<span class="red">虚弱；</span>${he}几乎撑不住${himself}了。`);
 		}
 
 		if (V.arcologies[0].FSGenderFundamentalistLawBeauty + V.arcologies[0].FSGenderRadicalistLawBeauty + V.arcologies[0].FSSlimnessEnthusiastLaw > 0 && !FutureSocieties.isActive('FSPhysicalIdealist') && V.arcologies[0].FSHedonisticDecadenceStrongFat === 0) {

@@ -16,7 +16,7 @@ App.Encyclopedia.addArticle("Credits", function() {
 		n: "bob22smith2000",
 		d: ["做出了重大贡献，不限于仔细审查了数千行代码。", "为 v0.5.11 改进了所有设施和大部分分配代码，这是一项艰巨的任务。"]
 	}, {
-		n: "Gerald Russell", d: ["深入代码以定位并修复错误。"]
+		n: "杰拉德·拉塞尔", d: ["深入代码以定位并修复错误。"]
 	}, {
 		n: "Ryllynyth", d: ["以便捷的代码格式贡献了许多错误修复和建议。"]
 	}, {
@@ -33,15 +33,15 @@ App.Encyclopedia.addArticle("Credits", function() {
 		n: "Lolimodder", d: ["你的萝莉专长会令人怀念。"]
 	}, {
 		n: "pregmodfan",
-		d: ["感谢其在编译器、反编译器等方面投入的大量工作。独自将这个模组迁入新的git仓库。贡献了许多错误修复，并大幅修复了RA。还彻底改造了怀孕追踪，随后进一步扩展——又通过异期复孕进一步扩展。也感谢其对ppmod、ramod、implmod、cfpmod和psmod（怀孕速度）的贡献。为孵化器添加了怀孕适应升级。"]
+		d: ["感谢其在编译器、反编译器等方面投入的大量工作。独自将这个模组迁入新的git仓库。贡献了许多错误修复，并大幅修复了RA。还彻底改造了怀孕追踪，随后进一步扩展——又通过异期复孕进一步扩展。也感谢其对ppmod、模组、实现模组、cfpmod和psmod（怀孕速度）的贡献。为孵化器添加了怀孕适应升级。"]
 	}, {
 		n: "FCGudder",
 		d: ["为高级经济报告、图像改进、清理和修复扩展-扩展家庭模式、扩展建筑小工具、麻醉剂、名称清理、高度重做、正确的奴隶摘要缓存、新庇护所奴隶、一些与矢量艺术有关的疯狂玩意、修复 seDeath、在 UI 支持中编写 jQuery 以及可能还有其他一两个匿名贡献者。"]
 	}, {
-		n: "family mod anon", d: ["因扩展了大家族模式。"]
+		n: "家庭模组匿名", d: ["因扩展了大家族模式。"]
 	}, {
 		n: "anon",
-		d: ["为 lolimod 内容、新奴隶职业、新青春期风格、一般性改进和大量错误修复，尤其是那个该死的", App.Encyclopedia.link("reputation", "Arcologies and Reputation", "green"), "bug.",
+		d: ["为 lolimod 内容、新奴隶职业、新青春期风格、一般性改进和大量错误修复，尤其是那个该死的", App.Encyclopedia.link("reputation", "生态穹顶与声望", "green"), "bug.",
 		]
 	}, {
 		n: "anon", d: ["新增了一对仙子PA外观。"]
@@ -51,7 +51,7 @@ App.Encyclopedia.addArticle("Credits", function() {
 		n: "DarkTalon25",
 		d: ["为苏格兰人、白俄罗斯人、多米尼加人、gilfwork、额外的昵称和一套鳞片比基尼。"]
 	}, {
-		n: "anon", d: ["用于FAbuse改动、帮派首领开局和疤痕。"]
+		n: "anon", d: ["用于 FAbuse 改动、帮派首领开局和疤痕。"]
 	}, {
 		n: "anon", d: ["因指出了诸多错别字。"]
 	}, {
@@ -78,7 +78,7 @@ App.Encyclopedia.addArticle("Credits", function() {
 	}, {
 		n: "anon", d: ["感谢强制将阴茎插入女奴以及强制奴隶骑乘。"]
 	}, {
-		n: "Unknown modder", d: ["为原版FC的旧0.9.5.4版本制作了betterRA模组的人。"]
+		n: "未知模组作者", d: ["为原版FC的旧0.9.5.4版本制作了betterRA模组的人。"]
 	}, {
 		n: "brpregmodfan", d: ["用于巴西式开局和奴隶生成。"]
 	}, {
@@ -114,7 +114,7 @@ App.Encyclopedia.addArticle("Credits", function() {
 	}, {
 		n: "onithyr", d: ["用于各种小调整和补充。"]
 	}, {
-		n: "anonNeo", d: ["for spellchecking."]
+		n: "anonNeo", d: ["用于拼写检查。"]
 	}, {
 		n: "kopareigns", d: ["感谢无数的文本和漏洞修复。还有大量的代码改进。"]
 	}, {
@@ -125,7 +125,7 @@ App.Encyclopedia.addArticle("Credits", function() {
 	}, {
 		n: "sensei", d: ["感谢编写了对逗号的支持以及出色的家谱重制。"]
 	}, {
-		n: "laziestman", d: ["for sexy spats."]
+		n: "laziestman", d: ["用于性感马裤。"]
 	}, {
 		n: "SFanon (blank)'' 感谢其为 SF 相关工作、被动玩家技能成长、履约顺序、玩家信息摘要与选项重写、常规修复、storyCaption 大改、更新并重组游戏内维基，以及与 ''hexall90 联合进行的 Eugenics 坏结局重制",
 		d: ["。清理了侧边栏，现在维护并扩展SecEx。添加了战争/工程个人关注目标。喜欢标签页。共同将百科转换为JS。"]
@@ -156,9 +156,9 @@ App.Encyclopedia.addArticle("Credits", function() {
 		n: "deepmurk",
 		d: ["与Nox合作对原有内嵌矢量美术进行了大规模扩充。还增加了更多发型、衣服、鞋子、衣服、描述和衣服。肤色也彻底翻新。"]
 	}, {
-		n: "Channel8", d: ["用于 FCTV 内容（还很可能让 spellCheck 气得脑溢血）。"]
+		n: "Channel8", d: ["用于 FCTV 内容（还很可能让拼写检查器气得脑溢血）。"]
 	}, {
-		n: "Channel13", d: ["for FCTV content."]
+		n: "Channel13", d: ["用于 FCTV 内容。"]
 	}, {
 		n: "kidkinster", d: ["用于奴隶管理界面相关内容及诱导的NCS。"]
 	}, {
@@ -166,11 +166,11 @@ App.Encyclopedia.addArticle("Credits", function() {
 	}, {
 		n: "anon", d: ["为了湿件CPU市场。"]
 	}, {
-		n: "Autistic Boi", d: ["为地中海市场预设。"]
+		n: "自闭男孩", d: ["为地中海市场预设。"]
 	}, {
 		n: "anon", d: ["用于PA的征服主义与至上主义FS外观。"]
 	}, {
-		n: "Editoranon and Milkanon?", d: ["用于监狱市场和护理手淫场景。"]
+		n: "编辑员和牛奶人？", d: ["用于监狱市场和护理手淫场景。"]
 	}, {
 		n: "DCoded",
 		d: ["感谢制作网站图标、育儿室和农场，以及与动物相关的内容。创建了食物系统和贷款系统。重构了大量代码并统一了设施段落。还添加了若干新场景和互动、提醒系统，并创建和修复了许多错误。"]
@@ -180,7 +180,7 @@ App.Encyclopedia.addArticle("Credits", function() {
 		n: "Quin2k", d: ["用于覆盖存档功能及来自 Vrelnir & co. 的过期调整"]
 	}, {
 		n: "ezsh",
-		d: ["修复漏洞，并为我创建了用于构建 twineJS 和 twineCSS 的工具。还建立了修订后的 SC 更新流程。对游戏结构做出了大量修订。让 RA 保持规矩。"]
+		d: ["修复漏洞，并为我创建了用于构建 twineJS 和 twineCSS 的工具。还建立了修订后的 SC 更新流程。对游戏结构做出了大量修订。让 RA 保持一致。"]
 	}, {
 		n: "Sonofrevvan", d: ["用于让奴隶乞求并跳舞。"]
 	}, {
@@ -199,7 +199,7 @@ App.Encyclopedia.addArticle("Credits", function() {
 	}, {
 		n: "maxd569", d: ["感谢为自定义图像添加 .mp4 和 .webm 支持。"]
 	}, {
-		n: "Anu", d: ["for various fixes."]
+		n: "Anu", d: ["用于各种修复。"]
 	}, {
 		n: "Cayleth", d: ["用于各项修复和支持。"]
 	}, {
@@ -214,22 +214,22 @@ App.Encyclopedia.addArticle("Credits", function() {
 		n: "Transhumanist01",
 		d: ["用于通过孵化器生产空壳奴隶。贡献了子宫超敏遗传特质。"]
 	}, {
-		n: "Fake_Dev", d: ["for nipple enhancers."]
+		n: "Fake_Dev", d: ["用于乳头增强器。"]
 	}, {
 		n: "UnwrappedGodiva", d: ["用于编辑存档文件的工具。"]
 	}, {
-		n: "被时间遗忘的 git 贡献者", d: ["感谢他们通过 pregmod 的 git 提交内容和所做的工作。"]
+		n: "被时间遗忘的 git 贡献者", d: ["感谢他们通过 预修改 的 git 提交内容和所做的工作。"]
 	}, {
 		n: "Bane70", d: ["以出色的专业水准优化了大片代码。"]
 	}, {
-		n: "Circle Tritagonist", d: ["提供了几条新项圈和服装。"]
+		n: "圆圈第三主角", d: ["提供了几条新项圈和服装。"]
 	}, {
-		n: "Qotsafan", d: ["submitted bugfixes."]
+		n: "Qotsafan", d: ["提交了修复程序。"]
 	}, {
 		n: "FireDrops",
 		d: ["提供了标准化的身体改造评分，为招募员添加了空闲时的功能，修订了私人助理的未来社会关联设定，并修复了若干错误。"]
 	}, {
-		n: "Princess April", d: ["编写并编码了若干随机事件以及“苗条爱好者”乳制品升级。"]
+		n: "四月公主", d: ["编写并编码了若干随机事件以及“苗条爱好者”乳制品升级。"]
 	}, {
 		n: "Hicks", d: ["以可直接发布的代码形式提供了少量逻辑和平衡性改进。"]
 	}, {
@@ -283,7 +283,7 @@ App.Encyclopedia.addArticle("Credits", function() {
 	r.push("<span class='encyclopedia topic'>许多其他匿名贡献者</span>通过 GitHub 帮助修复了漏洞。如有要求，将按姓名致谢。");
 	r.toParagraph();
 
-	r.push("感谢所有提交奴隶以纳入二手数据库并提出内容创意的匿名网友们。许多匿名测试者也提供了关键反馈和错误报告。愿你们全都闪耀而镀铬，一路骑行直抵瓦尔哈拉之门。");
+	r.push("感谢所有匿名网友提交奴隶以纳入二手数据库，并提出内容创意。许多匿名测试者也提供了至关重要的反馈和错误报告。愿你们全都闪耀着金属的光泽，一路骑行，直抵瓦尔哈拉之门，全身肌肉紧绷，汗水顺着脊背滑落，一路欢欣鼓舞地抵达那神圣之地。");
 	r.toParagraph();
 
 	return r.container();

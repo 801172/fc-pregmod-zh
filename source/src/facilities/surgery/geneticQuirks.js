@@ -42,8 +42,8 @@ App.UI.SlaveInteract.geneticQuirks = function(
 		}
 		const option = options.addOption(capFirstChar(obj.title), key, slave.geneticQuirks)
 			.addComment(capFirstChar(obj.description))
-			.addValue("off", 0).off()
-			.addValue("carrier", 1);
+			.addValue("关闭", 0).off()
+			.addValue("携带者", 1);
 		if (key === "heterochromia") {
 			option.pulldown();
 			for (const color of App.Medicine.Modification.eyeColor.map(color => color.value)) {
@@ -56,11 +56,11 @@ App.UI.SlaveInteract.geneticQuirks = function(
 			option.comment += `。此处指定的颜色是左眼的自然颜色。`;
 		} else {
 			if (allInactive) {
-				option.addValue("active", obj.pubertyActivated ? 3 : 2).on();
+				option.addValue("活跃", obj.pubertyActivated ? 3 : 2).on();
 			} else {
-				option.addValue("active", 2).on();
+				option.addValue("活跃", 2).on();
 				if (obj.pubertyActivated) {
-					option.addValue("inactive", 3);
+					option.addValue("不活跃", 3);
 					option.comment += `. “未激活”指尚未生效的显性基因（年龄、激素等）`;
 				}
 			}

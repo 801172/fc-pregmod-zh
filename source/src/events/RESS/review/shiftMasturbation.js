@@ -30,13 +30,13 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 		App.Events.drawEventArt(node, eventSlave, "no clothing");
 
 		const r = new SpacedTextAccumulator(node);
-		r.push(`Your fucktoys have to eat, sleep, and look after themselves, just like anyone, so they can't spend every moment offering themselves to you.`);
+		r.push(`你的性玩具们也得吃饭、睡觉、照顾自己，跟其他人一样，所以不能时时刻刻都把自己献给你。`);
 		if (S.Concubine) {
 			r.push(`你的妾室，${S.Concubine.slaveName}`);
 		} else if (V.HeadGirlID !== 0) {
 			r.push(`你的首席女孩，${S.HeadGirl.slaveName}`);
 		} else if (V.assistant.name === "your personal assistant") {
-			r.push(`Your personal assistant`);
+			r.push(`您的个人助理`);
 		} else {
 			r.push(`你的私人助理，${capFirstChar(V.assistant.name)}，`);
 		}
@@ -79,7 +79,7 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 		} else if (eventSlave.dick > 4) {
 			r.push(`手淫 ${his} 巨大的勃起,`);
 		} else if (eventSlave.dick > 2) {
-			r.push(`jack ${himself} off,`);
+			r.push(`让 ${himself} 欲罢不能，`);
 		} else if (eventSlave.dick > 0) {
 			r.push(`揉搓${his}可怜的小勃起，`);
 		} else if (eventSlave.vagina === -1) {
@@ -89,7 +89,7 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 		} else if (eventSlave.labia > 0) {
 			r.push(`与 ${his} 阴蒂和 ${his} 宽大的阴唇一起玩耍，`);
 		} else {
-			r.push(`rub ${his} pussy,`);
+			r.push(`抚摸 ${his} 的阴部，`);
 		}
 		r.push(`但过了一会儿，${he}显然认定这种刺激还不够。${He}`);
 		if (eventSlave.dick > 0) {
@@ -108,9 +108,9 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Leave ${him} to it`, leave),
+			new App.Events.Result(`让 ${him} 自己来`, leave),
 			new App.Events.Result(`给予${him}一些帮助`, lend, virginityWarning()),
-			new App.Events.Result(`Show the slut off`, show),
+			new App.Events.Result(`炫耀这个婊子`, show),
 		]);
 
 		function virginityWarning() {
@@ -154,7 +154,7 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 			const r = new SpacedTextAccumulator();
 			r.push(`你站起身，嘲弄地问${him}是否需要${he}帮点忙。${He}在情欲迷蒙中瞪着你片刻，然后开心地点头，`);
 			if (!canTalk(eventSlave)) {
-				r.push(`gesturing ${his} thanks.`);
+				r.push(`做着 ${his} 的感谢手势。`);
 			} else {
 				r.push(
 					`squealing,`,
@@ -164,20 +164,20 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 			r.push(`${He}停止撸动，移开${his}的${hasBothArms(eventSlave) ? "hands" : "hand"}，像一具淫荡的人肉自助餐一样为你把${himself}大敞四开。你装模作样地挑选了一番，但最终选定了${his}`);
 			if (canDoVaginal(eventSlave)) {
 				if (eventSlave.vagina > 2) {
-					r.push(`slutty pussy.`);
+					r.push(`荡妇的阴道。`);
 				} else if (eventSlave.vagina > 1) {
-					r.push(`experienced pussy.`);
+					r.push(`有经验的阴道。`);
 				} else {
-					r.push(`tight pussy.`);
+					r.push(`紧缩的阴道。`);
 				}
 				didVaginal = true;
 			} else {
 				if (eventSlave.anus > 2) {
-					r.push(`slutty anal slit.`);
+					r.push(`荡妇的肛门裂口。`);
 				} else if (eventSlave.anus > 1) {
-					r.push(`well prepared asshole.`);
+					r.push(`准备充分的屁股眼。`);
 				} else {
-					r.push(`still-tight butt.`);
+					r.push(`依然紧致的臀部。`);
 				}
 				didAnal = true;
 			}
@@ -193,7 +193,7 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 			} else if (eventSlave.dick > 4) {
 				r.push(`手淫 ${his} 巨大的阴茎,`);
 			} else if (eventSlave.dick > 2) {
-				r.push(`jerking off,`);
+				r.push(`手淫中，`);
 			} else if (eventSlave.dick > 0) {
 				r.push(`挑逗${his}那少女般的小鸡巴，`);
 			} else if (eventSlave.clit > 2) {
@@ -203,14 +203,14 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 			} else if (eventSlave.vagina === -1) {
 				r.push(`玩弄${his}的后穴，`);
 			} else {
-				r.push(`rubbing ${his} clit,`);
+				r.push(`摩擦 ${his} 阴蒂，`);
 			}
 			if (!canTalk(eventSlave)) {
 				r.push(`发出细碎沙哑的愉悦呻吟。`);
 			} else {
-				r.push(`mewling with pleasure.`);
+				r.push(`愉悦地发出呜咽。`);
 			}
-			if (didAnal) { // Review! Moved this block up from below "skips off to wash" for better flow
+			if (didAnal) { // Review! Moved this block up from below "跳开去洗漱" for better flow
 				r.push(VCheck.Anal(eventSlave, 1));
 			} else if (didVaginal) {
 				r.push(VCheck.Vaginal(eventSlave, 1));
@@ -254,7 +254,7 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 			} else if (eventSlave.belly >= 10000 && eventSlave.dick > 0) {
 				r.push(`终于高潮了，${he} 试图把 ${his} 的臀部抬过 ${his} 的头顶，将精液引导进 ${his} 的嘴里。然而，${his}`);
 				if (eventSlave.bellyPreg >= 5000) {
-					r.push(`advanced pregnancy`);
+					r.push(`妊娠晚期`);
 				} else {
 					r.push(`${belly} belly`);
 				}
@@ -271,7 +271,7 @@ App.Events.RESSShiftMasturbation = class RESSShiftMasturbation extends App.Event
 				} else {
 					r.push(`${belly} belly`);
 				}
-				r.push(`in ${his} own cum.`);
+				r.push(`在${his}自己的精液里。`);
 			} else if (eventSlave.dick > 4 && eventSlave.belly >= 5000) {
 				r.push(`终于高潮了，${he} 试图把 ${his} 的臀部抬过 ${his} 的头顶，将精液引导进 ${his} 的嘴里。${His} 的阴茎足够大，能够伸过 ${his}`);
 				if (eventSlave.bellyPreg >= 3000) {

@@ -44,7 +44,7 @@ App.Art.GenAI.NationalityPromptPart = class NationalityPromptPart extends App.Ar
 				return [`[${nationalityPrompt}]`]; // weak
 			case 2:
 				return [nationalityPrompt]; // strong;
-			default: throw new Error(`Unexpected value for aiNationality: ${V.aiNationality}` );
+			default: throw new Error(`aiNationality 的意外值：${V.aiNationality}` );
 		}
 	}
 

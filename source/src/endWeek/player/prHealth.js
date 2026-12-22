@@ -93,10 +93,10 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 	}
 
 	function illness() {
-		const sicknessDegree = ["fine", "minor illness", "illness", "bad illness", "severe illness", "life-threatening illness"];
+		const sicknessDegree = ["fine", "轻微疾病", "illness", "严重疾病", "重度疾病", "危及生命的疾病"];
 
 		if (PCH.illness > 0) {
-			r.push(`You are`);
+			r.push(`你是`);
 			if (PCH.illness > 4) {
 				r.push(`deathly`);
 			} else if (PCH.illness > 3) {
@@ -142,7 +142,7 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 			}
 		} else if (roll < 6 && PCH.illness > 0) { // Always a 5% chance of feeling worse
 			PCH.illness += 1 + Math.trunc((PC.chem / 10 + random(1, 50) + 15) / 100); // Illness progresses with 1, unless chem > 350, then there's a chance for 2
-			r.push(`You feel worse by week's end <span class="health dec">as your illness progresses.</span>`);
+			r.push(`到周末时你感觉更糟，<span class="health dec">因为你的病情正在恶化。</span>`);
 			if (PCH.illness > 5) {
 				healthDamage(PC, 20 * (PCH.illness - 5)); // Condition penalty for going over maximum illness, very dangerous
 				PCH.illness = 5;
@@ -154,7 +154,7 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 				improveCondition(PC, 5);
 				r.push(`You feel better; <span class="health inc">看来你已经从病痛中恢复过来了。</span>`);
 			} else {
-				r.push(`You're not feeling yourself yet, but <span class="health inc">your illness has waned</span> slightly.`);
+				r.push(`你还没有完全恢复，但<span class="health inc">你的病情已经减轻</span>了一些。`);
 			}
 		} else {
 			const ageModifier = Math.min(PC.physicalAge - 15, 0); // always negative (-15 to 0); younger kids are slightly more likely to get sick
@@ -168,9 +168,9 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 			// When ill, being in average health with a level 1 illness has a 60% chance of getting better the next week at complete default
 			if (PCH.illness > 0 && roll > (30 + (PCH.illness * 10)) / (healthFactor)) {
 				PCH.illness -= 1;
-				r.push(`Your immune system <span class="health inc">pushes back</span> against your illness.`);
+				r.push(`你的免疫系统<span class="health inc">正在抵抗</span>你的疾病。`);
 				if (PCH.illness === 0) {
-					r.push(`It seems to have <span class="health inc">thoroughly beaten</span> whatever was ailing you.`);
+					r.push(`看来它已经<span class="health inc">彻底击退</span>了困扰你的病痛。`);
 				}
 			} else if (canCatchIllness(PC)) {
 				/** an adult in average condition in an otherwise unprotected environment (no drugs or modifiers) will have `baseChance` chance of catching an illness when exposed
@@ -245,7 +245,7 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 				}
 			} else if (PCH.illness > 0) {
 				if (random(1, 100) > 75 && PCH.illness === 1 && V.personalAttention.task !== PersonalAttention.RELAX && V.week > 8) {
-					// independent 25% chance of getting worse if you have a level 1 illness, aren't treating it, AND already failed your recovery roll (i.e. you've spent more than one week sick)
+					// independent 25% chance of getting worse if you have a level 1 illness, aren'治疗它，而且已经失败了你的恢复检定（即你've spent more than one week sick)
 					r.push(`你忽视了自己的小病，任其有时间 <span class="health dec">发展成更具威胁的疾病。</span>`);
 					PCH.illness += 1;
 				} else {
@@ -257,7 +257,7 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 	}
 
 	function health() {
-		r.push(`过着如此奢华的生活会带来 <span class="health inc">positive effect on one's well-being${V.personalAttention.task === PersonalAttention.RELAX ? "，尤其是在专注于休息和放松时" : ""}.</span> Overall,`);
+		r.push(`过着如此奢华的生活会带来 <span class="health inc">positive effect on one's well-being${V.personalAttention.task === PersonalAttention.RELAX ? ", especially when focusing on rest and relaxation" : ""}.</span> Overall,`);
 		if (PCH.condition < -90) {
 			r.push(`<span class="red">你已濒临死亡`);
 		} else if (PCH.condition < -50) {
@@ -271,7 +271,7 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 		} else if (PCH.condition <= 90) {
 			r.push(`you are in <span class="green">great health`);
 		} else {
-			r.push(`you are the definition of <span class="green">perfect health`);
+			r.push(`你就是<span class="green">完美健康的定义`);
 		}
 		if (PCH.shortDamage >= 20) {
 			r.push(r.pop() + `,</span>`);
@@ -280,14 +280,14 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 				if (PCH.shortDamage >= 50) {
 					r.push(`have been <span class="red">因你的状况恶化而丧失行动能力。</span>`);
 				} else if (PCH.shortDamage >= 20) {
-					r.push(`are tormented by a <span class="red">general sense of malaise.</span>`); // tormented by malaise? General sense may be redundant here.
+					r.push(`正被<span class="red">全身的不适感</span>所折磨。`); // tormented by malaise? General sense may be redundant here.
 				}
 			} else {
 				r.push(`but`);
 				if (PCH.shortDamage >= 50) {
-					r.push(`your <span class="red">worsening condition</span> has caught up with you.`);
+					r.push(`你<span class="red">不断恶化的状况</span>终于找上了你。`);
 				} else if (PCH.shortDamage >= 20) {
-					r.push(`a <span class="red">general sense of malaise</span> lingers over you.`); // a malaise? General sense may be redundant here.
+					r.push(`一种<span class="red">全身的不适感</span>萦绕着你。`); // a malaise? General sense may be redundant here.
 				}
 			}
 		} else {
@@ -305,7 +305,7 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 			} else if (PC.inflationType === InflationLiquid.APHRO) {
 				r.push(`当你的肠道里塞满这种东西时，你并不介意减少催情药的服用。`);
 			} else if (PC.addict < 2) {
-				r.push(`You've finally <span class="cyan">kicked your aphrodisiac addiction.</span>`);
+				r.push(`你终于<span class="cyan">戒掉了春药成瘾。</span>`);
 				PC.addict = 0;
 			} else if (PC.drugs === ConsumerDrug.DETOX) {
 				r.push(`催情药替代品有助于控制药瘾，同时让你慢慢戒掉真正的药物。`);

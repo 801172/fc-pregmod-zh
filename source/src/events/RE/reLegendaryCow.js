@@ -28,7 +28,7 @@ App.Events.RELegendaryCow = class RELegendaryCow extends App.Events.BaseEvent {
 
 		r.push(
 			App.UI.DOM.slaveDescriptionDialog(slave),
-			`是${slave.milkFlavor === "none" ? 的惊人生产者`` : `${slave.milkFlavor}-flavored `}milk. ${He}的产奶量已经达到了在药物治疗受同意限制的年代难以想象的程度。一个新兴的奴隶乳制品贸易组织明天将举办一场公开的牲畜展览会，因为他们知道你养了牛，所以他们给你寄来了一份邀请函，邀请你参加展览，让你的牛接受评判。`
+			`是${slave.milkFlavor === "none" ? 的惊人生产者`` : `${slave.milkFlavor}-flavored `}挤奶。${He}的产奶量已经达到了在药物治疗受限制的年代难以想象的程度。一个新兴的奴隶乳制品贸易组织明天将举办一场公开的牲畜展览会，因为他们知道你养了牛，所以他们给你寄来了一份邀请函，邀请你参加展览，让你的牛接受评判。`
 		);
 
 		App.Events.addParagraph(node, r);
@@ -68,7 +68,7 @@ App.Events.RELegendaryCow = class RELegendaryCow extends App.Events.BaseEvent {
 					id: slave.ID
 				});
 			} else {
-				r.push(`${slave.slaveName} is shown in public, closely inspected by the judging committee, and then publicly milked. It's likely there was some bribery behind the scenes, and it is fatal to ${his} chances of winning. Though ${his} tits are easily the most impressive on display, another stock owner who was more open-handed with the judges took best in show. The public is impressed with ${slave.slaveName}'s tits anyway; as you are ${his} owner, your reputation has <span class="green">increased</span> a little.`);
+				r.push(`${slave.slaveName}被公开展示，由评审委员会仔细检查，然后被公开挤奶。很可能是背后有贿赂行为，而这对 ${his} chances of winning. Though ${his}乳房无疑是展示中最令人印象深刻的，另一位对评委更慷慨的奶牛主人获得了最佳展品奖。公众对 ${slave.slaveName}'s tits anyway; as you are ${his}主人，你的声誉已经<span class="green">增加了</span>一点。`);
 				repX(500, "event", slave);
 			}
 
@@ -91,7 +91,7 @@ App.Events.RELegendaryCow = class RELegendaryCow extends App.Events.BaseEvent {
 					id: slave.ID
 				});
 			} else {
-				r.push(`${slave.slaveName} is shown in public, closely inspected by the judging committee, and then publicly milked. Several of the judges cannot resist giving you a wink as they look ${him} 时忍不住朝你眨了眨眼，但其他人则对他们投以不赞成的目光; it seems some of your competitors also forwarded money to the committee. After furious wrangling, ${slave.slaveName} loses to another cow. The public is impressed with ${slave.slaveName}'s tits anyway; as you are ${his} owner, your reputation has <span class="reputation inc">increased</span> a little.`);
+				r.push(`${slave.slaveName}被公开展示，由评审委员会仔细检查，然后被公开挤奶。几位评委在看你${him}时忍不住朝你眨了眨眼，但其他人则投以不赞成的目光；看来你的部分竞争对手也向委员会送了钱。经过激烈的争论，${slave.slaveName}输给了另一头牛。无论如何，公众对${slave.slaveName}的乳房印象深刻；作为${his}的主人，你的声誉已经<span class="reputation inc">增加</span>了一点。`);
 			}
 			App.Events.addParagraph(frag, r);
 			return frag;
@@ -112,7 +112,7 @@ App.Events.RELegendaryCow = class RELegendaryCow extends App.Events.BaseEvent {
 					id: slave.ID
 				});
 			} else {
-				r.push(`${slave.slaveName}被公开展示，由评审委员会仔细检查，然后被公开挤奶。你惊讶地发现评审委员会在最后一刻被更换了。他们选择了另一头奶牛作为最佳展品。展会结束后，<span class="reputation dec">传言</span>不断，称展会前一晚，在发现有人——普遍认为是你——一直在腐蚀评委之后，乳品组织总部发生了一场彻底的大规模解雇。`);
+				r.push(`${slave.slaveName}被公开展示，由评审委员会仔细检查，然后被当众挤奶，乳汁顺着她的乳房流下，被收集到盛满的桶中。你惊讶地发现，评审委员会在最后一刻被更换了。他们选择了另一头奶牛作为最佳展品。展会结束后，<span class="reputation dec">传言</span>不断，称在展会前一晚，当有人——普遍认为是你——被发现一直在腐蚀评委之后，乳品组织总部发生了一场彻底的大规模解雇，许多员工被拖出大楼，被当街殴打、鞭打，甚至有几人被直接枪杀在门口，鲜血喷溅在大理石地面上，而你，正是那场屠杀的幕后黑手。`);
 				repX(-100, "event", slave);
 			}
 			App.Events.addParagraph(frag, r);

@@ -18,7 +18,7 @@ App.Medicine.Surgery.Reactions.BoobsGain = class extends App.Medicine.Surgery.Si
 		} else if (diff.nipples === NippleShape.PUFFY && slave.nipples === NippleShape.HUGE) {
 			r.push(`这项乳房手术具有侵入性，当${his}的乳头愈合后，<span class="orange">它们会变得稍微小一些。</span>`);
 		} else if (diff.nipples === NippleShape.FLAT && (slave.nipples === NippleShape.CUTE || slave.nipples === NippleShape.TINY)) {
-			r.push(`乳房突然增大导致 <span class="orange">stretched ${his} 本就小巧的乳头变得扁平。</span>`);
+			r.push(`乳房突然增大导致 <span class="orange">被拉伸 ${his} 本就小巧的乳头变得扁平。</span>`);
 		}
 		if (slave.boobShape !== BreastShape.SPHERICAL) {
 			if (diff.boobShape === BreastShape.SPHERICAL) {

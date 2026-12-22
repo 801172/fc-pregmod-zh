@@ -61,7 +61,7 @@ App.UI.newChildIntro = function(slave) {
 				// unused for now
 			}
 		} else if (slave.geneticQuirks.progeria && V.geneticMappingUpgrade < 2) {
-			r.push(`你勉强振作起来，及时接住 ${him} in time. There must have been some mistake with the settings; ${he} should not be <i>this</i> old. You help ${him} to ${his} unstable feet and slowly walk ${him} to your penthouse.`);
+			r.push(`你勉强振作起来，及时接住 ${him} in time. There must have been some mistake with the settings; ${he} should not be <i>this</i> old. You help ${him} to ${his} 不稳定的双脚和缓慢行走 ${him}回到你的公寓。`);
 		} else if (slave.geneticQuirks.neoteny && slave.actualAge > 12 && V.geneticMappingUpgrade === 0) {
 			r.push(`你必须确保释放的是正确的${girl}。${He}本应是${slave.actualAge}，而不是眼前坐着的这个孩子。你再次检查机器的日志以确认，结果发现${he}确实就是${slave.actualAge}，只是看起来异常年轻，对于${his}的年龄来说。`);
 		} else {
@@ -284,7 +284,7 @@ App.UI.newChildIntro = function(slave) {
 		"div",
 		surnaming,
 		App.UI.DOM.link(
-			`Remove ${his} surname`,
+			`移除${his}的姓氏`,
 			() => {
 				slave.birthSurname = 0;
 				slave.slaveSurname = 0;
@@ -532,23 +532,23 @@ App.UI.newChildIntro = function(slave) {
 			slave.trust += 20;
 			slave.devotion += 20;
 		} else if (tempMom.devotion < -50) {
-			r.push(`and <span class="devotion dec">notices the look of hatred</span> on ${his2} face; a <span class="trust dec">look of terror</span> across ${his} own when ${his} eyes return to you.`);
+			r.push(`和<span class="devotion dec">注意到</span>脸上的憎恨表情${his2} face; a <span class="trust dec">look of terror</span> across ${his} own when ${his} eyes return to you.`);
 			slave.trust -= 50;
 			slave.devotion -= 50;
 		} else if (tempMom.devotion < -20) {
-			r.push(`and notices the <span class="devotion dec">look of defeat</span> on ${his2} face; ${he} starts to <span class="trust dec">feel uncertain</span> about ${his} future.`);
+			r.push(`并注意到<span class="devotion dec">失败的神情</span>在${his2} face; ${he}开始对 <span class="trust dec">感到不确定</span>${his} future.`);
 			slave.trust -= 20;
 			slave.devotion -= 20;
 		} else if (tempMom.trust <= 50) {
-			r.push(`and notices the <span class="trust dec">look of fear</span> on ${his2} face; when ${he} 接着又瞥了你一眼，这也是 <span class="trust dec">filled with fear.</span>`);
+			r.push(`并注意到<span class="trust dec">恐惧的神情</span>在${his2} face; when ${he}接着又瞥了你一眼，这也是 <span class="trust dec">充满恐惧的.</span>`);
 			slave.trust -= 40;
 			slave.devotion -= 30;
 		} else if (tempMom.devotion <= 50) {
-			r.push(`and <span class="devotion inc">notices the look of indifference</span> on ${his2} face; ${his} detached mother pushes ${him} to <span class="trust inc">trust you more.</span>`);
+			r.push(`and <span class="devotion inc">注意到漠不关心的神情</span> on ${his2} face; ${his} 冷漠的母亲推着 ${him}以<span class="trust inc">让你更加信任.</span>`);
 			slave.trust += 10;
 			slave.devotion += 10;
 		} else {
-			r.push(`and <span class="devotion inc">notices the look of dedication</span> on ${his2} face; ${his} devoted mother pushes ${him} to <span class="trust inc">trust you more.</span>`);
+			r.push(`and <span class="devotion inc">注意到专注的神情</span> on ${his2} face; ${his} 专心的母亲推着 ${him} to <span class="trust inc">trust you more.</span>`);
 			slave.trust += 20;
 			slave.devotion += 20;
 		}
@@ -685,11 +685,11 @@ App.UI.newChildIntro = function(slave) {
 			slave.trust -= 40;
 			slave.devotion -= 30;
 		} else if (tempDad.devotion <= 50) {
-			r.push(`and <span class="devotion inc">notices the look of indifference</span> on ${his2} face; ${his} detached father pushes ${him} to <span class="trust inc">trust you more.</span>`);
+			r.push(`and <span class="devotion inc">notices the look of indifference</span> on ${his2} face; ${his}疏离的父亲推动着${him} to <span class="trust inc">trust you more.</span>`);
 			slave.trust += 10;
 			slave.devotion += 10;
 		} else {
-			r.push(`and <span class="devotion inc">notices the look of dedication</span> on ${his2} face; ${his} devoted father pushes ${him} to <span class="trust inc">trust you more.</span>`);
+			r.push(`and <span class="devotion inc">notices the look of dedication</span> on ${his2} face; ${his}尽责的父亲推动着${him} to <span class="trust inc">trust you more.</span>`);
 			slave.trust += 20;
 			slave.devotion += 20;
 		}
@@ -771,10 +771,10 @@ App.UI.newChildIntro = function(slave) {
 
 	if (slave.vagina > -1) {
 		if ((V.PC.dick !== 0) && (V.PC.boobs >= 300)) {
-			r.push(`${He} 注意到 ${he} 和你有着相同的部位，<span class="trust inc">与一个同为女孩的人更亲近了一些</span>。`);
+			r.push(`${He} 注意到 ${he}和你有着相同的部位，<span class="trust inc">与一个同为女孩的人更亲近了一些</span>。`);
 			slave.trust += 4;
 		} else if (V.PC.dick !== 0) {
-			r.push(`${He} 注意到你的私处与 ${hers} 不同，多亏了 ${isTankBaby ? 'tank' : 'nursery'} 的教导，<span class="devotion inc"> 无法移开目光。</span>`);
+			r.push(`${He} 注意到你的私处与 ${hers} 不同，多亏了 ${isTankBaby ? 'tank' : 'nursery'}的教导，<span class="devotion inc"> 无法移开目光。</span>`);
 			slave.devotion += 4;
 			if (isTankBaby && slave.energy > 40) {
 				r.push(`${He}似乎对${his}的乳头和阴蒂因刺激而变硬感到有些惊讶，`);
@@ -788,7 +788,7 @@ App.UI.newChildIntro = function(slave) {
 		}
 	} else if (slave.dick > 0) {
 		if ((V.PC.dick !== 0) && (V.PC.boobs < 300)) {
-			r.push(`${He} 注意到 ${he} 和你有着相同的部位，<span class="trust inc">与一个同为男孩的人更亲近了一些</span>。`);
+			r.push(`${He} 注意到 ${he}和你有着相同的部位，<span class="trust inc">与一个同为男孩的人更亲近了一些</span>。`);
 			slave.trust += 4;
 		} else if (V.PC.vagina !== -1) {
 			r.push(`${He} 注意到你的私处与 ${hers} 不同，多亏了 ${isTankBaby ? 'tank' : 'nursery'} 的教导，<span class="devotion inc"> 无法移开目光。</span>`);
@@ -855,23 +855,23 @@ App.UI.newChildIntro = function(slave) {
 
 	if (V.enduringTrust > 20) {
 		if (slave.trust >= -20) {
-			r.push(`${He} notices that most of the slaves ${he} 在你顶层公寓周围的人似乎信任你; in turn <span class="trust inc">${he} trusts you more too.</span>`);
+			r.push(`${He}注意到大多数奴隶 ${he} 在你顶层公寓周围的人似乎信任你; in turn <span class="trust inc">${he}也更信任你了.</span>`);
 			slave.trust += 2;
 		}
 	} else {
 		if (slave.trust < 50) {
-			r.push(`${He} notices that most of the slaves ${he} 在你顶层公寓周围的人似乎害怕你; in turn <span class="trust dec">${he} fears you more too.</span>`);
+			r.push(`${He} notices that most of the slaves ${he} 在你顶层公寓周围的人似乎害怕你; in turn <span class="trust dec">${he}也更害怕你了.</span>`);
 			slave.trust -= 2;
 		}
 	}
 	if (V.enduringDevotion > 20) {
 		if (slave.devotion >= -20) {
-			r.push(`${He} sees that most of the slaves ${he} sees around your penthouse like you; in turn <span class="devotion inc">${he} likes you more too.</span>`);
+			r.push(`${He}看到大多数奴隶${he} sees around your penthouse like you; in turn <span class="devotion inc">${he}也更喜欢你了。</span>`);
 			slave.devotion += 1;
 		}
 	} else {
 		if (slave.devotion <= 50) {
-			r.push(`${He} sees that most of the slaves ${he} sees around your penthouse dislike you; in turn <span class="devotion dec">${he} dislikes you more too.</span>`);
+			r.push(`${He} sees that most of the slaves ${he} sees around your penthouse dislike you; in turn <span class="devotion dec">${he}也更不喜欢你了。</span>`);
 			slave.devotion -= 2;
 		}
 	}
@@ -929,7 +929,7 @@ App.UI.newChildIntro = function(slave) {
 	}
 	if (V.arcologies[0].FSHedonisticDecadence >= 50) {
 		if (slave.weight > 50) {
-			r.push(`${He} 注意到所有肥胖奴隶在你的顶层公寓里懒散地闲晃; ${he} pats ${his} own soft belly, <span class="trust inc">feeling right at home.</span>`);
+			r.push(`${He} 注意到所有肥胖奴隶在你的顶层公寓里懒散地闲晃; ${he} pats ${his}拥有一副柔软的肚子，<span class="trust inc">感觉就像在家一样.</span>`);
 			slave.trust += 2;
 		}
 	}
@@ -1039,7 +1039,7 @@ App.UI.newChildIntro = function(slave) {
 				"div",
 				el,
 				App.UI.DOM.link(
-					`Permit ${his} devoted ${parentTerm(slave, parent)}, ${parent.slaveName}, to name ${his2} ${daughter}`,
+					`允许${his}忠诚的${parentTerm(slave, parent)}，${parent.slaveName}，为${his2}取名${daughter}`,
 					() => {
 						parentNames(parent, slave);
 						slave.birthName = slave.slaveName;

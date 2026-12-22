@@ -137,7 +137,7 @@ App.SlaveAssignment.rivalries = function saRivalries(slave) {
 						switch (potentialRival.assignment) {
 							case Job.HOUSE:
 							case Job.QUARTER:
-								r.push(`work as servants`);
+								r.push(`作为仆人工作`);
 								break;
 							case Job.SUBORDINATE:
 								r.push(`准备去服侍你的其他奴隶`);
@@ -216,7 +216,7 @@ App.SlaveAssignment.rivalries = function saRivalries(slave) {
 		changed = false;
 
 		if (rival === undefined) {
-			r.push(`<span class="red">错误，未找到 rivalryTarget。</span>`);
+			r.push(`<span class="red">错误，未找到竞争目标。</span>`);
 		} else {
 			if (slave.fuckdoll) {
 				r.push(`${slave.slaveName} 是活生生的性玩具，不是人，它<span class="rivalry dec">无法与 ${SlaveFullName(rival)} 保持任何真正有意义的竞争关系</span>。`);
@@ -233,7 +233,7 @@ App.SlaveAssignment.rivalries = function saRivalries(slave) {
 						if (App.Utils.sexAllowed(slave, rival)) {
 							if (slave.fetishKnown) {
 								if (slave.fetish === Fetish.SADIST) {
-									r.push(`${slave.slaveName} is horny and sadistic, so ${he} rapes ${his} rival ${SlaveFullName(rival)} every chance ${he} gets; this <span class="devotion inc">thrills</span> ${slave.slaveName}, but ${rival.slaveName} is <span class="trust dec">frightened</span> that you let it happen.`);
+									r.push(`${slave.slaveName} 性欲旺盛且残忍，所以 ${he} 强奸 ${his} 敌人 ${SlaveFullName(rival)} 每次机会 ${he} gets; this <span class="devotion inc">thrills</span> ${slave.slaveName}, but ${rival.slaveName} is <span class="trust dec">frightened</span> that you let it happen.`);
 									slave.need = 0;
 									slave.devotion += 3;
 									rival.trust -= 3;
@@ -243,7 +243,7 @@ App.SlaveAssignment.rivalries = function saRivalries(slave) {
 									}
 									SimpleSexAct.Slaves(rival, slave, 5);
 								} else if (slave.fetish === Fetish.DOM) {
-									r.push(`${slave.slaveName} is horny and dominant, so ${he} forces ${his} rival ${SlaveFullName(rival)} to submit to ${him} whenever ${he} can; this <span class="devotion inc">thoroughly satisfies</span> ${slave.slaveName}, but ${rival.slaveName} is <span class="devotion dec">angered</span> that you let it happen.`);
+									r.push(`${slave.slaveName} 性感且支配欲强，所以 ${he} forces ${his} rival ${SlaveFullName(rival)} 服从于 ${him} whenever ${he} can; this <span class="devotion inc">thoroughly satisfies</span> ${slave.slaveName}, but ${rival.slaveName} is <span class="devotion dec">angered</span> that you let it happen.`);
 									slave.need = 0;
 									slave.devotion += 3;
 									rival.devotion -= 3;

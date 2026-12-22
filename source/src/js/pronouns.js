@@ -1,3 +1,17 @@
+const CN_PRONOUNS = {
+	pronoun: {she: "她", he: "他", it: "它", they: "他们"},
+	possessivePronoun: {hers: "她的", his: "他的", its: "它的", theirs: "他们的"},
+	possessive: {her: "她的", his: "他的", its: "它的", their: "他们的"},
+	object: {her: "她", him: "他", it: "它", them: "他们"},
+	objectReflexive: {herself: "她自己", himself: "他自己", itself: "它自己", themselves: "他们自己"}
+};
+function cnPronoun(kind, value) {
+	const m = CN_PRONOUNS[kind];
+	if (!m) return value;
+	const key = String(value).toLowerCase();
+	return m[key] || value;
+}
+
 App.Utils.Pronouns = class {
 	/**
 	 * @param {{pronoun: number}} obj
@@ -9,11 +23,11 @@ App.Utils.Pronouns = class {
 			: V.customPronouns[obj.pronoun];
 	}
 
-	get pronoun() { return this._pronouns.pronoun; }
-	get possessivePronoun() { return this._pronouns.possessivePronoun; }
-	get possessive() { return this._pronouns.possessive; }
-	get object() { return this._pronouns.object; }
-	get objectReflexive() { return this._pronouns.objectReflexive; }
+	get pronoun() { return cnPronoun("pronoun", this._pronouns.pronoun); }
+	get possessivePronoun() { return cnPronoun("possessivePronoun", this._pronouns.possessivePronoun); }
+	get possessive() { return cnPronoun("possessive", this._pronouns.possessive); }
+	get object() { return cnPronoun("object", this._pronouns.object); }
+	get objectReflexive() { return cnPronoun("objectReflexive", this._pronouns.objectReflexive); }
 	get noun() { return this._pronouns.noun; }
 
 	get Pronoun() { return capFirstChar(this.pronoun); }

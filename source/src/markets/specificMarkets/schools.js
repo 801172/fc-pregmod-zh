@@ -4,9 +4,9 @@
 App.Markets.makeSchoolmodifiers = function(school) {
 	const modifiers = [];
 	if (V[school].schoolSale !== 0) {
-		modifiers.push({factor: -0.5, reason: "slave school sale"});
+		modifiers.push({factor: -0.5, reason: "奴隶学校促销"});
 	} else if (V[school].schoolUpgrade !== 0) {
-		modifiers.push({factor: -0.2, reason: "slave school endowment discount"});
+		modifiers.push({factor: -0.2, reason: "奴隶学校捐赠折扣"});
 	}
 	return modifiers;
 };
@@ -14,24 +14,24 @@ App.Markets.makeSchoolmodifiers = function(school) {
 App.Markets.GRI = function() {
 	const el = new DocumentFragment();
 	let r = [];
-	r.push(`The Growth Research Institute (GRI) is not primarily a slave school at all, but rather the world leader in female growth hormone development. It operates research centers in the Free Cities to avoid traditional medical research laws. GRI runs several slave schools to raise healthy, unmodified subjects for use in trials. After a year of experimental hormone treatment they are sold.`);
+	r.push(`成长研究协会（GRI）本质上并不是一所奴隶学校，而是女性生长激素研发领域的世界领先者。它在自由之城运营研究中心，以规避传统的医学研究法规。GRI经营着数所奴隶学校，培养健康、未经改造的受试者用于试验。经过一年的实验性激素治疗后，她们会被出售。`);
 	if (V.GRI.schoolUpgrade !== 0) {
-		r.push(`You have endowed`);
+		r.push(`您已捐赠`);
 		if (V.GRI.schoolUpgrade === 1) {
-			r.push(`a research focus on advanced curatives; 如今大多数受试者离开 GRI 时，活力都处于不自然的水平。`);
+			r.push(`一项关于先进治疗的研究；如今大多数受试者离开 GRI 时，活力都处于不自然的水平。`);
 		} else {
 			r.push(`a research focus on milk production; 受试者的乳房比以往任何时候都更大、乳汁更多。`);
 		}
 		if (V.PC.title === 0) {
-			r.push(`As a major benefactrix`);
+			r.push(`作为主要捐赠者`);
 		} else {
-			r.push(`As a major benefactor`);
+			r.push(`作为主要捐赠者`);
 		}
-		r.push(`of the institution, you also receive a discount on them.`);
+		r.push(`作为该机构的一员，你还可享受它们的折扣。`);
 	}
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
-	App.UI.DOM.appendNewElement("p", el, `GRI offers a fresh graduate for inspection via video call. The interview takes place in the graduate's bare-metal holding cell. Disturbingly, it is strongly reminiscent of an enclosure for a lab animal, only scaled up to contain a lab animal of human dimensions.`);
+	App.UI.DOM.appendNewElement("p", el, `GRI 通过视频通话提供一名应届毕业生供检视。面试在该毕业生的裸露金属收容室中进行。令人不安的是，这里极像一只实验动物的笼舍，只是被放大到足以容纳一只人类体型的实验动物。`);
 	const modifiers = App.Markets.makeSchoolmodifiers("GRI");
 	el.append(
 		App.Markets.purchaseFramework("GRI", {modifiers})
@@ -43,9 +43,9 @@ App.Markets.GRI = function() {
 App.Markets.LDE = function() {
 	const el = new DocumentFragment();
 	let r = [];
-	r.push(`L'École des Enculées is one of the oldest networks of slave schools, but because its training must be started early, it is only now beginning to produce and show a return on its investors' stakes. It aims to produce graduates more feminine than the average naturally born female, in spite of their having been born male. The school is a global leader in hormonal feminization, which allows it to produce curvier slaves than many schools that focus on natural females. It also retains its graduates for a year after their majority and their enslavement, so as to be able to legally subject them to intensive sexual conditioning that focuses on their prostates as their main remaining locus of arousal.`);
+	r.push(`L'École des Enculées是历史最悠久的奴隶学校网络之一，但由于其训练必须尽早开始，它直到现在才开始产出并为其投资者的投入带来回报。它旨在培养出比普通天生女性更加女性化的毕业生，尽管他们生来是男性。该校在激素女性化领域处于全球领先地位，这使它能够培养出比许多专注于天生女性的学校更曲线玲珑的奴隶。它还会在毕业生成年并被奴役后将其留校一年，以便能够合法地对他们进行密集的性调教，重点针对前列腺作为其剩余的主要性兴奋部位。`);
 	if (V.LDE.schoolUpgrade !== 0) {
-		r.push(`Since you have endowed`);
+		r.push(`既然你已赋予`);
 		if (V.LDE.schoolUpgrade === 1) {
 			r.push(`通过定期用药，使其毕业生对遇到的第一个支配者产生极度迷恋，因此在这里购买的任何毕业生现在都会立刻爱上你。`);
 		} else {
@@ -56,7 +56,7 @@ App.Markets.LDE = function() {
 
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
-	App.UI.DOM.appendNewElement("p", el, `L'École des Enculées offers a fresh graduate for inspection via video call. The interview takes place in the dormitory for the oldest class of girls. Absurdly sexual squeals repeatedly interrupt the call, making it very clear that someone close by the interviewee is experiencing a strong combination of anal pain and anal pleasure.`);
+	App.UI.DOM.appendNewElement("p", el, `L'École des Enculées 通过视频通话提供一名应届毕业生供检视。面试在该校年龄最大的女生班级的宿舍中进行。荒谬的是，极具性意味的尖叫屡次打断通话，清楚地表明受访者近旁有人正同时承受着剧烈的肛部痛楚与肛部快感。`);
 	const modifiers = App.Markets.makeSchoolmodifiers("LDE");
 	el.append(
 		App.Markets.purchaseFramework("LDE", {modifiers})
@@ -69,20 +69,20 @@ App.Markets.NUL = function() {
 	const el = new DocumentFragment();
 	let r = [];
 
-	r.push(`Nueva Universidad de Libertad is a unique slave school operating in the Free Cities. Its business model is to offer as close to asexuality as a sex slave can possess. All students have their sex organs surgically removed at a very young age, before the onset of puberty. This is followed by numerous cosmetic surgery alternations, alongside a steady regimen of hormone blockers, throughout their education. The result is an utterly physically androgynous slave.`);
+	r.push(`新自由大学（Nueva Universidad de Libertad）是一所在自由之城运营的独特奴隶学校。其商业模式是提供尽可能接近无性的性奴隶。所有学生在很小的时候、青春期开始之前就被手术切除性器官。此后在整个教育过程中，他们还要接受大量整形手术改造，并配合稳定的激素阻断剂方案。最终结果是身体上完全中性化的奴隶。`);
 	if (V.NUL.schoolUpgrade !== 0) {
 		r.push(`您已资助学校开设高级培训课程，涵盖`);
 		if (V.NUL.schoolUpgrade === 1) {
-			r.push(`entertainment and conversation.`);
+			r.push(`娱乐和交谈。`);
 		} else {
-			r.push(`the various sexual arts.`);
+			r.push(`各种性艺术。`);
 		}
 		r.push(`作为该机构的主要财政支持者，您还能在这些课程上获得折扣。`);
 	}
 
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
-	App.UI.DOM.appendNewElement("p", el, `Nueva Universidad de Libertad offers a fresh graduate for inspection via video call. The interview takes place in said graduate's dormitory. The room is sparse and utilitarian, and immaculately clean. Likely by design, it looks like the set from an old sci-fi movie.`);
+	App.UI.DOM.appendNewElement("p", el, `Nueva Universidad de Libertad 通过视频通话提供一名应届毕业生供检视。面试在该毕业生的宿舍中进行。房间陈设简朴而实用，一尘不染。这大概是刻意为之，看起来就像是老科幻电影的布景。`);
 	const modifiers = App.Markets.makeSchoolmodifiers("NUL");
 	el.append(
 		App.Markets.purchaseFramework("NUL", {modifiers})
@@ -94,21 +94,21 @@ App.Markets.NUL = function() {
 App.Markets.SCP = function() {
 	const el = new DocumentFragment();
 	let r = [];
-	r.push(`St. Claver Preparatory is an old world preparatory school that was purchased by an old world medical school adapting to the demand for plastic surgeons from the Free Cities. It functions as a standard slave school until its students near graduation. At that point they are paired with a budding plastic surgeon. Intensive, flawless, and of course successful surgical modification of the student is required to complete certification as a Free Cities plastic surgeon of the top rank. All St. Claver's graduates are modified to a single exacting standard. Meanwhile, the slave school is free to train its students for obedience and sexual conformity.`);
+	r.push(`圣克拉弗预备学校是一所旧世界预科学校，被一所旧世界医学院收购，以应对自由之城对整形外科医生的需求。它作为一所标准奴隶学校运作，直到学生临近毕业。届时，他们会被配对给一位崭露头角的整形外科医生。学生必须接受密集、完美无瑕且当然成功的手术改造，才能使该医生获得自由之城顶级整形外科医生的认证。圣克拉弗的所有毕业生都会被改造至单一严格标准。与此同时，奴隶学校则可自由训练学生的服从性和性方面的顺应性。`);
 	if (V.SCP.schoolUpgrade !== 0) {
-		r.push(`You have endowed`);
+		r.push(`您已捐赠`);
 		if (V.SCP.schoolUpgrade === 1) {
 			r.push(`彻底使用精神抑制剂，以彻底愚笨为代价可靠地产生完全忠诚。`);
 		} else {
 			r.push(`将该校的教学方式多元化，扩展到通用奴隶训练，培养出具备基本技能的毕业生。`);
 		}
-		r.push(`As a major`);
+		r.push(`作为一位重要人物`);
 		if (V.PC.title === 0) {
 			r.push(`benefactrix`);
 		} else {
 			r.push(`benefactor`);
 		}
-		r.push(`of the institution, you also receive a discount on them.`);
+		r.push(`作为该机构的一员，你还可享受它们的折扣。`);
 	}
 
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
@@ -128,7 +128,7 @@ App.Markets.TCR = function() {
 	let r = [];
 	r.push(`The Cattle Ranch is a controversial slave school operating primarily out of Pastoralistic Free Cities. Its business model is to offer the ideal free range dairy cow; one whose tits and belly reach the floor when on all fours. All cattle come optimized for milking, with big breasts and gravid middles. Slave orphans have their heels clipped shortly after birth and are conditioned to believe they are actual livestock, resulting in a mindbreak-like state. Between their wide hips and big butts and their heavy, milky breasts, they are often popular breeding slaves. They rarely display their stock over video call, instead favoring a more hands-on approach. Buyers can visit their local shops to view grazing cattle available for sale. Alternatively, they can watch the calves frolic among their mothers or enjoy the sight of a breeding bull impregnating an empty womb. Cows are also specially trained to respond to spectators banging on the fence; 只要你为她们脱裤子，口交就在等着你！`);
 	if (V.TCR.schoolUpgrade !== 0) {
-		r.push(`You have endowed`);
+		r.push(`您已捐赠`);
 		if (V.TCR.schoolUpgrade === 1) {
 			r.push(`一笔可观的信用点，用于让她们的种公牛可供出售。`);
 		} else {
@@ -139,7 +139,7 @@ App.Markets.TCR = function() {
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
 	r = [];
-	r.push(`The Cattle Ranch parades a choice selection of cows for your viewing pleasure. You're free to do as you please to the slaves, as long as you don't cause lasting harm to them.`);
+	r.push(`牧牛场展示精选的母牛供您观赏。只要不造成永久性伤害，您可以随意处置这些奴隶。`);
 	if (isFertile(V.PC) && V.PC.preg !== -1) {
 		r.push(`你不禁注意到，栅栏边排着不少公牛，正朝你嗅探。`);
 	}
@@ -155,26 +155,26 @@ App.Markets.TCR = function() {
 App.Markets.TGA = function() {
 	const el = new DocumentFragment();
 	let r = [];
-	r.push(`The Gymnasium-Academy is a very unusual slave school. It sits at a bizarre juncture of the evolving gender roles and slave roles in the Free Cities. Its graduates are exclusively born male, and are not surgically or hormonally changed, but are thoroughly indoctrinated in the gender roles of the Free Cities to be accepting of their place in the new and rapidly changing world. Since the Gymnasium-Academy produces graduates with a greater ability to build muscle, fitness and virility than any of its competitors, it also trains for athletic perfection to further differentiate them. This training relies on traditional methods of corporal punishment.`);
+	r.push(`体操学院是一所非常不寻常的奴隶学校。它处于自由之城不断演变的性别角色与奴隶角色的奇特交汇点。其毕业生全部为男性出生，未经手术或激素改造，但被彻底灌输自由之城的性别角色观念，以接受自己在这迅速变化的新世界中的位置。由于体操学院的毕业生比任何竞争对手都更具增肌、健身和阳刚能力，它还训练追求运动上的完美，以进一步区别他们。这种训练依赖传统的体罚方法。`);
 	if (V.TGA.schoolUpgrade !== 0) {
-		r.push(`Since you have endowed`);
+		r.push(`既然你已赋予`);
 		if (V.TGA.schoolUpgrade === 1) {
 			r.push(`体操学院采用了先进的训练方法，其毕业生如今狂热忠诚。`);
 		} else {
 			r.push(`体操学院设有战斗训练中心，其毕业生如今是致命的战士。`);
 		}
-		r.push(`As a major`);
+		r.push(`作为一位重要人物`);
 		if (V.PC.title === 0) {
 			r.push(`benefactrix`);
 		} else {
 			r.push(`benefactor`);
 		}
-		r.push(`of the institution, you also receive a discount on them.`);
+		r.push(`作为该机构的一员，你还可享受它们的折扣。`);
 	}
 
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
-	App.UI.DOM.appendNewElement("p", el, `The Gymnasium-Academy offers a fresh graduate for inspection via video call. The interview takes place in an office overlooking an expansive workout room, in which a large number of naked, fit young bodies are performing punishing workout routines.`);
+	App.UI.DOM.appendNewElement("p", el, `体操学院通过视频通话提供一名应届毕业生供检视。面试在一间办公室中进行，从这里可以俯瞰一间宽敞的训练室，其中大量赤裸而健壮的年轻身躯正在执行严苛的训练课程。`);
 	const modifiers = App.Markets.makeSchoolmodifiers("TGA");
 	el.append(
 		App.Markets.purchaseFramework("TGA", {modifiers})
@@ -186,13 +186,13 @@ App.Markets.TGA = function() {
 App.Markets.HA = function() {
 	const el = new DocumentFragment();
 	let r = [];
-	r.push(`The Hippolyta Academy is one of the most famous slave bodyguarding schools in all the Free Cities. Its business model is to offer very high quality, highly trained girls. Their renowned amazonian maids are some of the best combatants in the world and can be often found at the side of the wealthiest citizens.`);
+	r.push(`希波吕忒学院是自由之城最著名的奴隶保镖学校之一。其商业模式是提供极高质量、训练有素的女孩。她们著名的亚马逊女仆是世界上最好的战士之一，常可在最富有的公民身边见到。`);
 	if (V.HA.schoolUpgrade === 1) {
-		r.push(`Recently the school was able to enhance its educational programs thanks to your generous donation. Their slaves are now some of the most well trained and educated on the market.`);
+		r.push(`多亏您的慷慨捐赠，该校最近得以加强其教育项目。他们的奴隶现在是市场上训练最有素的一批。`);
 	} else if (V.HA.schoolUpgrade === 2) {
-		r.push(`Recently the school was able to improve its drug enhancement program thanks to your generous donation. Their slaves are now some of the most physically impressive specimen on the market.`);
+		r.push(`多亏您的慷慨捐赠，该校最近得以改进其药物强化项目。他们的奴隶现在是市场上体格最出众的样本之一。`);
 	} else if (V.HA.schoolUpgrade === 3) {
-		r.push(`Recently the school redirected its focus to better align with the strongfat ideal, as of your suggestion. Their slaves are physically impressive yet maintain a soft and feminine aspect.`);
+		r.push(`最近，按照你的建议，学校将重点转向了更符合强壮肥胖理想的方向。他们的奴隶体格出众，却仍保持着柔软而女性化的特质。`);
 	}
 	if (V.HA.schoolUpgrade !== 0) {
 		r.push(`作为该机构的主要财政支持者，您还能在这些课程上获得折扣。`);
@@ -200,7 +200,7 @@ App.Markets.HA = function() {
 
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
-	App.UI.DOM.appendNewElement("p", el, `The Hippolyta Academy offers a fresh graduate for inspection. The interview takes place in one of the many training areas of the school, where the physical prowess of the candidate can be easily showcased.`);
+	App.UI.DOM.appendNewElement("p", el, `希波吕忒学院提供一名应届毕业生供检视。面试在该校众多训练区之一进行，候选人的体魄可以在此得到充分的展示。`);
 	const modifiers = App.Markets.makeSchoolmodifiers("HA");
 	el.append(
 		App.Markets.purchaseFramework("HA", {modifiers})
@@ -212,26 +212,26 @@ App.Markets.HA = function() {
 App.Markets.TSS = function() {
 	const el = new DocumentFragment();
 	let r = [];
-	r.push(`The Slavegirl School is the newest slave school operating in the Free Cities. Its business model is to offer simpler, cheaper wares than its competitors. All Slavegirl School graduates are natural-born females without surgical modifications. Their training emphasizes elimination of any serious psychological deformities. They are promptly enslaved and sold as soon as they reach their majorities, and are marketed as complete virgins.`);
+	r.push(`奴隶女孩学校是自由城市中最新运营的奴隶学校。其商业模式是提供比竞争对手更简单、更廉价的商品。所有奴隶女孩学校的毕业生都是未经手术改造的天然女性。他们的训练强调消除任何严重的心理畸形。她们一成年便立即被奴役并出售，并以完全处女的形象进行营销。`);
 	if (V.TSS.schoolUpgrade !== 0) {
-		r.push(`You have endowed`);
+		r.push(`您已捐赠`);
 		if (V.TSS.schoolUpgrade === 1) {
 			r.push(`奴隶女孩学校的一个另类学院，专注于将优质熟女货源重新训练为成熟奴隶女孩。`);
 		} else {
 			r.push(`对这所简陋学校教育方式的改进，能教授良好的基础技能，同时不会损失太多效率。`);
 		}
-		r.push(`As a major`);
+		r.push(`作为一位重要人物`);
 		if (V.PC.title === 0) {
 			r.push(`benefactrix`);
 		} else {
 			r.push(`benefactor`);
 		}
-		r.push(`of the institution, you also receive a discount on them.`);
+		r.push(`作为该机构的一员，你还可享受它们的折扣。`);
 	}
 
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
-	App.UI.DOM.appendNewElement("p", el, `The Slavegirl School offers a fresh graduate for inspection via video call. The interview takes place in a faculty member's office. Absurdly, it's barely distinguishable from an office at any traditional institution of higher education. The only giveaway is the profusion of sex toys on the desk and the pornography on the walls.`);
+	App.UI.DOM.appendNewElement("p", el, `女奴学校通过视频通话提供一名应届毕业生供检视。面试在一名教职员的办公室中进行。荒谬的是，这里与任何传统高等院校的办公室几乎毫无区别。唯一的破绽是桌上摆满的性玩具和墙上的色情图片。`);
 	const modifiers = App.Markets.makeSchoolmodifiers("TSS");
 	el.append(
 		App.Markets.purchaseFramework("TSS", {modifiers})
@@ -245,18 +245,18 @@ App.Markets.TUO = function() {
 	let r = [];
 	r.push(`The Utopian Orphanage is where all slaves dream of being raised. Its business model is to offer intelligent, well educated girls just past ${V.fertilityAge > V.minimumSlaveAge ? "puberty" : "their majority"}. 女孩们受到极好的待遇，并且没有性 ${(V.TUO.schoolUpgrade !== 2) ? "education or " : ""}experience.`);
 	if (V.TUO.schoolUpgrade !== 0) {
-		r.push(`You have endowed`);
+		r.push(`您已捐赠`);
 		if (V.TUO.schoolUpgrade === 1) {
 			r.push(`学校实行更严格的录取程序，这意味着只有最优秀的孩子才能被录取。`);
 		} else {
-			r.push(`the school with sexual education materials; 女孩们现在对性有了更好的理解。`);
+			r.push(`带有性教育材料的学校；女孩们现在对性有了更好的理解。`);
 		}
 		r.push(`As a major ${(V.PC.title === 0) ? `benefactrix` : `benefactor`} of the institution, you also receive a discount on them.`);
 	}
 
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
-	App.UI.DOM.appendNewElement("p", el, `The Utopian Orphanage offers a fresh graduate for inspection. The interview takes place in the girl's private room, where she showcases her education and wits.`);
+	App.UI.DOM.appendNewElement("p", el, `乌托邦孤儿院提供一名应届毕业生供检视。面试在女孩的私人房间中进行，她在此展示自己的学识与才智。`);
 	const modifiers = App.Markets.makeSchoolmodifiers("TUO");
 	el.append(
 		App.Markets.purchaseFramework("TUO", {modifiers})

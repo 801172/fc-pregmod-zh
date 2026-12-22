@@ -128,7 +128,7 @@ App.Events.REFIHumiliation = class REFIHumiliation extends App.Events.BaseEvent 
 			} else {
 				t.push(`当${he}听到旁观者每一次吹口哨和起哄声时。`);
 			}
-			t.push(`经历足够多之后，${he}的性欲被激发到如此程度，以至于${he}几乎立刻就会因剧烈的 orgasm 而抽搐`);
+			t.push(`经历足够多之后，${he}的性欲被激发到如此程度，以至于${he}几乎立刻就会因剧烈的高潮而抽搐`);
 			if ((canDoVaginal(eventSlave) && eventSlave.vagina > 0) || (canDoAnal(eventSlave) && eventSlave.anus > 0)) {
 				t.push(`在你从后面进入${him}之后。`);
 			} else {

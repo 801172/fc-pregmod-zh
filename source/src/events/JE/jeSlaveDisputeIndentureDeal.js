@@ -45,7 +45,7 @@ App.Events.JESlaveDisputeIndentureDeal = class JESlaveDisputeIndentureDeal exten
 		slave.piercing.navel.weight = 1;
 		slave.piercing.nipple.weight = 1;
 		slave.piercing.genitals.weight = 1;
-		slave.stampTat = either("flowers", "tribal patterns");
+		slave.stampTat = either("flowers", "部落图案");
 		const {
 			He,
 			he, him, his, girl

@@ -80,7 +80,7 @@ App.Events.REFIButtslut = class REFIButtslut extends App.Events.BaseEvent {
 			}
 			t.push(`${him}周围弥漫着明显的情欲气息。`);
 		}
-		t.push(`看来在你肛交……的时候，${he}从旁经过`, contextualIntro(eventSlave, subSlave), `and found the`);
+		t.push(`看来在你肛交……的时候，${he}从旁经过`, contextualIntro(eventSlave, subSlave), `并发现`);
 		if (canSee(eventSlave)) {
 			t.push(`sight`);
 		} else {
@@ -117,7 +117,7 @@ App.Events.REFIButtslut = class REFIButtslut extends App.Events.BaseEvent {
 						t.push(`${He}不会说话，所以${he}用手势请你对${him}做你之前对${subSlave.slaveName}做过的事。`);
 					}
 				} else {
-					t.push(`${He} can't form`);
+					t.push(`${He} 无法形成`);
 					if (!hasAnyArms(eventSlave)) {
 						t.push(`话语，也没有手，因此${him}花了漫长而令人沮丧的时间才表达清楚${he}希望你像对${subSlave.slaveName}做过的那样对${him}做。`);
 					} else {
@@ -156,9 +156,9 @@ App.Events.REFIButtslut = class REFIButtslut extends App.Events.BaseEvent {
 				}
 				t.push(`${his} 背和享受 ${himself} 一路到底。${He} 高潮强烈`);
 				if (V.PC.dick === 0) {
-					t.push(`the phallus`);
+					t.push(`阴茎`);
 				} else {
-					t.push(`the cock`);
+					t.push(`阴茎`);
 				}
 				t.push(`插入${his}的屁眼。<span class="devotion inc">${He}对你更加忠诚了，</span>而<span class="fetish gain">${his}的性趣如今集中在${his}的肛门上。</span>`);
 				t.push(VCheck.Anal(eventSlave, 1));
@@ -172,9 +172,9 @@ App.Events.REFIButtslut = class REFIButtslut extends App.Events.BaseEvent {
 						t.push(`belly`);
 					}
 				} else if (eventSlave.belly >= 5000) {
-					t.push(`against the couch`);
+					t.push(`抵着沙发`);
 				} else {
-					t.push(`onto the couch`);
+					t.push(`躺在沙发上`);
 				}
 				t.push(`and`);
 				if (eventSlave.butt >= 6) {
@@ -188,7 +188,7 @@ App.Events.REFIButtslut = class REFIButtslut extends App.Events.BaseEvent {
 					} else if (eventSlave.butt <= 14) {
 						t.push(`inhuman`);
 					} else if (eventSlave.butt <= 20) {
-						t.push(`absurdly massive`);
+						t.push(`荒谬地巨大`);
 					}
 					t.push(`环绕着你的阴茎。在它颤动的深处`);
 					if (eventSlave.buttImplant / eventSlave.butt > .60) {
@@ -250,12 +250,12 @@ App.Events.REFIButtslut = class REFIButtslut extends App.Events.BaseEvent {
 			t = [];
 			t.push(`好的奴隶会根据主人的意愿而兴奋，而不是他们自己的愚蠢倾向。你在 ${he}能表达 ${his}对肛交的兴趣之前叫来 ${eventSlave.slaveName}，`);
 			if (canDoVaginal(eventSlave) || (eventSlave.dick > 0 && !(eventSlave.chastityPenis))) {
-				t.push(`and let ${him} masturbate while`);
+				t.push(`并让 ${him} 在`);
 				if (V.PC.dick === 0) {
-					t.push(`eating you out,`);
+					t.push(`吃你阴茎,`);
 					seX(eventSlave, "oral", V.PC, "vaginal");
 				} else {
-					t.push(`sucking you off,`);
+					t.push(`吸你阴茎时，`);
 					seX(eventSlave, "oral", V.PC, "penetrative");
 				}
 				t.push(`将非肛交与愉悦联系起来。`);

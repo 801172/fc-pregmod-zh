@@ -50,13 +50,13 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 		r.push(
 			`${slave.skin}的身影正忙碌地围绕着一个${S.HeadGirl.skin}身影移动，后者自信地站在温暖潮湿的空间中央。当你走近时，你认出那个静止不动的奴隶是你的首席女仆，`,
 			App.UI.DOM.combineNodes(App.UI.DOM.slaveDescriptionDialog(S.HeadGirl), "."),
-			`${His2} attendant is`,
+			`${His2} 侍者是`,
 			App.UI.DOM.combineNodes(contextualIntro(S.HeadGirl, slave, true), `,`),
 			`而且 ${he} 正用一块大海绵给 ${his} 的上司洗澡。`,
 		);
 
 		if (V.HGSeverity > 0) {
-			r.push(`由于不是强奸，这是一次异常温和的惩罚，如果这确实算是惩罚的话。但也许${he2}将更严厉的惩罚留到以后。而根据忙碌的小浴室女仆畏缩、害怕的表情来看，这可能就是全部了。`);
+			r.push(`由于不是强奸，这是一次异常温和的惩罚，如果这确实算是惩罚的话。但也许${he2}将更严厉的惩罚留到以后。而根据那个忙碌的小浴室女仆那扭曲、颤抖、满是恐惧的神情来看，这可能就是全部了。她的双腿微微发抖，汗水顺着脊背滑落，仿佛随时都会被吓得瘫倒在地。`);
 		} else if (V.HGSeverity === 0) {
 			r.push(`你的Head Girl尽${his2}所能将惩罚与罪行相匹配，因此${slave.slaveName}的失败可能只是轻微的。由于${S.HeadGirl.slaveName}对诗意正义的偏好，可能只是个人卫生方面的小缺陷。`);
 		} else {
@@ -83,7 +83,7 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 			}
 			r.push(`腹部。`);
 		} else if (S.HeadGirl.weight > 190) {
-			r.push(`massively fat gut.`);
+			r.push(`极度肥胖的腹部。`);
 		} else if (S.HeadGirl.belly >= 10000) {
 			r.push(`hugely`);
 			if (S.HeadGirl.preg > 0) {
@@ -93,7 +93,7 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 			}
 			r.push(`腹部。`);
 		} else if (S.HeadGirl.weight > 95) {
-			r.push(`big soft belly.`);
+			r.push(`大而柔软的肚子。`);
 		} else if (S.HeadGirl.belly >= 5000) {
 			if (S.HeadGirl.preg > 0) {
 				r.push(`pregnant`);
@@ -102,29 +102,29 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 			}
 			r.push(`腹部。`);
 		} else if (S.HeadGirl.weight > 30) {
-			r.push(`soft belly.`);
+			r.push(`柔软的肚子。`);
 		} else if (S.HeadGirl.belly >= 1500) {
-			r.push(`bloated belly.`);
+			r.push(`膨胀的肚子。`);
 		} else if (S.HeadGirl.muscles > 30) {
-			r.push(`shredded abs.`);
+			r.push(`肌肉分明的腹肌。`);
 		} else if (S.HeadGirl.weight > 10) {
-			r.push(`plush belly.`);
+			r.push(`柔软的腹部。`);
 		} else if (S.HeadGirl.piercing.navel.weight > 0) {
-			r.push(`pierced belly button.`);
+			r.push(`穿孔的肚脐。`);
 		} else if (S.HeadGirl.waist < -10) {
 			if (S.HeadGirl.waist < -95) {
 				r.push(`absurdly`);
 			}
-			r.push(`narrow waist.`);
+			r.push(`纤细的腰身。`);
 		} else {
 			r.push(`腹部。`);
 		}
 		r.toParagraph();
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Just spectate`, spectate));
+		choices.push(new App.Events.Result(`只旁观`, spectate));
 		choices.push(new App.Events.Result(`也做个刷洗`, scrub));
-		choices.push(new App.Events.Result(`Focus on your Head Girl`, HG));
+		choices.push(new App.Events.Result(`专注于你的头牌女孩`, HG));
 		App.Events.addResponses(node, choices);
 
 		function spectate() {
@@ -147,13 +147,13 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 			}
 			r.push(`很快，${slave.slaveName}的${slave.hColor}头就下降到遮住了${S.HeadGirl.slaveName}的裆部。`);
 			if (S.HeadGirl.face > 95) {
-				r.push(`heartrendingly gorgeous`);
+				r.push(`令人心碎的美丽`);
 			} else if (S.HeadGirl.face <= 95) {
-				r.push(`wonderfully pretty`);
+				r.push(`非常漂亮`);
 			} else if (S.HeadGirl.face <= 40) {
-				r.push(`approachably lovely`);
+				r.push(`亲切可爱的`);
 			} else if (S.HeadGirl.face <= 10) {
-				r.push(`not unattractive`);
+				r.push(`并不难看`);
 			} else {
 				r.push(`homely`);
 			}
@@ -164,7 +164,7 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 			}
 			r.push(`头部很快因高潮而向后仰；那个勤快的擦洗者一定非常刺激。`);
 			r.toParagraph();
-			r.push(`${slave.slaveName}留在淋浴间里清洗${himself}，于是${S.HeadGirl.slaveName}走出来，看到你正在观看这一幕的收尾。${He2} <span class="devotion inc">微笑着，</span>低声打了个招呼，然后赶紧过来在你脸颊上轻吻一下，尽${he2}所能倾身向前，以免${his2}湿润的身体碰到你的西装。“这才是生活，${Master}，”${he2}低声说道。`);
+			r.push(`${slave.slaveName}留在淋浴间里清洗${himself}，于是${S.HeadGirl.slaveName}走出来，看到你正在观看这一幕的收尾。${He2}<span class="devotion inc">微笑着，</span>低声打了个招呼，然后赶紧过来在你脸颊上轻吻一下，尽${he2}所能倾身向前，以免${his2}湿润的身体碰到你的西装。“这才是生活，${Master}，”${he2}低声说道。`);
 			seX(slave, "oral", S.HeadGirl, "penetrative");
 			S.HeadGirl.devotion += 4;
 			r.toParagraph();
@@ -176,7 +176,7 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 			const r = new SpacedTextAccumulator();
 			r.push(`你脱掉西装，走进淋浴间。等你进去时，${S.HeadGirl.slaveName}的海绵擦洗已接近完成。${He2}半眯着眼睛转身迎接你，对${his2}彻底的擦洗十分满意。${His2} ${S.HeadGirl.skin}的皮肤因湿润洁净而泛着光泽，而${his2} ${S.HeadGirl.nipples}的乳头开始`);
 			if (S.HeadGirl.nipples === "fuckable") {
-				r.push(`swell with arousal`);
+				r.push(`因兴奋而膨胀`);
 			} else {
 				r.push(`stiffen`);
 			}
@@ -198,7 +198,7 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 			} else {
 				r.push(`阴道如此之深，以至于${he}可以把你舔出来。`);
 			}
-			r.push(`${slave.slaveName} complies, and afterward, ${he} seems to feel that <span class="trust inc">${he} came off reasonably well;</span> it could have been worse.`);
+			r.push(`${slave.slaveName}顺从了，之后，${he}似乎觉得<span class="trust inc">${he} came off reasonably well;</span> it could have been worse.`);
 			seX(slave, "anal", S.HeadGirl, "penetrative");
 			seX(slave, "oral", V.PC, "penetrative")
 			if (canPenetrate(S.HeadGirl) && tryKnockMeUp(slave, 10, 1, S.HeadGirl)) {
@@ -222,9 +222,9 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 			}
 			r.push(`为了你，于是你在奴隶耳边打了个响指`);
 			if (S.HeadGirl.vagina > -1) {
-				r.push(`eating ${him2} out,`);
+				r.push(`吃掉${him2}，`);
 			} else {
-				r.push(`blowing ${him2},`);
+				r.push(`吹气${him2},`);
 			}
 			r.push(`指向掉在地上的海绵，然后指向自己。口交停了下来，${slave.slaveName} 赶忙为你擦洗，从你的脚开始，但你的首席女仆并不在意。你正在亲吻 ${him2}。`);
 			r.toParagraph();
@@ -241,7 +241,7 @@ App.Events.REShowerPunishment = class REShowerPunishment extends App.Events.Base
 				r.push(`将手指勾入${his2}会阴下方，摸索${his2}的肛门。挑逗${his2}的屁眼片刻后，你把手缓缓移过${his2}的会阴${(S.HeadGirl.scrotum > 0) ? `until ${his2} ballsack rests against your wrist` : ""}. 过度刺激的 ${S.HeadGirl.slaveName} 在你的手碰到 ${his2} 阴茎根部的瞬间就射了。${He2} 尖叫着喊出你的名字。`);
 			}
 			r.toParagraph();
-			r.push(`${He2} 与你温情共浴做爱并没有让他受到多大触动; 毕竟，这对……来说并不算新鲜 ${him2}. ${slave.slaveName} 不过，他当时在场见证，一边给你搓背，一边 ${S.HeadGirl.slaveName} clung to it with orgasm. ${He} can't help but be <span class="devotion inc">impressed.</span> Maybe, just maybe, that could be ${him} someday. ${He} seems distinctly uncomfortable.`);
+			r.push(`${He2} 与你温情共浴做爱并没有让他受到多大触动; 毕竟，这对……来说并不算新鲜 ${him2}. ${slave.slaveName} 不过，他当时在场见证，一边给你搓背，一边 ${S.HeadGirl.slaveName}紧紧地依附在它上面，达到了高潮。${He}忍不住感到<span class="devotion inc">印象深刻。</span>也许，只是也许，那可能就是${him} someday. ${He}似乎明显感到不舒服。`);
 
 			seX(slave, "oral", S.HeadGirl, "oral");
 

@@ -34,7 +34,7 @@ App.Events.RESSAgeDifferenceYoungPC = class RESSAgeDifferenceYoungPC extends App
 		let r = [];
 		r.push(`当又一个漫长的一周接近尾声时，`);
 		r.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, eventSlave, true), ","));
-		r.push(`happens to`);
+		r.push(`碰巧`);
 		if (eventSlave.belly >= 10000) {
 			r.push("waddle");
 		} else {
@@ -100,7 +100,7 @@ App.Events.RESSAgeDifferenceYoungPC = class RESSAgeDifferenceYoungPC extends App
 			r = [];
 			r.push(`当你穿过整间办公室走向 ${eventSlave.slaveName}, ${he} presents ${himself} for your sexual usage out of habit. However, you take ${him} by surprise by drawing ${him} 扑进你怀里，指尖轻抚`);
 			if (eventSlave.hStyle.includes("bald") || eventSlave.bald === 1) {
-				r.push(`across ${his} scalp,`);
+				r.push(`在 ${his} 的头皮上`);
 			} else {
 				r.push(`穿过${his}的${eventSlave.hColor}头发，`);
 			}
@@ -116,7 +116,7 @@ App.Events.RESSAgeDifferenceYoungPC = class RESSAgeDifferenceYoungPC extends App
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`child-laden`);
 				} else {
-					r.push(`tremendously swollen`);
+					r.push(`极度肿胀的`);
 				}
 				r.push(`把年长的 ${woman} 放到床单上，再轻柔地跨上 ${him}。`);
 			} else { // check canLift() here!
@@ -143,7 +143,7 @@ App.Events.RESSAgeDifferenceYoungPC = class RESSAgeDifferenceYoungPC extends App
 			if (canSee(eventSlave)) {
 				r.push(`looks`);
 			} else {
-				r.push(`gazes sightlessly`);
+				r.push(`茫然地注视`);
 			}
 			r.push(`抬头看着你，眼中带着<span class="devotion inc">崇敬</span>和一丝对${his}年轻的${getWrittenTitle(eventSlave)}的新的<span class="trust inc">信任</span>。`);
 			eventSlave.devotion += 4;
@@ -163,21 +163,21 @@ App.Events.RESSAgeDifferenceYoungPC = class RESSAgeDifferenceYoungPC extends App
 			if (eventSlave.belly >= 300000) {
 				r.push(`${his} ${belly} belly`);
 			} else {
-				r.push(`your desk`);
+				r.push(`你的书桌`);
 			}
 			r.push(`并开始打 ${his} 的屁股`);
 			if (eventSlave.butt > 12) {
-				r.push(`absurd ass,`);
+				r.push(`荒谬的屁股，`);
 			} else if (eventSlave.butt > 6) {
-				r.push(`massive behind,`);
+				r.push(`巨大的臀部，`);
 			} else if (eventSlave.butt > 3) {
-				r.push(`bountiful bottom,`);
+				r.push(`丰满的臀部，`);
 			} else {
-				r.push(`cute ass,`);
+				r.push(`可爱的屁股，`);
 			}
 			r.push(`${he} 看起来几乎已经准备好接受你所熟知的任何标准惩罚。当你的嘴唇轻轻擦过`);
 			if (eventSlave.earShape !== "none" && eventSlave.earT !== "none") {
-				r.push(`one of ${his} ears,`);
+				r.push(`其中一个${his}的耳朵，`);
 			} else {
 				r.push(`${his}的耳朵原先所在的位置，`);
 			}
@@ -188,7 +188,7 @@ App.Events.RESSAgeDifferenceYoungPC = class RESSAgeDifferenceYoungPC extends App
 				} else if (!hasAnyArms(eventSlave)) {
 					r.push(`无从掩饰。`);
 				} else {
-					r.push(`into ${his} hands.`);
+					r.push(`进入${his}的手中。`);
 				}
 			} else {
 				r.push(`抵着你书桌坚硬的表面。`);
@@ -198,19 +198,19 @@ App.Events.RESSAgeDifferenceYoungPC = class RESSAgeDifferenceYoungPC extends App
 			r = [];
 			r.push(`等到你屈尊`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			r.push(`骑在${his}的屁股上，${he}似乎因得知${his}的身体被如此残忍的${Master}所拥有、对方几乎比${his}小一半岁数而陷入木然。即便你用严厉的巴掌和尖刻的挖苦、嘲讽你们两人之间的年龄差距来伴随每一次粗暴的顶撞，${he}也只是因这`);
 			if (canDoVaginal(eventSlave)) {
 				r.push(`force`);
 			} else {
-				r.push(`anal pain`);
+				r.push(`肛门疼痛`);
 			}
 			r.push(`你们的交合。从`);
 			if (!canSee(eventSlave)) {
 				r.push(`exceptionally`);
 			}
-			r.push(`empty look in ${his} eyes that persists past ${his} dismissal from your office, ${he} might <span class="trust dec">not feel any better</span> 关于年龄差距，但你肯定 <span class="devotion inc">fucked ${him} into compliance.</span>`);
+			r.push(`${his} 眼中空洞的眼神在被 ${his} 从你办公室解雇后依然存在，${he} 可能 <span class="trust dec">不会感觉好受</span> 一些，关于年龄差距，但你肯定 <span class="devotion inc">fucked ${him} 进入了服从状态.</span>`);
 			eventSlave.devotion += 4;
 			eventSlave.trust -= 4;
 			if (canDoVaginal(eventSlave)) {
@@ -229,9 +229,9 @@ App.Events.RESSAgeDifferenceYoungPC = class RESSAgeDifferenceYoungPC extends App
 			r = [];
 			r.push(`${eventSlave.slaveName}赤裸着、衣衫凌乱地回到顶层公寓，全身绝对覆满了一层正在变干的浓稠精液。然而尽管${his}外表如此，${he}实际上却容光焕发、满心欢喜。看来年轻的鸡巴很合${him}的胃口，而从${his}的状态来看`);
 			if (eventSlave.mpreg === 1) {
-				r.push(`cum-drenched asshole`);
+				r.push(`精液浸透的肛门`);
 			} else {
-				r.push(`messy pussy`);
+				r.push(`肮脏的阴道`);
 			}
 			r.push(`${his}年轻的伴侣们特别喜欢用他们强健的精液灌满${him}。`);
 			eventSlave.devotion += 4;

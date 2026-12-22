@@ -22,7 +22,7 @@
  *
  * Skew, spread, limitMult: These are statistics things. BTW, a gaussian distribution is a normal distribution. Just a naming thing.
  *
- * Skew: The shape parameter of a skew-normal distribution. See http://azzalini.stat.unipd.it/SN/Intro/intro.html for more details. Basically a measure of how asymmetrical the curve is. It doesn't move the main mass of the distribution. Rather, it'更像是把质量从某一端尾部移入分布的主体。\n *\n * Spread：改变与均值的平均距离，使图形更宽更矮。将“质量”从中心移向尾部。它's basically standard deviation, but named funny because FC codebase. Changing this can have dramatic effects. It'建议在常规身高生成时将其保持在 0.1 或以下。\n *\n * limitMult：一个以 z 分数表示的钳制值。（例如 z=1 表示高于均值一个标准差。）如果它排除了其他参数所描述的分布中过多的部分，你're going to spend lots of CPU making and throwing away heights. Don'不必担心这个，除非你遇到它。\n *\n * 那里's also limitHeight which you're not using. It's basically limitMult in different units.
+ * Skew: The shape parameter of a skew-normal distribution. See http://azzalini.stat.unipd.it/SN/Intro/intro.html for more details. Basically a measure of how asymmetrical the curve is. It doesn'不会移动分布的主体部分。相反，它'更像是把质量从某一端的尾部移入分布的主体。\n *\n * Spread：改变与均值的平均距离，使图形更宽更矮。将“质量”从中心移向尾部。它'基本上是标准差，只是因为 FC 代码库而起了个有趣的名字。改变这一点会产生巨大影响。它'建议在常规身高生成时将其保持在 0.1 或以下。\n *\n * limitMult：一个以 z 分数表示的钳制值。（例如 z=1 表示高于均值一个标准差。）如果它排除了其他参数所描述的分布中过多的部分，你'将消耗大量 CPU 来生成并丢弃高度值。不要'不必担心这个，除非你遇到它。\n *\n * 那里'也限制高度，你're not using. It's basically limitMult in different units.
  */
 globalThis.Height = (function() {
 	/**
@@ -112,17 +112,17 @@ globalThis.Height = (function() {
 		"Cambodian": 152.91,
 		"Cameroonian": 158.82,
 		"Canadian": 163.91,
-		"Cape Verdean": 161.65,
+		"佛得角人": 161.65,
 		"Catalan": 163.4,
-		"Central African": 158.04,
+		"中非人": 158.04,
 		"Chadian": 160.17,
 		"Chilean": 159.36,
 		"Chinese": 159.71,
 		"Colombian": 156.85,
 		"Comorian": 155.58,
 		"Congolese": 157.57,
-		"a Cook Islander": 163.19,
-		"Costa Rican": 156.37,
+		"库克群岛人": 163.19,
+		"哥斯达黎加人": 156.37,
 		"Croatian": 165.63,
 		"Cuban": 157.98,
 		"Curaçaoan": 158,
@@ -133,7 +133,7 @@ globalThis.Height = (function() {
 		"Dominican": 159.03,
 		"Dominiquais": 164.34,
 		"Dutch": 168.72,
-		"East Timorese": 151.15,
+		"东帝汶人": 151.15,
 		"Ecuadorian": 154.23,
 		"Egyptian": 157.33,
 		"Emirati": 158.68,
@@ -144,8 +144,8 @@ globalThis.Height = (function() {
 		"Fijian": 161.69,
 		"Filipina": 149.6,
 		"Finnish": 165.9,
-		"French Guianan": 157,
-		"French Polynesian": 164.52,
+		"法属圭亚那人": 157,
+		"法属波利尼西亚人": 164.52,
 		"French": 164.88,
 		"Gabonese": 158.84,
 		"Gambian": 160.93,
@@ -214,8 +214,8 @@ globalThis.Height = (function() {
 		"Namibian": 158.78,
 		"Nauruan": 153.98,
 		"Nepalese": 150.86,
-		"New Caledonian": 158,
-		"a New Zealander": 164.94,
+		"新喀里多尼亚人": 158,
+		"新西兰人": 164.94,
 		"Ni-Vanuatu": 158.17,
 		"Nicaraguan": 154.39,
 		"Nigerian": 156.32,
@@ -227,37 +227,37 @@ globalThis.Height = (function() {
 		"Palauan": 156.22,
 		"Palestinian": 158.75,
 		"Panamanian": 155.47,
-		"Papua New Guinean": 154.87,
+		"巴布亚新几内亚人": 154.87,
 		"Paraguayan": 159.86,
 		"Peruvian": 152.93,
 		"Polish": 164.59,
 		"Portuguese": 163.04,
-		"Puerto Rican": 159.2,
+		"波多黎各人": 159.2,
 		"Qatari": 159.38,
 		"Romanian": 162.73,
 		"Russian": 165.27,
 		"Rwandan": 154.79,
 		"Sahrawi": 157.82,
-		"Saint Lucian": 162.31,
+		"圣卢西亚人": 162.31,
 		"Salvadoran": 154.55,
 		"Sammarinese": 164.61,
 		"Samoan": 161.97,
-		"São Toméan": 158.91,
+		"圣多美人": 158.91,
 		"Saudi": 155.88,
 		"Scottish": 163,
 		"Senegalese": 162.52,
 		"Serbian": 167.69,
 		"Seychellois": 162.08,
-		"Sierra Leonean": 156.6,
+		"塞拉利昂人": 156.6,
 		"Singaporean": 160.32,
 		"Slovak": 167.47,
 		"Slovene": 166.05,
-		"a Solomon Islander": 154.42,
+		"所罗门群岛人": 154.42,
 		"Somali": 156.06,
-		"South African": 158.03,
-		"South Sudanese": 169,
+		"南非人": 158.03,
+		"南苏丹人": 169,
 		"Spanish": 163.4,
-		"Sri Lankan": 154.56,
+		"斯里兰卡人": 154.56,
 		"Sudanese": 156.04,
 		"Surinamese": 160.66,
 		"Swazi": 158.64,
@@ -331,17 +331,17 @@ globalThis.Height = (function() {
 		"Cambodian": 163.33,
 		"Cameroonian": 167.82,
 		"Canadian": 178.09,
-		"Cape Verdean": 173.22,
+		"佛得角人": 173.22,
 		"Catalan": 175.8,
-		"Central African": 166.67,
+		"中非人": 166.67,
 		"Chadian": 170.44,
 		"Chilean": 171.81,
 		"Chinese": 171.83,
 		"Colombian": 169.5,
 		"Comorian": 166.19,
 		"Congolese": 167.45,
-		"a Cook Islander": 174.77,
-		"Costa Rican": 168.93,
+		"库克群岛人": 174.77,
+		"哥斯达黎加人": 168.93,
 		"Croatian": 180.78,
 		"Cuban": 172,
 		"Curaçaoan": 165.1,
@@ -352,7 +352,7 @@ globalThis.Height = (function() {
 		"Dominican": 172.75,
 		"Dominiquais": 176.31,
 		"Dutch": 182.54,
-		"East Timorese": 159.79,
+		"东帝汶人": 159.79,
 		"Ecuadorian": 167.08,
 		"Egyptian": 166.68,
 		"Emirati": 170.46,
@@ -363,8 +363,8 @@ globalThis.Height = (function() {
 		"Fijian": 173.9,
 		"Filipina": 163.23,
 		"Finnish": 179.59,
-		"French Guianan": 168,
-		"French Polynesian": 177.41,
+		"法属圭亚那人": 168,
+		"法属波利尼西亚人": 177.41,
 		"French": 179.74,
 		"Gabonese": 167.94,
 		"Gambian": 165.4,
@@ -433,8 +433,8 @@ globalThis.Height = (function() {
 		"Namibian": 166.96,
 		"Nauruan": 167.83,
 		"Nepalese": 162.32,
-		"New Caledonian": 171,
-		"a New Zealander": 177.74,
+		"新喀里多尼亚人": 171,
+		"新西兰人": 177.74,
 		"Ni-Vanuatu": 168.09,
 		"Nicaraguan": 166.71,
 		"Nigerian": 165.91,
@@ -446,37 +446,37 @@ globalThis.Height = (function() {
 		"Palauan": 167.69,
 		"Palestinian": 172.09,
 		"Panamanian": 168.49,
-		"Papua New Guinean": 163.57,
+		"巴布亚新几内亚人": 163.57,
 		"Paraguayan": 172.83,
 		"Peruvian": 165.23,
 		"Polish": 177.33,
 		"Portuguese": 172.93,
-		"Puerto Rican": 172.08,
+		"波多黎各人": 172.08,
 		"Qatari": 170.48,
 		"Romanian": 174.74,
 		"Russian": 176.46,
 		"Rwandan": 162.68,
 		"Sahrawi": 170.4,
-		"Saint Lucian": 171.95,
+		"圣卢西亚人": 171.95,
 		"Salvadoran": 169.77,
 		"Sammarinese": 177.77,
 		"Samoan": 174.38,
-		"São Toméan": 167.38,
+		"圣多美人": 167.38,
 		"Saudi": 167.67,
 		"Scottish": 177.6,
 		"Senegalese": 173.14,
 		"Serbian": 180.57,
 		"Seychellois": 174.21,
-		"Sierra Leonean": 164.41,
+		"塞拉利昂人": 164.41,
 		"Singaporean": 172.57,
 		"Slovak": 179.5,
 		"Slovene": 179.8,
-		"a Solomon Islander": 164.14,
+		"所罗门群岛人": 164.14,
 		"Somali": 166.6,
-		"South African": 166.68,
-		"South Sudanese": 175.9,
+		"南非人": 166.68,
+		"南苏丹人": 175.9,
 		"Spanish": 176.59,
-		"Sri Lankan": 165.69,
+		"斯里兰卡人": 165.69,
 		"Sudanese": 166.63,
 		"Surinamese": 172.72,
 		"Swazi": 168.13,
@@ -626,11 +626,11 @@ globalThis.Height = (function() {
 			case "YY":
 			case "YYY":
 				// eslint-disable-next-line no-console
-				console.log(`Height.mean()：不可存活基因 ${genes}`);
+				console.log(`Height.mean()：不可存活基因${genes}`);
 				break;
 			default:
 				// eslint-disable-next-line no-console
-				console.log(`Height.mean(): 未知基因 ${genes}，返回 XX 与 XY 之间的平均值`);
+				console.log(`Height.mean(): 未知基因${genes}，返回 XX 与 XY 之间的平均值`);
 				result = nationalityMeanHeight(xxMeanHeight, nationality, race) * 0.5 + nationalityMeanHeight(xyMeanHeight, nationality, race) * 0.5;
 				break;
 		}
@@ -865,49 +865,49 @@ globalThis.convertCareer = function(slave) {
 				job = "a dominator";
 				break;
 			case "a farmer's daughter":
-				job = "a farmer's son";
+				job = "一个农民的儿子";
 				break;
 			case "a handmaiden":
 				job = "a handservant";
 				break;
 			case "a lady courtier":
-				job = "a gentleman courtier";
+				job = "一位绅士幕僚";
 				break;
 			case "a landlady":
 				job = "a landlord";
 				break;
 			case "a madam":
-				job = "a brothel owner";
+				job = "一位妓院老板";
 				break;
 			case "a maid":
 				job = "a houseservant";
 				break;
 			case "a mail-order bride":
-				job = "a mail-order groom";
+				job = "一位邮购新郎";
 				break;
 			case "a mistress":
-				job = "a kept man";
+				job = "一个养子";
 				break;
 			case "a nun":
 				job = "a monk";
 				break;
 			case "a nursemaid":
-				job = "a child's nurse";
+				job = "一个孩子的护士";
 				break;
 			case "a procuress":
 				job = "a procurer";
 				break;
 			case "a shrine maiden":
-				job = "a shrine priest";
+				job = "一位神社神父";
 				break;
 			case "a trophy spouse":
-				job = "a trophy husband";
+				job = "一个奖杯丈夫";
 				break;
 			case "a weathergirl":
 				job = "a weatherman";
 				break;
 			case "an air hostess":
-				job = "an air host";
+				job = "一名空乘人员";
 				break;
 			case "being homeschooled by her parents":
 				job = "由他的父母在家教育";
@@ -949,7 +949,7 @@ globalThis.convertCareer = function(slave) {
 				job = "a priestess";
 				break;
 			case "a trophy spouse":
-				job = "a trophy wife";
+				job = "一位奖杯妻子";
 				break;
 			case "a businessman":
 			case "a repairman":
@@ -1116,7 +1116,7 @@ globalThis.randomRaceSkin = function(raceName) {
 	let skin;
 	switch (raceName) {
 		case "asian":
-			skin = jsEither(["dark olive", "light olive", "light"]);
+			skin = jsEither(["深橄榄色", "浅橄榄色", "light"]);
 			break;
 		case "amerindian":
 		case "indo-aryan":
@@ -1125,15 +1125,15 @@ globalThis.randomRaceSkin = function(raceName) {
 			skin = jsEither(["dark", "light"]);
 			break;
 		case "black":
-			skin = jsEither(["black", "brown", "dark brown"]);
+			skin = jsEither(["black", "brown", "深棕色"]);
 			break;
 		case "latina":
-			skin = jsEither(["brown", "dark brown", "dark olive", "light olive", "tan"]);
+			skin = jsEither(["brown", "深棕色", "深橄榄色", "浅橄榄色", "tan"]);
 			break;
 		case "middle eastern":
 		case "semitic":
 		case "southern european":
-			skin = jsEither(["fair", "light olive", "light", "tan"]);
+			skin = jsEither(["fair", "浅橄榄色", "light", "tan"]);
 			break;
 		case "white":
 			skin = jsEither(["fair", "light", "pale"]);
@@ -1225,31 +1225,31 @@ globalThis.skinToneLevel = function(skinTone) {
 		return undefined;
 	}
 	const skinToMelanin = {
-		"pure black": 25,
+		"纯黑色": 25,
 		"ebony": 24,
 		"black": 23,
-		"dark brown": 22,
+		"深棕色": 22,
 		"brown": 21,
-		"light brown": 20,
-		"dark beige": 19,
+		"浅棕色": 20,
+		"深米色": 19,
 		"beige": 18,
-		"light beige": 17,
+		"浅米色": 17,
 		"dark": 16,
-		"dark olive": 15,
+		"深橄榄色": 15,
 		"bronze": 14,
 		"olive": 13,
 		"tan": 12,
-		"light olive": 11,
+		"浅橄榄色": 11,
 		"light": 10,
 		"fair": 9,
-		"very fair": 8,
-		"extremely fair": 7,
+		"非常白皙": 8,
+		"极其白皙": 7,
 		"pale": 6,
-		"very pale": 5,
-		"extremely pale": 4,
+		"非常苍白": 5,
+		"极其苍白": 4,
 		"white": 3,
 		"ivory": 2,
-		"pure white": 1
+		"纯白色": 1
 	};
 	return skinToMelanin[skinTone];
 };
@@ -1265,31 +1265,31 @@ globalThis.changeSkinTone = function(skin, value) {
 		return skin;
 	}
 	const skinToMelanin = {
-		"pure black": 25,
+		"纯黑色": 25,
 		"ebony": 24,
 		"black": 23,
-		"dark brown": 22,
+		"深棕色": 22,
 		"brown": 21,
-		"light brown": 20,
-		"dark beige": 19,
+		"浅棕色": 20,
+		"深米色": 19,
 		"beige": 18,
-		"light beige": 17,
+		"浅米色": 17,
 		"dark": 16,
-		"dark olive": 15,
+		"深橄榄色": 15,
 		"bronze": 14,
 		"olive": 13,
 		"tan": 12,
-		"light olive": 11,
+		"浅橄榄色": 11,
 		"light": 10,
 		"fair": 9,
-		"very fair": 8,
-		"extremely fair": 7,
+		"非常白皙": 8,
+		"极其白皙": 7,
 		"pale": 6,
-		"very pale": 5,
-		"extremely pale": 4,
+		"非常苍白": 5,
+		"极其苍白": 4,
 		"white": 3,
 		"ivory": 2,
-		"pure white": 1
+		"纯白色": 1
 	};
 	let newSkin = (skinToMelanin[skin] + value);
 	if (newSkin > 25) {
@@ -1320,11 +1320,11 @@ globalThis.nippleColorLevel = function(color) {
 	const nippleColor = {
 		"ebony": 8,
 		"black": 7,
-		"dark brown": 6,
+		"深棕色": 6,
 		"brown": 5,
-		"light brown": 4,
+		"浅棕色": 4,
 		"pink": 3,
-		"pale pink": 2,
+		"淡粉色": 2,
 		"ivory": 1,
 	};
 	return nippleColor[color];
@@ -1354,7 +1354,7 @@ App.Utils.setLocalPronouns = function(slave, suffix, pronouns) {
 		'She', 'Her', 'Hers', 'Herself', 'Girl',
 		'woman', 'women', 'loli', 'daughter', 'sister', 'wife', 'wives', 'mother', 'mothers',
 		'Woman', 'Women', 'Loli', 'Daughter', 'Sister', 'Wife', 'Wives', 'Mother', 'Mothers'
-	]; // Pronouns always refer to the slave in question, never any relation of theirs. It is "mother" as in "she is a mother of many" not "you are her mother". Plural pronouns would refer to "wives like her," not "her wives."
+	]; // Pronouns always refer to the slave in question, never any relation of theirs. It is "mother" as in "她是一位许多孩子的母亲" not "你是她的母亲". Plural pronouns would refer to "像她一样的妻子，" not "她的妻子。"
 
 	const scope = pSuffix.length === 0 ? V : State.temporary;
 	pronouns.forEach(p => {
@@ -1372,13 +1372,13 @@ App.Utils.setLocalPronouns = function(slave, suffix, pronouns) {
 globalThis.aNational = function(nation) {
 	let country;
 	if (nation === "a Cook Islander") {
-		country = "Cook Islander";
+		country = "库克岛人";
 	} else if (nation === "a Liechtensteiner") {
 		country = "Liechtensteiner";
 	} else if (nation === "a New Zealander") {
-		country = "New Zealander";
+		country = "新西兰人";
 	} else if (nation === "a Solomon Islander") {
-		country = "Solomon Islander";
+		country = "所罗门群岛人";
 	} else {
 		country = nation;
 	}
@@ -1395,7 +1395,7 @@ globalThis.aNational = function(nation) {
 globalThis.moreNational = function(nation) {
 	let country;
 	if (nation === "a Cook Islander") {
-		country = "Cook Islander";
+		country = "库克岛人";
 	} else if (nation === "a Liechtensteiner") {
 		country = "Liechtensteiner";
 	} else if (nation === "Mosotho") {
@@ -1403,9 +1403,9 @@ globalThis.moreNational = function(nation) {
 	} else if (nation === "Motswana") {
 		country = "Batswana";
 	} else if (nation === "a New Zealander") {
-		country = "New Zealander";
+		country = "新西兰人";
 	} else if (nation === "a Solomon Islander") {
-		country = "Solomon Islander";
+		country = "所罗门群岛人";
 	} else {
 		country = nation;
 	}
@@ -1601,10 +1601,10 @@ globalThis.nationOf = function(nation) {
 			country = nation + "land"; // add "land" - e.g. Swazi to Swaziland
 			break;
 		case "American":
-			country = "the United States"; // other options: America, the USA, the United States of America
+			country = "美国"; // other options: America, the USA, the United States of America
 			break;
 		case "Bahamian":
-			country = "the Bahamas";
+			country = "巴哈马";
 			break;
 		case "Belgian":
 			country = "Belgium";
@@ -1613,55 +1613,55 @@ globalThis.nationOf = function(nation) {
 			country = "Guinea-Bissau";
 			break;
 		case "Bosnian":
-			country = "Bosnia and Herzegovina";
+			country = "波斯尼亚和黑塞哥维那";
 			break;
 		case "British":
 			country = "Britain"; // the game considers Scots a separate nationality, so we can't 清晰地使用 "英国"，但它仍然包含威尔士、康沃尔、马恩、海峡群岛等，所以我们可以't just use "England" either
 			break;
 		case "Burkinabé":
-			country = "Burkina Faso";
+			country = "布基纳法索";
 			break;
 		case "Catalan":
 			country = "Catalonia";
 			break;
-		case "Central African":
-			country = "the Central African Republic";
+		case "African":
+			country = "中非共和国";
 			break;
 		case "Congolese":
 			country = "刚果共和国"; // other options: Congo-Brazzaville, Little Congo, the Congo
 			break;
 		case "a Cook Islander":
-			country = "the Cook Islands";
+			country = "库克群岛";
 			break;
 		case "Cypriot":
 			country = "Cyprus";
 			break;
 		case "Czech":
-			country = "the Czech Republic"; // this is borderline - the Czechs recommended Czechia back in 1992, it started to catch on in 2016, but the US and EU didn't officially switch until after 2018
+			country = "捷克共和国"; // this is borderline - the Czechs recommended Czechia back in 1992, it started to catch on in 2016, but the US and EU didn't officially switch until after 2018
 			break;
 		case "Danish":
 			country = "Denmark";
 			break;
 		case "Dominican":
-			country = "the Dominican Republic";
+			country = "多米尼加共和国";
 			break;
 		case "Dominiquais":
 			country = "Dominica";
 			break;
 		case "Dutch":
-			country = "the Netherlands";
+			country = "荷兰";
 			break;
 		case "East Timorese":
 			country = "Timor-Leste";
 			break;
 		case "Emirati":
-			country = "the United Arab Emirates"; // other options: the UAE
+			country = "阿拉伯联合酋长国"; // other options: the UAE
 			break;
 		case "Equatoguinean":
-			country = "Equatorial Guinea";
+			country = "赤道几内亚";
 			break;
 		case "Filipina":
-			country = "the Philippines";
+			country = "菲律宾";
 			break;
 		case "French":
 			country = "France";
@@ -1682,10 +1682,10 @@ globalThis.nationOf = function(nation) {
 			country = "Ireland";
 			break;
 		case "Ivorian":
-			country = "the Ivory Coast"; // other options: Côte d'Ivoire
+			country = "科特迪瓦"; // other options: Côte d'Ivoire
 			break;
 		case "Kittitian":
-			country = "Saint Kitts and Nevis";
+			country = "圣基茨和尼维斯";
 			break;
 		case "Kurdish":
 			country = "Kurdistan"; // We can presume Kurdistan has become a relatively more independent sovereign state than in real life at time of writing
@@ -1703,10 +1703,10 @@ globalThis.nationOf = function(nation) {
 			country = "Madagascar";
 			break;
 		case "Maldivian":
-			country = "the Maldives";
+			country = "马尔代夫";
 			break;
 		case "Marshallese":
-			country = "the Marshall Islands";
+			country = "马绍尔群岛";
 			break;
 		case "Mauritian":
 			country = "Mauritius";
@@ -1724,7 +1724,7 @@ globalThis.nationOf = function(nation) {
 			country = "Mozambique";
 			break;
 		case "a New Zealander":
-			country = "New Zealand";
+			country = "新西兰";
 			break;
 		case "Ni-Vanuatu":
 			country = "Vanuatu";
@@ -1736,16 +1736,16 @@ globalThis.nationOf = function(nation) {
 			country = "Portugal";
 			break;
 		case "Sahrawi":
-			country = "the Sahrawi Republic"; // other options: Western Sahara, the Sahrawi Arab Democratic Republic
+			country = "西撒哈拉共和国"; // other options: Western Sahara, the Sahrawi Arab Democratic Republic
 			break;
 		case "Salvadoran":
-			country = "El Salvador";
+			country = "萨尔瓦多";
 			break;
 		case "Sammarinese":
-			country = "San Marino";
+			country = "圣马力诺";
 			break;
 		case "Saudi":
-			country = "Saudi Arabia";
+			country = "沙特阿拉伯";
 			break;
 		case "Seychellois":
 			country = "Seychelles";
@@ -1757,7 +1757,7 @@ globalThis.nationOf = function(nation) {
 			country = "Slovenia";
 			break;
 		case "a Solomon Islander":
-			country = "the Solomon Islands";
+			country = "所罗门群岛";
 			break;
 		case "Somali":
 			country = "Somalia";
@@ -1772,13 +1772,13 @@ globalThis.nationOf = function(nation) {
 			country = "Switzerland";
 			break;
 		case "Trinidadian":
-			country = "Trinidad and Tobago";
+			country = "特立尼达和多巴哥";
 			break;
 		case "Turkish":
 			country = "Turkey"; // not Türkiye - no name changes after 2017
 			break;
 		case "Vatican":
-			country = "Vatican City";
+			country = "梵蒂冈";
 			break;
 		case "Vincentian":
 			country = "圣文森特和格林纳丁斯";
@@ -1791,10 +1791,10 @@ globalThis.nationOf = function(nation) {
 			break;
 		case "Stateless":
 		case "slave": // old value which shouldn't still be in use, but catch it just in case
-			country = "no country"; // best we can do, shouldn't ever come up
+			country = "无国家"; // best we can do, shouldn't ever come up
 			break;
 		default:
-			country = "an unknown country"; // if any new nationalities are ever added, catch them so we know to account for them here
+			country = "未知国家"; // if any new nationalities are ever added, catch them so we know to account for them here
 			break;
 	}
 	return country;
@@ -1845,7 +1845,7 @@ globalThis.applyGeneticColor = function(slave) {
  */
 globalThis.newSlave = function(slave) {
 	if (getSlave(slave.ID)) {
-		throw Error(`Slave already exists for ID '${slave.ID}'`);
+		throw Error(`ID '${slave.ID}' 已经存在奴隶`);
 	}
 
 	// if the slave is gingered, remove the gingering proxy
@@ -1979,7 +1979,7 @@ globalThis.newSlave = function(slave) {
 	addSlave(slave);
 
 	if (isInGenePool(slave)) {
-		console.warn(`已存在一个具有此 ID 的奴隶的基因库记录 '${slave.ID}', leaving old record intact`);
+		console.warn(`已存在一个具有此 ID 的奴隶的基因库记录 '${slave.ID}', 保留旧记录`);
 	} else {
 		addToGenePool(slave);
 	}
@@ -2040,7 +2040,7 @@ globalThis.fetishChangeChance = function(slave) {
  */
 globalThis.SlaveFullBirthName = function(slave) {
 	const pair = slave.birthSurname ? [slave.birthName, slave.birthSurname] : [slave.birthName];
-	if ((V.surnameOrder !== 1 && ["Cambodian", "Chinese", "Ancient Chinese Revivalist", "Hungarian", "Japanese", "Edo Revivalist", "Korean", "Mongolian", "Taiwanese", "Vietnamese"].includes(slave.nationality)) || (V.surnameOrder === 2)) {
+	if ((V.surnameOrder !== 1 && ["Cambodian", "Chinese", "古汉语复兴者", "Hungarian", "Japanese", "江户复兴主义者", "Korean", "Mongolian", "Taiwanese", "Vietnamese"].includes(slave.nationality)) || (V.surnameOrder === 2)) {
 		pair.reverse();
 	}
 	return pair.join(" ");
@@ -2059,7 +2059,7 @@ globalThis.PoliteRudeTitle = function(slave) {
 		if (slave.trust > 0) {
 			r += `${PC.slaveName}${PC.title > 0 ? "kun" : "chan"}`;
 		} else {
-			r += Spoken(slave, PC.slaveSurname ? PC.slaveSurname : `${PC.slaveName}san`);
+			r += Spoken(slave, PC.slaveSurname ? PC.slaveSurname : `${PC.slaveName}三`);
 		}
 	} else {
 		if (slave.intelligence + slave.intelligenceImplant < -95) {
@@ -2117,7 +2117,7 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 			} else if (slave.muscles > 30) {
 				r = `muscleboy`;
 			} else {
-				r = `slaveboy`;
+				r = `奴隶男孩`;
 			}
 		} else if (slave.dick === 0 && slave.balls === 0 && slave.vagina > -1) {
 			if (slave.race === "catgirl") {
@@ -2131,7 +2131,7 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 			} else if (slave.weight > 10 && slave.boobs > 800 && slave.counter.birthsTotal > 0 && slave.physicalAge > 35) {
 				r = `MILF`;
 			} else if (slave.lips > 70 && slave.boobs > 2000 && slave.butt > 3) {
-				r = `bimbo`;
+				r = `肉弹`;
 			} else if (slave.hips > 1 && slave.boobs > 2000 && slave.butt > 3 && slave.waist < 50) {
 				r = `hourglass`;
 			} else if (slave.muscles > 95 && slave.height >= 185) {
@@ -2139,7 +2139,7 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 			} else if (slave.muscles > 30) {
 				r = `musclegirl`;
 			} else {
-				r = `slavegirl`;
+				r = `奴隶女孩`;
 			}
 		} else if (slave.dick === 0 && slave.balls === 0 && slave.vagina === -1) {
 			r = `neuter`;
@@ -2157,93 +2157,93 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 			if (slave.visualAge < 13) {
 				if (slave.actualAge < 3) {
 					if (slave.actualAge < 1) {
-						r = `baby ${r}`;
+						r = `婴儿 ${r}`;
 					} else {
-						r = `toddler ${r}`;
+						r = `幼儿 ${r}`;
 					}
 				} else {
 					if (slave.genes === "XY" && slave.vagina === -1) {
-						r = `shota ${r}`;
+						r = `少年 ${r}`;
 					} else {
-						r = `loli ${r}`;
+						r = `萝莉 ${r}`;
 						if (slave.boobs > 1000) {
-							r = `oppai ${r}`;
+							r = `胸部 ${r}`;
 						}
 					}
 				}
 			} else {
-				r = `teen ${r}`;
+				r = `少年 ${r}`;
 			}
 		}
 
 		if (slave.geneticQuirks.albinism === 2) {
-			r = `albino ${r}`;
+			r = `白化病 ${r}`;
 		}
 
 		if (slave.dick > 9 && slave.balls > 9 && slave.boobs > 12000) {
-			r = `hyper ${r}`;
+			r = `高䠷 ${r}`;
 		}
 
 		if (slave.boobs > 4000 && slave.lactation > 0) {
 			if (slave.physicalAge < 13) {
-				r = `${r} calf`;
+				r = `${r}小牛 `;
 			} else {
-				r = `${r} cow`;
+				r = `${r}奶牛`;
 			}
 		} else if (slave.lactation > 0) {
-			r = `milky ${r}`;
+			r = `乳白 ${r}`;
 		}
 
 		if (slave.boobs > 20000) {
-			r = `supermassive titted ${r}`;
+			r = `超级巨乳的${r}`;
 		} else if (slave.boobs > 10000) {
-			r = `giant titted ${r}`;
+			r = `巨乳的${r}`;
 		} else if (slave.boobs > 4000) {
-			r = `huge titted ${r}`;
+			r = `硕乳的${r}`;
 		} else if (slave.boobs > 1000) {
-			r = `busty ${r}`;
+			r = `丰满 ${r}`;
 		}
 
 		if (slave.dick > 5 && slave.balls > 5) {
-			r = `womb-filling ${r}`;
+			r = `子宫充盈 ${r}`;
 		} else if (slave.dick > 5) {
-			r = `well hung ${r}`;
+			r = `巨根的${r}`;
 		}
 
 		if (slave.butt >= 12) {
-			r = `colossal assed ${r}`;
+			r = `巨臀的${r}`;
 		} else if (slave.butt >= 10) {
-			r = `massive assed ${r}`;
+			r = `硕臀的${r}`;
 		} else if (slave.butt >= 8) {
-			r = `fat assed ${r}`;
+			r = `肥臀的${r}`;
 		} else if (slave.butt >= 6) {
-			r = `bottom heavy ${r}`;
+			r = `臀部丰满的${r}`;
 		} else if (slave.butt >= 4) {
-			r = `big bottomed ${r}`;
+			r = `臀部巨大的${r}`;
 		}
 
 		if (slave.weight.isBetween(10, 100) && slave.boobs > 5000 && slave.butt > 5 && slave.hips >= 2 && slave.bellyPreg >= 30000 && slave.counter.births >= 10) {
-			r = `${r} fertility goddess`;
+			r = `${r} 生育女神`;
 		} else if (slave.counter.births >= 6) {
-			r = `${r} broodmother`;
+			r = `${r}母性`;
 		} else if (slave.counter.births >= 3) {
-			r = `${r} breeder`;
+			r = `${r}繁殖者`;
 		}
 
 		if (slave.indenture > -1) {
-			r = `indentured ${r}`;
+			r = `契约劳工 ${r}`;
 		}
 
 		if (slave.preg > slave.pregData.normalBirth / 4 && slave.pregKnown === 1) {
-			r = `pregnant ${r}`;
+			r = `怀孕的 ${r}`;
 		} else if (slave.bellyFluid >= 5000) {
-			r = `bloated ${r}`;
+			r = `臃肿的 ${r}`;
 		} else if (slave.belly >= 5000) {
-			r = `gravid ${r}`;
+			r = `怀孕的 ${r}`;
 		}
 
 		if (slave.fuckdoll > 0) {
-			r = `${r} fuckdoll`;
+			r = `${r}玩偶`;
 		}
 	} else {
 		r = `slave`;
@@ -2251,24 +2251,24 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 			// NULLS
 			r = `null`;
 			if ((slave.lactation > 0) && (slave.boobs > 2000)) {
-				r = `${r} cow`;
+				r = `${r}奶牛`;
 			} else if ((slave.boobsImplant > 0) && (slave.buttImplant > 0)) {
-				r = `${r} bimbo `;
+				r = `${r}傻瓜 `;
 			} else if (slave.boobs > 6000) {
-				r = `${r} boob`;
+				r = `${r}胸部`;
 			} else if (slave.butt > 6) {
-				r = `${r} ass`;
+				r = `${r} 臀部`;
 			} else if ((slave.muscles > 30) && (slave.height < 185)) {
-				r = `${r} muscle`;
+				r = `${r} 肌肉`;
 			}
 			if (slave.visualAge > 55) {
 				r = `${r}GILF`;
 			} else if (slave.visualAge > 35) {
 				r = `${r}MILF`;
 			} else if (slave.visualAge >= 25) {
-				r = `${r}slave`;
+				r = `${r}奴隶`;
 			} else {
-				r = `${r}girl`;
+				r = `${r}女孩`;
 			}
 		}
 
@@ -2281,18 +2281,18 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 			} else if (slave.visualAge >= 25) {
 				r = `slave`;
 			} else {
-				r = `slavegirl`;
+				r = `奴隶女孩`;
 			}
 			if ((slave.muscles > 30) && (slave.height < 185)) {
-				r = `muscle ${r}`;
+				r = `肌肉${r}`;
 			} else if ((slave.lactation > 0) && (slave.boobs > 2000)) {
-				r = `${r} cow`;
+				r = `${r}奶牛`;
 			} else if ((slave.boobsImplant > 0) && (slave.buttImplant > 0)) {
-				r = `${r} bimbo`;
+				r = `${r}肉弹`;
 			} else if (slave.boobs > 6000) {
-				r = `boob${r}`;
+				r = `巨乳${r}`;
 			} else if (slave.butt > 6) {
-				r = `ass${r}`;
+				r = `肥臀${r}`;
 			}
 		}
 
@@ -2305,27 +2305,27 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 				r = `futa `;
 			}
 			if ((slave.lactation > 0) && (slave.boobs > 2000)) {
-				r = `${r}cow`;
+				r = `${r}牛`;
 			} else if ((slave.boobsImplant > 0) && (slave.buttImplant > 0)) {
-				r = `${r}bimbo `;
+				r = `${r}傻瓜 `;
 			} else if (slave.boobs > 6000) {
-				r = `${r}boob`;
+				r = `${r}胸部`;
 			} else if (slave.butt > 6) {
-				r = `${r}ass`;
+				r = `${r}臀部`;
 			} else if ((slave.muscles > 30) && (slave.height < 185)) {
-				r = `${r}muscle`;
+				r = `${r}肌肉`;
 			}
 			if (slave.visualAge > 55) {
 				r = `${r}GILF`;
 			} else if (slave.visualAge > 35) {
 				r = `${r}MILF`;
 			} else if (slave.visualAge >= 25) {
-				r = `${r}slave`;
+				r = `${r}奴隶`;
 			} else {
-				r = `${r}girl`;
+				r = `${r}女孩`;
 			}
 			if (slave.dick > 5 && slave.balls > 5 && slave.boobs > 5000) {
-				r = `hyper ${r}`;
+				r = `高䠷 ${r}`;
 			}
 		}
 
@@ -2341,15 +2341,15 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 				r = `tgirl`;
 			}
 			if ((slave.muscles > 30) && (slave.height < 185)) {
-				r = `muscle${r}`;
+				r = `肌肉${r}`;
 			} else if ((slave.lactation > 0) && (slave.boobs > 2000)) {
-				r = `${r} cow`;
+				r = `${r}奶牛`;
 			} else if ((slave.boobsImplant > 0) && (slave.buttImplant > 0)) {
-				r = `${r} bimbo`;
+				r = `${r}肉弹`;
 			} else if (slave.boobs > 6000) {
-				r = `topheavy ${r}`;
+				r = `上半身丰满${r}`;
 			} else if (slave.butt > 6) {
-				r = `bottomheavy ${r}`;
+				r = `下半身丰满${r}`;
 			}
 		}
 
@@ -2378,9 +2378,9 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 						}
 					}
 					if (slave.lactation > 0) {
-						r = `${r} cow`;
+						r = `${r}奶牛`;
 					} else if ((slave.boobsImplant > 0) && (slave.buttImplant > 0)) {
-						r = `${r} bimbo`;
+						r = `${r}肉弹`;
 					}
 				}
 			}
@@ -2392,18 +2392,18 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 					// BITCHES: masculine shoulders or muscles
 					r = `bitch`;
 					if ((slave.muscles > 30) && (slave.height < 185)) {
-						r = `muscle${r}`;
+						r = `肌肉${r}`;
 					} else if (slave.lactation > 0) {
-						r = `${r}cow`;
+						r = `${r}牛`;
 					} else if ((slave.boobsImplant > 0) && (slave.buttImplant > 0)) {
-						r = `bimbo ${r}`;
+						r = `傻瓜 ${r}`;
 					}
 					if (slave.visualAge > 55) {
-						r = `aged ${r}`;
+						r = `年长${r}`;
 					} else if (slave.visualAge > 35) {
-						r = `mature ${r}`;
+						r = `成熟${r}`;
 					} else if (slave.visualAge < 25) {
-						r = `young ${r}`;
+						r = `年轻${r}`;
 					}
 				}
 			}
@@ -2416,57 +2416,57 @@ globalThis.SlaveTitle = function(slave, adjective = true, variability = true) {
 			} else if (slave.visualAge > 35) {
 				r = `${r}MILF`;
 			} else if (slave.visualAge >= 25) {
-				r = `${r}slave`;
+				r = `${r}奴隶`;
 			} else {
-				r = `${r}girl`;
+				r = `${r}女孩`;
 			}
 			if ((slave.muscles > 30) && (slave.height < 185)) {
-				r = `muscle${r}`;
+				r = `肌肉${r}`;
 			} else if ((slave.lactation > 0) && (slave.boobs > 2000)) {
-				r = `${r} cow`;
+				r = `${r}奶牛`;
 			} else if ((slave.boobsImplant > 0) && (slave.buttImplant > 0)) {
-				r = `${r} bimbo`;
+				r = `${r}肉弹`;
 			} else if (slave.boobs > 6000) {
-				r = `boob ${r}`;
+				r = `胸部 ${r}`;
 			} else if (slave.butt > 6) {
-				r = `ass ${r}`;
+				r = `臀部 ${r}`;
 			}
 		}
 
 		if ((slave.muscles > 30) && (slave.height > 185)) {
-			r = `amazon ${r}`;
+			r = `亚马逊 ${r}`;
 		} else if ((slave.muscles < 30) && (slave.height > 185)) {
-			r = `statuesque ${r}`;
+			r = `雕像般的 ${r}`;
 		} else if ((slave.boobs < 800) && (slave.height < 150)) {
-			r = `petite ${r}`;
+			r = `娇小的 ${r}`;
 		} else if ((slave.boobs > 800) && (slave.height < 150)) {
-			r = `shortstack ${r}`;
+			r = `短发 ${r}`;
 		}
 
 		if (slave.counter.births >= 5) {
-			r = `${r} broodmother`;
+			r = `${r}母性`;
 		} else if (slave.counter.births >= 2) {
-			r = `${r} breeder`;
+			r = `${r}繁殖者`;
 		}
 
 		if (slave.geneticQuirks.albinism === 2) {
-			r = `albino ${r}`;
+			r = `白化病 ${r}`;
 		}
 
 		if (slave.indenture > -1) {
-			r = `indentured ${r}`;
+			r = `契约劳工 ${r}`;
 		}
 
 		if (slave.preg > slave.pregData.normalBirth / 4 && slave.pregKnown === 1) {
-			r = `pregnant ${r}`;
+			r = `怀孕的 ${r}`;
 		} else if (slave.bellyFluid >= 5000) {
-			r = `bloated ${r}`;
+			r = `臃肿的 ${r}`;
 		} else if (slave.belly >= 5000) {
-			r = `gravid ${r}`;
+			r = `怀孕的 ${r}`;
 		}
 
 		if (slave.fuckdoll > 0) {
-			r = `${r} fuckdoll`;
+			r = `${r}玩偶`;
 		}
 	}
 	return r;
@@ -2508,11 +2508,11 @@ globalThis.DegradingName = function(slave) {
 	];
 
 	if (slave.fuckdoll > 0) {
-		slave.slaveName = `Fuckdoll No. ${slave.ID}`;
+		slave.slaveName = `玩偶编号 ${slave.ID}`;
 		slave.slaveSurname = 0;
 		return;
 	} else if (slave.assignment === Job.DAIRY && V.dairyRestraintsSetting >= 2) {
-		slave.slaveName = `Bioreactor No. ${slave.ID}`;
+		slave.slaveName = `生物反应堆 ${slave.ID}`;
 		slave.slaveSurname = 0;
 		return;
 	}
@@ -2985,17 +2985,17 @@ globalThis.faceIncreaseDesc = function(slave, newFace) {
 	const His = capFirstChar(his);
 	let r = "";
 	if (slave.face <= -95) {
-		r += `<span class="green">${His} face is no longer horrifying,</span> and is now merely ugly.`;
+		r += `<span class="green">${His}的脸不再令人恐惧，</span>而现在只是丑陋。`;
 	} else if (slave.face <= -40 && newFace > -40) {
-		r += `<span class="green">${His} face is no longer ugly,</span> 而现在只是显得缺乏吸引力了。`;
+		r += `<span class="green">${His}face is no longer ugly,</span> 而现在只是显得缺乏吸引力了。`;
 	} else if (slave.face <= -10 && newFace > -10) {
 		r += `<span class="green">${His} face is no longer unattractive,</span> 而现在勉强还算可以接受。`;
 	} else if (slave.face <= 10 && newFace > 10) {
-		r += `<span class="green">${His} face is now decently attractive,</span> rather than merely tolerable.`;
+		r += `<span class="green">${His}的脸现在相当有吸引力，</span>而不再只是勉强可看。`;
 	} else if (slave.face <= 40 && newFace > 40) {
-		r += `<span class="green">${His} face is now quite beautiful,</span> rather than merely pretty.`;
+		r += `<span class="green">${His}的脸现在相当美丽，</span>而不再只是漂亮。`;
 	} else if (slave.face <= 95 && newFace > 95) {
-		r += `<span class="green">${His} face is now perfect.</span> 很难想象还能有什么能比这更美了。`;
+		r += `<span class="green">${His}的脸现在完美无瑕。</span>很难想象还能有什么能比这更美了。`;
 	}
 	return r;
 };
@@ -3017,7 +3017,7 @@ globalThis.deadliness = function(slave) {
 	let deadlinessArr = [];
 	let deadlinessSum = 0;
 
-	adjust("Base Deadliness", 2);
+	adjust("基础致命性", 2);
 
 	combatSkill();
 	bodyguardSkill();
@@ -3033,8 +3033,16 @@ globalThis.deadliness = function(slave) {
 	otherProsthetics();
 	tiredness();
 
+	/* 宗教 mod：种族战斗力差异（天使娇贵、堕天华丽、恶魔凶悍）—— 必须在全部加完之后乘 */
+	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.combatMult === "function") {
+		const raceMult = App.Religion.combatMult(slave);
+		if (raceMult !== 1) {
+			adjust("种族：战斗", deadlinessSum * (raceMult - 1));
+		}
+	}
+
 	if (deadlinessSum < 1) {
-		adjust("Minimum deadliness", 1 - deadlinessSum);
+		adjust("最低致命性", 1 - deadlinessSum);
 	}
 
 	return {value: deadlinessSum, effects: deadlinessArr};
@@ -3052,13 +3060,13 @@ globalThis.deadliness = function(slave) {
 
 	function combatSkill() {
 		// The last part of the skill is useless in one-to-one combat -> max 3
-		adjust("Skill: Combat", Math.min(Math.floor(slave.skill.combat / 3.0) / 10, 3));
+		adjust("技能：战斗", Math.min(Math.floor(slave.skill.combat / 3.0) / 10, 3));
 	}
 
 	function bodyguardSkill() {
 		if (App.Data.Careers.Leader.bodyguard.includes(slave.career) ||
 			slave.skill.bodyguard >= Constant.MASTERED_XP) {
-			adjust("Skill: Bodyguard", 2);
+			adjust("技能：保镖", 2);
 		}
 	}
 
@@ -3076,17 +3084,17 @@ globalThis.deadliness = function(slave) {
 
 	function musclesAndHeight() {
 		if (slave.muscles > 30 && slave.muscles <= 95) {
-			adjust(`Muscles: Decent (${slave.muscles})`, 1);
+			adjust(`肌肉：普通 (${slave.muscles})`, 1);
 		} else if (slave.muscles > 95 && slave.height >= 185) {
 			adjust("Musclebeast", 2);
 		} else if (slave.muscles > 95) {
-			adjust(`Musclebound (${slave.muscles})`, -1);
+			adjust(`肌肉发达（${slave.muscles})`, -1);
 		} else if (slave.muscles < -95) {
-			adjust(`Muscles: Frail (${slave.muscles})`, -20);
+			adjust(`肌肉：虚弱 (${slave.muscles})`, -20);
 		} else if (slave.muscles < -30) {
-			adjust(`Muscles: Very Weak (${slave.muscles})`, -7);
+			adjust(`肌肉：非常虚弱 (${slave.muscles})`, -7);
 		} else if (slave.muscles < -5) {
-			adjust(`Muscles: Weak (${slave.muscles})`, -3);
+			adjust(`肌肉：弱 (${slave.muscles})`, -3);
 		}
 
 		if (slave.height >= 170) {
@@ -3096,85 +3104,85 @@ globalThis.deadliness = function(slave) {
 
 	function health() {
 		if (slave.health.condition > 50) {
-			adjust("Health: Good", 1);
+			adjust("健康：良好", 1);
 		} else if (slave.health.condition < -50) {
-			adjust("Health: Bad", -1);
+			adjust("健康：糟糕", -1);
 		}
 
 		if (slave.health.illness > 3) {
-			adjust(`Ill: ${slave.health.illness}`, -3);
+			adjust(`病态：${slave.health.illness}`, -3);
 		} else if (slave.health.illness > 1) {
-			adjust(`Ill: ${slave.health.illness}`, -2);
+			adjust(`病态：${slave.health.illness}`, -2);
 		} else if (slave.health.illness > 0) {
-			adjust(`Ill: ${slave.health.illness}`, -1);
+			adjust(`病态：${slave.health.illness}`, -1);
 		}
 	}
 
 	function assets() {
 		if (slave.boobs > 4000) {
-			adjust("Boobs: Huge", -2);
+			adjust("胸部：巨大", -2);
 		} else if (slave.boobs > 2000) {
-			adjust("Boobs: Large", -1);
+			adjust("胸部：较大", -1);
 		}
 
 		if (slave.butt > 6) {
-			adjust("Butt: Huge", -1);
+			adjust("臀部：巨大", -1);
 		}
 
 		if (slave.hips > 2) {
-			adjust("Hips: Wide", -1);
+			adjust("臀部：宽", -1);
 		}
 	}
 
 	function weight() {
 		if (slave.weight > 190) {
-			adjust(`Weight: Super Obese (${slave.weight})`, -20);
+			adjust(`体重：极度肥胖 (${slave.weight})`, -20);
 		} else if (slave.weight > 160) {
-			adjust(`Weight: Obese (${slave.weight})`, -10);
+			adjust(`体重：肥胖 (${slave.weight})`, -10);
 		} else if (slave.weight > 130) {
-			adjust(`Weight: Overweight (${slave.weight})`, -3);
+			adjust(`体重：超重 (${slave.weight})`, -3);
 		} else if (slave.weight > 30) {
-			adjust(`Weight: Chubby (${slave.weight})`, -1);
+			adjust(`体重：微胖 (${slave.weight})`, -1);
 		} else if (slave.weight < -10) {
-			adjust(`Weight: Underweight (${slave.weight})`, -1);
+			adjust(`体重：偏瘦 (${slave.weight})`, -1);
 		}
 	}
 
 	function bellyAndPregnancy() {
 		if (slave.bellyFluid >= 10000) {
-			adjust(`Belly Fluid (${slave.bellyFluid})`, -3);
+			adjust(`腹部液体 (${slave.bellyFluid})`, -3);
 		} else if (slave.bellyFluid >= 5000) {
-			adjust(`Belly Fluid (${slave.bellyFluid})`, -2);
+			adjust(`腹部液体 (${slave.bellyFluid})`, -2);
 		} else if (slave.bellyFluid >= 2000) {
-			adjust(`Belly Fluid (${slave.bellyFluid})`, -1);
+			adjust(`腹部液体 (${slave.bellyFluid})`, -1);
 		}
 
 		if (slave.pregKnown === 1 || slave.bellyPreg >= 1500 || slave.bellyImplant >= 1500) {
 			if (slave.belly >= 750000) {
-				adjust(`Pregnancy (${slave.belly})`, -50);
+				adjust(`怀孕（${slave.belly})`, -50);
 			} else if (slave.belly >= 600000) {
-				adjust(`Pregnancy (${slave.belly})`, -25);
+				adjust(`怀孕（${slave.belly})`, -25);
 			} else if (slave.belly >= 450000) {
-				adjust(`Pregnancy (${slave.belly})`, -15);
+				adjust(`怀孕（${slave.belly})`, -15);
 			} else if (slave.belly >= 300000) {
-				adjust(`Pregnancy (${slave.belly})`, -10);
+				adjust(`怀孕（${slave.belly})`, -10);
 			} else if (slave.belly >= 150000) {
-				adjust(`Pregnancy (${slave.belly})`, -8);
+				adjust(`怀孕（${slave.belly})`, -8);
 			} else if (slave.belly >= 100000) {
-				adjust(`Pregnancy (${slave.belly})`, -7);
+				adjust(`怀孕（${slave.belly})`, -7);
 			} else if (slave.belly >= 10000) {
-				adjust(`Pregnancy (${slave.belly})`, -3);
+				adjust(`怀孕（${slave.belly})`, -3);
 			} else if (slave.belly >= 5000) {
-				adjust(`Pregnancy (${slave.belly})`, -2);
+				adjust(`怀孕（${slave.belly})`, -2);
 			} else {
-				adjust(`Pregnancy (${slave.belly})`, -1);
+				adjust(`怀孕（${slave.belly})`, -1);
 			}
 		}
 
 		if (isInLabor(slave)) {
-			adjust("In labor: Yes", -15);
+			adjust("临产：是", -15);
 		} else if (slave.preg >= slave.pregData.normalBirth && slave.pregControl !== "labor suppressors") {
-			adjust("In labor: Soon", -5);
+			adjust("正在工作：即将开始", -5);
 		}
 	}
 
@@ -3189,12 +3197,12 @@ globalThis.deadliness = function(slave) {
 	}
 
 	function limbs() {
-		adjust(`Missing limb(s): ${getLimbCount(slave, 0)}`, -5 * getLimbCount(slave, 0));
-		adjust(`Basic prosthetic: ${getLimbCount(slave, 2)}`, -0.25 * getLimbCount(slave, 2));
-		adjust(`Sex prosthetic: ${getLimbCount(slave, 3)}`, -0.25 * getLimbCount(slave, 3));
-		adjust(`Beauty prosthetic: ${getLimbCount(slave, 4)}`, -0.25 * getLimbCount(slave, 4));
-		adjust(`Combat prosthetic: ${getLimbCount(slave, 105)}`, 1.25 * getLimbCount(slave, 105));
-		adjust(`Cybernetics: ${getLimbCount(slave, 6)}`, 2.5 * getLimbCount(slave, 6));
+		adjust(`缺失肢体：${getLimbCount(slave, 0)}`, -5 * getLimbCount(slave, 0));
+		adjust(`基础义肢：${getLimbCount(slave, 2)}`, -0.25 * getLimbCount(slave, 2));
+		adjust(`性功能义肢：${getLimbCount(slave, 3)}`, -0.25 * getLimbCount(slave, 3));
+		adjust(`美容义肢：${getLimbCount(slave, 4)}`, -0.25 * getLimbCount(slave, 4));
+		adjust(`战斗义肢：${getLimbCount(slave, 105)}`, 1.25 * getLimbCount(slave, 105));
+		adjust(`义体： ${getLimbCount(slave, 6)}`, 2.5 * getLimbCount(slave, 6));
 		if (hasBothLegs(slave) && !canStand(slave) && getLimbCount(slave, 106) < 4) {
 			adjust("Immobile", -20);
 		}
@@ -3204,33 +3212,33 @@ globalThis.deadliness = function(slave) {
 		if (!canSee(slave)) {
 			adjust("Blind", -8);
 		} else if (!canSeePerfectly(slave)) {
-			adjust("Bad eyes", -1);
+			adjust("视力差", -1);
 		}
 
 		if (!canHear(slave)) {
 			adjust("Deaf", -4);
 		} else if ((slave.hears === -1 && slave.earwear !== "hearing aids") || (slave.hears === 0 && slave.earwear === "muffling ear plugs")) {
-			adjust("Bad hearing", -1);
+			adjust("听力受损", -1);
 		}
 	}
 
 	function otherProsthetics() {
 		if (["combat", "stinger"].includes(slave.tail)) {
-			adjust("Combat tail", 2);
+			adjust("战斗尾巴", 2);
 		}
 
 		if (["falcon", "arachnid", "kraken"].includes(slave.appendages)) {
-			adjust("Extra limbs", 3);
+			adjust("额外肢体", 3);
 		}
 	}
 
 	function tiredness() {
 		if (slave.health.tired > 90) {
-			adjust(`Tired (${slave.health.tired})`, -10);
+			adjust(`疲惫（${slave.health.tired})`, -10);
 		} else if (slave.health.tired > 60) {
-			adjust(`Tired (${slave.health.tired})`, -3);
+			adjust(`疲惫（${slave.health.tired})`, -3);
 		} else if (slave.health.tired > 30) {
-			adjust(`Tired (${slave.health.tired})`, -1);
+			adjust(`疲惫（${slave.health.tired})`, -1);
 		}
 	}
 };
@@ -3375,7 +3383,7 @@ globalThis.ageSlave = function(slave, forceDevelopment = false) {
 };
 
 /**
- * Modify a pre-generated slave for pedo mode; it's intended mostly for the starting "hero slaves". Will only alter slaves aged 18+, and returns younger ones unchanged.
+ * Modify a pre-generated slave for pedo mode; it's intended mostly for the starting "英雄奴隶". Will only alter slaves aged 18+, and returns younger ones unchanged.
  * Unless a specific new age is supplied, the new age is proportional to the old age, on a sliding (square root) scale, with a min equal to higher of V.minimumSlaveAge and 12.
  * Attribute scaling is based (roughly) on the distributions for each age in GenerateNewSlave, with some allowances for how young slaves in a pedo mode arcology would be treated
  * (e.g., no more likely to be virgins than the originals).
@@ -3652,7 +3660,7 @@ globalThis.lolifySlave = function(slave, tweak = false, newAge=undefined) {
 
 	function adjustXXBoobs() {
 		if (slave.physicalAge <= 15) {
-			/* The distributions exactly copy those in GenerateNewSlave, which, surprisingly, doesn't scale children's boobs to their natural boobs size.
+			/* The distributions exactly copy those in GenerateNewSlave, which, surprisingly, doesn't 尺寸儿童's boobs to their natural boobs size.
 				We do, however, account for boobs modified by weight and induced growth/shrinkage.
 			*/
 			const unnaturalBoobDifference = slave.boobs - slave.natural.boobs;
@@ -3730,13 +3738,13 @@ globalThis.lolifySlave = function(slave, tweak = false, newAge=undefined) {
 		if (slave.boobShape === "spherical") {
 			validNipples = ["flat", "flat", "flat", "huge", "tiny", "tiny"];
 		} else if (slave.boobs < 250) {
-			validNipples = ["cute", "cute", "partially inverted", "puffy", "tiny", "tiny", "tiny", "tiny"];
+			validNipples = ["cute", "cute", "部分内陷", "puffy", "tiny", "tiny", "tiny", "tiny"];
 		} else if (slave.boobs < 500) {
-			validNipples = ["cute", "cute", "cute", "partially inverted", "puffy", "tiny"];
+			validNipples = ["cute", "cute", "cute", "部分内陷", "puffy", "tiny"];
 		} else if (slave.boobs < 1000) {
-			validNipples = ["cute", "cute", "cute", "inverted", "partially inverted", "puffy", "puffy", "tiny"];
+			validNipples = ["cute", "cute", "cute", "inverted", "部分内陷", "puffy", "puffy", "tiny"];
 		} else {
-			validNipples = ["cute", "huge", "inverted", "partially inverted", "puffy"];
+			validNipples = ["cute", "huge", "inverted", "部分内陷", "puffy"];
 		}
 		if (!(slave.nipples in validNipples)) {
 			slave.nipples = jsEither(validNipples);
@@ -3938,10 +3946,10 @@ globalThis.induceLactation = function(slave, induce = 0) {
 	lactationStartChance = Math.floor(lactationStartChance);
 	if (slave.induceLactation >= lactationStartChance) {
 		if (slave.ID === SID.PC) {
-			frag.append(`你的乳房已经受到足够持续的刺激，足以 `, App.UI.DOM.makeElement("span", `begin producing milk.`, "lime"));
+			frag.append(`你的乳房已经受到足够持续的刺激，足以 `, App.UI.DOM.makeElement("span", `开始产奶。`, "lime"));
 		} else {
 			const {His} = getPronouns(slave);
-			frag.append(`${His} 乳房已被充分刺激，足以 `, App.UI.DOM.makeElement("span", `induce lactation.`, "lime"));
+			frag.append(`${His} 乳房已被充分刺激，足以 `, App.UI.DOM.makeElement("span", `催乳。`, "lime"));
 		}
 		slave.induceLactation = 0;
 		slave.lactationDuration = 2;
@@ -3980,15 +3988,15 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 		if (!App.Data.Careers.Leader[isLeadershipRole[1]].includes(slave.career)) {
 			if (slave.skill[targetSkill] <= 20) {
 				if (slave.skill[targetSkill] + skillIncrease > 20) {
-					r = `<span class="green">${He} now has basic skills as a ${capFirstChar(targetSkill)}.</span>`;
+					r = `<span class="green">${He} now has basic s现在具备了作为argetSkill)}.</span>`;
 				}
 			} else if (slave.skill[targetSkill] <= 60) {
 				if (slave.skill[targetSkill] + skillIncrease > 60) {
-					r = `<span class="green">${He} now has some skill as a ${capFirstChar(targetSkill)} under ${his} belt.</span>`;
+					r = `<span class="green">${He}如今在${his}手下担任${capFirstChar(targetSkill)}，已有了一些技能。</span>`;
 				}
 			} else if (slave.skill[targetSkill] <= 120) {
 				if (slave.skill[targetSkill] + skillIncrease > 120) {
-					r = `<span class="green">${He} is becoming well-versed as a ${capFirstChar(targetSkill)} candidate.</span>`;
+					r = `<span class="green">${He}正在熟练掌握作为${capFirstChar(targetSkill)}候选人的</span>。`;
 				}
 			} else if (slave.skill[targetSkill] < 200) {
 				if (slave.skill[targetSkill] + skillIncrease >= 200) {
@@ -4004,7 +4012,7 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 				const maxSpecsBefore = getMaxRecruiterSpecializations(skill);
 				const maxSpecsAfter = getMaxRecruiterSpecializations(skill + skillIncrease);
 				if (maxSpecsAfter > maxSpecsBefore) {
-					r += ` ${He} is now skilled enough to apply ${maxSpecsAfter} 招募潜在奴隶时的专长。`;
+					r += ` ${He} is now skilled 现在足够熟练以申请 招募潜在奴隶时的专长。`;
 				}
 			}
 		} else {
@@ -4017,21 +4025,21 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 				case 'vaginal':
 				case 'anal':
 				case 'penetrative':
-					skillDec = `knowledge about ${targetSkill} sex,`;
+					skillDec = `关于${targetSkill}性方面的知识,`;
 					break;
 				case 'whoring':
-					skillDec = `knowledge about how to whore,`;
+					skillDec = `关于如何当妓女的知识,`;
 					break;
 				case 'entertainment':
-					skillDec = `knowledge about how to be entertaining,`;
+					skillDec = `关于如何取悦他人的知识,`;
 					break;
 				case "combat":
-					skillDec = `knowledge about defending ${himself},`;
+					skillDec = `关于如何防御${himself}的知识,`;
 					break;
 			}
 
 			if (slave.skill[targetSkill] + skillIncrease > 10) {
-				r = `<span class="green">${He} now has basic ${skillDec}</span>`;
+				r = `<span class="green">${He}现在具备了基本的$n>`;
 				switch (targetSkill) {
 					case 'oral':
 						r += ` 并且至少能在不频繁作呕的情况下含住阴茎。`;
@@ -4040,10 +4048,10 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 						r += ` 并且能避开一些常见的雷区和令人反感之处。`;
 						break;
 					case 'penetrative':
-						r += ` and can smoothly insert ${himself} on the first try.`;
+						r += `，并且第一次尝试就能顺利地插入${himself}。`;
 						break;
 					case 'anal':
-						r += ` and can accept penetration of ${his} anus without danger.`;
+						r += `，并且能安全地承受${his}肛门的插入。`;
 						break;
 					case 'whoring':
 						r += ` 并且能避开一些潜在的危险情况。`;
@@ -4061,21 +4069,21 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 				case 'vaginal':
 				case 'anal':
 				case 'penetrative':
-					skillDec = `${targetSkill} skills,`;
+					skillDec = `${targetSkill}技能，`;
 					break;
 				case 'whoring':
-					skillDec = `skill as a whore,`;
+					skillDec = `作为妓女的技能，`;
 					break;
 				case 'entertainment':
-					skillDec = `skill as an entertainer,`;
+					skillDec = `作为表演者的技能，`;
 					break;
 				case "combat":
-					skillDec = `skill in ${num(1)}-on-${num(1)} combat,`;
+					skillDec = `在${num(1)}-对-${num(1)}战斗中的技能，`;
 					break;
 			}
 
 			if (slave.skill[targetSkill] + skillIncrease > 30) {
-				r = `<span class="green">${He} now has some ${skillDec}</span>`;
+				r = `<span class="green">${He}现在具备了一些${skillDec}</span>`;
 				switch (targetSkill) {
 					case 'oral':
 						r += ` 并且能可靠地以此让鸡巴和逼达到高潮 ${his} 嘴。`;
@@ -4084,16 +4092,16 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 						r += ` 而且不只是躺在那里被动承受。`;
 						break;
 					case 'penetrative':
-						r += ` 并且能够为其带来愉悦 ${his} partner.`;
+						r += ` 并且能够为其带来愉悦 ${his}搭档。`;
 						break;
 					case 'anal':
 						r += ` 并且在承受粗暴插入前所需的准备更少。`;
 						break;
 					case 'whoring':
-						r += ` and knows how to sell ${his} body at a good price.`;
+						r += `，并且知道如何以好价钱出卖${his}的身体。`;
 						break;
 					case 'entertainment':
-						r += ` and can flirt, dance, and strip acceptably.`;
+						r += `，并且能令人满意地调情、跳舞和脱衣。`;
 						break;
 					case "combat":
 						r += " 并且能用所有常见武器射击、命中并重新装填。";
@@ -4103,26 +4111,26 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 			switch (targetSkill) {
 				case 'oral':
 				case 'anal':
-					skillDec = `an ${targetSkill} sex expert,`;
+					skillDec = `${targetSkill}性爱专家，`;
 					break;
 				case 'vaginal':
-					skillDec = `a vaginal sex expert,`;
+					skillDec = `阴道性爱专家，`;
 					break;
 				case 'penetrative':
-					skillDec = `an expert at penetrative sex,`;
+					skillDec = `擅长插入式性爱的专家，`;
 					break;
 				case 'whoring':
-					skillDec = `an expert whore,`;
+					skillDec = `技艺高超的妓女，`;
 					break;
 				case 'entertainment':
-					skillDec = `an expert entertainer,`;
+					skillDec = `技艺高超的表演者，`;
 					break;
 				case "combat":
-					skillDec = `a weapons expert,`;
+					skillDec = `一名武器专家，`;
 			}
 
 			if (slave.skill[targetSkill] + skillIncrease > 60) {
-				r = `<span class="green">${He} is now ${skillDec}</span>`;
+				r = `<span class="green">${He}现在${skillDec}</span>`;
 				switch (targetSkill) {
 					case 'oral':
 						r += ` 并且有一条令人愉悦、经验丰富的舌头。`;
@@ -4131,10 +4139,10 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 						r += ` 并且具备肌肉控制力，能按摩体内的任何东西 ${him}.`;
 						break;
 					case 'penetrative':
-						r += ` and knows how manage ${his} pace, depth and force to maximize ${his} partner's enjoyment.`;
+						r += `，并且知道如何控制${his}的节奏、深度和力度以最大化${his}伴侣的享受。`;
 						break;
 					case 'anal':
-						r += ` and knows how to use ${his} sphincter to please.`;
+						r += `，并且知道如何用${his}的括约肌取悦他人。`;
 						break;
 					case 'whoring':
 						r += ` 并且常常能让客户忘记 ${he}'是个他们花钱雇的妓女。`;
@@ -4143,7 +4151,7 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 						r += ` 并且能迷人地调情、诱人地跳舞，以及令人兴奋地脱衣。`;
 						break;
 					case "combat":
-						r += ` and can keep ${his} 在复杂的战术局面中保持头脑冷静。`;
+						r += `并可以保持${his} 在复杂的战术局面中保持头脑冷静。`;
 						break;
 				}
 			}
@@ -4153,16 +4161,16 @@ globalThis.slaveSkillIncrease = function(targetSkill, slave, skillIncrease = 1) 
 				case 'vaginal':
 				case 'anal':
 				case 'penetrative':
-					skillDec = `has mastered ${targetSkill} sex,`;
+					skillDec = `已经精通了${targetSkill}性爱，`;
 					break;
 				case 'whoring':
-					skillDec = `is now a masterful whore,`;
+					skillDec = `现在是一名技艺高超的妓女，`;
 					break;
 				case 'entertainment':
-					skillDec = `is now a masterful entertainer,`;
+					skillDec = `现在是一名技艺高超的表演者，`;
 					break;
 				case "combat":
-					skillDec = `is now a weapons master,`;
+					skillDec = `现在是一名武器大师，`;
 			}
 
 			if (slave.skill[targetSkill] + skillIncrease >= 100) {
@@ -4263,14 +4271,14 @@ globalThis.missingTableRecordFromHumanState = (slave, missingParentID, extras = 
  */
 globalThis.missingSlaveAddress = function(missingSlave) {
 	if (missingSlave.traitor && missingSlave.dead) {
-		return "the late traitor " + missingSlave.fullName;
+		return "已故的叛徒 " + missingSlave.fullName;
 	} else if (missingSlave.yours) {
 		if (missingSlave.dead) {
-			return "your late slave " + missingSlave.fullName;
+			return "你已故的奴隶 " + missingSlave.fullName;
 		}
-		return "your former slave " + missingSlave.fullName;
+		return "你以前的奴隶 " + missingSlave.fullName;
 	} else if (missingSlave.dead) {
-		return "the late " + missingSlave.fullName;
+		return "已故的 " + missingSlave.fullName;
 	}
 	return missingSlave.fullName; // maybe "the outsider fullName" or "the free fullName"?
 };
@@ -4284,7 +4292,7 @@ globalThis.generateSlaveID = function() {
 	// if you go through enough slaves you WILL generate collisions, so make sure we haven't just done that.
 
 	// get the ID props for all objects that have slave IDs
-	// note that V.missingTable has IDs too but those aren't included here because they're always negative by design
+	// note that V.missingTable has IDs too but those aren't 因为他们包含在这里're always negative by design
 	const allSlaveIDs = [
 		...getSlaveStates(true).map((s) => s.ID),
 		...Object.values(V.genePool).map((s) => s.ID)
@@ -4370,7 +4378,7 @@ globalThis.addSlave = (actor) => {
  */
 globalThis.overwriteSlave = function(ID, slave) {
 	if (!slave || !(typeof slave === "object") || slave === null || Array.isArray(slave)) {
-		throw new Error(`Passed object is not a SlaveState object. Object: ${Serial.stringify(slave)}`);
+		throw new Error(`传递的对象不是 SlaveState 对象。对象：${Serial.stringify(slave)}`);
 	}
 	if (V.slaves instanceof Map && V.slaves.has(ID)) {
 		V.slaves.set(ID, slave);
@@ -4450,13 +4458,13 @@ globalThis.addInfant = (actor) => {
  */
 globalThis.overwriteInfant = function(ID, infant) {
 	if (!infant || !(typeof infant === "object") || infant === null || Array.isArray(infant)) {
-		throw new Error(`Passed object is not a InfantState object. Object: ${JSON.stringify(infant)}`);
+		throw new Error(`传递的对象不是 InfantState 对象。对象：${JSON.stringify(infant)}`);
 	}
 	if (V.cribs.has(ID)) {
 		// @ts-expect-error read only map
 		V.cribs.set(ID, infant);
 	} else {
-		throw new Error(`No slave exists with ID '${ID}' in the infant slave pool`);
+		throw new Error(`婴儿奴隶池中不存在 ID 为“${ID}”的奴隶`);
 	}
 };
 
@@ -4523,7 +4531,7 @@ globalThis.addTankSlave = (actor) => {
  */
 globalThis.overwriteTankSlave = function(ID, tank) {
 	if (!tank || !(typeof tank === "object") || tank === null || Array.isArray(tank)) {
-		throw new Error(`Passed object is not a TankSlaveObject object. Object: ${JSON.stringify(tank)}`);
+		throw new Error(`传递的对象不是 TankSlaveObject 对象。对象：${JSON.stringify(tank)}`);
 	}
 	if (V.incubator.tanks.has(ID)) {
 		// @ts-expect-error read only map
@@ -4595,31 +4603,31 @@ globalThis.getBoomerang = () => {
  * @returns {FC.HumanState | string}
  */
 globalThis.getParent = (slaveID, textOnly = true) => {
-	const societalElite = V.arcologies[0].FSNeoImperialistLaw2 === 1 ? "Barons" : "Societal Elite";
+	const societalElite = V.arcologies[0].FSNeoImperialistLaw2 === 1 ? "Barons" : "社会精英";
 	if (slaveID === 0) {
 		return "unknown";
 	} else if (slaveID === SID.PC) {
 		if (textOnly) {
-			return `${SlaveFullName(V.PC)} (you)`;
+			return `${SlaveFullName(V.PC)} (你)`;
 		} else {
 			return V.PC;
 		}
 	} else if (slaveID === SID.CITIZEN) {
-		return "an arcology citizen";
+		return "一个弧形生态建筑公民";
 	} else if (slaveID === SID.FORMERMASTER) {
-		return "your former master";
+		return "你的前主人";
 	} else if (slaveID === SID.ARCOWNER) {
-		return "another arcology owner";
+		return "另一位弧形生态城所有者";
 	} else if (slaveID === SID.CLIENT) {
-		return "one of your clientele";
+		return "你的客户之一";
 	} else if (slaveID === SID.ELITE) {
-		return `the ${societalElite}`;
+		return `的 ${societalElite}`;
 	} else if (slaveID === SID.LAB) {
 		return "你，借助科学的魔力"; // designer baby
 	} else if (slaveID === SID.ANIMAL) {
-		return "an animal";
+		return "一个动物";
 	} else if (slaveID === SID.FUTA) {
-		return "a Futanari Sister";
+		return "一个跨性别姐妹";
 	} else if (slaveID === SID.RAPIST) {
 		return "a rapist";
 	} else {
@@ -4785,7 +4793,7 @@ App.Utils.showSlaveChanges = function(edited, original, dispatch, crumb = "") {
 		) {
 			App.Utils.showSlaveChanges(edited.get(key), original.get(key), dispatch, crumb + key);
 		} else if (value !== originalValue) {
-			dispatch(`${crumb}${key} changed from ${originalValue} to ${value}`);
+			dispatch(`${crumb}${key} 已从 ${originalValue} to ${value}`);
 		}
 	}
 };
@@ -4828,7 +4836,7 @@ globalThis.smartPiercingReinforcesFetish = function(slave, fetish = slave.fetish
 		case SmartPiercingSetting.ORAL:
 			return fetish === Fetish.CUMSLUT;
 		case SmartPiercingSetting.NONE:
-			return false; // SP "none" is "no sex", not fetish "none", which is SP "vanilla"
+			return false; // SP "none" is "无性行为", not fetish "none", which is SP "vanilla"
 	}
 	return slave.clitSetting === fetish; // all the other ones are supposed to match
 };

@@ -10,7 +10,7 @@ App.Events.recFemaleSE = class recFemaleSE extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Female Self Enslave";
+		return "女性自我奴役";
 	}
 
 	execute(node) {
@@ -18,7 +18,7 @@ App.Events.recFemaleSE = class recFemaleSE extends App.Events.BaseEvent {
 		const {he, his, him, girl, woman} = getPronouns(slave);
 		let r = [];
 
-		r.push(`一部（相当不切实际的）大片最近风靡你的生态建筑，在这里较为理想主义的年轻人中引发了一些奇怪的副作用。电影情节讲述一名年轻女子为了接近心仪对象而卖身为奴……随后在此过程中赢得了他的爱慕和自己的自由。当然，电影里行得通并不代表现实也会如此——而几名真的试图把这种计划付诸行动的年轻女性似乎并未想到这一点。大体上，自愿为奴的骤增确实让不少英俊的大学生初尝云雨，享受起自己作为奴隶主的新身份——而且没有一个人释放自己那痴情的女奴。`);
+		r.push(`一部（相当不切实际的）大片最近风靡你的生态建筑，在这里较为理想主义的年轻人中引发了一些奇怪的副作用。电影情节讲述一名年轻女子为了接近心仪对象而卖身为奴……随后在此过程中赢得了他的爱慕和自己的自由。当然，电影里行得通并不代表现实也会如此——而几名真的试图把这种计划付诸行动的年轻女性似乎并未想到这一点。大体上，自愿为奴的骤增确实让不少英俊的大学生初尝云雨，享受起自己作为奴隶主的新身份——而且没有一个人释放自己那痴情的女奴，甚至还有人将她锁链缠绕，强迫她在自己面前跪着舔舐自己的脚掌，或是在主人的鞭打下呻吟着接受一次次的强奸与羞辱，仿佛她只是件可以随意处置的物品，而非一个活生生的人。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这种情况也带来了一些商业机会，因为并不是所有男人都只用脑子想事情。其中一个人目前正在出售他的免费 ${girl}，你的助手立刻将这个机会标记出来引起你的注意。附在提议中的视频看起来相当不错，因为奴隶${girl}高兴地为 ${his} 的“心上人”裸体摆姿势，却不知道他正计划卖掉 ${him}。`);
@@ -33,7 +33,7 @@ App.Events.recFemaleSE = class recFemaleSE extends App.Events.BaseEvent {
 		const contractCost = 4000;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}

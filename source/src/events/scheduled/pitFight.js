@@ -36,8 +36,8 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 			if (slaveIDs.length - 2 > 0) { // subtract 2 to account for just bodyguard / only 1 possible fight
 				SlaveSort.IDs(slaveIDs);
 				const options = new App.UI.OptionsGroup().customRefresh(() => { refreshInteractionSpan(selectFight()); });
-				const firstoption = options.addOption(`First Fighter`, "firstFighter", toFight);
-				const secondoption = options.addOption(`Second Fighter`, "secondFighter", toFight);
+				const firstoption = options.addOption(`第一位战士`, "firstFighter", toFight);
+				const secondoption = options.addOption(`第二位战士`, "secondFighter", toFight);
 				let firstArray = [];
 				let secondArray = [];
 				for (const id of slaveIDs) {
@@ -66,12 +66,12 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 				App.UI.DOM.appendNewElement("div", f, fight.fightDescription());
 				const div = document.createElement("div");
 				div.classList.add("indent");
-				div.append(App.UI.DOM.link("Fight!", () => runFight(fight)));
+				div.append(App.UI.DOM.link("战斗！", () => runFight(fight)));
 				div.append(" Impact: ", expectedImpact(fight.impact), " ");
 				if (fight.lethal) {
-					App.UI.DOM.appendNewElement("span", div, "Lethal", "warning");
+					App.UI.DOM.appendNewElement("span", div, "致命", "warning");
 				} else {
-					App.UI.DOM.appendNewElement("span", div, "Safe", "green");
+					App.UI.DOM.appendNewElement("span", div, "安全", "green");
 				}
 				for (const si of fight.actors) {
 					const count = fighterMap.fightCount(si);
@@ -80,11 +80,11 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 						const span = document.createElement("span");
 						span.classList.add("orange");
 
-						span.append(getSlave(si).slaveName, " already fought ");
+						span.append(getSlave(si).slaveName, "已经战斗过");
 						if (count > 1) {
-							span.append(count + " times today.");
+							span.append(count + "次今天。");
 						} else {
-							span.append("once today.");
+							span.append("今天一次。");
 						}
 
 						div.append(span);
@@ -93,9 +93,9 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 				f.append(div);
 			}
 			if (availableFights.length === 0) {
-				App.UI.DOM.appendNewElement("div", f, "No fights available");
+				App.UI.DOM.appendNewElement("div", f, "没有可用的战斗");
 			}
-			// App.UI.DOM.appendNewElement("div", f, App.UI.DOM.link("Select different fighters", () => refreshInteractionSpan(selectFight())));
+			// App.UI.DOM.appendNewElement("div", f, App.UI.DOM.link("选择其他战士", () => refreshInteractionSpan(selectFight())));
 			App.UI.DOM.appendNewElement("div", f, App.UI.DOM.link("返回顶层公寓并取消所有剩余的战斗", () => refreshInteractionSpan(finishEvent())));
 			App.Events.addResponses(f, choices);
 
@@ -123,7 +123,7 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 			} else if (impact < 8) {
 				return "High";
 			} else {
-				return "Very High";
+				return "极高";
 			}
 		}
 
@@ -248,7 +248,7 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 			}
 
 			if (FutureSocieties.isActive('FSRomanRevivalist')) {
-				r.push(`他们 `, App.UI.DOM.makeElement("span", 'strongly approve', ["reputation",
+				r.push(`他们 `, App.UI.DOM.makeElement("span", '强烈赞同', ["reputation",
 					"inc"]), ` 你主办奴隶间战斗的……；这宣扬了古代关于公共活动应当是什么样的观念。`);
 
 				repX(10 * V.FSSingleSlaveRep * (V.arcologies[0].FSRomanRevivalist / V.FSLockinLevel), "pit");
@@ -257,13 +257,13 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 
 			if (V.pit.minimumHealth) {
 				if (FutureSocieties.isActive('FSPaternalist')) {
-					r.push(`他们 `, App.UI.DOM.makeElement("span", 'strongly approve', ["reputation",
+					r.push(`他们 `, App.UI.DOM.makeElement("span", '强烈赞同', ["reputation",
 						"inc"]), `主张将打斗限制在健康的奴隶之间；这推动了关于奴隶福祉的理念。`);
 
 					repX(10 * V.FSSingleSlaveRep * (V.arcologies[0].FSPaternalist / V.FSLockinLevel), "pit");
 					V.arcologies[0].FSPaternalist += (0.2 * V.FSSingleSlaveRep);
 				} else if (FutureSocieties.isActive('FSDegradationist')) {
-					r.push(`他们 `, App.UI.DOM.makeElement("span", 'strongly disapprove', ["reputation",
+					r.push(`他们 `, App.UI.DOM.makeElement("span", '强烈反对', ["reputation",
 						"dec"]), ` 将战斗限制在健康的奴隶之间；这会阻碍有关奴隶贬低的思想。`);
 
 					repX(-10 * V.FSSingleSlaveRep * (V.arcologies[0].FSDegradationist / V.FSLockinLevel), "pit");
@@ -271,13 +271,13 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 				}
 			} else {
 				if (FutureSocieties.isActive('FSPaternalist')) {
-					r.push(`他们 `, App.UI.DOM.makeElement("span", 'strongly disapprove', ["reputation",
+					r.push(`他们 `, App.UI.DOM.makeElement("span", '强烈反对', ["reputation",
 						"dec"]), ` 允许生病的奴隶战斗；这妨碍了关于奴隶福祉的观念。`);
 
 					repX(-10 * V.FSSingleSlaveRep * (V.arcologies[0].FSPaternalist / V.FSLockinLevel), "pit");
 					V.arcologies[0].FSPaternalist -= (0.2 * V.FSSingleSlaveRep);
 				} else if (FutureSocieties.isActive('FSDegradationist')) {
-					r.push(`他们 `, App.UI.DOM.makeElement("span", 'strongly approve', ["reputation",
+					r.push(`他们 `, App.UI.DOM.makeElement("span", '强烈赞同', ["reputation",
 						"inc"]), ` 允许生病的奴隶参加战斗；这会推动有关奴隶贬低的思想。`);
 
 					repX(10 * V.FSSingleSlaveRep * (V.arcologies[0].FSDegradationist / V.FSLockinLevel), "pit");
@@ -354,18 +354,18 @@ App.Events.SEPitFight = class SEPitFight extends App.Events.BaseEvent {
 			const direction = totalSuccess > 0 ? "gained" : "lost";
 			const cssDir = totalSuccess > 0 ? "inc" : "dec";
 			if (V.pit.audience === "free") {
-				r.push(`<span class='reputation ⟦0⟧'>${direction}声望。</span>`);
+				r.push(`<span class='reputation '>${direction}声望。</span>`);
 				repX(repGain, "pit");
 			} else if (V.pit.audience === "paid") {
-				r.push(`<span class='cash ⟦0⟧'>${direction}信用点。</span>`);
+				r.push(`<span class='cash '>${direction}信用点。</span>`);
 				cashX(cashGain, "pit");
 			}
 
 			console.log("PIT:");
-			console.log("fighter count:", fighterMap.fighterCount(), "fight count:", fighterMap.fightsCount(), "ratio:", fighterRatio);
-			console.log("total success:", totalSuccess, "avg:", averageSuccess);
-			console.log("possible rep gain: ", repGain);
-			console.log("possible cash gain:", cashGain);
+			console.log("战斗机数量：", fighterMap.fighterCount(), "战斗次数：", fighterMap.fightsCount(), "ratio:", fighterRatio);
+			console.log("总成功次数：", totalSuccess, "avg:", averageSuccess);
+			console.log("可能获得的声望： ", repGain);
+			console.log("可能获得的现金：", cashGain);
 
 			const f = new DocumentFragment();
 			App.Events.addParagraph(f, r);

@@ -30,18 +30,18 @@ App.Events.RESSMasterfulWhore = class RESSMasterfulWhore extends App.Events.Base
 		r.push(contextualIntro(V.PC, eventSlave, true));
 		r.push(`从不惊讶，从不拘谨，总是在寻觅${his}的下一位顾客。${He}已经精通将性交易化。当${he}按洞计价售卖${himself}时，购买了${his}娴熟口交服务的顾客往往会发现自己被加价推销到更昂贵的`);
 		if (canDoVaginal(eventSlave) && eventSlave.vagina > 0) {
-			r.push(`vaginal experience.`);
+			r.push(`阴道体验。`);
 		} else if (canDoAnal(eventSlave) && eventSlave.anus > 0) {
-			r.push(`anal experience.`);
+			r.push(`肛门体验。`);
 		} else {
 			r.push(`${his}技能的展示。`);
 		}
 		r.push(`当 ${he} 通过高潮进行操作时，顾客发现自己比预期更快地达到了高潮。`);
 		App.Events.addParagraph(node, r);
-		App.Events.addParagraph(node, [`也许最重要的是，${he}总是耳听八方，哪怕其中一人正被按倒在床单上。顾客把自己埋进${him}时，会说些最有趣的话。今天，${he}给你带来了一条特别令人愉快的消息：你的一名商业租户在房租上少给你钱，隐瞒利润以减少你的分成。`]);
+		App.Events.addParagraph(node, [`也许最重要的是，${he}总是耳听八方，哪怕其中一人正被粗暴地按在床单上，身体被压得喘不过气来。顾客一旦把自己埋进${him}的深处，就会不由自主地吐露最隐秘、最令人兴奋的秘密。今天，${he}给你带来了一条特别令人愉快的消息：你的一名商业租户在房租上少给了你钱，甚至偷偷隐瞒利润，以减少你应得的分成。`]);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Require double repayment`, double),
+			new App.Events.Result(`要求双倍偿还`, double),
 			new App.Events.Result(`要求双倍偿还，并将其花在${him}上`, spend),
 			new App.Events.Result(`利用当前局面，奖赏 ${him}`, reward, `此选项将花费${cashFormat(2000)}`),
 		]);
@@ -54,7 +54,7 @@ App.Events.RESSMasterfulWhore = class RESSMasterfulWhore extends App.Events.Base
 		function spend() {
 			// replace slave art
 			$(artDiv).empty();
-			App.Events.drawEventArt(artDiv, eventSlave, "conservative clothing");
+			App.Events.drawEventArt(artDiv, eventSlave, "保守服装");
 
 			r = [];
 			r.push(`一旦你让他明白他的阴谋已被你知晓，你的租户就知道彻底投降是他唯一的希望。他极其急切地服从了你要求他双倍偿还欠款的要求。奴隶不允许保有财产，尤其是金钱，所以你直接把钱花在${eventSlave.slaveName}上。${He}度过了这一天`);
@@ -75,7 +75,7 @@ App.Events.RESSMasterfulWhore = class RESSMasterfulWhore extends App.Events.Base
 		function reward() {
 			// replace slave art
 			$(artDiv).empty();
-			App.Events.drawEventArt(artDiv, eventSlave, "conservative clothing");
+			App.Events.drawEventArt(artDiv, eventSlave, "保守服装");
 
 			r = [];
 			r.push(`阿基米德也许有他的杠杆，但若给你一个安放此类信息的地方，你就能撬动一座金山。还没等他明白发生了什么，你的租户就被匆匆赶出${V.arcologies[0].name}，取而代之的是一位受青睐、但愿也更诚实的竞争者，后者<span class="prosperity inc">很清楚这里的门道。</span>${eventSlave.slaveName}促成了这一切，花了一天`);

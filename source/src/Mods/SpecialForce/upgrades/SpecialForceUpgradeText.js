@@ -65,8 +65,8 @@ App.Mods.SF.UnitText = function(input) {
 	let C = `，机械师们正在对新购装备进行最后的调试`;
 	let squad = `a squad`;
 	let G1 = `20`;
-	let G2 = `in a firefight`;
-	let e0 = `The engine has been`;
+	let G2 = `在交火中`;
+	let e0 = `引擎已被`;
 	let engine3 = ``;
 	let armor3 = ``;
 	let tires = ``;
@@ -87,7 +87,7 @@ App.Mods.SF.UnitText = function(input) {
 	let laser = ``;
 	let PGTframe = ``;
 
-	let W1 = `only armed`;
+	let W1 = `仅配备武器`;
 	let W2 = `;`;
 	let W3 = `对付飞行目标的劣质武器，但足以应付地面部队`;
 	let group = `一小批攻击型垂直起降机已被重新启用，供${V.SF.Lower}使用，数量足以编成一个中队`;
@@ -101,7 +101,7 @@ App.Mods.SF.UnitText = function(input) {
 
 	let Num = `number`;
 	let type = `tiltrotor`;
-	let capacity = `small platoon or 15`;
+	let capacity = `小规模分队或15人`;
 	let engines0 = ``;
 	let engines01 = ``;
 	let Radar = ``;
@@ -202,9 +202,9 @@ App.Mods.SF.UnitText = function(input) {
 	if (V.week % 6 === 0) {
 		loc2 += `is`;
 		if (input !== 'HAT') {
-			loc2 += ` moored to`;
+			loc2 += `停泊于`;
 		} else {
-			loc2 += ` parked on`;
+			loc2 += `停放在`;
 		}
 		loc2 += ` 海军造船厂的码头`;
 		if (input === 'HAT') {
@@ -365,12 +365,12 @@ App.Mods.SF.UnitText = function(input) {
 					b = `; 以及偶尔摧毁目标。`;
 				}
 				if (S.Drones >= 3) {
-					c = `A fleet of`;
+					c = `一支由`;
 					d = `大型送货四旋翼无人机已被改装用于军事，作为战斗无人机支援地面部队。`;
 				}
 				if (S.Drones >= 4) {
 					d = `战斗无人机占据了无人机舱剩余的空间。它们有一个`;
-					e = `small automatic rifle`;
+					e = `小型自动步枪`;
 					f = `安装在底部。`;
 				}
 				if (S.Drones >= 5) {
@@ -386,7 +386,7 @@ App.Mods.SF.UnitText = function(input) {
 					j = `无人机控制信号已得到增强和加密，使无人机拥有更大的作用范围，并能抵御电子战。`;
 				}
 				if (S.Drones >= 9) {
-					e = `light machine gun`;
+					e = `轻机枪`;
 				}
 				if (S.Drones >= 10) {
 					k = `已安装无人机间网络，使无人机能够自主蜂群作战、机动并攻击目标。`;
@@ -413,9 +413,9 @@ App.Mods.SF.UnitText = function(input) {
 				}
 				if (S.AV >= 6) {
 					fireC0 = `火控系统`;
-					fireC3 = `been installed, guaranteeing`;
+					fireC3 = `已安装，保证`;
 					fireC2 = `has`;
-					fireC1 = `accurate fire.`;
+					fireC1 = `精准火力。`;
 				}
 				if (S.AV >= 7) {
 					fireC1 = `快速而精准的射击，并在弹药殉爆时将乘员与储存的弹药隔开。`;
@@ -463,7 +463,7 @@ App.Mods.SF.UnitText = function(input) {
 					pod2 = `并且炮塔两侧各安装了一个防空导弹舱。`;
 				}
 				if (S.TV >= 9) {
-					squad = `two squads`;
+					squad = `两个小队`;
 					armor3 = ``;
 					m2 = `用高能激光摧毁任何来袭导弹。部分如今已多余的复合装甲被拆除，腾出的空间可容纳更多乘客。`;
 				}
@@ -477,17 +477,17 @@ App.Mods.SF.UnitText = function(input) {
 			if (S.PGT >= 1) {
 				const text7 = `<br>&nbsp;<b>歌利亚原型坦克：</b>`;
 				if (S.PGT >= 2) {
-					c1 = `rests in`;
+					c1 = `驻守在`;
 					b1 = ``;
 					engines4 = ` 并由自己的引擎驱动，使这辆坦克以其庞大身躯展现出令人不安的速度`;
 				}
 				if (S.PGT >= 3) {
 					gun0 = `一门能够……的轨道炮`;
-					gun1 = `firing steel slugs`;
+					gun1 = `发射钢弹`;
 					gun2 = `从一个储罐进入另一个储罐`;
 				}
 				if (S.PGT >= 4) {
-					armor5 = `The armor has been`;
+					armor5 = `护甲已经被`;
 					armor6 = `经过加固，提高了内部乘员的生存能力。`;
 				}
 				if (S.PGT >= 5) {
@@ -503,7 +503,7 @@ App.Mods.SF.UnitText = function(input) {
 					armor6 = `采用倾斜设计和最先进的材料重新设计，使歌利亚能抵挡哪怕最先进的穿甲坦克炮弹。`;
 				}
 				if (S.PGT >= 9) {
-					gun1 = `firing guided projectiles`;
+					gun1 = `发射制导导弹`;
 				}
 				if (S.PGT >= 10) {
 					gun0 = `一门能够快速射击的双管轨道炮`;
@@ -518,7 +518,7 @@ App.Mods.SF.UnitText = function(input) {
 					W1 = `armed`;
 					W2 = ` 以及空对空导弹，`;
 					W3 = `一种既能保卫拱顶城免受敌机侵袭、又能`;
-					support = ` support ground troops`;
+					support = `支援地面部队`;
 				}
 				if (S.AA >= 3) {
 					engines = `引擎已经调校，飞行更快，加速度也更大。`;
@@ -533,7 +533,7 @@ App.Mods.SF.UnitText = function(input) {
 					group = `有相当数量的攻击型垂直起降战机保卫着你的生态建筑，分成几个中队`;
 				}
 				if (S.AA >= 7) {
-					support = ` attack ground targets`;
+					support = `攻击地面目标`;
 					W2 = `; rocket pods, and air-to-air missiles,`;
 				}
 				if (S.AA >= 8) {
@@ -561,7 +561,7 @@ App.Mods.SF.UnitText = function(input) {
 					miniguns = `已安装多管机枪，为在危险区域下船的士兵提供掩护。`;
 				}
 				if (S.TA >= 5) {
-					Num = `large number`;
+					Num = `大量`;
 				}
 				if (S.TA >= 6) {
 					landing = `着陆设备已经过全面检修，可在硬着陆或坠毁时保护人员和货物。`;
@@ -570,7 +570,7 @@ App.Mods.SF.UnitText = function(input) {
 					Armor = `已加装装甲，保护乘员免受来自下方轻武器的射击。`;
 				}
 				if (S.TA >= 8) {
-					capacity = `large platoon or 20`;
+					capacity = `一个大型小队或20人`;
 					engines01 = `对引擎的进一步调整可提高起重能力。`;
 				}
 				if (S.TA >= 9) {
@@ -634,7 +634,7 @@ App.Mods.SF.UnitText = function(input) {
 					fuel = `机翼和机身内安装了更大的油箱，使炮艇在加油前能提供更长时间的空中支援。`;
 				}
 				if (S.GunS >= 5) {
-					barrels = `25 mm Gatling cannons`;
+					barrels = `25毫米加特林机炮`;
 					distance = `; allowing the gunship to eliminate infantry`;
 					DFA = ` 以及从上方飞过的轻型载具`;
 					autocannon = ` 以及一门40毫米自动炮安装在`;
@@ -738,7 +738,7 @@ App.Mods.SF.UnitText = function(input) {
 			if (S.MissileSilo >= 1) {
 				const text14 = `<br>&nbsp;<b>巡航导弹:</b>`;
 				if (S.MissileSilo >= 2) {
-					b2 = `a modern missile`;
+					b2 = `一枚现代导弹`;
 					c8 = `; tipped with a conventional warhead`;
 				}
 				if (S.MissileSilo >= 3) {
@@ -835,7 +835,7 @@ App.Mods.SF.UnitText = function(input) {
 				if (S.Sub >= 10) {
 					missiles = `这艘潜艇已装备数枚巡航导弹，用于攻击陆基或海基目标。`;
 				}
-				text += `${text16} An attack submarine ${recom} ${loc2}. ${reactor0}${reactor1} ${cal} ${hull} ${tubes}${torpedoes} ${sonar} ${control} ${missiles}`;
+				text += `${text16} 一艘攻击潜艇 ${recom} ${loc2}。${reactor0}${reactor1} ${cal} ${hull} ${tubes}${torpedoes} ${sonar} ${control} ${missiles}`;
 			}
 			return text;
 		case 'HAT':
@@ -851,7 +851,7 @@ App.Mods.SF.UnitText = function(input) {
 				}
 				if (S.HAT >= 4) {
 					fans = `为后部风扇提供动力的涡轮机`;
-					speed = `acceleration and speed.`;
+					speed = `加速度和速度。`;
 					turbines = `已被更强大的版本取代，从而实现更大的`;
 				}
 				if (S.HAT >= 5) {

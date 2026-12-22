@@ -1,7 +1,7 @@
 // cSpell:ignore Aaru's、玛阿特、阿米特、地狱、哲罕南、伊夫里特、地府、托纳蒂乌特兰's, Tōnatiuh's, Mictlān, riad
 
 App.Facilities.Pit.pit = function() {
-	V.nextButton = "Back to Main";
+	V.nextButton = "返回主界面";
 	V.nextLink = "Main";
 	App.UI.StoryCaption.encyclopedia = "Pit";
 
@@ -23,19 +23,19 @@ App.Facilities.Pit.pit = function() {
 		const trainingFrag = new DocumentFragment();
 		App.UI.DOM.appendNewElement("div", trainingFrag, arenaDescription(), ['margin-bottom']);
 		App.UI.DOM.appendNewElement("div", trainingFrag, arenaSlaves(), ['margin-bottom']);
-		tabs.addTab("Training", "training", trainingFrag);
+		tabs.addTab("训练", "training", trainingFrag);
 
 		const fightsFrag = new DocumentFragment();
 		App.UI.DOM.appendNewElement("div", fightsFrag, pitDescription(), ['margin-bottom']);
 		App.UI.DOM.appendNewElement("div", fightsFrag, pitSlaves(), ['margin-bottom']);
-		tabs.addTab("Fighters", "fights", fightsFrag);
+		tabs.addTab("斗士", "fights", fightsFrag);
 
 		const endWeekFrag = new DocumentFragment();
 		App.UI.DOM.appendNewElement("div", endWeekFrag, arenaUpgrades(), ['margin-bottom']);
 		App.UI.DOM.appendNewElement("div", endWeekFrag, arenaRules(), ['margin-bottom']);
 		App.UI.DOM.appendNewElement("div", endWeekFrag, arenaScheduledBG(), ['margin-bottom']);
 		App.UI.DOM.appendNewElement("div", endWeekFrag, arenaScheduledFight(), ['margin-bottom']);
-		tabs.addTab("Fights", "ew_fights", endWeekFrag);
+		tabs.addTab("战斗", "ew_fights", endWeekFrag);
 
 		frag.append(tabs.render());
 
@@ -53,9 +53,9 @@ App.Facilities.Pit.pit = function() {
 		const bodyguard = V.pit.slaveFightingBodyguard;
 
 		if (bodyguard !== null && getSlave(bodyguard) !== undefined) {
-			el.append(`You have scheduled ${getSlave(bodyguard).slaveName} 本周与你的保镖决一死战。`);
+			el.append(`您已预约 ${getSlave(bodyguard).slaveName} 本周与你的保镖决一死战。`);
 
-			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(`Cancel it`, () => {
+			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(`取消`, () => {
 				V.pit.slaveFightingBodyguard = null;
 
 				App.UI.reload();
@@ -72,10 +72,10 @@ App.Facilities.Pit.pit = function() {
 		if (V.pit.slavesFighting !== null) {
 			const [slave1, slave2] = V.pit.slavesFighting;
 
-			el.append(`You have scheduled `, App.UI.DOM.referenceSlaveWithPreview(getSlave(slave1), SlaveFullName(getSlave(slave1))), ` and `,
-				App.UI.DOM.referenceSlaveWithPreview(getSlave(slave2), SlaveFullName(getSlave(slave2))), " to fight this week.");
+			el.append(`您已安排 `, App.UI.DOM.referenceSlaveWithPreview(getSlave(slave1), SlaveFullName(getSlave(slave1))), ` and `,
+				App.UI.DOM.referenceSlaveWithPreview(getSlave(slave2), SlaveFullName(getSlave(slave2))), " 本周进行战斗。");
 
-			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(`Cancel it`, () => {
+			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(`取消`, () => {
 				V.pit.slavesFighting = null;
 
 				App.UI.reload();
@@ -113,13 +113,13 @@ App.Facilities.Pit.pit = function() {
 			text.push(`它只有一名奴隶被指派参加本周的比赛。`);
 		}
 		if (pit.hostedSlaves() === 0) {
-			text.push(`${pit.nameCaps} lays empty and silent.`);
+			text.push(`${pit.nameCaps} 荒废而寂静。`);
 		}
 
 		App.UI.DOM.appendNewElement("div", el, text.join(' '), ['scene-intro']);
 
 		if (pit.totalEmployeesCount === 0) {
-			el.append(App.UI.DOM.makeElement("div", App.UI.DOM.passageLink(`Decommission ${pit.name}`, "Main", () => {
+			el.append(App.UI.DOM.makeElement("div", App.UI.DOM.passageLink(`退役 ${pit.name}`, "Main", () => {
 				V.pit = null;
 				App.Arcology.cellUpgrade(V.building, App.Arcology.Cell.Market, "Pit", "Markets");
 			}), ['indent']));
@@ -130,7 +130,7 @@ App.Facilities.Pit.pit = function() {
 
 	function decorations() {
 		const chattelReligionist = () => {
-			const text = [`is a large, modern arena decorated with frescoes of two fictional slaves reaching the afterlife. On the upper walls near the seatings, the obedient slave blissfully follow ${V.seeDicks < 100 ? `her` : `his`} master through`];
+			const text = [`是一座大型现代化竞技场，装饰着描绘两名虚构奴隶抵达来世的壁画。在靠近座位的上层墙壁上，顺从的奴隶幸福地跟随 ${V.seeDicks < 100 ? `her` : `his`} master through`];
 			if (FutureSocieties.isActive('FSRomanRevivalist')) {
 				text.push(`极乐世界之门，普鲁托的冥界生态建筑；而在战斗区的墙壁上，不服从者被判处在一个名为塔尔塔罗斯、形似地狱的旧世界城市中受苦。`);
 			} else if (FutureSocieties.isActive('FSNeoImperialist')) {
@@ -155,43 +155,43 @@ App.Facilities.Pit.pit = function() {
 
 		/** @type {FC.Facilities.Decoration} */
 		const FS = {
-			"Roman Revivalist": `is a circular Roman amphitheater-like structure with a coffered dome built of limestone. Walls are covered with mosaics depicting various idealized gladiatorial fights. At the bottom, the pit is covered with a fine layered of sand.`,
-			"Neo-Imperialist": `is a futurist, gothic-styled indoor list field with a retractable ceiling and a modular arena where tournaments are held. While most of them are used for slaves fighting, ${V.arcologies[0].name}'市民可以欣赏并参与使用大马力摩托车的现代马上枪术对决，以及重型装甲骑士参与的现代模拟战斗。`,
+			"Roman Revivalist": `是一座类似罗马圆形剧场的建筑，拥有由石灰岩建造的格状穹顶。墙壁上覆盖着描绘各种理想化角斗士战斗的马赛克。底部的坑底铺着一层细沙。`,
+			"Neo-Imperialist": `是一个未来主义风格、哥特式室内列表场，拥有可伸缩的天花板和模块化竞技场，用于举办比赛。虽然大多数比赛用于奴隶之间的战斗， ${V.arcologies[0].name}'市民可以欣赏并参与使用大马力摩托车的现代马上枪术对决，以及重型装甲骑士参与的现代模拟战斗。`,
 			"Aztec Revivalist": `是一座大型长方形砖石建筑，既用于中美洲球赛也用于奴隶角斗，以传统阿兹特克风格装饰，层叠的石墙上绘有鲜艳的壁画。`,
-			"Egyptian Revivalist": `is a simple sunken pit with a sand floor and sandstone walls. In the seating area, there are papyriform columns supporting the ceiling while the walls are decorated with hieroglyphic and pictorial frescoes.`,
-			"Edo Revivalist": `is a lush Japanese garden surrounding a pond filled with large, colorful koi. A red wooden footbridge links the garden with the small island that lies in the middle of the pond, which is where the slaves fight.`,
-			"Arabian Revivalist": `is a riad, a symmetrical indoor garden centered around the fighting area. Seating for guests are available under the shade of the flora and the surrounding balconies decorated with complex arabesque.`,
-			"Chinese Revivalist": `is decorated like a traditional Chinese courtyard, with a large open area in the center surrounded by low buildings with brick walls and clay tile roofs. A couple of bronze-cast Chinese guardian lions protect the entrance of the structure.`,
-			"Antebellum Revivalist": `is a richly decorated theater. It is a large, cavernous space with a sandy pit in the center surrounded with tiered seating. An orchestra plays for particularly dramatic fights. The poorest sit near "the gods", 剧院最高的区域，而富裕的市民则可以拥有自己预留的包厢和专属座位。`,
+			"Egyptian Revivalist": `是一个简朴的下沉式坑场，沙地地面，砂岩墙壁。座位区有支撑天花板的纸莎草形柱子，墙壁上装饰着象形文字和图画壁画。`,
+			"Edo Revivalist": `是一座郁郁葱葱的日式庭园，环绕着一座满是硕大艳丽锦鲤的池塘。一座红色木制人行桥将庭园与池塘中央的小岛相连，奴隶们就在那里搏斗。`,
+			"Arabian Revivalist": `是一座里亚德式庭院，对称的室内花园以搏斗区为中心。宾客座位设在植物的荫蔽下，周围的阳台上装饰着繁复的阿拉伯式花纹。`,
+			"Chinese Revivalist": `装饰成传统中式庭院，中央是一大片开阔场地，四周环绕着砖墙黏土瓦顶的低矮建筑。入口处有两只青铜铸造的中国守护狮镇守。`,
+			"Antebellum Revivalist": `是一座装饰华丽的剧院。它是一个宽敞、洞穴般的大空间，中央有一个沙坑，周围是阶梯式座位。一支管弦乐队为特别戏剧性的战斗演奏。最贫穷的人坐在靠近"the gods", 剧院最高的区域，而富裕的市民则可以拥有自己预留的包厢和专属座位。`,
 			"Chattel Religionist": chattelReligionist(),
 			"Degradationist": `是一座大型现代化竞技场，巨大的屏幕被巧妙地安装在各处，让观众能够尽可能清晰地观看角斗士被强暴或肢解的过程。`,
-			"Repopulationist": `is a large, modern stadium with a large open area in the center for the fighters. The bleachers are connected with adjacent birthing areas furnished with wall screens allowing the mothers to enjoy the fight while increasing ${V.arcologies[0].name}'s population.`,
-			"Eugenics": `is a large, modern arena with a large open area in the center for the fighters. The seating area is divided in two to separate the Elite, who own the most comfortable seats with the best views, from the unwashed masses.`,
-			"Asset Expansionist": `is a large, modern arena that has been designed to welcome all of your well-stacked citizens and slaves. The front row is designed to accommodate and reward the most hypertrophied ones.`,
+			"Repopulationist": `是一座大型现代体育场，中央有一大片开阔场地供斗士使用。看台与相邻的分娩区相连，区内配有屏风，让母亲们既能欣赏搏斗，又能增加${V.arcologies[0].name}的人口。`,
+			"Eugenics": `是一座大型现代竞技场，中央有一大片开阔场地供斗士使用。座位区分为两部分，将拥有最舒适座位和最佳视野的精英与普通大众隔开。`,
+			"Asset Expansionist": `是一座大型现代竞技场，旨在接纳所有身材丰满的公民和奴隶。前排专为体格最为夸张肥大者设计，以容纳并奖励他们。`,
 			"Transformation Fetishist": `既是一座建筑与工程上的奇迹，采用一些最新制造的复合材料建成，并配备了尖端技术，可从各个角度记录角斗士的表现。`,
 			"Gender Radicalist": `是一座大型现代化竞技场，为奴隶主提供最佳座位，并在他们脚边为长有阴茎的奴隶设有指定位置。`,
-			"Gender Fundamentalist": `is a large, modern arena with a clear separation between gender. Front seats are reserved for male citizens while the back seats are left for women and slaves.`,
+			"Gender Fundamentalist": `是一座大型现代竞技场，男女区域明确分隔。前排座位留给男性公民，后排座位则留给女性和奴隶。`,
 			"Physical Idealist": `是一座几乎完全由大理石建成的大型现代化竞技场，装饰着气势恢宏的肌肉运动员雕像，它们似乎轻松地支撑着整座建筑。`,
 			"Supremacist": `是一座巨大的竞技场，其装饰旨在颂扬 ${V.arcologies[0].FSSupremacistRace} 历史上的建筑、武术与军事优势。`,
-			"Subjugationist": `是一座大型现代化竞技场，外观看起来像动物园的围栏，在那里 ${V.arcologies[0].name}'s citizens can comfortably watch ${V.arcologies[0].FSSubjugationistRace} subhuman rape${V.seeBestiality ? ` and bestiality` : ``}.`,
+			"Subjugationist": `是一座大型现代化竞技场，外观看起来像动物园的围栏，在那里 ${V.arcologies[0].name}'的市民可以舒适地观看 ${V.arcologies[0].FSSubjugationistRace}亚人强奸${V.seeBestiality ? ` and bestiality` : ``}.`,
 			"Paternalist": `是一座大型现代化竞技场，其座位不仅允许你的公民，也允许仆役奴隶和性奴隶前来观看战斗者搏斗。`,
-			"Pastoralist": `is a large, modern arena${V.dairy > 0 ? ` 与 ${V.dairyName} 管道相连` : ``}. 战斗区域可接收各种数量的低质量体液，使每场战斗更加独特。`,
+			"Pastoralist": `是一个大型的现代竞技场${V.dairy > 0 ? ` 与 ${V.dairyName} 管道相连` : ``}. 战斗区域可接收各种数量的低质量体液，使每场战斗更加独特。`,
 			"Maturity Preferentialist": `是一座大型竞技场，其建筑风格与最早建造的生态建筑群中所建的竞技场相同。`,
 			"Youth Preferentialist": `是一座大型现代化竞技场，经常由最潮流的生态建筑群时装设计师进行装饰。`,
 			"Body Purist": `是一座完全由当地木材和石材建成的大型竞技场，建造时几乎不使用紧固件、绑缚物或粘合剂。`,
 			"Slimness Enthusiast": `是一座由石墨烯和其他轻质材料建成的大型现代竞技场，自然光可照亮建筑的每个角落。`,
-			"Hedonistic": `is both a large, modern arena and a congregation of restaurants. Its many chefs compete as fiercely as the fighters to offer vast quantities of caloric nourishment for the audience.`,
-			"Intellectual Dependency": `is a large, modern arena decorated with simple and cartoonish representation of gladiatorial fights. Phallus-shaped foam bats are given to the easily-bored bimbo slaves while their masters watch the fights in peace.`,
+			"Hedonistic": `既是一座大型现代竞技场，也是一片餐厅聚集地。众多厨师与斗士一样激烈竞争，为观众提供大量高热量美食。`,
+			"Intellectual Dependency": `是一座大型现代竞技场，装饰着简单而卡通化的角斗场面。容易感到无聊的傻妞奴隶会拿到阴茎形状的泡沫棒，而她们的主人则安心观看搏斗。`,
 			"Slave Professionalism": `是一座大型现代竞技场，装饰着持械与徒手格斗姿势的展示，以激励奴隶主训练他们最喜爱的奴隶掌握战斗技能。`,
 			"Petite Admiration": `是一座小巧的现代化竞技场，内部却出奇地宽敞，装饰着小巧狡猾的英雄击败愚蠢巨人的艺术画作。`,
 			"Statuesque Glorification": `是一座巨大的竞技场，从生态建筑的任何一个区域都能看到它，看上去就像一位牧羊人把自己的守护阴影投在羊群般的矮小建筑群上。`,
-			"standard": `is fairly unremarkable – 不过是嵌入一角的一座相当大的圆形露天剧场。 ${V.arcologies[0].name}.`,
+			"standard": `相当普通 – 不过是嵌入一角的一座相当大的圆形露天剧场。${V.arcologies[0].name}.`,
 		};
 
 		const res = FS[V.pit.decoration];
 
 		if (!res) {
-			throw new Error(`Unknown V.pit.decoration value of '${V.pit.decoration}' found in decorations().`);
+			throw new Error(`在 decorations() 中发现未知的 V.pit.decoration 值 '${V.pit.decoration}'。`);
 		}
 
 		return res;
@@ -201,10 +201,10 @@ App.Facilities.Pit.pit = function() {
 		const el = document.createDocumentFragment();
 
 		el.append("被分配到此的奴隶将继续履行日常职责，但每天都会训练一段时间。 ");
-		el.append(`There ${pit.hostedSlaves("trainee") === 1 ? `is` : `are`} currently ${numberWithPluralOne(pit.hostedSlaves("trainee"), "slave")} assigned to train in ${pit.name}.`);
+		el.append(`那里 ${pit.hostedSlaves("trainee") === 1 ? `is` : `are`} currently ${numberWithPluralOne(pit.hostedSlaves("trainee"), "slave")} 被分配到 ${pit.name}.`);
 
 		if (pit.hostedSlaves("trainee") > 0) {
-			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(`Remove all slaves`, () => {
+			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(`移除所有奴隶`, () => {
 				App.Entity.facilities.pit.employees().forEach(slave => removeJob(slave, Job.ARENA));
 
 				App.UI.reload();
@@ -218,10 +218,10 @@ App.Facilities.Pit.pit = function() {
 		const el = document.createDocumentFragment();
 
 		el.append("被分配到此的奴隶将继续履行日常职责，并在周末参加战斗。 ");
-		el.append(`There ${pit.hostedSlaves("fighter") === 1 ? `is` : `are`} currently ${numberWithPluralOne(pit.hostedSlaves("fighter"), "slave")} assigned to fight in ${pit.name}.`);
+		el.append(`There ${pit.hostedSlaves("fighter") === 1 ? `is` : `are`} currently ${numberWithPluralOne(pit.hostedSlaves("fighter"), "slave")} 被分配到 ${pit.name}.`);
 
 		if (pit.hostedSlaves("fighter") > 0) {
-			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(`Cancel all fights`, () => {
+			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(`取消所有战斗`, () => {
 				App.Entity.facilities.pit.employees().forEach(slave => removeJob(slave, Job.PIT));
 
 				App.UI.reload();
@@ -236,14 +236,14 @@ App.Facilities.Pit.pit = function() {
 
 		const options = new App.UI.OptionsGroup();
 
-		options.addOption("Host fights once a week", "active", V.pit)
-			.addValue("Yes", true).on()
+		options.addOption("每周举办一次战斗", "active", V.pit)
+			.addValue("是", true).on()
 			.addValue("不", false).off();
 
-		let option = options.addOption("Audience", "audience", V.pit)
-			.addValue("Closed", "none")
-			.addValue("Free", "free")
-			.addValue("Paid", "paid");
+		let option = options.addOption("观众", "audience", V.pit)
+			.addValue("关闭", "none")
+			.addValue("免费", "free")
+			.addValue("收费", "paid");
 		if (V.pit.audience === "none") {
 			option.addComment(`这里的打斗严格保密。`);
 		} else if (V.pit.audience === "free") {
@@ -252,12 +252,12 @@ App.Facilities.Pit.pit = function() {
 			option.addComment(`这里的打斗需要购票入场。`);
 		}
 
-		options.addOption("Lethal fights", "lethal", V.pit)
-			.addValue("Forbidden", 0).addValue("Allowed", 1).addValue("Always", 2);
+		options.addOption("致命战斗", "lethal", V.pit)
+			.addValue("禁止", 0).addValue("允许", 1).addValue("总是", 2);
 
-		options.addOption("Respect virginities", "virginities", V.pit)
-			.addValue("所有", "all").addValue("Vaginal", "vaginal")
-			.addValue("Anal", "anal").addValue("None", "none");
+		options.addOption("尊重童贞", "virginities", V.pit)
+			.addValue("所有", "all").addValue("阴道", "vaginal")
+			.addValue("肛门", "anal").addValue("无", "none");
 
 		App.UI.DOM.appendNewElement("div", el, options.render(), ['margin-bottom']);
 
@@ -271,7 +271,7 @@ App.Facilities.Pit.pit = function() {
 				value: 0,
 				upgraded: 1,
 				text: "坑周围有一小块观看打斗的空间。",
-				link: "Add some proper stands",
+				link: "添加一些合适的支架",
 				cost: 5000 * V.upgradeMultiplierArcology
 			},
 			{
@@ -303,7 +303,7 @@ App.Facilities.Pit.pit = function() {
 			},
 			{
 				value: 2,
-				text: "Around the pit are various facilities for your slaves to rest and prepare in between fights. High quality equipment is available in multiple store rooms.",
+				text: "搏斗坑周围设有各种设施，供你的奴隶在比赛间隙休息和准备。多间储藏室里备有高品质装备。",
 			}
 		], V.pit)).render());
 		return f;
@@ -312,11 +312,11 @@ App.Facilities.Pit.pit = function() {
 	function arenaSlaves() {
 		const el = document.createDocumentFragment();
 
-		App.UI.DOM.appendNewElement("h2", el, `Slaves`);
+		App.UI.DOM.appendNewElement("h2", el, `奴隶`);
 		const div = document.createElement("div");
 
 		div.append(App.UI.SlaveList.listJFacilitySlaves("trainee", App.Entity.facilities.pit, undefined, false, {
-			assign: "Assign a slave", remove: "Cancel a slave's training", transfer: null
+			assign: "分配奴隶", remove: "取消奴隶的训练", transfer: null
 		}, undefined, deadlinessNote));
 
 		App.UI.DOM.appendNewElement("div", el, div, ['margin-bottom']);
@@ -328,11 +328,11 @@ App.Facilities.Pit.pit = function() {
 	function pitSlaves() {
 		const el = document.createDocumentFragment();
 
-		App.UI.DOM.appendNewElement("h2", el, `Slaves`);
+		App.UI.DOM.appendNewElement("h2", el, `奴隶`);
 		const div = document.createElement("div");
 
 		div.append(App.UI.SlaveList.listJFacilitySlaves("fighter", App.Entity.facilities.pit, passage(), false, {
-			assign: "Schedule a slave to fight", remove: "Cancel a slave's fight", transfer: null
+			assign: "安排奴隶战斗", remove: "取消奴隶的战斗", transfer: null
 		}, undefined, deadlinessNote));
 
 		App.UI.DOM.appendNewElement("div", el, div, ['margin-bottom']);
@@ -354,7 +354,7 @@ App.Facilities.Pit.pit = function() {
 	function rename() {
 		const el = document.createDocumentFragment();
 
-		App.UI.DOM.appendNewElement("h2", el, `Rename`);
+		App.UI.DOM.appendNewElement("h2", el, `重命名`);
 		App.UI.DOM.appendNewElement("div", el, App.Facilities.rename(pit, () => refresh()));
 
 		return el;

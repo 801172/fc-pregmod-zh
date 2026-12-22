@@ -3,7 +3,7 @@ App.Facilities.WardenessSelect = function() {
 
 	if (S.Wardeness) {
 		f.append(`女狱长：${SlaveFullName(S.Wardeness)}，有助于驯服你的囚犯。`);
-		f.append(App.UI.DOM.link("Remove Wardeness", () => {
+		f.append(App.UI.DOM.link("移除女看守", () => {
 			removeJob(S.Wardeness, Job.WARDEN);
 		},
 		[], "Cellblock"

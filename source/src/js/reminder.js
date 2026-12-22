@@ -91,16 +91,16 @@ App.Reminders = (function() {
 				let classes = []; // has to be an array, because makeElement takes no empty strings, but empty arrays.
 				if (entry.week < V.week) {
 					classes = ["red"];
-					week = `${numberWithPluralOne(-(entry.week - V.week), 'week')} 前`;
+					week = `${numberWithPluralOne(-(entry.week - V.week), '周')} 前`;
 					overdue++;
 				} else if (entry.week === V.week) {
 					classes = ["orange"];
-					week = "today";
+					week = "今天";
 				} else {
 					if (entry.week <= V.week + 5) {
 						classes = ["green"];
 					}
-					week = `在${numberWithPluralOne(entry.week - V.week, 'week')}中`;
+					week = `在${numberWithPluralOne(entry.week - V.week, '周')}中`;
 				}
 				const div = document.createElement("div");
 				div.append(entry.message, " ", App.UI.DOM.makeElement("span", week.toString(), classes));
@@ -114,17 +114,17 @@ App.Reminders = (function() {
 							}
 						})
 						: SlaveFullName(slave);
-					div.append(" (for ", slaveName, ")");
+					div.append("（", slaveName, "）");
 				}
-				div.append(" ", App.UI.DOM.link("Clear", clearEntry, [entry]));
+				div.append(" ", App.UI.DOM.link("清除", clearEntry, [entry]));
 				outerSpan.append(div);
 			});
 
 		if (overdue > 0) {
-			outerSpan.append(App.UI.DOM.makeElement("div", App.UI.DOM.link("Clear overdue", clearOverdue)));
+			outerSpan.append(App.UI.DOM.makeElement("div", App.UI.DOM.link("清除逾期", clearOverdue)));
 		}
 		if (any) {
-			outerSpan.append(App.UI.DOM.makeElement("div", App.UI.DOM.link("Clear all", clearAll)));
+			outerSpan.append(App.UI.DOM.makeElement("div", App.UI.DOM.link("全部清除", clearAll)));
 		}
 
 		return outerSpan;
@@ -146,9 +146,9 @@ App.Reminders = (function() {
 			App.UI.DOM.makeTextBox(selectedText, v => {
 				entry = v;
 			}),
-			" in ", App.UI.DOM.makeTextBox(0, v => {
+			" 在 ", App.UI.DOM.makeTextBox(0, v => {
 				week = v;
-			}, true), " weeks.",
+			}, true), " 周后。",
 			" ", App.UI.DOM.link("添加", () => {
 				if (add(entry, V.week + week, category, slaveID)) {
 					refreshActive();
@@ -178,14 +178,14 @@ App.Reminders = (function() {
 		}
 		activeViewRefreshers.push(() => fullDisplay(link, displayDiv));
 
-		displayDiv.append(App.UI.DOM.makeElement("h2", "Reminders"));
+		displayDiv.append(App.UI.DOM.makeElement("h2", "提醒"));
 
 		const listEl = list({link});
 		if (listEl !== null) {
 			displayDiv.append(App.UI.DOM.makeElement("p", listEl, "indent"));
 		}
 
-		displayDiv.append(App.UI.DOM.makeElement("h3", "Add new"));
+		displayDiv.append(App.UI.DOM.makeElement("h3", "新增"));
 		displayDiv.append(App.UI.DOM.makeElement("p", addField(undefined, undefined, selectedText)));
 
 		return displayDiv;
@@ -208,14 +208,14 @@ App.Reminders = (function() {
 		}
 		activeViewRefreshers.push(() => slaveDisplay(slaveID, displayDiv));
 
-		displayDiv.append(App.UI.DOM.makeElement("h2", `Reminders for ${SlaveFullName(getSlave(slaveID))}`));
+		displayDiv.append(App.UI.DOM.makeElement("h2", `${SlaveFullName(getSlave(slaveID))}的提醒`));
 
 		const listEl = list({filter: e => e.slaveID === slaveID});
 		if (listEl !== null) {
 			displayDiv.append(App.UI.DOM.makeElement("p", listEl, "indent"));
 		}
 
-		displayDiv.append(App.UI.DOM.makeElement("h3", "Add new"));
+		displayDiv.append(App.UI.DOM.makeElement("h3", "新增"));
 		displayDiv.append(App.UI.DOM.makeElement("p", addField("slave", slaveID, selectedText)));
 
 		return displayDiv;
@@ -273,8 +273,8 @@ App.Reminders = (function() {
 		};
 		document.addEventListener('selectionchange', (e)=>{
 			if (V.remindersFromTextSelection === 0) { return; }
-			// console.log("Archor node - ", window.getSelection().anchorNode.parentElement);
-			// console.log("Focus Node - ", window.getSelection().toString());
+			// console.log("锚点节点 - ", window.getSelection().anchorNode.parentElement);
+			// console.log("聚焦节点 - ", window.getSelection().toString());
 			// text selected inside an input (e.g. while renaming something) is not page text
 			const active = document.activeElement;
 			const editing = active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement;

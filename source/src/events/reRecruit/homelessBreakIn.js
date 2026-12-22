@@ -11,7 +11,7 @@ App.Events.recHomelessBreakIn = class recHomelessBreakIn extends App.Events.Base
 	}
 
 	get eventName() {
-		return "Homeless Break-in";
+		return "无家可归者闯入";
 	}
 
 	execute(node) {
@@ -22,7 +22,7 @@ App.Events.recHomelessBreakIn = class recHomelessBreakIn extends App.Events.Base
 		} = getPronouns(slave);
 		let r = [];
 
-		r.push(`清晨时分，你在桌前处理一些关于你的生态建筑住房状况的经济报告时，偶然注意到一条不同寻常的通知。原来，一家颇为时髦的餐厅的厨师们醒来后发现后门大敞着。这件事本来不会引起任何人的兴趣，只不过他们的大量库存被几个投机取巧的无家可归居民彻底糟蹋了。`);
+		r.push(`清晨时分，你伏在桌前，翻阅着关于你所居住的生态建筑中住房状况的经济报告，忽然瞥见一条异常的通知。原来，一家颇受欢迎的餐厅的厨师们在清晨醒来后，发现后门竟被粗暴地踢开，门轴发出刺耳的摩擦声。这本不该引起任何人的注意，除非他们发现大量的食材——整排整排的肉类、新鲜的蔬菜和珍贵的调味品——被一群衣衫褴褛的流浪者彻底糟蹋，血迹斑斑的地板上还散落着撕碎的包装袋和被践踏的肉块，空气中弥漫着腐败与污秽的气味。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`大多数闯入者都足够聪明，不仅能在潜入途中避开怀疑，还能在黎明前溜走，唯一的例外是其中一个人，被发现时正躺在一堆吃了一半的豪华菜肴中间，巨大的肚子与${his}瘦削的身形形成鲜明对比。`);
@@ -41,11 +41,11 @@ App.Events.recHomelessBreakIn = class recHomelessBreakIn extends App.Events.Base
 		const cost = slaveCost(slave) - contractCost - 1000; // -1000 just for homeless peep :(
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		App.Events.addResponses(node, responses);
 
 		function enslave() {

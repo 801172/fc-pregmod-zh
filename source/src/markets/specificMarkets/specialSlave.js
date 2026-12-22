@@ -2,7 +2,7 @@
  * Displays the UI for special/hero slave market, slaves that are from the Hero Slaves database.
  * @returns {Node}
  */
-App.Markets["Special Slave"] = function() {
+App.Markets["特殊奴隶"] = function() {
 	const el = document.createElement("p");
 	let p;
 	let heroSlaves = App.Utils.buildHeroArray();
@@ -22,7 +22,7 @@ App.Markets["Special Slave"] = function() {
 			}
 		)
 	);
-	App.UI.DOM.appendNewElement("span", p, ` Costs ${cashFormat(1000)}`, "note");
+	App.UI.DOM.appendNewElement("span", p, ` 花费 ${cashFormat(1000)}`, "note");
 	el.append(p);
 
 	// The slave chosen, randomly or otherwise
@@ -107,7 +107,7 @@ App.Markets["Special Slave"] = function() {
 					el,
 					App.UI.DOM.disabledLink(
 						`以 ${cashFormat(totalCost)} 全部买下`,
-						[`Cannot afford`]
+						[`无法负担`]
 					)
 				);
 			}

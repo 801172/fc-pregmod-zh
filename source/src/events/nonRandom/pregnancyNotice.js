@@ -136,7 +136,7 @@ App.Events.PregnancyNotice.setFetusDefaults = (mother) => {
 			} else if (mother.pregNoticeDefault === "nothing") {
 				fetus.noticeData.fate = "nothing";
 			} else {
-				console.error(`Unhandled slave.pregNoticeDefault of "${mother.pregNoticeDefault}"`);
+				console.error(`未处理的奴隶.pregNoticeDefault of "${mother.pregNoticeDefault}"`);
 			}
 		});
 	}
@@ -205,7 +205,7 @@ App.Events.PregnancyNotice.createAccordion = (titleContent, titleNote = undefine
  * @returns {HTMLDivElement}
  */
 App.Events.PregnancyNotice.options = (mother, inPregnancyNotice = false, existingDiv = undefined, state = undefined) => {
-	let text = inPregnancyNotice ? "Options" : "Pregnancy Notice Options";
+	let text = inPregnancyNotice ? "Options" : "怀孕通知选项";
 	let mainDiv = existingDiv ?? App.UI.DOM.makeElement("div");
 	mainDiv.innerHTML = ""; // clear it if it is an existing div
 	state = state ?? {
@@ -220,22 +220,22 @@ App.Events.PregnancyNotice.options = (mother, inPregnancyNotice = false, existin
 		option.addComment("这些选项在每个奴隶的“规则”选项卡中也可用。");
 	}
 	if (state.open === true) {
-		option.addValue(`Close ${text}`, false)
+		option.addValue(`关闭 ${text}`, false)
 			.addCallback(() => {
 				state.open = false;
 				App.Events.PregnancyNotice.options(mother, inPregnancyNotice, mainDiv, state);
 			});
 		option = options.addOption("该奴隶的子女的默认操作是", "pregNoticeDefault", mother)
-			.addValue("No default", "none")
-			.addValue("Do Nothing", "nothing")
+			.addValue("无默认", "none")
+			.addValue("什么都不做", "nothing")
 			.addValue("送往孵化器", "incubator")
-			.addValue("Send to the nursery", "nursery");
+			.addValue("送到育儿室", "nursery");
 		if (["incubator", "nursery"].includes(mother.pregNoticeDefault)) {
 			option.addComment("如果空间不足，那么这将回退为不执行任何操作。");
 		}
 		option = options.addOption("这名奴隶周末的怀孕通知为", "pregNoticeBypass", mother)
-			.addValue("Enabled", false).on()
-			.addValue("Disabled", true).off();
+			.addValue("已启用", false).on()
+			.addValue("已禁用", true).off();
 		if (mother.pregNoticeBypass === true) {
 			option.addComment("上述默认操作仍会执行，但不会显示通知。");
 		}
@@ -282,12 +282,12 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 	if (motherIsPC) {
 		motherDiv.append(App.UI.DOM.makeElement(
 			"div",
-			`You are pregnant with ${num(totalBabyCount)} ${(totalBabyCount === 1) ? "baby": "babies"}.`),
+			`你怀有 ${num(totalBabyCount)} 个${(totalBabyCount === 1) ? "baby": "babies"}。`),
 		);
 		if (totalBabyCount !== fetuses.length) {
 			motherDiv.append(App.UI.DOM.makeElement(
 				"div",
-				` ${num(fetuses.length)} of them are listed below.`),
+				` 其中 ${num(fetuses.length)} 个列于下方。`),
 			);
 		}
 	} else {
@@ -297,19 +297,19 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			motherDiv.append(` (ID: ${mother.ID})`);
 		}
 		if (motherIsNew) {
-			motherDiv.append(` was acquired this week and`);
+			motherDiv.append(` 于本周被收购，并且`);
 		}
-		motherDiv.append(` is pregnant with ${num(totalBabyCount)} ${(totalBabyCount === 1) ? "baby": "babies"}.`);
+		motherDiv.append(` ${num(totalBabyCount)} ${(totalBabyCount === 1) ? "baby": "babies"} 正在怀孕。`);
 		if (totalBabyCount !== fetuses.length) {
-			motherDiv.append(` ${num(fetuses.length)} of them are listed below.`);
+			motherDiv.append(` 其中 ${num(fetuses.length)} 个列于下方。`);
 		}
-		motherDiv.append(App.UI.DOM.makeElement("div", `${pronounsForSlaveProp(mother, mother.origin)}`));
+		motherDiv.append(App.UI.DOM.makeElement("div", `${pronounsForSlaveProp(mother, originCn(mother.origin))}`));
 	}
 	const transplantedBabyCount = mother.womb.filter((fetus) => (fetus.motherID !== mother.ID)).length;
 	if (transplantedBabyCount !== 0) {
 		motherDiv.append(App.UI.DOM.makeElement(
 			"div",
-			`${num(transplantedBabyCount)} of them ${(transplantedBabyCount === 1) ? "was": "are"} transplanted.`),
+			`其中 ${num(transplantedBabyCount)} 个${(transplantedBabyCount === 1) ? "was": "are"}移植。`),
 		);
 	}
 	// TODO:@franklygeorge list out each group of babies and how old they are (See how the slave description does it for superfetation)
@@ -328,7 +328,7 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			let unprocessedFetusNames = unprocessedFetuses.map((fetus) => (fetus.genetics.name));
 			let terminatableFetuses = unprocessedFetuses.filter((fetus) => (mother.womb.indexOf(fetus) !== -1) && canTerminateFetus(mother, fetus));
 			let transplantableFetuses = unprocessedFetuses.filter((fetus) => canTransplantFetus(mother, fetus) === 1);
-			unprocessedDiv.append(`${toSentence(unprocessedFetusNames, ", ", " and ")} ${(unprocessedFetuses.length === 1) ? "has": "have"} not been processed yet.`);
+			unprocessedDiv.append(`${toSentence(unprocessedFetusNames, ", ", " and ")} ${(unprocessedFetuses.length === 1) ? "has": "have"} 尚未处理。`);
 			if (V.pregnancyNotice.nextLockout === true) {
 				V.nextButton = " ";
 			} else {
@@ -373,10 +373,10 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			});
 			let bulkOption = bulkOptions.addOption("将所有未处理的更改为：", "choice", bulkChoice);
 			if (App.Events.PregnancyNotice.unreservedTanks() >= unprocessedFetuses.length) {
-				bulkOption.addValue(`Reserve ${incubatorName} tanks`, "incubator");
+				bulkOption.addValue(`预留 ${incubatorName} 个培养槽`, "incubator");
 			}
 			if (App.Events.PregnancyNotice.unreservedCribs() >= unprocessedFetuses.length) {
-				bulkOption.addValue(`Reserve ${nurseryName} cribs`, "nursery");
+				bulkOption.addValue(`预留 ${nurseryName} 张婴儿床`, "nursery");
 			}
 			if (unprocessedFetuses.filter((fetus) => fetus.age === 2).length !== 0) {
 				bulkOption.addValue(`${num(4)}周后再来问我`, "wait");
@@ -385,12 +385,12 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 				bulkOption.addValue("在第35周再来问我", "lateWait");
 			}
 			if (transplantableFetuses.length !== 0) {
-				bulkOption.addValue("Transplant fetuses", "transplant");
+				bulkOption.addValue("移植胎儿", "transplant");
 			}
 			if (terminatableFetuses.length !== 0) {
-				bulkOption.addValue("Terminate fetuses", "terminate");
+				bulkOption.addValue("终止胎儿", "terminate");
 			}
-			bulkOption.addValue("Do nothing", "nothing");
+			bulkOption.addValue("什么都不做", "nothing");
 
 			unprocessedDiv.append(bulkOptions.render());
 		}
@@ -482,8 +482,8 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 				intro.push(`现在还太早，无法知道父亲${(cheating === true) ? " (" + fatherName + ")" : ""}是谁。`);
 			} else {
 				if (fatherIsPC) {
-					intro.push(`you are the father.`);
-					noteSpanContent += "; Father: 你";
+					intro.push(`你是父亲。`);
+					noteSpanContent += "; 父亲：你";
 				} else if (father === "unknown") {
 					intro.push(" 父亲不详。");
 					noteSpanContent += "; Father: Unknown";
@@ -492,7 +492,7 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 						// @ts-ignore
 						(typeof father === "string") ? father: App.SlaveAssignment.saSlaveName(father),
 						(fetus.fatherID === SID.ELITE || fetus.fatherID === SID.LAB) ? "are": "is",
-						`the father.`
+						`父亲。`
 					);
 					noteSpanContent += `; Father ${(typeof father === "string") ? father: SlaveFullName(father)}`;
 				}
@@ -520,7 +520,7 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 		}
 
 		if (twins) {
-			intro.push(`The child is twins with ${toSentence(twins.map((tFetus) => tFetus.genetics.name), ", ", ", and ")}.`);
+			intro.push(`这个孩子与${toSentence(twins.map((tFetus) => tFetus.genetics.name), ", ", ", and ")}是双胞胎。`);
 		}
 
 		intro.toParagraph();
@@ -539,7 +539,7 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 					fetusInfo(fetus, noteSpan);
 				});
 				rerollChild.addOption("", "do", {do: false})
-					.addValue("Reroll child traits", true);
+					.addValue("重掷儿童特质", true);
 				intro.push(rerollChild.render());
 				intro.toParagraph();
 			}
@@ -566,8 +566,8 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 
 			if (V.showScores !== 0) {
 				intro.push(`目前，${he} 有一个`);
-				intro.push(App.UI.DOM.makeElement("span", `attractiveness score`, ["pink", "bold"]));
-				intro.push(App.UI.DOM.makeElement("span", `of`, ["pink"]));
+				intro.push(App.UI.DOM.makeElement("span", `吸引力评分`, ["pink", "bold"]));
+				intro.push(App.UI.DOM.makeElement("span", `的`, ["pink"]));
 				intro.push(BeautyTooltip(fakeChild));
 				intro.toParagraph();
 			}
@@ -584,7 +584,7 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 
 			intro.push(App.Desc.ears(fakeChild));
 			// hair
-			intro.push(`${His} hair is`);
+			intro.push(`${His} 的头发是`);
 			if (fakeChild.hColor !== fakeChild.eyebrowHColor) {
 				intro.push(`${fakeChild.hColor}，带着 ${fakeChild.eyebrowHColor} 的眉毛。`);
 			} else {
@@ -642,18 +642,18 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			fetusInfo(fetus, noteSpan);
 		});
 		// let the cheaters change things to their liking
-		cheatOption = cheatOptions.addOption(`Name: ${genes.name}`, "name", genes);
+		cheatOption = cheatOptions.addOption(`姓名：${genes.name}`, "name", genes);
 		cheatOption.showTextBox();
-		cheatOption = cheatOptions.addOption(`Surname: ${genes.surname}`, "surname", genes);
+		cheatOption = cheatOptions.addOption(`姓氏：${genes.surname}`, "surname", genes);
 		cheatOption.showTextBox();
-		cheatOption = cheatOptions.addOption(`Gender: ${geneToGender(genes.gender, {keepKaryotype: true, lowercase: false})}`, "gender", genes);
-		cheatOption.addValue("Female", "XX");
-		cheatOption.addValue("Male", "XY");
+		cheatOption = cheatOptions.addOption(`性别：${geneToGender(genes.gender, {keepKaryotype: true, lowercase: false})}`, "gender", genes);
+		cheatOption.addValue("女性", "XX");
+		cheatOption.addValue("男性", "XY");
 		cheatOption = cheatOptions.addOption(`父亲姓名：${(genes.fatherName) ? genes.fatherName : `name not registered`}; ID: ${genes.father}`, "father", genes);
 		cheatOption.showTextBox(); // TODO:@franklygeorge dropdown slave selectors (Also apply this to analyzePregnancy and the cheat genetic editor)
 		cheatOption = cheatOptions.addOption(`母亲名字：${(genes.motherName) ? genes.motherName : `name not registered`}; ID: ${genes.mother}`, "mother", genes);
 		cheatOption.showTextBox(); // TODO:@franklygeorge dropdown slave selectors (Also apply this to analyzePregnancy and the cheat genetic editor)
-		cheatOption = cheatOptions.addOption(`Nationality: ${genes.nationality}`, "nationality", genes);
+		cheatOption = cheatOptions.addOption(`国籍：${genes.nationality}`, "nationality", genes);
 		cheatOption.showTextBox();
 		if (V.seeRace === 1) {
 			cheatOption = cheatOptions.addOption(`种族：${capFirstChar(genes.race)}`, "race", genes);
@@ -689,11 +689,11 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			.addValue("bushy");
 		cheatOption = cheatOptions.addOption(`标记：${capFirstChar(genes.markings)}`, "markings", genes);
 		cheatOption.addValueList([
-			["None", "none"],
-			["Freckles", "freckles"],
-			["Heavily freckled", "heavily freckled"],
-			["Beauty mark", "beauty mark"],
-			["Birthmark", "birthmark"],
+			["无", "none"],
+			["雀斑", "freckles"],
+			["满脸雀斑", "heavily freckled"],
+			["beauty mark", "美人痣"],
+			["胎记", "birthmark"],
 		]);
 		cheatOption = cheatOptions.addOption(`近亲繁殖系数：${genes.inbreedingCoeff}`, "inbreedingCoeff", genes);
 		cheatOption.showTextBox();
@@ -728,19 +728,19 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			});
 		}
 		if (canTransplant !== 0) {
-			fetusOption.addValue("Transplant Fetus", "transplant", () => {
+			fetusOption.addValue("移植胎儿", "transplant", () => {
 				fetus.reserve = "";
 			});
 		}
 		if (canTerminate) {
-			fetusOption.addValue("Terminate Fetus", "terminate", () => {
+			fetusOption.addValue("终止妊娠", "terminate", () => {
 				fetus.reserve = "";
 			});
 		}
-		fetusOption.addValue("Do nothing", "nothing", () => {
+		fetusOption.addValue("什么都不做", "nothing", () => {
 			fetus.reserve = "";
 		});
-		fetusOption.addValue("Undecided", "undecided", () => {
+		fetusOption.addValue("未决定", "undecided", () => {
 			fetus.reserve = "";
 		});
 
@@ -813,11 +813,11 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			options.customRefresh(() => {
 				terminateFetus(mother, fetus);
 				let jDiv = $(`#胎儿-id-${fetus.ID}`);
-				jDiv.empty().append("Fetus terminated");
+				jDiv.empty().append("胎儿终止");
 				updateProcessed();
 			});
 			options.addOption("", "do", {do: false})
-				.addValue("Terminate", true);
+				.addValue("终止", true);
 			fetusDiv.append(options.render());
 		}
 
@@ -825,7 +825,7 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			if (canTransplant === -1) {
 				let originalMother = (fetus.motherID === SID.PC) ? V.PC : getSlave(fetus.motherID);
 				// @ts-expect-error PlayerState not assignable to SlaveState
-				const popup = (originalMother.ID === SID.PC) ? App.UI.DOM.makeElement("div", "yourself"): App.UI.DOM.slaveDescriptionDialog(originalMother, SlaveFullName(originalMother));
+				const popup = (originalMother.ID === SID.PC) ? App.UI.DOM.makeElement("div", "你自己"): App.UI.DOM.slaveDescriptionDialog(originalMother, SlaveFullName(originalMother));
 				popup.classList.add("slave-name", "bold");
 				App.UI.DOM.appendNewElement("span", fetusDiv, `胎儿无法移植，因为它已经被移植过了。原来的母亲是 `);
 				App.UI.DOM.appendNewElement("span", fetusDiv, popup);
@@ -838,7 +838,7 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 
 		if (cheating) {
 			let cheatingAccordion = App.Events.PregnancyNotice.createAccordion(
-				"Cheat Menu",
+				"作弊菜单",
 				"",
 				fetus.noticeData.cheatAccordionCollapsed,
 			);
@@ -858,7 +858,7 @@ App.Events.PregnancyNotice.Event = (node, mother) => {
 			attrObserver.observe(cheatingAccordion.noteSpan.parentElement, {attributes: true});
 
 			cheatingAccordion.contentDiv.append(cheatOptions.render());
-			App.UI.DOM.appendNewElement("h4", cheatingAccordion.contentDiv, "Genetic quirks");
+			App.UI.DOM.appendNewElement("h4", cheatingAccordion.contentDiv, "基因异常");
 			cheatingAccordion.contentDiv.append(App.UI.SlaveInteract.geneticQuirks(
 				fetus.genetics,
 				true,

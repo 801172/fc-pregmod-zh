@@ -15,7 +15,7 @@ App.UI.prostheticsConfig = function(slave) {
 
 	const fragment = document.createDocumentFragment();
 
-	App.UI.DOM.appendNewElement("h1", fragment, "Prosthetic Configuration");
+	App.UI.DOM.appendNewElement("h1", fragment, "Prosthetics Configuration");
 	const introP = App.UI.DOM.makeElement("p", "这个房间沿墙排满架子和柜子；要不是中央摆着检查台，很容易被误认为储藏室。", "scene-intro");
 
 	if (hasBothLegs(slave)) {
@@ -44,7 +44,7 @@ App.UI.prostheticsConfig = function(slave) {
 		const f = document.createDocumentFragment();
 
 		if (hasAnyCyberneticEyes(slave)) {
-			App.UI.DOM.appendNewElement("h2", f, "Eyes");
+			App.UI.DOM.appendNewElement("h2", f, "眼睛");
 			const p = document.createElement("p");
 
 			p.append(`${He}已安装${hasBothCyberneticEyes(slave) ? "ocular implants" : "an ocular implant"}。你可以更改${hasBothCyberneticEyes(slave) ? "their" : "its"}的设置：`);
@@ -56,11 +56,11 @@ App.UI.prostheticsConfig = function(slave) {
 			let blur = 0;
 			let off = 0;
 			if (getLeftEyeType(slave) === 3) {
-				App.UI.DOM.appendNewElement("div", eyeContainer, "Left:");
+				App.UI.DOM.appendNewElement("div", eyeContainer, "左侧：");
 				let div = document.createElement("div");
 				if (getLeftEyeVision(slave) !== 2) {
 					on++;
-					div.append(App.UI.DOM.passageLink("[ON]", "Prosthetics Configuration", () => eyeSurgery(slave, "left", "fix")));
+					div.append(App.UI.DOM.passageLink("[开启]", "Prosthetics Configuration", () => eyeSurgery(slave, "left", "fix")));
 				} else {
 					div.append("[ON]");
 				}
@@ -69,7 +69,7 @@ App.UI.prostheticsConfig = function(slave) {
 
 				if (getLeftEyeVision(slave) !== 1) {
 					blur++;
-					div.append(App.UI.DOM.passageLink("[BLUR]", "Prosthetics Configuration", () => eyeSurgery(slave, "left", "blur")));
+					div.append(App.UI.DOM.passageLink("[模糊]", "Prosthetics Configuration", () => eyeSurgery(slave, "left", "blur")));
 				} else {
 					div.append("[BLUR]");
 				}
@@ -77,18 +77,18 @@ App.UI.prostheticsConfig = function(slave) {
 				div = document.createElement("div");
 				if (getLeftEyeVision(slave) !== 0) {
 					off++;
-					div.append(App.UI.DOM.passageLink("[OFF]", "Prosthetics Configuration", () => eyeSurgery(slave, "left", "blind")));
+					div.append(App.UI.DOM.passageLink("[关闭]", "Prosthetics Configuration", () => eyeSurgery(slave, "left", "blind")));
 				} else {
 					div.append("[OFF]");
 				}
 				eyeContainer.append(div);
 			}
 			if (getRightEyeType(slave) === 3) {
-				App.UI.DOM.appendNewElement("div", eyeContainer, "Right:");
+				App.UI.DOM.appendNewElement("div", eyeContainer, "右：");
 				let div = document.createElement("div");
 				if (getRightEyeVision(slave) !== 2) {
 					on++;
-					div.append(App.UI.DOM.passageLink("[ON]", "Prosthetics Configuration", () => eyeSurgery(slave, "right", "fix")));
+					div.append(App.UI.DOM.passageLink("[开启]", "Prosthetics Configuration", () => eyeSurgery(slave, "right", "fix")));
 				} else {
 					div.append("[ON]");
 				}
@@ -97,7 +97,7 @@ App.UI.prostheticsConfig = function(slave) {
 
 				if (getRightEyeVision(slave) !== 1) {
 					blur++;
-					div.append(App.UI.DOM.passageLink("[BLUR]", "Prosthetics Configuration", () => eyeSurgery(slave, "right", "blur")));
+					div.append(App.UI.DOM.passageLink("[模糊]", "Prosthetics Configuration", () => eyeSurgery(slave, "right", "blur")));
 				} else {
 					div.append("[BLUR]");
 				}
@@ -105,7 +105,7 @@ App.UI.prostheticsConfig = function(slave) {
 				div = document.createElement("div");
 				if (getRightEyeVision(slave) !== 0) {
 					off++;
-					div.append(App.UI.DOM.passageLink("[OFF]", "Prosthetics Configuration", () => eyeSurgery(slave, "right", "blind")));
+					div.append(App.UI.DOM.passageLink("[关闭]", "Prosthetics Configuration", () => eyeSurgery(slave, "right", "blind")));
 				} else {
 					div.append("[OFF]");
 				}
@@ -115,7 +115,7 @@ App.UI.prostheticsConfig = function(slave) {
 				App.UI.DOM.appendNewElement("div", eyeContainer, "二者:");
 				let div = document.createElement("div");
 				if (on > 0) {
-					div.append(App.UI.DOM.passageLink("[ON]", "Prosthetics Configuration", () => eyeSurgery(slave, "both", "fix")));
+					div.append(App.UI.DOM.passageLink("[开启]", "Prosthetics Configuration", () => eyeSurgery(slave, "both", "fix")));
 				} else {
 					div.append("[ON]");
 				}
@@ -123,14 +123,14 @@ App.UI.prostheticsConfig = function(slave) {
 				div = document.createElement("div");
 
 				if (blur > 0) {
-					div.append(App.UI.DOM.passageLink("[BLUR]", "Prosthetics Configuration", () => eyeSurgery(slave, "both", "blur")));
+					div.append(App.UI.DOM.passageLink("[模糊]", "Prosthetics Configuration", () => eyeSurgery(slave, "both", "blur")));
 				} else {
 					div.append("[BLUR]");
 				}
 				eyeContainer.append(div);
 				div = document.createElement("div");
 				if (off > 0) {
-					div.append(App.UI.DOM.passageLink("[OFF]", "Prosthetics Configuration", () => eyeSurgery(slave, "both", "blind")));
+					div.append(App.UI.DOM.passageLink("[关闭]", "Prosthetics Configuration", () => eyeSurgery(slave, "both", "blind")));
 				} else {
 					div.append("[OFF]");
 				}
@@ -139,7 +139,7 @@ App.UI.prostheticsConfig = function(slave) {
 			p.append(eyeContainer);
 
 			const colorDiv = document.createElement("div");
-			colorDiv.append(`${He}有${App.Desc.eyesColor(slave)}。要更改${his}的眼睛颜色，请前往 `, App.UI.DOM.passageLink("auto salon", "Salon"), ".");
+			colorDiv.append(`${He}有${App.Desc.eyesColor(slave)}。要更改${his}的眼睛颜色，请前往 `, App.UI.DOM.passageLink("自动沙龙", "Salon"), ".");
 			p.append(colorDiv);
 
 			f.append(p);
@@ -153,7 +153,7 @@ App.UI.prostheticsConfig = function(slave) {
 	function ears() {
 		const f = document.createDocumentFragment();
 		if (slave.earImplant === 1) {
-			App.UI.DOM.appendNewElement("h2", f, "Ears");
+			App.UI.DOM.appendNewElement("h2", f, "耳朵");
 
 			const p = document.createElement("p");
 			p.append(`${He} 安装了人工耳蜗。`);
@@ -167,19 +167,19 @@ App.UI.prostheticsConfig = function(slave) {
 
 			const links = [];
 			if (slave.hears !== 0) {
-				links.push(App.UI.DOM.passageLink("Restore hearing", "Prosthetics Configuration", () => {
+				links.push(App.UI.DOM.passageLink("恢复听力", "Prosthetics Configuration", () => {
 					slave.hears = 0;
 					V.temp.prostheticsConfig = "hearing";
 				}));
 			}
 			if (slave.hears !== -1) {
-				links.push(App.UI.DOM.passageLink("Muffle hearing", "Prosthetics Configuration", () => {
+				links.push(App.UI.DOM.passageLink("阻隔听力", "Prosthetics Configuration", () => {
 					slave.hears = -1;
 					V.temp.prostheticsConfig = "hearing";
 				}));
 			}
 			if (slave.hears !== -2) {
-				links.push(App.UI.DOM.passageLink("Disable", "Prosthetics Configuration", () => {
+				links.push(App.UI.DOM.passageLink("禁用", "Prosthetics Configuration", () => {
 					slave.hears = -2;
 					V.temp.prostheticsConfig = "hearing";
 				}));
@@ -198,11 +198,11 @@ App.UI.prostheticsConfig = function(slave) {
 		const f = document.createDocumentFragment();
 
 		if (slave.electrolarynx === 1) {
-			App.UI.DOM.appendNewElement("h2", f, "Voice");
+			App.UI.DOM.appendNewElement("h2", f, "声音");
 			const p = document.createElement("p");
 			p.append(`${He} 安装了电子喉。`);
 			if (slave.voice === 0) {
-				p.append("It is turned off.");
+				p.append("已关闭。");
 			} else if (slave.voice === 1) {
 				p.append(`它被设为“低沉嗓音”模式。`);
 			} else if (slave.voice === 2) {
@@ -213,25 +213,25 @@ App.UI.prostheticsConfig = function(slave) {
 
 			const links = [];
 			if (slave.voice !== 0) {
-				links.push(App.UI.DOM.passageLink("Disable", "Prosthetics Configuration", () => {
+				links.push(App.UI.DOM.passageLink("禁用", "Prosthetics Configuration", () => {
 					slave.voice = 0;
 					V.temp.prostheticsConfig = "voice";
 				}));
 			}
 			if (slave.voice !== 1) {
-				links.push(App.UI.DOM.passageLink("Deep voice setting", "Prosthetics Configuration", () => {
+				links.push(App.UI.DOM.passageLink("低沉嗓音设置", "Prosthetics Configuration", () => {
 					slave.voice = 1;
 					V.temp.prostheticsConfig = "voice";
 				}));
 			}
 			if (slave.voice !== 2) {
-				links.push(App.UI.DOM.passageLink("Standard voice setting", "Prosthetics Configuration", () => {
+				links.push(App.UI.DOM.passageLink("标准嗓音设置", "Prosthetics Configuration", () => {
 					slave.voice = 2;
 					V.temp.prostheticsConfig = "voice";
 				}));
 			}
 			if (slave.voice !== 3) {
-				links.push(App.UI.DOM.passageLink("High voice setting", "Prosthetics Configuration", () => {
+				links.push(App.UI.DOM.passageLink("高亢嗓音设置", "Prosthetics Configuration", () => {
 					slave.voice = 3;
 					V.temp.prostheticsConfig = "voice";
 				}));
@@ -248,7 +248,7 @@ App.UI.prostheticsConfig = function(slave) {
 	 */
 	function limbs() {
 		const f = document.createDocumentFragment();
-		App.UI.DOM.appendNewElement("h2", f, "Limbs");
+		App.UI.DOM.appendNewElement("h2", f, "四肢");
 
 		App.UI.DOM.appendNewElement("p", f, App.Medicine.Limbs.selector(slave, App.Medicine.Limbs.currentLimbs(slave)));
 
@@ -260,7 +260,7 @@ App.UI.prostheticsConfig = function(slave) {
 	 */
 	function tail() {
 		const f = document.createDocumentFragment();
-		App.UI.DOM.appendNewElement("h2", f, "Tail");
+		App.UI.DOM.appendNewElement("h2", f, "尾巴");
 
 		const p = document.createElement("p");
 
@@ -277,21 +277,21 @@ App.UI.prostheticsConfig = function(slave) {
 				}
 				const links = [];
 				if (isProstheticAvailable(slave, "combatT") && slave.fuckdoll === 0) {
-					links.push(App.UI.DOM.passageLink("Attach Combat Tail", "Prosthetics Configuration", () => {
+					links.push(App.UI.DOM.passageLink("安装战斗尾", "Prosthetics Configuration", () => {
 						V.temp.prostheticsConfig = "attachTail";
 						slave.tail = "combat";
 						slave.tailColor = "jet black";
 					}));
 				}
 				if (isProstheticAvailable(slave, "combatT2") && slave.fuckdoll === 0) {
-					links.push(App.UI.DOM.passageLink("Attach Combat Tail Scorpio", "Prosthetics Configuration", () => {
+					links.push(App.UI.DOM.passageLink("安装天蝎战斗尾", "Prosthetics Configuration", () => {
 						V.temp.prostheticsConfig = "attachTail";
 						slave.tail = "stinger";
 						slave.tailColor = "purple";
 					}));
 				}
 				if (isProstheticAvailable(slave, "sexT")) {
-					links.push(App.UI.DOM.passageLink("Attach Pleasure Tail", "Prosthetics Configuration", () => {
+					links.push(App.UI.DOM.passageLink("安装快感尾", "Prosthetics Configuration", () => {
 						V.temp.prostheticsConfig = "attachTail";
 						slave.tail = "sex";
 						slave.tailColor = "pink";
@@ -301,7 +301,7 @@ App.UI.prostheticsConfig = function(slave) {
 			} else {
 				App.UI.DOM.appendNewElement("div", p, `${He}目前附着着一条尾巴，如果你想更换它，首先需要将其卸下。`);
 				App.UI.DOM.appendNewElement("div", p,
-					App.UI.DOM.passageLink("Detach", "Prosthetics Configuration", () => {
+					App.UI.DOM.passageLink("拆卸", "Prosthetics Configuration", () => {
 						V.temp.prostheticsConfig = "detachTail";
 						V.nextButton = "Continue";
 						V.nextLink = "Prosthetics Configuration";
@@ -351,7 +351,7 @@ App.UI.prostheticsConfig = function(slave) {
 			if (slave.appendages !== "none") {
 				App.UI.DOM.appendNewElement("div", p, `${He}目前附着着背部附肢，如果你想更换它们，首先需要将它们卸下。`);
 				App.UI.DOM.appendNewElement("div", p,
-					App.UI.DOM.passageLink("Detach", "Prosthetics Configuration", () => {
+					App.UI.DOM.passageLink("拆卸", "Prosthetics Configuration", () => {
 						V.temp.prostheticsConfig = "detachAppendages";
 						V.nextButton = "Continue";
 						V.nextLink = "Prosthetics Configuration";
@@ -378,21 +378,21 @@ App.UI.prostheticsConfig = function(slave) {
 					links.push(App.UI.DOM.passageLink("安装一对战斗翅膀", "Prosthetics Configuration", () => {
 						V.temp.prostheticsConfig = "attachAppendages";
 						slave.appendages = "falcon";
-						slave.appendagesColor = "jet black";
+						slave.appendagesColor = "纯黑";
 					}));
 				}
 				if (isProstheticAvailable(slave, "combatA1") && slave.fuckdoll === 0) {
 					links.push(App.UI.DOM.passageLink(`安装“蛛形”战斗附肢`, "Prosthetics Configuration", () => {
 						V.temp.prostheticsConfig = "attachAppendages";
 						slave.appendages = "arachnid";
-						slave.appendagesColor = "jet black";
+						slave.appendagesColor = "纯黑";
 					}));
 				}
 				if (isProstheticAvailable(slave, "combatA2") && slave.fuckdoll === 0) {
 					links.push(App.UI.DOM.passageLink(`附加 "Kraken" 战斗附肢`, "Prosthetics Configuration", () => {
 						V.temp.prostheticsConfig = "attachAppendages";
 						slave.appendages = "kraken";
-						slave.appendagesColor = "jet black";
+						slave.appendagesColor = "纯黑";
 					}));
 				}
 				if (isProstheticAvailable(slave, "flightW") && slave.fuckdoll === 0) {
@@ -437,7 +437,7 @@ App.UI.prostheticsConfig = function(slave) {
 	 */
 	function buyScreen() {
 		const f = document.createDocumentFragment();
-		App.UI.DOM.appendNewElement("h2", f, "Prosthetics");
+		App.UI.DOM.appendNewElement("h2", f, "假肢");
 
 		const p = document.createElement("p");
 		App.UI.DOM.appendNewElement("span", p, `为 ${him} 装配假肢：`, "note");
@@ -447,7 +447,7 @@ App.UI.prostheticsConfig = function(slave) {
 
 		gridDiv.append(document.createElement("div"));
 
-		App.UI.DOM.appendNewElement("div", gridDiv, "Buy and fit");
+		App.UI.DOM.appendNewElement("div", gridDiv, "购买并安装");
 
 		let tooltip;
 		if (V.researchLab.level > 0) {
@@ -455,7 +455,7 @@ App.UI.prostheticsConfig = function(slave) {
 		} else {
 			tooltip = "有了实验室，你既能提高速度，又能降低成本。";
 		}
-		App.UI.DOM.appendNewElement("div", gridDiv, App.UI.DOM.spanWithTooltip("Construct in lab", tooltip));
+		App.UI.DOM.appendNewElement("div", gridDiv, App.UI.DOM.spanWithTooltip("在实验室中制造", tooltip));
 
 		tooltip = "";
 		if (V.researchLab.speed >= 300) { /* max speed */
@@ -466,7 +466,7 @@ App.UI.prostheticsConfig = function(slave) {
 
 		const fastDiv = document.createElement("div");
 		if (tooltip !== "") {
-			fastDiv.append(App.UI.DOM.spanWithTooltip("Fast assembly", tooltip));
+			fastDiv.append(App.UI.DOM.spanWithTooltip("快速组装", tooltip));
 			fastDiv.style.textAlign = "right";
 		}
 		gridDiv.append(fastDiv);
@@ -494,11 +494,11 @@ App.UI.prostheticsConfig = function(slave) {
 		} else if (App.Data.prosthetics[prosthetic].level > V.prostheticsUpgrade) {
 			App.UI.DOM.appendNewElement("div", container, `购买这些需要更好的契约。`, ["full", "note"]);
 		} else if (isProstheticAvailable(slave, prosthetic)) {
-			App.UI.DOM.appendNewElement("div", container, `Completed.`, ["full", "note"]);
+			App.UI.DOM.appendNewElement("div", container, `已完成。`, ["full", "note"]);
 		} else {
 			if (V.prosthetics[prosthetic].amount > 0) {
 				App.UI.DOM.appendNewElement("div", container,
-					App.UI.DOM.passageLink("From storage", "Prosthetics Configuration", () => {
+					App.UI.DOM.passageLink("从仓库取用", "Prosthetics Configuration", () => {
 						V.adjustProsthetics.push({
 							id: prosthetic,
 							workLeft: App.Data.prosthetics[prosthetic].adjust,
@@ -522,7 +522,7 @@ App.UI.prostheticsConfig = function(slave) {
 				const craftDiv = document.createElement("div");
 				craftDiv.style.textAlign = "center";
 				if (V.researchLab.level > 0 && V.prosthetics[prosthetic].research > 0) {
-					craftDiv.append(App.UI.DOM.passageLink("Construct", "Prosthetics Configuration", () => {
+					craftDiv.append(App.UI.DOM.passageLink("建造", "Prosthetics Configuration", () => {
 						V.researchLab.tasks.push({
 							type: "craftFit",
 							id: prosthetic,
@@ -554,7 +554,7 @@ App.UI.prostheticsConfig = function(slave) {
 				}
 				container.append(instantDiv);
 			} else if (V.researchLab.level > 0) {
-				App.UI.DOM.appendNewElement("div", container, "Not researched.", ["research", "note"]);
+				App.UI.DOM.appendNewElement("div", container, "尚未研究。", ["research", "note"]);
 			} else {
 				App.UI.DOM.appendNewElement("div", container, "你需要先建造一间实验室。", ["research", "note"]);
 			}
@@ -590,7 +590,7 @@ App.UI.prostheticsConfigPassage = function(slave) {
 
 	switch (V.temp.prostheticsConfig) {
 		case "main":
-			V.nextButton = "Confirm changes";
+			V.nextButton = "确认更改";
 			V.nextLink = "Slave Interact";
 			node.append(App.UI.prostheticsConfig(slave));
 			break;
@@ -613,7 +613,7 @@ App.UI.prostheticsConfigPassage = function(slave) {
 			if (slave.voice === 0) {
 				r.push(`${He} 试着测试${his}的新嗓音，却发现${he}已被弄哑了。`);
 			} else if (slave.voice === 1) {
-				r.push(`${He} tests out the`);
+				r.push(`${He} 测试了`);
 				if (canHear(slave)) {
 					r.push(`sound`);
 				} else {
@@ -621,7 +621,7 @@ App.UI.prostheticsConfigPassage = function(slave) {
 				}
 				r.push(`${his}新的低沉嗓音。`);
 			} else if (slave.voice === 2) {
-				r.push(`${He} tests out the`);
+				r.push(`${He} 测试了`);
 				if (canHear(slave)) {
 					r.push(`sound`);
 				} else {
@@ -629,7 +629,7 @@ App.UI.prostheticsConfigPassage = function(slave) {
 				}
 				r.push(`${his}新的普通嗓音。`);
 			} else if (slave.voice === 3) {
-				r.push(`${He} tests out the`);
+				r.push(`${He} 测试了`);
 				if (canHear(slave)) {
 					r.push(`sound`);
 				} else {
@@ -682,7 +682,7 @@ App.UI.prostheticsConfigPassage = function(slave) {
 			} else if (slave.tailShape === "sheep") {
 				r.push(`扭动着${his}短而毛茸茸的尾巴。`);
 			} else if (slave.tailShape === "cow") {
-				r.push(`swats ${himself} playfully.`);
+				r.push(`轻轻拍打 ${himself} 的屁股。`);
 			} else if (slave.tailShape === "gazelle") {
 				r.push(`轻轻扭动 ${his} 的小尾巴。`);
 			} else if (slave.tailShape === "deer") {
@@ -729,13 +729,13 @@ App.UI.prostheticsConfigPassage = function(slave) {
 			} else if (slave.wingsShape === "bird") {
 				r.push(`试图扇动 ${his} 的翅膀。`);
 			} else if (slave.wingsShape === "fairy") {
-				r.push(`flutters ${his} wings.`);
+				r.push(`${his} 的翅膀轻轻扇动。`);
 			} else if (slave.wingsShape === "butterfly") {
-				r.push(`flutters ${his} wings.`);
+				r.push(`${his} 的翅膀轻轻扇动。`);
 			} else if (slave.wingsShape === "moth") {
-				r.push(`flutters ${his} wings.`);
+				r.push(`${his} 的翅膀轻轻扇动。`);
 			} else if (slave.wingsShape === "insect") {
-				r.push(`flutters ${his} wings.`);
+				r.push(`${his} 的翅膀轻轻扇动。`);
 			} else if (slave.wingsShape === "evil") {
 				r.push(`试图拍打 ${his} 的翅膀。`);
 			} else if (slave.appendages === "falcon") {

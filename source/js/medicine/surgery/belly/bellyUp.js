@@ -130,7 +130,7 @@ App.Medicine.Surgery.Procedures.BellyUp = class extends App.Medicine.Surgery.Pro
 	}
 
 	get description() {
-		return this.originalSlave.bellyPain && this.originalSlave.health.health < 0 ? "这可能导致严重的健康问题" : "";
+		return this.originalSlave.bellyPain && this.originalSlave.health.health < 0 ? "This may cause severe health issues" : "";
 	}
 
 	get healthCost() {
@@ -151,7 +151,7 @@ App.Medicine.Surgery.Procedures.BellyUpLarge = class extends App.Medicine.Surger
 	}
 
 	get description() {
-		return this.originalSlave.bellyPain && this.originalSlave.health.health < 0 ? "这可能导致严重的健康问题" : "";
+		return this.originalSlave.bellyPain && this.originalSlave.health.health < 0 ? "This may cause severe health issues" : "";
 	}
 
 	get healthCost() {

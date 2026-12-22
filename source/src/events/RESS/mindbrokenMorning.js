@@ -49,7 +49,7 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Let ${him} be`, leave),
+			new App.Events.Result(`放过${him}`, leave),
 			(canDoVaginal(eventSlave) || canDoAnal(eventSlave))
 				? new App.Events.Result(`看看高潮能否让 ${him} 高兴起来`, orgasm, virginityWarning())
 				: new App.Events.Result(),
@@ -78,7 +78,7 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 			r = [];
 			r.push(`你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			r.push(`双手环抱 ${his}`);
 			if (eventSlave.belly >= 150000) {
@@ -96,7 +96,7 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 			} else if (eventSlave.weight > 30) {
 				r.push(`pudgy`);
 			} else if (eventSlave.waist < -95) {
-				r.push(`cartoonishly narrow`);
+				r.push(`卡通般狭窄的`);
 			} else if (eventSlave.muscles > 30) {
 				r.push(`ripped`);
 			} else if (eventSlave.waist < -10) {
@@ -112,9 +112,9 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 			}
 			r.push(`腰部，感受着 ${his} 肌肤的温暖，轻轻向前迈步，直到 ${he} 位于你和阳台栏杆之间。${He} 默默地顺从着，除了遵从你关于 ${he} 该往哪去的指示之外，没有任何反应。例如，当 ${he} 感到`);
 			if (V.PC.dick === 0) {
-				r.push(`the phallus`);
+				r.push(`阴茎`);
 			} else {
-				r.push(`your hardening dick`);
+				r.push(`你的坚硬的阴茎`);
 			}
 			r.push(`紧贴着${him}，${he}`);
 			if (eventSlave.height >= 170) {
@@ -123,24 +123,24 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 				r.push(`踮起${his}的脚尖，把${his}矮小的身体带到合适的高度`);
 			}
 			if (canDoVaginal(eventSlave)) {
-				r.push(`for penetration. ${His}`);
+				r.push(`用于穿透。${His}`);
 				if (eventSlave.vagina > 2) {
-					r.push(`loose cunt`);
+					r.push(`松弛的阴道`);
 				} else if (eventSlave.vagina > 1) {
 					r.push(`pussy`);
 				} else {
-					r.push(`tight little pussy`);
+					r.push(`紧致的小阴道`);
 				}
 				r.push(`已经因期待而湿润，使进入变得容易。`);
 				r.push(VCheck.Vaginal(eventSlave, 1));
 			} else {
 				r.push(`用于肛交。${He}放松${his}`);
 				if (eventSlave.anus > 2) {
-					r.push(`loose anus`);
+					r.push(`松弛的肛门`);
 				} else if (eventSlave.anus > 1) {
 					r.push(`asshole`);
 				} else {
-					r.push(`tight little asshole`);
+					r.push(`紧致的小屁股`);
 				}
 				r.push(`完全，使进入变得容易。`);
 				r.push(VCheck.Anal(eventSlave, 1));
@@ -154,7 +154,7 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 				r.push(`压着${him}平坦的胸部，`);
 			}
 			if (eventSlave.belly >= 1500) {
-				r.push(`massaging ${his} rounded`);
+				r.push(`按摩${his}圆润的`);
 				if (eventSlave.belly > 10000) {
 					r.push(`肚子，并抚弄${his}凸出的肚脐。`);
 				} else {
@@ -167,7 +167,7 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 				} else if (eventSlave.weight > 95) {
 					r.push(`抚摸着${his}肥胖的肚子。`);
 				} else if (eventSlave.muscles > 30) {
-					r.push(`fondling ${his} abs.`);
+					r.push(`抚摸${his}腹肌。`);
 				} else if (eventSlave.weight > 10) {
 					r.push(`抚摸着${his}丰腴的肚子。`);
 				} else {
@@ -202,11 +202,11 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 			r.push(`即使${his}最终的高潮完全是机械性的，只是${his}的简单收缩`);
 			if (canDoVaginal(eventSlave)) {
 				if (eventSlave.vagina > 2) {
-					r.push(`gaping cunt,`);
+					r.push(`张开的阴道，`);
 				} else if (eventSlave.vagina > 1) {
-					r.push(`traveled pussy,`);
+					r.push(`旅行过的阴道，`);
 				} else {
-					r.push(`tight vagina,`);
+					r.push(`紧致的阴道，`);
 				}
 			} else {
 				if (eventSlave.anus > 2) {
@@ -227,7 +227,7 @@ App.Events.RESSMindbrokenMorning = class RESSMindbrokenMorning extends App.Event
 					r.push(`eye`);
 				}
 			} else {
-				r.push(`at ${his} face`);
+				r.push(`在 ${his} 面前`);
 			}
 			r.push(`确认事实并非如此。`);
 			return r;

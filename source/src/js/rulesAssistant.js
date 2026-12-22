@@ -179,7 +179,7 @@ App.RA.newRule = function() {
 		const id = generateNewID();
 		return {
 			ID: id,
-			name: `Rule ${id}`,
+			name: `规则 ${id}`,
 			condition: emptyConditions(),
 			set: emptySetters()
 		};
@@ -574,7 +574,7 @@ App.RA.ruleDeepAssign = function deepAssign(target, source, sourceRecord, source
 
 globalThis.initRules = function() {
 	const rule = emptyDefaultRule();
-	rule.name = "Obedient Slaves";
+	rule.name = "顺从的奴隶";
 	rule.condition.activation = ["devotion", 20, "gte", 1, "and"];
 
 	V.defaultRules = [rule];

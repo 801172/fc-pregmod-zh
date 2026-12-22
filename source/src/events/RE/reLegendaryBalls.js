@@ -28,7 +28,7 @@ App.Events.RELegendaryBalls = class RELegendaryBalls extends App.Events.BaseEven
 
 		r.push(
 			App.UI.DOM.slaveDescriptionDialog(slave),
-			`是一个不可思议的精液生产者。 ${He} 的产量达到了在禁止限制奴隶以让 ${he} 能够通过机器榨取 ${his} 每一滴精液的年代难以想象的水平。一个新兴的奴隶种群组织明天将举办一场公开的牲畜展览，因为他们知道你正在试验阴茎挤奶，所以他们给你发了一封邀请函，邀请你提交一个特别高产的奴隶来接受评判。`
+			`是一个令人难以置信的精液生产者。 ${He} 的产量已经达到了在那个禁止限制奴隶、以让 ${he} 能够通过机器榨取 ${his} 每一滴精液的年代根本无法想象的程度。一个新兴的奴隶种群组织明天将举办一场公开的牲畜展览，因为他们知道你正在试验阴茎挤奶，所以他们给你发来了一封邀请函，邀请你提交一名特别高产的奴隶来接受评判。`
 		);
 
 		App.Events.addParagraph(node, r);
@@ -63,12 +63,12 @@ App.Events.RELegendaryBalls = class RELegendaryBalls extends App.Events.BaseEven
 				repX(500, "event", slave);
 				slave.prestige = 1;
 				slave.prestigeDesc = "$He 因在榨精比赛中赢得全场最佳而被人铭记。";
-				addTrinket(`best in show balls`, {
+				addTrinket(`最佳展示球`, {
 					name: slave.slaveName,
 					id: slave.ID
 				});
 			} else {
-				r.push(`${slave.slaveName} is shown in public, closely inspected by the judging committee, and then publicly cockmilked. It's likely there was some bribery behind the scenes, and it is fatal to ${his} chances of winning. Though ${his} junk is easily the most impressive on display, another stock owner who was more open-handed with the judges took best in show. The public is impressed with ${slave.slaveName}'s nuts anyway; as you are ${his} owner, your reputation has <span class="reputation inc">increased</span> a little.`);
+				r.push(`${slave.slaveName} is shown in public, closely inspected by the judging committee, and then publicly cockmilked. It's likely there was some bribery behind the scenes, and it is fatal to ${his} 赢得机会。虽然 ${his}废品无疑是展示中最令人印象深刻的一件，另一位更慷慨对待评委的货主获得了最佳展品奖。公众对 ${slave.slaveName}'s nuts anyway; as you are ${his}货主，你的声誉已经<span class="reputation inc">增加</span>了一点。`);
 				repX(500, "event", slave);
 			}
 			App.Events.addParagraph(frag, r);
@@ -85,12 +85,12 @@ App.Events.RELegendaryBalls = class RELegendaryBalls extends App.Events.BaseEven
 				r.push(`${slave.slaveName}被公开展示，由评审委员会仔细检查，然后当众被榨精。几位评委在打量${him}时忍不住朝你眨了眨眼。${slave.slaveName}不出所料地被评为最佳展品，并将<span class="prestigious">被铭记</span>为最高血统的种畜。作为${his}主人，你的声望<span class="reputation inc">也提高了。</span>`);
 				slave.prestige = 1;
 				slave.prestigeDesc = "$He 因在榨精比赛中赢得全场最佳而被人铭记。";
-				addTrinket(`best in show balls`, {
+				addTrinket(`最佳展示球`, {
 					name: slave.slaveName,
 					id: slave.ID
 				});
 			} else {
-				r.push(`${slave.slaveName} is shown in public, closely inspected by the judging committee, and then publicly cockmilked. Several of the judges cannot resist giving you a wink as they look ${him} 时忍不住朝你眨了眨眼，但其他人则对他们投以不赞成的目光; it seems some of your competitors also forwarded money to the committee. After furious wrangling, ${slave.slaveName} loses to another milker. The public is impressed with ${slave.slaveName}'s balls anyway; as you are ${his} owner, your reputation has <span class="reputation inc">increased</span> a little.`);
+				r.push(`${slave.slaveName}被公开展示，由评审委员会仔细检查，然后被公开挤奶。几位评委在看你${him}时忍不住朝你眨了眨眼，但其他人则投以不赞成的目光；看来你的部分竞争对手也向委员会送了钱。经过激烈的争论，${slave.slaveName}输给了另一头牛。无论如何，公众对${slave.slaveName}的乳房印象深刻；作为${his}的主人，你的声誉已经<span class="reputation inc">增加</span>了一点。`);
 			}
 			App.Events.addParagraph(frag, r);
 			return frag;
@@ -106,12 +106,12 @@ App.Events.RELegendaryBalls = class RELegendaryBalls extends App.Events.BaseEven
 				repX(500, "event", slave);
 				slave.prestige = 1;
 				slave.prestigeDesc = "$He 因在榨精比赛中赢得全场最佳而被人铭记。";
-				addTrinket(`best in show balls`, {
+				addTrinket(`最佳展示球`, {
 					name: slave.slaveName,
 					id: slave.ID
 				});
 			} else {
-				r.push(`${slave.slaveName}被公开展示，由评审委员会仔细检查，然后被公开挤奶。你惊讶地发现评审委员会在最后一刻被更换了。他们选择了另一头奶牛作为最佳展品。展会结束后，<span class="reputation dec">传言</span>不断，称展会前一晚，在发现有人——普遍认为是你——一直在腐蚀评委之后，畜牧组织总部发生了一场彻底的大规模解雇。`);
+				r.push(`${slave.slaveName}被公开展示，身着紧身皮革束缚衣，被评审委员会逐一仔细检查，包括阴毛、乳头、乳晕、阴道和肛门，随后被当众用特制的挤奶器强行挤奶，乳液顺着大腿流下，沾满脚边的地板。你惊讶地发现评审委员会在最后一刻被更换了。他们选择了另一头奶牛作为最佳展品。展会结束后，<span class="reputation dec">传言</span>不断，称展会前一晚，在发现有人——普遍认为是你——一直在腐蚀评委之后，畜牧组织总部发生了一场彻底的大规模解雇，据说有数十人被拖出大楼，用铁链绑着，扔进垃圾车，而他们的内脏被挖出，挂在总部门口示众。`);
 				repX(-100, "event", slave);
 			}
 			App.Events.addParagraph(frag, r);

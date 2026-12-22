@@ -319,7 +319,7 @@ App.Interact.fFeelings = function(slave) {
 
 			if (slave.fetishKnown === 1) {
 				if (slave.energy > 95) {
-					return `我最喜欢当你的 nympho 小妓女。`;
+					return `我最喜欢当你的淫荡小妓女。`;
 				} else if (slave.fetishStrength > 60) {
 					switch (slave.fetish) {
 						case "submissive":
@@ -456,7 +456,7 @@ App.Interact.fFeelings = function(slave) {
 					}
 				} else if (slave.sexualFlaw === "breeder" && slave.fetishStrength > 95) {
 					if (slave.bellyPreg >= 600000) {
-						text.push(`是……嗯……我们那不可能怀孕的肚子，当然了。我们喜欢被生命填满到如此程度，以至于我们现在比${woman}更像是个宝宝。而且我们的肚子让我们的 slutty 怀孕的身体紧贴着地板！光是想到这一点我们就感到很热。`);
+						text.push(`是……嗯……我们那不可能怀孕的肚子，当然了。我们喜欢被生命填满到如此程度，以至于我们现在比${woman}更像是个宝宝。而且我们的肚子让我们的性感怀孕的身体紧紧压在地板上，动弹不得！光是想到那饱满的子宫里挤满了黏腻的胚胎，那些湿漉漉的羊水不断从我们紧绷的阴道中溢出，我们就忍不住全身颤抖，双腿痉挛，整个人都浸在滚烫的淫欲中。`);
 						if (slave.pregSource === SID.PC) {
 							text.push(`感谢你培育我们，${Master}！我们的子宫任你受孕。`);
 						}
@@ -560,7 +560,7 @@ App.Interact.fFeelings = function(slave) {
 					} else if (slave.nipples === "huge" || slave.nipples === "puffy") {
 						text.push(`这是我的大乳头，就像在胸部有阴蒂一样。我唯一的愿望是它们能再大一些。`);
 					} else if (slave.boobs > 700) {
-						text.push(`是我的大乳房。我喜欢它们包裹着阴茎的感觉，它们是我世界的核心。有时候，我觉得我<span class="note">am</span>我的乳房。我的意思是，它们比‘我’的其他部分更像我，对吧？`);
+						text.push(`是我的硕大乳房。我喜欢它们紧紧缠绕住阴茎的感觉，那种被挤压、被填满的快感让我欲罢不能，它们是我世界的核心。有时候，我觉得我<span class="note">am</span>我的乳房。我的意思是，它们比‘我’的其他部分更像我，更真实，更属于我，对吧？`);
 					} else {
 						text.push(`当然是我的乳房，它们如此美丽，是世界的中心。`);
 					}
@@ -825,14 +825,14 @@ App.Interact.fFeelings = function(slave) {
 						} else if (slave.fetish === "sadist" && slave.fetishStrength > 60) {
 							text.push(`我虐待其他奴隶，`);
 						} else if (slave.fetish === "buttslut" && slave.fetishStrength > 60) {
-							text.push(`其他的奴隶在fuck我的肛门，`);
+							text.push(`其他的奴隶在操我的肛门，`);
 						} else if (slave.fetish === "boobs" && slave.fetishStrength > 60) {
 							text.push(`其他奴隶玩弄我的乳房，`);
 						} else if (slave.fetish === "pregnancy" && slave.fetishStrength > 60) {
 							if (slave.bellyPreg >= 5000) {
 								text.push(`其他奴隶轮流与我发生关系，怀孕并被强奸的感觉真是太棒了，`);
 							} else if (slave.dick > 1 && slave.balls > 0) {
-								text.push(`我 fucking 其他奴隶，每当我想象用婴儿填满他们时，我就射得非常厉害，`);
+								text.push(`我操其他奴隶，每当我想象用婴儿填满他们时，我就射得非常厉害，`);
 							} else {
 								text.push(`其他奴隶与我发生关系，我喜欢想象自己腹部因怀孕而隆起的样子，`);
 							}
@@ -865,14 +865,14 @@ App.Interact.fFeelings = function(slave) {
 						} else if (slave.fetish === "sadist" && slave.fetishStrength > 60) {
 							text.push(`me abuse my family,`);
 						} else if (slave.fetish === "buttslut" && slave.fetishStrength > 60) {
-							text.push(`我的家人fuck我的肛门，`);
+							text.push(`我的家人操我的肛门，`);
 						} else if (slave.fetish === "boobs" && slave.fetishStrength > 60) {
 							text.push(`我的家人玩弄我的乳房，`);
 						} else if (slave.fetish === "pregnancy" && slave.fetishStrength > 60) {
 							if (slave.bellyPreg >= 5000) {
-								text.push(`我的家人fuck我，怀孕和被fuck是惊人的，`);
+								text.push(`我的家人操我，怀孕和被操是惊人的，`);
 							} else if (slave.dick > 1 && slave.balls > 0) {
-								text.push(`我 fucking 我的家人，每当我想象用婴儿填满他们时，我就射得非常厉害，`);
+								text.push(`我操我的家人，每当我想象用婴儿填满他们时，我就射得非常厉害，`);
 							} else {
 								text.push(`我的家人fuck我，我喜欢想象如果我的肚子因怀孕而隆起会是什么样子，`);
 							}
@@ -1169,7 +1169,7 @@ App.Interact.fFeelings = function(slave) {
 				} else if (slave.hormoneBalance >= 200) {
 					if (slave.fetishKnown === 1) {
 						if (slave.energy > 95) {
-							text.push(`${Spoken(slave, `我有时希望自己还能硬起来。"`)} ${He} looks pensive. ${Spoken(slave, `“其实，我并不太在意，被fuck也不错。”`)}`);
+							text.push(`${Spoken(slave, `我有时希望自己还能硬起来。"`)} ${He} looks pensive. ${Spoken(slave, `“其实，我并不太在意，被操也不错。”`)}`);
 						} else if (slave.fetishStrength > 60) {
 							switch (slave.fetish) {
 								case "submissive":

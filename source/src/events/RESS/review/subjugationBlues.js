@@ -164,7 +164,7 @@ App.Events.RESSSubjugationBlues = class RESSSubjugationBlues extends App.Events.
 			if (V.club > 0) {
 				r.push(`在 ${V.clubName} 里有"清洁"水槽，普通的奴隶可以定期去那里清理他们孔洞里的精液，然后再去为更多的市民服务——但这种奢侈对 ${FSSubjugationistRace} 动物来说是禁止的，它们只能在漫长的轮班中，忍受不断增加的精液覆盖在它们毫无价值的身体上。`);
 			} else {
-				r.push(`公共广场上有"动物fuckers"——一群种族纯粹主义者，他们专门寻找劣等的${FSSubjugationistRace}种族的奴隶，通过极端公开的使用方式虐待他们。`);
+				r.push(`公共广场上有"动物fuckers"——一群种族纯粹主义者，他们专门寻找劣等的${FSSubjugationistRace}种族的奴隶，通过极端公开的方式虐待他们。`);
 			}
 			if (V.clinic > 0) {
 				r.push(`虽然 ${V.clinicName} 对普通奴隶来说可以用来恢复伤病和一般疾病，但 ${FSSubjugationistRace} 的妓女却不会得到这样的待遇。她们必须自己承受，无论结果如何。`);
@@ -185,9 +185,9 @@ App.Events.RESSSubjugationBlues = class RESSSubjugationBlues extends App.Events.
 				} else {
 					r.push(`let ${him} feel`);
 				}
-				r.push(`用于强行撬开${FSSubjugationistRace} sluts嘴巴的残酷戒指道具，目的是为了持续不断地进行cock-milking。`);
+				r.push(`用于强行撬开${FSSubjugationistRace} sluts嘴巴的残酷戒指道具，目的是为了持续不断地进行乳头吮吸。`);
 			} else {
-				r.push(`你带${him}去到 glory hole 区域，那里有明确的标签标明为奴隶种族保留的孔洞，而${FSSubjugationistRace}的 fuck-holes 会受到 "同情" 的 arcology 公民的 "特别关注"。`);
+				r.push(`你带${him}去到 荣耀 洞 区域，那里有明确的标签标明为奴隶种族保留的孔洞，而${FSSubjugationistRace}的 做爱-孔洞 会受到 "同情" 的 建筑学 公民的 "特别关注"。`);
 			}
 			r.toParagraph();
 			r.push(`起初${eventSlave.slaveName}不明白你为什么给${him}看这些东西，但你很快表明了自己的意思。你解释说，如果${he}不开始接受${his}的角色，你可以轻易改变${his}的外貌，并迫使${him}转而接受一个截然不同的角色。你看到${his}`);

@@ -13,7 +13,7 @@ App.Desc.footwear = function (slave) {
 
 	if (hasAnyLegs(slave) && !hasAnyQuadrupedLegs(slave)) {
 		const bothFeet = hasBothLegs(slave);
-		const feet = bothFeet ? "feet" : "foot";
+		const feet = "脚";
 
 		switch (slave.clothes) {
 			case "a hijab and blouse":
@@ -201,7 +201,7 @@ App.Desc.footwear = function (slave) {
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare cowpoke feet.`);
+							r.push(`光着脚的牛仔。`);
 						} else {
 							r.push(`一只赤裸的牛仔脚。`);
 						}
@@ -348,7 +348,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`a leather sandal`);
 						}
-						r.push(`鞋底上镶嵌着“FUCK ME”的镜像文字，这样当${he}在沙地上行走时，信息就会出现在${his}的脚印中。`);
+						r.push(`鞋底上镶嵌着“操我”的镜像文字，这样当${he}在沙地上行走时，信息就会出现在${his}的脚印中。`);
 						if (!canWalk(slave)) {
 							r.push(`当然，前提是${he}还能走路。`);
 						}
@@ -400,7 +400,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只极高的鞋跟`);
 						}
-						r.push(`鞋底上镶嵌着“FUCK ME”的镜像文字，这样当${he}在沙地上行走时，信息就会出现在${his}的脚印中。`);
+						r.push(`鞋底上镶嵌着“操我”的镜像文字，这样当${he}在沙地上行走时，信息就会出现在${his}的脚印中。`);
 						if (!canWalk(slave)) {
 							r.push(`当然，前提是${he}还能走路。`);
 						}
@@ -422,7 +422,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`a platform heel`);
 						}
-						r.push(`鞋底上镶嵌着“FUCK ME”的镜像文字，这样当${he}在沙地上行走时，信息就会出现在${his}的脚印中。`);
+						r.push(`鞋底上镶嵌着“操我”的镜像文字，这样当${he}在沙地上行走时，信息就会出现在${his}的脚印中。`);
 						if (!canWalk(slave)) {
 							r.push(`当然，前提是${he}还能走路。`);
 						}
@@ -440,9 +440,9 @@ App.Desc.footwear = function (slave) {
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare feet.`);
+							r.push(`光着脚。`);
 						} else {
-							r.push(`a bare foot.`);
+							r.push(`光着一只脚。`);
 						}
 				}
 				break;
@@ -507,9 +507,9 @@ App.Desc.footwear = function (slave) {
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare feet`);
+							r.push(`光着脚`);
 						} else {
-							r.push(`a bare foot`);
+							r.push(`光着一只脚`);
 						}
 						r.push(`带着一条小小的脚踝链。`);
 				}
@@ -552,7 +552,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只野蛮粗犷的高骨细跟鞋`);
 						}
-						r.push(`with leather straps.`);
+						r.push(`配有皮带。`);
 						break;
 					case "platform shoes":
 						if (bothFeet) {
@@ -576,13 +576,13 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只带有皮带、野蛮风格的高骨厚底鞋跟`);
 						}
-						r.push(`with leather straps.`);
+						r.push(`配有皮带。`);
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare feet.`);
+							r.push(`光着脚。`);
 						} else {
-							r.push(`a bare foot.`);
+							r.push(`光着一只脚。`);
 						}
 				}
 				break;
@@ -646,7 +646,7 @@ App.Desc.footwear = function (slave) {
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare stockinged feet.`);
+							r.push(`只穿丝袜的光脚。`);
 						} else {
 							r.push(`一只仅穿长袜的脚。`);
 						}
@@ -1953,7 +1953,7 @@ App.Desc.footwear = function (slave) {
 						if (bothFeet) {
 							r.push(`一双纤细的fuck-me高跟鞋。`);
 						} else {
-							r.push(`一双纤细的 fuck-me 高跟鞋。`);
+							r.push(`一双纤细的勾引人高跟鞋。`);
 						}
 						break;
 					case "pumps":
@@ -1979,7 +1979,7 @@ App.Desc.footwear = function (slave) {
 						break;
 					case "platform heels":
 						if (bothFeet) {
-							r.push(`一双纤细的 fuck-me 高跟鞋。`);
+							r.push(`一双纤细的勾引人高跟鞋。`);
 						} else {
 							r.push(`一双 slim fuck-me 平台高跟鞋。`);
 						}
@@ -1995,7 +1995,7 @@ App.Desc.footwear = function (slave) {
 						if (!bothFeet) {
 							r.push("a");
 						}
-						r.push(`comically bare ${feet}.`);
+						r.push(`滑稽地赤裸的 ${feet}.`);
 				}
 				break;
 			case "nice business attire":
@@ -2179,7 +2179,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只优雅的防水台高跟鞋`);
 						}
-						r.push(`complete with stiletto.`);
+						r.push(`配有细高跟。`);
 						break;
 					case "extreme platform heels":
 						if (bothFeet) {
@@ -2242,7 +2242,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只优雅的防水台高跟鞋`);
 						}
-						r.push(`complete with stiletto.`);
+						r.push(`配有细高跟。`);
 						break;
 					case "extreme platform heels":
 						if (bothFeet) {
@@ -2315,9 +2315,9 @@ App.Desc.footwear = function (slave) {
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare feet.`);
+							r.push(`光着脚。`);
 						} else {
-							r.push(`a bare foot.`);
+							r.push(`光着一只脚。`);
 						}
 				}
 				break;
@@ -2544,28 +2544,28 @@ App.Desc.footwear = function (slave) {
 				switch (slave.shoes) {
 					case "flats":
 						if (bothFeet) {
-							r.push(`一双 slutty 鞋子。`);
+							r.push(`一双性感的鞋子。`);
 						} else {
 							r.push(`a slutty shoe.`);
 						}
 						break;
 					case "boots":
 						if (bothFeet) {
-							r.push(`一双 slutty 带跟的靴子。`);
+							r.push(`一双带跟的靴子。`);
 						} else {
-							r.push(`一个 slutty 的高跟靴。`);
+							r.push(`一个性感的高跟靴。`);
 						}
 						break;
 					case "heels":
 						if (bothFeet) {
-							r.push(`一双 slutty 高跟鞋。`);
+							r.push(`一双性感高跟鞋。`);
 						} else {
 							r.push(`a slutty heel.`);
 						}
 						break;
 					case "pumps":
 						if (bothFeet) {
-							r.push(`一双 slutty 马蹄铁鞋。`);
+							r.push(`一双性感的马蹄铁鞋。`);
 						} else {
 							r.push(`a slutty heel.`);
 						}
@@ -2574,28 +2574,28 @@ App.Desc.footwear = function (slave) {
 						if (bothFeet) {
 							r.push(`一双极端淫荡的高跟鞋，让 ${he}几乎踮起脚尖。`);
 						} else {
-							r.push(`一个极端的 slutty 高跟鞋，${he} 甚至无法站立。`);
+							r.push(`一个极端的浪荡高跟鞋，${he} 甚至无法站立。`);
 						}
 						break;
 					case "platform shoes":
 						if (bothFeet) {
-							r.push(`一双 slutty 平台鞋。`);
+							r.push(`一双性感的平台鞋。`);
 						} else {
-							r.push(`一个 slutty 的厚底鞋。`);
+							r.push(`一个性感的厚底鞋。`);
 						}
 						break;
 					case "platform heels":
 						if (bothFeet) {
-							r.push(`一双 slutty 平台高跟鞋。`);
+							r.push(`一双性感的平台高跟鞋。`);
 						} else {
-							r.push(`一个 slutty 的厚底高跟鞋。`);
+							r.push(`一个性感的厚底高跟鞋。`);
 						}
 						break;
 					case "extreme platform heels":
 						if (bothFeet) {
-							r.push(`一双极端的 slutty 高跟鞋，以至于 ${he} 几乎要踮起脚尖。`);
+							r.push(`一双极端的浪荡高跟鞋，以至于${he} 几乎要踮起脚尖。`);
 						} else {
-							r.push(`一双极端的 slutty 高跟鞋，以至于 ${he} 即使有帮助也无法站立。`);
+							r.push(`一双极端的浪荡高跟鞋，以至于${he} 即使有帮助也无法站立。`);
 						}
 						break;
 					default:
@@ -2950,7 +2950,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`a rubberized heel,`);
 						}
-						r.push(`accentuating ${his} 臀部。`);
+						r.push(`突出显示 ${his} 臀部。`);
 						break;
 					case "pumps":
 						if (bothFeet) {
@@ -2958,7 +2958,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`a rubberized heel,`);
 						}
-						r.push(`accentuating ${his} 臀部。`);
+						r.push(`突出显示 ${his} 臀部。`);
 						break;
 					case "extreme heels":
 						if (bothFeet) {
@@ -2980,7 +2980,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只橡胶化厚底高跟鞋，`);
 						}
-						r.push(`accentuating ${his} 臀部。`);
+						r.push(`突出显示 ${his} 臀部。`);
 						break;
 					case "extreme platform heels":
 						if (bothFeet) {
@@ -3117,7 +3117,7 @@ App.Desc.footwear = function (slave) {
 						}
 						break;
 					default:
-						r.push(`${his} bare ${feet}.`);
+						r.push(`${his} 赤裸的 ${feet}.`);
 				}
 				break;
 			case "a slutty maid outfit":
@@ -3284,7 +3284,7 @@ App.Desc.footwear = function (slave) {
 						if (bothFeet) {
 							r.push(`白色 fuck-me 高跟鞋。`);
 						} else {
-							r.push(`一双白色的 fuck-me 高跟鞋。`);
+							r.push(`一双白色的撩人高跟鞋。`);
 						}
 						break;
 					case "pumps":
@@ -3307,7 +3307,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只白色厚底鞋`);
 						}
-						r.push(`emblazoned with crosses.`);
+						r.push(`饰有十字。`);
 						break;
 					case "platform heels":
 						if (bothFeet) {
@@ -3315,7 +3315,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只白色厚底高跟鞋`);
 						}
-						r.push(`emblazoned with crosses.`);
+						r.push(`饰有十字。`);
 						break;
 					case "extreme platform heels":
 						if (bothFeet) {
@@ -3325,7 +3325,7 @@ App.Desc.footwear = function (slave) {
 						}
 						break;
 					default:
-						r.push(`bare ${feet}.`);
+						r.push(`赤裸的 ${feet}.`);
 				}
 				break;
 			case "a nice nurse outfit":
@@ -3454,7 +3454,7 @@ App.Desc.footwear = function (slave) {
 						}
 						break;
 					default:
-						r.push(`bare ${feet}.`);
+						r.push(`赤裸的 ${feet}.`);
 				}
 				break;
 			case "a kimono":
@@ -3475,14 +3475,14 @@ App.Desc.footwear = function (slave) {
 						break;
 					case "heels":
 						if (bothFeet) {
-							r.push(`高个getae穿着足袋袜。`);
+							r.push(`高个盖塔穿着足袋袜。`);
 						} else {
 							r.push(`一只高齿木屐套在分趾袜上。`);
 						}
 						break;
 					case "pumps":
 						if (bothFeet) {
-							r.push(`高个getae穿着足袋袜。`);
+							r.push(`高个盖塔穿着足袋袜。`);
 						} else {
 							r.push(`一只高齿木屐套在分趾袜上。`);
 						}
@@ -3516,7 +3516,7 @@ App.Desc.footwear = function (slave) {
 						}
 						break;
 					default:
-						r.push(`bare ${feet}.`);
+						r.push(`赤裸的 ${feet}.`);
 				}
 				break;
 			case "a burqa":
@@ -3844,7 +3844,7 @@ App.Desc.footwear = function (slave) {
 						} else {
 							r.push(`一只高得离谱且会闪光的厚底高跟鞋`);
 						}
-						r.push(`with integrated cybernetics.`);
+						r.push(`内置机械装置。`);
 						break;
 					default:
 						if (bothFeet) {
@@ -4433,7 +4433,7 @@ App.Desc.footwear = function (slave) {
 						}
 						break;
 					default:
-						r.push(`elegantly bare footed.`);
+						r.push(`优雅地光着脚。`);
 				}
 				break;
 			case "a bimbo outfit":
@@ -4456,7 +4456,7 @@ App.Desc.footwear = function (slave) {
 						if (bothFeet) {
 							r.push(`pink fuck-me heels.`);
 						} else {
-							r.push(`一双粉红色的 fuck-me 高跟鞋。`);
+							r.push(`一双粉红色的勾引人高跟鞋。`);
 						}
 						break;
 					case "pumps":
@@ -4496,9 +4496,9 @@ App.Desc.footwear = function (slave) {
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare feet.`);
+							r.push(`光着脚。`);
 						} else {
-							r.push(`a bare foot.`);
+							r.push(`光着一只脚。`);
 						}
 				}
 				break;
@@ -4562,9 +4562,9 @@ App.Desc.footwear = function (slave) {
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare feet.`);
+							r.push(`光着脚。`);
 						} else {
-							r.push(`a bare foot.`);
+							r.push(`光着一只脚。`);
 						}
 				}
 				break;
@@ -4718,9 +4718,9 @@ App.Desc.footwear = function (slave) {
 						break;
 					default:
 						if (bothFeet) {
-							r.push(`bare feet.`);
+							r.push(`光着脚。`);
 						} else {
-							r.push(`a bare foot.`);
+							r.push(`光着一只脚。`);
 						}
 				}
 				break;
@@ -4883,7 +4883,7 @@ App.Desc.footwear = function (slave) {
 					const relationshipType = slave.relationship.isBetween(0, 3) ? "friend's" : "lover's";
 					const friendOrLover = slave.relationship > 0 ? `${his} ${relationshipType} 的名字，${getSlave(slave.relationshipTarget).slaveName}，` : `“永远的朋友”这几个字`;
 					r.push(`${His} 脚踝上饰有一条绣有彩色图案组合的脚链, ${friendOrLover} 醒目地缝在图案上。
-						${slave.shoes==="boots" ?"但因为穿着靴子，所以看不见。":""}`);
+						${slave.shoes==="boots" ?"But it's not visible because is wearing boots.":""}`);
 				}
 				break;
 			case "beaded anklets":
@@ -4900,7 +4900,7 @@ App.Desc.footwear = function (slave) {
 				break;
 			case "cuff anklets":
 				if (hasAnyLegs(slave)) {
-					r.push(`一条宽大的金属脚镯，刻着淫秽的图案，装饰着 ${his} ankle.
+					r.push(`一条宽大的金属脚镯，刻着淫秽的图案，装饰着 ${his} 脚踝。
 						${slave.shoes==="boots" ?"但因为穿着靴子，所以看不见。":""}`);
 				}
 				break;
@@ -4912,7 +4912,7 @@ App.Desc.footwear = function (slave) {
 				break;
 			case "silver anklets":
 				if (hasAnyLegs(slave)) {
-					r.push(`The silvery looking string ${he} is wearing on ${his} 脚踝散发出奢华的气质。
+					r.push(`那根银色的丝线@${he} 正穿着 ${his} 脚踝散发出奢华的气质。
 						${slave.shoes==="boots" ?"但因为穿着靴子，所以看不见。":""}`);
 				}
 				break;
@@ -4933,20 +4933,20 @@ App.Desc.footwear = function (slave) {
 					if (slave.shoes === "none") {
 						r.push(`一个性感的脚趾环脚踝链，与${his}脚趾环相连，突显出${his}美丽的双脚。 `);
 					} else {
-						r.push(`一条淫荡的趾环脚链，配有一条链条连接着 ${his} index toe ring, accentuate ${his} beautiful feet,
-							but is hide by ${his} footwear.`);
+						r.push(`一条淫荡的趾环脚链，配有一条链条连接着 ${his}脚趾环，突显@${his}美丽的双脚，
+							但被@${his} 鞋类。`);
 					}
 				}
 				break;
 			case "beaded flower anklets":
 				if (hasAnyLegs(slave)) {
-					r.push(`A combination of flower shaped beads: sunflowers, red hibiscus and violets, embellish ${his} ankle,
+					r.push(`由花朵形状的珠子组成：向日葵、红色大丽花和紫罗兰，装饰@${his}踝部,
 						营造出繁花盛开的春日造型。 ${slave.shoes==="boots" ?"但因为穿着靴子，所以看不见。":""}`)
 				}
 				break;
 			case "leather spiked anklets":
 				if (hasAnyLegs(slave)) {
-					r.push(`一条叛逆风格的黑色皮革带，饰有成排金属铆钉，衬托 ${his} ankle.
+					r.push(`一条叛逆风格的黑色皮革带，饰有成排金属铆钉，衬托 ${his} 脚踝。
 						${slave.shoes==="boots" ?"但因为穿着靴子，所以看不见。":""}`)
 				}
 				break;

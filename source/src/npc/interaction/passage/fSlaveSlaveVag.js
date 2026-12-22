@@ -11,7 +11,7 @@ App.Interact.fSlaveSlaveVagChoosePartner = class extends App.Interact.BaseChoose
 
 	renderDetail(candidate, container) {
 		if (canImpreg(this.slave, candidate)) {
-			App.UI.DOM.appendNewElement("span", container, ` Virile`, ["green"]);
+			App.UI.DOM.appendNewElement("span", container, ` 多育`, ["green"]);
 		}
 	}
 };
@@ -421,7 +421,7 @@ App.Interact.fSlaveSlaveVag = function(slave, rapist) {
 	} else if (slave.devotion <= 50 || rapist.devotion <= 50) {
 		r.push(`你命令${slave.slaveName}和${rapist.slaveName}赶紧开始。他们一开始机械地进行着，眼中满是翻涌的情绪，彼此凝视。最终，他们开始享受这个亲密行为带来的愉悦，发现彼此之间的快乐令人感到安慰。完成后，他们重新过上了奴隶的生活，这种亲密的光芒逐渐黯淡，随着${rapist.slaveName}的阴茎而变得柔和，并随着${slave.slaveName}充满精液的阴道内容物而消逝。`);
 	} else {
-		r.push(`两个奴隶兴高采烈、急不可耐地开始办事。他们不慌不忙地做前戏，缓慢地耸动，凝视彼此的眼睛，几乎不停地接吻。过了一会儿，${slave.slaveName}越过${rapist.slaveName}的肩膀看向你坐着的地方，${his}眼中满是邀请之意。你刚站起身走过去，他们便未经命令就翻过身来。`);
+		r.push(`两个奴隶满脸兴奋、迫不及待地开始干活。他们悠哉地进行前戏，缓慢地摩擦彼此的身体，凝视着对方的眼睛，几乎一刻不停地亲吻、舔舐，口中发出低沉的喘息声。过了一会儿，${slave.slaveName}越过${rapist.slaveName}的肩膀，朝你坐着的地方看去，${his}眼中带着明显的挑逗与邀请之意，仿佛在催促你快点过来。你刚一站起身，准备走过去，他们便迫不及待地翻身，完全不需要任何命令。`);
 		if (canDoAnal(slave) && slave.anus > 0) {
 			r.push(`展示${slave.slaveName}的肛门。`);
 

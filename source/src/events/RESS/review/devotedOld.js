@@ -48,7 +48,7 @@ App.Events.RESSDevotedOld = class RESSDevotedOld extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
 			(canDoAnal(eventSlave) || canDoVaginal(eventSlave))
-				? new App.Events.Result(`Cheer ${him} up`, cheer)
+				? new App.Events.Result(`让${him}振作起来`, cheer)
 				: new App.Events.Result(),
 			new App.Events.Result(`亲自进行健康检查`, exam),
 			(S.HeadGirl && V.HeadGirlID !== eventSlave.ID)
@@ -73,7 +73,7 @@ App.Events.RESSDevotedOld = class RESSDevotedOld extends App.Events.BaseEvent {
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`gravid`);
 				}
-				r.push(`belly, where`);
+				r.push(`腹部，哪里`);
 			} else if (eventSlave.belly >= 5000) {
 				r.push(`凶猛，推着 ${his} ${belly}`);
 				if (eventSlave.bellyPreg >= 3000) {
@@ -81,7 +81,7 @@ App.Events.RESSDevotedOld = class RESSDevotedOld extends App.Events.BaseEvent {
 				}
 				r.push(`肚子抵进你的腹部，那里`);
 			} else {
-				r.push(`fierceness, and`);
+				r.push(`凶猛，和`);
 			}
 			r.push(`你能感觉到从 ${him} 散发出的热度。${He} 正要双膝跪地，用 ${his} 再次服侍你，但相反，你`);
 			if (eventSlave.belly >= 300000) {
@@ -135,7 +135,7 @@ App.Events.RESSDevotedOld = class RESSDevotedOld extends App.Events.BaseEvent {
 			if (V.PC.skill.medicine >= 100) {
 				r.push(`专业的检查。在一位有魅力的病人身上施展旧日的本领，感觉不错。`);
 			} else {
-				r.push(`thorough examination.`);
+				r.push(`彻底检查。`);
 			}
 			r.push(
 				`除了${he}已经很久不是18岁之外，没什么问题。${He}看到一些结果时显得有些难过，但每当${he}这样时，你就把手放在${his}的脸颊上，给${him}一个吻。${He}明白了。`,

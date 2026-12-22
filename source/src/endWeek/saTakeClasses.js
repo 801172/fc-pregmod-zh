@@ -44,9 +44,9 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				removeJob(slave, Job.CLASSES);
 			}
 		} else {
-			r += `takes courses in slavery`;
+			r += `学习奴隶制课程`;
 			if (V.schoolroomUpgradeSkills + V.schoolroomUpgradeRemedial + V.schoolroomUpgradeLanguage !== 0) {
-				r += `, using ${V.schoolroomName}'s improved educational materials,`;
+				r += `, 使用 ${V.schoolroomName} 改进的教育材料,`;
 			}
 			if (slave.assignment === Job.SCHOOL && S.Schoolteacher) {
 				const schoolteacherPronouns = getPronouns(S.Schoolteacher);
@@ -72,28 +72,28 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				if (jsRandom(1, 150) < teaching) {
 					learning += 1;
 				}
-				r += ` under ${S.Schoolteacher.slaveName}'s supervision;`;
+				r += ` 在...之下 ${S.Schoolteacher.slaveName}'s supervision;`;
 				if (slave.devotion > 20) {
-					r += ` ${he} is such an obedient slave that ${schoolteacherPronouns.pronoun} <span class="devotion inc">encourages ${him}</span> to be the best slave ${he} 能。`;
+					r += ` ${he} 是如此顺从的奴隶，以至于 ${schoolteacherPronouns.pronoun} <span class="devotion inc">鼓励 ${him}</span>成为最好的奴隶 ${he} 能。`;
 					slave.devotion += 2;
 				} else if (slave.trust < -20) {
-					r += ` ${he} obeys out of fear, so ${schoolteacherPronouns.pronoun} <span class="devotion inc">encourages ${him}</span> to be a better slave.`;
+					r += `${he} 因恐惧而服从，因此 ${schoolteacherPronouns.pronoun} <span class="devotion inc">鼓励 ${him}</span>成为更好的奴隶。`;
 					slave.devotion++;
 				} else {
-					r += ` ${he} is resistant, so ${schoolteacherPronouns.pronoun} ends up mostly <span class="trust dec">punishing ${him},</span> increasing ${his} <span class="devotion dec">dislike for slavery.</span>`;
+					r += ` ${he}很抗拒，因此${schoolteacherPronouns.pronoun}最终大多<span class="trust dec">惩罚${him}，</span>增加了${his} <span class="devotion dec">对奴隶制的反感。</span>`;
 					slave.devotion -= 2;
 					slave.trust -= 4;
 				}
 			} else {
 				r += ` under ${V.assistant.name}'s supervision;`;
 				if (slave.devotion > 20) {
-					r += ` ${he} is such an obedient slave that ${V.assistant.name} mostly <span class="devotion inc">encourages ${him}.</span>`;
+					r += ` ${he}是如此顺从的奴隶，以至于${V.assistant.name}大多<span class="devotion inc">鼓励${him}。</span>`;
 					slave.devotion += 2;
 				} else if (slave.trust < -20) {
-					r += ` ${he} obeys out of fear, so ${V.assistant.name} mostly <span class="devotion inc">encourages ${him}</span> to be a better slave.`;
+					r += ` ${he}因恐惧而服从，因此${V.assistant.name}大多<span class="devotion inc">鼓励${him}</span>成为更好的奴隶。`;
 					slave.devotion++;
 				} else {
-					r += ` ${he} is resistant, so ${V.assistant.name} mostly <span class="trust dec">punishes ${him},</span> increasing ${his} <span class="devotion dec">dislike for slavery.</span>`;
+					r += ` ${he}很抗拒，因此${V.assistant.name}最终大多<span class="trust dec">惩罚${him}，</span>增加了${his} <span class="devotion dec">对奴隶制的反感。</span>`;
 					slave.devotion -= 2;
 					slave.trust -= 4;
 				}
@@ -110,7 +110,7 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 			r += ` 随着 ${his} 听不见也看不见，吸收内容极其困难。`;
 			learning -= 3;
 		} else if (!canHear(slave) || !canSee(slave)) {
-			r += ` 随着 ${his} impairments, ${he} 需要专门的课程才能正确学习。`;
+			r += ` 随着 ${his} 残疾，${he} 需要专门的课程才能正确学习。`;
 			learning -= 1;
 		}
 	}
@@ -121,21 +121,21 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 	 */
 	function jobHealthImpact(slave) {
 		if (slave.health.illness > 0 || slave.health.tired > 90) {
-			r += ` ${He} performed worse this week due to<span class="health dec">`;
+			r += ` 由于<span class="health dec">，${He}本周表现较差`;
 			if (slave.health.illness === 1) {
-				r += ` feeling under the weather`;
+				r += `感觉不舒服`;
 				learning--;
 			} else if (slave.health.illness === 2) {
-				r += ` a minor illness`;
+				r += `轻微的疾病`;
 				learning--;
 			} else if (slave.health.illness === 3) {
-				r += ` being sick`;
+				r += `生病了`;
 				learning -= 2;
 			} else if (slave.health.illness === 4) {
-				r += ` being very sick`;
+				r += `病得很重`;
 				learning -= 2;
 			} else if (slave.health.illness === 5) {
-				r += ` a terrible illness`;
+				r += `严重的疾病`;
 				learning -= 3;
 			}
 			if (slave.health.illness > 0 && slave.health.tired > 60) {
@@ -150,14 +150,14 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 			}
 			r += `.</span>`;
 		}
-		r += ` ${His} lessons are not physically demanding, `;
+		r += ` ${His}的课程对体力要求不高，`;
 		if (slave.rules.living === "spare") {
-			r += `allowing ${him} ample rest despite ${his} sparse living conditions.`;
+			r += `尽管${his}生活条件简陋，${him}仍能得到充分休息。`;
 		} else {
-			r += `allowing ${him} ample time for rest.`;
+			r += `让${him}有充足的时间休息。`;
 		}
 		if (slave.health.tired > 80) {
-			r += ` ${He} still finds ${himself} 不过会在课堂上打瞌睡。`;
+			r += ` ${He} 仍然发现${himself} 不过会在课堂上打瞌睡。`;
 			learning--;
 		}
 		tired(slave);
@@ -217,33 +217,33 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 		if (slave.intelligence > 95) {
 			r += `a genius,`;
 		} else if (slave.intelligence > 50) {
-			r += `highly intelligent`;
+			r += `非常聪明`;
 		} else if (slave.intelligence > 15) {
-			r += `of above average intelligence`;
+			r += `智力高于平均水平`;
 		} else if (slave.intelligence >= -15) {
-			r += `of average intelligence`;
+			r += `智力一般`;
 		} else if (slave.intelligence >= -50) {
-			r += `of below average intelligence`;
+			r += `智力低于平均水平`;
 		} else if (slave.intelligence >= -95) {
-			r += `quite stupid`;
+			r += `相当愚蠢`;
 		} else {
-			r += `an imbecile,`;
+			r += `一个白痴，`;
 		}
 		if (slave.devotion > 95) {
-			r += ` and worshipful of you,`;
+			r += `并崇拜你，`;
 			learning++;
 		} else if (slave.devotion > 50) {
-			r += ` and devoted to you,`;
+			r += `并忠于你，`;
 			if (jsRandom(1, 100) < 70) {
 				learning++;
 			}
 		} else if (slave.devotion > 20) {
-			r += ` and obedient to you,`;
+			r += `并服从你，`;
 			if (jsRandom(1, 100) < 50) {
 				learning++;
 			}
 		} else if (slave.trust < -20) {
-			r += ` and frightened of you,`;
+			r += `并害怕你，`;
 			if (jsRandom(1, 100) < 40) {
 				learning++;
 			}
@@ -256,28 +256,28 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 		r += ` and ${he} `;
 		if (V.schoolroomRemodelBimbo !== 1 || slave.assignment !== Job.SCHOOL) {
 			if (learning <= 1) {
-				r += `learns slowly`;
+				r += `学习缓慢`;
 			} else if (learning === 2) {
-				r += `does well with ${his} studies`;
+				r += `在${his}研究方面表现良好`;
 			} else {
-				r += `is perfectly studious`;
+				r += `学习非常认真`;
 			}
 		} else {
 			if (learning <= 1) {
-				r += `struggles with the lessons`;
+				r += `在课程上遇到困难`;
 			} else if (learning === 2) {
-				r += `makes progress with the materials`;
+				r += `使用这些材料取得了进步`;
 			} else {
-				r += `breezes through ${his} lessons`;
+				r += `轻松完成${his}课程`;
 			}
 		}
-		r += ` this week.`;
+		r += ` 这周。`;
 
 		if (pMod < 1) {
 			if (App.SlaveAssignment.PartTime.arenaTime(slave) > 0) {
-				r += ` Some of ${his} 课程则侧重于学习战斗。`;
+				r += ` 有些${his} 课程则侧重于学习战斗。`;
 			} else {
-				r += ` ${His} 兼职占用了……的一部分 ${his} day.`;
+				r += ` ${His} 兼职占用了……的一部分 ${his} 日。`;
 			}
 		}
 	}
@@ -289,7 +289,7 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 	function lactationBreak(slave) {
 		// room for growth — do so during lactation rules expansion
 		if (slave.lactation === 1 && slave.assignment === Job.SCHOOL && S.Schoolteacher && hasAnyArms(S.Schoolteacher)) {
-			r += ` 随着 ${his} natural lactation, ${he} often finds ${himself} milked before the class by ${S.Schoolteacher.slaveName} 既作为一课，也为了保持 ${him} from becoming a milky mess.`;
+			r += ` 随着 ${his} 自然泌乳， ${he} often finds ${himself} milked before the class by ${S.Schoolteacher.slaveName} 既作为一课，也为了保持 ${him} 防止变成一团奶渍。`;
 			slave.lactationDuration = 2;
 			slave.boobs -= slave.boobsMilk;
 			slave.boobsMilk = 0;
@@ -319,42 +319,42 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 		const set = new Set();
 		for (lessons = 0; lessons < Math.max(1, learning); lessons++) {
 			if (slave.devotion <= 20 && !obedienceLesson) {
-				set.add(`自从 ${he} is wanting in basic obedience, ${he} suffers through courses on <span class="devotion inc">${his} place</span> in the Free Cities world.`);
+				set.add(`自从 ${he} 在基本服从方面有所欠缺， ${he} 忍受 <span class="devotion inc"> 的课程${his} 在 Free Cities 世界中安排 </span> 的位置。`);
 				slave.devotion += 10;
 				obedienceLesson = true;
 			} else if (slave.skill.oral <= 10) {
-				set.add(`自从 ${he} is orally incompetent, ${he} 被教导基础的咽反射抑制练习及其他简单的口部技巧。`);
+				set.add(`自从 ${he} 口语能力不足， ${he} 被教导基础的咽反射抑制练习及其他简单的口部技巧。`);
 				set.add(slaveSkillIncrease('oral', slave, skillIncrease));
 			} else if (slave.skill.vaginal <= 10 && slave.vagina > 0 && canDoVaginal(slave)) {
-				set.add(`自从 ${he} is unskilled at using ${his} pussy, ${he} 被教导凯格尔练习及其他简单的阴道技巧。`);
+				set.add(`自从 ${he} 不擅长使用 ${his} 脏话， ${he} 被教导凯格尔练习及其他简单的阴道技巧。`);
 				set.add(slaveSkillIncrease('vaginal', slave, skillIncrease));
 			} else if (slave.skill.vaginal <= 10 && slave.vagina >= 0) {
 				set.add(`自从 ${he} is unskilled at using ${his} 阴部，且不允许通过实践学习, ${he} 被教导凯格尔运动、阴道基础知识以及若干新体位。`);
 				set.add(slaveSkillIncrease('vaginal', slave, skillIncrease));
 			} else if (slave.skill.anal <= 10 && slave.anus > 0 && canDoAnal(slave)) {
-				set.add(`自从 ${he} is a novice at taking it up ${his} butt, ${he} 被教导放松练习及其他简单的肛交基础知识。`);
+				set.add(`自从 ${he} 是使用它的新手 ${his} 臀部， ${he} 被教导放松练习及其他简单的肛交基础知识。`);
 				set.add(slaveSkillIncrease('anal', slave, skillIncrease));
 			} else if (slave.skill.anal <= 10 && slave.anus >= 0) {
 				set.add(`自从 ${he} is a novice at taking it up ${his} 臀部，且不允许通过实践学习, ${he} 被教导放松练习及其他简单的肛交基础知识。`);
 				set.add(slaveSkillIncrease('anal', slave, skillIncrease));
 			} else if (slave.skill.penetrative <= 10 && penetrativeSocialUse() >= 40 && (canPenetrate(slave) || slave.clit >= 3)) {
-				set.add(`自从 ${he} is a novice at using ${his} ${slave.clit < 3 ? "dick" : "phallic clit"}, ${he} 被教导前戏、插入和运动的基础知识。`);
+				set.add(`自从 ${he} 是使用它的新手 ${his} ${slave.clit < 3 ? "dick" : "phallic clit"}, ${he} 被教导前戏、插入和运动的基础知识。`);
 				set.add(slaveSkillIncrease('penetrative', slave, skillIncrease));
 			} else if (slave.skill.penetrative <= 10 && penetrativeSocialUse() >= 40) {
 				set.add(`自从 ${he} 在用人造阳具插入他人方面是个新手, ${he} 被教导前戏、插入和运动的基础知识。`);
 				set.add(slaveSkillIncrease('penetrative', slave, skillIncrease));
 			} else if (slave.skill.whoring <= 10) {
-				set.add(`自从 ${he} 对买卖的门道几乎一无所知 ${his} body, ${he} 被教授基本的安全措施和其他简单的卖淫技巧。`);
+				set.add(`自从 ${he} 对买卖的门道几乎一无所知 ${his} 身体， ${he} 被教授基本的安全措施和其他简单的卖淫技巧。`);
 				set.add(slaveSkillIncrease('whoring', slave, skillIncrease));
 			} else if (slave.skill.entertainment <= 10) {
-				set.add(`自从 ${his} entertainment value is limited to ${his} holes, ${he} 被教授简单的交谈技巧和其他名妓必备的素养。`);
+				set.add(`自从 ${his} 娱乐价值仅限于 ${his} 洞口， ${he} 被教授简单的交谈技巧和其他名妓必备的素养。`);
 				set.add(slaveSkillIncrease('entertainment', slave, skillIncrease));
 			} else if (V.schoolroomUpgradeSkills === 1) {
 				if (slave.skill.oral <= 30) {
-					set.add(`完成了基础性奴隶课程, ${he} studies more advanced ways to use ${his} 用嘴唇和舌头取悦阴茎、阴户和肛门。`);
+					set.add(`完成了基础性奴隶课程, ${he}研究更高级的使用方式${his} 用嘴唇和舌头取悦阴茎、阴户和肛门。`);
 					set.add(slaveSkillIncrease('oral', slave, skillIncrease));
 				} else if (slave.skill.whoring <= 30) {
-					set.add(`完成了基础性奴隶课程, ${he} 学习中级卖淫技巧，包括如何尽可能保证安全并最大化 ${his} efficiency.`);
+					set.add(`完成了基础性奴隶课程, ${he} 学习中级卖淫技巧，包括如何尽可能保证安全并最大化 ${his}效率。`);
 					set.add(slaveSkillIncrease('whoring', slave, skillIncrease));
 				} else if (slave.skill.entertainment <= 30) {
 					set.add(`完成了基础性奴隶课程, ${he} 学习交际花技艺，包括社交互动以及比直白求欢更含蓄的调情。`);
@@ -372,7 +372,7 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 			}
 		}
 		if (lessons > 1) {
-			r += ` ${He} passed ${num(lessons)} exams this week.`;
+			r += ` ${He}本周通过了${num(lessons)}考试。`;
 		}
 		r += ' ' + [...set].join(' ');
 	}
@@ -385,67 +385,67 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 		// speedbumps at 0 and 15 allow players to fine tune education to meet FS demands.
 		if (V.schoolroomRemodelBimbo === 1 && slave.assignment === Job.SCHOOL) {
 			if (slave.intelligenceImplant > -15) {
-				r += ` ${He} makes some progress `;
+				r += ` ${He}取得了一些进展 `;
 				if (slave.intelligenceImplant < 0) {
-					r += `towards ${his} special education.`;
+					r += `朝着${his}特殊教育的方向`;
 				} else {
-					r += `in undoing ${his} education.`;
+					r += `在解除${his}教育方面`;
 				}
 				if (slave.intelligenceImplant > 15) {
 					slave.intelligenceImplant -= Math.max(1, learning);
 					if (slave.intelligenceImplant <= 15) {
 						slave.intelligenceImplant = 15;
-						r += ` ${He} is <span class="education neg">不再背负高等教育的负担。</span>`;
+						r += ` ${He}是<span class="education neg">不再背负高等教育的负担。</span>`;
 					}
 				} else if (slave.intelligenceImplant > 0) {
 					slave.intelligenceImplant -= Math.max(1, learning);
 					if (slave.intelligenceImplant <= 0) {
 						slave.intelligenceImplant = 0;
-						r += ` ${He} is <span class="education neg">不再背负任何类似教育的负担。</span>`;
+						r += ` ${He}是<span class="education neg">不再背负任何类似教育的负担。</span>`;
 					}
 				} else {
 					slave.intelligenceImplant -= Math.max(1, learning);
 					if (slave.intelligenceImplant <= -15) {
 						slave.intelligenceImplant = -15;
-						r += ` ${He} has completed ${his} special education, and for most purposes ${he} has become <span class="education neg">less intelligent.</span>`;
+						r += ` ${He}完成了${his}特殊教育，就大多数情况而言，${he}变得<span class="education neg">更不聪明了。</span>`;
 					}
 				}
 			}
 		} else if (slave.intelligenceImplant < 30 && slave.assignment === Job.SCHOOL) {
-			r += ` ${He} makes some progress `;
+			r += ` ${He}取得了一些进展 `;
 			if (slave.intelligenceImplant < 0) {
-				r += `in correcting ${his} thought processes.`;
+				r += `在纠正${his}思维过程方面。`;
 				slave.intelligenceImplant += Math.max(1, learning);
 				if (slave.intelligenceImplant >= 0) {
 					slave.intelligenceImplant = 0;
-					r += ` ${His} 灾难性的教育已被撤销，在大多数情况下 ${he} has become <span class="intelligent">more intelligent.</span>`;
+					r += ` ${His} 灾难性的教育已被撤销，在大多数情况下 ${he}已经变得<span class="intelligent">更聪明了。</span>`;
 				}
 			} else if (slave.intelligenceImplant < 15) {
-				r += `towards a basic education.`;
+				r += `朝着基础教育迈进。`;
 				slave.intelligenceImplant += Math.max(1, learning);
 				if (slave.intelligenceImplant >= 15) {
 					slave.intelligenceImplant = 15;
-					r += ` ${He} has completed ${his} basic courses, and for most purposes ${he} has become <span class="intelligent">more intelligent.</span>`;
+					r += ` ${He}完成了${his}基础课程，就大多数情况而言，${he}变得<span class="intelligent">更聪明了。</span>`;
 				}
 			} else {
-				r += `in furthering ${his} education.`;
+				r += `在推动${his}教育方面。`;
 				slave.intelligenceImplant += Math.max(1, learning);
 				if (slave.intelligenceImplant >= 30) {
 					slave.intelligenceImplant = 30;
-					r += ` ${He} has completed ${his} advanced education, and for most purposes ${he} has become <span class="intelligent">more intelligent.</span>`;
+					r += ` ${He}完成了${his}高级教育，就大多数情况而言，${he}变得<span class="intelligent">更聪明了。</span>`;
 				}
 			}
 		} else if (slave.intelligenceImplant < 15 && slave.assignment === Job.CLASSES) {
-			r += ` ${He} makes some progress `;
+			r += ` ${He}取得了一些进展 `;
 			if (slave.intelligenceImplant < 0) {
-				r += `in correcting ${his} thought processes.`;
+				r += `在纠正${his}思维过程方面。`;
 				slave.intelligenceImplant += Math.max(1, learning);
 				if (slave.intelligenceImplant >= 0) {
 					slave.intelligenceImplant = 0;
 					r += ` ${His} 灾难性的教育已被撤销，在大多数情况下 ${he} has become <span class="intelligent">more intelligent.</span>`;
 				}
 			} else {
-				r += `towards a basic education.`;
+				r += `朝着基础教育迈进。`;
 				slave.intelligenceImplant += Math.max(1, learning);
 				if (slave.intelligenceImplant >= 15) {
 					slave.intelligenceImplant = 15;
@@ -482,17 +482,17 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				if (slave.accent > 3) {
 					const langWeekThreshold = (V.schoolroomUpgradeLanguage === 0) ? 24 : 16;
 					if (V.week - Math.max(0, slave.weekAcquired) > langWeekThreshold) {
-						r += ` ${He} has <span class="improvement">learned some ${V.language},</span> and can make ${his} point with some gesturing, though ${he} speaks ${V.language} horribly.`;
+						r += ` ${He}<span class="improvement">学会了一些${V.language}，</span>还能配合一些手势表达${his}的意思，不过${he}说${V.language}说得很糟糕。`;
 						slave.accent--;
 						if (slave.rules.speech === "language lessons") {
-							slave.rules.speech = "accent elimination";
+							slave.rules.speech = "口音消除";
 						}
 					}
 				} else if (slave.accent === 3) {
-					r += ` ${He} has <span class="improvement">learned functional ${V.language}, </span>and can make ${himself} understood, though ${his} ${slave.nationality !== "Stateless" ? aNational(slave.nationality) : ``} 口音仍然相当重。`;
+					r += ` ${He}<span class="improvement">学会了实用的${V.language}，</span>能够让人理解${himself}，不过${his}${slave.nationality !== "Stateless" ? aNational(slave.nationality) : ``} 口音仍然相当重。`;
 					slave.accent--;
 				} else if (slave.accent === 2 && V.schoolroomUpgradeLanguage === 1) {
-					r += ` ${He} has <span class="improvement">learned decent ${V.language}, </span>though ${he} retains enough of ${his} ${slave.nationality !== "Stateless" ? aNational(slave.nationality) : ``} accent to make ${his} voice distinctly sexy.`;
+					r += ` ${He}<span class="improvement">学会了不错的${V.language}，</span>不过${he}仍保留着足够的${his}${slave.nationality !== "Stateless" ? aNational(slave.nationality) : ``} accent to make ${his}声音明显性感。`;
 					slave.accent--;
 				}
 			}
@@ -508,18 +508,18 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 		switch (tutorForSlave(slave)) {
 			case "HeadGirl":
 				if (App.Data.Careers.Leader.HG.includes(slave.career)) {
-					r += ` ${He} 通过运用以下方面的适用技能让导师刮目相看： ${his} prior life as ${slave.career}. The service <span class="cash dec">will not offer a refund,</span> but does recognize ${him} 有资格担任女班长，这并不令人意外。`;
+					r += ` ${He} 通过运用以下方面的适用技能让导师刮目相看： ${his}前世是 ${slave.career}。该服务<span class="cash dec">不会提供退款,</span>但会承认${him} 有资格担任女班长，这并不令人意外。`;
 					slave.skill.headGirl = 200;
 				} else {
 					r += ` ${He} 花时间接受导师培训，学习如何成为一名称职的女班长。`;
 					if (slave.skill.headGirl <= 20) {
-						r += ` ${He} 太过不熟练，以至于导师教导 ${him} the basics. ${He} learns how to make slaves obey ${him} 以及如何处理轻伤。`;
+						r += ` ${He} 太过不熟练，以至于导师教导 ${him} 基础知识。 ${He} 学习如何让奴隶服从 ${him} 以及如何处理轻伤。`;
 					} else if (slave.skill.headGirl <= 60) {
-						r += ` ${He} has some experience teaching others. The tutor has ${him} 练习教导奴隶如何取悦主人，并且已经 ${him} 参加关于奴隶心理学的讲座。`;
+						r += ` ${He} 有一些教授他人的经验。导师有 ${him} 练习教导奴隶如何取悦主人，并且已经 ${him} 参加关于奴隶心理学的讲座。`;
 					} else if (slave.skill.headGirl <= 120) {
-						r += ` The tutor arranges for ${him} 每周在不同地方工作，从处理急诊或在医院诊断病人，到为奴隶学校驯服抗拒的奴隶。 ${He} 真正成为了一个多面手。`;
+						r += ` 导师安排 ${him} 每周在不同地方工作，从处理急诊或在医院诊断病人，到为奴隶学校驯服抗拒的奴隶。 ${He} 真正成为了一个多面手。`;
 					} else if (slave.skill.headGirl <= 200) {
-						r += ` Now that ${he} has mastered individual skills, ${he} 被教导协助你管理整个巨型建筑。 ${He} 学习安保系统的运作方式，以及如何让每个奴隶发挥出最佳水平。`;
+						r += ` 现在 ${he} 已经掌握了个人技能， ${he} 被教导协助你管理整个巨型建筑。 ${He} 学习安保系统的运作方式，以及如何让每个奴隶发挥出最佳水平。`;
 					}
 					r += ` ${slaveSkillIncrease('headGirl', slave, skillIncrease)}`;
 				}
@@ -531,13 +531,13 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				} else {
 					r += ` ${He} 花时间跟随导师训练，以成为一名高效的招募者。`;
 					if (slave.skill.recruiter <= 20) {
-						r += ` The tutor starts teaching ${him} the basics. ${He} 获得了关于交谈、发音、风格和时尚的课程。`;
+						r += ` 导师开始教授 ${him} the basics. ${He} 获得了关于交谈、发音、风格和时尚的课程。`;
 					} else if (slave.skill.recruiter <= 60) {
-						r += ` Having been taught the basics by ${his} tutor, ${he} is no longer awkward in conversation. But ${he} 还有很长的路要走，导师教授 ${him} how to carry ${himself} 以及如何解读他人的非言语暗示。`;
+						r += ` 在被导师教授了基础知识后 ${his} 导师， ${he} 在对话中不再显得笨拙。但 ${he} 还有很长的路要走，导师教授 ${him} 如何继续 ${himself} 以及如何解读他人的非言语暗示。`;
 					} else if (slave.skill.recruiter <= 120) {
-						r += ` 这位导师已经 ${him} practice convincing others. ${He} 观看关于奴隶心理学的在线讲座，并通过说服他人达成不利交易来付诸实践。`;
+						r += ` 这位导师已经 ${him} 练习说服他人。 ${He} 观看关于奴隶心理学的在线讲座，并通过说服他人达成不利交易来付诸实践。`;
 					} else if (slave.skill.recruiter <= 200) {
-						r += ` Every move ${he} makes is practiced and calculated, yet looks entirely natural. He has ${him} 继续参加心理学讲座，并派出 ${him} 去说服自由公民自愿让自己沦为奴隶。`;
+						r += ` 每一个动作 ${he} 都经过练习和计算，却显得完全自然。他 ${him} 继续参加心理学讲座，并派出 ${him} 去说服自由公民自愿让自己沦为奴隶。`;
 					}
 					r += ` ${slaveSkillIncrease('recruiter', slave, skillIncrease)}`;
 				}
@@ -551,9 +551,9 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 					if (slave.skill.bodyguard <= 20) {
 						r += ` ${He} 以体能训练的形式接受个性化新兵训练，以确保 ${he} 具备进一步安保训练所需的基本技能。`;
 					} else if (slave.skill.bodyguard <= 60) {
-						r += ` The tutor trains ${him} 在使用和维护枪械方面，并通过 ${him} 反复的空枪训练，以灌输纪律性。`;
+						r += ` 导师训练 ${him} 在使用和维护枪械方面，并通过 ${him} 反复的空枪训练，以灌输纪律性。`;
 					} else if (slave.skill.bodyguard <= 120) {
-						r += ` During the week ${he} 参加小规模冲突演习，并加入拱顶城周边的日常安保巡逻。`;
+						r += ` 一周内 ${he} 参加小规模冲突演习，并加入拱顶城周边的日常安保巡逻。`;
 					} else if (slave.skill.bodyguard <= 200) {
 						r += `${He} 接受战术和各种武器的多面训练，并在周末以一次实弹演习作为收尾。`;
 					}
@@ -567,11 +567,11 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				} else {
 					r += ` ${He} 花时间跟随导师学习，为成为一名能干的妓院老鸨而受训。`;
 					if (slave.skill.madam <= 20) {
-						r += ` The tutor teaches ${him} the basics of whoring. To make sure the customer pays before they're serviced, how to take care of hygiene and how to take care of whores' health.`;
+						r += ` 导师教${him}卖淫的基本知识：如何确保客人在接受服务前付款、如何注意卫生，以及如何照顾妓女的健康。`;
 					} else if (slave.skill.madam <= 60) {
 						r += ` 学完基础知识后，课程转向学习如何最好地取悦客人。 ${He} 被教导如何交谈以及如何回应顾客的欲望。`;
 					} else if (slave.skill.madam <= 120) {
-						r += ` Now that ${he} 是一名娴熟的妓女，导师教授 ${him} how to discipline ${his} subordinate whores. ${He} 参加关于市场营销的线上讲座。`;
+						r += ` Now that ${he} 是一名娴熟的妓女，导师教授 ${him} 如何管教 ${his} 服从的妓女。 ${He} 参加关于市场营销的线上讲座。`;
 					} else if (slave.skill.madam <= 200) {
 						r += ` ${He} 正逐渐精通从资产中榨取最大价值 ${he} 管理，并正在学习如何有效地经营妓院。`;
 					}
@@ -585,13 +585,13 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				} else {
 					r += ` ${He} 花时间跟随导师接受训练，努力成为一名高效的俱乐部经理兼DJ。`;
 					if (slave.skill.DJ <= 20) {
-						r += ` 俱乐部对你的声望至关重要，而DJ负责管理俱乐部，所以课程要求相当严格。 ${He} 完全没有任何技能，因此导师正在教授。 ${him} the very basics. ${He} 正在接受类似军事化的舞蹈与仪态训练。`;
+						r += ` 俱乐部对你的声望至关重要，而DJ负责管理俱乐部，所以课程要求相当严格。 ${He} 完全没有任何技能，因此导师正在教授。 ${him} 最基础的部分。 ${He} 正在接受类似军事化的舞蹈与仪态训练。`;
 					} else if (slave.skill.DJ <= 60) {
-						r += ` ${He} is still quite inexperienced, although ${he} 在交谈中至少不再尴尬了。 ${His} 课程重点集中在荡妇礼仪、舞蹈和仪态上，但 ${his} 动作仍然僵硬且不自信。`;
+						r += ` ${He} 仍然相当缺乏经验，尽管 ${he} 在交谈中至少不再尴尬了。 ${His} 课程重点集中在荡妇礼仪、舞蹈和仪态上，但 ${his} 动作仍然僵硬且不自信。`;
 					} else if (slave.skill.DJ <= 120) {
-						r += ` ${He} is already a skilled entertainer, yet ${his} DJ training continues. ${His} 训练现在更侧重于让 ${him} 负责管理整个俱乐部设施，这有助于提升公众对 ${his} owner. ${He} 被教导如何让客人感到宾至如归，以及如何管理 ${his} employees. `;
+						r += ` ${He} 已经是一名熟练的娱乐者，但 ${his} DJ 训练仍在继续。 ${His} 训练现在更侧重于让 ${him} 负责管理整个俱乐部设施，这有助于提升公众对 ${his} 老板。 ${He} 被教导如何让客人感到宾至如归，以及如何管理 ${his} 员工。 `;
 					} else if (slave.skill.DJ <= 200) {
-						r += ` Every movement and gesture of ${him} must engage the crowd. ${He} is so well-trained that ${his} 妩媚而诱人的从容似乎完全浑然天成。 ${He} 还被教导如何照看下属俱乐部荡妇，确保她们发挥最佳状态，给客人带来难忘的体验。`;
+						r += ` 每一个动作和手势都必须吸引人群。 ${him} 必须与人群互动。 ${He} 受训有素，以至于 ${his} 妩媚而诱人的从容似乎完全浑然天成。 ${He} 还被教导如何照看下属俱乐部荡妇，确保她们发挥最佳状态，给客人带来难忘的体验。`;
 					}
 					r += ` ${slaveSkillIncrease('DJ', slave, skillIncrease)}`;
 				}
@@ -603,7 +603,7 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				} else {
 					r += ` ${He} 花时间跟随导师接受培训，以成为一名称职的临床护士。`;
 					if (slave.skill.nurse <= 20) {
-						r += ` ${He} 学习 bedside manner、急救和基础生理学，作为进一步医学辅导的基础。`;
+						r += ` ${He} 学习床边礼仪、急救和基础生理学，作为进一步医学辅导的基础。`;
 					} else if (slave.skill.nurse <= 60) {
 						r += ` During the week ${he} 在指导下执行常见医学检查、初步诊断和安全用药的指示。`;
 					} else if (slave.skill.nurse <= 120) {
@@ -621,11 +621,11 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				} else {
 					r += ` ${He} 花时间跟随导师，训练成为一名有成效的教师。`;
 					if (slave.skill.teacher <= 20) {
-						r += ` ${He} 如此无能，以至于导师不得不教 ${him} the very basics before ${he} can progress any further. ${He} 接受语法和算术课程。`;
+						r += ` ${He} 如此无能，以至于导师不得不教 ${him} 必须先掌握基础知识， ${he} 才能继续前进。 ${He} 接受语法和算术课程。`;
 					} else if (slave.skill.teacher <= 60) {
 						r += ` Now that ${he} 对基础有一些了解，导师有 ${him} 参加关于语法、数学和发音的更高级讲座。`;
 					} else if (slave.skill.teacher <= 120) {
-						r += ` Having mastered basic skills, ${he} is now being taught how to teach others. The tutor sends ${him} 往当地的一所奴隶学校工作。`;
+						r += ` 在掌握了基本技能后， ${he} 现在正在学习如何教导他人。导师发送 ${him} 往当地的一所奴隶学校工作。`;
 					} else if (slave.skill.teacher <= 200) {
 						r += ` ${He} 现在懂得如何教导他人，并且正在学习如何教导那些不会说这门语言、有身体或精神残疾，或只是不愿意学习的学生。`;
 					}
@@ -639,13 +639,13 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				} else {
 					r += ` ${He} 花时间跟随导师训练，学习如何成为一名高效的水疗服务员。`;
 					if (slave.skill.attendant <= 20) {
-						r += ` This week, a tutor has ${him} 在泳池边招待客人并提供背部按摩，这项练习最重要的是培养沉静的耐心。`;
+						r += ` 本周，一位导师@${him} 在泳池边招待客人并提供背部按摩，这项练习最重要的是培养沉静的耐心。`;
 					} else if (slave.skill.attendant <= 60) {
 						r += ` ${He} 跟随导师练习按摩技巧，直到 ${his} 双手酸痛，然后还要在线上求助热线上煎熬数小时，听人倾诉烦恼。`;
 					} else if (slave.skill.attendant <= 120) {
-						r += ` A tutor teaches ${him} relaxing physical therapies. Additionally ${he} 参加一门应用心理学课程，专注于心理健康与压力管理。`;
+						r += ` 导师教授@${him} 放松的物理疗法。此外@${he} 参加一门应用心理学课程，专注于心理健康与压力管理。`;
 					} else if (slave.skill.attendant <= 200) {
-						r += ` ${He} 花了一周时间观看精神病学和物理治疗的讲座，随后参加了由……安排的实践考试 ${his} tutor.`;
+						r += ` ${He} 花了一周时间观看精神病学和物理治疗的讲座，随后参加了由……安排的实践考试 ${his} 导师。`;
 					}
 					r += ` ${slaveSkillIncrease('attendant', slave, skillIncrease)}`;
 				}
@@ -657,7 +657,7 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				} else {
 					r += ` ${He} 与一位导师共度时光，接受培训以成为称职的托儿所所长。`;
 					if (slave.skill.matron <= 20) {
-						r += ` The tutor teaches ${him} 如何照料孕期的身体：吃好、休息好，避免剧烈活动。`;
+						r += ` 导师教授@${him} 如何照料孕期的身体：吃好、休息好，避免剧烈活动。`;
 					} else if (slave.skill.matron <= 60) {
 						r += ` ${He} 学习如何为婴儿的出生做好最佳的身体准备，以及如何在婴儿出生后照料它。`;
 					} else if (slave.skill.matron <= 120) {
@@ -677,11 +677,11 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 					if (slave.skill.stewardess <= 20) {
 						r += ` ${He} 没有做仆人的技能，因此家教教授 ${him} 基础知识：打扫什么、如何打扫以及使用哪些用品。`;
 					} else if (slave.skill.stewardess <= 60) {
-						r += ` Having been taught the basics, ${his} 学习继续进行，跟随清洁队前往你生态建筑群的各个区域，以获得实践经验，并熟悉所有扇区的清洁流程。`;
+						r += ` 在学习了基础知识后，@${his} 学习继续进行，跟随清洁队前往你生态建筑群的各个区域，以获得实践经验，并熟悉所有扇区的清洁流程。`;
 					} else if (slave.skill.stewardess <= 120) {
-						r += ` 这位导师已经 ${him} 参加关于奴隶驯服与管理的讲座，为后续做准备 ${him} for running a facility. ${He} 继续与清洁队一起工作，但现在外出时会担任指挥。`;
+						r += ` 这位导师已经 ${him} 参加关于奴隶驯服与管理的讲座，为后续做准备 ${him} 用于运营设施。${He} 继续与清洁队一起工作，但现在外出时会担任指挥。`;
 					} else if (slave.skill.stewardess <= 200) {
-						r += ` ${He} 对你的生态建筑群了如指掌，每个角落都熟悉。 ${He} 不再随你的清洁队同行，而是 ${he} organizes their deployments. ${He} 正逐渐成为一名娴熟的管理者。`;
+						r += ` ${He} 对你的生态建筑群了如指掌，每个角落都熟悉。 ${He} 不再随你的清洁队同行，而是 ${he} 组织他们的部署。${He} 正逐渐成为一名娴熟的管理者。`;
 					}
 					r += ` ${slaveSkillIncrease('stewardess', slave, skillIncrease)}`;
 				}
@@ -697,9 +697,9 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 					} else if (slave.skill.milkmaid <= 60) {
 						r += ` 在学完基础知识后，导师已经 ${him} 在农场工作，给奶牛挤奶。 ${He} 还参加关于营养与健康的在线讲座。`;
 					} else if (slave.skill.milkmaid <= 120) {
-						r += ` 已经学会了如何挤奶，以及如何保养身体以尽可能多地分泌体液, ${his} training shifts to teach ${him} leadership skills.`;
+						r += ` 已经学会了如何挤奶，以及如何保养身体以尽可能多地分泌体液, ${his} 训练转移到教授 ${him} 领导技能。`;
 					} else if (slave.skill.milkmaid <= 200) {
-						r += ` ${He} 正成为一名老练的领导者，知道如何从……身上榨出最后一滴奶和精液 ${his} cows. The tutor believes ${he} will soon be able to run ${his} facility on ${his} own.`;
+						r += ` ${He} 正成为一名老练的领导者，知道如何从……身上榨出最后一滴奶和精液 ${his} 牛。导师认为 ${he} 将很快能够管理 ${his} 设施在 ${his}拥有。`;
 					}
 					r += ` ${slaveSkillIncrease('milkmaid', slave, skillIncrease)}`;
 				}
@@ -715,9 +715,9 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 					} else if (slave.skill.farmer <= 60) {
 						r += ` 熟悉了农业之后，导师现在拥有 ${him} 参加关于其背后科学的讲座。 ${His} 知识因此大大增加。`;
 					} else if (slave.skill.farmer <= 120) {
-						r += ` ${He} oversees a group of farmhands as they care for the animals and plow the fields. Having mastered farming, ${he}'s now training ${his} leadership skills.`;
+						r += ` ${He}监督一群农场工人照料牲畜、耕田。${he}已掌握农耕，现在正在训练${his}领导能力。`;
 					} else if (slave.skill.farmer <= 200) {
-						r += ` 这位导师已经 ${him} lead an entire farm. ${He} 管理各个方面，而且做得令人钦佩。 ${He} 还被介绍了奴隶养殖的另一面，即 "shows". It doesn'没过多久 ${he}'s overseeing those too.`;
+						r += ` 这位导师已经 ${him} 领导整个农场。 ${He} 管理各个方面，而且做得令人钦佩。 ${He} 还被介绍了奴隶养殖的另一面，即 "表演"。没过多久 ${he}'s 正在负责那些表演。`;
 					}
 					r += ` ${slaveSkillIncrease('farmer', slave, skillIncrease)}`;
 				}
@@ -729,11 +729,11 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				} else {
 					r += ` ${He} 花时间跟随导师训练，以成为一名能干的牢房区女看守。`;
 					if (slave.skill.wardeness <= 20) {
-						r += ` A tutor takes ${him} 学习基本自卫技巧以及监狱设备的安全使用方法。`;
+						r += ` 一位导师会带 ${him} 学习基本自卫技巧以及监狱设备的安全使用方法。`;
 					} else if (slave.skill.wardeness <= 60) {
 						r += ` ${He} 与导师练习摔跤擒拿技巧，导师还示范了 ${him} 如何捆绑反抗的受害者。`;
 					} else if (slave.skill.wardeness <= 120) {
-						r += ` The correctional psychology lectures ${he} 本周的观察不受道德束缚。 ${He} 学习如何更有效地管理囚犯。`;
+						r += ` 矫正心理学讲座 ${he} 本周的观察不受道德束缚。 ${He} 学习如何更有效地管理囚犯。`;
 					} else if (slave.skill.wardeness <= 200) {
 						r += ` ${He} 得以向一位经验丰富的导师学习强化审讯技巧，还有大量以活人为对象的示范，包括 ${himself}.`;
 					}
@@ -741,11 +741,11 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				}
 				break;
 			default:
-				r += `tutorLessons ERROR unknown skill`;
+				r += `tutorLessons 错误 未知技能`;
 		}
 		if (tutorForSlave(slave)) {
 			const skill = slave.skill[tutorKeyToSkillKey(tutorForSlave(slave))];
-			r += ` ${He} is currently ${Math.round((skill / Constant.MASTERED_XP) * 100)}% 通过训练，预计将在大约 ${numberWithPluralOne(Math.ceil((Constant.MASTERED_XP - skill) / lessonSkillIncrease(slave)), "week")}.`;
+			r += ` ${He} 目前 ${Math.round((skill / Constant.MASTERED_XP) * 100)}% 通过训练，预计将在大约 ${numberWithPluralOne(Math.ceil((Constant.MASTERED_XP - skill) / lessonSkillIncrease(slave)), "week")}.`;
 		}
 	}
 
@@ -786,7 +786,7 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 		}
 
 		// Throw the slave out
-		r += ` ${He} can learn little from further classes, <span class="noteworthy">`;
+		r += ` ${He} 从后续课程中学不到什么，<span class="noteworthy">`;
 		if (V.assignmentRecords[slave.ID]) {
 			let oldJob = V.assignmentRecords[slave.ID];
 			assignJobSafely(slave, oldJob);
@@ -795,12 +795,12 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 				// @ts-ignore
 			} else if (slave.assignment === Job.REST) {
 				if (oldJob !== Job.REST) {
-					r += ` and since ${he} was unable to return to ${his} old job (${oldJob}), ${his} 该任务已默认设为休息。`;
+					r += ` 并且由于 ${he} was unable to return to ${his} 旧工作 (${oldJob}), ${his} 该任务已默认设为休息。`;
 				} else {
-					r += ` so ${he} has returned to resting.`;
+					r += `因此${he}已返回休息状态。`;
 				}
 			} else {
-				r += ` so ${he} goes back to ${oldJob}.`;
+				r += `因此${he}回到${oldJob}。`;
 			}
 		} else {
 			r += ` so ${his} 该任务已默认设为休息。`;

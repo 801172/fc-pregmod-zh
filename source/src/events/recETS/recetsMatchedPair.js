@@ -8,11 +8,11 @@ App.Events.recetsMatchedPair = class recetsMatchedPair extends App.Events.BaseEv
 	}
 
 	get eventName() {
-		return `Matched Pair`;
+		return `匹配对`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		const sis1 = GenerateNewSlave("XY", {minAge: 12, maxAge: 21, disableDisability: 1});
 		sis1.origin = "$He 在一所激进的奴隶学校长大，以匹配 $his 的双胞胎。";
 		sis1.career = "a slave";
@@ -90,7 +90,7 @@ App.Events.recetsMatchedPair = class recetsMatchedPair extends App.Events.BaseEv
 		let r = [];
 
 		App.Events.addParagraph(node, [
-			`A pair of young slaves is going door to door offering themselves for sale on behalf of their owner. It's rare to see a slave obedient enough to be entrusted with their own sale, and the price alone suggests there's something interesting, so you let them up. They stand in front of your desk and wait for instructions. They appear to be twins, and are dressed identically: they're wearing very skimpy miniskirts and bikini tops so brief that their areolae are clearly visible around the scrap of cloth over each nipple. You instruct them to tell you about themselves.`
+			`一对年轻的奴隶挨家挨户地兜售自己，代表他们的主人出售。很少有奴隶足够听话，能够被托付去出售自己，而仅凭价格就说明有什么有趣的事情，因此你让他们上来。他们站在你的办公桌前，等待指示。他们看起来是双胞胎，穿着完全相同：他们穿着非常短的迷你裙和比基尼上衣，短到乳晕在每只乳头上方的布料碎片上清晰可见。你让他们向你介绍自己。`
 		]);
 
 		App.Events.addParagraph(node, r);
@@ -113,7 +113,7 @@ App.Events.recetsMatchedPair = class recetsMatchedPair extends App.Events.BaseEv
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Buy them both`, both, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`把两个都买下`, both, `这将花费${cashFormat(contractCost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役他们所需的资金。`));
 		}

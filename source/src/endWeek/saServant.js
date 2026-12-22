@@ -108,7 +108,7 @@ App.SlaveAssignment.servant = function saServant(slave, stewardessBonus = 0) {
 						r.push(`${S.Stewardess.slaveName}的努力有了回报，<span class="pregnant">成功让${slave.slaveName}受孕。</span>`);
 					}
 					if (slave.fetish === Fetish.PREGNANCY) {
-						r.push(`${He} <span class="devotion inc">enjoys all the attention</span> ${his} ${slave.mpreg === 1 ? `anal womb` : `womb`} receives from ${S.Stewardess.slaveName}.`);
+						r.push(`${He} <span class="devotion inc">享受所有关注</span> ${his} ${slave.mpreg === 1 ? `anal womb` : `womb`} receives from ${S.Stewardess.slaveName}.`);
 						slave.devotion++;
 					}
 				} else if (hasSex) {
@@ -160,7 +160,7 @@ App.SlaveAssignment.servant = function saServant(slave, stewardessBonus = 0) {
 			} else if (slave.assignment === window.Job.QUARTER) {
 				cashX(cash, "slaveAssignmentQuarter", slave);
 			} else {
-				cashX(cash, "在未登记建筑中产生收入", slave);
+				cashX(cash, "servantsQuarters", slave);
 			}
 		}
 	}
@@ -304,7 +304,7 @@ App.SlaveAssignment.servant = function saServant(slave, stewardessBonus = 0) {
 		if (slave.lactation > 0) {
 			r.push(`由于 ${he} 正在泌乳,`);
 			if (slave.devotion > 20 || slave.trust < -20) {
-				r.push(`${he} serves`);
+				r.push(`${he} 服务`);
 			} else {
 				r.push(`而且不服从，${he}被约束着去服侍`);
 			}
@@ -358,25 +358,25 @@ App.SlaveAssignment.servant = function saServant(slave, stewardessBonus = 0) {
 				if (slave.health.illness === 1) {
 					r.push(`感到身体不适，并且`);
 				} else if (slave.health.illness === 2) {
-					r.push(`somewhat ill and`);
+					r.push(`略微生病且`);
 				} else if (slave.health.illness === 3) {
-					r.push(`sick and`);
+					r.push(`生病且`);
 				} else if (slave.health.illness === 4) {
-					r.push(`very sick and`);
+					r.push(`非常生病且`);
 				} else if (slave.health.illness === 5) {
-					r.push(`terribly ill and`);
+					r.push(`病重且`);
 				}
 			} else {
 				if (slave.health.illness === 1) {
 					r.push(`感到身体不适，`);
 				} else if (slave.health.illness === 2) {
-					r.push(`somewhat ill,`);
+					r.push(`略微生病，`);
 				} else if (slave.health.illness === 3) {
 					r.push(`sick,`);
 				} else if (slave.health.illness === 4) {
-					r.push(`very sick,`);
+					r.push(`非常病重，`);
 				} else if (slave.health.illness === 5) {
-					r.push(`terribly ill,`);
+					r.push(`病得厉害，`);
 				}
 			}
 			if (slave.health.tired > 90) {
@@ -517,9 +517,9 @@ App.SlaveAssignment.servant = function saServant(slave, stewardessBonus = 0) {
 				}
 			} else {
 				if (vignette.effect > 0) {
-					cashX(cashVign, "未登记建筑中的服务收入小插曲", slave);
+					cashX(cashVign, "servantsQuarters", slave);
 				} else if (vignette.effect < 0) {
-					cashX(forceNeg(cashVign), "未登记建筑中的服务支出小插曲", slave);
+					cashX(forceNeg(cashVign), "servantsQuarters", slave);
 				}
 			}
 		} else if (vignette.type === "devotion") {

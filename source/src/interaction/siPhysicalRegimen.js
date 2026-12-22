@@ -37,7 +37,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 		let el = document.createElement('div');
 
 		let title = document.createElement('div');
-		title.textContent = `Drugs: `;
+		title.textContent = `药物：`;
 		if (facilityControlledAspects.has(FacilityControlledAspect.DRUGS)) {
 			App.UI.DOM.appendNewElement("div", title, ` ${His}的药物疗程由${his}分配管理。`, ["note", "indent"]);
 			el.append(title);
@@ -58,204 +58,204 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 		const misc = [];
 
 		if (slave.drugs !== "no drugs") {
-			drugLevelOptions.push({text: `None`, updateSlave: {drugs: `no drugs`}});
+			drugLevelOptions.push({text: `无`, updateSlave: {drugs: `无药物`}});
 		}
 		if (slave.indentureRestrictions < 2) {
 			// Psych
 			if (slave.intelligence > -100 && slave.indentureRestrictions < 1) {
-				psych.push({text: `Psychosuppressants`, updateSlave: {drugs: `psychosuppressants`}});
+				psych.push({text: `心理抑制剂`, updateSlave: {drugs: `psychosuppressants`}});
 			} else if (slave.intelligence > -100) {
-				psych.push({text: `Psychosuppressants`, disabled: `无法压制契约奴隶`});
+				psych.push({text: `心理抑制剂`, disabled: `无法压制契约奴隶`});
 			} else if (slave.indentureRestrictions < 1) {
-				psych.push({text: `Psychosuppressants`, disabled: `太愚蠢而无法压抑`});
+				psych.push({text: `心理抑制剂`, disabled: `太愚蠢而无法压抑`});
 			} else {
-				psych.push({text: `Psychosuppressants`, disabled: `太愚蠢且受契约约束，无法压抑`});
+				psych.push({text: `心理抑制剂`, disabled: `太愚蠢且受契约约束，无法压抑`});
 			}
 			if (V.arcologies[0].FSSlaveProfessionalismResearch === 1) {
 				if (canImproveIntelligence(slave)) {
-					psych.push({text: `Psychostimulants`, updateSlave: {drugs: `psychostimulants`}});
+					psych.push({text: `心理兴奋剂`, updateSlave: {drugs: `psychostimulants`}});
 				} else {
-					psych.push({text: `Psychostimulants`, disabled: `Cannot improve intelligence`});
+					psych.push({text: `心理兴奋剂`, disabled: `无法提升智力`});
 				}
 			}
 
 			// Breasts
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
 				if (App.Medicine.fleshSize(slave, 'boobs') > 100) {
-					breasts.push({text: `Reducers`, updateSlave: {drugs: `breast redistributors`}});
+					breasts.push({text: `减震器`, updateSlave: {drugs: `胸部再分配器`}});
 				} else {
-					breasts.push({text: `Reducers`, disabled: `Boobs are too small`});
+					breasts.push({text: `减震器`, disabled: `胸部太小了`});
 				}
 			}
 			if (slave.boobs < 50000) {
-				breasts.push({text: `Enhancement`, updateSlave: {drugs: `breast injections`}});
-				breasts.push({text: `Intensive enhancement`, updateSlave: {drugs: `intensive breast injections`}});
+				breasts.push({text: `增强`, updateSlave: {drugs: `胸部注射`}});
+				breasts.push({text: `强化增强`, updateSlave: {drugs: `强化胸部注射`}});
 			} else {
-				breasts.push({text: `Enhancement`, disabled: `Boobs are too large`});
+				breasts.push({text: `增强`, disabled: `胸部太大了`});
 			}
 			if (V.arcologies[0].FSAssetExpansionistResearch === 1) {
 				if (slave.boobs < 50000) {
-					breasts.push({text: `Hyper enhancement`, updateSlave: {drugs: `hyper breast injections`}});
+					breasts.push({text: `超级强化`, updateSlave: {drugs: `超级隆胸注射`}});
 				} else {
-					breasts.push({text: `Hyper enhancement`, disabled: `Boobs are too large`});
+					breasts.push({text: `超级强化`, disabled: `胸部太大了`});
 				}
 			}
 
 			// Nipples
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
 				if (slave.nipples === "huge" || slave.nipples === "puffy" || slave.nipples === "cute") {
-					nipples.push({text: `Reducers`, updateSlave: {drugs: `nipple atrophiers`}});
+					nipples.push({text: `减震器`, updateSlave: {drugs: `乳头萎缩剂`}});
 				} else {
-					nipples.push({text: `Reducers`, disabled: `乳头是 ${slave.nipples}`});
+					nipples.push({text: `减震器`, disabled: `乳头是 ${slave.nipples}`});
 				}
 			}
 			if (V.dispensary) {
-				if (["inverted", "partially inverted", "cute", "tiny", "puffy", "flat"].includes(slave.nipples)) {
-					nipples.push({text: `Enhancement`, updateSlave: {drugs: `nipple enhancers`}});
+				if (["inverted", "部分内陷", "cute", "tiny", "puffy", "flat"].includes(slave.nipples)) {
+					nipples.push({text: `增强`, updateSlave: {drugs: `乳头增强器`}});
 				} else if (slave.nipples === "huge") {
-					nipples.push({text: `Enhancement`, disabled: `乳头已经很大`});
+					nipples.push({text: `增强`, disabled: `乳头已经很大`});
 				} else {
-					nipples.push({text: `Enhancement`, disabled: `对${slave.nipples}的乳头没有效果`});
+					nipples.push({text: `增强`, disabled: `对${slave.nipples}的乳头没有效果`});
 				}
 			}
 
 			// Butt
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
 				if (slave.butt - slave.buttImplant > 0) {
-					butt.push({text: `Reducers`, updateSlave: {drugs: `butt redistributors`}});
+					butt.push({text: `减震器`, updateSlave: {drugs: `臀部重塑器`}});
 				} else {
-					butt.push({text: `Reducers`, disabled: `Butt is too small`});
+					butt.push({text: `减震器`, disabled: `臀部太小`});
 				}
 			}
 			if (slave.butt < 9) {
-				butt.push({text: `Enhancement`, updateSlave: {drugs: `butt injections`}});
-				butt.push({text: `Intensive enhancement`, updateSlave: {drugs: `intensive butt injections`}});
+				butt.push({text: `增强`, updateSlave: {drugs: `臀部注射`}});
+				butt.push({text: `强化增强`, updateSlave: {drugs: `密集臀部注射`}});
 			} else {
-				butt.push({text: `Enhancement`, disabled: `Butt is too large`});
+				butt.push({text: `增强`, disabled: `臀部太大`});
 			}
 			if (V.arcologies[0].FSAssetExpansionistResearch === 1) {
 				if (slave.butt < 20) {
-					butt.push({text: `Hyper enhancement`, updateSlave: {drugs: `hyper butt injections`}});
+					butt.push({text: `超级强化`, updateSlave: {drugs: `过度臀部注射`}});
 				} else {
-					butt.push({text: `Hyper enhancement`, disabled: `Butt is too large`});
+					butt.push({text: `超级强化`, disabled: `臀部太大`});
 				}
 			}
 
 			// Lips
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
 				if (slave.lips - slave.lipsImplant > 0) {
-					lips.push({text: `Reducers`, updateSlave: {drugs: `lip atrophiers`}});
+					lips.push({text: `减震器`, updateSlave: {drugs: `唇部萎缩`}});
 				} else {
-					lips.push({text: `Reducers`, disabled: `Lips are too small`});
+					lips.push({text: `减震器`, disabled: `嘴唇太小`});
 				}
 			}
 			if (slave.lips <= 95 || (slave.lips <= 85 && V.seeExtreme !== 1)) {
-				lips.push({text: `Enhancement`, updateSlave: {drugs: `lip injections`}});
+				lips.push({text: `增强`, updateSlave: {drugs: `唇部注射`}});
 			} else {
-				lips.push({text: `Enhancement`, disabled: `Lips are too large`});
+				lips.push({text: `增强`, disabled: `嘴唇太大`});
 			}
 
 			// Fertility
-			fertility.push({text: `Fertility`, updateSlave: {drugs: `fertility drugs`}});
+			fertility.push({text: `生育力`, updateSlave: {drugs: `生育药物`}});
 			if (V.seeHyperPreg === 1 && slave.indentureRestrictions < 1 && V.superFertilityDrugs === 1 && (slave.breedingMark !== 1 || V.propOutcome === 0 || V.eugenicsFullControl === 1 || !FutureSocieties.isActive('FSRestart'))) {
-				fertility.push({text: `Fertility+`, updateSlave: {drugs: `super fertility drugs`}});
+				fertility.push({text: `生育能力+`, updateSlave: {drugs: `超级生育药物`}});
 			}
 			// Dick/clit
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
 				if (slave.dick > 1) {
-					dick.push({text: `Reducers`, updateSlave: {drugs: `penis atrophiers`}});
+					dick.push({text: `减震器`, updateSlave: {drugs: `阴茎萎缩剂`}});
 				} else if (slave.dick === 1) {
-					dick.push({text: `Reducers`, disabled: `阴茎已经缩到最小尺寸`});
+					dick.push({text: `减震器`, disabled: `阴茎已经缩到最小尺寸`});
 				}
 				if (slave.clit > 0) {
-					clit.push({text: `Reducers`, updateSlave: {drugs: `clitoris atrophiers`}});
+					clit.push({text: `减震器`, updateSlave: {drugs: `阴蒂萎缩剂`}});
 				}
 			}
 			if (slave.dick > 0) {
 				if (slave.dick < 10) {
-					dick.push({text: `Enhancement`, updateSlave: {drugs: `penis enhancement`}});
-					dick.push({text: `Intensive enhancement`, updateSlave: {drugs: `intensive penis enhancement`}});
+					dick.push({text: `增强`, updateSlave: {drugs: `阴茎增大`}});
+					dick.push({text: `强化增强`, updateSlave: {drugs: `强力阴茎增大`}});
 				} else {
-					dick.push({text: `Enhancement`, disabled: `Dick is too large`});
+					dick.push({text: `增强`, disabled: `阴茎太大了`});
 				}
 			} else {
 				if (slave.clit < 5) {
-					clit.push({text: `Enhancement`, updateSlave: {drugs: `clitoris enhancement`}});
-					clit.push({text: `Intensive enhancement`, updateSlave: {drugs: `intensive clitoris enhancement`}});
+					clit.push({text: `增强`, updateSlave: {drugs: `阴蒂增大`}});
+					clit.push({text: `强化增强`, updateSlave: {drugs: `强化阴蒂`}});
 				} else {
-					clit.push({text: `Enhancement`, disabled: `Clit is too large`});
+					clit.push({text: `增强`, disabled: `阴蒂过大`});
 				}
 			}
 			if (V.arcologies[0].FSAssetExpansionistResearch === 1) {
 				if (slave.dick > 0) {
 					if (slave.dick < 31) {
-						dick.push({text: `Hyper enhancement`, updateSlave: {drugs: `hyper penis enhancement`}});
+						dick.push({text: `超级强化`, updateSlave: {drugs: `强化阴茎`}});
 					} else {
-						dick.push({text: `Hyper enhancement`, disabled: `Dick is too large`});
+						dick.push({text: `超级强化`, disabled: `阴茎太大了`});
 					}
 				}
 			}
 			if (slave.dick.isBetween(0, 11) && !canAchieveErection(slave) && slave.chastityPenis !== 1) {
-				dick.push({text: `Erectile dysfunction circumvention`, updateSlave: {drugs: `priapism agents`}});
+				dick.push({text: `勃起功能障碍的规避`, updateSlave: {drugs: `阴茎异常勃起药物`}});
 			}
 
 			// Balls
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
 				if (slave.balls > 1) {
-					balls.push({text: `Reducers`, updateSlave: {drugs: `testicle atrophiers`}});
+					balls.push({text: `减震器`, updateSlave: {drugs: `睾丸萎缩药物`}});
 				} else if (slave.balls === 1) {
-					balls.push({text: `Reducers`, disabled: `睾丸已处于最小尺寸`});
+					balls.push({text: `减震器`, disabled: `睾丸已处于最小尺寸`});
 				}
 			}
 			if (slave.balls > 0) {
-				balls.push({text: `Enhancement`, updateSlave: {drugs: `testicle enhancement`}});
-				balls.push({text: `Intensive enhancement`, updateSlave: {drugs: `intensive testicle enhancement`}});
+				balls.push({text: `增强`, updateSlave: {drugs: `睾丸强化`}});
+				balls.push({text: `强化增强`, updateSlave: {drugs: `强化睾丸`}});
 				if (V.arcologies[0].FSAssetExpansionistResearch === 1) {
-					balls.push({text: `Hyper enhancement`, updateSlave: {drugs: `hyper testicle enhancement`}});
+					balls.push({text: `超级强化`, updateSlave: {drugs: `超睾丸增强`}});
 				}
 			}
 
 			// Hormones
 			if (V.precociousPuberty === 1 && V.pubertyHormones === 1 && (slave.breedingMark !== 1 || V.propOutcome === 0 || V.eugenicsFullControl === 1 || !FutureSocieties.isActive('FSRestart'))) {
 				if ((slave.ovaries === 1 || slave.mpreg === 1) && slave.pubertyXX === 0) {
-					hormones.push({text: `Female injections`, updateSlave: {drugs: `female hormone injections`}});
+					hormones.push({text: `女性注射`, updateSlave: {drugs: `女性激素注射`}});
 				}
 				if (slave.balls > 0 && slave.pubertyXY === 0) {
-					hormones.push({text: `Male injections`, updateSlave: {drugs: `male hormone injections`}});
+					hormones.push({text: `男性注射`, updateSlave: {drugs: `男性激素注射`}});
 				}
 			}
-			hormones.push({text: `Blockers`, updateSlave: {drugs: `hormone blockers`}});
-			hormones.push({text: `Enhancement`, updateSlave: {drugs: `hormone enhancers`}});
+			hormones.push({text: `阻断剂`, updateSlave: {drugs: `激素阻断剂`}});
+			hormones.push({text: `增强`, updateSlave: {drugs: `激素增强剂`}});
 
 			// Misc
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
 				if (slave.labia > 0) {
-					misc.push({text: `Labia reducers`, updateSlave: {drugs: `labia atrophiers`}});
+					misc.push({text: `阴唇缩小剂`, updateSlave: {drugs: `阴唇萎缩剂`}});
 				}
 			}
 			if (V.growthStim === 1) {
 				if (canImproveHeight(slave)) {
-					misc.push({text: `Growth stimulants`, updateSlave: {drugs: `growth stimulants`}});
+					misc.push({text: `生长刺激剂`, updateSlave: {drugs: `生长刺激剂`}});
 				} else {
-					misc.push({text: `Growth stimulants`, disabled: `无法继续增加身高`});
+					misc.push({text: `生长刺激剂`, disabled: `无法继续增加身高`});
 				}
 			}
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
 				if (slave.weight > -95) {
-					misc.push({text: `Weight loss pills`, updateSlave: {drugs: `appetite suppressors`}});
+					misc.push({text: `减肥药`, updateSlave: {drugs: `食欲抑制剂`}});
 				} else {
-					misc.push({text: `Weight loss pills`, disabled: `该奴隶已经处于低体重状态`});
+					misc.push({text: `减肥药`, disabled: `该奴隶已经处于低体重状态`});
 				}
 			}
-			misc.push({text: `Steroids`, updateSlave: {drugs: `steroids`}});
+			misc.push({text: `类固醇`, updateSlave: {drugs: `steroids`}});
 			if (slave.boobs > 250 && slave.boobShape !== "saggy" && V.purchasedSagBGone === 1) {
 				misc.push({text: `Sag-B-Gone乳房提升霜`, updateSlave: {drugs: `sag-B-gone`}});
 			}
 			if (V.arcologies[0].FSYouthPreferentialistResearch === 1) {
 				if (slave.visualAge > 18) {
-					misc.push({text: `Anti-aging cream`, updateSlave: {drugs: `anti-aging cream`}});
+					misc.push({text: `抗衰老乳霜`, updateSlave: {drugs: `抗衰老面霜`}});
 				} else {
-					misc.push({text: `Anti-aging cream`, disabled: `奴隶看起来已经够年轻了`});
+					misc.push({text: `抗衰老乳霜`, disabled: `奴隶看起来已经够年轻了`});
 				}
 			}
 		}
@@ -321,13 +321,13 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 	function curatives() {
 		let el = document.createElement('div');
 		let title = document.createElement('div');
-		title.append(`Health: `);
+		title.append(`健康：`);
 		let chosenOption = document.createElement('span');
 		chosenOption.style.fontWeight = "bold";
 		if (slave.curatives > 1) {
 			chosenOption.textContent = `curatives`;
 		} else if (slave.curatives > 0) {
-			chosenOption.textContent = `preventatives`;
+			chosenOption.textContent = `预防性药物`;
 		} else {
 			chosenOption.textContent = `none`;
 		}
@@ -342,9 +342,9 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 
 		const curativeOptions = [];
 
-		curativeOptions.push({text: `None`, updateSlave: {curatives: 0}});
-		curativeOptions.push({text: `Preventatives`, updateSlave: {curatives: 1}});
-		curativeOptions.push({text: `Curatives`, updateSlave: {curatives: 2}});
+		curativeOptions.push({text: `无`, updateSlave: {curatives: 0}});
+		curativeOptions.push({text: `预防性药物`, updateSlave: {curatives: 1}});
+		curativeOptions.push({text: `治疗性药物`, updateSlave: {curatives: 2}});
 
 		let link = document.createElement('div');
 		link.className = "choices";
@@ -357,7 +357,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 	function aphrodisiacs() {
 		let el = document.createElement('div');
 		let title = document.createElement('div');
-		title.append(`Aphrodisiacs: `);
+		title.append(`催情药：`);
 		let chosenOption = document.createElement('span');
 		chosenOption.style.fontWeight = "bold";
 		if (slave.aphrodisiacs > 1) {
@@ -380,10 +380,10 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 
 		const aphrodisiacOptions = [];
 
-		aphrodisiacOptions.push({text: `None`, updateSlave: {aphrodisiacs: 0}});
-		aphrodisiacOptions.push({text: `Aphrodisiacs`, updateSlave: {aphrodisiacs: 1}});
-		aphrodisiacOptions.push({text: `Extreme aphrodisiacs`, updateSlave: {aphrodisiacs: 2}});
-		aphrodisiacOptions.push({text: `Anaphrodisiacs`, updateSlave: {aphrodisiacs: -1}, note: `Suppresses libido`});
+		aphrodisiacOptions.push({text: `无`, updateSlave: {aphrodisiacs: 0}});
+		aphrodisiacOptions.push({text: `催情药`, updateSlave: {aphrodisiacs: 1}});
+		aphrodisiacOptions.push({text: `极端催情剂`, updateSlave: {aphrodisiacs: 2}});
+		aphrodisiacOptions.push({text: `抑欲剂`, updateSlave: {aphrodisiacs: -1}, note: `抑制性欲`});
 
 		let link = document.createElement('div');
 		link.className = "choices";
@@ -406,7 +406,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			if (slave.preg < -2) {
 				note += `${He} 已被绝育`;
 			} else if (slave.preg < -1) {
-				note += `${He} is sterile`;
+				note += `${He} 是不育的`;
 			} else if (V.menstruation && !fertKnown(slave) && slave.pubertyXX === 1 && slave.physicalAge <= V.fertilityAge) {
 				// First ovulation
 				note += `${He} 尚未具备生育能力`;
@@ -421,13 +421,13 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			} else if (slave.broodmotherOnHold === 1) {
 				note += `${His}妊娠植入体已关闭`;
 				if (slave.broodmotherCountDown > 0) {
-					note += `; ${he} 预计将被完全清空 ${his} remaining brood in ${slave.broodmotherCountDown} week`;
+					note += `; ${he} 预计将被完全清空 ${his}剩余的虫群在 ${slave.broodmotherCountDown}周`;
 					if (slave.broodmotherCountDown > 1) {
 						note += `s`;
 					}
 					note += `.`;
 					linkArray.push(App.UI.DOM.link(
-						`Turn on implant`,
+						`开启植入物`,
 						() => {
 							slave.broodmotherOnHold = 0;
 							slave.broodmotherCountDown = 0;
@@ -436,28 +436,28 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 					));
 				}
 			} else if (slave.preg >= -1) {
-				fertilityBlock.append("Contraception and fertility: ");
+				fertilityBlock.append("避孕与生育： ");
 				/** @type {string} */
 				let fertility;
 				// fertility.id = "fertility";
 				if (slave.contraceptives === 1) {
-					fertility = "using contraceptives";
+					fertility = "使用避孕措施";
 				} else if (slave.pregWeek < 0) {
 					fertility = "postpartum";
 				} else if (V.menstruation === 1 && fertKnown(slave) && slave.fertLate < 0 && !slave.pregKnown) {
 					if (visiblyPregnant(slave)) {
-						fertility = "may be pregnant";
+						fertility = "可能怀孕";
 					} else {
-						fertility = "late period";
+						fertility = "晚期";
 					}
 				} else if (V.menstruation === 1 && fertKnown(slave) && slave.fertPeak > 0 && slave.pregKnown === 0) {
 					fertility = "safe";
 				} else if ((V.menstruation === 0 || fertKnown(slave)) && slave.pregKnown === 0) {
 					fertility = "fertile";
 				} else if (slave.pregKnown === 1 && slave.preg === 1 && (slave.broodmother === 0 || slave.broodmotherOnHold === 1)) {
-					fertility = "may be pregnant";
+					fertility = "可能怀孕";
 				} else if (slave.pregKnown === 1 && slave.preg === 1) {
-					fertility = "1 week pregnant";
+					fertility = "怀孕1周";
 				} else if (slave.pregKnown === 1) {
 					fertility = `怀孕${Math.trunc(slave.preg * 1000) / 1000}周`; // * and / needed to avoid seeing something like 20.1000000008 in some cases.
 					if (slave.broodmother > 0) {
@@ -467,17 +467,17 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 					fertility = `fertile`;
 				}
 				if (V.debugMode === 1 && slave.preg > 0 && slave.pregKnown === 0) {
-					fertility += ` (hidden ${Math.trunc(slave.preg)} weeks pregnant)`;
+					fertility += `（隐藏 ${Math.trunc(slave.preg)} 周怀孕）`;
 				}
 				fertility += ". ";
 				App.UI.DOM.appendNewElement("span", fertilityBlock, fertility, "bold");
 
 				if (slave.preg === 0 || (slave.preg > 0 && slave.pregKnown === 0)) {
 					if (facilityControlledAspects.has(FacilityControlledAspect.CONTRACEPTIVES)) {
-						note += `${His} contraceptives regiment is managed by ${his} assignment`;
+						note += `${His} 的避孕措施由 ${his} 的任务管理`;
 					} else if (slave.contraceptives === 0 && V.policies.contraceptivesBan === 0) {
 						linkArray.push(App.UI.DOM.link(
-							`Use contraceptives`,
+							`使用避孕药具`,
 							() => {
 								slave.contraceptives = 1;
 								refresh();
@@ -485,7 +485,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 						));
 					} else if (slave.contraceptives === 1) {
 						linkArray.push(App.UI.DOM.link(
-							fertKnown(slave) ? `Let ${him} get pregnant` : `Stop using contraceptives`,
+							fertKnown(slave) ? `让 ${him} 怀孕` : `停止使用避孕措施`,
 							() => {
 								slave.contraceptives = 0;
 								refresh();
@@ -493,7 +493,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 						));
 					}
 				} else if (isInduced(slave)) {
-					note += `Hormones are being slipped into ${his} food; ${he} 本周会突然且迅速地分娩`;
+					note += `激素正被悄悄放入 ${his} food; ${he} 本周会突然且迅速地分娩`;
 				} else if (
 					slave.pregKnown === 1 &&
 					slave.preg > slave.pregData.normalBirth - 2 &&
@@ -502,17 +502,17 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 					!isInLabor(slave)
 				) {
 					linkArray.push(App.UI.DOM.link(
-						`Induce labor`,
+						`催产`,
 						() => {
 							induce(slave);
 							refresh();
 						},
 					));
-					linkArray.push(App.UI.DOM.passageLink(`Give ${him} a cesarean section`, "csec"));
+					linkArray.push(App.UI.DOM.passageLink(`为${him}进行剖腹产`, "csec"));
 				} else if (slave.broodmother > 0) {
 					if (slave.broodmotherOnHold !== 1) {
 						linkArray.push(App.UI.DOM.link(
-							`Turn off implant`,
+							`关闭植入物`,
 							() => {
 								slave.broodmotherOnHold = 1;
 								slave.broodmotherCountDown = 38 - WombMinPreg(slave);
@@ -521,11 +521,11 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 						));
 					}
 					if (slave.preg >= 36) {
-						linkArray.push(App.UI.DOM.passageLink(`Induce mass childbirth`, "BirthStorm"));
+						linkArray.push(App.UI.DOM.passageLink(`诱导大规模分娩`, "BirthStorm"));
 					}
 				} else if (slave.preg > slave.pregData.minLiveBirth && slave.pregKnown === 1) {
 					linkArray.push(App.UI.DOM.link(
-						`Give ${him} a cesarean section`,
+						`为${him}进行剖腹产`,
 						() => {
 							slave.broodmotherOnHold = 0;
 							slave.broodmotherCountDown = 0;
@@ -537,7 +537,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 					note += "你被禁止堕胎一名精英子嗣";
 				} else if (slave.pregKnown === 1 && slave.preg > 0) {
 					linkArray.push(App.UI.DOM.link(
-						`Abort ${his} pregnancy`,
+						`中止${his}的妊娠`,
 						() => {
 							slave.broodmotherOnHold = 0;
 							slave.broodmotherCountDown = 0;
@@ -546,7 +546,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 						"Abort"
 					));
 					if (V.scenarios.contraceptivesBan) {
-						note += `Will cost ${(cashFormat(50000))}`;
+						note += `将花费 ${(cashFormat(50000))}`;
 					}
 				}
 			}
@@ -571,25 +571,25 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			let title = document.createElement('div');
 			let underline = document.createElement('span');
 			underline.style.textDecoration = "underline";
-			underline.textContent = "Pregnancy control";
+			underline.textContent = "怀孕控制";
 			title.appendChild(underline);
 			title.append(": ");
 
 			if (slave.pregControl === "labor suppressors") {
-				title.append("Labor is suppressed. ");
+				title.append("劳动力被压制。 ");
 			} else if (slave.pregControl === "slow gestation") {
-				title.append("Slowed gestation speed. ");
+				title.append("妊娠速度减慢。 ");
 			} else if (slave.pregControl === "speed up") {
-				title.append("Faster gestation speed, staffed clinic recommended. ");
+				title.append("妊娠速度更快，建议配备有人员的诊所。 ");
 			} else {
-				title.append("Normal gestation and birth. ");
+				title.append("正常的妊娠和分娩。 ");
 			}
 			fertilityBlock.appendChild(title);
 
 			linkArray = [];
 			if (slave.pregControl !== "none") {
 				linkArray.push(App.UI.DOM.link(
-					`Normal ${slave.preg < slave.pregData.normalBirth ? "Gestation" : "Birth"}`,
+					`正常${slave.preg < slave.pregData.normalBirth ? "Gestation" : "Birth"}`,
 					() => {
 						slave.pregControl = "none";
 						refresh();
@@ -599,7 +599,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			if (slave.preg < slave.pregData.normalBirth) {
 				if (slave.pregControl !== "slow gestation") {
 					linkArray.push(App.UI.DOM.link(
-						`Slow Gestation`,
+						`减缓妊娠`,
 						() => {
 							slave.pregControl = "slow gestation";
 							refresh();
@@ -608,7 +608,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 				}
 				if (slave.pregControl !== "speed up") {
 					linkArray.push(App.UI.DOM.link(
-						`Fast Gestation`,
+						`加速妊娠`,
 						() => {
 							slave.pregControl = "speed up";
 							refresh();
@@ -619,7 +619,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			if (slave.preg >= slave.pregData.minLiveBirth) {
 				if (slave.pregControl !== "labor suppressors") {
 					linkArray.push(App.UI.DOM.link(
-						`Suppress Labor`,
+						`抑制分娩`,
 						() => {
 							slave.pregControl = "labor suppressors";
 							refresh();
@@ -631,11 +631,11 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 		}
 		if (slave.cervixImplant > 0 && slave.cervixImplantTubing > 0) {
 			const hasFillableBellyImplant = slave.bellyImplant >= 0;
-			const hasFillableBoobsImplant = slave.boobsImplant > 0 && ["fillable", "advanced fillable", "hyper fillable"].includes(slave.boobsImplantType);
-			const hasFillableButtImplant = slave.buttImplant > 0 && ["fillable", "advanced fillable", "hyper fillable"].includes(slave.buttImplantType) && slave.cervixImplant === 0; // Forced impossible due to butt implants not being compatible.
+			const hasFillableBoobsImplant = slave.boobsImplant > 0 && ["fillable", "高级可填充", "超可填充"].includes(slave.boobsImplantType);
+			const hasFillableButtImplant = slave.buttImplant > 0 && ["fillable", "高级可填充", "超可填充"].includes(slave.buttImplantType) && slave.cervixImplant === 0; // Forced impossible due to butt implants not being compatible.
 
 			let titleCervix = document.createElement('div');
-			titleCervix.append("Cervix micropump control: ");
+			titleCervix.append("宫颈微泵控制： ");
 
 			if (slave.cervixImplantTarget === "all") {
 				titleCervix.append("泵入所有可填充植入物。 ");
@@ -646,20 +646,20 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			} else if (slave.cervixImplantTarget === "bottomHeavy") {
 				titleCervix.append("大部分泵入臀部植入物，少部分泵入腹部植入物。 ");
 			} else if (slave.cervixImplantTarget === "boobsImplant") {
-				titleCervix.append("Pump to breast implants. ");
+				titleCervix.append("用泵向乳房植入物输送。 ");
 			} else if (slave.cervixImplantTarget === "buttImplant") {
-				titleCervix.append("Pump to butt implants. ");
+				titleCervix.append("用泵向臀部植入物输送。 ");
 			} else if (slave.cervixImplantTarget === "bellyImplant") {
-				titleCervix.append("Pump to belly implant. ");
+				titleCervix.append("用泵向腹部植入物输送。 ");
 			} else if (slave.cervixImplantTarget === "none") {
-				titleCervix.append("Pump disabled. ");
+				titleCervix.append("泵已禁用。 ");
 			}
 			fertilityBlock.appendChild(titleCervix);
 
 			linkArray = [];
 			if (slave.cervixImplantTarget !== "none") {
 				linkArray.push(App.UI.DOM.link(
-					`Disable pump`,
+					`禁用泵`,
 					() => {
 						slave.cervixImplantTarget = "none";
 						refresh();
@@ -668,7 +668,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			}
 			if (slave.cervixImplantTarget !== "bellyImplant" && hasFillableBellyImplant) {
 				linkArray.push(App.UI.DOM.link(
-					`Belly`,
+					`腹部`,
 					() => {
 						slave.cervixImplantTarget = "bellyImplant";
 						refresh();
@@ -677,7 +677,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			}
 			if (slave.cervixImplantTarget !== "boobsImplant" && hasFillableBoobsImplant) {
 				linkArray.push(App.UI.DOM.link(
-					`Breasts`,
+					`乳房`,
 					() => {
 						slave.cervixImplantTarget = "boobsImplant";
 						refresh();
@@ -686,7 +686,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			}
 			if (slave.cervixImplantTarget !== "buttImplant" && hasFillableButtImplant) {
 				linkArray.push(App.UI.DOM.link(
-					`Butt`,
+					`臀部`,
 					() => {
 						slave.cervixImplantTarget = "buttImplant";
 						refresh();
@@ -695,7 +695,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			}
 			if (slave.cervixImplantTarget !== "TnA" && hasFillableBoobsImplant && hasFillableButtImplant) {
 				linkArray.push(App.UI.DOM.link(
-					`Tits and Ass`,
+					`胸臀`,
 					() => {
 						slave.cervixImplantTarget = "TnA";
 						refresh();
@@ -704,7 +704,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			}
 			if (slave.cervixImplantTarget !== "mombod" && hasFillableBellyImplant && hasFillableBoobsImplant) {
 				linkArray.push(App.UI.DOM.link(
-					`Faux Pregnancy`,
+					`假孕`,
 					() => {
 						slave.cervixImplantTarget = "mombod";
 						refresh();
@@ -713,7 +713,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			}
 			if (slave.cervixImplantTarget !== "bottomHeavy" && hasFillableButtImplant && hasFillableBellyImplant) {
 				linkArray.push(App.UI.DOM.link(
-					`Pear`,
+					`梨形`,
 					() => {
 						slave.cervixImplantTarget = "bottomHeavy";
 						refresh();
@@ -747,7 +747,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 				if ((slave.assignment !== Job.DAIRY || V.dairyPregSetting === 0) && (slave.assignment !== Job.FARMYARD || V.farmyardBreeding === 0)) {
 					let title = document.createElement('div');
 					if (WL - reservedNursery === 0) {
-						title.textContent = `${His} children are already reserved for ${V.nurseryName}`;
+						title.textContent = `${His} 名儿童已被预留给 ${V.nurseryName}`;
 						title.style.fontStyle = "italic";
 					} else {
 						const freeTanks = (V.incubator.capacity - tankSlaveCount());
@@ -755,50 +755,50 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 							if (WL === 1) {
 								title.textContent = `${His} child `;
 							} else if (reservedIncubator < WL) {
-								title.textContent = `${reservedIncubator} of ${his} children `;
+								title.textContent = `${reservedIncubator} 的 ${his} 个孩子 `;
 							} else if (WL === 2) {
-								title.textContent = `Both of ${his} children `;
+								title.textContent = `${his} 的两个孩子 `;
 							} else {
 								title.textContent = `所有 ${reservedIncubator} of ${his} children `;
 							}
-							title.textContent += ` will be placed in ${V.incubator.name}. `;
+							title.textContent += `将被安置在 ${V.incubator.name}。 `;
 							if ((reservedIncubator + reservedNursery < WL) && (reservedChildren < freeTanks)) {
 								linkArray.push(
-									App.UI.DOM.link(`Keep another child`, () => wombUpdateIncubator(1, true))
+									App.UI.DOM.link(`再留一个孩子`, () => wombUpdateIncubator(1, true))
 								);
 								if (reservedIncubator > 0) {
 									linkArray.push(
-										App.UI.DOM.link(`Keep one less child`, () => wombUpdateIncubator(1, false))
+										App.UI.DOM.link(`少留一个孩子`, () => wombUpdateIncubator(1, false))
 									);
 								}
 								if (reservedIncubator > 1) {
 									linkArray.push(
-										App.UI.DOM.link(`Keep none of ${his} children`, () => wombUpdateIncubator(9999, false))
+										App.UI.DOM.link(`不保留${his}的任何孩子`, () => wombUpdateIncubator(9999, false))
 									);
 								}
 								if ((reservedChildren + WL - reservedIncubator) <= freeTanks) {
 									linkArray.push(
-										App.UI.DOM.link(`Keep the rest of ${his} children`, () => wombUpdateIncubator(9999, true))
+										App.UI.DOM.link(`保留${his}其余的孩子`, () => wombUpdateIncubator(9999, true))
 									);
 								}
 							} else if ((reservedIncubator === WL) || (reservedChildren === freeTanks) || (reservedIncubator - reservedNursery >= 0)) {
 								linkArray.push(
-									App.UI.DOM.link(`Keep one less child`, () => wombUpdateIncubator(1, false))
+									App.UI.DOM.link(`少留一个孩子`, () => wombUpdateIncubator(1, false))
 								);
 								if (reservedIncubator > 1) {
 									linkArray.push(
-										App.UI.DOM.link(`Keep none of ${his} children`, () => wombUpdateIncubator(9999, false))
+										App.UI.DOM.link(`不保留${his}的任何孩子`, () => wombUpdateIncubator(9999, false))
 									);
 								}
 							}
 						} else if (reservedChildren < freeTanks) {
-							title.textContent = `${He} is pregnant and you have `;
+							title.textContent = `${He} 怀孕了，你有 `;
 							if (freeTanks === 1) {
 								title.textContent += `an `;
 							}
 							let tank = document.createElement('span');
 							tank.className = "lime";
-							tank.textContent = `available aging tank`;
+							tank.textContent = `可用的育幼室`;
 							if (freeTanks > 1) {
 								tank.textContent += `s`;
 							}
@@ -810,11 +810,11 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 							title.appendChild(tank);
 							if ((WL > 1) && (reservedChildren + WL) <= freeTanks) {
 								linkArray.push(
-									App.UI.DOM.link(`Keep all of ${his} children`, () => wombUpdateIncubator(9999, true))
+									App.UI.DOM.link(`保留${his}所有的孩子`, () => wombUpdateIncubator(9999, true))
 								);
 							}
 						} else if (reservedChildren === freeTanks) {
-							title.textContent = `You have no available tanks for ${his} children. `;
+							title.textContent = `你没有可用于 ${his} 名儿童的培养槽。 `;
 						}
 					}
 					el.append(title);
@@ -847,59 +847,59 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 					let title = document.createElement('div');
 					const linkArray = [];
 					if (WL - reservedIncubator === 0) {
-						title.textContent = `${His} children are already reserved for ${V.incubator.name}`;
+						title.textContent = `${His} 名儿童已被预留给 ${V.incubator.name}`;
 						title.style.fontStyle = "italic";
 					} else {
 						const freeCribs = (V.nurseryCribs - infantCount());
 						if (reservedNursery > 0) {
 							if (WL === 1) {
-								title.textContent = `${His} child will be placed in ${V.nurseryName}. `;
+								title.textContent = `${His} 的孩子将被安置在 ${V.nurseryName}。`;
 							} else if (reservedNursery < WL) {
-								title.textContent = `${reservedNursery} of ${his} children will be placed in ${V.nurseryName}.`;
+								title.textContent = `${his} 的 ${reservedNursery} 个孩子将被安置在 ${V.nurseryName}。`;
 							} else if (WL === 2) {
-								title.textContent = `Both of ${his} children will be placed in ${V.nurseryName}. `;
+								title.textContent = `${his} 的两个孩子将被安置在 ${V.nurseryName}。`;
 							} else {
-								title.textContent = `所有 ${reservedNursery} of ${his} children will be placed in ${V.nurseryName}. `;
+								title.textContent = `所有 ${reservedNursery} of ${his}儿童将被安置在 ${V.nurseryName}. `;
 							}
 							if ((reservedIncubator + reservedNursery < WL) && (reservedChildrenNursery < freeCribs)) {
 								linkArray.push(
-									App.UI.DOM.link(`Keep another child`, () => wombUpdateNursery(1, true))
+									App.UI.DOM.link(`再留一个孩子`, () => wombUpdateNursery(1, true))
 								);
 
 								if (reservedNursery > 0) {
 									linkArray.push(
-										App.UI.DOM.link(`Keep one less child`, () => wombUpdateNursery(1, false))
+										App.UI.DOM.link(`少留一个孩子`, () => wombUpdateNursery(1, false))
 									);
 								}
 								if (reservedNursery > 1) {
 									linkArray.push(
-										App.UI.DOM.link(`Keep none of ${his} children`, () => wombUpdateNursery(9999, false))
+										App.UI.DOM.link(`不保留${his}的任何孩子`, () => wombUpdateNursery(9999, false))
 									);
 								}
 								if ((reservedChildrenNursery + WL - reservedNursery) <= freeCribs) {
 									linkArray.push(
-										App.UI.DOM.link(`Keep the rest of ${his} children`, () => wombUpdateNursery(9999, true))
+										App.UI.DOM.link(`保留${his}其余的孩子`, () => wombUpdateNursery(9999, true))
 									);
 								}
 							} else if ((reservedNursery === WL) || (reservedChildrenNursery === freeCribs) || (reservedNursery - reservedIncubator >= 0)) {
 								linkArray.push(
-									App.UI.DOM.link(`Keep one less child`, () => wombUpdateNursery(1, false))
+									App.UI.DOM.link(`少留一个孩子`, () => wombUpdateNursery(1, false))
 								);
 
 								if (reservedNursery > 1) {
 									linkArray.push(
-										App.UI.DOM.link(`Keep none of ${his} children`, () => wombUpdateNursery(9999, false))
+										App.UI.DOM.link(`不保留${his}的任何孩子`, () => wombUpdateNursery(9999, false))
 									);
 								}
 							}
 						} else if (reservedChildrenNursery < freeCribs) {
-							title.textContent = `${He} is pregnant and you have `;
+							title.textContent = `${He} 怀孕了，你有 `;
 							if (freeCribs === 1) {
 								title.textContent += `an `;
 							}
 							let crib = document.createElement('span');
 							crib.className = "lime";
-							crib.textContent = `available room`;
+							crib.textContent = `可用的房间`;
 							if (freeCribs > 1) {
 								crib.textContent += `s`;
 							}
@@ -911,11 +911,11 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 							title.appendChild(crib);
 							if ((WL > 1) && (reservedChildrenNursery + WL) <= freeCribs) {
 								linkArray.push(
-									App.UI.DOM.link(`Keep all of ${his} children`, () => wombUpdateNursery(9999, true))
+									App.UI.DOM.link(`保留${his}所有的孩子`, () => wombUpdateNursery(9999, true))
 								);
 							}
 						} else if (reservedChildrenNursery === freeCribs) {
-							title.textContent = `You have no available rooms for ${his} children. `;
+							title.textContent = `你没有可用于 ${his} 名儿童的房间。 `;
 						}
 					}
 					el.append(title);
@@ -943,7 +943,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 				el.classList.add("choices");
 				el.append(
 					App.UI.DOM.passageLink(
-						`Breeder Eligibility Exam`,
+						`生育资格测试`,
 						`BreedingTest`
 					)
 				);
@@ -956,7 +956,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 		let bloating = document.createElement('div');
 		if (slave.inflation > 0) {
 			let intro = document.createElement('span');
-			intro.textContent = "Required Bloating";
+			intro.textContent = "所需膨胀";
 			intro.style.textDecoration = "underline";
 			bloating.append(intro);
 
@@ -966,17 +966,17 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 			requirement.style.fontWeight = "bold";
 			requirement.id = "inflate";
 			if (slave.inflation === 3) {
-				requirement.textContent = `${He} is required to keep 2 gallons of ${slave.inflationType} in ${him} at all times`;
+				requirement.textContent = `${He} 必须在 ${him} 中始终保留 2 加仑 ${slave.inflationType}`;
 			} else if (slave.inflation === 2) {
-				requirement.textContent = `${He} is required to keep 4 liters of ${slave.inflationType} in ${him} at all times`;
+				requirement.textContent = `${He} 必须在 ${him} 中始终保留 4 升 ${slave.inflationType}`;
 			} else if (slave.inflation === 1) {
-				requirement.textContent = `${He} is required to keep 2 liters of ${slave.inflationType} in ${him} at all times`;
+				requirement.textContent = `${He} 必须在 ${him} 中始终保留 2 升 ${slave.inflationType}`;
 			}
 			bloating.append(requirement);
 			bloating.append(". ");
 
 			let link = App.UI.DOM.link(
-				`Let ${him} deflate`,
+				`让${him}瘪下去`,
 				() => {
 					deflate(slave);
 					refresh();
@@ -991,13 +991,13 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 	function hormones() {
 		let el = document.createElement('div');
 		let title = document.createElement('div');
-		title.textContent = `Hormones: `;
+		title.textContent = `激素：`;
 
 		let choice = document.createElement('span');
 		choice.style.fontWeight = "bold";
 		switch (slave.hormones) {
 			case 2: {
-				choice.textContent = `intensive female. `;
+				choice.textContent = `重症女性。`;
 				break;
 			}
 			case 1: {
@@ -1013,11 +1013,11 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 				break;
 			}
 			case -2: {
-				choice.textContent = `intensive male. `;
+				choice.textContent = `重症男性。`;
 				break;
 			}
 			default: {
-				choice.textContent = `Not set. `;
+				choice.textContent = `未设置。 `;
 			}
 		}
 
@@ -1025,7 +1025,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 
 		if (facilityControlledAspects.has(FacilityControlledAspect.HORMONES)) {
 			el.append(title);
-			App.UI.DOM.appendNewElement("div", el, ` ${His} hormonal regiment is managed by ${his} assignment.`, ["note", "indent"]);
+			App.UI.DOM.appendNewElement("div", el, ` ${His}的激素方案由${his}的分配管理。`, ["note", "indent"]);
 			return el;
 		}
 
@@ -1033,20 +1033,20 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 		const level = [];
 
 		if (slave.hormones !== 0) {
-			level.push({text: `None`, updateSlave: {hormones: 0}});
+			level.push({text: `无`, updateSlave: {hormones: 0}});
 		}
 
 		if (slave.indentureRestrictions < 2) {
-			options.push({text: `Intensive Female`, updateSlave: {hormones: 2}});
+			options.push({text: `强化女性`, updateSlave: {hormones: 2}});
 		} else {
-			options.push({text: `Intensive Female`, disabled: `Cannot use intensive hormones on indentured slaves`});
+			options.push({text: `强化女性`, disabled: `不能对契约奴隶使用强化激素`});
 		}
-		options.push({text: `Female`, updateSlave: {hormones: 1}});
-		options.push({text: `Male`, updateSlave: {hormones: -1}});
+		options.push({text: `女性`, updateSlave: {hormones: 1}});
+		options.push({text: `男性`, updateSlave: {hormones: -1}});
 		if (slave.indentureRestrictions < 2) {
-			options.push({text: `Intensive Male`, updateSlave: {hormones: -2}});
+			options.push({text: `强化男性`, updateSlave: {hormones: -2}});
 		} else {
-			options.push({text: `Intensive Male`, disabled: `Cannot use intensive hormones on indentured slaves`});
+			options.push({text: `强化男性`, disabled: `不能对契约奴隶使用强化激素`});
 		}
 
 		title.appendChild(App.UI.SlaveInteract.generateRows(level, slave, "", false, refresh));
@@ -1064,7 +1064,7 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 		let el = document.createElement('div');
 
 		let title = document.createElement('div');
-		title.textContent = `Diet: `;
+		title.textContent = `饮食：`;
 
 		let choice = document.createElement('span');
 		choice.style.fontWeight = "bold";
@@ -1074,70 +1074,70 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 		el.append(title);
 
 		if (facilityControlledAspects.has(FacilityControlledAspect.DIET)) {
-			App.UI.DOM.appendNewElement("div", el, ` ${His} diet is managed by ${his} assignment.`, ["note", "indent"]);
+			App.UI.DOM.appendNewElement("div", el, ` ${His}的饮食由${his}的分配管理。`, ["note", "indent"]);
 			return el;
 		}
 
 		const health = [];
-		health.push({text: `Healthy`, updateSlave: {diet: "healthy"}});
+		health.push({text: `健康`, updateSlave: {diet: "healthy"}});
 		if (V.dietCleanse === 1) {
 			if (slave.health.condition < 90 || slave.chem >= 10) {
-				health.push({text: `Cleanse`, updateSlave: {diet: "cleansing"}});
+				health.push({text: `净化`, updateSlave: {diet: "cleansing"}});
 			} else {
-				health.push({text: `Cleanse`, disabled: `${He} is already healthy`});
+				health.push({text: `净化`, disabled: `${He} 已经健康了`});
 			}
 		}
 
 		const weight = [];
 		if (slave.weight >= -95) {
-			weight.push({text: `Lose weight`, updateSlave: {diet: "restricted"}});
+			weight.push({text: `减肥`, updateSlave: {diet: "restricted"}});
 		} else {
-			weight.push({text: `Lose weight`, disabled: `${He} is already underweight`});
+			weight.push({text: `减肥`, disabled: `${He} 已经偏瘦了`});
 		}
 		if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN && V.feeder === 1) {
 			if (slave.weight > 10 || slave.weight < -10) {
-				weight.push({text: `Correct weight`, updateSlave: {diet: "corrective"}});
+				weight.push({text: `调整体重`, updateSlave: {diet: "corrective"}});
 			} else {
-				weight.push({text: `Correct weight`, disabled: `${He} is already a healthy weight`});
+				weight.push({text: `调整体重`, disabled: `${He} 已经是健康的体重了`});
 			}
 		}
 		if (slave.weight <= 200) {
-			weight.push({text: `Fatten`, updateSlave: {diet: "fattening"}});
+			weight.push({text: `增肥`, updateSlave: {diet: "fattening"}});
 		} else {
-			weight.push({text: `Fatten`, disabled: `${He} is already overweight`});
+			weight.push({text: `增肥`, disabled: `${He} 已经超重了`});
 		}
 
 		const muscle = [];
 		if (slave.muscles < 100 && !isAmputee(slave)) {
-			muscle.push({text: `Build muscle`, updateSlave: {diet: "muscle building"}});
+			muscle.push({text: `增肌`, updateSlave: {diet: "增肌"}});
 		} else if (!isAmputee(slave)) {
-			muscle.push({text: `Build muscle`, disabled: `${He} is maintaining ${his} enormous musculature`});
+			muscle.push({text: `增肌`, disabled: `${He}正在维持${his}庞大的肌肉`});
 		} else {
-			muscle.push({text: `Build muscle`, disabled: `${He} has no limbs and thus can't effectively build muscle`});
+			muscle.push({text: `增肌`, disabled: `${He} 没有四肢，因此无法有效锻炼肌肉`});
 		}
 
 		if ((slave.muscles > 0 || slave.fuckdoll === 0) && canWalk(slave)) {
-			muscle.push({text: `Slim down`, updateSlave: {diet: "slimming"}});
+			muscle.push({text: `瘦身`, updateSlave: {diet: "slimming"}});
 		} else if (!canWalk(slave)) {
-			muscle.push({text: `Slim down`, disabled: `${He} can't walk and thus can't trim down`});
+			muscle.push({text: `瘦身`, disabled: `${He} 无法行走，因此无法瘦身`});
 		} else if (slave.fuckdoll > 0) {
-			muscle.push({text: `Slim down`, disabled: `${He} has no muscles left to lose`});
+			muscle.push({text: `瘦身`, disabled: `${He}已经没有剩余的肌肉可以减了`});
 		}
 
 		const production = [];
 		if (slave.balls > 0 && V.cumProDiet === 1) {
-			production.push({text: `Cum production`, updateSlave: {diet: "cum production"}});
+			production.push({text: `精液产量`, updateSlave: {diet: "精液产量"}});
 		}
 		if (((isFertile(slave, true) && (slave.preg === 0 || (slave.preg > 0 && slave.pregKnown === 0))) || (slave.geneticQuirks.superfetation === 2 && canGetPregnant(slave, true) && V.geneticMappingUpgrade !== 0)) && V.dietFertility === 1) {
-			production.push({text: `Fertility`, updateSlave: {diet: "fertility"}});
+			production.push({text: `生育力`, updateSlave: {diet: "fertility"}});
 		}
 
 		const hormone = [];
 		if (V.feeder === 1) {
-			hormone.push({text: `Estrogen enriched`, updateSlave: {diet: "XX"}});
-			hormone.push({text: `Testosterone enriched`, updateSlave: {diet: "XY"}});
+			hormone.push({text: `富雌激素`, updateSlave: {diet: "XX"}});
+			hormone.push({text: `富睾酮`, updateSlave: {diet: "XY"}});
 			if (V.dietXXY === 1 && slave.balls > 0 && (slave.ovaries === 1 || slave.mpreg === 1)) {
-				hormone.push({text: `Herm hormone blend`, updateSlave: {diet: "XXY"}});
+				hormone.push({text: `雌雄同体激素混合剂`, updateSlave: {diet: "XXY"}});
 			}
 		}
 
@@ -1157,46 +1157,46 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 
 		// Milk
 		if (slave.dietCum < 2) {
-			milk.push({text: `Milk added`, updateSlave: {dietMilk: 1}});
+			milk.push({text: `添加了牛奶`, updateSlave: {dietMilk: 1}});
 			if (slave.dietCum < 2) {
-				milk.push({text: `Milk based`, updateSlave: {dietMilk: 2, dietCum: 0}});
+				milk.push({text: `基于牛奶`, updateSlave: {dietMilk: 2, dietCum: 0}});
 			}
 			if (slave.dietMilk) {
-				milk.push({text: `Remove milk`, updateSlave: {dietMilk: 0}});
+				milk.push({text: `移除牛奶`, updateSlave: {dietMilk: 0}});
 			}
 		} else {
-			milk.push({text: `Milk`, disabled: `Diet is based entirely on cum`});
+			milk.push({text: `牛奶`, disabled: `饮食完全基于精液`});
 		}
 
 		// Cum
 		if (slave.dietMilk < 2) {
-			cum.push({text: `Cum added`, updateSlave: {dietCum: 1}});
-			cum.push({text: `Cum based`, updateSlave: {dietCum: 2, dietMilk: 0}});
+			cum.push({text: `已添加精液`, updateSlave: {dietCum: 1}});
+			cum.push({text: `基于精液`, updateSlave: {dietCum: 2, dietMilk: 0}});
 			if (slave.dietCum) {
-				cum.push({text: `Remove cum`, updateSlave: {dietCum: 0}});
+				cum.push({text: `移除精液`, updateSlave: {dietCum: 0}});
 			}
 		} else {
-			cum.push({text: `Cum`, disabled: `Diet is based entirely on milk`});
+			cum.push({text: `精液`, disabled: `饮食完全基于牛奶`});
 		}
 
 		let title = document.createElement('div');
-		title.textContent = `Diet base: `;
+		title.textContent = `饮食基础： `;
 		let choice = document.createElement('span');
 		choice.style.fontWeight = "bold";
 		if (slave.dietCum === 2) {
-			choice.textContent = `cum based. `;
+			choice.textContent = `基于精液。 `;
 		} else if (slave.dietCum === 1 && slave.dietMilk === 0) {
-			choice.textContent = `cum added. `;
+			choice.textContent = `已添加精液。 `;
 		} else if (slave.dietCum === 1 && slave.dietMilk === 1) {
-			choice.textContent = `cum and milk added. `;
+			choice.textContent = `已添加精液和牛奶。 `;
 		} else if (slave.dietMilk === 1 && slave.dietCum === 0) {
-			choice.textContent = `milk added. `;
+			choice.textContent = `牛奶已添加。 `;
 		} else if (slave.dietMilk === 2) {
-			choice.textContent = `milk based. `;
+			choice.textContent = `以牛奶为基础。 `;
 		} else if (slave.dietCum === 0 && slave.dietMilk === 0) {
 			choice.textContent = `normal. `;
 		} else {
-			choice.textContent = `THERE HAS BEEN AN ERROR.`;
+			choice.textContent = `发生了错误。`;
 		}
 
 		title.append(choice);
@@ -1214,19 +1214,19 @@ App.UI.SlaveInteract.physicalRegimen = function(slave, refresh) {
 
 		if (V.arcologies[0].FSHedonisticDecadenceResearch === 1) {
 			let title = document.createElement('div');
-			title.textContent = `Solid Slave Food Access: `;
+			title.textContent = `固体奴隶食物获取： `;
 			let choice = document.createElement('span');
 			choice.style.fontWeight = "bold";
 			if (slave.onDiet === 0) {
-				choice.textContent = `Free to stuff ${himself}.`;
+				choice.textContent = `免费塞满 ${himself}。`;
 			} else {
-				choice.textContent = `On a strict diet.`;
+				choice.textContent = `严格节食中。`;
 			}
 			title.append(choice);
 			el.append(title);
 
-			options.push({text: `No access`, updateSlave: {onDiet: 1}});
-			options.push({text: `Full access`, updateSlave: {onDiet: 0}});
+			options.push({text: `无访问权限`, updateSlave: {onDiet: 1}});
+			options.push({text: `完全访问权限`, updateSlave: {onDiet: 0}});
 
 			let links = document.createElement('div');
 			links.appendChild(App.UI.SlaveInteract.generateRows(options, slave, "", false, refresh));

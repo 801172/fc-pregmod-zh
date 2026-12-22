@@ -257,7 +257,7 @@ App.Update.Slave = function(slave, genepool = false) {
 				slavetext = "$He因$his在奴隶色情片中的职业生涯而世界闻名。数百万人对$him怀有身孕、腹部隆起的模样十分熟悉。";
 				break;
 			case "她自愿提供自己被奴役，选择你作为她的新主人，因为你善待哺乳的女孩子。":
-				slavetext = "$He 提供 $himself 作为自愿奴役的选项，选择你作为 $his 的新主人，因为你善待 lactating 女孩。";
+				slavetext = "$He 提供 $himself 作为自愿奴役的选项，选择你作为 $his 的新主人，因为你善待哺乳期女孩。";
 				break;
 			case "她自愿让你奴役，希望你能保留 $his 与兄弟姐妹的乱伦关系。":
 				slavetext = "$He 将 $himself 献给你为奴，希望你能保全 $his 与 $his 兄弟姐妹的乱伦关系。";
@@ -296,13 +296,13 @@ App.Update.Slave = function(slave, genepool = false) {
 				slavetext = "$He 是希波吕忒学院一所倒闭的分校在 $his 刚成年后交给你的。";
 				break;
 			case "她刚从创新的 École des Enculées 的一所倒闭分校毕业，就被交给了你。":
-				slavetext = "$He是在$his毕业后，由富有创新精神的École des Enculées的一所失败分校交给你的。";
+				slavetext = "$He是在$his毕业后，由富有创新精神的埃科勒·德斯·安库勒斯的一所失败分校交给你的。";
 				break;
 			case "她刚成年，就被那所严格的体育学院的一个失败分校交给了你。":
 				slavetext = "$He是由严格的文理中学—学院一个失败的分校在$his成年后送给你的。";
 				break;
 			case "她是由奴隶女孩学校一个倒闭的分校在将她重新训练为奴隶女孩后送给你的。":
-				slavetext = "$He是由奴隶女孩学校一个失败的分校交给你的，此前$he被重新训练成了奴隶$女孩。。";
+				slavetext = "$He是由奴隶女孩学校一个失败的分校交给你的，此前$he被重新训练成了奴隶$girl。。";
 				break;
 			case "她刚成年就被奴隶女孩学校一个失败的分校送给了你。":
 				slavetext = "$He 是在 $his 刚成年后不久，由奴隶女孩学校一个失败的分校交给你的。";
@@ -368,7 +368,7 @@ App.Update.Slave = function(slave, genepool = false) {
 				slavetext = "你刚从严格的体操学院买下$him，当时$his刚成年。";
 				break;
 			case "你刚从新的女奴学校买下她，她此前被重新训练为女奴。":
-				slavetext = "你刚从新的女奴学校买下$him，$he此前被重新训练为奴隶$女孩。";
+				slavetext = "你刚从新的女奴学校买下$him，$he此前被重新训练为奴隶$girl。";
 				break;
 			case "你刚在她成年后不久就从奴隶女孩学校新买了她。":
 				slavetext = "你刚在$his成年后不久就从奴隶女孩学校新买了$him。";
@@ -514,7 +514,7 @@ App.Update.Slave = function(slave, genepool = false) {
 			case "她被一位苏丹收为奴隶，后者又将她作为礼物送给了一名勘测员。":
 			case "她是从一位待她平等的所有者手中被收归你监管的。":
 			case "她曾是一个骗子邪教领袖的私人奴隶，后来他不得不抛弃她逃亡。":
-			case "她是一次入侵者暴力破解你的防火墙、使你的快感传感器过载，并让一个损坏的数据包溜进来所造成的结果。你用烈酒快速清空了自己的内存和缓存，因此完全不知道是谁把她种进了你的子宫。":
+			case "她是你防火墙被暴力破解后的产物，入侵者让快感传感器超载，使一个被污染的数据包成功潜入。你用烈酒粗暴地清空了内存与缓存，却完全不清楚是谁将她植入了你的子宫。":
 			case "你是在作为著名私人军事承包商的职业生涯后期得到她的。":
 			case "你是在自己作为成功风险投资家的职业生涯最后阶段得到她的。":
 			case "你在拍卖会上买下了她。":
@@ -767,15 +767,15 @@ App.Update.Slave = function(slave, genepool = false) {
 	if (slave.pupil !== undefined) { delete slave.pupil; }
 	if (slave.sclerae !== undefined) { delete slave.sclerae; }
 
-	if (slave.origin === "出生后不久，$he 就被封进催熟舱直到 $he 成年。$He 只知道，如果 $he 不服从 $his 主人，等待 $him 的将是何等的恐怖。") {
+	if (slave.origin.includes("出生后不久，就被封进催熟舱直到成年。他只知道若不听从主人，等待他的只有恐怖。")) {
 		slave.tankBaby = 2;
-	} else if (slave.origin === "出生后不久，$he就被封入一个催老舱中，直到$he成年。$He对外界的了解仅限于舱体灌输给$him的内容。") {
+	} else if (slave.origin.includes("出生后不久，他便被封存在一个老旧的舱体内，直到他成年。他对外界的了解仅限于舱体灌输给他的信息。")) {
 		slave.tankBaby = 1;
 	} else if (slave.tankBaby === undefined) {
 		slave.tankBaby = 0;
 	}
 
-	if (slave.origin === "$He把$himself卖为奴隶，以养活$himself和$his日益增多的孩子们。") {
+	if (slave.origin ==="$He把$himself卖为奴隶，以养活$himself和$his日益增多的孩子们。") {
 		if (slave.pregAdaptation < 750) {
 			slave.pregAdaptation = 750;
 		}
@@ -796,29 +796,29 @@ App.Update.Slave = function(slave, genepool = false) {
 		}
 	}
 
-	if (slave.race === "经手术改造，看起来像美洲原住民") {
+	if (slave.race ==="surgically altered to look amerindian") {
 		slave.race = "amerindian";
-	} else if (slave.race === "经手术改造，看起来像亚洲人") {
+	} else if (slave.race ==="surgically altered to look asian") {
 		slave.race = "asian";
-	} else if (slave.race === "经手术改造，看起来像黑人") {
+	} else if (slave.race ==="surgically altered to look black") {
 		slave.race = "black";
-	} else if (slave.race === "经手术改造成印度-雅利安人外貌") {
+	} else if (slave.race ==="surgically altered to look indo-aryan") {
 		slave.race = "indo-aryan";
-	} else if (slave.race === "经手术改造，看起来像拉丁裔") {
+	} else if (slave.race ==="surgically altered to look latina") {
 		slave.race = "latina";
-	} else if (slave.race === "经手术改造，看起来像马来人") {
+	} else if (slave.race ==="surgically altered to look malay") {
 		slave.race = "malay";
-	} else if (slave.race === "经手术改造成中东人外貌") {
+	} else if (slave.race ==="surgically altered to look middle eastern") {
 		slave.race = "middle eastern";
-	} else if (slave.race === "经手术改造成混血人外貌" || slave.race === "经手术改造，看起来像混血") {
+	} else if (slave.race ==="surgically altered to look mixed race" || slave.race ==="surgically altered to look mixed") {
 		slave.race = "mixed race";
-	} else if (slave.race === "经手术改造成太平洋岛民外貌" || slave.race === "经手术改造，看起来像太平洋岛民") {
+	} else if (slave.race ==="surgically altered to look pacific islander" || slave.race ==="surgically altered to look like a pacific islander") {
 		slave.race = "pacific islander";
-	} else if (slave.race === "经手术改造成南欧人外貌" || slave.race === "southern European") {
+	} else if (slave.race ==="surgically altered to look southern european" || slave.race === "southern European") {
 		slave.race = "southern european";
-	} else if (slave.race === "经手术改造，看起来像闪米特人") {
+	} else if (slave.race ==="surgically altered to look semitic") {
 		slave.race = "semitic";
-	} else if (slave.race === "经手术改造，看起来像白人") {
+	} else if (slave.race ==="surgically altered to look white") {
 		slave.race = "white";
 	}
 
@@ -1212,7 +1212,7 @@ App.Update.Slave = function(slave, genepool = false) {
 			case "floral designs":
 				return "flowers";
 			case "demeaning inscriptions":
-				return "rude words";
+				return "粗鲁的词语";
 			case "lewd scenes":
 				return "scenes";
 			case "degrading language":

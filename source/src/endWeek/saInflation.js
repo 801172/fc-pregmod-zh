@@ -55,7 +55,7 @@ App.SlaveAssignment.inflation = function saInflation(slave) {
 			r.push(`${cow.slaveName} 不再泌乳，因此无法再让 ${slave.slaveName} 充满乳汁。<span class="yellow">${His} 的充胀疗程已终止。</span>`);
 			deflate(slave);
 		} else if (slave.inflationType === InflationLiquid.CUM && (slave.inflationMethod === 1 || slave.inflationMethod === 2) && (dairyL === 0 || cumSlaves().length === 0 || V.dairy === 0) && V.arcologies[0].FSPastoralistLaw !== 1) {
-			r.push(`你不再拥有功能性的精液奶源。 <span class="yellow"> ${His} 的充气计划已经结束。 </span>`);
+			r.push(`你不再拥有功能性的精液奶源。<span class="yellow">${His} 的充气计划已经结束。</span>`);
 			deflate(slave);
 		} else if (slave.inflationType === InflationLiquid.CUM && slave.inflationMethod === 3 && cow.balls === 0) {
 			r.push(`${cow.slaveName} 不再有睾丸，因此无法再让 ${slave.slaveName} 充满精液。<span class="yellow">${His} 的充胀疗程已终止。</span>`);
@@ -172,7 +172,7 @@ App.SlaveAssignment.inflation = function saInflation(slave) {
 		} else if (slave.inflationMethod === 2) {
 			r.push(`从奶嘴灌满${his}的直肠，直到${his}的胃`);
 		} else if (slave.inflationMethod === 3) {
-			r.push(`吮吸${cow.slaveName}的${(cow.dick > 0) ? `cock` : `cum hole`} until ${his} stomach is`);
+			r.push(`吮吸${cow.slaveName}的${(cow.dick > 0) ? `cock` : `cum hole`} until ${his} 肚子是`);
 		}
 	}
 
@@ -286,19 +286,19 @@ App.SlaveAssignment.inflation = function saInflation(slave) {
 				if (slave.inflation === 3) {
 					r.push(`两加仑治疗溶液，每当 ${he} 漏出或 ${his} 的身体吸收过多时，就会让 ${him} 看起来快要胀破。${He} 为你让 ${himself} 保持充盈，${his} 肠道里的治疗药物让 ${him} 尽管疼痛却仍然健康。`);
 					if ((slave.assignment === Job.REST || slave.assignment === Job.SPA) && slave.fetish !== Fetish.MINDBROKEN) {
-						r.push(`The curative enema ${he}'s on synergizes with rest, keeping ${him} asleep most of the time. This is an <span class="health inc">extremely effective health treatment,</span> though being filled to ${his} limit doesn't hasten ${his} recovery at all; it's just perverted.`);
+						r.push(`治疗灌肠 ${he}'s on synergizes with rest, keeping ${him}大部分时间都处于休眠状态。这是一种<span class="health inc">极其有效的健康治疗方式，</span>尽管被填满${his} 限制不会加速 ${his} recovery at all; it's just perverted.`);
 						improveCondition(slave, 4);
 					} else if (slave.health.condition < -20) {
-						r.push(`<span class="health inc">${His} poor health rapidly improves</span> 在治疗性灌肠之下，尽管被灌满到 ${his} limit doesn't hasten ${his} recovery at all; it's just perverted.`);
+						r.push(`<span class="health inc">${His} 贫弱的健康状况在治疗性灌肠下迅速改善</span> 尽管被灌满到 ${his} limit doesn't hasten ${his} recovery at all; it's just perverted.`);
 						improveCondition(slave, 2);
 					} else {
-						r.push(`<span class="health inc">${His} health improves</span> 在治疗性灌肠之下，尽管被灌满到 ${his} limit doesn't hasten ${his} recovery at all; it's just perverted.`);
+						r.push(`<span class="health inc">${His}健康在治疗性灌肠下改善了</span>，尽管被灌满到 ${his} limit doesn't hasten ${his} recovery at all; it's just perverted.`);
 					}
 					improveCondition(slave, 1);
 				} else if (slave.inflation === 2) {
 					r.push(`四升治疗溶液，每当${he}漏出或${his}身体吸收过多时，就会让${him}看起来像怀孕了一样。${He}已经胀得鼓起来，但还没到绷紧的程度。`);
 					if ((slave.assignment === Job.REST || slave.assignment === Job.SPA) && slave.fetish !== Fetish.MINDBROKEN) {
-						r.push(`The curative enema ${he}'s on synergizes with rest, keeping ${him} asleep most of the time. This is an <span class="health inc">extremely effective health treatment,</span> though being overfilled doesn't hasten ${his} recovery at all; it's just perverted.`);
+						r.push(`The curative enema ${he}'s on synergizes with rest, keeping ${him}大部分时间都处于休眠状态。这是一种<span class="health inc">极其有效的健康治疗方式，</span>但被过度填充并不会加快 ${his} recovery at all; it's just perverted.`);
 						improveCondition(slave, 4);
 					} else if (slave.health.condition < -20) {
 						r.push(`<span class="health inc">${His}的健康状况在治疗性灌肠下迅速改善</span>，不过灌得过满并不会加快${his}的康复；那只是变态而已。`);
@@ -380,9 +380,9 @@ App.SlaveAssignment.inflation = function saInflation(slave) {
 				}
 				if ((slave.anus <= 1 && slave.vagina <= 1) || (slave.geneMods.rapidCellGrowth === 1)) {
 					if (slave.vagina >= 0) {
-						r.push(`${His} holes are`);
+						r.push(`${His} 个洞是`);
 					} else {
-						r.push(`${His} hole is`);
+						r.push(`${His} 个洞是`);
 					}
 					r.push(`紧到药物能达到的极限`);
 					if (slave.geneMods.rapidCellGrowth === 1) {
@@ -434,7 +434,7 @@ App.SlaveAssignment.inflation = function saInflation(slave) {
 					r.push(`奶水，${distensionTerm}。${He}揉搓${his}`);
 					gluttonousReaction(slave);
 				} else {
-					r.push(`makes sure to`);
+					r.push(`确保`);
 					if (slave.inflationMethod === 1) {
 						r.push(`让${himself}几乎装满`);
 					} else if (slave.inflationMethod === 2) {
@@ -450,7 +450,7 @@ App.SlaveAssignment.inflation = function saInflation(slave) {
 					} else if (slave.inflation === 2) {
 						r.push(`四升牛奶，`);
 					} else if (slave.inflation === 1) {
-						r.push(`two liters of milk,`);
+						r.push(`两升牛奶，`);
 					}
 					if (slave.inflationMethod === 2) {
 						r.push(`${distensionTerm}，每当 ${he} 漏出或需要释放 ${his} 负荷时。`);
@@ -467,7 +467,7 @@ App.SlaveAssignment.inflation = function saInflation(slave) {
 					r.push(`<span class="mediumorchid">不情愿地</span>`);
 					cumInflationMethod(slave);
 					anorexicBloatSize(slave);
-					r.push(`of cum, ${distensionTerm}.`);
+					r.push(`的精液，${distensionTerm}。`);
 					if (slave.inflationMethod === 1 || slave.inflationMethod === 3) {
 						r.push(`${He} 努力控制住 ${his} 的液体餐，否则 <span class="gold"> 担心会受到 </span> 的惩罚。`);
 					} else {
@@ -487,20 +487,20 @@ App.SlaveAssignment.inflation = function saInflation(slave) {
 					r.push(`精液，${distensionTerm}。${He}摩擦${his}`);
 					gluttonousReaction(slave);
 				} else {
-					r.push(`makes sure to`);
+					r.push(`确保`);
 					if (slave.inflationMethod === 1) {
 						r.push(`让${himself}几乎装满`);
 					} else if (slave.inflationMethod === 2) {
 						r.push(`用近乎……填满${his}的后庭`);
 					} else if (slave.inflationMethod === 3) {
-						r.push(`吮吸${cow.slaveName}的${(cow.dick > 0) ? `cock` : `cum hole`} until ${he} is filled with nearly`);
+						r.push(`吮吸${cow.slaveName}的${(cow.dick > 0) ? `cock` : `cum hole`} until ${he}内几乎装满了`);
 					}
 					if (slave.inflation === 3) {
-						r.push(`two gallons of cum,`);
+						r.push(`两加仑的精液，`);
 					} else if (slave.inflation === 2) {
-						r.push(`four liters of cum,`);
+						r.push(`四升的精液，`);
 					} else if (slave.inflation === 1) {
-						r.push(`two liters of cum,`);
+						r.push(`两升的精液，`);
 					}
 					if (slave.inflationMethod === 2) {
 						r.push(`${distensionTerm}，每当 ${he} 漏出或需要释放 ${his} 负荷时。`);

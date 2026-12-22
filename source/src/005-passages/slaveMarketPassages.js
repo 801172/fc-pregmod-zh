@@ -10,7 +10,7 @@ new App.DomPassage("Buy Slaves",
 	() => {
 		V.nextButton = "Back";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Obtaining Slaves";
+		App.UI.StoryCaption.encyclopedia = "获得奴隶";
 
 		return App.UI.market();
 	}, ["jump-from-safe", "jump-to-safe", "temporary-images"]

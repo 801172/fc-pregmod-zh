@@ -84,7 +84,7 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 				}
 				if (PC.vagina >= 0 && PC.vaginaLube < 2) {
 					if (PC.vagina >= 0 && PC.vaginaLube === 0 && PC.energy > 20 && random(1, 100) > (100 - (PC.energy / 4))) {
-						r.push(`它也让人兴奋起来；<span class="change positive">你的pussy不再那么干了。</span>`);
+						r.push(`它也让人兴奋起来；<span class="change positive">你的阴道不再那么干了。</span>`);
 						PC.vaginaLube = 1;
 					} else if (PC.energy > 95 && random(1, 100) > 40 + ((100 - PC.energy) * 10)) {
 						r.push(`这也让欲望不断高涨；<span class="change positive">你的阴道变得如此湿润</span>，以至于在用餐结束时你已经因兴奋而全身湿透。`);
@@ -366,7 +366,7 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 					}
 					if (PC.geneMods.NCS === 0 && PC.dick.isBetween(0, 4) && random(1, 100) > 95 - (V.feeder * 5)) {
 						if (canAchieveErection(PC)) {
-							r.push(`你注意到自己的 <span class="change positive">erection 比平时稍微大了一些。</span>`);
+							r.push(`你注意到自己的 <span class="change positive">勃起 比平时稍微大了一些。</span>`);
 						} else {
 							r.push(`你的阴茎虽然仍然疲软，但因你的饮食而变得 <span class="change positive">更粗</span>。`);
 						}
@@ -410,7 +410,7 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 					}
 					if (PC.geneMods.NCS === 0 && PC.dick.isBetween(0, 4) && random(1, 100) > 95 - (V.feeder * 5)) {
 						if (canAchieveErection(PC)) {
-							r.push(`你注意到自己的 <span class="change positive">erection 比平时稍微大了一些。</span>`);
+							r.push(`你注意到自己的 <span class="change positive">勃起 比平时稍微大了一些。</span>`);
 						} else {
 							r.push(`你的阴茎虽然仍然疲软，但因你的饮食而变得 <span class="change positive">更粗</span>。`);
 						}
@@ -460,7 +460,7 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 				}
 				if (PC.geneMods.NCS === 0 && PC.dick.isBetween(0, 5) && random(1, 100) > 90 - (V.feeder * 10)) {
 					if (canAchieveErection(PC)) {
-						r.push(`你注意到自己的 <span class="change positive">erection 比平时稍微大了一些。</span>`);
+						r.push(`你注意到自己的 <span class="change positive">勃起 比平时稍微大了一些。</span>`);
 					} else {
 						r.push(`你的阴茎虽然仍然疲软，但因你的饮食而变得 <span class="change positive">更粗</span>。`);
 					}
@@ -528,7 +528,7 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 						r.push(`你正在采用一种改良饮食，以提高受孕时多胎的几率，所以在你自己怀上之前，你真的说不准它是否有效。`);
 					}
 					if (PC.energy < 45 && PC.energy > 20) {
-						r.push(`话虽如此，<span class="libido inc">你真的需要一个好好的 fucking</span>，就在现在。`);
+						r.push(`话虽如此，<span class="libido inc">你真的需要一个好好的操练</span>，就在现在。`);
 						PC.energy++;
 					}
 				}
@@ -540,14 +540,14 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 				}
 				if (PC.weaningDuration < 5) {
 					healthDamage(PC, 100);
-					r.push(`它在你的胃里凝成浓稠的糊状物，为你提供 <span class="health dec">intense cramps</span> as it slowly digests.`);
+					r.push(`它在你的胃里凝成浓稠的糊状物，为你提供 <span class="health dec">剧烈的绞痛</span>，随着缓慢的消化过程逐渐加剧。`);
 				} else if (PC.weaningDuration < 14) {
 					r.push(`它在你的胃里凝成浓稠的糊状物, <span class="health dec">causing cramping</span> as it slowly digests.`);
 					healthDamage(PC, Math.max(100 - (PC.weaningDuration * 10), 10));
 				}
 				if (PC.weaningDuration < 10) {
 					const wombLength = PC.preg > 0 ? PC.womb.length : 0;
-					r.push(`你的身体很难从中吸收营养，以至于进行分解代谢, <span class="change negative">breaking down fat and muscle tissue</span> in order to keep you alive. In such a desperate state, <span class="libido dec">你已经完全没有精力做爱了。</span>`);
+					r.push(`你的身体很难从中吸收营养，以至于进行分解代谢, <span class="change negative">分解脂肪和肌肉组织</span> 以维持你的生命。在这样绝望的状态下, <span class="libido dec">你已经完全没有精力做爱了。</span>`);
 					PC.weight = Math.max(PC.weight - (10 + (wombLength * 4)), -100);
 					sharedAssetLoss(20 + (wombLength * 5));
 					PC.muscles = Math.max(PC.muscles - (10 + (wombLength * 2)), -100);
@@ -576,7 +576,7 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 				// miscarriage!
 				PC.weaningDuration += 1;
 				if (PC.weaningDuration === 20) {
-					r.push(`你已经结束了断奶节食，<span class="change positive">现在想吃什么就吃什么。</span>考虑到你有多饿，你会从厨房里的所有东西开始吃；挨饿了几个月之后，这是你应得的。健康分量的事下周再操心。`);
+					r.push(`你已经结束了断奶节食，<span class="change positive">现在想吃什么就吃什么。</span>考虑到你饥肠辘辘的胃，你会把厨房里所有的东西都吃个精光；经历了数月的饥饿折磨，你早就该好好犒劳自己了。至于健康饮食的分量，那得等下周再说。`);
 					PC.digestiveSystem = "normal";
 					PC.diet = PCDiet.FATTEN;
 					PC.weaningDuration = 0;
@@ -901,7 +901,7 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 				}
 				PC.weight = Math.clamp(PC.weight + 3, -100, 200);
 			} else if (V.arcologies[0].FSHedonisticDecadenceDecoration >= 40 && canEatFood(PC) && PC.weight < 120 && !onBedRest(PC)) {
-				r.push(`在巡视你的领地时，有太多美味食物可供你享用，而且大多不健康。偶尔吃点零食没问题，但吃到这种程度会<span class="lime">让你的腰围变粗</span>，如果不加节制，很快就会失控。`);
+				r.push(`在巡视你的领地时，有太多美味食物可供你享用，而且大多不健康。偶尔吃点零食没问题，但吃到这种程度会<span class="lime">让你的腰腹堆积出一层层肥腻的脂肪，皮下组织被油腻的内脏撑得发亮，连裤腰都勒不住那膨胀的肉团</span>，如果不加节制，很快就会失控。`);
 				PC.weight++;
 			}
 		}

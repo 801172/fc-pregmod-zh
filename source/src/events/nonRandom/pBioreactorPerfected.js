@@ -51,7 +51,7 @@ App.Events.PBioreactorPerfected = class PBioreactorPerfected extends App.Events.
 			heA, hisA, girlA, himselfA, womanA
 		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
 
-		r.push(`当你需要安静和平静来解决一个困难的问题时，有时你会花几分钟在 ${V.dairyName}里来回踱步。那巨大的、轻轻摇摆的乳房总是令人鼓舞的景象，而机器挤奶、机器喂食和机器性交的微弱、有节奏的声音对你的思维过程有刺激作用。当你今天第一次走到一排机器的尽头时，你转身再次走回去，然后注意到 ${V.assistant.name}的`);
+		r.push(`当你需要安静和平静来解决一个困难的问题时，有时你会花几分钟在 ${V.dairyName}里来回踱步。那巨大的、柔软而沉重的乳房随着每一次呼吸轻轻摇晃，令人心跳加速，而机器挤奶的咕噜声、机器喂食的咀嚼声以及机器性交时那令人作呕的抽插声，不断刺激着你的感官，让你的思维变得狂躁而混乱。当你今天第一次走到一排机器的尽头时，你转身再次走回去，然后注意到 ${V.assistant.name}的`);
 		if (V.assistant.personality <= 0) {
 			r.push(`你这一排最后一头奶牛对面的屏幕上显示着一个符号，正柔和地发光以引起你的注意。`);
 		} else {
@@ -60,7 +60,7 @@ App.Events.PBioreactorPerfected = class PBioreactorPerfected extends App.Events.
 					r.push(`在你这一排最后一头奶牛对面的屏幕上，可以看到怪物 ${girlA} 的头像，${hisA} 用其中一只手和几根 ${hisA} 的头发触须愉快地挥手，以引起你的注意。`);
 					break;
 				case "shemale":
-					r.push(` Shemale 角色的虚拟形象出现在你面前最后一排牛的屏幕上，向你挥手示意。（${HisA} 次弹跳挥手使 ${hisA} 根永远坚挺的阴茎也跟着摇摆。）`);
+					r.push(`Shemale 角色的虚拟形象出现在你面前最后一排牛的屏幕上，向你挥手示意。（${HisA} 次弹跳挥手使 ${hisA} 根永远坚挺的阴茎也跟着摇摆。）`);
 					break;
 				case "amazon":
 					r.push(`在与你隔着队列中最后一头奶牛相对的屏幕上，可见一个亚马逊化身正上下蹦跳，想引起你的注意。`);

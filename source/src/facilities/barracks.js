@@ -12,7 +12,7 @@ App.UI.barracks = function() {
 	}
 	r.push(`当你走进军械库的主舱时，两侧排列着现代化的武器和盔甲，几个肌肉发达、满身伤疤的男人和女人正在照料自己的装备，或是穿上护甲准备站岗，他们恭敬地向你致意，带着`);
 	if (V.personalArms > 0 && V.invasionVictory > 0) {
-		r.push(`jaunty salutes and`);
+		r.push(`欢快的敬礼和`);
 	}
 	r.push(`正式的"${properTitle()}"s${(V.personalArms > 0 && V.invasionVictory > 0) ? `, but also with smiles and nods` : ``}.`);
 	if (V.mercenaries >= 3) {
@@ -183,9 +183,9 @@ App.UI.barracks = function() {
 		if (FutureSocieties.isActive('FSYouthPreferentialist')) {
 			r.push(`一名${yetAnotherMerc(vignette)}的佣兵正在接受一名年轻奴隶的口交。他正在玩弄${hisU}`);
 			if (hisU === "her") {
-				r.push(`fresh pussy`);
+				r.push(`新鲜的阴道`);
 			} else {
-				r.push(`tight little anus`);
+				r.push(`紧致的小肛门`);
 			}
 			r.push(`当${heU}吮吸他的阴茎时。`);
 			vignette++;
@@ -275,7 +275,7 @@ App.UI.barracks = function() {
 
 	function anotherMerc(vignette) {
 		if (vignette >= 3) {
-			return `Yet another`;
+			return `又一个`;
 		} else if (vignette >= 2) {
 			return `A third`;
 		} else if (vignette) {

@@ -11,16 +11,16 @@ App.Events.SEProjectNMoMoney = class SEProjectNMoMoney extends App.Events.BaseEv
 		V.projectN.status = 0;
 		V.projectN.phase2 = App.Events.effectiveWeek();
 
-		App.Events.addParagraph(node, [`经过数周的理论设计与规划，N 项目生物工程师们终于准备好了一套成果要向你汇报。团队负责人 Nieskowitz 医生在你走进实验室时，递给你一块整洁的写字板，上面写满了技术资料，并告诉你他既有好消息，也有坏消息。`]);
-		App.Events.addParagraph(node, [`秃顶男人先讲好消息。“我们已经准备好了第一个样本，并已开始实际的改造工作，操控对象正在发育的基因结构。”涅斯科维茨指了指身后的一根基因管——一个装满浓稠绿色液体的罐子，中央漂浮着一团拳头大小、粉红色肉状物质。“我们叫她德尔塔实验体。”`]);
-		App.Events.addParagraph(node, [`“不幸的是，事情并不全是彩虹和阳光。”Nieskowitz 继续说道，“事实证明，这项工作可不便宜。最初的注资让我们置办好了材料，也给团队发了一笔不错的薪水，但要把你的这个梦想变成现实，我们还需要多得多的设备。我们需要顶级的基因测序仪、用于精密物理操作的自动化操作工具、大量新的消毒人员，以及设备与 AI 的完全整合以实现持续监控……”`]);
+		App.Events.addParagraph(node, [`经过数周的理论设计与规划，N 项目生物工程师们终于准备好了成果，要向你汇报。团队负责人 尼埃斯科维茨 医生在你走进实验室时，将一块整洁的写字板塞进你手中，上面密密麻麻写满了技术资料，他用一种近乎轻蔑的语气告诉你，他既有好消息，也有坏消息。`]);
+		App.Events.addParagraph(node, [`秃顶男人迫不及待地抛出好消息。“我们已经准备好了第一个样本，而且已经开始进行实际的改造工作，正在操控对象正在发育的基因结构。”涅斯科维茨朝身后一指，指向一根基因管——一个装满了浓稠绿色液体的容器，中央漂浮着一团拳头大小的粉红色肉状物，仿佛是某种畸形的胚胎，随着液体轻轻晃动。“我们叫她德尔塔实验体。”`]);
+		App.Events.addParagraph(node, [`“不幸的是，事情并不全是彩虹和阳光。”尼埃斯科维茨继续说道，“事实证明，这项工作可不便宜。最初的注资让我们置办好了材料，也给团队发了一笔不错的薪水，但要把你的这个梦想变成现实，我们还需要多得多的设备。我们需要顶级的基因测序仪、用于精密物理操作的自动化操作工具、大量新的消毒人员，以及设备与 AI 的完全整合以实现持续监控……”`]);
 
 		const askPrice = 220000;
 		const adequatePrice = 125000;
 		const barePrice = 50000;
 		const choices = [];
 		if (V.cash >= askPrice) {
-			choices.push(new App.Events.Result(`给 Nieskowitz 他想要的数目`, unlimited, `相当于 ${cashFormat(askPrice)}。`));
+			choices.push(new App.Events.Result(`给尼埃斯科维茨他想要的数目`, unlimited, `相当于 ${cashFormat(askPrice)}。`));
 		}
 		if (V.cash >= adequatePrice) {
 			choices.push(new App.Events.Result(`为N项目提供充足资金`, adequate, `相当于 ${cashFormat(adequatePrice)}。`));
@@ -28,7 +28,7 @@ App.Events.SEProjectNMoMoney = class SEProjectNMoMoney extends App.Events.BaseEv
 		if (V.cash >= barePrice) {
 			choices.push(new App.Events.Result(`给N项目最低限度的资源，让它勉强维持`, bare, `相当于 ${cashFormat(barePrice)}。`));
 		}
-		choices.push(new App.Events.Result(`Discontinue Project N`, cancel));
+		choices.push(new App.Events.Result(`终止N计划`, cancel));
 		App.Events.addResponses(node, choices);
 
 		function unlimited() {
@@ -48,12 +48,12 @@ App.Events.SEProjectNMoMoney = class SEProjectNMoMoney extends App.Events.BaseEv
 			cashX(-barePrice, "personalBusiness");
 			V.projectN.status = 3;
 			V.projectN.poorlyFunded = 1;
-			return `你给涅斯科维茨维持N项目运转所需的最低预算。医生显然很不高兴，并且毫不掩饰他对你有限预算的沮丧，指出鉴于他们工作的敏感性，你的吝啬<span class="red">几乎不可避免地会产生后果</span >。时间会证明他是否正确。`;
+			return `你给涅斯科维茨维持N项目运转所需的最低预算。医生显然满脸厌恶，毫不掩饰他对你的吝啬感到的愤怒和羞辱，冷笑着指出，鉴于他们工作的敏感性，你的抠门和吝啬<span class="red">几乎不可避免地会导致惨痛的后果，比如实验体的死亡、数据的泄露，甚至是整个项目的崩溃</span >。时间会证明他是否正确。`;
 		}
 
 		function cancel() {
 			V.projectN.status = 0;
-			return `你随意地把写字板递还给涅斯科维茨，告诉他你原本不打算在 N 项目上再多花一分钱——现在也仍然不打算。当沮丧的生物学家们开始收拾东西时，涅斯科维茨告诉你，如果你“把脑袋从屁股里拔出来”，他们可以恢复该项目的工作，前提是这次你有钱资助它。`;
+			return `你漫不经心地将写字板递回给涅斯科维茨，语气冷淡地告诉他自己原本就不打算在N项目上再花一分钱——现在依旧如此。当那些沮丧的生物学家们开始收拾各自的物品时，涅斯科维茨冷笑着凑近你，低声告诉你，如果你“能把脑袋从屁股里拔出来”，他们愿意重新接手这个项目，但前提是——这次你得有足够的资金来支付他们的劳动。`;
 		}
 	}
 };

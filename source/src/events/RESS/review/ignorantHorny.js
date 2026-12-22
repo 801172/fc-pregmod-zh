@@ -99,7 +99,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 			r = [];
 			r.push(`你解释了……的效果`);
 			if (eventSlave.aphrodisiacs > 0 || eventSlave.inflationType === "aphrodisiac") {
-				r.push(`sex drugs`);
+				r.push(`性与毒品`);
 			} else if (eventSlave.piercing.genitals.smart && eventSlave.clitSetting !== "none") {
 				r.push(`advanced`);
 				if (eventSlave.vagina > -1) {
@@ -109,7 +109,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 				}
 				r.push(`piercing`);
 			} else {
-				r.push(`slave food`);
+				r.push(`奴隶的食物`);
 			}
 			r.push(`片刻。${his}恍然大悟`);
 			if (eventSlave.faceShape !== "normal") {
@@ -122,18 +122,18 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 				Spoken(eventSlave, `"呃。不过我真的很想射精，拜托你，fuck我一下好吗？拜托，拜托，${Master}，拜托fuck我一下吧。`)
 			);
 			if (eventSlave.vagina > 0 && eventSlave.preg > eventSlave.pregData.normalBirth/4 && canDoVaginal(eventSlave)) {
-				r.push(Spoken(eventSlave, `my pregnant pussy."`));
+				r.push(Spoken(eventSlave, `我怀孕的阴道。"`));
 			} else if (eventSlave.vagina > 0 && canDoVaginal(eventSlave)) {
 				r.push(`me."`);
 			} else if (canDoAnal(eventSlave)) {
-				r.push(`my butt."`);
+				r.push(`我的屁股。"`);
 			} else {
 				if (eventSlave.vagina > 0 && eventSlave.preg > eventSlave.pregData.normalBirth/4) {
-					r.push(Spoken(eventSlave, `my pregnant pussy.`));
+					r.push(Spoken(eventSlave, `我怀孕的阴道。`));
 				} else if (eventSlave.vagina > 0) {
 					r.push(`me.`);
 				} else {
-					r.push(`my butt.`);
+					r.push(`我的屁股。`);
 				}
 				r.push(Spoken(eventSlave, `我现在非常需要，拜托撕掉我的贞操带并疯狂地fuck我。"`));
 			}
@@ -145,7 +145,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 				}
 				r.push(`dicking`);
 			} else {
-				r.push(`your strap-on`);
+				r.push(`你的 strapon`);
 			}
 			r.push(`在${his}脸上闪过，但对性释放的希望很快将其熄灭。`);
 			App.Events.addParagraph(frag, r);
@@ -171,7 +171,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 					}
 					r.push(`紧贴着你的 shaft，令人愉悦地收紧，当 ${he} 高潮时。`);
 				} else {
-					r.push(`${He}在 climax 时颤抖着。`);
+					r.push(`${He}在高潮时颤抖着。`);
 				}
 				r.push(`${He}在余韵中<span class="trust inc">信任地</span>朝你微笑，`);
 				if (eventSlave.balls > 0) {
@@ -179,7 +179,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 					if (eventSlave.chastityPenis === 1) {
 						r.push(`从${his}的贞操笼中渗出的，`);
 					} else {
-						r.push(`glistening on ${his}`);
+						r.push(`在${his}上闪闪发光`);
 						if (eventSlave.belly > 1500) {
 							r.push(belly);
 							if (eventSlave.bellyPreg >= 1500) {
@@ -259,7 +259,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 					if (eventSlave.chastityPenis === 1) {
 						r.push(`从${his}的贞操笼中渗出的，`);
 					} else {
-						r.push(`glistening on ${his}`);
+						r.push(`在${his}上闪闪发光`);
 						if (eventSlave.belly > 1500) {
 							r.push(belly);
 							if (eventSlave.bellyPreg >= 1500) {
@@ -285,7 +285,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 			r.push(`你不置可否地指出，${he}似乎准备好高潮了。`);
 			r.push(
 				Spoken(eventSlave, `"Yes ${Master}!"`),
-				`${he} squeals, too`
+				`${he} 咯咯笑`
 			);
 			if (eventSlave.intelligence+eventSlave.intelligenceImplant >= -50) {
 				r.push(`horny`);
@@ -296,10 +296,10 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 			if (PC.dick !== 0) {
 				r.push(`dick`);
 				if (PC.vagina !== -1) {
-					r.push(`and pussy`);
+					r.push(`和阴蒂`);
 				}
 			} else {
-				r.push(`girl parts`);
+				r.push(`女性身体部位`);
 			}
 			r.push(r.pop() + `. ${He}急忙过来，几乎在${his}急切中把${himself}扔到你脚边。“自慰吧。”你说，这是专横的命令，而非善意的许可。${He}呻吟着，声音没入你的`); // TODO: review talking PC
 			if (PC.dick !== 0) {
@@ -314,7 +314,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 				} else {
 					r.push(`为${his}的阴部潜入水中`);
 					if (hasBothArms(eventSlave)) {
-						r.push(`both hands.`);
+						r.push(`双手。`);
 					} else {
 						r.push(`${his} hand.`);
 					}
@@ -332,7 +332,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 					if (eventSlave.dick > 4) {
 						r.push(`向${his}巨大柔软的阴茎俯冲`);
 						if (hasBothArms(eventSlave)) {
-							r.push(`both hands.`);
+							r.push(`双手。`);
 						} else {
 							r.push(`${his} hand.`);
 						}
@@ -344,7 +344,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 				if (eventSlave.dick === 0) {
 					r.push(`向下并绕过去抚摸${his}`);
 					if (canDoAnal(eventSlave)) {
-						r.push(`anus and`);
+						r.push(`肛门和`);
 					}
 					r.push(`perineum.`);
 				} else {
@@ -355,7 +355,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 					} else {
 						r.push(`为${his}的阴部潜入水中`);
 						if (hasBothArms(eventSlave)) {
-							r.push(`both hands.`);
+							r.push(`双手。`);
 						} else {
 							r.push(`${his} hand.`);
 						}
@@ -367,16 +367,16 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 				} else {
 					r.push(`向下并绕过去抚摸${his}`);
 					if (canDoAnal(eventSlave)) {
-						r.push(`anus and`);
+						r.push(`肛门和`);
 					}
 					r.push(`perineum.`);
 				}
 			} else {
 				r.push(`将 ${his} ${hands} 带到 ${his} 乳房上`);
 				if (eventSlave.nipples !== "fuckable") {
-					r.push(`tease ${his} erect`);
+					r.push(`调戏 ${his} 阴茎`);
 				} else {
-					r.push(`finger ${his} swollen`);
+					r.push(`手指 ${his} 肿胀`);
 				}
 				r.push(`nipples.`);
 			}
@@ -394,9 +394,9 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 			}
 			r.push(r.pop() + `。这段小小的成长经历所造成的心理影响无法精确控制。在接下来的几天里，你注意到每当`);
 			if (canSee(eventSlave)) {
-				r.push(`${he} sees you,`);
+				r.push(`${he} 看见你`);
 			} else {
-				r.push(`you see ${him},`);
+				r.push(`你看见 ${him}`);
 			}
 			if (random(0, 1) === 1) {
 				r.push(`${he}下意识地舔了舔${his}嘴唇。${He}似乎正开始养成一种可爱的<span class="fetish gain">口唇依恋。</span>`);
@@ -427,18 +427,18 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 				if (PC.vagina !== -1) {
 					r.push(`futa`);
 				}
-				r.push(`dick about`);
+				r.push(`谈论阴茎`);
 			} else {
 				r.push(`你几乎肯定要戴上假阳具`);
 			}
 			r.push(`滑进${his}那少女般的屁眼。${He}说得没错，${he}轻轻呻吟着，`);
 			if (PC.dick !== 0) {
-				r.push(`your cockhead`);
+				r.push(`你的龟头`);
 				if (PC.vagina !== -1) {
 					r.push(r.pop() + `，而你还贴心地用了一点自己的淫水润滑了它，`);
 				}
 			} else {
-				r.push(`its broad tip`);
+				r.push(`其宽阔的尖端`);
 			}
 			if (eventSlave.anus > 2) {
 				r.push(`轻松地滑入${his}妓女的肛门。`);
@@ -461,13 +461,13 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 			if (PC.title === 1) {
 				r.push(`guys`);
 			} else {
-				r.push(`their betters`);
+				r.push(`他们的上位者`);
 			}
 			r.push(`把他们的鸡巴插进去。${He}哭了起来，因羞耻与屈辱而抽泣，尽管${he}颤抖着，`);
 			if (eventSlave.balls > 0) {
-				r.push(`squirts cum.`);
+				r.push(` squirt 精液。`);
 			} else {
-				r.push(`dribbles ejaculate.`);
+				r.push(` 滴落 射精。`);
 			}
 			r.push(`下次${he}见到你时，`);
 			if (random(0, 1) === 1) {
@@ -491,11 +491,11 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 			if (canSee(eventSlave)) {
 				r.push(`${App.Desc.eyesColor(eventSlave)} 闪耀`);
 			} else {
-				r.push(`facial expression filled`);
+				r.push(`面部表情充满`);
 			}
-			r.push(`with lust.`);
+			r.push(`欲望。`);
 			if (canSee(eventSlave)) {
-				r.push(`They focus`);
+				r.push(`他们专注于`);
 			} else {
 				r.push(`${He} focuses`);
 			}
@@ -525,7 +525,7 @@ App.Events.RESSIgnorantHorny = class RESSIgnorantHorny extends App.Events.BaseEv
 			} else if (eventSlave.boobs > 800) {
 				r.push(`丰满的乳房四处晃动`);
 			} else {
-				r.push(`boobs bounce`);
+				r.push(`胸部弹动`);
 			}
 			if (eventSlave.belly >= 10000) {
 				r.push(`绷紧的腹部被向后压`);

@@ -154,7 +154,7 @@ globalThis.slaveHistoryGraph = function(slave) {
 		// label x axis (weeks + assignment label)
 		ctx.fillStyle = 'white';
 		for (let i = 0; i < weeksAssignment.length; i++) {
-			ctx.fillText(`Week ${weeksAssignment[i].week.toString()}`, 30 + innerPlotMargin + i * xStep, 370);
+			ctx.fillText(`周 ${weeksAssignment[i].week.toString()}`, 30 + innerPlotMargin + i * xStep, 370);
 			ctx.fillText(weeksAssignment[i].assignment.toString(), 30 +innerPlotMargin + i * xStep, 390);
 		}
 

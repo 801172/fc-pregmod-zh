@@ -75,10 +75,28 @@ App.Events.retire = function(originalSlave, artRenderer) {
 		App.Events.addParagraph(desc, r);
 		r = [];
 
+		if (typeof App !== "undefined" && App.Religion && typeof App.Religion.realmFarewell === "function") {
+			const religRealm = App.Religion.realmFarewell(slave);
+			if (religRealm) {
+				const realmR = [];
+				for (const ln of religRealm) { realmR.push(ln); }
+				App.Events.addParagraph(desc, realmR);
+			}
+		}
+
+		if (typeof App !== "undefined" && App.Religion && typeof App.Religion.retireFarewell === "function") {
+			const religFarewell = App.Religion.retireFarewell(slave);
+			if (religFarewell) {
+				const farewellR = [];
+				for (const ln of religFarewell) { farewellR.push(ln); }
+				App.Events.addParagraph(desc, farewellR);
+			}
+		}
+
 		r.push(`${He}正退隐成为公民，有一笔可观的年金，将为${him}提供虽不奢华但安稳的生活。`);
 		if (slave.relationship === -3) {
 			if (slave.fetish === Fetish.MINDBROKEN) {
-				r.push(`Sadly, ${he} 在心理上不具备照看……的能力 ${himself}, 但这座生态建筑里设有多所优秀的机构，能够照料 ${him}. They'll have someone check in on ${him} daily. ${Him} being your ${wife} is ultimately irrelevant; ${he} 一开始根本没意识到这一点。`);
+				r.push(`悲伤， ${he} 在心理上不具备照看……的能力 ${himself}, 但这座生态建筑里设有多所优秀的机构，能够照料 ${him}. 他们会有人每天去查看 ${him} 的情况。 ${Him} 的 ${wife} is ultimately irrelevant; ${he} 一开始根本没意识到这一点。`);
 			} else if (slave.devotion + slave.trust >= 175) {
 				r.push(`${He} 希望 ${he} 能继续做你的奴隶 ${wife}，但 ${he} 明白奴隶与奴隶主之间的婚姻是以奴隶关系为前提的。${He} 知道 ${his} 的退休已经到来，这意味着 ${his} 与你的奴隶关系即将结束。${He} 早已有很长时间来适应这个想法，并以尊严完成整个过程，尽 ${his} 最大努力避免让你难堪。`);
 			} else if (slave.devotion < -20 && slave.trust > 20) {
@@ -156,15 +174,15 @@ App.Events.retire = function(originalSlave, artRenderer) {
 		if (slave.relationship === -3) {
 			r.push(`当你回到你的办公桌时，你意识到一些事情。`);
 			if (slave.fetish === Fetish.MINDBROKEN) {
-				r.push(`The ring ${he} wore when ${he} was your slave ${wife} is nowhere to be seen; ${he}'s likely forgotten ${he} was wearing it, but no matter: you can always get more.`);
+				r.push(`戒指 ${he} 戴着的时候 ${he} 还是你的奴隶 ${wife} is nowhere to be seen; ${he} 很可能已经忘记了 ${he} 戴着它，但没关系：你总能再弄到更多。`);
 			} else if (slave.devotion + slave.trust >= 175) {
-				r.push(`The ring ${he} wore when ${he} was your slave ${wife} is nowhere to be seen; ${he}'s likely taken it with ${him} to remember you by.`);
+				r.push(`The ring ${he} wore when ${he} was your slave ${wife} is nowhere to be seen; ${he}'s likely taken it with ${him}以记住你。`);
 			} else if (slave.devotion < -20 && slave.trust > 20) {
 				r.push(`The ring ${he} wore when ${he} was your slave ${wife} is nowhere to be seen; ${he}'s likely taken it with ${him} to either try and pawn or to dispose of. It doesn't matter: you can always get more.`);
 			} else if (slave.devotion < -20) {
 				r.push(`The ring ${he} wore when ${he} was your slave ${wife} was left on your desk; ${he} 很可能一……就把它偷走了 ${he} was free.`);
 			} else {
-				r.push(`The ring ${he} wore when ${he} was your slave ${wife} is nowhere to be seen; ${he}'s either taken it with ${him} 作为纪念品，还是把它留在了 ${his} sleeping area. If it's the former, no matter: you can always get more.`);
+				r.push(`The ring ${he} wore when ${he} was your slave ${wife} is nowhere to be seen; ${he}'s either taken it with ${him} 作为纪念品，还是把它留在了 ${his}睡眠区域。如果是前者，没关系：你总是可以获得更多。`);
 			}
 			App.Events.addNode(el, r, "div");
 			r = [];
@@ -180,7 +198,7 @@ App.Events.retire = function(originalSlave, artRenderer) {
 					() => {
 						const r = [];
 						const el = new DocumentFragment();
-						r.push(`Later that week,`);
+						r.push(`那一周晚些时候，`);
 						if (V.club > 0) {
 							r.push(`当你花一个晚上亲自享用${V.clubName}时，`);
 						} else {
@@ -211,23 +229,23 @@ App.Events.retire = function(originalSlave, artRenderer) {
 						} else if (slave.fetish === Fetish.CUMSLUT && slave.fetishKnown === 1) {
 							r.push(`${He}`);
 							if (V.PC.dick !== 0) {
-								r.push(`sucks your dick`);
+								r.push(`吸你的 dick`);
 								if (V.PC.vagina !== -1) {
 									r.push(`and`);
 								}
 							}
 							if (V.PC.vagina !== -1) {
-								r.push(`eats you out`);
+								r.push(`舔你`);
 							}
-							r.push(`right there, eagerly`);
+							r.push(`就在那里，急切地`);
 							if (slave.vagina > -1) {
-								r.push(`jilling off`);
+								r.push(`手淫`);
 							} else {
-								r.push(`jacking off`);
+								r.push(`手淫`);
 							}
 							r.push(`而${he}享受着你无比熟悉的`);
 							if (canTaste(slave) && canSmell(slave)) {
-								r.push(`taste and scent.`);
+								r.push(`味道和气味。`);
 							} else if (canTaste(slave)) {
 								r.push(`品尝。`);
 							} else if (canSmell(slave)) {
@@ -240,9 +258,9 @@ App.Events.retire = function(originalSlave, artRenderer) {
 						} else if (slave.fetish === Fetish.BUTTSLUT && slave.fetishKnown === 1) {
 							r.push(`你的`);
 							if (V.PC.dick !== 0) {
-								r.push(`dick is`);
+								r.push(`阴茎是`);
 							} else {
-								r.push(`fingers are`);
+								r.push(`手指是`);
 							}
 							r.push(`转眼间就顶进了${his}的屁股，而${he}早已为肛交准备就绪，${he}以毫不体面的速度达到了高潮。${He}求你继续操${his}的屁股，你便照做了。`);
 						} else if (slave.fetish === Fetish.BOOBS && slave.fetishKnown === 1) {
@@ -250,9 +268,9 @@ App.Events.retire = function(originalSlave, artRenderer) {
 							if (V.PC.boobs >= 300) {
 								r.push(`自己的乳房轻柔地挤压`);
 							} else if (V.PC.title === 0) {
-								r.push(`flat chest presses`);
+								r.push(`平坦的胸部挤压`);
 							} else {
-								r.push(`manly chest presses`);
+								r.push(`男子气概的胸部挤压`);
 							}
 							r.push(`抵在 ${his} 的背上，${he} 仰起头来吻你。`);
 						} else if (slave.fetish === Fetish.PREGNANCY && slave.fetishKnown === 1) {
@@ -260,7 +278,7 @@ App.Events.retire = function(originalSlave, artRenderer) {
 							if (V.PC.dick !== 0) {
 								r.push(`你把它交给${him}，产生通常的变态高潮，当${he}在里面感受到${him}时。`);
 							} else {
-								r.push(`和往常一样，${he}并不在意你用的那根用来fuck ${him}的阴茎实际上是个假阴茎。${He}设法假装那是根真正的阴茎在fuck ${him}。`);
+								r.push(`和往常一样，${he}并不在意你用的那根用来操 ${him}的阴茎实际上是个假阴茎。${He}设法假装那是根真正的阴茎在操 ${him}。`);
 							}
 						} else if (slave.fetish === Fetish.DOM && slave.fetishKnown === 1) {
 							r.push(`在一段互相挑逗、激烈得让你们俩都气喘吁吁、满头大汗的共舞之后，你们合力吸引来另一个自由舞者，一个${slave.slaveName}早已纳入${his}视线的${girlU}。不久，那个可怜的${girlU}就在私人包厢里因高潮而尖叫，而你们则一起享用${himU}。`);
@@ -296,9 +314,9 @@ App.Events.retire = function(originalSlave, artRenderer) {
 							}
 							r.push(`它是 ${contextualIntro(slave, lover)}，`);
 							if (canHear(slave)) {
-								r.push(`hurrying to catch`);
+								r.push(`匆忙去追赶`);
 							} else {
-								r.push(`finally catching`);
+								r.push(`终于抓住`);
 							}
 							r.push(`起来。你在监视器上看到，${slave.slaveName} 这么快再次见到 ${him2} 时苦乐交加，随后是含泪的解释和一个如此真挚的拥抱，以至于这对曾经的奴隶一起瘫倒在地，抽泣不止。`);
 							removeSlave(lover);
@@ -339,7 +357,7 @@ App.Events.retire = function(originalSlave, artRenderer) {
 		if (slave.vagina > -1) {
 			r.push(`vagina,`);
 		}
-		r.push(`anus, and throat,`);
+		r.push(`肛门和喉咙，`);
 		if (slave.balls > 0) {
 			r.push(`无情的肛交迫使精液从${his}膨胀的睾丸中流出，`);
 		}
@@ -361,7 +379,7 @@ App.Events.retire = function(originalSlave, artRenderer) {
 		r = [];
 
 		App.UI.DOM.appendNewElement("div", result, App.UI.DOM.link(
-			`Have a taste`,
+			`尝一尝`,
 			() => {
 				const el = new DocumentFragment();
 				App.UI.DOM.appendNewElement("p", el, `你扯下其中一个吸乳器，从乳头处发出淫秽的吮吸声，湿润的肉体从机器中弹出。这一定很疼，但覆盖奴隶大部分面部的喂养装置并未显示出任何${his}的反应，如果有的话。你用双手托起乳房，将乳头含入口中，轻轻吮吸。一股浓郁的奶油喷涌而出，乳脂中带着香草的香气。温暖的乳房充满你的双手，你感觉指尖下似乎能感受到富裕的触感，因为${his}的身体正拼命地制造更多乳汁。`);
@@ -405,7 +423,7 @@ App.Events.retire = function(originalSlave, artRenderer) {
 		if (V.arcade !== 0) {
 			r.push(`${V.arcadeName},`);
 		} else {
-			r.push(`the autosurgery,`);
+			r.push(`自动手术，`);
 		}
 		r.push(`而且，在短得令人不安的时间之后，你的办公室里出现了一个新的性爱玩偶——一个裹在坚韧黑色紧身衣里的人形身影。`);
 		if (!hasAnyLegs(slave)) {
@@ -441,21 +459,21 @@ App.Events.retire = function(originalSlave, artRenderer) {
 		r = [];
 
 		const fuck = App.UI.DOM.appendNewElement("div", result, App.UI.DOM.link(
-			`Fuck it`,
+			`管他呢`,
 			() => {
 				const r = [];
 				if (V.PC.dick !== 0) {
-					r.push(`你输入一个命令，Fuckdoll 立刻`);
+					r.push(`你输入一个命令， Fuckdoll 立刻`);
 					if (hasAnyLegs(slave)) {
 						r.push(`跪倒在地${(hasBothLegs(slave)) ? `s` : ``}.`);
 					} else {
 						r.push(`露出上面的那个洞。`);
 					}
-					r.push(`你把插头从上方的孔中拔出，插入自己的阴茎。当 Fuckdoll 需要呼吸时，它的鼻孔会打开，但会不时毫无预警地关闭，迫使它的喉咙痉挛。当你厌倦了这种感觉，就将阴茎拔出，把 Fuckdoll 拖到沙发上，输入命令让它展示它的后孔。你沾满唾液的阴茎很容易滑入性玩具温暖的内部。过了一会儿，你输入收紧命令，Fuckdoll 的肛门顺从地收缩，鼓励你在里面射精。一个低沉的呜咽声从它的上孔中发出。`);
+					r.push(`你将插头从上方的孔中拔出，将自己的阴茎插入进去。当Fuckdoll需要呼吸时，它的鼻孔会打开，但会毫无预警地突然关闭，迫使它的喉咙剧烈痉挛，不断抽搐，仿佛在痛苦挣扎。当你厌倦了这种折磨，便将阴茎拔出，一把将Fuckdoll拖到沙发上，输入指令让它张开屁股，露出那湿滑的后孔。你沾满唾液的阴茎轻易地滑入性玩具那温热、紧贴的内部，随着每一次抽动，它的肌肉不断紧缩，仿佛在主动迎合你的侵犯。过了一阵，你输入收紧指令，Fuckdoll的肛门立刻顺从地收缩，紧紧包裹住你的阴茎，刺激你将精液射入其中。它的上孔中发出一声低沉而沙哑的呜咽，仿佛在承受着难以忍受的快感与痛苦，声音中透着屈辱与顺从。`);
 				} else {
 					r.push(`你把 Fuckdoll 向后推到沙发上，并输入一条命令，强迫它进入桥式姿势。`);
 					if (slave.vagina > -1) {
-						r.push(`它的阴蒂被完全硬化，其前面的孔变得湿润并泛红。你骑在上面直到高潮，Fuckdoll 大量的液体为每一次摩擦动作增添淫荡的声音。`);
+						r.push(`它的阴蒂被完全硬化，其前面的孔变得湿润并泛红。你骑在上面直到高潮， Fuckdoll 大量的液体为每一次摩擦动作增添淫荡的声音。`);
 					} else {
 						r.push(`它的阴茎被迫达到完美的硬度。它的管道已经被绑住，以防止任何不体面的污染，允许你骑在它上面直到你满意为止。当你完成后，Fuckdoll 被允许变软。它没有达到高潮。`);
 					}
@@ -465,14 +483,14 @@ App.Events.retire = function(originalSlave, artRenderer) {
 			}
 		));
 
-		r.push(`你已 <span class="yellowgreen">获得一个 Fuckdoll。</span>`);
+		r.push(`你已 <span class="yellowgreen">获得一个玩偶。</span>`);
 		App.Events.addParagraph(desc, r);
 		r = [];
 		V.fuckdolls += 1;
 	} else {
 		r.push(`陷入卑微苦役的生活。这对你的其他人类财产几乎没有影响。`);
 		if (lover) {
-			r.push(`${lover.slaveName} 就 ${his2} 而言，<span class="mediumorchid">感到难过，</span>但并未受到严重影响。${He2} 早就知道会这样。`);
+			r.push(`${lover.slaveName} 就 ${his2}而言，<span class="mediumorchid">感到难过，</span>但并未受到严重影响。${He2} 早就知道会这样。`);
 			lover.devotion -= 5;
 		}
 		r.push(`像${him}这样的奴隶在弧形建筑中可以做一千件有用的事情，而${he}会去做。但${he}已经到了该让你们和弧形建筑的市民去和更年轻的${girl}发生关系的年龄了。`);
@@ -484,9 +502,9 @@ App.Events.retire = function(originalSlave, artRenderer) {
 	}
 
 	App.Events.addNode(el, r);
-	App.UI.DOM.appendNewElement("h3", el, `Final notes?`);
+	App.UI.DOM.appendNewElement("h3", el, `最后的备注？`);
 	const note = App.UI.DOM.appendNewElement("div", el, null, "note");
-	App.UI.DOM.appendNewElement("div", note, `${His} 最近的任务是 ${(V.assignmentRecords[slave]) ? `${slave.assignment}, and before that to ${V.assignmentRecords[slave]}` : slave.assignment}.`, "indent");
+	App.UI.DOM.appendNewElement("div", note, `${His} 最近的任务是 ${(V.assignmentRecords[slave]) ? `${assignmentCn(slave.assignment)}，之前是 ${assignmentCn(V.assignmentRecords[slave])}` : assignmentCn(slave.assignment)}。`, "indent");
 	note.append(slaveImpactLongTerm(slave));
 
 	return el;

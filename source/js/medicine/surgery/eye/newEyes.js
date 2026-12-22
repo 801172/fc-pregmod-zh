@@ -31,7 +31,7 @@ App.Medicine.Surgery.Procedures.OFNewEyes = class extends App.Medicine.Surgery.P
 	}
 
 	get description() {
-		return getLeftEyeType(this.originalSlave) === 2 ? "用有机眼替换现有的眼部植入物" : "";
+		return getLeftEyeType(this.originalSlave) === 2 ? "replace the existing ocular implant with an organic eye" : "";
 	}
 
 	get healthCost() {

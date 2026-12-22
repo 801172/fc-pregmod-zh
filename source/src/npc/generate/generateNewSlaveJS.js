@@ -1015,7 +1015,527 @@ globalThis.GenerateNewSlave = (function() {
 		} else {
 			slave.boobs = slave.natural.boobs;
 		}
-		if (slave.boobs > slave.natural.boobs) { // To prevent children from generating higher than they should. Shouldn'这种情况并不常见。\n\t\t\tslave.boobs = slave.natural.boobs;\n\t\t}\n\t\t// TODO: 遗传特质和超过阈值的 natural.boobs 应开始抑制青春期发育，以生成 oppailoli\n\t}\n\n\tfunction generateXYBoobs() {\n\t\t// 男性也有乳房发育的倾向，只是不会表现出来。\n\t\tslave.natural.boobs = adjustBreastSize(slave, getSeed());\n\t\tif (slave.physicalAge <= 10) {\n\t\t\tslave.boobs = 100;\n\t\t} else if (slave.physicalAge === 11) {\n\t\t\tslave.boobs = jsSeededEither(getSeed(), [100, 100, 150]);\n\t\t} else if (slave.physicalAge === 12) {\n\t\t\tslave.boobs = jsSeededEither(getSeed(), [100, 100, 150, 150]);\n\t\t} else if (slave.physicalAge === 13) {\n\t\t\tslave.boobs = jsSeededEither(getSeed(), [100, 100, 150, 150, 200, 200]);\n\t\t} else if (slave.physicalAge === 14) {\n\t\t\tslave.boobs = jsSeededEither(getSeed(), [100, 100, 150, 150, 200, 200, 300]);\n\t\t} else if (slave.physicalAge === 15) {\n\t\t\tslave.boobs = jsSeededEither(getSeed(), [100, 100, 150, 150, 200, 200, 300, 300, 350, 350]);\n\t\t} else {\n\t\t\tslave.boobs = jsSeededEither(getSeed(), [100, 200, 200, 300, 300, 400, 500]);\n\t\t}\n\t}\n\n\tfunction generateXXFace() {\n\t\tslave.face = jsRandom(-60, 60, undefined, getSeed());\n\t\tif (jsRandom(0, 2, undefined, getSeed()) === 0) {\n\t\t\tslave.face = jsRandom(-10, 10, undefined, getSeed());\n\t\t}\n\t\tif (slave.physicalAge > 40) {\n\t\t\tslave.face -= jsRandom(0, 20, undefined, getSeed());\n\t\t} else if (slave.physicalAge > 35) {\n\t\t\tslave.face -= jsRandom(0, 10, undefined, getSeed());\n\t\t} else if (slave.physicalAge <= 20) {\n\t\t\tslave.face += jsRandom(0, 20, undefined, getSeed());\n\t\t} else if (slave.physicalAge <= 25) {\n\t\t\tslave.face += jsRandom(0, 10, undefined, getSeed());\n\t\t}\n\t\tif (slave.race === "catgirl") {\n\t\t\tslave.faceShape = "feline";\n\t\t} else if (slave.physicalAge > 10) {\n\t\t\tslave.faceShape = jsSeededEither(getSeed(), ["androgynous", "cute", "exotic", "normal", "normal", "sensual"]);\n\t\t} else {\n\t\t\tslave.faceShape = jsSeededEither(getSeed(), ["androgynous", "androgynous", "cute", "cute", "exotic", "normal", "normal", "sensual"]);\n\t\t}\n\t\tswitch (slave.faceShape) {\n\t\t\tcase "sensual":\n\t\t\tcase "cute":\n\t\t\t\tslave.face += jsRandom(0, 20, undefined, getSeed());\n\t\t\t\tbreak;\n\t\t\tcase "exotic":\n\t\t\tcase "feline":\n\t\t\tcase "androgynous":\n\t\t\t\tslave.face += jsRandom(-10, 10, undefined, getSeed());\n\t\t\t\tbreak;\n\t\t\tcase "masculine":\n\t\t\t\tslave.face += jsRandom(-10, 0, undefined, getSeed());\n\t\t}\n\t}\n\n\tfunction generateXYFace() {\n\t\tslave.face = jsRandom(-70, 20, undefined, getSeed());\n\t\tif (jsRandom(0, 2, undefined, getSeed()) === 0) {\n\t\t\tslave.face = jsRandom(-40, -10, undefined, getSeed());\n\t\t}\n\t\tif (slave.physicalAge > 40) {\n\t\t\tslave.face -= jsRandom(0, 20, undefined, getSeed());\n\t\t} else if (slave.physicalAge > 35) {\n\t\t\tslave.face -= jsRandom(0, 10, undefined, getSeed());\n\t\t} else if (slave.physicalAge <= 20) {\n\t\t\tslave.face += jsRandom(0, 20, undefined, getSeed());\n\t\t} else if (slave.physicalAge <= 25) {\n\t\t\tslave.face += jsRandom(0, 10, undefined, getSeed());\n\t\t}\n\t\tif (slave.race === "catgirl") {\n\t\t\tslave.faceShape = "feline";\n\t\t} else if (slave.physicalAge >= 17) {\n\t\t\tslave.faceShape = jsSeededEither(getSeed(), ["androgynous", "masculine", "masculine", "masculine"]);\n\t\t} else if (slave.physicalAge >= 15) {\n\t\t\tslave.faceShape = jsSeededEither(getSeed(), ["androgynous", "exotic", "masculine", "masculine", "masculine", "masculine", "masculine", "masculine", "masculine", "masculine", "normal", "sensual"]);\n\t\t} else if (slave.physicalAge >= 13) {\n\t\t\tslave.faceShape = jsSeededEither(getSeed(), ["androgynous", "cute", "exotic", "masculine", "masculine", "masculine", "normal", "sensual"]);\n\t\t} else if (slave.physicalAge >= 11) {\n\t\t\tslave.faceShape = jsSeededEither(getSeed(), ["androgynous", "cute", "exotic", "masculine", "normal", "normal", "sensual"]);\n\t\t} else {\n\t\t\tslave.faceShape = jsSeededEither(getSeed(), ["androgynous", "androgynous", "cute", "cute", "exotic", "normal", "normal", "sensual"]);\n\t\t}\n\t\tswitch (slave.faceShape) {\n\t\t\tcase "sensual":\n\t\t\tcase "cute":\n\t\t\t\tslave.face += jsRandom(0, 20, undefined, getSeed());\n\t\t\t\tbreak;\n\t\t\tcase "exotic":\n\t\t\tcase "feline":\n\t\t\tcase "androgynous":\n\t\t\t\tslave.face += jsRandom(-10, 10, undefined, getSeed());\n\t\t\t\tbreak;\n\t\t\tcase "masculine":\n\t\t\t\tslave.face += jsRandom(-10, 0, undefined, getSeed());\n\t\t}\n\t}\n\n\tfunction generateXXPregAdaptation() {\n\t\tif (slave.physicalAge <= 6) {\n\t\t\tslave.pregAdaptation = 5;\n\t\t} else if (slave.physicalAge <= 11) {\n\t\t\tslave.pregAdaptation = slave.physicalAge - 1;\n\t\t} else if (slave.physicalAge <= 14) {\n\t\t\tslave.pregAdaptation = 4 * (slave.physicalAge - 12) + 14;\n\t\t} else if (slave.physicalAge <= 15) {\n\t\t\tslave.pregAdaptation = 28;\n\t\t} else if (slave.physicalAge <= 16) {\n\t\t\tslave.pregAdaptation = 34;\n\t\t} else if (slave.physicalAge <= 17) {\n\t\t\tslave.pregAdaptation = 42;\n\t\t} else {\n\t\t\tslave.pregAdaptation = 50;\n\t\t}\n\t}\n\n\tfunction generateXYPregAdaptation() {\n\t\tif (slave.physicalAge <= 6) {\n\t\t\tslave.pregAdaptation = 5;\n\t\t} else if (slave.physicalAge <= 11) {\n\t\t\tslave.pregAdaptation = slave.physicalAge - 1;\n\t\t} else if (slave.physicalAge <= 15) {\n\t\t\tslave.pregAdaptation = 2 * (slave.physicalAge - 12) + 12;\n\t\t} else {\n\t\t\tslave.pregAdaptation = 20;\n\t\t}\n\t}\n\n\tfunction generateXXVoice() {\n\t\tif (slave.physicalAge <= 13) {\n\t\t\tslave.voice = jsSeededEither(getSeed(), [2, 2, 2, 3, 3, 3, 3, 3, 3]);\n\t\t} else if (slave.physicalAge <= 16) {\n\t\t\tslave.voice = jsSeededEither(getSeed(), [2, 2, 2, 2, 2, 3, 3, 3, 3]);\n\t\t} else {\n\t\t\tslave.voice = jsSeededEither(getSeed(), [1, 2, 2, 2, 2, 2, 2, 3, 3, 3]);\n\t\t}\n\t}\n\n\tfunction generateXYVoice() {\n\t\tif (slave.physicalAge <= 11) {\n\t\t\tslave.voice = jsSeededEither(getSeed(), [2, 2, 2, 3, 3, 3, 3, 3, 3]);\n\t\t} else if (slave.physicalAge <= 13) {\n\t\t\tslave.voice = jsSeededEither(getSeed(), [1, 1, 2, 2, 2, 2, 2, 3, 3]);\n\t\t} else if (slave.physicalAge <= 16) {\n\t\t\tslave.voice = jsSeededEither(getSeed(), [1, 1, 1, 2, 2, 2, 2, 2, 3]);\n\t\t} else {\n\t\t\tif (slave.balls > 2) {\n\t\t\t\tslave.voice = 1;\n\t\t\t} else if (slave.balls > 0) {\n\t\t\t\tslave.voice = jsSeededEither(getSeed(), [1, 1, 2]);\n\t\t\t} else {\n\t\t\t\tslave.voice = jsSeededEither(getSeed(), [1, 2, 2]);\n\t\t\t}\n\t\t}\n\t}\n\n\tfunction generateXXTeeth() {\n\t\tlet femaleCrookedTeethGen = slave.intelligence + slave.intelligenceImplant;\n\t\tif (slave.nationality === "American") {\n\t\t\tfemaleCrookedTeethGen += 20;\n\t\t} else if (["Andorran", "Antiguan", "Argentinian", "Aruban", "Australian", "Austrian", "Bahamian", "Bahraini", "Barbadian", "Belarusian", "Belgian", "Bermudian", "Brazilian", "British", "Bruneian", "Bulgarian", "Canadian", "Catalan", "Chilean", "a Cook Islander", "Croatian", "Curaçaoan", "Cypriot", "Czech", "Danish", "Dutch", "Emirati", "Estonian", "Finnish", "French", "German", "Greek", "Greenlandic", "Guamanian", "Hungarian", "Icelandic", "Irish", "Israeli", "Italian", "Japanese", "Kazakh", "Korean", "Kuwaiti", "Latvian", "a Liechtensteiner", "Lithuanian", "Luxembourgian", "Malaysian", "Maltese", "Mauritian", "Monégasque", "Montenegrin", "New Caledonian", "a New Zealander", "Niuean", "Norwegian", "Omani", "Palauan", "Panamanian", "Polish", "Portuguese", "Puerto Rican", "Qatari", "Romanian", "Russian", "Sammarinese", "Saudi", "Seychellois", "Singaporean", "Slovak", "Slovene", "Spanish", "Swedish", "Swiss", "Taiwanese", "Trinidadian", "Uruguayan", "Vatican"].includes(slave.nationality)) {\n\t\t\t/* 什么也不做 */\n\t\t} else {\n\t\t\tfemaleCrookedTeethGen -= 20;\n\t\t}\n\n\t\tif (jsRandom(0, femaleCrookedTeethGen, undefined, getSeed()) <= 15 && slave.physicalAge >= 12) {\n\t\t\tslave.teeth = jsSeededEither(getSeed(), ["crooked", "crooked", "crooked", "crooked", "crooked", "crooked", "crooked", "gapped"]);\n\t\t}\n\n\t\tif (slave.physicalAge < 6) {\n\t\t\tslave.teeth = "baby";\n\t\t} else if (slave.physicalAge < 12) {\n\t\t\tslave.teeth = "mixed";\n\t\t}\n\t}\n\n\tfunction generateXYTeeth() {\n\t\tlet maleCrookedTeethGen = slave.intelligence + slave.intelligenceImplant;\n\t\tif (slave.nationality === "American") {\n\t\t\tmaleCrookedTeethGen += 22;\n\t\t} else if (["Andorran", "Antiguan", "Argentinian", "Aruban", "Australian", "Austrian", "Bahamian", "Bahraini", "Barbadian", "Belarusian", "Belgian", "Bermudian", "Brazilian", "British", "Bruneian", "Bulgarian", "Canadian", "Catalan", "Chilean", "a Cook Islander", "Croatian", "Curaçaoan", "Cypriot", "Czech", "Danish", "Dutch", "Emirati", "Estonian", "Finnish", "French", "German", "Greek", "Greenlandic", "Guamanian", "Hungarian", "Icelandic", "Irish", "Israeli", "Italian", "Japanese", "Kazakh", "Korean", "Kuwaiti", "Latvian", "a Liechtensteiner", "Lithuanian", "Luxembourgian", "Malaysian", "Maltese", "Mauritian", "Monégasque", "Montenegrin", "New Caledonian", "a New Zealander", "Niuean", "Norwegian", "Omani", "Palauan", "Panamanian", "Polish", "Portuguese", "Puerto Rican", "Qatari", "Romanian", "Russian", "Sammarinese", "Saudi", "Seychellois", "Singaporean", "Slovak", "Slovene", "Spanish", "Swedish", "Swiss", "Taiwanese", "Trinidadian", "Uruguayan", "Vatican"].includes(slave.nationality)) {\n\t\t\t/* 什么也不做 */\n\t\t} else {\n\t\t\tmaleCrookedTeethGen -= 20;\n\t\t}\n\n\t\tif (jsRandom(0, maleCrookedTeethGen, undefined, getSeed()) <= 15 && slave.physicalAge >= 12) {\n\t\t\tslave.teeth = jsSeededEither(getSeed(), ["crooked", "crooked", "crooked", "crooked", "crooked", "crooked", "crooked", "gapped"]);\n\t\t}\n\n\t\tif (slave.physicalAge < 6) {\n\t\t\tslave.teeth = "baby";\n\t\t} else if (slave.physicalAge < 12) {\n\t\t\tslave.teeth = "mixed";\n\t\t}\n\t}\n\n\tfunction generateXXMods() {\n\t\tif (passage() !== "Starting Girls") {\n\t\t\tslave.piercing.ear.weight = jsSeededEither(getSeed(), [0, 1]);\n\t\t\tslave.piercing.nose.weight = jsSeededEither(getSeed(), [0, 0, 0, 1]);\n\t\t\tslave.piercing.eyebrow.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);\n\t\t\tslave.piercing.genitals.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);\n\t\t\tslave.piercing.lips.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);\n\t\t\tslave.piercing.navel.weight = jsSeededEither(getSeed(), [0, 0, 0, 1]);\n\t\t\tslave.piercing.nipple.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 1]);\n\t\t}\n\t\tif (slave.anus !== 0 && Math.random() < 0.25) {\n\t\t\tslave.anusTat = "bleached";\n\t\t}\n\t}\n\n\tfunction generateXYMods() {\n\t\tif (passage() !== "Starting Girls") {\n\t\t\tslave.piercing.ear.weight = jsSeededEither(getSeed(), [0, 0, 0, 1]);\n\t\t\tslave.piercing.nose.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 1]);\n\t\t\tslave.piercing.eyebrow.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);\n\t\t\tslave.piercing.genitals.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);\n\t\t\tslave.piercing.lips.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);\n\t\t\tslave.piercing.navel.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 1]);\n\t\t\tslave.piercing.nipple.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 1]);\n\t\t}\n\t\tif (slave.anus !== 0 && Math.random() < 0.25) {\n\t\t\tslave.anusTat = "bleached";\n\t\t}\n\t}\n\n\tfunction generateXXBodyHair() {\n\t\tslave.pubicHColor = slave.origHColor;\n\t\tslave.underArmHColor = slave.origHColor;\n\t\tslave.pubicHStyle = jsSeededEither(getSeed(), ["bald", "bald", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy", "bushy", "bushy", "bushy", "bushy", "hairless", "in a strip", "in a strip", "in a strip", "in a strip", "in a strip", "neat", "neat", "neat", "neat", "neat", "very bushy", "very bushy", "waxed", "waxed", "waxed", "waxed", "waxed", "waxed"]);\n\t\tslave.underArmHStyle = jsSeededEither(getSeed(), ["bald", "bald", "bushy", "bushy", "bushy", "hairless", "neat", "neat", "neat", "neat", "neat", "shaved", "shaved", "shaved", "shaved", "shaved", "waxed", "waxed", "waxed", "waxed"]);\n\t\tif ((slave.pubicHStyle === "hairless" || slave.underArmHStyle === "hairless") && Math.random() > 0.4) {\n\t\t\tslave.pubicHStyle = "hairless";\n\t\t\tslave.underArmHStyle = "hairless";\n\t\t}\n\t\tif (slave.origHColor === "blonde" && Math.random() > 0.85) {\n\t\t\tslave.eyebrowHColor = jsSeededEither(getSeed(), ["black", "brown", "brown", "brown", "brown"]);\n\t\t\tslave.overrideBrowHColor = 1;\n\t\t} else {\n\t\t\tslave.eyebrowHColor = slave.origHColor;\n\t\t}\n\t\tslave.eyebrowHStyle = jsSeededEither(getSeed(), ["bald", "curved", "curved", "curved", "curved", "curved", "curved", "curved", "elongated", "elongated", "elongated", "high-arched", "high-arched", "high-arched", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "rounded", "rounded", "rounded", "rounded", "rounded", "shaved", "shaved", "shortened", "shortened", "shortened", "slanted inwards", "slanted inwards", "slanted outwards", "slanted outwards", "straight", "straight", "straight", "straight", "straight", "straight"]);\n\t\tslave.eyebrowFullness = jsSeededEither(getSeed(), ["bushy", "bushy", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "pencil-thin", "pencil-thin", "tapered", "tapered", "tapered", "tapered", "thick", "thick", "thick", "thin", "thin", "thin", "threaded", "threaded", "threaded", "threaded"]);\n\t}\n\n\tfunction generateXYBodyHair() {\n\t\tslave.pubicHColor = slave.origHColor;\n\t\tslave.underArmHColor = slave.origHColor;\n\t\tslave.pubicHStyle = jsSeededEither(getSeed(), ["bald", "bald", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy", "bushy", "bushy", "bushy", "bushy", "bushy", "hairless", "in a strip", "in a strip", "in a strip", "neat", "neat", "neat", "neat", "neat", "neat", "very bushy", "very bushy", "waxed", "waxed", "waxed", "waxed", "waxed", "waxed"]);\n\t\tslave.underArmHStyle = jsSeededEither(getSeed(), ["bald", "bald", "bushy", "bushy", "bushy", "bushy", "bushy", "hairless", "neat", "neat", "neat", "neat", "neat", "neat", "neat", "shaved", "shaved", "shaved", "shaved", "shaved", "waxed", "waxed", "waxed", "waxed"]);\n\t\tif ((slave.pubicHStyle === "hairless" || slave.underArmHStyle === "hairless") && Math.random() > 0.4) {\n\t\t\tslave.pubicHStyle = "hairless";\n\t\t\tslave.underArmHStyle = "hairless";\n\t\t}\n\t\tif (slave.origHColor === "blonde" && Math.random() > 0.85) {\n\t\t\tslave.eyebrowHColor = jsSeededEither(getSeed(), ["black", "brown", "brown", "brown", "brown"]);\n\t\t\tslave.overrideBrowHColor = 1;\n\t\t} else {\n\t\t\tslave.eyebrowHColor = slave.origHColor;\n\t\t}\n\t\tslave.eyebrowHStyle = jsSeededEither(getSeed(), ["bald", "curved", "curved", "curved", "curved", "curved", "elongated", "high-arched", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "rounded", "shaved", "shaved", "shortened", "slanted inwards", "slanted outwards", "straight", "straight", "straight", "straight", "straight", "straight"]);\n\t\tslave.eyebrowFullness = jsSeededEither(getSeed(), ["bushy", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "pencil-thin", "tapered", "tapered", "tapered", "thick", "thick", "thin", "thin", "threaded", "threaded", "threaded"]);\n\t}\n\n\tfunction generateXXGeneticQuirks() {\n\t\tchance = jsRandom(1, 1000, undefined, getSeed());\n\t\tif (chance >= 980) {\n\t\t\tslave.geneticQuirks.fertility = 2;\n\t\t} else if (chance >= 900) {\n\t\t\tslave.geneticQuirks.fertility = 1;\n\t\t}\n\t\tchance = jsRandom(1, 10000, undefined, getSeed());\n\t\tif (chance >= 9970) {\n\t\t\tslave.geneticQuirks.hyperFertility = 2;\n\t\t} else if (chance >= 9900) {\n\t\t\tslave.geneticQuirks.hyperFertility = 1;\n\t\t}\n\t\tif (jsRandom(1, 10000, undefined, getSeed()) >= 9900) {\n\t\t\tslave.geneticQuirks.potent = 1;\n\t\t}\n\t\tchance = jsRandom(1, 100000, undefined, getSeed());\n\t\tif (chance < 3) {\n\t\t\tslave.geneticQuirks.superfetation = 2;\n\t\t}\n\t\tif (V.dangerousPregnancy === 1) {\n\t\t\tchance = jsRandom(1, 15000, undefined, getSeed());\n\t\t\tif (chance >= 14900) {\n\t\t\t\tslave.geneticQuirks.polyhydramnios = 2;\n\t\t\t} else if (chance >= 14700) {\n\t\t\t\tslave.geneticQuirks.polyhydramnios = 1;\n\t\t\t}\n\t\t}\n\t\tchance = jsRandom(1, 100000, undefined, getSeed());\n\t\tif (chance < 3) {\n\t\t\tslave.geneticQuirks.uterineHypersensitivity = 2;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19950) {\n\t\t\tslave.geneticQuirks.albinism = 2;\n\t\t} else if (chance >= 19500) {\n\t\t\tslave.geneticQuirks.albinism = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19990) {\n\t\t\tslave.geneticQuirks.heterochromia = 2; // 这是占位值，稍后会在生成过程中由 setGeneticEyeColor() 转换为颜色字符串\n\t\t} else if (chance >= 19750) {\n\t\t\tslave.geneticQuirks.heterochromia = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19980) {\n\t\t\tslave.geneticQuirks.rearLipedema = 2;\n\t\t} else if (chance >= 19850) {\n\t\t\tslave.geneticQuirks.rearLipedema = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19975) {\n\t\t\tslave.geneticQuirks.gigantomastia = 2;\n\t\t} else if (chance >= 19800) {\n\t\t\tslave.geneticQuirks.gigantomastia = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19900) {\n\t\t\tslave.geneticQuirks.macromastia = 2;\n\t\t} else if (chance >= 19500) {\n\t\t\tslave.geneticQuirks.macromastia = 1;\n\t\t}\n\t\tchance = jsRandom(1, 12000, undefined, getSeed());\n\t\tif (chance >= 11900) {\n\t\t\tslave.geneticQuirks.galactorrhea = 2;\n\t\t} else if (chance >= 11500) {\n\t\t\tslave.geneticQuirks.galactorrhea = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19975) {\n\t\t\tslave.geneticQuirks.dwarfism = 2;\n\t\t} else if (chance >= 19900) {\n\t\t\tslave.geneticQuirks.dwarfism = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19995) {\n\t\t\tslave.geneticQuirks.gigantism = 2;\n\t\t} else if (chance >= 19950) {\n\t\t\tslave.geneticQuirks.gigantism = 1;\n\t\t}\n\t\t// 早老症和幼态延续不会出现在普通奴隶生成中\n\t\tif (V.seeAge === 1) {\n\t\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\t\tif (chance >= 19950) {\n\t\t\t\tslave.geneticQuirks.progeria = 1;\n\t\t\t}\n\t\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\t\tif (chance >= 19990 && slave.actualAge < 13) {\n\t\t\t\tslave.geneticQuirks.neoteny = 3;\n\t\t\t} else if (chance >= 19950) {\n\t\t\t\tslave.geneticQuirks.neoteny = 1;\n\t\t\t}\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19900) {\n\t\t\tslave.geneticQuirks.mGain = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.mGain = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19950) {\n\t\t\tslave.geneticQuirks.mLoss = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.mLoss = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19800) {\n\t\t\tslave.geneticQuirks.wGain = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.wGain = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19850) {\n\t\t\tslave.geneticQuirks.wLoss = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.wLoss = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19500) {\n\t\t\tslave.geneticQuirks.androgyny = 2;\n\t\t} else if (chance >= 19000) {\n\t\t\tslave.geneticQuirks.androgyny = 1;\n\t\t}\n\t\t// TODO: 如何在每次奴隶市场/事件设置 .face 时无需手动设置这两个特质的情况下，将 pFace/uFace 加入随机基因池？\n\t}\n\n\tfunction generateXYGeneticQuirks() {\n\t\tchance = jsRandom(1, 10000, undefined, getSeed());\n\t\tif (chance >= 9750) {\n\t\t\tslave.geneticQuirks.wellHung = 2;\n\t\t} else if (chance >= 9500) {\n\t\t\tslave.geneticQuirks.wellHung = 1;\n\t\t}\n\t\tchance = jsRandom(1, 10000, undefined, getSeed());\n\t\tif (chance >= 9750) {\n\t\t\tslave.geneticQuirks.potent = 2;\n\t\t} else if (chance >= 9000) {\n\t\t\tslave.geneticQuirks.potent = 1;\n\t\t}\n\t\tchance = jsRandom(1, 1000, undefined, getSeed());\n\t\tif (chance >= 950) {\n\t\t\tslave.geneticQuirks.fertility = 1;\n\t\t}\n\t\tchance = jsRandom(1, 10000, undefined, getSeed());\n\t\tif (chance >= 9900) {\n\t\t\tslave.geneticQuirks.hyperFertility = 1;\n\t\t}\n\t\tchance = jsRandom(1, 100000, undefined, getSeed());\n\t\tif (chance < 3) {\n\t\t\tslave.geneticQuirks.uterineHypersensitivity = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19950) {\n\t\t\tslave.geneticQuirks.albinism = 2;\n\t\t} else if (chance >= 19500) {\n\t\t\tslave.geneticQuirks.albinism = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19990) {\n\t\t\tslave.geneticQuirks.heterochromia = 2; // 这是占位值，稍后会在生成过程中由 setGeneticEyeColor() 转换为颜色字符串\n\t\t} else if (chance >= 19750) {\n\t\t\tslave.geneticQuirks.heterochromia = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance === 19999) {\n\t\t\tslave.geneticQuirks.rearLipedema = 2;\n\t\t} else if (chance < 10) {\n\t\t\tslave.geneticQuirks.rearLipedema = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19975) {\n\t\t\tslave.geneticQuirks.gigantomastia = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19900) {\n\t\t\tslave.geneticQuirks.macromastia = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19975) {\n\t\t\tslave.geneticQuirks.dwarfism = 2;\n\t\t} else if (chance >= 19900) {\n\t\t\tslave.geneticQuirks.dwarfism = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19995) {\n\t\t\tslave.geneticQuirks.gigantism = 2;\n\t\t} else if (chance >= 19950) {\n\t\t\tslave.geneticQuirks.gigantism = 1;\n\t\t}\n\t\t// 早老症和幼态延续不会出现在普通奴隶生成中\n\t\tif (V.seeAge === 1) {\n\t\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\t\tif (chance >= 19950) {\n\t\t\t\tslave.geneticQuirks.progeria = 1;\n\t\t\t}\n\t\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\t\tif (chance >= 19990 && slave.actualAge < 13) {\n\t\t\t\tslave.geneticQuirks.neoteny = 3;\n\t\t\t} else if (chance >= 19950) {\n\t\t\t\tslave.geneticQuirks.neoteny = 1;\n\t\t\t}\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19875) {\n\t\t\tslave.geneticQuirks.mGain = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.mGain = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19950) {\n\t\t\tslave.geneticQuirks.mLoss = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.mLoss = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19900) {\n\t\t\tslave.geneticQuirks.wGain = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.wGain = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19950) {\n\t\t\tslave.geneticQuirks.wLoss = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.wLoss = 1;\n\t\t}\n\t\tchance = jsRandom(1, 20000, undefined, getSeed());\n\t\tif (chance >= 19200) {\n\t\t\tslave.geneticQuirks.androgyny = 2;\n\t\t} else if (chance >= 18500) {\n\t\t\tslave.geneticQuirks.androgyny = 1;\n\t\t}\n\t\t// TODO: 如何在每次奴隶市场/事件设置 .face 时无需手动设置这两个特质的情况下，将 pFace/uFace 加入随机基因池？\n\t}\n\n\tfunction generateAge() {\n\t\tif (x.maxAge > 998) {\n\t\t\tx.maxAge = (V.pedoMode === 1) ? 18 : 42;\n\t\t} else if (V.pedoMode === 1 && x.ageOverridesPedoMode === 0 && x.maxAge > 18) {\n\t\t\tx.maxAge = 18;\n\t\t}\n\t\tx.maxAge = Math.min(V.retirementAge - 1, x.maxAge);\n\t\tx.minAge = Math.min(V.retirementAge - 1, x.minAge);\n\t\tif (x.minAge < V.minimumSlaveAge) {\n\t\t\tx.minAge = V.minimumSlaveAge;\n\t\t} else if (V.pedoMode === 1 && x.ageOverridesPedoMode === 0) {\n\t\t\tx.minAge = V.minimumSlaveAge;\n\t\t}\n\t\tif (x.maxAge >= 30 && FutureSocieties.isActive('FSMaturityPreferentialist') && x.mature === 1) {
+		if (slave.boobs > slave.natural.boobs) { // 防止儿童生成得比应有的更高。这种情况并不常见。
+			slave.boobs = slave.natural.boobs;
+		}
+		// TODO: 遗传特质和超过阈值的 natural.boobs 应开始抑制青春期发育，以生成 oppailoli
+	}
+
+	function generateXYBoobs() {
+		// 男性也有乳房发育的倾向，只是不会表现出来。
+		slave.natural.boobs = adjustBreastSize(slave, getSeed());
+		if (slave.physicalAge <= 10) {
+			slave.boobs = 100;
+		} else if (slave.physicalAge === 11) {
+			slave.boobs = jsSeededEither(getSeed(), [100, 100, 150]);
+		} else if (slave.physicalAge === 12) {
+			slave.boobs = jsSeededEither(getSeed(), [100, 100, 150, 150]);
+		} else if (slave.physicalAge === 13) {
+			slave.boobs = jsSeededEither(getSeed(), [100, 100, 150, 150, 200, 200]);
+		} else if (slave.physicalAge === 14) {
+			slave.boobs = jsSeededEither(getSeed(), [100, 100, 150, 150, 200, 200, 300]);
+		} else if (slave.physicalAge === 15) {
+			slave.boobs = jsSeededEither(getSeed(), [100, 100, 150, 150, 200, 200, 300, 300, 350, 350]);
+		} else {
+			slave.boobs = jsSeededEither(getSeed(), [100, 200, 200, 300, 300, 400, 500]);
+		}
+	}
+
+	function generateXXFace() {
+		slave.face = jsRandom(-60, 60, undefined, getSeed());
+		if (jsRandom(0, 2, undefined, getSeed()) === 0) {
+			slave.face = jsRandom(-10, 10, undefined, getSeed());
+		}
+		if (slave.physicalAge > 40) {
+			slave.face -= jsRandom(0, 20, undefined, getSeed());
+		} else if (slave.physicalAge > 35) {
+			slave.face -= jsRandom(0, 10, undefined, getSeed());
+		} else if (slave.physicalAge <= 20) {
+			slave.face += jsRandom(0, 20, undefined, getSeed());
+		} else if (slave.physicalAge <= 25) {
+			slave.face += jsRandom(0, 10, undefined, getSeed());
+		}
+		if (slave.race === "catgirl") {
+			slave.faceShape = "feline";
+		} else if (slave.physicalAge > 10) {
+			slave.faceShape = jsSeededEither(getSeed(), ["androgynous", "cute", "exotic", "normal", "normal", "sensual"]);
+		} else {
+			slave.faceShape = jsSeededEither(getSeed(), ["androgynous", "androgynous", "cute", "cute", "exotic", "normal", "normal", "sensual"]);
+		}
+		switch (slave.faceShape) {
+			case "sensual":
+			case "cute":
+				slave.face += jsRandom(0, 20, undefined, getSeed());
+				break;
+			case "exotic":
+			case "feline":
+			case "androgynous":
+				slave.face += jsRandom(-10, 10, undefined, getSeed());
+				break;
+			case "masculine":
+				slave.face += jsRandom(-10, 0, undefined, getSeed());
+		}
+	}
+
+	function generateXYFace() {
+		slave.face = jsRandom(-70, 20, undefined, getSeed());
+		if (jsRandom(0, 2, undefined, getSeed()) === 0) {
+			slave.face = jsRandom(-40, -10, undefined, getSeed());
+		}
+		if (slave.physicalAge > 40) {
+			slave.face -= jsRandom(0, 20, undefined, getSeed());
+		} else if (slave.physicalAge > 35) {
+			slave.face -= jsRandom(0, 10, undefined, getSeed());
+		} else if (slave.physicalAge <= 20) {
+			slave.face += jsRandom(0, 20, undefined, getSeed());
+		} else if (slave.physicalAge <= 25) {
+			slave.face += jsRandom(0, 10, undefined, getSeed());
+		}
+		if (slave.race === "catgirl") {
+			slave.faceShape = "feline";
+		} else if (slave.physicalAge >= 17) {
+			slave.faceShape = jsSeededEither(getSeed(), ["androgynous", "masculine", "masculine", "masculine"]);
+		} else if (slave.physicalAge >= 15) {
+			slave.faceShape = jsSeededEither(getSeed(), ["androgynous", "exotic", "masculine", "masculine", "masculine", "masculine", "masculine", "masculine", "masculine", "masculine", "normal", "sensual"]);
+		} else if (slave.physicalAge >= 13) {
+			slave.faceShape = jsSeededEither(getSeed(), ["androgynous", "cute", "exotic", "masculine", "masculine", "masculine", "normal", "sensual"]);
+		} else if (slave.physicalAge >= 11) {
+			slave.faceShape = jsSeededEither(getSeed(), ["androgynous", "cute", "exotic", "masculine", "normal", "normal", "sensual"]);
+		} else {
+			slave.faceShape = jsSeededEither(getSeed(), ["androgynous", "androgynous", "cute", "cute", "exotic", "normal", "normal", "sensual"]);
+		}
+		switch (slave.faceShape) {
+			case "sensual":
+			case "cute":
+				slave.face += jsRandom(0, 20, undefined, getSeed());
+				break;
+			case "exotic":
+			case "feline":
+			case "androgynous":
+				slave.face += jsRandom(-10, 10, undefined, getSeed());
+				break;
+			case "masculine":
+				slave.face += jsRandom(-10, 0, undefined, getSeed());
+		}
+	}
+
+	function generateXXPregAdaptation() {
+		if (slave.physicalAge <= 6) {
+			slave.pregAdaptation = 5;
+		} else if (slave.physicalAge <= 11) {
+			slave.pregAdaptation = slave.physicalAge - 1;
+		} else if (slave.physicalAge <= 14) {
+			slave.pregAdaptation = 4 * (slave.physicalAge - 12) + 14;
+		} else if (slave.physicalAge <= 15) {
+			slave.pregAdaptation = 28;
+		} else if (slave.physicalAge <= 16) {
+			slave.pregAdaptation = 34;
+		} else if (slave.physicalAge <= 17) {
+			slave.pregAdaptation = 42;
+		} else {
+			slave.pregAdaptation = 50;
+		}
+	}
+
+	function generateXYPregAdaptation() {
+		if (slave.physicalAge <= 6) {
+			slave.pregAdaptation = 5;
+		} else if (slave.physicalAge <= 11) {
+			slave.pregAdaptation = slave.physicalAge - 1;
+		} else if (slave.physicalAge <= 15) {
+			slave.pregAdaptation = 2 * (slave.physicalAge - 12) + 12;
+		} else {
+			slave.pregAdaptation = 20;
+		}
+	}
+
+	function generateXXVoice() {
+		if (slave.physicalAge <= 13) {
+			slave.voice = jsSeededEither(getSeed(), [2, 2, 2, 3, 3, 3, 3, 3, 3]);
+		} else if (slave.physicalAge <= 16) {
+			slave.voice = jsSeededEither(getSeed(), [2, 2, 2, 2, 2, 3, 3, 3, 3]);
+		} else {
+			slave.voice = jsSeededEither(getSeed(), [1, 2, 2, 2, 2, 2, 2, 3, 3, 3]);
+		}
+	}
+
+	function generateXYVoice() {
+		if (slave.physicalAge <= 11) {
+			slave.voice = jsSeededEither(getSeed(), [2, 2, 2, 3, 3, 3, 3, 3, 3]);
+		} else if (slave.physicalAge <= 13) {
+			slave.voice = jsSeededEither(getSeed(), [1, 1, 2, 2, 2, 2, 2, 3, 3]);
+		} else if (slave.physicalAge <= 16) {
+			slave.voice = jsSeededEither(getSeed(), [1, 1, 1, 2, 2, 2, 2, 2, 3]);
+		} else {
+			if (slave.balls > 2) {
+				slave.voice = 1;
+			} else if (slave.balls > 0) {
+				slave.voice = jsSeededEither(getSeed(), [1, 1, 2]);
+			} else {
+				slave.voice = jsSeededEither(getSeed(), [1, 2, 2]);
+			}
+		}
+	}
+
+	function generateXXTeeth() {
+		let femaleCrookedTeethGen = slave.intelligence + slave.intelligenceImplant;
+		if (slave.nationality === "American") {
+			femaleCrookedTeethGen += 20;
+		} else if (["Andorran", "Antiguan", "Argentinian", "Aruban", "Australian", "Austrian", "Bahamian", "Bahraini", "Barbadian", "Belarusian", "Belgian", "Bermudian", "Brazilian", "British", "Bruneian", "Bulgarian", "Canadian", "Catalan", "Chilean", "a Cook Islander", "Croatian", "Curaçaoan", "Cypriot", "Czech", "Danish", "Dutch", "Emirati", "Estonian", "Finnish", "French", "German", "Greek", "Greenlandic", "Guamanian", "Hungarian", "Icelandic", "Irish", "Israeli", "Italian", "Japanese", "Kazakh", "Korean", "Kuwaiti", "Latvian", "a Liechtensteiner", "Lithuanian", "Luxembourgian", "Malaysian", "Maltese", "Mauritian", "Monégasque", "Montenegrin", "New Caledonian", "a New Zealander", "Niuean", "Norwegian", "Omani", "Palauan", "Panamanian", "Polish", "Portuguese", "Puerto Rican", "Qatari", "Romanian", "Russian", "Sammarinese", "Saudi", "Seychellois", "Singaporean", "Slovak", "Slovene", "Spanish", "Swedish", "Swiss", "Taiwanese", "Trinidadian", "Uruguayan", "Vatican"].includes(slave.nationality)) {
+			/* 什么也不做 */
+		} else {
+			femaleCrookedTeethGen -= 20;
+		}
+
+		if (jsRandom(0, femaleCrookedTeethGen, undefined, getSeed()) <= 15 && slave.physicalAge >= 12) {
+			slave.teeth = jsSeededEither(getSeed(), ["crooked", "crooked", "crooked", "crooked", "crooked", "crooked", "crooked", "gapped"]);
+		}
+
+		if (slave.physicalAge < 6) {
+			slave.teeth = "baby";
+		} else if (slave.physicalAge < 12) {
+			slave.teeth = "mixed";
+		}
+	}
+
+	function generateXYTeeth() {
+		let maleCrookedTeethGen = slave.intelligence + slave.intelligenceImplant;
+		if (slave.nationality === "American") {
+			maleCrookedTeethGen += 22;
+		} else if (["Andorran", "Antiguan", "Argentinian", "Aruban", "Australian", "Austrian", "Bahamian", "Bahraini", "Barbadian", "Belarusian", "Belgian", "Bermudian", "Brazilian", "British", "Bruneian", "Bulgarian", "Canadian", "Catalan", "Chilean", "a Cook Islander", "Croatian", "Curaçaoan", "Cypriot", "Czech", "Danish", "Dutch", "Emirati", "Estonian", "Finnish", "French", "German", "Greek", "Greenlandic", "Guamanian", "Hungarian", "Icelandic", "Irish", "Israeli", "Italian", "Japanese", "Kazakh", "Korean", "Kuwaiti", "Latvian", "a Liechtensteiner", "Lithuanian", "Luxembourgian", "Malaysian", "Maltese", "Mauritian", "Monégasque", "Montenegrin", "New Caledonian", "a New Zealander", "Niuean", "Norwegian", "Omani", "Palauan", "Panamanian", "Polish", "Portuguese", "Puerto Rican", "Qatari", "Romanian", "Russian", "Sammarinese", "Saudi", "Seychellois", "Singaporean", "Slovak", "Slovene", "Spanish", "Swedish", "Swiss", "Taiwanese", "Trinidadian", "Uruguayan", "Vatican"].includes(slave.nationality)) {
+			/* 什么也不做 */
+		} else {
+			maleCrookedTeethGen -= 20;
+		}
+
+		if (jsRandom(0, maleCrookedTeethGen, undefined, getSeed()) <= 15 && slave.physicalAge >= 12) {
+			slave.teeth = jsSeededEither(getSeed(), ["crooked", "crooked", "crooked", "crooked", "crooked", "crooked", "crooked", "gapped"]);
+		}
+
+		if (slave.physicalAge < 6) {
+			slave.teeth = "baby";
+		} else if (slave.physicalAge < 12) {
+			slave.teeth = "mixed";
+		}
+	}
+
+	function generateXXMods() {
+		if (passage() !== "Starting Girls") {
+			slave.piercing.ear.weight = jsSeededEither(getSeed(), [0, 1]);
+			slave.piercing.nose.weight = jsSeededEither(getSeed(), [0, 0, 0, 1]);
+			slave.piercing.eyebrow.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);
+			slave.piercing.genitals.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);
+			slave.piercing.lips.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);
+			slave.piercing.navel.weight = jsSeededEither(getSeed(), [0, 0, 0, 1]);
+			slave.piercing.nipple.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 1]);
+		}
+		if (slave.anus !== 0 && Math.random() < 0.25) {
+			slave.anusTat = "bleached";
+		}
+	}
+
+	function generateXYMods() {
+		if (passage() !== "Starting Girls") {
+			slave.piercing.ear.weight = jsSeededEither(getSeed(), [0, 0, 0, 1]);
+			slave.piercing.nose.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 1]);
+			slave.piercing.eyebrow.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);
+			slave.piercing.genitals.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);
+			slave.piercing.lips.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 0, 1]);
+			slave.piercing.navel.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 1]);
+			slave.piercing.nipple.weight = jsSeededEither(getSeed(), [0, 0, 0, 0, 1]);
+		}
+		if (slave.anus !== 0 && Math.random() < 0.25) {
+			slave.anusTat = "bleached";
+		}
+	}
+
+	function generateXXBodyHair() {
+		slave.pubicHColor = slave.origHColor;
+		slave.underArmHColor = slave.origHColor;
+		slave.pubicHStyle = jsSeededEither(getSeed(), ["bald", "bald", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy", "bushy", "bushy", "bushy", "bushy", "hairless", "in a strip", "in a strip", "in a strip", "in a strip", "in a strip", "neat", "neat", "neat", "neat", "neat", "very bushy", "very bushy", "waxed", "waxed", "waxed", "waxed", "waxed", "waxed"]);
+		slave.underArmHStyle = jsSeededEither(getSeed(), ["bald", "bald", "bushy", "bushy", "bushy", "hairless", "neat", "neat", "neat", "neat", "neat", "shaved", "shaved", "shaved", "shaved", "shaved", "waxed", "waxed", "waxed", "waxed"]);
+		if ((slave.pubicHStyle === "hairless" || slave.underArmHStyle === "hairless") && Math.random() > 0.4) {
+			slave.pubicHStyle = "hairless";
+			slave.underArmHStyle = "hairless";
+		}
+		if (slave.origHColor === "blonde" && Math.random() > 0.85) {
+			slave.eyebrowHColor = jsSeededEither(getSeed(), ["black", "brown", "brown", "brown", "brown"]);
+			slave.overrideBrowHColor = 1;
+		} else {
+			slave.eyebrowHColor = slave.origHColor;
+		}
+		slave.eyebrowHStyle = jsSeededEither(getSeed(), ["bald", "curved", "curved", "curved", "curved", "curved", "curved", "curved", "elongated", "elongated", "elongated", "high-arched", "high-arched", "high-arched", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "rounded", "rounded", "rounded", "rounded", "rounded", "shaved", "shaved", "shortened", "shortened", "shortened", "slanted inwards", "slanted inwards", "slanted outwards", "slanted outwards", "straight", "straight", "straight", "straight", "straight", "straight"]);
+		slave.eyebrowFullness = jsSeededEither(getSeed(), ["bushy", "bushy", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "pencil-thin", "pencil-thin", "tapered", "tapered", "tapered", "tapered", "thick", "thick", "thick", "thin", "thin", "thin", "threaded", "threaded", "threaded", "threaded"]);
+	}
+
+	function generateXYBodyHair() {
+		slave.pubicHColor = slave.origHColor;
+		slave.underArmHColor = slave.origHColor;
+		slave.pubicHStyle = jsSeededEither(getSeed(), ["bald", "bald", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy in the front and neat in the rear", "bushy", "bushy", "bushy", "bushy", "bushy", "bushy", "hairless", "in a strip", "in a strip", "in a strip", "neat", "neat", "neat", "neat", "neat", "neat", "very bushy", "very bushy", "waxed", "waxed", "waxed", "waxed", "waxed", "waxed"]);
+		slave.underArmHStyle = jsSeededEither(getSeed(), ["bald", "bald", "bushy", "bushy", "bushy", "bushy", "bushy", "hairless", "neat", "neat", "neat", "neat", "neat", "neat", "neat", "shaved", "shaved", "shaved", "shaved", "shaved", "waxed", "waxed", "waxed", "waxed"]);
+		if ((slave.pubicHStyle === "hairless" || slave.underArmHStyle === "hairless") && Math.random() > 0.4) {
+			slave.pubicHStyle = "hairless";
+			slave.underArmHStyle = "hairless";
+		}
+		if (slave.origHColor === "blonde" && Math.random() > 0.85) {
+			slave.eyebrowHColor = jsSeededEither(getSeed(), ["black", "brown", "brown", "brown", "brown"]);
+			slave.overrideBrowHColor = 1;
+		} else {
+			slave.eyebrowHColor = slave.origHColor;
+		}
+		slave.eyebrowHStyle = jsSeededEither(getSeed(), ["bald", "curved", "curved", "curved", "curved", "curved", "elongated", "high-arched", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "rounded", "shaved", "shaved", "shortened", "slanted inwards", "slanted outwards", "straight", "straight", "straight", "straight", "straight", "straight"]);
+		slave.eyebrowFullness = jsSeededEither(getSeed(), ["bushy", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "natural", "pencil-thin", "tapered", "tapered", "tapered", "thick", "thick", "thin", "thin", "threaded", "threaded", "threaded"]);
+	}
+
+	function generateXXGeneticQuirks() {
+		chance = jsRandom(1, 1000, undefined, getSeed());
+		if (chance >= 980) {
+			slave.geneticQuirks.fertility = 2;
+		} else if (chance >= 900) {
+			slave.geneticQuirks.fertility = 1;
+		}
+		chance = jsRandom(1, 10000, undefined, getSeed());
+		if (chance >= 9970) {
+			slave.geneticQuirks.hyperFertility = 2;
+		} else if (chance >= 9900) {
+			slave.geneticQuirks.hyperFertility = 1;
+		}
+		if (jsRandom(1, 10000, undefined, getSeed()) >= 9900) {
+			slave.geneticQuirks.potent = 1;
+		}
+		chance = jsRandom(1, 100000, undefined, getSeed());
+		if (chance < 3) {
+			slave.geneticQuirks.superfetation = 2;
+		}
+		if (V.dangerousPregnancy === 1) {
+			chance = jsRandom(1, 15000, undefined, getSeed());
+			if (chance >= 14900) {
+				slave.geneticQuirks.polyhydramnios = 2;
+			} else if (chance >= 14700) {
+				slave.geneticQuirks.polyhydramnios = 1;
+			}
+		}
+		chance = jsRandom(1, 100000, undefined, getSeed());
+		if (chance < 3) {
+			slave.geneticQuirks.uterineHypersensitivity = 2;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19950) {
+			slave.geneticQuirks.albinism = 2;
+		} else if (chance >= 19500) {
+			slave.geneticQuirks.albinism = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19990) {
+			slave.geneticQuirks.heterochromia = 2; // 这是占位值，稍后会在生成过程中由 setGeneticEyeColor() 转换为颜色字符串
+		} else if (chance >= 19750) {
+			slave.geneticQuirks.heterochromia = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19980) {
+			slave.geneticQuirks.rearLipedema = 2;
+		} else if (chance >= 19850) {
+			slave.geneticQuirks.rearLipedema = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19975) {
+			slave.geneticQuirks.gigantomastia = 2;
+		} else if (chance >= 19800) {
+			slave.geneticQuirks.gigantomastia = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19900) {
+			slave.geneticQuirks.macromastia = 2;
+		} else if (chance >= 19500) {
+			slave.geneticQuirks.macromastia = 1;
+		}
+		chance = jsRandom(1, 12000, undefined, getSeed());
+		if (chance >= 11900) {
+			slave.geneticQuirks.galactorrhea = 2;
+		} else if (chance >= 11500) {
+			slave.geneticQuirks.galactorrhea = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19975) {
+			slave.geneticQuirks.dwarfism = 2;
+		} else if (chance >= 19900) {
+			slave.geneticQuirks.dwarfism = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19995) {
+			slave.geneticQuirks.gigantism = 2;
+		} else if (chance >= 19950) {
+			slave.geneticQuirks.gigantism = 1;
+		}
+		// 早老症和幼态延续不会出现在普通奴隶生成中
+		if (V.seeAge === 1) {
+			chance = jsRandom(1, 20000, undefined, getSeed());
+			if (chance >= 19950) {
+				slave.geneticQuirks.progeria = 1;
+			}
+			chance = jsRandom(1, 20000, undefined, getSeed());
+			if (chance >= 19990 && slave.actualAge < 13) {
+				slave.geneticQuirks.neoteny = 3;
+			} else if (chance >= 19950) {
+				slave.geneticQuirks.neoteny = 1;
+			}
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19900) {
+			slave.geneticQuirks.mGain = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.mGain = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19950) {
+			slave.geneticQuirks.mLoss = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.mLoss = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19800) {
+			slave.geneticQuirks.wGain = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.wGain = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19850) {
+			slave.geneticQuirks.wLoss = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.wLoss = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19500) {
+			slave.geneticQuirks.androgyny = 2;
+		} else if (chance >= 19000) {
+			slave.geneticQuirks.androgyny = 1;
+		}
+		// TODO: 如何在每次奴隶市场/事件设置 .face 时无需手动设置这两个特质的情况下，将 pFace/uFace 加入随机基因池？
+	}
+
+	function generateXYGeneticQuirks() {
+		chance = jsRandom(1, 10000, undefined, getSeed());
+		if (chance >= 9750) {
+			slave.geneticQuirks.wellHung = 2;
+		} else if (chance >= 9500) {
+			slave.geneticQuirks.wellHung = 1;
+		}
+		chance = jsRandom(1, 10000, undefined, getSeed());
+		if (chance >= 9750) {
+			slave.geneticQuirks.potent = 2;
+		} else if (chance >= 9000) {
+			slave.geneticQuirks.potent = 1;
+		}
+		chance = jsRandom(1, 1000, undefined, getSeed());
+		if (chance >= 950) {
+			slave.geneticQuirks.fertility = 1;
+		}
+		chance = jsRandom(1, 10000, undefined, getSeed());
+		if (chance >= 9900) {
+			slave.geneticQuirks.hyperFertility = 1;
+		}
+		chance = jsRandom(1, 100000, undefined, getSeed());
+		if (chance < 3) {
+			slave.geneticQuirks.uterineHypersensitivity = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19950) {
+			slave.geneticQuirks.albinism = 2;
+		} else if (chance >= 19500) {
+			slave.geneticQuirks.albinism = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19990) {
+			slave.geneticQuirks.heterochromia = 2; // 这是占位值，稍后会在生成过程中由 setGeneticEyeColor() 转换为颜色字符串
+		} else if (chance >= 19750) {
+			slave.geneticQuirks.heterochromia = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance === 19999) {
+			slave.geneticQuirks.rearLipedema = 2;
+		} else if (chance < 10) {
+			slave.geneticQuirks.rearLipedema = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19975) {
+			slave.geneticQuirks.gigantomastia = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19900) {
+			slave.geneticQuirks.macromastia = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19975) {
+			slave.geneticQuirks.dwarfism = 2;
+		} else if (chance >= 19900) {
+			slave.geneticQuirks.dwarfism = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19995) {
+			slave.geneticQuirks.gigantism = 2;
+		} else if (chance >= 19950) {
+			slave.geneticQuirks.gigantism = 1;
+		}
+		// 早老症和幼态延续不会出现在普通奴隶生成中
+		if (V.seeAge === 1) {
+			chance = jsRandom(1, 20000, undefined, getSeed());
+			if (chance >= 19950) {
+				slave.geneticQuirks.progeria = 1;
+			}
+			chance = jsRandom(1, 20000, undefined, getSeed());
+			if (chance >= 19990 && slave.actualAge < 13) {
+				slave.geneticQuirks.neoteny = 3;
+			} else if (chance >= 19950) {
+				slave.geneticQuirks.neoteny = 1;
+			}
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19875) {
+			slave.geneticQuirks.mGain = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.mGain = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19950) {
+			slave.geneticQuirks.mLoss = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.mLoss = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19900) {
+			slave.geneticQuirks.wGain = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.wGain = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19950) {
+			slave.geneticQuirks.wLoss = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.wLoss = 1;
+		}
+		chance = jsRandom(1, 20000, undefined, getSeed());
+		if (chance >= 19200) {
+			slave.geneticQuirks.androgyny = 2;
+		} else if (chance >= 18500) {
+			slave.geneticQuirks.androgyny = 1;
+		}
+		// TODO: 如何在每次奴隶市场/事件设置 .face 时无需手动设置这两个特质的情况下，将 pFace/uFace 加入随机基因池？
+	}
+
+	function generateAge() {
+		if (x.maxAge > 998) {
+			x.maxAge = (V.pedoMode === 1) ? 18 : 42;
+		} else if (V.pedoMode === 1 && x.ageOverridesPedoMode === 0 && x.maxAge > 18) {
+			x.maxAge = 18;
+		}
+		x.maxAge = Math.min(V.retirementAge - 1, x.maxAge);
+		x.minAge = Math.min(V.retirementAge - 1, x.minAge);
+		if (x.minAge < V.minimumSlaveAge) {
+			x.minAge = V.minimumSlaveAge;
+		} else if (V.pedoMode === 1 && x.ageOverridesPedoMode === 0) {
+			x.minAge = V.minimumSlaveAge;
+		}
+		if (x.maxAge >= 30 && FutureSocieties.isActive('FSMaturityPreferentialist') && x.mature === 1) {
 			x.maxAge += 10;
 			x.maxAge = Math.min(V.retirementAge - 1, x.maxAge);
 		}

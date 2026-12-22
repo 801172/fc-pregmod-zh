@@ -14,7 +14,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Nursery";
 	}
@@ -50,7 +50,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 			"Edo Revivalist": `本质上极简，但零星的樱花和鲜艳的日本枫树画作，在照料者履行职责时营造出一种宁静的氛围。`,
 			"Arabian Revivalist": `整面墙都装饰着华丽的雕刻和用来保护寄养儿童的宗教哈姆萨护符。`,
 			"Chinese Revivalist": `洋溢着中国风情。色彩斑斓的龙与东方图案点缀着这里的大厅、房间以及住在这里的婴儿的摇篮。`,
-			"Antebellum Revivalist": `温暖而宜人。墙壁下半部分镶着雕花木板，上半部分装饰着柔和的粉彩壁纸；女孩们住的地方是柔粉色，男孩们则是淡蓝色。磨砂玻璃大窗将光线洒在浓郁的胡桃木地板上。墙边排列着手工制作的婴儿床。`,
+			"Antebellum Revivalist": `温暖而诱人。墙壁下半部分镶嵌着精雕细琢的木质板，上半部分则铺着柔和的粉彩壁纸；女孩们的区域是令人垂涎的柔粉色，而男孩们的区域则是诱人的淡蓝色。大片的磨砂玻璃窗洒下朦胧的光，照在光滑的胡桃木地板上，映出一片暧昧的光影。墙边一排排手工打造的婴儿床，床栏上还残留着之前使用过的痕迹，仿佛在等待着新的生命被塞入其中。`,
 			"Chattel Religionist": `装饰着幼稚的宗教卡通画，以及描绘奴隶俯首臣服的艺术挂毯，其主题总是带有不同程度性崇拜色彩。在大厅里走动的照管者顺从地穿着她们的修女服，从不错过任何一刻用关于她们先知的故事温柔地哄孩子们入睡。`,
 			"Degradationist": `一片荒凉而阴沉。注定为奴的被忽视儿童在粗麻布覆盖物中寻求安慰的哭喊声在大厅回荡，而那些等待自由的儿童则在奢华中被抚养长大，并被教导要鄙视那些不如自己幸运的同龄人。`,
 			"Repopulationist": `设计得非常开放、公开；是你方舟城人口复兴努力的昭示。对于年龄大到足以支撑它们的人，会给他们绑上巨大但能暖身的共情孕肚，以提醒他们自己的使命。`,
@@ -68,7 +68,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 			"Youth Preferentialist": `让年幼的孩子成为关注的焦点，他们的房间备有大量玩具、毯子，还有随叫随到的代孕母亲。`,
 			"Body Purist": `装饰得非常整洁利落、经过消毒，边角与曲线完美；象征人体。育儿女仆被鼓励展示她们天生的本钱，好让孩子们知道什么样的身体才是合适的。`,
 			"Slimness Enthusiast": `不断鼓励孩子们努力保持苗条可爱的体型。为了做到这一点，他们得到精确计量的餐食。`,	// TODO: tie this in to food system
-			"Hedonistic": `会让任何幼儿惊奇得流口水。每隔一小时吃饭和午睡，婴儿床里堆满玩具和毯子，毛绒奴隶二话不说地把他们抱来抱去。一层可口的婴儿肥是婴儿的理想体态，而他们再开心不过了。`,
+			"Hedonistic": `会让任何幼儿惊奇得口水直流。每隔一小时就要进食和午睡，婴儿床被玩具和毛毯堆得满满当当，那些毛绒奴隶连一句废话都不说，就直接把婴儿抱来抱去。那层诱人的婴儿肥正是婴儿最完美的身材，他们乐此不疲，满脸欢愉。`,
 			"Intellectual Dependency": `以某种与智力依赖相关的方式装饰着。`,	// TODO:
 			"Slave Professionalism": `以某种与奴隶职业化相关的方式装饰着。`,	// TODO:
 			"Petite Admiration": `墙上有大幅照片和画作，描绘着娇小玲珑的孩子们一同享受 ${this.facility.name} 的设施并玩得开心。`,
@@ -79,7 +79,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 		const res = FS[V.nurseryDecoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 V.nurseryDecoration 值 '${V.nurseryDecoration}'。`);
+			throw new Error(`在 decorations() 中发现未知的 V.nurseryDecoration 值 '${fsDecoCn(V.nurseryDecoration)}'。`);
 		}
 
 		return res;
@@ -125,7 +125,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 						value: 0,
 						upgraded: 1,
 						text: `${this.facility.name}的一部分还有空间，可以安装一个游乐场以及各种玩具和器材，让孩子们保持健康。`,
-						link: `Install a playground`,
+						link: `安装游乐场`,
 						cost: 1000 * V.upgradeMultiplierArcology,
 						handler: () => V.PC.skill.engineering += 0.1,
 						notes: [`将增加维护费用`],
@@ -168,12 +168,12 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 				options: [
 					{
 						get text() { return `${S.Matron.slaveName}已被指示忽略在${getPronouns(S.Matron).him}手下服务的保姆们的缺陷。`; },
-						link: `Ignore flaws`,
+						link: `忽略缺陷`,
 						value: 1,
 					},
 					{
 						get text() { return `${S.Matron.slaveName}会尝试修正服务于${getPronouns(S.Matron).him}之下的奶妈们的缺陷。`; },
-						link: `Fix flaws`,
+						link: `修复缺陷`,
 						value: 0,
 					},
 				],
@@ -205,7 +205,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 				options: [
 					{
 						get text() { return `食物摄入未得到管理；孩子们可能会营养不良。`; },
-						link: `Don't manage`,
+						link: `不管理`,
 						value: 0,
 					},
 					{
@@ -223,7 +223,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 				options: [
 					{
 						get text() { return `孩子们没有得到任何锻炼；他们最终可能会相当虚弱。`; },
-						link: `Don't manage`,
+						link: `不管理`,
 						value: 0,
 					},
 					{
@@ -241,7 +241,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 				options: [
 					{
 						get text() { return `未使用人工激素；儿童将经历正常的青春期发育。`; },
-						link: `Don't manage`,
+						link: `不管理`,
 						value: 0,
 					},
 					{
@@ -287,20 +287,20 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 			const sorts = [];
 			let sort = 'Unsorted';
 
-			sorts.push(App.UI.DOM.link(`Sort by Name`, () => {
+			sorts.push(App.UI.DOM.link(`按名称排序`, () => {
 				sort = 'Name';
 				sortNurseryPossiblesByName();
 			}));
-			sorts.push(App.UI.DOM.link(`Sort by Reserved Nursery Spots`, () => {
-				sort = 'Reserved Nursery Spots';
+			sorts.push(App.UI.DOM.link(`按预留育婴室名额排序`, () => {
+				sort = '预留的育婴室名额';
 				sortNurseryPossiblesByReservedSpots();
 			}));
-			sorts.push(App.UI.DOM.link(`Sort by Pregnancy Week`, () => {
-				sort = 'Pregnancy Week';
+			sorts.push(App.UI.DOM.link(`按怀孕周数排序`, () => {
+				sort = '怀孕周数';
 				sortNurseryPossiblesByPregnancyWeek();
 			}));
-			sorts.push(App.UI.DOM.link(`Sort by Number of Children`, () => {
-				sort = 'Number of Children';
+			sorts.push(App.UI.DOM.link(`按子女数量排序`, () => {
+				sort = '子女数量';
 				sortNurseryPossiblesByPregnancyCount();
 			}));
 
@@ -331,10 +331,10 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 
 			const sortingOptions = new Map([
 				["Name", "data-name"],
-				["Reserved Nursery Spots", "预留名额-育婴室"],
-				["Reserved Incubator Spots", "预留位置-孵化器"],
-				["Pregnancy Week", "data-preg-week"],
-				["Number of Children", "data-preg-count"],
+				["预留的育婴室名额", "预留名额-育婴室"],
+				["保留的孵化器名额", "预留位置-孵化器"],
+				["怀孕周数", "data-preg-week"],
+				["子女数量", "data-preg-count"],
 			]);
 
 			if (slaveCount() > 0) {
@@ -343,7 +343,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 			 */
 				const sortingBarFunc = function(sortingOptions) {
 					const el = new DocumentFragment();
-					App.UI.DOM.appendNewElement("span", el, "Sorting: ", "note");
+					App.UI.DOM.appendNewElement("span", el, "排序：", "note");
 					const linkArray = [];
 					for (const [title, attr] of sortingOptions) {
 						if (V.sortIncubatorList === title) {
@@ -408,17 +408,17 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 						} else if (slave.pregSource === SID.CITIZEN) {
 							r.push(`a citizen's`);
 						} else if (slave.pregSource === SID.FORMERMASTER) {
-							r.push(`your Master's`);
+							r.push(`你的导师的`);
 						} else if (slave.pregSource === SID.ARCOWNER) {
 							r.push(`另一位弧塔拥有者的`);
 						} else if (slave.pregSource === SID.CLIENT) {
-							r.push(`your client's`);
+							r.push(`你的客户的`);
 						} else if (slave.pregSource === SID.ELITE) {
 							r.push(`社会精英的`);
 						} else if (slave.pregSource === SID.LAB) {
-							r.push(`the lab's`);
+							r.push(`实验室的`);
 						} else if (slave.pregSource === SID.FUTA) {
-							r.push(`the Futanari Sisters'`);
+							r.push(`双胞胎未来人的`);
 						} else {
 							const father = getSlave(slave.pregSource);
 							if (father) {
@@ -448,12 +448,12 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 								if (V.pregnancyMonitoringUpgrade === 1) {
 									linkArray.push(
 										App.UI.DOM.link(
-											`Inspect pregnancy`,
+											`检查怀孕`,
 											() => {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`Analyze Pregnancy`
+											`分析怀孕`
 										)
 									);
 								}
@@ -503,12 +503,12 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 								if (V.pregnancyMonitoringUpgrade === 1) {
 									linkArray.push(
 										App.UI.DOM.link(
-											`Inspect pregnancy`,
+											`检查怀孕`,
 											() => {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`Analyze Pregnancy`
+											`分析怀孕`
 										)
 									);
 								}
@@ -545,12 +545,12 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 							if (V.pregnancyMonitoringUpgrade === 1) {
 								linkArray.push(
 									App.UI.DOM.link(
-										`Inspect pregnancy`,
+										`检查怀孕`,
 										() => {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`Analyze Pregnancy`
+										`分析怀孕`
 									)
 								);
 							}
@@ -592,12 +592,12 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 									if (V.pregnancyMonitoringUpgrade === 1) {
 										linkArray.push(
 											App.UI.DOM.link(
-												`Inspect pregnancy`,
+												`检查怀孕`,
 												() => {
 													V.temp.AS = slave.ID;
 												},
 												[],
-												`Analyze Pregnancy`
+												`分析怀孕`
 											)
 										);
 									}
@@ -648,12 +648,12 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 								if (V.pregnancyMonitoringUpgrade === 1) {
 									linkArray.push(
 										App.UI.DOM.link(
-											`Inspect pregnancy`,
+											`检查怀孕`,
 											() => {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`Analyze Pregnancy`
+											`分析怀孕`
 										)
 									);
 								}
@@ -689,12 +689,12 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 								if (V.pregnancyMonitoringUpgrade === 1) {
 									linkArray.push(
 										App.UI.DOM.link(
-											`Inspect pregnancy`,
+											`检查怀孕`,
 											() => {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`Analyze Pregnancy`
+											`分析怀孕`
 										)
 									);
 								}
@@ -792,22 +792,22 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 		const div = document.createElement("div");
 
 		const links = [
-			App.UI.DOM.link(`Minimum Legal Age`, () => {
+			App.UI.DOM.link(`最低法定年龄`, () => {
 				V.targetAgeNursery = V.minimumSlaveAge;
 
 				App.UI.reload();
 			}, [], '', `不会应用于正在使用的房间。`),
-			App.UI.DOM.link(`Average Age of Fertility`, () => {
+			App.UI.DOM.link(`平均生育年龄`, () => {
 				V.targetAgeNursery = V.fertilityAge;
 
 				App.UI.reload();
 			}, [], '', `不会应用于正在使用的房间。`),
-			App.UI.DOM.link(`Average Age of Potency`, () => {
+			App.UI.DOM.link(`平均性成熟年龄`, () => {
 				V.targetAgeNursery = V.potencyAge;
 
 				App.UI.reload();
 			}, [], '', `不会应用于正在使用的房间。`),
-			App.UI.DOM.link(`Legal Adulthood`, () => {
+			App.UI.DOM.link(`法定成年年龄`, () => {
 				V.targetAgeNursery = 18;
 
 				App.UI.reload();
@@ -845,7 +845,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 		}, [], '', `花费${cashFormat(cost)}，并将提高维护费用。`));
 
 		if (V.nurseryCribs > 1 && FetusGlobalReserveCount("nursery") < V.nurseryCribs - V.nurseryChildren) {
-			links.push(App.UI.DOM.link(`Remove a room`, () => {
+			links.push(App.UI.DOM.link(`移除房间`, () => {
 				cashX(forceNeg(cost / 5), "nursery");
 				V.nurseryCribs -= 1;
 

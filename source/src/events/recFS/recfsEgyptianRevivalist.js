@@ -8,7 +8,7 @@ App.Events.recFSEgyptianRevivalist = class recFSEgyptianRevivalist extends App.E
 
 	execute(node) {
 		/* Written and coded by Boney M */
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 
 		V.market = new App.Markets.Global("generic");
 		V.market.introType = "egyptian";
@@ -27,7 +27,7 @@ App.Events.recFSEgyptianRevivalist = class recFSEgyptianRevivalist extends App.E
 		}
 
 		const oppositeSex = V.seeDicks.isBetween(0, 100) && (random(1, 4) <= 3);
-		const secondSlave = generateRelatedSlave(slave, "younger sibling", oppositeSex);
+		const secondSlave = generateRelatedSlave(slave, "younger brother", oppositeSex);
 
 		secondSlave.relationship = 4;
 		secondSlave.relationshipTarget = slave.ID;
@@ -57,7 +57,7 @@ App.Events.recFSEgyptianRevivalist = class recFSEgyptianRevivalist extends App.E
 		const newSlaves = [slave, secondSlave];
 		const {
 			HeA,
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		App.Events.addParagraph(node, [
 			`作为新自由城市世界的一位著名巨头，你收到的消息如此之多，以至于 ${V.assistant.name} 不得不相当严厉地筛除它们。 ${HeA} lets only the most important through to you. One category of message that always gets through regardless of content, though, is requests for voluntary enslavement. As the new world takes shape, they've become less rare than they once were.`
 		]);
@@ -69,12 +69,12 @@ App.Events.recFSEgyptianRevivalist = class recFSEgyptianRevivalist extends App.E
 		]);
 
 		const totalValue = slaveCost(slave) + slaveCost(secondSlave);
-		App.UI.DOM.appendNewElement("div", node, `Enslaving them will cost ${cashFormat(contractCost)}. 立即卖掉他们将带来大约 ${cashFormat(totalValue-contractCost)}.`, "note");
+		App.UI.DOM.appendNewElement("div", node, `奴役他们将花费${cashFormat(contractCost)}。立即卖掉他们将带来大约${cashFormat(totalValue-contractCost)}。`, "note");
 		node.append(App.UI.MultipleInspect(newSlaves, true));
 
 		const choices = [];
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave the pair`, enslave));
+			choices.push(new App.Events.Result(`奴役这一对`, enslave));
 		} else {
 			choices.push(new App.Events.Result(null, null, "你缺乏奴役他们所需的资金。"));
 		}

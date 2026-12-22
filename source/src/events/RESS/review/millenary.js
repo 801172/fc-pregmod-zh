@@ -28,7 +28,7 @@ App.Events.RESSMillenary = class RESSMillenary extends App.Events.BaseEvent {
 		App.Events.drawEventArt(node, slave);
 
 		App.Events.addParagraph(node, [
-			`Late one night,`,
+			`某个深夜，`,
 			contextualIntro(V.PC, slave, true),
 			`有人来看你。奇怪的是，你的其他几个奴隶正像${he}那样偷瞄${him}。${He}似乎莫名地为${himself}感到骄傲。被问及原因时，${he} ${say}s，`,
 			Spoken(slave, `"这是我的一千年纪念日，${Master}。弧形建筑已经记录了我被操了${num(999)}次。"`),
@@ -43,18 +43,18 @@ App.Events.RESSMillenary = class RESSMillenary extends App.Events.BaseEvent {
 		if (canDoAnal(slave) && slave.counter.anal !== 0) {
 			choices.push(new App.Events.Result(`提高 ${his} 的肛交次数`, drive));
 		}
-		choices.push(new App.Events.Result(`Send ${him} off`, send));
+		choices.push(new App.Events.Result(`送走 ${him}`, send));
 
 		App.Events.addResponses(node, choices);
 
 		/** @returns {string[]} */
 		function fuck(){
 			let r = [];
-			r.push(`你决定，奴隶的第1000次fuck应该代表性地展示性奴役。所以，你`);
+			r.push(`你决定，奴隶的第1000次性交应该代表性地展示性奴役。所以，你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on,`);
+				r.push(`穿上 strapon，`);
 			}
-			r.push(`push ${him} over`);
+			r.push(`把${him}推倒`);
 			if (slave.belly >= 300000) {
 				r.push(`${belly}`);
 				if (slave.bellyPreg >= 3000) {
@@ -65,16 +65,16 @@ App.Events.RESSMillenary = class RESSMillenary extends App.Events.BaseEvent {
 			} else {
 				r.push(`你书桌旁沙发的扶手`);
 				if (slave.belly >= 5000) {
-					r.push(`so that ${his}`);
+					r.push(`让${his}`);
 					if (slave.bellyPreg >= 3000) {
 						r.push(`pregnancy`);
 					} else {
 						r.push(`${belly} belly`);
 					}
-					r.push(`hangs off its edge`);
+					r.push(`悬在边缘`);
 				}
 			}
-			r.push(`and take ${his}`);
+			r.push(`并拿走${his}`);
 			if (V.seeRace === 1) {
 				r.push(slave.race);
 			}
@@ -110,11 +110,11 @@ App.Events.RESSMillenary = class RESSMillenary extends App.Events.BaseEvent {
 			}
 			r.push(`而她们则按照各自的性情，或热切或闷闷不乐地进来。她们鱼贯而入。思索片刻后，你把一名奴隶安置在书桌旁的沙发上，${slave.slaveName}`);
 			if (hasAllLimbs(slave)) {
-				r.push(`on all fours`);
+				r.push(`四肢着地`);
 			} else if (hasAnyLegs(slave)) {
-				r.push(`knelt over`);
+				r.push(`跪下`);
 			} else {
-				r.push(`propped up`);
+				r.push(`支撑起来`);
 			}
 			r.push(`在 ${his} 前进行阴蒂刺激，第三个奴隶`);
 			if (slave.belly >= 5000) {
@@ -144,11 +144,11 @@ App.Events.RESSMillenary = class RESSMillenary extends App.Events.BaseEvent {
 			if (slave.dick !== 0 && !(slave.chastityPenis)) {
 				r.push(`dickhead`);
 			} else if (!canDoVaginal(slave)) {
-				r.push(`soft perineum`);
+				r.push(`柔软的会阴`);
 			} else {
 				r.push(`clit`);
 			}
-			r.push(`and your`);
+			r.push(`和你的`);
 			if (V.PC.dick === 0) {
 				r.push(`strap-on`);
 			} else {
@@ -180,7 +180,7 @@ App.Events.RESSMillenary = class RESSMillenary extends App.Events.BaseEvent {
 			if (canSee(slave)) {
 				r.push(`${App.Desc.eyesColor(slave)} 闪闪发光`);
 			} else {
-				r.push(`face beams`);
+				r.push(`面部光束`);
 			}
 			r.push(`当${V.assistant.name}结束时，带着<span class="trust inc">自豪</span>，“……而且${his}的肛门已被插入${slave.counter.anal}次。”你宣布${slave.counter.anal}远远不够，指派一名奴隶去给你搬来一把舒适的椅子，你坐下，然后把顺从的${slave.slaveName}的头拉向你的`);
 			if (V.PC.dick === 0) {
@@ -190,9 +190,9 @@ App.Events.RESSMillenary = class RESSMillenary extends App.Events.BaseEvent {
 			}
 			r.push(`${He}热情地开始工作，周围一圈奴隶盯着看。你选择一个喜欢的${girlU}，并告诉${himU}开始工作，提高肛交次数。${slave.slaveName}继续`);
 			if (V.PC.dick === 0) {
-				r.push(`eating you out`);
+				r.push(`吃你`);
 			} else {
-				r.push(`sucking your dick`);
+				r.push(`吸你的 dick`);
 			}
 			r.push(`当被选中的${girlU}把${slave.slaveName}的臀部稍微抬起，并`);
 			if (slave.butt > 18) {
@@ -212,37 +212,37 @@ App.Events.RESSMillenary = class RESSMillenary extends App.Events.BaseEvent {
 			if (slave.chastityPenis === 1) {
 				r.push(`挑逗${his}那被贞操锁束缚的鸡巴`);
 			} else if (canAchieveErection(slave)) {
-				r.push(`jack off`);
+				r.push(`手淫`);
 			} else {
 				r.push(`尽情玩弄 ${himself}，只要 ${he} 能应付得来`);
 			}
 			r.push(`当${his}的屁眼迎来今晚的第一次操弄。你让${him}在每个奴隶之间变换姿势，到最后${he}软绵绵地搭在你椅子的扶手上，以便${he}能疲惫地`);
 			if (V.PC.vagina !== -1) {
-				r.push(`nibble your pussylips`);
+				r.push(`舔舐你的小阴唇`);
 			} else {
 				r.push(`一次一个地吸吮你的蛋蛋`);
 			}
 			r.push(`作为最后几个奴隶，利用${his}大大张开的屁股，把涂了润滑液的手在${his}直肠里来回滑动，一边对这种淫邪行为咯咯发笑，一边互相玩弄。当最后一个奴隶抽回手时，${slave.slaveName}爬到你腿上，把${his}脸埋了进去`);
 			if (V.PC.boobs >= 1400) {
-				r.push(`between your enormous`);
+				r.push(`在你巨大的`);
 				if (V.PC.boobsImplant !== 0) {
 					r.push(`fake`);
 				}
 				r.push(`breasts`);
 			} else if (V.PC.boobs >= 1200) {
-				r.push(`between your huge`);
+				r.push(`在你巨大的`);
 				if (V.PC.boobsImplant !== 0) {
 					r.push(`fake`);
 				}
 				r.push(`breasts`);
 			} else if (V.PC.boobs >= 1000) {
-				r.push(`between your big`);
+				r.push(`在你较大的`);
 				if (V.PC.boobsImplant !== 0) {
 					r.push(`firm`);
 				}
 				r.push(`breasts`);
 			} else if (V.PC.boobs >= 300) {
-				r.push(`between your breasts`);
+				r.push(`在你乳房之间`);
 			} else if (V.PC.title === 0) {
 				r.push(`进入你平坦的胸部`);
 			} else {

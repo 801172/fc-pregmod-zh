@@ -36,7 +36,7 @@ App.Events.RESSFucktoyTribbing = class RESSFucktoyTribbing extends App.Events.Ba
 		if (V.PC.actualAge >= 50) {
 			r.push(`随着年龄增长，这类事情变得越来越常见；不过是岁月的一点小小摧残。`);
 		}
-		r.push(`自然，半夜醒来感觉和你拥有生态建筑之前大不相同。现在如果你不想立刻回去睡觉，就可以在一群熟睡的奴隶中随意挑选，简直像自助餐一样。`);
+		r.push(`自然，半夜醒来的感觉与你尚未拥有生态建筑时截然不同。如今，若你不想立刻回到床上继续睡觉，眼前便是一场虚拟的自助盛宴——那些熟睡的奴隶们，肌肤紧贴着床单，呼吸轻柔而均匀，任你随意挑选，仿佛是专为你准备的肉欲盛宴。`);
 		r.toParagraph();
 
 		r.push(`你左边的奴隶正仰面睡着，${hisU}后背朝下，轻轻碰着你的髋部和肩膀。而你右边的奴隶则依偎得很近，${his}肩膀枕在你手臂下，${his}头轻轻靠在你的`);
@@ -150,7 +150,7 @@ App.Events.RESSFucktoyTribbing = class RESSFucktoyTribbing extends App.Events.Ba
 			if (eventSlave.fetishKnown === 0) {
 				r.push(`你对${his}的性丑闻了解甚少，但你确信${he}会尽${his}所能来享受你的性爱，于是你继续这场令人震惊的亲密性交，直到${he}达到高潮。`);
 			} else if (eventSlave.fetish === Fetish.NONE) {
-				r.push(`知道${him}非常可爱地普通，你继续这种令人震惊的亲密交合，直到${he}达到高潮，一路亲吻着${him}，在你们温柔的 missionary 爱情中`);
+				r.push(`知道${him}非常可爱地普通，你继续这种令人震惊的亲密交合，直到${he}达到高潮，一路亲吻着${him}，在你们温柔的 传教士 爱情中`);
 			} else if (eventSlave.fetish === "buttslut") {
 				r.push(`你知道${his}的喜好，也渴望相互愉悦的亲密感，便把手绕到${him}身后并探到下方，挑逗${his}的屁股。${He}感激地扭了扭${his}的屁股，随即高潮了。`);
 				seX(eventSlave, "anal", V.PC, "penetrative");
@@ -163,7 +163,7 @@ App.Events.RESSFucktoyTribbing = class RESSFucktoyTribbing extends App.Events.Ba
 			} else if (eventSlave.fetish === "dom") {
 				r.push(`你知道${his}的味道，但通过这种亲密的 missionary 爱爱方式，你无声地命令${him}加入你，一起享受片刻的平等愉悦。${He}似乎带着某种解脱感顺从了，迅速达到高潮；也许${he}喜欢被放在下面。`);
 			} else if (eventSlave.fetish === Fetish.SUBMISSIVE) {
-				r.push(`对于某些人来说，被压在下面进行传教士式性爱非常合 ${his} 的口味，而 ${he} 则迅速达到高潮，几乎可以说是不体面的快。你放慢节奏，只偶尔施加一点温和的压力，让 ${him} 长时间处于高潮的边缘。`);
+				r.push(`对于某些人来说，被压在下面进行传教士式性爱非常合 ${his} 的口味，而 ${he} 的身体则以一种几乎淫秽的速度迅速抵达高潮，肌肉紧缩，喉间发出低沉的喘息，仿佛随时都要喷射出黏液。你放慢节奏，只在偶尔时用坚硬的肉棒轻轻顶蹭，让 ${him} 长时间处于濒临高潮的边缘，汗水顺着脊背滑落，双腿颤抖，每一次呼吸都带着喘息与渴望，仿佛在乞求更多的折磨与快感。`);
 			} else if (eventSlave.fetish === "boobs") {
 				r.push(`了解 ${his} 的口味并渴望亲密的相互愉悦，你确保你的乳头对齐`);
 				if (eventSlave.nipples === "fuckable") {
@@ -171,7 +171,7 @@ App.Events.RESSFucktoyTribbing = class RESSFucktoyTribbing extends App.Events.Ba
 				}
 				r.push(`尽你所能地配合 ${hers}。你注意到，每当你与 ${him} 做爱并完美做对时，这都会让 ${hers} 因快感而猛地一颤。`);
 			} else if (eventSlave.fetish === "pregnancy" && eventSlave.pregKnown === 1) {
-				r.push(`对于${his}来说，作为 missionary 性爱的下位者非常符合他的口味，尽管${he}已经怀孕了。${He}缓慢地达到高潮，享受着成为你的${woman}的感觉。`);
+				r.push(`对于${his}来说，作为传教士式性爱的下位者非常符合他的口味，尽管${he}已经怀孕了。${He}缓慢地达到高潮，享受着成为你的${woman}的感觉。`);
 			} else if (eventSlave.fetish === "pregnancy") {
 				r.push(`对于${his}来说，作为被爱的一方进行一些传教士式的性爱非常合口味，尽管这次经历不太可能让${him}怀孕。${He}缓慢地达到高潮，享受着成为你的${woman}的感觉。`);
 			}
@@ -191,7 +191,7 @@ App.Events.RESSFucktoyTribbing = class RESSFucktoyTribbing extends App.Events.Ba
 		/** @returns {ContainerT} */
 		function fuck() {
 			const r = new SpacedTextAccumulator();
-			r.push(`你感到自己的性欲在体内不断积累，不断积累，不断积累，一个迅速攀升的无尽循环，最终不可避免地爆发。它来了，你像猫一样滑行，直到你的头到达 ${his} 英尺。当你这样做时，你将一条腿插入了 ${hers}，从它方便的起点开始。 ${He} 突然醒来，感受到被粗暴对待的感觉，然后完全清醒地感受到你阴蒂紧密贴合在一起的惊人亲密感。`);
+			r.push(`你感到自己的性欲在体内疯狂地涌动，一波接一波，如同潮水般不断上涨，直到再也无法控制，最终爆发出一阵难以抑制的冲动。它来了，你像一只野猫般滑行，扭动着身体，直到你的头刚好到达 ${his} 英尺的高度。就在这时，你迅速将一条腿伸入 ${hers}，从它最方便的起点开始缓缓推进。 ${He} 突然惊醒，感受到自己正被粗暴地操控，紧接着，她彻底清醒过来，震惊于自己与你阴蒂之间那种几乎要融为一体、紧密贴合到极致的令人羞辱的亲密接触，湿润的体液在两人之间缓缓流淌，仿佛在羞辱她的羞耻与无力。`);
 			r.toParagraph();
 
 			r.push(`你双手抓住${his}的大腿上部，把${him}拉向自己，向${him}顶磨，尽可能彻底地操着${him}，这差不多是一个没有阴茎的人操${woman}所能达到的极限。${He}绝对乐意，你看见${his}的双眼在昏暗中猛地睁大，快感的全部重量狠狠撞向${him}。这姿势算不上缠绵做爱，因为你们的脸在性爱中隔着尽可能远的距离，但去他的亲吻，你是来操的。自然，这番变化也把其他人都弄醒了，没过多久，一场名副其实的女同性恋群交就上演了。结束后，${eventSlave.slaveName}发现${himself}筋疲力尽地回来睡觉，你的一只手臂蜷曲着`);

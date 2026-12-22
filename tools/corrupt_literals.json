@@ -1,0 +1,162 @@
+[
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 936,
+  "zh": "$他为了逃离旧世界妓女的艰苦生活而自愿为奴。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 952,
+  "zh": "$他曾是你生态建筑中的一名骑士，直到你 $him stripped of $剥夺他的头衔，并因他残忍虐待下属公民而立即将其奴役 $his stature.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 965,
+  "zh": "$他为了获得现代产前护理而自愿为奴。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 987,
+  "zh": "$He offered $将自己卖为奴隶，以逃避一个盲目的 $girl faces on the streets.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1011,
+  "zh": "$他为了获得更好的生存机会而接受了奴役，胜过 $he had as a migrant.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1041,
+  "zh": "$为了免于饥饿，他乞求被奴役。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1064,
+  "zh": "$He submitted to enslavement as $他获得变性手术的唯一途径 $him into a woman.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1099,
+  "zh": "$他出于加入一个性自由社会的错误渴望而自愿为奴。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1151,
+  "zh": "$他请求被奴役，出于 naïve infatuation with you.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1218,
+  "zh": "$他请求被奴役，希望你能善待一位女同胞。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1262,
+  "zh": "$He asked to be enslaved since $he felt you were $他成为更漂亮女人的唯一希望。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1325,
+  "zh": "$He offered $把自己作为奴隶交给你，以逃离无聊的生活。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1348,
+  "zh": "$He sold $因担心街头生活危及自身而沦为奴隶 $his pregnancy.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1377,
+  "zh": "$He offered $把自己卖给你当奴隶，以逃离自由妓女的艰难生活。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1453,
+  "zh": "$He sold $为了逃离街头生活而自愿为奴。",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1486,
+  "zh": "$他是由以下人物招募为你效力的 $his older sibling.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1555,
+  "zh": "$他是由以下人物招募为你效力的 $his younger sibling.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1624,
+  "zh": "$他是由以下人物招募为你效力的 $his twin.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1693,
+  "zh": "$他是由以下人物招募为你效力的 $his parent.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ },
+ {
+  "file": "src/npc/generate/newSlaveIntro.js",
+  "line": 1759,
+  "zh": "$他是由以下人物招募为你效力的 $his child.",
+  "english_siblings": [
+   "$He was transformed and enslaved after $he fell into debt to you."
+  ]
+ }
+]

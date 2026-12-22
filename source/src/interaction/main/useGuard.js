@@ -5,7 +5,7 @@
  * @returns {string}
  */
 App.Interact.guardPose = function(slave) {
-	"use strict";
+	"使用严格模式";
 	const {
 		he, him, his, boy, woman,
 		He, His
@@ -215,7 +215,7 @@ App.Interact.guardPose = function(slave) {
 			r += `${His} 托加袍和武器形成鲜明对比，让${him}非常引人注目。`;
 			break;
 		case "a huipil":
-			r += `${His} 的 huipil 隐藏了 ${he} 所携带的大部分武器，但将它们直接贴在裸露的皮肤上会带来一些不适。`;
+			r += `${His} 的 裙服 隐藏了 ${he} 所携带的大部分武器，但将它们直接贴在裸露的皮肤上会带来一些不适。`;
 			break;
 		case "a hijab and abaya":
 		case "a niqab and abaya":

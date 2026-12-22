@@ -1,3 +1,11 @@
+const SKIN_TONE_CN = { "light": "白皙", "fair": "白皙", "pale": "苍白", "porcelain": "瓷白", "tan": "小麦色", "tanned": "晒黑", "olive": "橄榄色", "brown": "棕色", "dark": "深色", "ebony": "乌黑", "black": "黑色", "white": "白色", "pink": "粉色", "red": "泛红", "golden": "金色", "sun-tanned": "晒成古铜色的", "spray-tanned": "喷雾晒黑的" };
+function skinToneCn(v) { return SKIN_TONE_CN[v] || v; }
+
+const SKIN_RACE_CN = { "white": "白人", "black": "黑人", "asian": "亚洲人", "hispanic": "西班牙裔", "middle eastern": "中东人", "indian": "印度人", "mixed": "混血", "mixed race": "混血", "catgirl": "猫耳女", "indo-aryan": "印度-雅利安人", "latina": "拉丁裔", "south european": "南欧人", "southern european": "南欧人", "pacific islander": "太平洋岛民", "amerindian": "美洲原住民", "malay": "马来人", "semitic": "闪米特人" };
+const SKIN_NAT_CN = { "British": "英国", "American": "美国", "Chinese": "中国", "Japanese": "日本", "French": "法国", "German": "德国", "Russian": "俄罗斯", "Indian": "印度", "slave": "奴隶", "Stateless": "无国籍" };
+function skinRaceCn(v) { return SKIN_RACE_CN[v] || v; }
+function skinNatCn(v) { return SKIN_NAT_CN[v] || v; }
+
 /**
  * @param {FC.SlaveState} slave
  * @param {DescType} descType
@@ -10,7 +18,7 @@ App.Desc.skin = function(slave, descType) {
 		he, his, He, His
 	} = getPronouns(slave);
 
-	const skin = (slave.race === "catgirl") ? "fur" : "skin";
+	const skin = (slave.race === "catgirl") ? "fur" : "皮肤";
 
 	if (slave.fuckdoll > 0) {
 		r.push(`可见的${skin}小片区域`);
@@ -18,7 +26,7 @@ App.Desc.skin = function(slave, descType) {
 		r = r.concat(tanned());
 	} else if (V.seeNationality === 1) {
 		if (!slave.nationality) {
-			r.push(`Ethnically, ${he}'s`);
+			r.push(`从种族上看， ${he} 是`);
 		} else if (slave.nationality === "slave") {
 			r.push(`${He}做奴隶已经够久了，奴隶身份实际上就是${his}的国籍；从族裔上讲，${he}是`);
 		} else if (slave.nationality === "Stateless") {
@@ -32,15 +40,15 @@ App.Desc.skin = function(slave, descType) {
 		} else if (slave.nationality === "Vatican") {
 			r.push(`${He}原本<span class="nationality">来自梵蒂冈城；</span>从种族上看，${he}是`);
 		} else {
-			r.push(`${He}'s originally <span class="nationality">${slave.nationality};</span> ethnically, ${he}'s`);
+			r.push(`${He}'的最初<span class="nationality">${skinNatCn(slave.nationality)}；</span> 从种族上看， ${he} 是`);
 		}
-		r.push(`<span class="race">${slave.race},</span> and ${his} ${skin} is`);
+		r.push(`<span class="race">${skinRaceCn(slave.race)},</span> 和 ${his} 的${skin}是`);
 		r.push(...freckles(), ...tanned(), ...changedRace());
 	} else if (V.seeRace === 1) {
-		r.push(`Ethnically, ${he}'s <span class="race">${slave.race},</span> and ${his} ${skin} is`);
+		r.push(`从种族上看， ${he} 的<span class="race">${skinRaceCn(slave.race)},</span> 和 ${his} 的${skin}是`);
 		r.push(...freckles(), ...tanned(), ...changedRace());
 	} else {
-		r.push(`${His} ${skin} is`);
+		r.push(`${His} 的${skin}是`);
 		r = r.concat(freckles());
 		r = r.concat(tanned());
 	}
@@ -77,26 +85,26 @@ App.Desc.skin = function(slave, descType) {
 	function freckles() {
 		/** @type {Array<string>} */
 		const r = [];
-		if (slave.markings === "freckles" && slave.race === "catgirl") {
-			r.push(`${slave.skin}且斑点稀疏。`);
-		} else if (slave.markings === "freckles") {
-			r.push(`${slave.skin}且稀疏`);
+		if (slave.markings ==="freckles" && slave.race ==="catgirl") {
+			r.push(`${skinToneCn(slave.skin)}且斑点稀疏。`);
+		} else if (slave.markings ==="freckles") {
+			r.push(`${skinToneCn(slave.skin)}且稀疏`);
 			if (App.Medicine.Modification.naturalSkins.includes(slave.skin) && skinToneLevel(slave.skin).isBetween(5, 10) && (App.Data.misc.redheadColors.includes(slave.hColor))) {
 				r.push(`有雀斑，颇具吸引力。`);
 			} else {
-				r.push(`freckled.`);
+				r.push(`有雀斑的。`);
 			}
-		} else if (slave.markings === "heavily freckled" && slave.race === "catgirl") {
-			r.push(`${slave.skin}且布满斑点。`);
-		} else if (slave.markings === "heavily freckled") {
-			r.push(`${slave.skin}且浓密`);
+		} else if (slave.markings ==="heavily freckled" && slave.race ==="catgirl") {
+			r.push(`${skinToneCn(slave.skin)}且布满斑点。`);
+		} else if (slave.markings ==="heavily freckled") {
+			r.push(`${skinToneCn(slave.skin)}且浓密`);
 			if (App.Medicine.Modification.naturalSkins.includes(slave.skin) && skinToneLevel(slave.skin).isBetween(5, 10) && (App.Data.misc.redheadColors.includes(slave.hColor))) {
 				r.push(`有雀斑，颇具吸引力。`);
 			} else {
-				r.push(`freckled.`);
+				r.push(`有雀斑的。`);
 			}
 		} else {
-			r.push(`${slave.skin}.`);
+			r.push(`${skinToneCn(slave.skin)}.`);
 		}
 		return r;
 	}
@@ -107,14 +115,14 @@ App.Desc.skin = function(slave, descType) {
 	function tanned() {
 		/** @type {Array<string>} */
 		const r = [];
-		if (slave.skin === "sun tanned" || slave.skin === "spray tanned") {
+		if (slave.skin ==="sun tanned" || slave.skin ==="spray tanned") {
 			r.push(`${His} ${skin} 已经被`);
-			if (slave.skin === "sun tanned") {
+			if (slave.skin ==="sun tanned") {
 				r.push(`晒成自然健康的肤色。`);
-			} else if (slave.skin === "spray tanned") {
+			} else if (slave.skin ==="spray tanned") {
 				r.push(`皮肤晒得黝黑，妆容明显而俗艳。`);
 			} else {
-				r.push(`tanned.`);
+				r.push(`晒黑的。`);
 			}
 		}
 		return r;

@@ -70,7 +70,7 @@ App.Art.GenAI.Anima.StylePromptPart = class StylePromptPart extends App.Art.GenA
 			return parts;
 		}
 		// Anime/Hentai and Photorealistic share the documented negative
-		parts.push("最差质量、低质量、score_1、score_2、score_3、画师名");
+		parts.push("worst quality, low quality, score_1, score_2, score_3, artist name");
 		if (this.censored) {
 			parts.push("nsfw, nude");
 		} else {

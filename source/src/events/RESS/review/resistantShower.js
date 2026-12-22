@@ -130,7 +130,7 @@ App.Events.RESSResistantShower = class RESSResistantShower extends App.Events.Ba
 			} else if (eventSlave.sexualFlaw === "hates anal" && eventSlave.counter.anal > 0) {
 				r.push(Spoken(eventSlave, `"没什么特别的，${Master}。我只是很、很讨厌被人操屁股。"`));
 			} else if (eventSlave.sexualFlaw === "hates penetration" && eventSlave.counter.vaginal > 0) {
-				r.push(Spoken(eventSlave, `"没什么特别的，${Master}。我只是...恨被 fucking。"`));
+				r.push(Spoken(eventSlave, `没什么特别的，${Master}。我只是...恨被搞。`));
 			} else if (eventSlave.behavioralFlaw === "hates women") {
 				r.push(Spoken(eventSlave, `"对不起，${Master}。我只是很——很讨厌女孩。她们太恶心了。"`));
 			} else if (eventSlave.behavioralFlaw === "hates men") {

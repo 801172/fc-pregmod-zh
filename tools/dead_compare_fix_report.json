@@ -1,0 +1,23 @@
+{
+ "hits": 55,
+ "files": [
+  "src/art/genAI/illustriousPrompts/locationIllustriousPromptPart.js",
+  "src/art/genAI/prompts/locationPromptPart.js",
+  "src/art/vector/VectorArtJS.js",
+  "src/events/PE/concubineInterview.js"
+ ],
+ "reverted": [],
+ "mapping": {
+  "一套性感的服装": "a sexy outfit",
+  "性感珠宝": "sexy jewelry",
+  "哥特洛丽塔连衣裙": "a gothic lolita dress",
+  "一件奴隶长袍": "a slave robe",
+  "一条迷你裙": "a mini dress",
+  "一件侍女礼服": "a servant's dress",
+  "性感护士装": "sexy nurse costume",
+  "性感女仆装": "sexy maid costume",
+  "性感的职业装": "sexy business attire",
+  "一套兔女郎服装": "a bunny girl outfit",
+  "一套傻瓜装": "a silly outfit"
+ }
+}

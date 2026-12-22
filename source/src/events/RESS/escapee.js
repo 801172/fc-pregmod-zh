@@ -52,7 +52,7 @@ App.Events.RESSEscapee = class RESSEscapee extends App.Events.BaseEvent {
 		}
 
 		App.Events.addResponses(node, [
-			new App.Events.Result("Do nothing", nothing),
+			new App.Events.Result("什么都不做", nothing),
 			new App.Events.Result("只需把企图逃跑者关起来，防止日后再犯", confine),
 			new App.Events.Result("鞭打那个企图逃跑的人", flog),
 			...(V.seeExtreme === 1 ? [
@@ -94,7 +94,7 @@ App.Events.RESSEscapee = class RESSEscapee extends App.Events.BaseEvent {
 			t.push(`你下令将${eventSlave.slaveName}禁闭，直至另行通知。${eventSlave.slaveName}因${his}未能逃脱而<span class="hotpink">有些沮丧</span>。然而，你其他每一个尚未顺从你的奴隶，都因这次对逃跑企图的适度惩罚而略微<span class="orangered">更加相信你不会伤害他们</span>。`);
 
 			eventSlave.devotion += 4;
-			assignJob(eventSlave, "stay confined");
+			assignJob(eventSlave, "保持限制");
 			getSlaves().forEach(function(s) { if (s.devotion <= 20) { s.trust += 4; } });
 
 			return t;

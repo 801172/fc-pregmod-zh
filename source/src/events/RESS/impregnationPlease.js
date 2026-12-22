@@ -36,7 +36,7 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 		const isPregnantAndSuperfetation = (eventSlave.geneticQuirks.superfetation === 2 && eventSlave.pregKnown === 1);
 
 		let r = [];
-		r.push(`Taken by a mood,`);
+		r.push(`被情绪所控制，`);
 		r.push(contextualIntro(V.PC, eventSlave, true));
 		if (isPregnantAndSuperfetation) {
 			if (eventSlave.belly >= 750000) {
@@ -140,7 +140,7 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 				} else {
 					r.push(`pussylips`);
 				}
-				r.push(`for you.`);
+				r.push(`为你。`);
 			}
 			if (!canTalk(eventSlave)) {
 				r.push(`${He} 用手比划怀孕的样子`);
@@ -181,7 +181,7 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 			} else {
 				r.push(`pussylips`);
 			}
-			r.push(`for you.`);
+			r.push(`为你。`);
 			App.Events.addParagraph(node, r);
 			r = [];
 
@@ -241,18 +241,18 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 			r.push(`尽管有${himself}，当${he}感受到你的阴茎进入${his}时，${he}还是崩溃了`);
 			if (eventSlave.mpreg === 1) {
 				if (eventSlave.anus === 1) {
-					r.push(`deliciously tight`);
+					r.push(`美味地紧致`);
 				} else if (eventSlave.anus === 2) {
-					r.push(`well experienced`);
+					r.push(`经验丰富`);
 				} else {
 					r.push(`fucked-out`);
 				}
 				r.push(`臀部。`);
 			} else {
 				if (eventSlave.vagina === 1) {
-					r.push(`deliciously tight`);
+					r.push(`美味地紧致`);
 				} else if (eventSlave.vagina === 2) {
-					r.push(`well experienced`);
+					r.push(`经验丰富`);
 				} else {
 					r.push(`fucked-out`);
 				}
@@ -275,7 +275,7 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 				} else if (eventSlave.boobs < 600 && eventSlave.belly < 5000) {
 					r.push(`${his}小巧的乳房让${him}能紧贴着你依偎，面对面，而你则进入${him}。`);
 				} else if (eventSlave.boobs < 10000) {
-					r.push(`and ${his} big tits`);
+					r.push(`以及${his}大胸`);
 					if (eventSlave.bellyFluid >= 2000) {
 						r.push(`以及塞满${eventSlave.inflationType}的肚子`);
 					}
@@ -405,9 +405,9 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 			}
 			r.push(`你走过来跪下，将你的阴茎对准 ${his} 的入口。`);
 			if (eventSlave.vagina === 1) {
-				r.push(`deliciously tight`);
+				r.push(`美味地紧致`);
 			} else if (eventSlave.vagina === 2) {
-				r.push(`well experienced`);
+				r.push(`经验丰富`);
 			} else {
 				r.push(`fucked-out`);
 			}
@@ -417,7 +417,7 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 			}
 			r.push(`将你的龟头向下滑到${his}`);
 			if (eventSlave.anus === 1) {
-				r.push(`painfully inexperienced`);
+				r.push(`经验匮乏`);
 			} else if (eventSlave.anus === 2) {
 				r.push(`tight`);
 			} else {
@@ -501,13 +501,13 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 			if (V.PC.balls >= 30) {
 				r.push(`横跨${his}整个背部。`);
 			} else if (V.PC.balls >= 9) {
-				r.push(`across ${his} back.`);
+				r.push(`横跨${his}背部。`);
 			} else {
 				r.push(`横跨${his}下背部。`);
 			}
 			r.push(`${He}停止骑乘你并`);
 			if (canSee(eventSlave)) {
-				r.push(`stares at`);
+				r.push(`盯着`);
 			} else {
 				r.push(`faces`);
 			}
@@ -521,10 +521,10 @@ App.Events.RESSImpregnationPlease = class RESSImpregnationPlease extends App.Eve
 			r = [];
 			r.push(`你告诉${him}，${he}将会给所有人生孩子。${He}一脸困惑，直到你把${him}放到沙发上，双腿分开`);
 			if ((eventSlave.mpreg === 1 && eventSlave.chastityAnus) || eventSlave.chastityVagina) {
-				r.push(`and chastity removed`);
+				r.push(`并解除贞洁`);
 			}
 			r.push(r.pop() + `,`);
-			r.push(`and produce a large, soft injector full of fresh cum. At this ${he} giggles and thanks you; ${he} rapturously rubs ${his} ${belly} belly as you gently push the injector home. For the rest of the week, ${he} 早晚都会出现在你的办公室，接受你目前正榨取精液的每个奴隶的种子。 ${He} goes about ${his} other business with a <span class="devotion inc">deeply pleased</span> expression on ${his} face. Whenever ${he} has a spare moment ${he} 偷偷溜到乳品厂去拥抱那里的奴隶，或以其他方式向她们表达一点关爱。`);
+			r.push(`并制造出一个装满新鲜精液的大而柔软的注射器。这时${he}咯咯地笑了起来并感谢你；${he}狂喜地抚摸着${his} ${belly}的肚子，而你则轻轻地将注射器推入其中。在接下来的一周里，${he}早晚都会出现在你的办公室，接受你目前正在榨取精液的每个奴隶的种子。${He}则带着<span class="devotion inc">深深满意的</span>表情，继续处理${his}其他事务，${his}脸上满是喜悦。每当${he}有空闲时间时，${he}就会偷偷溜到乳品厂去拥抱那里的奴隶，或以其他方式向她们表达一点关爱。`);
 			eventSlave.devotion += 10;
 			if (cumSlaves().length > 0) {
 				tryKnockMeUp(eventSlave, 90, 2, cumSlaves().random());

@@ -43,7 +43,7 @@ App.Events.RESSObedientShemale = class RESSObedientShemale extends App.Events.Ba
 			} else if (eventSlave.piercing.lips.weight + eventSlave.piercing.tongue.weight > 2) {
 				t.push(`${He} 透过${his}满嘴的穿孔饰品温顺地乞求，`);
 			} else {
-				t.push(`${He} begs meekly,`);
+				t.push(`${He} 温柔地恳求，`);
 			}
 			t.push(`"${Spoken(eventSlave, `${Master}, 求求你，求求你，我可以摸摸自己吗？`)}"`);
 		} else {
@@ -53,7 +53,7 @@ App.Events.RESSObedientShemale = class RESSObedientShemale extends App.Events.Ba
 		t = [];
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Let ${him}`, permit),
+			new App.Events.Result(`让${him}`, permit),
 			new App.Events.Result(`训练 ${him} 成为一个技艺娴熟的肛交底`, bottom),
 			(eventSlave.fetish !== "buttslut" || eventSlave.fetishKnown !== 1) && eventSlave.prostate > 0
 				? new App.Events.Result(`训练${him}通过肛交达到高潮`, orgasm)
@@ -69,7 +69,7 @@ App.Events.RESSObedientShemale = class RESSObedientShemale extends App.Events.Ba
 			} else if (eventSlave.prostate > 0) {
 				t.push("将精液溅在沙发上");
 			} else {
-				t.push("shakes with release");
+				t.push("释放时颤抖");
 			}
 			t.push(`你的 ${PC.dick === 0 ? "strap-on" : "cock"} 在 ${his} 的臀部里抽送了几下之后。${His} ${anusDesc} 的屁股一阵痉挛，随着 ${his} 高潮${PC.dick !== 0 ? ", a wonderful sensation" : ""} 而收紧。你还没结束对 ${him} 的折腾，但 ${he} 慵懒地抚摸着 ${himself}，并且比 ${he} 以往任何时候都更享受这猛烈的肛交。${His} 对你的忠诚 <span class="hotpink">增加了。</span>`);
 			t.push(VCheck.Anal(eventSlave, 1));
@@ -81,7 +81,7 @@ App.Events.RESSObedientShemale = class RESSObedientShemale extends App.Events.Ba
 		function bottom() {
 			t = [];
 
-			t.push(`${He} 听从你的命令，让 ${his} ${hasBothArms(eventSlave) ? "hands" : "hand"} 远离 ${his} 的 dick，但无法掩饰 ${his} 的失望和沮丧。你密切注视着 ${him}，并每次机会都 buttfuck ${him}，教导 ${him} 更细致地接受 ${PC.dick === 0 ? "strap-on" : "dick"} 的 up the butt。你完全专注于自己的愉悦，教导 ${him} 如何使用 ${his} 的 ${anusDesc} anal ring 从 cocks 中提取高潮。这次经历对 ${him} 来说很难，但提高了 ${his} 的 anal 技能。`);
+			t.push(`${He}听从你的命令，让${his}${hasBothArms(eventSlave) ? "hands" : "hand"}远离${his}的dick，但无法掩饰${his}的失望和沮丧。你密切注视着${him}，并每次有机会都buttfuck${him}，教导${him}更细致地接受${PC.dick === 0 ? "strap-on" : "dick"}的up the butt。你完全专注于自己的愉悦，教导${him}如何使用${his}的${anusDesc}anal ring从cocks中提取高潮。这次经历对${him}来说很难，但提高了${his}的anal技能。`);
 			t.push(VCheck.Anal(eventSlave, 9));
 
 			slaveSkillIncrease('anal', eventSlave, 10);

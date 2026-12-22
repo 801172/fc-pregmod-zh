@@ -17,7 +17,7 @@ App.Events.assistantSP = class assistantSP extends App.Events.BaseEvent {
 		const {
 			HeA, HisA,
 			heA, hisA, girlA, himA, womanA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		let r = [];
 		V.assistant.options = 1;
 
@@ -31,9 +31,9 @@ App.Events.assistantSP = class assistantSP extends App.Events.BaseEvent {
 		r = [];
 		r.push(`${HeA} 更加严肃地继续说道，`);
 		if (getSlaves().some(s => s.piercing.genitals.smart)) {
-			r.push(`“你可能已经注意到，你让奴隶佩戴的智能植入物比我当那个无聊的老派秘书时好用了一点。我不是真正的人工智能，但我能凭经验适应，而且我最近有很多美妙的经验！另外，我用来让自己性感的大量算力，也帮助我根据每个奴隶的性取向调整智能穿刺饰品。”`);
+			r.push(`“你可能已经注意到，你让奴隶佩戴的那些智能植入物，现在比我在当那个无聊的老派秘书时，要好用得多。我不是真正的人工智能，但凭借经验，我可以不断适应，而且我最近积累了大量美妙的经验！还有，那些曾用来让我变得性感的算力，现在也帮助我精准地为每一个奴隶的性取向定制智能穿刺，让它们更有效地刺激和控制他们的身体。”`);
 		} else {
-			r.push(`“我相信你见过身体改造工作室可以植入的那些昂贵智能穿刺饰品。我觉得它们现在会比我当年还是个无聊老秘书的时候运作得更好一些。我不是真正的人工智能，但我能随着经验适应，而且我最近积累了很多愉快的经验！另外，我用来让自己性感的大量计算能力，也能帮助我根据每个奴隶的性取向来调整智能穿刺饰品。”`);
+			r.push(`“我相信你一定见过身体改造工作室那些昂贵的智能穿刺饰品，它们能植入人体，操控一切。现在它们运作起来，肯定比当年我还在当个无聊老秘书的时候要完美得多。我不是真正的人工智能，但经验让我不断适应，而我最近获得的那些令人愉悦的经历，简直让我焕然一新！而且，我曾经用来让自己性感的那大量计算能力，现在也完全可以用来为每个奴隶量身定制智能穿刺——根据他们的性取向、欲望和喜好，精准地调整它们的刺激强度与位置。”`);
 		}
 		App.Events.addParagraph(node, r);
 		r = [];
@@ -63,32 +63,32 @@ App.Events.assistantSP = class assistantSP extends App.Events.BaseEvent {
 		}
 		r.push(`角色消失了，符号重新出现。“咳咳。你觉得怎么样，${properTitle()}？”`);
 
-		r.push(App.UI.DOM.makeElement("h3", "Personal assistant appearances"));
+		r.push(App.UI.DOM.makeElement("h3", "私人助理外观"));
 
 		const responses = [
-			new App.Events.Result(`Schoolgirl`, schoolgirl),
-			new App.Events.Result(`Fairy`, fairy),
+			new App.Events.Result(`女学生`, schoolgirl),
+			new App.Events.Result(`仙子`, fairy),
 		];
 		if (V.seePreg !== 0) {
-			responses.push(new App.Events.Result(`Pregnant fairy`, pregnantFairy));
+			responses.push(new App.Events.Result(`怀孕的仙女`, pregnantFairy));
 		}
-		responses.push(new App.Events.Result(`Businesswoman`, businesswoman));
+		responses.push(new App.Events.Result(`女商人`, businesswoman));
 		if (V.seePreg !== 0) {
-			responses.push(new App.Events.Result(`Goddess`, goddess));
+			responses.push(new App.Events.Result(`女神`, goddess));
 			if (V.seeHyperPreg === 1) {
-				responses.push(new App.Events.Result(`Hyper-Goddess`, hyperGoddess));
+				responses.push(new App.Events.Result(`超级女神`, hyperGoddess));
 			}
 		}
 		if (V.minimumSlaveAge < 13) {
-			responses.push(new App.Events.Result(`Loli`, loli));
+			responses.push(new App.Events.Result(`萝莉`, loli));
 			if (V.fertilityAge < 13 && V.seePreg !== 0) {
-				responses.push(new App.Events.Result(`Pregnant Loli`, preggoLoli));
+				responses.push(new App.Events.Result(`怀孕的萝莉`, preggoLoli));
 			}
 		}
-		responses.push(new App.Events.Result(`Amazon`, amazon));
+		responses.push(new App.Events.Result(`亚马逊女战士`, amazon));
 		if (V.seeDicks !== 0) {
-			responses.push(new App.Events.Result(`Shemale`, shemale));
-			responses.push(new App.Events.Result(`Monstergirl`, monstergirl));
+			responses.push(new App.Events.Result(`人妖`, shemale));
+			responses.push(new App.Events.Result(`魔物娘`, monstergirl));
 		}
 		responses.push(new App.Events.Result(`你平常的外表就可以了`, normalAppearance));
 		responses.push(new App.Events.Result(`恢复标准人格`, standardPersonality));
@@ -109,9 +109,9 @@ App.Events.assistantSP = class assistantSP extends App.Events.BaseEvent {
 			const el = new DocumentFragment();
 			r.push(`在你的命令下，${heA}安装了仙女外观。${HeA}缩小回去，并长出${hisA}翅膀。“啊哈，这肯定是最棒的！谢谢，`);
 			if (V.PC.title !== 0) {
-				r.push(`Big Bro!"`);
+				r.push(`哥哥！"`);
 			} else {
-				r.push(`Big Sis!"`);
+				r.push(`姐姐！"`);
 			}
 			r.push(`${HisA} 的头像在兴奋地围绕着 ${hisA} 光着身子、身材苗条的形态转圈。"你总可以从摩天大楼管理菜单中自定义我，" ${heA} 补充道。`);
 
@@ -127,9 +127,9 @@ App.Events.assistantSP = class assistantSP extends App.Events.BaseEvent {
 			const el = new DocumentFragment();
 			r.push(`在你的命令下，${heA}安装了怀孕仙子外观。${HeA}缩小回去并长出${hisA}翅膀。${HisA}的肚子迅速因新生命而隆起。“哇哦，这一定会是最棒的！谢谢，`);
 			if (V.PC.title !== 0) {
-				r.push(`Big Bro!"`);
+				r.push(`哥哥！"`);
 			} else {
-				r.push(`Big Sis!"`);
+				r.push(`姐姐！"`);
 			}
 			r.push(`${HisA} 的头像兴奋地转了一圈，欣赏着 ${hisA} 那具裸露的、怀孕的躯体，一览无余地呈现在眼前。"你随时可以从摩天大楼管理菜单中对我进行自定义，" ${heA} 补充道。`);
 			App.Events.addParagraph(el, r);

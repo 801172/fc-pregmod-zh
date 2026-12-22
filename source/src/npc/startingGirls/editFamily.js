@@ -46,7 +46,7 @@ App.Intro.editFamily = function(slave, cheat) {
 			familyTable.append(relationshipType(notPlayer));
 			familyTable.append(rivalTarget(notPlayer));
 			familyTable.append(rivalryType(notPlayer));
-			App.UI.DOM.appendNewElement("h2", familyTable, "Family");
+			App.UI.DOM.appendNewElement("h2", familyTable, "家庭");
 		}
 		familyTable.append(summary());
 		familyTable.append(makeElWithID("dont-be-dumb"));
@@ -74,12 +74,12 @@ App.Intro.editFamily = function(slave, cheat) {
 	function relationshipType(slave) {
 		const el = new DocumentFragment();
 		const options = new App.UI.OptionsGroup();
-		const option = options.addOption("Relationship", "relationship", slave)
+		const option = options.addOption("关系", "relationship", slave)
 			.addValueList([
-				["Married to you", -3],
+				["与你结婚", -3],
 				["在情感上与你紧密相连", -2],
-				["Emotional slut", -1],
-				["None", 0],
+				["情感荡妇", -1],
+				["无", 0],
 			]);
 		const relation = getSlave(slave.relationshipTarget);
 		if (relation) {
@@ -110,7 +110,7 @@ App.Intro.editFamily = function(slave, cheat) {
 		} else {
 			div.append(`未找到${slave.slaveName}的关系目标“${slave.relationshipTarget}” `);
 		}
-		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("Change", () => {
+		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("更改", () => {
 			const linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
@@ -152,11 +152,11 @@ App.Intro.editFamily = function(slave, cheat) {
 		const el = new DocumentFragment();
 		const options = new App.UI.OptionsGroup();
 		if (slave.rivalry) {
-			options.addOption("Rivalry level", "rivalry", slave)
+			options.addOption("竞争等级", "rivalry", slave)
 				.addValueList([
-					[`Dislikes`, 1],
-					[`Rival of`, 2],
-					["Bitterly hates", 3],
+					[`厌恶`, 1],
+					[`竞争对手`, 2],
+					["痛恨", 3],
 				]);
 		}
 		el.append(options.render());
@@ -179,7 +179,7 @@ App.Intro.editFamily = function(slave, cheat) {
 			div.append(`${slave.slaveName}的棱角分明的腹肌不适地摩擦着${slave.rivalryTarget}修女服。`);
 		}
 
-		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("Change", () => {
+		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("更改", () => {
 			const linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
@@ -217,7 +217,7 @@ App.Intro.editFamily = function(slave, cheat) {
 			div.append(`${slave.slaveName}'s `);
 		}
 		div.append(`mother is `, parentName("mother"), `. `);
-		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("Change", () => {
+		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("更改", () => {
 			const linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
@@ -270,7 +270,7 @@ App.Intro.editFamily = function(slave, cheat) {
 			div.append(`${slave.slaveName}'s `);
 		}
 		div.append(`father is `, parentName("father"), `. `);
-		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("Change", () => {
+		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("更改", () => {
 			const linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
@@ -324,7 +324,7 @@ App.Intro.editFamily = function(slave, cheat) {
 		}
 
 		div.append(App.StartingGirls.listOfSlavesWithParent('mother', slave.mother), " ");
-		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("Change", () => {
+		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("更改", () => {
 			const linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
@@ -392,7 +392,7 @@ App.Intro.editFamily = function(slave, cheat) {
 
 		div.append(App.StartingGirls.listOfSlavesWithParent('father', slave.father), " ");
 
-		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("Change", () => {
+		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("更改", () => {
 			const linkArray = [];
 
 			linkArray.push(
@@ -455,7 +455,7 @@ App.Intro.editFamily = function(slave, cheat) {
 
 		div.append(motheredNames());
 
-		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("Change", () => {
+		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("更改", () => {
 			const linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
@@ -530,7 +530,7 @@ App.Intro.editFamily = function(slave, cheat) {
 
 		div.append(fatheredNames());
 
-		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("Change", () => {
+		const change = App.UI.DOM.makeElement("span", App.UI.DOM.link("更改", () => {
 			const linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
@@ -597,7 +597,7 @@ App.Intro.editFamily = function(slave, cheat) {
 		return App.UI.DOM.makeElement(
 			"div",
 			App.UI.DOM.link(
-				"Reset ALL PC Relatives",
+				"重置所有玩家角色亲属",
 				() => {
 					for (const s of getSlaves().values()) {
 						if (s.newGamePlus === 0) {

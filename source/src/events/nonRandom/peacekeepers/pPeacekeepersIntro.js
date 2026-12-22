@@ -23,7 +23,7 @@ App.Events.PPeacekeepersIntro = class PPeacekeepersIntro extends App.Events.Base
 		} else if (V.continent === "Eastern Europe") {
 			V.peacekeepers.generalName = generateSurname("Russian", "white", true) || "Lemons";
 		} else if (V.continent === "Southern Europe") {
-			V.peacekeepers.generalName = generateSurname("Italian", "southern european", true) || "Lemons";
+			V.peacekeepers.generalName = generateSurname("Italian", "南欧", true) || "Lemons";
 		} else if (V.continent === "Brazil") {
 			V.peacekeepers.generalName = generateSurname("Brazilian", "white", true) || "Lemons";
 		} else if (V.continent === "Japan") {
@@ -40,7 +40,7 @@ App.Events.PPeacekeepersIntro = class PPeacekeepersIntro extends App.Events.Base
 		r.push(`不过，那里仍有足够的武器和绝望的人，足以让匪盗和军阀割据或多或少无限期地持续下去。`);
 
 		App.Events.addParagraph(node, r);
-		App.Events.addParagraph(node, [`让这片地区退回霍布斯式的荒野，对你和自由城里的同僚来说也许不算太恼人，但对一个旧世界国家而言，家旁边变成这样可不是好事。而且仍有一些旧世界国家既有能力也有意愿投射力量。在一连串恶性事件之后，传言开始出现：这一带残存的最强大旧世界国家将派遣一支维和部队来稳定局势。这是个愤世嫉俗的时代，传言也始终只是传言，直到有一天${V.assistant.name}宣布你接到一位将级军官的临时来电。事实上，是${V.peacekeepers.generalName}将军。旧世界最具活力的军事领袖之一。`]);
+		App.Events.addParagraph(node, [`让这片地区退回霍布斯式的荒野，对你和自由城里的同僚来说也许不算太恼人，但对一个旧世界国家而言，家旁边变成这样可不是好事。而且仍有一些旧世界国家，既拥有投射力量的能力，也怀有强烈的意愿。在接连发生一系列令人作呕的恶性事件后，传言开始在暗处流传：这一带残存的最强大旧世界国家，将派遣一支维和部队前来稳定局势。这是一个充满讽刺与虚伪的时代，传言始终只是传言，直到某一天，${V.assistant.name}突然宣布你接到了一位将级军官的临时来电——是真正的将级军官，而不是什么戏子或冒牌货。事实上，来人正是${V.peacekeepers.generalName}将军。旧世界最具活力、最冷酷无情的军事领袖之一，他的名字在战场上如同刀锋般令人战栗。`]);
 		r = [];
 
 		r.push(`"再过几个小时，"将军说，"我的国家将宣布向你自由城市旁边的无政府地区派遣维和部队。" 这听起来应该像是一种威胁，但并非如此。将军的身体语言挺拔而军事化，但并不令人感到威胁。他继续说道："我想明确说明。我们打算稳定该地区。我们对你的自由城市没有敌意，我看不到我们的利益为何会冲突的理由。" 尽管他直接表达了这些话，但你却看不出他是在念稿。`);
@@ -53,7 +53,7 @@ App.Events.PPeacekeepersIntro = class PPeacekeepersIntro extends App.Events.Base
 		r.push(`他摊开双手。“我目前还没有什么可建议的。但如果我看到一个对双方都有利的机会，我可不想第一次找你就是为了谈这个。”`);
 
 		App.Events.addParagraph(node, r);
-		App.Events.addParagraph(node, [`他说话时，你和${V.assistant.name}暗中核实了他的说法。他似乎在说实话，而且他说得对，你的利益不会立刻受到影响。尽管如此，这是一个令人担忧的事态。${V.peacekeepers.generalName}将军将拥有数千名士兵和大量军事装备，由他干练地指挥，而且差不多就在自由城隔壁。他可能并不打算逾越其维和授权的界限，但这并不能保证他在国内的文职上级不会决定命令他这么做。更糟的是，自由城的政治几乎一致敌视旧世界强权；这会引发公众不满。另一方面，${V.peacekeepers.generalName}将军在这些艰难时期能够取得成功，很大程度上是因为他愿意变通规则。如果他看到有机会与一位雄心勃勃的生态建筑所有者合作以推进自己的目标，他很可能会抓住这个机会。`]);
+		App.Events.addParagraph(node, [`他说话时，你和${V.assistant.name}偷偷打量着他的表情、语气和每一个微小的肢体动作，试图确认他话语的真实性。他确实没有撒谎，你也得承认他说得没错，你的利益短期内确实不会直接受到影响。但即便如此，这仍是一个令人不安的发展。${V.peacekeepers.generalName}将军将掌握数千名士兵和大量军事装备，由他那精明干练的手下指挥，而且他的基地就在自由城的隔壁，几乎能随时调动。他或许不会越权，不会轻易打破维和任务的界限，但这并不代表他的那些文职上司——那些躲在办公室里的官僚们——不会突然心血来潮，下令让他采取行动。更糟糕的是，自由城的居民对旧世界的强权几乎毫无好感，一旦这个消息传开，势必激起民众的强烈不满，甚至引发骚乱。然而，另一方面，${V.peacekeepers.generalName}将军之所以能在这些动荡的年代中脱颖而出，很大程度上正是因为他在规则的边缘游走，甚至不惜踩过界。如果他发现眼前这位野心勃勃的生态建筑主人，恰好能成为他实现目标的工具，他恐怕不会犹豫太久——他一定会抓住这个机会，即使这意味着要踩着别人的脊背前行。`]);
 		App.Events.addResponses(node, [
 			new App.Events.Result(`告诉他你反对旧世界干涉自由城的势力范围`, disapprove),
 			new App.Events.Result(`礼貌回应，但不要让自己作出承诺`, noncommittal),
@@ -63,7 +63,7 @@ App.Events.PPeacekeepersIntro = class PPeacekeepersIntro extends App.Events.Base
 		function disapprove() {
 			V.peacekeepers.attitude -= 10;
 			repX(5000, "event");
-			return `你告诉他，你认为那片区域如今属于自由城的势力范围，并且你不赞成旧世界的干涉。“有意思，”他不置可否地说。“维持真正的势力范围需要真正的力量投射。你的自由城是否具备这一点，还有待观察。与此同时，我们会继续执行我们的任务。”他恭敬地微微点头，结束了通话。你直言捍卫自由城日益增长的影响力一事传开了，<span class="reputation inc">大大提升了你的声望。</span>`;
+			return `你告诉他，你认为那片区域如今已落入自由城的势力范围，而且你对旧世界的干涉行为深感不满。“有意思，”他冷淡地说道，嘴角微微上扬，仿佛在玩味你的态度。“维持真正的势力范围需要真正强大的力量投射，而你所谓的自由城，是否有这样的实力，还有待观察。”他停顿片刻，眼神中透出一丝轻蔑，“不过在那之前，我们还得继续完成我们的任务。”他微微点头，带着一丝讽刺的意味，随后挂断了通话。你那强硬捍卫自由城日益扩张的影响力之举迅速传开， <span class="reputation inc">令你的声望大幅提升，甚至在某些圈子中，你被视作一个真正不可忽视的存在。</span>`;
 		}
 
 		function noncommittal() {
@@ -72,7 +72,7 @@ App.Events.PPeacekeepersIntro = class PPeacekeepersIntro extends App.Events.Base
 
 		function agree() {
 			V.peacekeepers.attitude += 5;
-			return `你立即把关于该地区的情报档案转发给他，只略去了最敏感的条目。看到数据通过链接传来，他的眼睛微微睁大。还没等他道谢，你就祝愿他的任务圆满成功，并表示愿意今后合作，促进整个地区的稳定与繁荣。他恢复镇定，表达了感谢，但没有把话说得太满。`;
+			return `你立刻将那份关于该地区的情报档案发送给他，只隐去了最敏感的部分。当他看到数据通过链接不断涌入时，眼睛微微睁大，瞳孔中闪过一丝震惊。他还未开口道谢，你就送上诚挚的祝愿，希望他的任务能圆满成功，同时暗示你愿意在将来合作，共同推动整个地区的稳定与繁荣。他迅速调整情绪，勉强恢复了冷静，嘴上说着感谢，但语气中透着防备，显然不愿轻易承诺任何事。`;
 		}
 	}
 };

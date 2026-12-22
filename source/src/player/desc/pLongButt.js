@@ -145,7 +145,7 @@ App.Desc.Player.butt = function(PC = V.PC) {
 		} else if (PC.butt <= 14) {
 			r.push(`一个<span class="orange">非人般巨大的臀部`);
 			if (implantRatio >= 0.90) {
-				r.push(`</span> 那显然是一对 ${PC.buttImplantType === "string" ? "engorged" : "oversized"} ${implantType} 植入物。无论你摆什么姿势，都像是有人把两个充气过度的沙滩球硬塞进了你的臀部。你需要定制衣物，任何比你自己更窄的地方都挤不进去，但不可否认，你动起来时那摇摆十分诱人。`);
+				r.push(`</span> 那显然是一对 ${PC.buttImplantType === "string" ? "engorged" : "oversized"} ${implantType} 植入物。无论你摆出什么姿势，都像是有人把两个过度充气的沙滩球强行塞进了你的屁股夹缝里，鼓胀得几乎要从皮肤里爆出来。你必须定制衣服，任何比你身体更窄的衣物都无法容纳它们，但无可否认，当你走路时，那对硕大柔软的肉球在你臀部之间摇晃摩擦，散发出令人垂涎的诱惑，每一次摆动都像是在向人展示那丰盈的肉感。`);
 			} else if (implantRatio >= 0.75) {
 				r.push(r.pop() + `;</span> with your ${PC.buttImplantType === "string" ? "engorged" : "oversized"} ${implantType} implants, it explodes outwards, artificially enticing, no matter your position. It sways hypnotically with your movements, requires custom clothing, and prevents you from squeezing into places narrower than yourself.`);
 			} else if (implantRatio >= 0.50) {
@@ -407,7 +407,7 @@ App.Desc.Player.butt = function(PC = V.PC) {
 				if (canGetPregnant(PC)) {
 					r.push(`此时你的身体只是在白白浪费卵子；除非你让自己怀孕，否则在你意识到之前就会绝经。`);
 				} else if (PC.preg > 0 && PC.pregKnown && V.dangerousPregnancy === 1) {
-					r.push(`根据数据，你不可能早产。`);
+					r.push(`根据数据，你不可能提前分娩。`);
 				}
 			}
 			if (PC.ovaImplant !== 0) {

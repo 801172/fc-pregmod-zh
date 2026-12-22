@@ -67,7 +67,7 @@ App.UI.SlaveInteract.mainPage = function(slaveID) {
 		}
 	}
 
-	App.UI.StoryCaption.encyclopedia = either("Costs Summary", "Disease in the Free Cities", "Drugs and Their Effects", "From Rebellious to Devoted", "Gender", "Modern Anal", "Nymphomania", "Slave Couture");
+	App.UI.StoryCaption.encyclopedia = either("费用摘要", "自由之城的疾病", "药物及其效果", "从叛逆到忠诚", "Gender", "现代肛门", "Nymphomania", "奴隶时尚");
 	if (slave.dick > 0) {
 		App.UI.StoryCaption.encyclopedia = "Gender";
 	}
@@ -85,52 +85,57 @@ App.UI.SlaveInteract.mainPage = function(slaveID) {
 	/** @type {Array<siCategory>} */
 	const tabs = [
 		{
-			title: "Description",
+			title: "描述",
 			id: "description",
 			get node() { return App.UI.SlaveInteract.description(slave); }
 		},
 		{
-			title: "Modify",
+			title: "改造",
 			id: "modify",
 			get node() { return App.UI.SlaveInteract.modify(slave); }
 		},
 		{
-			title: "Work",
+			title: "工作",
 			id: "work",
 			get node() { return App.UI.SlaveInteract.work(slave, refresh); }
 		},
 		{
-			title: "Appearance",
+			title: "外观",
 			id: "appearance",
 			get node() { return App.UI.SlaveInteract.wardrobe(slave, refresh); }
 		},
 		{
-			title: "Physical Regimen",
+			title: "身体调理",
 			id: "physical-regimen",
 			get node() { return App.UI.SlaveInteract.physicalRegimen(slave, refresh); }
 		},
 		{
-			title: "Rules",
+			title: "规则",
 			id: "rules",
 			get node() { return App.UI.SlaveInteract.rules(slave, refresh); }
 		},
 		{
-			title: "Classification",
+			title: "分类",
 			id: "quick-labels",
 			get node() { return App.UI.SlaveInteract.slaveLabels(slave, refresh); }
 		},
 		{
-			title: "Records",
+			title: "信仰",
+			id: "religion-tab",
+			get node() { return App.UI.SlaveInteract.religion(slave, refresh); }
+		},
+		{
+			title: "记录",
 			id: "records",
 			get node() { return App.UI.SlaveInteract.records(slave, refresh); }
 		},
 		{
-			title: "Customize",
+			title: "自定义",
 			id: "customize",
 			get node() { return App.UI.SlaveInteract.custom(slave, refresh); }
 		},
 		{
-			title: "Family",
+			title: "家庭",
 			id: "family-tab",
 			get node() { return App.UI.SlaveInteract.family(slave); }
 		}
@@ -138,7 +143,7 @@ App.UI.SlaveInteract.mainPage = function(slaveID) {
 
 	if (V.aiChat === 1) {
 		tabs.push({
-			title: "Chat",
+			title: "聊天",
 			id: "chat-tab",
 			get node() { return App.UI.SlaveInteract.chat(slave); }
 		});

@@ -40,7 +40,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 
 	function intro() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h1", el, "Body Modification Studio");
+		App.UI.DOM.appendNewElement("h1", el, "身体改造工作室");
 		App.UI.DOM.appendNewElement("div", el, `${SlaveFullName(slave)}被绑在你身体改造工作室的桌子上。${He}完全任你摆布。`, "scene-intro");
 		return el;
 	}
@@ -60,7 +60,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 						r.push(`${he} 必须经由${himself}来感受`);
 					}
 				}
-				r.push(`${his} new appearance.`);
+				r.push(`${his} 新外观。`);
 			}
 			if (brandApplied) {
 				r.push(`烧焦的肉体气味弥漫在空气中。被烙上 <span class="health dec"> 的印记让 ${his} 的健康稍微受到了伤害。</span>`);
@@ -85,13 +85,13 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 						default:
 							r.push(`让全身留下疤痕的最佳办法，是用一把传统的好鞭子。${His}的身体满是交错纵横的`);
 							if (hasAnyNaturalLimbs(slave)) {
-								r.push(`lines, and ${his} `);
+								r.push(`线条，以及 ${his} `);
 								if (getLimbCount(slave, piercingLevel) > 1) {
 									r.push(`四肢在束缚中剧烈扭曲，以至于它们也`);
 								} else {
 									r.push(`唯一的一条肢体在束缚中剧烈扭动，以至于它也已经`);
 								}
-								r.push(`become scarred.`);
+								r.push(`变得布满伤疤。`);
 							} else {
 								r.push(`lines.`);
 							}
@@ -165,7 +165,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 						} else {
 							r.push(`${He}对${him}被你弄成这副淫荡模样感到震惊。然而，${he}对你的意志如此顺从，以至于${he}<span class="hotpink">接受</span>奴隶`);
 							if (canSee(slave)) {
-								r.push(`in the mirror`);
+								r.push(`在镜子中`);
 							} else {
 								r.push(`${he} pictures`);
 							}
@@ -202,7 +202,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		let r = [];
 		const piercingLocations = Object.keys(App.Data.Piercings);
 		// DESCRIPTIONS
-		App.UI.DOM.appendNewElement("h2", el, "Piercings");
+		App.UI.DOM.appendNewElement("h2", el, "穿孔");
 
 		let pierced = false;
 		let options = new App.UI.OptionsGroup();
@@ -213,7 +213,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 					option.addValue("默认值", "")
 						.showTextBox({large:true});
 				} else {
-					option.addValue("Edit", " ")
+					option.addValue("编辑", " ")
 						.addComment(App.Desc.piercing(slave, piercing));
 				}
 				pierced = true;
@@ -226,14 +226,14 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		}
 
 		if (pierced) {
-			App.UI.DOM.appendNewElement("div", el, `编写自定义内容时的提醒：奴隶代词通常使用阳性形式，并以“$”开头。文本中的“$His earlobes”会变成“Her earlobes”。`, "note");
+			App.UI.DOM.appendNewElement("div", el, `编写自定义内容时的提醒：奴隶代词通常使用阳性形式，并以“$”开头。文本中的“$His 耳垂”会变成“Her 耳垂”。`, "note");
 		} else {
 			options.addComment(`${His}光滑的${slave.skin}皮肤上完全没有穿孔。`);
 		}
 		el.append(options.render());
 
 		// Apply piercings
-		r.push(`Choose piercing style:`);
+		r.push(`选择穿刺风格：`);
 		const piercingLevelNames = new Map([
 			["Remove", 0],
 			["Light", 1],
@@ -242,7 +242,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		let linkArray = [];
 		for (const [title, num] of piercingLevelNames) {
 			if (piercingLevel === num) {
-				linkArray.push(App.UI.DOM.disabledLink(title, ["Currently selected"]));
+				linkArray.push(App.UI.DOM.disabledLink(title, ["当前选中"]));
 			} else {
 				linkArray.push(
 					App.UI.DOM.link(
@@ -277,17 +277,17 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		}
 
 		if (piercingLevel === 0) {
-			r.push(`Remove piercings from:`);
+			r.push(`从以下部位移除穿刺：`);
 		} else if (piercingLevel === 1) {
-			r.push(`Lightly pierce ${his}:`);
+			r.push(`轻度穿刺${his}：`);
 		} else if (piercingLevel === 2) {
-			r.push(`Heavily pierce ${his}:`);
+			r.push(`重度穿刺${his}：`);
 		}
 		// Entire body
 		linkArray = [];
 		linkArray.push(
 			App.UI.DOM.link(
-				"Entire body",
+				"全身",
 				() => {
 					for (const location of validPiercingLocations) {
 						if (slave.piercing[location].weight !== piercingLevel) {
@@ -326,8 +326,8 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		options = new App.UI.OptionsGroup();
 		if (slave.piercing.genitals.weight) {
 			options.addOption(`智能振动器用于${his}的生殖器穿刺`, "smart", slave.piercing.genitals)
-				.addValue("Installed", true).on().addCallback(() => billSP())
-				.addValue("Empty", false).off();
+				.addValue("已安装", true).on().addCallback(() => billSP())
+				.addValue("空", false).off();
 		}
 		el.append(options.render());
 		return el;
@@ -341,9 +341,9 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			["shoulder", "shoulders"],
 			["lips", "lips"],
 			["breast", "boobs"],
-			["upper arm", "arms"],
+			["上臂", "arms"],
 			["back", "back"],
-			["lower back", "stamp"],
+			["下背部", "stamp"],
 			["buttock", "butt"],
 			["vagina", "vagina"],
 			["dick", "dick"],
@@ -351,7 +351,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			["leg", "legs"]
 		]);
 		// DESCRIPTIONS
-		App.UI.DOM.appendNewElement("h2", el, "Tattoos");
+		App.UI.DOM.appendNewElement("h2", el, "纹身");
 
 		for (let name of tattooLocations.keys()) {
 			name = (name === "leg") ? "thigh" : name; // Leg/thigh is a weird naming exception for now.
@@ -372,23 +372,23 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		// Apply tattoos
 		r.push(`选择纹身风格：`);
 		const tattooChoiceNames = new Set([
-			"tribal patterns",
+			"部落图案",
 			"flowers",
 			"counting",
 			"advertisements",
-			"rude words",
+			"粗俗的词语",
 			"degradation",
-			"Asian art",
+			"亚洲艺术",
 			"scenes",
-			"bovine patterns",
-			"permanent makeup",
+			"牛的图案",
+			"纹身",
 			"sacrilege",
 			"sacrament",
 			"possessive",
 			"paternalist",
 		]);
 		if (slave.vaginaTat === 0) {
-			tattooChoiceNames.add("lewd crest");
+			tattooChoiceNames.add("露骨纹章");
 		}
 		if (slave.anusTat === 0) {
 			tattooChoiceNames.add("bleached");
@@ -397,7 +397,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		let linkArray = [];
 		for (const style of sortedTattooChoiceNames) {
 			if (tattooChoice === style) {
-				linkArray.push(App.UI.DOM.disabledLink(capFirstChar(style), ["Currently selected"]));
+				linkArray.push(App.UI.DOM.disabledLink(capFirstChar(style), ["当前选中"]));
 			} else {
 				linkArray.push(
 					App.UI.DOM.link(
@@ -413,7 +413,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		if (!noTats) {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Remove a tattoo",
+					"移除纹身",
 					() => {
 						tattooChoice = 0;
 						refresh();
@@ -436,7 +436,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		} else {
 			validTattooLocations = Array.from(tattooLocations.keys());
 			if (!hasAnyNaturalArms(slave)) {
-				removeTattooLocation("upper arm");
+				removeTattooLocation("上臂");
 			}
 			if (!hasAnyNaturalArms(slave)) {
 				removeTattooLocation("thigh");
@@ -472,7 +472,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		if (tattooChoice !== undefined && validTattooLocations.length > 1) {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Entire body",
+					"全身",
 					() => {
 						for (const location of validTattooLocations) {
 							if (slave[`${location}tattoo`] !== tattooChoice) {
@@ -513,9 +513,9 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		), ['indent']);
 		if (V.cheatMode && cheat) { // check both cheat gates so it does not show in SG.
 			const options = new App.UI.OptionsGroup();
-			options.addOption("Breeding mark", "breedingMark", slave)
-				.addValue("On", 1).on()
-				.addValue("Off", 0).off();
+			options.addOption("繁殖印记", "breedingMark", slave)
+				.addValue("开", 1).on()
+				.addValue("关闭", 0).off();
 			el.append(options.render());
 		}
 		el.append(customEl);
@@ -524,7 +524,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 
 		function applyTat(location, style) {
 			modReaction += App.Medicine.Modification.setTattoo(slave, tattooLocations.get(location), style, cheat);
-			if (!["flowers", "paternalist", "tribal patterns", 0].includes(style)) {
+			if (!["flowers", "paternalist", "部落图案", 0].includes(style)) {
 				degradation += 1;
 			}
 		}
@@ -537,7 +537,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			if (slave.anusTat === "bleached") {
 				linkArray.push(
 					App.UI.DOM.link(
-						"Unbleach anus",
+						"取消肛门漂白",
 						() => {
 							tattooChoice = 0;
 							modReaction += App.Medicine.Modification.setTattoo(slave, "anus", tattooChoice, cheat);
@@ -561,7 +561,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 				r.push(`${His}的肚脐上纹着${slave.bellyTat}。`);
 				linkArray.push(
 					App.UI.DOM.link(
-						"Remove tattoos",
+						"移除纹身",
 						() => {
 							tattooChoice = 0;
 							modReaction += App.Medicine.Modification.setTattoo(slave, "belly", tattooChoice, cheat);
@@ -608,7 +608,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 				r.push(`让${him}每次${he}分娩时都接受纹身。`);
 				linkArray.push(
 					App.UI.DOM.link(
-						"Begin keeping track",
+						"开始记录",
 						() => {
 							slave.birthsTat = 0;
 							refresh();
@@ -629,7 +629,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 					}
 					linkArray.push(
 						App.UI.DOM.link(
-							"Remove tattoos",
+							"移除纹身",
 							() => {
 								slave.birthsTat = -1;
 								billMod();
@@ -642,7 +642,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 						r.push(`${He} 有一个婴儿形状的临时纹身，装饰着${his}的腹部。`);
 						linkArray.push(
 							App.UI.DOM.link(
-								"Remove it",
+								"移除",
 								() => {
 									slave.birthsTat = -1;
 									refresh();
@@ -675,7 +675,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 					);
 				}
 				if (slave.birthsTat > 1) {
-					r.push(`Remove some marks:`);
+					r.push(`移除一些痕迹：`);
 					r.push(
 						App.UI.DOM.makeTextBox(
 							0,
@@ -702,7 +702,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 				r.push(`让${him}为${he}的每次堕胎或流产纹一个纹身。`);
 				linkArray.push(
 					App.UI.DOM.link(
-						"Begin keeping track",
+						"开始记录",
 						() => {
 							slave.abortionTat = 0;
 							refresh();
@@ -718,7 +718,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 					}
 					linkArray.push(
 						App.UI.DOM.link(
-							"Remove tattoos",
+							"移除纹身",
 							() => {
 								slave.abortionTat = -1;
 								billMod();
@@ -731,7 +731,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 						r.push(`${He} 有一个婴儿形状的临时纹身，装饰着${his}的腹部。`);
 						linkArray.push(
 							App.UI.DOM.link(
-								"Remove it",
+								"移除",
 								() => {
 									slave.abortionTat = -1;
 									refresh();
@@ -764,7 +764,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 					);
 				}
 				if (slave.abortionTat > 1) {
-					r.push(`Remove some marks:`);
+					r.push(`移除一些痕迹：`);
 					r.push(
 						App.UI.DOM.makeTextBox(
 							0,
@@ -790,7 +790,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 
 		function customTats() {
 			const frag = new DocumentFragment();
-			App.UI.DOM.appendNewElement("h3", frag, "Custom Tattoos");
+			App.UI.DOM.appendNewElement("h3", frag, "自定义纹身");
 			const r = [];
 			for (const location of validTattooLocations) {
 				const varName = tattooLocations.get(location);
@@ -811,7 +811,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 				}
 			}
 
-			r.push(App.UI.DOM.makeElement("div", `Custom: `));
+			r.push(App.UI.DOM.makeElement("div", `自定义：`));
 			r.push(
 				App.UI.DOM.makeElement(
 					"div",
@@ -829,7 +829,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			if (slave.custom.tattoo !== "") {
 				frag.append(
 					App.UI.DOM.link(
-						"Remove custom Tattoo",
+						"移除自定义纹身",
 						() => {
 							slave.custom.tattoo = "";
 							billMod();
@@ -854,7 +854,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			r.push(`${He}的${his}下腹有一处精致的纹身，暗示${he}天生就是用来生育的。`);
 			r.push(
 				App.UI.DOM.link(
-					"Remove it",
+					"移除",
 					() => {
 						slave.breedingMark = 0;
 						refresh();
@@ -868,7 +868,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 
 	function scar() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", el, "Scars");
+		App.UI.DOM.appendNewElement("h2", el, "疤痕");
 		let r = [];
 		const bodyPartData = App.Data.Slave.body.get(V.scarTarget.local);
 
@@ -877,7 +877,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			scarDiv.append(`${His} ${scarLocation}上标有${App.Desc.expandScarString(slave, scarLocation)}： `);
 			scarDiv.append(
 				App.UI.DOM.link(
-					"Remove Scar",
+					"移除疤痕",
 					() => {
 						scarApplied = false;
 						App.Medicine.Modification.removeAllScars(slave, scarLocation);
@@ -915,7 +915,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			}
 			r.push(
 				App.UI.DOM.link(
-					"Scar",
+					"疤痕",
 					() => {
 						let scarArray;
 						if (V.scarTarget.local === "entire body" && V.scarDesign.local.includes("whip")) {
@@ -924,8 +924,8 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 						} else {
 							// Normal entire body scarring
 							if (V.scarTarget.local === "entire body") {
-								scarArray = ["left breast", "right breast", "back", "lower back", "left buttock",
-									"right buttock", "left upper arm", "right upper arm", "left thigh", "right thigh"];
+								scarArray = ["左胸", "右胸", "back", "下背部", "左臀部",
+									"右臀部", "左上臂", "右上臂", "左大腿", "右大腿"];
 							} else { // Single scar
 								scarArray = [V.scarTarget.local];
 							}
@@ -954,7 +954,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		let div = document.createElement('div');
 		const bodyPartData = App.Data.Slave.body.get(V.brandTarget.local);
 
-		App.UI.DOM.appendNewElement("h2", el, "Branding");
+		App.UI.DOM.appendNewElement("h2", el, "烙印");
 
 		const brands = App.Medicine.Modification.brandRecord(slave);
 		for (const brandPlace in brands) {
@@ -963,15 +963,15 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			if (brands[brandPlace] === V.brandDesign.official) {
 				div.append(`, your `);
 				if (disableLinks) {
-					div.append("official brand");
+					div.append("官方烙印");
 				} else {
-					div.append(App.UI.DOM.passageLink("official brand", "Universal Rules"));
+					div.append(App.UI.DOM.passageLink("官方烙印", "Universal Rules"));
 				}
 			}
 			div.append(": ");
 			div.append(
 				App.UI.DOM.link(
-					"Remove Brand",
+					"移除烙印",
 					() => {
 						if (!cheat) {
 							brandApplied = false;
@@ -992,11 +992,11 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 
 		if (!(Object.values(brands).includes(V.brandDesign.official)) && !cheat) {
 			div = document.createElement('div');
-			div.append(`${He} lacks your `);
+			div.append(`${He}缺少你的 `);
 			if (disableLinks) {
-				div.append("official brand");
+				div.append("官方烙印");
 			} else {
-				div.append(App.UI.DOM.passageLink("official brand", "Universal Rules"));
+				div.append(App.UI.DOM.passageLink("官方烙印", "Universal Rules"));
 			}
 			div.append(`, ${V.brandDesign.official}.`);
 			p.append(div);
@@ -1015,7 +1015,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 		} else {
 			p.append(
 				App.UI.DOM.link(
-					"Brand",
+					"烙印",
 					() => {
 						if (!cheat) {
 							brandApplied = true;
@@ -1029,7 +1029,7 @@ App.UI.bodyModification = function(slave, cheat = false, disableLinks = false) {
 			);
 			p.append(`和${V.brandDesign.local}一起在${V.brandTarget.local}上`);
 			if (brands[V.brandTarget.local]) {
-				p.append(`, covering the "${brands[V.brandTarget.local]}" that is already there? `);
+				p.append(`，覆盖已有的"${brands[V.brandTarget.local]}"？ `);
 			} else {
 				p.append(`. `);
 			}
@@ -1163,7 +1163,7 @@ App.UI.brandSelect = function(category, slave, cheat = false) {
 	function check(brand) {
 		switch (brand) {
 			case "a big helping of your favorite food":
-				return "a big helping of " + V.PC.refreshment;
+				return "一大份 " + V.PC.refreshment;
 			default:
 				return brand;
 		}
@@ -1203,7 +1203,7 @@ App.UI.scarSelect = function(category, slave, cheat = false) {
 	App.Events.addNode(el, r, "div");
 
 	r = [];
-	r.push(`Or design your own:`);
+	r.push(`或者自定义设计：`);
 	r.push(
 		App.UI.DOM.makeTextBox(
 			V.scarDesign.local,
@@ -1289,12 +1289,12 @@ App.UI.bodyPartSelector = function(variable, property, selector) {
 				App.UI.reload();
 			}));
 		}
-		App.UI.DOM.appendNewElement("div", el, "Side: ", "indent")
+		App.UI.DOM.appendNewElement("div", el, "侧：", "indent")
 			.append(App.UI.DOM.generateLinksStrip(linkArray));
 	}
 
 	let div = document.createElement('div');
-	div.append(`Or a custom site: `);
+	div.append(`或自定义站点： `);
 	div.append(
 		App.UI.DOM.makeTextBox(
 			variable[property],

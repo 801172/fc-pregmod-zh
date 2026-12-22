@@ -83,11 +83,11 @@ App.Events.RESSNotMyName = class RESSNotMyName extends App.Events.BaseEvent {
 			}
 			r.push(`into ${his}`);
 			if (eventSlave.anus === 1) {
-				r.push(`poor little anus,`);
+				r.push(`可怜的小肛门，`);
 			} else if (eventSlave.anus === 2) {
-				r.push(`whore's butt,`);
+				r.push(`妓女的屁股，`);
 			} else {
-				r.push(`gaping rear end,`);
+				r.push(`张开的屁股，`);
 			}
 			r.push(`但${his}真正的剧痛始于你将${his} ${arms}置于无法挣脱的关节锁中并稍稍施压。这不会损伤${him}，但轻易就能造成${he}无法承受的疼痛。${He}在${his}的束缚中扭来扭去，尖叫着，并用${his}的肛环不由自主地把你夹得很舒服。你要求${him}背诵连祷文`,
 				Spoken(eventSlave, `“我叫${slaveName}！”，`),
@@ -110,11 +110,11 @@ App.Events.RESSNotMyName = class RESSNotMyName extends App.Events.BaseEvent {
 
 		function humiliate() {
 			r = [];
-			r.push(`You calmly and charitably tell ${him} that that's acceptable; ${he} can be ${eventSlave.birthName} again. ${He} 有头脑感到担忧，并且 ${he} soon finds that ${his} fears are not unjustified. You bring ${him} out to`);
+			r.push(`你平静而慷慨地告诉${him}，这是可以接受的；${he}可以再次成为${eventSlave.birthName}。${He}有头脑感到担忧，并且${he}很快发现${his}的恐惧是不无根据的。你带${him}出去`);
 			if (V.club) {
 				r.push(V.clubName);
 			} else {
-				r.push(`a public club,`);
+				r.push(`一个公共俱乐部，`);
 			}
 			r.push(
 				`并平静地解释说，${he}有两个选择：${he}要么向陌生人介绍${himself}的姓名，并为他们免费口交，要么${he}被鞭打，直到${he}向陌生人介绍${himself}的姓名并为他们免费口交。${His}的嘴唇微微颤抖，但${he}还是踉跄着走向附近一群当地名流，犹豫地呜咽道，`,
@@ -159,8 +159,8 @@ App.Events.RESSNotMyName = class RESSNotMyName extends App.Events.BaseEvent {
 			} else {
 				r.push(`${His} 瘦弱的身形让把 ${him} 关进街机厅变得轻而易举。`);
 			}
-			r.push(`After ${he}'被妥善禁锢后，唯一能表明 ${his} discomfiture is a slight movement of ${his} ${eventSlave.skin} butt as ${he} wriggles desperately against ${his} restraints.`);
-			assignJob(eventSlave, "被关在拱廊里");
+			r.push(`在${he}被妥善禁锢后，唯一能表明${his}不安的是${his} ${eventSlave.skin}臀部的一点轻微移动，因为${he}正拼命地挣扎着对抗${his}的束缚。`);
+			assignJob(eventSlave, "be confined in the arcade");
 			eventSlave.sentence = 4;
 			return r;
 		}

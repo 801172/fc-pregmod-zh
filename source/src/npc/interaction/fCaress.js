@@ -57,7 +57,7 @@ App.Interact.fCaress = function(slave) {
 		const text = [];
 
 		if (slave.fetish === Fetish.MINDBROKEN && slave.relationship !== -3) {
-			text.push(`${He} 机械地服从。${He} 记得当 getWrittenTitle(slave) 的命令没有被遵守时，会有惩罚。`);
+			text.push(`${He} 机械地服从。${He} 记得当奴隶的书面头衔命令没有被遵守时，会有惩罚。`);
 		} else if (slave.relationship === -2) {
 			text.push(`${He}急切地照做，很高兴能靠近${his}渴望的对象。等${he}靠近后，你用手掌捧住${his}的脸，深情地凝视`);
 

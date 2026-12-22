@@ -15,7 +15,7 @@ App.UI.FireBase = function() {
 		node.append(
 			`${V.arcologies[0].name} 的火力基地 `,
 			App.UI.DOM.makeTextBox(V.SF.Lower, str => { V.SF.Lower = str; }),
-			`位于下层，占用了不需要的仓库空间。普通市民无法进入，但你的私人电梯有直达服务。当你走出电梯时，两名身穿战斗装甲、守着入口检查站的士兵先是一紧，随后认出他们的元帅，便退到一旁利落地敬礼。`
+			`位于下层，占据着废弃的仓库空间。普通市民无法进入，但你的私人电梯可以直接抵达。当你走出电梯时，两名身穿厚重战斗装甲、守在入口检查站的士兵先是一僵，随后认出他们的元帅，立刻退到一旁，以锋利的军礼向你低头致敬。`
 		);
 	}
 
@@ -102,9 +102,9 @@ App.UI.FireBase = function() {
 		App.Events.addParagraph(node, ["部队堕落度衡量部队士兵的残忍与冷漠程度。这会影响贸易、部队的声誉，以及在某些情况下的行事方式。数值越低，结果越理想。"]);
 
 		if (V.SF.MercCon.CanAttend === 0 || V.SF.MercCon.History >= 1 && repeatTrigger) {
-			r.push(`她的表情变了，似乎有什么触发了她的记忆。"在我们开始之前，${isBrazen ? `${properTitle()}` : 'boss'},`);
+			r.push(`她的表情变了，似乎有什么触发了她的记忆。"在我们开始之前，${isBrazen ?`${properTitle()}` : 'boss'},`);
 			if (V.SF.MercCon.CanAttend === 0) {
-				r.push(`在我还是雇佣兵的时候，我和几个老朋友每隔几个月就会有一次聚会。喝酒、做爱、吸毒……还有点扑克。它最终发展成了一整件事，现在我们带来最新的玩具来展示，也许通过出售设计图赚点钱。我希望继续参加，为了怀念旧时光。"`);
+				r.push(`在我还是雇佣兵的时候，我和几个老朋友每隔几个月就会聚一聚。我们喝酒、做爱、吸毒……还有点扑克。后来这逐渐演变成了一件大事，现在我们带来最新的玩具来炫耀，也许还能靠卖设计图赚点钱。我真的希望能继续参加，为了怀念旧时光。"`);
 			} else if (V.SF.MercCon.History >= 1 && repeatTrigger) {
 				r.push(`半年一次的雇佣兵聚会又到了。你已经准许我参加，我只是想确认我仍然可以前往。"`);
 			}
@@ -140,7 +140,7 @@ App.UI.FireBase = function() {
 
 		const ratio = function() {
 			if (V.SF.UC.Assign === 0) {
-				return (V.SF.UC.Lock < 1 ? "不" : "Zero of");
+				return (V.SF.UC.Lock < 1 ? "No" : "Zero of");
 			} else if (V.SF.UC.Assign === 1) {
 				return "A small section of";
 			} else if (V.SF.UC.Assign === 2) {

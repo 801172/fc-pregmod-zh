@@ -41,11 +41,11 @@ App.Events.RESSHugeTits = class RESSHugeTits extends App.Events.BaseEvent {
 		if (eventSlave.lips > 70) {
 			r.push(`穿过${his}巨大的嘴唇，`);
 		} else if ((eventSlave.piercing.lips.weight+eventSlave.piercing.tongue.weight > 2)) {
-			r.push(`through ${his} piercings,`);
+			r.push(`穿过 ${his} 的穿刺，`);
 		} else {
 			r.push(`piteously,`);
 		}
-		r.push(Spoken(eventSlave, `"Help me, ${Master}!"`));
+		r.push(Spoken(eventSlave, `"帮帮我，${Master}!"`));
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
@@ -66,7 +66,7 @@ App.Events.RESSHugeTits = class RESSHugeTits extends App.Events.BaseEvent {
 			r = [];
 			r.push(`你走进流水中，以夸张的殷勤扶${him}站到${his}脚边。${He}似乎很惊讶`);
 			if (canSee(eventSlave)) {
-				r.push(`and stares at`);
+				r.push(`并盯着`);
 			} else {
 				r.push(`faces`);
 			}
@@ -114,16 +114,16 @@ App.Events.RESSHugeTits = class RESSHugeTits extends App.Events.BaseEvent {
 			if (V.PC.dick === 0) {
 				r.push(`你骑在 ${him} 上直到你达到高潮`);
 			} else {
-				r.push(`You leave a load of cum in`);
+				r.push(`你留下一滩精液在`);
 				if (canDoAnal(eventSlave) && canDoVaginal(eventSlave)) {
 					r.push(`${his}的每个洞`);
 					didVaginal = true;
 					didAnal = true;
 				} else if (canDoAnal(eventSlave)) {
-					r.push(`${his} loosened butthole`);
+					r.push(`${his} 松弛的肛门`);
 					didAnal = true;
 				} else {
-					r.push(`${his} loosened vagina`);
+					r.push(`${his} 松弛的阴道`);
 					didVaginal = true;
 				}
 				if (V.PC.vagina !== -1) {
@@ -132,7 +132,7 @@ App.Events.RESSHugeTits = class RESSHugeTits extends App.Events.BaseEvent {
 			}
 			r.push(`然后你才扶${him}重新站起，站回${his}双脚上。${He}滴着肥皂、水和`);
 			if (V.PC.dick === 0) {
-				r.push(`your juices.`);
+				r.push(`你的分泌物。`);
 			} else {
 				r.push(`ejaculate.`);
 			}

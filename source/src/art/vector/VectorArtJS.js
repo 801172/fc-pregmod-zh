@@ -92,7 +92,7 @@ App.Art.makeVectorArtStyle = function(slave, artSize) {
 	return {styleClass: displayClass, styleCSS: css.join('\n')};
 
 	function ArtVectorColor() {
-		const wearingLatex = slave.clothes === "a Fuckdoll suit" || slave.clothes === "restrictive latex" || slave.clothes === "a latex catsuit";
+		const wearingLatex = slave.clothes === "a Fuckdoll suit" || slave.clothes === "Restrictive latex" || slave.clothes === "a latex catsuit";
 
 		setOutfitColor();
 		setSkinColor();
@@ -114,7 +114,7 @@ App.Art.makeVectorArtStyle = function(slave, artSize) {
 			}
 
 			/* head addons */
-			if (slave.faceAccessory === "porcelain mask") {
+			if (slave.faceAccessory === "Porcelain mask") {
 				glassesColor = slave.glassesColor || "#FFFFFF"; /* use custom color or white */
 			} else if (slave.eyewear !== "none") {
 				glassesColor = slave.glassesColor || "#010101"; /* use custom color or default */
@@ -144,7 +144,7 @@ App.Art.makeVectorArtStyle = function(slave, artSize) {
 				areolaStyle = "fill:rgba(81,83,81,1);";
 				labiaStyle = areolaStyle;
 				bellybuttonStyle = areolaStyle;
-			} else if (slave.clothes === "restrictive latex") {
+			} else if (slave.clothes === "Restrictive latex") {
 				/* slave wears restrictive latex - display most skin as if it was rubber */
 				/* nice latex does not cover any privates. */
 				boobSkinStyle = `fill:${skinColor};`;
@@ -500,7 +500,7 @@ App.Art.makeVectorArtStyle = function(slave, artSize) {
 
 		function setShoeColor() {
 			/* override color in case of full body latex outfit, or custom color*/
-			if (slave.clothes === "a Fuckdoll suit" || slave.clothes === "restrictive latex") {
+			if (slave.clothes === "a Fuckdoll suit" || slave.clothes === "Restrictive latex") {
 				shoeColor = skinColor;
 				shoeShadowColor = `${shoeColor};opacity: 0.5`; /* TODO: do not abuse "color" variable for style definitions. do not rely on dark background for shadow effect either. */
 			} else if (slave.shoeColor !== undefined) {
@@ -519,7 +519,7 @@ App.Art.makeVectorArtStyle = function(slave, artSize) {
 };
 
 App.Art.vectorArtElement = (function() {
-	"use strict";
+	"使用严格模式";
 	/** @type {FC.SlaveState} */
 	let slave;
 	let leftArmType, rightArmType, legSize, torsoSize, buttSize, penisSize, hairLength, wearingLatex;
@@ -536,7 +536,7 @@ App.Art.vectorArtElement = (function() {
 	function VectorArt(artSlave, artSize, styleClass) {
 		/* set constants */
 		slave = artSlave;
-		wearingLatex = slave.clothes === "a Fuckdoll suit" || slave.clothes === "restrictive latex" || slave.clothes === "a latex catsuit";
+		wearingLatex = slave.clothes === "a Fuckdoll suit" || slave.clothes === "Restrictive latex" || slave.clothes === "a latex catsuit";
 
 		const res = document.createDocumentFragment();
 		const displayClass = styleClass || setStylesheet(artSize, res);
@@ -620,7 +620,7 @@ App.Art.vectorArtElement = (function() {
 			This transform affects boobs, areolae and piercings.
 			The parameters were fit by points (300,1.0) and (15000,2.5).
 			See https://www.wolframalpha.com/input/?i=log+fit+%7B%7B300,1%7D,%7B15000,2.5%7D%7D .
-			Boobs start at 300cc as of "flesh description widgets".
+			Boobs start at 300cc as of "肉体描述小部件".
 			Upper value was discussed at https://github.com/Free-Cities/Free-Cities/issues/950#issuecomment-321359466 .
 			*/
 			let translationX, translationY;
@@ -801,18 +801,18 @@ App.Art.vectorArtElement = (function() {
 			penisDrawtime = 0; /* default is to draw before boobs/belly */
 			switch (slave.clothes) {
 				/* BULGE OUTFITS WITH ERECTION: LONG OUTFITS */
-				case "an apron":
+				case "apron":
 				case "a ball gown":
-				case "a biyelgee costume":
+				case "a dirndl":
 				case "a comfortable bodysuit":
 				case "a tight Imperial bodysuit":
 				case "a burkini":
 				case "a burqa":
-				case "a halter top dress":
+				case "a dress":
 				case "a hijab and abaya":
 				case "a klan robe":
 				case "a leotard":
-				case "a slutty maid outfit":
+				case "sexy maid costume":
 				case "a military uniform":
 				case "a mini dress":
 				case "a monokini":
@@ -822,10 +822,10 @@ App.Art.vectorArtElement = (function() {
 				case "a red army uniform":
 				case "a schutzstaffel uniform":
 				case "a slutty schutzstaffel uniform":
-				case "a slave gown":
+				case "a slave robe":
 				case "a succubus outfit":
 				case "nice business attire":
-				case "a bunny outfit":
+				case "a bunny girl outfit":
 				case "a chattel habit":
 				case "a huipil":
 				case "a kimono":
@@ -856,20 +856,20 @@ App.Art.vectorArtElement = (function() {
 				case "leather pants and pasties":
 				case "leather pants":
 				case "lederhosen":
-				case "a slutty nurse outfit":
+				case "sexy nurse costume":
 				case "a police uniform":
 				case "a schoolgirl outfit":
-				case "a slutty outfit":
+				case "a sexy outfit":
 				case "spats and a tank top":
 				case "sport shorts":
 				case "sport shorts and a sports bra":
 				case "sport shorts and a t-shirt":
-				case "slutty business attire":
+				case "sexy business attire":
 				case "a sweater and cutoffs":
 				case "a sweater and panties":
 				case "a t-shirt and jeans":
 				case "a t-shirt and panties":
-				case "a tank-top and panties":
+				case "a tank-top":
 				case "conservative clothing":
 				case "stretch pants and a crop-top":
 					penisArt.add(`Art_Vector_Bulge_Outfit_${penisSize}`);
@@ -878,9 +878,9 @@ App.Art.vectorArtElement = (function() {
 				case "boyshorts":
 				case "a button-up shirt and panties":
 				case "kitty lingerie":
-				case "a slutty klan robe":
+				case "a klan robe":
 				case "a mounty outfit":
-				case "panties and pasties":
+				case "thong":
 				case "panties":
 				case "an oversized t-shirt and boyshorts":
 				case "a scalemail bikini":
@@ -889,7 +889,7 @@ App.Art.vectorArtElement = (function() {
 				case "striped underwear":
 				case "a t-shirt and thong":
 				case "a thong":
-				case "a tube top and thong":
+				case "a thong":
 				case "attractive lingerie for a pregnant woman":
 				case "harem gauze":
 					if (slave.belly <= 4000) {
@@ -1145,9 +1145,9 @@ App.Art.vectorArtElement = (function() {
 			svgQueue.add("Art_Vector_Plug_Long");
 		} else if (slave.buttplug === "large plug") {
 			svgQueue.add("Art_Vector_Plug_Large");
-		} else if (slave.buttplug === "long, large plug") {
+		} else if (slave.buttplug === "Long, large plug") {
 			svgQueue.add("Art_Vector_Plug_Large_Long");
-		} else if (slave.buttplug === "huge plug") {
+		} else if (slave.buttplug === "Huge plug") {
 			svgQueue.add("Art_Vector_Plug_Huge");
 		} else if (slave.buttplug === "long, huge plug") {
 			svgQueue.add("Art_Vector_Plug_Huge_Long");
@@ -1280,15 +1280,15 @@ App.Art.vectorArtElement = (function() {
 			case "a country outfit":
 			case "a valkyrie outfit":
 			case "petite admi outfit":
-			case "a revealing schoolgirl outfit":
-			case "a conservative schoolgirl outfit":
+			case "a schoolgirl outfit":
+			case "a schoolgirl outfit":
 			case "a cardigan":
 			case "a streetwear outfit":
 			case "a turtleneck and miniskirt":
 			case "overalls and flannel":
-			case "a biyelgee costume":
+			case "a dirndl":
 			case "a burkini":
-			case "a button-up shirt":
+			case "a blouse":
 			case "a button-up shirt and panties":
 			case "a cheerleader outfit":
 			case "a dirndl":
@@ -1306,8 +1306,8 @@ App.Art.vectorArtElement = (function() {
 			case "a police uniform":
 			case "a red army uniform":
 			case "a schoolgirl outfit":
-			case "a slutty klan robe":
-			case "a slutty nurse outfit":
+			case "a klan robe":
+			case "sexy nurse costume":
 			case "a slutty qipao":
 			case "a sweater":
 			case "a sweater and cutoffs":
@@ -1325,8 +1325,8 @@ App.Art.vectorArtElement = (function() {
 			case "cutoffs and a t-shirt":
 			case "lederhosen":
 			case "nice business attire":
-			case "slutty business attire":
-			case "slutty jewelry":
+			case "sexy business attire":
+			case "sexy jewelry":
 			case "sport shorts and a t-shirt":
 			case "Western clothing":
 				if (hasRightArm(slave)) {
@@ -1364,7 +1364,7 @@ App.Art.vectorArtElement = (function() {
 					svgQueue.add(`Art_Vector_Arm_Outfit_HijabAndAbaya_Left_${leftArmType}`);
 				}
 				break;
-			case "a slave gown":
+			case "a slave robe":
 				/* only some arm positions have art (feel free to add more) */
 				if (hasLeftArm(slave)) {
 					if (leftArmType !== "Rebel") {
@@ -1376,26 +1376,26 @@ App.Art.vectorArtElement = (function() {
 
 	function ArtVectorBalls() {
 		switch (slave.clothes) {
-			case "a bimbo outfit":
+			case "a silly outfit":
 			case "a bra":
-			case "a button-up shirt":
+			case "a blouse":
 			case "a comfortable bodysuit":
-			case "a courtesan dress":
+			case "a servant's dress":
 			case "a cybersuit":
 			case "a fallen nuns habit":
 			case "a latex catsuit":
 			case "a nice pony outfit":
 			case "a Santa dress":
-			case "a slutty pony outfit":
+			case "leather pants":
 			case "a sports bra":
 			case "a string bikini":
-			case "a striped bra":
+			case "a thong":
 			case "a sweater":
 			case "a t-shirt":
 			case "a tank-top":
-			case "a tube top":
+			case "a dress":
 			case "an oversized t-shirt":
-			case "attractive lingerie":
+			case "a thong":
 			case "body oil":
 			case "chains":
 			case "clubslut netting":
@@ -1406,7 +1406,7 @@ App.Art.vectorArtElement = (function() {
 			case "petite admi outfit":
 			case "restrictive latex":
 			case "shibari ropes":
-			case "slutty jewelry":
+			case "sexy jewelry":
 			case "uncomfortable straps":
 			case "Western clothing":
 			case "a tight Imperial bodysuit":
@@ -1432,15 +1432,15 @@ App.Art.vectorArtElement = (function() {
 				case "a latex catsuit":
 				case "a scalemail bikini":
 				case "a skimpy loincloth":
-				case "a slutty klan robe":
-				case "a slutty outfit":
+				case "a klan robe":
+				case "a sexy outfit":
 				case "a sports bra":
 				case "a string bikini":
-				case "a striped bra":
 				case "a thong":
-				case "a tube top":
-				case "a tube top and thong":
-				case "attractive lingerie":
+				case "a thong":
+				case "a dress":
+				case "a thong":
+				case "a thong":
 				case "attractive lingerie for a pregnant woman":
 				case "body oil":
 				case "boyshorts":
@@ -1453,11 +1453,11 @@ App.Art.vectorArtElement = (function() {
 				case "leather pants and pasties":
 				case "no clothing":
 				case "panties":
-				case "panties and pasties":
+				case "thong":
 				case "pasties":
 				case "restrictive latex":
 				case "shibari ropes":
-				case "slutty jewelry":
+				case "sexy jewelry":
 				case "sport shorts":
 				case "sport shorts and a sports bra":
 				case "stretch pants and a crop-top":
@@ -1531,16 +1531,16 @@ App.Art.vectorArtElement = (function() {
 			}
 		}
 		switch (slave.clothes) { /* display nipples/areola for the following clothes */
-			case "a bimbo outfit":
+			case "a silly outfit":
 			case "a chattel habit":
-			case "a courtesan dress":
+			case "a servant's dress":
 			case "a fallen nuns habit":
 			case "a Fuckdoll suit":
 			case "a monokini":
 			case "a nice pony outfit":
 			case "a Santa dress":
 			case "a skimpy loincloth":
-			case "a slutty pony outfit":
+			case "leather pants":
 			case "a string bikini":
 			case "a succubus outfit":
 			case "a thong":
@@ -1560,7 +1560,7 @@ App.Art.vectorArtElement = (function() {
 			case "petite admi outfit":
 			case "restrictive latex":
 			case "shibari ropes":
-			case "slutty jewelry":
+			case "sexy jewelry":
 			case "sport shorts":
 			case "striped panties":
 			case "uncomfortable straps":
@@ -1834,7 +1834,7 @@ App.Art.vectorArtElement = (function() {
 						svgQueue.add("Art_Vector_Dildo_Short");
 					} else if (slave.vaginalAccessory === "long dildo") {
 						svgQueue.add("Art_Vector_Dildo_Long");
-					} else if (slave.clothes !== "a comfortable bodysuit" && slave.clothes !== "a string bikini" && slave.clothes !== "attractive lingerie for a pregnant woman" && slave.clothes !== "restrictive latex" && slave.clothes !== "a tight Imperial bodysuit") {
+					} else if (slave.clothes !== "a comfortable bodysuit" && slave.clothes !== "String bikini" && slave.clothes !== "attractive lingerie for a pregnant woman" && slave.clothes !== "Restrictive latex" && slave.clothes !== "a tight Imperial bodysuit") {
 						if (slave.vaginalAccessory === "large dildo") { /* additional outfits disabled due to the art breaking with the larger accessories */
 							svgQueue.add("Art_Vector_Dildo_Large");
 						} else if (slave.vaginalAccessory === "long, large dildo") {
@@ -1853,7 +1853,7 @@ App.Art.vectorArtElement = (function() {
 
 	function ArtVectorCollar() {
 		svgQueue.add("Art_Vector_Clavicle");
-		/* TODO: find out where "uncomfortable leather" collar art went */
+		/* TODO: find out where "不舒服的皮革" collar art went */
 		switch (slave.collar) {
 			case "leather with cowbell":
 				svgQueue.add("Art_Vector_Collar_Cowbell");
@@ -1901,18 +1901,18 @@ App.Art.vectorArtElement = (function() {
 				break;
 			default:
 				if (V.experimental.reportMissingClothing) {
-					console.log(`No art for collar "${slave.collar}" has been created yet.`);
+					console.log(`尚未为衣领 "${slave.collar}" 创建任何艺术作品。`);
 				}
 		}
 	}
 
 	function ArtVectorFeet() {
 		let outfit, stockings;
-		if (slave.legAccessory === "short stockings") {
+		if (slave.legAccessory === "Short stockings") {
 			stockings = "SS";
 		} else if (slave.legAccessory === "long stockings" ||
 				   slave.legAccessory === "stirrup thighhighs" ||
-				   slave.legAccessory === "stirrup pantyhose") {
+				   slave.legAccessory === "Stirrup pantyhose") {
 			stockings = "LL";
 		}
 
@@ -2052,8 +2052,8 @@ App.Art.vectorArtElement = (function() {
 				"gold anklets": "Gold",
 				"silver anklets": "Silver",
 				"wrap anklets": "Wrap",
-				"toe ring anklets": "ToeRing",
 				"sea shells anklets": "Shells",
+				"toe ring anklets": "ToeRing",
 				"beaded flower anklets": "Flowers",
 				"leather spiked anklets": "Spiked"
 			}[slave.legAccessory];
@@ -2064,7 +2064,7 @@ App.Art.vectorArtElement = (function() {
 	}
 
 	function ArtVectorHairBack() {
-		if (hairLength !== undefined) { /* Don't draw hair if it isn't there */
+		if (hairLength !== undefined) { /* Don'如果头发不存在则不绘制头发't there */
 			if (slave.fuckdoll !== 0 || (slave.bald !== 0 && slave.hStyle === "bald")) {
 				svgQueue.add("Art_Vector_Hair_Back_NoHair");
 			} else {
@@ -2206,7 +2206,7 @@ App.Art.vectorArtElement = (function() {
 	}
 
 	function ArtVectorHairFore() {
-		if (hairLength !== undefined) { /* Don't draw hair if it isn't there */
+		if (hairLength !== undefined) { /* Don'如果头发不存在则不绘制头发't there */
 			if (slave.fuckdoll !== 0 || (slave.bald !== 0 && slave.hStyle === "bald")) {
 				svgQueue.add("Art_Vector_Hair_Fore_NoHair");
 			} else {
@@ -2362,7 +2362,7 @@ App.Art.vectorArtElement = (function() {
 				svgQueue.add("Art_Vector_Head_Outfit_Shine");
 			}
 		}
-		if (slave.clothes !== "restrictive latex") {
+		if (slave.clothes !== "Restrictive latex") {
 			if (slave.markings === "beauty mark") {
 				svgQueue.add("Art_Vector_Beauty_Mark");
 			} else if (slave.markings === "freckles") {
@@ -2377,7 +2377,7 @@ App.Art.vectorArtElement = (function() {
 		}
 		/* FACIAL APPEARANCE */
 		if (V.seeFaces === 1) {
-			if (slave.fuckdoll === 0 && slave.clothes !== "restrictive latex") {
+			if (slave.fuckdoll === 0 && slave.clothes !== "Restrictive latex") {
 				switch (slave.race) {
 					case "southern european":
 					case "white":
@@ -2894,11 +2894,11 @@ App.Art.vectorArtElement = (function() {
 					break;
 				default:
 					if (V.experimental.reportMissingClothing) {
-						console.log(`No art for face accessory "${slave.faceAccessory}" has been created yet.`);
+						console.log(`尚未为面部配饰 "${slave.faceAccessory}" 创建任何艺术作品。`);
 					}
 			}
 
-			if (slave.faceAccessory === "porcelain mask") {
+			if (slave.faceAccessory === "Porcelain mask") {
 				svgQueue.add("Art_Vector_Porcelain_Mask");
 			}
 
@@ -2995,7 +2995,7 @@ App.Art.vectorArtElement = (function() {
 	}
 
 	function ArtVectorPubicHair() {
-		if (slave.fuckdoll === 0 && !["a latex catsuit", "a comfortable bodysuit", "a tight Imperial bodysuit", "a cybersuit"].includes(slave.clothes)) {
+		if (slave.fuckdoll === 0 && !["乳胶猫装", "舒适的连体睡衣", "紧身帝国连体衣", "a cybersuit"].includes(slave.clothes)) {
 			if (V.showBodyMods === 1 && slave.vaginaTat === "rude words") {
 				svgQueue.add("Art_Vector_Pussy_Tattoo");
 			}
@@ -3019,7 +3019,7 @@ App.Art.vectorArtElement = (function() {
 						*/
 						break;
 					case "strip":
-					case "in a strip":
+					case "strip":
 						if (torsoSize === "Obese" || torsoSize === "Fat") {
 							svgQueue.add("Art_Vector_Pubic_Hair_StripFat");
 						} else {
@@ -3033,7 +3033,7 @@ App.Art.vectorArtElement = (function() {
 							svgQueue.add("Art_Vector_Pubic_Hair_Neat");
 						}
 						break;
-					case "bushy in the front and neat in the rear":
+					case "neat":
 						if (torsoSize === "Obese" || torsoSize === "Fat") {
 							svgQueue.add("Art_Vector_Pubic_Hair_BushFat");
 						} else {
@@ -3076,31 +3076,31 @@ App.Art.vectorArtElement = (function() {
 	}
 
 	function ArtVectorPussy() {
-		if (slave.vagina >= 0 && !["a latex catsuit", "a comfortable bodysuit", "a tight Imperial bodysuit", "a cybersuit"].includes(slave.clothes)) {
+		if (slave.vagina >= 0 && !["乳胶猫装", "舒适的连体睡衣", "紧身帝国连体衣", "a cybersuit"].includes(slave.clothes)) {
 			svgQueue.add("Art_Vector_Pussy");
 		}
 	}
 
 	function ArtVectorPussyPiercings() {
 		switch (slave.clothes) { /* piercings display on these clothes */
-			case "a bimbo outfit":
+			case "a silly outfit":
 			case "a bra":
-			case "a button-up shirt":
-			case "a courtesan dress":
+			case "a blouse":
+			case "a servant's dress":
 			case "a fallen nuns habit":
 			case "a Fuckdoll suit":
 			case "a nice pony outfit":
 			case "a Santa dress":
-			case "a slutty pony outfit":
+			case "leather pants":
 			case "a sports bra":
 			case "a string bikini":
-			case "a striped bra":
+			case "a thong":
 			case "a sweater":
 			case "a t-shirt":
 			case "a tank-top":
-			case "a tube top":
+			case "a dress":
 			case "an oversized t-shirt":
-			case "attractive lingerie":
+			case "a thong":
 			case "body oil":
 			case "chains":
 			case "clubslut netting":
@@ -3111,7 +3111,7 @@ App.Art.vectorArtElement = (function() {
 			case "petite admi outfit":
 			case "restrictive latex":
 			case "shibari ropes":
-			case "slutty jewelry":
+			case "sexy jewelry":
 			case "uncomfortable straps":
 			case "Western clothing":
 				if (slave.piercing.vagina.weight === 1) {
@@ -3146,12 +3146,12 @@ App.Art.vectorArtElement = (function() {
 		switch (slave.clothes) {
 			case "no clothing":
 				break; /* no torso outfit */
-			case "a bimbo outfit":
+			case "a silly outfit":
 			case "a Fuckdoll suit":
 			case "a latex catsuit":
 			case "pasties":
 				if (V.experimental.reportMissingClothing) {
-					console.log(`No art for clothing "${slave.clothes}" has been created yet.`);
+					console.log(`尚未为服装 "${slave.clothes}" 创建任何艺术作品。`);
 				}
 				break;
 			/* manually handle special cases */
@@ -3200,7 +3200,7 @@ App.Art.legacyVectorArtElement = function() {
 	 * @returns {DocumentFragment}
 	 */
 	function render(slave, artSize) {
-		const wearingLatex = slave.clothes === "a Fuckdoll suit" || slave.clothes === "restrictive latex" || slave.clothes === "a latex catsuit";
+		const wearingLatex = slave.clothes === "a Fuckdoll suit" || slave.clothes === "Restrictive latex" || slave.clothes === "a latex catsuit";
 		let hairStyle, underArmHStyle, leftArmType, rightArmType, buttSize, legSize, shoesType, torsoSize, boobSize, ballSize, penisSize;
 		let needBoobs = true;
 
@@ -3215,7 +3215,7 @@ App.Art.legacyVectorArtElement = function() {
 		let pubesFilter = `filter: url(#hair-${_.kebabCase(slave.pubicHColor)});`;
 
 		if (artSize === 1) {
-			addImg(res, "test ui");
+			addImg(res, "测试界面");
 		}
 
 		if (slave.custom.hairVector) {
@@ -3248,16 +3248,16 @@ App.Art.legacyVectorArtElement = function() {
 
 		if (wearingLatex === false) {
 			if (!hasRightArm(slave)) {
-				addSkinImg(res, `arm right ${rightArmType}`, skinFilter);
+				addSkinImg(res, `右臂 ${rightArmType}`, skinFilter);
 			}
 			if (slave.underArmHStyle === "bushy") {
-				addImg(res, `hair/underArm ${underArmHStyle} right`, underArmFilter);
+				addImg(res, `腋下头发 ${underArmHStyle} 右`, underArmFilter);
 			}
 		} else if (!hasRightArm(slave)) {
 			if (slave.fuckdoll !== 0) {
 				rightArmType = "mid";
 			}
-			addImg(res, `outfit/arm right ${rightArmType} latex`);
+			addImg(res, `服装/右臂 ${rightArmType} 橡胶`);
 		}
 
 		/* Hair Aft */
@@ -3269,13 +3269,13 @@ App.Art.legacyVectorArtElement = function() {
 				case "neat":
 				case "tails":
 				case "trimmed":
-					addImg(res, `hair/${hairStyle} back`, hairFilter);
+					addImg(res, `头发/${hairStyle} 后部`, hairFilter);
 			}
 		}
 
 		/* Tailed Plug */
 		if (slave.buttplugAttachment === "tail") {
-			addImg(res, "outfit/tail plug", hairFilter);
+			addImg(res, "服装/尾巴插头", hairFilter);
 		}
 
 		/* Butt */
@@ -3291,7 +3291,7 @@ App.Art.legacyVectorArtElement = function() {
 			}
 
 			if (wearingLatex === true) {
-				addImg(res, `outfit/butt ${buttSize} latex`, skinFilter);
+				addImg(res, `outfit/butt ${buttSize} 橡胶`, skinFilter);
 			} else {
 				addSkinImg(res, `butt ${buttSize}`, skinFilter);
 			}
@@ -3318,7 +3318,7 @@ App.Art.legacyVectorArtElement = function() {
 		}
 
 		if (wearingLatex === true && hasAnyLegs(slave)) {
-			addImg(res, `outfit/leg ${legSize} latex`);
+			addImg(res, `outfit/leg ${legSize} 橡胶`);
 		} else {
 			addSkinImg(res, `leg ${legSize}`, skinFilter);
 		}
@@ -3329,13 +3329,13 @@ App.Art.legacyVectorArtElement = function() {
 				shoesType = "heel";
 			} else if (slave.shoes === "extreme heels") {
 				if (slave.weight > 95) { /* Chubby */
-					shoesType = "extreme heel wide";
+					shoesType = "极端高跟鞋 宽";
 				} else {
-					shoesType = "extreme heel";
+					shoesType = "极端高跟鞋";
 				}
 			} else if (slave.shoes === "boots") {
 				if (slave.weight > 95) { /* Chubby */
-					shoesType = "boot wide";
+					shoesType = "靴子 宽";
 				} else {
 					shoesType = "boot";
 				}
@@ -3348,7 +3348,7 @@ App.Art.legacyVectorArtElement = function() {
 				addImg(res, `outfit/${shoesType}${wearingLatex ? " latex" : ""}`);
 			} else if (slave.shoes === "heels" || slave.shoes === "flats") {
 				if (wearingLatex === true) {
-					addImg(res, `outfit/${shoesType} latex`);
+					addImg(res, `outfit/${shoesType} 橡胶`);
 				} else {
 					addSkinImg(res, `${shoesType}`, skinFilter);
 				}
@@ -3373,43 +3373,43 @@ App.Art.legacyVectorArtElement = function() {
 		}
 		addSkinImg(res, `torso ${torsoSize}`, skinFilter);
 		if (wearingLatex === true) {
-			addImg(res, `outfit/torso ${torsoSize} latex`);
-		} else if (slave.clothes === "uncomfortable straps") {
-			addImg(res, `outfit/torso ${torsoSize} straps`);
+			addImg(res, `outfit/torso ${torsoSize} 橡胶`);
+		} else if (slave.clothes === "Uncomfortable straps") {
+			addImg(res, `outfit/torso ${torsoSize} 束带`);
 		}
 
 		if (wearingLatex === false) {
 			if (hasLeftArm(slave) && leftArmType === "high") {
-				addSkinImg(res, `arm left ${leftArmType}`, skinFilter);
+				addSkinImg(res, `手臂 左 ${leftArmType}`, skinFilter);
 			}
 			if (slave.underArmHStyle === "bushy") {
-				addImg(res, `hair/underArm ${underArmHStyle} left`, underArmFilter);
+				addImg(res, `头发/腋下 左 ${underArmHStyle}`, underArmFilter);
 			}
 			if (hasLeftArm(slave) && leftArmType !== "high") {
-				addSkinImg(res, `arm left ${leftArmType}`, skinFilter);
+				addSkinImg(res, `手臂 左 ${leftArmType}`, skinFilter);
 			}
 		} else if (hasLeftArm(slave)) {
 			if (slave.fuckdoll !== 0) {
 				leftArmType = "mid";
 			}
-			addImg(res, `outfit/arm left ${leftArmType} latex`);
+			addImg(res, `服装/手臂 左 ${leftArmType} 橡胶`);
 		}
 
 		/* Vagina */
 		if (slave.vagina >= 0) {
 			addSkinImg(res, "vagina", skinFilter);
 			if (slave.piercing.genitals.smart === true) {
-				addImg(res, "body/addon/clit piercing smart");
+				addImg(res, "身体/附加/阴蒂穿刺 智能");
 			} else if (slave.piercing.genitals.weight === 1) {
-				addImg(res, "body/addon/clit piercing");
+				addImg(res, "身体/附加/阴蒂穿刺");
 			} else if (slave.piercing.genitals.weight === 2) {
-				addImg(res, "body/addon/clit piercing heavy");
+				addImg(res, "身体/附加/阴蒂穿刺 重型");
 			}
 
 			if (slave.piercing.vagina.weight === 1) {
-				addImg(res, "body/addon/pussy piercing");
+				addImg(res, "身体/附加/阴唇穿刺");
 			} else if (slave.piercing.vagina.weight === 2) {
-				addImg(res, "body/addon/pussy piercing heavy");
+				addImg(res, "身体/附加/阴唇穿刺 重型");
 			}
 		}
 
@@ -3437,7 +3437,7 @@ App.Art.legacyVectorArtElement = function() {
 
 		/* Head base image */
 		if (wearingLatex === true) {
-			addImg(res, "outfit/head latex");
+			addImg(res, "服装/头部乳胶");
 		} else {
 			addSkinImg(res, "head", skinFilter);
 		}
@@ -3450,28 +3450,28 @@ App.Art.legacyVectorArtElement = function() {
 		/* Chastity belt or Pubic hair */
 		if (slave.chastityPenis === 1 || slave.chastityVagina === 1 || slave.chastityAnus === 1) {
 			if (slave.chastityPenis === 1) {
-				addImg(res, "outfit/chastity male aft");
+				addImg(res, "服装/贞洁男性后部");
 			}
 			if (slave.chastityVagina === 1) {
-				addImg(res, "outfit/chastity female");
+				addImg(res, "服装/贞洁女性");
 			}
-			addImg(res, "outfit/chastity base");
+			addImg(res, "服装/贞洁基础款");
 		} else if (slave.pubicHStyle !== "waxed" && slave.pubicHStyle !== "bald" && slave.pubicHStyle !== "hairless") {
 			let pubicHStyle = (slave.pubicHStyle === "in a strip" ? "strip" : slave.pubicHStyle);
-			addImg(res, `hair/pubes ${pubicHStyle}`, pubesFilter);
+			addImg(res, `头发/阴毛 ${pubicHStyle}`, pubesFilter);
 		}
 
 		/* if pregnant or has a belly */
 		if (slave.belly >= 5000) {
-			addSkinImg(res, "preg belly 5000", skinFilter);
+			addSkinImg(res, "怀孕腹部 5000", skinFilter);
 			if (slave.piercing.navel.weight >= 1) { /* Navel Piercing*/
-				addImg(res, "body/addon/preg navel piercing");
+				addImg(res, "身体/配件/怀孕肚脐穿刺");
 			}
 			if (slave.piercing.navel.weight === 2) {
-				addImg(res, "body/addon/preg navel piercing heavy");
+				addImg(res, "身体/附加/怀孕 肚脐穿刺 重型");
 			}
 		} else if (slave.belly <= -100) { /* condition is currently reversed until the vector can be fixed */
-			addSkinImg(res, "preg belly 100", skinFilter);
+			addSkinImg(res, "怀孕腹部 100", skinFilter);
 			/*
 			if (slave.piercing.navel.weight >= 1)/Navel Piercing/
 				r += `<img class='paperdoll' src=${filePath}/body/addon/preg navel piercing.svg'/>`;
@@ -3480,10 +3480,10 @@ App.Art.legacyVectorArtElement = function() {
 			*/
 		} else {
 			if (slave.piercing.navel.weight >= 1) { /* Navel Piercing*/
-				addImg(res, "body/addon/navel piercing");
+				addImg(res, "身体/附加/脐环");
 			}
 			if (slave.piercing.navel.weight === 2) {
-				addImg(res, "body/addon/navel piercing heavy");
+				addImg(res, "身体/附加/重脐环");
 			}
 		}
 
@@ -3546,17 +3546,17 @@ App.Art.legacyVectorArtElement = function() {
 				if (boobSize < 6) {
 					if (wearingLatex === true) {
 						/* normal case: outfit hides boobs */
-						addImg(res, `outfit/boob ${boobSize} latex`);
+						addImg(res, `服装/胸部${boobSize}乳胶`);
 						if (slave.lactation > 0) {
-							addSkinImg(res, `boob ${boobSize} areola`, skinFilter);
+							addSkinImg(res, `胸部${boobSize}乳晕`, skinFilter);
 						}
 					} else {
 						addSkinImg(res, `boob ${boobSize}`, skinFilter);
-						addSkinImg(res, `boob ${boobSize} areola`, skinFilter);
+						addSkinImg(res, `胸部${boobSize}乳晕`, skinFilter);
 					}
 					/* special case: straps are actually dawn over the boobs */
-					if (slave.clothes === "uncomfortable straps") {
-						addImg(res, `outfit/boob ${boobSize} straps`);
+					if (slave.clothes === "Uncomfortable straps") {
+						addImg(res, `服装/胸部${boobSize}束带`);
 					}
 
 					needBoobs = false;
@@ -3576,7 +3576,7 @@ App.Art.legacyVectorArtElement = function() {
 				} else {
 					addSkinImg(divPenis, `flaccid ${penisSize}`, skinFilter);
 					if (slave.chastityPenis === 1) {
-						addImg(divPenis, `outfit/chastity male fore ${penisSize}`);
+						addImg(divPenis, `服装/男性前部贞操${penisSize}`);
 					}
 				}
 			}
@@ -3593,36 +3593,36 @@ App.Art.legacyVectorArtElement = function() {
 				} else {
 					addSkinImg(divPenis, `flaccid ${penisSize}`, skinFilter);
 					if (slave.chastityPenis === 1) {
-						addImg(divPenis, `outfit/chastity male fore ${penisSize}`);
+						addImg(divPenis, `服装/男性前部贞操${penisSize}`);
 					}
 				}
 			}
 		}
 		if (needBoobs === true) {
 			if (wearingLatex === true) {
-				addImg(res, `outfit/boob ${boobSize} latex`);
+				addImg(res, `服装/胸部${boobSize}乳胶`);
 				if (slave.lactation > 0) {
-					addSkinImg(res, `boob ${boobSize} areola`, skinFilter);
+					addSkinImg(res, `胸部${boobSize}乳晕`, skinFilter);
 				}
 			} else {
 				addSkinImg(res, `boob ${boobSize}`, skinFilter);
-				addSkinImg(res, `boob ${boobSize} areola`, skinFilter);
+				addSkinImg(res, `胸部${boobSize}乳晕`, skinFilter);
 			}
 			/* special case: straps are actually dawn over the boobs */
-			if (slave.clothes === "uncomfortable straps") {
-				addImg(res, `outfit/boob ${boobSize} straps`);
+			if (slave.clothes === "Uncomfortable straps") {
+				addImg(res, `服装/胸部${boobSize}束带`);
 			}
 		}
 
 		/* piercings */
 		if (slave.piercing.nipple.weight === 1) {
-			addImg(res, `body/addon/boob ${boobSize} piercing`);
+			addImg(res, `身体/附加/胸部${boobSize}穿刺`);
 		} else if (slave.piercing.nipple.weight === 2) {
-			addImg(res, `body/addon/boob ${boobSize} piercing heavy`);
+			addImg(res, `身体/附加/胸部 ${boobSize} 穿孔 重型`);
 		}
 
 		if (slave.piercing.areola.weight === 1) {
-			addImg(res, `body/addon/boob ${boobSize} areola piercing`);
+			addImg(res, `身体/附加/胸部 ${boobSize} 乳晕穿孔`);
 		}
 
 		/* clavicle */
@@ -3630,7 +3630,7 @@ App.Art.legacyVectorArtElement = function() {
 
 		/* Hair Foreground */
 		if (slave.hStyle !== "shaved" && slave.fuckdoll === 0) {
-			addImg(res, `/hair/${hairStyle} front`, hairFilter);
+			addImg(res, `/头发/${hairStyle}前部`, hairFilter);
 		}
 
 		return res;

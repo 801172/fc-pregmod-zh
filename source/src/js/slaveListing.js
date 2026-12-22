@@ -28,8 +28,8 @@ App.UI.SlaveList = {};
  */
 App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNote) {
 	const facilityPassages = new Set(
-		["Main", "Head Girl Suite", "Spa", "Brothel", "Club", "Arcade", "Clinic", "Schoolroom", "Dairy", "Farmyard",
-			"Servants' Quarters", "Master Suite", "Cellblock"]);
+		["Main", "女仆长套房", "Spa", "Brothel", "Club", "Arcade", "Clinic", "Schoolroom", "Dairy", "Farmyard",
+			"仆役宿舍", "主卧套房", "Cellblock"]);
 
 	// required, if multiple list are displayed on the same passage
 	const uuid = generateNewID();
@@ -69,7 +69,7 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 	for (const sid of IDs) {
 		let slaveSummary = renderSlave(sid, interactionLink, showTransfers, postNote);
 		let slaveDiv = document.createElement("div");
-		slaveDiv.id = `slave-${sid}-${uuid}`;
+		slaveDiv.id = `奴隶-${sid}-${uuid}`;
 		slaveDiv.classList.add("slaveSummary");
 		if (V.slavePanelStyle === 2) {
 			slaveDiv.classList.add("card");
@@ -137,23 +137,23 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 		slave.health.illness = Math.trunc(slave.health.illness);
 		slave.health.tired = Math.trunc(slave.health.tired);
 		slave.health.health = Math.trunc(slave.health.health);
-		res.appendChild(document.createTextNode(' will '));
+		res.appendChild(document.createTextNode(' 将 '));
 		const assignment = document.createElement("span");
 		if ((slave.assignment === Job.REST) && (slave.health.condition >= -20)) {
 			assignment.className = "freeAssignment";
-			assignment.innerText = slave.assignment;
+			assignment.innerText = assignmentCn(slave.assignment);
 		} else if (slave.choosesOwnAssignment === 1) {
 			assignment.innerText = `选择${getPronouns(slave).possessive}自己的工作`;
 		} else {
 			if (slave.assignment === Job.IMPORTED) {
-				assignment.innerText = "be imported";
+				assignment.innerText = "被导入";
 			} else {
-				assignment.innerText = slave.assignment;
+				assignment.innerText = assignmentCn(slave.assignment);
 			}
 			if (slave.assignment === Job.CLASSES) {
 				const role = tutorForSlave(slave);
 				if (role) {
-					assignment.innerText += ` on being a ${role}`;
+					assignment.innerText += `在成为 ${role} 时`;
 				}
 			}
 			if (slave.sentence > 0) {
@@ -163,7 +163,7 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 		if (slave.assignment === Job.CLINIC) {
 			let list = [];
 			if (slave.health.condition <= 40) {
-				list.push(`poor health`);
+				list.push(`健康状况差`);
 			}
 			if (slave.health.shortDamage >= 10) {
 				list.push(`injuries`);
@@ -173,23 +173,23 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 			}
 			if (S.Nurse) {
 				if ((slave.chem > 15) && (V.clinicUpgradeFilters === 1)) {
-					list.push(`unhealthy chemicals`);
+					list.push(`有害化学物质`);
 				}
 				if ((V.clinicInflateBelly > 0) && (slave.bellyImplant >= 0) && (slave.bellyImplant <= (V.arcologies[0].FSTransformationFetishistResearch ? 800000 : 130000))) {
-					list.push(`implant filling`);
+					list.push(`植入填充物`);
 				}
 				if ((slave.pregKnown === 1) && (V.clinicSpeedGestation > 0 || slave.pregControl === "speed up") && (slave.pregAdaptation * 1000 < slave.bellyPreg || slave.preg > slave.pregData.normalBirth / 1.33)) {
 					list.push(`加速妊娠观察`);
 				} else if ((slave.pregKnown === 1) && (V.clinicSpeedGestation > 0 || slave.pregControl === "speed up")) {
 					list.push(`安全地加快怀孕进程`);
 				} else if (slave.pregAdaptation * 1000 < slave.bellyPreg || slave.preg > slave.pregData.normalBirth / 1.33) {
-					list.push(`observation during pregnancy`);
+					list.push(`怀孕期间的观察`);
 				}
 			}
 			if (list.length > 0) {
 				assignment.innerText += ` for ${toSentence(list)}`;
 			} else {
-				assignment.innerText += ", preparing to check out";
+				assignment.innerText += "，准备结账";
 			}
 		} else if (slave.assignment === Job.SPA) {
 			let list = [];
@@ -197,26 +197,26 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 				assignment.innerText += `, mindbroken`;
 			} else {
 				if (V.spaFix !== 2 && ((slave.sexualFlaw !== "none") || (slave.behavioralFlaw !== "none"))) {
-					list.push(`overcoming flaws`);
+					list.push(`克服缺陷`);
 				}
 				if ((slave.trust < 60) || (slave.devotion < 60)) {
 					list.push(`学着接受身为奴隶的生活`);
 				}
 				if (slave.health.condition < 20) {
-					list.push(`improving in health`);
+					list.push(`健康有所提升`);
 				}
 				if (list.length > 0) {
 					assignment.innerText += `, ${toSentence(list)}`;
 				} else {
-					assignment.innerText += ", preparing to move out";
+					assignment.innerText += "，准备搬出去";
 				}
 			}
 		} else if (slave.assignment === Job.SCHOOL) {
 			let lessons = [];
 			if (V.schoolroomRemodelBimbo === 1 && slave.intelligenceImplant > -15) {
-				lessons.push("being a dumb bimbo");
+				lessons.push("做傻乎乎的可爱女孩");
 			} else if (V.schoolroomRemodelBimbo === 0 && slave.intelligenceImplant < 30) {
-				lessons.push("general education");
+				lessons.push("普通教育");
 			}
 			if (!((slave.voice === 0) || (slave.accent <= 1) || ((V.schoolroomUpgradeLanguage === 0) && (slave.accent <= 2)))) {
 				lessons.push("speech");
@@ -244,13 +244,13 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 				lessons.push(`做个乖巧的${role}`);
 			}
 			if (lessons.length > 0) {
-				assignment.innerText += `, practicing ${toSentence(lessons)}`;
+				assignment.innerText += `, 正在练习 ${toSentence(lessons)}`;
 			} else {
-				assignment.innerText += ", studying for finals";
+				assignment.innerText += "，准备期末考试";
 			}
 		} else if (slave.assignment === Job.SUBORDINATE) {
 			if (slave.subTarget === -1) {
-				assignment.innerText += ", serving as your Stud";
+				assignment.innerText += "，作为你的 Stud";
 			} else if (slave.subTarget !== 0) {
 				const domSlave = getSlave(slave.subTarget);
 				if (domSlave) {
@@ -295,7 +295,7 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 		}
 		if (showTransfers) {
 			res.appendChild(document.createElement("br"));
-			res.appendChild(document.createTextNode('Transfer to: '));
+			res.appendChild(document.createTextNode('调往：'));
 			res.appendChild(App.UI.jobLinks.transfersFragment(slave.ID, (slave, assignment) => {
 				App.UI.SlaveList.ScrollPosition.record();
 				assignJob(slave, assignment);
@@ -332,19 +332,19 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 
 		let toggleButton;
 		if (V.useSlaveListInPageJSNavigation === 1) {
-			toggleButton = App.UI.DOM.appendNewElement("button", f, "Quick-List", ["quick-button"]);
+			toggleButton = App.UI.DOM.appendNewElement("button", f, "快速列表", ["quick-button"]);
 		}
 
 		const indexSorting = document.createElement("div");
 		f.append(indexSorting);
 
-		const sortSpan = App.UI.DOM.makeElement("span", "None", ["bold"]);
+		const sortSpan = App.UI.DOM.makeElement("span", "无", ["bold"]);
 
 		indexSorting.append("Sorting: ", sortSpan, " ",
-			App.UI.DOM.link("Sort by Devotion",
+			App.UI.DOM.link("按奉献度排序",
 				() => sortButtons("Devotion", (a, b) => b.devotion - a.devotion, "devotion")),
 			" | ",
-			App.UI.DOM.link("Sort by Trust", () => sortButtons("Trust", (a, b) => b.trust - a.trust, "trust"))
+			App.UI.DOM.link("按信任度排序", () => sortButtons("Trust", (a, b) => b.trust - a.trust, "trust"))
 		);
 
 		const indexContainer = document.createElement("div");
@@ -364,7 +364,7 @@ App.UI.SlaveList.render = function(IDs, rejectedSlaves, interactionLink, postNot
 			const slave = getSlave(id);
 			btn.append(SlaveFullName(slave));
 			btn.classList.add(getSlaveDevotionClass(slave), getSlaveTrustClass(slave));
-			btn.onclick = () => $('html, body').animate({scrollTop: $(`#slave-${id}-${uuid}`).offset().top - 50}, 300);
+			btn.onclick = () => $('html, body').animate({scrollTop: $(`#奴隶-${id}-${uuid}`).offset().top - 50}, 300);
 			jumpButtons.push({slave: slave, button: btn});
 			indexContainer.append(btn);
 		}
@@ -402,13 +402,13 @@ App.UI.SlaveList.Decoration = {};
 App.UI.SlaveList.Decoration.penthousePositions = function(slave) {
 	const fcs = App.Entity.facilities;
 	if (fcs.headGirlSuite.manager.isEmployed(slave)) {
-		return App.UI.DOM.makeElement("span", 'HG', ['lightcoral', 'strong']);
+		return App.UI.DOM.makeElement("span", '女仆长', ['lightcoral', 'strong']);
 	}
 	if (fcs.penthouse.manager.isEmployed(slave)) {
 		return App.UI.DOM.makeElement("span", 'RC', ['lightcoral', 'strong']);
 	}
 	if (fcs.armory.manager.isEmployed(slave)) {
-		return App.UI.DOM.makeElement("span", 'BG', ['lightcoral', 'strong']);
+		return App.UI.DOM.makeElement("span", '背景', ['lightcoral', 'strong']);
 	}
 	return App.UI.SlaveList.Decoration.personalAttention(slave);
 };
@@ -420,7 +420,7 @@ App.UI.SlaveList.Decoration.penthousePositions = function(slave) {
  */
 App.UI.SlaveList.Decoration.personalAttention = function(slave) {
 	if (V.personalAttention.task === PersonalAttention.TRAINING && V.personalAttention.slaves.some(s => s.ID === slave.ID)) {
-		return App.UI.DOM.makeElement("span", 'PA', ['lightcoral', 'strong']);
+		return App.UI.DOM.makeElement("span", '私人助理', ['lightcoral', 'strong']);
 	}
 	return null;
 };
@@ -498,7 +498,7 @@ App.UI.SlaveList.SlaveInteract.decoratedInteract = function(slave, decoratorFunc
 App.UI.SlaveList.sortingLinks = function(passage) {
 	const div = document.createElement("div");
 
-	let span = App.UI.DOM.makeElement("span", "Sort by: ");
+	let span = App.UI.DOM.makeElement("span", "排序依据：");
 	const orderMap = Array.from(App.Data.SlaveSorting.entries())
 		.map(([name, key]) => {
 			return {key: key, name: name};
@@ -511,7 +511,7 @@ App.UI.SlaveList.sortingLinks = function(passage) {
 		}),
 	);
 
-	span = App.UI.DOM.makeElement("span", " Sort direction: ");
+	span = App.UI.DOM.makeElement("span", " 排序方向：");
 	const order = ["descending", "ascending"];
 	span.append(App.UI.DOM.generateLinksStrip(order.map(so =>
 		V.sortSlavesOrder === so ? capFirstChar(so)
@@ -555,9 +555,9 @@ App.UI.SlaveList.listJFacilitySlaves = function(jobName, facility, facilityPassa
 
 	facilityPassage = facilityPassage || passage();
 	tabCaptions = tabCaptions || {
-		assign: 'Assign a slave',
-		remove: 'Remove a slave',
-		transfer: 'Transfer from Facility',
+		assign: '分配奴隶',
+		remove: '移除奴隶',
+		transfer: '从设施转移',
 	};
 	const frag = document.createDocumentFragment();
 	if (V.sortSlavesMain) {
@@ -663,7 +663,7 @@ App.UI.SlaveList.makeNameDecorator = function(classNames) {
  * @returns {DocumentFragment}
  */
 App.UI.SlaveList.listNGPSlaves = function() {
-	const thisPassage = 'New Game Plus';
+	const thisPassage = '新游戏加';
 
 	const frag = document.createDocumentFragment();
 	frag.append(this.sortingLinks(thisPassage));
@@ -685,22 +685,22 @@ App.UI.SlaveList.listNGPSlaves = function() {
 
 	if (imported.length < V.temp.slavesToImportMax) {
 		SlaveSort.IDs(nonImported);
-		tabBar.addTab("Import a slave", "assign", App.UI.SlaveList.render(nonImported, [],
+		tabBar.addTab("导入奴隶", "assign", App.UI.SlaveList.render(nonImported, [],
 			App.UI.SlaveList.makeNameDecorator(["emphasizedSlave", "pink"]),
-			(s) => App.UI.DOM.passageLink('Add to import list', thisPassage, () => assignJob(s, Job.IMPORTED))
+			(s) => App.UI.DOM.passageLink('添加到导入列表', thisPassage, () => assignJob(s, Job.IMPORTED))
 		));
 	} else {
-		tabBar.addTab("Import a slave", "assign", App.UI.DOM.makeElement('strong', `已达到奴隶引进上限`));
+		tabBar.addTab("导入奴隶", "assign", App.UI.DOM.makeElement('strong', `已达到奴隶引进上限`));
 	}
 
 	if (imported.length > 0) {
 		SlaveSort.IDs(imported);
-		tabBar.addTab("Remove from import", "remove", App.UI.SlaveList.render(imported, [],
+		tabBar.addTab("从导入中移除", "remove", App.UI.SlaveList.render(imported, [],
 			App.UI.SlaveList.makeNameDecorator(["emphasizedSlave", "pink"]),
 			(s) => App.UI.DOM.passageLink('从导入列表移除', thisPassage, () => removeJob(s, Job.IMPORTED))
 		));
 	} else {
-		tabBar.addTab("Remove from import", "remove", App.UI.DOM.makeElement('em', "不会有奴隶随你前往新游戏"));
+		tabBar.addTab("从导入中移除", "remove", App.UI.DOM.makeElement('em', "不会有奴隶随你前往新游戏"));
 	}
 
 	frag.append(tabBar.render());
@@ -716,7 +716,7 @@ App.UI.SlaveList.listNGPSlaves = function() {
  */
 App.UI.SlaveList.displayManager = function(facility, selectionPassage) {
 	const managerCapName = capFirstChar(facility.desc.manager.position);
-	selectionPassage = selectionPassage || `${managerCapName} Select`;
+	selectionPassage = selectionPassage || `${managerCapName} 选择`;
 	const manager = facility.manager.currentEmployee;
 	if (manager) {
 		return this.render([manager.ID], [],
@@ -724,7 +724,7 @@ App.UI.SlaveList.displayManager = function(facility, selectionPassage) {
 			() => App.UI.DOM.passageLink(`更改或移除 ${managerCapName}`, selectionPassage));
 	} else {
 		const frag = document.createDocumentFragment();
-		frag.append(`你没有担任${managerCapName}的奴隶。`, App.UI.DOM.passageLink(`Appoint one`, selectionPassage));
+		frag.append(`你没有担任${managerCapName}的奴隶。`, App.UI.DOM.passageLink(`任命一人`, selectionPassage));
 		return frag;
 	}
 };
@@ -760,21 +760,21 @@ App.UI.SlaveList.penthousePage = function() {
 			slaveWrapper.append(App.UI.DOM.makeElement("span", SlaveFullName(HG), "slave-name"),
 				"正担任你的女班长");
 			if (A.FSEgyptianRevivalistLaw === 1) {
-				slaveWrapper.append(" and Consort");
+				slaveWrapper.append(" 和 Consort");
 			}
 			slaveWrapper.append(". ");
-			const link = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Manage Head Girl", "Head Girl Select"), "major-link");
+			const link = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("管理首席女奴", "Head Girl Select"), "major-link");
 			link.id = "manageHG";
-			slaveWrapper.append(link, " ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Head Girl Select"), "hotkey"));
+			slaveWrapper.append(link, " ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("班长选择"), "hotkey"));
 			slaveWrapper.append(App.UI.SlaveList.render([HG.ID], [], interactRenderer));
 		} else {
 			if (slaveCount() > 1) {
-				slaveWrapper.append("你有 ", App.UI.DOM.makeElement("span", "not", "warning"), " 选出了一名女班长");
+				slaveWrapper.append("你有 ", App.UI.DOM.makeElement("span", "不", "warning"), " 选出了一名女班长");
 				if (A.FSEgyptianRevivalistLaw === 1) {
-					slaveWrapper.append(" and Consort");
+					slaveWrapper.append(" 和 Consort");
 				}
-				slaveWrapper.append(". ", App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Select One", "Head Girl Select"), "major-link"),
-					" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Head Girl Select"), "hotkey"));
+				slaveWrapper.append(". ", App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("选择一位", "Head Girl Select"), "major-link"),
+					" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("班长选择"), "hotkey"));
 				slaveWrapper.id = "manageHG";
 				if (V.slavePanelStyle === 2) {
 					slaveWrapper.classList.add("slaveSummary", "card");
@@ -793,7 +793,7 @@ App.UI.SlaveList.penthousePage = function() {
 			slaveWrapper.append(App.UI.DOM.makeElement("span", SlaveFullName(RC), "slave-name"),
 				" is working");
 			if (V.recruiterTarget !== "other arcologies") {
-				slaveWrapper.append(" to recruit girls. ");
+				slaveWrapper.append(" 去招募女孩。 ");
 			} else {
 				slaveWrapper.append(" 作为性爱大使");
 				if (A.influenceTarget === -1) {
@@ -803,14 +803,14 @@ App.UI.SlaveList.penthousePage = function() {
 					slaveWrapper.append(` to ${targetName}. `);
 				}
 			}
-			const link = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Manage Recruiter", "Recruiter Select"), "major-link");
+			const link = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("管理招募员", "Recruiter Select"), "major-link");
 			link.id = "manageRecruiter";
-			slaveWrapper.append(link, " ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Recruiter Select"), "hotkey"));
+			slaveWrapper.append(link, " ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("招募者选择"), "hotkey"));
 			slaveWrapper.append(App.UI.SlaveList.render([RC.ID], [], interactRenderer));
 		} else {
-			slaveWrapper.append("你有 ", App.UI.DOM.makeElement("span", "not", "warning"), " selected a Recruiter. ",
-				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Select one", "Recruiter Select"), "major-link"),
-				" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Recruiter Select"), "hotkey"));
+			slaveWrapper.append("你有 ", App.UI.DOM.makeElement("span", "不", "warning"), " selected a Recruiter. ",
+				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("选择一位", "Recruiter Select"), "major-link"),
+				" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("招募者选择"), "hotkey"));
 			slaveWrapper.id = "manageRecruiter";
 			if (V.slavePanelStyle === 2) {
 				slaveWrapper.classList.add("slaveSummary", "card");
@@ -824,15 +824,15 @@ App.UI.SlaveList.penthousePage = function() {
 			if (BG) {
 				slaveWrapper.append(App.UI.DOM.makeElement("span", SlaveFullName(BG), "slave-name"),
 					" 正担任你的保镖。 ");
-				const link = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Manage Bodyguard", "BG Select"), "major-link");
+				const link = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("管理保镖", "BG Select"), "major-link");
 				link.id = "manageBG";
-				slaveWrapper.append(link, " ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("BG Select"), "hotkey"));
+				slaveWrapper.append(link, " ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("背景选择"), "hotkey"));
 				slaveWrapper.append(App.UI.SlaveList.render([BG.ID], [], interactRenderer));
 				slaveWrapper.append(App.MainView.useGuard());
 			} else {
-				slaveWrapper.append("你有 ", App.UI.DOM.makeElement("span", "not", "warning"), " selected a Bodyguard. ",
-					App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Select one", "BG Select"), "major-link"),
-					" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("BG Select"), "hotkey"));
+				slaveWrapper.append("你有 ", App.UI.DOM.makeElement("span", "不", "warning"), " selected a Bodyguard. ",
+					App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("选择一位", "BG Select"), "major-link"),
+					" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("背景选择"), "hotkey"));
 				slaveWrapper.id = "manageBG";
 				if (V.slavePanelStyle === 2) {
 					slaveWrapper.classList.add("slaveSummary", "card");
@@ -945,7 +945,7 @@ App.UI.SlaveList.penthousePage = function() {
 			penthouseSlavesIDs.push(S.Bodyguard.ID);
 		}
 		SlaveSort.IDs(penthouseSlavesIDs);
-		return makeTabDesc("penthouse", `Penthouse${V.useSlaveSummaryTabs > 0 ? ` (${penthouseSlavesIDs.length})` : ""}`,
+		return makeTabDesc("penthouse", `顶层公寓${V.useSlaveSummaryTabs > 0 ? ` (${penthouseSlavesIDs.length})` : ""}`,
 			App.UI.SlaveList.render(penthouseSlavesIDs, [], interactRenderer));
 	}
 
@@ -953,14 +953,14 @@ App.UI.SlaveList.penthousePage = function() {
 		// V.favorites can (usually temporarily) include slaves that aren'目前不在你的主要奴隶池中，但我们可以't show those in the favorites list
 		const validFavorites = V.favorites.filter(s => !!getSlave(s));
 		SlaveSort.IDs(validFavorites);
-		return makeTabDesc("favorites", `Favorites${V.useSlaveSummaryTabs > 0 ? ` (${validFavorites.length})` : ""}`,
+		return makeTabDesc("favorites", `收藏${V.useSlaveSummaryTabs > 0 ? ` (${validFavorites.length})` : ""}`,
 			App.UI.SlaveList.render(validFavorites, [], interactRenderer));
 	}
 
 	function arcologyTab() {
 		const allSlaveIDs = getSlaves().map((slave) => slave.ID);
 		SlaveSort.IDs(allSlaveIDs);
-		return makeTabDesc("arcology", `Arcology${V.useSlaveSummaryTabs > 0 ? ` (${allSlaveIDs.length})` : ""}`,
+		return makeTabDesc("arcology", `摩天大楼${V.useSlaveSummaryTabs > 0 ? ` (${allSlaveIDs.length})` : ""}`,
 			App.UI.SlaveList.render(allSlaveIDs, [], interactRenderer));
 	}
 
@@ -979,7 +979,7 @@ App.UI.SlaveList.penthousePage = function() {
 
 	// Overview tab
 	if (V.useSlaveSummaryOverviewTab) {
-		tabs.push(makeTabDesc("overview", "Special Roles", overviewTabContent()));
+		tabs.push(makeTabDesc("overview", "特殊角色", overviewTabContent()));
 	}
 
 	if (V.favorites.length > 0 || V.useSlaveSummaryTabs === 0) {
@@ -1109,7 +1109,7 @@ App.UI.SlaveList.slaveSelectionList = function() {
 			links.push(App.UI.DOM.link(filters[f], () => _updateList(f)));
 		}
 		if (includeExperienced) {
-			links.push(App.UI.DOM.makeElement("span", App.UI.DOM.link('Experienced', () => _updateList('experienced')), "lime"));
+			links.push(App.UI.DOM.makeElement("span", App.UI.DOM.link('经验丰富', () => _updateList('experienced')), "lime"));
 		}
 
 		return App.UI.DOM.generateLinksStrip(links);

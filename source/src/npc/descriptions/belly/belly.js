@@ -194,7 +194,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (!hasBothLegs(slave)) {
 							r.push(`stand up`);
 						} else {
-							r.push(`get to ${his} feet`);
+							r.push(`到达 ${his} 脚`);
 						}
 						r.push(`并帮助 ${him} 处理 ${his} 的日常事务。`);
 					}
@@ -214,7 +214,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`更糟的是，${he}还远未到足月。如果${he}能完好地完成它，那将是个奇迹。`);
 					}
 				} else {
-					r.push(`Unbelievably, ${he} seems unshaken by ${his} obscene gravidity; ${his} 身体如此适应孕育孩子，以至于即使在 ${his} current size, ${his} ${pregnancyText} can be considered healthy.`);
+					r.push(`难以置信的是, ${he}似乎不受 ${his}令人作呕的臃肿； ${his} 身体如此适应孕育孩子，以至于即使在 ${his}当前尺寸， ${his} ${pregnancyText}可以被认为健康。`);
 					if (slave.pregKnown === 1 && slave.preg < 30) {
 						r.push(`尽管${he}还远未到足月。如果${he}能设法把${his}的幼崽完好无损地带到这个世界上，那将是个奇迹。`);
 					}
@@ -245,7 +245,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (!hasBothLegs(slave)) {
 							r.push(`stand up`);
 						} else {
-							r.push(`get to ${his} feet`);
+							r.push(`到达 ${his} 脚`);
 						}
 						r.push(`并帮助 ${him} 处理 ${his} 的日常事务。`);
 					}
@@ -261,7 +261,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 				}
 				r.push(`${him}和${his}的植入物竟能膨胀到如此尺寸，实在令人难以置信。`);
 				if (slave.belly <= (slave.pregAdaptation * 1000)) {
-					r.push(`Unbelievably, ${he} seems unshaken by ${his} obscene gravidity; ${his} 身体如此适应孕育孩子，以至于即使在 ${his} current volume, ${he} 身体上具备变得更大的能力。`);
+					r.push(`难以置信的是, ${he}似乎不受 ${his}令人作呕的臃肿； ${his} 身体如此适应孕育孩子，以至于即使在 ${his}当前体积， ${he} 身体上具备变得更大的能力。`);
 				}
 				if (slave.bellyFluid >= 1500) {
 					if (slave.inflationMethod === 2) {
@@ -286,7 +286,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					if (slave.belly > (slave.pregAdaptation * 1000)) {
 						r.push(`可能会撑破${his}的身体。`);
 					} else {
-						r.push(`fill ${his} 身体。`);
+						r.push(`填充 ${his} 身体。`);
 					}
 					r.push(`${He}已经沦为一个被撑到极限的子宫，别无其他。`);
 					if (!market) {
@@ -367,7 +367,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`更糟的是，${he}甚至远未到足月。如果${he}能完好地完成${his} ${pregnancyText}，那将是个奇迹。`);
 					}
 				} else {
-					r.push(`Unbelievably, ${he} seems unshaken by ${his} obscene gravidity; ${his} 身体如此适应孕育孩子，以至于即使在 ${his} current size, ${his} ${pregnancyText} can be considered healthy.`);
+					r.push(`难以置信的是, ${he}似乎不受 ${his}令人作呕的臃肿； ${his} 身体如此适应孕育孩子，以至于即使在 ${his}当前尺寸， ${his} ${pregnancyText}可以被认为健康。`);
 					if (slave.pregKnown === 1 && slave.preg < 30) {
 						r.push(`尽管${he}还远未到足月。如果${he}能设法把${his}的幼崽完好无损地带到这个世界上，那将是个奇迹。`);
 					}
@@ -382,7 +382,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 			} else {
 				r.push(`${He}`);
 				if (slave.belly > (slave.pregAdaptation * 1000)) {
-					r.push(`is at ${his} limit,`);
+					r.push(`is at ${his}限制，`);
 				} else {
 					r.push(`应该接近${his}的极限了，`);
 				}
@@ -402,7 +402,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					if (slave.belly > (slave.pregAdaptation * 1000)) {
 						r.push(`几乎要撑破${his}的身体。`);
 					} else {
-						r.push(`fills ${his} 身体。`);
+						r.push(`填满 ${his} 身体。`);
 					}
 					if (!market) {
 						r.push(`${He} 需要多名奴隶来搬运 ${his} 这样的大块头，当 ${he} 必须去某处时。`);
@@ -418,7 +418,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					if (slave.belly > (slave.pregAdaptation * 1000)) {
 						r.push(`几乎要撑破${his}的身体。`);
 					} else {
-						r.push(`fills ${his} 身体。`);
+						r.push(`填满 ${his} 身体。`);
 					}
 				} else if (slave.muscles > 90) {
 					r.push(`以及 ${his} 肌肉发达的身体`);
@@ -460,7 +460,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					r.push(`${He}是如此充盈，你可以清楚地透过${his}的皮肤看到${his}身体内的植入物。它如此饱满，内部没有任何运动的迹象，甚至无法将手伸入其中。令人惊讶的是，${him}和${his}的植入物竟然能够维持这么久的结合。`);
 				}
 				if (slave.belly <= (slave.pregAdaptation * 1000)) {
-					r.push(`Unbelievably, ${he} seems unshaken by ${his} obscene gravidity; ${his} 身体如此适应孕育孩子，以至于即使在 ${his} current volume, ${he} is physically capable of growing larger, even if the implant can't.`);
+					r.push(`难以置信的是, ${he}似乎不受 ${his}令人作呕的臃肿； ${his} 身体如此适应孕育孩子，以至于即使在 ${his}当前体积， ${he}在生理上能够变得更大，即使植入物不能。`);
 				}
 				if (slave.bellyFluid >= 1500) {
 					if (slave.inflationMethod === 2) {
@@ -1145,7 +1145,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					}
 				}
 				if (slave.weight > 190) {
-					r.push(`${His} massively fat belly is stretched considerably; ${his} 褶皱因紧绷而几乎被拉平。 ${His} ${pregnancyText} 被厚厚的一层脂肪覆盖着，只有上方隆起的那部分例外，那里 ${his} fat is thinnest.`);
+					r.push(`${His}巨大的肥胖腹部被显著拉伸； ${his} 褶皱因紧绷而几乎被拉平。 ${His} ${pregnancyText} 被厚厚的一层脂肪覆盖着，只有上方隆起的那部分例外，那里 ${his}脂肪最薄。`);
 				}
 				if (slave.pregKnown === 1) {
 					if (slave.preg < slave.pregData.normalBirth / 1.33) {
@@ -2312,7 +2312,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 			} else if (slave.bellyPreg > 0) {
 				if (slave.pregKnown === 1 || visiblyPregnant(slave)) {
 					if (slave.pregKnown === 0) {
-						r.push(`${He} looks pregnant,`);
+						r.push(`${He}看起来怀孕了，`);
 					} else {
 						r.push(`${He} 明显怀孕了，`);
 					}
@@ -2340,7 +2340,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					}
 				}
 			} else {
-				r.push(`${He} looks pregnant,`);
+				r.push(`${He}看起来怀孕了，`);
 				if (slave.physicalAge <= 3) {
 					r.push(`而${his}肿胀的肚子占据了${his}幼态的身体。`);
 				} else if (slave.physicalAge <= 12) {
@@ -2401,14 +2401,14 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.weight < -10) {
 						r.push(`${his}瘦削的身形使${his}鼓胀的肚子非常显眼。`);
 					} else {
-						r.push(`the ${slave.pregKnown === 0 ? `potential ` : ``}${his}体内孕育的生命开始让${his}的肚子隆起。`);
+						r.push(`的 ${slave.pregKnown === 0 ? `potential ` : ``}${his}体内孕育的生命开始让${his}的肚子隆起。`);
 					}
 					if (slave.bellySag > 0) {
 						r.push(`${His} 新的 ${pregnancyText} 将 ${his} 被过度撑大的中段的下垂程度降低了。`);
 					}
 				}
 			} else {
-				r.push(`${He} looks bloated,`);
+				r.push(`${He}看起来腹部鼓胀，`);
 				if (slave.physicalAge <= 3) {
 					r.push(`而且 ${his} 肿胀的肚子在 ${his} 幼童般的身体上显得淫秽不堪。`);
 				} else if (slave.physicalAge <= 12) {
@@ -2503,9 +2503,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 			if (slave.muscles > 95) {
 				r.push(`${His}巨大的腹肌被${his}过度的脂肪所掩盖。事实上，${he}胖得如此严重，以至于${his}的肚脐也被深埋在${his}腹部的褶皱之中。多个又厚又大的脂肪块沿着其两侧延伸至${his}松软的背部。`);
 			} else if (slave.muscles > 30) {
-				r.push(`${His} abs are lost beneath ${his} overwhelming flab; ${he}'s so hugely fat that ${his} 肚脐也深深陷在一处褶皱中 ${his} belly. Multiple thick rolls run along its sides around to ${his} flabby back.`);
+				r.push(`${His}腹肌被掩埋在${his}令人难以置信的脂肪； ${he}胖得 ${his} 肚脐也深深陷在一处褶皱中 ${his} 腹部。多条粗壮的肉卷沿着两侧延伸至 ${his}松软的背部。`);
 			} else {
-				r.push(`${He} carries a tremendous amount of ${his} weight on ${his} stomach; ${he}'s so massively fat that ${his} 肚脐深深陷进……的褶皱中 ${his} belly. Multiple thick rolls run along its sides around to ${his} flabby back.`);
+				r.push(`${He} carries a tremendous amount of ${his}体重压在 ${his}腹部； ${he}'s so massively fat that ${his} 肚脐深深陷进……的褶皱中 ${his} 腹部。多条粗壮的肉卷沿着两侧延伸至 ${his}松软的背部。`);
 			}
 			if (slave.bellySag > 1) {
 				r.push(`${His} 极其肥大的肚子下垂着`);
@@ -2526,9 +2526,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 			if (slave.muscles > 95) {
 				r.push(`${His}巨大的腹肌被一层额外厚的脂肪所掩盖。事实上，${he}胖得如此之大，以至于${his}的肚脐被深深地埋在${his}腹部的一个褶皱中。几块厚厚的脂肪沿着它的两侧延伸到${his}松软的背部。`);
 			} else if (slave.muscles > 30) {
-				r.push(`${His} 腹肌被硕大柔软的肚子遮住了; ${he}'s so hugely fat that ${his} 肚脐深埋在……的褶皱里 ${his} belly. Several thick rolls run along its sides around to ${his} flabby back.`);
+				r.push(`${His} 腹肌被硕大柔软的肚子遮住了; ${he}胖得 ${his} 肚脐深埋在……的褶皱里 ${his} 腹部。几条粗壮的卷轴沿着其两侧延伸至 ${his}松软的背部。`);
 			} else {
-				r.push(`${He} carries a huge amount of ${his} weight on ${his} stomach; ${he}'s so hugely fat that ${his} 肚脐深埋在……的褶皱里 ${his} belly. Several thick rolls run along its sides around to ${his} flabby back.`);
+				r.push(`${He} carries a huge amount of ${his}体重压在 ${his}腹部； ${he}胖得 ${his} 肚脐深埋在……的褶皱里 ${his} 腹部。几条粗壮的卷轴沿着其两侧延伸至 ${his}松软的背部。`);
 			}
 			if (slave.bellySag > 1) {
 				r.push(`${His} 巨大肥硕的肚子下垂着`);
@@ -2549,9 +2549,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 			if (slave.muscles > 95) {
 				r.push(`${His}巨大的腹肌被一层厚厚的脂肪所掩盖。事实上，${he}胖得如此之大，以至于${his}的肚脐被埋在${his}腹部的一个褶皱中。这个褶皱从${his}的肚脐延伸到${his}的背部。`);
 			} else if (slave.muscles > 30) {
-				r.push(`${His} 腹肌被巨大松软的肚子遮住了; ${he}'s so fat that ${his} 肚脐埋在一道褶皱里 ${his} belly. Said fold runs from ${his} navel around to ${his} back.`);
+				r.push(`${His} 腹肌被巨大松软的肚子遮住了; ${he}'s so fat that ${his} 肚脐埋在一道褶皱里 ${his} 腹部。这条褶皱从 ${his} 转身 ${his} 返回。`);
 			} else {
-				r.push(`${He} carries a lot of ${his} weight on ${his} stomach; ${he}'s so fat that ${his} 肚脐埋在一道褶皱里 ${his} belly. Said fold runs from ${his} navel around to ${his} back.`);
+				r.push(`${He} carries a lot of ${his}体重压在 ${his}腹部； ${he}'s so fat that ${his} 肚脐埋在一道褶皱里 ${his} 腹部。这条褶皱从 ${his} 转身 ${his} 返回。`);
 			}
 			if (slave.bellySag > 1) {
 				r.push(`${His} 又大又肥的肚子下垂`);
@@ -2573,7 +2573,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 			} else if (slave.muscles > 30) {
 				r.push(`${His} 的腹肌藏在一大团柔软的肚子后面；${he}'s 胖得 ${his} 的肚脐都埋在了 ${his} 腹部的褶皱里。`);
 			} else {
-				r.push(`${He} carries a lot of ${his} weight on ${his} stomach; ${he}'s so fat that ${his} 肚脐埋在一道褶皱里 ${his} 腹部。`);
+				r.push(`${He} carries a lot of ${his}体重压在 ${his}腹部； ${he}'s so fat that ${his} 肚脐埋在一道褶皱里 ${his} 腹部。`);
 			}
 			if (slave.bellySag > 1) {
 				r.push(`${His} 的肥肚子下垂着`);
@@ -2826,8 +2826,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}极其肥胖的肚子被套装无情地挤压，形成一个紧实的乳胶球体，几乎没有任何松软的余地。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚从套装上的一个大洞里鼓了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}填满${slave.inflationType}的巨大肚子从服装的大洞里鼓了出来。`);
@@ -2840,8 +2840,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 								r.push(`${slave.slaveName}巨大的孕肚从套装上的一个大洞里鼓了出来。`);
 							}
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大孕肚从紧身衣上一个巨大的开口中鼓了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子从套装上的一个大洞里鼓了出来。`);
@@ -2854,8 +2854,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子被衣服残忍地勒紧。紧身乳胶凸显了${his}脂肪褶皱。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子被紧身衣无情地勒着。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚从衣服的洞里鼓了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}颤动着的、塞满${slave.inflationType}的肚子从制服的一个破洞中鼓了出来。`);
@@ -2866,8 +2866,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥硕的肚子被紧身衣残忍地勒紧。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕腹被紧身衣紧紧勒住，形成明显的凸起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那因${slave.inflationType}而肿胀的肚子被这套衣服紧紧勒住。`);
@@ -2888,9 +2888,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					if (slave.belly >= 1000000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房将${his}的 oversized 毛衣推开，远离${his}深不可测、极度肿胀、充满${slave.inflationType}的腹部，但几乎无法掩盖其庞大的体积，因为它们在两者之间淫荡地膨胀。`);
+								r.push(`${slave.slaveName}的巨大乳房将${his}的宽松的毛衣推开，远离${his}深不可测、极度肿胀、充满${slave.inflationType}的腹部，但几乎无法掩盖其庞大的体积，因为它们在两者之间淫荡地膨胀。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}难以想象的、极度肿胀的、充满${slave.inflationType}的腹部给${his}挣扎的 oversized 毛衣增加了更多的负担，它在${his}的乳房之间淫荡地膨胀。`);
+								r.push(`${slave.slaveName}难以想象的、极度肿胀的、充满${slave.inflationType}的腹部给${his}挣扎的宽松的毛衣增加了更多的负担，它在${his}的乳房之间淫荡地膨胀。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}无法想象的、极度肿胀的、充满${slave.inflationType}的腹部淫秽地分开${his}的乳房，为膨胀的肿块腾出空间。`);
 							} else if (slave.boobs > 4000) {
@@ -2901,9 +2901,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}没有扣上${his}的裤子，因为${him}根本不可能够到它们。`);
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 oversized 毛衣远离${his}那难以理解的、极度膨胀的、充满植入物的腹部，但它们几乎无法掩盖其庞大的体积，因为其淫秽地膨胀在两者之间。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的宽松的毛衣远离${his}那难以理解的、极度膨胀的、充满植入物的腹部，但它们几乎无法掩盖其庞大的体积，因为其淫秽地膨胀在两者之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}难以想象的、极度肿胀的植入物填充的腹部给${his}正在挣扎的 oversized 毛衣带来了更大的压力，它淫秽地在${his}的乳房之间膨胀。`);
+								r.push(`${slave.slaveName}难以想象的、极度肿胀的植入物填充的腹部给${his}正在挣扎的宽松的毛衣带来了更大的压力，它淫秽地在${his}的乳房之间膨胀。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}难以想象的、极度肿胀的植入物填充的腹部淫秽地分开${his}遮掩不严的乳房，为这个膨胀的肿块腾出它要求的空间。`);
 							} else if (slave.boobs > 4000) {
@@ -2914,9 +2914,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}没有扣上${his}的裤子，因为${him}根本不可能够到它们。`);
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 oversized 毛衣远离${his}那难以理解的、极度膨胀的怀孕腹部，但它们几乎无法掩盖其庞大的体积，因为其淫荡地膨胀在两者之间。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的宽松的毛衣远离${his}那难以理解的、极度膨胀的怀孕腹部，但它们几乎无法掩盖其庞大的体积，因为其淫荡地膨胀在两者之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}无法理解的、极度膨胀的怀孕腹部给${his}努力挣扎的 oversized 毛衣带来了更大的负担，毛衣在${his}的乳房之间淫秽地扩张。${his}的族群所做的每一个动作都威胁着要让${his}的乳房移位。`);
+								r.push(`${slave.slaveName}无法理解的、极度膨胀的怀孕腹部给${his}努力挣扎的宽松的毛衣带来了更大的负担，毛衣在${his}的乳房之间淫秽地扩张。${his}的族群所做的每一个动作都威胁着要让${his}的乳房移位。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}难以想象的、极度肿胀的怀孕腹部淫秽地分开${his}遮掩不严的乳房，为这个膨胀的肿块腾出它迫切需要的空间。`);
 							} else if (slave.boobs > 4000) {
@@ -2929,9 +2929,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.belly >= 750000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 oversized 毛衣远离${his}那充满${slave.inflationType}的庞大腹部，但它们对隐藏其令人印象深刻的庞大身躯几乎无能为力，因为其淫秽地膨胀在两者之间。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的宽松的毛衣远离${his}那充满${slave.inflationType}的庞大腹部，但它们对隐藏其令人印象深刻的庞大身躯几乎无能为力，因为其淫秽地膨胀在两者之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部给${his}挣扎的 oversized 毛衣带来了更大的负担，它淫秽地膨胀在${his}的乳房之间。`);
+								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部给${his}挣扎的宽松的毛衣带来了更大的负担，它淫秽地膨胀在${his}的乳房之间。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部淫荡地挤开${his}勉强遮盖的乳房，展现出它所要求的膨胀的块状物。`);
 							} else if (slave.boobs > 4000) {
@@ -2942,9 +2942,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}没有扣上${his}的裤子，因为${him}根本不可能够到它们。`);
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房让 ${his} oversized 的毛衣远离 ${his} monolithic 的植入物填充的肚子，但它们几乎无法掩盖其庞大的质量，因为 ${his}的肚子 lewdly 膨胀在它们之间。`);
+								r.push(`${slave.slaveName}巨大的乳房让 ${his}宽松的的毛衣远离${his}单块的植入物填充的肚子，但它们几乎无法掩盖其庞大的质量，因为${his}的肚子 肆意 膨胀在它们之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}庞大的植入物填充的腹部给${his}挣扎着穿上的oversized毛衣增加了更多负担，它在${his}的乳房之间淫秽地膨胀开来。`);
+								r.push(`${slave.slaveName}庞大的植入物填充的腹部给${his}挣扎着穿上的宽松的毛衣增加了更多负担，它在${his}的乳房之间淫秽地膨胀开来。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的植入物填充的腹部淫荡地分开${his}覆盖不好的乳房，允许它所要求的隆起质量。`);
 							} else if (slave.boobs > 4000) {
@@ -2955,9 +2955,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}没有扣上${his}的裤子，因为${him}根本不可能够到它们。`);
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName} 巨大的乳房让 ${his} 的 oversized 毛衣远离 ${his} 巨大的怀孕腹部，但它们几乎无法掩盖其庞大的体积，因为它们淫秽地膨胀在两者之间。`);
+								r.push(`${slave.slaveName} 巨大的乳房让 ${his}的 宽松的 毛衣远离${his} 巨大的怀孕腹部，但它们几乎无法掩盖其庞大的体积，因为它们淫秽地膨胀在两者之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕腹部给${his}努力挣扎的 oversized 毛衣带来了更大的负担，毛衣在${his}的乳房之间淫秽地扩张。${his}的族群所做的每一个动作都威胁着要让${his}的乳房移位。`);
+								r.push(`${slave.slaveName}巨大的怀孕腹部给${his}努力挣扎的宽松的毛衣带来了更大的负担，毛衣在${his}的乳房之间淫秽地扩张。${his}的族群所做的每一个动作都威胁着要让${his}的乳房移位。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的怀孕腹部粗俗地分开${his}那遮掩不严的乳房，为这个鼓胀的肿块腾出它迫切需要的空间。`);
 							} else if (slave.boobs > 4000) {
@@ -2970,9 +2970,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.belly >= 600000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 oversized 毛衣远离${his}巨大的、充满${slave.inflationType}的腹部，但几乎无法掩盖其体积，因为它强行挤在它们之间。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的宽松的毛衣远离${his}巨大的、充满${slave.inflationType}的腹部，但几乎无法掩盖其体积，因为它强行挤在它们之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部给${his}正在挣扎的 oversized 毛衣带来了更大的压力，它被迫在${his}的乳房之间挤出。`);
+								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部给${his}正在挣扎的宽松的毛衣带来了更大的压力，它被迫在${his}的乳房之间挤出。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部部分遮掩了${his}的乳房。`);
 							} else if (slave.boobs > 4000) {
@@ -2983,9 +2983,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}没有扣上${his}的裤子，因为${him}根本不可能把它们扣上。`);
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房让 ${his} oversized 的毛衣远离 ${his} titanic 的植入物填充的肚子，但它们几乎无法掩盖其尺寸，因为 ${his}的肚子强行挤在它们之间。`);
+								r.push(`${slave.slaveName}巨大的乳房让 ${his}宽松的的毛衣远离${his}泰坦尼克号的植入物填充的肚子，但它们几乎无法掩盖其尺寸，因为${his}的肚子强行挤在它们之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的植入物填充的腹部给${his}挣扎的 oversized 毛衣带来了更大的负担，它强行挤在${his}的乳房之间。`);
+								r.push(`${slave.slaveName}巨大的植入物填充的腹部给${his}挣扎的宽松的毛衣带来了更大的负担，它强行挤在${his}的乳房之间。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的植入物填充的腹部遮住了${his}那覆盖不好的乳房。`);
 							} else if (slave.boobs > 4000) {
@@ -2996,9 +2996,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}没有扣上${his}的裤子，因为${him}根本不可能把它们扣上。`);
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 oversized 毛衣远离${his}巨大的怀孕腹部，但几乎无法掩盖其尺寸和形状，因为它强行挤在它们之间。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的宽松的毛衣远离${his}巨大的怀孕腹部，但几乎无法掩盖其尺寸和形状，因为它强行挤在它们之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕肚子给${his}挣扎着的 oversized 毛衣增加了更多压力，毛衣被迫挤在${his}的胸部之间。${his}的族群所做的每一个动作都威胁着要挤开${his}的乳房。`);
+								r.push(`${slave.slaveName}巨大的怀孕肚子给${his}挣扎着的宽松的毛衣增加了更多压力，毛衣被迫挤在${his}的胸部之间。${his}的族群所做的每一个动作都威胁着要挤开${his}的乳房。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的怀孕腹部部分遮住了${his}糟糕覆盖的胸部，让蠕动的肿块自由鼓起。`);
 							} else if (slave.boobs > 4000) {
@@ -3011,9 +3011,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.belly >= 450000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 oversized 毛衣远离${his}巨大的、充满${slave.inflationType}的腹部，但它们几乎无法掩盖其体积，因为腹部强行挤在它们之间。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的宽松的毛衣远离${his}巨大的、充满${slave.inflationType}的腹部，但它们几乎无法掩盖其体积，因为腹部强行挤在它们之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部给${his}正在挣扎的 oversized 毛衣带来了更大的压力，它被迫在${his}的乳房之间挤出。`);
+								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部给${his}正在挣扎的宽松的毛衣带来了更大的压力，它被迫在${his}的乳房之间挤出。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的充满${slave.inflationType}的腹部部分遮住了${his}遮掩不好的乳房。`);
 							} else if (slave.boobs > 4000) {
@@ -3024,9 +3024,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}松开了${his}的裤子，给那惊人的球体腾出更多空间。`);
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房让 ${his} oversized 的毛衣远离 ${his}巨大的植入物填充的肚子，但它们几乎无法掩盖其尺寸，因为 ${his}的肚子强行挤在它们之间。`);
+								r.push(`${slave.slaveName}巨大的乳房让 ${his}宽松的的毛衣远离${his}巨大的植入物填充的肚子，但它们几乎无法掩盖其尺寸，因为 ${his}的肚子强行挤在它们之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName} 巨大的填充假体腹部给 ${his} 正在努力穿着的 oversized 毛衣增加了更多负担，迫使它在 ${his} 的乳房之间挤出空间。`);
+								r.push(`${slave.slaveName} 巨大的填充假体腹部给 ${his}正在努力穿着的宽松的毛衣增加了更多负担，迫使它在${his} 的乳房之间挤出空间。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName} 的巨大植入物填充的腹部使 ${his} 覆盖不好的乳房分开。`);
 							} else if (slave.boobs > 4000) {
@@ -3037,9 +3037,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}松开了${his}的裤子，给那惊人的球体腾出更多空间。`);
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName} 巨大的乳房让 ${his} 的 oversized 毛衣远离 ${his} 巨大的怀孕腹部，但它们几乎无法掩盖其体积，因为它们强行夹在两者之间。`);
+								r.push(`${slave.slaveName} 巨大的乳房让 ${his}的 宽松的 毛衣远离${his} 巨大的怀孕腹部，但它们几乎无法掩盖其体积，因为它们强行夹在两者之间。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕腹部给${his}挣扎着穿上的 oversized 毛衣增加了更多负担，迫使毛衣挤在${his}的乳房之间。`);
+								r.push(`${slave.slaveName}巨大的怀孕腹部给${his}挣扎着穿上的宽松的毛衣增加了更多负担，迫使毛衣挤在${his}的乳房之间。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName} 超大的怀孕肚子遮住了 ${his} 覆盖不好的乳房。`);
 							} else if (slave.boobs > 4000) {
@@ -3052,9 +3052,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.belly >= 300000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣远离${his}巨大的${slave.inflationType}填充的腹部，但它们几乎无法掩盖其尺寸。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的宽松的毛衣远离${his}巨大的${slave.inflationType}填充的腹部，但它们几乎无法掩盖其尺寸。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部给${his}正在挣扎的 oversized 毛衣带来了更大的压力，它被迫在${his}的乳房之间挤出。`);
+								r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的腹部给${his}正在挣扎的宽松的毛衣带来了更大的压力，它被迫在${his}的乳房之间挤出。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的充满${slave.inflationType}的腹部部分遮住了${his}遮掩不好的乳房。`);
 							} else if (slave.boobs > 4000) {
@@ -3065,9 +3065,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}松开了${his}的裤子，给那沉甸甸的圆球腾出更多空间。`);
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房让${his}的oversized毛衣远离${his}巨大的植入物填充的腹部，但几乎无法隐藏其尺寸。`);
+								r.push(`${slave.slaveName}巨大的乳房让${his}的宽松的毛衣远离${his}巨大的植入物填充的腹部，但几乎无法隐藏其尺寸。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的植入物填充的腹部给${his}挣扎的 oversized 毛衣带来了更大的负担，它强行挤在${his}的乳房之间。`);
+								r.push(`${slave.slaveName}巨大的植入物填充的腹部给${his}挣扎的宽松的毛衣带来了更大的负担，它强行挤在${his}的乳房之间。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName} 的巨大植入物填充的腹部使 ${his} 覆盖不好的乳房分开。`);
 							} else if (slave.boobs > 4000) {
@@ -3078,9 +3078,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}松开了${his}的裤子，给那沉甸甸的圆球腾出更多空间。`);
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName} 巨大的乳房将 ${his} 的 oversized 毛衣远远地推离 ${his} 巨大的怀孕肚子，但对隐藏其大小几乎无能为力。`);
+								r.push(`${slave.slaveName} 巨大的乳房将 ${his}的 宽松的 毛衣远远地推离${his} 巨大的怀孕肚子，但对隐藏其大小几乎无能为力。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕腹部给${his}挣扎着穿上的oversized毛衣增加了更多负担，迫使毛衣挤在${his}的乳房之间。`);
+								r.push(`${slave.slaveName}巨大的怀孕腹部给${his}挣扎着穿上的宽松的毛衣增加了更多负担，迫使毛衣挤在${his}的乳房之间。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}的巨大怀孕肚子遮盖了${his}遮掩不好的乳房。`);
 							} else if (slave.boobs > 4000) {
@@ -3093,11 +3093,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.belly >= 150000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房让${his}的 oversized 毛衣远离${his}巨大的、装满${slave.inflationType}的肚子，让坚硬的圆顶分开${his}的乳房。`);
+								r.push(`${slave.slaveName}巨大的乳房让${his}的宽松的毛衣远离${his}巨大的、装满${slave.inflationType}的肚子，让坚硬的圆顶分开${his}的乳房。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName} 巨大的 ${slave.inflationType} 充满植入物的肚子挤压着 ${his} 巨大的乳房，并给 ${his} 正在挣扎的 oversized 毛衣增加了更多的负担。`);
+								r.push(`${slave.slaveName} 巨大的 ${slave.inflationType} 充满植入物的肚子挤压着 ${his} 巨大的乳房，并给 ${his}正在挣扎的宽松的毛衣增加了更多的负担。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的${slave.inflationType}填充的腹部。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的${slave.inflationType}填充的腹部。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣搭在${his}巨大的、装满${slave.inflationType}的肚子上。`);
 							} else {
@@ -3106,11 +3106,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}松开了${his}的裤子，给那被撑得紧绷的圆顶腾出更多空间。`);
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName} 巨大的乳房让 ${his} 的 oversized 毛衣远离 ${his} 巨大的填充假体腹部，使坚实的圆顶分开 ${his} 的乳房。`);
+								r.push(`${slave.slaveName} 巨大的乳房让 ${his}的 宽松的 毛衣远离${his} 巨大的填充假体腹部，使坚实的圆顶分开 ${his} 的乳房。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName} 巨大的植入物填充的腹部将 ${his} 的巨大乳房分开，并给 ${his} 正在挣扎的 oversized 毛衣带来更大的压力。`);
+								r.push(`${slave.slaveName} 巨大的植入物填充的腹部将 ${his} 的巨大乳房分开，并给 ${his}正在挣扎的宽松的毛衣带来更大的压力。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣搭在${his}的装满植入物的巨大肚子上。`);
 							} else {
@@ -3119,9 +3119,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${He}松开了${his}的裤子，给那被撑得紧绷的圆顶腾出更多空间。`);
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房让${his}的oversized毛衣远离${his}巨大的怀孕腹部，使坚硬的腹部分开${his}的乳房。`);
+								r.push(`${slave.slaveName}巨大的乳房让${his}的宽松的毛衣远离${his}巨大的怀孕腹部，使坚硬的腹部分开${his}的乳房。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕腹部挤开${his}巨大的乳房，给${his}正在挣扎的 oversized 毛衣增加了更多负担。`);
+								r.push(`${slave.slaveName}巨大的怀孕腹部挤开${his}巨大的乳房，给${his}正在挣扎的宽松的毛衣增加了更多负担。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}巨大的怀孕腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3134,11 +3134,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.belly >= 120000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣远离${his}巨大的${slave.inflationType}充满的腹部，让圆润的穹顶分开${his}的乳房。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的宽松的毛衣远离${his}巨大的${slave.inflationType}充满的腹部，让圆润的穹顶分开${his}的乳房。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName} 巨大的 ${slave.inflationType} 充满植入物的肚子挤压着 ${his} 巨大的乳房，并给 ${his} 正在挣扎的 oversized 毛衣增加了更多的负担。`);
+								r.push(`${slave.slaveName} 巨大的 ${slave.inflationType} 充满植入物的肚子挤压着 ${his} 巨大的乳房，并给 ${his}正在挣扎的宽松的毛衣增加了更多的负担。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的${slave.inflationType}填充的腹部。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的${slave.inflationType}填充的腹部。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣搭在${his}巨大的、装满${slave.inflationType}的肚子上。`);
 							} else {
@@ -3146,11 +3146,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣远离${his}巨大的植入物填充的腹部，让圆润的穹顶在${his}的乳房之间分开。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的宽松的毛衣远离${his}巨大的植入物填充的腹部，让圆润的穹顶在${his}的乳房之间分开。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName} 巨大的植入物填充的腹部将 ${his} 的巨大乳房分开，并给 ${his} 正在挣扎的 oversized 毛衣带来更大的压力。`);
+								r.push(`${slave.slaveName} 巨大的植入物填充的腹部将 ${his} 的巨大乳房分开，并给 ${his}正在挣扎的宽松的毛衣带来更大的压力。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣搭在${his}的装满植入物的巨大肚子上。`);
 							} else {
@@ -3158,9 +3158,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房让${his}的oversized毛衣远离${his}巨大的怀孕腹部，使坚硬的腹部分开${his}的乳房。`);
+								r.push(`${slave.slaveName}巨大的乳房让${his}的宽松的毛衣远离${his}巨大的怀孕腹部，使坚硬的腹部分开${his}的乳房。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕腹部挤开${his}巨大的乳房，给${his}正在挣扎的 oversized 毛衣增加了更多负担。`);
+								r.push(`${slave.slaveName}巨大的怀孕腹部挤开${his}巨大的乳房，给${his}正在挣扎的宽松的毛衣增加了更多负担。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}巨大的怀孕腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3173,11 +3173,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.belly >= 45000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使得${his}的 oversized 毛衣无法遮住${his}巨大的、充满${slave.inflationType}的腹部，尽管它们本身做得很好，能够很好地隐藏它。`);
+								r.push(`${slave.slaveName}的巨大胸部使得${his}的宽松的毛衣无法遮住${his}巨大的、充满${slave.inflationType}的腹部，尽管它们本身做得很好，能够很好地隐藏它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的${slave.inflationType}充满的腹部几乎被${his}巨大的胸部和 oversized 毛衣遮住。`);
+								r.push(`${slave.slaveName}巨大的${slave.inflationType}充满的腹部几乎被${his}巨大的胸部和宽松的毛衣遮住。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的${slave.inflationType}填充的腹部。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的${slave.inflationType}填充的腹部。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣再也包不住${his}被${slave.inflationType}填满的孕肚，只能搭在肚子上。`);
 							} else {
@@ -3185,11 +3185,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房让${his}的 oversized 毛衣无法遮住${his}巨大的植入物填充的腹部，尽管它们本身做得很好。`);
+								r.push(`${slave.slaveName}的巨大乳房让${his}的宽松的毛衣无法遮住${his}巨大的植入物填充的腹部，尽管它们本身做得很好。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的植入物填充的腹部几乎被${his}巨大的胸部和 oversized 毛衣遮住。`);
+								r.push(`${slave.slaveName}巨大的植入物填充的腹部几乎被${his}巨大的胸部和宽松的毛衣遮住。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣再也包不住${his}塞满植入物的孕肚，只能搭在肚子上方。`);
 							} else {
@@ -3197,9 +3197,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的巨大怀孕肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的巨大怀孕肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房和 oversized 毛衣遮住了。`);
+								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}巨大的怀孕腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3210,22 +3210,22 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						if (slave.boobs > 24000) {
-							r.push(`${slave.slaveName}巨大的乳房让${his}的oversized毛衣无法遮住${his}巨大的肥胖腹部；即使如此，它们自己也几乎无法遮住。`);
+							r.push(`${slave.slaveName}巨大的乳房让${his}的宽松的毛衣无法遮住${his}巨大的肥胖腹部；即使如此，它们自己也几乎无法遮住。`);
 						} else if (slave.boobs > 12000) {
 							r.push(`${slave.slaveName} 极其肥胖的肚子让${his}本就吃力的超大号毛衣更加紧绷。`);
 						} else if (slave.boobs > 8000) {
-							r.push(`${slave.slaveName}的 oversized 乳房与${his}的极大胖肚子一起垂挂着。`);
+							r.push(`${slave.slaveName}的 宽松的 乳房与${his}的极大胖肚子一起垂挂着。`);
 						} else if (slave.boobs > 4000) {
 							r.push(`${slave.slaveName}的毛衣紧紧绷在${his}极度肥胖的肚子上半部。下半部则任其自由晃动。`);
 						} else {
 							r.push(`${slave.slaveName}的衬衫被绷得紧紧的，只够遮住${his}极其肥硕的肚子上部；其余部分则任由它自由晃动。`);
 						}
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的巨大怀孕肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的巨大怀孕肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房和 oversized 毛衣遮住了。`);
+								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}巨大的怀孕腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3235,11 +3235,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使得${his}的 oversized 毛衣无法遮住${his}巨大的、充满${slave.inflationType}的腹部，尽管它们本身做得很好，能够很好地隐藏它。`);
+								r.push(`${slave.slaveName}的巨大胸部使得${his}的宽松的毛衣无法遮住${his}巨大的、充满${slave.inflationType}的腹部，尽管它们本身做得很好，能够很好地隐藏它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的${slave.inflationType}充满的腹部几乎被${his}巨大的胸部和 oversized 毛衣遮住。`);
+								r.push(`${slave.slaveName}巨大的${slave.inflationType}充满的腹部几乎被${his}巨大的胸部和宽松的毛衣遮住。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的${slave.inflationType}填充的腹部。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的${slave.inflationType}填充的腹部。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣被${his}装满${slave.inflationType}的巨大肚子撑得紧绷；几乎遮不到${his}凸出的肚脐。`);
 							} else {
@@ -3247,11 +3247,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房让${his}的 oversized 毛衣无法遮住${his}巨大的植入物填充的腹部，尽管它们本身做得很好。`);
+								r.push(`${slave.slaveName}的巨大乳房让${his}的宽松的毛衣无法遮住${his}巨大的植入物填充的腹部，尽管它们本身做得很好。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的植入物填充的腹部几乎被${his}巨大的胸部和 oversized 毛衣遮住。`);
+								r.push(`${slave.slaveName}巨大的植入物填充的腹部几乎被${his}巨大的胸部和宽松的毛衣遮住。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣被${his}装满植入物的巨大肚子绷得紧紧的；它勉强才够到${his}外凸的肚脐。`);
 							} else {
@@ -3259,9 +3259,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的巨大怀孕肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的巨大怀孕肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房和 oversized 毛衣遮住了。`);
+								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}巨大的怀孕腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3270,12 +3270,12 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 								r.push(`${slave.slaveName}的上衣被${his}巨大的孕肚绷得紧紧的，下摆几乎够不到${his}凸出的肚脐。`);
 							}
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的大怀孕肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的大怀孕肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}的大怀孕肚子被${his}巨大的胸部和 oversized 毛衣遮住了。`);
+								r.push(`${slave.slaveName}的大怀孕肚子被${his}巨大的胸部和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}巨大的怀孕腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3285,9 +3285,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的巨大肿胀肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的巨大肿胀肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}巨大的隆起肚子被${his}巨大的胸部和 oversized 的毛衣遮住了。`);
+								r.push(`${slave.slaveName}巨大的隆起肚子被${his}巨大的胸部和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}极度肿胀的腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3297,11 +3297,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的胸部让${his}的 oversized 毛衣无法遮住${his}巨大的植入物填充的腹部，尽管它们很好地隐藏了它自己。`);
+								r.push(`${slave.slaveName}巨大的胸部让${his}的宽松的毛衣无法遮住${his}巨大的植入物填充的腹部，尽管它们很好地隐藏了它自己。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName} 的大乳房植入物腹部被 ${his} 巨大的乳房和 oversized 毛衣遮住了。`);
+								r.push(`${slave.slaveName} 的大乳房植入物腹部被 ${his}巨大的乳房和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}巨大的植入物填充的肚子。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣被${his}塞满植入物的饱满腹部撑得紧绷，腹部下缘从毛衣底下露出来。${His}凸出的肚脐在布料上顶出一个小帐篷。`);
 							} else {
@@ -3309,9 +3309,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的大怀孕肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的大怀孕肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}的大怀孕肚子被${his}巨大的胸部和 oversized 毛衣遮住了。`);
+								r.push(`${slave.slaveName}的大怀孕肚子被${his}巨大的胸部和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}巨大的怀孕腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3322,11 +3322,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 160) {
 						if (slave.boobs > 24000) {
-							r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的巨大肥胖肚子，尽管它们本身很好地隐藏了它。`);
+							r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的巨大肥胖肚子，尽管它们本身很好地隐藏了它。`);
 						} else if (slave.boobs > 12000) {
-							r.push(`${slave.slaveName}巨大的肥胖腹部几乎被${his}巨大的乳房和 oversized 毛衣遮住了。`);
+							r.push(`${slave.slaveName}巨大的肥胖腹部几乎被${his}巨大的乳房和过大的毛衣遮住了。`);
 						} else if (slave.boobs > 8000) {
-							r.push(`${slave.slaveName}的 oversized 乳房与${his}的巨大胖肚子一起垂挂着。`);
+							r.push(`${slave.slaveName}的 宽松的 乳房与${his}的巨大胖肚子一起垂挂着。`);
 						} else if (slave.boobs > 4000) {
 							r.push(`${slave.slaveName}的毛衣紧紧绷在${his}极其肥胖的肚腹上，肚腹下缘从毛衣底下垂露出来。`);
 						} else {
@@ -3334,22 +3334,22 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 130) {
 						if (slave.boobs > 24000) {
-							r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的大肚子，尽管它们本身很好地隐藏了它。`);
+							r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的大肚子，尽管它们本身很好地隐藏了它。`);
 						} else if (slave.boobs > 12000) {
-							r.push(`${slave.slaveName}的肥胖腹部被${his}巨大的胸部和 oversized 的毛衣所遮盖。`);
+							r.push(`${slave.slaveName}的肥胖腹部被${his}巨大的胸部和过大的毛衣所遮盖。`);
 						} else if (slave.boobs > 8000) {
-							r.push(`${slave.slaveName}的 oversized 乳房与${his}的大胖肚子一起垂挂着。`);
+							r.push(`${slave.slaveName}的 宽松的 乳房与${his}的大胖肚子一起垂挂着。`);
 						} else if (slave.boobs > 4000) {
 							r.push(`${slave.slaveName}的毛衣紧紧绷在${his}硕大肥胖的肚子上，肚子下缘从毛衣底下垂出来，自由晃动。`);
 						} else {
 							r.push(`${slave.slaveName}的衬衫紧紧包住${his}肥胖大肚子的大部分；其余部分则得以自由晃动。`);
 						}
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣无法覆盖${his}怀孕的腹部，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的 宽松的 毛衣无法覆盖${his}怀孕的腹部，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}怀孕的腹部被${his}巨大的胸部和 oversized 的毛衣所遮盖。`);
+								r.push(`${slave.slaveName}怀孕的腹部被${his}巨大的胸部和过大的毛衣所遮盖。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的乳房让${his}的毛衣远离了${his}怀孕的腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3359,11 +3359,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 oversized 毛衣无法遮住${his}摇晃的、充满${slave.inflationType}的腹部，尽管它们本身做得很好，隐藏了这一点。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的宽松的毛衣无法遮住${his}摇晃的、充满${slave.inflationType}的腹部，尽管它们本身做得很好，隐藏了这一点。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}摇晃的${slave.inflationType}填充的腹部被${his}巨大的胸部和 oversized 毛衣遮住。`);
+								r.push(`${slave.slaveName}摇晃的${slave.inflationType}填充的腹部被${his}巨大的胸部和宽松的毛衣遮住。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}摇晃的${slave.inflationType}填充的腹部。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}摇晃的${slave.inflationType}填充的腹部。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣被${his}那晃动的、塞满${slave.inflationType}的腹部绷得紧紧的。${His}凸出的肚脐在布料上顶出一个小帐篷。`);
 							} else {
@@ -3371,9 +3371,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的植入物填充的肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的植入物填充的肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}植入物填充的肚子被${his}巨大的胸部和 oversized 的毛衣遮住了。`);
+								r.push(`${slave.slaveName}植入物填充的肚子被${his}巨大的胸部和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}植入物填充的腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3383,9 +3383,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣无法覆盖${his}怀孕的腹部，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的 宽松的 毛衣无法覆盖${his}怀孕的腹部，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}怀孕的腹部被${his}巨大的胸部和 oversized 的毛衣所遮盖。`);
+								r.push(`${slave.slaveName}怀孕的腹部被${his}巨大的胸部和过大的毛衣所遮盖。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的乳房让${his}的毛衣远离了${his}怀孕的腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3396,22 +3396,22 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						if (slave.boobs > 24000) {
-							r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣无法覆盖${his}肥胖的腹部，尽管它们本身很好地隐藏了它。`);
+							r.push(`${slave.slaveName}的巨大乳房使${his}的 宽松的 毛衣无法覆盖${his}肥胖的腹部，尽管它们本身很好地隐藏了它。`);
 						} else if (slave.boobs > 12000) {
-							r.push(`${slave.slaveName}的肥胖腹部被${his}巨大的胸部和 oversized 的毛衣所遮盖。`);
+							r.push(`${slave.slaveName}的肥胖腹部被${his}巨大的胸部和过大的毛衣所遮盖。`);
 						} else if (slave.boobs > 8000) {
-							r.push(`${slave.slaveName}的 oversized 乳房和${his}的肥胖肚子自由下垂。`);
+							r.push(`${slave.slaveName}的 宽松的 乳房和 ${his}的肥胖肚子自由下垂。`);
 						} else if (slave.boobs > 4000) {
 							r.push(`${slave.slaveName}的毛衣紧紧绷在${his}肥胖的肚子上，肚子下缘从毛衣下方露出。`);
 						} else {
 							r.push(`${slave.slaveName}的衬衫紧紧绷在${his}肥胖的肚子上，肚子的下缘从衬衫底下露了出来。`);
 						}
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的小怀孕肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的小怀孕肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}的小怀孕肚子被${his}巨大的胸部和 oversized 的毛衣遮住了。`);
+								r.push(`${slave.slaveName}的小怀孕肚子被${his}巨大的胸部和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}小的怀孕腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3421,11 +3421,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (isBellyFluidLargest) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的胸部让${his}的 oversized 毛衣无法遮住${his}的${slave.inflationType}肿胀的腹部，尽管它们很好地隐藏了它自己。`);
+								r.push(`${slave.slaveName}巨大的胸部让${his}的宽松的毛衣无法遮住${his}的${slave.inflationType}肿胀的腹部，尽管它们很好地隐藏了它自己。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName} 的 ${slave.inflationType} 肿胀的腹部被 ${his} 巨大的乳房和 oversized 毛衣遮住了。`);
+								r.push(`${slave.slaveName} 的 ${slave.inflationType} 肿胀的腹部被 ${his}巨大的乳房和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
-								r.push(`${slave.slaveName} oversized 的乳房让${his}的毛衣远离了${his}${slave.inflationType}肿胀的肚子。`);
+								r.push(`${slave.slaveName}过于丰满的乳房让${his}的毛衣远离了${his}${slave.inflationType}肿胀的肚子。`);
 							} else if (slave.boobs > 4000) {
 								r.push(`${slave.slaveName}的毛衣被${his}的因${slave.inflationType}而肿胀的肚子撑得鼓起。`);
 							} else {
@@ -3433,9 +3433,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 oversized 毛衣覆盖${his}的植入物圆润的肚子，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}巨大的乳房阻止了${his}的 宽松的 毛衣覆盖${his}的植入物圆润的肚子，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}植入物使肚子变得圆润，被${his}巨大的胸部和 oversized 的毛衣遮住了。`);
+								r.push(`${slave.slaveName}植入物使肚子变得圆润，被${his}巨大的胸部和过大的毛衣遮住了。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣远离${his}植入物隆起的腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3445,9 +3445,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else {
 							if (slave.boobs > 24000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣无法覆盖${his}逐渐隆起的腹部，尽管它们本身很好地隐藏了它。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的 宽松的 毛衣无法覆盖${his}逐渐隆起的腹部，尽管它们本身很好地隐藏了它。`);
 							} else if (slave.boobs > 12000) {
-								r.push(`${slave.slaveName}逐渐隆起的腹部被${his}巨大的胸部和 oversized 的毛衣所遮盖。`);
+								r.push(`${slave.slaveName}逐渐隆起的腹部被${his}巨大的胸部和过大的毛衣所遮盖。`);
 							} else if (slave.boobs > 8000) {
 								r.push(`${slave.slaveName}巨大的乳房让${his}的毛衣远离了${his}正在增长的腹部。`);
 							} else if (slave.boobs > 4000) {
@@ -3458,9 +3458,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 30) {
 						if (slave.boobs > 24000) {
-							r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣无法覆盖${his}圆润的腹部，尽管它们本身很好地隐藏了它。`);
+							r.push(`${slave.slaveName}的巨大乳房使${his}的 宽松的 毛衣无法覆盖${his}圆润的腹部，尽管它们本身很好地隐藏了它。`);
 						} else if (slave.boobs > 12000) {
-							r.push(`${slave.slaveName}的丰满腹部被${his}巨大的乳房和 oversized 毛衣所遮盖。`);
+							r.push(`${slave.slaveName}的丰满腹部被${his}巨大的乳房和宽松的毛衣所遮盖。`);
 						} else if (slave.boobs > 8000) {
 							r.push(`${slave.slaveName}巨大的乳房让${his}的毛衣远离了${his}丰满的腹部。`);
 						} else if (slave.boobs > 4000) {
@@ -3472,9 +3472,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的裤子系在${his}微微隆起的小腹下方。`);
 					} else if (slave.muscles > 30) {
 						if (slave.boobs > 24000) {
-							r.push(`${slave.slaveName}的巨大乳房使${his}的 oversized 毛衣无法覆盖${his}肌肉发达的腹肌，尽管它们本身不幸地暴露了它们。`);
+							r.push(`${slave.slaveName}的巨大乳房使${his}的 宽松的 毛衣无法覆盖${his}肌肉发达的腹肌，尽管它们本身不幸地暴露了它们。`);
 						} else if (slave.boobs > 12000) {
-							r.push(`${slave.slaveName}紧实的腹部被${his}巨大的胸部和 oversized 的毛衣所遮盖。`);
+							r.push(`${slave.slaveName}紧实的腹部被${his}巨大的胸部和过大的毛衣所遮盖。`);
 						} else if (slave.boobs > 8000) {
 							r.push(`${slave.slaveName}巨大的胸部让${his}的毛衣忙于展示${his}紧实的腹部。`);
 						} else if (slave.boobs > 4000) {
@@ -3551,8 +3551,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的锁链几乎埋没在${his}极其肥胖的肚子里。唯一能看出它们存在的迹象，是锁链周围形成的深深肉沟。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚被铁链紧紧缠绕。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那巨大的、填满${slave.inflationType}的肚子被链条紧紧缠住，使它愤怒地鼓起，也让${him}不适地扭动。`);
@@ -3561,8 +3561,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚被锁链紧紧缠绕，使它愤怒地鼓胀起来，也让${him}不适地扭动着身体。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}大大的孕肚被锁链紧紧缠绕着。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子被锁链紧紧缠绕，使其愤怒地鼓胀。`);
@@ -3575,8 +3575,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的锁链深深勒进${his}极其肥胖的肚子里。从正面几乎看不见；${his}两侧的赘肉完全将它们包裹住了。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的链条深深陷入${his}肥大的肚子；大部分末端都被${his}的赘肉吞没了。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚被锁链紧紧缠绕。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那装满${slave.inflationType}、晃来晃去的肚子被锁链紧紧缠住，使其愤愤地鼓胀出来。`);
@@ -3587,8 +3587,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的链条深深陷入${his}肥胖的肚子，有几条甚至消失在${his}肉褶下。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的小孕肚被锁链紧紧缠绕。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}因${slave.inflationType}而胀起的肚子被锁链紧紧缠住。`);
@@ -3664,8 +3664,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的法兰绒衬衫无法在${his}极其肥胖的肚子上扣合，因此${he}让底部纽扣敞开着，任其自由垂挂、晃动。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的法兰绒衬衫扣不上${his}巨大的孕肚，所以${he}敞着下面的扣子，任由${his}的肚子垂在外面。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的法兰绒衬衫无法扣上${his}巨大装满${slave.inflationType}的腹部，因此${he}将下部的纽扣解开，让${his}的腹部露在外面。`);
@@ -3674,8 +3674,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的法兰绒衬衫扣不上${his}巨大的孕肚，所以${he}敞着下面的扣子，任由${his}的肚子垂在外面。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的法兰绒衬衫扣不上${his}隆起的大孕肚，所以${he}敞着下面的扣子，任由${his}的肚子垂在外面。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的法兰绒衬衫扣不上${his}胀得巨大的肚子，所以${he}敞着下面的扣子，任由${his}的肚子垂在外面。`);
@@ -3688,8 +3688,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的法兰绒衬衫扣不上${his}巨大的肥肚，所以${he}敞着下面的扣子，任它自由晃动。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的法兰绒衬衫扣不上${his}肥大的肚子，所以${he}敞着下面的扣子，任其自由垂落。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的法兰绒衬衫纽扣在${his}的孕肚上绷得紧紧的。一小片${his}下腹从绷紧的布料下露出来，这件不堪重负的衣服常常败下阵来，向上缩起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}法兰绒衬衫的纽扣在${his}颤动的、灌满${slave.inflationType}的肚子上绷得紧紧的。这件苦苦支撑的衣服经常败下阵来，往上滑起。`);
@@ -3700,8 +3700,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的法兰绒衬衫因${his}肥胖的腹部而紧绷，${his}的纽扣之间鼓起脂肪，${his}的下腹部也从${his}的衬衫下垂出来。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的法兰绒衬衫被${his}微隆的孕肚撑得鼓起来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的法兰绒衬衫被${his}${slave.inflationType}胀大的肚子撑得鼓起。`);
@@ -3769,8 +3769,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}巨大肥胖的肚子上覆着一层泛着光泽的特殊油脂，用来防止妊娠纹。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚上泛着一层油光。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}塞满${slave.inflationType}的巨大腹部上覆着一层防止妊娠纹的特制油光。`);
@@ -3779,8 +3779,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚泛着一层特殊油脂的光泽，这种油用于预防妊娠纹。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}怀孕的大肚子覆着一层油光。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度鼓胀的腹部上泛着一层油光。`);
@@ -3793,8 +3793,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子上泛着一层用于预防妊娠纹的特殊油脂光泽。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子上覆着一层专为防止妊娠纹而涂的特殊油膏，泛着光泽。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚上覆着一层油光。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}被${slave.inflationType}撑得颤动的肚子泛着一层油光。`);
@@ -3805,8 +3805,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子泛着一层油光。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微隆的孕肚上泛着一层油光。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}被${slave.inflationType}撑得鼓胀的肚子上泛着一层油光。`);
@@ -3882,8 +3882,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的托加长袍露出${his}腰腹，让${his}那颗硕大肥胖的肚子自由垂着。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的托加袍紧紧裹住${his}庞大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的托加袍紧紧贴住${his}硕大的、装满${slave.inflationType}的肚子。`);
@@ -3892,8 +3892,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的托加袍紧紧裹住${his}庞大的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的托加袍因${his}的大孕肚而大幅鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的托加袍因${his}的极度肿胀的肚子而大幅鼓起。`);
@@ -3906,8 +3906,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的长袍被${his}极其肥胖的肚子撑到了极限。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的托加袍因${his}的肥大肚子而大幅鼓起。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚使${his}托加袍的前襟显得圆鼓。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 颤抖着的、装满${slave.inflationType}的肚子将${his}的托加长袍前襟撑得圆鼓鼓的。`);
@@ -3918,8 +3918,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的托加袍被${his}肥胖的肚子撑得鼓起。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的小孕肚微微撑起${his}托加袍。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 因 ${slave.inflationType} 而肿胀的肚子微微顶起 ${his} 托加袍。`);
@@ -3993,8 +3993,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的胡皮尔上衣温顺地搭在${his}极为肥大的肚子上，尽管它本身大到足以取而代之。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚顶起${his}的惠皮尔罩衫，将${his}的胯部暴露在众人眼前。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}巨大、填满${slave.inflationType}的肚子掀起${his}惠皮尔上衣，将${his}胯部暴露在众人眼前。`);
@@ -4003,8 +4003,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚顶起${his}的惠皮尔罩衫，将${his}的胯部暴露在众人眼前。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大孕肚将${his}惠皮尔罩衫顶起，使${his}胯部暴露在众人眼前。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子顶起${his}的惠皮尔罩衫，将${his}的胯部暴露在众人眼前。`);
@@ -4017,8 +4017,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥大的肚子顶起了${his}的惠皮尔上衣，垂得刚好遮住${his}的胯部。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子顶起了${his}韦皮尔上衣，却还不足以遮住${his}羞耻之处。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}怀孕的肚子顶起了${his}的罩衫。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}装满${slave.inflationType}的肚子晃动着掀起了${his}胡皮尔衫。`);
@@ -4030,8 +4030,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`它垂下的长度刚好勉强遮住${his}的胯部。`);
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的惠皮尔上衣被${his}肥大的肚子顶起，因此根本遮不住${his}的身体。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的小孕肚在${his}的胡伊皮尔罩衫下微微隆起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}因${slave.inflationType}而胀起的肚子在${his}惠皮尔罩衫下微微鼓起。`);
@@ -4109,8 +4109,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${His} 旗袍侧边开衩，却只是搭在 ${his} 极其肥胖的肚子上。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${His} 旗袍侧面开衩。但它只遮住 ${his} 巨大孕肚的一半。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${His}的旗袍侧面开衩。然而，它只遮住${his}那装满${slave.inflationType}的巨大肚子的一半。`);
@@ -4119,8 +4119,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${His} 旗袍侧面开衩。但它只遮住 ${his} 巨大孕肚的一半。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${His}的旗袍侧边开衩。然而，它几乎遮不住${his}怀孕后的大肚子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${His}的旗袍侧边开衩。然而，它几乎遮不住${his}极度肿胀的肚子。`);
@@ -4133,8 +4133,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${His} 旗袍侧面开衩。但它只遮住 ${his} 极其肥胖的肚子的一半。`);
 					} else if (slave.weight > 130) {
 						r.push(`${His}的旗袍侧边开衩。然而，它几乎遮不住${his}又大又肥的肚子。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${His} 的旗袍侧面开衩。然而，它只遮住了 ${his} 的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${His} 旗袍侧面开衩。但它只遮住 ${his} 晃动着、装满 ${slave.inflationType} 的肚子。`);
@@ -4145,8 +4145,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${His}的旗袍侧面开衩。然而，它只盖住${his}的肥肚子，让肚子自由垂着。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${His} 旗袍侧面开衩。前襟被 ${his} 微微隆起的孕肚顶起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${His}的旗袍侧面开衩。前襟被${his}因${slave.inflationType}而胀大的肚子顶得鼓起。`);
@@ -4224,8 +4224,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的奴隶装束的带子几乎埋进了${his}极其肥胖的肚子里。它们存在的唯一迹象，是周围形成的深深肉沟。带子连接着${his}肚脐周围的一个钢环；不过它存在的唯一证据，是横跨${his}中部的一道异常深的褶皱。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的奴隶装绷紧的带子勒进${his}的巨大孕肚。带子连接着一个环绕${his}凸出肚脐的钢环。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的奴隶装紧绷的肩带压在${his}巨大的${slave.inflationType}充满的腹部上，导致肉体从缝隙中溢出，并让${him}感到不适地扭动。肩带连接到一个环绕着${his}突出的肚脐的钢环上。`);
@@ -4234,8 +4234,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的奴隶装束上紧绷的带子勒进${his}巨大的孕肚，使皮肉从缝隙中挤出，${him}不适地扭动。带子连接到一个钢环，环住${his}凸出的肚脐。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的奴隶装绷紧的带子勒进${his}的大孕肚。带子连接着一个环绕${his}凸出肚脐的钢环。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的奴隶装束紧绷的带子勒进${his}极度肿胀的腹部，使皮肉从缝隙中挤出。带子连接着一个钢环，环绕着${his}凸出的肚脐。`);
@@ -4248,8 +4248,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}奴隶装的系带深深陷入${his}极其肥胖的腹部。从正面几乎看不到它们；${his}两侧的赘肉将它们完全吞没。系带连接着一个钢环，钢环勉强撑开遮住${his}肚脐的褶皱，让肚脐难得一见天日。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}奴隶装的绑带深深勒进${his}又大又肥的肚子里；大多数最终被${his}的肉褶吞没。绑带连接着一个钢环，钢环撑开遮住${his}肚脐的肉褶，让它能再次露出来。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}奴隶装的紧绷束带勒进${his}的孕肚。束带连接着一个环绕${his}凸出肚脐的钢环。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的奴隶装束上紧绷的绑带勒进${his}晃动的、装满${slave.inflationType}的肚子，导致皮肉从缝隙中溢出。绑带连接到一个环绕${his}凸出肚脐的钢环上。`);
@@ -4260,8 +4260,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}奴隶装束的系带深深勒进${his}肥胖的肚子，有几根甚至没入${his}褶皱之下。系带连接着一个钢环，钢环分开遮住${his}肚脐的褶皱，让它重新露出来。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的奴隶装紧绷的带子勒进了${his}微微隆起的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的奴隶装紧绷的带子勒进${his}${slave.inflationType}肿胀的腹部。`);
@@ -4329,8 +4329,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的束缚绳几乎埋进了${his}极其肥胖的肚子里。唯一能看出它们存在的迹象，是绳子周围形成的深深肉沟。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚被绳子紧紧绑住。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}塞满${slave.inflationType}的巨大肚子被绳索紧紧勒住；皮肉从绳索间愤愤地挤出。`);
@@ -4339,8 +4339,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚被绳索紧紧勒住；皮肉从绳索之间愤怒地鼓出。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}大大的孕肚被绳子紧紧缠绑着。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子被绳索紧紧勒住。皮肉从缝隙间淫靡地鼓出。`);
@@ -4353,8 +4353,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的捆绑绳深深勒进${his}极其肥胖的肚子里。从正面几乎看不到绳子；${his}身体两侧的赘肉完全把它们包住了。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的束缚绳深深陷入${his}肥胖的大肚子里；大部分被${his}的赘肉吞没。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚被绳子紧紧绑住。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}颤动着的、塞满${slave.inflationType}的肚子被绳子紧紧捆住，从绳索缝隙间淫荡地鼓出。`);
@@ -4365,8 +4365,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的捆绳深深勒进${his}的肥肚皮，有几根甚至消失在${his}的肉褶之下。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微隆的孕肚被绳子紧紧捆住。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 被 ${slave.inflationType} 撑大的肚子被绳子紧紧绑住，迫使它从缝隙中鼓出来。`);
@@ -4445,8 +4445,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}极其肥胖的肚子大幅撑起了${his}乳胶衣。${He}看起来像一个过度充气、随时会爆的气球。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的巨大怀孕的腹部极大地膨胀了${his}的乳胶服装，使${him}看起来像一个即将爆裂的充气过度的气球。只有${his}爆开的肚脐从${his}的腹部突出，打破了这种平滑感。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的巨大${slave.inflationType}充满的腹部极大地膨胀了${his}的乳胶服装，使${him}看起来像一个即将爆裂的充气过度的气球。只有${his}爆开的肚脐从${his}的腹部突出，打破了这种平滑感。`);
@@ -4455,8 +4455,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的巨大怀孕的腹部极大地膨胀了${his}的乳胶服装，使${him}看起来像一个即将爆裂的充气过度的气球。只有${his}爆开的肚脐从${his}的腹部突出，打破了这种平滑感。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大怀孕肚子极大地扩张了${his}的乳胶服，使${him}看起来像一个快要到达极限的过度充气的气球。只有${his}爆开的肚脐从${his}的肚子前面突出来，打破了光滑的表面。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的巨大肿胀肚子极大地扩张了${his}的乳胶服，使${him}看起来像一个随时可能爆炸的过度充气的气球。只有${his}爆开的肚脐从${his}的肚子前面突出来，打破了光滑的表面。`);
@@ -4469,8 +4469,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子把${his}乳胶衣撑得鼓胀。${He}看起来像个充气过度的气球。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子把${his}乳胶紧身衣撑得鼓胀不堪。${He}看起来像个过度充气的气球。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的怀孕腹部极大地膨胀了${his}的乳胶服，使${him}看起来像一个过度充气的气球。只有${his}爆开的肚脐从${his}的腹部突出，打破了光滑的外观。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}摇晃的${slave.inflationType}填充的腹部极大地膨胀了${his}的乳胶服，使${him}看起来像一个过度充气的气球。只有${his}爆开的肚脐从${his}的腹部突出，打破了光滑的外观。`);
@@ -4481,8 +4481,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子被${his}的乳胶衣压紧，看起来圆润光滑。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕肚在${his}乳胶紧身衣下明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那因${slave.inflationType}而肿胀的肚子在${his}的乳胶衣下高高鼓起。`);
@@ -4718,8 +4718,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的长上衣和汗衫半敞着，因为${his}极其肥胖的肚子战胜了${his}的纽扣。衣摆松垂，遮住了${his}的长裤。`);
 						}
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -4752,8 +4752,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 								r.push(`${slave.slaveName}巨大的孕肚眼看就要把${his}制服外套的纽扣撑掉。`);
 							}
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName} 的大怀孕腹部被 ${his} 巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -4802,8 +4802,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的大肥肚子明显撑起了${his}制服的夹克，夹克下摆仅从肚子下面露出一小截，垂在${his}长裤的腰头上。`);
 						}
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的怀孕肚子被${his}的巨大乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -4844,8 +4844,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}肥胖的肚子被${his}制服外套遮住，外套下摆只勉强从肚子下面露出一小截。`);
 						}
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的小而怀孕的腹部被${his}巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5123,8 +5123,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的长上衣和汗衫半敞着，因为${his}极其肥胖的肚子战胜了${his}的纽扣。衣摆松垂，遮住了${his}的迷你裙。`);
 						}
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5157,8 +5157,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 								r.push(`${slave.slaveName}巨大的孕肚眼看就要把${his}制服外套的纽扣撑掉。`);
 							}
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName} 的大怀孕腹部被 ${his} 巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5207,8 +5207,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的大肥肚子明显撑起了${his}制服的夹克，夹克下摆仅从肚子下面露出一小截，垂在${his}迷你裙的腰头上。`);
 						}
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的怀孕肚子被${his}的巨大乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5249,8 +5249,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}肥胖的肚子被${his}制服外套遮住，外套下摆只勉强从肚子下面露出一小截。`);
 						}
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的小而怀孕的腹部被${his}巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5531,8 +5531,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的长上衣和汗衫半敞着，因为${his}极其肥胖的肚子战胜了${his}的纽扣。衣摆松垂，遮住了${his}的裙子。`);
 						}
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的怀孕腹部几乎被${his}巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5565,8 +5565,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 								r.push(`${slave.slaveName}巨大的孕肚眼看就要把${his}制服外套的纽扣撑掉。`);
 							}
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName} 的大怀孕腹部被 ${his} 巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5615,8 +5615,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的大肥肚子明显撑起了${his}制服的夹克，夹克下摆仅从肚子下面露出一小截，垂在${his}裙子的腰头上。`);
 						}
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的怀孕肚子被${his}的巨大乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5657,8 +5657,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}肥胖的肚子被${his}制服外套遮住，外套下摆只勉强从肚子下面露出一小截。`);
 						}
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的小而怀孕的腹部被${his}巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5723,25 +5723,25 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}难以置信的、极度膨胀的、${slave.inflationType}充盈的腹部使${his}未被遮盖的胸部分开。此外，${he}的左${his}裤子松开了，以给${his}过度充盈的腹部腾出更多空间，让它悬垂得更加巨大。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}那无法理解的、极度膨胀的、${slave.inflationType}填充的腹部。此外，${he}的左${his}裤子松开，以给${his}那过度膨胀的腹部腾出更多空间，使其悬垂得更加明显。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}那无法理解的、极度膨胀的、${slave.inflationType}填充的腹部。此外，${he}的左${his}裤子松开，以给${his}那过度膨胀的腹部腾出更多空间，使其悬垂得更加明显。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}那无法理解的、极度膨胀的、${slave.inflationType}填充的腹部上方。此外，${he}的左${his}裤子松开，以给${his}那过度膨胀的腹部腾出更多空间，使其悬垂得更加明显。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}那无法理解的、极度膨胀的、${slave.inflationType}填充的腹部上方。此外，${he}的左${his}裤子松开，以给${his}那过度膨胀的腹部腾出更多空间，使其悬垂得更加明显。`);
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}那无法理解的、极度膨胀的、植入物填充的腹部使${his}的未遮盖的乳房分开。此外，${he}的左${his}裤子松开，以给${his}那过度膨胀的植入物腾出更多空间，使其悬垂得更加明显。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}那难以理解的、极度膨胀的、充满植入物的腹部。此外，${he}的左${his}裤子解开，以给${his}那充满植入物的腹部腾出更多空间，让它悬垂得更加明显。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}那难以理解的、极度膨胀的、充满植入物的腹部。此外，${he}的左${his}裤子解开，以给${his}那充满植入物的腹部腾出更多空间，让它悬垂得更加明显。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地覆盖在${his}那难以理解的、极度膨胀的、充满植入物的腹部上。此外，${he}的左${his}裤子解开，以给${his}那充满植入物的腹部腾出更多空间，让它悬垂得更加明显。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地覆盖在${his}那难以理解的、极度膨胀的、充满植入物的腹部上。此外，${he}的左${his}裤子解开，以给${his}那充满植入物的腹部腾出更多空间，让它悬垂得更加明显。`);
 							}
 						} else {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}那难以理解的、极度膨胀的怀孕腹部使${his}的乳房暴露出来。此外，${he}的左${his}裤子解开，以给${his}那充满的子宫腾出它迫切需要的空间。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}那无法理解的、极度膨胀的怀孕腹部。此外，${he}的左${his}裤子解开，以给${his}那充满的子宫提供急需的空间。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}那无法理解的、极度膨胀的怀孕腹部。此外，${he}的左${his}裤子解开，以给${his}那充满的子宫提供急需的空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}那无法理解的、极度膨胀的怀孕腹部之上。此外，${he}的左${his}裤子解开，以给${his}那充满的子宫提供急需的空间。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}那无法理解的、极度膨胀的怀孕腹部之上。此外，${he}的左${his}裤子解开，以给${his}那充满的子宫提供急需的空间。`);
 							}
 						}
 					} else if (slave.belly >= 750000) {
@@ -5749,25 +5749,25 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}那巨大的、充满${slave.inflationType}的腹部遮住了${his}未被覆盖的乳房。此外，${he}的左${his}裤子解开，以给${his}那极度膨胀的腹部提供更多空间来悬挂。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 scrub top 远离${his}那充满${slave.inflationType}的庞大腹部。此外，${he}的左${his}裤子松开，为${his}那充满的腹部腾出更多空间，使其悬垂得更加明显。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的手术服上衣远离${his}那充满${slave.inflationType}的庞大腹部。此外，${he}的左${his}裤子松开，为${his}那充满的腹部腾出更多空间，使其悬垂得更加明显。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地覆盖在${his}那充满${slave.inflationType}的庞大腹部上。此外，${he}的左${his}裤子松开，为${his}那充满的腹部腾出更多空间，使其悬垂得更加明显。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地覆盖在${his}那充满${slave.inflationType}的庞大腹部上。此外，${he}的左${his}裤子松开，为${his}那充满的腹部腾出更多空间，使其悬垂得更加明显。`);
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}那充满植入物的庞大腹部使${his}的未遮盖的胸部分开。此外，${he}的左${his}裤子松开，为${his}那充满植入物的腹部腾出更多空间，使其悬垂得更加明显。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 scrub top 远离${his}充满植入物的庞大腹部。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部腾出更多空间，使其悬挂得非常明显。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的手术服上衣远离${his}充满植入物的庞大腹部。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部腾出更多空间，使其悬挂得非常明显。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地覆盖在${his}充满植入物的庞大腹部上。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部腾出更多空间，使其悬挂得非常明显。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地覆盖在${his}充满植入物的庞大腹部上。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部腾出更多空间，使其悬挂得非常明显。`);
 							}
 						} else {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}充满植入物的怀孕腹部使${his}未遮盖的胸部分开。此外，${he}的左${his}裤子解开，以给${his}充满植入物的子宫腾出它迫切需要的空间。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}那巨大的怀孕腹部。此外，${he}的左${his}裤子松开，以给${his}那充满的子宫提供急需的空间。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}那巨大的怀孕腹部。此外，${he}的左${his}裤子松开，以给${his}那充满的子宫提供急需的空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}那巨大的怀孕腹部之上。此外，${he}的左${his}裤子松开，以给${his}那充满的子宫提供急需的空间。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}那巨大的怀孕腹部之上。此外，${he}的左${his}裤子松开，以给${his}那充满的子宫提供急需的空间。`);
 							}
 						}
 					} else if (slave.belly >= 600000) {
@@ -5775,25 +5775,25 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}那巨大的${slave.inflationType}充满的腹部使${his}的裸露乳房分开。此外，${he}的左${his}裤子松开，以给${his}那充满的腹部提供更多空间，使其沉重地垂下。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 scrub top 远离${his}那巨大的、充满${slave.inflationType}的腹部。此外，${he}的左${his}裤子松开，为${his}那臃肿的腹部腾出更多空间，使其沉重地垂下。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的手术服上衣远离${his}那巨大的、充满${slave.inflationType}的腹部。此外，${he}的左${his}裤子松开，为${his}那臃肿的腹部腾出更多空间，使其沉重地垂下。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地覆盖在${his}那巨大的、充满${slave.inflationType}的腹部上。此外，${he}的左${his}裤子松开，为${his}那臃肿的腹部腾出更多空间，使其沉重地垂下。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地覆盖在${his}那巨大的、充满${slave.inflationType}的腹部上。此外，${he}的左${his}裤子松开，为${his}那臃肿的腹部腾出更多空间，使其沉重地垂下。`);
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}那充满植入物的巨大腹部使${his}的未遮盖的胸部分开。此外，${he}的左${his}裤子松开，为${his}那臃肿的植入物腾出更多空间，使其沉重地垂下。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 scrub top 远离${his}充满巨大植入物的腹部。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部更多空间垂挂。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的手术服上衣远离${his}充满巨大植入物的腹部。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部更多空间垂挂。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}充满巨大植入物的腹部上方。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部更多空间垂挂。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}充满巨大植入物的腹部上方。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部更多空间垂挂。`);
 							}
 						} else {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的怀孕腹部使${his}未遮盖的胸部分开。此外，${he}的左${his}裤子解开，以给${his}充满的子宫所需的空间膨胀。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}巨大怀孕的腹部。此外，${he}的左${his}裤子解开，以给${his}充满的子宫提供膨胀所需的空间。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}巨大怀孕的腹部。此外，${he}的左${his}裤子解开，以给${his}充满的子宫提供膨胀所需的空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}巨大怀孕的腹部上方。此外，${he}的左${his}裤子解开，以给${his}充满的子宫提供膨胀所需的空间。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}巨大怀孕的腹部上方。此外，${he}的左${his}裤子解开，以给${his}充满的子宫提供膨胀所需的空间。`);
 							}
 						}
 					} else if (slave.belly >= 450000) {
@@ -5801,25 +5801,25 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的${slave.inflationType}充满的腹部使${his}未遮盖的乳房分开。此外，${he}的左${his}裤子解开，以给${his}充满的腹部提供更多空间。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 scrub 顶部远离${his}巨大的${slave.inflationType}充满的腹部。此外，${he}的左${his}裤子解开，以给${his}膨胀的腹部更多空间。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的擦洗顶部远离${his}巨大的${slave.inflationType}充满的腹部。此外，${he}的左${his}裤子解开，以给${his}膨胀的腹部更多空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub 顶部温顺地位于${his}巨大的${slave.inflationType}充满的腹部上方。此外，${he}的左${his}裤子解开，以给${his}膨胀的腹部更多空间。`);
+								r.push(`${slave.slaveName}的手术服上衣顶部温顺地位于${his}巨大的${slave.inflationType}充满的腹部上方。此外，${he}的左${his}裤子解开，以给${his}膨胀的腹部更多空间。`);
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的植入物充满的腹部使${his}未覆盖的胸部分开。此外，${he}的左${his}裤子解开，以给${his}膨胀的植入物更多空间。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}巨大的植入物填充的腹部。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部更多空间。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}巨大的植入物填充的腹部。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部更多空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}巨大的植入物填充的腹部上方。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部更多空间。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}巨大的植入物填充的腹部上方。此外，${he}的左${his}裤子解开，以给${his}充满植入物的腹部更多空间。`);
 							}
 						} else {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的怀孕腹部使${his}未覆盖的乳房分开。此外，${he}的左${his}裤子解开，以给${his}充满的子宫更多空间来生长。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}巨大的怀孕腹部。此外，${he}的左${his}裤子松开，以给${his}充满的子宫提供所需的空间。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}巨大的怀孕腹部。此外，${he}的左${his}裤子松开，以给${his}充满的子宫提供所需的空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}巨大的怀孕腹部上方。此外，${he}的左${his}裤子松开，以给${his}充满的子宫更多的空间来扩张。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}巨大的怀孕腹部上方。此外，${he}的左${his}裤子松开，以给${his}充满的子宫更多的空间来扩张。`);
 							}
 						}
 					} else if (slave.belly >= 300000) {
@@ -5827,25 +5827,25 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的${slave.inflationType}充满的腹部使${his}未覆盖的乳房分开。此外，${he}的左${his}裤子松开，以给${his}充满的腹部更多的空间。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大胸部使${his}的 scrub top 远离${his}充满${slave.inflationType}的庞大腹部。此外，${he}的左${his}裤子松开，以给${his}的腹部提供更多空间。`);
+								r.push(`${slave.slaveName}的巨大胸部使${his}的手术服上衣远离${his}充满${slave.inflationType}的庞大腹部。此外，${he}的左${his}裤子松开，以给${his}的腹部提供更多空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}充满${slave.inflationType}的庞大腹部上方。此外，${he}的左${his}裤子松开，以给${his}的腹部提供更多空间。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}充满${slave.inflationType}的庞大腹部上方。此外，${he}的左${his}裤子松开，以给${his}的腹部提供更多空间。`);
 							}
 						} else if (slave.bellyImplant > 0) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}充满植入物的庞大腹部使${his}的未覆盖的胸部分开。此外，${he}的左${his}裤子松开，以给${his}的充满植入物的腹部提供更多空间。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}充满植入物的庞大腹部。此外，${he}的左${his}裤子解开，以给${his}充满植入物的部位更多空间。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}充满植入物的庞大腹部。此外，${he}的左${his}裤子解开，以给${his}充满植入物的部位更多空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}充满植入物的庞大腹部上方。此外，${he}的左${his}裤子解开，以给${his}充满植入物的部位更多空间。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}充满植入物的庞大腹部上方。此外，${he}的左${his}裤子解开，以给${his}充满植入物的部位更多空间。`);
 							}
 						} else {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的怀孕腹部使${his}未遮盖的乳房分开。此外，${he}的左${his}裤子解开，以给${his}充满的子宫更多空间。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}的巨大乳房使${his}的 scrub top 远离${his}巨大的怀孕腹部。此外，${he}的左${his}裤子松开，以给${his}充满的子宫更多空间。`);
+								r.push(`${slave.slaveName}的巨大乳房使${his}的手术服上衣远离${his}巨大的怀孕腹部。此外，${he}的左${his}裤子松开，以给${his}充满的子宫更多空间。`);
 							} else {
-								r.push(`${slave.slaveName}的 scrub top 温顺地位于${his}巨大的怀孕腹部上方。此外，${he}的左${his}裤子松开，以给${his}充满的子宫更多空间。`);
+								r.push(`${slave.slaveName}的手术服上衣温顺地位于${his}巨大的怀孕腹部上方。此外，${he}的左${his}裤子松开，以给${his}充满的子宫更多空间。`);
 							}
 						}
 					} else if (slave.belly >= 120000) {
@@ -5853,7 +5853,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的${slave.inflationType}充满的腹部从${his}巨大的乳房之间探出。${He}发现由于${his}的腹部挡路，无法系紧${his}裤子。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}'这身护士服若能遮住一半以上，倒也算得上保守 ${his} breasts; ${his} giant ${slave.inflationType}-饱胀的肚子从下方垂出来，从……处高高鼓起 ${his} unfastened trousers.`);
+								r.push(`${slave.slaveName}'这身护士服若能遮住一半以上，倒也算得上保守 ${his} 胸部; ${his} 巨人 ${slave.inflationType}-饱胀的肚子从下方垂出来，从……处高高鼓起 ${his}解开的裤子。`);
 							} else {
 								r.push(`${slave.slaveName}的护士装几乎很保守，不过${his}巨大的${slave.inflationType}充满的腹部从${his}的上衣下露出来，迫使${him}不得不解开${his}裤子的扣子。`);
 							}
@@ -5869,7 +5869,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的巨大怀孕肚子从${his}巨大的乳房之间露出来。此外，${he}的左${his}裤子松开了，以给${his}充满的子宫腾出更多空间。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`如果${slave.slaveName}的护士装能遮住更多 than 半个${his}的乳房，那就可以称之为保守；${his}巨大的怀孕腹部从下面露出来，从${his}松开的裤子中鼓胀而出。`);
+								r.push(`如果${slave.slaveName}的护士装能遮住更多［数字］个${his}的乳房，那就可以称之为保守；${his}巨大的怀孕腹部从下面露出来，从${his}松开的裤子中鼓胀而出。`);
 							} else {
 								r.push(`${slave.slaveName}的护士装几乎很保守，不过${his}巨大的怀孕肚子从${his}上衣下露出来，迫使${him}不得不松开${his}裤子。`);
 							}
@@ -5882,12 +5882,12 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的工作服上衣温顺地搭在${his}极其肥硕的腹部上。`);
 						}
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的怀孕肚子稍微分开${his}巨大的乳房。${He}发现由于${his}的肚子挡着，无法系紧${his}裤子。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`如果${slave.slaveName}的护士装能遮住更多 than 半个${his}的乳房，那就可以称之为保守；${his}巨大的怀孕腹部从下面露出来，从${his}松开的裤子中鼓胀而出。`);
+								r.push(`如果${slave.slaveName}的护士装能遮住更多［数字］个${his}的乳房，那就可以称之为保守；${his}巨大的怀孕腹部从下面露出来，从${his}松开的裤子中鼓胀而出。`);
 							} else {
 								r.push(`${slave.slaveName}的护士装几乎很保守，不过${his}巨大的怀孕肚子从${his}上衣下露出来，迫使${him}不得不解开${his}裤子的扣子。`);
 							}
@@ -5895,7 +5895,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的${slave.inflationType}充满的肚子稍微分开${his}巨大的乳房。${He}发现由于${his}肚子的阻碍，无法系上${his}裤子。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}'这身护士服若能遮住一半以上，倒也算得上保守 ${his} breasts; ${his} huge ${slave.inflationType}-饱胀的肚子从下方垂出来，从……处鼓起 ${his} unfastened trousers.`);
+								r.push(`${slave.slaveName}'这身护士服若能遮住一半以上，倒也算得上保守 ${his} 胸部; ${his} 巨大的 ${slave.inflationType}-饱胀的肚子从下方垂出来，从……处鼓起 ${his}解开的裤子。`);
 							} else {
 								r.push(`${slave.slaveName}的护士装几乎很保守，不过${his}巨大的${slave.inflationType}充满的肚子从${his}上衣下露出来，迫使${him}不得不解开${his}裤子的扣子。`);
 							}
@@ -5911,13 +5911,13 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}巨大的怀孕肚子稍微分开${his}巨大的乳房。${He}发现由于${his}的肚子挡着，无法系紧${his}裤子。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`如果${slave.slaveName}的护士装能遮住更多 than 半个${his}的乳房，那就可以称之为保守；${his}巨大的怀孕腹部从下面露出来，从${his}松开的裤子中鼓胀而出。`);
+								r.push(`如果${slave.slaveName}的护士装能遮住更多［数字］个${his}的乳房，那就可以称之为保守；${his}巨大的怀孕腹部从下面露出来，从${his}松开的裤子中鼓胀而出。`);
 							} else {
 								r.push(`${slave.slaveName}的护士装几乎很保守，不过${his}巨大的怀孕肚子从${his}上衣下露出来，迫使${him}不得不解开${his}裤子的扣子。`);
 							}
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName} 的大怀孕腹部被 ${his} 巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5966,8 +5966,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的护士服几乎算得上保守，不过${his}肥大的肚子从${his}上衣下自由垂出，遮住了${his}长裤。`);
 						}
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的怀孕肚子被${his}的巨大乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -5979,7 +5979,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}摇晃的${slave.inflationType}填充的腹部被${his}巨大的胸部所遮盖。`);
 							} else if (slave.boobs > 4000) {
-								r.push(`${slave.slaveName}'这身护士服若能遮住一半以上，倒也算得上保守 ${his} breasts; ${his} jiggling ${slave.inflationType}-饱胀的肚腹从下方凸出，略微遮住 ${his} trousers.`);
+								r.push(`${slave.slaveName}'这身护士服若能遮住一半以上，倒也算得上保守 ${his} 胸部; ${his} 摆动的 ${slave.inflationType}-饱胀的肚腹从下方凸出，略微遮住 ${his} 裤子。`);
 							} else {
 								r.push(`${slave.slaveName}的护士装几乎很保守，尽管${his}摇晃的${slave.inflationType}-填充物从${his}的上衣下露出来，略微遮住了${his}的裤子。`);
 							}
@@ -6008,8 +6008,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的护士服几乎算得上保守，只是${his}肥胖的肚子从${his}上衣下自由垂出，遮住了${his}裤子。`);
 						}
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							if (slave.boobs > 12000) {
 								r.push(`${slave.slaveName}的小而怀孕的腹部被${his}巨大的乳房遮住了。`);
 							} else if (slave.boobs > 4000) {
@@ -6121,8 +6121,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的迷你裙勉强包裹${his}极其肥胖的肚子，清楚显出${his}所有褶皱和赘肉。肥肉从${his}接缝处不断扩大的裂口中挤出来；这越来越麻烦，因为这套衣服必须频繁重新缝补。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的迷你裙紧紧贴在${his}硕大的孕肚上，还时常上滑到足以露出${his}私处的位置。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的迷你裙紧紧贴在${his}巨大、塞满${slave.inflationType}的肚子上，还常常卷得足够高，露出${his}的私处。`);
@@ -6131,8 +6131,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的迷你裙紧紧贴在${his}硕大的孕肚上，还时常上滑到足以露出${his}私处的位置。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的迷你连衣裙紧紧贴在${his}硕大的孕肚上，让裙子看起来比实际短得多。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的迷你连衣裙勉强贴在${his}极度肿胀的肚子上，让裙子看起来比实际短得多。`);
@@ -6145,8 +6145,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的迷你裙勉强贴在${his}极其肥胖的肚子上，清楚显出${his}所有的褶皱和赘肉层。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的迷你裙紧紧贴在${his}大肥肚上，清楚显出${his}所有的褶皱和赘肉层。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的迷你连衣裙紧紧贴在${his}怀孕的肚子上。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的超短连衣裙紧紧贴在${his}因充满${slave.inflationType}而颤动的肚子上。`);
@@ -6157,8 +6157,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的迷你裙紧贴在${his}肥肚子上，清晰显出每一道褶皱和赘肉。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的迷你裙紧紧贴在${his}微微隆起的孕肚上。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的迷你连衣裙紧紧贴在${his}因${slave.inflationType}而胀大的肚子上。`);
@@ -6228,8 +6228,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的束腰外衣紧绷着，勉强包住${his}极其肥大的肚子，清晰显出所有${his}褶皱和赘肉。肥肉从${his}接缝处不断扩大的裂口中挤出来；这越来越麻烦，因为这套衣服必须频繁重新缝合。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的束腰外衣紧紧贴在${his}巨大的孕肚上，还经常往上卷得足够高，露出${his}私处。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的外衣紧紧贴在${his}被${slave.inflationType}填满的巨大肚子上，还经常向上卷起，露出${his}的私处。`);
@@ -6238,8 +6238,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的束腰外衣紧紧贴在${his}巨大的孕肚上，还经常往上卷得足够高，露出${his}私处。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的束腰外衣紧紧贴在${his}隆起的大孕肚上，显得比实际短了许多。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的束腰外衣勉强贴在${his}极度肿胀的肚子上，使它看起来比实际短得多。`);
@@ -6252,8 +6252,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName} 的束腰外衣勉强贴在 ${his} 那极其肥胖的肚子上，清楚显出 ${his} 所有的褶皱和肉层。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName} 的束腰外衣紧紧贴在 ${his} 那肥大的肚子上，清楚显出 ${his} 所有的褶皱和肉层。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的束腰外衣紧贴着${his}孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的束腰外衣紧紧贴着${his}装满${slave.inflationType}、晃动的肚子。`);
@@ -6264,8 +6264,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的长袍紧贴${his}肥胖的肚子，清晰显出每一道褶皱和赘肉。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的束腰外衣紧紧贴住${his}微微隆起的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的短上衣紧紧贴在${his}因${slave.inflationType}而肿胀的肚子上。`);
@@ -6337,8 +6337,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的连衣裙紧绷着，勉强包住${his}极其肥大的肚子，清晰显出所有${his}褶皱和赘肉。肥肉从${his}接缝处不断扩大的裂口中挤出来；这越来越麻烦，因为这套衣服必须频繁重新缝合。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的连衣裙紧紧贴在${his}巨大的孕肚上，还经常向上卷起，露出${his}的私处。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连衣裙紧紧贴着${his}被${slave.inflationType}灌满的巨大肚子，还常常上滑到足以露出${his}私处。`);
@@ -6347,8 +6347,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的连衣裙紧紧贴在${his}巨大的孕肚上，还经常向上卷起，露出${his}的私处。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的连衣裙紧紧贴在${his}怀孕的大肚子上，使它看起来比实际短得多。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连衣裙勉强贴在${his}极度肿胀的肚子上，使它看起来比实际短得多。`);
@@ -6361,8 +6361,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的连衣裙勉强贴在${his}极其肥胖的肚子上，清楚显出${his}所有褶皱和赘肉。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的连衣裙紧贴在${his}肥大的肚子上，清楚显出${his}所有褶皱和赘肉。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的连衣裙紧贴在${his}怀孕的腹部上。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连衣裙紧紧贴在${his}晃动的、装满${slave.inflationType}的肚子上。`);
@@ -6373,8 +6373,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的连衣裙紧紧贴在${his}肥胖的肚子上，清晰显出每一道褶皱和赘肉。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的裙子紧贴着${his}微隆的小孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连衣裙紧紧贴在${his}${slave.inflationType}胀大的肚子上。`);
@@ -6450,8 +6450,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的盔甲紧绷着，勉强包住${his}极其肥大的肚子，清晰显出所有${his}褶皱和赘肉。肥肉从${his}接缝处不断扩大的裂口中挤出来；这越来越麻烦，因为这套装备必须频繁重新缝合。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的盔甲紧紧贴在${his}巨大的孕肚上，还经常上滑到足以露出${his}私处的程度。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的盔甲紧紧贴在${his}巨大的、被${slave.inflationType}填满的肚子上，还经常上移得足够高，露出${his}的私处。`);
@@ -6460,8 +6460,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的盔甲紧紧贴在${his}巨大的孕肚上，还经常上滑到足以露出${his}私处的程度。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的盔甲紧紧贴在${his}的大孕肚上，使它看起来比实际短得多。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的盔甲勉强绷在${his}极度肿胀的肚子上，使它看起来比实际短得多。`);
@@ -6474,8 +6474,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的盔甲勉强贴在${his}极其肥胖的肚子上，清晰地显出${his}所有褶皱和赘肉。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的盔甲紧紧贴在${his}肥胖的大肚子上，清晰地显出${his}所有褶皱和赘肉。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的护甲紧紧贴在${his}怀孕的腹部上。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的盔甲紧紧贴着${his}那晃动的、装满${slave.inflationType}的肚子。`);
@@ -6486,8 +6486,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的装甲紧紧贴在${his}肥胖的腹部上，清楚地显出每一道褶皱和肉卷。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的盔甲紧紧贴着${his}微微凸起的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的盔甲紧紧贴在${his}因${slave.inflationType}而胀大的肚子上。`);
@@ -6509,9 +6509,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							r.push(`普通的帝国板甲在${slave.slaveName}无法估量的、极度肿胀的、充满${slave.inflationType}的腹部上毫无用处。相反，${he}穿戴的盔甲更适合保护一台工业车辆而非人类，配有专门设计的内部机械框架，旨在将物理打击的冲击力从${his}危险加压的${slave.inflationType}转移开，并配有特殊接口以优化移动辅助设备的价值。`);
 						} else if (slave.bellyImplant > 0) {
-							r.push(`标准帝国板甲用在 ${slave.slaveName} 那难以想象、极度膨胀、塞满植入物的腹部上毫无用处。相反，${he} 穿着的装甲更适合保护工业车辆，而不是人类；这套装甲配有内部机械框架，旨在将物理打击的冲击从 ${his} 处于危险高压状态的植入物上引开，并配有特殊接口，以最大化行动辅助装置的作用。`);
+							r.push(`标准帝国板甲根本无法抵御 ${slave.slaveName} 那令人作呕、肿胀得几乎要爆开、塞满了各种植入物的腹部。相反，${he} 穿着的是一套专为保护重型工业机械而设计的装甲，其内部的机械框架能够将所有外来的撞击力量巧妙地引导开，避开 ${his} 那个被高压液体撑得鼓胀、随时可能破裂的植入物。装甲上还配备了各种特殊接口，用以最大化地利用那些辅助行动的装置，让这个臃肿不堪的躯体仍能勉强维持移动。`);
 						} else {
-							r.push(`普通的帝国板甲对${slave.slaveName}那不可思议、过度膨胀的孕肚毫无用处。于是，${he}穿戴的铠甲更像是用来保护工业车辆的，而非保护人类，还配有一套内部机械骨架，旨在将物理打击的冲击从${his}处于危险高压状态的子宫和难以计数的、蠕动着的一大群孩子身上引开，并带有特殊的接口以优化移动辅助装置的功效。`);
+							r.push(`普通的帝国板甲根本无法抵御${slave.slaveName}那令人作呕、肿胀得仿佛即将爆裂的怀孕腹部。因此，${he}穿戴的铠甲更像是为一台工业车辆设计的，而非人类，其内部嵌有复杂的机械骨架，专门用来将外力的冲击从${his}那充满高压、几乎要撑破的子宫和成群蠕动、不断扭动的胎儿身上转移开。铠甲还配备了特殊的接口，确保各种移动辅助装置能最大限度地发挥效用，让那些不断挣扎、发出哭声的胎儿在母亲体内被牢牢束缚，无法动弹，只能忍受着母亲腹部每一次因外力撞击而剧烈震颤带来的痛苦。`);
 						}
 					} else if (slave.belly >= 750000) {
 						if (isBellyFluidLargest) {
@@ -6563,8 +6563,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的盔甲紧绷着，勉强包住${his}极其肥大的肚子，清晰显出所有${his}褶皱和赘肉。肥肉从${his}接缝处不断扩大的裂口中挤出来；这越来越麻烦，因为这套装备必须频繁重新缝合。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的盔甲仅能隐约显出超重型盔甲下${his}巨大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的超重型盔甲下仅隐约露出${his}塞满${slave.inflationType}的巨大肚子。`);
@@ -6573,8 +6573,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的盔甲仅能隐约显出超重型盔甲下${his}巨大的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的盔甲只勉强显出一丝${his}大孕肚，使盔甲看起来比实际短得多。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的盔甲勉强绷在${his}极度肿胀的肚子上，使它看起来比实际短得多。`);
@@ -6587,8 +6587,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的盔甲勉强贴在${his}极其肥胖的肚子上，清晰地显出${his}所有褶皱和赘肉。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的盔甲仅隐约露出${his}肥胖大肚子的一丝痕迹，却清楚显出${his}所有褶皱和肉层。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的盔甲只隐约显出${his}怀孕的肚子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的装甲仅仅隐约显露出${his}颤动的、填满${slave.inflationType}的腹部。`);
@@ -6599,8 +6599,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的盔甲仅能隐约显出${his}肥胖肚子的轮廓，每一道褶皱和赘肉都清晰可见。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的盔甲仅隐约显露出${his}微微隆起的小孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的盔甲勉强显出${his}因${slave.inflationType}而肿胀的肚子的些许轮廓。`);
@@ -6662,8 +6662,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}极其肥胖的腹部遮住了${his}丝绸内裤。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚几乎遮住了${his}丝绸内裤。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}装满${slave.inflationType}的巨大肚子几乎遮住了${his}丝绸内裤。`);
@@ -6672,8 +6672,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚几乎遮住了${his}丝绸内裤。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大孕肚遮住了${his}丝绸内裤的大半。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那装满${slave.inflationType}的大肚子遮住了${his}丝绸内裤的大部分。`);
@@ -6686,8 +6686,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥大的肚子遮住了${his}丝质内裤的上缘。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}又大又肥的肚子遮住了${his}丝绸内裤的上缘。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚遮住了${his}真丝内裤上的猫耳布料装饰。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那被${slave.inflationType}撑满的肚子挡住了${his}丝绸内裤上的布制猫耳。`);
@@ -6698,8 +6698,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子遮住了${his}丝绸内裤上的布制猫耳。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微隆的孕肚在${his}丝绸内裤上方鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}因${slave.inflationType}而胀起的肚子搭在${his}丝绸内裤上方。`);
@@ -6769,8 +6769,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`. ${slave.slaveName}的连体泳衣展现出${his}巨大肥肚里每一丝晃动和颤动。面料紧紧贴在${his}深深的褶皱和赘肉上，这些肉从服装上缘溢了出来。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的单件泳衣展现出${his}大孕肚的弧线。泳衣已被往下推到${his}凸出的肚脐上方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的连体泳衣遮住${his}颤抖的、装满${slave.inflationType}的肚子不到一半。`);
@@ -6779,8 +6779,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的单片泳衣展现出${his}硕大孕肚里的每一次踢动和胎动。泳衣已被挤到${his}凸起肚脐的正上方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的连体泳衣只遮住了${his}孕肚的一半。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的单件泳衣只遮住了${his}因充满${slave.inflationType}而颤动的肚子的一半。`);
@@ -6793,8 +6793,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的连体泳衣紧紧贴在${his}极其肥胖的肚子上，清晰显出那团赘肉的每一道褶皱、每一层堆叠和每一次晃动。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的连体泳衣紧贴在${his}肥大的肚子上，清晰展现每一道褶皱和赘肉。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的连体泳衣遮住了${his}孕肚的大部分。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连体泳衣遮住了${his}${slave.inflationType}隆起的小腹大部分。`);
@@ -6805,8 +6805,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的连体泳衣紧紧贴在${his}肥胖的腹部上，清晰显出每一道褶皱和赘肉。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的连体泳衣完全遮住了${his}微微隆起的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连体泳衣盖住了${his}整个因${slave.inflationType}而胀起的肚子。`);
@@ -6876,8 +6876,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`由于${his}极为肥胖的肚子，${slave.slaveName}围裙的系带难以保持系紧。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`由于${his}巨大的孕肚，${slave.slaveName}围裙的系带难以保持系紧。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}塞满${slave.inflationType}的巨大肚子，${slave.slaveName}围裙的系带难以系牢。`);
@@ -6886,8 +6886,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`由于${his}巨大的孕肚，${slave.slaveName}围裙的系带难以保持系紧。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的围裙被从${his}的身体上顶开，原因是${his}的大孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的围裙被${his}那因${slave.inflationType}而极度肿胀的肚子从${his}的身体上顶开。`);
@@ -6900,8 +6900,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的围裙被从${his}的身体上顶开，原因是${his}极其肥胖的肚子。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的围裙被${his}肥大的肚子撑满。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName} 的围裙被 ${his} 怀孕的肚子撑得鼓鼓的。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的围裙被${his}晃动的、塞满${slave.inflationType}的肚子撑得鼓鼓的。`);
@@ -6912,8 +6912,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName} 的围裙被${his}肥胖的肚子撑得鼓起。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的围裙被${his}微微隆起的孕肚撑得圆鼓鼓的。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的围裙被${his}因${slave.inflationType}而肿胀的肚子撑得圆鼓鼓的。`);
@@ -6984,8 +6984,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的长袍紧绷着，勉强裹住${his}极其肥胖的肚子。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的长袍紧绷着，勉强裹住${his}巨大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的阿巴亚长袍紧绷着，勉力裹住${his}塞满${slave.inflationType}的巨大肚子。`);
@@ -6994,8 +6994,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的长袍紧绷着，勉强裹住${his}巨大的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName} 的阿巴亚长袍被${his}孕肚撑满。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的阿巴亚长袍被${his}因${slave.inflationType}而胀起的肚子撑满。`);
@@ -7008,8 +7008,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的阿巴亚长袍被${his}极其肥大的肚子撑满。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的阿巴亚长袍被${his}又大又肥的肚子撑满。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName} 的长袍被 ${his} 怀孕的肚子撑得鼓鼓的。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的长袍被${his}那颤巍巍的、装满${slave.inflationType}的肚子撑得鼓鼓的。`);
@@ -7020,8 +7020,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName} 的长袍被 ${his} 肥胖的肚子撑得鼓鼓的。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName} 的长袍因${his}孕肚而鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的长袍被 ${his} 因 ${slave.inflationType} 而肿胀的肚子撑得鼓起。`);
@@ -7091,8 +7091,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的长袍被${his}极其肥胖的肚子明显顶出。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的长袍被${his}硕大的孕肚撑得满满当当。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的长袍被${his}装满${slave.inflationType}的巨大肚子撑得鼓鼓的。`);
@@ -7101,8 +7101,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的长袍被${his}硕大的孕肚撑得满满当当。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的长袍被${his}怀孕的大肚子明显撑圆。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的长袍被${his}极度肿胀的肚子明显撑圆。`);
@@ -7115,8 +7115,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥硕的肚子顶起了${his}的长袍。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子将${his}的长袍微微顶起。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`由于 ${his} 怀孕的肚子，${slave.slaveName} 的长袍中部微微隆起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的长袍中部微微隆起，多亏了${his}那塞满${slave.inflationType}的晃动的肚子。`);
@@ -7127,8 +7127,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥大的肚子勉强蹭到${his}的长袍。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的长袍被${his}怀孕的肚子撑得鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的长袍没有显出${his}被${slave.inflationType}撑胀的肚子的迹象。`);
@@ -7198,8 +7198,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的罩袍被${his}极其肥胖的肚子大大顶出。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的罩袍被${his}巨大的孕肚撑满。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的罩袍被${his}装满${slave.inflationType}的巨大肚子撑得鼓鼓囊囊。`);
@@ -7208,8 +7208,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的罩袍被${his}巨大的孕肚撑满。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的罩袍被${his}怀孕的大肚子明显顶得圆鼓鼓的。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的罩袍被${his}巨大肿胀的肚子明显顶得圆鼓鼓的。`);
@@ -7222,8 +7222,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥硕的肚子顶起了${his}的布卡罩袍。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子将${his}的罩袍微微顶起。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`由于 ${his} 怀孕的肚子，${slave.slaveName} 的罩袍中部微微隆起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的罩袍中部微微隆起，多亏了${his}那塞满${slave.inflationType}的晃动的肚子。`);
@@ -7234,8 +7234,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥大的肚子勉强蹭到${his}的布卡。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName} 的长袍因${his}孕肚而鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的罩袍看不出${his}${slave.inflationType}而肿胀的肚子。`);
@@ -7306,8 +7306,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的装扮正绷紧着包裹${his}极其肥胖的腹部。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}服装的布料被顶到刚好在${his}胯部下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}套装的布料被${his}装满${slave.inflationType}的巨大肚子顶起，一直推到${his}的胯部正下方。`);
@@ -7316,8 +7316,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}服装的布料被顶到刚好在${his}胯部下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的服装布料因${his}明显隆起的孕肚而微微上移。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}巨大、${slave.inflationType}肿胀的肚子，${slave.slaveName}的服装面料被微微顶起。`);
@@ -7330,8 +7330,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的装扮被${his}极为肥胖的腹部撑满。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的装扮被${his}肥大肥胖的腹部撑满。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的衣服因${his}孕肚而明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的装束被${his}因${slave.inflationType}充盈而晃动的肚子明显撑鼓。`);
@@ -7342,8 +7342,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的服装被${his}肥胖的肚子顶得鼓鼓的。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的衣服因${his}孕肚而微微鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的装扮因${his}${slave.inflationType}隆起的小腹而微微鼓起。`);
@@ -7433,8 +7433,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的装扮正绷紧着包裹${his}极其肥胖的腹部。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}衣服的布料完全露出了${his}的巨大孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}服装的布料完全露出了${his}塞满${slave.inflationType}的巨大肚子。`);
@@ -7443,8 +7443,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}衣服的布料完全露出了${his}的巨大孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}衣服的布料完全露出了${his}的大孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}服装的布料完全露出了${his}因${slave.inflationType}而胀得极大的肚子。`);
@@ -7457,8 +7457,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的衣服完全露出了${his}极为肥胖的腹部。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的衣服完全露出了${his}肥大的腹部。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的服装完全露出了${his}怀孕的肚子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的装扮完全露出了${his}颤动的、满是${slave.inflationType}的腹部。`);
@@ -7469,8 +7469,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的服装完全露出了${his}肥胖的肚子。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的服装完全露出了${his}怀孕的肚子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的服装完全露出了${his}因${slave.inflationType}而胀大的肚子。`);
@@ -7540,8 +7540,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的泳衣紧绷着，勉强包住${his}极其肥胖的肚子。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}泳衣的布料被顶到刚好在${his}胯部下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}泳装的布料被${his}装满${slave.inflationType}的巨大肚子顶起，一直推到${his}的胯部正下方。`);
@@ -7550,8 +7550,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}泳衣的布料被顶到刚好在${his}胯部下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的泳衣布料因${his}明显隆起的孕肚而微微上移。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}巨大、${slave.inflationType}肿胀的肚子，${slave.slaveName}的泳衣面料被微微顶起。`);
@@ -7564,8 +7564,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的泳衣被${his}极其肥胖的肚子撑得鼓鼓的。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的泳衣被${his}大而肥的肚子撑得鼓鼓的。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的泳衣因${his}孕肚而明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的泳衣被${his}装满${slave.inflationType}、晃动的肚子明显顶得鼓起。`);
@@ -7576,8 +7576,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的泳装被${his}肥胖的肚子撑得鼓起。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的泳衣因${his}孕肚而微微鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的泳衣因${his}被${slave.inflationType}胀大的肚子而微微鼓起。`);
@@ -7649,8 +7649,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的毛衣紧绷着，勉强包住${his}极其肥胖的肚子。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}毛衣的布料被顶到刚好在${his}胯部下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}毛衣的布料被${his}装满${slave.inflationType}的巨大肚子顶起，一直推到${his}的胯部正下方。`);
@@ -7659,8 +7659,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}毛衣的布料被顶到刚好在${his}胯部下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的毛衣布料因${his}明显隆起的孕肚而微微上移。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}巨大、${slave.inflationType}肿胀的肚子，${slave.slaveName}的毛衣面料被微微顶起。`);
@@ -7673,8 +7673,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的毛衣被${his}极其肥胖的肚子撑得鼓鼓的。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的毛衣被${his}肥大的腹部撑得满满当当。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的毛衣被${his}的孕肚撑得明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的毛衣被${his}装满${slave.inflationType}、晃动的肚子明显顶得鼓起。`);
@@ -7685,8 +7685,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的毛衣被${his}肥胖的肚子撑得鼓起。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的毛衣被${his}的孕肚微微撑起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的毛衣被${his}因${slave.inflationType}而鼓起的腹部微微顶起。`);
@@ -7756,8 +7756,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的制服紧绷着包裹${his}硕大肥胖的肚子。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`由于${his}巨大的孕肚，${slave.slaveName}制服的衬衫被推到${his}胯部正下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}巨大且充满${slave.inflationType}的肚子，${slave.slaveName}制服的衬衫被向上推到了${his}胯部正下方。`);
@@ -7766,8 +7766,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`由于${his}巨大的孕肚，${slave.slaveName}制服的衬衫被推到${his}胯部正下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`由于 ${his} 隆起的大孕肚，${slave.slaveName} 制服的衬衫被微微顶起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的制服衬衫因${his}那因${slave.inflationType}而高高隆起的肚子而微微上移。`);
@@ -7780,8 +7780,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的制服被${his}极其肥大的肚子撑得鼓鼓的。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的制服被${his}肥大的肚子撑得鼓鼓的。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的制服因${his}孕肚而明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的制服因${his}晃动着的、充满${slave.inflationType}的肚子而明显鼓起。`);
@@ -7792,8 +7792,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的制服被${his}肥胖的肚子撑得鼓起。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的制服因${his}孕肚而微微鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的制服被${his}因${slave.inflationType}而肿胀的肚子微微顶起。`);
@@ -7863,8 +7863,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的韩服紧绷着，勉强裹住${his}巨大肥硕的肚子。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}韩服的布料被顶到刚好在${his}胯部下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}韩服的布料被${his}装满${slave.inflationType}的巨大肚子顶起，一直推到${his}的胯部正下方。`);
@@ -7873,8 +7873,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}韩服的布料被顶到刚好在${his}胯部下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的韩服布料因${his}明显隆起的孕肚而微微上移。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}巨大、${slave.inflationType}肿胀的肚子，${slave.slaveName}的韩服面料被微微顶起。`);
@@ -7887,8 +7887,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的韩服被${his}极其肥大的肚子撑得鼓鼓的。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的韩服被${his}又大又肥的肚子撑得鼓鼓的。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的韩服因${his}怀孕的腹部而明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的韩服因${his}装满${slave.inflationType}的晃动肚子而明显鼓起。`);
@@ -7899,8 +7899,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的韩服被${his}肥胖的肚子顶得鼓鼓的。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的韩服因${his}怀孕的腹部而微微鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的韩服被${his}${slave.inflationType}胀大的肚子微微顶起。`);
@@ -7970,8 +7970,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的连衣裙紧绷着，几乎包不住${his}极其肥大的肚子。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}连衣裙的布料被顶到刚好在${his}胯部下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}连衣裙的布料被${his}装满${slave.inflationType}的巨大肚子顶起，一直推到${his}的胯部正下方。`);
@@ -7980,8 +7980,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}连衣裙的布料被顶到刚好在${his}胯部下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的连衣裙布料因${his}明显隆起的孕肚而微微上移。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}巨大、${slave.inflationType}肿胀的肚子，${slave.slaveName}的连衣裙面料被微微顶起。`);
@@ -7994,8 +7994,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的连衣裙被${his}巨大肥硕的肚子撑满了。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的连衣裙被${his}又大又肥的肚子撑满了。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的连衣裙被${his}的孕肚撑得明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连衣裙被${his}晃动的、装满${slave.inflationType}的肚子撑得明显鼓起。`);
@@ -8006,8 +8006,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的连衣裙被${his}肥胖的肚子顶得鼓鼓的。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的连衣裙因${his}怀孕的腹部而微微隆起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连衣裙被${his}${slave.inflationType}胀大的肚子微微顶起。`);
@@ -8078,8 +8078,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的背心被${his}极其肥大的肚子撑得紧绷绷的。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}背心的布料被顶到刚好在${his}胯部下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}背心的布料被${his}装满${slave.inflationType}的巨大肚子顶起，一直推到${his}的胯部正下方。`);
@@ -8088,8 +8088,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}背心的布料被顶到刚好在${his}胯部下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}背心的布料因${his}明显隆起的孕肚而微微上移。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}巨大、${slave.inflationType}肿胀的肚子，${slave.slaveName}背心的面料被微微顶起。`);
@@ -8102,8 +8102,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的背心被${his}极其肥大的肚子撑满。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的背心被${his}又大又肥的肚子撑满。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName} 的背心被${his}孕肚明显撑起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的背心因${his}晃动的、装满${slave.inflationType}的肚子而明显鼓起。`);
@@ -8114,8 +8114,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName} 的背心被${his}肥胖的肚子撑得鼓起。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName} 的背心被${his}孕肚微微撑起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的背心被 ${his} 因 ${slave.inflationType} 而隆起的腹部轻轻撑起。`);
@@ -8193,8 +8193,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的衬衫绷得紧紧的，勉强裹住${his}极其肥硕的腹部。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`由于${his}巨大的孕肚，${slave.slaveName}衬衫的下摆被顶起到刚好位于${his}胯部下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的衬衫下摆被${his}装满${slave.inflationType}的巨大肚子顶起，一直推到${his}的胯部正下方。`);
@@ -8203,8 +8203,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`由于${his}巨大的孕肚，${slave.slaveName}衬衫的下摆被顶起到刚好位于${his}胯部下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的衬衫下摆因${his}明显隆起的孕肚而微微上移。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 衬衫的下摆因 ${his} 因 ${slave.inflationType} 而极度肿胀的腹部而微微上推。`);
@@ -8217,8 +8217,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的衬衫被${his}极其肥大的腹部撑得满满当当。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的衬衫被${his}肥大的腹部撑得满满当当。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的衬衫被${his}的孕肚撑得明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的衬衫因${his}装满${slave.inflationType}、晃动的肚子而明显鼓起。`);
@@ -8229,8 +8229,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的衬衫被${his}肥胖的肚子撑得鼓起。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的衬衫被${his}的孕肚微微撑起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的衬衫被${his}因${slave.inflationType}而鼓起的腹部微微顶起。`);
@@ -8276,11 +8276,11 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.belly >= 300000) {
 						if (isBellyFluidLargest) {
-							r.push(`${slave.slaveName}的burkini上衣已经被大大地改大了，以遮住${his}充满${slave.inflationType}的庞大腹部。`);
+							r.push(`${slave.slaveName}的布基尼上衣已经被大大地改大了，以遮住${his}充满${slave.inflationType}的庞大腹部。`);
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}的burkini长袍已经被大大地改大，以遮盖${his}巨大的植入物填充的腹部。`);
+							r.push(`${slave.slaveName}的布基尼长袍已经被大大地改大，以遮盖${his}巨大的植入物填充的腹部。`);
 						} else {
-							r.push(`${slave.slaveName}的burkini长袍已经被大大地改大，以遮盖${his}巨大的怀孕腹部。`);
+							r.push(`${slave.slaveName}的布基尼长袍已经被大大地改大，以遮盖${his}巨大的怀孕腹部。`);
 						}
 					} else if (slave.belly >= 120000) {
 						if (isBellyFluidLargest) {
@@ -8300,8 +8300,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的布基尼紧绷着，勉强裹住${his}巨大肥厚的肚子。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}布基尼泳装的布料被顶到刚好在${his}胯部下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}布基尼的布料被${his}装满${slave.inflationType}的巨大肚子顶起，一直推到${his}的胯部正下方。`);
@@ -8310,8 +8310,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`因${his}巨大的孕肚，${slave.slaveName}布基尼泳装的布料被顶到刚好在${his}胯部下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的布基尼布料因${his}明显隆起的孕肚而微微上移。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`由于${his}巨大、${slave.inflationType}肿胀的肚子，${slave.slaveName}的布基尼面料被微微顶起。`);
@@ -8324,8 +8324,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的布基尼被${his}极为肥硕的肚子撑满。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的布基尼被${his}肥大的肚子撑满。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的布基尼被${his}的孕肚撑得明显鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的布基尼被${his}颤动的、填满${slave.inflationType}的肚子明显顶起。`);
@@ -8336,8 +8336,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName} 的布基尼被${his}肥胖的肚子撑得鼓起。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的布基尼因${his}的孕肚而微微鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的布基尼被${his}${slave.inflationType}胀大的肚子微微顶起。`);
@@ -8407,8 +8407,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}肥硕的大肚子从${his}裙子的两侧溢出来。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的衬衫绷得紧紧的，勉强裹住${his}硕大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的衬衫绷得紧紧的，几乎包不住${his}装满${slave.inflationType}的巨大肚子。`);
@@ -8417,8 +8417,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的衬衫绷得紧紧的，勉强裹住${his}硕大的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}费力地想把${his}的裙子拉上去，好裹住${his}的大孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}费力地想把${his}的裙子拉上去，好裹住${his}极度肿胀的肚子。`);
@@ -8431,8 +8431,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥大的肚子遮住了${his}裙子的上沿。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}又大又肥的肚子几乎遮住了${his}裙子的上缘。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的裙子被${his}的孕肚微微压下去。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的裙子被${his}颤抖的、装满${slave.inflationType}的肚子稍稍压下。`);
@@ -8443,8 +8443,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的衬衫和裙子被${his}的肥肚子撑得鼓鼓的。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的衬衫和裙子因${his}的孕肚而鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的衬衫和裙子被${his}${slave.inflationType}而膨胀的肚子撑得鼓起。`);
@@ -8506,8 +8506,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}肥硕无比的肚子完全遮住了${his}的蕾丝丁字裤。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚完全遮住了${his}的蕾丝丁字裤。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}塞满${slave.inflationType}的巨大肚子完全遮住了${his}蕾丝丁字裤。`);
@@ -8516,8 +8516,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚完全遮住了${his}的蕾丝丁字裤。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}大大的孕肚遮住了${his}的蕾丝丁字裤。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的蕾丝丁字裤紧紧勒住${his}极度膨大的肚子根部。`);
@@ -8530,8 +8530,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子遮住了${his}蕾丝丁字裤。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子遮住了${his}的蕾丝丁字裤。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的蕾丝丁字裤紧紧贴着${his}孕肚的底部。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}装满${slave.inflationType}的肚腩晃动着遮住了${his}的蕾丝丁字裤。`);
@@ -8542,8 +8542,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥硕的肚子遮住了${his}的蕾丝丁字裤。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕肚鼓在${his}蕾丝丁字裤上方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那因${slave.inflationType}而肿胀的肚子搁在${his}的蕾丝丁字裤上方。`);
@@ -8605,8 +8605,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}极其肥胖的肚子从${his}束腰中垂出，${he}已尽其所能将束腰在其上方系紧。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚从${his}束腰中挺出，束腰已在肚子上方尽${he}所能地系紧。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}巨大的、塞满${slave.inflationType}的肚子凸出${his}的束腰，而${he}已尽力在肚子上方系紧束腰。`);
@@ -8615,8 +8615,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚从${his}束腰中挺出，束腰已在肚子上方尽${he}所能地系紧。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大孕肚从${his}的束腰中凸出，${he}已尽最大努力在肚子上下两侧系紧束腰。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子凸出${his}的束腰，而${he}已尽力在肚子的上方和下方系紧束腰。`);
@@ -8629,8 +8629,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子从${his}的束腰中垂出来，而${he}已尽力在肚子的上方和下方系紧束腰。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}又大又肥的肚子从${his}的束腰中垂出，束腰在肚子上下两侧系紧，让肚子自由垂挂。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚从${his}束腰中挺出，束腰在孕肚上下方系带。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}晃动着的填满${slave.inflationType}的肚子从${his}的束腰里鼓了出来，束腰在它的上方和下方分别系着带子。`);
@@ -8641,8 +8641,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥胖的肚子从${his}的束腰中鼓了出来，束腰在肚子上方和下方系紧，任由肚子松垂。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕肚从${his}的束胸衣中探出，束胸衣在肚子上方和下方都系着带子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 被 ${slave.inflationType} 撑大的肚子从 ${his} 的束腰中露出来，束腰在它上下都系紧了。`);
@@ -8711,9 +8711,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${slave.slaveName}的女仆装遮不住${his}巨大的孕肚，而配套的薄白衬衫也早已完全穿不下了，只能勉强搭在${his}的肚子上，起不到什么作用。`);
 						}
 					} else if (slave.weight > 190) {
-						r.push(`${slave.slaveName}的女仆装遮不住${his}极其肥胖的肚子，但这套服装包括一件薄白衬衫，撑开后勉强只能遮住${his}上腹部，剩下的部分则自由晃动，还经常逃出布料牢笼的束缚。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+						r.push(`${slave.slaveName}的女仆装根本遮不住${his}那臃肿至极的腹部，但这套服装却附带一件单薄的白色衬衣，当它被撑开时，勉强能遮住${his}上腹部的一小部分，而下面那团肥肉则在布料下不断扭动，时而滑出束缚，露出油腻的皮肤，随着每一次呼吸，那柔软的肉块都像是在亵渎布料的边缘，不断挣扎着想要逃脱。`);
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的女仆装遮不住${his}巨大的孕肚，但这套服装包括一件薄白衬衫；衬衫被撑开后，也只勉强遮住${his}肚子的一半。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的女仆裙无法遮盖${his}巨大的${slave.inflationType}填充的腹部，但这套服装包括一件薄薄的白色衬衫，当被拉伸时，只能勉强遮住${his}的半边腹部。${He}几乎无法阻止它频繁地向上滑动，然而。`);
@@ -8722,8 +8722,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的女仆装遮不住${his}巨大的孕肚，但这套服装包括一件薄白衬衫，撑开后也只能遮住${his}肚子的一半。然而，${He}几乎无法阻止它经常一路往上滑。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的女仆装无法遮住${his}的大孕肚，但这套服装包含一件薄白衬衫，被撑开时勉强能裹住${his}的肚子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的女仆装遮不住${his}那极度膨胀的肚子，但服装里有一件薄白衬衫，拉紧时勉强能包住${his}膨胀的胃部。`);
@@ -8736,8 +8736,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的女仆裙无法遮住${his}巨大肥胖的腹部，但这套服装包括一件薄薄的白色衬衫，当被拉伸时，勉强能包裹住${his}的腹部。${He}几乎无法阻止它随着${he}的移动而向上滑动。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的女仆装遮不住${his}又大又肥的肚子，但这套服装配有一件薄白衬衫，绷紧之后好歹能兜住${his}的腹部。不过，它几乎无法阻止那团肉晃动。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的女仆裙没能遮住${his}的孕肚，但这套服装配有一件薄白衬衫，紧紧贴着${his}的肚子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的女仆装无法遮住${his}晃动的、塞满${slave.inflationType}的肚子，但套装包含一件薄白色衬衫，紧紧贴合${his}胀大的腹部。`);
@@ -8748,8 +8748,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的女仆装遮不住${his}肥胖的肚子，但这套服装配有一件薄白衬衫，勉强把${his}的肚腩兜住。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的女仆装被${his}微凸的孕肚撑得略微鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的女仆装被${his}因${slave.inflationType}而肿胀的肚子微微撑起。`);
@@ -8819,8 +8819,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的女仆装几乎算得上保守，勉强包住${his}极其肥胖的肚子。接缝紧绷在${his}晃动的肉团上。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的女仆装几乎算得上保守。它完全遮住了${his}硕大的孕肚，不过遮不住${his}凸出的肚脐，从正面顶了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的女仆装几乎算得上保守。它完全遮住了${his}硕大的、塞满${slave.inflationType}的肚子，不过无法遮住${his}凸出的肚脐从前方顶出。`);
@@ -8829,8 +8829,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的女仆装几乎算得上保守。它完全遮住了${his}硕大的孕肚，不过遮不住${his}凸出的肚脐，从正面顶了出来。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的女仆装几乎算得上保守。它完全遮住了${his}大大的孕肚，不过遮不住${his}凸出的肚脐，从正面顶了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的女仆裙几乎算得上保守。它完全遮住了${his}巨大肿胀的肚子，却丝毫掩盖不了其大小和形状。`);
@@ -8843,8 +8843,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的女仆装几乎算是保守的；它把${his}那硕大肥胖的肚子完全遮住，却丝毫掩盖不了它有多大、多么松软晃荡。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的女仆装几乎算得上保守；它把${his}又大又肥的肚子完全遮住了，却丝毫掩盖不了那肚子有多大、晃得有多厉害。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的女仆裙几乎算得上保守；它完全遮住了${his}的孕肚，却丝毫掩盖不了肚子有多大。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的女仆装几乎算得上保守；它完全遮住了${his}那晃动的、装满${slave.inflationType}的肚子，却丝毫掩盖不了它的大小和晃动。`);
@@ -8855,8 +8855,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的女仆装几乎算得上保守；它完全遮住了${his}肥胖的肚子，但丝毫掩盖不了它有多大。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的女仆装近乎保守，完全遮住了${his}小肚子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的女仆装近乎保守；完全遮住了${his}因${slave.inflationType}而鼓胀的腹部。`);
@@ -8918,8 +8918,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}乳胶修女服的束腰敞开着，任由${his}极其肥硕的肚子垂在外面。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的乳胶修女服束腰敞开着垂下，完全露出${his}硕大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}乳胶修女服的束腰敞开着，完全露出${his}硕大的、塞满${slave.inflationType}的肚子。`);
@@ -8928,8 +8928,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的乳胶修女服束腰敞开着垂下，完全露出${his}硕大的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的乳胶修女服束腰敞开着垂下，完全露出${his}大孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的乳胶修女服束腰敞开着垂下，完全露出${his}极度肿胀的肚子。`);
@@ -8942,8 +8942,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}乳胶修女服的束腰敞开着，任由${his}极为肥胖的肚子垂在外面。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}乳胶修女服的束腰敞开着，任由${his}硕大肥胖的肚子垂在外面。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的乳胶修女服束腰完全敞开垂着，彻底露出${his}孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}乳胶修女服的束腰敞开着，完全露出${his}颤动着的、塞满${slave.inflationType}的肚子。`);
@@ -8954,8 +8954,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的乳胶修女服的束腰勉强绷在${his}肥胖的肚子上，赘肉从每个开口挤出来。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}乳胶修女服的束腰艰难地裹住${his}微微隆起的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的乳胶修女服的束腰艰难地束缚着${his}被${slave.inflationType}撑大的肚子。`);
@@ -8981,7 +8981,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else if (slave.bellyImplant > 0) {
 							r.push(`${slave.slaveName}那巨石般、塞满植入物的大肚子把${his}的修女服撑到了极限，看起来简直大逆不道。粗布更加刺激了${his}紧绷又极为敏感的皮肤。`);
 						} else {
-							r.push(`${slave.slaveName}'s monolithic pregnant belly stretches ${his} habit to the limit and looks absolutely blasphemous. The coarse cloth aggravates ${his} straining, very sensitive skin; doubly so, as ${his} distress causes ${his} 让婴儿们尽可能地在里面扭动 ${his} cramped womb.`);
+							r.push(`${slave.slaveName}'s 巨大的怀孕腹部伸展 ${his}习惯到了极限，看起来简直亵渎神明。粗糙的布料加剧了${his}拉伸，非常敏感的皮肤；更糟糕的是，因为${his} 痛苦导致 ${his} 让婴儿们尽可能地在里面扭动 ${his} 狭窄的子宫。`);
 						}
 					} else if (slave.belly >= 600000) {
 						if (isBellyFluidLargest) {
@@ -8989,7 +8989,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else if (slave.bellyImplant > 0) {
 							r.push(`${slave.slaveName}那填满植入物的巨大肚子撑紧了${his}的修女服，看上去简直亵渎至极。粗糙的布料刺激着${his}过度紧绷、非常敏感的皮肤。`);
 						} else {
-							r.push(`${slave.slaveName}'s titanic pregnant belly stretches ${his} habit and looks absolutely blasphemous. The coarse cloth aggravates ${his} overly taut, very sensitive skin; doubly so, as ${his} distress causes ${his} babies to begin squirming.`);
+							r.push(`${slave.slaveName}的巨大型怀孕腹部拉伸了${his}习惯并看起来绝对亵渎神明。粗糙的布料加剧了${his}过于紧绷，非常敏感的皮肤；更糟糕的是，因为${his} 痛苦导致 ${his}的婴儿开始扭动。`);
 						}
 					} else if (slave.belly >= 450000) {
 						if (isBellyFluidLargest) {
@@ -8997,7 +8997,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else if (slave.bellyImplant > 0) {
 							r.push(`${slave.slaveName}装满植入物的巨大肚子完全撑满了${his}的修女服，看起来极其亵渎。粗布刺激着${his}那宽阔、紧绷、敏感的皮肤。`);
 						} else {
-							r.push(`${slave.slaveName}'s gigantic pregnant belly completely fills ${his} habit while looking absolutely blasphemous. The coarse cloth aggravates ${his} expansive, taut, sensitive skin; doubly so, as ${his} distress causes ${his} babies to begin squirming.`);
+							r.push(`${slave.slaveName}的巨型怀孕腹部完全填满了${his}习惯的同时看起来绝对亵渎神明。粗糙的布料加剧了${his} 宽松、紧致、敏感的皮肤；尤其因为 ${his} 痛苦导致 ${his}的婴儿开始扭动。`);
 						}
 					} else if (slave.belly >= 300000) {
 						if (isBellyFluidLargest) {
@@ -9017,8 +9017,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}肥硕无比的肚子把${his}修女服撑得满满当当。多余的皮肤再加上${his}过度的晃动，让粗糙的布料格外磨人，毫不留情。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}穿着修女服，挺着如此巨大的孕肚，看上去简直大逆不道。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}穿着修女服，肚子被${slave.inflationType}撑得巨大又晃动，看起来简直亵渎神明。粗糙的布料刺激着${his}敏感而绷紧的皮肤。`);
@@ -9027,8 +9027,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}挺着如此巨大的孕肚穿着修女服，看起来简直大逆不道。粗糙的布料刺激着${his}敏感而绷紧的皮肤。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}穿着修女服，挺着这么大的孕肚，看上去简直大逆不道。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}挺着如此肿胀的巨大肚子穿着修女服，看起来简直大逆不道。粗糙的布料刺激着${his}敏感而绷紧的皮肤。`);
@@ -9041,8 +9041,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子把${his}的修女服撑得满满的。多余的皮肤加上${his}过度的晃动，让粗糙的布料格外令人难受。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}又大又肥的肚子撑满了${his}的修女服。多余的皮肤加上${his}过度的晃动，让粗糙的布料格外令人难受。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName} 穿着修女服、挺着孕肚，看起来完全是亵渎。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}穿着修女服，肚子里装满${slave.inflationType}并晃动着，看上去简直亵渎神明。粗糙的布料刺激着${his}敏感且被撑开的皮肤。`);
@@ -9053,8 +9053,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子撑满了${his}的修女服。粗布有许多额外绷出的皮肤可供摩擦刺激。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的修女服被${his}微隆的孕肚轻轻顶起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的修女服被${his}因${slave.inflationType}而肿胀的肚子轻轻顶起。粗布刺激${his}敏感的皮肤。`);
@@ -9124,8 +9124,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName} 极其肥胖的肚子凸显了${his}节日礼服的设计，同时将其撑得紧绷。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName} 的皮带只能勉强围住${his}巨大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的皮带勉强才能围住${his}那被${slave.inflationType}填满的巨大肚子。`);
@@ -9134,8 +9134,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName} 的皮带只能勉强围住${his}巨大的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的腰带正勉强试图完全围住${his}的大孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的腰带难以完全围住${his}因${slave.inflationType}而巨大肿胀的肚子。`);
@@ -9148,8 +9148,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子凸显了${his}节日礼服的设计，却把它撑得严重变形。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}又大又肥的肚子把${his}腰上的皮带撑开了。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName} 连衣裙上的腰带已经松开，以容纳 ${his} 怀孕腹部明显的隆起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}裙子上的腰带已经松开，以容纳${his}装满${slave.inflationType}的肚子晃动时形成的明显隆起。`);
@@ -9160,8 +9160,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子从${his}腰间的皮带四周鼓了出来。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}连衣裙的腰带搭在${his}怀孕隆起的小腹上方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 连衣裙的腰带位于 ${his} 因 ${slave.inflationType} 而肿胀的腹部那平缓凸起之上。`);
@@ -9263,7 +9263,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.belly >= 300000) {
 						if (isBellyFluidLargest) {
 							if (slave.boobs > (slave.belly + 250)) {
-								r.push(`${slave.slaveName}巨大的乳房将${his}的 overalls 推开，远离${his}巨大的${slave.inflationType}填充的腹部，但它们几乎无法掩盖其尺寸。`);
+								r.push(`${slave.slaveName}巨大的乳房将${his}的工装裤推开，远离${his}巨大的${slave.inflationType}填充的腹部，但它们几乎无法掩盖其尺寸。`);
 							} else {
 								r.push(`${slave.slaveName}的背带裤前襟勉强只能遮住${his}巨大、充满${slave.inflationType}的肚子的四分之一。`);
 							}
@@ -9348,8 +9348,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}极其肥胖的肚子从${his}背带裤两侧溢出来。`);
 						}
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							if (slave.boobs > (slave.belly + 250)) {
 								r.push(`${slave.slaveName}巨大的乳房将${his}的工装裤顶得如此之远，以至于${his}巨大的怀孕腹部大部分暴露在外。`);
 							} else {
@@ -9374,8 +9374,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 								r.push(`${slave.slaveName}的背带裤被${his}巨大的孕肚撑得紧绷。`);
 							}
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							if (slave.boobs > (slave.belly + 250)) {
 								r.push(`${slave.slaveName} 巨大的乳房将 ${his} 的工装裤撑得如此之开，以至于 ${his} 肥硕的怀孕腹部几乎完全暴露在外。`);
 							} else {
@@ -9412,8 +9412,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}肥大的肚子从${his}背带裤里挤了出来。`);
 						}
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							if (slave.boobs > (slave.belly + 250)) {
 								r.push(`${slave.slaveName}巨大的胸部将${his}的工装裤撑得如此之开，以至于${his}怀孕的腹部裸露在外。`);
 							} else {
@@ -9444,8 +9444,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的肥肚子从${his}的背带裤两侧鼓出来。`);
 						}
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							if (slave.boobs > (slave.belly + 250)) {
 								r.push(`${slave.slaveName}较大的乳房将${his}的工装裤撑得如此之开，以至于${his}小而怀孕的腹部裸露在外。`);
 							} else {
@@ -9535,8 +9535,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}极其肥胖的肚子遮住了${his}细带比基尼的大部分。仅能看到的部分也有被${his}的赘肉褶皱吞没的危险。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚把${his}的系带比基尼撑向两边。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}被${slave.inflationType}撑得巨大的肚子把${his}系带比基尼撑向两边。`);
@@ -9545,8 +9545,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚把${his}的系带比基尼撑向两边。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}怀孕的大肚子把${his}的细绳比基尼撑向两边。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度鼓胀的腹部把${his}的系带比基尼撑向两边。`);
@@ -9559,8 +9559,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子把${his}系带比基尼分向两边，眼看就要遮住${his}的比基尼下装。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的大肥肚子把${his}的细绳比基尼撑向两边。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚将${his}系带比基尼挤向两侧。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 颤抖着的、装满${slave.inflationType}的肚子将${his}的细绳比基尼撑向两侧。`);
@@ -9571,8 +9571,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子把${his}的系带比基尼撑向两边。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕肚从${his}比基尼的细带之间凸了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}被${slave.inflationType}撑得鼓胀的肚子从${his}比基尼的系带之间凸了出来。`);
@@ -9606,7 +9606,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else if (slave.bellyImplant > 0) {
 							r.push(`${slave.slaveName}那填满植入物的巨大肚子完全遮住了${his}的鳞甲比基尼，并趁着毫无束缚大肆鼓起。`);
 						} else {
-							r.push(`${slave.slaveName}巨大的孕肚完全遮住了${his}鳞甲比基尼。${His}孩子们非常喜欢${his}裸露的腹部所提供的空间，在狭窄的 confinement 里开心地扭动，只是有时会因摩擦而气恼地扭动。`);
+							r.push(`${slave.slaveName}巨大的孕肚完全遮住了${his}鳞甲比基尼。${His}孩子们非常喜欢${his}裸露的腹部所提供的空间，在狭窄的拘禁里开心地扭动，只是有时会因摩擦而气恼地扭动。`);
 						}
 					} else if (slave.belly >= 450000) {
 						if (isBellyFluidLargest) {
@@ -9634,8 +9634,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}巨大肥胖的肚子遮住了${his}鳞甲比基尼，但不断的摩擦提醒着${him}它的存在。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚迫使${his}鳞甲比基尼扣在它下方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的肚子迫使${his}的鳞甲比基尼在下方系紧。`);
@@ -9644,8 +9644,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚迫使${his}鳞甲比基尼扣在它下方。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大孕肚把${his}鳞甲比基尼撑得鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子把${his}的鳞甲比基尼往下挤，沉甸甸地压在其上方。`);
@@ -9658,8 +9658,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子遮住了${his}鳞甲比基尼，但持续的摩擦提醒着${him}它的存在。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子遮住了${his}的鳞甲比基尼，但持续的摩擦让${him}意识到它的存在。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚把${his}鳞甲比基尼撑得凸出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那装满${slave.inflationType}、晃来晃去的肚子把${his}的鳞甲比基尼往下挤，并在比基尼上方凸出来。`);
@@ -9670,8 +9670,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子遮住了${his}鳞甲比基尼，但持续的摩擦提醒着${him}它的存在。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的小孕肚在${his}比基尼下凸出。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}因${slave.inflationType}而胀起的肚子从${his}紧身比基尼下鼓出来。`);
@@ -9733,8 +9733,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}极其肥硕的肚子遮住了${his}可爱的内裤，但不断的摩擦提醒着${him}它的存在。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚迫使${his}可爱的内裤在肚下被撑紧。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}巨大的、充满${slave.inflationType}的肚子迫使${his}可爱的内裤在其下方被撑紧。`);
@@ -9743,8 +9743,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚迫使${his}可爱的内裤在肚下被撑紧。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大孕肚把${his}可爱的内裤撑得鼓出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子把${his}可爱的内裤往下挤，沉甸甸地压在其上方。`);
@@ -9757,8 +9757,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥大的肚子遮住了${his}的可爱内裤，但布料不断的摩擦让${him}意识到它的存在。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子遮住了${his}可爱的内裤，但布料不断的摩擦提醒着${him}它的存在。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚把${his}可爱的内裤撑得凸出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那装满${slave.inflationType}、晃来晃去的肚子把${his}可爱的内裤往下挤，并在内裤上方凸出来。`);
@@ -9769,8 +9769,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子遮住了${his}可爱的内裤，但布料不断的摩擦提醒着${him}它就在那里。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的小孕肚在${his}内裤下凸出。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 因 ${slave.inflationType} 而肿胀的肚子从 ${his} 内裤下鼓出。`);
@@ -9794,7 +9794,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的巨大腹部装满了${slave.inflationType}，如此庞大以至于需要一种特殊的俱乐部奴隶网状物，配有大面积的额外网眼，专门设计用来容纳${girl}的${his}围度。这件过度的衣物紧紧地贴合着${his}腹部的曲线。`);
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName} 的由植入物填满的巨大肚子实在太大，需要一件特殊的 clubslut 网衣，其额外网眼区域专门用来容纳 ${girl}、围度为 ${his} 的身躯。这件过度的衣物紧紧裹住 ${his} 腰腹的曲线。`);
+							r.push(`${slave.slaveName}的由植入物填满的巨大肚子实在太大，需要一件特殊的俱乐部妓女网衣，其额外网眼区域专门用来容纳${girl}、围度为 ${his} 的身躯。这件过度的衣物紧紧裹住 ${his} 腰腹的曲线。`);
 						} else {
 							r.push(`${slave.slaveName}的巨大怀孕腹部已经膨胀到如此程度，以至于需要一种特殊的俱乐部奴隶网状物，配有大面积的额外网眼，专门设计用来容纳${girl}的${his}围度。这件过度的衣物紧紧地贴合着${his}腹部的曲线，以及${his}尚未出生的孩子在表面造成的每一个凸起和凹陷。`);
 						}
@@ -9802,9 +9802,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那巨大的、装满${slave.inflationType}的肚子实在太大了，需要一种特殊的俱乐部荡妇网衣，其前方还附有一大片额外网眼。这件加长衣物被撑到了极限，试图包住${his}鼓胀的腹部。`);
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName} 的由植入物填满的肚子无比巨大，需要一件特殊的 clubslut 网衣，其前部附有大面积额外网眼。这件加长衣物被撑到极限，试图包住 ${his} 鼓起的腰腹。`);
+							r.push(`${slave.slaveName}的由植入物填满的肚子无比巨大，需要一件特殊的俱乐部荡妇网衣，其前部附有大面积额外网眼。这件加长衣物被撑到极限，试图包住${his} 鼓起的腰腹。`);
 						} else {
-							r.push(`${slave.slaveName}巨大的孕肚已经大到需要一件特制的俱乐部荡妇网衣，其前部附着一大片额外的网眼布料。这件加长的衣物被${his}过度的妊娠以及${his}未出生胎儿从网眼中挤出的隆起撑到了极限。`);
+							r.push(`${slave.slaveName}巨硕的怀孕腹部已经膨胀到需要一件特制的俱乐部荡妇网衣，其前部缝接了一大片额外的网眼布料。这件加长的衣物被${his}极度膨胀的腹部和${his}尚未出生的胎儿不断在网眼中挤压出的隆起撑得几乎撕裂，每一道缝隙都渗出黏腻的体液，散发出令人作呕的腥臭。`);
 						}
 					} else if (slave.belly >= 450000) {
 						if (isBellyFluidLargest) {
@@ -9840,8 +9840,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的夜店荡妇网眼装被${his}极其肥胖的肚子渴望更多空间而撑到濒临破裂。肥肉从网眼中大量鼓出，整片褶皱都被绷紧的材质紧紧勒住。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的夜店骚货网衣被${his}巨大的孕肚撑得大幅拉伸。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的夜店荡妇网衣被${his}塞满${slave.inflationType}的巨大肚子撑得大大张开。`);
@@ -9850,8 +9850,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的夜店骚货网衣被${his}巨大的孕肚撑得大幅拉伸。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的夜店骚货网衣紧紧贴着${his}大孕肚的曲线。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的夜店荡妇网衣紧紧贴着${his}塞满${slave.inflationType}的大肚子的弧线。`);
@@ -9864,8 +9864,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的俱乐部荡妇网衣被${his}极其肥胖的肚子大幅撑开，迫使赘肉从网眼中挤出，拼命寻找更多空间。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的夜店荡妇网衣被${his}又大又肥的肚子撑开，肥肉被迫从网眼中挤出来。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的夜店荡妇网衣被${his}的孕肚撑开。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的夜店骚货网衣被${his}装满${slave.inflationType}、晃动不停的肚子撑紧了。`);
@@ -9876,8 +9876,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的夜店荡妇网衣被${his}肥肚子撑紧，赘肉从网眼间挤出来。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的夜店荡妇网衣紧贴着${his}微隆的小孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的夜店骚货网衣紧贴在${his}${slave.inflationType}胀大的肚子上。`);
@@ -9961,18 +9961,18 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的啦啦队上衣搭在${his}极其肥胖的肚子上，完全无法承受那晃动柔软的肉团，并清楚表明这位啦啦队员已经${himself}了。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
-							r.push(`${slave.slaveName}的啦啦队上衣向上滑动， barely 覆盖 ${his}巨大怀孕的肚子，而 ${his}的肚子显然仍然在队伍中。`);
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
+							r.push(`${slave.slaveName}的啦啦队上衣向上滑动，几乎覆盖${his}巨大怀孕的肚子，而 ${his}的肚子显然仍然在队伍中。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的啦啦队上衣向上滑动，露出${his}巨大且充满${slave.inflationType}的腹部，仅仅遮住了最上方的部分，让观众们以为${he}是个荡妇。`);
 						} else if (slave.bellyImplant > 0) {
 							r.push(`${slave.slaveName}的拉拉队上衣向上滑动，露出${his}巨大且充满植入物的腹部，仅仅遮住了顶部，让观众以为${he}是个荡妇。`);
 						} else {
-							r.push(`${slave.slaveName}的啦啦队上衣向上滑动， barely 覆盖 ${his}巨大怀孕的肚子，而 ${his}的肚子显然仍然在队伍中。`);
+							r.push(`${slave.slaveName}的啦啦队上衣向上滑动，几乎覆盖${his}巨大怀孕的肚子，而 ${his}的肚子显然仍然在队伍中。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的拉拉队队长上衣向上滑动，遮住了${his}隆起的怀孕腹部，只遮住顶部，其余部分暴露在外，以展示这位拉拉队队长的浪荡。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的啦啦队上衣被${his}极度胀大的肚子顶了上去，只盖住肚子的上端，其余部分全都露在外面，让人不由惊叹${he}昨晚究竟挨了多少炮。`);
@@ -9985,8 +9985,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的啦啦队上衣几乎遮不住${his}极其肥大的肚子。其余部分随着每个动作自由晃荡抖动，遮住${his}的裙子，让所有人都知道这位啦啦队员多么需要节食。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName} 的啦啦队上衣遮住了 ${his} 又大又肥的肚子的上半部分。然而下半部分自由垂挂，随着每个动作晃动，遮住了 ${his} 的裙子，也让所有人知道这位啦啦队员多么需要节食。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的啦啦队上衣遮住了大部分${his}怀孕的腹部，但腹部底部露出来，显示出这个啦啦队员有多么放荡。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的拉拉队上衣遮住了${his}大部分摇晃的、充满${slave.inflationType}的腹部，底部微微露出，让这位拉拉队队员看起来像个荡妇。`);
@@ -9997,8 +9997,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName} 的啦啦队上衣遮住了 ${his} 肥肚的大部分。然而它的下摆却露了出来，盖住了 ${his} 的裙子，也让所有人看出这位啦啦队员多么需要节食。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的啦啦队上衣轻轻从${his}小而怀孕的腹部鼓起，显示出这个啦啦队员多么放荡。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的啦啦队上衣轻轻鼓起，从 ${his} 的 ${slave.inflationType} 膨胀的腹部中露出，使得 ${him} 看起来很像妓女。`);
@@ -10060,8 +10060,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}极其肥大的肚子任其自由晃动，从${his}解开的牛仔裤中溢出来。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}裸露的腹部和未扣上的牛仔裤充分显露了${his}巨大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10070,8 +10070,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}裸露的腹部和未扣上的牛仔裤充分显露了${his}饱满成熟的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}裸露的腹部和未扣上的牛仔裤充分显露了${his}硕大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}裸露的腰腹和未系扣的牛仔裤完全展现出${his}极度膨胀的肚子。`);
@@ -10084,8 +10084,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子自在地晃动着，垂在${his}未系扣的牛仔裤上。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}又大又肥的肚子任其自由晃动，从${his}没系扣的牛仔裤里溢出来。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}露出的腹部和没系扣的牛仔裤将${his}的孕肚展露无遗。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}裸露的腰腹和未系扣的牛仔裤将${his}晃动的、充满${slave.inflationType}的肚子完全展现出来。`);
@@ -10096,8 +10096,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子任其垂着，盖在${his}的牛仔裤上。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的牛仔裤没有系上，好给${his}微微隆起的孕肚留出空间。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的牛仔裤没有系扣，好给${his}${slave.inflationType}肿胀的肚子留出空间。`);
@@ -10159,8 +10159,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName} 让 ${his} 极其肥胖的肚子自由下垂，随着每一个细微的动作摇晃，让 ${him} 看起来像个巨大的荡妇。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的巨大怀孕肚子增加了${his}的荡妇外表。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10169,8 +10169,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的怀孕增加了${his}的荡妇外表。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName} 肥大的怀孕肚子增添了 ${his} 妓女般的外表。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的巨大肿胀肚子增加了${his}的荡妇外表。`);
@@ -10183,8 +10183,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName} 让 ${his} 肥硕的腹部自由下垂晃动，随着 ${he} 的移动，使 ${him} 看起来像个巨大的妓女。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}让${his}的大胖肚子自由晃动，随着${he}的移动，让${him}看起来特别放荡。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的怀孕增加了${his}的荡妇外表。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}摇晃的充满${slave.inflationType}的腹部增加了${his}的荡妇外观。`);
@@ -10195,8 +10195,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName} 让 ${his} 肥硕的肚子自由下垂，使 ${him} 看起来格外放荡。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的小怀孕肚子增加了${his}的荡妇外表。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的 ${slave.inflationType} 肿胀的腹部增添了 ${his} 妓女般的外表。`);
@@ -10258,8 +10258,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的丁字裤带和迷你裙被${his}极其肥胖的肚子埋住了。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的迷你裙被${his}巨大的孕肚压在下面。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10268,8 +10268,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的迷你裙被${his}巨大的孕肚压住，${his}丁字裤的细带也被迫紧贴其曲线。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的迷你裙搁在${his}大孕肚的下缘。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子把${his}的迷你裙挤到一边，沉重地垂在${his}的腰腹上。`);
@@ -10282,8 +10282,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的丁字裤带子埋在${his}极其肥胖的肚子里，那肚子淫荡地垂挂在${his}迷你裙上。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的丁字裤带子深深勒进${his}肥大的肚子，那肚子淫荡地溢出${his}迷你裙。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的迷你裙搭在${his}孕肚的下缘。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的迷你裙勒进${his}颤动的、装满${slave.inflationType}的肚子，肚子上半部从裙边溢出。`);
@@ -10294,8 +10294,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的丁字裤细带勒进${his}肥硕的肚子，淫靡地垂搭在${his}的迷你裙上。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的迷你裙不断从${his}微微隆起的孕肚上滑落。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的迷你裙勒进${his}因${slave.inflationType}而胀大的肚子。`);
@@ -10365,8 +10365,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的束腰托着而非勒紧${his}巨大的孕肚。`);
 						}
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚把${his}束腰的骨架撑得紧绷。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10375,8 +10375,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚把${his}束腰的骨架撑得紧绷。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}大大的孕肚被${his}紧身胸衣的骨架小心地托住。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度鼓胀的腹部在${his}束腰的鱼骨撑下绷得紧紧的。`);
@@ -10389,8 +10389,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子撑紧了${his}束腰的撑条，挤出丰腴柔软皮肉的深深沟壑。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子绷紧了${his}束腰的撑条，挤出深深的软肉沟壑。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚被${his}束身衣的骨条小心轻抚着。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}装满${slave.inflationType}、晃晃悠悠的肚子被${his}束腰的支撑骨紧紧箍住，逼得它从缝隙间气鼓鼓地凸出来。`);
@@ -10401,8 +10401,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥胖的肚子将${his}束腰的骨架撑得鼓起，挤出柔软的肉沟。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的束腰被${his}微微隆起的孕肚撑得鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那因${slave.inflationType}而鼓胀的腹部从${his}束腰的肋条之间凸出。`);
@@ -10464,14 +10464,14 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}的巨大植入物填充的腹部从${his}的西装外套和衬衫前部垂挂出来，因为${he}根本不可能将它们合上。${He}如此膨胀，${his}的裙子被迫 scandalously 低地垂在${his}膨胀的腹部下方。`);
+							r.push(`${slave.slaveName}的巨大植入物填充的腹部从${his}的西装外套和衬衫前部垂挂出来，因为${he}根本不可能将它们合上。${He}如此膨胀，${his}的裙子被迫低得惊人地垂在${his}膨胀的腹部下方。`);
 						} else {
-							r.push(`${slave.slaveName}的巨大怀孕腹部从${his}的西装外套和衬衫前部垂挂出来，因为${he}根本不可能将它们合上。${He}已经变得如此巨大，${his}的裙子被迫 scandalously 低地垂在${his}怀孕的隆起下方。`);
+							r.push(`${slave.slaveName}的巨大怀孕腹部从${his}的西装外套和衬衫前部垂挂出来，因为${he}根本不可能将它们合上。${He}已经变得如此巨大，${his}的裙子被迫低得惊人地垂在${his}怀孕的隆起下方。`);
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName} 极其肥大的肚子从 ${his} 西装外套和衬衫的前襟鼓了出来，${he} 根本不可能把它们合上。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚垂在${his}西装外套和衬衫的前襟外，因为${he}根本没法把它们扣上。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10480,8 +10480,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚垂在${his}西装外套和衬衫的前襟外，因为${he}根本没法把它们扣上。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大孕肚从${his}西装外套和衬衫前面垂露出来，因为${he}根本没法把它们扣上。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}巨大肿胀的肚子从${his}的西装外套和衬衫前襟鼓出来，因为${he}根本没法把它们扣上。`);
@@ -10494,8 +10494,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子垂在${his}西装外套和衬衫的前襟外，因为${he}根本没法把它们扣上。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName} 又大又肥的肚子把 ${his} 的西装外套和衬衫纽扣绷得紧紧的，连上半部分都勉强塞不住。其余部分则悬在 ${his} 裙子外自由垂着。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚把${his}西装外套和衬衫的纽扣绷得紧紧的。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}塞满${slave.inflationType}、颤巍巍的肚子把${his}西装外套和衬衫的纽扣绷得紧紧的。`);
@@ -10506,8 +10506,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥胖的肚子撑紧了${his}西装外套和衬衫的纽扣，肚子的下缘只从衣服下勉强露出来。`);
-					} else if (((slave.belly >= 1500) || (slave.bellyAccessory === "一个小型共情孕肚"))) {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (((slave.belly >= 1500) || (slave.bellyAccessory ==="a small empathy belly"))) {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕肚撑起${his}的西装外套和衬衫。孕肚从它们的下摆下方微微探出。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}因${slave.inflationType}而胀大的肚子撑鼓了${his}西装外套和衬衫。它从衣服下摆微微探出。`);
@@ -10575,8 +10575,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}肥硕无比的肚子从${his}特制的衬衫和外套前方垂出来，因为${him}根本没办法把它们扣上。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的巨大怀孕肚子从${his}特制的衬衫和夹克前面露出来，因为${him}无法将它们系上。${His}的孕妇裙虽然很合${him}的身。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10585,8 +10585,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的巨大怀孕肚子从${his}特制的衬衫和夹克前面露出来，因为${him}无法将它们系上。${His}的孕妇裙虽然很合${him}的身。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}怀孕的大肚子绷紧${his}特制剪裁的衬衫和夹克。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度鼓胀的腹部撑紧了${his}特别定制的衬衫和外套。`);
@@ -10599,8 +10599,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的腹部撑紧了${his}特别定制的衬衫和外套。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}剪裁合身的衬衫和外套竟然很适合${his}的大肥肚，但完全无法遮掩${his}的肚子有多大。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚在${his}特别定制的衬衫和外套下显得很好看。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}塞满${slave.inflationType}、颤巍巍的肚子在${his}特制的衬衫和外套里显得很好看。`);
@@ -10611,8 +10611,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}定制的衬衫和外套很适合${his}肥胖的肚子，但完全无法掩盖${his}的肚腹有多大。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微凸的孕肚在${his}定制的衬衫和外套下鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}被${slave.inflationType}撑得肿胀的肚子在${his}剪裁合体的衬衫和外套下隆起。`);
@@ -10688,8 +10688,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的后宫侍女装性感地凸显出${his}极为肥大的肚子，让${his}大片赘肉的每一次晃动都出奇地诱人。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的后宫少女装性感地凸显出${his}巨大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10698,8 +10698,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的舞娘套装性感地凸显出${his}沉重的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的后宫少女装性感地凸显出${his}又大又圆的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的后宫少女装性感地凸显出${his}极其鼓胀的肚子。`);
@@ -10712,8 +10712,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的后宫侍女装性感地凸显出${his}极其肥大的肚子，让${his}多余赘肉的每一次晃动都出奇地诱人。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的后宫少女装性感地凸显出${his}肥大的肚子，让${his}身上每一处晃动都显得出奇地诱人。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的舞娘套装性感地凸显出${his}孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的宠妃装性感地凸显出${his}装满${slave.inflationType}而晃动的肚子。`);
@@ -10724,8 +10724,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的舞娘套装性感地凸显出${his}肥肚子。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的后宫少女装性感地凸显出${his}微微隆起的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的宠妃装性感地凸显出${his}因${slave.inflationType}而肿胀的肚子。`);
@@ -10797,8 +10797,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的连体衣紧紧贴在${his}肥硕无比的肚子上，展现出其中的每一道褶皱、赘肉和晃动。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的紧身衣紧紧裹住${his}大大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10807,8 +10807,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的连体衣紧紧贴在${his}巨大的孕肚上，显露出${his}凸出的肚脐以及${his}宝宝们的任何动静。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的紧身衣紧紧贴着${his}大大的孕肚，显露出${his}凸出的肚脐。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身衣紧紧包裹着${his}极度肿胀的肚子，展现出${his}臃肿的身形，以及${his}饱胀胃部每一次晃动。`);
@@ -10821,8 +10821,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的连体衣紧紧贴在${his}极其肥胖的肚子上，展现出其中的每一道褶皱、赘肉和晃动。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的连体紧身衣紧紧贴在${his}肥胖的大肚子上，显现出上面的每一道褶皱和赘肉。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的紧身衣紧紧贴着${his}的孕肚，展现出${his}凸出的肚脐。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身衣紧紧贴着${his}摇晃的${slave.inflationType}充满的肚子，展现出${his}的膨胀以及${his}内容物每一次的运动。`);
@@ -10833,8 +10833,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的连体衣紧紧裹住${his}的肥肚子，每一道褶皱和肉圈都显露无遗。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的紧身衣紧紧贴着${his}微微隆起的小孕肚，显露出${his}日趋成熟的身形。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连体衣紧紧贴住${his}被${slave.inflationType}撑得鼓胀的肚子，展现出${his}臃肿身躯。`);
@@ -10896,14 +10896,14 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}的夹克甚至无法完全合上${his}巨大且充满植入物的腹部，让${him}只能依靠一颗紧绷的纽扣来维持${his}衣着的完整。${He}的体型如此臃肿，${his}的裙子被迫 scandalously 低垂在${his}膨胀的腹部下方。`);
+							r.push(`${slave.slaveName}的夹克甚至无法完全合上${his}巨大且充满植入物的腹部，让${him}只能依靠一颗紧绷的纽扣来维持${his}衣着的完整。${He}的体型如此臃肿，${his}的裙子被迫低得惊人地低垂在${his}膨胀的腹部下方。`);
 						} else {
-							r.push(`${slave.slaveName}的夹克甚至无法完全合上${his}巨大且怀孕的腹部，让${him}只能依靠一颗紧绷的纽扣来维持${his}衣着的完整。${He}的体型已经变得如此庞大，${his}的裙子被迫 scandalously 低垂在${his}隆起的腹部下方。`);
+							r.push(`${slave.slaveName}的夹克甚至无法完全合上${his}巨大且怀孕的腹部，让${him}只能依靠一颗紧绷的纽扣来维持${his}衣着的完整。${He}的体型已经变得如此庞大，${his}的裙子被迫低得惊人地低垂在${his}隆起的腹部下方。`);
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的夹克甚至无法接近覆盖${his}极度肥胖的肚子，只留下${him}下面${his}的乳房的纽扣完成。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的夹克甚至无法接近覆盖${his}的巨大怀孕肚子，只留下${him}下面${his}的乳房的纽扣完成。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -10912,8 +10912,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的夹克甚至无法接近覆盖${his}的巨大怀孕肚子，只留下${him}下面${his}的乳房的纽扣完成。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的夹克甚至无法接近覆盖${his}的大怀孕肚子，只留下${him}下面${his}的乳房的纽扣完成。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的夹克甚至无法接近覆盖${his}极度肿胀的肚子，只留下${him}下面${his}的乳房的纽扣完成。`);
@@ -10926,8 +10926,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的夹克甚至无法接近覆盖${his}的极度肥胖的肚子，只留下${him}下面${his}的乳房的纽扣完成。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的夹克甚至无法接近覆盖${his}的大肚子，只留下${him}下面${his}的乳房的纽扣完成。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的外套勉强合拢在${his}孕肚上，纽扣眼看就要绷开。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的外套勉强扣在${his}颤动着的、塞满${slave.inflationType}的肚子上，纽扣眼看就要崩开。`);
@@ -10938,8 +10938,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的夹克勉强扣在${his}肥胖的肚子上，把大量赘肉从下摆和绷紧的纽扣之间挤了出来。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的夹克被${his}微微隆起的孕肚撑得鼓起，肚子从下方露了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的外套被${his}因${slave.inflationType}而鼓胀的肚子撑得鼓起，肚皮从下方露了出来。`);
@@ -11015,18 +11015,18 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的上衣搭在${his}极其肥胖的肚子上，宽松地垂在${his}裙子外面。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
-							r.push(`${slave.slaveName}的衬衫 barely covers the top of ${his} 巨大的孕肚，而它本身又迫使 ${his} skirt dangerously low, leaving ${him} 看起来就像个校园荡妇。`);
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
+							r.push(`${slave.slaveName}的衬衫勉强遮住……的顶部${his} 巨大的孕肚，而它本身又迫使 ${his} 裙子危险地低垂，露出 ${him} 看起来就像个校园荡妇。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}的衬衫 barely covers the top of ${his} 塞满植入物的巨大肚子，而它本身又迫使 ${his} skirt dangerously low, leaving ${him} 看起来就像个校园荡妇。`);
+							r.push(`${slave.slaveName}的衬衫勉强遮住……的顶部${his} 塞满植入物的巨大肚子，而它本身又迫使 ${his} 裙子危险地低垂，露出 ${him} 看起来就像个校园荡妇。`);
 						} else {
-							r.push(`${slave.slaveName}的衬衫 barely covers the top of ${his} 巨大的孕肚，而它本身又迫使 ${his} skirt dangerously low, leaving ${him} 看起来就像个校园荡妇。`);
+							r.push(`${slave.slaveName}的衬衫勉强遮住……的顶部${his} 巨大的孕肚，而它本身又迫使 ${his} 裙子危险地低垂，露出 ${him} 看起来就像个校园荡妇。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName} 的衬衫向上滑到 ${his} 大大的怀孕腹部，同时将 ${his} 的裙子往下压，使 ${him} 看起来特别像妓女。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的衬衫向上滑到 ${his} 大而充满植入物的肚子上，同时将 ${his} 的裙子往下压，让 ${him} 看起来特别像一个荡妇。`);
@@ -11039,8 +11039,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的上衣被${his}极其肥大的肚子顶上去，松垮地垂着，盖在${his}裙子上。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的上衣被${his}肥大肚子的肚子顶上去，松垮地垂着，盖在${his}裙子上。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的衬衫向上滑到${his}怀孕的腹部，同时将${his}的裙子往下拉，让${him}看起来特别放荡。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的衬衫随着${his}摇晃的、装满${slave.inflationType}的腹部向上滑动，露出${him}的私处，显得格外放荡，随着${his}裙子的下摆摇摆不定。`);
@@ -11051,8 +11051,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的衬衫被${his}的肥肚皮顶了上去，松松垮垮地垂着，盖在${his}的裙子上。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName} 的衬衫因 ${his} 小小的怀孕腹部而鼓起。它从底部探出头来，使 ${him} 看起来特别像妓女。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName} 的衬衫因 ${his} ${slave.inflationType} 肿胀的肚子而鼓起。它从底部探出头来，让 ${him} 看起来特别像一个荡妇。`);
@@ -11072,19 +11072,19 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 				case "a kimono":
 					if (slave.belly >= 1000000) {
 						if (isBellyFluidLargest) {
-							r.push(`${slave.slaveName}'s unfathomable, hyper-swollen, ${slave.inflationType}-filled belly is so enormous that the largest obi in the world could never wrap around it. As a result, ${he} leaves ${his} kimono open; not that ${he} could realistically fold it. It pools around ${him} when ${he} rests atop ${his} belly's incredible mass, causing ${him} 由于……而像一位静憩的艺伎 ${his} immobility.`);
+							r.push(`${slave.slaveName}'s 难以想象的、极度肿胀的， ${slave.inflationType}-充满的腹部大得惊人，以至于世界上最大的腰带也无法环绕它。因此， ${he} 留下 ${his} 和服敞开着；并非因为 ${he} 能够实际地将它折叠起来。它堆积在 ${him} 当 ${he} 静止于 ${his} 腹部惊人的质量周围，导致 ${him} 由于……而像一位静憩的艺伎 ${his} 不动之中。`);
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}'s unfathomable, hyper-swollen, implant-filled belly is so enormous that the largest obi in the world could never wrap around it. As a result, ${he} leaves ${his} kimono open; not that ${he} could realistically fold it. It pools around ${him} when ${he} rests atop ${his} belly's incredible mass, causing ${him} 由于……而像一位静憩的艺伎 ${his} immobility.`);
+							r.push(`${slave.slaveName}'s 不可思议的、极度肿胀的、植入物填充的腹部大得惊人，以至于世界上最大的腰带也无法环绕它。因此， ${he} 留下 ${his} 和服敞开着；并非因为 ${he} 能够实际地将它折叠起来。它堆积在 ${him} 当 ${he} 静止于 ${his} 腹部惊人的质量周围，导致 ${him} 由于……而像一位静憩的艺伎 ${his} 不动之中。`);
 						} else {
-							r.push(`${slave.slaveName}'s unfathomable, hyper-swollen pregnancy is so enormous that the largest obi in the world could never wrap around it. As a result, ${he} leaves ${his} kimono open; not that ${he} could realistically fold it. It pools around ${him} when ${he} rests atop ${his} belly's incredible, brood swollen mass, causing ${him} 宛如一位静卧的艺伎，在起伏的肉海之上摇曳。`);
+							r.push(`${slave.slaveName}'s 不可思议的、极度肿胀的怀孕状态大得惊人，以至于世界上最大的腰带也无法环绕它。因此， ${he} 留下 ${his} 和服敞开着；并非因为 ${he} 能够实际地将它折叠起来。它堆积在 ${him} 当 ${he} 静止于 ${his} 肚子的惊人膨胀，使 ${him} 宛如一位静卧的艺伎，在起伏的肉海之上摇曳。`);
 						}
 					} else if (slave.belly >= 750000) {
 						if (isBellyFluidLargest) {
-							r.push(`${slave.slaveName}'s monolithic, ${slave.inflationType}-填饱的肚子大得惊人，根本没有任何办法 ${his} 让腰带缠绕其上系好 ${his} kimono. As a result, ${he} leaves ${his} kimono open; not that ${he} could realistically fold it. It pools around ${him} when ${he} rests against ${his} belly's incredible mass.`);
+							r.push(`${slave.slaveName}'s 巨大的， ${slave.inflationType}-填饱的肚子大得惊人，根本没有任何办法 ${his} 让腰带缠绕其上系好 ${his} 和服。因此， ${he} 留下 ${his} 和服敞开着；并非因为 ${he} 能够实际地将它折叠起来。它堆积在 ${him} 当 ${he} 靠在 ${his} 肚子惊人的质量。`);
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}'的巨石般、塞满植入物的肚子无比庞大，根本没有办法 ${his} 让腰带缠绕其上系好 ${his} kimono. As a result, ${he} leaves ${his} kimono open; not that ${he} could realistically fold it. It pools around ${him} when ${he} rests against ${his} belly's incredible mass.`);
+							r.push(`${slave.slaveName}'的巨石般、塞满植入物的肚子无比庞大，根本没有办法 ${his} 让腰带缠绕其上系好 ${his} 和服。因此， ${he} 留下 ${his} 和服敞开着；并非因为 ${he} 能够实际地将它折叠起来。它堆积在 ${him} 当 ${he} 靠在 ${his} 肚子惊人的质量。`);
 						} else {
-							r.push(`${slave.slaveName}'的巨石般怀孕的肚子无比庞大，根本没有办法 ${his} 让腰带缠绕其上系好 ${his} kimono. As a result, ${he} leaves ${his} kimono open; not that ${he} could realistically fold it. It pools around ${him} when ${he} rests against ${his} belly's incredible mass.`);
+							r.push(`${slave.slaveName}'的巨石般怀孕的肚子无比庞大，根本没有办法 ${his} 让腰带缠绕其上系好 ${his} 和服。因此， ${he} 留下 ${his} 和服敞开着；并非因为 ${he} 能够实际地将它折叠起来。它堆积在 ${him} 当 ${he} 靠在 ${his} 肚子惊人的质量。`);
 						}
 					} else if (slave.bellyPreg >= 600000) {
 						if (isBellyFluidLargest) {
@@ -11127,9 +11127,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${slave.slaveName}巨大的孕肚考验着${his}和服的极限；再大一些，${he}就根本无法把它合拢在${his}孕肚上。`);
 						}
 					} else if (slave.weight > 190) {
-						r.push(`${slave.slaveName}'的极其肥胖的肚子勉强被 ${his} kimono; ${his} obi sinks into ${his} 柔软的中段，它竭力想要保持 ${his} kimono closed.`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+						r.push(`${slave.slaveName}'的极其肥胖的肚子勉强被 ${his} 和服上； ${his} 腰带沉入 ${his} 柔软的中段，它竭力想要保持 ${his}和服已关闭。`);
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的巨大孕肚撑满了${his}的和服；${his}的腰带系在隆起上方，方便${his}。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -11138,8 +11138,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚撑满了${his}和服；${his}腰带系在隆起上方，以方便${his}。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚被${his}和服端庄地遮盖着，尽管无法掩盖它有多大。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的腹部被${his}和服端庄地遮盖着，尽管仍藏不住它有多大。`);
@@ -11152,8 +11152,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的腹部被${his}和服端庄地遮盖着，尽管仍藏不住它有多大。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥胖的大肚子被${his}和服端庄地遮盖着，尽管无法掩盖它究竟有多大。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚被${his}和服端庄地遮住。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}塞满${slave.inflationType}、晃动的肚子被${his}和服端庄地遮住。`);
@@ -11164,8 +11164,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥硕的肚子被${his}的和服端庄地遮掩着。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕肚被${his}和服端庄地遮住。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那因${slave.inflationType}而肿胀的肚子被${his}的和服端庄地遮掩着。`);
@@ -11233,8 +11233,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的背心搭在${his}臃肿的腹部上，腹部垂落在${his}的军装上。${he}显然在基础训练中就已彻底放纵了${his}的作风。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的背心搭在从${his}未系扣的军裤中鼓出的巨大孕肚上，让${him}看起来就像是在岸上休假时玩得太过火的人。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -11243,8 +11243,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的背心搭在从${his}未系扣的军裤中鼓出的巨大孕肚上，让${him}看起来就像是在岸上休假时玩得太过火的人。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的背心甚至几乎遮不住${his}大孕肚的顶部，让${him}看起来像是在岸上休假时玩得太疯的人。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的背心几乎连从${his}未扣上的工装裤里鼓出的极度肿胀腹部的上缘都遮不住，让${him}看起来像是在上岸休假时玩得太尽兴的人。`);
@@ -11257,8 +11257,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的背心搭在${his}极其肥胖的肚腹上，让人人都以为${he}是靠给${his}口交才一路混过基础训练的。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的背心搭在${his}大肥肚上，让人怀疑这名新兵是怎么通过基础训练的。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的背心向上卷起，露出${his}怀孕的肚子，让${him}看起来像是在岸上休假时玩得太疯了。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的背心向上卷起，${his}晃动着塞满${slave.inflationType}的肚子，让${him}看起来像是在上岸休假时玩得太尽兴的人。`);
@@ -11269,8 +11269,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的背心搭在${his}肥胖的肚子上，让所有人都纳闷这名新兵是怎么通过基础训练的。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的背心盖住${his}微微隆起的小孕肚，让${him}看起来像是休假期里玩得太过火的人。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的背心盖住${his}因${slave.inflationType}而胀大的肚子上部，让${him}看起来像是在上岸休假时玩得太疯的人。`);
@@ -11302,15 +11302,15 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}那条漂亮的挂脖连衣裙专为衬托孕肚极大的身形而设计，即使只是假装怀孕。它的面料紧紧贴着${his}塞满植入物的巨型肚子，同时留出一个菱形开口，展示${his}凸出的肚脐和周围大片皮肤。`);
+							r.push(`${slave.slaveName}那条诱人的挂脖连衣裙专为凸显那巨大如怀孕的孕肚而设计，即使只是假装怀孕。它的面料紧紧裹住${his}那塞满植入物的庞大腹部，紧紧贴合着肌肤，同时在腹部中央留出一个钻石形状的开口，露出${his}那鼓胀的肚脐，周围皮肤因紧绷而泛红，仿佛随时会破裂，散发出令人垂涎的体液气息。`);
 						} else {
-							r.push(`${slave.slaveName}'s beautiful halter top dress is specially designed to flatter the hugely gravid. Its material tightly clings to the bulges of life within ${his} 巨大无比的孕肚，同时以菱形镂空展示 ${his} 凸出的肚脐以及其周围大片肌肤，考虑到它被撑得如此之满 ${he} 被撑得如此之满，因而总是偏离中心，这都多亏了 ${his} rowdy brood.`);
+							r.push(`${slave.slaveName}'s beautiful halter top dress is specially designed to flatter the hugely gravid. Its material tightly clings to the bulges of life within ${his} 巨大无比的孕肚，同时以菱形镂空展示 ${his} 凸出的肚脐以及其周围大片肌肤，考虑到它被撑得如此之满 ${he} 被撑得如此之满，因而总是偏离中心，这都多亏了 ${his}喧闹的族群。`);
 						}
 					} else if (slave.belly >= 450000) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}那条漂亮的挂脖连衣裙专为衬托孕肚极大的身形而设计，即使只是假装怀孕。它的面料紧紧贴着${his}塞满植入物的庞大肚子，同时留出一个菱形开口，展示${his}凸出的肚脐和周围大片皮肤。`);
+							r.push(`${slave.slaveName}那条漂亮的挂脖连衣裙专为衬托孕肚极大的身形而设计，即使只是假装怀孕。它的面料紧紧贴着${his}塞满植入物的庞大肚子，几乎将那具隆起的腹部勒出深深的红痕，同时留出一个菱形开口，露出${his}那鼓胀得几乎要爆开的肚脐，周围皮肤被撑得通红，仿佛下一秒就会裂开，流淌出黏稠的体液。`);
 						} else {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙专为衬托极度怀孕的身形而设计。其面料紧紧贴合${his}巨大的孕肚，同时留出一个菱形开口，展示${his}凸出的肚脐以及周围大片肌肤，那片肌肤常随着${his}胎儿的动作而起伏。`);
 						}
@@ -11318,7 +11318,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}那条漂亮的挂脖连衣裙专为衬托极度怀孕的身形而设计，即使只是假装怀孕。它的面料紧紧贴着${his}塞满植入物的巨大肚子，同时留出一个菱形开口，展示${his}凸出的肚脐和周围大片皮肤。`);
+							r.push(`${slave.slaveName}那条性感的挂脖连衣裙专为凸显那夸张的怀孕假象而设计，即便只是在假装。其材质紧贴着${his}那塞满植入物、鼓胀如球的巨大腹部，裙身上特意留出一个钻石形状的开口，露出${his}那隆起的肚脐以及周围被拉伸得发红的皮肤，仿佛随时会裂开一般。`);
 						} else {
 							r.push(`${slave.slaveName} 的漂亮挂脖连衣裙专为衬托极其沉重的孕肚而设计。其面料紧紧贴在 ${his} 巨大的孕肚上，同时留出一个菱形开口，展示 ${his} 凸出的肚脐及其周围大片肌肤。`);
 						}
@@ -11340,8 +11340,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}极其肥大的肚子撑得紧绷。每一道褶皱、折痕、肉卷和动作都在裙下清晰可见。接缝绷得紧紧的，竭力阻挡着推挤过来的肉潮。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}巨大的孕肚撑得紧绷绷的。${His}凸出的肚脐明显地从裙子正面顶了出来。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -11350,8 +11350,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}巨大的孕肚撑得紧绷绷的。${His}凸出的肚脐明显地从裙子正面顶了出来。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}的大孕肚撑得鼓鼓的。${His}凸出的肚脐明显地从裙子正面顶了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}巨大肿胀的肚子撑得淫靡地鼓起。`);
@@ -11364,8 +11364,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}极其肥胖的肚子撑满。每一道褶皱、每一层赘肉和每个动作都在裙下清晰可见。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}又大又肥的肚子撑满。每一道褶皱、每一层赘肉都在裙子里清晰可见。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}的孕肚撑满。${His}凸出的肚脐明显地从${his}裙子正面顶了出来。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}晃动的、装满${slave.inflationType}的肚子撑得鼓起。`);
@@ -11376,8 +11376,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}美丽的挂脖连衣裙被${his}肥胖的肚子撑满。每一道褶皱、折痕和赘肉都清晰可见。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his}微微隆起的小孕肚撑得饱满。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}漂亮的挂脖连衣裙被${his} ${slave.inflationType}胀大的肚子撑得鼓鼓的。`);
@@ -11401,7 +11401,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}那件性感的晚礼服专为衬托孕肚极大的身形而设计，即使只是假装怀孕。它的面料紧紧贴着${his}塞满植入物的庞然巨肚，同时留出一个菱形开口，展示${his}凸出的肚脐和周围大片皮肤。`);
+							r.push(`${slave.slaveName}那件性感的晚礼服专为衬托孕肚极大的身形而设计，即使只是假装怀孕。它的面料紧紧贴着${his}塞满植入物的庞然巨肚，几乎将那团隆起的肉块勒得喘不过气来，同时留出一个菱形开口，露出${his}那突兀隆起的肚脐，周围皮肤因过度拉伸而泛红，仿佛随时会裂开，暴露出里面的血肉和植入物。`);
 						} else {
 							r.push(`${slave.slaveName}的情色晚礼服专为衬托极度隆起的孕腹而设计。其面料紧紧贴附在${his}巨大孕肚内生命的隆起上，同时留出一个菱形窗口，展示${his}凸出的肚脐及其周围大片肌肤；如今这处开口正被${his}的几个同样卡在缝隙中探出的子嗣撑住。`);
 						}
@@ -11411,13 +11411,13 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else if (slave.bellyImplant > 0) {
 							r.push(`${slave.slaveName}的性感晚礼服专为衬托极度隆腹者而设计，即使她们只是假装怀孕。其面料紧贴${his}塞满植入物的庞大腹部，同时留出一个菱形开口，展示${his}外凸的肚脐及其周围大片肌肤。`);
 						} else {
-							r.push(`${slave.slaveName}'s sensual evening dress is specially designed to flatter the hugely gravid. Its material tightly clings to the bulges of life within ${his} 巨大无比的孕肚，同时以菱形镂空展示 ${his} 凸出的肚脐以及其周围大片肌肤，考虑到它被撑得如此之满 ${he} 被撑得如此之满，因而总是偏离中心，这都多亏了 ${his} rowdy brood.`);
+							r.push(`${slave.slaveName}'s sensual evening dress is specially designed to flatter the hugely gravid. Its material tightly clings to the bulges of life within ${his} 巨大无比的孕肚，同时以菱形镂空展示 ${his} 凸出的肚脐以及其周围大片肌肤，考虑到它被撑得如此之满 ${he} 被撑得如此之满，因而总是偏离中心，这都多亏了 ${his}喧闹的族群。`);
 						}
 					} else if (slave.belly >= 450000) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}的性感晚礼服专为衬托极度隆腹者而设计，即使她们只是假装怀孕。其面料紧贴${his}塞满植入物的巨大腹部，同时留出一个菱形开口，展示${his}外凸的肚脐及其周围大片肌肤。`);
+							r.push(`${slave.slaveName}的性感晚礼服专为凸显那极度膨胀的腹部而设计，哪怕只是假装怀孕。面料紧紧裹住${his}那塞满植入物的巨腹，紧贴肌肤，几乎将每一寸隆起都展现无遗。裙子特意在腹部中央开了一道钻石形状的窗口，露出${his}那鼓胀突出的肚脐，以及其周围被撑开的、泛着光泽的肌肤，仿佛随时会因过度膨胀而破裂。`);
 						} else {
 							r.push(`${slave.slaveName}的性感晚礼服是专为衬托极度怀孕的身形而设计的。它的材质紧贴着${his}巨大的孕肚，同时留出一个菱形开口来展示${his}凸出的肚脐以及周围一大片皮肤，那片皮肤会随着${his}腹中胎儿的动作而起伏。`);
 						}
@@ -11447,8 +11447,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}性感的晚礼服被${his}极其肥胖的肚子撑得紧绷。每一道折痕、褶皱、赘肉和动作都在衣料下清晰可见。缝线紧绷着，试图挡住推挤它们的肉潮。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}性感的晚礼服被${his}巨大的孕肚撑得紧绷。${His}凸出的肚脐明显顶在礼服正面。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -11457,8 +11457,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}性感的晚礼服被${his}巨大的孕肚撑得紧绷。${His}凸出的肚脐明显顶在礼服正面。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}性感的晚礼服被${his}硕大的孕肚撑满。${His}凸出的肚脐明显顶在礼服正面。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的性感晚礼服因${his}极度肿胀的肚子而淫靡地鼓出。`);
@@ -11471,8 +11471,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的性感晚礼服被${his}硕大肥胖的肚子撑满。每一道褶皱、每一层赘肉和每一次晃动都清晰可见。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的性感晚礼服被${his}肥大的腹部填满。每一道褶皱、折叠和赘肉都清晰可见。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的性感晚礼服被${his}的孕肚填满。${His}凸出的肚脐明显地从${his}裙子前方顶出。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的性感晚礼服被${his}装满${slave.inflationType}、晃荡着的肚子顶得鼓起。`);
@@ -11483,8 +11483,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的性感晚礼服被${his}肥胖的肚子撑满。每一道褶皱、折痕和肉卷都在衣料下清晰可见。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的性感晚礼服被${his}微微隆起的孕肚撑满了。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的性感晚礼服因${his}被${slave.inflationType}撑胀的肚子而鼓起。`);
@@ -11554,8 +11554,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}华丽的丝绸舞会礼服虽然经过裁剪，却仍紧绷着包裹${his}极其肥胖的肚子，但依然吸引人们注意它以及所有细微的曲线和动态。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}华美的丝绸舞会礼服经过剪裁，不仅能贴合${his}巨大的孕肚，还能吸引人们将注意力投向它。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -11564,8 +11564,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}华美的丝绸舞会礼服经过剪裁，不仅能贴合${his}巨大的孕肚，还能吸引人们将注意力投向它。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}华美的丝绸舞会礼服经过剪裁，不仅能贴合${his}大大的孕肚，还能吸引人们将注意力投向它。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}华美的丝绸舞会礼服经过剪裁，不仅能贴合${his}极度肿胀的肚子，还能吸引人们将注意力投向它。`);
@@ -11578,8 +11578,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}华丽的丝绸舞会礼服经过裁剪，不仅能容纳${his}极其肥胖的肚子，还能吸引人们注意它以及所有细微的曲线和动态。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}华丽的丝绸舞会礼服经过特别剪裁，不仅能贴合${his}肥大的肚子，还能凸显肚子及其所有细微曲线。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}华丽的丝绸舞会礼服经过裁剪，不仅合${his}的孕肚，还刻意凸显它。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}华丽的丝绸舞会礼服经过剪裁，不仅贴合${his}被${slave.inflationType}灌满、晃晃悠悠的肚子，还刻意吸引人们的目光。`);
@@ -11590,8 +11590,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}华丽的丝绸舞会礼服经过裁剪，不仅合${his}的肥肚子，还刻意凸显它。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}华丽的丝绸舞会礼服剪裁得引人注目于${his}的小孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}华丽的丝绸舞会礼服经过剪裁，旨在引人注意${his}${slave.inflationType}鼓胀的肚子。`);
@@ -11653,8 +11653,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName} 的手镯包括多条细长的链子，穿过${his} 深深的脂肪褶皱连接到${his} 的肚脐。它们勉强避免被${his} 极其肥胖的肚子吞没。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的臂镯中有数条细长链子，垂挂在${his}巨大的孕肚上。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -11663,8 +11663,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的臂镯中有数条细长链子，垂挂在${his}巨大的孕肚上。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的手镯上系着一条细长的链子，垂在${his}凸出的肚脐上方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的手镯中有一条细长的链子，经常随着${his}那塞满${slave.inflationType}、晃动的肚子一起弹跳。`);
@@ -11677,8 +11677,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的手镯上连着多条细长链条，穿过${his}深陷的脂肪褶皱，一直垂到${his}肚脐。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的手镯上带有细长的链子，穿过${his}的脂肪褶皱。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的手镯上系着一条细长的链子，垂在${his}凸出的肚脐上方。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的手镯中有一条细长的链子，经常随着${his}那塞满${slave.inflationType}、晃动的肚子一起弹跳。`);
@@ -11689,8 +11689,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的手镯上带有细长的链子，沿着${his}的脂肪褶皱延伸。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的臂镯中有一条细长链子，横搭在${his}微微隆起的小孕肚上。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的手镯中有一条细长链子，横搭在${his}因${slave.inflationType}而肿胀的肚子上。`);
@@ -11768,8 +11768,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName} 的紧身连衣裤展现出 ${his} 巨大肥胖腹部里的每一次扭动和颤动。布料紧紧贴在 ${his} 柔软的肉团上，在它实际能遮住的那一小部分上形成一道深沟，而其余部分则自由地从两侧溢出来。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的紧身连体衣勾勒出${his}巨大孕肚的曲线。布料紧紧贴在${his}外凸的肚脐上，两侧露出大片肌肤。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -11778,8 +11778,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}紧身连体衣凸显出${his}巨大孕肚的曲线，同时展现出腹中每一次踢动和活动。布料紧紧贴在${his}凸出的肚脐上，侧面露出大片皮肤。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的紧身连体衣勾勒出${his}大孕肚的曲线。布料紧紧贴在${his}外凸的肚脐上，两侧露出大片肌肤。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身连体衣不舒服地顶住${his}极度肿胀的肚子，把很大一部分肚子从衣服两侧挤了出来。`);
@@ -11792,8 +11792,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的紧身连体衣紧紧贴在${his}极其肥胖的肚子上，清晰地展现出它所包裹的那一小部分肉体的每一道褶皱、每一层赘肉和每一个动作。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的紧身连体衣紧紧贴在${his}肥大的肚子上，清楚地勾勒出每一道褶皱和赘肉，它们从两侧溢了出来。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的紧身连体衣展示出${his}孕肚的弧线。面料紧贴${his}凸出的肚脐，同时从逐渐变宽的缝隙中露出些许肌肤。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身连体衣紧贴${his}那晃动的、塞满${slave.inflationType}的肚子，迫使它比原本稍微扁平一些。`);
@@ -11804,8 +11804,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的紧身连体衣紧紧贴着${his}肥胖的肚子，清楚地显现出从两侧溢出的每一道褶皱和肉卷。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的紧身连衣裤因${his}的小孕肚而鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身连衣裤被${his}被${slave.inflationType}胀大的肚子撑得鼓起。`);
@@ -11875,8 +11875,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的紧身连体衣展现出${his}硕大肥胖的肚子里每一次扭动和震颤。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的紧身连体衣凸显出${his}巨大孕肚的弧度。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -11885,8 +11885,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的紧身连体衣贴合在${his}巨大的怀孕腹部上，展示了${his}突出的肚脐以及${his}胎儿${slave.pregType > 1 ? "ies make" : "y makes"}的任何动作。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的紧身连体衣凸显出${his}大孕肚的弧度。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身连体衣紧贴着${his}极度鼓胀的肚子，展现出${his}臃肿的身形和${his}满是食物的胃部的每一次晃动。`);
@@ -11899,8 +11899,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的紧身连体衣紧紧贴着${his}极度肥硕的肚子，清晰地展现出这团肉里的每一道褶皱、肉卷和晃动。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的紧身连体衣紧紧贴在${his}肥大的肚子上，清楚显出每一道褶皱和肉层。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的紧身连体衣勾勒出${his}孕肚的弧度。布料紧紧贴在${his}凸出的肚脐上。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身衣紧紧贴着${his}摇晃的${slave.inflationType}充满的肚子，展现出${his}的膨胀以及${his}内容物每一次的运动。`);
@@ -11911,8 +11911,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的紧身连体衣紧紧裹住${his}肥硕的肚子，清楚显出每一道褶皱和层层赘肉。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的紧身连体衣凸显出${his}小巧的肚子。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身连体衣紧贴${his}因${slave.inflationType}而鼓胀的肚子，显出${his}浮肿的身躯。`);
@@ -11988,8 +11988,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的连体衣紧紧贴在${his}肥硕无比的肚子上，展现出其中的每一道褶皱、赘肉和晃动。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的紧身衣透过贴身面料清晰地展现出${his}巨大的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连体衣透过紧身材质清晰展现出${his}塞满${slave.inflationType}的硕大肚子。`);
@@ -11998,8 +11998,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的紧身衣透过贴身面料清晰地展现出${his}巨大的孕肚。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的连体衣清晰展现出${his}的大孕肚，使它看起来比实际短得多。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连体衣勉强绷在${his}极度肿胀的肚子上，使它看起来比实际短得多。`);
@@ -12012,8 +12012,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的连体衣勉强贴在${his}极其肥大的肚子上，透过紧身布料清楚地显出${his}所有的褶皱和赘肉层。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}的连体衣清楚展现出${his}肥胖的大肚子，透过紧身材质清楚显出${his}所有褶皱和肉层。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName} 的紧身衣清晰展现出${his}孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连体衣透过紧身材质清晰展现出${his}塞满${slave.inflationType}、晃动不休的肚子。`);
@@ -12024,8 +12024,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的连体衣清晰展现出${his}肥胖的肚子，紧身面料让每一道褶皱和赘肉都一览无余。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的紧身衣透过贴身面料清晰地展现出${his}微微隆起的孕肚。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身衣清楚地显现出${his}因${slave.inflationType}而肿胀的肚子。`);
@@ -12065,7 +12065,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`沿着${his}身前垂下的布条上有一个菱形开口，供${his}肚脐探出，防止布料滑向${his}塞满植入物的巨大腹部一侧，不过布料本身的张力已经足够管用了。`);
+							r.push(`沿着${his}身前垂下的布条上有一个菱形开口，正好让${his}的肚脐探出，以免布料滑向${his}那塞满植入物的巨腹一侧，不过布料本身已经绷得紧紧的，几乎要裂开，紧紧勒住那膨胀的腹部，仿佛要将那柔软而饱满的肉块撕开一般。`);
 						} else {
 							r.push(`垂在${his}身前的那条布带上有一个菱形开口，让${his}的肚脐从中穿出，从而防止布料滑向${his}巨型孕肚的一侧；不过这可挡不住${his}的子嗣们去尝试。`);
 						}
@@ -12073,7 +12073,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
-							r.push(`沿着${his}身前垂下的布条上有一个菱形开口，供${his}肚脐探出，防止布料滑向${his}塞满植入物的庞大腹部一侧，不过布料本身的张力已经足够管用了。`);
+							r.push(`沿着${his}身前垂下的布条上有一个菱形开口，正好让${his}那突出的肚脐探出，防止布料滑向${his}那塞满植入物的庞大腹部一侧，不过布料本身的张力已经足够紧紧勒住那鼓胀的腹部，甚至让皮肤在紧绷中渗出一层薄汗，每一寸肌肉都因压迫而微微颤抖。`);
 						} else {
 							r.push(`垂在${his}身前的那条布带上有一个菱形开口，让${his}的肚脐从中穿出，从而防止布料滑向${his}硕大孕肚的一侧；不过这可挡不住${his}的孩子们去尝试。`);
 						}
@@ -12095,8 +12095,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`从 ${his} 前方垂下的布条已经深深陷入 ${his} 巨大肥胖的腹部，以至于完全被吞没了。唯一能表明它存在的，是周围溢出脂肪形成的深沟。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`垂在${his}身前的那条布上有一个菱形开口，让${his}的肚脐露出来，从而防止布料滑到${his}巨大孕肚的一侧。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -12105,8 +12105,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`垂在${his}身前的那条布上有一个菱形开口，让${his}的肚脐露出来，从而防止布料滑到${his}巨大孕肚的一侧。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`垂在${his}身前的布条被${his}隆起的大孕肚分到一侧。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`垂在${his}身前的布条被${his}极度肿胀的肚子分到一侧。`);
@@ -12119,8 +12119,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`从${his}身前垂下的布条深深陷入${his}极其肥胖的肚子。`);
 					} else if (slave.weight > 130) {
 						r.push(`从${his}身前垂下的布条常被${his}那肥大的肚子挤到一边。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`垂在${his}身前的布条常被${his}怀孕的肚子挤到一边。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`顺着${his}身前垂下的那条布常被${his}那塞满${slave.inflationType}的晃动的肚子挤到一边。`);
@@ -12131,8 +12131,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`沿着${his}身前垂下的布条轻轻陷进${his}肥胖的肚子里。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`沿着${his}身前垂下的布条被${his}微微隆起的孕肚顶了出来。`);
 							r.push(`${slave.slaveName}的迷你裙紧紧贴在${his}微微隆起的孕肚上。`);
 						} else if (isBellyFluidLargest) {
@@ -12203,8 +12203,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的定制连体内衣被${his}巨大的肥肚撑到了极限。${His}的赘肉从边缘凸出，而剩余的遮盖部分只是让人注意到${his}的褶皱、赘肉和各种晃动。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的连体内衣被${his}巨大的孕肚撑到了极限。${His}凸出的肚脐明显顶穿了紧绷的布料。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -12213,8 +12213,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的连体内衣被${his}巨大的孕肚撑到了极限。${His}凸出的肚脐明显顶穿了紧绷的布料。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的泰迪睡衣被${his}隆起的大孕肚撑满。${His}凸出的肚脐明显顶穿了布料。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连体内衣被${his}极度胀大的肚子撑满，被迫明显鼓出。`);
@@ -12227,8 +12227,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}定制的连体衣被${his}极其肥胖的肚子撑得紧绷。它勉强包裹住那团肉，同时引人注意到${his}的褶皱、赘肉和细微的动作。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}最近开始穿一件能容纳${his}大胖肚子的连体内衣。它完全包住那团赘肉，同时凸显${his}的褶皱和层层肉卷。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的连体内衣被${his}的孕肚撑满。${His}凸出的肚脐醒目地从布料中顶出。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的连体内衣紧紧勒在${his}那晃动的、塞满${slave.inflationType}的肚子上，十分不适，迫使布料围绕着晃荡的隆起拉伸。`);
@@ -12239,8 +12239,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的连体衣被${his}肥胖的肚子撑开。${His}的赘肉从边缘凸出，完全遮不住${his}的褶皱和赘肉。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的连体内衣被${his}微微隆起的孕肚撑得鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的泰迪睡衣被${his}的因${slave.inflationType}而鼓胀的肚子撑得鼓起。`);
@@ -12308,7 +12308,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}极其肥硕的肚子完全遮住了${his}的丝质内裤。${His}的丝质背心费力地想性感地勾勒出${his}那巨大而颤巍巍的肚腩，却在它面前显得渺小。`);
-					} else if (slave.belly >= 15000 || (slave.bellyAccessory === "一个巨大的共情孕肚")) {
+					} else if (slave.belly >= 15000 || (slave.bellyAccessory ==="a huge empathy belly")) {
 						if (isBellyFluidLargest) {
 							// TODO: write me
 						} else if (slave.bellyImplant > 0) {
@@ -12316,8 +12316,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚完全遮住了${his}丝绸内裤。${His}丝绸背心性感地勾勒出${his}沉重的肚子。`);
 						}
-					} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个大型共情孕肚")) {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || (slave.bellyAccessory ==="a large empathy belly")) {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的大孕肚完全遮住了${his}的丝绸内裤。${His}的丝绸背心性感地勾勒出${his}沉重的腰腹。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的肚子完全遮住了${his}丝绸内裤。${His}丝绸背心性感地衬托出${his}起伏的肚子。`);
@@ -12330,8 +12330,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子遮住了${his}的丝绸内裤。${His}的丝绸背心性感地衬托出${his}沉重且不停晃动的肚腩。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥大的肚子遮住了${his}的丝绸内裤。${His}的丝绸背心性感地勾勒出${his}沉甸甸、晃动的肚腩。`);
-					} else if (slave.belly >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || (slave.bellyAccessory ==="a medium empathy belly")) {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚遮住了${his}丝绸内裤。${His}丝绸背心性感地勾勒出${his}沉甸甸的腰腹。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}摇晃的${slave.inflationType}充盈的肚子遮住了${his}的丝质内裤。${His}的丝质背心性感地勾勒出${his}沉重的腹部。`);
@@ -12342,8 +12342,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子大到足以遮住${his}的内裤。${His}的丝绸背心性感地勾勒出${his}沉甸甸、晃动的肚子。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕肚位于${his}丝绸内裤上方。${His}丝绸背心性感地勾勒出${his}母性身姿。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的${slave.inflationType}肿胀的肚子位于${his}的丝质内裤上方。${His}的丝质背心性感地勾勒出${his}圆润的腰部。`);
@@ -12373,9 +12373,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那巨石般、装满${slave.inflationType}的肚子实在太大，以至于${his}的连衣裙虽然是专为衬托孕态而设计，却因尺寸太大而无法完全容纳。裙子只能堆在${his}肚子上方。`);
 						} else if (slave.bellyImplant > 0) {
-							r.push(`${slave.slaveName}'s monolithic, implant-filled belly stretches ${his} once loose dress to its limit. It is specially tailored to be modest yet draw attention to sizeable middles, but ${he} has managed to render it inadequate; ${he} 其实根本没法把它完全拉过来 ${his} sheer mass. The dress often ends up bunched atop ${his} 肚子那里，除非有好心人愿意搭把手，帮它一路拽到底。`);
+							r.push(`${slave.slaveName}'的庞大、植入物填充的腹部伸展${his} 一旦松开，连衣裙便到了它的极限。它特别定制，既保守又能突出丰满的腰身，但 ${he} 已使其显得不足； ${he} 其实根本没法把它完全拉过来 ${his} 巨大的体积。连衣裙常常堆积在顶部 ${his} 肚子那里，除非有好心人愿意搭把手，帮它一路拽到底。`);
 						} else {
-							r.push(`${slave.slaveName}'s monolithic pregnant belly stretches ${his} once loose dress to its limit. It is specially tailored to be modest yet flatter pregnancies, but ${he} has managed to render it inadequate; ${he} 其实根本没法把它完全拉过来 ${his} sheer gravidity. The dress often ends up bunched atop ${his} 肚子那里，除非有好心人愿意搭把手，帮它一路拽到底。`);
+							r.push(`${slave.slaveName}'s 巨大的怀孕腹部伸展 ${his} 一旦松动，连衣裙将达到其极限。它特别定制，既保守又能衬托怀孕的身形，但 ${he} 已使其显得不足； ${he} 其实根本没法把它完全拉过来 ${his} 极度的怀孕感。连衣裙常常堆积在上方 ${his} 肚子那里，除非有好心人愿意搭把手，帮它一路拽到底。`);
 						}
 					} else if (slave.belly >= 600000) {
 						if (isBellyFluidLargest) {
@@ -12411,8 +12411,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}无比肥胖的肚子撑满了${his}的宽松连衣裙。这件衣服专为既端庄又能引人注意渐大的孕肚而裁，不过对庞大而晃荡的肚腩同样适用。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚撑满了${his}宽松的连衣裙。这条裙子经过特别裁剪，既显得端庄，又能让人注意到${his}怀孕的身形。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -12421,8 +12421,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚撑满了${his}宽松连衣裙。裙子经过特别剪裁，既端庄又能让人注意到${his}孕晚期的身形。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}怀孕的大肚子撑满了${his}宽松的连衣裙。这条裙子经过特别剪裁，既端庄得体，又能引人注目于${his}怀孕的身形。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}巨大肿胀的肚子撑满了${his}的宽松连衣裙。这条裙子专门剪裁得端庄，却又引人注意${his}圆鼓鼓的腹部。`);
@@ -12435,8 +12435,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName} 极其肥大的肚子撑满了 ${his} 宽松的连衣裙。这条裙子经过特别剪裁，既端庄又能引人注意日渐隆起的孕肚，不过用来衬托巨大松软的肚子也同样合适。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName} 又大又肥的肚子撑满了 ${his} 宽松的连衣裙。这条裙子经过特别剪裁，既端庄又能引人注意日渐隆起的孕肚，不过用来衬托硕大松软的肚子也同样合适。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚撑满了${his}的宽松连衣裙。这条裙子经过特别剪裁，既端庄又能引人注意${his}日渐明显的孕态。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}晃动的、塞满${slave.inflationType}的肚子撑满了${his}宽松连衣裙。裙子经过特别剪裁，既端庄，又能把注意力引向${his}肿胀的腰腹。`);
@@ -12447,8 +12447,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的肥肚子撑满了${his}的宽松连衣裙。这件衣服专为既端庄又能引人注意渐大的孕肚而裁，不过对大而晃荡的肚腩同样适用。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的孕肚在${his}宽松连衣裙下十分明显。裙子特意剪裁得端庄，却又能引人注意${his}的孕态。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}因${slave.inflationType}而肿胀的肚子在${his}宽松连衣裙下很明显。这件裙子经过特别剪裁，既端庄，又能把注意力引向${his}膨胀的腹部。`);
@@ -12510,8 +12510,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}那极其肥硕的腹部充分利用了${his}裸露的腰腹，自由地垂坠晃动着，同时遮住了${his}的弹力裤。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚充分利用了${his}露出的腹部，自由垂挂，遮住了${his}弹力裤。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -12520,8 +12520,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚充分利用了${his}露出的腹部，自由垂挂，遮住了${his}弹力裤。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚充分利用${his}裸露的腹部自由垂挂，并遮住${his}弹力裤。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的腹部充分利用了${his}露出的腹部，自由鼓出，遮住了${his}弹力裤。`);
@@ -12534,8 +12534,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子充分利用${his}裸露的腰腹，自由地下垂晃动，同时遮住了${his}的弹力裤。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥胖的大肚子充分利用${his}裸露的腹部自由垂挂，并遮住${his}弹力裤。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚充分利用${his}露出的腹部自由隆起，并略微遮住${his}弹力裤。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}晃动的、填满${slave.inflationType}的肚子借着${his}露出的腰腹尽情鼓起，并略微遮住${his}的弹力裤。`);
@@ -12546,8 +12546,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥大的肚子充分利用了${his}裸露的腹部，自由垂挂并遮住了${his}弹力裤。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的小孕肚尽情占据${his}裸露的腹部，自在鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}因${slave.inflationType}而肿胀的肚子借着${his}裸露的腹部尽情鼓起。`);
@@ -12579,7 +12579,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							if (isBellyFluidLargest) {
 								r.push(`巨石般充满${slave.inflationType}的腹部`);
 							} else if (slave.bellyImplant > 0) {
-								r.push(`塞满植入物的 monolithic 腹部`);
+								r.push(`塞满植入物的单体腹部`);
 							} else {
 								r.push(`monolithic pregnant belly`);
 							}
@@ -12625,8 +12625,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.weight > 190) {
 							r.push(`massively fat belly`);
-						} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-							if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+						} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+							if (slave.bellyAccessory ==="a huge empathy belly") {
 								r.push(`huge pregnancy`);
 							} else if (isBellyFluidLargest) {
 								// TODO: write me
@@ -12635,8 +12635,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							} else {
 								r.push(`huge pregnancy`);
 							}
-						} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-							if (slave.bellyAccessory === "一个大型共情孕肚") {
+						} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+							if (slave.bellyAccessory ==="a large empathy belly") {
 								r.push(`big pregnancy`);
 							} else if (isBellyFluidLargest) {
 								r.push(`hugely swollen belly`);
@@ -12649,8 +12649,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`hugely fat belly`);
 						} else if (slave.weight > 130) {
 							r.push(`big fat belly`);
-						} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-							if (slave.bellyAccessory === "一个中等共情肚") {
+						} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+							if (slave.bellyAccessory ==="a medium empathy belly") {
 								r.push(`pregnant belly`);
 							} else if (isBellyFluidLargest) {
 								r.push(`晃动着装满${slave.inflationType}的肚子`);
@@ -12661,8 +12661,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.weight > 95) {
 							r.push(`fat belly`);
-						} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-							if (slave.bellyAccessory === "一个小型共情孕肚") {
+						} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+							if (slave.bellyAccessory ==="a small empathy belly") {
 								r.push(`small pregnant belly`);
 							} else if (isBellyFluidLargest) {
 								r.push(`${slave.inflationType}-肿胀的腹部`);
@@ -12733,8 +12733,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.weight > 190) {
 							r.push(`${slave.slaveName} 的上衣无法遮住 ${his} 那极其肥胖的肚子，只能搭在上面。`);
-						} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-							if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+						} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+							if (slave.bellyAccessory ==="a huge empathy belly") {
 								r.push(`${slave.slaveName}的上衣目前正可笑地试图遮住${his}淫靡鼓胀的孕肚，连其体积的四分之一都几乎遮不住，而${his}的紧身裤只勉强提到腹部底端。`);
 							} else if (isBellyFluidLargest) {
 								// TODO: write me
@@ -12743,8 +12743,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							} else {
 								r.push(`${slave.slaveName}的上衣目前正可笑地试图遮住${his}淫靡鼓胀的孕肚，连其体积的四分之一都几乎遮不住，而${his}的紧身裤只勉强提到腹部底端。`);
 							}
-						} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-							if (slave.bellyAccessory === "一个大型共情孕肚") {
+						} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+							if (slave.bellyAccessory ==="a large empathy belly") {
 								r.push(`${slave.slaveName}的上衣目前正可笑地试图遮住${his}淫靡鼓胀的孕肚，却连其体积的一半都勉强盖不住；而${his}的腿套最高也只能提到它的下缘。`);
 							} else if (isBellyFluidLargest) {
 								r.push(`${slave.slaveName}的上衣和紧身裤根本遮不住${his}极度肿胀的肚子，只能让它淫靡地凸露在外。`);
@@ -12757,8 +12757,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`${slave.slaveName}的上衣兜不住${his}极其肥胖的肚腹，只能让它松垮地垂着，并遮住了${his}的鞋罩。`);
 						} else if (slave.weight > 130) {
 							r.push(`${slave.slaveName}的上衣兜不住${his}肥大的肚腹，只能让它松垮地垂着，并遮住了${his}的鞋罩。`);
-						} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-							if (slave.bellyAccessory === "一个中等共情肚") {
+						} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+							if (slave.bellyAccessory ==="a medium empathy belly") {
 								r.push(`${slave.slaveName}的上衣无法完全遮住${his}的大怀孕，使${him}看起来特别放荡，因为${his}的长筒袜只拉到其底部。`);
 							} else if (isBellyFluidLargest) {
 								r.push(`${slave.slaveName}的上衣只勉强遮住${his}那晃动的、塞满${slave.inflationType}的肚子。${His}的护腿只到肚子底部。`);
@@ -12769,8 +12769,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							}
 						} else if (slave.weight > 95) {
 							r.push(`${slave.slaveName}的上衣无法完全包住${his}肥大的肚子，让一部分肚子松垂在外，并把${his}的鞋罩遮得看不见。`);
-						} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-							if (slave.bellyAccessory === "一个小型共情孕肚") {
+						} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+							if (slave.bellyAccessory ==="a small empathy belly") {
 								r.push(`${slave.slaveName}的上衣因${his}微微隆起的孕肚而鼓起，底部露出了一些。`);
 							} else if (isBellyFluidLargest) {
 								r.push(`${slave.slaveName}的上衣无法完全遮住${his}被${slave.inflationType}撑大的肚子，任其松垂，并微微把${his}的鞋罩向下推。`);
@@ -12833,8 +12833,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}那极其肥硕的腹部充分利用了${his}裸露的腰腹，自由地垂坠晃动着，同时遮住了${his}的遮羞布。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚充分利用了${his}露出的腹部，自由垂挂，遮住了${his}遮羞布。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -12843,8 +12843,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}巨大的孕肚充分利用了${his}露出的腹部，自由垂挂，遮住了${his}遮羞布。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}巨大的孕肚充分利用${his}裸露的腹部自由垂挂，并遮住${his}遮羞布。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}极度肿胀的腹部充分利用了${his}露出的腹部，自由鼓出，遮住了${his}遮羞布。`);
@@ -12857,8 +12857,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}极其肥胖的肚子充分利用${his}裸露的腰腹，自由地下垂晃动，同时遮住了${his}的遮羞布。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName}肥胖的大肚子充分利用${his}裸露的腹部自由垂挂，并遮住${his}遮羞布。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的孕肚充分利用${his}露出的腹部自由隆起，并略微遮住${his}遮羞布。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}那颤动的、装满${slave.inflationType}的肚子，趁着${his}裸露的腹部肆意鼓起，还稍稍遮住了${his}的遮羞布。`);
@@ -12869,8 +12869,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}肥大的肚子充分利用了${his}裸露的腹部，自由垂挂并遮住了${his}遮羞布。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}微微隆起的小孕肚尽情占据${his}裸露的腹部，自在鼓起。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}因${slave.inflationType}而肿胀的肚子借着${his}裸露的腹部尽情鼓起。`);
@@ -12948,8 +12948,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 190) {
 						r.push(`${slave.slaveName}的紧身衣勾勒出${his}巨大肥胖腹部里的每一丝晃动和颤动。布料紧紧贴在${his}柔软的肉团上，在实际能遮住的少许部分形成一道深沟，而其余部分则从两侧溢出，只靠陷进肉里的${his}裙子勉强约束。`);
-					} else if (slave.belly >= 15000 || slave.bellyAccessory === "一个巨大的共情孕肚") {
-						if (slave.bellyAccessory === "一个巨大的共情孕肚") {
+					} else if (slave.belly >= 15000 || slave.bellyAccessory ==="a huge empathy belly") {
+						if (slave.bellyAccessory ==="a huge empathy belly") {
 							r.push(`${slave.slaveName}的紧身衣突出了${his}巨大怀孕腹部的曲线。材质紧紧贴合${his}突出的肚脐，并通过两侧展示了大量肌肤。${His}的裙子环绕着隆起的部分，仿佛预示着${he}将变得沉重怀孕。`);
 						} else if (isBellyFluidLargest) {
 							// TODO: write me
@@ -12958,8 +12958,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${slave.slaveName}的紧身衣突显出${his}巨大的怀孕腹部，同时展现出内部每一次踢动和动作。材质紧紧贴合${his}突出的肚脐，并通过两侧展现出大量肌肤。${His}的裙子环绕着隆起的腹部，仿佛早已预料到${he}会变得怀有重孕。`);
 						}
-					} else if (slave.belly >= 10000 || slave.bellyAccessory === "一个大型共情孕肚") {
-						if (slave.bellyAccessory === "一个大型共情孕肚") {
+					} else if (slave.belly >= 10000 || slave.bellyAccessory ==="a large empathy belly") {
+						if (slave.bellyAccessory ==="a large empathy belly") {
 							r.push(`${slave.slaveName}的紧身衣突显出${his}大而怀孕的腹部。材质紧紧贴合${his}突出的肚脐，并通过两侧展现出大量肌肤。${His}的裙子环绕着隆起的腹部，仿佛${he}从未有机会调整它。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}紧窄的连体衣不适地挤压着${his}极度肿胀的肚子，把大量腹部从衣物两侧挤了出来。${His}的裙子裹住那个装满${slave.inflationType}的气球，淫靡地让它上下也都鼓了出来。`);
@@ -12972,8 +12972,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						r.push(`${slave.slaveName}的紧身衣紧紧贴在${his}极其肥大的肚子上，清晰显出它实际包住的少量赘肉中的每一道褶皱、每一层赘肉和每一丝晃动。${His}的裙子则深深陷入丰腴的皮肉中。`);
 					} else if (slave.weight > 130) {
 						r.push(`${slave.slaveName} 的紧身连体衣紧紧贴在 ${his} 又大又肥的肚子上，清晰展现出每一道褶皱和赘肉如何从两侧溢出，而 ${his} 的裙子则深深陷进丰腴的肉里。`);
-					} else if (slave.belly >= 5000 || slave.bellyAccessory === "一个中等共情肚") {
-						if (slave.bellyAccessory === "一个中等共情肚") {
+					} else if (slave.belly >= 5000 || slave.bellyAccessory ==="a medium empathy belly") {
+						if (slave.bellyAccessory ==="a medium empathy belly") {
 							r.push(`${slave.slaveName}的紧身连体衣凸显出${his}孕肚的弧度。${His}的裙子绕在肚脐正下方的隆起处。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身连体衣裹住${his}晃动的、装满${slave.inflationType}的肚子，逼得它比本来略扁一些。${His}的裙子环裹着隆起的胀腹，就在肚脐下方。`);
@@ -12984,8 +12984,8 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 						}
 					} else if (slave.weight > 95) {
 						r.push(`${slave.slaveName}的紧身窄连体衣紧紧贴在${his}肥胖的肚子上，清楚显出从两侧溢出的每一道褶皱和肉卷，而${his}裙子则陷进了丰腴的皮肉里。`);
-					} else if (slave.belly >= 1500 || slave.bellyAccessory === "一个小型共情孕肚") {
-						if (slave.bellyAccessory === "一个小型共情孕肚") {
+					} else if (slave.belly >= 1500 || slave.bellyAccessory ==="a small empathy belly") {
+						if (slave.bellyAccessory ==="a small empathy belly") {
 							r.push(`${slave.slaveName}的紧身窄连体衣被${his}的微微隆起的孕肚顶得鼓起。${His}的裙子被撑得离${his}身体更远，遮住的反而更少。`);
 						} else if (isBellyFluidLargest) {
 							r.push(`${slave.slaveName}的紧身连体衣被${his}因${slave.inflationType}而胀大的肚子撑得鼓起，而${his}裙子微微陷入其中。`);
@@ -13038,7 +13038,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 			case "an extreme corset":
 				if (slave.belly >= 1000000) {
 					if (isBellyFluidLargest) {
-						r.push(`${slave.slaveName}'s unfathomable, hyper-swollen, ${slave.inflationType}-filled belly makes a mockery of ${his} corset; 它只能靠定制的系带固定，即便如此，也更像是紧贴在 ${his} back than wrapped around ${his} 胃里。`);
+						r.push(`${slave.slaveName}'s 难以想象的、极度肿胀的， ${slave.inflationType}-filled belly makes a mockery of ${his}束身衣；它只能靠定制的系带固定，即便如此，也更像是紧贴在${his} 比包裹得更靠后 ${his} 胃里。`);
 					} else if (slave.bellyImplant > 0) {
 						r.push(`${slave.slaveName}那难以想象的、过度膨胀的、塞满植入物的肚子让${his}的束腰沦为笑柄；它只能靠特制的系带勉强维系，即便如此，与其说是裹在${his}的肚子上，不如说是贴在${his}的背上。`);
 					} else {
@@ -13538,7 +13538,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							} else {
 								r.push(`tattoo`);
 							}
-							r.push(`adorning ${his} 胃里。`);
+							r.push(`装饰着${his} 胃里。`);
 						}
 					} else if (slave.birthsTat === 0 && slave.abortionTat === -1 && slave.pregKnown === 1) {
 						r.push(`${He} 有一个婴儿形状的临时纹身，装饰着${his}的腹部。`);
@@ -13559,7 +13559,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							} else {
 								r.push(`tattoo`);
 							}
-							r.push(`adorning ${his} 胃里。`);
+							r.push(`装饰着${his} 胃里。`);
 						}
 					} else if (slave.abortionTat === 0 && slave.birthsTat === -1 && slave.pregKnown === 1) {
 						r.push(`${He} 有一个婴儿形状的临时纹身，装饰着${his}的腹部。`);
@@ -13622,9 +13622,9 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 							r.push(`belly`);
 						} else {
 							if (descType === DescType.MARKET) {
-								r.push(`${He}'ll have`);
+								r.push(`${He}'将会有`);
 							} else {
-								r.push(`${He} has`);
+								r.push(`${He}有`);
 							}
 							r.push(`住在你的顶层公寓里会有麻烦，因为该公寓并非为带有……的 ${girl} 而设计`);
 							if (slave.bellyPreg >= 3000 && slave.pregKnown === 1) {
@@ -13657,7 +13657,7 @@ App.Desc.belly = function(slave, descType = DescType.NORMAL) {
 				} else {
 					r.push(`swollen`);
 				}
-				r.push(`对于一个 Fuckdoll 来说，这些能力大大降低，因为它几乎总是被束缚、静止，或两者皆有。`);
+				r.push(`对于一个 fuckdoll 来说，这些能力大大降低，因为它几乎总是被束缚、静止，或两者皆有。`);
 			}
 		}
 		return r.join(" ");

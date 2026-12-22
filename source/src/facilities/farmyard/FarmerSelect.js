@@ -3,7 +3,7 @@ App.Facilities.FarmerSelect = function() {
 
 	if (S.Farmer) {
 		f.append(`农夫：${SlaveFullName(S.Farmer)}，照料你的庄稼和牲畜。`);
-		f.append(App.UI.DOM.link("Remove Farmer", () => {
+		f.append(App.UI.DOM.link("移除农夫", () => {
 			removeJob(S.Farmer, Job.FARMER);
 		},
 		[], "Farmyard"

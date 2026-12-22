@@ -24,18 +24,18 @@ App.Events.refsPastoralistEncounter = class refsPastoralistEncounter extends App
 
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`田园主义风靡 ${V.arcologies[0].name}，许多有进取心的市民迅速作出反应，提供新的服务和商业。其中一项创新是多家实验性新餐厅，它们将人乳加入菜品中，令市民欣喜不已。这类场所已成为 ${V.arcologies[0].name} 味觉品味中时髦的一部分，对这种简单概念的新演绎也屡见不鲜。`]);
+		App.Events.addParagraph(node, [`田园主义在 ${V.arcologies[0].name} 狂热蔓延，许多野心勃勃的市民迅速抓住机会，推出各种新兴服务与生意。其中一项大胆的创新，便是几家实验性餐厅，它们将人乳直接融入菜肴之中，令市民们兴奋不已。这些场所已深深嵌入 ${V.arcologies[0].name} 的味觉体系，成为其时尚饮食文化的一部分，各种对这一原始概念的极端演绎层出不穷，令人目不暇接。`]);
 
 		App.Events.addParagraph(node, [`在外出途中穿行于你的生态建筑时，你偶然发现其中最新开的一家餐厅——一家以所有乳制品均来自人类来源为傲的奶昔店。`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Keep walking`, ignore));
+		choices.push(new App.Events.Result(`继续走`, ignore));
 		if (V.cash >= cost) {
 			choices.push(new App.Events.Result(`提出赞助 ${him} 拍摄宣传视频`, sponsor, `这将花费 ${cashFormat(cost)}。`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏晋升${him}所需的资金。`));
 		}
-		choices.push(new App.Events.Result(`Have a shake`, workout));
+		choices.push(new App.Events.Result(`喝杯奶昔`, workout));
 		App.Events.addResponses(node, choices);
 
 		function ignore() {
@@ -50,7 +50,7 @@ App.Events.refsPastoralistEncounter = class refsPastoralistEncounter extends App
 
 		function workout() {
 			const frag = new DocumentFragment();
-			App.Events.addParagraph(frag, [`冷饮店老板对你光顾${his}这家不起眼的小店受宠若惊，${he}不仅免费请你喝饮料，甚至还亲自在柜台给${himself}挤奶，为你制作奶昔提供乳品。这杯奶昔口感浓郁，甚至有些绵密，整体偏甜，还夹杂着一丝坚果香。`]);
+			App.Events.addParagraph(frag, [`冷饮店老板对你光顾${his}这家不起眼的小店受宠若惊，${he}不仅免费请你喝饮料，甚至在柜台前粗暴地将${himself}按在台面上，强行挤出温热的乳汁，亲自为你制作奶昔。那乳汁混着奶泡缓缓注入杯中，滑腻的质地在舌尖化开，甜腻中夹杂着一丝坚果的焦香，仿佛能尝到被揉碎的肉体与汗液的混合气息。奶昔在喉间翻滚，带着令人战栗的黏稠感，仿佛每一次吞咽都在亵渎着你的喉咙。`]);
 
 			App.Events.addParagraph(frag, [`尽管你没有正式赞助这家奶昔店就离开了，但对许多市民来说，你的到场本身就是足够的认可，而另一些人则只是<span class="reputation inc">感激你能在他们中间喝酒。</span>`]);
 			repX(1500, "event");

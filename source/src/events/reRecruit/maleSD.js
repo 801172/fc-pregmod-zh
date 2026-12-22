@@ -10,7 +10,7 @@ App.Events.recMaleSD = class recMaleSD extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Male Sold Debt";
+		return "男性债务出售";
 	}
 
 	execute(node) {
@@ -25,16 +25,16 @@ App.Events.recMaleSD = class recMaleSD extends App.Events.BaseEvent {
 		if (slave.actualAge >= 18) {
 			r.push(`a college`);
 		} else if (slave.actualAge >= 14) {
-			r.push(`a high school`);
+			r.push(`一所高中`);
 		} else if (slave.actualAge >= 11) {
 			r.push(`一所初中`);
 		} else {
-			r.push(`an elementary school`);
+			r.push(`一所小学`);
 		}
-		r.push(`在你的拱顶城市里，他们今天早些时候在距其机构往上数层的金融区领导了一场抗议。似乎是为了反对奴隶制、支持环保主义，或者你略过没读的某些其他废话。真正有趣的是抗议期间发生的事。抗议者与一些反抗议者之间变得有些失控——而且在某个时刻开始飞石头……如果不是一位显赫居民的复古跑车恰好停在同一条街上，这一切几乎不值一提。`);
+		r.push(`在你的拱顶城市里，他们今天早些时候在距其机构往上数层的金融区领导了一场声势浩大的抗议。似乎是为了反对奴隶制、支持环保主义，或者你略过没读的某些其他废话。真正有趣的是抗议期间发生的事。抗议者与一些反抗议者之间变得极端失控——而且在某个时刻，石头开始飞来飞去，砸在脸上、身上，血肉模糊，惨叫此起彼伏……如果不是一位显赫居民的复古跑车恰好停在同一条街上，这一切几乎不值一提。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`一辆引擎盖凹陷、挡风玻璃碎裂的车之后，有人可摊上大麻烦了。你的生态建筑中无处不在的摄像头监控，很容易就追踪到那块石头，并锁定扔石头的人——一个相貌英俊、肌肉结实的年轻男子，他立即被捕，目前正关在拘留所里等待判决。${him}被登记收押的视频——包括一次彻底的脱衣搜查（因为所有警官都一致认为${he}“肯定藏了什么东西”）——确实让你不禁想到，这家伙若经过一些训练，再或许做点小手术来提升${his}女性气质，作为奴隶会有多大潜力。`);
+		r.push(`一辆引擎盖凹陷、挡风玻璃碎裂的车之后，有人可摊上大麻烦了。你的生态建筑中无处不在的摄像头监控，轻易就追踪到那块石头，并锁定扔石头的人——一个相貌英俊、肌肉结实的年轻男子，他立刻被捕，如今正关在拘留所里等待判决。${him}被登记收押的视频——包括一次彻底的脱衣搜查（因为所有警官都一致认为${he}“肯定藏了什么东西”）——确实让你不禁想到，这家伙若经过一些训练，再或许动点手术，彻底重塑${his}的女性特征，作为奴隶会有多大的潜力。你想象着那具被剥得一丝不挂的身体，肌肤在灯光下泛着光泽，被警官们粗暴地翻来覆去检查，仿佛那是一块等待被驯服的肉。你甚至可以看见手术刀划过那具身体，将那些坚硬的线条一点点软化，让那张脸变得柔美，让那双眼睛更加温顺，而那具身体，最终彻底沦为你的玩物。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`考虑到对一辆昂贵经典车造成的损坏以及${his}银行账户里微薄的余额，这名学生肯定要被奴役了。${he}或任何与${him}有关的人都拿不出这笔钱。这一切都给你留下了机会……车主还没见过被捕的学生，所以你可以设想去找他，把这个年轻人的债务从他手里买下来。最好快点，否则车主可能干脆选择自己留下这个很有前途的奴隶。`);
@@ -47,12 +47,12 @@ App.Events.recMaleSD = class recMaleSD extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 			responses.push(new App.Events.Result(`奴役${him}并安排立即进行女性化手术`, feminize));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 

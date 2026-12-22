@@ -1,3 +1,13 @@
+const FACE_SHAPE_CN = { normal: "普通", masculine: "男性化", androgynous: "中性", cute: "可爱", exotic: "异域", sensual: "妩媚" };
+function faceShapeCn(v) { return FACE_SHAPE_CN[v] || v; }
+
+const SEXUAL_FLAW_CN = {
+	none: "无", apathetic: "冷漠的", crude: "粗俗的", "hates anal": "讨厌肛交", "hates oral": "讨厌口交",
+	"hates penetration": "讨厌插入", idealistic: "性理想主义", judgemental: "爱评判的",
+	repressed: "压抑的", shamefast: "羞怯的"
+};
+function sexualFlawCn(v) { return SEXUAL_FLAW_CN[v] || v; }
+
 // WARNING This file defines objects referenced in slaveSummaryWidgets.js.
 // Either keep this file above the slaveSummaryWidgets.js in the name ordered list
 // (tweego process them in this order), or rework the references.
@@ -204,25 +214,25 @@ App.UI.SlaveSummaryImpl = function() {
 		const longFamilyBits = {
 			and: " and ",
 			makeBit: s => s + '.',
-			daughters10: "Has tons of daughters.",
-			daughters5: "Has many daughters.",
-			daughters1: "Has several daughters.",
-			sisters10: "One of many sisters.",
-			sisters5: "Has many sisters.",
-			sisters1: "Has several sisters.",
-			emotionBind: "Emotionally bonded to you.",
-			emotionSlut: "Emotional slut."
+			daughters10: "有很多女儿。",
+			daughters5: "有很多女儿。",
+			daughters1: "有几个女儿。",
+			sisters10: "众多姐妹中的一个。",
+			sisters5: "有很多姐妹。",
+			sisters1: "有几个姐妹。",
+			emotionBind: "与你有情感联系。",
+			emotionSlut: "情感上的荡妇。"
 		};
 
 		const shortFamilyBits = {
 			and: " & ",
 			makeBit: s => s,
-			daughters10: "tons of daughters",
-			daughters5: "many daughters",
-			daughters1: "has daughters",
-			sisters10: "One of many sisters.",
-			sisters5: "Has many sisters.",
-			sisters1: "Has several sisters.",
+			daughters10: "成千上万的女儿",
+			daughters5: "许多女儿",
+			daughters1: "有女儿",
+			sisters10: "众多姐妹中的一个。",
+			sisters5: "有很多姐妹。",
+			sisters1: "有几个姐妹。",
 			emotionBind: "E Bonded",
 			emotionSlut: "E Slut"
 		};
@@ -416,7 +426,7 @@ App.UI.SlaveSummaryImpl = function() {
 			let value;
 			if (slave.piercing.genitals.smart) {
 				value = spData.system.piercing;
-			} else if (slave.dickAccessory === "smart bullet vibrator") {
+			} else if (slave.dickAccessory === "Smart bullet vibrator") {
 				value = spData.system.bullet;
 			} else {
 				value = spData.system.vibe;
@@ -521,7 +531,7 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function shortIllness(slave, c) {
 			if (slave.health.illness > 2) {
-				makeSpan(c, `Ill${slave.health.illness}`, ["red", "strong"], true, slave.health.illness);
+				makeSpan(c, `病${slave.health.illness}`, ["red", "strong"], true, slave.health.illness);
 			} else if (slave.health.illness > 0) {
 				makeSpan(c, `Ill${slave.health.illness}`, ["yellow", "strong"], true, slave.health.illness);
 			}
@@ -545,9 +555,9 @@ App.UI.SlaveSummaryImpl = function() {
 			helpers.makeRatedStyledSpan(c, data.long.health.health, slave.health.health, 100, true);
 			if (passage() === "Clinic" && V.clinicUpgradeScanner) {
 				if (slave.chem > 15) {
-					makeSpan(c, `Carcinogen buildup: ${Math.ceil(slave.chem / 10)}.`, "cyan");
+					makeSpan(c, `致癌物积累：${Math.ceil(slave.chem / 10)}。`, "cyan");
 				} else if (slave.chem <= 15 && slave.assignment === Job.CLINIC) {
-					makeSpan(c, `Safe chem levels.`, "green");
+					makeSpan(c, `安全的化学品水平。`, "green");
 				}
 			}
 		}
@@ -577,29 +587,29 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function longAge(slave, c) {
 			const style = "pink";
-			makeSpan(c, V.showAgeDetail ? `Age ${slave.actualAge}` : App.Ratings.numeric(data.long.body.age, slave.actualAge), style, true);
+			makeSpan(c, V.showAgeDetail ? `年龄 ${slave.actualAge}` : App.Ratings.numeric(data.long.body.age, slave.actualAge), style, true);
 			/*
 			 ** No NCS, then do the standard, However because of the wrinkles of Incubators, as long as visual age is greater
 			 ** than or equal to physical age, we do the old physical body/Looks for fresh out of the can NCS slaves.
 			 */
 			if (((slave.geneMods.NCS === 0) || (slave.visualAge >= slave.physicalAge))) {
 				if (slave.actualAge !== slave.physicalAge) {
-					makeSpan(c, `${slave.physicalAge} year old body`, style, true);
+					makeSpan(c, `${slave.physicalAge}岁身体`, style, true);
 				}
 				if (slave.visualAge !== slave.physicalAge) {
-					makeSpan(c, `Looks ${slave.visualAge}`, style, true);
+					makeSpan(c, `看起来 ${slave.visualAge}`, style, true);
 				}
 			} else {
 				/*
 				 ** Now the rub. The use of physical Age for the year old body above, basically conflicts with the changes
-				 ** that NCS introduces, so here to *distinguish* the changes, we use visual age with the 'year old body'
+				 ** that NCS introduces, so here to *distinguish* the changes, we use visual age with the '岁身体'
 				 ** and appears, for example: Slave release from incubator at age 10, Her summary would show, 'Age 0. 10
-				 ** year old body.' But if she's given NCS a few weeks after release, while she's still before her first
+				 ** year old body.' 但如果她's given NCS a few weeks after release, while she's still before her first
 				 ** birthday, it'll appear the same. But once her birthday fires, if we ran with the above code it would
-				 ** say: 'Age 1. 11 year old body.' -- this conflicts with the way NCS works though, because she hasn't
-				 ** visually aged, so our change here makes it say 'Age 1. Appears to have a 10 year old body.'
+				 ** say: '年龄 1。11 岁的躯体。' -- this conflicts with the way NCS works though, because she hasn't
+				 ** visually aged, so our change here makes it say '年龄 1。看起来拥有 10 岁孩子的身体。'
 				 */
-				makeSpan(c, `Appears to have a ${slave.visualAge} year old body`, style, true);
+				makeSpan(c, `看起来拥有 ${slave.visualAge} 岁的身体`, style, true);
 			}
 			if (slave.geneMods.NCS === 1) {
 				makeSpan(c, "NCS", "orange", true);
@@ -616,7 +626,7 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function longFace(slave, c) {
 			const r = App.Ratings.numeric(data.long.body.face, slave.face + 100);
-			makeSpan(c, `${r.desc} ${slave.faceShape} face`, r.style, true, slave.face);
+			makeSpan(c, `${r.desc} ${faceShapeCn(slave.faceShape)}脸`, r.style, true, slave.face);
 		}
 
 		/**
@@ -641,7 +651,7 @@ App.UI.SlaveSummaryImpl = function() {
 			if (slave.hears <= -2) {
 				makeSpan(c, "Deaf.", "red");
 			} else if ((slave.hears === -1) && (slave.earwear !== "hearing aids")) {
-				makeSpan(c, "Hard of hearing.", "yellow");
+				makeSpan(c, "听力障碍。", "yellow");
 			}
 		}
 
@@ -729,9 +739,9 @@ App.UI.SlaveSummaryImpl = function() {
 			if ((slave.boobsImplant !== 0) || (slave.buttImplant !== 0) || (slave.lipsImplant !== 0) || (slave.bellyImplant !== -1)) {
 				makeSpan(c, "Implants.", styles);
 			} else if ((slave.faceImplant > 5) || (slave.waist < -95)) {
-				makeSpan(c, "Surgery enhanced.", styles);
+				makeSpan(c, "接受过手术增强。", styles);
 			} else {
-				makeSpan(c, "All natural.", styles);
+				makeSpan(c, "完全自然。", styles);
 			}
 		}
 
@@ -742,9 +752,9 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function longLactation(slave, c) {
 			if (slave.lactation === 1) {
-				makeSpan(c, "Lactating naturally.", "pink");
+				makeSpan(c, "自然哺乳。", "pink");
 			} else if (slave.lactation === 2) {
-				makeSpan(c, "Heavy lactation.", "pink");
+				makeSpan(c, "高乳量分泌。", "pink");
 			}
 		}
 
@@ -755,7 +765,7 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function milkFlavor(slave, c) {
 			if (slave.milkFlavor !== "none" && slave.lactation >= 1) {
-				makeSpan(c, `${capFirstChar(slave.milkFlavor)} flavored milk.`, "pink");
+				makeSpan(c, `${capFirstChar(slave.milkFlavor)} 味牛奶。`, "pink");
 			}
 		}
 
@@ -770,11 +780,11 @@ App.UI.SlaveSummaryImpl = function() {
 				return;
 			}
 			if (modScore.total > 15 || (modScore.piercing > 8 && modScore.tat > 5)) {
-				makeSpan(c, "Extensive body mods.");
+				makeSpan(c, "大量身体改造。");
 			} else if (modScore.total > 7) {
-				makeSpan(c, "Noticeable body mods.");
+				makeSpan(c, "明显的身体改造。");
 			} else {
-				makeSpan(c, "Light body mods.");
+				makeSpan(c, "轻微的身体改造。");
 			}
 		}
 
@@ -916,7 +926,7 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function shortImplants(slave, c) {
 			if ((slave.boobsImplant === 0) && (slave.buttImplant === 0) && (slave.waist >= -95) && (slave.lipsImplant === 0) && (slave.faceImplant <= 5) && (slave.bellyImplant === -1)) {
-				makeSpan(c, "Natr", "pink");
+				makeSpan(c, "天然", "pink");
 			} else {
 				makeSpan(c, "Impl", "pink");
 			}
@@ -929,9 +939,9 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function shortLactation(slave, c) {
 			if (slave.lactation === 1) {
-				makeSpan(c, "Lact", "pink");
+				makeSpan(c, "泌乳", "pink");
 			} else if (slave.lactation === 2) {
-				makeSpan(c, "Lact", "pink");
+				makeSpan(c, "泌乳", "pink");
 			}
 		}
 
@@ -1077,7 +1087,7 @@ App.UI.SlaveSummaryImpl = function() {
 		 * @returns {void}
 		 */
 		function longClothes(slave, c) {
-			makeSpan(c, App.Ratings.exact(data.long.clothes, slave.clothes, 'Naked.'));
+			makeSpan(c, App.Ratings.exact(data.long.clothes, slave.clothes, '赤裸。'));
 		}
 
 		/**
@@ -1122,7 +1132,7 @@ App.UI.SlaveSummaryImpl = function() {
 		 * @returns {void}
 		 */
 		function longArms(slave, c) {
-			if (["hand gloves", "elbow gloves"].includes(slave.armAccessory)) {
+			if (["手部手套", "肘部手套"].includes(slave.armAccessory)) {
 				makeSpan(c, slave.armAccessory, undefined, true);
 			}
 		}
@@ -1158,17 +1168,17 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function longChastity(slave, c) {
 			if (slave.chastityAnus === 1 && slave.chastityPenis === 1 && slave.chastityVagina === 1) {
-				makeSpan(c, "Full chastity.");
+				makeSpan(c, "全身贞洁装置。");
 			} else if (slave.chastityPenis === 1 && slave.chastityVagina === 1) {
-				makeSpan(c, "Genital chastity.");
+				makeSpan(c, "生殖器贞洁装置。");
 			} else if ((slave.chastityAnus === 1 && slave.chastityVagina === 1) || (slave.chastityAnus === 1 && slave.chastityPenis === 1)) {
-				makeSpan(c, "Combined chastity.");
+				makeSpan(c, "组合式贞洁装置。");
 			} else if (slave.chastityVagina === 1) {
-				makeSpan(c, "Vaginal chastity.");
+				makeSpan(c, "阴道贞洁装置。");
 			} else if (slave.chastityPenis === 1) {
-				makeSpan(c, "Chastity cage.");
+				makeSpan(c, "贞洁笼。");
 			} else if (slave.chastityAnus === 1) {
-				makeSpan(c, "Anal chastity.");
+				makeSpan(c, "肛门贞洁装置。");
 			}
 		}
 
@@ -1183,10 +1193,10 @@ App.UI.SlaveSummaryImpl = function() {
 			} else {
 				switch (slave.vaginalAttachment) {
 					case "vibrator":
-						makeSpan(c, "Vibrating dildo.");
+						makeSpan(c, "震动阴茎套。");
 						break;
 					case "smart vibrator":
-						makeSpan(c, "Smart vibrating dildo.");
+						makeSpan(c, "智能震动阴茎套。");
 						break;
 				}
 			}
@@ -1200,13 +1210,13 @@ App.UI.SlaveSummaryImpl = function() {
 		function longDickAcc(slave, c) {
 			switch (slave.dickAccessory) {
 				case "sock":
-					makeSpan(c, "Cock sock.");
+					makeSpan(c, "阴茎袜套。");
 					break;
 				case "bullet vibrator":
-					makeSpan(c, "Frenulum bullet vibrator.");
+					makeSpan(c, " frenulum 子弹震动器。");
 					break;
-				case "smart bullet vibrator":
-					makeSpan(c, "Smart frenulum bullet vibrator.");
+				case "vibrator":
+					makeSpan(c, "智能 frenulum 子弹震动器。");
 					break;
 			}
 		}
@@ -1383,9 +1393,9 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function longSexFlaw(slave, c) {
 			switch (slave.sexualFlaw) {
-				case "hates oral":
+				case "repressed":
 				case "hates anal":
-				case "hates penetration":
+				case "repressed":
 				case "shamefast":
 					makeSpan(c, slave.sexualFlaw, "red", true);
 					break;
@@ -1394,7 +1404,7 @@ App.UI.SlaveSummaryImpl = function() {
 				case "apathetic":
 				case "crude":
 				case "judgemental":
-					makeSpan(c, `Sexually ${slave.sexualFlaw}.`, "red");
+					makeSpan(c, `性方面：${sexualFlawCn(slave.sexualFlaw)}。`, "red");
 					break;
 				case "cum addict":
 				case "anal addict":
@@ -1402,20 +1412,20 @@ App.UI.SlaveSummaryImpl = function() {
 					makeSpan(c, slave.sexualFlaw, "yellow", true);
 					break;
 				case "breast growth":
-					makeSpan(c, `Breast obsession.`, "yellow");
+					makeSpan(c, `对乳房着迷。`, "yellow");
 					break;
 				case "abusive":
 				case "malicious":
-					makeSpan(c, `Sexually ${slave.sexualFlaw}.`, "yellow");
+					makeSpan(c, `性方面：${sexualFlawCn(slave.sexualFlaw)}。`, "yellow");
 					break;
 				case "self hating":
-					makeSpan(c, `Self hatred.`, "yellow");
+					makeSpan(c, `自我仇恨。`, "yellow");
 					break;
 				case "neglectful":
-					makeSpan(c, `Self neglectful.`, "yellow");
+					makeSpan(c, `自我忽视。`, "yellow");
 					break;
 				case "breeder":
-					makeSpan(c, `Breeding obsession.`, "yellow");
+					makeSpan(c, `繁殖痴迷。`, "yellow");
 					break;
 				default:
 					slave.sexualFlaw = "none";
@@ -1434,8 +1444,8 @@ App.UI.SlaveSummaryImpl = function() {
 				case "cutting":
 				case "funny":
 				case "fitness":
-				case "adores women":
-				case "adores men":
+				case "lesbian":
+				case "arrogant":
 				case "insecure":
 				case "sinful":
 				case "advocate":
@@ -1531,7 +1541,7 @@ App.UI.SlaveSummaryImpl = function() {
 		 */
 		function longClone(slave, c) {
 			if (typeof slave.clone === "string") {
-				makeSpan(c, slave.clone === PlayerName() ? `Your clone.` : `Clone of ${slave.clone}.`, "deepskyblue");
+				makeSpan(c, slave.clone === PlayerName() ? `你的克隆体。` : `克隆体 of ${slave.clone}。`, "deepskyblue");
 			}
 		}
 

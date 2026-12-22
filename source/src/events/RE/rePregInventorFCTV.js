@@ -35,7 +35,7 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 		r.push(
 			`你的奴隶终于迎来了这一刻，`,
 			App.UI.DOM.combineNodes(App.UI.DOM.slaveDescriptionDialog(slave), `,`),
-			`出现在以奴隶繁殖为主题的谈话节目《Millie 的畜牧》上`
+			`出现在以奴隶繁殖为主题的谈话节目《畜牧与米莉》上`
 		);
 		if (slave.porn.prestige > 2 || slave.prestige > 2) {
 			r.push(`虽然${he}已经享誉世界，但你仍可通过在商业广告位上追加一点投资，或微调FCTV算法，来提高${his}在节目中留下深刻印象的机会。`);
@@ -95,7 +95,7 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 		function advertising() {
 			const frag = new DocumentFragment();
 			let r = [];
-			r.push(`你资助了一项激进的广告活动，以你奴隶的挑逗姿势为特色，并在 "Husbandry with Millie" 上销售一场 "改变人生的采访"。到 ${his}采访的那天，全球网络上的用户论坛都在讨论你的奴隶以及 ${he}可能会揭示的内容。即使是一些通常对繁殖奴隶的想法不感兴趣的社交人口统计群体，似乎也对此感到好奇，你确信许多用户会观看你的奴隶，以了解你对世界未来愿景的推销。`);
+			r.push(`你资助了一项激进的广告活动，以你奴隶的挑逗姿势为特色，她被拍摄得赤裸、扭曲、充满诱惑，甚至在一些极端的姿势中，她的身体被摆弄至极限，仿佛随时都会被撕裂。你还在“与米莉的畜牧”上销售一场“改变人生的采访”，这场采访承诺揭示关于她身体、灵魂与未来命运的惊人真相。到${his}采访的那天，全球网络上的用户论坛都在疯狂讨论你的奴隶，以及${he}可能会揭示的那些令人震惊的细节。甚至是一些通常对繁殖奴隶的想法不感兴趣的社交人口统计群体，也似乎被这种充满羞辱与支配张力的内容所吸引，你确信许多用户会观看你的奴隶，以了解你对世界未来愿景的推销——而这次，她将被彻底驯服，成为你意志的象征。`);
 			App.Events.addParagraph(frag, r);
 			r = [];
 			r.push(`此事办妥后，你坐下来观看采访。`);
@@ -270,7 +270,7 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 			const el = document.createElement("p");
 			const {title: Master, say: say} = getEnunciation(slave);
 			const {hisU, heU} = getNonlocalPronouns(V.seeDicks).appendSuffix("U");
-			r.push(`采访开始于一档特别节目的中途，节目名为《Millie的畜牧》。节目的主持人正在介绍奴隶繁殖界的重要人物。当你打开节目时，Millie似乎刚刚完成另一场采访。`);
+			r.push(`采访开始于一档特别节目的中途，节目名为《畜牧》。节目的主持人正在介绍奴隶繁殖界的重要人物。当你打开节目时，Millie似乎刚刚完成另一场采访。`);
 			App.Events.addParagraph(el, r);
 			r = [];
 			r.push(`“各位，请为著名的新晋色情明星‘双生珍妮’献上最后一轮掌声！”她说道。“谁能想到，一个十八岁的奴隶竟然怀着自己十八岁的克隆姐妹？真是个奇妙的世界——再次感谢你带来这场精彩的访谈！《与米莉谈繁育》的下一位嘉宾是一位聪明的‘育母’级繁育奴隶，也是来自‘${V.arcologies[0].name}’的${continental(V.continent)}生态建筑中${num(slave.counter.birthsTotal)}个孩子的母亲。请大家热烈欢迎${SlaveFullName(slave)}！”`);
@@ -365,7 +365,7 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 					} else {
 						r.push(`fingers`);
 					}
-					r.push(`${his} 的乳头透过 ${his} 精致的奴隶长裙的薄 fabric，而 ${his} 一边注视着主人，一边露出充满饥饿期待的表情。`);
+					r.push(`${his} 的乳头透过 ${his} 精致的奴隶长裙的薄纱，一边注视着主人，一边露出充满饥饿期待的表情。`);
 				}
 			} else {
 				if (slave.boobs >= 20000) {
@@ -437,7 +437,7 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 			}
 			App.Events.addParagraph(el, r);
 			r = [];
-			r.push(`米莉滑入水池，镜头拉近，她沿着池边缓缓挪动，同时被挤在你那名奴隶宽大的肚腹上。当她终于坐到那名繁殖者那看似退化了的躯干核心旁边时，一支装在吊臂上的麦克风降了下来，让观众能听到他们继续接受采访。`);
+			r.push(`米莉滑入水池，镜头迅速拉近，她沿着池边缓缓挪动，身体被紧紧压在你那名奴隶那肥硕滚烫的肚皮上，肌肤摩擦出黏腻的湿滑感。当她终于挪到那名繁殖者那看似退化、干瘪如枯尸般的躯干核心旁边时，一支装在吊臂上的麦克风缓缓降下，让观众能清晰听到他们继续接受采访，而那繁殖者枯槁的躯体正不断蠕动，仿佛在羞辱般地挤压着她的身体。`);
 			App.Events.addParagraph(el, r);
 			r = [];
 			r.push(`“这感觉太棒了，”米莉说。“我最近感觉有点分身乏术，但我能感觉到肚子里的紧张感都在消散。”`);
@@ -453,7 +453,7 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 			} else if (hasAnyArms(slave)) {
 				r.push(`用离米莉最远的那只手，另一只手则明显地藏在黏液下，你的奴隶打着手势表示，这个池子是为了让奴隶无论长到多大都能照料自己的身体。随后，${He} 又打手势询问主人的安康，${his} 脸上带着一副假惺惺的关切表情。`);
 			} else {
-				r.push(`你奴隶的代言助手解释说，这个水池旨在让奴隶和女人们无论身体膨胀到多大都能护理自己。与此同时，你的奴隶一直在水池中缓缓转动，直到${he}被显眼地贴到主人身上。助手问主人是否感觉良好，${hisU}脸上带着故作关切的神情。`);
+				r.push(`你奴隶的代言助手解释说，这个水池的设计是为了让奴隶和女人们，无论身体膨胀得多么巨大，都能好好地照顾自己的身体。与此同时，你的奴隶在水池中缓缓地旋转着，直到${he}被紧紧地贴在主人的身上，几乎贴得令人难以忍受。助手关切地询问主人是否感到舒适，而${hisU}的脸上则浮现出一副假惺惺、充满嘲弄的关切表情。`);
 			}
 			App.Events.addParagraph(el, r);
 			r = [];
@@ -469,7 +469,7 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 					Spoken(slave, ` ——我是说，这是我能想到的做那件事的最好办法。”`)
 				);
 			} else if (hasAnyArms(slave)) {
-				r.push(`你的奴隶打手语表示，考虑到${his}的尺寸，这是${he}能想到的让${himself}为你保持漂亮的最好办法，随后开始呻吟，因为咧嘴笑着的Millie似乎已经开始实施她的报复。`);
+				r.push(`你的奴隶打手语表示，这是${he}能想到的让${himself}为你保持漂亮的最好办法，考虑到${his}的尺寸，随后开始呻吟，因为咧嘴笑着的Millie似乎已经开始实施她的报复。`);
 			} else {
 				r.push(`你奴隶的发言人解释说，考虑到${his}的尺寸，这是育母能想到的、让${himself}为你保持漂亮的最佳方法。那名怀满婴儿的繁育者在${his}助手描述到一半时开始呻吟，而咧嘴笑着的米莉似乎趁机开始实施她的报复。`);
 			}
@@ -481,7 +481,7 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 			} else if ((slave.boobsImplant / slave.boobs) >= .60) {
 				r.push(`你的奴隶丰满的、植入了假体的乳房，上下起伏着，让她们紧密堆积的乳房来回摆动，同时她咬着并低声在婴儿机器的耳边呢喃，声音刚好能让麦克风捕捉到。`);
 			} else {
-				r.push(`你的奴隶的胸部，沿着${his}挺翘的乳头上下摩擦，同时她还玩弄着婴儿机器人的耳朵边缘，另一侧则一边啃咬一边对着麦克风小声呢喃，声音刚好能让麦克风捕捉到。`);
+				r.push(`你的奴隶丰满的胸部不断上下摩擦着${his}个挺翘的乳头，同时她用手指勾弄着婴儿机器人耳朵的边缘，另一侧的耳廓则被她咬得鲜血淋漓，她一边用牙齿撕扯着耳廓，一边将带着血腥味的低语送入麦克风，声音足够大，让麦克风清晰地录下她那充满兽性的呢喃。`);
 			}
 			App.Events.addParagraph(el, r);
 			r = [];
@@ -536,15 +536,15 @@ App.Events.rePregInventorFCTV = class rePregInventorFCTV extends App.Events.Base
 			r = [];
 			if (FutureSocieties.isActive('FSRepopulationFocus')) {
 				if (canTalk(slave)) {
-					r.push(`“我的${Master}，${(SlaveStatsChecker.checkForLisp(slave)) ? lispReplace(PlayerName()) : PlayerName()}，怀揣着一个美好未来的愿景：在自由城市社会里，像我这样身怀六甲的孕母不再是例外，而是常态。我们都希望这里的每个人都能支持我们，所以我们把免费泳池和秋千的凭证藏在了每个人的座位下——大家看！如果你们今天看到的一切正如我们希望的那样让你们喜欢，我的${Master}和我都希望你们很快就能用自己奴隶们肿胀的身体来填满这些发明。而且我们希望，有一天，所有在家观看的人也会有同样的感受！”`);
+					r.push(`“我的${Master}，${(SlaveStatsChecker.checkForLisp(slave)) ? lispReplace(PlayerName()) : PlayerName()}，怀揣着一个美好未来的愿景：在自由城市社会里，像我这样身怀六甲、腹部隆起、乳汁饱满的孕母不再是例外，而是常态。我们都希望这里的每个人都能支持我们，所以我们把免费泳池和秋千的凭证藏在了每个人的座位下——大家看！如果你们今天看到的一切正如我们希望的那样让你们喜欢，我的${Master}和我都希望你们很快就能用自己奴隶们肿胀、黏腻、充满汁液的身体来填满这些发明。我们希望你们的奴隶们跪着、爬着、被鞭打着，把肿胀的肚子和湿漉漉的阴户塞进这些装置里，让它们被彻底填满、被彻底榨干。而且我们希望，有一天，所有在家观看的人也会有同样的感受，也会渴望看到自己的奴隶被折磨、被羞辱、被填充，像牲口一样被塞进这些冰冷的机器里！”`);
 				} else {
-					r.push(`由于你的奴隶无法说话，${he}向节目的视频团队发出信号，开始播放一段预先录制的视频，你在视频中解释你对未来的愿景，即在世界各地的自由城市中都能找到专门的超肿胀繁殖奴隶。然后你在视频中张开双臂，宣布在观众的椅子下隐藏了免费游泳池和秋千的代金券。`);
+					r.push(`由于你的奴隶无法说话，${he}向节目的视频团队发出信号，开始播放一段预先录制的视频，你在视频中详细解释你对未来的愿景，即在世界各地的自由城市中，将遍布着专门被培育出来的、阴茎和阴道极度肿胀、肥硕的繁殖奴隶。你张开双臂，露出狂热的笑容，声音低沉而充满诱惑地宣布，观众们座位下方已经藏好了免费的游泳池和秋千的代金券，只要他们愿意，就可以去尽情享受那些被特制的、润滑剂浸泡过的、散发出诱人香气的池水和摇晃的秋千。`);
 				}
 			} else {
 				if (canTalk(slave)) {
-					r.push(Spoken(slave, `“我的${Master}，${(SlaveStatsChecker.checkForLisp(slave)) ? lispReplace(PlayerName()) : PlayerName()}，怀有一个美好未来的愿景：像我这样怀满幼崽的育母都能与她们的主人及客户享受性爱。我们俩都希望这里的每个人都会支持我们，因此我们在每个人的座位下藏了免费泳池和秋千的凭证——大家看！如果你们喜欢今天所见的一切，正如我们所希望的那样，我的${Master}和我都希望你们很快就能用自己奴隶鼓胀的身体来填充这些发明。而且我们希望，有一天，在家观看的每个人也能用我们的新玩具享受超孕性爱！”`));
+					r.push(Spoken(slave, `“我的${Master}，${(SlaveStatsChecker.checkForLisp(slave)) ? lispReplace(PlayerName()) : PlayerName()}，怀有一个美好未来的愿景：像我这样怀满幼崽、腹部隆起如同一座山丘的育母，都能与我们的主人和客户尽情地、毫无保留地享受性爱。我们俩都希望在座的每个人都会支持我们，因此我们在每个人的座位下藏了免费泳池和秋千的凭证——大家看！如果你们喜欢今天所见的一切，正如我们所希望的那样，我的${Master}和我都希望你们很快就能用自己那些被鞭打、被羞辱、被彻底驯服的奴隶鼓胀、充血、布满淤痕的身体，去填充这些发明。我们希望你们的皮肉在这些泳池和秋千中被撕裂、被浸泡，被彻底榨干。而且我们希望，有一天，在家观看的每个人也能用我们的新玩具——那些被我们鞭打、被我们灌满精液、被我们塞满幼崽的奴隶——享受超孕性爱，用她们那肿胀、流血、不断分泌乳液的子宫，尽情地、毫无保留地接受你们的插入和虐待！”`));
 				} else {
-					r.push(`由于你的奴隶无法说话，${he} 向表演的视频团队发出信号，开始播放一段预先录制的视频，视频中你解释了你对未来的愿景，在这个未来中，专门培育的肿胀繁殖奴隶不仅仅是一种性趣新奇物，而是本身就值得被性侵的。然后你在视频中张开双臂，宣布观众座椅下隐藏了免费泳池和秋千的代金券。`);
+					r.push(`由于你的奴隶无法说话，${he} 向表演的视频团队发出信号，开始播放一段预先录制的视频，视频中你解释了你对未来的愿景，在这个未来中，专门培育的肿胀繁殖奴隶不仅仅是一种性趣新奇物，而是本身就值得被反复侵犯、折磨和玩弄的。你张开双臂，语气充满支配与淫欲，宣布观众座椅下隐藏了免费泳池和秋千的代金券。`);
 				}
 			}
 			r.push(`镜头拉远，摇摄出观众惊叹并争相追捧他们发现贴在椅底的代金券的美妙画面。最后，画面淡出为黑。`);

@@ -23,16 +23,16 @@ App.Events.recFSPaternalist = class recFSPaternalist extends App.Events.BaseEven
 			He,
 			his, he, him, woman
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = sexSlaveContractCost();
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这一封很有意思，即便以那些想成为奴隶的人发来的信息标准来看也是如此。此人既没有生病，也没有受虐待，言谈聪明而直率。`);
 		r.push(Spoken(slave, `"我听说过很多关于${V.arcologies[0].name}如何对待奴隶的事，"`));
 		r.push(`${he} says.`);
-		r.push(Spoken(slave, `“而且，嗯，我不知道你从你所在的地方对旧世界观察得有多密切，但情况相当糟糕。在这里，聪明且上进并不总能让你有吃有穿，甚至不一定能活下来。我既聪明又有上进心，我明白这或许能让我成为${V.arcologies[0].name}里的老鸨、DJ，甚至女班长。我还没蠢到完全依赖这一点，但我愿意抓住这个机会。”`));
+		r.push(Spoken(slave, `“而且，嗯，我不知道你从你所在的地方对旧世界观察得有多密切，但情况糟透了，简直惨不忍睹。在这里，哪怕你再聪明再拼命，也未必能填饱肚子、穿上衣服，甚至不一定能活命。我聪明又拼命，我知道这可能让我在${V.arcologies[0].name}里成为老鸨、DJ，甚至女班长。但我不傻到只靠这点就活下去，不过，我愿意赌上一把，哪怕这意味着要被那些男人糟蹋、被那些女人羞辱，甚至被那些低贱的家伙踩在脚下。”`));
 
 		App.Events.addParagraph(node, r);
 
@@ -41,8 +41,8 @@ App.Events.recFSPaternalist = class recFSPaternalist extends App.Events.BaseEven
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}
@@ -59,7 +59,7 @@ App.Events.recFSPaternalist = class recFSPaternalist extends App.Events.BaseEven
 
 		function sell() {
 			cashX(cost, "slaveTransfer");
-			return `${He} speaks to you as a free ${woman} 在整个奴役过程中，但一旦完成, ${he} 停下来，等待指示后才开口。 ${He} 不直视你的脸，而是保持 ${his} gaze lower than that, and stands expectant and ready for commands. You are reminded of ${his} intelligence by ${his} 当买方的代理人前来接管时的那份镇定 ${him}; ${he} 显然盘算着大闹一场会得到 ${him} nothing, and cooperates. You reward this by telling ${him} the truth: ${he}'s been sold to a citizen of ${V.arcologies[0].name} who shares paternalistic beliefs; ${he}'ll be fine.`;
+			return `${He} 以自由 ${woman} 的身份与你交谈，整个奴役过程中都如此，但一旦完成，${he} 会停下来，等待指示后才开口。${He} 不直视你的脸，而是保持 ${his} 的目光低于那个位置，并站在期待和准备接受命令的姿态。你被提醒起 ${his} 的智慧，就像 ${his} 在买方的代理人前来接管时所表现的那份镇定 ${him}；${he} 显然盘算着大闹一场会得到 ${him} 什么也没有，因此选择合作。你通过告诉 ${him} 真相来奖励这种行为：${he} 已经被卖给了 ${V.arcologies[0].name} 的一位公民，这位公民也持有家长式的观念；${he} 会没事的。`;
 		}
 	}
 };

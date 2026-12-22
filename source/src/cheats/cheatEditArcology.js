@@ -10,8 +10,8 @@ App.UI.Cheat.arcology = function(num) {
 		el.append(`你目前无法作弊编辑对手的生态建筑。`);
 	} else {
 		const tabBar = new App.UI.Tabs.TabBar("CheatArcology");
-		tabBar.addTab("Cheat", "cheat", cheat());
-		tabBar.addTab("Future societies", "fs", fs());
+		tabBar.addTab("作弊", "cheat", cheat());
+		tabBar.addTab("未来社会", "fs", fs());
 		el.append(tabBar.render());
 	}
 
@@ -48,61 +48,61 @@ App.UI.Cheat.arcology = function(num) {
 		const el = new DocumentFragment();
 		let option;
 		const options = new App.UI.OptionsGroup();
-		options.addOption("Name", "name", arc).showTextBox();
-		option = options.addOption("Direction", "direction", arc);
+		options.addOption("名称", "name", arc).showTextBox();
+		option = options.addOption("方向", "direction", arc);
 		const compass = ["east", "north", "northeast", "northwest", "south", "southeast", "southwest", "west"];
 		if (num > 0) {
 			option.addValueList(compass).pulldown();
 		}
-		options.addOption("government", "government", arc);
+		options.addOption("政府", "government", arc);
 		if (num > 0) {
-			option.addValueList(["a committee", "a corporation", "an individual", "an oligarchy", "direct democracy", "elected officials"]);
+			option.addValueList([["委员会", "a committee"], ["一家公司", "a corporation"], ["个人", "an individual"], ["寡头政治", "an oligarchy"], ["直接民主", "direct democracy"], ["民选官员", "elected officials"]]);
 		}
-		options.addOption("Leader ID", "leaderID", arc);
+		options.addOption("领袖 ID", "leaderID", arc);
 		if (num > 0) {
 			option.showTextBox();
 		}
-		options.addOption("Honeymoon", "honeymoon", arc).showTextBox();
-		options.addOption("Prosperity", "prosperity", arc).showTextBox();
-		options.addOption("Ownership", "ownership", arc).showTextBox();
-		options.addOption("Minority", "minority", arc).showTextBox();
-		options.addOption("PC minority", "PCminority", arc).showTextBox();
-		options.addOption("Demand factor", "demandFactor", arc).showTextBox();
-		options.addOption("Embargo", "embargo", arc).showTextBox();
-		option = options.addOption("Embargo target", "embargoTarget", arc)
-			.addValue("none", -1).off()
+		options.addOption("蜜月期", "honeymoon", arc).showTextBox();
+		options.addOption("繁荣度", "prosperity", arc).showTextBox();
+		options.addOption("所有权", "ownership", arc).showTextBox();
+		options.addOption("少数派", "minority", arc).showTextBox();
+		options.addOption("玩家少数派", "PCminority", arc).showTextBox();
+		options.addOption("需求系数", "demandFactor", arc).showTextBox();
+		options.addOption("禁运", "embargo", arc).showTextBox();
+		option = options.addOption("禁运目标", "embargoTarget", arc)
+			.addValue("无", -1).off()
 			.addValueList(compass).pulldown();
 		if (num !== 0) {
-			option.addValue("player", 0);
+			option.addValue("玩家", 0);
 		}
-		option = options.addOption("Influence target", "influenceTarget", arc)
-			.addValue("none", -1).off()
+		option = options.addOption("影响力目标", "influenceTarget", arc)
+			.addValue("无", -1).off()
 			.addValueList(compass).pulldown();
 		if (num !== 0) {
-			option.addValue("player", 0);
+			option.addValue("玩家", 0);
 		}
-		options.addOption("Influence bonus", "influenceBonus", arc).showTextBox();
-		options.addOption("Cyber economic", "CyberEconomic", arc).showTextBox();
-		option = options.addOption("Cyber economic target", "CyberEconomicTarget", arc)
-			.addValue("none", -1).off()
+		options.addOption("影响力加成", "influenceBonus", arc).showTextBox();
+		options.addOption("网络经济", "CyberEconomic", arc).showTextBox();
+		option = options.addOption("网络经济目标", "CyberEconomicTarget", arc)
+			.addValue("无", -1).off()
 			.addValueList(compass).pulldown();
 		if (num !== 0) {
-			option.addValue("player", 0);
+			option.addValue("玩家", 0);
 		}
-		options.addOption("Cyber reputation", "CyberReputation", arc).showTextBox();
-		option = options.addOption("Cyber reputation target", "CyberReputationTarget", arc)
-			.addValue("none", -1).off()
+		options.addOption("网络声望", "CyberReputation", arc).showTextBox();
+		option = options.addOption("网络声望目标", "CyberReputationTarget", arc)
+			.addValue("无", -1).off()
 			.addValueList(compass).pulldown();
 		if (num !== 0) {
-			option.addValue("player", 0);
+			option.addValue("玩家", 0);
 		}
 
 		const rivalArc = V.arcologies.find((a) => a.rival === 1);
 		if (arc.rival === 0 && rivalArc) {
-			options.addCustom(`抱歉，你在${rivalArc.name} already have a rival... 抱歉，你在${rivalArc.name}已经有一个竞争对手了`);
+			options.addCustom(`抱歉，你在${rivalArc.name}已经有了一个竞争对手。`);
 		} else {
-			options.addOption("Rival", "rival", arc)
-				.addValue("Yes", 1).on()
+			options.addOption("对手", "rival", arc)
+				.addValue("是", 1).on()
 				.addValue("不", 0).off();
 		}
 		if (arc.hasOwnProperty("childhoodFertilityInducedNCSResearch")) {
@@ -124,16 +124,16 @@ App.UI.Cheat.arcology = function(num) {
 		for (const FS of Object.keys(App.Data.FutureSociety.records)) {
 			if (arc.hasOwnProperty(FS)) {
 				option = options.addOption(App.Data.FutureSociety.records[FS].noun, FS, arc)
-					.addValue("Unset", null);
+					.addValue("未设置", null);
 				if (typeof arc[FS] === "number") {
 					option.showTextBox();
 				} else {
-					option.addValue("Set", 0);
+					option.addValue("设置", 0);
 				}
 
 				if (arc.hasOwnProperty(`${FS}Research`)) {
 					options.addOption(`${App.Data.FutureSociety.records[FS].noun} 研究`, `${FS}Research`, arc)
-						.addValue("Yes", 1).on()
+						.addValue("是", 1).on()
 						.addValue("不", 0).off();
 				}
 				if (num === 0) {
@@ -142,12 +142,12 @@ App.UI.Cheat.arcology = function(num) {
 					}
 				}
 				if (FS === "FSSupremacist") {
-					option = options.addOption(`Supremacist race`, `FSSupremacistRace`, arc);
+					option = options.addOption(`至上主义种族`, `FSSupremacistRace`, arc);
 					for (const [race, capRace] of App.Data.misc.filterRaces) {
 						option.addValue(capRace, race);
 					}
 				} else if (FS === "FSSubjugationist") {
-					option = options.addOption(`Subjugationist race`, `FSSubjugationistRace`, arc);
+					option = options.addOption(`奴役主义种族`, `FSSubjugationistRace`, arc);
 					for (const [race, capRace] of App.Data.misc.filterRaces) {
 						option.addValue(capRace, race);
 					}
@@ -166,7 +166,7 @@ App.UI.Cheat.arcology = function(num) {
  */
 App.UI.Cheat.arcologyPassage = function() {
 	const node = new DocumentFragment();
-	App.UI.DOM.appendNewElement("h2", node, "Cheating Edit Arcology");
+	App.UI.DOM.appendNewElement("h2", node, "作弊编辑生态建筑");
 
 	if (
 		(V.economy !== 100) ||
@@ -180,7 +180,7 @@ App.UI.Cheat.arcologyPassage = function() {
 		(V.plot !== 1)
 	) {
 		App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-			"Restore defaults",
+			"恢复默认设置",
 			App.Intro.arcDefault
 		));
 	}

@@ -6,10 +6,10 @@ App.PersonalLog = {
 		if (Dialog.isOpen()) {
 			Dialog.close();
 		}
-		Dialog.create("Personal Log", "personal-log-dialog");
+		Dialog.create("个人日志", "personal-log-dialog");
 		Dialog.append(`<p>你可以使用<a href="https://www.markdownguide.org/cheat-sheet/" target="_blank" rel="noopener noreferrer" class="link-external">Markdown</a>来编写你的条目。</p>`);
 		let logEditor = App.UI.DOM.makeElement("textarea", "", ["log-entry-editor"]);
-		logEditor.placeholder = "Add a new log entry";
+		logEditor.placeholder = "添加新的日志条目";
 		Dialog.append(logEditor);
 
 		Dialog.append(App.UI.DOM.makeElement("div", App.UI.DOM.link("保存", () => {

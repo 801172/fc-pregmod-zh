@@ -183,11 +183,11 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 					if (canDoAnal(slave) && canPenetrate(slave)) {
 						r.push(`自愿的，这正好适合${he}，因为${he}完全有能力从`);
 						if (slave.prostate > 0) {
-							r.push(`prostate stimulation`);
+							r.push(`前列腺刺激`);
 						} else {
-							r.push(`anal sex`);
+							r.push(`肛交`);
 						}
-						r.push(`在fuck某人肛门时。`);
+						r.push(`在操某人肛门时。`);
 						targetArcology.FSGenderRadicalist++;
 					} else {
 						r.push(`willing.`);
@@ -198,11 +198,11 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 					if (canDoAnal(slave) && canPenetrate(slave)) {
 						r.push(`自愿的，这正好适合${he}，因为${he}完全有能力从`);
 						if (slave.prostate > 0) {
-							r.push(`prostate stimulation`);
+							r.push(`前列腺刺激`);
 						} else {
-							r.push(`anal sex`);
+							r.push(`肛交`);
 						}
-						r.push(`在fuck某人肛门时。`);
+						r.push(`在操某人肛门时。`);
 						targetArcology.FSGenderFundamentalist--;
 					} else {
 						r.push(`willing.`);
@@ -278,7 +278,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 						r.push(`派对 ${girl}，${he} 再适合不过了，因为 ${he} 几乎不会拒绝和任何人亲热。`);
 						targetArcology.FSIntellectualDependency++;
 					} else {
-						r.push(`party ${girl}.`);
+						r.push(`派系 ${girl}.`);
 					}
 					targetArcology.FSIntellectualDependency += influence;
 				} else if (targetArcologyInfo.fsActive('FSSlaveProfessionalism')) {
@@ -287,7 +287,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 						r.push(`派对 ${girl}，${he} 再适合不过了，因为 ${he} 几乎不会拒绝和任何人亲热。`);
 						targetArcology.FSSlaveProfessionalism--;
 					} else {
-						r.push(`party ${girl}.`);
+						r.push(`派系 ${girl}.`);
 					}
 					targetArcology.FSSlaveProfessionalism -= influence;
 				}
@@ -513,7 +513,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 						} else {
 							r.push(`challenging`);
 						}
-						r.push(`sex in public.`);
+						r.push(`在公共场所发生性行为。`);
 					}
 					targetArcology.FSPhysicalIdealist += influence;
 				} else if (targetArcologyInfo.fsActive('FSHedonisticDecadence')) {
@@ -531,7 +531,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 						} else {
 							r.push(`challenging`);
 						}
-						r.push(`sex in public.`);
+						r.push(`在公共场所发生性行为。`);
 					}
 					targetArcology.FSHedonisticDecadence -= influence;
 				}
@@ -556,7 +556,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				if (targetArcologyInfo.fsActive('FSRepopulationFocus')) {
 					r.push(`${He}在那里通过向${his}表达对生育力旺盛的伴侣的欣赏来推进鼓励生育主义`);
 					if (slave.belly >= 10000) {
-						r.push(`figures, and by`);
+						r.push(`人物，以及通过`);
 						if (slave.bellyPreg >= 8000) {
 							r.push(`身怀六甲的${himself}。`);
 						} else {
@@ -570,7 +570,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				} else if (targetArcologyInfo.fsActive('FSRestart')) {
 					r.push(`${He} 借此挑战优生学，表现出 ${his} 对身材丰腴、生育力强的伴侣的欣赏，特别是那些未获得`);
 					if (slave.belly >= 10000) {
-						r.push(`society, and by`);
+						r.push(`社会，以及通过`);
 						if (slave.bellyPreg >= 8000) {
 							r.push(`自豪地展示${his}无痕的孕肚。`);
 						} else {
@@ -684,7 +684,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				if (targetArcologyInfo.fsActive('FSArabianRevivalist')) {
 					r.push(`${He}通过帮助公民改善其奴隶的性`);
 					if (slave.fetishKnown && (slave.fetish === Fetish.SADIST || slave.fetish === Fetish.DOM)) {
-						r.push(`技能，这正好是${he}的强项，因为${he}天生就占优势，而且最喜欢 fucking ${his} 的下等人。`);
+						r.push(`技能，这正好是${he}的强项，因为${he}天生就占优势，而且最喜欢操弄${his}的下等人。`);
 						targetArcology.FSArabianRevivalist++;
 					} else {
 						r.push(`skills.`);
@@ -890,13 +890,13 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 		let seed = 0;
 		const modScore = SlaveStatsChecker.modScore(slave);
 
-		r.push(`tries to maintain ${his} 潜在对象的网络，但未向任何人承诺一个位置，在 ${arcology.name}, since you already control`);
+		r.push(`试图维持 ${his} 潜在对象的网络，但未向任何人承诺一个位置，在 ${arcology.name}, 由于你已经控制`);
 		if (slavesLength > idleTarget) {
-			r.push(`more sex slaves than`);
+			r.push(`比...更多的性奴隶`);
 		} else {
-			r.push(`as many sex slaves as`);
+			r.push(`和...一样多的性奴隶`);
 		}
-		r.push(`${his} assigned goal.`);
+		r.push(`${his}被分配的目标。`);
 
 		seed -= (6 - (6 * slave.skill.entertainment / 100));
 		seed -= (3 - (3 * slave.face / 100));
@@ -913,23 +913,23 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 			if (slave.skill.entertainment >= 100) {
 				r.push(`${His} 对调情和交谈的熟练掌握持续引诱他们,`);
 				if (slave.face > 95) {
-					r.push(`and with ${his} nearly perfect face they instinctively trust ${him}.`);
+					r.push(`而且凭借${his}近乎完美的面容，他们本能地信任${him}。`);
 				} else {
-					r.push(`although ${he} might have done better still if ${he} were prettier.`);
+					r.push(`尽管如果${he}再漂亮些，${he}本可以做得更好。`);
 				}
 			} else {
-				r.push(`${He} uses what conversation skill ${he} 必须让他们对奴役保持兴趣,`);
+				r.push(`${He} 使用了什么对话技巧 ${he} 必须让他们对奴役保持兴趣,`);
 				if (slave.face > 40) {
 					r.push(`而能想到自己竟能与这样的美人同住一个屋檐下，这念头也让人心里舒坦。`);
 				} else {
-					r.push(`but ${his} face isn't attractive enough to hold their attention.`);
+					r.push(`但${his}的脸不够迷人，无法留住他们的注意力。`);
 				}
 			}
 		} else {
-			r.push(`Unfortunately ${he}'s just not smart enough to manage such a delicate balance and some potential slaves inevitably drift away.`);
+			r.push(`不幸的是，${he}不够聪明，无法维持如此微妙的平衡，一些潜在的奴隶不可避免地流失了。`);
 		}
 
-		r.push(`${He} uses ${his} extra time and <span class="cash">recruitment allowance</span> 本周参观生态建筑，并比平时更积极地在你的家族社交媒体账号上发帖, <span class="reputation inc">building up your reputation.</span>`);
+		r.push(`${He} 使用 ${his} 额外的时间和 <span class="cash">招募津贴</span> 本周参观生态建筑，并比平时更积极地在你的家族社交媒体账号上发帖, <span class="reputation inc">建立你的声誉</span>`);
 
 		/**
 		 * Conditional push:
@@ -945,7 +945,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				if (slave.skill.entertainment >= 100) {
 					pushEWM(`${His} 出众的容貌与天生的艺术才华令巨构城市惊叹，让许多人一见倾心。`);
 				} else if (slave.skill.entertainment > 60) {
-					pushEWM(`${His} good looks draw quite an audience; ${he} entertains them reasonably well.`);
+					pushEWM(`${His} 好看的外表吸引了不少人； ${he} 合理地取悦了他们。`);
 				} else if (slave.skill.entertainment > 30) {
 					pushEWM(`${His} 这张脸对某一类人群颇有吸引力，他们多半是在寻找性爱录像，而非优质娱乐内容。`);
 				}
@@ -964,16 +964,16 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				seed += slave.skill.entertainment / 30;
 			}
 		} else {
-			pushEWM(`不少人报名观看 ${his} feeds, but unsubscribe due to ${his} amateur presentation.`);
+			pushEWM(`不少人报名观看 ${his} 提供食物，但因 ${his} 业余的展示。`);
 		}
 		if (totalInt > 15) {
 			pushEWM(`${He} 对热门话题发表深思熟虑的评论。`);
 			seed += FSIntMod;
 		} else {
-			pushEWM(`${He} 缺乏构思深刻言论的智慧; a lot the time ${he} merely +1s what others have said.`);
+			pushEWM(`${He} 缺乏构思深刻言论的智慧；很多时候 ${he} 只是简单地+1了别人说过的话。`);
 		}
 		if (V.studio && slave.porn.viewerCount >= 10000 && slave.porn.prestige > 0) {
-			pushEWM(`${His} 来自弧庄色情作品的粉丝群大幅推高 ${his} followers count.`);
+			pushEWM(`${His} 来自弧庄色情作品的粉丝群大幅推高 ${his} 粉丝数量。`);
 			seed += slave.porn.prestige * 3;
 		}
 
@@ -997,15 +997,15 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSdefend++;
 				arcology.FSSupremacist += 0.01 * V.FSSingleSlaveRep * FSIntMod;
 				if (slave.race !== arcology.FSSupremacistRace) {
-					pushFS(`${He} patiently explains how ${slave.race} ${girl}s like ${himself} 受益于其正当的坚定引导 ${arcology.FSSupremacistRace} masters.`);
+					pushFS(`${He} 耐心地解释如何 ${slave.race} ${girl}s 像 ${himself} 受益于其正当的坚定引导 ${arcology.FSSupremacistRace} 大师。`);
 					arcology.FSSupremacist += 0.01 * V.FSSingleSlaveRep;
 				} else {
-					pushFS(`${He} makes the clear case for ${arcology.FSSupremacistRace} superiority, although as an enslaved ${slave.race} ${woman} ${his} words are a bit hollow.`);
+					pushFS(`${He}清楚地证明了${arcology.FSSupremacistRace}的优越性，不过身为被奴役的${slave.race}，${woman} ${his}的话显得有些空洞。`);
 				}
 			} else if (slave.race !== arcology.FSSupremacistRace) {
-				pushFS(`The dumb ${slave.race} bitch can't even repeat ${his} Supremacist indoctrination properly.`);
+				pushFS(`这个愚蠢的${slave.race}婊子连${his}至上主义的灌输内容都复述不好。`);
 			} else {
-				pushFS(`${He} flubs ${his} 台词糟糕到没人会相信 ${arcology.FSSupremacistRace} people make better leaders.`);
+				pushFS(`${He} 搞砸了 ${his} 台词糟糕到没人会相信 ${arcology.FSSupremacistRace} 人们成为更好的领导者。`);
 			}
 		}
 		if (arcologyInfo.fsActive('FSSubjugationist')) {
@@ -1014,32 +1014,32 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSdefend++;
 				arcology.FSSubjugationist += 0.01 * V.FSSingleSlaveRep * FSIntMod;
 				if (slave.race === arcology.FSSubjugationistRace) {
-					pushFS(`It's always a pleasure to hear ${addA(slave.race)} 奴隶承认了所有那些过失， ${his} 这类需要加以管教的。`);
+					pushFS(` 很高兴听到 ${addA(slave.race)} 奴隶承认了所有那些过失， ${his} 这类需要加以管教的。`);
 					arcology.FSSubjugationist += 0.01 * V.FSSingleSlaveRep;
 				}
 			} else if (slave.race !== arcology.FSSupremacistRace) {
-				pushFS(`The dumb ${slave.race} bitch can't even repeat ${his} Supremacist indoctrination properly.`);
+				pushFS(`这个愚蠢的${slave.race}婊子连${his}至上主义的灌输内容都复述不好。`);
 			} else {
-				pushFS(`${He} flubs ${his} 台词糟糕到没人会相信 ${arcology.FSSupremacistRace} people make better leaders.`);
+				pushFS(`${He} 搞砸了 ${his} 台词糟糕到没人会相信 ${arcology.FSSupremacistRace} 人们成为更好的领导者。`);
 			}
 		}
 		if (arcologyInfo.fsActive('FSGenderRadicalist')) {
 			if (slave.dick > 0 && (slave.balls < 1 || slave.boobs > 400)) {
 				if (slave.anus > 0 && canDoAnal(slave)) {
-					pushFS(`${His} 公开展示娘化伪娘用肛交能达到多强烈的高潮 — 每天在不同的室内阳台上 — draw plenty of attention.`);
+					pushFS(`${His} 公开展示娘化伪娘用肛交能达到多强烈的高潮 — 每天在不同的室内阳台上 — 吸引大量关注。`);
 					seed += 4;
 				} else {
 					pushFS(`${He} 通过欢快地炫耀吸引了一点注意 ${his}`);
 					if (slave.balls < 1) {
-						pushFS(`soft bitch-clit`);
+						pushFS(`软弱的贱内`);
 					} else {
-						pushFS(`intersex anatomy`);
+						pushFS(`双性人解剖结构`);
 					}
 					pushFS(`在你生态建筑的公共大道上,`);
 					if (!canDoAnal(slave)) {
-						pushFS(`since ${he} can't take it any further.`);
+						pushFS(`因为${he}已经无法再进一步了。`);
 					} else {
-						pushFS(`being careful not to risk ${his} virgin backdoor.`);
+						pushFS(`小心谨慎，不拿${his}的处女后庭冒险。`);
 					}
 					seed += 1;
 				}
@@ -1051,33 +1051,33 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 		} else if (arcologyInfo.fsActive('FSGenderFundamentalist')) {
 			if (slave.balls < 1 && slave.dick < 1 && slave.vagina >= 0) {
 				if (arcologyInfo.fsActive('FSRestart')) {
-					pushFS(`${He} posts plenty of seductive photos emphasizing ${his} feminine curves, including lewds showing off ${his} 天然阴道，为你提倡天然女性的运动带来更多关注。`);
+					pushFS(`${He} 发布大量具有诱惑力的照片，强调 ${his} 女性曲线，包括展示 ${his} 天然阴道，为你提倡天然女性的运动带来更多关注。`);
 					seed += 1;
 				} else if (slave.bellyPreg >= 1500 || App.Data.misc.fakeBellies.includes(slave.bellyAccessory)) {
 					if (slave.bellyPreg >= 1500) {
 						pushFS(`${He} 毫不羞耻地裸体直播产科健康检查，并承诺会一直播出类似画面，直到分娩时也照播不误。`);
 						seed += 4;
 					} else {
-						pushFS(`With some discreet editing, ${he} uploads fake ultrasounds to match ${his} 塑料孕肚，为你的生育宣传带来更多一点关注。`);
+						pushFS(` 通过一些隐秘的编辑， ${he} 上传伪造的超声波图像以匹配 ${his} 塑料孕肚，为你的生育宣传带来更多一点关注。`);
 						seed += 1;
 					}
 				} else if (slave.vagina >= 0) {
-					pushFS(`${He} posts plenty of seductive photos emphasizing ${his} feminine curves, including lewds showing off ${his} 天然阴道，为你提倡天然女性的运动带来更多关注。`);
+					pushFS(`${He} 发布大量具有诱惑力的照片，强调 ${his} 女性曲线，包括展示 ${his} 天然阴道，为你提倡天然女性的运动带来更多关注。`);
 				}
 				FSmatch++;
 				arcology.FSGenderFundamentalist += 0.01 * V.FSSingleSlaveRep;
 			} else if (slave.balls < 1 && slave.dick < 1) { // null - no vagina and also no dick or balls
-				pushFS(`${He} tries to post photos emphasizing ${his} feminine curves, although ${his} attempts to tastefully conceal ${his} 缺少女性生殖器会被一些观众注意到。`);
+				pushFS(`${He} 尝试发布强调 ${his} 女性曲线的照片，尽管 ${his} 努力得体地遮掩 ${his} 缺少女性生殖器会被一些观众注意到。`);
 			} else { // masculine - has dick or balls
-				pushFS(`关于女性在家中天然顺从主人这一话题，你的招募者若能……会更有说服力 ${he} didn't keep readjusting ${his} junk.`);
+				pushFS(`关于女性在家中天然顺从主人这一话题，你的招募者若能……会更有说服力 ${he} 没有不断调整 ${his} 垃圾。`);
 			}
 		}
 		if (arcologyInfo.fsActive('FSPaternalist')) {
 			if (slave.devotion + slave.trust > 150 || slave.relationship === -3) {
 				if (slave.intelligenceImplant >= 15) {
-					pushFS(`All week ${he} shares original poetry in which ${his} love for you shines `);
+					pushFS(`整整一周，${he}都在分享原创诗歌，诗中${his}对你的爱闪耀着`);
 					if (slave.health.condition > 40) {
-						pushFS(`through, and ${his} 健康的身体在每次现场亮相中都光彩照人。`);
+						pushFS(`通过，以及 ${his} 健康的身体在每次现场亮相中都光彩照人。`);
 						seed += 1;
 					} else {
 						pushFS(`through.`);
@@ -1085,12 +1085,12 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 					seed += 1;
 					arcology.FSPaternalist += 0.02 * V.FSSingleSlaveRep;
 				} else {
-					pushFS(`尽管 ${he} clearly adores ${his} ${getWrittenTitle(slave)},`);
+					pushFS(`尽管 ${he} 明显喜爱 ${his} ${getWrittenTitle(slave)},`);
 					if (slave.health.condition > 40) {
-						pushFS(`with ${his} perfect health visibly manifesting your care,`);
+						pushFS(`${his}完美的健康状况明显体现出你的悉心照料，`);
 						seed += 1;
 					}
-					pushFS(`未受过教育的奴隶难以充分且有条理地表达 ${his} affection.`);
+					pushFS(`未受过教育的奴隶难以充分且有条理地表达 ${his} 情感。`);
 					arcology.FSPaternalist += 0.01 * V.FSSingleSlaveRep;
 				}
 				seed += 1;
@@ -1102,19 +1102,19 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 			if (totalInt > 50) {
 				pushFS(`通常情况下，你会惩罚表现出独立思考的奴隶，但当 ${slave.slaveName}`);
 				if (modScore.total > 15 || (modScore.piercing > 8 && modScore.tat > 5)) {
-					pushFS(`goes public in all ${his} 用花哨浮华、改装堆砌的荣光，捍卫奴隶主随意处置其财产的法律权利, ${he}'s earned a brief reprieve.`);
+					pushFS(`在所有方面公开 ${his} 用花哨浮华、改装堆砌的荣光，捍卫奴隶主随意处置其财产的法律权利, ${he}'s 获得了一次短暂的宽恕。`);
 					seed += 1;
 					FSmatch++;
 					arcology.FSDegradationist += 0.01 * V.FSSingleSlaveRep;
 				} else {
-					pushFS(`捍卫所有者随心所欲使用其财产的权利, ${he}'s earned some consideration: perhaps you could "reward" ${him} 再加上一个额外的穿孔或一个放荡的新纹身。`);
+					pushFS(`捍卫所有者随心所欲使用其财产的权利, ${he}'s 获得了一些考虑：也许你可以 "奖励" ${him} 再加上一个额外的穿孔或一个放荡的新纹身。`);
 				}
 				seed += 1;
 				FSdefend++;
 				arcology.FSDegradationist += 0.01 * V.FSSingleSlaveRep * FSIntMod;
 			} else {
 				if (modScore.total > 15 || (modScore.piercing > 8 && modScore.tat > 5)) {
-					pushFS(`Just the sight of ${slave.slaveName}'s provocatively decorated body entices ${his} online "friends" to share multiple scenarios for raping ${him}, 虽然这份荣誉浪费在这个愚蠢的肉便器身上。`);
+					pushFS(`仅仅是看到 ${slave.slaveName}'s 引人注目的装饰身体诱惑 ${his} 通过在线 "朋友" 分享多个强奸场景 ${him}, 虽然这份荣誉浪费在这个愚蠢的肉便器身上。`);
 					seed += 1;
 					FSmatch++;
 					arcology.FSDegradationist += 0.01 * V.FSSingleSlaveRep;
@@ -1141,10 +1141,10 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				seed += 1;
 			} else if (slave.energy > 95) {
 				if (totalInt < -50) {
-					pushFS(`${His} 这一周都在生态建筑里漫无目的地游荡，令任何能与之共度时光的人欣喜不已 ${him} with ${his} simple ways.`);
+					pushFS(`${His} 这一周都在生态建筑里漫无目的地游荡，令任何能与之共度时光的人欣喜不已 ${him} 与 ${his} 简单的方法。`);
 					seed += 3;
 				} else {
-					pushFS(`${He} 展现出赤裸的欲望，但缺少无脑美人常见的其他特质，妨碍了 ${his} efforts.`);
+					pushFS(`${He} 展现出赤裸的欲望，但缺少无脑美人常见的其他特质，妨碍了 ${his} 努力。`);
 				}
 				seed += 1;
 				FSmatch++;
@@ -1157,19 +1157,19 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				if (totalInt > 50) {
 					if (totalInt > 95) {
 						if (slave.skill.entertainment + slave.skill.whoring + slave.skill.oral + slave.skill.anal + slave.skill.vaginal + slave.skill.penetrative >= 400) {
-							pushFS(`Each week ${he} hosts ${his} 自己的研讨会，演示新颖刺激的性技巧，其中有些甚至是 ${his} own creation.`);
+							pushFS(` 每周 ${he} 主持 ${his} 自己的研讨会，演示新颖刺激的性技巧，其中有些甚至是 ${his} 自己的作品。`);
 							seed += 1;
 						} else {
-							pushFS(`${He} uses ${his} 聪明的头脑，用来展示一个奴隶真正能做到什么，但 ${he} 缺乏实用技能，能做到的终究有限。`);
+							pushFS(`${He} 使用 ${his} 聪明的头脑，用来展示一个奴隶真正能做到什么，但 ${he} 缺乏实用技能，能做到的终究有限。`);
 						}
 						seed += 2;
 						FSdefend++;
 						arcology.FSSlaveProfessionalism += 0.01 * V.FSSingleSlaveRep * FSIntMod;
 					} else if (slave.skill.entertainment + slave.skill.whoring + slave.skill.oral + slave.skill.anal + slave.skill.vaginal + slave.skill.penetrative >= 400) {
-						pushFS(`${He} participates in a weekly article showcasing skills every slave needs. However, only being able to recite learned information limits ${him}.`);
+						pushFS(`${He}参与每周一篇展示每个奴隶所需技能的文章。然而，只能背诵学到的信息限制了${him}。`);
 						seed += 1;
 					} else {
-						pushFS(`${He} attempts to be a sexual trendsetter, but is neither smart nor skilled enough to achieve anything of interest.`);
+						pushFS(`${He}试图成为性方面的潮流引领者，但既不够聪明也不够熟练，无法取得任何引人注目的成果。`);
 					}
 					seed += 1;
 					FSmatch++;
@@ -1178,7 +1178,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 					pushFS(`${He} 不够聪明，解释不了职业奴隶究竟是什么，也说不清它与受过训练的奴隶有何区别。`);
 				}
 			} else {
-				pushFS(`${His} inability to speak ${V.language} properly makes ${him} a relatively poor spokes${woman} for trained slaves.`);
+				pushFS(`${His}不能正确说${V.language}，这让${him}成为受过训练的奴隶中相对较差的代言${woman}。`);
 			}
 		}
 		if (arcologyInfo.fsActive('FSBodyPurist')) {
@@ -1186,7 +1186,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				if (slave.boobsImplant === 0 && slave.buttImplant === 0 && slave.waist >= -95) {
 					pushFS(`${He} 在本周发布的一组可爱而富有艺术感的色情照片画廊中展现出纯粹的性感，呈现了每一分天然的 ${V.showInches === 2 ? `inch` : `centimeter`} of ${his} 身体。`);
 				} else if (slave.boobsImplant === 0 && slave.buttImplant === 0) {
-					pushFS(`本周的软色情写真令人赏心悦目: only ${his} unnatural waistline mars ${his} 美，而这很难怪罪到模特身上。`);
+					pushFS(`本周的软色情写真令人赏心悦目: only ${his} 不自然的腰线破坏了 ${his} 美，而这很难怪罪到模特身上。`);
 				} else {
 					pushFS(`${His} 无瑕的肌肤在本周的色情摄影棚图集中闪耀着艺术光彩，但……的形状 ${his} 曲线明显过于人工化。`);
 				}
@@ -1203,9 +1203,9 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSmatch++;
 				arcology.FSBodyPurist += 0.01 * V.FSSingleSlaveRep;
 			} else if (slave.boobsImplant === 0 && slave.buttImplant === 0 && slave.waist >= -95) {
-				pushFS(`${His} 最近的写真集勉强能看: you can hardly see the ${woman} beneath ${his} blatant body art.`);
+				pushFS(`${His} 最近的写真集勉强能看: you can hardly see the ${woman} beneath ${his} 明显的纹身。`);
 			} else {
-				pushFS(`${He} is burdened by the knowledge that ${his} 大幅改动不符合你对纯净的理想，而且导致未能出席预定的拍摄。`);
+				pushFS(`${He} 被知道 ${his} 大幅改动不符合你对纯净的理想，而且导致未能出席预定的拍摄。`);
 			}
 		} else if (arcologyInfo.fsActive('FSTransformationFetishist')) {
 			if (slave.boobsImplant > 0 && slave.buttImplant > 0 && slave.lipsImplant > 0) {
@@ -1214,11 +1214,11 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 					seed += 4;
 				} else {
 					if (V.seeExtreme === 1) {
-						pushFS(`${His} 增强的身体固然有其吸引力，但当你回顾本周的宣传总结时，你开始怀疑是否 ${he} could be still more extremely <span style="italic">transformed<span>.`);
+						pushFS(`${His} 增强的身体固然有其吸引力，但当你回顾本周的宣传总结时，你开始怀疑是否 ${he} 可能还会更加极端地<span style="italic">transformed<span>。`);
 					} else if (slave.vagina > -1 && slave.dick > 0) {
-						pushFS(`${His} 特殊的身体在本周的宣传巡游中脱颖而出; and if ${his} 扶她肉棒要是能长到超出自然尺寸，那才真能起到宣传作用 ${his} improved state.`);
+						pushFS(`${His} 特殊的身体在本周的宣传巡游中脱颖而出; and if ${his} 扶她肉棒要是能长到超出自然尺寸，那才真能起到宣传作用 ${his} 改善的状态。`);
 					} else if (V.seeDicks > 0) {
-						pushFS(`${He} 在本周生态建筑企业的宣传活动中看起来很棒，总是摆姿势炫耀 ${his} enhancements. Now if only there were something to graft on that would take ${him} beyond implants to genuine <span style="italic">transformation<span>.`);
+						pushFS(`${He} 在本周生态建筑企业的宣传活动中看起来很棒，总是摆姿势炫耀 ${his} 增强。现在只希望有什么东西可以嫁接上去，能够承受 ${him}超越植入物，实现真正的<span style="italic">转变<span>。`);
 					} else {
 						// game settings prohibit greater transformations
 						pushFS(`在生态建筑各处企业中，一系列精心策划的宣传活动巧妙地聚焦于……的美 ${his} 植入物。`);
@@ -1228,7 +1228,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSmatch++;
 				arcology.FSTransformationFetishist += 0.01 * V.FSSingleSlaveRep;
 			} else {
-				pushFS(`"Boobs, butts, and blowjobs": it's the plastic surgeon'的信条，而看待这一周's 的宣传片提醒你，你'你冷落了你的招募者's augmentations.`);
+				pushFS(`“胸部、臀部和口交”：这是整形外科医生的信条，而这一周的宣传片提醒你，你冷落了你的招募者的增强。`);
 			}
 		}
 		if (arcologyInfo.fsActive('FSYouthPreferentialist')) {
@@ -1238,7 +1238,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSmatch++;
 				arcology.FSYouthPreferentialist += 0.01 * V.FSSingleSlaveRep;
 			} else {
-				pushFS(`As an older slave, ${he} 没有足够的精力直播到深夜。`);
+				pushFS(`作为一名年长的奴隶，${he} 没有足够的精力直播到深夜。`);
 			}
 		} else if (arcologyInfo.fsActive('FSMaturityPreferentialist')) {
 			if (slave.actualAge >= 30) {
@@ -1247,21 +1247,21 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSmatch++;
 				arcology.FSMaturityPreferentialist += 0.01 * V.FSSingleSlaveRep;
 			} else {
-				pushFS(`${He} 在⟦0⟧中使用了太多年轻人的俚语，而且话题跳来跳去 ${his} video blogs, making them difficult for ${his} audience to follow.`);
+				pushFS(`${He} 在中使用了太多年轻人的俚语，而且话题跳来跳去 ${his}视频博客，使他们难以被${his}观众所跟随。`);
 			}
 		}
 		if (arcologyInfo.fsActive('FSPetiteAdmiration')) {
 			if (heightPass(slave)) {
-				pushFS(`${He} takes advantage of ${his} short stature to shock and amaze ${his} 通过在非同寻常的地方做爱来吸引粉丝。`);
+				pushFS(`${He} 利用了 ${his}利用矮小身材来震惊和惊艳${his} 通过在非同寻常的地方做爱来吸引粉丝。`);
 				seed += 4;
 				FSmatch++;
 				arcology.FSPetiteAdmiration += 0.01 * V.FSSingleSlaveRep;
 			} else {
-				pushFS(`当⟦0⟧时，很难凸显出身高差 ${he} stands as tall`);
+				pushFS(`当时，很难凸显出身高差 ${he}站得笔直`);
 				if (slave.height >= 185) {
-					pushFS(`as, or taller than,`);
+					pushFS(`比，或比…高`);
 				}
-				pushFS(`as most citizens.`);
+				pushFS(`和大多数市民一样高。`);
 			}
 		} else if (arcologyInfo.fsActive('FSStatuesqueGlorification')) {
 			if (heightPass(slave)) {
@@ -1275,7 +1275,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 		}
 		if (arcologyInfo.fsActive('FSRepopulationFocus')) {
 			if (slave.preg > slave.pregData.normalBirth / 1.33) {
-				pushFS(`${He} 习惯让公众抚摸并感受内部的动静 ${his} baby-filled belly.`);
+				pushFS(`${He} 习惯让公众抚摸并感受内部的动静 ${his}充满婴儿的腹部。`);
 				if (slave.pregType >= 30) {
 					seed += 5;
 				} else if (slave.pregType >= 10) {
@@ -1286,7 +1286,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSmatch++;
 				arcology.FSRepopulationFocus += 0.01 * V.FSSingleSlaveRep;
 			} else if (slave.preg > slave.pregData.normalBirth / 2) {
-				pushFS(`${He} 习惯让公众抚摸和享受 ${his} baby rounded belly.`);
+				pushFS(`${He} 习惯让公众抚摸和享受 ${his}圆润的婴儿腹部。`);
 				if (slave.pregType >= 30) {
 					seed += 4;
 				} else if (slave.pregType >= 10) {
@@ -1297,46 +1297,46 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSmatch++;
 				arcology.FSRepopulationFocus += 0.01 * V.FSSingleSlaveRep;
 			} else if (slave.counter.births > 0) {
-				pushFS(`Any time ${he} stars in an erotic photo shoot, ${he} 总是确保随后进行，希望是阳性的，妊娠测试——虽然 ${he} makes sure to hype up ${his} 观众报名成为那个让其怀孕的人 ${him} 显现出来，如果检测结果呈阴性的话。`);
+				pushFS(`任何时候 ${he}在情色写真拍摄中出现时，${he} 总是确保随后进行，希望是阳性的，妊娠测试——虽然 ${he}都会确保为 ${his} 观众报名成为那个让其怀孕的人 ${him} 显现出来，如果检测结果呈阴性的话。`);
 				seed += 1;
 				FSmatch++;
 				arcology.FSRepopulationFocus += 0.01 * V.FSSingleSlaveRep;
 			} else {
-				pushFS(`${His} efforts would have more impact if ${his} womb wasn't so empty. Disappointing to any who would want to see ${him} pregnant.`);
+				pushFS(`如果${his}的子宫不是这么空，${His}的努力本会更有影响力。这让任何想看到${him}怀孕的人都很失望。`);
 			}
 			if (totalInt > 50) {
 				pushFS(`${He} 足够聪明，不仅会重复你的人口复兴目标，还会加以拓展。`);
 				FSdefend++;
 				arcology.FSRepopulationFocus += 0.01 * V.FSSingleSlaveRep;
 			} else if (slave.counter.births > 3) {
-				pushFS(`${He} uses ${his} 利用自己作为母亲的经历作为筹码，说服处女相信做母亲很美好。`);
+				pushFS(`${He} 使用 ${his} 利用自己作为母亲的经历作为筹码，说服处女相信做母亲很美好。`);
 				FSdefend++;
 				arcology.FSRepopulationFocus += 0.01 * V.FSSingleSlaveRep;
 			} else {
-				pushFS(`Being both unintelligent and inexperienced, ${his} 试图强调怀孕的喜悦，只会显得像是一个喜欢大肚子的人，无论肚子因何而起。`);
+				pushFS(`由于既愚蠢又缺乏经验，${his} 试图强调怀孕的喜悦，只会显得像是一个喜欢大肚子的人，无论肚子因何而起。`);
 			}
 		} else if (arcologyInfo.fsActive('FSRestart')) {
 			if (slave.bellyPreg >= 1500 && slave.breedingMark === 1 && V.propOutcome === 1) {
-				pushFS(`${He} prominently displays ${his} 怀孕，以及其上烙下的、象征体内正孕育着更优秀孩子的印记 ${him}. ${His} audience is enamored by ${his} distinct status.`);
+				pushFS(`${He}显著地展示${his} 怀孕，以及其上烙下的、象征体内正孕育着更优秀孩子的印记 ${him}. ${His}观众被 ${his}独特的地位。`);
 				seed += 4;
 				FSmatch++;
 				arcology.FSRestart += 0.01 * V.FSSingleSlaveRep;
 			} else if (slave.breedingMark === 1 && V.propOutcome === 1) {
-				pushFS(`${He} prominently displays the mark branded over ${his} 子宫，但若下方没有怀孕的隆起曲线，效果也就有限。`);
+				pushFS(`${He}显著地展示烙印在 ${his} 子宫，但若下方没有怀孕的隆起曲线，效果也就有限。`);
 				seed += 1;
 			} else if (slave.bellyPreg < 100) {
 				if (slave.dick > 0 && slave.balls === 0) {
-					pushFS(`${He} 确保穿着紧身衣物来展示……的凸起 ${his} 阴茎，以及最值得注意的是其下没有睾丸，在所有 ${his} photo shoots.`);
+					pushFS(`${He} 确保穿着紧身衣物来展示……的凸起 ${his} 阴茎，以及最值得注意的是其下没有睾丸，在所有 ${his} 摄影拍摄。`);
 					seed += 4;
 					FSmatch++;
 					arcology.FSRestart += 0.01 * V.FSSingleSlaveRep;
 				} else if ((slave.ovaries === 0 && slave.mpreg === 0) || slave.preg < -1) {
-					pushFS(`${He} frequently livestreams massive orgies involving ${himself} 在中央，确保总是接着 ${his} negative pregnancy tests.`);
+					pushFS(`${He} 经常直播大规模的 orgy 涉及 ${himself} 在中央，确保总是接着 ${his} 阴性妊娠测试。`);
 					seed += 2;
 					FSmatch++;
 					arcology.FSRestart += 0.01 * V.FSSingleSlaveRep;
 				} else if (slave.chastityVagina || slave.chastityPenis) {
-					pushFS(`In all ${his} public appearances, ${his} 衣着的选择总是开裆的，让 ${his} 贞操装置成为唯一保护 ${his} modesty.`);
+					pushFS(`所有 ${his} 公共露面中， ${his} 衣着的选择总是开裆的，让 ${his} 贞操装置成为唯一保护 ${his} 谦虚。`);
 					seed += 1;
 					FSmatch++;
 					arcology.FSRestart += 0.01 * V.FSSingleSlaveRep;
@@ -1349,62 +1349,62 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 		}
 		if (arcologyInfo.fsActive('FSSlimnessEnthusiast')) {
 			if (slave.boobs < 500 && slave.butt < 3 && slave.weight <= 10 && slave.muscles <= 30) {
-				pushFS(`${His} trim body gives ${him} a cute, ${girl}-每张自拍都透着邻家般的性感，即便是在远高于他人家门的顶层公寓里拍的也是如此。`);
+				pushFS(`${His} 纤瘦的身材给予 ${him} 一个可爱，${girl}-每张自拍都透着邻家般的性感，即便是在远高于他人家门的顶层公寓里拍的也是如此。`);
 				seed += 4;
 				FSmatch++;
 				arcology.FSSlimnessEnthusiast += 0.01 * V.FSSingleSlaveRep;
 			} else {
-				pushFS(`${He} shares a lot of selfies of ${his} activities in your penthouse, but ${his} 丰满的身形往往会掩盖其中的细节。`);
+				pushFS(`${He} shares a lot of selfies of ${his} 在你的顶层公寓里的活动，但 ${his} 丰满的身形往往会掩盖其中的细节。`);
 			}
 		} else if (arcologyInfo.fsActive('FSAssetExpansionist')) {
 			if (slave.boobs > 2000 || slave.butt > 7 || slave.balls > 4 || slave.dick > 8) {
-				pushFS(`As the saying goes, "有料就摇起来，" and no one can doubt ${slave.slaveName} has it after a "citizen" posts an "unauthorized" wristcam video of ${his} 巨大的身段绕着钢管舞杆摆动。`);
+				pushFS(`俗话说，"有料就摇起来，"没有人会怀疑 ${slave.slaveName} has it after a "citizen" posts an "unauthorized" wristcam video of ${his} 巨大的身段绕着钢管舞杆摆动。`);
 				seed += 4;
 				FSmatch++;
 				arcology.FSAssetExpansionist += 0.01 * V.FSSingleSlaveRep;
 			} else {
-				pushFS(`Although ${he} tries hard, none of ${his} 这些部位吸引着真正的尺寸癖好者。`);
+				pushFS(`虽然 ${he} 努力了，但 ${his} 这些部位吸引着真正的尺寸癖好者。`);
 			}
 		}
 		if (arcologyInfo.fsActive('FSPastoralist')) {
 			if (V.dairy) {
 				if (App.Entity.facilities.dairy.employeesIDs().size > 0 && FSIntMod > ((V.dairyRestraintsSetting + 1) * 30) && V.dairyRestraintsSetting < 2) {
 					if (slave.lactation > 0) {
-						pushFS(`${He} schedules VR tours of ${V.dairyName} 为了推广你的放养实践与优质产品: the highlight each time is when ${he} hooks ${his} 自己的乳头接入挤奶器，并带来 ${himself} to orgasm.`);
+						pushFS(`${He} schedules VR tours of ${V.dairyName} 为了推广你的放养实践与优质产品：每次的亮点都是当 ${he}挂钩${his} 自己的乳头接入挤奶器，并带来 ${himself} 达到高潮。`);
 						seed += 1;
 						FSmatch++;
 					} else {
-						pushFS(`${He} narrates a virtual reality tour of ${V.dairyName}, 解释你的人道散养做法如何造就高品质产品。`);
+						pushFS(`${He}叙述一个虚拟现实之旅的${V.dairyName}, 解释你的人道散养做法如何造就高品质产品。`);
 					}
 					seed += 3;
 					FSdefend++;
 					arcology.FSPastoralist += 0.01 * V.FSSingleSlaveRep;
 				} else if (slave.lactation > 0) {
-					pushFS(`${His} VR 上传内容中包含一段短片，内容是 ${him} milking ${himself} in ${V.dairyName}; ${he} 直接喷进一个老式桶里，无视身后那些复杂的工业机器 ${him}.`);
+					pushFS(`${His} VR 上传内容中包含一段短片，内容是 ${him}挤奶${himself} in ${V.dairyName}; ${he} 直接喷进一个老式桶里，无视身后那些复杂的工业机器 ${him}.`);
 					seed += 1;
 					FSmatch++;
 				} else if (V.dairyRestraintsSetting >= 2) {
-					pushFS(`Your dairy is too heavily industrialized to promote socially.`);
+					pushFS(`你的乳业过于工业化，无法进行社交推广。`);
 				} else {
-					pushFS(`${He} ignores ${V.dairyName}, since ${he} 想不出任何推广它的点子。`);
+					pushFS(`${He}忽视${V.dairyName}, 自从 ${he} 想不出任何推广它的点子。`);
 				}
 			} else {
-				pushFS(`${He} can't really promote Pastoralist ideals when ${his} 主人甚至还没有承诺建造乳品厂。`);
+				pushFS(`${He}当…时无法真正推广游牧理想${his} 主人甚至还没有承诺建造乳品厂。`);
 			}
 		}
 		if (arcologyInfo.fsActive('FSPhysicalIdealist')) {
 			let pass = false;
 			if (slave.muscles >= 50 && arcology.FSPhysicalIdealistLaw === 0) {
-				pushFS(`${He} asks another slave to photo-document ${his} time in the gym this week: naked, of course, to show off ${his} 肌肉线条令人印象深刻，而在某些姿势下 ${he} 几乎像是在与器械做爱。`);
+				pushFS(`${He}让另一个奴隶拍照记录${his}本周在健身房的时间：当然是赤裸的，为了展示${his} 肌肉线条令人印象深刻，而在某些姿势下 ${he} 几乎像是在与器械做爱。`);
 				pass = true;
 			} else if (slave.muscles >= 20 && slave.muscles <= 50 && arcology.FSPhysicalIdealistLaw === 1) {
-				pushFS(`${He} asks another slave to photo-document ${his} time on the track this week: naked, of course, to show off ${his} 运动中的身体紧致完美。`);
+				pushFS(`${He}让另一个奴隶拍照记录${his}本周在跑道上的时间：当然是赤裸的，为了展示${his} 运动中的身体紧致完美。`);
 				pass = true;
 			} else if (slave.muscles > 40 && slave.health.condition > 80) {
-				pushFS(`${He} asks another slave to photo-document ${his} time in the gym this week: 当然赤身裸体，以展示自己多么 ${he} 保持着这么好的身材，在某些姿势下 ${he} 几乎像是在与器械做爱。`);
+				pushFS(`${He}让另一个奴隶拍照记录${his}本周在健身房的时间：当然赤身裸体，以展示自己多么@${he} 保持着这么好的身材，在某些姿势下 ${he} 几乎像是在与器械做爱。`);
 				pass = true;
 			} else {
-				pushFS(`${He} tries documenting ${his} 锻炼计划，但实在无聊透顶，因为 ${he} 却没练出像样的肌肉来展示。`);
+				pushFS(`${He}尝试记录@${his} 锻炼计划，但实在无聊透顶，因为 ${he} 却没练出像样的肌肉来展示。`);
 			}
 			if (pass) {
 				seed += 4;
@@ -1413,23 +1413,23 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 			}
 		} else if (arcologyInfo.fsActive('FSHedonisticDecadence')) {
 			if (arcology.FSHedonisticDecadenceResearch === 1 && !arcologyInfo.fsActive('FSDegradationist')) {
-				pushFS(`每当 ${he} meets a prospect, ${he} 确保带上一些你特制的奴隶食物 ${him} to show them they won't miss much from their prior lives. It rarely fails to make an impact.`);
+				pushFS(`每当 ${he}遇到一位潜在客户，@${he} 确保带上一些你特制的奴隶食物 ${him}以向他们展示，他们不会太想念过去的生活。这几乎从不会没有影响。`);
 				seed += 2;
 				FSmatch++;
 			}
 			if (slave.weight > 95 || (slave.fetishStrength >= 95 && slave.weight > 10)) {
-				pushFS(`${He} frequently`);
+				pushFS(`${He}频繁地`);
 				if (slave.fetishStrength >= 95) {
-					pushFS(`makes public appearances where ${he} demonstrates the strength of ${his} 恋物癖，并邀请观众协助满足 ${his} desires.`);
+					pushFS(`参加公开活动，@${he}展示@的强度${his} 恋物癖，并邀请观众协助满足 ${his}的渴望。`);
 				} else {
-					pushFS(`livestreams ${himself} 放松并自慰，确保吸引注意力 ${his} lush curves and how comfortable ${his} life is.`);
+					pushFS(`直播 ${himself} 放松并自慰，确保吸引注意力 ${his}丰腴的曲线和舒适感 ${his}生活是。`);
 				}
 				seed += 2;
 				FSmatch++;
 				arcology.FSHedonisticDecadence += 0.01 * V.FSSingleSlaveRep;
 			}
 			if (slave.weight > 10 && slave.health.condition > 80) {
-				pushFS(`尽管 ${his} weight, ${he} 几乎洋溢着健康与快乐，有助于缓解人们对奴隶在你统治下所享受的过度生活方式的潜在担忧。`);
+				pushFS(`尽管 ${his}重量，${he} 几乎洋溢着健康与快乐，有助于缓解人们对奴隶在你统治下所享受的过度生活方式的潜在担忧。`);
 				seed += 2;
 				FSdefend++;
 			}
@@ -1439,26 +1439,26 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 			if (totalInt > 15 && (slave.devotion > 95 || slave.trust > 95)) {
 				if (arcology.FSChattelReligionistLaw2 !== 1) {
 					if (ChattelReligionistClothingPass(slave.clothes)) {
-						pushFS(`Clad in ${his} holy garb, ${slave.slaveName} 向中庭布道，有力地诉诸新道德，其中 ${his} 对你启示的绝对信仰显而易见。`);
+						pushFS(`身着 ${his}圣洁的衣袍，${slave.slaveName} 向中庭布道，有力地诉诸新道德，其中 ${his} 对你启示的绝对信仰显而易见。`);
 						seed += 2;
 					} else if (arcologyInfo.fsActive('FSNeoImperialist') && slave.clothes === "a tight Imperial bodysuit") {
-						pushFS(`${He} 以伪宗教的方式雄辩地论述等级制度与高贵血统的重要性，身着 ${his} form-fitting bodysuit; 大多数听众的目光落在 ${his} tightly-outlined chest and how ${his} 乳头在电子紧身衣下明显凸起，你那印在坚硬乳突上的纹章比言语更具说服力。`);
+						pushFS(`${He} 以伪宗教的方式雄辩地论述等级制度与高贵血统的重要性，身着 ${his}贴身的连体衣；大多数听众的目光落在 ${his}轮廓分明的胸部和${his} 乳头在电子紧身衣下明显凸起，你那印在坚硬乳突上的纹章比言语更具说服力。`);
 						seed += 1;
 					} else if (arcologyInfo.fsActive('FSNeoImperialist') && slave.clothes === "Imperial Plate") {
-						pushFS(`${He} 发表了一番冗长的演讲，以伪宗教的方式论述等级制度与高贵血统的重要性，宣扬贵族统治的神圣权利，同时以 ${his} ultra-heavy Imperial plate.`);
+						pushFS(`${He} 发表了一番冗长的演讲，以伪宗教的方式论述等级制度与高贵血统的重要性，宣扬贵族统治的神圣权利，同时以 ${his}超重型帝国装甲。`);
 						seed += 1;
 					} else if (arcologyInfo.fsActive('FSRomanRevivalist') && slave.clothes === "a toga") {
 						pushFS(`${He} 在中庭布道，发表了一篇充满力量与信仰的演讲，支持新的国教及其先知皇帝——诸神的后裔。`);
 						seed += 1;
 					} else {
-						pushFS(`${He} 走向中庭，发表一场有力的、基于信仰的呼吁，号召所有人加入新的道德秩序，不过有一位冷嘲热讽的旁观者发出嘘声 ${him} about ${his} style of dress.`);
+						pushFS(`${He} 走向中庭，发表一场有力的、基于信仰的呼吁，号召所有人加入新的道德秩序，不过有一位冷嘲热讽的旁观者发出嘘声 ${him}关于${his}着装风格。`);
 					}
 				} else {
 					if (clothes.exposure > 3) {
-						pushFS(`${He} 几乎一丝不挂地在中庭布道，身上只有上帝赐予他的东西。 ${His} 对你启示的绝对信仰是毋庸置疑的，而且 ${he} wins many converts.`);
+						pushFS(`${He} 几乎一丝不挂地在中庭布道，身上只有上帝赐予他的东西。 ${His} 对你启示的绝对信仰是毋庸置疑的，而且 ${he}赢得许多皈依者。`);
 						seed += 2;
 					} else if (ChattelReligionistClothingPass(slave.clothes)) {
-						pushFS(`Clad in ${his} holy garb (which leaves ${him} attractively exposed), ${slave.slaveName} 向中庭布道，有力地诉诸新道德，其中 ${his} 对你启示的绝对信仰显而易见。`);
+						pushFS(`身着 ${his}神圣的服饰（露出${him}诱人的部位），${slave.slaveName} 向中庭布道，有力地诉诸新道德，其中 ${his} 对你启示的绝对信仰显而易见。`);
 						seed += 1;
 					} else {
 						// no free pass for any other clothing if you're going the Holy Nudist route, sorry
@@ -1493,7 +1493,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 					FSmatch++;
 					arcology.FSRomanRevivalist += 0.02 * V.FSSingleSlaveRep;
 				} else if (slave.face > 10) {
-					pushFS(`${His} 雕像般的美貌恰如其分地颂扬了重生的永恒之城的光辉，但 ${he} still lacks the edge of <span style="italic">bloodthirstiness</span> 这让这里的生活如此激动人心。`);
+					pushFS(`${His} 雕像般的美貌恰如其分地颂扬了重生的永恒之城的光辉，但 ${he}仍然缺乏<span style="italic">bloodthirstiness</span>的锋芒，这使这里的生活如此激动人心。`);
 				} else if (slave.counter.pitKills > 0) {
 					pushFS(`尽管 ${his} 角斗士战斗的历史是高尚的，当与 ${his} 质朴无华相融合时，它既会吸引嗜血之徒，也同样会令胆小者心生畏惧。`);
 				} else {
@@ -1501,35 +1501,35 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				}
 				seed += 1;
 			} else {
-				pushFS(`Dressed as ${he} 身穿蛮族服饰，新罗马的公民会无视 ${him}.`);
+				pushFS(`装扮成@${he} 身穿蛮族服饰，新罗马的公民会无视 ${him}.`);
 			}
 		} else if (arcologyInfo.fsActive('FSNeoImperialist')) {
 			if (slave.clothes === "a tight Imperial bodysuit") {
 				if (slave.face > 10 && slave.skill.entertainment >= 60) {
-					pushFS(`${He} thrills the watching audience with ${his} 容姿绝美、魅力非凡，表现得正像一个得体的帝国奴隶应有的样子——顺从、动人，且格外专注。`);
+					pushFS(`${He}令观看的观众感到兴奋的是@${his} 容姿绝美、魅力非凡，表现得正像一个得体的帝国奴隶应有的样子——顺从、动人，且格外专注。`);
 					seed += 5;
 					FSmatch++;
 					arcology.FSNeoImperialist += 0.02 * V.FSSingleSlaveRep;
 				} else if (slave.face > 10) {
-					pushFS(`${His} beauty captivates the watching audience, although ${he} 在实际与它们交谈时显得有些笨拙、不优雅。`);
+					pushFS(`${His}的美丽吸引了观看的观众，尽管@${he} 在实际与它们交谈时显得有些笨拙、不优雅。`);
 				} else if (slave.skill.entertainment >= 60) {
 					pushFS(`尽管 ${he} 表现得像个完美的帝国奴隶，专注而顺从, ${his} 端正的五官也难以引来多少关注，尽管这只是表面功夫。`);
 				} else {
-					pushFS(`${He} 给人留下的印象既乏味又毫无吸引力; the emblazoned crest on ${his} 胸部似乎更像是这个口吃、相貌平平的奴隶身上的嘲讽标记。`);
+					pushFS(`${He}给人留下的印象既乏味又毫无吸引力；@上的镶有徽章的纹章@${his} 胸部似乎更像是这个口吃、相貌平平的奴隶身上的嘲讽标记。`);
 				}
 				seed += 1;
 			} else if (slave.clothes === "Imperial Plate") {
 				if (slave.counter.pitKills > 0) {
-					pushFS(`在 ${his} ultra-heavy Imperial Plate, ${he} mystifies and captivates the audience with ${his} 流传着他在竞技场中胜利与征服的传说，给人留下一位令人敬畏又略感恐惧的正统帝国骑士的印象。`);
+					pushFS(`在 ${his}超重型帝国板甲，@${he}以@的高科技特性迷惑并吸引了观众@${his} 流传着他在竞技场中胜利与征服的传说，给人留下一位令人敬畏又略感恐惧的正统帝国骑士的印象。`);
 					seed += 5;
 					FSmatch++;
 					arcology.FSNeoImperialist += 0.02 * V.FSSingleSlaveRep;
 				} else {
-					pushFS(`The high-tech nature of ${his} 帝国板甲及其极其厚重的装甲更多是吓跑潜在的新兵，而非吸引他们，尤其是在没有任何真正的英勇事迹可以讲给驻足倾听者的情况下。`);
+					pushFS(`的高科技特性@${his} 帝国板甲及其极其厚重的装甲更多是吓跑潜在的新兵，而非吸引他们，尤其是在没有任何真正的英勇事迹可以讲给驻足倾听者的情况下。`);
 				}
 				seed += 1;
 			} else {
-				pushFS(`Without clear markings to identify ${him} as an Imperial slave, ${his} 这些尝试对推广帝国社会收效甚微。`);
+				pushFS(`没有明确的标记来识别@${him}作为帝国奴隶，${his} 这些尝试对推广帝国社会收效甚微。`);
 			}
 		} else if (arcologyInfo.fsActive('FSEgyptianRevivalist')) {
 			if (totalRelatives(slave) > 0) {
@@ -1538,13 +1538,13 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 					const relationType = relativeTerm(slave, recruiterRelation);
 					if (slave.energy > 60 || slave.sexualQuirk === SexualQuirk.TEASE || slave.sexualQuirk === SexualQuirk.PERVERT) {
 						if (recruiterRelation.energy > 60 || recruiterRelation.sexualQuirk === SexualQuirk.TEASE || recruiterRelation.sexualQuirk === SexualQuirk.PERVERT) {
-							pushFS(`${slave.slaveName} and ${his} ${relationType} ${recruiterRelation.slaveName} 合作拍摄一系列短片广告，展示他们 `);
+							pushFS(`${slave.slaveName}和 ${his} ${relationType} ${recruiterRelation.slaveName} 合作拍摄一系列短片广告，展示他们 `);
 							if (canWalk(slave) || canWalk(recruiterRelation)) {
-								pushFS(`walking and`);
+								pushFS(`走路和`);
 							}
-							pushFS(`playing in your arcology's public spaces. A little `);
+							pushFS(`在你的生态建筑的公共空间里玩耍。一点 `);
 							if (hasAnyArms(slave) || hasAnyArms(recruiterRelation)) {
-								pushFS(`hand on the ass`);
+								pushFS(`手放在屁股上`);
 							} else {
 								pushFS(`cuddling`);
 							}
@@ -1555,15 +1555,15 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 						} else if (slave.relationshipTarget === recruiterRelation.ID) {
 							pushFS(`尽管他们的乱伦关系在这里并不受谴责, ${his} ${relationType} ${recruiterRelation.slaveName} 太害羞了，不敢在世人面前付诸行动。`);
 						} else {
-							pushFS(`The Ancient Egyptian sensibility of your arcology features slave incest, but your recruiter can't convince ${his} shy ${relationType} 为了宣传而配合。`);
+							pushFS(`你的摩天大楼建筑风格带有古埃及的特色，其中包含奴隶乱伦的元素，但你的招募人员无法说服 ${his} 害羞 ${relationType} 为了宣传而配合。`);
 						}
 					} else if (slave.relationshipTarget === recruiterRelation.ID) {
 						pushFS(`尽管 ${he} shares a properly incestuous relationship with ${his} ${relationType}, ${he} 太害羞了，不好意思在全世界的镜头前展示。`);
 					} else {
-						pushFS(`你的生态建筑的古埃及风格以奴隶乱伦为特色，但 ${he}'s太害羞了，连做做样子都不肯 ${his} ${relationType} for publicity.`);
+						pushFS(`你的生态建筑的古埃及风格以奴隶乱伦为特色，但 ${he}'s太害羞了，连做做样子都不肯 ${his} ${relationType}用于宣传。`);
 					}
 				} else {
-					pushFS(`One idea that comes up while brainstorming is to act out Ancient Egyptian incest with a family member, but all of them are confined and unavailable.`);
+					pushFS(`头脑风暴时冒出的一个想法是与一名家庭成员演绎古埃及乱伦，但他们都被关押着，无法参与。`);
 				}
 			} else {
 				pushFS(`你的埃及复兴主义最显著的特征之一，是对奴隶乱伦持开放乃至期待的态度，但 ${he} 在你的家庭中没有任何近亲同住。`);
@@ -1571,28 +1571,28 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 		} else if (arcologyInfo.fsActive('FSEdoRevivalist')) {
 			if (V.clubDecoration !== "standard" && App.Entity.facilities.club.employeesIDs().size > 1) {
 				if (getClubAdsBonus() >= 3) {
-					pushFS(`The candid, POV-style videos of ${slave.slaveName} 和你的常规荡妇一起跳舞、亲热、口交，在 ${V.clubName}'s ${V.clubDecoration} 氛围获得了大量好评。`);
+					pushFS(`的 candid, POV-style 视频${slave.slaveName} 和你的常规荡妇一起跳舞、亲热、口交，在 ${V.clubName}'s ${fsDecoCn(V.clubDecoration)} 氛围获得了大量好评。`);
 					seed += 6;
 					FSmatch++;
 					arcology.FSEdoRevivalist += 0.02 * V.FSSingleSlaveRep;
 				} else {
-					pushFS(`${He} enjoys ${himself} when ${he} films in ${V.clubName}, 但是那里的荡妇们获得的关注不足以让这次到访提升你的公众形象; 俱乐部可能需要更广泛的营销吸引力。`);
+					pushFS(`${He} 享受 ${himself} 当 ${he} 在 ${V.clubName}, 但是那里的荡妇们获得的关注不足以让这次到访提升你的公众形象; 俱乐部可能需要更广泛的营销吸引力。`);
 				}
 			} else if (V.club === 0) {
-				pushFS(`${He}'想将 ${his} 的个人档案与你的文化复兴结合起来，但那里'你的生态建筑里没有明确的地方可以集中 ${his} attention.`);
+				pushFS(`${He}'想将 ${his} 的个人档案与你的文化复兴结合起来，但那里'你的生态建筑里没有明确的地方可以集中 ${his} 注意力。`);
 			} else if (App.Entity.facilities.club.employeesIDs().size <= 1) {
-				pushFS(`${He} travels down to ${V.clubName} for some POV video footage, but ${he} 找不到足够可靠的舞伴。`);
+				pushFS(`${He} 旅行到 ${V.clubName} 拍摄一些第一视角的视频素材，但 ${he} 找不到足够可靠的舞伴。`);
 			} else {
-				pushFS(`${He} gets some hot POV-style footage when ${he} 在你的夜总会里拍摄，但其氛围毫无特别之处，与任何其他生态建筑中的任何其他酒吧都别无二致。`);
+				pushFS(`${He} 在 ... 时拍到了一些热辣的第一视角风格的视频素材${he} 在你的夜总会里拍摄，但其氛围毫无特别之处，与任何其他生态建筑中的任何其他酒吧都别无二致。`);
 			}
 		} else if (arcologyInfo.fsActive('FSArabianRevivalist')) {
 			if (V.masterSuiteDecoration === "Arabian Revivalist" && V.masterSuiteUpgradeLuxury > 0 && App.Utils.masterSuiteAverages().energy > 60) {
 				if (App.Entity.facilities.masterSuite.employeesIDs().size >= 3) {
-					pushFS(`An exposé that "拉开窗帘" 关于你精心打造的主卧室，在几名后宫奴隶拖着 ${him} into`);
+					pushFS(`一篇名为"拉开窗帘"的报道，揭露了你精心打造的主卧室，几名后宫奴隶拖着 ${him} 进入`);
 					if (V.masterSuiteUpgradeLuxury === 1) {
-						pushFS(`four-way action with their ${properMaster()}`);
+						pushFS(`与他们的${properMaster()}进行四人同时性行为`);
 					} else {
-						pushFS(`a fuckpit daisy chain`);
+						pushFS(`一个粪坑雏菊链`);
 					}
 					pushFS(`另一个则接手了拍摄。`);
 					seed += 6;
@@ -1605,18 +1605,18 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				// covers if suite is not built as well
 				pushFS(`${He} 想要描绘你豪华卧室的奢靡颓废，但现实与复兴派梦想中旧日奢华后宫相比却显得寒酸破旧。`);
 			} else if (V.masterSuiteDecoration !== "Arabian Revivalist") {
-				pushFS(`${He} thinks that "Pulling Back the Curtain" 可以成为一个曝光报道的好标题é 关于你奢华卧室的，但事实证明那里并没有用阿拉伯风格的帷幔装饰。`);
+				pushFS(`${He}认为"Pulling Back the Curtain"可以成为一篇关于你奢华卧室的曝光报道的好标题，但事实证明那里并没有用阿拉伯风格的帷幔装饰。`);
 			} else {
-				pushFS(`${He} 制作了一段关于你精致主卧套间的短视频随笔，但期间并没有发生任何性事 ${he} films.`);
+				pushFS(`${He} 制作了一段关于你精致主卧套间的短视频随笔，但期间并没有发生任何性事 ${he} 影片。`);
 			}
 		} else if (arcologyInfo.fsActive('FSChineseRevivalist')) {
 			if (totalInt > 15 && V.HeadGirlID !== 0 && V.BodyguardID !== 0 && V.HGSuite > 0) {
 				if ((S.HeadGirl.skill.entertainment / 30) + (S.HeadGirl.intelligenceImplant / 10) + S.HeadGirl.prestige >= 4) {
 					if (S.Bodyguard.prestige >= 1) {
-						pushFS(`${He} 恭敬地记录了由首席女仆打理你帝国宫廷事务的情形 ${S.HeadGirl.slaveName} and Bodyguard ${S.Bodyguard.slaveName}. 这篇文章解释了中国复兴派礼仪中的若干要点，新来的奴隶或造访禁忌顶层公寓的访客可能会在这些地方无意中出错。`);
+						pushFS(`${He} 恭敬地记录了由首席女仆打理你帝国宫廷事务的情形 ${S.HeadGirl.slaveName} 和保镖 ${S.Bodyguard.slaveName}. 这篇文章解释了中国复兴派礼仪中的若干要点，新来的奴隶或造访禁忌顶层公寓的访客可能会在这些地方无意中出错。`);
 						FSmatch++;
 					} else {
-						pushFS(`${He} interviews your Head Girl about points of protocol and household administration for broadcast to the arcology. Your Bodyguard, ${S.Bodyguard.slaveName}, 不习惯出名，更愿意留在镜头之外。`);
+						pushFS(`${He} 采访你的女学生代表，关于礼仪和家庭管理的要点，以供在弧形建筑中播出。你的保镖，${S.Bodyguard.slaveName}, 不习惯出名，更愿意留在镜头之外。`);
 					}
 				} else if (S.HeadGirl.intelligenceImplant < 15) {
 					pushFS(`${He} 剪辑一部关于维系你家庭的复兴派礼仪的播出纪录片，并在此过程中发现由于女仆长缺乏正规教育而出现的虽小却恼人的疏漏。`);
@@ -1627,16 +1627,16 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				FSdefend++;
 				arcology.FSChineseRevivalist += 0.03 * V.FSSingleSlaveRep;
 			} else if (V.HeadGirlID === 0 || V.BodyguardID === 0) {
-				pushFS(`${He} can't document the benefits of your Imperial Chinese administration because of unfilled posts in its leadership.`);
+				pushFS(`${He}无法记录您的中华帝国式行政管理带来的益处，因为其领导层存在职位空缺。`);
 			} else if (totalInt <= 15) {
-				pushFS(`Your household is a well-run model for the arcology at large, but your recruiter doesn't completely understand its intricate Revivalist protocols and can't explain it for the masses.`);
+				pushFS(`您的家族管理有方，是整个生态建筑群的典范，但您的招募者并不完全理解其中繁复的复兴派礼仪，无法向大众解释清楚。`);
 			} else {
 				pushFS(`${He} 从不考虑推广你家的复兴主义规程，因为你不够重视你的女班长，不愿给予相应礼遇 ${him} 一座位于你围墙内的独立公寓。`);
 			}
 		} else if (arcologyInfo.fsActive('FSAztecRevivalist')) {
 			if (arcologyInfo.fsActive('FSPaternalist')) {
 				if (slave.health.condition >= 80 && slave.bellyPreg < 1500 && slave.trust + slave.devotion >= 175) {
-					pushFS(`${He} 允许自愿的公众成员 <span class="health dec">spill ${his} blood</span> in tribute to the gods.`);
+					pushFS(`${He} 允许自愿的公众成员 <span class="health dec">spill ${his}血</span>，以向诸神献祭。`);
 					healthDamage(slave, 2);
 					FSmatch++;
 					seed += 5;
@@ -1644,25 +1644,25 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 				} else if (slave.trust + slave.devotion < 175) {
 					pushFS(`${He} 愿意参与放血，但公众觉得这不可信。`);
 				} else if (slave.bellyPreg >= 1500) {
-					pushFS(`${He} is willing to take part in bloodletting, but the public absolutely refuses to do such a thing to a pregnant ${girl}.`);
+					pushFS(`${He}愿意参与放血，但公众绝对拒绝对怀孕的${girl}做这种事。`);
 				} else {
 					pushFS(`${He} 愿意参与放血，但公众认为强求一个身体并非绝对健康的人这样做是不对的。`);
 				}
 			} else {
 				if (slave.health.condition >= -20 && slave.trust + slave.devotion >= 175) {
-					pushFS(`${He} practices public displays of <span class="health dec">bloodletting,</span> both on ${himself} and those willing, impressing onlookers with ${his} devotion to the gods.`);
+					pushFS(`${He}公开表演<span class="health dec">放血</span>，对象既包括${himself}，也包括自愿者，以${his}对诸神的虔诚让围观者印象深刻。`);
 					healthDamage(slave, 2);
 					FSmatch++;
 					seed += 5;
 					arcology.FSAztecRevivalist += 0.02 * V.FSSingleSlaveRep;
 				} else if (slave.trust + slave.devotion < 175) {
-					pushFS(`${He} 愿意参与放血，但你没有理由信任 ${him} with the tools required.`);
+					pushFS(`${He} 愿意参与放血，但你没有理由信任 ${him} 并配备所需的工具。`);
 				} else {
-					pushFS(`${He} is willing to take part in bloodletting, but you can't allow ${him} to do so in ${his} poor health.`);
+					pushFS(`${He}愿意参与放血，但您不能允许${him}在${his}健康状况不佳时这样做。`);
 				}
 			}
 			if (totalInt > 15) {
-				pushFS(`${He} puts ${his} mind to work as ${he} 与市民一同向各位神明祈祷。`);
+				pushFS(`${He} 放置 ${his} 意识到需要以...方式工作 ${he} 与市民一同向各位神明祈祷。`);
 				FSdefend++;
 				seed += 1;
 			} else {
@@ -1698,26 +1698,26 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 			} else if (!App.Entity.facilities.servantsQuarters.established) {
 				pushFS(`${He} 如果没有一批仆人来招待任何潜在的访客，推销南方好客之道这个点子总觉得不太对劲。`);
 			} else if (App.Entity.facilities.servantsQuarters.employeesIDs().size <= 1) {
-				pushFS(`${He} worries she might embarrass you if ${he} 无意中说漏了你的仆人有多么少。`);
+				pushFS(`${He} 担心如果...可能会让你尴尬 ${he} 无意中说漏了你的仆人有多么少。`);
 			} else {
-				pushFS(`${He} can't seem create anything entertaining enough that really sells the idea of your household.`);
+				pushFS(`${He}似乎无法创作出足够有趣、真正能宣传您家族理念的作品。`);
 			}
 		}
 
 		const pMod = App.SlaveAssignment.PartTime.efficiencyModifier(slave);
 		seed *= pMod;
 		if (pMod < 1) {
-			pushFS(`Some part of ${his} day is taken up by ${his} part-time job, making ${him} <span class="reputation dec">less effective.</span>`);
+			pushFS(`${his}每天的一部分时间被${his}的兼职工作占用，导致${him}<span class="reputation dec">效率下降。</span>`);
 		}
 
 		repX(Math.trunc(seed * 5), "futureSocieties", slave);
 
 		// the summary lines always show, regardless of showEWM
 		if (FSmatch > 0) {
-			r.push(`${His} 个人形象与你的社会理念相契合，成就你正在建设的未来 <span class="positive">more popular.</span>`);
+			r.push(`${His}个人形象与你的社会理念相契合，成就你正在建设的未来 <span class="positive">更受欢迎.</span>`);
 		}
 		if (FSdefend > 0) {
-			r.push(`${He} is able to smartly`);
+			r.push(`${He} 能够巧妙地`);
 			if (arcologyInfo.fsActive('FSPaternalist')) {
 				r.push(`answer`);
 			} else {
@@ -1725,7 +1725,7 @@ App.SlaveAssignment.recruitGirls = function recruitGirls(slave) {
 			}
 			r.push(`废奴主义者嘲讽你的生态城对`);
 			if (arcologyInfo.fsActive('FSPaternalist')) {
-				r.push(`contracted sex workers,`);
+				r.push(`与性工作者签约,`);
 			} else {
 				r.push(`chattel,`);
 			}

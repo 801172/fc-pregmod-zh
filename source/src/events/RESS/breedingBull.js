@@ -51,7 +51,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 		App.Events.addResponses(node, [
 			new App.Events.Result(`把${him}从你身上推开`, push),
 			new App.Events.Result(`等待逃跑的机会`, wait),
-			new App.Events.Result(`Call out for help`, help),
+			new App.Events.Result(`呼救`, help),
 			new App.Events.Result(`像个乖${girlP}一样承受`, good),
 			new App.Events.Result(`尽情享受吧`, enjoy),
 		]);
@@ -64,12 +64,12 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 				r.push(`你在${his}的压制下挣扎，设法把手臂扭脱出来。你抓住这头好色的公牛，毫不费力地把${him}从你身上掀开。${He}也许很强壮，但你可是`);
 				if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 					if (V.PC.title === 0) {
-						r.push(`a chiseled goddess.`);
+						r.push(`一位雕刻般的女神。`);
 					} else {
-						r.push(`a chiseled god.`);
+						r.push(`一位雕刻般的男神。`);
 					}
 				} else {
-					r.push(`far stronger.`);
+					r.push(`强大得多。`);
 				}
 				App.Events.addParagraph(frag, r);
 				App.Events.addResponses(frag, [
@@ -89,7 +89,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 				const outcome = tryKnockMeUp(V.PC, 100, 0, eventSlave);
 				App.Events.addParagraph(frag, r);
 				App.Events.addParagraph(frag, [
-					`You awaken some time later, your crotch extremely sore and your belly slightly bloated. Most of ${his} deposit has flowed back out of you, but you still feel a fair amount sloshing inside you. You sigh to yourself, knowing you have nobody to blame but yourself for this. ${He}'是一头配种公牛，而你是易受孕的 ${womanP}. ${He} only did what ${he} was conditioned for; 错在你无视了警示信号，没有采取适当的预防措施。`,
+					`你过了一段时间后醒来，下体非常疼痛，肚子也略微胀气。大部分${his}的精液已经从你体内流了出来，但你仍然能感觉到体内还残留着不少。你叹了口气，明白这一切只能怪你自己。${He}是一头配种公牛，而你是容易受孕的${womanP}。${He}只是做了${he}被训练去做的事情；错在你无视了警告信号，没有采取适当的预防措施。`,
 					outcome ? `尽管如此，你心中毫无疑问，<span class="lime">你怀孕了</span>，怀的是${his}的孩子。` : `不过，你心里几乎毫无疑问，你怀的是 ${his} 的孩子`
 				]);
 				seX(eventSlave, "penetrative", V.PC, "vaginal", 4);
@@ -110,7 +110,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 				if (eventSlave.anus === 0) {
 					r.push(`virgin`);
 				}
-				r.push(`ass and viciously fuck ${him} like ${he} intended to do to you. You savor the sight of your every thrust against ${his} prostate forcing spurts of precum out ${his} gigantic, throbbing erection. You pick up the pace as ${he} climaxes, soaking the sheets beneath ${him}; ${he}'s not getting out of this until you are satisfied. By the end of things, the master suite reeks of fresh cum and ${eventSlave.slaveName}'s抽搐的身体是……的中心 ${his} semen puddle. The sheets will definitely need a changing, you note, as ${his} 半勃起的肉棒抽动着，一股浓稠的精液喷射而出。`);
+				r.push(`用屁股狠狠地操 ${him}，就像${he}原本打算对你做的那样。你享受着每一次撞击${his}前列腺时，从${his}巨大、跳动的阴茎中喷出的预精。随着${he}达到高潮，浸湿了${him}身下的床单；${he}不会离开这里，直到你满意为止。最后，主套房里弥漫着新鲜精液的气味，而${eventSlave.slaveName}抽搐的身体……成了${his}精液水坑的中心。你注意到床单肯定需要更换了，因为${his}半硬的阴茎还在抽动，一股浓稠的精液喷射而出。`);
 				r.push(VCheck.Anal(eventSlave, 5));
 				return r;
 			}
@@ -153,7 +153,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 			} else {
 				r.push(`somebody`);
 			}
-			r.push(`to help you. You've seen ${eventSlave.slaveName} fuck before; ${he}'是个快枪手，只是为了得到 ${his} mate pregnant. You question if anyone is coming as ${his} 巨大的阴茎戳弄着你的胯部，急切地想找到隧道尽头的那颗卵。 ${He} 你意识到，对方连前戏的基本常识都不懂，而 ${he} drives ${his} cock deep into your`);
+			r.push(`为了帮助你。你之前见过${eventSlave.slaveName}fuck；${he}是个快枪手，只是为了得到${his} mate怀孕。你质疑是否有人会像${his}巨大的阴茎戳弄着你的胯部，急切地想找到隧道尽头的那颗卵。${He}你意识到，对方连前戏的基本常识都不懂，而${he} drives ${his} cock deep into your`);
 			if (V.PC.vagina === 0) {
 				r.push(`处女膜，<span class="virginity loss">在途中摧毁你的处女膜。</span>`);
 				V.PC.vagina++;
@@ -164,14 +164,14 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 			r.push(`那根巨棒撑开你可怜穴口的尺寸让你痛得呻吟，${he}一开始抽插，你就竭力忍住眼泪。${he}猛撞你的宫颈时，你在这里得不到任何快感；当${he}撞穿你最后一道防线时，你几乎忍不住尖叫。`);
 			if (S.Bodyguard) {
 				const {his2} = getPronouns(S.Bodyguard).appendSuffix("2");
-				r.push(`并被撞开，从你身上拉了下来 ${S.Bodyguard.slaveName}. After a quick tussle, the amorous cow is restrained and leaking cum on your floor. You sigh to yourself, knowing you have nobody to blame but yourself for this. ${He}'是一头配种公牛，而你是易受孕的 ${womanP}. ${He} only did what ${he} was conditioned for; 错在你无视了警示信号，没有采取适当的预防措施。 ${S.Bodyguard.slaveName} 对内部正在发生的针对你的侵犯明显感到不安 ${his2} defensive perimeter and <span class="devotion inc">vows</span> 不再让这种事发生。`);
+				r.push(`并被撞开，从你身上拉了下来 ${S.Bodyguard.slaveName}。After a quick tussle, the amorous cow is restrained and leaking cum on your floor。You sigh to yourself, knowing you have nobody to blame but yourself for this。${He}'是一头配种公牛，而你是易受孕的 ${womanP}。${He} only did what ${he} was conditioned for；错在你无视了警示信号，没有采取适当的预防措施。${S.Bodyguard.slaveName} 对内部正在发生的针对你的侵犯明显感到不安 ${his2} defensive perimeter and <span class="devotion inc">vows</span> 不再让这种事发生。`);
 				S.Bodyguard.devotion += 2;
 			} else if (S.Concubine && canWalk(S.Concubine)) {
-				r.push(`并被撞开，从你身上拉了下来 ${S.Concubine.slaveName}. After a violent struggle, the amorous cow is restrained and leaking cum on your floor. You sigh to yourself, knowing you have nobody to blame but yourself for this. ${He}'是一头配种公牛，而你是易受孕的 ${womanP}. ${He} only did what ${he} was conditioned for; 错在你无视了警示信号，没有采取适当的预防措施。 ${S.Concubine.slaveName} is <span class="trust dec">visibly shaken</span> by the assault and was <span class="health dec">badly beaten</span> 被那名肌肉发达的奴隶在打斗中`);
+				r.push(`并被撞开，从你身上拉了下来 ${S.Concubine.slaveName}。After a violent struggle, the amorous cow is restrained and leaking cum on your floor。You sigh to yourself, knowing you have nobody to blame but yourself for this。${He}'是一头配种公牛，而你是易受孕的 ${womanP}。${He} only did what ${he} was conditioned for；错在你无视了警示信号，没有采取适当的预防措施。${S.Concubine.slaveName} is <span class="trust dec">visibly shaken</span> by the assault and was <span class="health dec">badly beaten</span> 被那名肌肉发达的奴隶在打斗中`);
 				S.Concubine.trust -= 5;
 				healthDamage(S.Concubine, 40);
 			} else {
-				r.push(`并直接射入你裸露的子宫里。 ${He} backs off, possibly startled by the shouting, giving you the chance to slip away to safety. You sigh to yourself, knowing you have nobody to blame but yourself for this. ${He}'是一头配种公牛，而你是易受孕的 ${womanP}. ${He} only did what ${he} was conditioned for; the fault is on you for ignoring the warning signs and not taking the proper precautions. Still, ${he} 知道你处于受孕期便直奔目标; it would be wise to assume ${he}'s done ${his} job well.`);
+				r.push(`并直接射入你裸露的子宫里。${He} backs off, possibly startled by the shouting, giving you the chance to slip away to safety。You sigh to yourself, knowing you have nobody to blame but yourself for this。${He}'是一头配种公牛，而你是易受孕的 ${womanP}。${He} only did what ${he} was conditioned for；the fault is on you for ignoring the warning signs and not taking the proper precautions。Still, ${he} 知道你处于受孕期便直奔目标；it would be wise to assume ${he}'s done ${his} job well。`);
 				tryKnockMeUp(V.PC, 50, 0, eventSlave);
 				seX(eventSlave, "penetrative", V.PC, "vaginal");
 			}
@@ -182,7 +182,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 		function good(){
 			const frag = document.createDocumentFragment();
 			r = [];
-			r.push(`${He} is far stronger than you expected and has you trapped in a compromising position. You've seen ${eventSlave.slaveName} fuck before; ${he}'是个快枪手，只是为了得到 ${his} mate pregnant. You question what you are thinking as ${his} 巨大的阴茎戳弄着你的胯部，急切地想找到隧道尽头的那颗卵。 ${He} 你意识到，对方连前戏的基本常识都不懂，而 ${he} drives ${his} cock deep into your`);
+			r.push(`${He} 比你预想的要强大得多，将你置于一个尴尬的境地。你以前见过 ${eventSlave.slaveName} 那么做；${he} 是个快枪手，只是为了得到 ${his} 的 mate 怀孕。你质疑自己在想什么，当 ${his} 巨大的阴茎戳弄着你的胯部，急切地想要找到隧道尽头的那颗卵。${He} 你意识到，对方甚至不懂前戏的基本常识，而 ${he} drives ${his} cock 深深地插入你的`);
 			if (V.PC.vagina === 0) {
 				r.push(`处女膜，<span class="virginity loss">在途中摧毁你的处女膜。</span>`);
 				V.PC.vagina++;
@@ -192,7 +192,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 			r.push(`你因那根巨棒撑开你可怜穴口的尺寸而痛得呻吟，${he}一开始抽插，你就拼命忍住眼泪。${he}猛撞你的子宫颈，你在这里得不到任何快感；而当${he}撞穿你最后的防线，直接射进你裸露的子宫时，你几乎忍不住尖叫出来。`);
 			App.Events.addParagraph(frag, r);
 			r = [];
-			r.push(`你立刻意识到自己犯了个错误; you feel full already and ${he}'s still cumming. You watch in horror as your belly steadily swells with seed, unable to flow out thanks to your obstructed cunt. ${eventSlave.slaveName} grunts as ${he} pushes out the last of ${his} load before pulling out and releasing you. You try to get up, but the experience has left you drained, so you are left hoping that ${his} instincts tell ${him} ${he}'s done ${his} job. ${He} lowers ${his}`);
+			r.push(`你立刻意识到自己犯了个错误；you feel full already and ${he}'s still cumming. 你惊恐地看着自己的肚子逐渐膨胀，充满了种子，由于你的阴道被堵住，无法流出。${eventSlave.slaveName} 咆哮着，${he} 推出 ${his} 最后一次的负荷后，拔出并释放了你。你试图站起来，但这次经历让你筋疲力尽，所以你只能希望 ${his} 的本能告诉 ${him} ${he}'s done ${his} job. ${He} lowers ${his}`);
 			if (canSmell(eventSlave)) {
 				r.push(`把鼻子贴到你被侵犯的阴道上并嗅闻`);
 			} else {
@@ -210,7 +210,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 				} else {
 					r.push(`${He2}比划着表示${his2}歉意，并指了指被捆绑堵住嘴的${eventSlave.slaveName}，随后对${his2}你显而易见的状况表示担忧。`);
 				}
-				r.push(`You do your best to calm ${him2} down; 毕竟这都是你的错。 ${eventSlave.slaveName}'是一头配种公牛，而你是易受孕的 ${womanP}. ${He} only did what ${he} was conditioned for; 责任归咎于你，因为你忽视了警示信号，且未采取适当的预防措施。`);
+				r.push(`你尽力安抚 ${him2}；毕竟这都是你的错。${eventSlave.slaveName}' 是一头配种公牛，而你是易受孕的 ${womanP}. ${He} 只是做了 ${he} 被训练去做的事情；责任归咎于你，因为你忽视了警示信号，且未采取适当的预防措施。`);
 				if (outcome) {
 					r.push(`尽管如此，你心中毫无疑问，<span class="lime">你怀孕了</span>，怀的是${his}的孩子。`);
 				} else {
@@ -229,14 +229,14 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 				} else {
 					r.push(`${He2} 用手势表达${his2}歉意，并指向被捆绑且堵住嘴的${eventSlave.slaveName}，随后恳求你因${his2}作为你的守护者失职也惩罚${him2}。`);
 				}
-				r.push(`You do your best to calm ${him2} down; 毕竟这都是你的错。 ${eventSlave.slaveName}'是一头种牛，而你，一个能生育的 ${womanP}. ${He} only did what ${he} was conditioned for; 责任归咎于你，因为你忽视了警示信号，且未采取适当的预防措施。`);
+				r.push(`你尽力安抚 ${him2}；毕竟这都是你的错。${eventSlave.slaveName}' 是一头种牛，而你，一个能生育的 ${womanP}. ${He} 只是做了 ${he} 被训练去做的事情；责任归咎于你，因为你忽视了警示信号，且未采取适当的预防措施。`);
 				if (outcome) {
 					r.push(`尽管如此，你心中毫无疑问，<span class="lime">你怀孕了</span>，怀的是${his}的孩子。`);
 				} else {
 					r.push(`不过，你心里几乎毫无疑问，你怀的是 ${his} 的孩子。`);
 				}
 			} else {
-				r.push(`to ${eventSlave.slaveName} snoring beside you, ${his} massive cock soft and slightly drooling cum. Most of ${his} deposit has flowed back out of you, but you're still heavy with sperm. You sigh to yourself, knowing you have nobody to blame but yourself for this. ${He}'是一头配种公牛，而你是易受孕的 ${womanP}. ${He} only did what ${he} was conditioned for; 错在你无视了警示信号，没有采取适当的预防措施。`);
+				r.push(`躺在你旁边的${eventSlave.slaveName}打起了呼噜，${his}巨大的阴茎软了下来，略微流着精液。你体内的大部分${his}精液已经流回去了，但你仍然满身都是精子。你叹了口气，明白这一切只能怪你自己。${He}是一头配种公牛，而你是容易受孕的${womanP}。${He}只是做了${he}被训练去做的事；错在你无视了警告信号，没有采取适当的预防措施。`);
 				if (outcome) {
 					r.push(`尽管如此，你心中毫无疑问，<span class="lime">你怀孕了</span>，怀的是${his}的孩子。`);
 				} else {
@@ -261,7 +261,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 			r.push(`并立即开始猛烈撞击。你迫不及待地想要尽可能多地享受这一刻，几乎立刻就开始剧烈地扭动身体，同时大声地喊出你的愉悦与痛苦。奇迹般地，你的阴道适时地湿润起来，将不适感降到最低，并给予你在此状态下尽可能多的快感。房间里充满了粗暴的肉体撞击声，公牛完全占有了${his}头母牛，直到最后，${he}终于准备好将精液注入你体内，早已穿透了你的宫颈。${He}开始注入你的子宫，你因愉悦、痛苦和期待而颤抖和呻吟。`);
 			App.Events.addParagraph(frag, r);
 			r = [];
-			r.push(`痛苦让你的泪水从脸上流下，来自你的身体所经历的痛苦，来自你的怀孕愿望被如此突然和暴力地实现，以及你所感受到的愉悦。${eventSlave.slaveName}仍然在你体内射精，你微笑着感受到你的子宫因注入的精液而膨胀。${He}在${he}将最后一股精液注入你体内时，发出喘息和呼气声。`);
+			r.push(`痛苦让你的泪水从脸上滑落，身体承受着难以言喻的痛楚，你的怀孕愿望被如此突然、如此暴力地实现，而你却在其中感受到一种令人战栗的快感。${eventSlave.slaveName}仍在你的体内不断喷射着精液，你的子宫因大量精液的注入而剧烈扩张，你嘴角勾起一抹扭曲的微笑。${He}在${he}将最后一股滚烫的精液狠狠灌入你体内时，发出粗重的喘息声，每一次喷射都像是在撕裂你的身体，让你忍不住发出低沉的呻吟。`);
 			r.push(`你还不想放开${him}，于是将温柔的吻印在${his}唇上，勉强积攒起足够的力气，开始用你的小穴按摩${his}的阴茎。${eventSlave.slaveName}会意地再次开始猛撞你，而你用双唇热烈地吮吻${his}的嘴，放荡地大声呻吟，用哼声表达赞许。这样持续了一阵，直到${eventSlave.slaveName}将${himself}整根没入你体内，再次顶进你的子宫颈，把又一股精液灌进你的子宫。半小时前还像一场侵犯的事，如今已变成你和你的种牛之间凶猛的交媾；要是现在有人看见你们，甚至猜不到其实是你先挑起的。当${he}再次开始射精时，你终于昏了过去，疲惫却又沉醉其中，而${he}在你失去意识时，天知道又往你体内灌了多少股浓精。`);
 			App.Events.addParagraph(frag, r);
 			r = [];
@@ -274,7 +274,7 @@ App.Events.RESSBreedingBull = class RESSBreedingBull extends App.Events.BaseEven
 				r.push(`你深深地、满足地叹了口气，同时努力接受自己很可能怀上了${eventSlave.slaveName}的孩子这一事实。`);
 			}
 			r.push(`最终，睡意袭来，你休息了几个小时。`);
-			r.push(`当你醒来后，你依偎在那个毫无意识的性奴身边，透过几小时前粗暴撞击的迷雾，以及子宫内仍在晃动的精液，你努力让自己明白，你几乎被一个性玩具强奸了，而且你还享受了。至少，如果有人对你的孩子和${eventSlave.slaveName}的孩子有话说，你可以说，最终你对这次受孕给予了完全的同意，不管谁在上边。`);
+			r.push(`当你醒来后，你紧紧贴着那个毫无意识的畜生，脑袋还晕乎乎地残留着几小时前那场粗暴狂暴的撞击带来的眩晕，子宫里仍残留着那股黏稠的精液在来回晃荡，你努力让自己清醒过来，试图理解一个事实——你几乎被一个玩偶般的玩意儿强奸了，而且你竟然还享受了那种感觉。至少，如果有人对你的孩子和${eventSlave.slaveName}的孩子指手画脚，你可以说，最终你心甘情愿地接受了这次受孕，不管是谁在上面，你都毫不犹豫地给予了全部的同意。`);
 
 			seX(eventSlave, "penetrative", V.PC, "vaginal", 10);
 			App.Events.addParagraph(frag, r);

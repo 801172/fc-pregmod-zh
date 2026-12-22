@@ -35,12 +35,12 @@ App.Events.recFSPastoralistTwo = class recFSPastoralistTwo extends App.Events.Ba
 			his, he, him, woman, hers
 		} = getPronouns(slave);
 		const {say} = getEnunciation(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(
-			`这通电话来自一个公共信息亭，这通常表明电话另一端的人是一名决定选择奴役而非无家可归的流浪者。当情况并非如此时，你的惊讶是可以理解的；视频通话中的${woman}衣着端庄，所以${his}新近的处境一定发生得非常近。尽管如此，${he}请求被奴役，带着大多数人在最后自由时光中所经历的那种令人心酸的悲伤。`,
+			`这通电话来自一个公共信息亭，这通常表明电话另一端的人是一名决定选择奴役而非流落街头的流浪者。当你发现情况并非如此时，那种震惊是完全可以理解的；视频通话中的${woman}穿着得体，这说明${his}刚刚才陷入这种处境，时间不过短短片刻。然而，即便如此，${he}仍然恳求被奴役，眼中流露出的那种悲痛几乎要将人撕裂，仿佛他们正被剥去最后一丝自由的皮肉，鲜血从伤口中汩汩流出，伴随着绝望的呜咽和颤抖的身躯，仿佛他们早已沦为奴役的祭品，甘愿被鞭打、被羞辱、被彻底驯服。`,
 			Spoken(slave, `"我的孩子们都不在了，丈夫也离开了我，"`),
 			`${he}含泪${say}。`,
 			Spoken(slave, `"我知道我比大多数人年纪大，${(V.PC.title !== 0) ? "sir" : "ma'am"}。但是，"`),
@@ -55,8 +55,8 @@ App.Events.recFSPastoralistTwo = class recFSPastoralistTwo extends App.Events.Ba
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}
@@ -73,7 +73,7 @@ App.Events.recFSPastoralistTwo = class recFSPastoralistTwo extends App.Events.Ba
 
 		function sell() {
 			cashX(cost, "slaveTransfer");
-			return `${He} speaks to you as a free ${woman} while working through the enslavement process; perhaps ${he} hasn't quite grasped ${his} new role. Nonetheless, it seems as if a vast weight has been lifted from ${his} shoulders. It threatens to descend again when a purchaser's agent comes in to take ${him} away. ${He} begs to know where ${he}'s going, so you tell ${him} ${he}'……同意在奴隶奶牛场当一头奶牛。 ${He} 听到这个词时畏缩了一下，但你注意到 ${he}'会受到善待，即便被使用也很轻微，而且 ${he} 似乎为此振作了起来。`;
+			return `${He}以一个自由的${woman}身份与你交谈，同时处理奴役过程；也许${he}尚未完全理解${his}的新角色。无论如何，似乎有巨大的重担从${his}肩上卸了下来。当一位买家的代理人进来带走${him}时，这种重担似乎又要降临。${He}恳求知道${he}要去哪里，于是你告诉${him}${he}……同意在奴隶奶牛场当一头奶牛。${He}听到这个词时畏缩了一下，但你注意到${he}会受到善待，即使被使用也很轻微，而且${he}似乎为此振作了起来。`;
 		}
 	}
 };

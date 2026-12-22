@@ -10,7 +10,7 @@ App.Art.GenAI.AmputationPromptPart = class AmputationPromptPart extends App.Art.
 			} else if (this.helper.isPony()) {
 				parts.push(this.helper.lora("amputee_XL_pony", 0.75));
 			}
-			parts.push("截肢手臂、截肢腿、截肢肢体、截肢者、四肢截肢者");
+			parts.push("amputee arms, amputee legs, amputee limbs, amputee, quadruple amputee");
 		}
 		return parts;
 	}

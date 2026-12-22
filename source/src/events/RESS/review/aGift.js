@@ -133,7 +133,7 @@ App.Events.RESSAGift = class RESSAGift extends App.Events.BaseEvent {
 		} else {
 			r.push(`${his} 的头朝下对着 ${his} 的脚。`);
 		}
-		r.push(Spoken(eventSlave, `“我们一起休息的时候，另一个女孩 ${canSee(eventSlave) ? "showed" : "taught"} 我们怎么折东西。我想给你做点什么，而这是第一件还算拿得出手的。我本来只想悄悄把它放到你桌上。我——我现在觉得自己有点傻。”`));
+		r.push(Spoken(eventSlave, `“我们一起休息的时候，另一个女孩 ${canSee(eventSlave) ? "showed" : "taught"} 教我们怎么折东西。我想给你做点什么，而这是第一件还算拿得出手的。我本来只想偷偷把它放到你桌上，趁你没注意的时候。我——我现在觉得自己有点蠢，简直像个傻瓜。”`));
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
@@ -311,7 +311,7 @@ App.Events.RESSAGift = class RESSAGift extends App.Events.BaseEvent {
 								r.push(`<span class="pregnant">你怀上了 ${eventSlave} 的孩子。</span>`);
 							}
 						} else if (V.PC.belly >= 1500) {
-							r.push(Spoken(eventSlave, `"求求你，我可以一边 fucking 你一边玩弄你的怀孕吗，${Master}？"`));
+							r.push(Spoken(eventSlave, `求求你，我可以一边跟你做爱一边玩弄你的怀孕吗，${Master}？`));
 							r.push(`${His}的目光紧盯着你隆起的腹部。你可以让${him}`);
 							if (V.PC.vagina === 0) {
 								r.push(`<span class="virginity loss">刺穿你的处女膜</span>并`);

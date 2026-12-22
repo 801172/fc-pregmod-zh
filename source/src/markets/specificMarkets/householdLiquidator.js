@@ -1,4 +1,4 @@
-App.Markets["Household Liquidator"] = function() {
+App.Markets["家庭清仓者"] = function() {
 	V.market.introType = "liquidator";
 	V.market.newSlavesDone = 0;
 
@@ -17,7 +17,7 @@ App.Markets["Household Liquidator"] = function() {
 		const oppositeSex = (slave.genes !== GenerateChromosome());
 		App.UI.DOM.appendNewElement("p", el, `家庭清算人正在出售一对兄弟姐妹。你被允许查验这两名奴隶。`);
 
-		const relativeSlave = generateRelatedSlave(slave, "younger sibling", oppositeSex);
+		const relativeSlave = generateRelatedSlave(slave, "younger brother", oppositeSex);
 
 		newSlaves = prepSlaveSale(3.0, slave, relativeSlave);
 	} else if (jsRandom(1, 100) > 20) {
@@ -56,7 +56,7 @@ App.Markets["Household Liquidator"] = function() {
 		newSlaves = prepSlaveSale(4.0, slave, relativeSlave);
 	}
 
-	el.append(`The price is `);
+	el.append(`价格是@`);
 	el.append(App.UI.DOM.cashFormat(newSlaves.cost));
 	el.append(`.`);
 	if (V.slavesSeen > V.slaveMarketLimit) {
@@ -75,7 +75,7 @@ App.Markets["Household Liquidator"] = function() {
 					V.returnTo = "Buy Slaves";
 				},
 				[],
-				"Bulk Slave Intro"
+				"批量奴隶介绍"
 			)
 		);
 	} else {
@@ -93,7 +93,7 @@ App.Markets["Household Liquidator"] = function() {
 			"Market"
 		)
 	);
-	App.UI.DOM.appendNewElement("p", el, App.UI.MultipleInspect(newSlaves.slaves, true, "Household Liquidator", newSlaves.text));
+	App.UI.DOM.appendNewElement("p", el, App.UI.MultipleInspect(newSlaves.slaves, true, "家庭清仓者", newSlaves.text));
 
 	return el;
 
@@ -110,7 +110,7 @@ App.Markets["Household Liquidator"] = function() {
 			cost: 0
 		};
 		for (const slave of slaves) {
-			const complianceText = App.Desc.lawCompliance(slave, "Household Liquidator");
+			const complianceText = App.Desc.lawCompliance(slave, "家庭清仓者");
 			bundle.slaves.push(slave);
 			bundle.text.set(slave.ID, complianceText);
 		}

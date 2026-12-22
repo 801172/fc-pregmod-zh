@@ -8,7 +8,7 @@ App.UI.SlaveInteract.importSlaveFromJson = () => {
 				if (v) {
 					App.Verify.Utils.verificationError = false;
 					let div = App.UI.DOM.makeElement("div");
-					App.UI.DOM.appendNewElement("h4", div, "An error occurred!");
+					App.UI.DOM.appendNewElement("h4", div, "发生错误！");
 					let slave = App.UI.SlaveInteract.importSlaveFromString(v, div);
 					if (App.Verify.Utils.verificationError) {
 						el.append(div);

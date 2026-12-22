@@ -246,7 +246,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		}
 		// week-end reassignment (returning to previous job) can fuck up the subslave count if she's the only one...normally this should never happen
 		if (App.EndWeek.saVars.subSlaveRatio === 0) {
-			r.push(`${He}'s just returning to ${his} job, so ${he} 本周没怎么被使用。`);
+			r.push(`${He}'s just returning to ${his} 工作，所以 ${he} 本周没怎么被使用。`);
 			return;
 		}
 		const subSlaves = App.EndWeek.saVars.subSlaveMap.get(0) || [];
@@ -255,23 +255,23 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			if (load > 0.8) {
 				r.push(`既然有足够多的其他奴隶一同服侍你的奴隶群 ${him}, ${he} sees limited action.`);
 			} else if (load > 0.5) {
-				r.push(`随着 ${his} servicing sisters, ${his} workload is reasonable and ${he} isn't overworked.`);
+				r.push(`随着 ${his} 服务姐妹， ${his} 工作量合理且 ${he} 并未过度劳累。`);
 			} else if (load > 0.2) {
 				r.push(`而 ${he} 在服侍你的奴隶群时可能会有帮手, ${he} is <span class="health dec">被他们共同的需求所淹没。</span>`);
 				cumdumpHeavyUseDevotion(slave);
 			} else {
 				r.push(`自从`);
 				if (subSlaves.length === 1) {
-					r.push(`${he} is the only slave`);
+					r.push(`${he} 是唯一的奴隶`);
 				} else {
-					r.push(`there are so few other slaves`);
+					r.push(`其他奴隶太少了`);
 				}
-				r.push(`servicing your stock, ${he} is used to the <span class="health dec">point of exhaustion.</span>`);
+				r.push(`在服侍你的存货时，${he} 已经习惯了<span class="health dec">精疲力竭的状态。</span>`);
 				healthDamage(slave, 10);
 				if (V.seeStretching === 1 && App.EndWeek.saVars.averageDick > 5) {
 					if (canDoVaginal(slave) && slave.vagina.isBetween(0, 4)) {
 						if ((slave.vagina * 40) - (App.EndWeek.saVars.averageDick * 5) < random(1, 100)) {
-							r.push(`如此多的巨大阴茎在进出 ${his} pussy <span class="lime">loosen ${him} 起来。</span>`);
+							r.push(`如此多的巨大阴茎在进出 ${his} 小阴唇 <span class="lime">放松 ${him} 起来。</span>`);
 							slave.vagina++;
 							actX(slave, "vaginal", 3);
 						}
@@ -289,7 +289,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		} else {
 			r.push(`既然你需要释放的奴隶如此之少, ${he} sees little action.`);
 		}
-		// TODO: This needs some enhancement as currently cumDumps will have sex even if slaves aren't using them, and there's no tracking of who is actually fucking them.
+		// TODO: This needs some enhancement as currently cumDumps will have sex even if slaves aren't 使用他们，而那里's no tracking of who is actually fucking them.
 		// service the fraction of the eligible slave population that's not served by another subslave between 1 and 5 times per day
 		fuckCount = Math.ceil((random(7, 35) / App.EndWeek.saVars.subSlaveRatio) * healthPenalty(slave));
 		SimpleSexAct.Slave(slave, fuckCount);
@@ -319,7 +319,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		seX(domSlave, "anal", slave, "penetrative", penetrativeUse);
 		if (canPenetrate(slave) && tryKnockMeUp(domSlave, 30, 1, slave)) {
 			const {he2, his2} = getPronouns(domSlave).appendSuffix('2');
-			r.push(`With so many potent deposits into ${his2} 后庭肥沃，因此当 <span class="lime">${he2} ends up pregnant with ${subName}'s child.</span>`);
+			r.push(`拥有如此多的丰富矿藏，${his2} 后庭肥沃，因此当 <span class="lime">${he2} 结果怀孕了 ${subName}的孩子.</span>`);
 		}
 	}
 
@@ -329,11 +329,11 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 	 */
 	function stimulateSlaveProstate(slave, domSlave) {
 		const {he2, his2} = getPronouns(domSlave).appendSuffix('2');
-		r.push(`${domName} has ${his2} own private semen dispenser. ${domName} 有时会厌倦为了精液而卖力，所以 ${he2} spends the week`);
+		r.push(`${domName} has ${his2}拥有专属的精液分配器。${domName} 有时会厌倦为了精液而卖力，所以 ${he2}度过这一周`);
 		if (hasAnyArms(domSlave)) {
-			r.push(`stimulating poor ${subName}'s`);
+			r.push(`刺激贫穷的 ${subName} 的`);
 		} else {
-			r.push(`ordering ${subName} to stimulate ${his} own`);
+			r.push(`命令 ${subName} 去刺激 ${his} 自己`);
 		}
 		if (slave.prostate) {
 			r.push(`prostate`);
@@ -365,9 +365,9 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		const domFacility = App.Utils.jobForAssignment(domSlave.assignment)?.facility;
 		otherSubs = App.EndWeek.saVars.subSlaveMap.get(domSlave.ID)?.filter(id => id !== slave.ID) ?? [];
 
-		r.push(`is serving <strong>${domName}</strong> this week`);
+		r.push(`正在为<strong>服务${domName}</strong>本周`);
 		if (otherSubs.length > 1) {
-			r.push(`alongside ${otherSubs.length} other slaves`);
+			r.push(`与${otherSubs.length}名其他奴隶一同`);
 		} else if (otherSubs.length > 0) {
 			const otherSub = getSlave(otherSubs[0]);
 			if (otherSub) {
@@ -385,28 +385,28 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		if (!assignmentVisible(domSlave) && domFacility) {
 			r.push(`in ${domFacility.name}.`);
 		} else {
-			r.push(`in the penthouse.`);
+			r.push(`在顶层公寓里。`);
 		}
 		if (hasAnyLegs(domSlave) && !canMove(slave)) {
-			r.push(`自从 ${subName} cannot move, ${domName} has no trouble taking whatever ${he2} wants from ${him}.`);
+			r.push(`自从 ${subName}无法移动，${domName} has no trouble taking whatever ${he2} wants from ${him}.`);
 		} else if (isAmputee(domSlave)) {
-			r.push(`自从 ${he2} has no limbs, ${domName} 不得不额外费力地承受任何 ${he2} wants from ${subName}.`);
+			r.push(`自从 ${he2}没有四肢，${domName} 不得不额外费力地承受任何 ${he2} wants from ${subName}.`);
 		}
 
 		if (canPenetrate(domSlave)) {
 			if (slave.anus === 0 && canDoAnal(slave) && slave.vagina === 0 && canDoVaginal(slave)) {
-				r.push(`Of course, ${he2} respects ${subName}'的处女穴且不插入 ${him}.`);
+				r.push(`当然，${he2}尊重${subName}'的处女穴且不插入 ${him}.`);
 			} else if (slave.anus === 0 && canDoAnal(slave)) {
-				r.push(`Of course, ${he2} respects ${subName}'的肛门处女之身且不插入 ${him} there.`);
+				r.push(`当然，${he2}尊重${subName}'的肛门处女之身且不插入 ${him}在那里。`);
 			} else if (slave.vagina === 0 && canDoVaginal(slave)) {
-				r.push(`Of course, ${he2} respects ${subName}'s virginity and does not penetrate ${his} 小穴。`);
+				r.push(`当然，${he2}尊重${subName}的处女膜且没有插入${his} 小穴。`);
 			}
 		}
 
 		const hands = hasBothArms(slave) ? "hands" : "hand";
 		if (domSlave.energy <= 20 || (!onBedRest(V.PC, true) && ["ravish", "ravished"].includes(getPersonalAttentionType(slave.ID)))) { // Dom doesn't fuck sub if frigid or being ravished by Player
 			if (domSlave.energy <= 20) {
-				r.push(`${domName} is frigid,`);
+				r.push(`${domName}感到寒冷，`);
 			} else { // Ravaged
 				r.push(`${domName} 被你彻底蹂躏，`);
 			}
@@ -508,7 +508,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 						r.push(`原来 ${domName} <span class="lightcoral">真的很喜欢 ${his2} 的臀部被摸，</span> 所以`);
 						domSlave.fetishKnown = 1;
 					}
-					r.push(`${subName} finds ${himself}`);
+					r.push(`${subName}找到${himself}`);
 					if (!hasAnyArms(slave)) {
 						r.push(`massaging`);
 					} else {
@@ -551,7 +551,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				r.push(`原来 ${domName} <span class="lightcoral">真的很喜欢顺从，</span> 所以 ${he2} 告诉`);
 				domSlave.fetishKnown = 1;
 			}
-			r.push(`${subName} to fuck ${him2}; when ${subName} asks how, ${domName} tells ${him} to take charge.`);
+			r.push(`${subName}去操${him2}；当${subName}询问如何时，${domName}告诉${him}去掌控。`);
 			if (canPenetrate(slave)) {
 				penetrativeUse = random(9, 12);
 				if (isAmputee(slave)) {
@@ -608,7 +608,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					} else {
 						r.push(`${domName}发现${himself2}被压在${subName}无四肢的身体下，并且`);
 						if (domSlave.boobs >= 300) {
-							r.push(`${his2} ${domRace} tits`);
+							r.push(`${his2} ${domRace} 胸部`);
 						} else {
 							r.push(`${his2} ${nippleColor(domSlave)} 乳头`);
 						}
@@ -628,9 +628,9 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					} else {
 						r.push(`${domName} 发现 ${himself2} 被紧紧按进 ${his2} 的床单里，${his2}`);
 						if (domSlave.boobs >= 300) {
-							r.push(`${domRace} tits`);
+							r.push(`${domRace} 胸部`);
 						} else {
-							r.push(`${nippleColor(domSlave)} nipples`);
+							r.push(`${nippleColor(domSlave)}乳头`);
 						}
 						r.push(`被${subName}的${subRace}手指粗暴地摆弄。事后，${domName}对${his2}令人满意的上身大加亲吻。${domName} <span class="hotpink">享受着为期一周的持续顺从，</span> 尽管严格来说${he}是在被利用，${subName} <span class="hotpink">却并不介意这种乐趣。</span>`);
 						fuckCount = random(9, 12);
@@ -655,11 +655,11 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			}
 			r.push(`${subName}第一次意识到${he}这周会遭遇什么，是在${domName}于宿舍伏击${him}、从背后扑倒${him}并`);
 			if (isAmputee(slave)) {
-				r.push(`bursts out`);
+				r.push(`突然爆发`);
 				if (canTalk(domSlave)) {
 					r.push(`laughing`);
 				} else {
-					r.push(`in silent laughter`);
+					r.push(`沉默地大笑`);
 				}
 				r.push(`对${his}没有四肢就无法扶正${himself}的无能`);
 			} else {
@@ -709,25 +709,25 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		} else if (domSlave.fetishStrength > 60 && domSlave.fetish === Fetish.MASOCHIST && hasAnyLimbs(slave)) {
 			domSlaveUsedFetish = 1;
 			if (domFetishKnown) {
-				r.push(`${domName} loves pain,`);
+				r.push(`${domName}热爱痛苦，`);
 			} else {
 				r.push(`${domName}，结果发现，<span class="lightcoral">非常喜欢疼痛，</span>`);
 				domSlave.fetishKnown = 1;
 			}
 			r.push(`而${subName}第一次意识到${he}这周将要面对什么，是在${domName}的时候`);
 			if (canHold(domSlave)) {
-				r.push(`hands ${him}`);
+				r.push(`双手 ${him}`);
 			} else if (canTalk(domSlave)) {
 				r.push(`命令${him}拿起`);
 			} else {
-				r.push(`gestures at`);
+				r.push(`指向`);
 			}
 			if (domFetishKnown) {
-				r.push(`${his2} favorite`);
+				r.push(`${his2} 收藏`);
 			} else {
 				r.push(`a`);
 			}
-			r.push(`crop and implores ${subName} to punish ${him2}; ${domName} has been bad and ${subName} needs to teach ${him2} a lesson. ${subName} spends a long and <span class="trust inc">empowering</span> week learning new ways to <span class="health dec">inflict pain</span> on someone, not that the <span class="hotpink">thoroughly bruised ${domName} will complain.</span>`);
+			r.push(`耕种并恳求 ${subName} 以惩罚 ${him2}; ${domName} has been bad and ${subName} 需要教授 ${him2} 一个教训。 ${subName} spends a long and <span class="trust inc">empowering</span> week learning new ways to <span class="health dec">inflict pain</span> on someone, not that the <span class="hotpink">thoroughly bruised ${domName}</span>会抱怨。`);
 			slave.trust += 1;
 			healthDamage(domSlave, 3);
 			if (slave.need && slave.fetish === Fetish.SADIST) {
@@ -740,53 +740,53 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			domSlaveUsedFetish = 1;
 			if (domSlave.nipples === NippleShape.FUCKABLE && canPenetrate(slave)) {
 				if (domFetishKnown) {
-					r.push(`自从 ${domName} loves to have ${his2} nipples fucked,`);
+					r.push(`自从 ${domName} loves to have ${his2} 乳头被fuck,`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes having ${his2} nipples fucked,</span> so`);
+					r.push(`${domName}，事实证明，<span class="lightcoral">真的很喜欢${his2}的乳头被操，</span>所以`);
 					domSlave.fetishKnown = 1;
 				}
-				r.push(`${subName} spends the week getting to use ${his} dick for a change. ${subName}'s ${subRace} body thrusting into ${domName}'s supple ${domRace} breasts is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName}.</span>`);
+				r.push(`${subName}这一周难得地享用上了${his}的肉棒。${subName}那${subRace}的身体顶进${domName}柔软的${domRace}乳房，是${domName}享受${his2}快感时常见的景象。<span class="hotpink">${domName}很享受能够使用${subName}。</span>`);
 				penetrativeUse = random(9, 12);
 				seX(domSlave, "mammary", slave, "penetrative", penetrativeUse);
 			} else if (domSlave.lactation > 0) {
 				if (domFetishKnown) {
-					r.push(`自从 ${domName} loves giving milk,`);
+					r.push(`自从 ${domName}喜欢给人奶，`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes giving milk,</span> so`);
+					r.push(`${domName}，事实证明，<span class="lightcoral">真的很喜欢产奶，</span>所以`);
 					domSlave.fetishKnown = 1;
 				}
 				if (slave.devotion < -20) {
-					r.push(`${subName} finds ${himself} forced to nurse. ${He} 整周都在试图避免大口灌饮来自 ${domName}'s ${nippleColor(domSlave)} ${domRace} nipples with ${his} ${subRace} mouth, but ${domName} insists. <span class="hotpink">${domName} enjoys being able to force ${subName} to drink from ${him2}.</span>`);
+					r.push(`${subName}找到${himself}被迫哺乳。${He} 整周都在试图避免大口灌饮来自 ${domName}'s ${nippleColor(domSlave)} ${domRace}用乳头${his} ${subRace} 嘴巴，但 ${domName} 坚持。<span class="hotpink">${domName} 喜欢能够强迫 ${subName} 从 ${him2} 喝。</span>`);
 				} else if (slave.devotion <= 50) {
-					r.push(`${subName} finds ${himself} constantly nursing. ${He} 整周都顺从地喝着来自 ${domName}'s ${nippleColor(domSlave)} ${domRace} nipples with ${his} ${subRace} mouth, to ${domName}'s motherly satisfaction. <span class="hotpink">${domName} enjoys having ${subName} to drink from ${him2} whenever ${he2} feels overfull.</span>`);
+					r.push(`${subName}找到${himself} 不断地吮吸。 ${He} 整周都顺从地喝着来自 ${domName}'s ${nippleColor(domSlave)} ${domRace}用乳头${his} ${subRace} 嘴巴，以 ${domName} 母亲般的满足感。<span class="hotpink">${domName}享受与@${subName} 从 ${him2}每当@${he2}感到饱胀时。</span>`);
 				} else {
-					r.push(`${subName} constantly nurses from ${him2}. ${He} 整周都开心地喝着来自 ${domName}'s ${nippleColor(domSlave)} ${domRace} nipples with ${his} hungry ${subRace} mouth, to ${domName}'s motherly delight. <span class="hotpink">${domName} loves having ${subName} to feed and fill.</span>`);
+					r.push(`${subName} constantly nurses from ${him2}. ${He} 整周都开心地喝着来自 ${domName}'s ${nippleColor(domSlave)} ${domRace}用乳头${his}饥饿的@${subRace} 嘴巴，以 ${domName}'母性的喜悦。<span class="hotpink">${domName} 热爱 ${subName}去喂养和填满。</span>`);
 				}
 			} else {
 				if (domFetishKnown) {
-					r.push(`自从 ${domName} loves having ${his2} breasts attended to,`);
+					r.push(`自从 ${domName} 热爱 ${his2}乳房被照料，`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes having ${his2} breasts touched,</span> so`);
+					r.push(`${domName}，事实证明，<span class="lightcoral">真的很喜欢${his2}的乳房被抚摸，</span>所以`);
 					domSlave.fetishKnown = 1;
 				}
 				if (slave.devotion < -20) {
-					r.push(`${subName} finds ${himself} forced to`);
+					r.push(`${subName}发现${himself}被迫`);
 					if (!hasAnyArms(slave)) {
-						r.push(`nuzzle and suck.`);
+						r.push(`蹭蹭和吸吮。`);
 					} else {
 						r.push(`揉捏、按摩，甚至吮吸。`);
 					}
-					r.push(`${He} 这一周都在设法避免服侍 ${domName}'s ${domRace} breasts with ${his} ${subRace}`);
+					r.push(`${He} 这一周都在设法避免服侍 ${domName}'s ${domRace}用嘴唇轻吻着 ${his} ${subRace}`);
 					if (!hasAnyArms(slave)) {
 						r.push(`face,`);
 					} else {
 						r.push(`${hands},`);
 					}
-					r.push(`but ${domName} insists. <span class="hotpink">${domName} enjoys being able to force ${subName} to see to ${his2} tits.</span>`);
+					r.push(`但${domName}坚持如此。<span class="hotpink">${domName}很享受能够强迫${subName}去照料${his2}的胸部。</span>`);
 				} else if (slave.devotion <= 50) {
-					r.push(`${subName} finds ${himself}`);
+					r.push(`${subName}找到${himself}`);
 					if (!hasAnyArms(slave)) {
-						r.push(`nuzzling and sucking.`);
+						r.push(`蹭蹭和吸吮着。`);
 					} else {
 						r.push(`揉捏、按摩，甚至吮吸。`);
 					}
@@ -796,7 +796,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					} else {
 						r.push(`${hands},`);
 					}
-					r.push(`to ${domName}'s languorous pleasure. <span class="hotpink">${domName} enjoys having ${subName} to see to ${his2} tits.</span>`);
+					r.push(`令${domName}慵懒地愉悦。<span class="hotpink">${domName}喜欢有${subName}来照料${his2}的乳房。</span>`);
 				} else {
 					r.push(`${subName} 不知羞耻地娇惯 ${his2} 的乳房。${He} 这一周都专心地用 ${his} ${subRace} 按摩 ${domName} 的 ${domRace} 乳房`);
 					if (!hasAnyArms(slave)) {
@@ -804,7 +804,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					} else {
 						r.push(`${hands},`);
 					}
-					r.push(`sucking lovingly at ${his2} 乳头，并用乳液照料每一处，以及`);
+					r.push(`温柔地吸吮着 ${his2} 乳头，并用乳液照料每一处，以及`);
 					if (!hasAnyArms(slave)) {
 						r.push(`精油（${he} 没有手，只能尽力而为）。`);
 					} else {
@@ -812,11 +812,11 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					}
 					r.push(`他们睡在一起，以便${subName}能够`);
 					if (!hasAnyArms(slave)) {
-						r.push(`snuggle into ${his2} bust`);
+						r.push(`依偎进${his2}的胸部`);
 					} else {
-						r.push(`hold ${his2} boobs`);
+						r.push(`抱着${his2}的乳房`);
 					}
-					r.push(`as ${he} 入睡，有时会让两人都睡得更少，因为玩弄乳房会持续到深夜。 <span class="hotpink">${domName} enjoys having ${subName} to see to ${his2} tits.</span>`);
+					r.push(`as ${he}入睡，有时会让两人都睡得更少，因为玩弄乳房会持续到深夜。 <span class="hotpink">${domName}享受与@${subName}去照料 ${his2} 胸部.</span>`);
 				}
 			}
 			if (domSlave.lactation > 0) {
@@ -828,7 +828,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			seX(domSlave, "mammary", slave, "penetrative", oralUse);
 			if (slave.need && slave.fetish === Fetish.BOOBS) {
 				if (slave.fetishKnown) {
-					r.push(`${subName} 需要这种玩法才能真正获得性满足; this week,`);
+					r.push(`${subName} 需要这种玩法才能真正获得性满足; 这周,`);
 					if (slave.boobs < 400) {
 						r.push(`${his}生活中那些乳房形状的空缺被填补了。`);
 					} else {
@@ -841,26 +841,26 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			domSlaveUsedFetish = 1;
 			if (canAchieveErection(slave)) {
 				if (domFetishKnown) {
-					r.push(`自从 ${domName} loves cum, and ${subName} has a dick,`);
+					r.push(`自从 ${domName} 喜欢精液，且 ${subName} 有 penis,`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes cum,</span> and ${subName} has a dick, so`);
+					r.push(`原来，${domName}<span class="lightcoral">真的很喜欢精液，</span>而${subName}有鸡巴，所以`);
 					domSlave.fetishKnown = 1;
 				}
 				stimulateSlaveProstate(slave, domSlave);
-				r.push(`to force ${him} to climax so ${domName} can wrap ${his2} ${domRace} lips around ${subName}'s ${subRace} dickhead to suck down ${his} cum. <span class="hotpink">${domName} 喜欢随时有一个顺从的鸡巴供自己使唤。</span>`);
+				r.push(`去强迫 ${him}达到高潮，这样 ${domName}就可以缠绕${his2} ${domRace} 嘴唇围绕 ${subName}'s ${subRace} 脏话让对方吸下去 ${his} 精液。<span class="hotpink">${domName} 喜欢随时有一个顺从的鸡巴供自己使唤。</span>`);
 			} else if (slave.dick > 0 && !canAchieveErection(slave)) {
 				if (domFetishKnown) {
-					r.push(`自从 ${domName} loves cum, and ${subName} has a dick,`);
+					r.push(`自从 ${domName} 喜欢精液，且 ${subName} 有 penis,`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes cum,</span> and ${subName} has a dick, so`);
+					r.push(`原来，${domName}<span class="lightcoral">真的很喜欢精液，</span>而${subName}有鸡巴，所以`);
 					domSlave.fetishKnown = 1;
 				}
-				r.push(`${domName} has ${his2} 自己专属的精液分配器，尽管它相当疲软。 ${domName} 有时会厌倦为了精液而卖力，所以 ${he2} spends the week making ${subName} painstakingly bring ${his} flaccid dick almost to orgasm before ${domName} wraps ${his2} ${domRace} lips around ${subName}'s ${subRace} 软塌塌的龟头供人吮吸精液。 <span class="hotpink">${domName} 喜欢随时有一个顺从的鸡巴供自己使唤。</span>`);
+				r.push(`${domName} has ${his2} 自己专属的精液分配器，尽管它相当疲软。 ${domName} 有时会厌倦为了精液而卖力，所以 ${he2} 用一周的时间制作 ${subName} 费尽心机地带 ${his} 让疲软的鸡巴几乎达到高潮之前 ${domName} 包裹 ${his2} ${domRace} 嘴唇围绕 ${subName}'s ${subRace}软塌塌的龟头供人吮吸精液。<span class="hotpink">${domName} 喜欢随时有一个顺从的鸡巴供自己使唤。</span>`);
 			} else {
 				if (domFetishKnown) {
-					r.push(`自从 ${domName} loves cum, and ${subName} has balls,`);
+					r.push(`自从 ${domName} 喜欢精液，且 ${subName}有睾丸，`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes cum,</span> and ${subName} has balls, so`);
+					r.push(`原来，${domName}<span class="lightcoral">真的很喜欢精液，</span>而${subName}有睾丸，所以`);
 					domSlave.fetishKnown = 1;
 				}
 				stimulateSlaveProstate(slave, domSlave);
@@ -868,18 +868,18 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				if (slave.vagina >= 0) {
 					r.push(`urethra`);
 				} else {
-					r.push(`smooth crotch`);
+					r.push(`光滑的私处`);
 				}
-				r.push(`to catch ${his} cum. <span class="hotpink">${domName} enjoys having ${his2} little sperm fountain.</span>`);
+				r.push(`来接住${his}的精液。<span class="hotpink">${domName}喜欢有${his2}这个小小的精液喷泉。</span>`);
 			}
 			penetrativeUse = random(9, 12);
 			seX(domSlave, "oral", slave, "penetrative", penetrativeUse);
 		} else if (domSlave.fetishStrength > 60 && domSlave.fetish === Fetish.HUMILIATION && hasAnyLegs(slave)) {
 			domSlaveUsedFetish = 1;
 			if (domFetishKnown) {
-				r.push(`${domName} loves being degraded, and`);
+				r.push(`${domName}喜欢被贬低，而且`);
 			} else {
-				r.push(`${domName}, it turns out, <span class="lightcoral">really likes being degraded,</span> so`);
+				r.push(`原来，${domName}<span class="lightcoral">真的很喜欢被贬低，</span>所以`);
 				domSlave.fetishKnown = 1;
 			}
 			r.push(`${subName}首次意识到${he}这周将要面对什么，是在${domName}时`);
@@ -888,18 +888,18 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			} else {
 				r.push(`恳求带自己去食堂吃午饭`);
 			}
-			r.push(`and settles ${himself2}`);
+			r.push(`并且安顿在${himself2}身上，`);
 			if (hasBothLegs(slave)) {
-				r.push(`between ${subName}'s legs,`);
+				r.push(`在${subName}的腿之间，`);
 			} else {
-				r.push(`in ${subName}'s crotch,`);
+				r.push(`在 ${subName} 的裆部，`);
 			}
-			r.push(`before asking for ${his2} 将适量的份量装盘。 ${subName} struggles to eat`);
+			r.push(`在请求@${his2} 将适量的份量装盘。 ${subName}挣扎着吃`);
 			if (slave.dick > 0) {
 				if (slave.chastityPenis) {
 					r.push(`用急切的舌头探弄着周围的缝隙 ${his} 贞操锁试图收集每一滴奴隶食物。`);
 				} else {
-					r.push(`while ${his}`);
+					r.push(`同时${his}`);
 					if (slave.dick === 1) {
 						r.push(`tiny`);
 					} else if (slave.dick === 2) {
@@ -930,21 +930,21 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					}
 					r.push(`被舔干净，任何沾在上面的奴隶食物都不剩。`);
 					if (domSlave.skill.oral - ((slave.dick * 15) - 20) >= 0) {
-						r.push(`${subName} practically throws ${his} cup when ${domName} sucks the entire length of ${his} dick into ${his2} mouth${canPenetrateThroat(slave) ? `and down ${his2} throat` : ``}, and`);
+						r.push(`${subName}简直把${his}杯子扔了出去，因为${domName}把${his}整根鸡巴吸进了${his2}嘴里${canPenetrateThroat(slave) ? `and down ${his2} throat` : ``}, and`);
 					} else {
 						r.push(`当 ${domName} 用 ${his2} 双唇包裹住 ${his} 龟头时，${subName} 不禁颤抖起来，`);
 					}
-					r.push(`努力维持哪怕一丝镇定，同时 ${domName} works for ${his2} dessert.`);
+					r.push(`努力维持哪怕一丝镇定，同时 ${domName} 为...工作 ${his2} 甜点。`);
 					if (slave.ballType !== "sterile" && slave.balls > 0) {
 						r.push(`这种刺激不可避免地让 ${him} 达到临界点，`);
 						if (slave.vasectomy) {
 							r.push(`迫使 ${him} 猛地挺动，把 ${his} 的阴茎顶进 ${domName} 体内过深。`);
 						} else if (slave.balls >= 30 || slave.prostate > 2) {
-							r.push(`unleashing a massive spurt down ${domName}'s throat. ${domName} 干呕着向后退开，接下了剩下的 ${subName}'的精液洒在${his2}的脸和身体上。${domName}无法'甚至连掩盖发生的事都远远做不到 — just the way ${he2} likes it.`);
+							r.push(`在...喉咙里喷发出来。 ${domName}的喉咙。 ${domName} 干呕着向后退开，接下了剩下的 ${subName}'的精液洒在${his2}的脸和身体上。${domName}无法甚至无法掩盖发生的事情 —— 就像...喜欢的那样。${he2}喜欢它。`);
 						} else if (slave.balls >= 10) {
-							r.push(`filling ${domName}'s ${canPenetrateThroat(slave) ? `mouth and throat` : `mouth`} with such volume it sprays out ${his2} nose. ${domName} stands no chance of cleaning ${himself2} up without being seen — quite enjoyable, really.`);
+							r.push(`填充 ${domName}'s ${canPenetrateThroat(slave) ? `mouth and throat` : `mouth`} with such volume it sprays out ${his2} 鼻子。 ${domName} stands no chance of cleaning ${himself2}悄悄地潜行而过——真的很有趣，真的。`);
 						} else {
-							r.push(`giving ${domName} a cum chaser to ${his2} meal.`);
+							r.push(`给 ${domName} 一个射精追加剂来搭配 ${his2} 的餐食。`);
 						}
 					} else {
 						r.push(`但可惜，${subName} 的储精囊里没有什么能给 ${domName} 的，所以 ${his2} 的努力都是徒劳——而从某种意义上说，${he2} 反倒更喜欢这样。`);
@@ -953,52 +953,52 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				penetrativeUse = 7;
 				seX(domSlave, "oral", slave, "penetrative", penetrativeUse);
 			} else if (slave.scrotum > 0) {
-				r.push(`while ${his}`);
+				r.push(`同时${his}`);
 				if (slave.balls === 0) {
-					r.push(`empty ballsack is`);
+					r.push(`空荡荡的睾丸袋是`);
 				} else if (slave.balls === 1) {
-					r.push(`tiny balls are`);
+					r.push(`小小的睾丸是`);
 				} else if (slave.balls === 2) {
-					r.push(`small balls are`);
+					r.push(`小睾丸是`);
 				} else if (slave.balls === 3) {
-					r.push(`balls are`);
+					r.push(`睾丸是`);
 				} else if (slave.balls === 4) {
-					r.push(`big balls are`);
+					r.push(`大睾丸是`);
 				} else if (slave.balls === 5) {
-					r.push(`lemon-sized balls are`);
+					r.push(`柠檬大小的睾丸是`);
 				} else if (slave.balls < 9) {
-					r.push(`fist-sized balls are`);
+					r.push(`拳头大小的睾丸是`);
 				} else if (slave.balls < 14) {
-					r.push(`softball-sized balls are`);
+					r.push(`棒球大小的睾丸是`);
 				} else if (slave.balls < 30) {
-					r.push(`melon-sized balls are`);
+					r.push(`西瓜大小的睾丸是`);
 				} else {
-					r.push(`${his} hypertrophied balls are`);
+					r.push(`${his} 巨大的睾丸是`);
 				}
 				r.push(`把奴隶食物舔吸干净。`);
 				if (slave.balls > 0 && slave.ballType !== "sterile") {
 					r.push(`这种刺激不可避免地让 ${him} 达到临界点，`);
 					if (slave.vasectomy) {
-						r.push(`forcing ${him} to buck and smacking ${domName} 洒到了桌子底下，洒了出来 ${his} cup.`);
+						r.push(`强制 ${him}使其挣扎并抽打 ${domName} 洒到了桌子底下，洒了出来 ${his}杯子。`);
 					} else if (slave.balls >= 30 || slave.prostate > 2) {
-						r.push(`将一股名副其实的精液洪流倾泻到 ${his} nuts. ${domName} sighs a little as ${his2} 餐食被冲刷殆尽，却仍着手清理新造成的狼藉。`);
+						r.push(`将一股名副其实的精液洪流倾泻到 ${his}睾丸。 ${domName}轻叹一声，${his2} 餐食被冲刷殆尽，却仍着手清理新造成的狼藉。`);
 					} else if (slave.balls >= 10) {
-						r.push(`completely refilling ${domName}'临时凑合的碗里盛着分量很重的第二道菜——倒不是说${he2}'d complain.`);
+						r.push(`完全重新填充 ${domName}'临时凑合的碗里盛着分量很重的第二道菜——倒不是说${he2}会抱怨。`);
 					} else {
-						r.push(`adding a mix of semen into ${domName}'s meal — which ${he2} 毫不迟疑地舔舐起来。`);
+						r.push(`加入混合的精液到 ${domName}'s meal — which ${he2} 毫不迟疑地舔舐起来。`);
 					}
 				}
 				fuckCount = 7;
 				seX(domSlave, "oral", slave, "penetrative", fuckCount);
 			} else if (canDoVaginal(slave)) {
-				r.push(`while ${his} 小穴正被奴隶食物的液滴侵入，舌头追逐着它们。`);
+				r.push(`同时${his} 小穴正被奴隶食物的液滴侵入，舌头追逐着它们。`);
 				if (slave.clit > 2) {
-					r.push(`${subName} practically throws ${his} cup when ${domName} sucks the entire length of ${his} clit into ${his2} 嘴。`);
+					r.push(`${subName} 实际上抛出 ${his} 杯子时 ${domName} sucks the entire length of ${his} clit into ${his2} 嘴。`);
 				}
 				fuckCount = 7;
 				seX(domSlave, "oral", slave, "penetrative", fuckCount);
 			} else {
-				r.push(`with an eager tongue roaming ${his} 大腿、耻丘与会阴正试图赶在奴隶食物滑走前把它舔干净。`);
+				r.push(`用渴望的舌头游走${his} 大腿、耻丘与会阴正试图赶在奴隶食物滑走前把它舔干净。`);
 				fuckCount = 7;
 				seX(domSlave, "oral", slave, "penetrative", fuckCount);
 			}
@@ -1013,23 +1013,23 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			domSlaveUsedFetish = 1;
 			if (canImpreg(slave, domSlave, !fertKnown(slave))) {
 				if (domFetishKnown) {
-					r.push(`${domName} loves pregnancy, and`);
+					r.push(`${domName} 热爱怀孕，并且`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes pregnancy,</span> so`);
+					r.push(`原来，${domName}<span class="lightcoral">真的很喜欢怀孕，</span>所以`);
 					domSlave.fetishKnown = 1;
 				}
 				r.push(`${subName}首次意识到${he}这周将要面对什么，是在${domName}时`);
 				if (hasAnyArms(domSlave)) {
-					r.push(`pushes ${him} down,`);
+					r.push(`把 ${him} 按下去，`);
 				} else if (hasBothLegs(slave)) {
-					r.push(`bends ${him} over,`);
+					r.push(`让 ${him} 弯下腰，`);
 				}
 				if (slave.mpreg > 0 && slave.anus === 0) {
-					r.push(`lines up ${his2} shot, and lands it perfectly in ${his} virgin asshole. ${subName} spends the week with ${his} 臀部翘起，浑身沾满精液，让 ${domName}'的浓稠精子渗入 ${his} womb <span class="hotpink">的深处，直到受孕几乎已成定局。</span>`);
+					r.push(`排成一行 ${his2} 射出，并完美地落在 ${his} 处女肛门。 ${subName} spends the week with ${his} 臀部翘起，浑身沾满精液，让 ${domName}'的浓稠精子渗入 ${his} womb <span class="hotpink">的深处，直到受孕几乎已成定局。</span>`);
 				} else if (slave.mpreg === 0 && slave.vagina === 0) {
 					r.push(`lines up ${his2} shot, and lands it perfectly in ${his} 处女的小穴。 ${subName} spends the week with ${his} 胯部悬在空中，灌满了精液，任凭 ${domName}'的浓稠精子渗入 ${his} womb <span class="hotpink">的深处，直到受孕几乎已成定局。</span>`);
 				} else {
-					r.push(`mounts ${his} fertile ${slave.mpreg > 0 ? "ass" : ""}小穴，然后释放出众多精液中的第一发。 ${subName} 这一周都在被彻底配种，直到 ${domName}'s potent sperm <span class="hotpink">achieves ${his2} goal,</span> 然后为了保险起见再多来一点。`);
+					r.push(`坐骑 ${his} 肥沃的 ${slave.mpreg > 0 ? "ass" : ""}小穴，然后释放出众多精液中的第一发。 ${subName} 这一周都在被彻底配种，直到 ${domName}'s potent sperm <span class="hotpink">achieves ${his2} goal,</span> 然后为了保险起见再多来一点。`);
 					fuckCount = random(10, 16);
 					if (slave.mpreg > 0) {
 						analUse = fuckCount;
@@ -1040,34 +1040,34 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					}
 				}
 				if (tryKnockMeUp(slave, 100, 2, domSlave)) {
-					r.push(`<span class="pregnant">${domSlave.slaveName} has gotten ${him} pregnant.</span>`);
+					r.push(`<span class="pregnant">${domSlave.slaveName} 已获得 ${him}怀孕了。</span>`);
 				}
 			} else if (domSlave.pregKnown === 1 || slave.belly > 10000 || slave.bellyPreg >= 1500) {
 				if (domSlave.pregKnown === 1) {
 					if (domFetishKnown) {
-						r.push(`自从 ${domName} is pregnant,`);
+						r.push(`自从 ${domName} 怀孕了，`);
 					} else {
-						r.push(`${domName}, it turns out, <span class="lightcoral">really likes ${his2} pregnancy,</span> so`);
+						r.push(`原来，${domName}<span class="lightcoral">真的很喜欢${his2}怀孕，</span>所以`);
 						domSlave.fetishKnown = 1;
 					}
 					if (slave.devotion < -20) {
-						r.push(`${subName} finds ${himself} forced to`);
+						r.push(`${subName}发现${himself}被迫`);
 						if (!hasAnyArms(slave)) {
-							r.push(`nuzzle and lick`);
+							r.push(`蹭和舔`);
 						} else {
 							r.push(`按摩、揉搓，甚至用舌头`);
 						}
-						r.push(`${his2} ${bellyAdjective(domSlave)} middle. ${He} 这一周都在尽量避开与 ${domName}'s ${domRace} belly with ${his} ${subRace}`);
+						r.push(`${his2} ${bellyAdjective(domSlave)} middle. ${He} 这一周都在尽量避开与 ${domName}'s ${domRace} 腹部带有 ${his} ${subRace}`);
 						if (!hasAnyArms(slave)) {
 							r.push(`face,`);
 						} else {
 							r.push(`${hands},`);
 						}
-						r.push(`but ${domName} insists. <span class="hotpink">${domName} enjoys being able to force ${subName} to attend to ${his2} gravidity.</span>`);
+						r.push(`但${domName}坚持如此。<span class="hotpink">${domName}喜欢能够强迫${subName}去照料${his2}的孕肚。</span>`);
 					} else if (slave.devotion <= 50) {
-						r.push(`${subName} finds ${himself}`);
+						r.push(`${subName}找到${himself}`);
 						if (!hasAnyArms(slave)) {
-							r.push(`nuzzling and licking`);
+							r.push(`亲昵地蹭舐`);
 						} else {
 							r.push(`按摩、揉搓，甚至舔舐`);
 						}
@@ -1077,7 +1077,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 						} else {
 							r.push(`${hands},`);
 						}
-						r.push(`to ${domName}'s languorous pleasure. <span class="hotpink">${domName} enjoys having ${subName} to attend to ${his2} gravidity.</span>`);
+						r.push(`令${domName}慵懒地愉悦。<span class="hotpink">${domName}喜欢有${subName}来照料${his2}的孕肚。</span>`);
 					} else {
 						r.push(`${subName} 肆无忌惮地宠溺 ${his2} 的 ${bellyAdjective(domSlave)} 腹部。${He} 整周都专心地用 ${his} ${subRace} 按摩 ${domName} 的 ${domRace} 肚子`);
 						if (!hasAnyArms(slave)) {
@@ -1085,7 +1085,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 						} else {
 							r.push(`${hands},`);
 						}
-						r.push(`lovingly teasing ${his2} ${domName.belly > 10000 ? "popped" : ""} 肚脐，并用乳液防止妊娠纹，还有`);
+						r.push(`温柔地调情 ${his2} ${domName.belly > 10000 ? "popped" : ""} 肚脐，并用乳液防止妊娠纹，还有`);
 						if (!hasAnyArms(slave)) {
 							r.push(`精油（${he} 没有手，只能尽力而为）。`);
 						} else {
@@ -1093,48 +1093,48 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 						}
 						r.push(`他们睡在一起，以便${subName}能够`);
 						if (!hasAnyArms(slave)) {
-							r.push(`snuggle against ${his2} stomach`);
+							r.push(`依偎在${his2}的腹部`);
 						} else {
-							r.push(`clutch ${his2} stomach`);
+							r.push(`紧抓${his2}的腹部`);
 						}
-						r.push(`as ${he} 入睡，这有时会导致两人的睡眠都变少，因为爱抚会持续到深夜。 <span class="hotpink">${domName} enjoys having ${subName} to attend to ${his2} gravidity.</span>`);
+						r.push(`as ${he} 入睡，这有时会导致两人的睡眠都变少，因为爱抚会持续到深夜。<span class="hotpink">${domName}享受与@${subName} 去照顾 ${his2} 怀孕。</span>`);
 					}
 				} else {
 					if (domFetishKnown) {
-						r.push(`${domName} loves pregnant ${girl}s,`);
+						r.push(`${domName}喜欢怀孕的${girl}`);
 					} else {
-						r.push(`${domName}, it turns out, <span class="lightcoral">really likes pregnant ${girl}s,</span>`);
+						r.push(`原来，${domName}<span class="lightcoral">真的很喜欢怀孕的${girl}们，</span>`);
 						domSlave.fetishKnown = 1;
 					}
-					r.push(`and ${subName} 恰巧是一位怀孕的 ${girl}, so ${domName} spends the week fucking ${him}.`);
+					r.push(`and ${subName} 恰巧是一位怀孕的 ${girl}, so ${domName} 整周都在和${him}.`);
 					if (slave.devotion < -20) {
-						r.push(`${domName}'的${domRace}身体压在${subName}上's swollen ${subRace} form is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName} and ${his} ${bellyAdjective(slave)} 腹部。</span>`);
+						r.push(`${domName}'的${domRace}身体压在${subName}上's swollen ${subRace} form 是一个常见的景象，如 ${domName} takes ${his2} 乐趣。<span class="hotpink">${domName} 喜欢能够使用 ${subName} and ${his} ${bellyAdjective(slave)} 腹部。</span>`);
 					} else if (slave.devotion <= 50) {
-						r.push(`${domName}'的${domRace}身体压在${subName}上's compliant swollen ${subRace} form is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName} and ${his} ${bellyAdjective(slave)} 腹部。</span>`);
+						r.push(`${domName}'的${domRace}身体压在${subName}上顺从肿胀的 ${subRace} form is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName} and ${his} ${bellyAdjective(slave)} 腹部。</span>`);
 					} else {
-						r.push(`${domName}'将${domRace}的身体贴向热情的${subName}'s ${bellyAdjective(slave)} ${subRace} 也经常能看到她俩共享欢愉时隆起的肚子。 <span class="hotpink">${domName} 喜欢拥有一个怀孕的玩物。</span>`);
+						r.push(`${domName}'将${domRace}的身体贴向热情的${subName}'s ${bellyAdjective(slave)} ${subRace} 也经常能看到她俩共享欢愉时隆起的肚子。<span class="hotpink">${domName} 喜欢拥有一个怀孕的玩物。</span>`);
 					}
 					addFuckCount(slave);
 				}
 			} else if (canImpreg(domSlave, slave, !fertKnown(domSlave))) {
 				if (domFetishKnown) {
-					r.push(`${domName} loves pregnancy, and`);
+					r.push(`${domName} 热爱怀孕，并且`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes pregnancy,</span> so`);
+					r.push(`原来，${domName}<span class="lightcoral">真的很喜欢怀孕，</span>所以`);
 					domSlave.fetishKnown = 1;
 				}
 				r.push(`${subName}首次意识到${he}这周将要面对什么，是在${domName}时`);
 				if (hasAnyLimbs(domSlave)) {
-					r.push(`pushes ${him} down`);
+					r.push(`将${him}推倒`);
 				} else {
-					r.push(`has ${him} get in position`);
+					r.push(`让${him}摆好姿势`);
 				}
 				if (canPenetrate(slave)) {
-					r.push(`and mounts ${his} rigid dick.`);
+					r.push(`并骑上${his}坚硬的阴茎。`);
 				} else {
-					r.push(`and begins to work ${him} to orgasm.`);
+					r.push(`并开始让${him}达到高潮。`);
 				}
-				r.push(`${domName} spends the week extracting loads from ${subName} until ${his} potent sperm <span class="hotpink">slakes the burning need in ${his2} loins.</span>`);
+				r.push(`${domName}花了一周时间从${subName}身上榨取精液，直到${his}浓稠的精子<span class="hotpink">平息了${his2}胯间的灼热渴望。</span>`);
 				if (tryKnockMeUp(domSlave, 100, 2, slave)) {
 					r.push(`<span class="pregnant">${slave.slaveName} has gotten ${him2} pregnant.</span>`);
 				}
@@ -1143,9 +1143,9 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				seX(domSlave, domSlave.mpreg ? "anal" : "vaginal", slave, "penetrative", fuckCount);
 			} else {
 				if (domFetishKnown) {
-					r.push(`${domName} adores pregnancy, and`);
+					r.push(`${domName} 热爱怀孕，并`);
 				} else {
-					r.push(`${domName}, it turns out, <span class="lightcoral">really likes pregnancy,</span> so`);
+					r.push(`原来，${domName}<span class="lightcoral">真的很喜欢怀孕，</span>所以`);
 					domSlave.fetishKnown = 1;
 				}
 				r.push(`${subName}首次意识到${he}这周将要面对什么，是在${domName}时`);
@@ -1157,28 +1157,28 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					r.push(`出现，假装怀孕，并`);
 				}
 				if (hasAnyArms(domSlave)) {
-					r.push(`hands ${him}`);
+					r.push(`双手 ${him}`);
 					if (isItemAccessible.entry("a small empathy belly", "bellyAccessory")) {
-						r.push(`an enormous empathy belly`);
+						r.push(`一个充满同理心的隆起腹部`);
 					} else {
 						r.push(`一条支撑带和一个大枕头`);
 					}
 					if (domName.mpreg > 0 || domName.ovaries > 0) {
-						r.push(`of ${his} own.`);
+						r.push(`属于 ${his} 自己。`);
 					} else {
-						r.push(`to wear.`);
+						r.push(`穿着它。`);
 					}
 				} else {
-					r.push(`instructs ${him} to pretend to be pregnant using`);
+					r.push(`指导 ${him} 假装怀孕使用`);
 					if (isItemAccessible.entry("a small empathy belly", "bellyAccessory")) {
-						r.push(`an enormous empathy belly`);
+						r.push(`一个充满同理心的隆起腹部`);
 					} else {
 						r.push(`一条支撑带和一个大枕头`);
 					}
 					if (domName.mpreg > 0 || domName.ovaries > 0) {
-						r.push(`like ${he2} 是。`);
+						r.push(`喜欢 ${he2} 是。`);
 					} else {
-						r.push(`over ${his} middle.`);
+						r.push(`覆盖 ${his} 的腹部。`);
 					}
 				}
 				if (slave.weight >= 130) {
@@ -1190,7 +1190,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				} else if (slave.devotion <= 50) {
 					r.push(`${domName}'使${domRace}的身体在${subName}上保持平衡's compliant ${subRace} form is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName},</span> even if ${he2} has to pretend a little.`);
 				} else {
-					r.push(`${domName}'使${domRace}的身体与${subName}交缠's enthusiastic ${subRace} 两人共享欢愉时，这种姿态屡见不鲜。 <span class="hotpink">${domName} 喜欢与愿意纵容自己的伴侣共度时光 ${his2} fantasies.</span>`);
+					r.push(`${domName}'使${domRace}的身体与${subName}交缠's enthusiastic ${subRace} 两人共享欢愉时，这种姿态屡见不鲜。 <span class="hotpink">${domName} 喜欢与愿意纵容自己的伴侣共度时光 ${his2} 幻想。</span>`);
 				}
 				addFuckCount(slave);
 			}
@@ -1202,93 +1202,93 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			}
 		} else if (domSlave.energy > 95) {
 			if (slave.devotion < -20) {
-				r.push(`自从 ${domName} loves to fuck, ${subName} 整周都在被操。 ${domName}'的${domRace}身体压在${subName}上's resisting ${subRace} form is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName}.</span>`);
+				r.push(`自从 ${domName} 热爱性交，${subName} 整周都在被操。 ${domName}'的${domRace}身体压在${subName}上在抵抗${subRace} form is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName} 喝。</span>`);
 			} else if (slave.devotion <= 50) {
-				r.push(`自从 ${domName} loves to fuck, ${subName} 整周都在被操。 ${domName}'的${domRace}身体压在${subName}上's compliant ${subRace} form is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName}.</span>`);
+				r.push(`自从 ${domName} loves to fuck, ${subName} 整周都在被操。 ${domName}'的${domRace}身体压在${subName}上在顺从${subRace} form is a frequent sight as ${domName} takes ${his2} pleasure. <span class="hotpink">${domName} enjoys being able to use ${subName} 喝。</span>`);
 			} else {
-				r.push(`自从 ${domName} loves to fuck, ${subName} 整周都在被操。 ${domName}'的${domRace}身体压在${subName}上's enthusiastic ${subRace} 两人共享欢愉时，这种姿态屡见不鲜。 <span class="hotpink">${domName} enjoys having an extra outlet for ${his2} sexual needs.</span>`);
+				r.push(`自从 ${domName} loves to fuck, ${subName} 整周都在被操。 ${domName}'的${domRace}身体压在${subName}上在热情${subRace} 两人共享欢愉时，这种姿态屡见不鲜。 <span class="hotpink">${domName} 喜欢有一个额外的出口来释放${his2} 性需求。</span>`);
 			}
 			addFuckCount(slave);
 		} else if (domSlave.dick > 0 && canPenetrate(domSlave)) {
 			if (slave.devotion < -20) {
 				r.push(`${domName} doesn'无法像${he2}那样充分使用${his2}仍然功能正常的阴茎；它经常僵硬而无人照料，而${he2}'s being used. Not this week: ${subName} spends the week with ${domName}'s ${domRace} dick thrusting in and out of ${his} ${subRace} body, whenever ${he2} feels like forcing it into ${subName}'s unwilling holes. <span class="hotpink">${domName} loves having someone to fuck whenever ${he2} 欲望。</span>`);
 			} else if (slave.devotion <= 50) {
-				r.push(`${domName} doesn'无法像${he2}那样充分使用${his2}仍然功能正常的阴茎；它经常僵硬而无人照料，而${he2}'s being used. Not this week: ${subName} spends the week with ${domName}'s ${domRace} dick thrusting in and out of ${his} ${subRace} body, whenever ${he2} feels like putting it into ${subName}'s compliant holes. <span class="hotpink">${domName} loves having someone to stick ${his2} dick in at last.</span>`);
+				r.push(`${domName} doesn'无法像${he2}那样充分使用${his2}仍然功能正常的阴茎；它经常僵硬而无人照料，而${he2}'s being used. Not this week: ${subName} spends the week with ${domName}'s ${domRace} dick thrusting in and out of ${his} ${subRace} body, whenever ${he2}感觉就像把它放进@${subName}'s compliant holes. <span class="hotpink">${domName}喜欢有人可以插进@${his2}终于进入</span>。`);
 			} else {
-				r.push(`${domName} doesn'无法像${he2}那样充分使用${his2}仍然功能正常的阴茎；它经常僵硬而无人照料，而${he2}'s being used. Not this week: ${subName} spends the week with ${domName}'s ${domRace} dick thrusting in and out of ${his} ${subRace} body, whenever ${he2} 想来一场热烈痛快的操弄。 <span class="hotpink">${domName} loves having someone to tend to ${his2} prick at last.</span>`);
+				r.push(`${domName} doesn'无法像${he2}那样充分使用${his2}仍然功能正常的阴茎；它经常僵硬而无人照料，而${he2}'s being used. Not this week: ${subName} spends the week with ${domName}'s ${domRace} dick thrusting in and out of ${his} ${subRace} body, whenever ${he2}想来一场热烈痛快的操弄。 <span class="hotpink">${domName}喜欢有人可以照顾@${his2}终于刺痛了.</span>`);
 			}
 			fuckCount = random(9, 12);
 			r.push(SimpleSexAct.Slaves(slave, domSlave, fuckCount));
 		} else if (hasAnyArms(domSlave) && domSlave.attrXX > 85 && slave.dick === 0 && slave.vagina > -1) { // feminine check
 			if (slave.devotion < -20) {
-				r.push(`自从 ${domName} loves girls, ${subName} finds ${himself} 被乱摸、被抠弄、被玩弄。 ${He} spends the week trying to avoid ${domName}'s playful ${domRace}`);
+				r.push(`自从 ${domName}喜欢女孩，${subName}找到${himself} 被乱摸、被抠弄、被玩弄。 ${He} 花了一周时间试图避开 ${domName}'s 玩闹的 ${domRace}`);
 				if (hasBothArms(domSlave)) {
 					r.push(`hands,`);
 				} else {
 					r.push(`fingers,`);
 				}
-				r.push(`but they rove across ${his} ${subRace} body anyway. <span class="hotpink">${domName} 喜欢手边有个可心的小玩具,</span> even if ${he} does have to be forced.`);
+				r.push(`但它们还是横跨过 ${his} ${subRace}的身体。<span class="hotpink">${domName} 喜欢手边有个可心的小玩具,</span> even if ${he}的确不得不被强迫。`);
 			} else if (slave.devotion <= 50) {
-				r.push(`自从 ${domName} loves girls, ${subName} finds ${himself} 被乱摸、被抠弄、被玩弄。 ${He} 整周都在接受……的关注 ${domName}'s playful ${domRace}`);
+				r.push(`自从 ${domName} loves girls, ${subName}找到${himself} 被乱摸、被抠弄、被玩弄。 ${He} 整周都在接受……的关注 ${domName}'s playful ${domRace}`);
 				if (hasBothArms(domSlave)) {
 					r.push(`hands.`);
 				} else {
 					r.push(`fingers.`);
 				}
-				r.push(`They rove across ${his} ${subRace} body, eliciting embarrassed arousal. <span class="hotpink">${domName} 喜欢手边有个可心的小玩具,</span> even if ${he} is a little hesitant.`);
+				r.push(`它们横跨过 ${his} ${subRace}的身体，引发尴尬的兴奋。<span class="hotpink">${domName} 喜欢手边有个可心的小玩具,</span> even if ${he}有点犹豫。`);
 			} else {
-				r.push(`自从 ${domName} loves girls, ${subName} finds ${himself} 与一位坦率直白的情人共度这一周。 ${He} 整周都在接受……的关注 ${domName}'s adoring ${domRace}`);
+				r.push(`自从 ${domName} loves girls, ${subName}找到${himself} 与一位坦率直白的情人共度这一周。 ${He} 整周都在接受……的关注 ${domName}'s adoring ${domRace}`);
 				if (hasBothArms(domSlave)) {
 					r.push(`hands.`);
 				} else {
 					r.push(`fingers.`);
 				}
-				r.push(`They rove across ${his} ${subRace} 身体，知道该触碰哪里，该按压哪里。 <span class="hotpink">${domName} enjoys having a compliant ${girl} friend,</span> 他们尽可能多地待在一起。`);
+				r.push(`They rove across ${his} ${subRace}身体，知道该触碰哪里，该按压哪里。 <span class="hotpink">${domName} enjoys having a compliant ${girl}friend,</span> 他们尽可能多地待在一起。`);
 			}
 			fuckCount = random(9, 12);
 			r.push(SimpleSexAct.Slaves(slave, domSlave, fuckCount));
 		} else if (slave.dick > 0 && hasAnyArms(domSlave) && domSlave.attrXY > 85) {
 			if (canPenetrate(slave)) {
 				if (slave.devotion < -20) {
-					r.push(`自从 ${domName} loves hard cocks, ${subName} finds ${himself} 被迫硬起来并操。 ${He} spends the week trying to avoid ${domName}'s constant demands. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使不得不被强迫勃起以供 ${him2}.`);
+					r.push(`自从 ${domName} 爱硬鸡巴， ${subName}找到${himself} 被迫硬起来并操。 ${He} spends the week trying to avoid ${domName}'s constant demands. <span class="hotpink">${domName}喜欢手边就有根不错的阴茎,</span> 即使不得不被强迫勃起以供 ${him2}.`);
 				} else if (slave.devotion <= 50) {
-					r.push(`自从 ${domName} loves hard cocks, ${subName} finds ${himself} 被要求不断勃起并操干。 ${He} spends the week doing ${his} best to satisfy ${domName}'s constant demands. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> and won't leave it alone.`);
+					r.push(`自从 ${domName} loves hard cocks, ${subName}找到${himself} 被要求不断勃起并操干。 ${He} 本周花费时间进行 ${his} 最好是满足 ${domName}'s constant demands. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> and won't leave it alone.`);
 				} else {
-					r.push(`自从 ${domName} loves hard cocks, ${subName} finds ${himself} 被请求不断勃起并操干。 ${He} spends the week doing ${his} best to satisfy ${domName}'s constant demands. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> and won't leave it alone.`);
+					r.push(`自从 ${domName} loves hard cocks, ${subName}找到${himself} 被请求不断勃起并操干。 ${He} spends the week doing ${his} best to satisfy ${domName}'s constant demands. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> and won't leave it alone.`);
 				}
 			} else if (canAchieveErection(slave)){
 				if (slave.devotion < -20) {
-					r.push(`自从 ${domName} loves hard cocks, ${subName} finds ${himself} 被吮吸、揉捏，并因此遭到残酷的嘲弄 ${his} inability to fit in ${domName}. ${He} spends the week trying to avoid ${domName}'s abuse of ${his} poor oversized penis. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 哪怕它只配用来嘲讽和折磨。`);
+					r.push(`自从 ${domName} loves hard cocks, ${subName}找到${himself} 被吮吸、揉捏，并因此遭到残酷的嘲弄 ${his} 无法适应 ${domName}. ${He} spends the week trying to avoid ${domName}'s abuse of ${his} 贫穷的硕大阴茎。<span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 哪怕它只配用来嘲讽和折磨。`);
 				} else if (slave.devotion <= 50) {
-					r.push(`自从 ${domName} loves hard cocks, ${subName} finds ${himself} 被吸吮、抚摸和玩弄。 ${He} spends the week complying with ${domName}'s amusements. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它太大，装不进去 ${him}.`);
+					r.push(`自从 ${domName} loves hard cocks, ${subName}找到${himself} 被吸吮、抚摸和玩弄。 ${He} 整周都在顺从 ${domName}'s amusements. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它太大，装不进去 ${him}.`);
 				} else {
-					r.push(`自从 ${domName} loves hard cocks, ${subName} finds ${himself} 被吮吸、揉捏、玩弄直到 ${he} comes. ${He} spends the week enjoying with ${domName}'s little games. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它太大，装不进去 ${him}.`);
+					r.push(`自从 ${domName} loves hard cocks, ${subName}找到${himself} 被吮吸、揉捏、玩弄直到 ${he} comes. ${He} spends the week enjoying with ${domName}'s little games. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它太大，装不进去 ${him}.`);
 				}
 			} else if (slave.dick > 6 && slave.balls > 0) {
 				if (slave.devotion < -20) {
-					r.push(`自从 ${domName} loves cocks, even big soft ones, ${subName} finds ${himself} 被吮吸、揉捏，并因此遭到残酷的嘲弄 ${his} inability to get hard. ${He} spends the week trying to avoid ${domName}'s abuse of ${his} poor oversized penis. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 哪怕它只配用来嘲讽和折磨。`);
+					r.push(`自从 ${domName} 爱阴茎，甚至喜欢又大又软的， ${subName}找到${himself} 被吮吸、揉捏，并因此遭到残酷的嘲弄 ${his} 无法勃起。 ${He} spends the week trying to avoid ${domName}'s abuse of ${his} poor oversized penis. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 哪怕它只配用来嘲讽和折磨。`);
 				} else if (slave.devotion <= 50) {
-					r.push(`自从 ${domName} loves cocks, even big soft ones, ${subName} finds ${himself} 被吸吮、抚摸和玩弄。 ${He} spends the week complying with ${domName}'s amusements. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 就算只能当个抱枕也好。`);
+					r.push(`自从 ${domName} loves cocks, even big soft ones, ${subName}找到${himself} 被吸吮、抚摸和玩弄。 ${He} spends the week complying with ${domName}'s amusements. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 就算只能当个抱枕也好。`);
 				} else {
-					r.push(`自从 ${domName} loves cocks, even big soft ones, ${subName} finds ${himself} 被吮吸、揉捏、玩弄直到 ${he} comes. ${He} spends the week enjoying with ${domName}'s little games. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它只能当作一个偶尔喷出精液团块的抱枕。`);
+					r.push(`自从 ${domName} loves cocks, even big soft ones, ${subName}找到${himself} 被吮吸、揉捏、玩弄直到 ${he} comes. ${He} spends the week enjoying with ${domName}'s little games. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它只能当作一个偶尔喷出精液团块的抱枕。`);
 				}
 			} else {
 				if (slave.devotion < -20) {
-					r.push(`自从 ${domName} loves cocks, even soft ones, ${subName} finds ${himself} 被吮吸、揉捏，并因此遭到残酷的嘲弄 ${his} impotence. ${He} spends the week trying to avoid ${domName}'s abuse of ${his} poor useless penis. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 哪怕它只配用来嘲讽和折磨。`);
+					r.push(`自从 ${domName} 爱阴茎，甚至软的也喜欢， ${subName}找到${himself} 被吮吸、揉捏，并因此遭到残酷的嘲弄 ${his} 无力。 ${He} spends the week trying to avoid ${domName}'s abuse of ${his} 贫穷无用的阴茎。<span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 哪怕它只配用来嘲讽和折磨。`);
 				} else if (slave.devotion <= 50) {
-					r.push(`自从 ${domName} loves cocks, even soft ones, ${subName} finds ${himself} 被吸吮、抚摸和玩弄。 ${He} spends the week complying with ${domName}'s amusements. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它只能当作一个柔软的玩具。`);
+					r.push(`自从 ${domName} loves cocks, even soft ones, ${subName}找到${himself} 被吸吮、抚摸和玩弄。 ${He} spends the week complying with ${domName}'s amusements. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它只能当作一个柔软的玩具。`);
 				} else {
-					r.push(`自从 ${domName} loves cocks, even soft ones, ${subName} finds ${himself} 被吮吸、揉捏、玩弄直到 ${he} comes. ${He} spends the week enjoying with ${domName}'s little games. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它只能当作一个柔软、滴着液的玩具。`);
+					r.push(`自从 ${domName} loves cocks, even soft ones, ${subName}找到${himself} 被吮吸、揉捏、玩弄直到 ${he} comes. ${He} spends the week enjoying with ${domName}'s little games. <span class="hotpink">${domName} 喜欢手边就有根不错的阴茎,</span> 即使它只能当作一个柔软、滴着液的玩具。`);
 				}
 			}
 			fuckCount = random(9, 12);
 			r.push(SimpleSexAct.Slaves(domSlave, slave, fuckCount));
 		} else if (isAmputee(slave)) {
-			r.push(`${domName} doesn't have any special desires, so ${he2} simply uses the helpless ${subName} for comfort and convenience. ${subName} finds ${his} helpless ${subRace} 躯干被当作沐浴玩具、暖床工具，以及满足性欲的便利品。 <span class="hotpink">${domName} 享受这份轻松与陪伴。</span>`);
+			r.push(`${domName} 没有任何特殊欲望，所以 ${he2} 简单地使用无助的 ${subName} 来获得安慰和便利。 ${subName}找到${his} 无助 ${subRace} 躯干被当作沐浴玩具、暖床工具，以及满足性欲的便利品。<span class="hotpink">${domName} 享受这份轻松与陪伴。</span>`);
 			fuckCount = random(9, 12);
 			r.push(SimpleSexAct.Slaves(slave, domSlave, fuckCount));
 		} else {
-			r.push(`${domName} doesn't have any special desires ${subName} can satisfy, so ${he2} simply uses ${subName} for comfort and convenience. ${subName} washes ${his} superior's ${domRace} body thoroughly and uses ${his} own ${subRace} body to warm ${domName}'s bed at night. <span class="hotpink">${domName} 享受这份轻松与陪伴。</span>`);
+			r.push(`${domName} 没有任何特殊欲望${subName} 可以满足，因此${he2} 简单地使用${subName} for comfort and convenience. ${subName} 洗涤${his} 上级的${domRace} 彻底清洗身体并使用${his} 所有 ${subRace}让身体暖和起来${domName}'的床在晚上。<span class="hotpink">${domName} 享受这份轻松与陪伴。</span>`);
 			fuckCount = random(9, 12);
 			r.push(SimpleSexAct.Slaves(slave, domSlave, fuckCount));
 		}
@@ -1317,7 +1317,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				}
 			}
 			if (fetishChange > random(0, 99) && !subSlaveLikedFetish) {
-				r.push(`${His} work starts to pervade ${his} fantasies; <span class="lightcoral">${he}'s 产生了怀孕癖好。</span>`);
+				r.push(`${His}工作开始渗透到${his} fantasies; <span class="lightcoral">${he}'产生了怀孕的癖好。</span>`);
 				slave.fetish = Fetish.PREGNANCY;
 				slave.fetishStrength = 65;
 				slave.fetishKnown = 1;
@@ -1332,7 +1332,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 						if (slave.fetishKnown) {
 							r.push(`经常被按住操真的很满足 ${him}.`);
 						} else {
-							r.push(`${He} 似乎喜欢被按倒在地然后被操; ${he}'s got a <span class="lightcoral"> ${slave.fetish === Fetish.MASOCHIST ? "masochistic" : "submissive"} streak</span> in ${him}.`);
+							r.push(`${He} 似乎喜欢被按倒在地然后被操; ${he}'有<span class="lightcoral">${slave.fetish === Fetish.MASOCHIST ? "masochistic" : "submissive"}连续</span>在${him}.`);
 							slave.fetishKnown = 1;
 						}
 						subSlaveLikedFetish = 1;
@@ -1343,7 +1343,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 						if (slave.fetishKnown) {
 							r.push(`经常能从奴隶身上吸出精液，真的很满足 ${him}.`);
 						} else {
-							r.push(`${He} seems to enjoy putting ${his} mouth to use; ${he}'s got a <span class="lightcoral">taste for cum.</span>`);
+							r.push(`${He}似乎喜欢把${his} mouth to use; ${he}'有<span class="lightcoral">对精液的品味。</span>`);
 							slave.fetishKnown = 1;
 						}
 						subSlaveLikedFetish = 1;
@@ -1352,9 +1352,9 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				case Fetish.BUTTSLUT:
 					if (analUse > 5) {
 						if (slave.fetishKnown) {
-							r.push(`Frequently having ${his} butthole fucked really satisfies ${subName}.`);
+							r.push(`经常让${his}的屁眼被操，真的令${subName}很满足。`);
 						} else {
-							r.push(`${He} seems to rather enjoy getting assfucked; <span class="lightcoral">anal gets ${him} worked up.</span>`);
+							r.push(`${He} seems to rather enjoy getting assfucked; <span class="lightcoral">anal gets ${him}情绪激动.</span>`);
 							slave.fetishKnown = 1;
 						}
 						subSlaveLikedFetish = 1;
@@ -1366,7 +1366,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 							if (slave.fetishKnown) {
 								r.push(`Having ${his} ${fertKnown(slave) ? `potentially ` : ``}肥沃的屄被使用这么多次，真是令人满足 ${subName}.`);
 							} else {
-								r.push(`Frequent unprotected sex in ${his} ${fertKnown(slave) ? `potentially ` : ``}fertile hole exposes ${him} for the <span class="lightcoral">pregnancy fetishist ${he} 是。</span>`);
+								r.push(`Frequent unprotected sex in ${his} ${fertKnown(slave) ? `potentially ` : ``}fertile hole exposes ${him}对<span class="lightcoral">怀孕有癖好的人${he} 是。</span>`);
 								slave.fetishKnown = 1;
 							}
 							subSlaveLikedFetish = 1;
@@ -1383,9 +1383,9 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					break;
 				case Fetish.HUMILIATION:
 					if (slave.fetishKnown) {
-						r.push(`Having all the other slaves see ${him} 处于如此屈辱的角色中确实让人满足 ${subName}.`);
+						r.push(`让其他所有奴隶都看到 ${him} 处于如此屈辱的角色中确实让人满足 ${subName}.`);
 					} else {
-						r.push(`${He} seems to enjoy ${his} humiliating role; ${he} <span class="lightcoral">gets off to being degraded.</span>`);
+						r.push(`${He}似乎享受${his} humiliating role; ${he}<span class="lightcoral">喜欢被贬低.</span>`);
 						slave.fetishKnown = 1;
 					}
 					subSlaveLikedFetish = 1;
@@ -1393,9 +1393,9 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				case Fetish.BOOBS:
 					if (mammaryUse > 5) {
 						if (slave.fetishKnown) {
-							r.push(`Having so much attention lavished on ${his} tits really satisfies ${subName}.`);
+							r.push(`${his}的乳房受到如此多的关注，真的令${subName}很满足。`);
 						} else {
-							r.push(`${He} seems to enjoy all the attention ${his} breasts are getting; ${he}'s a <span class="lightcoral">breast fetishist.</span>`);
+							r.push(`${He}似乎享受所有关注${his} breasts are getting; ${he}'是个<span class="lightcoral">胸部癖好者.</span>`);
 							slave.fetishKnown = 1;
 						}
 						subSlaveLikedFetish = 1;
@@ -1409,7 +1409,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					slave.fetishStrength++;
 				}
 			} else if (fetishChange > random(0, 100) && slave.fetish !== Fetish.MASOCHIST && slave.fetish !== Fetish.SUBMISSIVE && App.EndWeek.saVars.subSlaveRatio.isBetween(0, 0.8)) {
-				r.push(`Being used as much as ${he} is starts to take a toll on ${him} sexuality; <span class="lightcoral">${he} 开始享受成为你的所有物的性玩具。</span>`);
+				r.push(`被大量使用${he} is starts to take a toll on ${him} sexuality; <span class="lightcoral">${he} 开始享受成为你的所有物的性玩具。</span>`);
 				slave.fetish = Fetish.SUBMISSIVE;
 				slave.fetishStrength = 65;
 				slave.fetishKnown = 1;
@@ -1478,7 +1478,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 						break;
 					case Fetish.PREGNANCY:
 						if (slave.fetish !== Fetish.PREGNANCY) {
-							r.push(`${domName}'s 对怀孕的癖好会持久影响 ${subName}; <span class="lightcoral">${he} can't stop thinking about pregnancy ${himself}.</span>`);
+							r.push(`${domName}'s 对怀孕的癖好会持久影响 ${subName}; <span class="lightcoral">${he} 一直想着怀孕的事 ${himself} 喝。</span>`);
 							slave.fetish = Fetish.PREGNANCY;
 							slave.fetishStrength = 35;
 							slave.fetishKnown = 1;
@@ -1499,7 +1499,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					case Fetish.SUBMISSIVE:
 						if (analUse + vaginalUse > 0) {
 							if (slave.fetishKnown) {
-								r.push(`Being someone's submissive toy really satisfies ${subName}.`);
+								r.push(`成为某人的顺从玩物真的令${subName}很满足。`);
 							} else {
 								r.push(`${He} seems to enjoy being a toy; ${he}'s got a <span class="lightcoral"> ${slave.fetish === Fetish.MASOCHIST ? "masochistic" : "submissive"} streak</span> in ${him}.`);
 								slave.fetishKnown = 1;
@@ -1513,7 +1513,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 							if (slave.fetishKnown) {
 								r.push(`能占据上位十分难得，而且真的让人满足 ${subName}.`);
 							} else {
-								r.push(`${He} relishes getting to be on top; ${he}'s got a <span class="lightcoral"> ${slave.fetish === Fetish.DOM ? "dominant" : "sadistic"} side</span> to ${him}.`);
+								r.push(`${He} relishes getting to be on top; ${he}'s got a <span class="lightcoral"> ${slave.fetish === Fetish.DOM ? "dominant" : "sadistic"} 侧</span>至 ${him}.`);
 								slave.fetishKnown = 1;
 							}
 							slave.need = 0;
@@ -1522,9 +1522,9 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					case Fetish.CUMSLUT:
 						if (oralUse > 0) {
 							if (slave.fetishKnown) {
-								r.push(`Being someone's oral toy really satisfies ${subName}.`);
+								r.push(`成为某人的口交玩物真的令${subName}很满足。`);
 							} else {
-								r.push(`${He} 似乎非常享受充当口交玩具; ${he}'s <span class="lightcoral">an honest cumslut.</span>`);
+								r.push(`${He} 似乎非常享受充当口交玩具; ${he}'s <span class="lightcoral">一个诚实的妓女.</span>`);
 								slave.fetishKnown = 1;
 							}
 							slave.need = 0;
@@ -1535,7 +1535,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 							if (slave.fetishKnown) {
 								r.push(`Having ${his} 屁眼充当别人的玩物真的让人满足 ${subName}.`);
 							} else {
-								r.push(`${He} seems to thoroughly enjoy ${his} ass being reduced to someone's toy; ${he}'s <span class="lightcoral">an honest buttslut.</span>`);
+								r.push(`${He}似乎非常享受${his} ass being reduced to someone's toy; ${he}'s <span class="lightcoral">一个诚实的屁股 slut.</span>`);
 								slave.fetishKnown = 1;
 							}
 							slave.need = 0;
@@ -1576,7 +1576,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 							if (slave.fetishKnown) {
 								r.push(`Having ${his} 乳房作为某人的玩物，实在令人满足 ${subName}.`);
 							} else {
-								r.push(`${He} seems to thoroughly enjoy ${his} breasts being reduced to someone's toys; ${he}'s <span class="lightcoral">an honest boobslut.</span>`);
+								r.push(`${He} seems to thoroughly enjoy ${his} breasts being reduced to someone's toys; ${he}'s <span class="lightcoral">一个诚实的 boobslut.</span>`);
 								slave.fetishKnown = 1;
 							}
 							slave.need = 0;
@@ -1601,27 +1601,27 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			r.push(`is<span class="health dec">`);
 			if (slave.health.tired > 60) {
 				if (slave.health.illness === 1) {
-					r.push(`feeling under the weather and`);
+					r.push(`身体不适，而且`);
 				} else if (slave.health.illness === 2) {
-					r.push(`somewhat ill and`);
+					r.push(`略微生病且`);
 				} else if (slave.health.illness === 3) {
-					r.push(`sick and`);
+					r.push(`生病且`);
 				} else if (slave.health.illness === 4) {
-					r.push(`very sick and`);
+					r.push(`非常生病且`);
 				} else if (slave.health.illness === 5) {
-					r.push(`terribly ill and`);
+					r.push(`病重且`);
 				}
 			} else {
 				if (slave.health.illness === 1) {
-					r.push(`feeling under the weather,`);
+					r.push(`感觉身体不适，`);
 				} else if (slave.health.illness === 2) {
-					r.push(`somewhat ill,`);
+					r.push(`略微生病，`);
 				} else if (slave.health.illness === 3) {
 					r.push(`sick,`);
 				} else if (slave.health.illness === 4) {
-					r.push(`very sick,`);
+					r.push(`非常病重，`);
 				} else if (slave.health.illness === 5) {
-					r.push(`terribly ill,`);
+					r.push(`病得厉害，`);
 				}
 			}
 			if (slave.health.tired > 90) {
@@ -1637,32 +1637,32 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		}
 		if (jobType === "stud") {
 			if (slaveResting(slave)) {
-				r.push(`${He} 仅在特定时段提供，以最大化 ${his} potency while <span class="health inc">keeping ${him} rested.</span>`);
+				r.push(`${He} 仅在特定时段提供，以最大化 ${his} potency while <span class="health inc">保持 ${him}休息了。</span>`);
 				if (slave.fetish === Fetish.MINDBROKEN && slave.fuckdoll > 0) {
-					r.push(`This doesn't stop recreational breeding, should ${he} be in the mood, but gives ${him} 有机会按需恢复。`);
+					r.push(`这并不能阻止娱乐性繁殖，应该 ${he} 想要，但给予 ${him} 有机会按需恢复。`);
 				}
 			} else if (slave.health.tired + 5 >= 90 && !willWorkToDeath(slave)) {
-				r.push(`${He} <span class="devotion dec">underperforms in ${his} role,</span> mating far less than ${he} could be, and is <span class="trust dec">punished accordingly.</span>`);
+				r.push(`${He} <span class="devotion dec">在${his}角色中表现不佳，</span>交配次数远少于${he}本可以达到的，<span class="trust dec">并因此受到惩罚。</span>`);
 				slave.devotion -= 2;
 				slave.trust -= 5;
 			} else {
 				r.push(`${He} 过着只有性、别无其他的简单生活;`);
 				if (slave.devotion > 20) {
-					r.push(`understanding that ${his} role is to ejaculate, not pleasure ${his} partner, allows ${him} ample free time when ${he} needs it.`);
+					r.push(`明白${his}的职责是射精而不是取悦${his}的伴侣，让${him}在${he}需要时拥有充足的自由时间。`);
 				} else {
-					r.push(`all ${he} needs to do is ejaculate, though ${he} fails to realize it.`);
+					r.push(`${he}所要做的只是射精，尽管${he}没有意识到这一点。`);
 				}
 			}
 		} else if (jobType === "cumdump") {
 			if (slaveResting(slave)) {
 				r.push(`${He} 仅在特定时段开放于 <span class="health inc">an effort to keep ${him} rested.</span>`);
 			} else if (slave.health.tired >= 60 && !willWorkToDeath(slave)) {
-				r.push(`As much as ${he} <span class="devotion dec">wishes to resist being used</span> in ${his} tired state, ${he} <span class="trust dec">can do little to avoid it.</span>`);
+				r.push(`尽管${he} <span class="devotion dec">很想抗拒在${his}疲惫状态下被使用</span>，${he} <span class="trust dec">却几乎无法避免。</span>`);
 				slave.devotion -= 5;
 				slave.trust -= 5;
 			} else {
 				if (slave.devotion > 20) {
-					r.push(`${He} 已经足够习惯奴隶生活，能够妥善应对 ${his} time.`);
+					r.push(`${He} 已经足够习惯奴隶生活，能够妥善应对 ${his} 时间。`);
 				} else {
 					r.push(`${He} <span class="health dec">wastes time and energy resisting</span> 而被彻底驯服的奴隶会接受眼前的一切并承受下来。`);
 				}
@@ -1671,35 +1671,35 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		} else if (jobType === "sub") {
 			const {him2, his2} = getPronouns(domSlave).appendSuffix('2');
 			if (slaveResting(slave)) {
-				r.push(`${domName} only uses ${subName} sexually <span class="health inc">out of respect for ${his} rest rules.</span>`);
+				r.push(`${domName}只以性方式使用${subName}，<span class="health inc">是出于对${his}休息规则的尊重。</span>`);
 			} else if (slave.relationshipTarget === domSlave.ID && slave.health.tired > 60) {
-				r.push(`${domName} goes easy on ${his2} ${relationshipTerm(domSlave)} ${subName} outside of the bedroom.`);
+				r.push(`${domName}在卧室之外对${his2} ${relationshipTerm(domSlave)} ${subName}手下留情。`);
 			} else if (slave.health.tired + 10 >= 90 && !willWorkToDeath(slave)) {
 				r.push(`${subName} leverages sex with ${domName} in order to shirk ${his} other work;`);
 				if (domSlave.energy > 20 || domSlave.sexualQuirk === SexualQuirk.CARING) {
-					r.push(`${domName} prefers satisfaction and <span class="trust inc">lets ${subName} get away with it.</span>`);
+					r.push(`${domName}更喜欢得到满足，<span class="trust inc">便对${subName}听之任之。</span>`);
 					slave.trust += 2;
 				} else {
-					r.push(`${domName} does not care for ${subName}'s game and <span class="trust dec">punishes ${him} appropriately.</span>`);
+					r.push(`${domName}不喜欢${subName}的把戏，<span class="trust dec">并适当惩罚${him}。</span>`);
 					slave.trust -= 5;
 					subHatesDom = 1;
 				}
 			} else {
 				r.push(`自从 ${subName} is essentially splitting chores with ${domName}, ${his} days are not particularly difficult;`);
 				if (slave.relationshipTarget === domSlave.ID) {
-					r.push(`spending that time with one's ${relationshipTerm(domSlave)} makes it even easier.`);
+					r.push(`把时间花在自己的${relationshipTerm(domSlave)}身上会让事情更容易。`);
 				} else if (slave.devotion > 20) {
-					r.push(`${subName} understands that working with ${domName} makes things easier.`);
+					r.push(`${subName}明白与${domName}合作会让事情更容易。`);
 				} else {
 					r.push(`${subName} 没有意识到配合而非对抗, ${domName} <span class="health dec">会让事情进展得更顺利。</span>`);
 				}
 				if (domSlave.health.condition < 40) {
-					r.push(`<span class="health inc">${domName}'s health improves</span> with ${subName} to serve ${him2} and`);
+					r.push(`<span class="health inc">${domName}的健康状况有所改善</span>，有${subName}服侍${him2}，并且`);
 					improveCondition(domSlave, 10);
 				} else {
-					r.push(`<span class="health inc">${domName} spends more time at ease</span> with ${subName} to`);
+					r.push(`<span class="health inc">${domName}更从容地花更多时间</span>与${subName}一起，以`);
 				}
-				r.push(`help with some of ${his2} harder duties.`);
+				r.push(`帮助处理${his2}的一些较难的职责。`);
 				domSlave.health.tired -= 10;
 			}
 		}
@@ -1733,13 +1733,13 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			} else {
 				r.push(`<span class="change positive">belly is a little heavier</span>`);
 			}
-			r.push(`after all the`);
+			r.push(`毕竟所有`);
 			if (slave.cervixImplant === 1) {
 				r.push(`vaginal`);
 			} else if (slave.cervixImplant === 2) {
 				r.push(`anal`);
 			}
-			r.push(`sex throughout the week.`);
+			r.push(`整周都有性行为。`);
 			cervixPumpFillsImplant(slave, cervixPump);
 		}
 
@@ -1759,7 +1759,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		if (jobType === "stud") {
 			if (slave.behavioralFlaw === BehavioralFlaw.HATESWOMEN) {
 				if (slave.devotion > 20 && random(1, 100) > 70) {
-					r.push(`长时间近距离接触阴户 <span class="green">reconciles ${him} to sex with girls.</span>`);
+					r.push(`长时间近距离接触阴户 <span class="green">reconciles ${him}与女孩发生性关系。</span>`);
 					slave.behavioralFlaw = BehavioralFlaw.NONE;
 				}
 			}
@@ -1767,7 +1767,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 			if (App.EndWeek.saVars.subSlaveRatio <= 0.8) {
 				if (slave.sexualFlaw === SexualFlaw.REPRESSED) {
 					if (slave.devotion > 20 && random(1, 100) > (100 - fuckCount)) {
-						r.push(`在如此多次被带到高潮之后, <span class="green">${he} begins to enjoy having sex.</span>`);
+						r.push(`在如此多次被带到高潮之后, <span class="green">${he}开始享受性生活.</span>`);
 						slave.sexualFlaw = SexualFlaw.NONE;
 					}
 				}
@@ -1775,10 +1775,10 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 		} else if (jobType === "sub") {
 			if (slave.devotion <= 20) {
 				if (slave.trust >= -20) {
-					r.push(`${subName} <span class="gold">is further habituated to subservience</span> by ${domName}.`);
+					r.push(`${subName}<span class="gold">进一步习惯于服从</span> by ${domName}.`);
 					slave.trust -= 5;
 					if (slave.sexualQuirk === SexualQuirk.STRUGGLE) {
-						r.push(`Secretly, though, ${subName} gets off on being raped, <span class="hotpink">and wants more.</span>`);
+						r.push(`不过，${subName}私下里因被强暴而兴奋，<span class="hotpink">并想要更多。</span>`);
 						slave.devotion += 1;
 					}
 				}
@@ -1786,7 +1786,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 
 			if (slave.behavioralFlaw === BehavioralFlaw.HATESMEN) {
 				if (domSlave.dick > 0 && slave.devotion > 20) {
-					r.push(`与一名有阴茎的奴隶长时间近距离相处 <span class="green">reconciles ${him} to getting fucked by them.</span>`);
+					r.push(`与一名有阴茎的奴隶长时间近距离相处 <span class="green">reconciles ${him}到被他们</span>`);
 					slave.behavioralFlaw = BehavioralFlaw.NONE;
 				}
 			} else if (slave.behavioralFlaw === BehavioralFlaw.HATESWOMEN) {
@@ -1800,7 +1800,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				if (slave.relationship === 0) {
 					if (slave.rivalryTarget !== domSlave.ID && slave.devotion >= 10 && domSlave.relationship === 0) {
 						if (random(1, 100) > 50) {
-							r.push(`${subName} and ${domName} enjoy spending time together and <span class="lightgreen">strike up a friendship.</span>`);
+							r.push(`${subName}和${domName}喜欢共度时光，<span class="lightgreen">并结下了友谊。</span>`);
 							domSlave.relationship = 1;
 							domSlave.relationshipTarget = slave.ID;
 							slave.relationship = 1;
@@ -1815,7 +1815,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 					}
 				} else if (slave.relationship > 0) {
 					if (slave.relationshipTarget === domSlave.ID && slave.devotion >= -20) {
-						r.push(`${subName} likes getting fucked by ${domName} and <span class="hotpink">appreciates</span> having it as ${his} job.`);
+						r.push(`${subName}喜欢被${domName}操，<span class="hotpink">很感激</span>把这当作${his}的工作。`);
 						slave.devotion += 1;
 					}
 					if (slave.relationship < 3) {
@@ -1825,7 +1825,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 								domSlave.relationship = 3;
 								slave.relationship = 3;
 							} else if (slave.devotion <= 20) {
-								r.push(`${subName} and ${domName}'s relationship is <span class="lightsalmon">damaged</span> by ${domName} having the right to use ${subName}.`);
+								r.push(`${subName}和${domName}的关系因${domName}有权使用${subName}而<span class="lightsalmon">受损</span>。`);
 								domSlave.relationship--;
 								slave.relationship--;
 							}
@@ -1842,7 +1842,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 
 			if (slave.rivalry === 0) {
 				if (slave.relationshipTarget !== domSlave.ID && slave.devotion <= 50 && domSlave.rivalry === 0 && random(1, 100) > 50 - (subHatesDom * 20)) {
-					r.push(`${subName} resents ${domName} for using ${him} and the two <span class="lightsalmon">开始互相厌恶。</span>`);
+					r.push(`${subName} 怀恨 ${domName} 用于 ${him}且<span class="lightsalmon">开始互相厌恶。</span>`);
 					domSlave.rivalry = 1;
 					domSlave.rivalryTarget = slave.ID;
 					slave.rivalry = 1;
@@ -1850,16 +1850,16 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				}
 			} else {
 				if (slave.rivalryTarget === domSlave.ID && slave.devotion <= 50) {
-					r.push(`${subName} resents subordinating ${himself} to ${domName} and <span class="devotion dec">dislikes</span> having it as ${his} job.`);
+					r.push(`${subName}不满让${himself}从属于${domName}，且<span class="devotion dec">不喜欢</span>将此作为${his}的工作。`);
 					slave.devotion -= 2;
 				}
 				if (slave.rivalry < 3 && slave.rivalryTarget === domSlave.ID) {
 					if (slave.devotion <= 50) {
-						r.push(`${subName} hates being used by ${his} rival ${domName} so much that their <span class="lightsalmon">feud worsens.</span>`);
+						r.push(`${subName}非常憎恨被${his}的情敌${domName}利用，以至于他们的<span class="lightsalmon">仇怨恶化</span>。`);
 						domSlave.rivalry++;
 						slave.rivalry++;
 					} else if (slave.devotion > 50) {
-						r.push(`${subName} serves ${domName} so devotedly that they <span class="lightgreen">work out</span> 通过性爱化解一些彼此的分歧。`);
+						r.push(`${subName} 为  服务 ${domName}专心致志以至于他们<span class="lightgreen">work out</span> 通过性爱化解一些彼此的分歧。`);
 						domSlave.rivalry--;
 						slave.rivalry--;
 					}
@@ -1924,7 +1924,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				const skillIncreaseCap = 2;
 				if (oralUse > 0) {
 					if (slave.skill.oral < domSlave.skill.oral && skillIncreased < skillIncreaseCap) {
-						r.push(`${domName} is better at oral than ${subName} and lets ${him} in on some of ${his2} techniques.`);
+						r.push(`${domName}比${subName}更擅长口交，并让${him}了解${his2}的一些技巧。`);
 						r.push(slaveSkillIncrease('oral', slave, skillIncreaseAmount(oralUse)));
 						skillIncreased++;
 					} else if (slave.skill.oral < 30) {
@@ -1933,7 +1933,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				}
 				if (vaginalUse > 0) {
 					if (slave.skill.vaginal < domSlave.skill.vaginal && domSlave.vagina >= 0 && skillIncreased < skillIncreaseCap) {
-						r.push(`${domName} knows how to use ${his2} pussy better than ${subName} does and passes on some of ${his2} knowledge.`);
+						r.push(`${domName}比${subName}更懂得如何使用${his2}的小穴，并传授了${his2}的一些知识。`);
 						r.push(slaveSkillIncrease('vaginal', slave, skillIncreaseAmount(vaginalUse)));
 						skillIncreased++;
 					} else if (slave.skill.vaginal < 30) {
@@ -1942,7 +1942,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				}
 				if (analUse > 0) {
 					if (slave.skill.anal < domSlave.skill.anal && skillIncreased < skillIncreaseCap) {
-						r.push(`${domName} 比……更熟悉肛交 ${subName} is and lets some of ${his2} skill rub off on ${him}.`);
+						r.push(`${domName} 比……更熟悉肛交 ${subName} 是并让一些 ${his2}技能传染${him}.`);
 						r.push(slaveSkillIncrease('anal', slave, skillIncreaseAmount(analUse)));
 						skillIncreased++;
 					} else if (slave.skill.anal < 30) {
@@ -1951,7 +1951,7 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				}
 				if (penetrativeUse > 0) {
 					if (slave.skill.penetrative < domSlave.skill.penetrative && skillIncreased < skillIncreaseCap) {
-						r.push(`${domName} is better at fucking others than ${subName} is, so ${he2} gives ${him} some pointers to improve ${his} skills.`);
+						r.push(`${domName}比${subName}更擅长操别人，所以${he2}给${him}一些指点以提高${his}的技巧。`);
 						r.push(slaveSkillIncrease('penetrative', slave, skillIncreaseAmount(penetrativeUse)));
 						skillIncreased++;
 					} else if (slave.skill.penetrative < 30) {
@@ -1960,14 +1960,14 @@ App.SlaveAssignment.serveYourOtherSlaves = function saServeYourOtherSlaves(slave
 				}
 				if (skillIncreased < skillIncreaseCap && [Job.WHORE, Job.BROTHEL, Job.MADAM].includes(domSlave.assignment)) {
 					if (slave.skill.whoring < 30 && domSlave.skill.whoring > 30) {
-						r.push(`${He} 设法从……那里学到一些基本的街头常识和卖淫知识 ${domName} while assisting ${him2}.`);
+						r.push(`${He} 设法从……那里学到一些基本的街头常识和卖淫知识 ${domName}在协助时${him2}.`);
 						r.push(slaveSkillIncrease('whoring', slave, skillIncreaseAmount(domSlave.skill.whoring / 20)));
 						skillIncreased++;
 					}
 				}
 				if (skillIncreased < skillIncreaseCap && [Job.PUBLIC, Job.CLUB, Job.DJ].includes(domSlave.assignment)) {
 					if (slave.skill.entertainment < 30 && domSlave.skill.entertainment > 30) {
-						r.push(`${He} 从……那里获得了一些关于招待市民的经验和基本了解 ${domName} while helping ${him2}.`);
+						r.push(`${He} 从……那里获得了一些关于招待市民的经验和基本了解 ${domName}在帮助时${him2}.`);
 						r.push(slaveSkillIncrease('entertainment', slave, skillIncreaseAmount(domSlave.skill.entertainment / 20)));
 						skillIncreased++;
 					}

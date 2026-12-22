@@ -12,7 +12,7 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 				canHear,
 				canWalk,
 				s => s.assignment !== Job.QUARTER,
-				s => s.skill.entertainment >= 60 || ["a ballerina", "a camgirl", "a camwhore", "a cheerleader", "a classical dancer", "a dancer", "a house DJ", "a party girl", "一个渴望成名的流行歌手", "an exotic dancer", "an idol"].includes(s.career),
+				s => s.skill.entertainment >= 60 || ["a ballerina", "a camgirl", "a camwhore", "a cheerleader", "一名古典舞者", "a dancer", "一名家庭DJ", "一个派对女孩", "一个渴望成名的流行歌手", "一名异国舞者", "一个偶像"].includes(s.career),
 
 				s => s.health.condition > 40,
 				s => s.devotion > 50,
@@ -33,14 +33,14 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 		const r = new SpacedTextAccumulator(node);
 		r.push(`一天早晨，当你经过顶层公寓里奴隶们睡觉的区域时，你被一种`);
 		if (eventSlave.voice > 2) {
-			r.push(`high, bubbly`);
+			r.push(`高亢，充满活力`);
 		} else if (eventSlave.voice > 1) {
 			r.push(`feminine`);
 		} else {
 			r.push(`deep`);
 		}
 		r.push(
-			`humming. It's`,
+			`哼唱着。这是`,
 			contextualIntro(V.PC, eventSlave, true)
 		);
 		r.addToLast(`, dancing`);
@@ -58,13 +58,13 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 			r.push(`充满健康与活力`);
 		}
 		if (eventSlave.belly >= 10000) {
-			r.addToLast(`, despite being`);
+			r.addToLast(`，尽管`);
 			if (eventSlave.bellyPreg >= 3000) {
-				r.push(`heavily pregnant`);
+				r.push(`严重怀孕`);
 			} else if (eventSlave.bellyImplant >= 3000) {
-				r.push(`heavily gravid`);
+				r.push(`怀孕严重`);
 			} else {
-				r.push(`greatly bloated`);
+				r.push(`极度膨胀`);
 			}
 		}
 		r.addToLast(`。${He}通过哼着节拍、性感地跳舞来释放出来，全由${himself}。`);
@@ -82,19 +82,19 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 		r.push(`它是为性感舞蹈而生的。摇晃着${his}`);
 		if (eventSlave.hips > 2) {
 			if (eventSlave.weight > 30) {
-				r.push(`awe inspiring, soft`);
+				r.push(`令人敬畏，柔软`);
 			} else if (eventSlave.weight >= -10) {
-				r.push(`awe inspiring`);
+				r.push(`令人敬畏`);
 			} else {
 				r.push(`令人敬畏但身材瘦削`);
 			}
 		} else if (eventSlave.hips > 0) {
 			if (eventSlave.weight > 30) {
-				r.push(`broad, chubby`);
+				r.push(`宽大、丰满`);
 			} else if (eventSlave.weight >= -10) {
 				r.push(`broad`);
 			} else {
-				r.push(`broad yet skinny`);
+				r.push(`宽大却瘦削`);
 			}
 		} else if (eventSlave.hips === 0) {
 			if (eventSlave.weight > 30) {
@@ -106,11 +106,11 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 			}
 		} else {
 			if (eventSlave.weight > 30) {
-				r.push(`narrow, chubby`);
+				r.push(`窄小、丰满`);
 			} else if (eventSlave.weight >= -10) {
 				r.push(`narrow`);
 			} else {
-				r.push(`narrow and skinny`);
+				r.push(`窄小且瘦削`);
 			}
 		}
 		r.push(`hips`);
@@ -150,7 +150,7 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Enjoy the show`, enjoy),
+			new App.Events.Result(`享受表演`, enjoy),
 			new App.Events.Result(`与 ${him} 共舞`, dance)
 		]);
 
@@ -166,20 +166,20 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 			if (eventSlave.dick > 0) {
 				r.push(`${His}`);
 				if (eventSlave.chastityPenis === 1) {
-					r.push(`chastity cage sways`);
+					r.push(`贞洁笼摇晃`);
 				} else if (canAchieveErection(eventSlave)) {
 					r.push(`勃起来回摆动`);
 				} else if (eventSlave.dick > maxErectionSize(eventSlave)) {
 					if (V.maxErectionSizeOption === 0) {
 						r.push(`${his} 软绵绵的像蟒蛇一样的阴茎`);
 					} else {
-						r.push(`${his} 软绵绵的、 oversized 阴茎`);
+						r.push(`${his} 软绵绵的、硕大的阴茎`);
 					}
-					r.push(`swings lewdly`);
+					r.push(`荡漾着淫荡`);
 				} else {
-					r.push(`bitchclit bounces`);
+					r.push(`母狗阴蒂跳动`);
 				}
-				r.push(`with ${his} rhythm.`);
+				r.push(`带着${his}节奏。`);
 			}
 			if (eventSlave.vagina > -1) {
 				r.push(`${His}`);
@@ -190,11 +190,11 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 				} else if (eventSlave.labia > 0) {
 					r.push(`丰满的花瓣吸引了你的目光`);
 				} else if (eventSlave.vaginaLube > 1) {
-					r.push(`wet cunt glistens`);
+					r.push(`湿漉漉的阴蒂闪闪发亮`);
 				} else {
 					r.push(`女性部位是${his}的中心`);
 				}
-				r.push(`as ${he} moves.`);
+				r.push(`随着 ${he} 的移动。`);
 			}
 			r.push(`${He}为你带来一场绝妙的裸体膝上舞，将这门艺术展现到只有旧世界最顶尖的脱衣舞者才能达到的水平。这场互动完全以你为中心，你的目光流连于${his}的身体，你渴望${his}的触碰，最后你的`);
 			if (V.PC.dick !== 0) {
@@ -220,7 +220,7 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 			} else {
 				r.push(`notice`);
 			}
-			r.push(`you advance on ${him}; ${he}'s背对着你，而且无论如何, ${he}'s lost in ${his} own little world. At the same moment, however, ${he} 开始听到你哼唱的曲调，与你哼唱的方式完美同步 ${he}'哼唱着，并察觉到身旁有一道存在 ${his} side. You timed it perfectly, directing the sound system here to play the right track, match it to ${him}, 并在你走近、开始在……身旁起舞时将其淡入 ${him}.`);
+			r.push(`你向 ${him} 靠近；${he} 的背对着你，而且无论如何，${he} 已经沉浸在 ${his} 自己的小世界里。然而就在这一刻，${he} 开始听到你哼唱的曲调，与你哼唱的方式完美同步。${he} 咬着嘴唇哼唱着，并察觉到身旁有一道存在 ${his} side。你时机把握得恰到好处，将音响系统调到这里播放合适的曲目，与 ${him} 匹配，并在你走近、开始在……身旁起舞时将其淡入 ${him}。`);
 			if (V.PC.title === 0) {
 				r.push(`你拥有女人的身体，也能配合${his}的动作，不过旁观者或许会从你的舞姿中看出更强的力量与支配感。`);
 			} else {
@@ -238,7 +238,7 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 			if (canSee(eventSlave) || canHear(eventSlave)) {
 				r.push(`and a`);
 				if (canSee(eventSlave)) {
-					r.push(`widening of ${his}`);
+					r.push(`扩大${his}`);
 					if (hasBothEyes(eventSlave)) {
 						r.push(`eyes`);
 					} else {
@@ -249,7 +249,7 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 					r.push(`${his} 的耳朵微微竖起，${he} 正追踪着你的动作`);
 				}
 			}
-			r.addToLast(`. ${He} doesn't shove ${himself} against you; that would be coarse. Instead ${he} dances alluringly, just out of your grasp. Taking the dominant role, you encircle ${him} in your arms and draw ${him} in close, ${his} 在第一次轻触之前，热度已贴着你的皮肤清晰可感 ${his} ${eventSlave.skin} body against yours. ${He} continues to dance gorgeously as ${he} 帮你脱下衣服。`);
+			r.addToLast(`. ${He} 并没有将 ${himself} 推向你；那样做会显得粗鲁。相反，${he} 诱人的舞动着，刚好在你的掌握之外。你占据主导地位，用双臂环绕住 ${him}，将 ${him} 拉近，${his} 在第一次轻触之前，热度已贴着你的皮肤清晰可感。${his} ${eventSlave.skin} 的身体紧贴着你的。${He} 继续优美的舞动着，而 ${he} 帮你脱下衣服。`);
 			r.toParagraph();
 			r.push(`当你赤裸时，${he} 把 ${his} 的背转向你并开始摩擦，让你感受到 ${his} 的感觉。`);
 			if (eventSlave.weight > 160) {
@@ -279,7 +279,7 @@ App.Events.RESSHappyDance = class RESSHappyDance extends App.Events.BaseEvent {
 			}
 			r.push(`而你则回敬以挑逗 ${his} 的乳头`);
 			if (canDoVaginal(eventSlave)) {
-				r.addToLast(`, pussylips, clit,`);
+				r.addToLast(`, 阴唇, 阴蒂,`);
 			}
 			r.push(`甚至还有${his}的臀部。你一次又一次达到高潮，随着音乐渐弱，${he} <span class="devotion inc">将${his}的双臂环抱在你身上。</span>`);
 			eventSlave.devotion += 4;

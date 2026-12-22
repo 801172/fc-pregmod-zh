@@ -1,12 +1,12 @@
 /**
- * Adds a new "Rename Facility" textbox.
+ * Adds a new "重命名设施" textbox.
  *
  * Allows the use of custom handler functions.
  * @param {App.Entity.Facilities.Facility} facility The entity form of the facility. Typical denoted as `App.Entity.facilities.*`.
  * @param {function():void} [handler] Any custom function to be run upon entering a new name.
  */
 App.Facilities.rename = function rename(facility, handler) {
-	const renameDiv = App.UI.DOM.makeElement("div", `Rename ${facility.name}: `);
+	const renameDiv = App.UI.DOM.makeElement("div", `重命名 ${facility.name}：`);
 	const renameNote = App.UI.DOM.makeElement("span", ` 使用名词或类似的简短短语`, ['note']);
 
 	renameDiv.appendChild(App.UI.DOM.makeTextBox(facility.name, newName => {

@@ -20,7 +20,7 @@ App.Intro.slaveAgeIntro = function() {
 	]);
 
 	makeOption([
-		`Yes, and`,
+		`是的，而且`,
 		App.UI.DOM.passageLink("我只想要很多萝莉。", "PC Body Intro", () => {
 			V.minimumSlaveAge = 3;
 			V.pedoMode = 1;

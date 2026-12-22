@@ -15,7 +15,7 @@ App.EndWeek.arcManagement = function() {
 	}
 
 	if (V.useTabs === 0) {
-		App.UI.DOM.appendNewElement("h2", el, "Arcology Management");
+		App.UI.DOM.appendNewElement("h2", el, "生态建筑管理");
 	}
 	const schoolNumber = App.Utils.schoolCounter();
 
@@ -53,7 +53,7 @@ App.EndWeek.arcManagement = function() {
 	let expirationTC = 0.001; /* Changes to likelihood of topClass death */
 	let	slaveProductivity = 0.8; /* Changes to slave productivity*/
 	let	lowerClass = 0; /* Fixed amount of changes to lowerClass interest to move in*/
-	let	lowerClassP = 1; /* Scaling changes to lowerClass interest ("stacking bonus")*/
+	let	lowerClassP = 1; /* Scaling changes to lowerClass interest ("叠加加成")*/
 	let	welfareFS = 0.004; /* Changes to likelihood of lowerClass getting enslaved*/
 	let	middleClass = 0; /* See lowerClass examples for the rest of these*/
 	let	middleClassP = 1;
@@ -94,24 +94,24 @@ App.EndWeek.arcManagement = function() {
 	}
 	V.ACitizens = V.lowerClass + V.middleClass + V.upperClass + V.topClass;
 	const percentageOfPop = (n) => Math.trunc((n / (V.ACitizens + V.ASlaves)) * 1000) / 10;
-	appendDiv(`${V.arcologies[0].name} is home to the following:`);
+	appendDiv(`${V.arcologies[0].name} 有以下内容：`);
 	const table = App.UI.DOM.appendNewElement("table", el);
 	App.UI.DOM.makeRow(table, `Citizens`, `${num(V.ACitizens)}`, `${percentageOfPop(V.ACitizens)}%`);
-	App.UI.DOM.makeRow(table, `Lower Class Citizens`, `${num(V.lowerClass)}`, `${percentageOfPop(V.lowerClass)}%`);
-	App.UI.DOM.makeRow(table, `Middle Class Citizens`, `${num(V.middleClass)}`, `${percentageOfPop(V.middleClass)}%`);
-	App.UI.DOM.makeRow(table, `Upper Class Citizens`, `${num(V.upperClass)}`, `${percentageOfPop(V.upperClass)}%`);
+	App.UI.DOM.makeRow(table, `底层市民`, `${num(V.lowerClass)}`, `${percentageOfPop(V.lowerClass)}%`);
+	App.UI.DOM.makeRow(table, `中层市民`, `${num(V.middleClass)}`, `${percentageOfPop(V.middleClass)}%`);
+	App.UI.DOM.makeRow(table, `上层市民`, `${num(V.upperClass)}`, `${percentageOfPop(V.upperClass)}%`);
 	App.UI.DOM.makeRow(table, `Millionaires`, `${num(V.topClass)}`, `${percentageOfPop(V.topClass)}%`);
 	App.UI.DOM.makeRow(table, `Slaves`, `${num(V.ASlaves)}`, `${percentageOfPop(V.ASlaves)}%`);
 
 	r = [];
 	if (V.arcologies[0].FSSupremacistLawME === 1) {
-		r.push(`The citizenry is entirely ${V.arcologies[0].FSSupremacistRace}.`);
+		r.push(`公民全部是${V.arcologies[0].FSSupremacistRace}。`);
 	}
 	if (V.arcologies[0].FSRomanRevivalistLaw === 1) {
 		r.push(`市民以尚武职责为荣，即使休班时也偏爱穿着实用简朴的服装。`);
 	}
 	if (V.arcologies[0].FSNeoImperialistLaw1 === 1) {
-		r.push(`You can occasionally see an Imperial Knight in full, noble battle-dress coordinating groups of organized citizen's militias, dressed in uniform liveries. Your citizens take pride in their fighting abilities.`);
+		r.push(`你偶尔能看到身着全套高贵战装的帝国骑士，协调着身穿统一制服、组织有序的公民民兵队伍。你的公民为自己的战斗能力感到自豪。`);
 	}
 	if (V.arcologies[0].FSAntebellumRevivalistLaw1 === 1) {
 		r.push(`将奴隶主奉为你的生态建筑中重要成员的法律，显然已经让他们得意忘形; 富裕的公民趾高气扬地走过，身后跟着一群奴隶。 `);
@@ -211,7 +211,7 @@ App.EndWeek.arcManagement = function() {
 					V.idealAge = Math.clamp(Math.floor(V.idealAge - adoptionModifier), V.idealAge, V.targetIdealAge);
 				}
 				if (adoptionModifier > 1) {
-					r.push(`and, with your peerless reputation, ${V.idealAge === V.targetIdealAge ? `find it <span class="green">accepted wholeheartedly` : `<span class="green">quickly gain support`}.</span>`);
+					r.push(`而且，凭借你无与伦比的声誉，${V.idealAge === V.targetIdealAge ? `find it <span class="green">accepted wholeheartedly` : `<span class="green">quickly gain support`}.</span>`);
 				} else if (V.idealAge === V.targetIdealAge) {
 					// TODO:
 				} else {
@@ -220,7 +220,7 @@ App.EndWeek.arcManagement = function() {
 				V.idealAgeAdoption = V.idealAgeAdoption - (100 * adoptionModifier);
 			} else {
 				if (V.idealAgeAdoption <= 0) {
-					r.push(r.pop() + `; unfortunately, your efforts <span class="red">have no effect</span> 关于他人认为什么具有性吸引力，因此它仍停留在原处。`);
+					r.push(r.pop() + `; 不幸的是，你的努力 <span class="red">没有效果</span> 关于他人认为什么具有性吸引力，因此它仍停留在原处。`);
 				} else {
 					r.push(`and make <span class="yellow">some progress</span> 在此过程中，但就目前而言，社会的审美趣味并未改变。`);
 				}
@@ -267,7 +267,7 @@ App.EndWeek.arcManagement = function() {
 		r.push(`怀孕的市民可获得租金补贴，以此鼓励自由女性怀孕，并吸引孕妇加入你生态建筑的自由人口。`);
 	} else if (V.arcologies[0].FSRestartLaw === 1) {
 		rentMultiplier *= 1.05;
-		r.push(`Non-Elite citizens who refuse to be sterilized face a moderate tax and the looming possibility of expulsion or enslavement.`);
+		r.push(`拒绝绝育的非精英公民将面临适度的税收，以及被驱逐或奴役的迫近可能。`);
 	}
 	if (V.arcologies[0].FSHedonisticDecadenceLaw === 1) {
 		rentMultiplier *= 0.95;
@@ -279,7 +279,7 @@ App.EndWeek.arcManagement = function() {
 			V.menials += movement;
 			V.NPCSlaves -= movement;
 			rentMultiplier *= 0.95;
-			r.push(`你的公民被允许用奴隶而非现金支付租金，一些手头拮据的人便利用了这一点，为你提供 ${movement} additional human cargo.`);
+			r.push(`你的公民被允许用奴隶而非现金支付租金，一些手头拮据的人便利用了这一点，为你提供 ${movement}额外的人类货物。`);
 		}
 		if (V.SecExp.edicts.defense.discountMercenaries === 1) {
 			r.push(`愿意来到你的生态建筑城的雇佣兵可享受租金折扣。`);
@@ -296,7 +296,7 @@ App.EndWeek.arcManagement = function() {
 	}
 	if (V.arcologies[0].FSNeoImperialistLaw2 === 1) {
 		rentMultiplier *= 1.05;
-		r.push(`Your Barons, equipped with golden bands as a symbol of office, flit about their assigned sections of the arcology to personally check up on businesses and punish petty criminals. They make any evasion of your rent extraordinarily difficult, and consistently earn you more than they take.`);
+		r.push(`你的男爵们佩戴着作为官职象征的金色饰带，穿梭于各自负责的生态建筑区域，亲自检查商户并惩处轻罪犯。他们让任何逃避租金的行为都变得极其困难，并且始终为你带来的收益超过他们的耗费。`);
 	}
 	App.Events.addParagraph(el, r);
 	r = [];
@@ -308,14 +308,14 @@ App.EndWeek.arcManagement = function() {
 		cashX(rents, "rents");
 	}
 
-	r.push(`This week, rents from ${V.arcologies[0].name} came to <span class="yellowgreen">${cashFormat(rents)}.</span>`);
+	r.push(`本周，来自${V.arcologies[0].name}的租金达到<span class="yellowgreen">${cashFormat(rents)}。</span>`);
 	if (V.difficultySwitch === 0) {
 		if (V.localEcon < 100) {
 			let bribes = (V.week * 100) + random(-100, 100);
 			if (V.cash > 1000) {
 				bribes += Math.trunc(V.cash * 0.02);
 			}
-			r.push(`这 <span class="red">degenerating world economy</span> makes supplying and maintaining ${V.arcologies[0].name} extremely difficult. This week, bribes and other costs to keep it running came to <span class="yellowgreen">${cashFormat(bribes)}.</span>`);
+			r.push(`这 <span class="red">衰退的世界经济</span> 使得供应和维护 ${V.arcologies[0].name}极其困难。本周，为了维持其运转所需的贿赂和其他费用达到了 <span class="yellowgreen">${cashFormat(bribes)}.</span>`);
 			cashX(forceNeg(bribes), "rents");
 		}
 	}
@@ -324,7 +324,7 @@ App.EndWeek.arcManagement = function() {
 		let menialEarnings = 0;
 		let bioreactorEarnings = 0;
 		let fuckdollsEarnings = 0;
-		r.push(`You own`);
+		r.push(`你拥有`);
 		if (V.menials > 0) {
 			const sweatshops = sweatshopCount();
 			const menialsInSweatshops = Math.min(sweatshops * 500, V.menials);
@@ -334,7 +334,7 @@ App.EndWeek.arcManagement = function() {
 			if (menialsWorking > menialWorkAvailable) {
 				r.push(`<span class="red">杂役奴隶的人数多于可安排的工作量;</span> consider selling some.`);
 				if (menialWorkAvailable === 0) {
-					r.push(`Actually, consider selling them all${sweatshops > 0 ? `, 除了那些在血汗工厂工作的人` : ``}...劳动力需求如此之低，以至于 <span class="red">none of them made any money</span> this week.`);
+					r.push(`其实，考虑把它们全部卖掉${sweatshops > 0 ? `, 除了那些在血汗工厂工作的人` : ``}...劳动力需求如此之低，以至于 <span class="red">none of them made any money</span> this week.`);
 				}
 				r.push(`<br>You own`);
 			}
@@ -342,9 +342,9 @@ App.EndWeek.arcManagement = function() {
 				menialEarnings = Math.trunc(menialEarnings * 1.5);
 			}
 			if (V.menials > 1) {
-				r.push(`${num(V.menials)} menial slaves${((V.menialBioreactors > 0) && (V.fuckdolls === 0)) ? ` and` : `,`}`);
+				r.push(`${num(V.menials)}卑微的奴隶${((V.menialBioreactors > 0) && (V.fuckdolls === 0)) ? ` and` : `,`}`);
 			} else {
-				r.push(`one menial slave${((V.menialBioreactors > 0) && (V.fuckdolls === 0)) ? ` and` : `,`}`);
+				r.push(`一个卑微的奴隶${((V.menialBioreactors > 0) && (V.fuckdolls === 0)) ? ` and` : `,`}`);
 			}
 			cashX(menialEarnings, "menialTrades");
 		}
@@ -355,9 +355,9 @@ App.EndWeek.arcManagement = function() {
 				bioreactorEarnings += V.menialBioreactors * 5;
 			}
 			if (V.menialBioreactors > 1) {
-				r.push(`${num(V.menialBioreactors)} standard bioreactors,`);
+				r.push(`${num(V.menialBioreactors)}台标准生物反应器，`);
 			} else {
-				r.push(`one standard bioreactor,`);
+				r.push(`一台标准生物反应器，`);
 			}
 			if (V.fuckdolls > 0) {
 				r.push(`and`);
@@ -378,16 +378,16 @@ App.EndWeek.arcManagement = function() {
 			fuckdollsEarnings = Math.trunc(((V.fuckdolls - fuckdollsArcade) * 140 + fuckdollsArcade * (175 + 35 * arcadeUpgradeInjectors)) * (V.arcadePrice - 0.5) / 10);
 			/* The "/ 10" at the end is just there to keep the price in line with other current prices, hopefully prices will get to a spot where this can be dropped*/
 			if (V.fuckdolls > 1) {
-				r.push(`${num(V.fuckdolls)} standard Fuckdolls,`);
+				r.push(`${num(V.fuckdolls)}台标准 Fuckdolls，`);
 			} else if (V.fuckdolls === 1) {
-				r.push(`one Fuckdoll,`);
+				r.push(`一个 Fuckdoll，`);
 			}
 			if (fuckdollsArcade > 1) {
 				r.push(`${num(fuckdollsArcade)} 其中驻扎在游乐场的,`);
 			} else if (fuckdollsArcade === 1 && V.fuckdolls > 1) {
 				r.push(`其中有一个驻扎在游乐场的,`);
 			} else if (fuckdollsArcade === 1) {
-				r.push(`which is stationed in the arcade,`);
+				r.push(`它驻扎在游戏厅中，`);
 			}
 			if (V.policies.publicFuckdolls === 1) {
 				repX(fuckdollsEarnings / 5, "fuckdolls");
@@ -399,11 +399,11 @@ App.EndWeek.arcManagement = function() {
 
 		const totalEarnings = menialEarnings + bioreactorEarnings + fuckdollsEarnings;
 		if (totalEarnings > 0) {
-			r.push(`earning you <span class="yellowgreen">${cashFormat(totalEarnings)}.</span>`);
+			r.push(`赚取 <span class="yellowgreen">${cashFormat(totalEarnings)}.</span>`);
 		} else if (totalEarnings === 0) {
-			r.push(`which earned you <span class="red">no money</span> this week.</span>`);
+			r.push(`本周这让你<span class="red">没有赚到任何钱</span>。</span>`);
 		} else {
-			r.push(`costing you <span class="cash dec">${cashFormat(totalEarnings)}</span> 因为你的免费性爱玩偶政策。`);
+			r.push(`花费 <span class="cash dec">${cashFormat(totalEarnings)}</span> 因为你的免费性爱玩偶政策。`);
 		}
 		if (V.illegalDeals.menialDrug === 1) {
 			r.push(`你的杂役奴隶生产力因使用提高表现的药物而得到了提升。`);
@@ -417,21 +417,21 @@ App.EndWeek.arcManagement = function() {
 		V.arcologies[0].prosperity += AWeekGrowth;
 	} else {
 		if (V.arcologies[0].ownership >= 100) {
-			r.push(`Your controlling interest in ${V.arcologies[0].name} allows you to lead it economically, <span class="green">supercharging growth.</span>`);
+			r.push(`你在${V.arcologies[0].name}中的控股权让你能够在经济上主导它，<span class="green">大幅促进增长。</span>`);
 			AWeekGrowth += 3;
 		} else if (V.arcologies[0].ownership >= random(40, 100)) {
-			r.push(`Your interest in ${V.arcologies[0].name} allows you to lead it economically, <span class="green">boosting growth.</span>`);
+			r.push(`你在${V.arcologies[0].name}中的持股让你能够在经济上引导它，<span class="green">促进增长。</span>`);
 			AWeekGrowth++;
 		}
 		if (V.arcologies[0].prosperity < (V.rep / 100)) {
-			r.push(`Your impressive reputation relative to ${V.arcologies[0].name}'s prosperity <span class="green">推动了商业增长。</span>`);
+			r.push(`你的声誉相对于 ${V.arcologies[0].name}'s prosperity <span class="green">推动了商业增长。</span>`);
 			AWeekGrowth++;
 		} else if (V.rep > 18000) { // no growth penalty if PC is at high rep, no matter how high prosperity goes
 		} else if (V.arcologies[0].prosperity > (V.rep / 60)) {
-			r.push(`Your low reputation relative to ${V.arcologies[0].name}'s prosperity <span class="red">seriously impedes business growth.</span>`);
+			r.push(`相较于${V.arcologies[0].name}的繁荣，你的低声誉<span class="red">严重阻碍了商业增长。</span>`);
 			AWeekGrowth -= 2;
 		} else if (V.arcologies[0].prosperity > (V.rep / 80)) {
-			r.push(`Your unimpressive reputation relative to ${V.arcologies[0].name}'s prosperity <span class="yellow">slows business growth.</span>`);
+			r.push(`相较于${V.arcologies[0].name}的繁荣，你平平的声誉<span class="yellow">减缓了商业增长。</span>`);
 			AWeekGrowth--;
 		}
 		if (V.secExpEnabled > 0) {
@@ -513,10 +513,10 @@ App.EndWeek.arcManagement = function() {
 			}
 		}
 		if (V.PC.skill.trading >= 100) {
-			r.push(`你的 <span class="skill player">business skills</span> drive increased prosperity.`);
+			r.push(`你的 <span class="skill player">商业技能</span> 带来繁荣增长。`);
 			AWeekGrowth++;
 		} else if (V.PC.career === "arcology owner") {
-			r.push(`你的 <span class="skill player">experience in the Free Cities</span> helps increase prosperity.`);
+			r.push(`你的 <span class="skill player">在自由城邦的经验</span> 帮助提升繁荣度。`);
 			AWeekGrowth++;
 		}
 		if (schoolNumber === 1) {
@@ -549,11 +549,11 @@ App.EndWeek.arcManagement = function() {
 		// deactivated with sec Exp as they are modifiers for the trade mechanic
 		if (V.secExpEnabled === 0) {
 			if (V.terrain === "urban") {
-				r.push(`Since your arcology is located in the heart of an urban area, its commerce is naturally vibrant.`);
+				r.push(`由于你的生态建筑位于城市中心地带，其商业自然繁荣。`);
 				AWeekGrowth++;
 			}
 			if (V.terrain === "ravine") {
-				r.push(`Since your arcology is located in the heart of a ravine, its commerce is hindered by a lack of accessibility.`);
+				r.push(`由于你的生态建筑位于峡谷深处，其商业因交通不便而受到阻碍。`);
 				AWeekGrowth--;
 			}
 		}
@@ -576,7 +576,7 @@ App.EndWeek.arcManagement = function() {
 		if (desc.length > 0) {
 			r.push(`你的生态建筑的经济得益于与`);
 			if (descNeg.length > 0) {
-				r.push(`${toSentence(desc)}, but`);
+				r.push(`${toSentence(desc)}，但`);
 			} else {
 				r.push(`${toSentence(desc)}.`);
 			}
@@ -584,9 +584,9 @@ App.EndWeek.arcManagement = function() {
 		}
 		if (descNeg.length > 0) {
 			if (desc.length === 0) {
-				r.push(`Your arcology's economy is`);
+				r.push(`你的摩天大楼经济`);
 			}
-			r.push(`hindered by social conflicts with ${toSentence(descNeg)}.`);
+			r.push(`受到与 ${toSentence(descNeg)} 的社会冲突所阻碍。`);
 			AWeekGrowth -= descNeg.length;
 		}
 		if (V.policies.alwaysSubsidizeGrowth === 1) {
@@ -601,10 +601,10 @@ App.EndWeek.arcManagement = function() {
 				AWeekGrowth--;
 			}
 			if (V.SecExp.core.security > 80) {
-				r.push(`Your arcology is extremely safe and stable. Many businesses are attracted to it because of this.`);
+				r.push(`你的生态建筑极其安全稳定。许多企业因此被吸引而来。`);
 				AWeekGrowth++;
 			} else if (V.SecExp.core.security < 20) {
-				r.push(`Your arcology's low security is an instability factor simply too dangerous to be ignored. Many businesses avoid your arcology because of this.`);
+				r.push(`你的生态建筑安保薄弱，这种不稳定因素实在太过危险，不容忽视。许多企业因此避开你的生态建筑。`);
 				AWeekGrowth--;
 			}
 
@@ -625,7 +625,7 @@ App.EndWeek.arcManagement = function() {
 					AWeekGrowth -= random(2, 4);
 					V.SecExp.smilingMan.globalCrisisWeeks--;
 				} else if (V.SecExp.smilingMan.progress >= 3) {
-					r.push(`With the global economy recovering from the great crisis unleashed by the Smiling Man, there is plenty of room to grow. Your arcology's prosperity benefits from this greatly.`);
+					r.push(`随着全球经济从微笑男引发的大危机中复苏，增长空间十分充足。你的生态建筑的繁荣大大受益于此。`);
 					AWeekGrowth++;
 				}
 				if ((V.SecExp.smilingMan.globalCrisisWeeks) && V.SecExp.smilingMan.globalCrisisWeeks === 0) {
@@ -655,7 +655,7 @@ App.EndWeek.arcManagement = function() {
 		r = [];
 
 		if (isNaN(AWeekGrowth)) {
-			App.UI.DOM.appendElement("div", el, `Error: AWeekGrowth is NaN`, "red");
+			App.UI.DOM.appendElement("div", el, `错误：AWeekGrowth 是 NaN`, "red");
 		} else {
 			V.arcologies[0].prosperity += AWeekGrowth;
 		}
@@ -717,7 +717,7 @@ App.EndWeek.arcManagement = function() {
 				cashX(cost, "menialBioreactorsTransferA");
 			}
 		} else {
-			r.push(`Prices are average, so ${heM} 没有采取任何重大行动。`);
+			r.push(`价格平均，所以 ${heM} 没有采取任何重大行动。`);
 		}
 		App.Events.addParagraph(el, r);
 		r = [];
@@ -745,7 +745,7 @@ App.EndWeek.arcManagement = function() {
 			upperClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSSupremacist, 100) / 20) * 0.002;
 			topClass += Math.trunc(Math.min(V.arcologies[0].FSSupremacist, 100) / 20) * 2;
 			topClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSSupremacist, 100) / 20) * 0.004;
-			r.push(`你的种族政策正将权力集中在 ${V.arcologies[0].FSSupremacistRace} people.`); /* perhaps too obvious to bother with printing? */
+			r.push(`你的种族政策正将权力集中在 ${V.arcologies[0].FSSupremacistRace}人。`); /* perhaps too obvious to bother with printing? */
 		}
 		if (FutureSocieties.isActive('FSSubjugationist')) {
 			FSScore += Math.min(V.arcologies[0].FSSubjugationist, 100);
@@ -759,7 +759,7 @@ App.EndWeek.arcManagement = function() {
 			upperClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSSubjugationist, 100) / 20) * 0.002;
 			topClass += Math.trunc(Math.min(V.arcologies[0].FSSubjugationist, 100) / 20) * 2;
 			topClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSSubjugationist, 100) / 20) * 0.004;
-			r.push(`你的种族政策正在剥夺所有权力，从 ${V.arcologies[0].FSSubjugationistRace} people.`); /* perhaps too obvious to bother with printing? */
+			r.push(`你的种族政策正在剥夺所有权力，从 ${V.arcologies[0].FSSubjugationistRace}人。`); /* perhaps too obvious to bother with printing? */
 		}
 		if (FutureSocieties.isActive('FSGenderRadicalist')) {
 			FSScore += Math.min(V.arcologies[0].FSGenderRadicalist, 100);
@@ -824,7 +824,7 @@ App.EndWeek.arcManagement = function() {
 			middleClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSIntellectualDependency, 100) / 20) * 0.003;
 			topClass += Math.trunc(Math.min(V.arcologies[0].FSIntellectualDependency, 100) / 20) * -3;
 			topClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSIntellectualDependency, 100) / 20) * -0.020;
-			r.push(`It's always a party in ${V.arcologies[0].name}, 这使得它对那些无力举办此类活动的人具有很强的吸引力。`);
+			r.push(`在 ${V.arcologies[0].name}, 这使得它对那些无力举办此类活动的人具有很强的吸引力。`);
 		}
 		if (FutureSocieties.isActive('FSSlaveProfessionalism')) {
 			FSScore += Math.min(V.arcologies[0].FSSlaveProfessionalism, 100);
@@ -836,7 +836,7 @@ App.EndWeek.arcManagement = function() {
 			upperClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSSlaveProfessionalism, 100) / 20) * 0.001;
 			topClass += Math.trunc(Math.min(V.arcologies[0].FSSlaveProfessionalism, 100) / 20) * 0.5;
 			topClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSSlaveProfessionalism, 100) / 20) * 0.001;
-			r.push(`The intelligent atmosphere of ${V.arcologies[0].name} 这使它成为那些有头脑为自己在世界上谋得一席之地的人的理想去处。`);
+			r.push(`的智能氛围中，${V.arcologies[0].name} 这使它成为那些有头脑为自己在世界上谋得一席之地的人的理想去处。`);
 		}
 		if (FutureSocieties.isActive('FSBodyPurist')) {
 			FSScore += Math.min(V.arcologies[0].FSBodyPurist, 100);
@@ -918,7 +918,7 @@ App.EndWeek.arcManagement = function() {
 			upperClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSPastoralist, 100) / 20) * 0.001;
 			topClass += Math.trunc(Math.min(V.arcologies[0].FSPastoralist, 100) / 20) * 0.5;
 			topClassP *= 1 + Math.trunc(Math.min(V.arcologies[0].FSPastoralist, 100) / 20) * 0.001;
-			r.push(`The pastoralization of ${V.arcologies[0].name} 催生了一个围绕人类产物展开的完整产业。`);
+			r.push(`的田园化，${V.arcologies[0].name} 催生了一个围绕人类产物展开的完整产业。`);
 		}
 		if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 			FSScore += Math.min(V.arcologies[0].FSPhysicalIdealist, 100);
@@ -1084,7 +1084,7 @@ App.EndWeek.arcManagement = function() {
 			r.push(`你的市民尽情享受生活的乐趣，但有些人更愿意靠劳动换取这些乐趣。`);
 		}
 		if (r.length > 0) {
-			App.UI.DOM.appendNewElement("h3", el, "Future Societies");
+			App.UI.DOM.appendNewElement("h3", el, "未来社会");
 		}
 		App.Events.addNode(el, r);
 		FSScore = FSScore / V.FSCreditCount;
@@ -1127,7 +1127,7 @@ App.EndWeek.arcManagement = function() {
 			upperClassP *= 1.01;
 			topClass += 5;
 			topClassP *= 1.01;
-			r.push(`你为新公民设立的欢迎计划有助于鼓励来自旧世界的富人移民，但是 <span class="red">annoys some longstanding citizens.</span>`);
+			r.push(`你为新公民设立的欢迎计划有助于鼓励来自旧世界的富人移民，但是 <span class="red">惹恼了一些老公民。</span>`);
 			repX(forceNeg(100), "policies");
 		}
 		if (V.policies.immigrationCash === -1) {
@@ -1141,7 +1141,7 @@ App.EndWeek.arcManagement = function() {
 			topClassP *= 0.99;
 			const informationCash = random(500, 1500);
 			cashX(informationCash, "policies");
-			r.push(`You covertly <span class="yellowgreen">sell</span> 潜在生态城移民的私人信息在旧世界黑市上，使你 ${cashFormat(informationCash)}.`);
+			r.push(`你暗中<span class="yellowgreen">sell</span>潜在生态城移民的私人信息在旧世界黑市上，使你 ${cashFormat(informationCash)}.`);
 		}
 		if (V.policies.immigrationRep === -1) {
 			lowerClass += -200;
@@ -1164,7 +1164,7 @@ App.EndWeek.arcManagement = function() {
 			topClassP *= 1.01;
 			const kickbackAmount = random(500, 1500);
 			cashX(kickbackAmount, "policies");
-			r.push(`你 <span class="yellowgreen">take kickbacks</span> 因无视公民被奴役，使你 ${cashFormat(kickbackAmount)}.`);
+			r.push(`你<span class="yellowgreen">take kickbacks</span>因无视公民被奴役，使你 ${cashFormat(kickbackAmount)}.`);
 		}
 		if (V.policies.enslavementRep === 1) {
 			slaveDemandU *= 1.1;
@@ -1387,7 +1387,7 @@ App.EndWeek.arcManagement = function() {
 		}
 
 		if (r.length > 0) {
-			App.UI.DOM.appendNewElement("h3", el, "Policies");
+			App.UI.DOM.appendNewElement("h3", el, "政策");
 		}
 		App.Events.addNode(el, r);
 		return el;
@@ -1401,9 +1401,9 @@ App.EndWeek.arcManagement = function() {
 				continue;
 			}
 			const r = [];
-			r.push(`${capFirstChar(schObj.title)} has a`);
+			r.push(`${capFirstChar(schObj.title)}有`);
 			if (V[SCH].schoolProsperity > 4) {
-				r.push(`very prosperous`);
+				r.push(`非常繁荣`);
 			} else if (V[SCH].schoolProsperity < -4) {
 				r.push(`struggling`);
 			} else {
@@ -1468,7 +1468,7 @@ App.EndWeek.arcManagement = function() {
 			}
 		}
 		if (weatherFreeze) {
-			const warning = App.UI.DOM.combineNodes(`The terrible weather is `, App.UI.DOM.makeElement("span", `preventing people from entering or leaving`, ["red"]), ` your arcology. Improving your transport infrastructure will prevent this from happening.`);
+			const warning = App.UI.DOM.combineNodes(`可怕的天气是 `, App.UI.DOM.makeElement("span", `阻止人员进出`, ["red"]), ` 你的生态建筑。改善你的交通基础设施可以防止这种情况发生。`);
 			App.UI.DOM.appendNewElement("div", el, warning, ["note"]);
 			V.weatherAwareness = 1;
 		}
@@ -1482,8 +1482,8 @@ App.EndWeek.arcManagement = function() {
 			V.menials += enslavedPC;
 			V.NPCSlaves += enslavedNPC;
 			if (enslaved > 1) {
-				appendDiv(`In total <span class="green">${num(enslaved)} lower class citizens</span> 因未能偿还债务而被奴役。`);
-				appendDiv(`<span class="green">You enslaved ${num(enslavedPC)}</span> 其中一些人，而生态建筑中的其他债权人奴役了其余的 ${num(enslavedNPC)}.`);
+				appendDiv(`总计 <span class="green">${num(enslaved)} 下层阶级公民</span> 因未能偿还债务而被奴役。`);
+				appendDiv(`<span class="green">你奴役了 ${num(enslavedPC)}</span> 其中一些人，而生态建筑中的其他债权人奴役了其余的 ${num(enslavedNPC)}.`);
 			} else {
 				appendDiv(`<span class="green">作为生态建筑所有者，你认领了这名奴隶。</span>`);
 			}
@@ -1526,7 +1526,7 @@ App.EndWeek.arcManagement = function() {
 			if (V.visitors < 50) {
 				V.visitors = normalRandInt(50, 2);
 			}
-			appendDiv(`<span class="green">${num(V.visitors)} traders and tourists</span> 本周访问了你的生态建筑。`);
+			appendDiv(`<span class="green">${num(V.visitors)} 商人和游客</span> 本周访问了你的生态建筑。`);
 			appendDiv(App.Mods.SecExp.propagandaEffects("enslavement").text);
 			enslaved += App.Mods.SecExp.propagandaEffects("enslavement").effect;
 		}
@@ -1539,15 +1539,15 @@ App.EndWeek.arcManagement = function() {
 			if (weeklyRetiredMenials > 1) {
 				weeklyRetiredMenials = Math.trunc(weeklyRetiredMenials);
 				if (weeklyRetiredMenials > 1) {
-					appendDiv(`<span class="red">${num(weeklyRetiredMenials)} of your menial slaves</span> 本周作为自由公民退休。`);
+					appendDiv(`<span class="red">${num(weeklyRetiredMenials)} 你的苦力奴隶</span> 本周作为自由公民退休。`);
 				} else {
-					appendDiv(`<span class="red">One of your menial slaves</span> 本周作为自由公民退休。`);
+					appendDiv(`<span class="red">你的一名卑微奴隶</span> 本周作为自由公民退休。`);
 				}
 			} else {
 				weeklyRetiredMenials *= 100;
 				if (weeklyRetiredMenials > random(1, 100)) {
 					weeklyRetiredMenials = 1;
-					appendDiv(`<span class="red">One of your menial slaves</span> 本周作为自由公民退休。`);
+					appendDiv(`<span class="red">你的一名卑微奴隶</span> 本周作为自由公民退休。`);
 				} else {
 					weeklyRetiredMenials = 0;
 				}
@@ -1557,13 +1557,13 @@ App.EndWeek.arcManagement = function() {
 				if (weeklyRetiredNPCMenials > 1) {
 					appendDiv(`<span class="red">${num(weeklyRetiredNPCMenials)} menial slaves</span> 本周由你拱顶城中的其他奴隶主安排作为自由公民退休。`);
 				} else {
-					appendDiv(`<span class="red">One menial slave</span> 本周由你拱顶城中的另一位奴隶主安排作为自由公民退休。`);
+					appendDiv(`<span class="red">一个卑微的奴隶</span> 本周由你拱顶城中的另一位奴隶主安排作为自由公民退休。`);
 				}
 			} else {
 				weeklyRetiredNPCMenials *= 100;
 				if (weeklyRetiredNPCMenials > random(1, 100)) {
 					weeklyRetiredNPCMenials = 1;
-					appendDiv(`<span class="red">One menial slave</span> 本周由你拱顶城中的另一位奴隶主安排作为自由公民退休。`);
+					appendDiv(`<span class="red">一个卑微的奴隶</span> 本周由你拱顶城中的另一位奴隶主安排作为自由公民退休。`);
 				} else {
 					weeklyRetiredNPCMenials = 0;
 				}
@@ -1587,9 +1587,9 @@ App.EndWeek.arcManagement = function() {
 				V.menialDemandFactor -= NPCSlavesSold;
 				V.NPCSlaves = Math.trunc(SCD * 1.6);
 				if (NPCSlavesSold > 1) {
-					appendDiv(`<span class="red">${num(NPCSlavesSold)}</span> slaves were sold by your inhabitants. They've got more than enough of them already.`);
+					appendDiv(`<span class="red">${num(NPCSlavesSold)}</span> 名奴隶被你的居民出售了。他们手上的奴隶已经多到绰绰有余。`);
 				} else if (NPCSlavesSold > 0) {
-					appendDiv(`<span class="red">One slave</span> was sold by your inhabitants. They've got more than enough of them already.`);
+					appendDiv(`<span class="red">一名奴隶</span>被你的居民出售了。他们手上的奴隶已经多到绰绰有余。`);
 				}
 			} else if (V.NPCSlaves > maxSlaveLabor - V.menials + SCD) {
 				/* More slaves than there is work*/
@@ -1597,9 +1597,9 @@ App.EndWeek.arcManagement = function() {
 				V.menialDemandFactor -= NPCSlavesSold;
 				V.NPCSlaves = maxSlaveLabor - V.menials + SCD;
 				if (NPCSlavesSold > 1) {
-					appendDiv(`<span class="red">${num(NPCSlavesSold)}</span> slaves were sold by your inhabitants. There was so little work that they failed to earn their keep.`);
+					appendDiv(`<span class="red">${num(NPCSlavesSold)}</span> 名奴隶被你的居民出售了。工作太少，他们无法养活自己。`);
 				} else if (NPCSlavesSold > 0) {
-					appendDiv(`<span class="red">One slave</span> was sold by your inhabitants. There was so little work that it failed to earn its keep.`);
+					appendDiv(`<span class="red">一名奴隶</span>被你的居民出售了。工作太少，它无法养活自己。`);
 				}
 			} else if (V.NPCSlaves > SCD * 1.4) {
 				/* Cutting back on slaves*/
@@ -1608,9 +1608,9 @@ App.EndWeek.arcManagement = function() {
 					V.menialDemandFactor -= NPCSlavesSold;
 					V.NPCSlaves -= NPCSlavesSold;
 					if (NPCSlavesSold > 1) {
-						appendDiv(`<span class="red">${num(NPCSlavesSold)}</span> slaves were sold by your inhabitants. They've got more than enough of them already.`);
+						appendDiv(`<span class="red">${num(NPCSlavesSold)}</span> 名奴隶被你的居民出售了。他们手上的奴隶已经多到绰绰有余。`);
 					} else if (NPCSlavesSold > 0) {
-						appendDiv(`<span class="red">One slave</span> was sold by your inhabitants. They've got more than enough of them already.`);
+						appendDiv(`<span class="red">一名奴隶</span>被你的居民出售了。他们手上的奴隶已经多到绰绰有余。`);
 					}
 				}
 			} else if (V.NPCSlaves > SCD * 1.2) {
@@ -1620,9 +1620,9 @@ App.EndWeek.arcManagement = function() {
 					V.menialDemandFactor -= NPCSlavesSold;
 					V.NPCSlaves -= NPCSlavesSold;
 					if (NPCSlavesSold > 1) {
-						appendDiv(`<span class="red">${num(NPCSlavesSold)}</span> were sold by your inhabitants. They saw an opportunity for profit.`);
+						appendDiv(`<span class="red">${num(NPCSlavesSold)}</span> 被你的居民出售了。他们看到了获利的机会。`);
 					} else if (NPCSlavesSold > 0) {
-						appendDiv(`<span class="red">One slave</span> was sold by your inhabitants. They saw an opportunity for profit.`);
+						appendDiv(`<span class="red">一名奴隶</span>被你的居民出售了。他们看到了获利的机会。`);
 					}
 				}
 			}
@@ -1633,7 +1633,7 @@ App.EndWeek.arcManagement = function() {
 					V.menialSupplyFactor -= NPCSlavesBought;
 					V.NPCSlaves += NPCSlavesBought;
 					if (NPCSlavesBought > 1) {
-						appendDiv(`<span class="green">${num(NPCSlavesBought)} slaves</span> were bought by your inhabitants. They were too cheap to pass up on.`);
+						appendDiv(`<span class="green">${num(NPCSlavesBought)} 名奴隶</span>被你的居民买下了。价格太便宜，实在不容错过。`);
 					} /* there's no way this ever ends up needing a 1 slave version*/
 				}
 			}
@@ -1666,9 +1666,9 @@ App.EndWeek.arcManagement = function() {
 
 				V.lowerClass += LCImmigration;
 				if (LCImmigration > 1) {
-					r.push(`<span class="green">${capFirstChar(num(LCImmigration))} lower class citizens</span> moved to your arcology.`);
+					r.push(`<span class="green">${capFirstChar(num(LCImmigration))} 名下层公民</span>搬到了你的生态建筑。`);
 				} else if (LCImmigration > 0) {
-					r.push(`<span class="green">One lower class citizen</span> moved to your arcology.`);
+					r.push(`<span class="green">一名下层公民</span>搬到了你的生态建筑。`);
 				}
 			} else if (V.lowerClass > LCD) {
 				const LCEmigration = Math.trunc((V.lowerClass - LCD) * 0.4);
@@ -1698,9 +1698,9 @@ App.EndWeek.arcManagement = function() {
 				V.menialSupplyFactor -= NPCSlavesBought;
 				V.NPCSlaves += NPCSlavesBought;
 				if (NPCSlavesBought > 1) {
-					appendDiv(`<span class="green">${capFirstChar(num(NPCSlavesBought))} slaves</span> were bought by your inhabitants. They did not have enough of them to satisfy their needs.`);
+					appendDiv(`<span class="green">${capFirstChar(num(NPCSlavesBought))} 名奴隶</span>被你的居民买下了。他们原有的奴隶不够满足需求。`);
 				} else if (NPCSlavesBought > 0) {
-					appendDiv(`<span class="green">One slave</span> was bought by your inhabitants. They did not quite have enough of them to satisfy their needs.`);
+					appendDiv(`<span class="green">一名奴隶</span>被你的居民买下了。他们原有的奴隶不太够满足需求。`);
 				}
 			}
 		}
@@ -1715,27 +1715,27 @@ App.EndWeek.arcManagement = function() {
 		MCD = Math.max(MCD, 200);
 		if (!isFrozen) {
 			if (V.classSatisfied.middleClass < 0) {
-				appendDiv(`Your middle class is <span class="red">sexually frustrated</span> 并且宁愿住在别处。`);
+				appendDiv(`你的中产阶级是<span class="red">性压抑</span>的，并且宁愿住在别处。`);
 			} else if (V.classSatisfied.middleClass > 0) {
-				appendDiv(`Your middle class is <span class="green">sexually satiated</span> 而他们的幸福吸引着其他人。`);
+				appendDiv(`你的中产阶级是<span class="green">性满足</span>的，而他们的幸福吸引着其他人。`);
 			}
 			if (V.middleClass < MCD) {
 				/* Middle Class Citizens immigrating */
 				const MCImmigration = Math.trunc((MCD - V.middleClass) * (0.3 * terrain)) + 1 + secExpImmigrationBonus.effect;
 				V.middleClass += MCImmigration;
 				if (MCImmigration > 1) {
-					appendDiv(`<span class="green">${capFirstChar(num(MCImmigration))} middle class citizens</span> moved to your arcology.`);
+					appendDiv(`<span class="green">${capFirstChar(num(MCImmigration))} 名中产阶级公民</span>搬到了你的生态建筑。`);
 				} else if (MCImmigration > 0) {
-					appendDiv(`<span class="green">One middle class citizen</span> moved to your arcology.`);
+					appendDiv(`<span class="green">一位中产阶级公民</span>搬进了你的生态建筑。`);
 				}
 			} else if (V.middleClass > MCD) {
 				/* Middle Class Citizens emigrating*/
 				const MCEmigration = Math.trunc((V.middleClass - MCD) * 0.4);
 				V.middleClass -= MCEmigration;
 				if (MCEmigration > 1) {
-					appendDiv(`<span class="red">${capFirstChar(num(MCEmigration))} middle class citizens</span> left your arcology.`);
+					appendDiv(`<span class="red">${capFirstChar(num(MCEmigration))}名中产阶级公民</span>离开了你的生态建筑。`);
 				} else if (MCEmigration > 0) {
-					appendDiv(`<span class="red">One middle class citizen</span> left your arcology.`);
+					appendDiv(`<span class="red">一位中产阶级公民</span>离开了你的生态建筑。`);
 				}
 			}
 		}
@@ -1750,27 +1750,27 @@ App.EndWeek.arcManagement = function() {
 		UCD = Math.max(UCD, 50);
 		if (!isFrozen) {
 			if (V.classSatisfied.upperClass < 0) {
-				appendDiv(`Your upper class is <span class="red">sexually frustrated</span> 并且宁愿住在别处。`);
+				appendDiv(`你的上层阶级是<span class="red">性压抑</span>并且宁愿住在别处。`);
 			} else if (V.classSatisfied.upperClass > 0) {
-				appendDiv(`Your upper class is <span class="green">sexually satiated</span> 而他们的幸福吸引着其他人。`);
+				appendDiv(`你的上层阶级是<span class="green">性满足</span>，而他们的幸福吸引着其他人。`);
 			}
 			if (V.upperClass < UCD) {
 				/* Upper Class Citizens immigrating*/
 				const UCImmigration = Math.trunc((UCD - V.upperClass) * (0.3 * terrain)) + 1 + secExpImmigrationBonus.effect;
 				V.upperClass += UCImmigration;
 				if (UCImmigration > 1) {
-					appendDiv(`<span class="green">${capFirstChar(num(UCImmigration))} upper class citizens</span> moved to your arcology.`);
+					appendDiv(`<span class="green">${capFirstChar(num(UCImmigration))}名上层阶级公民</span>搬进了你的生态建筑。`);
 				} else if (UCImmigration > 0) {
-					appendDiv(`<span class="green">One upper class citizen</span> moved to your arcology.`);
+					appendDiv(`<span class="green">一位上层阶级公民</span>搬进了你的生态建筑。`);
 				}
 			} else if (V.upperClass > UCD) {
 				/* Upper Class Citizens Emigrating*/
 				const UCEmigration = Math.trunc((V.upperClass - UCD) * 0.4);
 				V.upperClass -= UCEmigration;
 				if (UCEmigration > 1) {
-					appendDiv(`<span class="red">${capFirstChar(num(UCEmigration))} upper class citizens</span> left your arcology.`);
+					appendDiv(`<span class="red">${capFirstChar(num(UCEmigration))}名上层阶级公民</span>离开了你的生态建筑。`);
 				} else if (UCEmigration > 0) {
-					appendDiv(`<span class="red">One upper class citizen</span> left your arcology.`);
+					appendDiv(`<span class="red">一位上层阶级公民</span>离开了你的生态建筑。`);
 				}
 			}
 		}
@@ -1790,27 +1790,27 @@ App.EndWeek.arcManagement = function() {
 		TCD = Math.max(TCD, 15);
 		if (!isFrozen) {
 			if (V.classSatisfied.topClass < 0) {
-				appendDiv(`Your millionaires are <span class="red">sexually frustrated</span> 并且宁愿住在别处。`);
+				appendDiv(`你的百万富翁们是< span class="red">性方面受挫</span>并且宁愿住在别处。`);
 			} else if (V.classSatisfied.topClass > 0) {
-				appendDiv(`Your millionaires are <span class="green">sexually satiated</span> 而他们的幸福吸引着其他人。`);
+				appendDiv(`你的富豪们已经< span class="green">性满足</span>，而他们的幸福吸引着其他人。`);
 			}
 			if (V.topClass < TCD) {
 				/* Top Class Citizens immigrating*/
 				const TCImmigration = Math.trunc((TCD - V.topClass) * (0.3 * terrain)) + 1 + secExpImmigrationBonus.effect;
 				V.topClass += TCImmigration;
 				if (TCImmigration > 1) {
-					appendDiv(`<span class="green">${capFirstChar(num(TCImmigration))} millionaires</span> moved to your arcology.`); /* Fat Cat? One-Percenter? */
+					appendDiv(`<span class="green">${capFirstChar(num(TCImmigration))} 百万富翁</span>搬进了你的摩天大楼。`); /* Fat Cat? One-Percenter? */
 				} else if (TCImmigration > 0) {
-					appendDiv(`<span class="green">One millionaire</span> moved to your arcology.`);
+					appendDiv(`<span class="green">一位百万富翁</span>搬进了你的生态建筑。`);
 				}
 			} else if (V.topClass > TCD) {
 				/* Top Class Citizens emigrating*/
 				const TCEmigration = Math.trunc((V.topClass - TCD) * 0.4) + 1;
 				V.topClass -= TCEmigration;
 				if (TCEmigration > 1) {
-					appendDiv(`<span class="red">${capFirstChar(num(TCEmigration))} millionaires</span> left your arcology.`);
+					appendDiv(`<span class="red">${capFirstChar(num(TCEmigration))}有 </span> 位百万富翁离开了你的摩天大楼。`);
 				} else if (TCEmigration > 0) {
-					appendDiv(`<span class="red">One millionaire</span> left your arcology.`);
+					appendDiv(`<span class="red">一位百万富翁</span>离开了你的生态建筑。`);
 				}
 			}
 		}
@@ -1823,12 +1823,12 @@ App.EndWeek.arcManagement = function() {
 		/* show calculation breakdown for debug/cheat */
 		if (V.cheatMode === 1 || V.debugMode === 1) {
 			const table = App.UI.DOM.appendNewElement("table", el);
-			App.UI.DOM.makeRow(table, `${V.arcologies[0].prosperity} Prosperity`, `${FSScore} FS Score`, `${honeymoon} Honeymoon`, `${transportHub} Transporthub`, `${terrain} Terrain`, `${crime} Crime`);
-			App.UI.DOM.makeRow(table, `${LSCD.toFixed(1)} Lower + Slave Class Demand`, `${SCD.toFixed(1)} Slave Class Demand`, `${slaveProductivity.toFixed(1)} Slave Productivity`);
-			App.UI.DOM.makeRow(table, `${LCD.toFixed(1)} Lower Class Demand`, `${lowerClassP.toFixed(1)} LC Multiplier`);
-			App.UI.DOM.makeRow(table, `${MCD.toFixed(1)} Middle Class Demand`, `${middleClassP.toFixed(1)} MC Multiplier`);
-			App.UI.DOM.makeRow(table, `${UCD.toFixed(1)} Upper Class Demand`, `${upperClassP.toFixed(1)} UC Multiplier`);
-			App.UI.DOM.makeRow(table, `${TCD.toFixed(1)} Top Class Demand`, `${topClassP.toFixed(1)} TC Multiplier`);
+			App.UI.DOM.makeRow(table, `${V.arcologies[0].prosperity}繁荣`, `${FSScore} FS 分数`, `${honeymoon}蜜月期`, `${transportHub}交通枢纽`, `${terrain}地形`, `${crime}犯罪`);
+			App.UI.DOM.makeRow(table, `${LSCD.toFixed(1)} 降低 + 奴隶阶级需求`, `${SCD.toFixed(1)} 奴隶阶级需求`, `${slaveProductivity.toFixed(1)} 奴隶生产力`);
+			App.UI.DOM.makeRow(table, `${LCD.toFixed(1)} 下层阶级需求`, `${lowerClassP.toFixed(1)} 下层阶级乘数`);
+			App.UI.DOM.makeRow(table, `${MCD.toFixed(1)} 中层阶级需求`, `${middleClassP.toFixed(1)} 中层阶级乘数`);
+			App.UI.DOM.makeRow(table, `${UCD.toFixed(1)} 上层阶级需求`, `${upperClassP.toFixed(1)} UC 倍率`);
+			App.UI.DOM.makeRow(table, `${TCD.toFixed(1)} 高级需求`, `${topClassP.toFixed(1)} TC 倍率`);
 		}
 
 		return Math.trunc(maxSlaveLabor - SCD);
@@ -1857,12 +1857,12 @@ App.EndWeek.arcManagement = function() {
 			V.citizenRetirementTrigger = 2;
 			r.push(`你已实施公民退休制度，达到年龄条件的奴隶获得自由。`);
 			if (menialsRetirement > 1) {
-				r.push(`<span class="red">${num(menialsRetirement)} of your menial slaves</span> were retired.`);
+				r.push(`你的<span class="red">${num(menialsRetirement)}名杂役奴隶</span>已退役。`);
 			} else if (menialsRetirement > 0) {
-				r.push(`<span class="red">One of your menial slaves</span> was retired.`);
+				r.push(`<span class="red">你的一名杂役奴隶</span>已退役。`);
 			}
 			if (ASlavesRetirement > 1) {
-				r.push(`<span class="red">${num(ASlavesRetirement)} slaves</span> 在你的生态建筑中被授予了公民退休待遇。`);
+				r.push(`<span class="red">${num(ASlavesRetirement)}slaves</span> 在你的生态建筑中被授予了公民退休待遇。`);
 			}
 			/* I could bother with a single slave retirement message, but that's never going to get used*/
 		}
@@ -1885,13 +1885,13 @@ App.EndWeek.arcManagement = function() {
 		V.upperClass -= deathsUC;
 		V.topClass -= deathsTC;
 		if (deathsLC > 0) {
-			z.push(numberWithPluralOne(deathsLC, "lower class citizen"));
+			z.push(numberWithPluralOne(deathsLC, "底层市民"));
 		}
 		if (deathsMC > 0) {
-			z.push(numberWithPluralOne(deathsMC, "middle class citizen"));
+			z.push(numberWithPluralOne(deathsMC, "中层市民"));
 		}
 		if (deathsUC > 0) {
-			z.push(numberWithPluralOne(deathsUC, "upper class citizen"));
+			z.push(numberWithPluralOne(deathsUC, "上层市民"));
 		}
 		if (deathsTC > 0) {
 			z.push(numberWithPluralOne(deathsTC, "millionaire"));
@@ -1912,12 +1912,12 @@ App.EndWeek.arcManagement = function() {
 		V.menialBioreactors -= expirationBR;
 		if (expiration > 0) {
 			if (expirationFS <= 0.5) {
-				r.push(`<span class="red">${capFirstChar(numberWithPluralOne(expiration, "slave"))} passed away</span> due to natural causes.`);
+				r.push(`<span class="red">${capFirstChar(numberWithPluralOne(expiration, "slave"))}已去世</span>，死因为自然原因。`);
 			} else {
-				r.push(`<span class="red">${capFirstChar(numberWithPluralOne(expiration, "slave"))} died</span> 由于你的生态建筑中艰苦的工作条件。`);
+				r.push(`<span class="red">${capFirstChar(numberWithPluralOne(expiration, "slave"))}已去世</span>，由于你的生态建筑中艰苦的工作条件。`);
 			}
 			if (expirationPC > 1) {
-				r.push(`Of which <span class="red">${num(expirationPC)} were yours.</span>`);
+				r.push(`其中<span class="red">${num(expirationPC)}是你的。</span>`);
 			} else if (expirationPC > 0) {
 				r.push(`<span class="red">One of them was yours.</span>`);
 			}
@@ -1982,7 +1982,7 @@ App.EndWeek.arcManagement = function() {
 		enslaved = Math.trunc(V.lowerClass * welfareFS) - banished;
 		V.lowerClass -= (enslaved + banished);
 		if (banished > 0) {
-			appendDiv(`<span class="red">${banished} citizens were banished</span> from your arcology; they committed enslavable offenses, but were too old to be enslaved.`);
+			appendDiv(`<span class="red">${banished}公民被驱逐出你的摩天大楼</span>；他们犯了可被奴役的罪行，但年龄太大无法被奴役。`);
 		}
 	}
 
@@ -1997,7 +1997,7 @@ App.EndWeek.arcManagement = function() {
 	function NaNCheck(obj) {
 		for (const n of Object.values(obj)) {
 			if (isNaN(n)) {
-				throw new Error(`Economy encountered unexpected NaN: ${JSON.stringify(obj)}.`);
+				throw new Error(`经济遇到意外的 NaN：${JSON.stringify(obj)}。`);
 			}
 		}
 	}

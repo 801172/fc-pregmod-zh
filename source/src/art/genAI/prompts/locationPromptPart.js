@@ -55,18 +55,18 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 				break;
 			case Job.BROTHEL:
 				parts.push(style);
-				parts.push("红色高档室内，红色房间，红光，床，阴暗氛围");
+				parts.push("red upscale interior, red room, red light, bed, dark atmosphere");
 				break;
 			case Job.MADAM:
 				parts.push(style);
-				parts.push("红色高档室内，红色房间，红光，阴暗氛围，金色装饰，夜晚，宏伟楼梯，吊灯");
+				parts.push("red upscale interior, red room, red light, dark atmosphere, gold decor, night, grand staircase, chandelier");
 				break;
 			case Job.CELLBLOCK:
 			case Job.CONFINEMENT:
 				parts.push("prison cell, prison bars, dark walls");
 				break;
 			case Job.WARDEN:
-				parts.push("黑暗房间，高科技指挥室，电脑屏幕，黑暗环境，牢房栅栏");
+				parts.push("dark room, high tech command room, computer screens, dark surrounding, prison bars");
 				break;
 			case Job.CLASSES:
 			case Job.SCHOOL:
@@ -80,11 +80,11 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 				break;
 			case Job.CLUB:
 				parts.push(style);
-				parts.push("夜店，舞池，闪烁的霓虹灯，雾气，跳舞的人群");
+				parts.push("dance club, dance floor, flashing neon lights, fog, dancing crowd");
 				break;
 			case Job.DJ:
 				parts.push(style);
-				parts.push("舞厅，舞池，闪烁的霓虹灯，雾气，高台舞台，DJ台，耳机，混音音乐");
+				parts.push("dance club, dance floor, flashing neon lights, fog, raised stage, dj desk, headphones, mixing music");
 				break;
 			case Job.WHORE:
 			case Job.PUBLIC:
@@ -106,7 +106,7 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 			case Job.HEADGIRL:
 			case Job.HEADGIRLSUITE:
 				parts.push(style);
-				parts.push("办公室，书桌，电脑显示器，乡村风格内饰，办公椅，深色木材");
+				parts.push("office, desk, computer monitor, rustic interior, office chair, dark wood");
 				break;
 			case Job.HOUSE:
 			case Job.QUARTER:
@@ -116,7 +116,7 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 				break;
 			case Job.SPA:
 			case Job.ATTENDANT:
-				parts.push("水疗中心，石质地板，木墙，室内泳池，室内瀑布，雾气");
+				parts.push("spa, stone floor, wood walls, indoor pool, indoor waterfall, fog");
 				break;
 			case Job.REST:
 				parts.push("bedroom");
@@ -167,26 +167,26 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 	clothingBasedBackground(slave) {
 		switch (slave.clothes) {
 			case "a ball gown":
-			case "a courtesan dress":
-			case "a halter top dress":
+			case "a servant's dress":
+			case "a dress":
 			case "a mini dress":
-			case "a slave gown":
+			case "a slave robe":
 			case "a gothic lolita dress":
-			case "an evening dress":
+			case "evening gown":
 			case "a maternity dress":
 				return this.randomizer("dress");
-			case "a bimbo outfit":
-			case "a bunny outfit":
+			case "a silly outfit":
+			case "a bunny girl outfit":
 			case "clubslut netting":
-			case "a slutty outfit":
-			case "a tube top":
-			case "a tube top and thong":
+			case "a sexy outfit":
+			case "a dress":
+			case "a thong":
 			case "leather pants":
 			case "leather pants and a tube top":
 			case "leather pants and pasties":
 			case "no clothing":
 				return this.randomizer("club");
-			case "a biyelgee costume":
+			case "a dirndl":
 			case "a dirndl":
 			case "a klan robe":
 			case "lederhosen":
@@ -194,11 +194,11 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 			case "a confederate army uniform":
 				return "outdoor, folk festival, dancing crowd";
 			case "a bra":
-			case "a button-up shirt":
+			case "a blouse":
 			case "a button-up shirt and panties":
 			case "a skimpy loincloth":
 			case "a sports bra":
-			case "a striped bra":
+			case "a thong":
 			case "a sweater":
 			case "a sweater and cutoffs":
 			case "a sweater and panties":
@@ -207,11 +207,11 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 			case "a t-shirt and panties":
 			case "a t-shirt and thong":
 			case "a tank-top":
-			case "a tank-top and panties":
+			case "a tank-top":
 			case "a thong":
 			case "an oversized t-shirt":
 			case "an oversized t-shirt and boyshorts":
-			case "attractive lingerie":
+			case "a thong":
 			case "attractive lingerie for a pregnant woman":
 			case "boyshorts":
 			case "cutoffs":
@@ -219,7 +219,7 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 			case "kitty lingerie":
 			case "cutoffs and a t-shirt":
 			case "panties":
-			case "panties and pasties":
+			case "thong":
 			case "pasties":
 			case "striped panties":
 			case "striped underwear":
@@ -264,14 +264,14 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 			case "a military uniform":
 			case "conservative clothing":
 			case "nice business attire":
-			case "slutty business attire":
+			case "sexy business attire":
 				return "office, rustic interior, office chair, office desk, bookshelf";
 			case "a nice maid outfit":
-			case "a slutty maid outfit":
-			case "an apron":
+			case "sexy maid costume":
+			case "apron":
 				return "modern kitchen, kitchen";
 			case "a nice nurse outfit":
-			case "a slutty nurse outfit":
+			case "sexy nurse costume":
 				return "hospital, clinice, examination room";
 			case "a police uniform":
 				return "street, night, police cruiser, flashing lights";
@@ -283,7 +283,7 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 			case "battledress":
 				return "outdoor, airfield, fighter jet";
 			case "harem gauze":
-			case "slutty jewelry":
+			case "sexy jewelry":
 				return "arabian room, silk curtains, sandstone";
 			case "restrictive latex":
 			case "shibari ropes":
@@ -294,8 +294,8 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 			case "a red army uniform":
 			case "a Santa dress":
 			case "a schutzstaffel uniform":
-			case "a slutty klan robe":
-			case "a slutty pony outfit":
+			case "a klan robe":
+			case "leather pants":
 			case "a slutty schutzstaffel uniform":
 			case "body oil":
 			case "chains":
@@ -368,8 +368,8 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 				"wet skin, pool mediterranean mansion",
 				"tropical waterfall, resort, wood floor, sunset",
 				"beach, sand, sun lounger",
-				"水晶墙，水疗神殿，红色丝质窗帘，蒸汽，水池，水面花瓣，涂油的皮肤，池边",
-				"暮色海滩场景，橙粉色天空，湿润的沙滩，海浪，暧昧的氛围",
+				"crystal wall, spa temple, red silk curtains, steam, water pool, flower petals on surface, oiled skin, pool edge",
+				"twilight beach setting, orange-pink sky, wet sand, waves, sensual atmosphere",
 			],
 			club: [
 				"strip club, dance floor",
@@ -379,25 +379,25 @@ App.Art.GenAI.LocationPromptPart = class LocationPromptPart extends App.Art.GenA
 				"beach bar, sand, sunset, counter, beverages",
 			],
 			penthouse: [
-				`${livingString}, vintage interior`,
-				`${livingString}, vintage interior, bed`,
-				`${livingString}, modern interior`,
-				`${livingString}, modern interior, bed`,
-				`${livingString}, futuristic interior, neon glow`,
-				`${livingString}, futuristic interior, neon glow, bed`,
+				`${livingString}，复古内饰`,
+				`${livingString}，复古内饰，床`,
+				`${livingString}，现代内饰`,
+				`${livingString}, 现代风格内部，床`,
+				`${livingString}, 未来风格内部，霓虹灯闪烁`,
+				`${livingString}, 未来风格内部，霓虹灯闪烁，床`,
 			],
 			dress: [
-				"夜晚的城堡阳台，头顶满月，乌云，双手扶着栏杆，尖塔",
+				"castle balcony at night, full moon overhead, dark clouds, hands on railing, spires",
 				"holding a single glass, towering stained glass windows",
-				"阳光明媚的宫殿大厅，金色立柱，敞开的拱门，温暖的环境光，摆弄头发",
+				"sunlit palace hall,  golden columns, open archways, warm ambient light, playing with hair",
 				"ornate private lounge, cream walls with gold accents, plush red seating, soft daylight through lace curtains",
-				"皇家花园露台，修剪整齐的树篱，开花的树木，装饰性喷泉，大理石栏杆，金色的午后阳光",
-				"镀金花园露台，日落，雕花石栏杆，山景，地中海花卉，地中海风光，海洋",
+				"imperial garden terrace, trimmed hedges, flowering trees, decorative fountains, marble balustrade, golden afternoon sun",
+				"gilded garden terrace, sunset, carved stone balustrade, mountain view, mediterranean flowers, mediterranean landscape, ocean",
 				"opulent ballroom, red velvet curtains, moonlight through arched windows",
 				"luxurious apartment, vintage interior",
-				"坐在沙发上，侧身倚靠，奢华卧室，新艺术风格装饰，华丽的金色床架，带花卉图案的彩色玻璃窗，温暖的金色调，古董家具，毛绒红色天鹅绒抱枕",
-				"站立，石凳，锻铁花园凉亭，玫瑰盛开，柔焦，阳光，藤蔓",
-				"丝绸床单，昏暗的床头灯，柔和阴影，红色天鹅绒窗帘，侧卧，手搭在胯上",
+				"sitting on couch, leaning to side, lavish bedroom, art nouveau decor, ornate golden bedframe, stained glass windows with floral patterns, warm golden tones, antique furniture, plush red velvet pillows",
+				"standing, stone bench, wrought iron garden pavilion, roses blooming, soft focus, sunlight, vines",
+				"silk sheets, dim bedside lamp, soft shadows, red velvet curtains, lying on side, hand on hip",
 
 			],
 		};

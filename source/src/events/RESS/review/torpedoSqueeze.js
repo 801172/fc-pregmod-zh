@@ -119,7 +119,7 @@ App.Events.RESSTorpedoSqueeze = class RESSTorpedoSqueeze extends App.Events.Base
 			} else {
 				r.push(`massage ${his} forehead,`);
 			}
-			r.push(`你利用 ${his} 新近暴露的侧腹，绕到 ${him} 身后，用手抓住 ${his} 的 torpedo 胸部。${He}`);
+			r.push(`你利用 ${his} 新近暴露的侧腹，绕到 ${him} �身後，用手抓住 ${his} 的鱼雷胸部。${He}`);
 			if (eventSlave.voice !== 0) {
 				r.push(`howls`);
 			} else {

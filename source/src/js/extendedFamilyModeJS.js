@@ -226,7 +226,7 @@ globalThis.isAunt = function(niece, aunt) {
  */
 globalThis.sameTParent = function(slave1, slave2) {
 	if (specificMom(slave1) && slave1.mother === slave1.father && slave1.mother === slave2.mother && slave1.mother === slave2.father) {
-		return 1; // the slaves have only one total parent between them (i.e. they're both products of the same actor's selfcest)
+		return 1; // the slaves have only one total parent between them (i.e. they'都是同一行为者的产物's selfcest)
 	} else if (slave1.mother === slave2.father && slave1.father === slave2.mother && specificMom(slave1) && specificDad(slave1) && slave1.mother !== slave1.father) {
 		return 2; // both parents are shared but they've swapped roles
 	} else if ((slave1.mother === slave2.father || slave1.father === slave2.mother) && specificMom(slave1) && specificMom(slave2) && slave1.mother !== slave1.father) {
@@ -411,9 +411,9 @@ globalThis.siblingTerm = function(slave1, slave2) {
 	switch (areSisters(slave2, slave1)) {
 		case 1:
 			if (gender === "XY") {
-				return "twin brother";
+				return "双胞胎兄弟";
 			} else {
-				return "twin sister";
+				return "双胞胎姐妹";
 			}
 		case 2:
 			if (gender === "XY") {
@@ -438,7 +438,7 @@ globalThis.siblingTerm = function(slave1, slave2) {
  */
 globalThis.parentTerm = function(slave1, slave2) {
 	if (slave1.mother === slave2.ID && slave1.father === slave2.ID) {
-		return "sole parent";
+		return "单亲家长";
 	} else if (slave1.mother === slave2.ID) {
 		return "mother";
 	} else if (slave1.father === slave2.ID) {
@@ -448,7 +448,7 @@ globalThis.parentTerm = function(slave1, slave2) {
 };
 
 /**
- * Returns an array of any terms for slave2'与 slave1 的关系（即，如果 slave2 是 slave1 的["女儿"]'s daughter, or ["daughter", "niece"] if slave2 is both slave1's daughter and her niece).
+ * Returns an array of any terms for slave2'与 奴隶1 的关系（即，如果 奴隶2 是 奴隶1 的["女儿"]）'s daughter, or ["daughter", "niece"] if slave2 is both slave1's daughter and her niece).
  * Performs distant relative checking if enabled.
  * @param {Relative} slave1
  * @param {Relative} slave2
@@ -504,7 +504,7 @@ globalThis.relativeTerms = function(slave1, slave2) {
 };
 
 /**
- * Returns the term for slave2's relationship to slave1 (i.e. "daughter" if slave2 is slave1's daughter).
+ * Returns the term for slave2's 与 slave1 的关系（例如，如果 slave2 是 slave1 的女儿）'s daughter).
  * If multiple relationships exist, a compound noun will be returned (i.e. "女儿、孙女和外甥女")
  * Performs distant relative checking if enabled.
  * @param {Relative} slave1

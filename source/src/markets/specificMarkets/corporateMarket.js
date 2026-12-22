@@ -15,7 +15,7 @@ App.Markets.corporate = function() {
 
 	r.push(`你在你公司的旗舰奴隶市场里。`);
 
-	r.push(`这家公司只为这块空间向你支付象征性的租金，但会根据你持有的股份为你在这里购买奴隶提供折扣。此外，让该公司首屈一指的产品在${V.arcologies[0].name}这里销售，会把它们与你联系起来，让你的声誉提升企业品牌。一个漂亮的`);
+	r.push(`这家公司只为这块空间向你支付象征性的租金，但会根据你持有的股份为你在这里购买奴隶提供折扣。此外，让该公司首屈一指的产品在 ${V.arcologies[0].name} 这里销售，会把它们与你联系起来，让你的声誉提升企业品牌。一个漂亮的女人，皮肤白皙，双腿修长，正赤裸着身子站在那里，她的身体被汗水和欲望浸透，仿佛随时准备屈服于你的命令。`);
 	if (V.corp.SpecDick === 1 && V.corp.SpecPussy === 1) {
 		r.push(`futanari`);
 	} else if (V.corp.SpecGender === 2) {
@@ -73,7 +73,7 @@ App.Markets.corporate = function() {
 	if (V.corp.SpecAmputee !== 1) {
 		r.push(`一份关于……的多媒体演示`);
 	} else {
-		r.push(`a rack of`);
+		r.push(`一堆`);
 	}
 	r.push(`你公司的奴隶们。`);
 	r.toParagraph();
@@ -82,12 +82,12 @@ App.Markets.corporate = function() {
 	const modifiers = [];
 	if (V.corp.Market === 1) {
 		r.push(`你公司在你当地的加盟店让你可以享受折扣。`);
-		modifiers.push({factor: -0.1, reason: "local corporate franchise"});
+		modifiers.push({factor: -0.1, reason: "本地企业特许经营"});
 		r.push(App.UI.DOM.link(
 			"结束此处的企业奴隶销售，并将该区域恢复为标准市场。",
 			() => {
 				V.corp.Market = 0;
-				App.Arcology.cellUpgrade(V.building, App.Arcology.Cell.Market, "Corporate Market", "Markets");
+				App.Arcology.cellUpgrade(V.building, App.Arcology.Cell.Market, "企业市场", "Markets");
 			},
 			[],
 			"Main"
@@ -111,15 +111,15 @@ App.Markets.corporate = function() {
 	if (V.PC.dick !== 0) {
 		r.push(`${HeU}让${himselfU}背对着你摆好姿势，并撩起${hisU}裙子露出${hisU}`);
 		if (V.corp.SpecInjection > 4) {
-			r.push(`gigantic ass`);
+			r.push(`巨大的屁股`);
 		} else if (V.corp.SpecImplants > 0) {
-			r.push(`fake ass`);
+			r.push(`假屁股`);
 		} else if (V.corp.SpecInjection === 3) {
-			r.push(`big butt`);
+			r.push(`丰满的臀部`);
 		} else if (V.corp.SpecInjection === 2) {
-			r.push(`cute butt`);
+			r.push(`可爱的小屁股`);
 		} else {
-			r.push(`little behind`);
+			r.push(`小屁股`);
 		}
 		r.push(`并抬起 ${hisU}的臀部${(V.corp.SpecBalls === -1 && (V.arcologies[0].FSGenderFundamentalist === 0 || V.seeDicks > 0)) ? `, keeping ${hisU} soft cock demurely out of sight` : ``}, if you feel like`);
 		if (V.corp.SpecGender === 2 && V.corp.SpecPussy !== 1) {
@@ -131,13 +131,13 @@ App.Markets.corporate = function() {
 	} else {
 		r.push(`${HeU}当场跪在${hisU}膝前，让${hisU}的嘴可供使用，如果你想要骑${hisU}的脸的话`);
 	}
-	r.push(`while you browse.`);
+	r.push(`浏览时。`);
 	r.toParagraph();
 
 	const result = App.UI.DOM.appendNewElement("span", el);
 	result.append(
 		App.UI.DOM.link(
-			`Use ${himU}`,
+			`使用 ${himU}`,
 			() => {
 				const r = [];
 				if (V.PC.dick !== 0) {
@@ -151,7 +151,7 @@ App.Markets.corporate = function() {
 					if (V.corp.SpecGender === 2 && V.corp.SpecPussy !== 1) {
 						r.push(`sphincter`);
 					} else {
-						r.push(`womanly muscles`);
+						r.push(`女性肌肉`);
 					}
 					r.push(`为了让你满意，${heU}熟练地将${himselfU}轻轻推回你身上，几乎做完了所有的工作。当你达到高潮时，${heU}小心地保留住精液，将其留在${himU}内，远离${hisU}漂亮的衣服。`);
 				} else {

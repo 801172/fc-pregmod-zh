@@ -67,7 +67,7 @@ App.Events.petsComfortingAttendant = class petsComfortingAttendant extends App.E
 			r.push(`用双臂环住${him2}的腰，给${him}一个拥抱，然后向${him}询问${subSlave.slaveName}的事。在${S.Attendant.slaveName}看来，${him2}其实没什么问题：${he2}只是有点难以接受人际交往中不同的期望。`,
 				Spoken(S.Attendant, `“${He2}只需要一点帮助，来接受${he2}是个奴隶、而服侍你是${his2}本分这件事，${Master}，”`),
 				`${he} says.`,
-				Spoken(S.Attendant, `"Like I have!"`),
+				Spoken(S.Attendant, `"就像我这样！"`),
 				`${He}在你的怀里扭动着，在你鼻子上印下一个湿漉漉的吻。${He}现在洗干净了，所以你松开${him}，${he}走向${his}的毛巾。就在${he}这样做时，你在${his}上拍了一记湿漉漉的巴掌`);
 			if (S.Attendant.butt > 5) {
 				r.push(`massive`);

@@ -34,7 +34,7 @@ App.Events.JESlaveVirginityDeal = class JESlaveVirginityDeal extends App.Events.
 
 		App.Events.drawEventArt(node, slave);
 		App.UI.DOM.appendNewElement("p", node, App.Events.jeCommon());
-		r.push(`一位富有的奴隶主，显然正遭受着严重的宿醉，正在指责一位不太显赫的市民拒绝履行他们清晨签署销售协议的条款。你已经摇头表示怀疑，获得他的许可后，你调出了安全日志。你确认了，确实如此，他们确实在这位富有的奴隶主举办的喧闹派对上出现过，长时间地在平板电脑上交谈后握手并签署了协议。`);
+		r.push(`一位富有的奴隶主，显然正遭受着严重的宿醉，浑身散发着酒精与呕吐物的恶臭，正用颤抖的手抓着那名不太显赫的市民，指责他拒绝履行他们清晨签署的销售协议。你已经摇头表示怀疑，获得他的许可后，你调出了安全日志。你确认了，确实如此，他们确实在这位富有的奴隶主举办的喧闹派对上出现过，两人在一片喧嚣与酒精的迷雾中，长时间地在平板电脑上低语，指尖划过屏幕，眼神交汇，最终握紧彼此的手，签下那份协议。那份协议的墨迹还未干，就已被这肮脏的欲望与金钱的交易所玷污。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这位所谓的买家抗辩说，尽管销售条款中没有体现，但他们在交易前的谈话重点在于该奴隶的童贞。日志显示这也属实。接着，他愤怒地说，奴隶主喝得更醉了，还把奴隶带上来参加派对，怂恿其他客人轮奸 ${him}。日志也显示了这一点；该奴隶肯定不再是处女了。这位准买家说，他明白自己本应把关于童贞的部分写进书面文件，并保证直到他接手 ${him} 为止，但他请求你本着交易的精神，让他退出这份购买一名如今已被毁掉的奴隶的合同。`);
@@ -71,7 +71,7 @@ App.Events.JESlaveVirginityDeal = class JESlaveVirginityDeal extends App.Events.
 		function owner() {
 			const frag = new DocumentFragment();
 			let r = [];
-			r.push(`A deal is a deal; buyer beware. You settle the dispute in favor of the slaveowner. He lets it be known amongst his peers that you do not let social inferiors insist on justice against their betters. Citizens of quality become more willing to consider deal-making in your arcology, <span class="green">increasing prosperity.</span> 另一方面，愤怒的买家也表明自己并非可以等闲视之的人; he maintains a <span class="red">malicious</span> 暗中散布流言，称你的司法施政存在致命的偏颇。`);
+			r.push(`交易就是交易；买家须自担风险。你支持奴隶主解决争端。他向他的同僚公开表示，你不会让社会地位较低的人坚持要求对上等人施以正义。优质市民更愿意考虑在你的弧形城市中进行交易，<span class="green">增加繁荣</span>。另一方面，愤怒的买家也表明自己并非可以等闲视之的人；他维持着<span class="red">恶意</span>的暗中散布流言，称你的司法施政存在致命的偏颇。`);
 			V.arcologies[0].prosperity += 5;
 			repX(-500, "event");
 			App.Events.addParagraph(frag, r);

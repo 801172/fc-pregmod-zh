@@ -232,7 +232,7 @@ App.SlaveAssignment.SmartPiercing.vanilla = class extends App.SlaveAssignment.Sm
 		} else if (which === "change") {
 			return `${plural ? "encourage" : "encourages"}在直接的口交中经历了许多次高潮，而<span class="fetish loss">${his}的性欲恢复了正常。</span>`;
 		}
-		throw Error("Unexpected fetish effect");
+		throw Error("意外的癖好效果");
 	}
 };
 
@@ -333,7 +333,7 @@ App.SlaveAssignment.SmartPiercing.pregnancy = class extends App.SlaveAssignment.
 		} else if (which === "change") {
 			let activities = ''; // FIXME: no text for null PCs. Is that a thing?
 			if (V.PC.dick !== 0) {
-				activities = "unprotected sex";
+				activities = "无保护性行为";
 				if (V.PC.vagina !== -1) {
 					activities += " and ";
 				}
@@ -426,7 +426,7 @@ App.SlaveAssignment.SmartPiercing.bestiality = class extends App.SlaveAssignment
 App.SlaveAssignment.saSmartPiercingEffects = function(slave) {
 	const {he, his, His, him} = getPronouns(slave);
 	const hasBV = slave.vaginalAccessory === "bullet vibrator" || slave.dickAccessory === "bullet vibrator";
-	const hasSmartBV = dildoVibeLevel(slave) > 1 || slave.dickAccessory === "smart bullet vibrator";
+	const hasSmartBV = dildoVibeLevel(slave) > 1 || slave.dickAccessory === "Smart bullet vibrator";
 	const hasDildoVibe = slave.vaginalAttachment === "vibrator";
 	const hasSmartDildoVibe = slave.vaginalAttachment === "smart vibrator";
 	const hasSP = slave.piercing.genitals.smart && (slave.dick > 0 || slave.vagina >= 0);
@@ -438,15 +438,15 @@ App.SlaveAssignment.saSmartPiercingEffects = function(slave) {
 	// should we bail early because the slave can't be affected?
 	if (hasSP) {
 		if (slave.fuckdoll > 0) {
-			return `${His} ${piercing} is slaved to ${his} stimulation systems.`;
+			return `${His} ${piercing} 被绑定到 ${his} 刺激系统。`;
 		} else if (slave.fetish === Fetish.MINDBROKEN) {
-			return `The effects of ${his} ${piercing} cannot reach ${his} shattered mind.`;
+			return `${his} ${piercing}的效果无法触及${his}破碎的心灵。`;
 		}
 	} else if (hasSmartVibe || hasDumbVibe) {
 		if (hasSmartVibe && slave.fuckdoll > 0) { // note: ordinary vibes DO affect fuckdolls
-			return `${His} ${vibrator} is slaved to ${his} stimulation systems.`;
+			return `${His} ${vibrator} 被绑定到 ${his} 刺激系统。`;
 		} else if (slave.fetish === Fetish.MINDBROKEN) {
-			return `The effects of the ${vibrator} ${he} is wearing cannot reach ${his} shattered mind.`;
+			return `${he}所穿戴的${vibrator}的效果无法触及${his}破碎的心灵。`;
 		}
 	}
 
@@ -472,10 +472,10 @@ App.SlaveAssignment.saSmartPiercingEffects = function(slave) {
 		if (hasSP && hasSmartVibe) {
 			magnitude = 3;
 			plural = true;
-			subjectPhrase = `${His} ${piercing} and the ${vibrator} ${he} is wearing`;
+			subjectPhrase = `${His} ${piercing} 和 ${vibrator} ${he} 正在穿戴`;
 		} else if (hasSmartVibe) {
 			magnitude = 2;
-			subjectPhrase = `这 ${vibrator} ${he} is wearing`;
+			subjectPhrase = `这 ${vibrator} ${he} 正在穿着`;
 		} else if (hasSP) {
 			magnitude = 1;
 			subjectPhrase = `${His} ${piercing}`;
@@ -484,7 +484,7 @@ App.SlaveAssignment.saSmartPiercingEffects = function(slave) {
 		if (magnitude) {
 			const ctor = App.SlaveAssignment.SmartPiercing[slave.clitSetting];
 			if (typeof ctor !== "function") { // uninstantiated classes are really just functions. JS is weird.
-				throw new Error(`Unrecognized smart clit/vibe setting ${slave.clitSetting}`);
+				throw new Error(`无法识别的智能阴蒂/振动设置 ${slave.clitSetting}`);
 			}
 			/** @type {App.SlaveAssignment.SmartPiercing.BASE} */
 			const setting = new ctor(slave);
@@ -499,19 +499,19 @@ App.SlaveAssignment.saSmartPiercingEffects = function(slave) {
 
 	function doDumbToys() {
 		// all dumb vibrators do exactly the same thing: dampen any existing fetish, and push libido into the average (40-60) range
-		const intro = `${His} ${vibrator} intermittently stimulates ${him} no matter what ${he}'s doing, which `;
+		const intro = `${His} ${vibrator}会间歇性地刺激${him}，无论${he}在做什么，这会 `;
 		const effects = [];
 		if (slave.fetish !== Fetish.NONE) {
 			if (slave.fetishKnown === 1) {
-				effects.push(`<span class="fetish loss">weakens</span> ${his} fetish`);
+				effects.push(`<span class="fetish loss">削弱</span>${his} 痴迷 `);
 			}
 			slave.fetishStrength -= Math.min(15, slave.fetishStrength);
 		}
 		if (slave.energy <= 40) {
-			effects.push(`<span class="libido inc">increases</span> ${his} below-average sex drive`);
+			effects.push(`<span class="libido inc">增加</span>${his} 性欲低下 `);
 			slave.energy += 3;
 		} else if (slave.energy >= 60) {
-			effects.push(`<span class="libido dec">reduces</span> ${his} overcharged libido`);
+			effects.push(`<span class="libido dec">减少</span>${his} 过度亢奋的性欲 `);
 			slave.energy -= 3;
 		}
 		return effects.length > 0 ? intro + toSentence(effects) + "." : "";

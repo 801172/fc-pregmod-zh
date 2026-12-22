@@ -116,7 +116,21 @@ App.Entity.Facilities.Job = class {
 	 * @returns {Set<number>}
 	 */
 	employeesIDs() {
-		return V.JobIDMap[this.desc.assignment];
+		let ids = V.JobIDMap && V.JobIDMap[this.desc.assignment];
+		if (!ids) {
+			// 旧存档的岗位缓存表可能缺少新版本才加入的岗位（版本升级但尚未跑 BC 时也会出现）
+			try {
+				V.JobIDMap = makeJobIdMap();
+			} catch (ex) {
+				console.error("无法重建 JobIDMap：", ex);
+			}
+			ids = V.JobIDMap && V.JobIDMap[this.desc.assignment];
+			if (!ids) {
+				ids = new Set();
+				if (V.JobIDMap) V.JobIDMap[this.desc.assignment] = ids;
+			}
+		}
+		return ids;
 	}
 
 	/**
@@ -505,11 +519,11 @@ App.Entity.Facilities.Facility = class {
 		const j = this.job(job);
 		if (j === undefined) {
 			if (this.jobs.length === 0) {
-				const err = `${this.genericName} facility has no jobs for slaves`;
+				const err = `${this.genericName} 设施没有可供奴隶从事的工作`;
 				console.warn(err);
 				return [err];
 			} else {
-				console.warn(`Can't find job ${job} at ${this.name}.`); // eslint-disable-line no-console
+				console.warn(`找不到工作 ${job} at ${this.name}.`); // eslint-disable-line no-console
 			}
 		}
 		return j.canEmploy(slave);
@@ -651,7 +665,7 @@ App.Entity.Facilities.SingleJobFacility = class extends App.Entity.Facilities.Fa
 	constructor(desc, jobs, manager) {
 		super(desc, jobs, manager);
 		if (this.jobs.length !== 1) {
-			throw Error(`SingleJobFacility 只接受单一工作，但 ${this.jobs.length} were provided`);
+			throw Error(`SingleJobFacility 只接受单一工作，但 ${this.jobs.length} 已提供`);
 		}
 		this._job = this.job(); // cache the only job
 	}

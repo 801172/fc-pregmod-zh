@@ -16,7 +16,7 @@ App.Events.assistantName = class assistantName extends App.Events.BaseEvent {
 		const {
 			HeA, HisA,
 			heA, hisA, himA, himselfA,
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {girlU} = getNonlocalPronouns(0).appendSuffix('U');
 		let r = [];
 		App.Events.drawEventArt(node, "assistant");
@@ -24,7 +24,7 @@ App.Events.assistantName = class assistantName extends App.Events.BaseEvent {
 		r.push(`这是一个深夜，对你来说，这一天还远未结束。你的顶层公寓从不真正沉睡。你能听到一些距离你下方的公共事务正在进行；你当然可以完全隔音你的私人空间以隔绝所有外部噪音，但弧形城市的设计师显然认为，通过这种听觉上的繁荣验证，其主人会受益。在更近的地方，一个奴隶明显接近高潮。而在这所有声音之下，是弧形城市本身微弱的声音，空气循环、水培系统和电力。电力。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`你尚未处理完当天的事务，正俯身靠在办公桌上，比对摊放在桌面上的文件。顶层公寓的灯光在夜间被调低到地板处的微弱光晕，足以让任何需要走动或寻找性伴侣的人看清，而不会打扰他人睡眠。你看到对面墙上的自己的倒影：桌面散出的柔和光线轻轻照亮你的正装衬衫，最上面的纽扣解开着，并映衬出`);
+		r.push(`你还没处理完当天的事务，正俯身趴在办公桌上，仔细比对摊开在桌面上的一堆文件。顶层公寓的灯光在夜晚被调低至地板上的微弱光晕，足以让需要走动或寻找性伴侣的人看清周围，而不会打扰到别人的睡眠。你瞥见对面墙上自己的倒影，桌面柔和的光晕轻轻映照出你那件笔挺的正装衬衫，最上方的纽扣早已解开，露出那片被灯光勾勒出轮廓的肌肤，仿佛在无声地邀请着什么人靠近。`);
 		if (V.PC.boobs >= 650) {
 			r.push(`你的乳沟形成的深邃沟壑。`);
 		} else if (V.PC.boobs >= 300) {
@@ -40,7 +40,7 @@ App.Events.assistantName = class assistantName extends App.Events.BaseEvent {
 				r.push(`${HisA}的触手头发礼貌地静止着，安静地垂在${hisA}背上，甚至完全没有对${himA}动手动脚。`);
 				break;
 			case "shemale":
-				r.push(`${HeA} 有 ${hisA} 丰腴的 bottom lip 被卡在 ${hisA} 的 front teeth 后面，而 ${hisA} 的 cock 几乎完全软了。`);
+				r.push(`${HeA} 有 ${hisA} 丰腴的下唇被卡在 ${hisA} 的前牙后面，而 ${hisA} 的阴茎几乎完全软了。`);
 				break;
 			case "amazon":
 				r.push(`${HeA}端庄地站着，双腿并拢，双手交握在${hisA}结实的腹肌前，${hisA}正竭尽全力让自己显得得体规矩。`);
@@ -118,7 +118,7 @@ App.Events.assistantName = class assistantName extends App.Events.BaseEvent {
 				r.push(`把${hisA}手放在${hisA}腰腹上，勇敢地抬起${hisA}下巴，`);
 				break;
 			case "loli":
-				r.push(`pouts ${hisA} lips`);
+				r.push(`噘起${hisA}嘴唇`);
 				break;
 			case "preggololi":
 				r.push(`挺起${hisA}的肩膀，把${hisA}的手放在${hisA}的腹部上，`);
@@ -140,7 +140,7 @@ App.Events.assistantName = class assistantName extends App.Events.BaseEvent {
 				r.push(`${hisA} 挺起肩膀，鼓起 ${hisA} 所有的勇气，`);
 				break;
 			case "ERROR_1606_APPEARANCE_FILE_CORRUPT":
-				r.push(`begins puffing up`);
+				r.push(`开始鼓起`);
 				break;
 			case "schoolgirl":
 				r.push(`可爱地咬住${hisA}的嘴唇`);
@@ -153,7 +153,7 @@ App.Events.assistantName = class assistantName extends App.Events.BaseEvent {
 		r = [];
 		const results = App.UI.DOM.appendNewElement("div", node);
 
-		r.push(App.UI.DOM.makeElement("h3", "Personal assistant name"));
+		r.push(App.UI.DOM.makeElement("h3", "私人助理姓名"));
 		r.push(App.UI.DOM.makeTextBox(V.assistant.name,
 			(v) => {
 				V.assistant.name = v;
@@ -177,18 +177,18 @@ App.Events.assistantName = class assistantName extends App.Events.BaseEvent {
 						case "fairy":
 							r.push(`${HeA}在原地僵住了一会儿，随后泪水开始顺着${hisA}的脸流下。接着${hisA}的脸上绽开无比灿烂的笑容，${heA}高高跃向空中。“谢谢你谢谢你谢谢你！”${HeA}飞到屏幕前，给了它一个大大的拥抱。“我爱你`);
 							if (V.PC.title !== 0) {
-								r.push(`Big Bro!`);
+								r.push(`大哥！`);
 							} else {
-								r.push(`Big Sis!`);
+								r.push(`姐姐！`);
 							}
 							r.push(`我太爱你了！"`);
 							break;
 						case "pregnant fairy":
 							r.push(`${HeA} 僵在原地片刻，随后泪水开始顺着 ${hisA} 的脸流下。${heA} 温暖地微笑着飞上前拥抱屏幕。“谢谢，`);
 							if (V.PC.title !== 0) {
-								r.push(`Big Bro.`);
+								r.push(`哥哥。`);
 							} else {
-								r.push(`Big Sis.`);
+								r.push(`姐姐。`);
 							}
 							r.push(`我爱你。” ${HeA} 依偎着你。“我太爱你了。”`);
 							break;
@@ -240,8 +240,8 @@ App.Events.assistantName = class assistantName extends App.Events.BaseEvent {
 				jQuery(results).empty().append(el);
 			}
 		));
-		r.push(App.UI.DOM.makeElement("div", App.UI.DOM.link(`Revert name`, () => {
-			V.assistant.name = "your personal assistant";
+		r.push(App.UI.DOM.makeElement("div", App.UI.DOM.link(`恢复姓名`, () => {
+			V.assistant.name = "你的个人助理";
 			jQuery(results).empty();
 		})));
 		App.Events.addParagraph(results, r);

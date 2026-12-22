@@ -10,25 +10,25 @@ App.Desc.heightImplant = function(slave) {
 		r.push(isAre());
 		r.push(`错误；显然`);
 		r.push(itHasTheyHave());
-		r.push(`been artificially lengthened.`);
+		r.push(`已被人为延长。`);
 	} else if (slave.heightImplant > 0) {
 		r = limbs();
 		r.push(isAre());
-		r.push(`odd, as though`);
+		r.push(`奇怪，仿佛`);
 		r.push(itHasTheyHave());
-		r.push(`been artificially lengthened.`);
+		r.push(`已被人为延长。`);
 	} else if (slave.heightImplant < -1) {
 		r = limbs();
 		r.push(isAre());
 		r.push(`错误；显然`);
 		r.push(itHasTheyHave());
-		r.push(`been artificially shortened.`);
+		r.push(`已被人为缩短。`);
 	} else if (slave.heightImplant < 0) {
 		r = limbs();
 		r.push(isAre());
-		r.push(`odd, as though`);
+		r.push(`奇怪，仿佛`);
 		r.push(itHasTheyHave());
-		r.push(`been artificially shortened.`);
+		r.push(`已被人为缩短。`);
 	}
 
 	return r.join(" ");
@@ -69,10 +69,10 @@ App.Desc.heightImplant = function(slave) {
 	}
 
 	/**
-	 * Returns "it has" or "they have" depending on limb count for grammar.
+	 * Returns "它已经" or "他们已经" depending on limb count for grammar.
 	 * @returns {string}
 	 */
 	function itHasTheyHave() {
-		return getLimbCount(slave) === 1 ? `it has` : `they have`;
+		return getLimbCount(slave) === 1 ? `它已经` : `他们已经`;
 	}
 };

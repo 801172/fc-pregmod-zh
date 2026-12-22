@@ -41,7 +41,7 @@ App.Arcology.Cell.Decorative = class extends App.Arcology.Cell.BaseCell {
 		return outerCell;
 	}
 
-	get className() { return "应用.生态建筑.单元.装饰"; }
+	get className() { return "App.Arcology.Cell.Decorative"; }
 
 	static _cleanupConfigScheme(config) {
 		super._cleanupConfigScheme(config);

@@ -41,11 +41,11 @@ App.Events.recFSDegradationistTwo = class recFSDegradationistTwo extends App.Eve
 			He,
 			his, he, him, woman
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = 2000;
 		const cost = slaveCost(slave) - contractCost;
 
-		r.push(`${capFirstChar(V.assistant.name)}通常不允许匿名信息传到你这里。如果有人想和你说话，他们可以用自己的名义和真面目来见你。不过，${HeA}会破例转达一条向你提供奴隶的信息，只要你支付奴役费用，别无其他。`);
+		r.push(`${capFirstChar(V.assistant.name)}通常不允许匿名信息传到你这里。如果有人想和你说话，他们必须用真名，露出真面目，亲自来找你。不过，${HeA}会破例转达一条信息——有人愿意将一名奴隶送给你，条件是你要支付奴役的全部费用，除此之外，别无其他。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`屏幕上没有面孔，取而代之的是一页以文字为主、仅有寥寥几张图片的朴素页面，详细列出了若干待售的潜在奴隶，不过大多数货品看起来损伤过重，不值得购买。然而，其中一个奴隶引起了你的注意——一位年长的${woman}，满身鞭痕、淤青和印记，却没有${his}同类那种死气沉沉的眼神。文件声称${he}被他们持有的时间比任何其他奴隶都长，但事实证明${he}对他们的驯服手段十分抗拒。`);
@@ -57,8 +57,8 @@ App.Events.recFSDegradationistTwo = class recFSDegradationistTwo extends App.Eve
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

@@ -62,7 +62,7 @@ App.UI.policies = function() {
 		if (V.policies.retirement.customAgePolicy === 0 && V.policies.retirement.physicalAgePolicy === 0) {
 			const div = App.UI.DOM.appendNewElement("div", frag, `Default Retirement Age:`, "bold");
 			div.append(` 在没有明确奴隶退休年龄的情况下，奴隶达到${V.retirementAge}岁后将不再保留性奴身份`);
-			App.UI.DOM.appendNewElement("div", frag, `这是FC ${V.ver}目前的内容与机制限制，并非《Free Cities》的通用规则。`, ["indent", "note"]);
+			App.UI.DOM.appendNewElement("div", frag, `这是FC ${V.ver}目前的内容与机制限制，并非Free Cities的通用规则。`, ["indent", "note"]);
 		}
 		policy("RetirementPolicies").forEach(p => frag.append(p));
 		App.UI.DOM.appendNewElement("h1", frag, `Menials`);

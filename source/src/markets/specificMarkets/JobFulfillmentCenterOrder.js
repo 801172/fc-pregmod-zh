@@ -9,7 +9,7 @@ App.Markets.JobFulfillmentCenterOrder = function() {
 		const r = [];
 		const linkArray = [];
 		let span = document.createElement("span");
-		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix('一个');
+		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix('A');
 
 		if (V.JFC.order === 0) {
 			r.push(`你拟定了一份新的奴隶订单并张贴出去，奴隶商人可以据此来完成它。`);
@@ -23,29 +23,29 @@ App.Markets.JobFulfillmentCenterOrder = function() {
 
 		if (V.JFC.order === 0) {
 			const security = [
-				{title: "Bodyguard"},
-				{title: "Wardeness"},
+				{title: "保镖"},
+				{title: "女看守"},
 			];
 			const management = [
-				{title: "Headgirl"},
-				{title: "Teacher"},
-				{title: "Nurse"},
-				{title: "Attendant (normal)", value: "Attendant"},
-				{title: "Attendant (motherly)", value: "Motherly Attendant"},
-				{title: "Matron"},
-				{title: "Stewardess"},
-				{title: "Milkmaid"},
-				{title: "Farmer"},
+				{title: "班长"},
+				{title: "老师"},
+				{title: "护士"},
+				{title: "侍应生（普通）", value: "Attendant"},
+				{title: "侍应生（慈母型）", value: "慈母型侍应生"},
+				{title: "女管事"},
+				{title: "女管家"},
+				{title: "挤奶女工"},
+				{title: "农夫"},
 			];
 			const entertainment = [
 				{title: "DJ"},
-				{title: "Madam"},
-				{title: "Concubine"},
+				{title: "老鸨"},
+				{title: "侍妾"},
 
 			];
 			linkArray.push(
 				App.UI.DOM.link(
-					"Security",
+					"安保",
 					() => {
 						jobSelection(security);
 					}
@@ -53,7 +53,7 @@ App.Markets.JobFulfillmentCenterOrder = function() {
 			);
 			linkArray.push(
 				App.UI.DOM.link(
-					"Management",
+					"管理",
 					() => {
 						jobSelection(management);
 					}
@@ -61,7 +61,7 @@ App.Markets.JobFulfillmentCenterOrder = function() {
 			);
 			linkArray.push(
 				App.UI.DOM.link(
-					"Entertainment",
+					"娱乐",
 					() => {
 						jobSelection(entertainment);
 					}
@@ -73,7 +73,7 @@ App.Markets.JobFulfillmentCenterOrder = function() {
 		} else {
 			App.UI.DOM.appendNewElement("div", el,
 				App.UI.DOM.link(
-					"Withdraw slave order",
+					"撤回奴隶订单",
 					() => {
 						V.JFC = {order: 0, reorder: 0};
 						refresh();

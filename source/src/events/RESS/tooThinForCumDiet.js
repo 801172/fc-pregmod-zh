@@ -93,7 +93,7 @@ App.Events.RESSTooThinForCumDiet = class RESSTooThinForCumDiet extends App.Event
 		if (eventSlave.boobs < 600) {
 			t.push(eventSlave.boobs < 300 ? `tiny` : `small`);
 			t.push("胸部几乎难以察觉");
-			t.push(eventSlave.belly >= 5000 ? `above ${his} bloated` : `against ${his} concave`);
+			t.push(eventSlave.belly >= 5000 ? `在${his}膨胀的上方` : `在${his}凹陷的下方`);
 			if (FutureSocieties.isActive('FSSlimnessEnthusiast')) {
 				t.push(`肚子，鉴于你的弧光城市偏爱苗条的${girl}，那可能是一种非常吸引人的样子。`);
 			} else {
@@ -102,12 +102,12 @@ App.Events.RESSTooThinForCumDiet = class RESSTooThinForCumDiet extends App.Event
 		} else {
 			t.push(eventSlave.boobs < 900 ? "large" : "massive");
 			t.push(`胸部与${his}的形成鲜明对比`);
-			t.push(eventSlave.belly >= 150 ? "thin, bloated frame," : "concave belly");
+			t.push(eventSlave.belly >= 150 ? "纤细、膨胀的身材，" : "凹陷的腹部");
 			t.push(`而且虽然很可观，它们在一个${girl}身上显得格外突出，而这个${girl}在其他方面看起来`);
 			t.push(eventSlave.weight > -80 ? "slightly" : "alarmingly");
 			t.push(`营养不良。${His}${eventSlave.faceShape}的脸上明显露出矛盾，而且`);
 		}
-		t.push(canSee(eventSlave) ? `${his} ${App.Desc.eyesColor(eventSlave)} 变换` : `${he} glances about`);
+		t.push(canSee(eventSlave) ? `${his} ${App.Desc.eyesColor(eventSlave)} 变换` : `${he} 环顾四周`);
 		t.push(`带着紧张不安的能量。${He} 显然不确定 ${he} 是否应该说出 ${he} 来这里要说的话。`);
 		App.Events.addParagraph(node, t);
 		t = [];
@@ -119,10 +119,10 @@ App.Events.RESSTooThinForCumDiet = class RESSTooThinForCumDiet extends App.Event
 		} else {
 			t.push("courage.");
 		}
-		t.push(Spoken(eventSlave, `"请${Master}，我实在太饿了！看起来我只能吃精液。这太恶心了！求求你！我必须吃这么多。我可以再吃点正常的食物吗？求求你${Master}，我实在太饿了。我需要真正的食物！"`));
+		t.push(Spoken(eventSlave, `"请${Master}，我饿得快要死了！看起来我只能吃那些黏糊糊的玩意儿。这太肮脏了！求求你！我必须吞下这么多肮脏的液体。我可以再吃点正常的食物吗？求求你${Master}，我饿得快要崩溃了。我需要真正的食物，而不是这种黏糊糊的垃圾！"`));
 		App.Events.addParagraph(node, t);
 		t = [];
-		t.push(`It's true, cum`);
+		t.push(`确实如此，cum`);
 		t.push(eventSlave.dietCum === 1 ? "supplemented" : "based");
 		t.push(`食物可能会让${girl}很难受`);
 		t.push(`那些尚未完全习惯于充当性娱乐玩具的人——尤其是当你命令她们为此增重时。你看着`);
@@ -206,7 +206,7 @@ App.Events.RESSTooThinForCumDiet = class RESSTooThinForCumDiet extends App.Event
 				t.push(`解开裤腰带，${him} 感觉你温热的阴茎紧贴着 ${his} 紧实而骨感的大腿逐渐变硬。`);
 			}
 			t.push(`你二话不说，也没有任何客套，把${him}向前一推，让${he}弯下腰，压在你的书桌上。${him}开始流泪，因为${he}感觉到你的`);
-			t.push(V.PC.dick === 0 ? `massive rubber dong` : `hard, thick cock`);
+			t.push(V.PC.dick === 0 ? `巨大的橡胶阴茎` : `坚硬、粗壮的阴茎`);
 			t.push(`正在用力抵着 ${his} 的无保护肛门。`);
 			App.Events.addParagraph(frag, t);
 
@@ -217,7 +217,7 @@ App.Events.RESSTooThinForCumDiet = class RESSTooThinForCumDiet extends App.Event
 			if (eventSlave.accent > 1) {
 				t.push(`带着${his}浓重的口音`);
 			}
-			t.push(`as you force your`);
+			t.push(`当你强行将你的`);
 			if (V.PC.dick === 0) {
 				t.push(`strap-on`);
 			} else {
@@ -230,13 +230,13 @@ App.Events.RESSTooThinForCumDiet = class RESSTooThinForCumDiet extends App.Event
 			t.push(`${He} 随着你胯部的每一次挺动而轻声啜泣，而当你终于`);
 			if (V.PC.dick !== 0) {
 				t.push(`再次将精液注入 ${his}`);
-				t.push(eventSlave.weight < -80 ? `emaciated body and` : `bony body and`);
+				t.push(eventSlave.weight < -80 ? `瘦削的身体和` : `骨瘦如柴的身体和`);
 			}
 			t.push(`拔出来，你指示`);
 			if (eventSlave.dietCum === 1) {
 				t.push(`${V.assistant.name} 将大幅增加 ${his} 饮食中的精液含量。你不会再有奴隶告诉你 ${he} 吃什么。${eventSlave.slaveName}`);
 				if (canHear(eventSlave)) {
-					t.push(`hears your instructions`);
+					t.push(`听到你的指令`);
 				} else {
 					t.push(`正确猜出你肢体语言背后的含义`);
 				}
@@ -276,7 +276,7 @@ App.Events.RESSTooThinForCumDiet = class RESSTooThinForCumDiet extends App.Event
 			t.push(`你告诉${him}这是没办法的事。当你给奴隶${his}安排饮食时，是有原因的；就${eventSlave.slaveName}的情况而言，你正用${his}饮食把${him}变成更好的妓女。从${his}苦恼的脸上可以看出，${he}并不理解或认同你的观点，但你告诉${him}，你正好有办法改变${his}的看法。`);
 			App.Events.addParagraph(frag, t);
 			t = [];
-			t.push(`你从办公桌的抽屉里拿出一大剂量的春药。它们很昂贵，但是一种强大的药物，可以以粗暴的方式操纵甚至最冷淡的妓女的性欲和口味。每名奴隶食物中包含的轻微剂量通常足以让顽固的奴隶逐渐改变态度，但有时更强烈的剂量可以作为一种有趣的方式来将厌恶转化为依赖。`);
+			t.push(`你从办公桌的抽屉里掏出一大瓶春药，药瓶上的标签已经模糊不清，但你知道这玩意儿的威力。这些药物昂贵无比，却能以最粗暴、最野蛮的方式操控最冷血、最抗拒的妓女的性欲和喜好。每个奴隶每天的口粮中都含有微量的春药，这足以让最顽固的奴隶慢慢变得温顺，可有时候，你还是会想用更强剂量的药剂，让那些死硬的家伙彻底崩溃，从最初的厌恶变成狂热的依赖，甚至甘愿被你羞辱、折磨、支配。`);
 			App.Events.addParagraph(frag, t);
 			t = [];
 			t.push(`你安抚 ${him} 并注射 ${his} 时，${eventSlave.slaveName} 颤抖着`);

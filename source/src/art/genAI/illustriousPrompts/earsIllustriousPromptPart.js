@@ -4,7 +4,7 @@ App.Art.GenAI.Ill.EarsPromptPart = class EarsPromptPart extends App.Art.GenAI.Pr
 	 */
 	positive() {
 		if (this.slave.faceAccessory === "cat ears") {
-			return [`cat ears hairband`];
+			return [`猫耳发带`];
 		}
 
 		const parts = [];
@@ -22,19 +22,19 @@ App.Art.GenAI.Ill.EarsPromptPart = class EarsPromptPart extends App.Art.GenAI.Pr
 				break;
 			case "damaged":
 				if (this.slave.earT !== "none") {
-					parts.push(`cut human ear`);
+					parts.push(`割下人类耳朵`);
 				} else {
-					parts.push(`cut ear`);
+					parts.push(`割下耳朵`);
 				}
 				break;
 			case "dragon":
 				parts.push("dragon ears");
 				break; // TODO: needs a lora
 			case "elven": case "pointy":
-				parts.push(`pointy ears`);
+				parts.push(`尖耳朵`);
 				break;
 			case "gazelle":
-				parts.push(`gazelle ears`);
+				parts.push(`羚羊耳`);
 				break; // TODO: needs a lora for reliable results
 			case "holes":
 				break; // TODO: will need a lora

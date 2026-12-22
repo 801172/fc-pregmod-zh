@@ -98,7 +98,7 @@ App.Data.FCTV.channels.set(11, {
 								} else {
 									r.push(`${He}怀疑地嗤笑一声，然后骄傲地挺起${his}的胸膛。`);
 								}
-								r.push(`</p><p>${He} bounces ${his} tits for you. You'll have to agree with ${him}; not a bit of sag to them.`);
+								r.push(`</p><p>${He} bounces ${his}的胸部。你必须同意@${him}; not a bit of sag to them.`);
 							}
 							if (V.PC.boobs >= 300 && V.PC.boobShape === BreastShape.SAGGY) {
 								r.push(`${He} 悄悄地靠近你，低下身在你的乳头亲吻了一下。</p><p>`);

@@ -6,7 +6,7 @@ App.EndWeek.personalNotes = function() {
 	let r = [];
 
 	if (V.useTabs === 0) {
-		App.UI.DOM.appendNewElement("h2", el, `Personal Notes`);
+		App.UI.DOM.appendNewElement("h2", el, `个人笔记`);
 	}
 
 	if (V.seeReportPCImage) {
@@ -14,9 +14,9 @@ App.EndWeek.personalNotes = function() {
 	}
 
 	if (V.playerAging !== 0) {
-		let birthday = `Your birthday is `;
+		let birthday = `你的生日是 `;
 		if (V.PC.birthWeek === 51) {
-			birthday += `next week`;
+			birthday += `下周`;
 			if (V.playerAging === 2) {
 				birthday += `; you'll be turning ${V.PC.actualAge + 1}`;
 			}
@@ -31,7 +31,7 @@ App.EndWeek.personalNotes = function() {
 	r = [];
 
 	if (V.useTabs === 1) {
-		App.UI.DOM.appendNewElement("h2", el, `Appearance`);
+		App.UI.DOM.appendNewElement("h2", el, `外貌`);
 	}
 
 	r.push(App.Desc.Player.pNotesBoobs());
@@ -43,7 +43,7 @@ App.EndWeek.personalNotes = function() {
 	r = [];
 
 	if (V.useTabs === 1) {
-		App.UI.DOM.appendNewElement("h2", el, `Diet`);
+		App.UI.DOM.appendNewElement("h2", el, `饮食`);
 	}
 	r.push(App.EndWeek.Player.diet());
 
@@ -51,7 +51,7 @@ App.EndWeek.personalNotes = function() {
 	r = [];
 
 	if (V.useTabs === 1) {
-		App.UI.DOM.appendNewElement("h2", el, `Physical`);
+		App.UI.DOM.appendNewElement("h2", el, `体格`);
 	}
 
 	r.push(App.EndWeek.Player.longTermEffects());
@@ -61,12 +61,12 @@ App.EndWeek.personalNotes = function() {
 	r = [];
 
 	if (V.useTabs === 1) {
-		App.UI.DOM.appendNewElement("h2", el, `Drugs`);
+		App.UI.DOM.appendNewElement("h2", el, `药物`);
 	}
 	r.push(App.EndWeek.Player.drugs());
 
 	if (V.useTabs === 1) {
-		App.UI.DOM.appendNewElement("h2", el, `Health`);
+		App.UI.DOM.appendNewElement("h2", el, `健康`);
 	}
 	r.push(App.EndWeek.Player.health());
 

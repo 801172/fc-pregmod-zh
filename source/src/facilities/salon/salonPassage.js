@@ -53,37 +53,37 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 	function intro() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h1", el, "The Auto Salon");
+		App.UI.DOM.appendNewElement("h1", el, "汽车沙龙");
 		App.UI.DOM.appendNewElement("div", el, `${SlaveFullName(slave)} 坐在自动沙龙里。${He}正等着你施展艺术才华。`, "scene-intro");
 		return el;
 	}
 
 	function eyewear() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", el, "Eyewear");
+		App.UI.DOM.appendNewElement("h3", el, "眼镜");
 		const r = [];
 		const options = new App.UI.OptionsGroup();
 
 		if (getBestVision(slave) === 0) {
-			r.push(`${He} is blind`);
+			r.push(`${He} 是盲人`);
 		} else if (anyVisionEquals(slave, 1)) {
-			r.push(`${He} is nearsighted`);
+			r.push(`${He} 是近视`);
 		} else {
 			r.push(`${His} 视力正常`);
 		}
 
 		const option = options.addOption(r.join(" "), "eyewear", slave)
-			.addValue("None", "none")
-			.addValue("Cosmetic glasses", "glasses", billMod);
+			.addValue("无", "none")
+			.addValue("装饰眼镜", "glasses", billMod);
 		if (getBestVision(slave) !== 0 && anyVisionEquals(slave, 1)) {
-			option.addValue("Corrective glasses", "corrective glasses", billMod);
+			option.addValue("矫正眼镜", "corrective glasses", billMod);
 			if (hasAnyEyes(slave)) {
-				option.addValue("Corrective contacts", "corrective contacts", billMod);
+				option.addValue("矫正隐形眼镜", "corrective contacts", billMod);
 			}
 		} else {
-			option.addValue("Blurring glasses", "blurring glasses", billMod);
+			option.addValue("模糊眼镜", "blurring glasses", billMod);
 			if (hasAnyEyes(slave)) {
-				option.addValue("Blurring contacts", "blurring contacts", billMod);
+				option.addValue("模糊隐形眼镜", "blurring contacts", billMod);
 			}
 			if (getBestVision(slave) !== 0) {
 				option.addComment("模糊选项很烦人，而且会拖累某些任务的性能。");
@@ -97,7 +97,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 	function pattern() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", el, "Pattern");
+		App.UI.DOM.appendNewElement("h3", el, "图案");
 
 		el.append(App.Medicine.Salon.pattern(slave, cheat));
 
@@ -106,7 +106,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 	function ears() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", el, "Ears");
+		App.UI.DOM.appendNewElement("h3", el, "耳朵");
 		const r = [];
 		const options = new App.UI.OptionsGroup();
 
@@ -115,22 +115,22 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		} else if (slave.earTNatural === 1) {
 			r.push(`${He} 天生就有功能正常的上耳`);
 		} else if (slave.hears < -1) {
-			r.push(`${He} is deaf`);
+			r.push(`${He} 是聋人`);
 		} else if (slave.hears > -1) {
 			r.push(`${His} 的听力正常`);
 		} else {
 			r.push(`${He} 有听力障碍`);
 		}
 		const option = options.addOption(r.join(" "), "earwear", slave)
-			.addValue("None", "none");
+			.addValue("无", "none");
 		// Hard of hearing
 		if (slave.hears === -1 && slave.earImplant !== 1) {
-			option.addValue("Hearing aids", "hearing aids", billMod);
+			option.addValue("助听器", "hearing aids", billMod);
 		}
 		// Is not deaf
 		if (slave.hears > -2 || slave.earImplant === 1) {
-			option.addValue("Muffling ear plugs", "muffling ear plugs", billMod);
-			option.addValue("Deafening ear plugs", "deafening ear plugs", billMod);
+			option.addValue("隔音耳塞", "muffling ear plugs", billMod);
+			option.addValue("致聋耳塞", "deafening ear plugs", billMod);
 		}
 
 		// Top ear Color
@@ -147,14 +147,14 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 				if (cheat) {
 					if (slave.tail !== "none" && (slave.earTColor !== slave.tailColor || slave.earTEffect !== slave.tailEffect)) {
 						options.addCustomOption("")
-							.addButton("Match tail", () => {
+							.addButton("匹配尾巴", () => {
 								slave.earTColor = slave.tailColor;
 								slave.earTEffect = slave.tailEffect;
 								App.UI.reload();
 							});
 					} else if (slave.earTColor !== slave.hColor) {
 						options.addCustomOption("")
-							.addButton("Match current hair", () =>{
+							.addButton("匹配当前发型", () =>{
 								slave.earTColor = slave.hColor;
 								App.UI.reload();
 							});
@@ -163,26 +163,26 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 				if (slave.earTEffect !== "none" || slave.earTEffectColor !== "none") {
 					options.addCustomOption("")
-						.addButton("Remove effect", () => {
+						.addButton("移除效果", () => {
 							slave.earTEffect = "none";
 							slave.earTEffectColor = "none";
 							App.UI.reload();
 						});
 				}
 
-				option = options.addOption("Fur Color", "earTColor", slave);
+				option = options.addOption("毛发颜色", "earTColor", slave);
 				for (const color of App.Medicine.Modification.Color.Primary) {
 					option.addValue(capFirstChar(color.value), color.value, billMod);
 				}
 				option.pulldown();
 
-				option = options.addOption("Effect color", "earTEffectColor", slave);
+				option = options.addOption("效果颜色", "earTEffectColor", slave);
 				for (const color of filtered) {
 					option.addValue(capFirstChar(color.value), color.value, billMod);
 				}
 				option.pulldown();
 
-				option = options.addOption("Effect", "earTEffect", slave);
+				option = options.addOption("效果", "earTEffect", slave);
 				for (const color of App.Medicine.Modification.Color.Effect) {
 					option.addValue(capFirstChar(color.value), `${slave.earTEffectColor} ${color.value}`, billMod);
 				}
@@ -204,12 +204,12 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 							slave.earTNatural = 1;
 						}
 					};
-					option = options.addOption("Top ear type", "do", choice)
-						.addValue("Natural", 2)
+					option = options.addOption("耳尖类型", "do", choice)
+						.addValue("自然", 2)
 						.addCallback(() => changeEarT(2))
-						.addValue("Functional Via Implant", 1)
+						.addValue("通过植入物生效", 1)
 						.addCallback(() => changeEarT(1))
-						.addValue("Non-Functional", 0)
+						.addValue("无功能", 0)
 						.addCallback(() => changeEarT(0));
 				}
 			}
@@ -221,7 +221,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 	function horns() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", el, "Horns");
+		App.UI.DOM.appendNewElement("h3", el, "角");
 		const options = new App.UI.OptionsGroup();
 
 		const option = options.addOption(`设置 ${his} ${slave.horn} 的颜色`, "hornColor", slave);
@@ -236,22 +236,22 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 	function makeup() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", el, "Makeup");
+		App.UI.DOM.appendNewElement("h3", el, "妆容");
 		const options = new App.UI.OptionsGroup();
 
 		options.addOption(App.Desc.makeup(slave), "makeup", slave)
-			.addValue("Makeup free", 0)
-			.addValue("Nice", 1, billMod)
-			.addValue("Gorgeous", 2, billMod)
-			.addValue("Slutty", 4, billMod)
+			.addValue("无妆", 0)
+			.addValue("好看", 1, billMod)
+			.addValue("绝美", 2, billMod)
+			.addValue("淫荡", 4, billMod)
 			.addValue("与头发颜色协调", 3, billMod);
 
 		options.addOption("", "makeup", slave)
-			.addValue("Neon", 5, billMod)
+			.addValue("霓虹", 5, billMod)
 			.addValue("霓虹色，与发色搭配", 6, billMod);
 
 		options.addOption("", "makeup", slave)
-			.addValue("Metallic", 7, billMod)
+			.addValue("金属", 7, billMod)
 			.addValue("金属色，与发色协调", 8, billMod);
 
 		el.append(options.render());
@@ -261,23 +261,23 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 	function nails() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", el, "Nails");
+		App.UI.DOM.appendNewElement("h3", el, "指甲");
 		const options = new App.UI.OptionsGroup();
 
 		options.addOption(App.Desc.nails(slave), "nails", slave)
-			.addValue("Neatly clipped", 0, billMod)
-			.addValue("Long and elegant", 1, billMod)
-			.addValue("Sharp and claw-like", 3, billMod)
-			.addValue("Bright and glittery", 4, billMod)
+			.addValue("修剪整齐", 0, billMod)
+			.addValue("修长优雅", 1, billMod)
+			.addValue("尖锐如爪", 3, billMod)
+			.addValue("明亮闪耀", 4, billMod)
 			.addValue("极长且俗艳", 5, billMod)
 			.addValue("与头发颜色协调", 2, billMod);
 
 		options.addOption("", "nails", slave)
-			.addValue("Neon", 6, billMod)
+			.addValue("霓虹", 6, billMod)
 			.addValue("霓虹色，与发色搭配", 7, billMod);
 
 		options.addOption("", "nails", slave)
-			.addValue("Metallic", 8, billMod)
+			.addValue("金属", 8, billMod)
 			.addValue("金属色，与发色协调", 9, billMod);
 
 		el.append(options.render());
@@ -288,7 +288,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 	function hair() {
 		const el = new DocumentFragment();
 		let option;
-		App.UI.DOM.appendNewElement("h3", el, "Hair");
+		App.UI.DOM.appendNewElement("h3", el, "头发");
 		const options = new App.UI.OptionsGroup();
 		let title;
 		let showChoices = true;
@@ -308,16 +308,16 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		App.UI.DOM.appendNewElement("div", el, title);
 
 		if (slave.bald === 1) {
-			options.addOption(`Use a wig`, "hStyle", slave)
-				.addValue("Enable", "neat").on()
-				.addValue("Disable", "bald").off();
+			options.addOption(`戴假发`, "hStyle", slave)
+				.addValue("启用", "neat").on()
+				.addValue("禁用", "bald").off();
 		}
 
 		if (showChoices || cheat) {
 			if (slave.hLength > 1) {
 				// Original color
 				if (cheat) {
-					option = options.addOption("Natural color", "origHColor", slave)
+					option = options.addOption("自然色", "origHColor", slave)
 						.showTextBox();
 					for (const color of App.Medicine.Modification.Color.Primary) {
 						option.addValue(capFirstChar(color.value), color.value, billMod);
@@ -335,28 +335,28 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 				// Color
 				if (slave.hEffectColor !== "none" || slave.hEffect !== "none") {
 					options.addCustomOption("")
-						.addButton("Remove effects", () => {
+						.addButton("移除所有效果", () => {
 							slave.hEffectColor = "none";
 							slave.hEffect = "none";
 							App.UI.reload();
 						});
 				}
-				option = options.addOption("Primary color", "hColor", slave);
+				option = options.addOption("主色", "hColor", slave);
 				if (slave.origHColor !== slave.hColor) {
-					option.addValue("Restore natural color", slave.origHColor, billMod);
+					option.addValue("恢复自然色", slave.origHColor, billMod);
 				}
 				for (const color of App.Medicine.Modification.Color.Primary) {
 					option.addValue(capFirstChar(color.value), color.value, billMod);
 				}
 				option.pulldown();
 
-				option = options.addOption("Effect color", "hEffectColor", slave);
+				option = options.addOption("效果颜色", "hEffectColor", slave);
 				for (const color of filtered) {
 					option.addValue(capFirstChar(color.value), color.value, billMod);
 				}
 				option.pulldown();
 
-				option = options.addOption("Effect", "hEffect", slave);
+				option = options.addOption("效果", "hEffect", slave);
 				for (const color of App.Medicine.Modification.Color.Effect) {
 					option.addValue(capFirstChar(color.value), `${slave.hEffectColor} ${color.value}`, billMod);
 				}
@@ -364,7 +364,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 			}
 			// Style
 			if (slave.hLength > 1) {
-				title = `为 ${hasWig ? "wig" : "hair"} 做造型 `;
+				title = `风格 ${hasWig ? "wig" : "hair"}`;
 			} else {
 				title = `${His} ${hasWig ? "wig" : "hair"}太短，无法做出有意义的造型`;
 			}
@@ -405,7 +405,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 					option.addValue(style.title, style.hLength, billMod);
 				}
 				if (!slave.bald && slave.hLength < 150) {
-					option.addValue("Apply extensions", slave.hLength + 10, billMod);
+					option.addValue("接发", slave.hLength + 10, billMod);
 				}
 			} else {
 				option.addValue("进行生发刺激治疗", 1);
@@ -415,9 +415,9 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 			// Maintain
 			if (!hasWig) {
-				options.addOption(`Maintain this length`, "haircuts", slave)
-					.addValue("Enable", 1).on()
-					.addValue("Disable", 0).off();
+				options.addOption(`保持此长度`, "haircuts", slave)
+					.addValue("启用", 1).on()
+					.addValue("禁用", 0).off();
 			}
 		}
 
@@ -428,7 +428,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 	function skin() {
 		const el = new DocumentFragment();
 		let option;
-		App.UI.DOM.appendNewElement("h3", el, "Skin");
+		App.UI.DOM.appendNewElement("h3", el, "皮肤");
 		const options = new App.UI.OptionsGroup();
 		let comment = [];
 
@@ -442,9 +442,9 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 		option = options.addOption(`${His}的皮肤是${slave.skin}。`, "skin", slave);
 		if (App.Medicine.Modification.dyedSkins.includes(slave.skin)) {
-			option.addValue("Remove coloring", slave.origSkin, billMod);
+			option.addValue("去除染色", slave.origSkin, billMod);
 		} else if ((slave.skin === "sun tanned") || (slave.skin === "spray tanned")) {
-			option.addValue("Remove tanning", slave.origSkin, billMod);
+			option.addValue("去除晒黑", slave.origSkin, billMod);
 		}
 
 		if (!App.Medicine.Modification.dyedSkins.includes(slave.skin)) {
@@ -452,16 +452,16 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 				comment.push(`在进行任何改变${his}肤色的先进程序之前，必须先去除${His}的皮肤晒黑。`);
 			} else {
 				if (skinToneLevel(slave.skin) > 1) {
-					option.addValue("Bleach", changeSkinTone(slave.skin, -2), billMod);
+					option.addValue("漂白", changeSkinTone(slave.skin, -2), billMod);
 				}
 				if (skinToneLevel(slave.skin) > 8) {
-					option.addValue("Lighten", changeSkinTone(slave.skin, -1), billMod);
+					option.addValue("提亮", changeSkinTone(slave.skin, -1), billMod);
 				}
 				if (skinToneLevel(slave.skin) < 18) {
-					option.addValue("Darken", changeSkinTone(slave.skin, 1), billMod);
+					option.addValue("加深", changeSkinTone(slave.skin, 1), billMod);
 				}
 				if (skinToneLevel(slave.skin) < 25) {
-					option.addValue("Blacken", changeSkinTone(slave.skin, 2), billMod);
+					option.addValue("染黑", changeSkinTone(slave.skin, 2), billMod);
 				}
 			}
 			if (slave.skin !== "sun tanned") {
@@ -470,16 +470,16 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 				} else if ((skinToneLevel(slave.skin) > 20)) {
 					comment.push(`${His}的肤色如此之深，任何自然晒黑的尝试都不太可能在${his}的皮肤上显现出来。`);
 				} else {
-					option.addValue("Sun tan", "sun tanned", billMod);
+					option.addValue("日光晒黑", "sun tanned", billMod);
 				}
 			}
 			if (slave.skin !== "spray tanned") {
-				option.addValue("Spray tan", "sun tanned", billMod);
+				option.addValue("喷雾晒黑", "sun tanned", billMod);
 			}
 			option.addComment(comment.join(" "));
 		}
 
-		option = options.addOption(`Dye or paint`, "skin", slave).showTextBox();
+		option = options.addOption(`染色或涂色`, "skin", slave).showTextBox();
 		for (const dye of App.Medicine.Modification.dyedSkins) {
 			option.addValue(capFirstChar(dye), dye, billMod);
 		}
@@ -487,18 +487,18 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		if (cheat) {
 			options.addOption(`${His}的皮肤痕迹是`, "markings", slave)
 				.addValueList([
-					["None", "none"],
-					["Freckles", "freckles"],
-					["Heavily freckled", "heavily freckled"],
-					["Beauty mark", "beauty mark"],
-					["Birthmark", "birthmark"],
+					["无", "none"],
+					["雀斑", "freckles"],
+					["满脸雀斑", "heavily freckled"],
+					["beauty mark", "美人痣"],
+					["胎记", "birthmark"],
 				]);
 		}
 		option.pulldown();
 
 		if (slave.markings === "beauty mark") {
 			option = options.addOption(`${He} 在 ${his} 脸上有一颗显眼的痣`, "markings", slave)
-				.addValue("Remove it", "none", billMod);
+				.addValue("移除", "none", billMod);
 			if (slave.face > 40) {
 				option.addComment(`这颗痣可算作美人痣，凭借 ${his} 的面部美貌提升了 ${his} 的吸引力。`);
 			} else if (slave.face < -10) {
@@ -509,7 +509,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		}
 		if (slave.markings === "birthmark") {
 			option = options.addOption(`${He} 有一块大胎记`, "markings", slave)
-				.addValue("Bleach it", "none", billMod);
+				.addValue("漂白", "none", billMod);
 			if (slave.prestige > 0 || slave.porn.prestige > 1) {
 				option.addComment(`由于${his}声望，胎记提升了${his}吸引力。`);
 			} else {
@@ -527,7 +527,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		const options = new App.UI.OptionsGroup();
 		let option;
 		let r = [];
-		App.UI.DOM.appendNewElement("h3", el, "Body hair");
+		App.UI.DOM.appendNewElement("h3", el, "体毛");
 
 		// Eyebrows
 		if (slave.eyebrowHStyle !== "bald" || cheat) {
@@ -541,7 +541,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 			option = options.addOption(r.join(" "), "eyebrowHColor", slave);
 			if (slave.eyebrowHColor !== slave.hColor) {
-				option.addValue("Match the hair", slave.hColor);
+				option.addValue("与头发同色", slave.hColor);
 			}
 			option.addValueList(makeAList(App.Medicine.Modification.Color.Primary.map(color => color.value)));
 			option.addGlobalCallback(billMod);
@@ -553,7 +553,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 				option.addValue(capFirstChar(fullness), fullness, billMod);
 			}
 			if (cheat) {
-				option.addValue("Bald", "bald");
+				option.addValue("秃头", "bald");
 			}
 			option.pulldown();
 
@@ -591,7 +591,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		option = options.addOption(r.join(" "), "pubicHColor", slave);
 		if (hasPubes) {
 			if (slave.pubicHColor !== slave.hColor) {
-				option.addValue("Match the curtains", slave.hColor);
+				option.addValue("与阴毛同色", slave.hColor);
 			}
 			option.addValueList(makeAList(App.Medicine.Modification.Color.Primary.map(color => color.value)))
 				.addGlobalCallback(billMod)
@@ -604,7 +604,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 				option.addValue(capFirstChar(fullness), fullness, billMod);
 			}
 			if (cheat) {
-				option.addValue("Bald", "bald");
+				option.addValue("秃头", "bald");
 			}
 			option.pulldown();
 		}
@@ -615,7 +615,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		if (hasPitHair) {
 			r.push(`${His}`);
 			if (slave.physicalAge < pubertyAge) {
-				r.push(`wispy underarm hair`);
+				r.push(`稀疏的腋下毛发`);
 			} else {
 				r.push(`${slave.underArmHStyle}的腋毛`);
 			}
@@ -630,7 +630,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		option = options.addOption(r.join(" "), "underArmHColor", slave);
 		if (hasPitHair) {
 			if (slave.underArmHColor !== slave.hColor) {
-				option.addValue("Match the hair", slave.hColor);
+				option.addValue("与头发同色", slave.hColor);
 			}
 			option.addValueList(makeAList(App.Medicine.Modification.Color.Primary.map(color => color.value)))
 				.addGlobalCallback(billMod)
@@ -643,7 +643,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 				option.addValue(capFirstChar(fullness), fullness, billMod);
 			}
 			if (cheat) {
-				option.addValue("Bald", "bald");
+				option.addValue("秃头", "bald");
 			}
 			option.pulldown();
 		}
@@ -654,7 +654,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 	function tail() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", el, "Tail");
+		App.UI.DOM.appendNewElement("h3", el, "尾巴");
 		const options = new App.UI.OptionsGroup();
 		let title;
 		let option;
@@ -668,14 +668,14 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 			if (cheat) {
 				if (slave.earT !== "none" && (slave.earTColor !== slave.tailColor || slave.earTEffect !== slave.tailEffect)) {
 					options.addCustomOption("")
-						.addButton("Match ears", () => {
+						.addButton("匹配耳朵", () => {
 							slave.tailColor = slave.earTColor;
 							slave.tailEffect = slave.earTEffect;
 							App.UI.reload();
 						});
 				} else if (slave.tailColor !== slave.hColor) {
 					options.addCustomOption("")
-						.addButton("Match current hair", () => {
+						.addButton("匹配当前发型", () => {
 							slave.tailColor = slave.hColor;
 							slave.tailEffect = slave.hEffect;
 							App.UI.reload();
@@ -685,26 +685,26 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 			if (slave.tailEffect !== "none" || slave.tailEffectColor !== "none") {
 				options.addCustomOption("")
-					.addButton("Remove effect", () => {
+					.addButton("移除效果", () => {
 						slave.tailEffect = "none";
 						slave.tailEffectColor = "none";
 						App.UI.reload();
 					});
 			}
 
-			option = options.addOption("Fur Color", "tailColor", slave);
+			option = options.addOption("毛发颜色", "tailColor", slave);
 			for (const color of App.Medicine.Modification.Color.Primary) {
 				option.addValue(capFirstChar(color.value), color.value, billMod);
 			}
 			option.pulldown();
 
-			option = options.addOption("Effect color", "tailEffectColor", slave);
+			option = options.addOption("效果颜色", "tailEffectColor", slave);
 			for (const color of filtered) {
 				option.addValue(capFirstChar(color.value), color.value, billMod);
 			}
 			option.pulldown();
 
-			option = options.addOption("Effect", "tailEffect", slave);
+			option = options.addOption("效果", "tailEffect", slave);
 			for (const color of App.Medicine.Modification.Color.Effect) {
 				option.addValue(capFirstChar(color.value), `${slave.tailEffectColor} ${color.value}`, billMod);
 			}
@@ -717,7 +717,7 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 
 	function appendages() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", el, "Appendages");
+		App.UI.DOM.appendNewElement("h3", el, "附肢");
 		const options = new App.UI.OptionsGroup();
 		let title;
 		let option;
@@ -730,26 +730,26 @@ App.UI.salon = function(slave, cheat = false, startingGirls = false) {
 		if (showChoices) {
 			if (slave.appendagesEffect !== "none" || slave.appendagesEffectColor !== "none") {
 				options.addCustomOption("")
-					.addButton("Remove effect", () => {
+					.addButton("移除效果", () => {
 						slave.appendagesEffect = "none";
 						slave.appendagesEffectColor = "none";
 						App.UI.reload();
 					});
 			}
 
-			option = options.addOption("Fur Color", "appendagesColor", slave);
+			option = options.addOption("毛发颜色", "appendagesColor", slave);
 			for (const color of App.Medicine.Modification.Color.Primary) {
 				option.addValue(capFirstChar(color.value), color.value, billMod);
 			}
 			option.pulldown();
 
-			option = options.addOption("Effect color", "appendagesEffectColor", slave);
+			option = options.addOption("效果颜色", "appendagesEffectColor", slave);
 			for (const color of filtered) {
 				option.addValue(capFirstChar(color.value), color.value, billMod);
 			}
 			option.pulldown();
 
-			option = options.addOption("Effect", "appendagesEffect", slave);
+			option = options.addOption("效果", "appendagesEffect", slave);
 			for (const color of App.Medicine.Modification.Color.Effect) {
 				option.addValue(capFirstChar(color.value), `${slave.appendagesEffectColor} ${color.value}`, billMod);
 			}

@@ -17,9 +17,9 @@ App.Events.REMMerger = class REMMerger extends App.Events.BaseEvent {
 		for (let index = 0; index < numCompanies; ++index) {
 			companies.push(slaveCompany.pluck());
 		}
-		const assistant = V.assistant.market ? "your market assistant" : V.assistant.name;
+		const assistant = V.assistant.market ? "你的市场助手" : V.assistant.name;
 
-		App.UI.DOM.appendNewElement("p", node, `${capFirstChar(assistant)}不断梳理商业记录、税务收据和媒体，为你的公司寻找可利用的机会线索。小企业一直都有倒闭的，而手头拥有大量现金，你的公司有能力介入并收购它们。本周，${assistant}发现了${numberWithPlural(numCompanies, "troubled organization")}，你可以轻松将其并入你的公司。`);
+		App.UI.DOM.appendNewElement("p", node, `${capFirstChar(assistant)}不断翻查商业记录、税务收据和媒体，为你的公司寻找可利用的机会。小企业每天都在倒闭，而你手头握有大量现金，随时可以出手收购。本周，${assistant}发现了${numberWithPlural(numCompanies, "troubled organization")}，这是一家你轻而易举就能吞并的公司，只需动动手指，就能将其纳入你的掌控之中。`);
 
 		if (companies.length === 1) {
 			const company = companies[0];

@@ -14,19 +14,19 @@ App.Events.recCleaningHouse = class recCleaningHouse extends App.Events.BaseEven
 	}
 
 	get eventName() {
-		return "Cleaning House";
+		return "打扫房屋";
 	}
 
 	execute(node) {
 		const slave = makeSlave();
 		const {his, girl} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		let r = [];
 
 		r.push(`作为新自由城市世界的一位知名巨擘，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息通过给你。不过，有一类信息无论内容如何总能送到你面前，那就是与权势人物的有利可图交易。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`这通电话来自一个公共信息亭，这通常意味着电话那头是个决定宁可当奴隶也不愿无家可归的流浪者，而非上流社会人士。不过这通电话正如你所料，有所不同。电话那头的人一自我介绍，你就立刻明白助手为何要引起你的注意。来电者是一个旧世界王国的国王，由于他的提议带有阴谋性质，他通过无法追踪的方式联系你。`);
+		r.push(`这通电话来自一个公共信息亭，这通常意味着电话那头是个宁愿沦为奴隶也不愿流落街头的乞丐，而不是什么高贵的上流人士。然而，这通电话却与你预想的不同。电话那头的人一开口报上自己的身份，你就立刻明白为何助手会特别提醒你注意这通电话。来电者，是旧世界某个王国的国王，由于他的提议涉及阴谋，他不得不通过一种无法追踪的方式与你取得联系。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`他解释说，他的一个${girl}仆人${slave.slaveName}被他那个蠢儿子弄怀孕了，他想把${girl}和${his}这两个爱管闲事的同事卖给你，好清理门户并掩盖此事。`);
@@ -42,7 +42,7 @@ App.Events.recCleaningHouse = class recCleaningHouse extends App.Events.BaseEven
 		App.Events.addParagraph(node, r);
 		const contractCost = 50000;
 		const responses = [];
-		responses.push(new App.Events.Result(`Accept the offer`, accept));
+		responses.push(new App.Events.Result(`接受提议`, accept));
 		const newSlaves = [slave];
 		for (let reRec = 0; reRec < 4; reRec++) {
 			const s = GenerateNewSlave("XX", {minAge: 8, maxAge: 32, disableDisability: 1});

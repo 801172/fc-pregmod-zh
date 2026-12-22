@@ -91,7 +91,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 	return frag;
 
 	/**
-	 * Calculate current total base of the slave's boobs, since it'll be changing throughout the passage
+	 * Calculate current total base of the slave's 胸部，自从它'll be changing throughout the passage
 	 * @param {FC.SlaveState} slave
 	 *
 	 */
@@ -105,10 +105,10 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 	 */
 	function fuckdollConversion(slave) {
 		if (slave.fuckdoll >= 100) {
-			r.push(`${He} 完全适应了穿着Fuckdoll服装的生活。`);
+			r.push(`${He} 完全适应了穿着fuckdoll服装的生活。`);
 		} else {
 			if (slave.fuckdoll <= 5) {
-				r.push(`This is ${his} 作为活体性玩具的第一周。 ${He} is <span class="devotion dec">utterly terrified</span> 因为想到余生都要度过 ${his} life like this. ${He} is <span class="fuckdoll">forced to adapt</span> to life as a Fuckdoll. ${He} must remain still, and do ${his} 最好配合任何引导你的人 ${him} by touch. When ${he} obeys commands relayed by ${his} suit, ${he} is rewarded with orgasms; when ${he} does not, ${he} is punished with pain.`);
+				r.push(`这是 ${his} 作为活体性玩具的第一周。 ${He} 是 <span class="devotion dec">彻底害怕</span> 因为想到余生都要度过 ${his} life like this. ${He} 必须<span class="fuckdoll">被迫适应</span>作为Fuckdoll的生活。${He} 必须保持静止，并通过${his} 最好配合任何引导你的人 ${him} 触觉来完成。当 ${he} 遵循通过${his} 服装， ${he} 会得到高潮；当 ${he} 没有， ${he} 会受到疼痛的惩罚。`);
 				slave.trust -= 10;
 				if (slave.skill.entertainment > 50) {
 					r.push(`${He} <span class="stat drop">在完全禁闭的巨大压力下开始忘记${his}的娱乐技巧</span>。`);
@@ -117,29 +117,29 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			} else if (slave.fuckdoll <= 15) {
 				r.push(`这是${his}作为活体性玩具的第二周。${His}套装继续对${his}进行活体性玩具训练，<span class="fuckdoll">迫使${him}接受${he}所遭受的任何对待</span>。尽管套装在一定程度上能够抵抗不可接受的动作，并且内置镣铐可将玩具固定在任意想要的姿势，但如果${he}试图做出任何抵抗，性偶现在会受到严厉惩罚。`);
 				if (slave.skill.whoring > 50) {
-					r.push(`${He} <span class="stat drop">失去了${his}优雅的宫廷礼仪，</span>因为${he}现在唯一需要记住的就是如何被使用。`);
+					r.push(`${He}<span class="stat drop">失去了${his}优雅的宫廷礼仪，</span>因为${he}现在唯一需要记住的就是如何被使用。`);
 					slave.skill.whoring = 50;
 				}
 			} else if (slave.fuckdoll <= 25) {
-				r.push(`这周 ${he} <span class="fuckdoll">学习最基础的指令</span> ${his} 服饰能传递的那些，用于简单姿势的指令。`);
+				r.push(`这周 ${he} <span class="fuckdoll">学习最基础的指令</span>${his} 服饰能传递的那些，用于简单姿势的指令。`);
 				if (isAmputee(slave)) {
 					r.push(`这些非常简单，因为${he}缺少四肢。`);
 				} else {
 					r.push(`一个命令让${him}保持站立，但将${his}的臀部翘起，以提供${his}的后洞。另一个命令则要求${him}立刻趴下`);
 					if (hasAllLimbs(slave)) {
-						r.push(`on all fours`);
+						r.push(`四肢着地`);
 					} else {
-						r.push(`to the floor`);
+						r.push(`到地板上`);
 					}
 					r.push(`并且弓起 ${his} 的背，同时献上 ${his} 的脸洞和`);
 					if (slave.vagina > -1) {
-						r.push(`lower holes.`);
+						r.push(`下部的孔。`);
 					} else {
-						r.push(`rear hole.`);
+						r.push(`后方的孔。`);
 					}
 				}
 				if (slave.behavioralQuirk !== BehavioralQuirk.NONE) {
-					r.push(`除了使用之外没有任何刺激，${he} <span class="stat drop">很快就忘记了过去是什么让 ${his} 的行为显得特别。</span>`);
+					r.push(`除了使用之外没有任何刺激，${he} <span class="stat drop">很快就忘记了过去是什么让${his} 的行为显得特别。</span>`);
 					slave.behavioralQuirk = BehavioralQuirk.NONE;
 				}
 				if (slave.career !== "a Fuckdoll") {
@@ -164,14 +164,14 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					}
 					r.push(`直直地，把${his}脸上的孔洞和${his}`);
 					if (slave.vagina > -1) {
-						r.push(`lower holes`);
+						r.push(`下部的孔`);
 					} else {
-						r.push(`rear hole`);
+						r.push(`后方的孔`);
 					}
 					r.push(`在方便的腰部高度。`);
 				}
 				if (slave.sexualQuirk !== SexualQuirk.NONE) {
-					r.push(`${His}的性生活现在只包括进入${his}孔洞的东西。${He}学会渴望任何形式的利用，因为没有别的东西能打断无尽的无聊。${He} <span class="red">很快忘记了曾经让${his}的性倾向与众不同的东西。</span>`);
+					r.push(`${His}的性生活现在只包括进入${his}孔洞的东西。${He}学会渴望任何形式的利用，因为没有别的东西能打断无尽的无聊。${He}<span class="red">很快忘记了曾经让${his}的性倾向与众不同的东西。</span>`);
 					slave.sexualQuirk = SexualQuirk.NONE;
 				}
 			} else if (slave.fuckdoll <= 45) {
@@ -179,13 +179,13 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				if (slave.vagina > -1) {
 					r.push(`holes,`);
 				} else {
-					r.push(`lower hole,`);
+					r.push(`下部的孔，`);
 				}
 				r.push(`${he}要放松。如果给出具体指令，${he}会被训练有节奏地收紧`);
 				if (slave.vagina > -1) {
-					r.push(`${his} holes,`);
+					r.push(`${his} 空洞，`);
 				} else {
-					r.push(`the hole,`);
+					r.push(`这个洞，`);
 				}
 				r.push(`按摩着里面的东西。`);
 				if (slave.skill.vaginal > 25) {
@@ -207,7 +207,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					slave.behavioralFlaw = BehavioralFlaw.NONE;
 				}
 			} else if (slave.fuckdoll <= 65) {
-				r.push(`本周 ${he} <span class="fuckdoll">receives training for finer arousal control</span> from ${his} suit. ${He} 现在可以在使用前先热身，以使 ${him} as desperate as possible; or ${he} 可以被加热后任其受苦。`);
+				r.push(`本周 ${he} <span class="fuckdoll">接受更精细的唤醒控制训练</span>来自 ${his} 服装。 ${He} 现在可以在使用前先热身，以使 ${him}尽可能绝望；或 ${he} 可以被加热后任其受苦。`);
 				if (slave.fetishStrength > 50) {
 					r.push(`${He}现在对任何刺激都如此渴求，以至于${he}<span class="fetish loss">开始忘记曾经是什么唤起了${him}。</span>${He}现在想要${he}能得到的一切。`);
 					slave.fetishStrength = 50;
@@ -224,7 +224,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					}
 				}
 			} else if (slave.fuckdoll <= 75) {
-				r.push(`本周，${he} <span class="fuckdoll">开始从${his}套装那里学习更高级的指令</span>。${He}学会了一条指令，命令${him}在插入式性爱中扮演更主动的角色。当这条指令下达时，${he}必须抵着任何……与${himself}交合`);
+				r.push(`本周，${he} <span class="fuckdoll">开始从${his}在套装那里学习更高级的指令</span>。${He}学会了一条指令，命令${him}在插入式性爱中扮演更主动的角色。当这条指令下达时，${he}必须抵着任何……与${himself}交合`);
 				if (V.PC.dick !== 0) {
 					r.push(`cocks`);
 				} else {
@@ -256,7 +256,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					slave.skill.whoring = 15;
 				}
 				if (slave.intelligence + slave.intelligenceImplant > 15) {
-					r.push(`在这种治疗的压力下，${His} <span class="stat drop"> 的心智持续退化 </span>。`);
+					r.push(`在这种治疗的压力下，${His}<span class="stat drop">的心智持续退化</span>。`);
 					slave.intelligence -= 40;
 				}
 				if (slave.intelligenceImplant !== 0) {
@@ -294,7 +294,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				}
 			} else if (slave.nipples === NippleShape.PARTIAL) {
 				if (random(1, 100) > 70) {
-					r.push(`${His} 个穿刺使 ${his} 个乳头一直处于半硬状态，这会导致 <span class="change positive"> 永久性突出。</span>`);
+					r.push(`${His} 个穿刺使 ${his}个乳头一直处于半硬状态，这会导致 <span class="change positive"> 永久性突出。</span>`);
 					if (random(1, 2) === 1) {
 						r.push(`结果它们还挺可爱的。`);
 						slave.nipples = NippleShape.CUTE;
@@ -309,7 +309,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				}
 			} else if (slave.nipples === NippleShape.INVERTED) {
 				if (random(1, 100) > 90) {
-					r.push(`${His}的穿刺始终保持 ${his}的乳头半硬，最终 <span class="change positive">永久地突出它们。</span>`);
+					r.push(`${His}的穿刺始终保持 ${his}的乳头半硬，最终 <span class="change positive"> 永久地突出它们。</span>`);
 					if (random(1, 2) === 1) {
 						r.push(`结果它们大得惊人。`);
 						slave.nipples = NippleShape.HUGE;
@@ -324,7 +324,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				}
 			} else if (slave.nipples === NippleShape.FLAT) {
 				if (random(1, 100) > 90) {
-					r.push(`${His} 穿刺不断拉扯着 ${his} 的乳头，最终 <span class="change positive"> 防止这些脂肪小突起再次变平。</span>`);
+					r.push(`${His} 穿刺不断拉扯着 ${his}的乳头，最终 <span class="change positive"> 防止这些脂肪小突起再次变平。</span>`);
 					slave.nipples = NippleShape.HUGE;
 				}
 			}
@@ -336,7 +336,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				}
 			} else if (slave.nipples === NippleShape.PARTIAL) {
 				if (random(1, 100) > 50) {
-					r.push(`${He} 的乳房上装满了金属，以至于 ${his} 的乳头因为重量 <span class="change positive"> 永远突出。</span>`);
+					r.push(`${He} 的乳房上装满了金属，以至于 ${his}的乳头因为重量 <span class="change positive"> 永远突出。</span>`);
 					if (random(1, 2) === 1) {
 						r.push(`结果它们还挺可爱的。`);
 						slave.nipples = NippleShape.CUTE;
@@ -351,7 +351,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				}
 			} else if (slave.nipples === NippleShape.INVERTED) {
 				if (random(1, 100) > 70) {
-					r.push(`${He} 的乳房上装满了金属，以至于 ${his} 的乳头因为重量 <span class="change positive"> 永远突出。</span>`);
+					r.push(`${He} 的乳房上装满了金属，以至于 ${his}的乳头因为重量 <span class="change positive"> 永远突出。</span>`);
 					if (random(1, 2) === 1) {
 						r.push(`结果它们大得惊人。`);
 						slave.nipples = NippleShape.HUGE;
@@ -433,7 +433,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		let implantsSwellBoobs = 0;
 		const rapidCellGrowthMod = slave.geneMods.rapidCellGrowth ? 60 : 0;
 		if (slave.boobsImplantType === SizingImplantType.STRING) {
-			r.push(`${His} 字符植入物吸收液体，<span class="change positive">缓慢膨胀${his}乳房。</span>`);
+			r.push(`${His}字符植入物吸收液体，<span class="change positive">缓慢膨胀${his}乳房。</span>`);
 			slave.boobsImplant += 50;
 			slave.boobs += 50;
 			const effect = random(1, 10);
@@ -445,28 +445,28 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				r.push(`随着它们的生长，它们<span class="health dec">极大地刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 20);
 			} else if (slave.boobsImplant > 15000 && effect >= 3) {
-				r.push(`随着它们的成长，<span class="health dec">irritate</span>着${his}乳房的组织。`);
+				r.push(`随着它们的成长，<span class="health dec">刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 10);
 			} else if (slave.boobsImplant > 10000 && effect >= 4) {
-				r.push(`随着它们的成长，<span class="health dec">irritate</span>着${his}乳房的组织。`);
+				r.push(`随着它们的成长，<span class="health dec">刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 10);
 			} else if (slave.boobsImplant > 8000 && effect >= 5) {
-				r.push(`随着它们的成长，<span class="health dec">irritate</span>着${his}乳房的组织。`);
+				r.push(`随着它们的成长，<span class="health dec">刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 10);
 			} else if (slave.boobsImplant > 6000 && effect >= 6) {
-				r.push(`随着它们的成长，<span class="health dec">irritate</span>着${his}乳房的组织。`);
+				r.push(`随着它们的成长，<span class="health dec">刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 10);
 			} else if (slave.boobsImplant > 4500 && effect >= 7) {
-				r.push(`随着它们的成长，<span class="health dec">irritate</span>着${his}乳房的组织。`);
+				r.push(`随着它们的成长，<span class="health dec">刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 10);
 			} else if (slave.boobsImplant > 3000 && effect >= 8) {
-				r.push(`随着它们的成长，<span class="health dec">irritate</span>着${his}乳房的组织。`);
+				r.push(`随着它们的成长，<span class="health dec">刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 7);
 			} else if (slave.boobsImplant > 2000 && effect >= 9) {
-				r.push(`随着它们的成长，<span class="health dec">irritate</span>着${his}乳房的组织。`);
+				r.push(`随着它们的成长，<span class="health dec">刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 5);
 			} else if (slave.boobsImplant > 1000 && effect > 9) {
-				r.push(`随着它们的成长，<span class="health dec">irritate</span>着${his}乳房的组织。`);
+				r.push(`随着它们的成长，<span class="health dec">刺激</span>${his}乳房的组织。`);
 				healthDamage(slave, 3);
 			}
 		}
@@ -1042,7 +1042,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					if (slave.geneMods.NCS === 0) {
 						r.push(`${He} 感觉到 <span class="change positive"> 不寻常的温暖感</span> 在 ${his} 的乳房中。`);
 						if (boobSize(slave) < 400 * gigantomastiaMod && random(1, 100) < 30 && gigantomastiaMod < 3) {
-							r.push(`${His} 的胸部感觉 <span class="change positive">hot 且敏感。</span>`);
+							r.push(`${His} 的胸部感觉 <span class="change positive">热且敏感。</span>`);
 							slave.boobs += 50;
 							if (random(1, 100) < 10 && slave.boobShape !== BreastShape.PERKY && slave.boobShape !== BreastShape.SPHERICAL && slave.breastMesh !== 1) {
 								slave.boobShape = BreastShape.PERKY;
@@ -1248,17 +1248,17 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 						if (slave.inflationType === InflationLiquid.CUM && slave.fetish === Fetish.CUMSLUT) {
 							// cumsluts don't do this
 						} else {
-							r.push(`Filling ${his} guts with ${slave.inflationType} all week <span class="flaw gain">drives ${him} to hate eating and food.</span>`);
+							r.push(`一整周把${his}的肚子塞满${slave.inflationType}<span class="flaw gain">让${him}厌恶进食和食物。</span>`);
 							slave.behavioralFlaw = BehavioralFlaw.ANOREXIC;
 						}
 					}
 					break;
 				case InflationLiquid.FOOD:
 					if (slave.behavioralFlaw === BehavioralFlaw.NONE && slave.behavioralQuirk !== BehavioralQuirk.FITNESS && seed > 70) {
-						r.push(`Stuffing ${his} face with food all week <span class="flaw gain">drives ${him} to gluttony.</span>`);
+						r.push(`一整周往${his}嘴里塞食物<span class="flaw gain">让${him}变得暴食。</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.GLUTTONOUS;
 					} else if (slave.behavioralFlaw === BehavioralFlaw.NONE && slave.behavioralQuirk !== BehavioralQuirk.FITNESS && seed > 40) {
-						r.push(`Stuffing ${his} face with food all week <span class="flaw gain">drives ${him} to hate eating.</span>`);
+						r.push(`一整周往${his}嘴里塞食物<span class="flaw gain">让${him}厌恶进食。</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.ANOREXIC;
 					}
 					break;
@@ -1266,7 +1266,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		}
 
 		if (slave.bellyFluid >= 10000 && V.seeExtreme === 1 && slave.health.health <= -100 && slave.geneMods.rapidCellGrowth !== 1) {
-			r.push(`${He} feels an <span class="health dec">unusual intense pain</span> in ${his} bloated belly.`);
+			r.push(`${He}感到${his}胀大的腹部传来<span class="health dec">异样的剧痛</span>。`);
 			burst(slave);
 		}
 	}
@@ -1417,9 +1417,9 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		if (slave.bellySag > 0 && slave.belly < 1500 && slave.geneMods.rapidCellGrowth !== 1) {
 			if (slave.muscles > 95) {
 				if (random(1, 100) > 1) {
-					r.push(`${His} stretched, extreme muscles <span class="change positive">firm up readily</span> after`);
+					r.push(`${His}被拉伸的极限肌肉随后<span class="change positive">很快变得紧实</span>`);
 					if (slave.bellySagPreg > 0) {
-						r.push(`${his} pregnancy.`);
+						r.push(`${his}怀孕。`);
 						slave.bellySag -= 0.5;
 						slave.bellySagPreg -= 0.5;
 						if (slave.bellySag < 0) {
@@ -1436,9 +1436,9 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				}
 			} else if (slave.muscles >= 30) {
 				if (random(1, 100) > 20) {
-					r.push(`${His} stretched, muscular belly <span class="change positive">firms up</span> after`);
+					r.push(`${His}被拉伸的肌肉腹部随后<span class="change positive">紧实起来</span>`);
 					if (slave.bellySagPreg > 0) {
-						r.push(`${his} pregnancy.`);
+						r.push(`${his}怀孕。`);
 						slave.bellySag -= 0.4;
 						slave.bellySagPreg -= 0.4;
 						if (slave.bellySag < 0) {
@@ -1455,9 +1455,9 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				}
 			} else if (slave.muscles >= 5) {
 				if (random(1, 100) > 40) {
-					r.push(`${His} stretched, toned belly <span class="change positive">firms up</span> after`);
+					r.push(`${His}被拉伸的紧致腹部随后<span class="change positive">紧实起来</span>`);
 					if (slave.bellySagPreg > 0) {
-						r.push(`${his} pregnancy.`);
+						r.push(`${his}怀孕。`);
 						slave.bellySag -= 0.3;
 						slave.bellySagPreg -= 0.3;
 						if (slave.bellySag < 0) {
@@ -1474,9 +1474,9 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				}
 			} else {
 				if (random(1, 100) > 60) {
-					r.push(`${His} belly <span class="change positive">regains some firmness</span> after`);
+					r.push(`${His}的腹部随后<span class="change positive">恢复了些许紧实</span>`);
 					if (slave.bellySagPreg > 0) {
-						r.push(`${his} pregnancy.`);
+						r.push(`${his}怀孕。`);
 						slave.bellySag -= 0.2;
 						slave.bellySagPreg -= 0.2;
 						if (slave.bellySag < 0) {
@@ -1504,7 +1504,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			if (slave.fuckdoll === 0) {
 				if (slave.fetish !== Fetish.MINDBROKEN) {
 					if ((slave.fetish === Fetish.NONE || slave.fetishStrength <= 10) && slave.devotion > 20 && random(1, 100) > 85) {
-						r.push(`Having an implant simulating pregnancy drives ${him} to <span class="fetish gain">开始幻想自己真的怀孕了。</span>`);
+						r.push(`植入物模拟怀孕的体验驱使${him} to <span class="fetish gain">开始幻想自己真的怀孕了。</span>`);
 						slave.fetish = Fetish.PREGNANCY;
 						slave.fetishStrength = 10;
 						slave.fetishKnown = 1;
@@ -1513,7 +1513,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			}
 		} else if (slave.bellyImplant >= 1500) {
 			if (App.Data.misc.fakeBellies.includes(slave.bellyAccessory)) {
-				r.push(`${His} implant rounded belly renders ${his} fake one moot.`);
+				r.push(`${His}植入的圆肚子让${his}的假肚子变得多余。`);
 				slave.bellyAccessory = "none";
 			}
 		}
@@ -1528,25 +1528,25 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			if (slave.devotion < -50) {
 				if (V.week - slave.weekAcquired > 9) {
 					if (slave.fuckdoll > 50) {
-						r.push(`除了性用途之外被剥夺一切刺激，时间之长已超出人类心智所能承受, <span class="mindbreak">${he} has been irretrievably broken.</span>`);
+						r.push(`除了性用途之外被剥夺一切刺激，时间之长已超出人类心智所能承受, <span class="mindbreak">${he}已经彻底崩溃了。</span>`);
 						applyMindbroken(slave);
 					} else if (!getPersonalAttention(slave.ID, "torture") || App.EndWeek.saVars.slaveTortured === "none") {  // exception handled in personalAttention
 						if (random(1, 5) === 1) {
-							r.push(`${He} 被当作性奴隶使用了太久，已经如此绝望，以至于 ${his} 身为奴隶的未来除了折磨别无其他，以至于 ${his} mind finally slips. <span class="mindbreak">${He} has been irretrievably broken.</span>`);
+							r.push(`${He} 被当作性奴隶使用了太久，已经如此绝望，以至于 ${his} 身为奴隶的未来除了折磨别无其他，以至于 ${his}意识终于开始涣散。<span class="mindbreak">${He}已经彻底崩溃了。</span>`);
 							applyMindbroken(slave);
 						} else {
-							r.push(`${He}'是如此不快乐和恐惧，以至于极度压力对 ${his} mind and body are unpredictable. This week,`);
+							r.push(`${He}'是如此不快乐和恐惧，以至于极度压力对 ${his}意识和身体都难以预测。这周，`);
 							switch (random(1, 4)) {
 								case 1:
-									r.push(`<span class="devotion dec">${his} 对性奴役的仇恨不断自我强化。</span>`);
+									r.push(`<span class="devotion dec">${his}对性奴役的仇恨不断自我强化。</span>`);
 									slave.devotion -= 5;
 									break;
 								case 2:
-									r.push(`<span class="health dec">${his} mental state was bad for ${his} health.</span>`);
+									r.push(`<span class="health dec">${his}的精神状态对${his}的健康不利。</span>`);
 									healthDamage(slave, 5);
 									break;
 								case 3:
-									r.push(`<span class="change negative">${his} 面容又憔悴了一些。</span>`);
+									r.push(`<span class="change negative">${his}面容又憔悴了一些。</span>`);
 									slave.face -= 2;
 									break;
 								default:
@@ -1571,22 +1571,22 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			if (slave.trust < -20 && slave.devotion <= 50) {
 				if (random(1, 100) > 100 + slave.trust) {
 					const effect = random(1, 4);
-					r.push(`Being so afraid so constantly drives ${him} to find solace in`);
-					if (pcTraining && ["build devotion", "health", "soften behavioral flaw", "soften sexual flaw", "learn skills"].includes(attentionObjective)) {
-						r.push(`your attention. Relying on you for <span class="devotion inc">emotional support</span> strengthens ${his} <span class="trust inc">bond</span> with ${getWrittenTitle(slave)}.`);
+					r.push(`如此持续的恐惧驱使${him}在`);
+					if (pcTraining && ["建立奉献", "health", "缓和行为缺陷", "缓解性缺陷", "学习技能"].includes(attentionObjective)) {
+						r.push(`你的关注中寻求慰藉。依靠你获得<span class="devotion inc">情感支持</span>，加深了${his}与${getWrittenTitle(slave)}之间的<span class="trust inc">羁绊</span>。`);
 						slave.devotion++;
 						slave.trust++;
 					} else if (effect === 1) {
-						r.push(`self-denial. <span class="flaw gain">${He} has developed anorexia.</span>`);
+						r.push(`自我否定。<span class="flaw gain">${He}已经发展出厌食症。</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.ANOREXIC;
 					} else if (effect === 2) {
-						r.push(`stress eating. <span class="flaw gain">${He}'s now a nervous glutton.</span>`);
+						r.push(`压力性进食。<span class="flaw gain">${He}如今成了神经质的暴食者。</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.GLUTTONOUS;
 					} else if (effect === 3) {
-						r.push(`the scraps of prayer and superstition ${he} can remember from ${his} life before ${he} was a slave. <span class="flaw gain">${He}'s now religious.</span>`);
+						r.push(`${he}从${his}在${he}沦为奴隶之前的生活中还能记起零星的祈祷与迷信。<span class="flaw gain">${He}如今变得虔诚了。</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.DEVOUT;
 					} else {
-						r.push(`现代哲学与教育的残存 ${he} can remember from ${his} life before ${he} was a slave. <span class="flaw gain">${He} feels mentally liberated.</span>`);
+						r.push(`现代哲学与教育的残存 ${he} can remember from ${his} 生命之前 ${he}曾是奴隶。<span class="flaw gain">${He}感觉精神上获得了解放。</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.LIBERATED;
 					}
 				}
@@ -1596,27 +1596,27 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			if (slave.devotion < -20) {
 				if (random(1, 500) > 500 + slave.devotion) {
 					const effect = random(1, 6);
-					r.push(`Being so angry at ${his} life as a sex slave has`);
-					if (pcTraining && ["build devotion", "health", "soften behavioral flaw", "soften sexual flaw", "learn skills"].includes(attentionObjective)) {
-						r.push(`forced ${him} to face ${his} problems with you. Lending ${him} support makes it <span class="devotion inc">a little more tolerable.</span>`);
+					r.push(`${his}对自己身为性奴的生活如此愤怒，这已`);
+					if (pcTraining && ["建立奉献", "health", "缓和行为缺陷", "缓解性缺陷", "学习技能"].includes(attentionObjective)) {
+						r.push(`迫使${him}面对${his}与你之间的问题。给予${him}支持会让<span class="devotion inc">这一切稍微好受一些</span>。`);
 						slave.devotion++;
 					} else if (effect === 1) {
-						r.push(`driven ${him} into <span class="flaw gain">sexual apathy.</span>`);
+						r.push(`driven ${him}陷入<span class="flaw gain">性冷淡。</span>`);
 						slave.sexualFlaw = SexualFlaw.APATHETIC;
 					} else if (effect === 2) {
-						r.push(`convinced ${him} that the conservative parts of ${his} upbringing were right: sex is evil. <span class="flaw gain">${He}'s now repressed.</span>`);
+						r.push(`确信 ${him} that the conservative parts of ${his}成长经历告诉我的没错：性是邪恶的。<span class="flaw gain">${He}'s now repressed.</span>`);
 						slave.sexualFlaw = SexualFlaw.REPRESSED;
 					} else if (effect === 3) {
-						r.push(`given ${him} a dread of being nude. <span class="flaw gain">${He}'s now shamefast.</span>`);
+						r.push(`让${him}对赤身裸体产生了恐惧。<span class="flaw gain">${He}如今变得羞怯。</span>`);
 						slave.sexualFlaw = SexualFlaw.SHAMEFAST;
 					} else if (effect === 4) {
-						r.push(`deprived ${him} 维持性吸引乃至清洁的任何动机。 <span class="flaw gain">${He}'s now crude.</span>`);
+						r.push(`被剥夺的 ${him} 维持性吸引乃至清洁的任何动机。 <span class="flaw gain">${He}'s now crude.</span>`);
 						slave.sexualFlaw = SexualFlaw.CRUDE;
 					} else if (effect === 5) {
 						r.push(`driven ${him} 在高标准中寻求庇护。 <span class="flaw gain">${He}'s now judgemental.</span>`);
 						slave.sexualFlaw = SexualFlaw.JUDGEMENT;
 					} else {
-						r.push(`convinced ${him} that sex is only this way here. Convinced that sexual slavery is wrong, <span class="flaw gain">${He}'s become sexually idealistic.</span>`);
+						r.push(`让${him}相信这里的性就只有这种方式。由于确信性奴制是错误的，<span class="flaw gain">${He}变得对性抱有理想主义。</span>`);
 						slave.sexualFlaw = SexualFlaw.IDEAL;
 					}
 				}
@@ -1630,10 +1630,10 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 	 */
 	function noTalkingFixesFlaws(slave) {
 		if (slave.behavioralFlaw === BehavioralFlaw.BITCHY) {
-			r.push(`如果 ${he} has anything bitchy to say, <span class="green">no one can tell,</span> since ${he} can't talk.`);
+			r.push(`如果 ${he} 有什么 bitchy 的话要说吗，<span class="green">没人能说,</span> 因为 ${he}无法交谈。`);
 		}
 		if (slave.behavioralQuirk === BehavioralQuirk.CUTTING) {
-			r.push(`如果 ${he} has anything witty to say, <span class="red">no one can tell,</span> since ${he} can't talk.`);
+			r.push(`如果 ${he}有<span class="red">令人机智的话要说</span>，但没人能说，因为${he} can't talk.`);
 		}
 	}
 
@@ -1643,17 +1643,17 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 	 */
 	function breedingMark(slave) {
 		if (slave.devotion < -20) {
-			r.push(`${He} 视社会精英的印记 <span class="devotion dec">with disgust</span> as it brands ${him} 不过是你的繁殖母狗。`);
+			r.push(`${He}对社会精英的印记<span class="devotion dec">充满厌恶</span>，因为它烙印着${him} 不过是你的繁殖母狗。`);
 			slave.devotion -= 10;
 		} else if (slave.devotion <= 50) {
-			r.push(`${He} 带有社会精英的印记，作为……的标志 ${his} superiority. As such, ${he} <span class="devotion dec">behaves like a spoiled child</span> and tries to have everything ${his} 方式。`);
+			r.push(`${He} 带有社会精英的印记，作为……的标志 ${his}优越感。因此，${he} <span class="devotion dec">表现得像一个被宠坏的孩子</span>，试图拥有所有东西${his} 方式。`);
 			slave.devotion -= 5;
 			if (slave.behavioralFlaw === BehavioralFlaw.NONE && slave.behavioralQuirk !== BehavioralQuirk.CONFIDENT) {
-				r.push(`${He} has become <span class="flaw gain">quite arrogant.</span>`);
+				r.push(`${He}已经变得<span class="flaw gain">相当傲慢</span>。`);
 				slave.behavioralFlaw = BehavioralFlaw.ARROGANT;
 			}
 		} else {
-			r.push(`${He} 带有社会精英的印记 <span class="devotion inc">with pride.</span> It signals that ${he} is yours, and yours alone, drawing ${him} ever closer to ${his} beloved ${getWrittenTitle(slave)}.`);
+			r.push(`${He}带有社会精英的印记<span class="devotion inc">充满骄傲</span>。它表明${he}是你的，只属于你，吸引${him} 越来越接近 ${his} 心爱的 ${getWrittenTitle(slave)}.`);
 			slave.devotion += 10;
 		}
 	}
@@ -1670,52 +1670,52 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 						if (!canTaste(slave)) {
 							r.push(`${His} 缺乏品味使 ${him} 基本上对成瘾性的奴隶零食免疫，因为 ${he} 不会被它们的美味所诱惑。`);
 						} else if (slave.behavioralQuirk === BehavioralQuirk.INSECURE) {
-							r.push(`${He} can't stop ${himself} from eating the <span class="devotion inc">addictive, delicious</span> 整个生态建筑中随处可得的奴隶零食。 ${He} knows they are fattening and <span class="trust dec">starts obsessing</span> even more about ${his} weight, appearance and how others view ${him}.`);
+							r.push(`${He} can't stop ${himself} from eating the <span class="devotion inc">addictive, delicious</span> 整个生态建筑中随处可得的奴隶零食。 ${He}知道他们正在增肥，<span class="trust dec">开始更加</span>痴迷于${his} 重量、外观和他人如何看待 ${him}.`);
 							slave.trust -= 3;
 							if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
 								slave.weight++;
 							}
 							slave.devotion++;
 						} else if (slave.behavioralQuirk === BehavioralQuirk.FITNESS) {
-							r.push(`${He} 讨厌这种美味奴隶零食随处可得，以及它们如何诱惑 ${him} 远离健康的生活方式，但常常 <span class="devotion inc">finds ${himself} absentmindedly snacking on them.</span>`);
+							r.push(`${He} 讨厌这种美味奴隶零食随处可得，以及它们如何诱惑 ${him} 远离健康的生活方式，但常常 <span class="devotion inc">finds ${himself} 悠闲地吃着它们。</span>`);
 							if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
-								r.push(`The more ${his} <span class="change positive">waistline grows,</span> the <span class="trust dec">less ${he} finds ${himself} trusting you.</span>`);
+								r.push(`随着${his}<span class="change positive">腰围日益增长，</span><span class="trust dec">${he}越发觉得${himself}难以信任你。</span>`);
 								slave.trust--;
 								slave.devotion++;
 								slave.weight++;
 							} else {
-								r.push(`${He} finds that no matter how many ${he} eats, ${he} never gains weight, a detail ${he} is <span class="trust inc">thankful</span> for.`);
+								r.push(`${He}发现无论${he}吃多少，${he}都不会发胖，${he}对这一细节<span class="trust inc">心怀感激</span>。`);
 								slave.trust++;
 								slave.devotion++;
 							}
 						} else if (slave.behavioralFlaw === BehavioralFlaw.GLUTTONOUS) {
-							r.push(`${He} <span class="devotion inc">loves</span> 美味的奴隶零食的供应情况，以及如何 ${he} can keep ${his} mouth filled at <span class="devotion inc">nearly all times.</span>`);
+							r.push(`${He} <span class="devotion inc">loves</span> 美味的奴隶零食的供应情况，以及如何 ${he} can keep ${his}嘴巴几乎在<span class="devotion inc">所有时间都</span>被填满。`);
 							if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
-								r.push(`自从 ${his} 多亏了你的食物供应，肚子总是吃得饱饱的, ${he} <span class="trust inc">trusts you to keep ${him} sated,</span> though ${his} constant gorging has a <span class="change positive">huge impact on ${his} waistline.</span>`);
+								r.push(`自从 ${his} 多亏了你的食物供应，肚子总是吃得饱饱的, ${he} <span class="trust inc">信任你来保管 ${him} 满足，</span> 虽然 ${his}暴饮暴食对<span class="change positive">有巨大影响${his}腰围.</span>`);
 								slave.trust++;
 								slave.devotion += 3;
 								slave.weight += 3;
 							} else {
-								r.push(`自从 ${his} 多亏了你的食物供应，肚子总是吃得饱饱的, ${he} <span class="trust inc">trusts you to keep ${him} sated.</span> Since the food is fat free, ${his} waistline is spared ${his} bad habits.`);
+								r.push(`自从 ${his} 多亏了你的食物供应，肚子总是吃得饱饱的, ${he} <span class="trust inc">trusts you to keep ${him} 饱足。</span> 由于食物不含脂肪， ${his} 腰围得以避免增加 ${his} 不良习惯。`);
 								slave.trust++;
 								slave.devotion += 3;
 							}
 						} else if (slave.behavioralFlaw === BehavioralFlaw.ANOREXIC) {
-							r.push(`${He} 讨厌美味的奴隶零食如此唾手可得，以及如何 ${he} <span class="devotion inc">can't stop eating them.</span>`);
+							r.push(`${He} 讨厌美味的奴隶零食如此唾手可得，以及如何 ${he} <span class="devotion inc">无法停止吃它们。</span>`);
 							if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
-								r.push(`这 <span class="change positive">more ${his} waistline grows,</span> the <span class="trust dec">more horrifying ${his} body becomes to ${him}.</span>`);
+								r.push(` 这 <span class="change positive">更多 ${his} 腰围增长，</span> 身体 <span class="trust dec">更加可怕 ${his} 身体变得 ${him}.</span>`);
 								slave.trust -= 5;
 								slave.devotion++;
 								slave.weight++;
 							} else {
-								r.push(`${He} finds that no matter how many ${he} eats, ${he} never gains weight, a detail ${he} is <span class="trust inc">thankful</span> for, even if ${he} is disgusted by ${his} actions.`);
+								r.push(`${He}发现无论${he}吃多少，${he}都不会发胖，${he} 对这一细节<span class="trust inc">心怀感激</span>，即便${he}对${his}的行为感到厌恶。`);
 								slave.trust++;
 								slave.devotion++;
 							}
 						} else {
-							r.push(`${He} <span class="devotion inc">loves</span> 美味的奴隶零食的供应情况，以及 <span class="trust inc">trusts you more</span> 因为它们如此容易获得。`);
+							r.push(`${He}<span class="devotion inc">loves</span> 美味的奴隶零食的供应情况，以及 <span class="trust inc">trusts you more</span> 因为它们如此容易获得。`);
 							if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
-								r.push(`${He} 被这种奢华分心，以至于 ${he} doesn't notice the <span class="change positive">weight ${he} is gaining.</span>`);
+								r.push(`${He} 被这种奢华分心，以至于 ${he}没有注意到 <span class="change positive">weight ${he}正在增加。</span>`);
 								slave.weight++;
 							}
 							slave.trust++;
@@ -1724,18 +1724,18 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					} else {
 						// no treats for you
 						if (!canTaste(slave)) {
-							r.push(`${He} 没有吃奴隶点心的许可，这 ${he} has no real opinion over, as ${he} 也缺乏品尝它们的品味。`);
+							r.push(`${He} 没有吃奴隶点心的许可，这 ${he}对此没有真正的看法，因为 ${he} 也缺乏品尝它们的品味。`);
 						} else if (slave.behavioralQuirk === BehavioralQuirk.INSECURE) {
-							r.push(`${He} is <span class="trust inc">relieved</span> ${he} 不必担心吃点心和发胖，因为 ${his} ${getWrittenTitle(slave)} is carefully directing ${him}.`);
+							r.push(`${He}感到 <span class="trust inc">relieved</span> ${he} 不必担心吃点心和发胖，因为 ${his} ${getWrittenTitle(slave)}正在小心地引导 ${him}.`);
 							slave.trust++;
 						} else if (slave.behavioralQuirk === BehavioralQuirk.FITNESS) {
-							r.push(`${He} is <span class="trust inc">thankful</span> that ${he} isn'不允许吃这些零食。${He}'s 曾看到别人尝了一个，结果就开始大口往嘴里塞。`);
+							r.push(`${He}感到 <span class="trust inc">thankful</span> 那 ${he}不允许吃这些零食。${He}'s 曾看到别人尝了一个，结果就开始大口往嘴里塞。`);
 							slave.trust++;
 						} else if (slave.behavioralFlaw === BehavioralFlaw.GLUTTONOUS) {
-							r.push(`${He} <span class="devotion dec">resents</span> not being allowed to stuff ${his} 像其他奴隶一样面对这些诱人的美食 ${he} sees.`);
+							r.push(`${He} <span class="devotion dec">resent</span> 不被允许享用 ${his} 像其他奴隶一样面对这些诱人的美食 ${he} 看见了。`);
 							slave.devotion -= 2;
 						} else if (slave.behavioralFlaw === BehavioralFlaw.ANOREXIC) {
-							r.push(`${He} <span class="devotion inc">is relieved</span> that ${he} 不必吃这些美食，并且 <span class="trust inc">thankful</span> for your apparent consideration.`);
+							r.push(`${He} <span class="devotion inc">感到宽慰</span> 因为 ${he} 不必吃这些美食，并且 <span class="trust inc">感激</span> 你显然的考虑。`);
 							slave.trust++;
 							slave.devotion += 2;
 						} else {
@@ -1745,31 +1745,31 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 							} else {
 								r.push(`knows`);
 							}
-							r.push(`其他奴隶多么享受这些美味点心，并且 <span class="devotion dec">resents</span> 不被允许享用它们，觉得你这样做是为了 <span class="trust dec">spite ${him}.</span>`);
+							r.push(`其他奴隶多么享受这些美味点心，并且 <span class="devotion dec">resent</span> 不被允许享用它们，觉得你这样做是为了 <span class="trust dec">报复 ${him}.</span>`);
 							slave.devotion--;
 							slave.trust--;
 						}
 					}
 				} else {
 					if (slave.onDiet !== 1) {
-						r.push(`这些零食被设计得既会引发胃痉挛，又极易成瘾。 ${He} cannot stop ${himself} from eating them, but ${he} can <span class="trust dec">fear</span> your cruelty as ${his} <span class="devotion inc">will steadily erodes</span> from the concentrated aphrodisiacs in ${his} food.`);
+						r.push(`这些零食被设计得既会引发胃痉挛，又极易成瘾。 ${He} 无法阻止 ${himself} 吃掉它们，但 ${he} 可以 <span class="trust dec">害怕</span> 你的残酷，因为 ${his} <span class="devotion inc">将因</span>中浓缩的春药而逐渐消退，${his}食物。`);
 						slave.devotion += 2;
 						slave.trust -= 3;
 					} else {
-						r.push(`The treats are designed to cause stomach cramps alongside being extremely addictive. Since ${he} is not permitted to eat them, <span class="trust inc">${he} breathes a sigh of relief,</span> though ${he} 完全清楚那些不如 ${him}. ${He} <span class="devotion inc">tries ${his} best to be obedient</span> 希望不必承受那种痛苦，但 ${his} 的努力与这些食物催情剂的效果相比黯然失色。`);
+						r.push(`这些甜点被设计成会引起胃痛，同时具有极强的成瘾性。由于${he}不允许吃它们，<span class="trust inc">${he}松了口气，</span>尽管${he} 完全清楚那些不如 ${him}. ${He} <span class="devotion inc">试图 ${his}最好还是顺从</span>希望不必承受那种痛苦，但${his} 的努力与这些食物催情剂的效果相比黯然失色。`);
 						slave.devotion++;
 						slave.trust++;
 					}
 				}
 			} else {
 				if (slave.behavioralQuirk === BehavioralQuirk.INSECURE) {
-					r.push(`看着市民们把奴隶塑造成自己理想中的样子，这让 ${him} with <span class="trust inc">relief</span> that someone will find ${him} attractive; that or make ${him} so.`);
+					r.push(`看着市民们把奴隶塑造成自己理想中的样子，这让 ${him}带着<span class="trust inc">解脱</span>，希望有人会找到${him} attractive; that or make ${him} so.`);
 					slave.trust++;
 				} else if (slave.behavioralQuirk === BehavioralQuirk.FITNESS) {
-					r.push(`看着市民和其他奴隶都躺在那儿偷懒不锻炼，真让人失望 ${him}. ${He} <span class="trust dec">fears</span> that ${he}'也会被阻止锻炼，变得软弱起来。`);
+					r.push(`看着市民和其他奴隶都躺在那儿偷懒不锻炼，真让人失望 ${him}. ${He} <span class="trust dec">恐惧</span>那${he}'也会被阻止锻炼，变得软弱起来。`);
 					slave.trust -= 2;
 				} else if (slave.behavioralFlaw === BehavioralFlaw.GLUTTONOUS) {
-					r.push(`身处一个欢迎暴饮暴食的社会，这让 ${him} <span class="trust inc">feel right at home.</span>`);
+					r.push(`身处一个欢迎暴饮暴食的社会，这让 ${him} <span class="trust inc">在这里，你会感觉像在家一样。</span>`);
 					slave.trust += 2;
 				} else if (slave.behavioralFlaw === BehavioralFlaw.ANOREXIC) {
 					r.push(`${He} 光看着你的社会大吃大喝，就觉得自己也胖了。 ${He} <span class="trust dec">fears</span> that ${he}'很快也会变成一头臃肿的肥猪。`);
@@ -1788,7 +1788,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 						} else {
 							r.push(`believes`);
 						}
-						r.push(`they are fattening and <span class="trust dec">starts obsessing</span> even more about ${his} weight, appearance and how others view ${him}.`);
+						r.push(`它们会让人发胖，<span class="trust dec">开始</span>更加痴迷于${his}的体重、外表和他人对${him}的看法。`);
 						slave.trust -= 3;
 						if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
 							slave.weight++;
@@ -1797,12 +1797,12 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					} else if (slave.behavioralQuirk === BehavioralQuirk.FITNESS) {
 						r.push(`${He} 讨厌这种美味奴隶零食随处可得，以及它们如何诱惑 ${him} 远离健康的生活方式，但常常 <span class="devotion inc">finds ${himself} absentmindedly snacking on them.</span>`);
 						if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
-							r.push(`The more ${his} <span class="change positive">waistline grows,</span> the <span class="trust dec">less ${he} finds ${himself} trusting you.</span>`);
+							r.push(`随着${his}<span class="change positive">腰围日益增长，</span><span class="trust dec">${he}越发觉得${himself}难以信任你。</span>`);
 							slave.trust--;
 							slave.devotion++;
 							slave.weight++;
 						} else {
-							r.push(`${He} finds that no matter how many ${he} eats, ${he} never gains weight, a detail ${he} is <span class="trust inc">thankful</span> for.`);
+							r.push(`${He}发现无论${he}吃多少，${he}都不会发胖，${he}对这一细节<span class="trust inc">心怀感激</span>。`);
 							slave.trust++;
 							slave.devotion++;
 						}
@@ -1826,7 +1826,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 							slave.devotion++;
 							slave.weight++;
 						} else {
-							r.push(`${He} finds that no matter how many ${he} eats, ${he} never gains weight, a detail ${he} is <span class="trust inc">thankful</span> for, even if ${he} is disgusted by ${his} actions.`);
+							r.push(`${He}发现无论${he}吃多少，${he}都不会发胖，${he}对这一细节<span class="trust inc">心怀感激</span>，即便${he}对${his}的行为感到厌恶。`);
 							slave.trust++;
 							slave.devotion++;
 						}
@@ -1852,13 +1852,13 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					} else if (slave.behavioralFlaw === BehavioralFlaw.GLUTTONOUS) {
 						r.push(`${He} <span class="devotion dec">resents</span> not being allowed to stuff ${his} 像另一个那样面对诱人的美食`);
 						if (canSee(slave)) {
-							r.push(`slaves ${he} sees.`);
+							r.push(`奴隶 ${he} 看见了。`);
 						} else {
 							r.push(`奴隶。`);
 						}
 						slave.devotion -= 2;
 					} else if (slave.behavioralFlaw === BehavioralFlaw.ANOREXIC) {
-						r.push(`${He} <span class="devotion inc">is relieved</span> that ${he} 不必吃下那美食，并且 <span class="trust inc">thankful</span> for your apparent consideration.`);
+						r.push(`${He} <span class="devotion inc">is relieved</span> that ${he}不必吃下那美食，并且 <span class="trust inc">thankful</span> for your apparent consideration.`);
 						slave.trust++;
 						slave.devotion += 2;
 					} else {
@@ -1895,7 +1895,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		const brands = App.Medicine.Modification.brandRecord(slave);
 		if (!jQuery.isEmptyObject(brands)) {
 			if ([Job.PUBLIC, Job.WHORE, Job.BROTHEL, Job.CLUB].includes(slave.assignment)) {
-				r.push(`自从 ${he} 是在公开场合，你的烙印对抗 ${slave.skin} skin of ${his} ${Object.keys(brands)[0]} <span class="reputation inc">slightly increases your reputation</span> as a slaveowner.`);
+				r.push(`自从 ${he} 是在公开场合，你的烙印对抗 ${slave.skin} 皮肤 of ${his} ${Object.keys(brands)[0]} <span class="reputation inc">略微提升你作为奴隶主的声望</span>。`);
 				repX(5, "futureSocieties", slave);
 				switch (slave.assignment) {
 					case Job.BROTHEL:
@@ -1920,67 +1920,67 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		if (getBestVision(slave) === 0) {
 			if (slave.hears <= -2) {
 				if (slave.devotion > 50) {
-					r.push(`尽管 ${he} is blind and deaf, ${he} 对你足够忠诚，愿意允许 ${himself} to lower ${his} guard. ${He} becomes <span class="trust inc">trusting</span> of your ability to keep ${him} safe.`);
+					r.push(`尽管 ${he} 是盲人且聋人， ${he} 对你足够忠诚，愿意允许 ${himself} 以降低 ${his} 守卫。 ${He} becomes <span class="trust inc">信任</span>你的能力来保持 ${him} 安全。`);
 					slave.trust += 5;
 				} else if (slave.devotion > 20) {
-					r.push(`自从 ${he}'s 失明、失聪，正处于忠诚的边缘, ${he} becomes <span class="devotion inc">more reliant</span> 在你身上，但也开始变得 <span class="trust inc">less fearful</span> of the world around ${him}.`);
+					r.push(`自从 ${he}'s 失明、失聪，正处于忠诚的边缘, ${he} becomes <span class="devotion inc">更加依赖</span>你，但也开始变得 <span class="trust inc">更加不惧怕</span>你周围的环境 ${him}.`);
 					slave.devotion += 5;
 					slave.trust += 3;
 				} else if ([Job.CONCUBINE, Job.FUCKTOY, Job.MASTERSUITE].includes(slave.assignment)) {
-					r.push(`${He} may be blind and deaf, but ${he} knows nobody would dare harm ${him} under your watch, <span class="trust inc">building ${his} trust</span> in you.`);
+					r.push(`${He}也许又盲又聋，但${he}知道在你的看管下没人敢伤害${him}，<span class="trust inc">建立起了${his}对你的信任</span>。`);
 					slave.trust += 2;
 				} else if (slave.devotion >= -20) {
-					r.push(`${His} blindness and deafness forces ${him} to <span class="devotion inc">entirely rely</span> on your mercy. However, it only <span class="trust inc">amplifies ${his} fear</span> as ${he} has only`);
+					r.push(`${His}的失明与失聪迫使${him}<span class="devotion inc">完全依赖</span>你的怜悯。然而，这只会<span class="trust inc">加剧${his}恐惧</span>，因为${he}只有`);
 					if (canSmell(slave)) {
-						r.push(`the smell of arousal`);
+						r.push(`兴奋的气味`);
 					} else {
-						r.push(`a stumbling sense of touch`);
+						r.push(`跌跌撞撞的触感`);
 					}
 					r.push(`以警告即将到来的威胁。`);
 					slave.devotion += 10;
 					slave.trust -= 30;
 				} else {
-					r.push(`Being blind and deaf forces ${him} to <span class="devotion inc">completely rely</span> on your mercy. It does nothing to stem <span class="trust dec">the horror</span> ${he} faces being unable to sense the world around ${him}.`);
+					r.push(`失明和失聪迫使${him} <span class="devotion inc">完全依赖</span>你的仁慈。这丝毫不能减轻${he}因无法感知${him}因周围的<span class="trust dec">世界</span>而面对的恐惧。`);
 					slave.devotion += 20;
 					slave.trust -= 50;
 				}
 			} else if ((slave.hears === -1 && slave.earwear !== "hearing aids") || (slave.hears === 0 && slave.earwear === "muffling ear plugs")) {
 				if (slave.devotion > 50) {
-					r.push(`尽管 ${he} is blind and unable to properly hear, ${he} 对你足够忠诚，愿意允许 ${himself} to lower ${his} guard. ${He} becomes <span class="trust inc">trusting</span> of your ability to keep ${him} safe.`);
+					r.push(`尽管 ${he}是盲的，无法正常听见，${he} 对你足够忠诚，愿意允许 ${himself} to lower ${his} guard. ${He} becomes <span class="trust inc">trusting</span> of your ability to keep ${him} safe.`);
 					slave.trust += 4;
 				} else if (slave.devotion > 20) {
 					r.push(`自从 ${he}'s 失明、重听，且即将全心奉献, ${he} becomes <span class="devotion inc">more reliant</span> 在你身上，但也开始变得 <span class="trust inc">less fearful</span> of the world around ${him}.`);
 					slave.devotion += 4;
 					slave.trust += 2;
 				} else if ([Job.CONCUBINE, Job.FUCKTOY, Job.MASTERSUITE].includes(slave.assignment)) {
-					r.push(`${He} 可能失明且听力不佳，但 ${he} knows nobody would dare harm ${him} under your watch, <span class="trust inc">building ${his} trust</span> in you.`);
+					r.push(`${He} 可能失明且听力不佳，但 ${he} knows nobody would dare harm ${him} under your watch, <span class="trust inc">building ${his}对你的信任</span>。`);
 					slave.trust += 2;
 				} else if (slave.devotion >= -20) {
-					r.push(`${His} blindness and trouble hearing forces ${him} to <span class="devotion inc">rely</span> on your mercy. However, it only <span class="trust dec">amplifies ${his} fear</span> as ${he} 竭力倾听任何可能威胁到 ${him}.`);
+					r.push(`${His}的失明和听力困难迫使${him}不得不<span class="devotion inc">依赖</span>你的仁慈。然而，这只会<span class="trust dec">放大</span>${his} fear</span> as ${he} 竭力倾听任何可能威胁到 ${him}.`);
 					slave.devotion += 7;
 					slave.trust -= 20;
 				} else {
-					r.push(`既失明又听力严重受损会迫使 ${him} to <span class="devotion inc">rely</span> on your mercy. It does nothing to stem <span class="trust dec">the terrible sounds</span> ${he} struggles to hear.`);
+					r.push(`既失明又听力严重受损会迫使 ${him} 依靠<span class="devotion inc">你的仁慈</span>。然而，这对阻止<span class="trust dec">可怕的声响</span>毫无作用。${he} 努力去听。`);
 					slave.devotion += 10;
 					slave.trust -= 25;
 				}
 			} else {
 				if (slave.devotion > 50) {
-					r.push(`尽管 ${he} is blind, ${he} 对你足够忠诚，愿意允许 ${himself} to lower ${his} guard. ${He} becomes <span class="trust inc">trusting</span> of your ability to keep ${him} safe.`);
+					r.push(`尽管 ${he} 是盲的，${he} 对你足够忠诚，愿意允许 ${himself} to lower ${his} guard. ${He} becomes <span class="trust inc">trusting</span> of your ability to keep ${him} safe.`);
 					slave.trust += 3;
 				} else if (slave.devotion > 20) {
-					r.push(`自从 ${he}'s失明，正处于奉献的边缘, ${he} becomes slightly <span class="devotion inc">more reliant,</span> but also begins to be <span class="trust inc">less fearful</span> of what ${he} 看不见。`);
+					r.push(`自从 ${he}'s失明，正处于奉献的边缘, ${he} 稍微<span class="devotion inc">更加依赖</span>，但也开始对<span class="trust inc">害怕的事物</span>产生恐惧。${he} 看不见。`);
 					slave.devotion += 3;
 					slave.trust += 1;
 				} else if ([Job.CONCUBINE, Job.FUCKTOY, Job.MASTERSUITE].includes(slave.assignment)) {
-					r.push(`${He} may be blind, but ${he} knows nobody would dare harm ${him} under your watch, <span class="trust inc">building ${his} trust</span> in you.`);
+					r.push(`${He}也许失明，但${he}知道在你的看护下没人敢伤害${him}，这<span class="trust inc">建立${his}对你的信任</span>。`);
 					slave.trust += 2;
 				} else if (slave.devotion >= -20) {
-					r.push(`${His} blindness forces ${him} to <span class="devotion inc">rely</span> on your mercy. However, it only <span class="trust dec">amplifies ${his} fear</span> as ${he} has severely limited capabilities to defend ${himself}.`);
+					r.push(`${His}的失明迫使${him} 依靠<span class="devotion inc">你的仁慈</span>。然而，这只会<span class="trust dec">放大${his}恐惧</span>，因为${he}自卫能力极为有限，无法保护${himself}。`);
 					slave.devotion += 5;
 					slave.trust -= 10;
 				} else {
-					r.push(`Being blind forces ${him} to <span class="devotion inc">completely rely</span> on your mercy. It does nothing to stem <span class="trust dec">the terror</span> ${he} faces constantly being unable to tell what will happen to ${him}.`);
+					r.push(`失明迫使${him} <span class="devotion inc">完全依赖</span>你的仁慈。这丝毫不能减轻${he}因始终无法知道${him} 面临<span class="trust dec">恐惧</span>时会遭遇什么。`);
 					slave.devotion += 10;
 					slave.trust -= 25;
 				}
@@ -1989,15 +1989,15 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		} else if (getBestVision(slave) === 1) {
 			if (!canSeePerfectly(slave)) {
 				if (slave.devotion > 50) {
-					r.push(`${His} 视力可能有些模糊，但这并不妨碍 ${his} devotion to you.`);
+					r.push(`${His} 视力可能有些模糊，但这并不妨碍 ${his} 对你的忠诚。`);
 				} else if (slave.devotion > 20) {
-					r.push(`自从 ${he}'s on the cusp of devotion, ${his} blurred vision makes ${him} <span class="devotion inc">slightly more submissive,</span> since ${he} can't always see what's happening to ${him}.`);
+					r.push(`自从 ${he}'s on the cusp of devotion, ${his} 视力模糊使 ${him} <span class="devotion inc">略微更顺从,</span> 因为 ${he} can't always see what's happening to ${him}.`);
 					slave.devotion += 1;
 				} else if ([Job.PUBLIC, Job.WHORE, Job.BROTHEL, Job.CLUB].includes(slave.assignment)) {
-					r.push(`${His} blurred vision <span class="devotion inc">reduces ${his} distaste for ${his} life slightly,</span> since ${his} fuzzy vision allows ${him} to ignore the details of everyone ${he}'s expected to fuck.`);
+					r.push(`${His}视线模糊<span class="devotion inc">略微减轻${his}对${his}对生活的厌恶，</span>因为${his}模糊的视力让${him}能够忽略${he}被迫与之发生性关系的每个人的细节。`);
 					slave.devotion += 1;
 				} else {
-					r.push(`${His} blurred vision tends to make ${him} <span class="trust dec">a little more fearful,</span> since ${he} can never tell what's about to happen to ${him}.`);
+					r.push(`${His}视线模糊往往会让${him} <span class="trust dec">更加害怕一些,</span>因为${he}永远无法知道什么会发生在${him}身上。`);
 					slave.trust -= 1;
 				}
 				visionFlag = -1;
@@ -2005,15 +2005,15 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		} else if (getBestVision(slave) === 2) {
 			if (!canSeePerfectly(slave)) {
 				if (slave.devotion > 50) {
-					r.push(`${He} 忍受由……引起的视力模糊所带来的困扰 ${his} eyewear.`);
+					r.push(`${He} 忍受由……引起的视力模糊所带来的困扰 ${his} 眼镜。`);
 				} else if (slave.devotion > 20) {
-					r.push(`自从 ${he}'s即将献身，由……引起的视线模糊 ${his} eyewear actually makes ${him} <span class="devotion inc">slightly more submissive.</span>`);
+					r.push(`自从 ${he}'s即将献身，由……引起的视线模糊 ${his} 眼镜实际上会 ${him} <span class="devotion inc">稍微更顺从一些。</span>`);
 					slave.devotion += 1;
 				} else if ([Job.PUBLIC, Job.WHORE, Job.BROTHEL, Job.CLUB].includes(slave.assignment)) {
-					r.push(`The blurred vision induced by ${his} eyewear actually <span class="devotion inc">reduces ${his} distaste for ${his} life slightly,</span> since ${his} fuzzy vision allows ${him} to ignore the details of everyone ${he}'s expected to fuck.`);
+					r.push(`${his}眼镜造成的视线模糊实际上<span class="devotion inc">略微减轻${his}对${his}生活的厌恶，</span>因为${his}模糊的视力让${him}能够忽略${he}被迫与之发生性关系的每个人的细节。`);
 					slave.devotion += 1;
 				} else {
-					r.push(`The blurred vision induced by ${his} eyewear actually <span class="devotion dec">infuriates ${him}.</span>`);
+					r.push(`${his}眼镜造成的视线模糊实际上<span class="devotion dec">激怒了${him}。</span>`);
 					slave.devotion -= 1;
 				}
 				visionFlag = -1;
@@ -2022,52 +2022,52 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		if (visionFlag === -1) {
 			if (slave.hears === -2) {
 				if (slave.devotion > 50) {
-					r.push(`自从 ${he} is also deaf, ${he} begins to <span class="trust inc">rely</span> on you to give ${him} the feedback ${his} body does cannot.`);
+					r.push(`自从 ${he} 也是聋人， ${he} 开始 <span class="trust inc">依赖</span> 你来给予 ${him} 反馈 ${his}身体无法完成。`);
 					slave.trust += 3;
 				} else if (slave.devotion > 20) {
-					r.push(`自从 ${he} is also deaf, ${he} becomes <span class="devotion inc">very reliant</span> on you, but also begins to <span class="trust inc">trust</span> you to convey what ${his} body does not.`);
+					r.push(`自从 ${he} is also deaf, ${he}变得<span class="devotion inc">非常依赖</span>你，但也开始<span class="trust inc">信任</span>你来传达${his}身体无法表达的内容。`);
 					slave.devotion += 3;
 					slave.trust += 3;
 				} else if ([Job.CONCUBINE, Job.FUCKTOY, Job.MASTERSUITE].includes(slave.assignment)) {
-					r.push(`自从 ${he} is also deaf, ${he} views you as ${his} <span class="trust inc">blurry guardian.</span>`);
+					r.push(`自从 ${he} is also deaf, ${he}将你视为${his} <span class="trust inc">模糊的守护者</span>。`);
 					slave.trust += 5;
 				} else if (slave.devotion >= -20) {
-					r.push(`自从 ${he} is also deaf, ${he} <span class="trust dec">descends into paranoia</span> 因为每一个模糊的轮廓都可能对你怀有恶意 ${him}.`);
+					r.push(`自从 ${he} is also deaf, ${he} <span class="trust dec">陷入偏执</span> 因为每一个模糊的轮廓都可能对你怀有恶意 ${him}.`);
 					slave.trust -= 20;
 				} else {
-					r.push(`自从 ${he} is also deaf, ${he} <span class="trust dec">delves into the depths of paranoia</span> 因为每一个模糊的轮廓都可能对你怀有恶意 ${him}. ${He} becomes increasingly <span class="devotion dec">hateful</span> to those around ${him} 以期抵御威胁。`);
+					r.push(`自从 ${he} is also deaf, ${he} <span class="trust dec">深入偏执的深渊</span> 因为每一个模糊的轮廓都可能对你怀有恶意 ${him}. ${He}对周围的人变得越来越<span class="devotion dec">憎恨</span>${him} 以期抵御威胁。`);
 					slave.trust -= 30;
 					slave.devotion -= 10;
 				}
 			} else if (slave.hears === -1) {
 				if (slave.earwear !== "hearing aids") {
 					if (slave.devotion > 50) {
-						r.push(`${His} hearing may be muddled too, but ${he} doesn't let it bother ${him}.`);
+						r.push(`${His}的听力可能也变得模糊不清，但${he}不会让这困扰${him}。`);
 					} else if (slave.devotion > 20) {
-						r.push(`自从 ${he} is also hard of hearing, ${he} is forced into <span class="devotion inc">very submissive state,</span> though <span class="trust dec">worrying thoughts</span> begin to plague ${his} 心思。`);
+						r.push(`自从 ${he}也听觉障碍，${he}被迫进入<span class="devotion inc">非常顺从的状态,</span> 尽管<span class="trust dec">令人担忧的想法</span>开始困扰${his} 心思。`);
 						slave.devotion += 3;
 						slave.trust -= 3;
 					} else if ([Job.PUBLIC, Job.WHORE, Job.BROTHEL, Job.CLUB].includes(slave.assignment)) {
-						r.push(`自从 ${he} is also hard of hearing, ${he} 很难理解伴侣想从 ${him}, often causing them to <span class="trust dec">get forceful</span> with ${him}.`);
+						r.push(`自从 ${he} is also hard of hearing, ${he} 很难理解伴侣想从 ${him}, 经常导致他们<span class="trust dec">变得强硬</span>${him}.`);
 						slave.trust -= 5;
 					} else {
-						r.push(`自从 ${he} is also hard of hearing, <span class="trust dec">${he} becomes increasingly paranoid</span> since ${he} can barely discern other's intent any more.`);
+						r.push(`自从 ${he}也听觉障碍，<span class="trust dec">${he}变得越来越偏执</span> 自从${he}再也难以分辨他人的意图。`);
 						slave.trust -= 5;
 					}
 				}
 			} else if (slave.hears === 0) {
 				if (slave.earwear === "muffling ear plugs") {
 					if (slave.devotion > 50) {
-						r.push(`${He} 容忍由⟦0⟧引起的听觉模糊所带来的烦扰 ${his} ear plugs.`);
+						r.push(`${He} 容忍由引起的听觉模糊所带来的烦扰 ${his}耳塞。`);
 					} else if (slave.devotion > 20) {
-						r.push(`自从 ${his} hearing is also muffled, ${he} is forced into <span class="devotion inc">very submissive state,</span> though <span class="trust dec">worrying thoughts</span> begin to plague ${his} 心思。`);
+						r.push(`自从 ${his}听力也被减弱， ${he} is forced into <span class="devotion inc">very submissive state,</span> though <span class="trust dec">worrying thoughts</span> begin to plague ${his} 心思。`);
 						slave.devotion += 3;
 						slave.trust -= 3;
 					} else if ([Job.PUBLIC, Job.WHORE, Job.BROTHEL, Job.CLUB].includes(slave.assignment)) {
 						r.push(`自从 ${his} hearing is also muffled, ${he} 很难理解伴侣想从 ${him}, often causing them to <span class="trust dec">get forceful</span> with ${him}.`);
 						slave.trust -= 5;
 					} else {
-						r.push(`The muffled hearing induced by ${his} ear plugs <span class="devotion dec">infuriates ${him}</span> with ${his} vision problems.`);
+						r.push(`${his}耳塞造成的听力受阻<span class="devotion dec">激怒了${him}</span>，${his}还伴有视力问题。`);
 						slave.devotion -= 5;
 					}
 				}
@@ -2075,20 +2075,20 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		} else if (visionFlag !== -2) {
 			if (slave.hears === -2) {
 				if (slave.devotion > 50) {
-					r.push(`尽管 ${he} is deaf, ${he} 对你足够忠诚，愿意允许 ${himself} to lower ${his} guard. ${He} becomes <span class="trust inc">trusting</span> of your ability to watch ${his} back.`);
+					r.push(`尽管 ${he}是聋的，${he} 对你足够忠诚，愿意允许 ${himself} to lower ${his} guard. ${He}开始<span class="trust inc">信任</span>你监视${his}的能力。`);
 					slave.trust += 1;
 				} else if (slave.devotion > 20) {
-					r.push(`自从 ${he}'耳朵失聪，且正处在献身边缘的, ${he} becomes slightly <span class="devotion inc">more reliant,</span> but also begins to be <span class="trust inc">less fearful</span> 对视线之外潜伏之物的`);
+					r.push(`自从 ${he}'耳朵失聪，且正处在献身边缘的, ${he}变得稍微<span class="devotion inc">更依赖</span>，但也开始对<span class="trust inc">视线之外潜伏之物</span>变得<span class="trust inc">更不害怕</span>。`);
 					slave.devotion += 1;
 					slave.trust += 1;
 				} else if ([Job.CONCUBINE, Job.FUCKTOY, Job.MASTERSUITE].includes(slave.assignment)) {
-					r.push(`${He} 可能耳聋，但没人能悄悄靠近 ${him} while ${he} is with you, <span class="trust inc">developing the trust</span> that you have ${his} back.`);
+					r.push(`${He} 可能耳聋，但没人能悄悄靠近 ${him} while ${he}与你在一起，<span class="trust inc">建立起信任</span>，你拥有${his} back.`);
 					slave.trust += 2;
 				} else if (slave.devotion >= -20) {
-					r.push(`${His} deafness forces ${him} to <span class="trust dec">distrust everyone</span> 因为视线之外的一切都是潜在的威胁，对 ${him}.`);
+					r.push(`${His}的聋哑迫使${him} <span class="trust dec">不信任所有人</span>，因为视线之外的一切都是潜在的威胁，对${him}.`);
 					slave.trust -= 10;
 				} else {
-					r.push(`Being deaf forces ${him} to <span class="trust dec">fear</span> everything ${he} can't see. At any moment, something could jump on ${his} back and force ${him} into position.`);
+					r.push(`失聪迫使${him} <span class="trust dec">害怕</span>一切${he}看不见的东西。任何时候，都可能有东西跳到${his}背上，迫使${him}就范。`);
 					slave.trust -= 25;
 				}
 			} else if (slave.hears === -1) {
@@ -2096,28 +2096,28 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 					if (slave.devotion > 50) {
 						r.push(`${His} 听力可能有些模糊，但这并不妨碍 ${his} devotion to you.`);
 					} else if (slave.devotion > 20) {
-						r.push(`自从 ${he}'s on the cusp of devotion, ${his} muffled hearing makes ${him} <span class="devotion inc">slightly more submissive,</span> since ${he} can't always hear what's going on around ${him}.`);
+						r.push(`自从 ${he}'s on the cusp of devotion, ${his} 听力减弱使 ${him} <span class="devotion inc">slightly more submissive,</span> since ${he} 无法总是听到周围发生的事情${him}.`);
 						slave.devotion += 1;
 					} else if ([Job.PUBLIC, Job.WHORE, Job.BROTHEL, Job.CLUB].includes(slave.assignment)) {
-						r.push(`${His} muffled hearing <span class="devotion inc">reduces ${his} distaste for ${his} life slightly,</span> since ${his} impaired hearing allows ${him} 无视周围所有人令人作呕的评论 ${him}.`);
+						r.push(`${His} 听力减弱 <span class="devotion inc">减少 ${his} 对...的厌恶${his} 生活稍感不便,</span> 自从 ${his} 听力受损使 ${him} 无视周围所有人令人作呕的评论 ${him}.`);
 						slave.devotion += 1;
 					} else {
-						r.push(`${His} muffled hearing tends to make ${him} <span class="trust dec">a little more fearful,</span> since ${he} can never tell what people are saying about ${him}.`);
+						r.push(`${His}听力受阻往往会让${him} <span class="trust dec">更加害怕一些，</span>因为${he}永远无法知道人们在如何议论${him}。`);
 						slave.trust -= 1;
 					}
 				}
 			} else if (slave.hears === 0) {
 				if (slave.earwear === "muffling ear plugs") {
 					if (slave.devotion > 50) {
-						r.push(`${He} 容忍由⟦0⟧引起的听觉模糊所带来的烦扰 ${his} ear plugs.`);
+						r.push(`${He} 容忍由引起的听觉模糊所带来的烦扰 ${his} ear plugs.`);
 					} else if (slave.devotion > 20) {
-						r.push(`自从 ${he}'正处于忠诚的边缘，由⟦0⟧引起的沉闷听觉 ${his} ear plugs actually makes ${him} <span class="devotion inc">slightly more submissive.</span>`);
+						r.push(`自从 ${he}'正处于忠诚的边缘，由引起的沉闷听觉 ${his} 耳塞实际上使 ${him} <span class="devotion inc">slightly more submissive.</span>`);
 						slave.devotion += 1;
 					} else if ([Job.PUBLIC, Job.WHORE, Job.BROTHEL, Job.CLUB].includes(slave.assignment)) {
-						r.push(`The muffled hearing induced by ${his} ear plugs actually <span class="devotion inc">reduces ${his} distaste for ${his} life slightly,</span> since ${his} impaired hearing allows ${him} 无视周围所有人令人作呕的评论 ${him}.`);
+						r.push(`由 ${his}耳塞引起的听力受阻实际上<span class="devotion inc">减少了 ${his} distaste for ${his} life slightly,</span> since ${his} impaired hearing allows ${him} 无视周围所有人令人作呕的评论 ${him}.`);
 						slave.devotion += 1;
 					} else {
-						r.push(`The muffled hearing induced by ${his} ear plugs <span class="devotion dec">irritates ${him}.</span>`);
+						r.push(`${his}耳塞造成的听力受阻<span class="devotion dec">令${him}恼火。</span>`);
 						slave.devotion -= 1;
 					}
 				}
@@ -2128,18 +2128,18 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				r.push(`${He} knows ${he} 近乎无助，但对你足够忠诚，以至于允许 ${himself} to lower ${his} guard. ${He} becomes <span class="trust inc">trusting</span> of your ability to keep ${him} safe.`);
 				slave.trust += 3;
 			} else if (slave.devotion > 20) {
-				r.push(`自从 ${he}'近乎无助且处于忠诚的边缘, ${he} becomes slightly <span class="devotion inc">more reliant,</span> but also begins to be <span class="trust inc">less fearful</span> of what could happen to ${him}.`);
+				r.push(`自从 ${he}'近乎无助且处于忠诚的边缘, ${he}变得稍微<span class="devotion inc">更加依赖</span>，但也开始对<span class="trust inc">可能发生的事情</span>变得<span class="trust inc">不那么害怕</span>${him}.`);
 				slave.devotion += 3;
 				slave.trust += 1;
 			} else if ([Job.CONCUBINE, Job.FUCKTOY, Job.MASTERSUITE].includes(slave.assignment)) {
 				r.push(`${He} 可能身体虚弱且脆弱，但 ${he} knows nobody would dare harm ${him} under your watch, <span class="trust inc">building ${his} trust</span> in you.`);
 				slave.trust += 2;
 			} else if (slave.devotion >= -20) {
-				r.push(`${His} frailty forces ${him} to <span class="devotion inc">rely</span> on your mercy. However, it only <span class="trust dec">amplifies ${his} fear</span> as ${he} has no chance of defending ${himself}.`);
+				r.push(`${His}的虚弱迫使${him} <span class="devotion inc">依赖</span>你的仁慈。然而，这只会<span class="trust dec">放大${his}恐惧</span>，因为${he}根本没有机会保护${himself}。`);
 				slave.devotion += 5;
 				slave.trust -= 10;
 			} else {
-				r.push(`Being frail and near helpless forces ${him} to <span class="devotion inc">heavily rely</span> on your mercy. It does nothing to stem <span class="trust dec">the terror</span> ${he} 不断面对，知道无论任何人想对⟦0⟧做什么 ${him}, there is nothing ${he} can do to stop it.`);
+				r.push(`变得虚弱且几乎无助迫使 ${him}不得不<span class="devotion inc">严重依赖</span>你的怜悯。这并不能阻止<span class="trust dec">恐惧</span>${he} 不断面对，知道无论任何人想对做什么 ${him}, there is nothing ${he} 可以做些什么来阻止它。`);
 				slave.devotion += 10;
 				slave.trust -= 25;
 			}
@@ -2180,33 +2180,33 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			if (weeksLearningLinguaFranca > minWeeks - 5) {
 				slave.accent -= 1;
 				if (slave.rules.speech === "language lessons") {
-					slave.rules.speech = "accent elimination";
+					slave.rules.speech = "口音消除";
 				}
 				if (slave.voice === 0 || slave.lips > 95) {
-					r.push(`${He} has managed to pick up enough ${V.language} that <span class="improvement">${he} could now barely get ${his} point across.</span> 如果 ${he} were able to talk, that is.`);
+					r.push(`${He} 已经设法收集了足够的 ${V.language}使得<span class="improvement">${he} 现在几乎无法得到 ${his}表达清楚.</span> 如果${he} 能说话的话，那就好了。`);
 				} else {
-					r.push(`${He} has managed to pick up enough ${V.language} that <span class="improvement">${he} can now barely get ${his} point across.</span> ${His} 口音很糟糕，但至少是个开始。`);
+					r.push(`${He} has managed to pick up enough ${V.language} that <span class="improvement">${he} 现在几乎无法得到 ${his}表达清楚.</span>${His} 口音很糟糕，但至少是个开始。`);
 				}
 			}
 		} else if (slave.accent >= 3) {
 			if (weeksLearningLinguaFranca > minWeeks) {
 				slave.accent -= 1;
 				if (slave.voice === 0 || slave.lips > 95) {
-					r.push(`${He} has managed to pick up enough ${V.language} that <span class="improvement">${he}'现在能听懂大部分 ${he} hears.</span>`);
+					r.push(`${He} has managed to pick up enough ${V.language} that <span class="improvement">${he}'现在能听懂大部分 ${he}听到.</span>`);
 				} else {
-					r.push(`${He} has managed to pick up enough ${V.language} that <span class="improvement">${he}'现在这门语言说得相当流利。</span> ${His} accent is quite heavy, but ${he} can make ${himself} understood.`);
+					r.push(`${He} has managed to pick up enough ${V.language} that <span class="improvement">${he}现在这门语言说得相当流利。</span>${His} 口音很重，但 ${he} 能让 ${himself} 被理解。`);
 				}
 			}
 		} else if (canTalk(slave)) {
 			if (slave.accent === 2) {
 				if (weeksLearningLinguaFranca > 5 + minWeeks) {
 					slave.accent -= 1;
-					r.push(`${He} 已经听过并说过大量 ${V.language} as your slave. <span class="improvement">${His} 口音已减弱为一种悦耳的异域风味。</span>`);
+					r.push(`${He} 已经听过并说过大量 ${V.language}作为你的奴隶。<span class="improvement">${His} 口音已减弱为一种悦耳的异域风味。</span>`);
 				}
 			} else if (slave.accent === 1 && slave.rules.speech === "accent elimination") {
 				if (weeksLearningLinguaFranca > 10 + minWeeks) {
 					slave.accent -= 1;
-					r.push(`${He} does ${his} best to speak proper, unaccented ${V.language}, as encouraged by the rules. <span class="improvement">${His} 口音已减弱到几乎听不出来的程度。</span>`);
+					r.push(`${He} does ${his} 最好说标准的、无口音的 ${V.language}, as encouraged by the rules. <span class="improvement">${His} 口音已减弱到几乎听不出来的程度。</span>`);
 					slave.rules.speech = "restrictive";
 				}
 			}
@@ -2218,7 +2218,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 	 *
 	 */
 	function prestige(slave) {
-		r.push(`Merely owning such a prestigious slave <span class="reputation inc">helps your reputation.</span>`);
+		r.push(`仅仅拥有这样一位有声望的奴隶<span class="reputation inc">就有助于提高你的声誉。</span>`);
 		repX((250 * slave.prestige), "prestigiousSlave", slave);
 	}
 
@@ -2228,11 +2228,11 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 	 */
 	function pornEffects(slave) {
 		if (slave.porn.prestige === 3) {
-			r.push(`${He} 是人们一想到就会联想到的妓女 ${slave.porn.fameType} porn. ${His} omnipresence on the internet <span class="reputation inc">boosts ${his} owner's reputation.</span>`);
+			r.push(`${He} 是人们一想到就会联想到的妓女 ${slave.porn.fameType} 色情 ${His} 互联网上的无所不在 <span class="reputation inc">提升 ${his} 所有者的声望.</span>`);
 			repX((750 * slave.porn.prestige), "porn", slave);
 			const donations = Math.floor(slave.porn.viewerCount / (random(13, 20))) + (random(-5000, 5000));
 			if (donations > 0) {
-				r.push(`若干礼物和捐款，总计 <span class="cash inc">${cashFormat(donations)}</span> were also sent to ${him}, among other things.`);
+				r.push(`若干礼物和捐款，总计 <span class="cash inc">${cashFormat(donations)}</span> 也被发送到 ${him}, among other things.`);
 				cashX(donations, "porn", slave);
 			}
 		} else if (slave.porn.feed > 0) {
@@ -2247,18 +2247,18 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 	function age(slave) {
 		if (V.seeAge !== 0) {
 			if (slave.birthWeek >= 51) {
-				r.push(`${His} birthday was this`);
+				r.push(`${His} 的生日是这个`);
 				if (V.seeAge === 1) {
-					r.push(`week; ${he} turned ${num(slave.physicalAge + 1)}.`);
+					r.push(`week; ${he} 被转为 ${num(slave.physicalAge + 1)}.`);
 				} else {
 					r.push(`week.`);
 				}
 				if (slave.fuckdoll > 0 || slave.fetish === Fetish.MINDBROKEN) {
-					r.push(`${He} did not know.`);
+					r.push(`${He} 不知道。`);
 				} else if (slave.devotion > 50) {
-					r.push(`${He} did not notice.`);
+					r.push(`${He} 没有注意到。`);
 				} else if (V.week - slave.weekAcquired > 50) {
-					r.push(`${He} remembered it only dimly.`);
+					r.push(`${He} 只是模糊地记得。`);
 				} else {
 					r.push(`${He} 记得这件事，但没人在意。`);
 				}
@@ -2274,13 +2274,13 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1) {
 			if (slave.preg > slave.pregData.normalBirth / 13.33 || slave.pregKnown === 1) {
 				if (slave.pregSource !== SID.PC && slave.pregSource !== SID.ELITE) {
-					r.push(`${slave.slaveName}'s weekly health checkup revealed ${he} 怀了一个不被接受的孩子。 <span class="elites loss">它的生命已被终止，你已被罚款 ${cashFormat(100000)}, 而且你在精英阶层中的声望已严重受损。</span>`);
+					r.push(`${slave.slaveName}'的每周健康检查显示 ${he} 怀了一个不被接受的孩子。<span class="elites loss">它的生命已被终止，你已被罚款 ${cashFormat(100000)}, 而且你在精英阶层中的声望已严重受损。</span>`);
 					TerminatePregnancy(slave);
 					actX(slave, "abortions");
 					cashX(-100000, "fines", slave);
 					V.failedElite += 150;
 					if (slave.abortionTat > -1) {
-						r.push(`But hey, ${he} gets a tattoo signifying ${his} abortion. Was it worth it?`);
+						r.push(`不过嘿，${he}得到了一枚表示${his}堕胎的纹身。这值得吗？`);
 						slave.abortionTat++;
 						cashX(forceNeg(V.modCost), "slaveMod", slave);
 					}
@@ -2389,29 +2389,29 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 						startLabor(slave);
 						miscarriage = 1;
 					} else {
-						r.push(`${His} overwhelmed body has <span class="miscarriage">forced ${him} to miscarry,</span> possibly saving ${his} life.`);
+						r.push(`${His}不堪重负的身体<span class="miscarriage">迫使${him}流产，</span>可能挽救了${his}的生命。`);
 						slave.preg = 0;
 						if (rulesDemandContraceptives(slave, V.defaultRules)) {
 							slave.contraceptives = 1;
 						}
 						if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 							if (slave.sexualFlaw === SexualFlaw.BREEDER) {
-								r.push(`${He} is <span class="devotion dec">filled with violent, all-consuming hatred</span> at ${himself} 因未能足月妊娠，而你因纵容此事发生。`);
+								r.push(`${He} 是 <span class="devotion dec">充满暴力、吞噬一切的仇恨</span> 的 ${himself} 因未能足月妊娠，而你因纵容此事发生。`);
 								if (slave.pregType > 4) {
 									r.push(`一次性失去如此多的孩子 <span class="mindbreak">彻底击垮了这位悲痛欲绝的配种者的心智。</span>`);
 									applyMindbroken(slave);
 								} else {
-									r.push(`${He} cares little for what punishment awaits ${his} actions.`);
+									r.push(`${He}不在乎${his}的行为会招致什么惩罚。`);
 									slave.devotion -= 25 * slave.pregType;
 								}
 							} else if (slave.devotion < -50) {
-								r.push(`${He} is <span class="devotion dec">filled with violent, consuming hatred</span> and <span class="trust dec">fear.</span> 尽管 ${he} knew ${his}`);
+								r.push(`${He} 是 <span class="devotion dec">充满暴力的、吞噬一切的仇恨</span> 和 <span class="trust dec">恐惧</span>。尽管 ${he} 知道 ${his}`);
 								if (slave.pregType > 1) {
-									r.push(`babies were`);
+									r.push(`婴儿们被`);
 								} else {
-									r.push(`baby was`);
+									r.push(`婴儿被`);
 								}
-								r.push(`看来很可能会被送进奴隶孤儿院 ${he} cared for`);
+								r.push(`看来很可能会被送进奴隶孤儿院 ${he} 照顾过 `);
 								if (slave.pregType > 1) {
 									r.push(`them`);
 								} else {
@@ -2421,11 +2421,11 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 								slave.devotion -= 25;
 								slave.trust -= 25;
 							} else if (slave.devotion < -20) {
-								r.push(`${He} is <span class="devotion dec">afflicted by desperate, inconsolable grief</span> and <span class="trust dec">horror.</span> 尽管 ${he} knew ${his}`);
+								r.push(`${He} 是 <span class="devotion dec">遭受绝望的、无法排解的悲痛</span> 和 <span class="trust dec">恐怖</span>。尽管 ${he} knew ${his}`);
 								if (slave.pregType > 1) {
-									r.push(`babies were`);
+									r.push(`婴儿们被`);
 								} else {
-									r.push(`baby was`);
+									r.push(`婴儿被`);
 								}
 								r.push(`看来很可能会被送进奴隶孤儿院 ${he} cared for`);
 								if (slave.pregType > 1) {
@@ -2436,21 +2436,21 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 								slave.devotion -= 10;
 								slave.trust -= 20;
 							} else if (slave.fetish === Fetish.PREGNANCY) {
-								r.push(`${He} is <span class="devotion dec">filled with deep regret</span> and <span class="trust dec">fear.</span>`);
+								r.push(`${He} <span class="devotion dec">满怀深深的悔恨</span>，并<span class="trust dec">心怀恐惧</span>。`);
 								if (slave.fetishKnown === 1) {
 									r.push(`对怀孕癖好者来说，这样终止妊娠比真正分娩还要痛苦得多。`);
 								} else {
-									r.push(`It appears ${he} was more attached to ${his} baby bump than ${he} 表露出来，也因此更加痛苦。`);
+									r.push(`看起来 ${he} 更依恋于 ${his} 胎动而不是 ${he} 表露出来，也因此更加痛苦。`);
 								}
 								const fetishModifier = slave.fetishStrength / 2;
 								slave.devotion -= fetishModifier;
 								slave.trust -= fetishModifier;
 							} else if (slave.devotion <= 20) {
-								r.push(`${He} is <span class="devotion dec">consumed by enduring sorrow</span> and <span class="trust dec">horror.</span> 尽管 ${he} knew ${his}`);
+								r.push(`${He} 是 <span class="devotion dec">被持久的悲伤所吞噬</span> 和 <span class="trust dec">恐怖</span>。尽管 ${he} knew ${his}`);
 								if (slave.pregType > 1) {
-									r.push(`babies were`);
+									r.push(`婴儿们被`);
 								} else {
-									r.push(`baby was`);
+									r.push(`婴儿被`);
 								}
 								r.push(`看来很可能会被送进奴隶孤儿院 ${he} cared for`);
 								if (slave.pregType > 1) {
@@ -2461,9 +2461,9 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 								slave.devotion -= 5;
 								slave.trust -= 5;
 							} else if (slave.devotion <= 50) {
-								r.push(`${He} is dully obedient. ${He} 已被奴隶生活彻底磨垮，以至于连这也既不令人惊讶，也不令人动容。`);
+								r.push(`${He} 态度呆板，顺从。 ${He} 已被奴隶生活彻底磨垮，以至于连这也既不令人惊讶，也不令人动容。`);
 							} else {
-								r.push(`${He} is <span class="devotion dec">disappointed by this development</span> and <span class="trust dec">afraid</span> of your reaction. By failing to carry to term, ${he} has failed your will.`);
+								r.push(`${He} <span class="devotion dec">对这一情况感到失望</span>，并<span class="trust dec">害怕</span>你的反应。由于未能足月分娩，${he}辜负了你的意愿。`);
 								slave.devotion -= 10;
 								slave.trust -= 10;
 							}
@@ -2472,7 +2472,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 						actX(slave, "abortions");
 						if (slave.abortionTat > -1) {
 							slave.abortionTat++;
-							r.push(`孩子的临时纹身已被替换为 ${his} ${ordinalSuffix(slave.abortionTat)} crossed out infant.`);
+							r.push(`孩子的临时纹身已被替换为 ${his} ${ordinalSuffix(slave.abortionTat)} 已经被划掉了婴儿。`);
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 						}
 						miscarriage = 1;
@@ -2522,9 +2522,9 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 							} else {
 								r.push(`持续的<span class="health dec">`);
 								if (slave.geneticQuirks.uterineHypersensitivity === 2) {
-									r.push(`painful orgasms`);
+									r.push(`痛苦的高潮`);
 								} else {
-									r.push(`sharp pains`);
+									r.push(`剧烈的疼痛`);
 								}
 								r.push(`</span> 来自 ${his} 子宫强烈表明 <span class="health dec">${his} 的身体正开始崩溃。</span>`);
 							}

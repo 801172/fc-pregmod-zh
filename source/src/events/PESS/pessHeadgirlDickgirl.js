@@ -40,11 +40,11 @@ App.Events.pessHeadgirlDickgirl = class pessHeadgirlDickgirl extends App.Events.
 		}
 		r.push(`当 ${S.HeadGirl.slaveName} 轻柔地拍打 ${subSlave.slaveName} 的乳头、乳房和`);
 		if (subSlave.dick > 0 && !canAchieveErection(subSlave)) {
-			r.push(`limp dick.`);
+			r.push(`软弱无力的阴茎。`);
 		} else if (subSlave.dick > 0) {
-			r.push(`defenseless dick.`);
+			r.push(`毫无防备的阴茎。`);
 		} else if (subSlave.clit > 0) {
-			r.push(`big clit.`);
+			r.push(`大阴唇。`);
 		} else {
 			r.push(`mons.`);
 		}

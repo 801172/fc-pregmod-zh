@@ -161,15 +161,15 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 				r.push(`pointing ${his} nose`);
 			}
 			r.push(`专注地凝视你的胯部。`);
-		} else if (slave.origin === "$He为了逃避旧世界妓女艰难的生活而自愿沦为奴隶。") {
+		} else if (slave.origin.includes("He为了逃避旧世界妓女艰难的生活而自愿沦为奴隶")) {
 			r.push(`想知道你手下一名正在接客的${girl}会面临什么。`);
-		} else if ((slave.origin === "$He 为了获得现代产前护理而接受了奴役。") || (slave.origin === "$He 因担心街头生活危及 $his 的孕期，将 $himself 卖为奴隶。")) {
+		} else if ((slave.origin.includes("为了获得现代产前护理而接受了奴役")) || (slave.origin === "$He 因担心街头生活危及 $his 的孕期，将 $himself 卖为奴隶。")) {
 			r.push(`希望你能立刻给 ${him} 现代医学治疗。`);
-		} else if (slave.origin === "$He 接受了奴役，因为这是 $his 获得手术、将 $him 变成女人的唯一途径。") {
+		} else if (slave.origin.includes("变成女人的唯一途径")) {
 			r.push(`希望你立即安排 ${his} 的性别重置手术。`);
-		} else if (slave.origin === "$He出于加入性自由社会的错误愿望而自愿为奴。") {
+		} else if (slave.origin.includes("He出于加入性自由社会的错误愿望而自愿为奴")) {
 			r.push(`希望${he}做出了正确的决定，并稍作幻想，目光扫过${his}半硬的鸡巴。`);
-		} else if (slave.origin === "$He 接受奴役，是为了获得比 $he 作为移民时更好的生存机会。") {
+		} else if (slave.origin.includes("作为移民时更好的生存机会")) {
 			r.push(`想知道作为性奴隶的生活会是怎样。`);
 		} else if (slave.origin === "$He来找你，是为了逃避被卖给残酷的主人，此前$his制片人已将$his的债务告知了$him。") {
 			r.push(`想知道${he}即使身为奴隶，是否还能继续为你的人民表演。`);
@@ -673,7 +673,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 				/* begin is a child block */
 				/* Set understands to 0 or 1 to reflect whether ${he} understands. */
 				let understands = 0;
-				if ((slave.origin === "$He在一所激进的奴隶学校长大，从很小的时候起就受到$him的调教，以至于$he从未经历过男性青春期。") || (slave.origin === "$He 在一所激进的奴隶学校中长大，该校从$him很小的时候起就对其使用药物和手术。") || (slave.origin === "$He 在一所激进的奴隶学校长大，以匹配 $his 的双胞胎。")) {
+				if ((slave.origin.includes("He在一所激进的奴隶学校长大")) || (slave.origin === "$He 在一所激进的奴隶学校中长大，该校从$him很小的时候起就对其使用药物和手术。") || (slave.origin === "$He 在一所激进的奴隶学校长大，以匹配 $his 的双胞胎。")) {
 					understands = 1;
 				} else if (isSexuallyPure(slave)) {
 					if (slave.intelligence > jsRandom(0, 50)) {
@@ -933,7 +933,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 			App.UI.DOM.appendNewElement("span", p, `现在也许是个好时机，让${him}体验一下你性奴畜栏中的生活`, "note");
 
 			switch (slave.origin) {
-				case "$他为了逃离旧世界妓女的艰苦生活而自愿为奴。":
+				case "$He为了逃避旧世界妓女艰难的生活而自愿沦为奴隶。":
 					introText(`而且既然${he}想离开旧世界……`);
 					choice({
 						linkName: `品牌${him}在${brandTarget}上介绍${him}作为奴隶妓女的生活`,
@@ -949,7 +949,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$他曾是你生态建筑中的一名骑士，直到你 $him stripped of $剥夺他的头衔，并因他残忍虐待下属公民而立即将其奴役 $his stature.":
+				case "$He曾是你弧光城中的一名骑士，直到你因$him残酷虐待地位低于$his的公民，而剥夺了$his的头衔并当即将其奴役。":
 					introText(`而且由于${he}曾是地位高贵的帝国骑士……`);
 					choice({
 						linkName: `在${brandTarget}上烙印${him}，以明确表明${his}奢华而显赫的生活已经结束`,
@@ -962,7 +962,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$他为了获得现代产前护理而自愿为奴。":
+				case "$He 为了获得现代产前护理而接受了奴役。":
 					introText(`而且既然${he}担心${his}的孩子……`);
 					choice({
 						linkName: `利用 ${his} 对 ${his} 怀孕的恐惧`,
@@ -984,7 +984,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$He offered $将自己卖为奴隶，以逃避一个盲目的 $girl faces on the streets.":
+				case "$He 将 $himself 作为奴隶献出，以逃避盲眼的 $girl 在街头面临的恐怖。":
 					introText(`而且由于 ${he} 厌恶 ${his} 怀孕……`);
 					choice({
 						linkName: `Abort ${his} child`,
@@ -1008,7 +1008,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$他为了获得更好的生存机会而接受了奴役，胜过 $he had as a migrant.":
+				case "$He 接受奴役，是为了获得比 $he 作为移民时更好的生存机会。":
 					introText(`而且由于${he}正努力过得比移民生活更好……`);
 					choice({
 						linkName: `向${him}介绍肛交服务`,
@@ -1038,7 +1038,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$为了免于饥饿，他乞求被奴役。":
+				case "$He为了免于饿死而乞求被奴役。":
 					introText(`而且既然${he}奴役${himself}只为了一口饭吃……`);
 					choice({
 						linkName: `允许${him}塞满${himself}`,
@@ -1061,7 +1061,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 
 					});
 					break;
-				case "$He submitted to enslavement as $他获得变性手术的唯一途径 $him into a woman.":
+				case "$He 接受了奴役，因为这是 $his 获得手术、将 $him 变成女人的唯一途径。":
 					introText(`而且既然 ${he} 是来这里做手术的……`);
 					choice({
 						linkName: `给 ${him} 做 ${his} 手术`,
@@ -1085,7 +1085,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					choice({
-						linkName: `按 ${he} 当前的状态使用 ${him}`,
+						linkName: `将 ${him} 用作 ${he}`,
 						result: function(slave) {
 							const r = [];
 							r.push(`你宣布${he}必须通过努力才能获得${his}的手术——如果${he} ever 能获得的话。${He}只来得及震惊和背叛片刻，接着${he}就发现${his}的脸被塞进了你办公室沙发的垫子中。${He}挣扎着，愤怒不已，但只勉强避免了被 sodomize 的一刻。${His}的抵抗只会让${himself}更难受，因为你毫不留情地将${his}的肛门占为己有。到第三次你从后面插入${him}时，${he}已经学会了<span class="hotpink">放松并接受这一切。</span>`);
@@ -1096,7 +1096,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$他出于加入一个性自由社会的错误渴望而自愿为奴。":
+				case "$He出于加入性自由社会的错误愿望而自愿为奴。":
 					introText(`而且既然${he}在寻找一个性开放的社会……`);
 					choice({
 						linkName: `让 ${him} 摒弃 ${his} 的愚蠢想法`,
@@ -1148,7 +1148,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						}
 					});
 					break;
-				case "$他请求被奴役，出于 naïve infatuation with you.":
+				case "$He，出于对你的天真迷恋。":
 					introText(`而且既然${he}已经对你痴迷……`);
 					choice({
 						linkName: `让${him}给你看看${he}的本事`,
@@ -1215,7 +1215,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						}
 					});
 					break;
-				case "$他请求被奴役，希望你能善待一位女同胞。":
+				case "$He 请求被奴役，希望你能善待一名女性同胞。":
 					introText(`而且既然${he}想保护某个人……`);
 					choice({
 						linkName: `与 ${him} 建立联系`,
@@ -1259,7 +1259,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$He asked to be enslaved since $he felt you were $他成为更漂亮女人的唯一希望。":
+				case "$He请求被奴役，因为$he觉得你是$his变得更漂亮的唯一希望。":
 					introText(`而且既然${he}迫切想成为更漂亮的女人`);
 					choice({
 						linkName: `先从纠正${hers}的嗓音开始`,
@@ -1322,7 +1322,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						}
 					});
 					break;
-				case "$He offered $把自己作为奴隶交给你，以逃离无聊的生活。":
+				case "$He为摆脱无聊的生活，把$himself作为奴隶献给你。":
 					introText(`而且由于 ${he} 实在太无聊了……`);
 					choice({
 						linkName: `确保${he}享受${his}第一次走后门`,
@@ -1345,7 +1345,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						}
 					});
 					break;
-				case "$He sold $因担心街头生活危及自身而沦为奴隶 $his pregnancy.":
+				case "$He 因担心街头生活危及 $his 的孕期，将 $himself 卖为奴隶。":
 					introText(`而且既然${he}在这里保护${his}的孕期……`);
 					choice({
 						linkName: `确保${he}享受${his}的第一次肛交`,
@@ -1374,7 +1374,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						}
 					});
 					break;
-				case "$He offered $把自己卖给你当奴隶，以逃离自由妓女的艰难生活。":
+				case "$He 作为奴隶被 $himself 奉献给你，以逃避自由妓女艰难的生活。":
 					introText(`and since ${he} 正试图逃离自由妓女的艰难生活。..`);
 					choice({
 						linkName: `Clean up ${his} whorish appearance`,
@@ -1450,7 +1450,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$He sold $为了逃离街头生活而自愿为奴。":
+				case "$He将$himself卖为奴隶，以逃离街头生活。":
 					introText(`and since ${he} 正试图逃离街头生活。..`);
 					choice({
 						linkName: `Show off ${his} tits`,
@@ -1483,7 +1483,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 					break;
 
 				// Written by DrPill, coded by Boney M
-				case "$他是由以下人物招募为你效力的 $his older sibling.":
+				case "$He是被$his年长的兄弟姐妹招募来为你效力的。":
 					introText(`and since ${he} was recruited by ${his} older ${getPronouns(slave2).sister}...`);
 					choice({
 						get linkName() {
@@ -1552,7 +1552,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$他是由以下人物招募为你效力的 $his younger sibling.":
+				case "$He是被$his年幼的兄弟姐妹招募来为你效力的。":
 					introText(`and since ${he} was recruited by ${his} younger ${getPronouns(slave2).sister}...`);
 					choice({
 						get linkName() {
@@ -1621,7 +1621,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$他是由以下人物招募为你效力的 $his twin.":
+				case "$He是由$his的双胞胎招募为您效力的。":
 					introText(`and since ${he} was recruited by ${his} twin...`);
 					choice({
 						get linkName() {
@@ -1690,7 +1690,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$他是由以下人物招募为你效力的 $his parent.":
+				case "$He是由$his的父母招募为您效力的。":
 					introText(`and since ${he} was recruited by ${his} parent...`);
 					choice({
 						linkName: `Use ${his} parent as an example`,
@@ -1756,7 +1756,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						},
 					});
 					break;
-				case "$他是由以下人物招募为你效力的 $his child.":
+				case "$He是由$his的孩子招募为您效力的。":
 					introText(`and since ${he} was recruited by ${his} ${getPronouns(slave2).daughter}...`);
 					choice({
 						get linkName() {
@@ -1820,7 +1820,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 					});
 					break;
 				default:
-					if (slave.origin.includes("因企图强奸一名自由人而被奴役")) {
+					if (slave.origin.includes("the attempted rape of a free woman")) {
 						introText(`and since ${he} tried to rape you...`);
 						choice({
 							linkName: `Show ${him} how a professional does it`,
@@ -2551,7 +2551,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 							if (slave.fetish === "boobs") {
 								if (slave.fetishKnown === 0) {
 									if (V.servantMilkers === 1) {
-										r.push(`You escort ${him} 到顶层公寓里安装的众多挤奶器之一，并接上 ${him} to the device, leaving ${his} restraints in place. ${He} 在你启动装置时仍在挣扎，突如其来的舒缓感让 ${him} off guard. A primal moan erupts from the bottom of ${his} 喉咙深处迸发出来，而且你们俩都明显看出 ${he}'s 在 ${himself} 的情况下仍然享受着。${He} 在剩下的 ${his} milking 时间里试图隐藏显而易见的愉悦，但失败了 ${he}'s deriving from ${his} predicament.`);
+										r.push(`You escort ${him} 到顶层公寓里安装的众多挤奶器之一，并接上 ${him} to the device, leaving ${his} restraints in place. ${He} 在你启动装置时仍在挣扎，突如其来的舒缓感让 ${him} off guard. A primal moan erupts from the bottom of ${his} 喉咙深处迸发出来，而且你们俩都明显看出 ${he}'s 在 ${himself} 的情况下仍然享受着。${He} 在剩下的 ${his} 榨取 时间里试图隐藏显而易见的愉悦，但失败了 ${he}'s deriving from ${his} predicament.`);
 										r.push(`<span class="green">${He}'s a breast fetishist!</span>`);
 										slave.fetishKnown = 1;
 									} else {
@@ -3823,7 +3823,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 											} else {
 												r.push(`你知道${he}有怀孕癖，而${his}渴望服侍怀孕的${womanP}，这证明了这一点。`);
 											}
-											r.push(`腹中的一记踢动将你从思绪中惊醒；当你伸手安抚你的${PC.pregType === 1 ? `child` : `children`}，你发现你的新奴隶 <span class="mediumaquamarine">已经对他们宠爱有加。</span> ${He}已经开始<span class="hotpink">理解${his}的地位。</span>`);
+											r.push(`腹中的一记踢动将你从思绪中惊醒；当你伸手安抚你的${PC.pregType === 1 ?`child` : `children`}，你发现你的新奴隶 <span class="mediumaquamarine">已经对他们宠爱有加。</span> ${He}已经开始<span class="hotpink">理解${his}的地位。</span>`);
 											slave.devotion += 15;
 											slave.trust += 15;
 										} else if (slave.fetish === "boobs") {
@@ -3834,7 +3834,7 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 											} else {
 												r.push(`你知道${he}有乳房癖，而${his}急于减轻一个哺乳中的${womanP}证明了这一点。`);
 											}
-											r.push(`腹中的一踢将你从思绪中惊醒；你拍了拍自己隆起的腹部，安抚着你的 ${(PC.pregType === 1) ? `child` : `children`}，你会确保给他们留些奶。${He}已经开始<span class="hotpink">理解${his}的地位</span>，甚至<span class="mediumaquamarine">开始对你建立信任</span>。`);
+											r.push(`腹中的一踢将你从思绪中惊醒；你拍了拍自己隆起的腹部，安抚着你的 ${(PC.pregType === 1) ?`child` : `children`}，你会确保给他们留些奶。${He}已经开始<span class="hotpink">理解${his}的地位</span>，甚至<span class="mediumaquamarine">开始对你建立信任</span>。`);
 											slave.devotion += 15;
 											slave.trust += 15;
 										} else {
@@ -4547,9 +4547,9 @@ App.UI.newSlaveIntro = function(slave, slave2, {tankBorn = false, momInterest = 
 						}
 						r.push(`并看到了来自工业乳品厂的直播画面。`);
 						if (canSee(slave)) {
-							r.push(`${He}目不转睛地盯着一排交错的身体，这些身体与机器紧密相拥，亲密程度远超任何恋人所能企及。温柔起伏的乳房群让${his}既着迷又恐惧，直到其中一台机器恰好在此时选择循环其使用者的肛门保湿方案。`);
+							r.push(`${He}目不转睛地盯着那一排交错的身体，它们与机器紧密缠绕，亲密程度远超任何恋人所能企及。那柔软起伏的乳房群紧紧压迫着${his}的视线，令其既着迷又恐惧，直到其中一台机器恰好在此时启动，开始循环其使用者的肛门保湿程序，冰冷的管子缓缓插入那紧闭的肛门，润滑液汩汩涌出，混合着汗水与喘息，溅湿了那被束缚的双腿。`);
 						} else if (canHear(slave)) {
-							r.push(`${He} 入迷地听着机器收集居民体液的稳定节奏。被束缚的奴隶们闷声的呻吟和哀嚎让 ${his} 既着迷又感到恐惧，直到其中一台机器恰好在此时开始为它的使用者循环肛门润滑程序。`);
+							r.push(`${He} 入迷地听着机器有条不紊地抽取居民体液的节奏。被铁链牢牢束缚的奴隶们发出闷闷的呻吟与哀嚎，让 ${his} 既着迷又恐惧地盯着他们，直到其中一台机器恰好在此时启动，开始为它的使用者进行肛门润滑的程序，冰冷的液体缓缓注入，顺着紧绷的肛门缓缓滑入，伴随着一阵剧烈的抽搐与低沉的呜咽。`);
 						} else {
 							r.push(`对于像${slave.slaveName}这样毫无意义的奴隶来说，这样的广播通常是毫无意义的，但你已经采取了预防措施来照顾这样的奴隶。墙壁屏幕连接到供暖、空调和喷淋系统，以准确复制工业奴隶乳制品工厂的氛围，因此当机器恰好在这个时候循环其占用者的肛门润滑方案时，${he}会完全沉浸在场景中。`);
 						}

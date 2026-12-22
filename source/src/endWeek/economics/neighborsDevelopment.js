@@ -9,7 +9,7 @@ App.EndWeek.neighborsDevelopment = function() {
 	let agentBonusValue = 0;
 
 	if (V.useTabs === 0) {
-		App.UI.DOM.appendNewElement("h2", el, `Arcologies in the Free City`);
+		App.UI.DOM.appendNewElement("h2", el, `自由城中的生态建筑`);
 	}
 
 	for (let i = 0; i < V.arcologies.length; i++) {
@@ -67,7 +67,7 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (agentBonusValue > 0) {
 				r.push(`<span class="prosperity inc">${He} 本周表现出色。</span>`);
 			}
-			r.push(`The arcology`);
+			r.push(`穹顶建筑`);
 		} else if (arc.government === "your trustees") {
 			r.push(`目前由<span class="mediumseagreen">你的受托人</span>管理。这座生态建筑`);
 		}
@@ -356,9 +356,9 @@ App.EndWeek.neighborsDevelopment = function() {
 			/* AI ARCOLOGY RENAMING */
 			const conflict = V.arcologies.find(a => arc.direction !== a.direction && arc.name === a.name);
 			if (conflict) {
-				arc.name = "Arcology X-" + (i < 4 ? i : i + 1);
+				arc.name = "生态穹顶 X-" + (i < 4 ? i : i + 1);
 				/* X-4 is reserved for player's arcology, so X-1 is available */
-				r.push(`It resumes its original name, <span class="bold">${arc.name},</span> since the arcology to the ${conflict.direction} of yours is also named ${conflict.name}.`);
+				r.push(`它恢复了原名 <span class="bold">${arc.name},</span>，因为位于你的生态建筑${conflict.direction}侧的那座生态建筑也叫 ${conflict.name}。`);
 			}
 		}
 
@@ -371,7 +371,7 @@ App.EndWeek.neighborsDevelopment = function() {
 				embargoer.prosperity -= embargoer.embargo * 2;
 			}
 			arc.prosperity = Math.clamp(arc.prosperity, 1, 300);
-			r.push(`${embargoer.name} targets ${arc.name} for <span class="red">economic warfare.</span>`);
+			r.push(`${embargoer.name} 目标 ${arc.name} for <span class="red">经济战争.</span>`);
 		}
 
 		/* FUTURE SOCIETY PROGRESS */
@@ -386,10 +386,10 @@ App.EndWeek.neighborsDevelopment = function() {
 				efficiency = random(-1, 2);
 				break;
 			case "an oligarchy":
-			case "your trustees":
+			case "a committee":
 				efficiency = random(-1, 3);
 				break;
-			case "an individual":
+			case "your trustees":
 				efficiency = random(-1, 5);
 				break;
 			case "your agent":
@@ -413,7 +413,7 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSSupremacist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Racial Supremacy for ${arc.FSSupremacistRace} people has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`针对${arc.FSSupremacistRace}人的种族至上主义在那里已趋于稳定并得到接受。该生态建筑已更名为`);
 						switch (arc.FSSupremacistRace) {
 							case "white":
 								arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.SupremacistWhite);
@@ -451,10 +451,10 @@ App.EndWeek.neighborsDevelopment = function() {
 							default:
 								arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.SupremacistMixedRace);
 						}
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSSupremacist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on ${arc.FSSupremacistRace} Supremacy.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>${arc.FSSupremacistRace} 统治.`);
 					arc.FSSupremacist = null;
 				}
 			}
@@ -474,7 +474,7 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSSubjugationist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Racial Subjugationism of ${arc.FSSubjugationistRace} people has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`针对${arc.FSSubjugationistRace}人的种族奴役主义在那里已趋于稳定并得到接受。该生态建筑已更名为`);
 						switch (arc.FSSubjugationistRace) {
 							case "white":
 								arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.SubjugationistWhite);
@@ -512,17 +512,17 @@ App.EndWeek.neighborsDevelopment = function() {
 							default:
 								arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.SubjugationistMixedRace);
 						}
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSSubjugationist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on ${arc.FSSubjugationistRace} Subjugationism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>${arc.FSSubjugationistRace} 服从主义.`);
 					arc.FSSubjugationist = null;
 				}
 			}
 			if (arcInfo.fsActive('FSSubjugationist')) {
 				if (V.corp.Incorporated === 1) {
 					if (V.corp.SpecRaces.includes(arc.FSSubjugationistRace)) {
-						r.push(`It's a <span class="lightgreen">good market</span> for your corporation's ${arc.FSSubjugationistRace} 奴隶，提高销量并促进社会进步。`);
+						r.push(`这是个<span class="lightgreen">好市场</span>，适合你的公司${arc.FSSubjugationistRace} 奴隶，提高销量并促进社会进步。`);
 						arc.FSSubjugationist += 1;
 						App.Corporate.earnRevenue(corpBonus, 'foreign');
 					}
@@ -535,12 +535,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSRepopulationFocus >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Repopulationism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`人口增殖主义在那里已趋于稳定并得到接受。该生态建筑已更名为`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.Repopulationist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSRepopulationFocus < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Repopulationism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>人口再殖主义。`);
 					arc.FSRepopulationFocus = null;
 				}
 			}
@@ -567,12 +567,12 @@ App.EndWeek.neighborsDevelopment = function() {
 				if (arc.FSRestart >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
 						arc.FSRestartResearch = 1;
-						r.push(`Eugenics has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`优生学已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.Eugenics);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSRestart < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Eugenics.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>优生学。`);
 					arc.FSRestart = null;
 				}
 			}
@@ -601,12 +601,12 @@ App.EndWeek.neighborsDevelopment = function() {
 				if (arc.FSGenderRadicalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
 						arc.FSGenderRadicalistResearch = 1;
-						r.push(`Gender Radicalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`性别激进主义已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.GenderRadicalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSGenderRadicalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Gender Radicalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>性别激进主义。`);
 					arc.FSGenderRadicalist = null;
 				}
 			}
@@ -638,12 +638,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSGenderFundamentalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Gender Fundamentalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`性别原教旨主义已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.GenderFundamentalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSGenderFundamentalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Gender Fundamentalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>性别原教旨主义。`);
 					arc.FSGenderFundamentalist = null;
 				}
 			}
@@ -663,12 +663,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSPaternalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Paternalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`家长主义已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.Paternalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSPaternalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Paternalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>父权主义。`);
 					arc.FSPaternalist = null;
 				}
 			}
@@ -695,12 +695,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSDegradationist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Degradationism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`堕落主义已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.Degradationist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSDegradationist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Degradationism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>退化主义。`);
 					arc.FSDegradationist = null;
 				}
 			}
@@ -729,12 +729,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSIntellectualDependency >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Intellectual Dependency has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`智力依赖已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.IntellectualDependency);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSIntellectualDependency < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Intellectual Dependency.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>智力依赖。`);
 					arc.FSIntellectualDependency = null;
 				}
 			}
@@ -758,10 +758,10 @@ App.EndWeek.neighborsDevelopment = function() {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
 						arc.FSSlaveProfessionalismResearch = 1;
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.SlaveProfessionalism);
-						r.push(`Slave Professionalism has reached stability and acceptance there. The arcology has been renamed <span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`奴隶职业主义已在那儿达到稳定并获得认可。为纪念这一时刻，生态城已被重新命名为<span class="bold">${arc.name}</span>。`);
 					}
 				} else if (arc.FSSlaveProfessionalism < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Slave Professionalism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>奴隶专业主义。`);
 					arc.FSSlaveProfessionalism = null;
 				}
 			}
@@ -800,10 +800,10 @@ App.EndWeek.neighborsDevelopment = function() {
 				if (arc.FSBodyPurist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.BodyPurist);
-						r.push(`Body Purism has reached stability and acceptance there. The arcology has been renamed <span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`身体纯洁主义已在那里达到稳定并获得认可。为纪念这一时刻，生态城已被重新命名为<span class="bold">${arc.name}</span>。`);
 					}
 				} else if (arc.FSBodyPurist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Body Purism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>身体纯洁主义。`);
 					arc.FSBodyPurist = null;
 				}
 			}
@@ -825,10 +825,10 @@ App.EndWeek.neighborsDevelopment = function() {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
 						arc.FSTransformationFetishistResearch = 1;
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.TransformationFetishist);
-						r.push(`Transformation Fetishism has reached stability and acceptance there. The arcology has been renamed <span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`改造恋物癖已在那里达到稳定并获得认可。为纪念这一时刻，生态城已被重新命名为<span class="bold">${arc.name}</span>。`);
 					}
 				} else if (arc.FSTransformationFetishist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Transformation Fetishism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>改造恋物癖。`);
 					arc.FSTransformationFetishist = null;
 				}
 			}
@@ -852,7 +852,7 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSYouthPreferentialist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Youth Preferentialism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`青年偏好主义已在那里达到稳定并获得认可。生态城已被重新命名`);
 						if (V.pedoMode === 1 || V.minimumSlaveAge < 6) {
 							arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.YouthPreferentialistLow);
 						} else if (V.minimumSlaveAge < 14) {
@@ -860,11 +860,11 @@ App.EndWeek.neighborsDevelopment = function() {
 						} else {
 							arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.YouthPreferentialist);
 						}
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 						arc.FSYouthPreferentialistResearch = 1;
 					}
 				} else if (arc.FSYouthPreferentialist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Youth Preferentialism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>青年优先主义。`);
 					arc.FSYouthPreferentialist = null;
 				}
 			}
@@ -882,12 +882,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSMaturityPreferentialist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Maturity Preferentialism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`成熟偏好主义已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.MaturityPreferentialist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSMaturityPreferentialist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Maturity Preferentialism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>成熟优先主义。`);
 					arc.FSMaturityPreferentialist = null;
 				}
 			}
@@ -907,12 +907,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSPetiteAdmiration >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Petite Admiration has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`娇小崇拜已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.PetiteAdmiration);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSPetiteAdmiration < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Petite Admiration.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>娇小崇拜。`);
 					arc.FSPetiteAdmiration = null;
 				}
 			}
@@ -934,12 +934,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSStatuesqueGlorification >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Statuesque Glorification has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`高大健美崇拜已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.StatuesqueGlorification);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSStatuesqueGlorification < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Statuesque Glorification.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对雕像式荣耀的追求。`);
 					arc.FSStatuesqueGlorification = null;
 				}
 			}
@@ -963,13 +963,13 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSSlimnessEnthusiast >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Slimness Enthusiasm has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`苗条热衷已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.SlimnessEnthusiast);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 						arc.FSSlimnessEnthusiastResearch = 1;
 					}
 				} else if (arc.FSSlimnessEnthusiast < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Slimness Enthusiasm.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对苗条热情的追求。`);
 					arc.FSSlimnessEnthusiast = null;
 				}
 			}
@@ -990,12 +990,12 @@ App.EndWeek.neighborsDevelopment = function() {
 				if (arc.FSAssetExpansionist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
 						arc.FSAssetExpansionistResearch = 1;
-						r.push(`Asset Expansionism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`资产扩张主义已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.AssetExpansionist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSAssetExpansionist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Asset Expansionism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对资产扩张主义的追求。`);
 					arc.FSAssetExpansionist = null;
 				}
 			}
@@ -1023,12 +1023,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSPastoralist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Pastoralism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`田园主义已在那里达到稳定并获得认可。生态城已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.Pastoralist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSPastoralist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Pastoralism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对田园主义的追求。`);
 					arc.FSPastoralist = null;
 				}
 			}
@@ -1050,12 +1050,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSCummunism >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Cummunism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`精共主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.Cummunism);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSCummunism < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Cummunism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对共产主义的追求。`);
 					arc.FSCummunism = null;
 				}
 			}
@@ -1083,12 +1083,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSPhysicalIdealist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Physical Idealism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`肉体理想主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.PhysicalIdealist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSPhysicalIdealist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Physical Idealism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对身体理想主义的追求。`);
 					arc.FSPhysicalIdealist = null;
 				}
 			}
@@ -1115,12 +1115,12 @@ App.EndWeek.neighborsDevelopment = function() {
 				if (arc.FSHedonisticDecadence >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
 						arc.FSHedonisticDecadenceResearch = 1;
-						r.push(`Decadent Hedonism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`堕落享乐主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.HedonisticDecadence);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSHedonisticDecadence < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Decadent Hedonism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对颓废享乐主义的追求。`);
 					arc.FSHedonisticDecadence = null;
 				}
 			}
@@ -1144,12 +1144,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSIncestFetishist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Incest Fetishism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`乱伦恋物主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.IncestFetishist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSIncestFetishist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Incest Fetishism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对乱伦癖的追求。`);
 					arc.FSIncestFetishist = null;
 				}
 			}
@@ -1169,12 +1169,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSChattelReligionist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Chattel Religionism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`畜奴宗教主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.ChattelReligionist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSChattelReligionist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Chattel Religionism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对动产宗教主义的信仰。`);
 					arc.FSChattelReligionist = null;
 				}
 			}
@@ -1198,12 +1198,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSRomanRevivalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Roman Revivalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`罗马复兴主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.RomanRevivalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSRomanRevivalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Roman Revivalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>对罗马复兴主义的信仰。`);
 					arc.FSRomanRevivalist = null;
 				}
 			}
@@ -1221,12 +1221,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSNeoImperialist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Neo-Imperialism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`新帝国主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.NeoImperialist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSNeoImperialist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Neo-Imperialism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>对新帝国主义的信仰。`);
 					arc.FSNeoImperialist = null;
 				}
 			}
@@ -1244,12 +1244,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSAztecRevivalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Aztec Revivalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`阿兹特克复兴主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.AztecRevivalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSAztecRevivalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Aztec Revivalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>对阿兹特克复兴主义的信仰。`);
 					arc.FSAztecRevivalist = null;
 				}
 			}
@@ -1267,12 +1267,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSEgyptianRevivalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Egyptian Revivalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`埃及复兴主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.EgyptianRevivalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSEgyptianRevivalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Egyptian Revivalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>对埃及复兴主义的信仰。`);
 					arc.FSEgyptianRevivalist = null;
 				}
 			}
@@ -1290,12 +1290,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSEdoRevivalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Edo Revivalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`江户复兴主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.EdoRevivalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSEdoRevivalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Edo Revivalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>对江户复兴主义的信仰。`);
 					arc.FSEdoRevivalist = null;
 				}
 			}
@@ -1313,12 +1313,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSArabianRevivalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Arabian Revivalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`阿拉伯复兴主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.ArabianRevivalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSArabianRevivalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Arabian Revivalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>对阿拉伯复兴主义的信仰。`);
 					arc.FSArabianRevivalist = null;
 				}
 			}
@@ -1340,12 +1340,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSChineseRevivalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Chinese Revivalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`中华复兴主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.ChineseRevivalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSChineseRevivalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Chinese Revivalism.`);
+					r.push(`${arc.name} <span class="cyan">已放弃</span>对中国复兴主义的信仰。`);
 					arc.FSChineseRevivalist = null;
 				}
 			}
@@ -1363,12 +1363,12 @@ App.EndWeek.neighborsDevelopment = function() {
 			if (arc.direction !== 0) {
 				if (arc.FSAntebellumRevivalist >= V.FSLockinLevel) {
 					if ((arc.name.indexOf("Arcology") !== -1) && (random(0, 2) === 0)) {
-						r.push(`Antebellum Revivalism has reached stability and acceptance there. The arcology has been renamed`);
+						r.push(`战前复兴主义已在那里趋于稳定并获得认可。生态建筑已被重新命名`);
 						arc.name = App.Neighbor.getUnusedName(App.Data.ArcologyNames.AntebellumRevivalist);
-						r.push(`<span class="bold">${arc.name}</span> to mark the occasion.`);
+						r.push(`<span class="bold">${arc.name}</span>以纪念这一时刻.`);
 					}
 				} else if (arc.FSAntebellumRevivalist < 0) {
-					r.push(`${arc.name} <span class="cyan">has given up</span> on Antebellum Revivalism.`);
+					r.push(`${arc.name}<span class="cyan">已放弃</span>对南北复兴主义的追求。`);
 					arc.FSAntebellumRevivalist = null;
 				}
 			}
@@ -1427,9 +1427,9 @@ App.EndWeek.neighborsDevelopment = function() {
 								alignment += 1;
 							}
 							if (sharedFS === "FSSubjugationist") {
-								helping.push("racially aligned Subjugationism");
+								helping.push("种族导向的征服主义");
 							} else if (sharedFS === "FSSupremacist") {
-								helping.push("racially aligned Supremacism");
+								helping.push("种族导向的优越主义");
 							} else {
 								helping.push(FutureSocieties.displayName(sharedFS));
 							}
@@ -1440,17 +1440,17 @@ App.EndWeek.neighborsDevelopment = function() {
 						if (arcFS !== "FSNull" && arc2[arc2FS] > 60) {
 							arc[arcFS] -= Math.trunc((arc2[arc2FS] - 60) / 4) + appliedInfluenceBonus;
 							if (arcFS === "FSSubjugationist" && arc2FS === "FSSupremacist") {
-								attacking.push("opposing Subjugationism");
+								attacking.push("反对征服主义");
 							} else if (arcFS === "FSSupremacist" && arc2FS === "FSSubjugationist") {
-								attacking.push("opposing Supremacism");
+								attacking.push("反对优越主义");
 							} else if (arcFS === "FSSubjugationist" && arc2FS === "FSSubjugationist") {
-								attacking.push("incompatible Subjugationism");
+								attacking.push("不兼容的臣服主义");
 							} else if (arcFS === "FSSupremacist" && arc2FS === "FSSupremacist") {
-								attacking.push("incompatible Supremacism");
+								attacking.push("不兼容的优越主义");
 							} else if (arcFS.includes("Revivalism")) {
-								attacking.push("incompatible Revivalism");
+								attacking.push("不兼容的复兴主义");
 							} else if (arcFS.includes("Imperialism")) {
-								attacking.push("incompatible Imperialism");
+								attacking.push("不兼容的帝国主义");
 							} else {
 								attacking.push(FutureSocieties.displayName(arcFS));
 							}
@@ -1460,11 +1460,11 @@ App.EndWeek.neighborsDevelopment = function() {
 					if (helping.length === 0 && attacking.length === 0) {
 						r.push(`<span class="bold">${arc2.name}</span> 试图对其施加影响，但没有显著效果。`);
 					} else if (helping.length === 0) {
-						r.push(`<span class="bold">${arc2.name}</span>'s mature culture influences ${arc.name}, attacking its ${toSentence(attacking)}.`);
+						r.push(`<span class="bold">${arc2.name}</span>的成熟文化影响着${arc.name}，并攻击其${toSentence(attacking)}。`);
 					} else if (attacking.length === 0) {
-						r.push(`<span class="bold">${arc2.name}</span>'s mature culture influences ${arc.name}, helping to advance its ${toSentence(helping)}.`);
+						r.push(`<span class="bold">${arc2.name}</span>的成熟文化影响着${arc.name}，有助于推进其${toSentence(helping)}。`);
 					} else {
-						r.push(`<span class="bold">${arc2.name}</span>'s mature culture influences ${arc.name}, helping to advance its ${toSentence(helping)}, while attacking its ${toSentence(attacking)}.`);
+						r.push(`<span class="bold">${arc2.name}</span>的成熟文化影响着${arc.name}，有助于推进其${toSentence(helping)}，同时攻击其${toSentence(attacking)}。`);
 					}
 
 					if (appliedInfluenceBonus > 0) {
@@ -1526,17 +1526,17 @@ App.EndWeek.neighborsDevelopment = function() {
 			prisoners = Math.trunc(V.peacekeepers.attitude / 10) + random(0, 10);
 			r.push(`将军 ${V.peacekeepers.generalName}'s little empire near the arcology`);
 			if (V.peacekeepers.attitude >= 100) {
-				r.push(`offers ${prisoners} menial slaves as tribute; 将该地区作为公开的附庸国 <span class="green">improves your reputation.</span>`);
+				r.push(`提供 ${prisoners} menial slaves as tribute; 将该地区作为公开的附庸国 <span class="green">improves your reputation.</span>`);
 				V.peacekeepers.attitude = 100;
 				repX(100, "peacekeepers");
 			} else {
-				r.push(`delivers ${prisoners} 作为对你过去支持的回报，将卑贱的奴隶献给你。`);
+				r.push(`递出${prisoners} 作为对你过去支持的回报，将卑贱的奴隶献给你。`);
 			}
 			V.menials += prisoners;
 		} else if (V.peacekeepers.strength < 0) {
-			r.push(`<span class="yellow">The peacekeeping force led by General ${V.peacekeepers.generalName} 在自由城市附近动荡地区的驻军已被撤走。</span>`);
+			r.push(`<span class="yellow">由将军领导的维和部队${V.peacekeepers.generalName}自由城市附近动荡地区的驻军已被撤走。</span>`);
 			if (V.peacekeepers.undermining) {
-				r.push(`Your misinformation campaign against it in the old world media was successful. Before long, everyone in the Free City is confident that you're somehow responsible, <span class="green">greatly improving your reputation.</span>`);
+				r.push(`你在旧世界媒体上针对它的虚假信息宣传取得了成功。不久之后，自由城里的每个人都确信你在某种程度上负有责任，<span class="green">这大大提升了你的声誉。</span>`);
 				repX(2000, "peacekeepers");
 			} else {
 				r.push(`代价最终太高了。旧世界国家能够挥霍数十亿用于军事冒险的时代已经一去不复返，而且不会再回来。`);
@@ -1545,7 +1545,7 @@ App.EndWeek.neighborsDevelopment = function() {
 		} else {
 			r.push(`有一支由将军率领的维和部队 ${V.peacekeepers.generalName} 在自由市附近的动荡地区。`);
 			if (V.peacekeepers.undermining) {
-				r.push(`You're paying for a media misinformation campaign in the old world country that sent him. It`);
+				r.push(`你在出资，在那个派他来的旧世界国家开展媒体虚假信息宣传活动。它`);
 				V.peacekeepers.strength -= V.peacekeepers.undermining / 10000;
 				if (V.peacekeepers.strength < 10) {
 					r.push(`has had a significant impact; 该国两大主要政党之一现在主张撤走维和部队。`);
@@ -1570,37 +1570,37 @@ App.EndWeek.neighborsDevelopment = function() {
 		let r = [];
 		const {heU, girlU} = getNonlocalPronouns(0).appendSuffix('U');
 
-		r.push(`<span class="bold">${arc.name},</span> your`);
+		r.push(`<span class="bold">${arc.name},</span>你的`);
 		if (arc.direction === 0) {
 			r.push(`arcology,`);
 		} else {
-			r.push(`neighbor to the ${arc.direction},`);
+			r.push(`与${arc.direction}为邻，`);
 		}
-		r.push(`is prosperous enough that`);
+		r.push(`其繁荣程度足以`);
 		switch (arc.government) {
 			case "elected officials":
-				r.push(`its elected officials consider`);
+				r.push(`其当选官员认为`);
 				break;
 			case "a committee":
-				r.push(`the committee that controls it considers`);
+				r.push(`控制它的委员会认为`);
 				break;
 			case "an oligarchy":
-			case "your trustees":
-				r.push(`its leading citizens consider`);
+			case "a committee":
+				r.push(`其主要市民认为`);
 				break;
-			case "an individual":
-				r.push(`its owner and its citizens consider`);
+			case "your trustees":
+				r.push(`它的主人和公民认为`);
 				break;
 			case "your agent":
-				r.push(`<span class="deeppink">your agent</span> and its citizens consider`);
+				r.push(`<span class="deeppink">你的代理人</span>及其公民认为`);
 				break;
 			case "a corporation":
-				r.push(`its board of directors considers`);
+				r.push(`其董事会认为`);
 				break;
 			default:
-				r.push(`its citizens consider`);
+				r.push(`其市民认为`);
 		}
-		r.push(`societal development.`);
+		r.push(`社会发展。`);
 
 		const validFSes = FutureSocieties.validAdoptions(i);
 
@@ -1629,20 +1629,20 @@ App.EndWeek.neighborsDevelopment = function() {
 				if (arc.government === "an individual") {
 					if (!V.rival.FS.adopted) {
 						V.rival.FS.adopted = 1;
-						const desc = "Its owner is";
+						const desc = "其所有者是";
 						switch (V.rival.FS.name) {
 							case "Racial Subjugationism":
-								r.push(`${desc} 执迷于相信……的优越性 ${V.arcologies[0].FSSubjugationistRace} race, leading the arcology to <span class="yellow">adopt ${V.arcologies[0].FSSubjugationistRace} Supremacy.</span>`);
+								r.push(`${desc} 执迷于相信……的优越性 ${V.arcologies[0].FSSubjugationistRace}种族，引导生态建筑<span class="yellow">采纳${V.arcologies[0].FSSubjugationistRace}至高无上。</span>`);
 								adoptRivalFS("FSSupremacist");
 								arc.FSSupremacistRace = V.arcologies[0].FSSubjugationistRace;
 								return;
 							case "Racial Supremacism":
-								r.push(`${desc} preoccupied by a racial animus towards ${V.arcologies[0].FSSupremacistRace} people, leaving the arcology to <span class="yellow">adopt ${V.arcologies[0].FSSupremacistRace} Subjugation.</span>`);
+								r.push(`${desc}因对${V.arcologies[0].FSSupremacistRace}因对人类种族敌意而心神不宁，使这座生态建筑<span class="yellow">采纳了${V.arcologies[0].FSSupremacistRace}征服。</span>`);
 								adoptRivalFS("FSSubjugationist");
 								arc.FSSubjugationistRace = V.arcologies[0].FSSupremacistRace;
 								return;
 							case "Repopulation Focus":
-								r.push(`${desc} 执迷于以本社会精英阶层为基础构建新社会，致使这座生态建筑走向 <span class="yellow">adopt Eugenics.</span>`);
+								r.push(`${desc}沉迷于以本社会精英阶层为基础构建新社会，致使这座生态建筑走向 <span class="yellow">采纳优生学.</span>`);
 								adoptRivalFS("FSRestart");
 								return;
 							case "Eugenics":
@@ -1697,7 +1697,7 @@ App.EndWeek.neighborsDevelopment = function() {
 								r.push(`${desc} 迷恋比自己矮小的人，导致方舟城 <span class="yellow">adopt Petite Admiration.</span>`);
 								adoptRivalFS("FSPetiteAdmiration");
 								return;
-							case "Slimness Enthusiasm":
+							case "Petite Admiration":
 								r.push(`${desc} 痴迷于胸部，越大越好，导致方舟城 <span class="yellow">adopt Asset Expansionism.</span>`);
 								adoptRivalFS("FSAssetExpansionist");
 								return;
@@ -1710,62 +1710,62 @@ App.EndWeek.neighborsDevelopment = function() {
 								adoptRivalFS("FSCummunism");
 								return;
 							case "Cummunism":
-								r.push(`${desc} 沉迷于直接从乳头吮吸母乳，导致弧光城 <span class="yellow">adopt Pastoralism.</span>`);
+								r.push(`${desc}沉迷于直接从乳头吮吸母乳，导致弧光城 <span class="yellow">采用牧业主义.</span>`);
 								adoptRivalFS("FSPastoralist");
 								return;
-							case "Hedonistic Decadence":
-								r.push(`${desc} 热衷于泡在健身房里，导致弧光城 <span class="yellow">adopt Physical Idealism.</span>`);
+							case "Degradationism":
+								r.push(`${desc}热衷于泡在健身房里，导致弧光城 <span class="yellow">采用身体理想主义.</span>`);
 								adoptRivalFS("FSPhysicalIdealist");
 								return;
 							case "Physical Idealism":
-								r.push(`${desc} 沉溺于快感，导致弧光城 <span class="yellow">adopt Decadent Hedonism.</span>`);
+								r.push(`${desc}沉溺于快感，导致弧光城 <span class="yellow">采用腐化享乐主义.</span>`);
 								adoptRivalFS("FSHedonisticDecadence");
 								return;
 							case "Chattel Religionism":
-								r.push(`${desc} open minded, leading the arcology to <span class="yellow">permit cultural freedom.</span>`);
+								r.push(`${desc}思想开明，引领着弧城走向<span class="yellow">允许文化自由。</span>`);
 								adoptRivalFS("FSNull");
 								return;
 							case "Multiculturalism":
-								r.push(`${desc} 笃信宗教，并有意进行改革，导致弧光城 <span class="yellow">adopt Chattel Religionism.</span>`);
+								r.push(`${desc}笃信宗教，并有意进行改革，导致弧光城 <span class="yellow">采用物役宗教主义.</span>`);
 								adoptRivalFS("FSChattelReligionist");
 								return;
 							case "Roman Revivalism":
-								r.push(`${desc} 着迷于阿兹特克古代历史，导致弧光城 <span class="yellow">adopt Aztec Revivalism.</span>`);
+								r.push(`${desc}着迷于阿兹特克古代历史，导致弧光城 <span class="yellow">采用阿兹特克复兴主义.</span>`);
 								adoptRivalFS("FSAztecRevivalist");
 								return;
 							case "Neo-Imperialism":
-							case "Egyptian Revivalism":
-								r.push(`${desc} 着迷于阿拉伯浪漫主义，引领生态建筑走向 <span class="yellow">adopt Arabian Revivalism.</span>`);
+							case "Revivalism":
+								r.push(`${desc}着迷于阿拉伯浪漫主义，引领生态建筑走向 <span class="yellow">采用阿拉伯复兴主义.</span>`);
 								adoptRivalFS("FSArabianRevivalist");
 								return;
 							case "Edo Revivalism":
-								r.push(`${desc} 着迷于中国历史的悠久长卷，引领生态建筑走向 <span class="yellow">adopt Chinese Revivalism.</span>`);
+								r.push(`${desc}着迷于中国历史的悠久长卷，引领生态建筑走向 <span class="yellow">采用中国复兴主义.</span>`);
 								adoptRivalFS("FSChineseRevivalist");
 								return;
 							case "Arabian Revivalism":
-								r.push(`${desc} 着迷于古埃及历史，引领生态建筑走向 <span class="yellow">adopt Egyptian Revivalism.</span>`);
+								r.push(`${desc}着迷于古埃及历史，引领生态建筑走向 <span class="yellow">采用埃及复兴主义.</span>`);
 								adoptRivalFS("FSEgyptianRevivalist");
 								return;
 							case "Chinese Revivalism":
-								r.push(`${desc} 着迷于日本历史，引领生态建筑走向 <span class="yellow">adopt Edo Revivalism.</span>`);
+								r.push(`${desc} 着迷于日本历史，引领生态建筑走向 <span class="yellow">采用江户复兴主义.</span>`);
 								adoptRivalFS("FSEdoRevivalist");
 								return;
 							case "Aztec Revivalism":
-								r.push(`${desc} 着迷于古罗马历史，引领生态建筑走向 <span class="yellow">adopt Roman Revivalism.</span>`);
+								r.push(`${desc} 着迷于古罗马历史，引领生态建筑走向 <span class="yellow">采用罗马复兴主义.</span>`);
 								adoptRivalFS("FSRomanRevivalist");
 								return;
 							case "Antebellum Revivalism":
-								r.push(`${desc} 着迷于阿兹特克古代历史，导致弧光城 <span class="yellow">adopt Aztec Revivalism.</span>`);
+								r.push(`${desc}着迷于阿兹特克古代历史，导致弧光城 <span class="yellow">采用阿兹特克复兴主义.</span>`);
 								adoptRivalFS("FSAztecRevivalist");
 								return;
 							default:
 								delete V.rival.FS.adopted;
 						}
 					} else { // RIVAL ADOPTION
-						let desc = "Its owner is";
+						let desc = "其所有者是";
 						if (V.arcologies[0].FSSubjugationist > random(5, 60)) {
 							if (validFSes.includes("FSSupremacist") && (!FutureSocieties.isActive('FSSubjugationist', arc)) || (arc.FSSubjugationistRace !== V.arcologies[0].FSSubjugationistRace)) {
-								r.push(`${desc} 执迷于相信……的优越性 ${V.arcologies[0].FSSubjugationistRace} race, leading the arcology to <span class="yellow">adopt ${V.arcologies[0].FSSubjugationistRace} Supremacy.</span>`);
+								r.push(`${desc} 执迷于相信……的优越性 ${V.arcologies[0].FSSubjugationistRace}种族，引导生态建筑<span class="yellow">采纳${V.arcologies[0].FSSubjugationistRace}至高无上。</span>`);
 								arc.FSSupremacist = 5;
 								arc.FSSupremacistRace = V.arcologies[0].FSSubjugationistRace;
 								return;
@@ -1773,7 +1773,7 @@ App.EndWeek.neighborsDevelopment = function() {
 						}
 						if (V.arcologies[0].FSSupremacist > random(5, 60)) {
 							if ((validFSes.includes("FSSubjugationist") && (!FutureSocieties.isActive('FSSupremacist', arc)) || (arc.FSSupremacistRace !== V.arcologies[0].FSSupremacistRace))) {
-								r.push(`${desc} preoccupied by a racial animus towards ${V.arcologies[0].FSSupremacistRace} people, leading the arcology to <span class="yellow">adopt ${V.arcologies[0].FSSupremacistRace} Subjugation.</span>`);
+								r.push(`${desc} 被种族偏见所困扰${V.arcologies[0].FSSupremacistRace} 人，带领生态建筑走向 <span class="yellow">采用${V.arcologies[0].FSSupremacistRace} 压迫.</span>`);
 								arc.FSSubjugationist = 5;
 								arc.FSSubjugationistRace = V.arcologies[0].FSSupremacistRace;
 								return;
@@ -1787,7 +1787,7 @@ App.EndWeek.neighborsDevelopment = function() {
 							}
 						} else if (V.arcologies[0].FSRepopulationFocus > random(5, 60)) {
 							if (validFSes.includes("FSRestart")) {
-								r.push(`${desc} 痴迷于创建一个更美好的新社会，带领生态建筑走向 <span class="yellow">adopt Eugenics.</span>`);
+								r.push(`${desc} 痴迷于创建一个更美好的新社会，带领生态建筑走向 <span class="yellow">采用优生学.</span>`);
 								arc.FSRestart = 5;
 								return;
 							}
@@ -1859,7 +1859,7 @@ App.EndWeek.neighborsDevelopment = function() {
 						}
 						if (V.arcologies[0].FSPetiteAdmiration > random(5, 60)) {
 							if (validFSes.includes("FSStatuesqueGlorification")) {
-								r.push(`${desc} 坚信高大即美丽，带领生态建筑走向 <span class="yellow">adopt Statuesque Glorification.</span>`);
+								r.push(`${desc} 坚信高大即美丽，带领生态建筑走向 <span class="yellow">采用雕像式荣耀.</span>`);
 								arc.FSStatuesqueGlorification = 5;
 								return;
 							}
@@ -1885,7 +1885,7 @@ App.EndWeek.neighborsDevelopment = function() {
 						}
 						if (V.arcologies[0].FSPastoralist > random(5, 60)) {
 							if (validFSes.includes("FSPastoralist")) {
-								r.push(`${desc} 沉迷于直接从乳头吮吸母乳，导致弧光城 <span class="yellow">adopt Pastoralism.</span>`);
+								r.push(`${desc}沉迷于直接从乳头吮吸母乳，导致弧光城 <span class="yellow">采用牧业主义.</span>`);
 								arc.FSPastoralist = 5;
 								return;
 							}
@@ -1898,50 +1898,50 @@ App.EndWeek.neighborsDevelopment = function() {
 						}
 						if (V.arcologies[0].FSPhysicalIdealist > random(5, 60)) {
 							if (validFSes.includes("FSPhysicalIdealist")) {
-								r.push(`${desc} 相当热衷于在健身房锻炼，带领生态建筑走向 <span class="yellow">adopt Physical Idealism.</span>`);
+								r.push(`${desc} 相当热衷于在健身房锻炼，带领生态建筑走向 <span class="yellow">采用身体理想主义.</span>`);
 								arc.FSPhysicalIdealist = 5;
 								return;
 							}
 						} else if (V.arcologies[0].FSHedonisticDecadence > random(5, 60)) {
 							if (validFSes.includes("FSHedonisticDecadence")) {
-								r.push(`${desc} 相当热衷于放纵每一个突发奇想，带领生态建筑走向 <span class="yellow">adopt Decadent Hedonism.</span>`);
+								r.push(`${desc} 相当热衷于放纵每一个突发奇想，带领生态建筑走向 <span class="yellow">采用腐化享乐主义.</span>`);
 								arc.FSHedonisticDecadence = 5;
 								return;
 							}
 						}
 						if (V.arcologies[0].FSRomanRevivalist > random(5, 60) || V.arcologies[0].FSAntebellumRevivalist > random(5, 60)) {
 							if (validFSes.includes("FSAztecRevivalist")) {
-								r.push(`${desc} 着迷于阿兹特克古代历史，导致弧光城 <span class="yellow">adopt Aztec Revivalism.</span>`);
+								r.push(`${desc}着迷于阿兹特克古代历史，导致弧光城 <span class="yellow">采用阿兹特克复兴主义.</span>`);
 								arc.FSAztecRevivalist = 5;
 								return;
 							}
 						} else if (V.arcologies[0].FSAztecRevivalist > random(5, 60)) {
 							if (validFSes.includes("FSRomanRevivalist")) {
-								r.push(`${desc} 着迷于古罗马历史，引领生态建筑走向 <span class="yellow">adopt Roman Revivalism.</span>`);
+								r.push(`${desc} 着迷于古罗马历史，引领生态建筑走向 <span class="yellow">采用罗马复兴主义.</span>`);
 								arc.FSRomanRevivalist = 5;
 								return;
 							}
 						} else if (V.arcologies[0].FSEgyptianRevivalist > random(5, 60) || V.arcologies[0].FSNeoImperialist > random(5, 60)) {
 							if (validFSes.includes("FSArabianRevivalist")) {
-								r.push(`${desc} 着迷于阿拉伯浪漫主义，引领生态建筑走向 <span class="yellow">adopt Arabian Revivalism.</span>`);
+								r.push(`${desc}着迷于阿拉伯浪漫主义，引领生态建筑走向 <span class="yellow">采用阿拉伯复兴主义.</span>`);
 								arc.FSArabianRevivalist = 5;
 								return;
 							}
 						} else if (V.arcologies[0].FSEdoRevivalist > random(5, 60)) {
 							if (validFSes.includes("FSChineseRevivalist")) {
-								r.push(`${desc} 着迷于中国历史的悠久长卷，引领生态建筑走向 <span class="yellow">adopt Chinese Revivalism.</span>`);
+								r.push(`${desc}着迷于中国历史的悠久长卷，引领生态建筑走向 <span class="yellow">采用中国复兴主义.</span>`);
 								arc.FSChineseRevivalist = 5;
 								return;
 							}
 						} else if (V.arcologies[0].FSArabianRevivalist > random(5, 60)) {
 							if (validFSes.includes("FSEgyptianRevivalist")) {
-								r.push(`${desc} 着迷于古埃及历史，引领生态建筑走向 <span class="yellow">adopt Egyptian Revivalism.</span>`);
+								r.push(`${desc}着迷于古埃及历史，引领生态建筑走向 <span class="yellow">采用埃及复兴主义.</span>`);
 								arc.FSEgyptianRevivalist = 5;
 								return;
 							}
 						} else if (V.arcologies[0].FSChineseRevivalist > random(5, 60)) {
 							if (validFSes.includes("FSEdoRevivalist")) {
-								r.push(`${desc} 着迷于日本历史，引领生态建筑走向 <span class="yellow">adopt Edo Revivalism.</span>`);
+								r.push(`${desc} 着迷于日本历史，引领生态建筑走向 <span class="yellow">采用江户复兴主义.</span>`);
 								arc.FSEdoRevivalist = 5;
 								return;
 							}
@@ -1958,116 +1958,116 @@ App.EndWeek.neighborsDevelopment = function() {
 				const candidates = [];
 
 				if (leader.fetish === Fetish.PREGNANCY && V.seePreg === 1) {
-					candidates.push({fs: "FSRepopulationFocus", msg: `since as a pregnancy fetishist, ${he} 迫不及待想看到女性人口的肚腹因孕育生命而隆起。`});
+					candidates.push({fs: "FSRepopulationFocus", msg: `由于作为妊娠癖者，${he} 迫不及待想看到女性人口的肚腹因孕育生命而隆起。`});
 				}
 				if ((leader.preg < -1 || (leader.ovaries === 0 && leader.mpreg !== 1)) && leader.genes === GenderGenes.FEMALE) {
-					candidates.push({fs: "FSRestart", msg: `since if no-one can get pregnant, ${he} won't be alone.`});
+					candidates.push({fs: "FSRestart", msg: `因为如果没人能怀孕，${he}就不会孤单了。`});
 				}
 				if (leader.dick > 0) {
-					candidates.push({fs: "FSGenderRadicalist", msg: `since ${he}'是一个活生生的、摇摆不定的支持扶她的论据。`});
+					candidates.push({fs: "FSGenderRadicalist", msg: `自从 ${he}'是一个活生生的、摇摆不定的支持扶她的论据。`});
 				}
 				if (leader.pregKnown === 1 || leader.bellyPreg > 1500) {
-					candidates.push({fs: "FSGenderFundamentalist", msg: `因为其公民通过怀孕找到领导 ${woman} fascinating.`});
+					candidates.push({fs: "FSGenderFundamentalist", msg: `因为其公民通过怀孕找到领导 ${woman}迷人的。`});
 				}
 				if (leader.behavioralQuirk === BehavioralQuirk.ADVOCATE) {
-					candidates.push({fs: "FSPaternalist", msg: `since as an advocate for slavery, ${he} believes in its benefits.`});
+					candidates.push({fs: "FSPaternalist", msg: `因为作为奴隶制的拥护者，${he} 相信它的好处。`});
 				}
 				if (leader.fetish === Fetish.SADIST) {
-					candidates.push({fs: "FSDegradationist", msg: `since as a sexual sadist, ${he}'对领导一个为此喝彩的社会感到兴奋 ${his} cruelest impulses.`});
+					candidates.push({fs: "FSDegradationist", msg: `由于作为性施虐狂，${he}'对领导一个为此喝彩的社会感到兴奋 ${his}最残酷的冲动。`});
 				}
 				if (leader.intelligence + leader.intelligenceImplant >= 120) {
 					if (leader.skill.penetrative + leader.skill.vaginal + leader.skill.oral + leader.skill.anal + leader.skill.whoring + leader.skill.entertainment >= 400) {
-						candidates.push({fs: "FSSlaveProfessionalism", msg: `since ${he} 希望生产出你能引以为傲的奴隶。`});
+						candidates.push({fs: "FSSlaveProfessionalism", msg: `自从 ${he} 希望生产出你能引以为傲的奴隶。`});
 					}
 					if (leader.behavioralFlaw === BehavioralFlaw.ARROGANT) {
-						candidates.push({fs: "FSIntellectualDependency", msg: `since, due to ${his} 自身的不安全感，需要经常被安抚 ${he} is smarter than the masses.`});
+						candidates.push({fs: "FSIntellectualDependency", msg: `由于，鉴于${his} 自身的不安全感，需要经常被安抚 ${he}比大众更聪明。`});
 					}
 					if (leader.behavioralQuirk === BehavioralQuirk.INSECURE) {
-						candidates.push({fs: "FSIntellectualDependency", msg: `since ${he} 绝对需要感觉自己智力上优于 ${his} chattel.`});
+						candidates.push({fs: "FSIntellectualDependency", msg: `自从 ${he} 绝对需要感觉自己智力上优于 ${his} 物品。`});
 					}
 				}
 				if (leader.chem > 50) {
-					candidates.push({fs: "FSBodyPurist", msg: `since ${he} 深知长期药物损害是什么滋味，不愿让任何奴隶再经历一次。`});
+					candidates.push({fs: "FSBodyPurist", msg: `自从 ${he} 深知长期药物损害是什么滋味，不愿让任何奴隶再经历一次。`});
 				}
 				if (leader.boobsImplant > 1000) {
 					candidates.push({fs: "FSTransformationFetishist", msg: `出于一种变态的欲望，想让所有奴隶都装上如……那样巨大的植入物 ${hers}.`});
 				}
 				if (leader.actualAge <= 25) {
-					candidates.push({fs: "FSYouthPreferentialist", msg: `to buttress acceptance of ${his} own young age.`});
+					candidates.push({fs: "FSYouthPreferentialist", msg: `以巩固对${his}自身年幼年龄的接受。`});
 				}
 				if (leader.actualAge > 35) {
-					candidates.push({fs: "FSMaturityPreferentialist", msg: `since ${he} 对宣扬熟女很性感这一观念有着某种个人兴趣。`});
+					candidates.push({fs: "FSMaturityPreferentialist", msg: `自从 ${he} 对宣扬熟女很性感这一观念有着某种个人兴趣。`});
 				}
 				if (leader.behavioralQuirk === BehavioralQuirk.INSECURE || leader.behavioralFlaw === BehavioralFlaw.ANOREXIC) {
-					candidates.push({fs: "FSSlimnessEnthusiast", msg: `since ${his} history of anorexia has deeply impacted ${his} idea of beauty.`});
+					candidates.push({fs: "FSSlimnessEnthusiast", msg: `因为${his}的厌食症病史深深影响了${his}对美的看法。`});
 				}
 				if (leader.fetish === Fetish.BOOBS) {
-					candidates.push({fs: "FSAssetExpansionist", msg: `since ${he}'除了是个单纯的胸部恋物癖之外，还是个胸部膨胀恋物癖。`});
+					candidates.push({fs: "FSAssetExpansionist", msg: `自从 ${he}'除了是个单纯的胸部恋物癖之外，还是个胸部膨胀恋物癖。`});
 				}
 				if (leader.sexualQuirk === SexualQuirk.SIZEQUEEN && leader.vagina > 3) {
-					candidates.push({fs: "FSAssetExpansionist", msg: `since ${he}'对巨根极为挑剔，一心想找到一根足够大的来插进去 ${him} to ${his} very limit.`});
+					candidates.push({fs: "FSAssetExpansionist", msg: `自从 ${he}'对巨根极为挑剔，一心想找到一根足够大的来插进去 ${him} to ${his} 极限。`});
 				}
 				if (leader.fetish === Fetish.CUMSLUT) {
-					candidates.push({fs: "FSCummunism", msg: `since ${he} 已经爱上了大口吞下大量浓稠的精液。`});
+					candidates.push({fs: "FSCummunism", msg: `自从 ${he} 已经爱上了大口吞下大量浓稠的精液。`});
 				}
 				if (leader.fetish === Fetish.BOOBS) {
-					candidates.push({fs: "FSPastoralist", msg: `since ${he} 喜欢乳房，也钟爱吮吸它们。`});
+					candidates.push({fs: "FSPastoralist", msg: `自从 ${he} 喜欢乳房，也钟爱吮吸它们。`});
 				}
 				if (leader.behavioralQuirk === BehavioralQuirk.FITNESS) {
-					candidates.push({fs: "FSPhysicalIdealist", msg: `since ${he}'s a fitness fanatic ${himself}.`});
+					candidates.push({fs: "FSPhysicalIdealist", msg: `自从${he}是个健身狂热者${himself}。`});
 				}
 				if (leader.behavioralFlaw === BehavioralFlaw.GLUTTONOUS) {
-					candidates.push({fs: "FSHedonisticDecadence", msg: `since ${he} already loves over-eating.`});
+					candidates.push({fs: "FSHedonisticDecadence", msg: `自从${he}已经喜欢暴饮暴食。`});
 				}
 				if (leader.fetish !== Fetish.NONE && leader.fetishStrength >= 100) {
-					candidates.push({fs: "FSHedonisticDecadence", msg: `since ${he} seeks to satisfy ${his} powerful fetish.`});
+					candidates.push({fs: "FSHedonisticDecadence", msg: `因为${he}想要满足${his}强烈的恋物癖。`});
 				}
 				if (leader.height >= 200) {
-					candidates.push({fs: "FSStatuesqueGlorification", msg: `since ${he} 厌倦了作为生态建筑中最高的人之一。`});
+					candidates.push({fs: "FSStatuesqueGlorification", msg: `自从 ${he} 厌倦了作为生态建筑中最高的人之一。`});
 				}
 				if (leader.height >= 170 && leader.fetish === Fetish.DOM) {
 					candidates.push({fs: "FSPetiteAdmiration", msg: `因为支配比自己小得多的人要容易得多。`});
 				}
 				if (leader.height < 160 && leader.fetish !== Fetish.SUBMISSIVE) {
-					candidates.push({fs: "FSPetiteAdmiration", msg: `since ${he} doesn't like ${his} subordinates towering over ${him}.`});
+					candidates.push({fs: "FSPetiteAdmiration", msg: `因为${he}不喜欢${his}的下属个子高过${him}。`});
 				}
 				const lover = getSlave(leader.relationshipTarget);
 				if (lover && areRelated(leader, lover) && V.seeIncest === 1) {
 					if ((leader.behavioralQuirk === BehavioralQuirk.SINFUL || leader.sexualQuirk === SexualQuirk.PERVERT)) {
-						candidates.push({fs: "FSIncestFetishist", msg: `to share the love and joy ${he} holds with ${his} ${relativeTerm(leader, lover)}.`});
+						candidates.push({fs: "FSIncestFetishist", msg: `与${his} ${relativeTerm(leader, lover)}分享${he}所怀有的爱与喜悦。`});
 					}
 					if (lover.assignment === Job.AGENTPARTNER && leader.relationship > 3) {
-						candidates.push({fs: "FSEgyptianRevivalist", msg: `since ${he}'s已经是一段光辉灿烂的乱伦关系的一部分。`});
+						candidates.push({fs: "FSEgyptianRevivalist", msg: `自从 ${he}'s已经是一段光辉灿烂的乱伦关系的一部分。`});
 					}
 				}
 				if (leader.behavioralFlaw === BehavioralFlaw.DEVOUT) {
-					candidates.push({fs: "FSChattelReligionist", msg: `to share and spread ${his} 对性服务神圣性的坚定信仰。`});
+					candidates.push({fs: "FSChattelReligionist", msg: `分享和传播 ${his} 对性服务神圣性的坚定信仰。`});
 				}
 				if (leader.behavioralQuirk === BehavioralQuirk.SINFUL) {
-					candidates.push({fs: "FSChattelReligionist", msg: `since ${he}'s对在公共场合犯下针对古老宗教的可怕罪孽却能逍遥法外的前景感到兴奋。`});
+					candidates.push({fs: "FSChattelReligionist", msg: `自从 ${he}'s对在公共场合犯下针对古老宗教的可怕罪孽却能逍遥法外的前景感到兴奋。`});
 				}
 				if (leader.nationality === "Chinese") {
-					candidates.push({fs: "FSChineseRevivalist", msg: `since ${he}'s Chinese ${himself} 并且能在这样的社会中获得崇高荣誉。`});
+					candidates.push({fs: "FSChineseRevivalist", msg: `自从 ${he}的中文 ${himself} 并且能在这样的社会中获得崇高荣誉。`});
 				} else if (leader.nationality === "Japanese") {
-					candidates.push({fs: "FSEdoRevivalist", msg: `since ${he}'s Japanese ${himself} 并且能在这样的社会中获得崇高荣誉。`});
+					candidates.push({fs: "FSEdoRevivalist", msg: `自从 ${he}的日文 ${himself} 并且能在这样的社会中获得崇高荣誉。`});
 				} else if (leader.nationality === "Mexican") {
-					candidates.push({fs: "FSAztecRevivalist", msg: `since ${he}'s Mexican ${himself} 并且能在这样的社会中获得崇高荣誉。`});
+					candidates.push({fs: "FSAztecRevivalist", msg: `自从 ${he}的墨西哥语 ${himself} 并且能在这样的社会中获得崇高荣誉。`});
 				} else if (leader.nationality === "American") {
-					candidates.push({fs: "FSAntebellumRevivalist", msg: `since ${he}'s American ${himself} 并且能在这样的社会中获得崇高荣誉。`});
+					candidates.push({fs: "FSAntebellumRevivalist", msg: `自从 ${he}的美式 ${himself} 并且能在这样的社会中获得崇高荣誉。`});
 				} else if (leader.nationality === "Egyptian") {
-					candidates.push({fs: "FSEgyptianRevivalist", msg: `since ${he}'s Egyptian ${himself} 并想重现法老时代的荣光。`});
+					candidates.push({fs: "FSEgyptianRevivalist", msg: `自从 ${he}的埃及语 ${himself} 并想重现法老时代的荣光。`});
 				} else if (["English", "French", "German", "Spanish"].includes(leader.nationality)) {
-					candidates.push({fs: "FSNeoImperialist", msg: `since ${he}'s ${leader.nationality} ${himself} and can easily cement ${his} 以你的名义通过帝国指令进行统治。`});
+					candidates.push({fs: "FSNeoImperialist", msg: `自从 ${he}'s ${leader.nationality} ${himself}并能轻易巩固 ${his} 以你的名义通过帝国指令进行统治。`});
 				}
 				if (leader.behavioralQuirk === BehavioralQuirk.CONFIDENT) {
-					candidates.push({fs: "FSRomanRevivalist", msg: `since it appeals to ${his} confident, patrician nature.`});
+					candidates.push({fs: "FSRomanRevivalist", msg: `因为它迎合了${his}自信、贵族化的天性。`});
 				}
 				if (leader.fetish === Fetish.DOM) {
-					candidates.push({fs: "FSArabianRevivalist", msg: `since ${he}'s 在性方面处于支配地位，而且相当喜欢监管奴隶集市的想法。`});
+					candidates.push({fs: "FSArabianRevivalist", msg: `自从 ${he}'s 在性方面处于支配地位，而且相当喜欢监管奴隶集市的想法。`});
 				}
 				const chosen = candidates.filter(c => validFSes.includes(c.fs)).random();
 				if (chosen) {
-					r.push(`Your agent <span class="pink">${leader.slaveName}</span> successfully pushes it to <span class="yellow">adopt ${FutureSocieties.displayName(chosen.fs)},</span>`, chosen.msg);
+					r.push(`你的代理人 <span class="pink">${leader.slaveName}</span> 成功将其推行至 <span class="yellow"> 采纳 ${FutureSocieties.displayName(chosen.fs)}，</span>`, chosen.msg);
 					arc[chosen.fs] = 5;
 					return;
 				}
@@ -2082,82 +2082,82 @@ App.EndWeek.neighborsDevelopment = function() {
 				["FSSubjugationist", [
 					{
 						fs: "FSDegradationist",
-						msg: `The arcology's racial Subjugationist culture <span class="yellow">pushes it towards Degradationism.</span>`,
+						msg: `这座生态建筑的种族奴役主义文化<span class="yellow">正推动其走向堕落主义。</span>`,
 					},
 					[ // pick one at random
 						{
 							fs:	"FSAztecRevivalist",
-							msg: `The arcology's racial Supremacist culture <span class="yellow">pushes it towards Aztec Revivalism,</span> 因为奴役和献祭奴隶是当地文化的根本。`
+							msg: `穹顶建筑的种族至上主义文化<span class="yellow">推动它走向阿兹特克复兴主义，</span>因为奴役和献祭奴隶是当地文化的根本。`
 						},
 						{
 							fs: "FSEgyptianRevivalist",
-							msg: `The arcology's racial Subjugationist culture <span class="yellow">pushes it towards Egyptian Revivalism,</span> 因为古埃及人以蓄养一个奴隶种族而闻名。`
+							msg: `穹顶建筑的种族奴役文化<span class="yellow">使其倾向于古埃及复兴主义，</span>因为古埃及人以蓄养一个奴隶种族而闻名。`
 						},
 						{
 							fs: "FSAntebellumRevivalist",
-							msg: `The arcology's racial Subjugationist culture <span class="yellow">pushes it towards Antebellum Revivalism,</span> 因为南北战争前的南方以蓄养一个奴隶种族而闻名。`
+							msg: `穹顶建筑的种族压迫文化<span class="yellow">使其趋向于战前复兴主义，</span>因为南北战争前的南方以蓄养一个奴隶种族而闻名。`
 						},
 					]
 				]],
 				["FSSupremacist", [
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's racial Supremacist culture <span class="yellow">pushes it towards Paternalism.</span>`,
+						msg: `这座巨型建筑的种族至上主义文化 <span class="yellow">推动它走向家长主义。</span>`,
 					},
 					[ // pick one at random
 						{
 							fs: "FSEdoRevivalist",
 							prereqs: () => arc.FSSupremacistRace === "asian",
-							msg: `The arcology's racial Supremacist culture <span class="yellow">pushes it towards Edo Revivalism,</span> 因为日本人的美丽与优雅是那里的代名词。`
+							msg: `穹顶建筑的种族至上主义文化<span class="yellow">推动它走向江户复兴主义，</span>因为日本人的美丽与优雅是那里的代名词。`
 						},
 						{
 							fs: "FSChineseRevivalist",
 							prereqs: () => arc.FSSupremacistRace === "asian",
-							msg: `The arcology's racial Supremacist culture <span class="yellow">pushes it towards Chinese Revivalism,</span> 因为中央之国的智慧在那里备受推崇。`
+							msg: `穹顶建筑的种族至上主义文化<span class="yellow">推动它走向中华复兴主义，</span>因为中央之国的智慧在那里备受推崇。`
 						},
 						{
 							fs: "FSAntebellumRevivalist",
 							prereqs: () => arc.FSSupremacistRace === "white",
-							msg: `The arcology's racial Supremacist culture <span class="yellow">pushes it towards Antebellum Revivalism,</span> 因为人们推崇战前时期文雅而骑士的风尚。`
+							msg: `穹顶建筑的种族至上主义文化<span class="yellow">推动它走向战前复兴主义，</span>因为人们推崇战前时期文雅而骑士的风尚。`
 						},
 					]
 				]],
 				["FSRepopulationFocus", [
 					{
 						fs: "FSGenderFundamentalist",
-						msg: `The arcology's Repopulationist culture <span class="yellow">pushes it towards Gender Fundamentalism,</span> 因为传统的女性是更好的母亲。`
+						msg: `穹顶建筑的再殖文化<span class="yellow">推动它走向性别根本主义，</span>因为传统的女性是更好的母亲。`
 					},
 					{
 						fs: "FSAssetExpansionist",
-						msg: `The arcology's Repopulationist culture <span class="yellow">pushes it towards Asset Expansionism,</span> 因为硕大的孕肚配上丰满的胸臀格外相得益彰。`
+						msg: `穹顶建筑的再殖文化<span class="yellow">推动其走向资产扩张主义，</span>因为硕大的孕肚配上丰满的胸臀格外相得益彰。`
 					},
 					{
 						fs: "FSPetiteAdmiration",
-						msg: `The arcology's Repopulationist culture <span class="yellow">pushes it towards Petite Admiration,</span> 因为身材较矮的女性往往更容易分娩。`
+						msg: `穹顶建筑的再殖文化<span class="yellow">引导它走向小崇拜,</span> 因为身材较矮的女性往往更容易分娩。`
 					},
 				]],
 				["FSRestart", [
 					{
 						fs: "FSNeoImperialist",
-						msg: `The arcology's elitist, eugenicist culture <span class="yellow">pushes it towards Neo-Imperialism,</span> 因为社会精英认为只有自己才适合统治这个社会。`
+						msg: `穹顶建筑的精英主义、优生主义文化<span class="yellow">将其推向新帝国主义，</span>因为社会精英认为只有自己才适合统治这个社会。`
 					},
 					{
 						fs: "FSDegradationist",
-						msg: `The arcology's elite-focused culture <span class="yellow">pushes it towards Degradationism,</span> 因为它的最低阶层只配遭受苦难。`
+						msg: `穹顶建筑的精英主义文化<span class="yellow">驱使它走向退化主义，</span>因为它的最低阶层只配遭受苦难。`
 					},
 					{
 						fs: "FSSlaveProfessionalism",
-						msg: `The arcology's elite-focused culture <span class="yellow">pushes it towards Slave Professionalism,</span> 因为最高阶层理应得到最好的奴隶。`
+						msg: `穹顶建筑的精英导向文化<span class="yellow">驱使它走向奴隶专业化，</span>因为最高阶层理应得到最好的奴隶。`
 					},
 					{
 						fs: "FSHedonisticDecadence",
-						msg: `The arcology's wide range of imports <span class="yellow">pushes it towards Decadent Hedonism,</span> 因为它能接触到如此多未被发现的快感。`
+						msg: `这栋摩天大楼广泛的进口商品<span class="yellow">使其逐渐趋向于奢靡享乐主义，</span> 因为它能接触到如此多未被发现的快感。`
 					},
 				]],
 				["FSGenderRadicalist", [
 					{
 						fs: "FSTransformationFetishist",
-						msg: `The arcology's Gender Radicalist culture <span class="yellow">pushes it towards Transformation Fetishism,</span> 因为手术能把奴隶变成任何东西。`
+						msg: `穹顶建筑的性别激进主义文化<span class="yellow">驱使它走向变形癖,</span> 因为手术能把奴隶变成任何东西。`
 					},
 					{
 						fs: "FSSlimnessEnthusiast",
@@ -2165,13 +2165,13 @@ App.EndWeek.neighborsDevelopment = function() {
 					},
 					{
 						fs: "FSCummunism",
-						msg: `The arcology's Gender Radicalist culture <span class="yellow">pushes it towards Cummunism,</span> 因为它的许多奴隶能够提供精液。`
+						msg: `穹顶建筑的性别激进主义文化<span class="yellow">使其倾向于共产主义，</span>因为它的许多奴隶能够提供精液。`
 					},
 				]],
 				["FSGenderFundamentalist", [
 					{
 						fs: "FSPastoralist",
-						msg: `The arcology's Gender Fundamentalist culture <span class="yellow">pushes it towards Pastoralism,</span> 因为它的怀孕奴隶已经在产奶。`
+						msg: `穹顶建筑的性别原教旨主义文化<span class="yellow">推动它走向牧业社会，</span>因为它的怀孕奴隶已经在产奶。`
 					},
 					{
 						fs: "FSIntellectualDependency",
@@ -2179,31 +2179,31 @@ App.EndWeek.neighborsDevelopment = function() {
 					},
 					{
 						fs: "FSYouthPreferentialist",
-						msg: `The arcology's Gender Fundamentalist culture <span class="yellow">pushes it towards Youth Preferentialism,</span> 因为更年轻的奴隶既美丽又能生育。`
+						msg: `穹顶建筑的性别原教旨主义文化<span class="yellow">推动它走向青年优先主义，</span>因为更年轻的奴隶既美丽又能生育。`
 					},
 				]],
 				["FSPaternalist", [
 					{
 						fs: "FSChattelReligionist",
-						msg: `The arcology's Paternalist culture <span class="yellow">pushes it towards Chattel Religionism,</span> 因为它的许多奴隶已经心怀崇拜。`
+						msg: `穹顶建筑的父权文化<span class="yellow">驱使它走向牲畜宗教主义，</span>因为它的许多奴隶已经心怀崇拜。`
 					},
 					{
 						fs: "FSBodyPurist",
-						msg: `The arcology's Paternalist culture <span class="yellow">pushes it towards Body Purism,</span> 因为给奴隶服用危险药物对他们没什么好处。`
+						msg: `穹顶建筑的父权文化<span class="yellow">促使它走向身体纯粹主义，</span>因为给奴隶服用危险药物对他们没什么好处。`
 					},
 					{
 						fs: "FSRomanRevivalist",
-						msg: `The arcology's Paternalist culture <span class="yellow">pushes it towards Roman Revivalism,</span> 因为忠诚服务于公共事务与他们现有的习俗有相似之处。`
+						msg: `穹顶建筑的父权文化<span class="yellow">促使它走向罗马复兴主义，</span>因为忠诚服务于公共事务与他们现有的习俗有相似之处。`
 					},
 				]],
 				["FSDegradationist", [
 					{
 						fs: "FSTransformationFetishist",
-						msg: `The arcology's Degradationist culture <span class="yellow">pushes it towards Transformation Fetishism,</span> 对奴隶身体支配权的终极体现。`
+						msg: `穹顶建筑的堕落主义文化<span class="yellow">推动它走向转变癖,</span> 对奴隶身体支配权的终极体现。`
 					},
 					{
 						fs: "FSGenderRadicalist",
-						msg: `The arcology's Degradationist culture <span class="yellow">pushes it towards Gender Radicalism,</span> 因为强迫奴隶接受性别角色的乐趣已经广受欢迎。`
+						msg: `穹顶建筑的堕落主义文化<span class="yellow">推动它走向性别激进主义，</span>因为强迫奴隶接受性别角色的乐趣已经广受欢迎。`
 					},
 					{
 						fs: "FSIntellectualDependency",
@@ -2213,11 +2213,11 @@ App.EndWeek.neighborsDevelopment = function() {
 				["FSIntellectualDependency", [
 					{
 						fs: "FSTransformationFetishist",
-						msg: `The arcology's Intellectual Dependency culture <span class="yellow">pushes it towards Transformation Fetishism,</span> 为了让其无脑美女们拥有最合适的身材。`
+						msg: `穹顶建筑的智识依赖文化<span class="yellow">推动其走向转变癖好,</span> 为了让其无脑美女们拥有最合适的身材。`
 					},
 					{
 						fs: "FSYouthPreferentialist",
-						msg: `The arcology's Intellectual Dependency culture <span class="yellow">pushes it towards Youth Preferentialism,</span> 因为年轻人有更多精力去参加派对。`
+						msg: `穹顶建筑的智识依赖文化<span class="yellow">推动它走向青年优待主义，</span>因为年轻人有更多精力去参加派对。`
 					},
 					{
 						fs: "FSHedonisticDecadence",
@@ -2225,21 +2225,21 @@ App.EndWeek.neighborsDevelopment = function() {
 					},
 					{
 						fs: "FSRepopulationFocus",
-						msg: `The arcology's Intellectual Dependency culture <span class="yellow">pushes it towards Repopulationism,</span> 因为奴隶群体中意外怀孕的情况已泛滥成灾。`
+						msg: `穹顶建筑的智识依赖文化<span class="yellow">推动它走向人口再生产主义，</span>因为奴隶群体中意外怀孕的情况已泛滥成灾。`
 					},
 				]],
 				["FSSlaveProfessionalism", [
 					{
 						fs: "FSMaturityPreferentialist",
-						msg: `The arcology's Slave Professionalism culture <span class="yellow">pushes it towards Maturity Preferentialist,</span> 因为年龄增长会带来经验。`
+						msg: `穹顶建筑的奴隶专业主义文化<span class="yellow">推动其趋向成熟优先主义，</span>因为年龄增长会带来经验。`
 					},
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Slave Professionalism culture <span class="yellow">pushes it towards Paternalism,</span> 因为快乐的奴隶更愿意接受塑造。`
+						msg: `穹顶建筑的奴隶专业主义文化<span class="yellow">推动它走向父权制，</span>因为快乐的奴隶更愿意接受塑造。`
 					},
 					{
 						fs: "FSPhysicalIdealist",
-						msg: `The arcology's Slave Professionalism culture <span class="yellow">pushes it towards Physical Idealism,</span> 因为完美的头脑需要一个相称的身体来承载。`
+						msg: `穹顶建筑的奴隶专业主义文化<span class="yellow">推动它走向身体理想主义，</span>因为完美的头脑需要一个相称的身体来承载。`
 					},
 					{
 						fs: "FSChattelReligionist",
@@ -2249,31 +2249,31 @@ App.EndWeek.neighborsDevelopment = function() {
 				["FSBodyPurist", [
 					{
 						fs: "FSPhysicalIdealist",
-						msg: `The arcology's Body Purist culture <span class="yellow">pushes it towards Physical Idealism,</span> 因为它已经对身体完美抱有强烈的兴趣。`
+						msg: `穹顶建筑的躯体纯粹主义文化<span class="yellow">推动它走向身体理想主义，</span> 因为它已经对身体完美抱有强烈的兴趣。`
 					},
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Body Purist culture <span class="yellow">pushes it towards Paternalism,</span> 因为已经很明显，幸福是健康不可或缺的一部分。`
+						msg: `穹顶建筑的躯体纯净主义文化<span class="yellow">推动它走向父权主义，</span>因为已经很明显，幸福是健康不可或缺的一部分。`
 					},
 				]],
 				["FSTransformationFetishist", [
 					{
 						fs: "FSAssetExpansionist",
-						msg: `The arcology's Transformation Fetishist culture <span class="yellow">pushes it towards Asset Expansionism,</span> 因为它早已被硕大的胸脯和屁股挤满了。`
+						msg: `穹顶建筑的变形癖文化<span class="yellow">推动它走向资产扩张主义，</span> 因为它早已被硕大的胸脯和屁股挤满了。`
 					},
 					{
 						fs: "FSDegradationist",
-						msg: `The arcology's Transformation Fetishist culture <span class="yellow">pushes it towards Degradationism,</span> 因为它已经习惯了奴隶们抱怨她们最近的整形手术。`
+						msg: `穹顶建筑的变形癖文化<span class="yellow">推动它走向堕落主义，</span> 因为它已经习惯了奴隶们抱怨她们最近的整形手术。`
 					},
 				]],
 				["FSYouthPreferentialist", [
 					{
 						fs: "FSSlimnessEnthusiast",
-						msg: `The arcology's Youth Preferentialist culture <span class="yellow">pushes it towards Slimness Enthusiasm,</span> 因为它的许多奴隶都拥有这种身材。`
+						msg: `穹顶建筑的青年优待文化<span class="yellow">推动它走向苗条热,</span> 因为它的许多奴隶都拥有这种身材。`
 					},
 					{
 						fs: "FSRepopulationFocus",
-						msg: `The arcology's Youth Preferentialist culture <span class="yellow">pushes it towards Repopulationism,</span> 因为它的许多奴隶都已熟透，正适合繁育。`
+						msg: `穹顶建筑的青年优待文化<span class="yellow">推动它走向人口复兴主义，</span>因为它的许多奴隶都已熟透，正适合繁育。`
 					},
 				]],
 				["FSMaturityPreferentialist", [
@@ -2283,81 +2283,81 @@ App.EndWeek.neighborsDevelopment = function() {
 					},
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Maturity Preferentialist culture <span class="yellow">pushes it towards Paternalism,</span> 因为它的许多年长奴隶所掌握的技巧，由一位幸福的女人来施展最为合适。`
+						msg: `穹顶建筑的成熟优先文化<span class="yellow">推动它走向父权制，</span>因为它的许多年长奴隶所掌握的技巧，由一位幸福的女人来施展最为合适。`
 					},
 				]],
 				["FSPetiteAdmiration", [
 					{
 						fs: "FSAssetExpansionist",
-						msg: `The arcology's Petite Admiration culture <span class="yellow">pushes it towards Asset Expansionism,</span> since a ${girlU} with tits wider than ${heU} 身材高大，颇引人注目。`
+						msg: `该摩天大楼的 Petite Admiration 文化 <span class="yellow">推动它走向资产扩张主义,</span>，因为一个 ${girlU} with tits wider than ${heU} 身材高大，颇引人注目。`
 					},
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Petite Admiration culture <span class="yellow">pushes it towards Paternalism,</span> since such tiny ${girlU}需要格外特别的关注。`
+						msg: `该摩天大楼的 Petite Admiration 文化 <span class="yellow">推动它走向父权主义,</span>，因为如此娇小的 ${girlU}需要格外特别的关注。`
 					},
 					{
 						fs: "FSIncestFetishist",
-						msg: `The arcology's Petite Admiration culture <span class="yellow">pushes it towards Incest Fetishism,</span> 因为年龄扮演常常与体型扮演相伴而行。`
+						msg: `穹顶建筑的“小赞赏”文化<span class="yellow">促使它走向乱伦癖好，</span>因为年龄扮演常常与体型扮演相伴而行。`
 					},
 				]],
 				["FSStatuesqueGlorification", [
 					{
 						fs: "FSPhysicalIdealist",
-						msg: `The arcology's Statuesque Glorification culture <span class="yellow">pushes it towards Physical Idealism,</span> 因为肌肉发达与身材高大相得益彰。`
+						msg: `穹顶建筑的雕像式辉煌文化<span class="yellow">使其趋向于肉体理想主义，</span>因为肌肉发达与身材高大相得益彰。`
 					},
 					{
 						fs: "FSDegradationist",
-						msg: `The arcology's Statuesque Glorification culture <span class="yellow">pushes it towards Degradationism,</span> 因为那些达不到标准的人只配受苦。`
+						msg: `穹顶建筑的雕像式荣耀文化<span class="yellow">将其推向堕落主义，</span>因为那些达不到标准的人只配受苦。`
 					},
 				]],
 				["FSSlimnessEnthusiast", [
 					{
 						fs: "FSYouthPreferentialist",
-						msg: `The arcology's Slimness Enthusiast culture <span class="yellow">pushes it towards Youth Preferentialism,</span> 因为年轻的奴隶往往瘦得迷人。`
+						msg: `穹顶建筑的瘦身爱好者文化<span class="yellow">推动它走向青年优待主义，</span>因为年轻的奴隶往往瘦得迷人。`
 					},
 					{
 						fs: "FSBodyPurist",
-						msg: `The arcology's Slimness Enthusiast culture <span class="yellow">pushes it towards Body Purism,</span> 因为他们最不想要的就是外表纤细漂亮却健康有问题的女孩。`
+						msg: `穹顶建筑的瘦身爱好者文化<span class="yellow">推动它走向身体纯粹主义，</span> 因为他们最不想要的就是外表纤细漂亮却健康有问题的女孩。`
 					},
 				]],
 				["FSAssetExpansionist", [
 					{
 						fs: "FSMaturityPreferentialist",
-						msg: `The arcology's Asset Expansionist culture <span class="yellow">pushes it towards Maturity Preferentialism,</span> 因为熟女奴隶往往有着漂亮的大胸。`
+						msg: `穹顶建筑的资产扩张主义文化<span class="yellow">推动其走向成熟优先主义，</span>因为熟女奴隶往往有着漂亮的大胸。`
 					},
 					{
 						fs: "FSBodyPurist",
-						msg: `The arcology's Asset Expansionist culture <span class="yellow">pushes it towards Body Purism,</span> 因为接受治疗药物的奴隶没有使用生长激素。`
+						msg: `穹顶建筑的资产扩张主义文化<span class="yellow">推动它走向身体纯粹主义，</span>因为接受治疗药物的奴隶没有使用生长激素。`
 					},
 					[ // pick one at random
 						{
 							fs: "FSPetiteAdmiration",
-							msg: `The arcology's Asset Expansionist culture <span class="yellow">pushes it towards Petite Admiration,</span> 因为奴隶的身体越小，她们的乳房看起来就越大。`
+							msg: `穹顶建筑的资产扩张主义文化<span class="yellow">推动它走向小可爱崇拜，</span>因为奴隶的身体越小，她们的乳房看起来就越大。`
 						},
 						{
 							fs: "FSStatuesqueGlorification",
-							msg: `The arcology's Asset Expansionist culture <span class="yellow">pushes it towards Statuesque Glorification,</span> 因为对一切巨大之物的热爱相当不分对象。`
+							msg: `穹顶建筑的资产扩张主义文化<span class="yellow">推动其走向雕像式荣耀，</span>因为对一切巨大之物的热爱相当不分对象。`
 						},
 					]
 				]],
 				["FSPastoralist", [
 					{
 						fs: "FSBodyPurist",
-						msg: `The arcology's Pastoralist culture <span class="yellow">pushes it towards Body Purism,</span> 因为一直有人担心乳汁的纯度。`
+						msg: `穹顶建筑的牧民文化<span class="yellow">推动它走向身体纯粹主义，</span>因为一直有人担心乳汁的纯度。`
 					},
 					{
 						fs: "FSAssetExpansionist",
-						msg: `The arcology's Pastoralist culture <span class="yellow">pushes it towards Asset Expansionism,</span> since they'确信那里'没有所谓太大的乳房这回事。`
+						msg: `穹顶建筑的牧民文化<span class="yellow">推动它走向资产扩张主义，</span>由于他们确信那里并没有所谓太大的乳房这回事。`
 					},
 					{
 						fs: "FSRepopulationFocus",
-						msg: `The arcology's Pastoralist culture <span class="yellow">pushes it towards Repopulationism,</span> 因为怀孕会刺激乳汁分泌。`
+						msg: `穹顶建筑的牧民文化<span class="yellow">推动它走向人口再生产主义，</span>因为怀孕会刺激乳汁分泌。`
 					},
 				]],
 				["FSCummunism", [
 					{
 						fs: "FSPhysicalIdealist",
-						msg: `The arcology's Cummunist culture <span class="yellow">pushes it towards Physical Idealism,</span> 因为硕大的睾丸和巨量精液总是与阳刚的肌肉相伴而生。`
+						msg: `穹顶建筑的共产主义文化<span class="yellow">推动它走向身体理想主义，</span>因为硕大的睾丸和巨量精液总是与阳刚的肌肉相伴而生。`
 					},
 					{
 						fs: "FSAssetExpansionist",
@@ -2365,127 +2365,127 @@ App.EndWeek.neighborsDevelopment = function() {
 					},
 					{
 						fs: "FSBodyPurist",
-						msg: `The arcology's Cummunist culture <span class="yellow">pushes it towards Body Purism,</span> 因为一直有人担心精液的纯净度。`
+						msg: `穹顶建筑的共产主义文化<span class="yellow">推动它走向身体纯粹主义，</span>因为一直有人担心精液的纯净度。`
 					},
 				]],
 				["FSHedonisticDecadence", [
 					{
 						fs: "FSPastoralist",
-						msg: `The arcology's Hedonistic culture <span class="yellow">pushes it towards Pastoralism,</span> 因为配蛋糕没有什么比得上一杯新鲜挤出的奶。`
+						msg: `穹顶建筑的享乐主义文化<span class="yellow">推动它走向田园主义，</span>因为配蛋糕没有什么比得上一杯新鲜挤出的奶。`
 					},
 					{
 						fs: "FSIntellectualDependency",
-						msg: `The arcology's Hedonistic culture <span class="yellow">pushes it towards Intellectual Dependency,</span> 因为当你拥有想要的一切时，就不需要更高层次的思考了。`
+						msg: `穹顶建筑的享乐主义文化<span class="yellow">促使它走向智力依赖，</span>因为当你拥有想要的一切时，就不需要更高层次的思考了。`
 					},
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Hedonistic culture <span class="yellow">pushes it towards Paternalism,</span> since happiness is infectious.`
+						msg: `生态建筑群的享乐主义文化<span class="yellow">促使它走向家长主义，</span>因为快乐是会传染的。`
 					},
 				]],
 				["FSPhysicalIdealist", [
 					{
 						fs: "FSBodyPurist",
-						msg: `The arcology's Physical Idealist culture <span class="yellow">pushes it towards Body Purism,</span> since it'已经习惯了对待奴隶' bodies as temples.`
+						msg: `穹顶建筑的肉体理想主义文化<span class="yellow">推动它走向身体纯粹主义，</span>由于它已经习惯了将奴隶的身体当作圣殿。`
 					},
 					{
 						fs: "FSYouthPreferentialist",
-						msg: `The arcology's Physical Idealist culture <span class="yellow">pushes it towards Youth Preferentialism,</span> 因为美貌与运动能力确实往往在早年达到巅峰。`
+						msg: `穹顶建筑的体能理想主义文化<span class="yellow">使其倾向于青年优先主义，</span>因为美貌与运动能力确实往往在早年达到巅峰。`
 					},
 					{
 						fs: "FSStatuesqueGlorification",
-						msg: `The arcology's Physical Idealist culture <span class="yellow">pushes it towards Statuesque Glorification,</span> 为了更好地效仿传说中的泰坦。`
+						msg: `穹顶建筑的物理理想主义文化<span class="yellow">推动其走向雕像般的辉煌,</span> 为了更好地效仿传说中的泰坦。`
 					},
 					{
 						fs: "FSCummunism",
-						msg: `The arcology's Physical Idealist culture <span class="yellow">pushes it towards Cummunism,</span> 因为肌肉发达、充满睾酮的奴隶能交出令人赞叹的精液。`
+						msg: `穹顶建筑的体能理想主义文化<span class="yellow">使其倾向共产主义，</span>因为肌肉发达、充满睾酮的奴隶能交出令人赞叹的精液。`
 					},
 				]],
 				["FSIncestFetishist", [
 					{
 						fs: "FSRepopulationFocus",
-						msg: `The arcology's Incest Fetishizing culture <span class="yellow">pushes it towards Repopulationism,</span> 以促成许多未来恩爱的新人。`
+						msg: `穹顶建筑的乱伦癖好文化<span class="yellow">推动它走向人口复兴主义，</span> 以促成许多未来恩爱的新人。`
 					},
 					{
 						fs: "FSBodyPurist",
-						msg: `The arcology's Incest Fetishizing culture <span class="yellow">pushes it towards Body Purism,</span> 以保持其血统纯正。`
+						msg: `穹顶建筑的乱伦癖好文化<span class="yellow">推动它走向身体纯主义，</span>以保持其血统纯正。`
 					},
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Incest Fetishizing culture <span class="yellow">pushes it towards Paternalism,</span> 因为健康的奴隶寿命更长，使关系能够跨越世代延续。`
+						msg: `穹顶建筑的乱伦癖好文化<span class="yellow">推动它走向父权制，</span>因为健康的奴隶寿命更长，使关系能够跨越世代延续。`
 					},
 					{
 						fs: "FSEgyptianRevivalist",
-						msg: `The arcology's Incest Fetishizing culture <span class="yellow">pushes it towards Egyptian Revivalism,</span> 因为他们天生追求更加乱伦的乐趣。`
+						msg: `穹顶建筑的乱伦崇拜文化<span class="yellow">推动它走向埃及复兴主义，</span>因为他们天生追求更加乱伦的乐趣。`
 					},
 				]],
 				["FSChattelReligionist", [
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Chattel Religionist culture <span class="yellow">pushes it towards Paternalism,</span> 因为对奴隶福利的慈善关怀已变得普遍。`
+						msg: `穹顶建筑的 Chattel 宗教文化 <span class="yellow">驱使它走向父权制,</span> 因为对奴隶福利的慈善关怀已变得普遍。`
 					},
 					{
 						fs: "FSArabianRevivalist",
-						msg: `The arcology's Chattel Religionist culture <span class="yellow">pushes it towards Arabian Revivalism,</span> 因为这种奴隶制与信仰的交融令他们着迷。`
+						msg: `穹顶建筑的 Chattel 宗教主义者文化<span class="yellow">引导其走向阿拉伯复兴主义，</span>因为这种奴隶制与信仰的交融令他们着迷。`
 					},
 				]],
 				["FSRomanRevivalist", [
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Roman Revivalist culture <span class="yellow">pushes it towards Paternalism,</span> 因为传统上部分罗马奴隶被允许享有有限的权利。`
+						msg: `穹顶建筑的罗马复兴主义文化<span class="yellow">使其倾向于父权制,</span> 因为传统上部分罗马奴隶被允许享有有限的权利。`
 					},
 				]],
 				["FSNeoImperialist", [
 					{
 						fs: "FSRestart",
-						msg: `The arcology's Neo-Imperialist culture <span class="yellow">pushes it towards Eugenics,</span> 因为其霸权式的贵族文化自然认为自己在血统上优于卑贱的平民。`
+						msg: `穹顶建筑的 neo-帝国主义文化<span class="yellow">驱使它走向优生学，</span> 因为其霸权式的贵族文化自然认为自己在血统上优于卑贱的平民。`
 					},
 				]],
 				["FSAztecRevivalist", [
 					{
 						fs: "FSDegradationist",
-						msg: `The arcology's Aztec Revivalist culture <span class="yellow">pushes it towards Degradation,</span> 因为大多数阿兹特克战俘奴隶都遭受折磨并被献祭。`
+						msg: `穹顶建筑的阿兹特克复兴主义文化<span class="yellow">将其推向堕落，</span>因为大多数阿兹特克战俘奴隶都遭受折磨并被献祭。`
 					},
 				]],
 				["FSEgyptianRevivalist", [
 					{
 						fs: "FSChattelReligionist",
-						msg: `The arcology's Egyptian Revivalist culture <span class="yellow">pushes it towards Chattel Religionism,</span> 因为崇拜已成为其生活中既定的组成部分。`
+						msg: `穹顶建筑的埃及复兴主义文化<span class="yellow">将其推向了 Chattel 宗教主义，</span>因为崇拜已成为其生活中既定的组成部分。`
 					},
 					{
 						fs: "FSIncestFetishist",
-						msg: `The arcology's Egyptian Revivalist culture <span class="yellow">pushes it towards Incest Fetishism,</span> 因为在它看来，乱伦越多只会是好事。`
+						msg: `方舟学派的埃及复兴主义文化<span class="yellow">推动它走向乱伦癖,</span> 因为在它看来，乱伦越多只会是好事。`
 					},
 				]],
 				["FSEdoRevivalist", [
 					{
 						fs: "FSSlimnessEnthusiast",
-						msg: `The arcology's Edo Revivalist culture <span class="yellow">pushes it towards Slimness Enthusiasm,</span> 因为苗条优雅的奴隶在那里已经流行。`
+						msg: `穹顶建筑的江户复兴主义文化<span class="yellow">促使它走向苗条热,</span> 因为苗条优雅的奴隶在那里已经流行。`
 					},
 				]],
 				["FSArabianRevivalist", [
 					{
 						fs: "FSChattelReligionist",
-						msg: `The arcology's Arabian Revivalist culture <span class="yellow">pushes it towards Chattel Religionism,</span> 因为上帝的话语在那里已是日常要事。`
+						msg: `穹顶建筑的阿拉伯复兴主义文化<span class="yellow">将其推向畜生宗教主义，</span>因为上帝的话语在那里已是日常要事。`
 					},
 				]],
 				["FSChineseRevivalist", [
 					{
 						fs: "FSSlaveProfessionalism",
-						msg: `The arcology's Chinese Revivalist culture <span class="yellow">pushes it towards Slave Professionalism,</span> 因为受过良好教育、冷静沉着的奴隶领袖更为高效。`
+						msg: `穹顶建筑的中华复兴主义文化<span class="yellow">促使它走向奴隶专业化，</span>因为受过良好教育、冷静沉着的奴隶领袖更为高效。`
 					},
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Chinese Revivalist culture <span class="yellow">pushes it towards Paternalism,</span> 因为关于责任与秩序的传统观念已被接受。`
+						msg: `穹顶建筑的中华复兴主义文化<span class="yellow">促使它走向父权制,</span> 因为关于责任与秩序的传统观念已被接受。`
 					},
 				]],
 				["FSAntebellumRevivalist", [
 					{
 						fs: "FSSlaveProfessionalism",
-						msg: `The arcology's Antebellum Revivalist culture <span class = "yellow">pushes it towards Slave Professionalism,</span> 因为在那里，受过教育、和蔼可亲且风趣的奴隶在绅士阶层中很时髦。`
+						msg: `穹顶建筑的前奴隶制复兴文化<span class = "yellow">推动它走向奴隶专业主义，</span>因为在那里，受过教育、和蔼可亲且风趣的奴隶在绅士阶层中很时髦。`
 					},
 					{
 						fs: "FSPaternalist",
-						msg: `The arcology's Antebellum Revivalist culture <span class = "yellow">pushes it towards Paternalism,</span> 因为他们认为叛逆可憎的奴隶会有损主人的形象。`
+						msg: `穹顶建筑的前奴隶制复兴文化<span class = "yellow">促使它走向父权制,</span> 因为他们认为叛逆可憎的奴隶会有损主人的形象。`
 					},
 				]]
 			]);
@@ -2573,26 +2573,26 @@ App.EndWeek.neighborsDevelopment = function() {
 				}
 			}
 			if (influencedBy.length > 0) {
-				r.push(`Directed cultural influence from ${toSentence(influencedBy)} gives ${influencedBy.length > 1 ? 'them' : 'it'} some input over ${arc.name}'s choice of direction.`);
+				r.push(`来自 ${toSentence(influencedBy)} 的定向文化影响使 ${influencedBy.length > 1 ? 'them' : 'it'} 对 ${arc.name} 的方向选择拥有一定话语权。`);
 			}
 			if (aligned.length > 0) {
-				r.push(`${arc.name} is aligned with ${toSentence(aligned)} 在社会层面上，鼓励它考虑更多地采纳 ${aligned.length > 1 ? 'their' : 'its'} cultural values.`);
+				r.push(`${arc.name}与 ${toSentence(aligned)} 在社会层面上，鼓励它考虑更多地采纳 ${aligned.length > 1 ? 'their' : 'its'} 文化价值观。`);
 			}
 			if (opposed.length > 0) {
-				r.push(`${arc.name} is culturally opposed with ${toSentence(opposed)} socially, encouraging it to resist adopting ${opposed.length > 1 ? 'their' : 'its'} cultural values.`);
+				r.push(`${arc.name} 在文化上与社会层面的 ${toSentence(opposed)} 相互对立，促使其抵制接纳 ${opposed.length > 1 ? 'their' : 'its'} 的文化价值观。`);
 			}
 			if (usableCandidates.length > 0) {
 				const chosen = usableCandidates.random();
 				if (chosen.candidate === "FSSubjugationist") {
-					r.push(`它 <span class="yellow">adopts ${chosen.arc2.FSSubjugationistRace} Subjugation</span> 由于受到其贸易伙伴的影响 ${chosen.arc2.name}.`);
+					r.push(`它 <span class="yellow">采用 ${chosen.arc2.FSSubjugationistRace} 服从</span> 由于受到其贸易伙伴的影响 ${chosen.arc2.name}.`);
 					arc.FSSubjugationist = 5;
 					arc.FSSubjugationistRace = chosen.arc2.FSSubjugationistRace;
 				} else if (chosen.candidate === "FSSupremacist") {
-					r.push(`它 <span class="yellow">adopts ${chosen.arc2.FSSupremacistRace} Supremacy</span> 由于受到其贸易伙伴的影响 ${chosen.arc2.name}.`);
+					r.push(`它 <span class="yellow">采用 ${chosen.arc2.FSSupremacistRace} 优势</span> 由于受到其贸易伙伴的影响 ${chosen.arc2.name}.`);
 					arc.FSSupremacist = 5;
 					arc.FSSupremacistRace = chosen.arc2.FSSupremacistRace;
 				} else {
-					r.push(`它 <span class="yellow">adopts ${FutureSocieties.displayName(chosen.candidate)}</span> 由于受到其贸易伙伴的影响 ${chosen.arc2.name}.`);
+					r.push(`它 <span class="yellow">采用 ${FutureSocieties.displayName(chosen.candidate)}</span> 由于受到其贸易伙伴的影响 ${chosen.arc2.name}.`);
 					arc[chosen.candidate] = 5;
 				}
 				return;
@@ -2603,32 +2603,32 @@ App.EndWeek.neighborsDevelopment = function() {
 				let desc;
 				switch (arc.government) {
 					case "elected officials":
-						desc = "Its elected leaders are";
+						desc = "其当选领导人是";
 						break;
 					case "a committee":
 						desc = "其执政委员会的大多数成员";
 						break;
 					case "an oligarchy":
-					case "your trustees":
-						desc = "Its leading citizens are";
+					case "a committee":
+						desc = "其领先市民是";
 						break;
-					case "an individual":
-						desc = "Its owner is";
+					case "your trustees":
+						desc = "其所有者是";
 						break;
 					case "your agent":
-						desc = "Your agent and its citizens are";
+						desc = "你的代理人及其公民是";
 						break;
 					case "a corporation":
 						desc = "其董事会的大多数成员";
 						break;
 					default:
-						desc = "Its citizens are";
+						desc = "其公民是";
 				}
 				switch (validFSes.random()) {
 					case "FSSubjugationist": {
 						const subjugationRace = Array.from(App.Data.misc.filterRaces.keys()).random();
 						if (!FutureSocieties.isActive('FSSupremacist', arc) || (subjugationRace !== arc.FSSupremacistRace)) {
-							r.push(`${desc} preoccupied by a racial animus towards ${subjugationRace} people, leading the arcology to <span class="yellow">adopt ${subjugationRace} Subjugation.</span>`);
+							r.push(`${desc}对${subjugationRace}人怀有种族敌意，促使这座生态城<span class="yellow">实行${subjugationRace}奴役政策。</span>`);
 							arc.FSSubjugationist = 5;
 							arc.FSSubjugationistRace = subjugationRace;
 							return;
@@ -2638,7 +2638,7 @@ App.EndWeek.neighborsDevelopment = function() {
 					case "FSSupremacist": {
 						const supremacistRace = Array.from(App.Data.misc.filterRaces.keys()).random();
 						if (!FutureSocieties.isActive('FSSubjugationist', arc) || (supremacistRace !== arc.FSSubjugationistRace)) {
-							r.push(`${desc} 执迷于相信……的优越性 ${supremacistRace} race, leading the arcology to <span class="yellow">adopt ${supremacistRace} Supremacy.</span>`);
+							r.push(`${desc} 执迷于相信……的优越性 ${supremacistRace}种族，引导生态建筑<span class="yellow">采纳${supremacistRace}至高无上。</span>`);
 							arc.FSSupremacist = 5;
 							arc.FSSupremacistRace = supremacistRace;
 							return;
@@ -2682,43 +2682,43 @@ App.EndWeek.neighborsDevelopment = function() {
 						arc.FSSlimnessEnthusiast = 5;
 						return;
 					case "FSAssetExpansionist":
-						r.push(`${desc} 对胸部非常热衷，越大越好，导致这座生态建筑 <span class="yellow">adopt Asset Expansionism.</span>`);
+						r.push(`${desc} 对胸部非常热衷，越大越好，导致这座生态建筑 <span class="yellow">采用资产扩张主义。</span>`);
 						arc.FSAssetExpansionist = 5;
 						return;
 					case "FSPastoralist":
-						r.push(`${desc} 沉迷于直接从乳头吮吸母乳，导致弧光城 <span class="yellow">adopt Pastoralism.</span>`);
+						r.push(`${desc}沉迷于直接从乳头吮吸母乳，导致弧光城 <span class="yellow">采用牧业主义.</span>`);
 						arc.FSPastoralist = 5;
 						return;
 					case "FSPhysicalIdealist":
-						r.push(`${desc} 相当热衷于在健身房锻炼，带领生态建筑走向 <span class="yellow">adopt Physical Idealism.</span>`);
+						r.push(`${desc} 相当热衷于在健身房锻炼，带领生态建筑走向 <span class="yellow">采用身体理想主义.</span>`);
 						arc.FSPhysicalIdealist = 5;
 						return;
 					case "FSChattelReligionist":
-						r.push(`${desc} 笃信宗教，并有意进行改革，导致弧光城 <span class="yellow">adopt Chattel Religionism.</span>`);
+						r.push(`${desc}笃信宗教，并有意进行改革，导致弧光城 <span class="yellow">采用物役宗教主义.</span>`);
 						arc.FSChattelReligionist = 5;
 						return;
 					case "FSRomanRevivalist":
-						r.push(`${desc} 着迷于古罗马历史，引领生态建筑走向 <span class="yellow">adopt Roman Revivalism.</span>`);
+						r.push(`${desc} 着迷于古罗马历史，引领生态建筑走向 <span class="yellow">采用罗马复兴主义.</span>`);
 						arc.FSRomanRevivalist = 5;
 						return;
 					case "FSAztecRevivalist":
-						r.push(`${desc} 着迷于阿兹特克古代历史，导致弧光城 <span class="yellow">adopt Aztec Revivalism.</span>`);
+						r.push(`${desc}着迷于阿兹特克古代历史，导致弧光城 <span class="yellow">采用阿兹特克复兴主义.</span>`);
 						arc.FSAztecRevivalist = 5;
 						return;
 					case "FSEgyptianRevivalist":
-						r.push(`${desc} 着迷于古埃及历史，引领生态建筑走向 <span class="yellow">adopt Egyptian Revivalism.</span>`);
+						r.push(`${desc}着迷于古埃及历史，引领生态建筑走向 <span class="yellow">采用埃及复兴主义.</span>`);
 						arc.FSEgyptianRevivalist = 5;
 						return;
 					case "FSEdoRevivalist":
-						r.push(`${desc} 着迷于日本历史，引领生态建筑走向 <span class="yellow">adopt Edo Revivalism.</span>`);
+						r.push(`${desc} 着迷于日本历史，引领生态建筑走向 <span class="yellow">采用江户复兴主义.</span>`);
 						arc.FSEdoRevivalist = 5;
 						return;
 					case "FSArabianRevivalist":
-						r.push(`${desc} 着迷于阿拉伯浪漫主义，引领生态建筑走向 <span class="yellow">adopt Arabian Revivalism.</span>`);
+						r.push(`${desc}着迷于阿拉伯浪漫主义，引领生态建筑走向 <span class="yellow">采用阿拉伯复兴主义.</span>`);
 						arc.FSArabianRevivalist = 5;
 						return;
 					case "FSChineseRevivalist":
-						r.push(`${desc} 着迷于中国历史的悠久长卷，引领生态建筑走向 <span class="yellow">adopt Chinese Revivalism.</span>`);
+						r.push(`${desc}着迷于中国历史的悠久长卷，引领生态建筑走向 <span class="yellow">采用中国复兴主义.</span>`);
 						arc.FSChineseRevivalist = 5;
 						return;
 					case "FSRepopulationFocus":
@@ -2768,7 +2768,7 @@ App.EndWeek.neighborsDevelopment = function() {
 				}
 			}
 
-			r.push(`Its future is bitterly controversial, and no side is predominant this week. The dissension reduces the arcology's prosperity.`);
+			r.push(`其未来存在激烈争议，本周没有哪一方占据优势。分歧降低了摩天大楼的繁荣程度。`);
 			arc.prosperity -= 1;
 		}
 	}

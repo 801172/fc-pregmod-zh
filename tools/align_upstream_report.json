@@ -1,0 +1,26 @@
+{
+ "hits": 284,
+ "files": [
+  "src/art/genAI/illustriousPrompts/locationIllustriousPromptPart.js",
+  "src/art/genAI/prompts/locationPromptPart.js",
+  "src/art/genAI/prompts/tattooPromptPart.js",
+  "src/art/vector/VectorArtJS.js",
+  "src/art/vector_revamp/vectorRevampedArtControl.js",
+  "src/endWeek/economics/neighborsDevelopment.js",
+  "src/endWeek/reports/penthouseReport.js",
+  "src/endWeek/reports/personalAttention.js",
+  "src/events/gameover.js",
+  "src/events/nonRandom/rival/pHostageAcquisition.js",
+  "src/events/PE/concubineInterview.js",
+  "src/events/RE/reBoomerang.js",
+  "src/events/RE/reNickname.js",
+  "src/js/DefaultRules.js",
+  "src/js/modification.js",
+  "src/js/slaveCostJS.js",
+  "src/js/slaveSummaryHelpers.js",
+  "src/js/utilsSlave.js",
+  "src/npc/generate/newSlaveIntro.js"
+ ],
+ "reverted": [],
+ "pairs": 194
+}

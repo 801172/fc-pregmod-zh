@@ -37,7 +37,7 @@ App.UI.surrogacyWorkaround = function() {
 
 		if (impreg !== "undecided" && receive !== "undecided") {
 			App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-				"Implant fertilized ovum",
+				"植入受精卵",
 				() => {
 					cashX(forceNeg(V.surgeryCost * 2), "slaveSurgery");
 					V.surgeryType = "surrogacy";
@@ -48,13 +48,13 @@ App.UI.surrogacyWorkaround = function() {
 	}
 
 
-	App.UI.DOM.appendNewElement("h2", node, `Semen donatrix: ${impreg}`);
+	App.UI.DOM.appendNewElement("h2", node, `精子供体：${impreg}`);
 
 	for (const slave of getSlaves().values()) {
 		if (slave.balls > 0 && slave.pubertyXY === 1 && isSlaveAvailable(slave) && canBreed(getHuman(donatrix), slave)) {
 			const div = App.UI.DOM.appendNewElement("div", node, App.UI.DOM.referenceSlaveWithPreview(slave, SlaveFullName(slave)));
 			div.append(" ", App.UI.DOM.link(
-				"Select",
+				"选择",
 				() => {
 					V.impregnatrix = slave.ID;
 					App.UI.reload();
@@ -64,7 +64,7 @@ App.UI.surrogacyWorkaround = function() {
 		}
 	}
 	if (eligibility === 0) {
-		App.UI.DOM.appendNewElement("div", node, "You have no slaves with potent sperm.");
+		App.UI.DOM.appendNewElement("div", node, "你没有精子活力旺盛的奴隶。");
 	}
 
 	if (tankSlaveCount() > 0 && App.Entity.facilities.incubator.upgrade('reproduction') === 1) {
@@ -90,7 +90,7 @@ App.UI.surrogacyWorkaround = function() {
 
 	if (V.PC.balls !== 0) {
 		App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-			"Use your own",
+			"使用你自己的",
 			() => {
 				V.impregnatrix = SID.PC;
 				App.UI.reload();
@@ -107,13 +107,13 @@ App.UI.surrogacyWorkaround = function() {
 		));
 	}
 
-	App.UI.DOM.appendNewElement("h2", node, `Chosen surrogate: ${receive}`);
+	App.UI.DOM.appendNewElement("h2", node, `选择的代孕者：${receive}`);
 
 	for (const slave of getSlaves().values()) {
 		if (canBeReceptrix(slave)) {
 			const div = App.UI.DOM.appendNewElement("div", node, App.UI.DOM.referenceSlaveWithPreview(slave, SlaveFullName(slave)));
 			div.append(" ", App.UI.DOM.link(
-				"Select",
+				"选择",
 				() => {
 					V.receptrix = slave.ID;
 					App.UI.reload();
@@ -129,7 +129,7 @@ App.UI.surrogacyWorkaround = function() {
 
 	if (V.PC.vagina !== -1 && V.PC.preg >= 0 && V.PC.preg < 4 && V.PC.pregType < 8 && V.PC.physicalAge < 70) {
 		App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-			"Use your own womb",
+			"使用自己的子宫",
 			() => {
 				V.receptrix = SID.PC;
 				App.UI.reload();

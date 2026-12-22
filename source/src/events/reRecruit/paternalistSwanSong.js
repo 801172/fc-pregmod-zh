@@ -14,7 +14,7 @@ App.Events.recPaternalistSwanSong = class recPaternalistSwanSong extends App.Eve
 	}
 
 	get eventName() {
-		return "Paternalist Swansong";
+		return "父权制的挽歌";
 	}
 
 	execute(node) {
@@ -38,11 +38,11 @@ App.Events.recPaternalistSwanSong = class recPaternalistSwanSong extends App.Eve
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -66,7 +66,7 @@ App.Events.recPaternalistSwanSong = class recPaternalistSwanSong extends App.Eve
 			const el = new DocumentFragment();
 			let r = [];
 			cashX(cost, "slaveTransfer");
-			r.push(`${He} thanks you profusely for purchasing ${him} 还没等你来得及纠正 ${him}, a purchaser's agent arrives to take ${him} away. ${He} looks at you in terror, beginning to sob at having trusted you. You place a hand on ${his} shoulder and reassure ${him}; ${he} has many fans in ${V.arcologies[0].name} that would love to treat ${him} with the kindness ${he} 应得的，而你确保那一群人中最好的一位买下了 ${his} contract. ${He} 听到你的话后眼前一亮，在经纪人讲述所有准备工作时微笑着离开了顶层公寓 ${his} new owner has set up for ${him}.`);
+			r.push(`${He} 感激地感谢你购买了 ${him}，还没等你来得及纠正 ${him}，一位买家的代理人就来了，要带走 ${him}。${He} 恐惧地看着你，开始因为信任了你而哭泣。你把手放在 ${his} 肩上，安抚 ${him}；${he} 在 ${V.arcologies[0].name} 有很多粉丝，他们非常乐意以 ${him} 应得的善意对待 ${he}，而你确保其中最好的一位买下了 ${his} 的合同。${He} 听到你的话后眼前一亮，在经纪人讲述所有准备工作时微笑着离开了顶层公寓 ${his} 新主人为 ${him} 设立的住所。`);
 			App.Events.addNode(el, r);
 			return el;
 		}

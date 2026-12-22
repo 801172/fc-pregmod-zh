@@ -25,7 +25,7 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 			He, he, His, his, him, himself
 		} = getPronouns(eventSlave);
 		const {title: Master} = getEnunciation(eventSlave);
-		const {hisA, himselfA, HisA} = getPronouns(assistant.pronouns().main).appendSuffix('一个');
+		const {hisA, himselfA, HisA} = getPronouns(assistant.pronouns().main).appendSuffix('A');
 		const bellyAdj = bellyAdjective(eventSlave);
 		const knees = hasBothLegs(eventSlave) ? "knees" : "knee";
 
@@ -51,7 +51,7 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 					break;
 				case "fairy":
 				case "pregnant fairy":
-					r.push(`giggles uncontrollably.`);
+					r.push(`忍不住咯咯笑起来。`);
 					break;
 				case "hypergoddess":
 				case "goddess":
@@ -85,10 +85,10 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 					r.push(`几乎完美地模仿着${hisA}的动作。`);
 					break;
 				case "schoolgirl":
-					r.push(`giggles nervously.`);
+					r.push(`紧张地咯咯笑。`);
 					break;
 				default:
-					r.push(`spins accusingly.`);
+					r.push(`愤怒地转着圈。`);
 			}
 		} else {
 			r.push(`来自${V.assistant.name}的温和提醒：“${properMaster()}，`, contextualIntro(V.PC, eventSlave, true), `违反规则地进行自慰。"`);
@@ -122,7 +122,7 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 			} else if (eventSlave.ballType === "sterile") {
 				r.push(`因为${his}那对无用的睾丸，`);
 			} else {
-				r.push(`from hormone treatment,`);
+				r.push(`由于荷尔蒙治疗，`);
 			}
 			r.push(`${he}所能做的只是揉搓${his}柔软的鸡巴`);
 			if (hasBothArms(eventSlave)) {
@@ -188,17 +188,17 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 		if (!canTalk(eventSlave)) {
 			r.push(`${He} 紧张地打手势表示 ${he} 什么都没做。`);
 		} else {
-			r.push(Spoken(eventSlave, `我什么也没做，${(eventSlave.rudeTitle === 1) ? PoliteRudeTitle(eventSlave) : Master}！`), `${he} lies.`);
+			r.push(Spoken(eventSlave, `我什么也没做，${(eventSlave.rudeTitle === 1) ? PoliteRudeTitle(eventSlave) : Master}！`), `${he} 谎言。`);
 		}
 
 		App.Events.addParagraph(node, r);
 		const unknownOradvanceableFetish = eventSlave.fetishKnown !== 1 || eventSlave.fetishStrength <= 95;
 		const responses = [new App.Events.Result(`让${him}赚取纾解`, relief)];
 		if (eventSlave.fetish !== "cumslut" || unknownOradvanceableFetish) {
-			responses.push(new App.Events.Result(`when ${he} sucks`, sucks));
+			responses.push(new App.Events.Result(`当${he}吮吸时`, sucks));
 		}
 		if (eventSlave.fetish !== "boobs" || unknownOradvanceableFetish) {
-			responses.push(new App.Events.Result(`during nipple play`, nipple));
+			responses.push(new App.Events.Result(`玩弄乳头时`, nipple));
 		}
 		if ((eventSlave.fetish !== "pregnancy" || unknownOradvanceableFetish) && eventSlave.belly >= 5000) {
 			responses.push(new App.Events.Result(`一边抚摸 ${his} 的肚子`, belly));
@@ -207,17 +207,17 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 			responses.push(new App.Events.Result(`当 ${he} 被肛交时`, ass, (eventSlave.anus === 0 ? `此选项将剥夺 ${his} 的肛门处女膜` : null)));
 		}
 		if (eventSlave.fetish !== "humiliation" || unknownOradvanceableFetish) {
-			responses.push(new App.Events.Result(`in public`, inPublic));
+			responses.push(new App.Events.Result(`当众`, inPublic));
 		}
 		if (eventSlave.fetish !== "submissive" || unknownOradvanceableFetish) {
 			responses.push(new App.Events.Result(`一边顺从地挨打屁股`, spanking));
 		}
 		if (eventSlave.fetish !== "masochist" || unknownOradvanceableFetish) {
-			responses.push(new App.Events.Result(`while in pain`, pain));
+			responses.push(new App.Events.Result(`疼痛时`, pain));
 		}
 
 		if (responses.length > 1) {
-			responses.splice(1, 0, new App.Events.Result(null, null, `Punish ${him}, but then let ${him} get off:`)); // Hack for providing a headline to certain responses
+			responses.splice(1, 0, new App.Events.Result(null, null, `惩罚${him}，但让${him}逃脱：`)); // Hack for providing a headline to certain responses
 		}
 		eventSlave.lusty = 0;
 		App.Events.addResponses(node, responses);
@@ -267,24 +267,24 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`pregnancy`);
 					} else {
-						r.push(`bloated middle`);
+						r.push(`腹部肥胖`);
 					}
 					r.push(`当你把${him}拉到你腿上时，房间`);
 				} else {
 					r.push(`你把${him}拉过来按在你的膝盖上`);
 				}
 			}
-			r.push(`and spank ${his} ${eventSlave.skin} buttocks until they're warm to the touch. It's not a sexual punishment, it's too painful for that; by the end, ${eventSlave.slaveName} has cried ${himself} out and is limp in your hands. You pull ${him} up to face you and give ${him} your instructions: from now on, ${he} can come to you and ask to`);
+			r.push(`和打屁股 ${his} ${eventSlave.skin} buttocks until they're warm to the touch. It's not a sexual punishment, it's too painful for that; by the end, ${eventSlave.slaveName} has cried ${himself}掉在地上，软绵绵地躺在你手中。你把它拉 ${him} 上前面对你并给予 ${him} 你的指令：从现在开始， ${he}可以来找你并请求你`);
 			if (V.PC.dick !== 0 && V.PC.vagina !== -1) {
 				r.push(`吹你并为你做阴蒂刺激，`);
 			} else if (V.PC.dick !== 0) {
-				r.push(`blow you,`);
+				r.push(`吹你，`);
 			} else if (V.PC.vagina !== -1) {
 				r.push(`并对你进行口交，`);
 			}
 			r.push(`并一边自慰一边让${he}做。${He}含着${his}的泪水点头，然后逃走了。不过一小时后，${he}找到了你，并请求`);
 			if (V.PC.vagina !== -1) {
-				r.push(`give you oral.`);
+				r.push(`给你口交。`);
 			} else {
 				r.push(`suck your cock.`);
 			}
@@ -294,7 +294,7 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 				eventSlave.fetishStrength += 4;
 				r.push(`<span class="fetish inc">${His} 享受`);
 				if (V.PC.dick === 0) {
-					r.push(`giving head`);
+					r.push(`正在提供头部`);
 				} else {
 					r.push(`sucking cock`);
 				}
@@ -303,7 +303,7 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 				eventSlave.fetishKnown = 1;
 				r.push(`<span class="fetish gain">${His} 享受`);
 				if (V.PC.dick === 0) {
-					r.push(`giving head`);
+					r.push(`正在提供头部`);
 				} else {
 					r.push(`sucking cock`);
 				}
@@ -352,7 +352,7 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`pregnancy`);
 					} else {
-						r.push(`bloated middle`);
+						r.push(`腹部肥胖`);
 					}
 					r.push(`你在房间里把${him}拉到你的腿上，仔细揉捏${him}，把${him}逼到痛苦难耐的高潮边缘。就在${he}即将越过边缘时，刺激停了下来，你把${him}拉进你的腿上，开始玩弄${his}的乳头。`);
 				} else {
@@ -446,16 +446,16 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`pregnancy`);
 					} else {
-						r.push(`bloated middle`);
+						r.push(`腹部肥胖`);
 					}
 					r.push(`当你把${him}拉到你腿上时，房间`);
 				} else {
 					r.push(`把${him}拉下来按在你的膝上`);
 				}
 			}
-			r.push(`and spank ${his} ${eventSlave.skin} buttocks until they're warm to the touch. It's not a sexual punishment, it's too painful for that; by the end, ${eventSlave.slaveName} has cried ${himself} out and is limp in your hands. You pull ${him} up to face you and give ${him} your instructions: from now on, ${he} 会来找你，求你对他施以粗暴的肛交 ${him}, and masturbate while ${he} takes`);
+			r.push(`并抽打${his} ${eventSlave.skin}的屁股，直到它们变得温暖。这不是一种性惩罚，因为太痛苦了；到最后，${eventSlave.slaveName}已经哭着喊出${himself}，并且在你的手中软弱无力。你把${him}拉起来面对你，并给${him}你的指示：从现在开始，${he}会来找你，请求你对他进行粗暴的肛交${him}，并且在${he}进行时自慰`);
 			if (V.PC.dick === 0) {
-				r.push(`anal penetration.`);
+				r.push(`肛交。`);
 			} else {
 				r.push(`肉棒。`);
 			}
@@ -463,7 +463,7 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 			if (V.PC.dick === 0) {
 				r.push(`a strap-on`);
 			} else {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`上 ${his} 的屁股。很快，${he} 就四肢着地，带着混合的羞耻和肛门疼痛哭着，而 ${he} 则疯狂地自慰。`);
 			r.push(VCheck.Anal(eventSlave, 5));
@@ -472,7 +472,7 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 				r.push(`<span class="fetish inc">${His}对肛门的享受增加了。</span>`);
 			} else if (eventSlave.fetish === "buttslut") {
 				eventSlave.fetishKnown = 1;
-				r.push(`<span class="fetish gain">${His}对肛交的享受现在对你来说已经很明显了。</span>`);
+				r.push(`<span class="fetish gain">${His}你现在已经清楚自己对肛交的享受。</span>`);
 			} else if (random(1, 100) > 50) {
 				eventSlave.fetish = "buttslut";
 				eventSlave.fetishKnown = 1;
@@ -488,9 +488,9 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 			if (App.Entity.facilities.club.established) {
 				r.push(`到${App.Entity.facilities.club.nameCaps}`);
 			} else {
-				r.push(`onto the street`);
+				r.push(`进入街道`);
 			}
-			r.push(`and secure ${him} 直立着，一排振动器固定在各个 ${his} erogenous zones. There's a lot of them, and they're extremely powerful; when you test the setup, ${he} wriggles with the intensity of the stimulation, and is about to climax when you shut it down. Without telling ${him}, you slave the vibrators to a program originally designed for VIP security details. It uses the cameras scattered through the area to detect when passersby are looking at ${him}. The more eyes on ${him}, the stronger the vibrations.`);
+			r.push(`并固定${him}直立着，一排振动器固定在各个${his}的性敏感区域。有很多振动器，而且它们非常强大；当你测试这个设置时，${he}因为刺激的强度而扭动，并且在你关闭它之前几乎要达到高潮。在没有告诉${him}的情况下，你将振动器连接到一个最初为VIP安保细节设计的程序上。它使用分布在该区域的摄像头来检测当路人是否在看${him}。在${him}上看到的眼睛越多，振动就越强。`);
 			if (eventSlave.fetish === "humiliation" && eventSlave.fetishKnown === 1) {
 				eventSlave.fetishStrength += 4;
 				r.push(`<span class="fetish inc">${His}对羞辱的享受增加了。</span>`);
@@ -541,9 +541,9 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 				r.push(`stand`);
 			}
 			if (hasBothArms(eventSlave)) {
-				r.push(`with ${his} arms`);
+				r.push(`拥有 ${his} 支手臂`);
 			} else {
-				r.push(`with ${his} arm`);
+				r.push(`使用 ${his} 臂`);
 			}
 			if (hasBothLegs(eventSlave)) {
 				r.push(`在${his}头顶上方，${his}双腿张开着，`);
@@ -553,9 +553,9 @@ App.Events.RESSForbiddenMasturbation = class RESSForbiddenMasturbation extends A
 			r.push(`并告诉${him}，如果${he}移动或抵抗，${his}的惩罚将从头开始。`);
 			if (eventSlave.chastityVagina || eventSlave.chastityPenis === 1) {
 				if (offHand === "anal") {
-					r.push(`${He} 正在触摸 ${his} 的乳头和屁股，所以你 flick 和折磨 ${his} 的乳头，并给 ${him} 一个严厉的打屁股。`);
+					r.push(`${He}正在触摸${his}的乳头和屁股，所以你 flick 和折磨${his}的乳头，并给${him}一个严厉的打屁股。`);
 				} else {
-					r.push(`${He} 正在玩弄 ${his} 的乳头，所以你 flick 并折磨它们，享受 ${his} 的痛苦。`);
+					r.push(`${He} 正在玩弄 ${his}的乳头，所以你 flick 并折磨它们，享受 ${his} 的痛苦。`);
 				}
 			} else if (!canAchieveErection(eventSlave) && eventSlave.dick > 6) {
 				r.push(`${He} 正在玩弄 ${his} 的巨大阴茎，所以你踢打并拍打这个肿胀的怪物，享受它抽搐的样子。`);

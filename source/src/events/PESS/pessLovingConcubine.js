@@ -48,11 +48,11 @@ App.Events.pessLovingConcubine = class pessLovingConcubine extends App.Events.Ba
 		);
 
 		if (S.Concubine.butt > 5) {
-			r.push(`massive, nude ass`);
+			r.push(`巨大的、赤裸的臀部`);
 		} else if (S.Concubine.butt > 2) {
-			r.push(`big naked butt`);
+			r.push(`丰满的裸露臀部`);
 		} else {
-			r.push(`nice, nude rear`);
+			r.push(`好看的、赤裸的臀部`);
 		}
 		r.push(`消失在您的套房中。`);
 		if (S.Concubine.boobs > 2000) {
@@ -61,7 +61,7 @@ App.Events.pessLovingConcubine = class pessLovingConcubine extends App.Events.Ba
 		App.Events.addParagraph(node, r);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`It cannot wait`, cannot));
+		choices.push(new App.Events.Result(`刻不容缓`, cannot));
 		choices.push(new App.Events.Result(`可以等与妃子云雨之后再处理`, can));
 		if (S.Concubine.anus > 0) {
 			choices.push(new App.Events.Result(`可以等到和妾室粗暴地做爱之后再说`, rough));
@@ -81,7 +81,7 @@ App.Events.pessLovingConcubine = class pessLovingConcubine extends App.Events.Ba
 				} else if (S.Concubine.boobs > 300) {
 					r.push(`依偎在你臂弯下，${his}的胸部轻轻碰撞着你的。`);
 				} else {
-					r.push(` fits ${himself} 在你的臂下，你的乳房紧挨着 ${his} 平坦的胸部。`);
+					r.push(` fits ${himself}在你的臂下，你的乳房紧挨着${his}平坦的胸部。`);
 				}
 			} else {
 				if (S.Concubine.boobs > 2000) {
@@ -106,7 +106,7 @@ App.Events.pessLovingConcubine = class pessLovingConcubine extends App.Events.Ba
 			if (canSee(S.Concubine)) {
 				r.push(`sees`);
 			} else {
-				r.push(`figures out`);
+				r.push(`弄清楚`);
 			}
 			r.push(`你此刻有兴致的那种做爱方式，${he}`);
 			if (hasAnyArms(S.Concubine)) {
@@ -130,7 +130,7 @@ App.Events.pessLovingConcubine = class pessLovingConcubine extends App.Events.Ba
 				if (hasBothLegs(S.Concubine)) {
 					r.push(`并为你抬起一条腿，好让你跨坐在另一条腿上，`);
 				} else if (!hasAnyLegs(S.Concubine)) {
-					r.push(`wiggles ${his} hips,`);
+					r.push(`扭动${his}臀部，`);
 				} else {
 					r.push(`示意你跨坐到 ${his} 的腿上，`);
 				}
@@ -153,7 +153,7 @@ App.Events.pessLovingConcubine = class pessLovingConcubine extends App.Events.Ba
 			if (V.PC.dick === 0) {
 				r.push(`你的臀部在${his}手中。`);
 			} else {
-				r.push(`you in ${his} arms.`);
+				r.push(`在${his}臂弯中。`);
 			}
 			r.push(`${He}迅速用${his}的嘴把你清理干净，然后走向淋浴间。当${he}出来时，你已经回去工作了，但${he}走出来，<span class="devotion inc">又亲了你一下。</span>`);
 			S.Concubine.devotion += 10;
@@ -199,17 +199,17 @@ App.Events.pessLovingConcubine = class pessLovingConcubine extends App.Events.Ba
 			r.push(`肛门诱人地。${He} 开始`);
 			if (canTalk(S.Concubine)) {
 				r.push(
-					`to beg`,
+					`乞求`,
 					Spoken(S.Concubine, `"请从后面操我，${Master.charAt(0)}——`),
-					`into the sheets,`);
+					`钻进被单，`);
 			} else {
 				r.push(`挑逗地用手指指向${his}的后门，`);
 			}
 			r.push(`但你打断了${him}，把${him}向前一推，让${he}整个人脸朝下趴在床上。${He}知道你喜欢怎样，开始扭动、挣扎、呜咽，而你粗暴地鸡奸${him}，`);
 			if (V.PC.dick === 0) {
-				r.push(`the strap-on`);
+				r.push(`套具`);
 			} else {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`尽管角度不舒服，仍直直地撞进${his}的屁股，`);
 			if (S.Concubine.butt > 5) {
@@ -223,13 +223,13 @@ App.Events.pessLovingConcubine = class pessLovingConcubine extends App.Events.Ba
 			if (V.PC.dick === 0) {
 				r.push(`the strap-on,`);
 			} else {
-				r.push(`your dick,`);
+				r.push(`你的阴茎，`);
 			}
-			r.push(`allowing you the`);
+			r.push(`让你能够`);
 			if (V.PC.dick === 0) {
-				r.push(`cruel delight`);
+				r.push(`残酷的愉悦`);
 			} else {
-				r.push(`delicious sensation`);
+				r.push(`美味的感觉`);
 			}
 			r.push(`每次都得把它推回${his}的屁股里。尽管假装如此，${his}的享受是显而易见的；`);
 			if (S.Concubine.chastityPenis === 1) {

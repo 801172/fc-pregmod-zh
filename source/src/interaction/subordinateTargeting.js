@@ -30,7 +30,7 @@ App.UI.subordinateTargeting = function() {
 
 	if (slave.subTarget === -1) {
 		App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-			`Rein ${him} in`,
+			`约束 ${him}`,
 			() => {
 				slave.subTarget = 0;
 				V.StudID = 0;
@@ -40,7 +40,7 @@ App.UI.subordinateTargeting = function() {
 	} else {
 		if (V.universalRulesImpregnation === "Stud" && V.StudID === 0) {
 			App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-				"Stud",
+				"种马",
 				() => {
 					slave.subTarget = -1;
 					V.StudID = slave.ID;
@@ -49,7 +49,7 @@ App.UI.subordinateTargeting = function() {
 			));
 		}
 		App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-			"None",
+			"无",
 			() => {
 				slave.subTarget = 0;
 				App.UI.reload();
@@ -59,7 +59,7 @@ App.UI.subordinateTargeting = function() {
 		node.append(App.UI.SlaveList.slaveSelectionList(
 			s => s.devotion >= -20 && s.fuckdoll === 0 && s.ID !== slave.ID &&
 			(!isAmputee(slave) || !isAmputee(s)) && isSlaveAvailable(s),
-			(s) => App.UI.DOM.passageLink(SlaveFullName(s), 'Subordinate Targeting', () => { slave.subTarget = s.ID; }),
+			(s) => App.UI.DOM.passageLink(SlaveFullName(s), '下属目标', () => { slave.subTarget = s.ID; }),
 		));
 	}
 	return node;

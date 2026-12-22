@@ -68,7 +68,7 @@ App.Medicine.OrganFarm.growActions = function(slave) {
 	const fragment = new DocumentFragment();
 
 	if (growing.length > 0) {
-		App.UI.DOM.appendNewElement("h4", fragment, "Growing");
+		App.UI.DOM.appendNewElement("h4", fragment, "生长中");
 		const div = App.UI.DOM.appendNewElement("div", fragment);
 		div.classList.add("grid-2columns-auto", "choices");
 		// nearer to completion => higher up
@@ -170,7 +170,7 @@ App.Medicine.OrganFarm.implantActions = function(slave, refresh, cheat) {
 		}
 
 		// last error or implant action has "Discard" after them.
-		div.append(App.UI.DOM.link("Discard", App.Medicine.OrganFarm.removeOrgan, [slave, organ.type], "Remote Surgery"));
+		div.append(App.UI.DOM.link("丢弃", App.Medicine.OrganFarm.removeOrgan, [slave, organ.type], "Remote Surgery"));
 		grid.append(div);
 	}
 
@@ -281,7 +281,7 @@ App.Medicine.OrganFarm.fullMenu = function(slave, refresh, cheat) {
 	let anyAction = false;
 	if (growActions != null) {
 		const {him} = getPronouns(slave);
-		App.UI.DOM.appendNewElement("h3", fragment, "Grow new organs");
+		App.UI.DOM.appendNewElement("h3", fragment, "培育新器官");
 		App.UI.DOM.appendNewElement("div", fragment, `制造机已准备好为${him}培育器官。提取组织即可开始培育。`);
 		App.UI.DOM.appendNewElement("div", fragment, growActions);
 		anyAction = true;
@@ -289,7 +289,7 @@ App.Medicine.OrganFarm.fullMenu = function(slave, refresh, cheat) {
 
 	const implantActions = App.Medicine.OrganFarm.implantActions(slave, refresh, cheat);
 	if (implantActions !== null) {
-		App.UI.DOM.appendNewElement("h3", fragment, "Implant Organs");
+		App.UI.DOM.appendNewElement("h3", fragment, "植入器官");
 		App.UI.DOM.appendNewElement("div", fragment, implantActions, "indent");
 		anyAction = true;
 	}
@@ -298,7 +298,7 @@ App.Medicine.OrganFarm.fullMenu = function(slave, refresh, cheat) {
 		return fragment;
 	}
 
-	fragment.prepend(App.UI.DOM.makeElement("h2", "Organ Farm"));
+	fragment.prepend(App.UI.DOM.makeElement("h2", "器官培养场"));
 	return fragment;
 };
 
@@ -364,7 +364,7 @@ App.Medicine.OrganFarm.currentlyGrowing = function() {
 	const frag = document.createDocumentFragment();
 
 	if (growLines.length > 0) {
-		App.UI.DOM.appendNewElement("h3", frag, "Growing Organs");
+		App.UI.DOM.appendNewElement("h3", frag, "培育中的器官");
 
 		growLines.forEach(l => {
 			App.UI.DOM.appendNewElement("div", frag, l);
@@ -372,7 +372,7 @@ App.Medicine.OrganFarm.currentlyGrowing = function() {
 	}
 
 	if (finishLines.length > 0) {
-		App.UI.DOM.appendNewElement("h3", frag, "Finished Organs");
+		App.UI.DOM.appendNewElement("h3", frag, "已完成的器官");
 
 		finishLines.forEach(l => {
 			App.UI.DOM.appendNewElement("div", frag, l);

@@ -35,7 +35,7 @@ App.Interact.matchmaking = function(slave) {
 	} else {
 		r.push(`${He}是个情感上的荡妇，崇拜你，并且主要从性方面看重${himself}。${He}是如此完美的性奴，以至于${he}可能会操你让${him}操的任何人或任何东西，并因为${him}给了这个机会而更加爱你。如果你决定像${him}这样的性奴也需要比持续不断的泛性欲求更多的结构，你大概可以把${him}和另一个万能荡妇配对。`);
 	}
-	r.push(`起初他们的关系可能多少有些不自然，而且他们得为此费一番功夫，但经过一段时间的调整，你又会拥有两个极度崇拜你的奴隶，只不过这次他们在一起了。如果他们的行为怪癖和性癖好彼此相容，那肯定会有帮助。`);
+	r.push(`起初他们的关系可能多少有些生硬，甚至会令他们感到不适，必须强迫自己去适应，但经过一段时间的磨合后，你又将拥有两个完全臣服于你的奴隶，只不过这一次，他们将被捆绑在一起，无法分离。如果他们的行为怪癖和性癖好能够完美契合，那无疑会大大加深他们对你的依赖与服从。`);
 	App.Events.addParagraph(node, r);
 	r = [];
 
@@ -47,7 +47,7 @@ App.Interact.matchmaking = function(slave) {
 		s => s.devotion >= 100 && s.relationship === slave.relationship && s.ID !== slave.ID,
 		App.UI.SlaveList.SlaveInteract.stdInteract,
 		null,
-		(s) => App.UI.DOM.link("Match them", () => {
+		(s) => App.UI.DOM.link("配对", () => {
 			// subSlave
 			s.relationship = 4;
 			s.relationshipTarget = slave.ID;
@@ -69,11 +69,11 @@ App.Interact.matchmaking = function(slave) {
 	 */
 	function jobTypeDesc(slave) {
 		if ([Job.FUCKTOY, Job.MASTERSUITE, Job.CONCUBINE].includes(slave.assignment)) {
-			return 'be your fucktoys';
+			return '成为你的玩物';
 		} else if ([Job.PUBLIC, Job.CLUB, Job.DJ].includes(slave.assignment)) {
-			return 'be public sluts';
+			return '成为公共妓女';
 		} else if ([Job.WHORE, Job.BROTHEL, Job.MADAM].includes(slave.assignment)) {
-			return 'whore themselves out';
+			return '出卖自己';
 		} else if ([Job.REST, Job.SPA].includes(slave.assignment)) {
 			return 'rest';
 		} else {
@@ -246,14 +246,14 @@ App.Interact.matchmaking = function(slave) {
 				default:
 					fetishDesc = "vanilla girls";
 			}
-			r.push(`他们是一对${fetishDesc}${extraDesc}，因共同的性品味而结缘，这也让他们更容易适应让另一名奴隶在他们的性生活中扮演重要角色。他们分享过去性经历的故事时几乎和真正做爱时一样开心。`);
+			r.push(`他们是一对${fetishDesc}${extraDesc}，因为对性事的共同喜好而走到一起，这种相似的欲望使他们更轻松地接受另一名奴隶在他们的性生活中占据重要位置。他们津津乐道地分享过往的性经历时，那种兴奋与快感几乎不亚于真正进行性行为时的刺激。`);
 		} else {
 			r.push(`他们的癖好并不十分兼容，尽管作为一对富有创意的仙女 ${extraDesc}，他们尽自己最大的努力疯狂地做爱，但他们 <span class="gold"> 对你信任度更低 </span>，因为对性爱的匹配存在疑虑。`);
 			slave.trust -= 10;
 			subSlave.trust -= 10;
 		}
 		if (slave.behavioralQuirk === subSlave.behavioralQuirk && slave.behavioralQuirk !== "none") {
-			r.push(`They're both`);
+			r.push(`他们俩`);
 			switch (slave.behavioralQuirk) {
 				case "confident":
 					r.push(`充满信心，并很快达成共识：他们将能够`);

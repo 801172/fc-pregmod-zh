@@ -102,7 +102,7 @@ App.Events.RESSRebelliousArrogant = class RESSRebelliousArrogant extends App.Eve
 
 		function restroom() {
 			eventSlave.trust -= 5;
-			return `你迅速将毯子钉在床垫上，固定住 ${him} in place. You direct that a urinal in one of ${V.arcologies[0].name}'的公共厕所被卸下，换成那张床垫，连同奴隶和一切。 ${He}'一直在咒骂和威胁，但辱骂声达到了尖叫般的高潮 (though muffled by the blanket) when ${he} feels urine beginning to soak through the blanket. After an hour or so ${he}'s begging to be let out, <span class="trust dec">swearing ${he}'ll improve ${his} conduct.</span>`;
+			return `你迅速将毯子钉在床垫上，固定住 ${him} in place. 你下令将${V.arcologies[0].name}的公共厕所中的一只便盆卸下，换成那张床垫，连同奴隶和一切。${He}一直在咒骂和威胁，但辱骂声达到了尖叫般的高潮（though muffled by the blanket）当${he}感到尿液开始渗透毯子。一小时后，${he}开始恳求被放出，<span class="trust dec">发誓${he}会改善${his}的行为。</span>`;
 		}
 
 		function whorehouse() {
@@ -184,8 +184,8 @@ App.Events.RESSRebelliousArrogant = class RESSRebelliousArrogant extends App.Eve
 			} else {
 				r.push(`${His} 瘦弱的身形让把 ${him} 关进街机厅变得轻而易举。`);
 			}
-			r.push(`After ${he}'被妥善禁锢后，唯一能表明 ${his} discomfiture is a slight movement of ${his} ${eventSlave.skin} butt as ${he} wriggles desperately against ${his} restraints.`);
-			r.push(assignJob(eventSlave, "被关在拱廊里"));
+			r.push(`在${he}被妥善禁锢后，唯一能表明${his}不安的是${his} ${eventSlave.skin}臀部的一点轻微移动，因为${he}正拼命地挣扎着对抗${his}的束缚。`);
+			r.push(assignJob(eventSlave, "be confined in the arcade"));
 			eventSlave.sentence = 4;
 			return r;
 		}

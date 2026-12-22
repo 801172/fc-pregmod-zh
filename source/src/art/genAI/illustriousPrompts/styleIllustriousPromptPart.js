@@ -41,7 +41,7 @@ App.Art.GenAI.Ill.StylePromptPart = class StylePromptPart extends App.Art.GenAI.
 			return [...prompts, V.aiCustomStyleNeg];
 		}
 
-		let defaultPrompt = "差质量、最差质量、最差细节、草图、水印、呼吸、从下往上";
+		let defaultPrompt = "bad quality, worst quality, worst detail, sketch, watermark, breath, from below";
 		return [defaultPrompt, ...prompts];
 	}
 

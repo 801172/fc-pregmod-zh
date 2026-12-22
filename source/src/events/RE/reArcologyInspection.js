@@ -58,9 +58,9 @@ App.Events.REArcologyInspection = class REArcologyInspection extends App.Events.
 
 		t = [];
 		if (V.weatherToday.severity <= 1) {
-			t.push(`你穿过主地面入口进入${arcology.name}，头顶是加固的太阳能板幕帘。一台安保无人机在门口扫描你，就像对待每一位不速之客那样。想到你的突然到访正给${agent ? agent.slaveName : "your trustees"}带来怎样的影响，你忍不住咧嘴一笑，信步走进主中庭。`);
+			t.push(`你穿过主地面入口进入${arcology.name}，头顶是加固的太阳能板幕帘。一台安保无人机在门口扫描你，就像对待每一位不速之客那样。你忍不住想象着自己的突然到访给${agent ? agent.slaveName : "your trustees"}带来怎样的震惊与羞辱，嘴角扬起一抹讥讽的笑意，迈着从容的步伐走进主中庭，仿佛这里的一切都已臣服于你的存在。`);
 		} else {
-			t.push(`你通过运输隧道进入${arcology.name}，直接来到主中庭。一架安保无人机在你走出时扫描你，就像对待每一位不速之客一样。你不禁咧嘴一笑，想象着你突然到来对${agent ? agent.slaveName : "your trustees"}造成的影响。`);
+			t.push(`你通过运输隧道进入${arcology.name}，直接来到主中庭。一架安保无人机在你走出时扫描你，就像对待每一位不速之客一样。你不禁咧嘴一笑，想象着你突然到来对${agent ? agent.slaveName : "your trustees"}造成的震撼与惊慌。`);
 		}
 		App.Events.addParagraph(node, t);
 
@@ -116,7 +116,7 @@ App.Events.REArcologyInspection = class REArcologyInspection extends App.Events.
 		App.Events.addResponses(node, [
 			(chosenFS && V.rep > 2000) ? new App.Events.Result(`帮助促进${FutureSocieties.displayName(chosenFS)}的进展`, () => promoteFS(chosenFS)) : new App.Events.Result(),
 			agent ? new App.Events.Result(`与${agent.slaveName}共度时光${agentLover ? ` and ${agentLover.slaveName}` : ''}`, fuckAgent, virginityWarning()) : new App.Events.Result(),
-			new App.Events.Result(`Discipline some dissidents`, discipline),
+			new App.Events.Result(`惩戒一些异见者`, discipline),
 			new App.Events.Result(`造访 ${arcology.name} 俱乐部`, club),
 			new App.Events.Result(`今天真是漫长的一天；直接回家吧`, goHome)
 		]);
@@ -134,10 +134,10 @@ App.Events.REArcologyInspection = class REArcologyInspection extends App.Events.
 				["FSRepopulationFocus", `检查处于各种妊娠状态的奴隶`],
 				["FSRestart", `与社会精英会面`],
 				["FSGenderFundamentalist", `由赤脚、顺从的奴隶女孩服侍`],
-				["FSGenderRadicalist", `正在 fucking 一些陷阱和 futa`],
+				["FSGenderRadicalist", `正在破解一些陷阱和双性人`],
 				["FSPaternalist", `参观当地诊所和奴隶学校`],
 				["FSDegradationist", `以新颖而有创意的方式公开羞辱奴隶`],
-				["FSBodyPurist", `doing nude yoga`],
+				["FSBodyPurist", `做着裸体瑜伽`],
 				["FSTransformationFetishist", `向奴隶主提供建议，说明哪些纹身和穿孔可能适合他们的奴隶`],
 				["FSYouthPreferentialist", `和一些可爱的年轻女孩打排球`],
 				["FSMaturityPreferentialist", `和一些端庄美丽的妇人打桥牌`],
@@ -287,7 +287,7 @@ App.Events.REArcologyInspection = class REArcologyInspection extends App.Events.
 							t.push(VCheck.Anal(agent));
 						}
 					} else if (canPenetrate(agent) && (V.PC.vagina > 0 || V.PC.anus > 0)) {
-						t.push(`mounts you.`);
+						t.push(`骑在你身上。`);
 						if (V.PC.vagina > 0) {
 							seX(V.PC, "vaginal", agent, "penetrative");
 						} else {
@@ -406,7 +406,7 @@ App.Events.REArcologyInspection = class REArcologyInspection extends App.Events.
 							t.push(VCheck.Anal(agent, 2));
 						}
 					} else if (canPenetrate(agent) && (V.PC.vagina > 0 || V.PC.anus > 0)) {
-						t.push(`mounts you.`);
+						t.push(`骑在你身上。`);
 						if (V.PC.vagina > 0) {
 							seX(V.PC, "vaginal", agent, "penetrative");
 						} else {
@@ -481,7 +481,7 @@ App.Events.REArcologyInspection = class REArcologyInspection extends App.Events.
 			}
 			const {slave: DJ} = generateMarketSlave("neighbor", V.arcologies.findIndex(a => a.direction === arcology.direction));
 			const {heDJ, hisDJ} = getPronouns(DJ).appendSuffix("DJ");
-			t.push(`The DJ, a talented ${V.seeRace ? DJ.race : ``} dancer with ${App.Desc.eyesColor(DJ)} who looks about ${num(DJ.visualAge)}, 放起一段欢快的节拍，你享受地跳了一小会儿舞，然后 ${heDJ} 走过来，请你使用 ${hisDJ} body. Your ensuing public display of vigor <span class="reputation inc">boosts your reputation</span> among the clubgoers.`);
+			t.push(`DJ，一位有才华的 ${V.seeRace ? DJ.race : ``} dancer with ${App.Desc.eyesColor(DJ)} who looks about ${num(DJ.visualAge)}, 放起一段欢快的节拍，你享受地跳了一小会儿舞，然后 ${heDJ} 走过来，请你使用 ${hisDJ}身体。你随后的活力展示<span class="reputation inc">提升了你在俱乐部人群中的声望</span>。`);
 			repX(150, "event");
 			actX(V.PC, "penetrative");
 			return t;
@@ -490,11 +490,11 @@ App.Events.REArcologyInspection = class REArcologyInspection extends App.Events.
 		/** @returns {string[]} */
 		function goHome() {
 			t = [];
-			t.push(`After a long day at ${arcology.name}, you`);
+			t.push(`在 ${arcology.name} 工作了一天后，你`);
 			if (BG) {
 				t.push(`and ${BG.slaveName}`);
 			}
-			t.push(`head home to ${home.name} and your waiting stable of sex slaves. You're looking forward to a nice ${generalRefreshment()} 再来点口交为这个夜晚画上句号。`);
+			t.push(`返回${home.name}，你的性奴们正等着你。你期待着一场愉快的${generalRefreshment()}，再来点口交为这个夜晚画上句号。`);
 			return t;
 		}
 	}
@@ -508,39 +508,39 @@ App.Events.REArcologyInspection = class REArcologyInspection extends App.Events.
 	getShows(FSes, arc) {
 		/** @type {Map<FC.FutureSociety, string>} */
 		const showMap = new Map([
-			["FSSupremacist", `talk shows supporting ${arc.FSSupremacistRace} supremacy`],
-			["FSSubjugationist", `pseudoscientific programs explaining ${arc.FSSubjugationistRace} inferiority`],
+			["FSSupremacist", `支持 ${arc.FSSupremacistRace} 优越性的谈话节目`],
+			["FSSubjugationist", `伪科学节目解释 ${arc.FSSubjugationistRace} 的劣等性`],
 			["FSIntellectualDependency", `为迟钝的奴隶制作的简单性爱节目`],
-			["FSSlaveProfessionalism", `self-improvement shows for professional slaves`],
-			["FSRepopulationFocus", `medical programs about pregnancy`],
+			["FSSlaveProfessionalism", `面向职业奴隶的自我提升节目`],
+			["FSRepopulationFocus", `关于怀孕的医疗项目`],
 			["FSRestart", `敦促自由公民加入社会精英的宣传`],
-			["FSGenderFundamentalist", `pornography starring perfectly feminine girls`],
-			["FSGenderRadicalist", `pornography starring girls with dicks`],
+			["FSGenderFundamentalist", `由完全女性化的女孩出演的色情片`],
+			["FSGenderRadicalist", `由长着阴茎的女孩出演的色情片`],
 			["FSPaternalist", `教化奴隶的教育节目`],
-			["FSDegradationist", `violent, nonconsensual pornography`],
-			["FSBodyPurist", `sports programs featuring fit, healthy slaves`],
-			["FSTransformationFetishist", `medical programs about surgical transformation`],
-			["FSYouthPreferentialist", `pornography with young-looking slaves`],
-			["FSMaturityPreferentialist", `MILF pornography`],
-			["FSStatuesqueGlorification", `pornography starring very tall slaves`],
+			["FSDegradationist", `暴力、非自愿的色情内容`],
+			["FSBodyPurist", `以健美、健康的奴隶为主角的体育节目`],
+			["FSTransformationFetishist", `关于外科改造的医疗节目`],
+			["FSYouthPreferentialist", `看起来年轻的奴隶的色情内容`],
+			["FSMaturityPreferentialist", `MILF色情内容`],
+			["FSStatuesqueGlorification", `由非常高大的奴隶出演的色情影片`],
 			["FSPetiteAdmiration", `面向矮小奴隶的产品电视购物广告`],
-			["FSSlimnessEnthusiast", `programs featuring slim, lithe slaves`],
-			["FSAssetExpansionist", `pornography starring slaves with huge assets`],
-			["FSPastoralist", `advertisements for dairy products`],
-			["FSPhysicalIdealist", `athletic competitions`],
-			["FSHedonisticDecadence", `advertisements for spas and gourmet restaurants`],
-			["FSChattelReligionist", `religious services for slaves`],
+			["FSSlimnessEnthusiast", `展示苗条、轻灵奴隶的节目`],
+			["FSAssetExpansionist", `由身材傲人的奴隶出演的色情影片`],
+			["FSPastoralist", `乳制品广告`],
+			["FSPhysicalIdealist", `体育竞赛`],
+			["FSHedonisticDecadence", `水疗馆与美食餐厅的广告`],
+			["FSChattelReligionist", `为奴隶举行的宗教仪式`],
 			["FSRomanRevivalist", `国家媒体公告与拉丁诗歌朗诵`],
-			["FSNeoImperialist", `propaganda featuring the Imperial Knights`],
+			["FSNeoImperialist", `以帝国骑士为主题的宣传片`],
 			["FSAztecRevivalist", `歌颂五太阳与人祭的节目`],
 			["FSEgyptianRevivalist", `常有猫咪出镜的科学与文化节目`],
-			["FSEdoRevivalist", `historical dramas set in Edo Japan`],
-			["FSArabianRevivalist", `dramatic retellings of traditional Bedouin fables`],
-			["FSChineseRevivalist", `ancient Chinese operas`],
-			["FSAntebellumRevivalist", `period dramas glorifying the chivalrous South`],
-			["FSNull", `documentaries from cultures around the world`],
+			["FSEdoRevivalist", `以江户时代日本为背景的历史剧`],
+			["FSArabianRevivalist", `传统贝都因寓言的戏剧化改编`],
+			["FSChineseRevivalist", `古代中国戏曲`],
+			["FSAntebellumRevivalist", `歌颂南方侠义精神的年代剧`],
+			["FSNull", `来自世界各地文化的纪录片`],
 			// NPC FSes too
-			["FSIncestFetishist", `pornography featuring closely-related actors`],
+			["FSIncestFetishist", `包含密切相关的演员的色情内容`],
 			["FSCummunism", `以肌肉发达、下体硕大的奴隶为卖点的健身节目`],
 		]);
 		return FSes.map(fs => showMap.get(fs)).filter(show => !!show);

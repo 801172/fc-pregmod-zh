@@ -51,7 +51,7 @@ App.Events.PSlaveMedic = class PSlaveMedic extends App.Events.BaseEvent {
 				slave.boobs += 400;
 				slave.natural.boobs = slave.boobs;
 				slave.butt += 1;
-				slave.stampTat = either("flowers", "tribal patterns");
+				slave.stampTat = either("flowers", "部落图案");
 			}
 		}
 		slave.origin = "$He 是在照料一次对自由城市失败袭击中的伤员时被俘的。";
@@ -85,21 +85,21 @@ App.Events.PSlaveMedic = class PSlaveMedic extends App.Events.BaseEvent {
 		} = getPronouns(slave);
 
 		if (V.pedoMode === 1 && V.seeDicks < 100) {
-			r.push(`你养成了一有机会就去探望手下雇佣兵的习惯。当然，你定期与他们那位饱经风霜的队长会面，但不打招呼地突然出现、去了解他们，纯粹是出于自保。他们越喜欢你，在决定如何为你冒险时就越可能不只是考虑报酬。当你走进他们的休息室时`);
+			r.push(`你总是抓住每一个机会去探望你的手下雇佣兵。当然，你定期与他们那位满脸皱纹、满脸沧桑的队长会面，但不打招呼地突然造访、去了解他们，纯粹是为了自保。他们越喜欢你，在决定如何为你冒险时，就越可能不只是考虑薪水。当你走进他们的休息室时，空气中弥漫着汗水与烟草的味道，混杂着血腥气与体液的腥甜，仿佛整个房间都在低语着你的名字。`);
 			if (V.barracks) {
 				r.push(`barracks,`);
 			} else {
-				r.push(`main living area,`);
+				r.push(`主要生活区域，`);
 			}
 			r.push(`you see ${slave.slaveName} 跪在一名大部分盔甲已被脱下的雇佣兵身旁。 ${He}'s the ${aNational(slave.nationality)} nurse they captured and enslaved, and ${he} 似乎在……方面做得相当不错 ${his} 新生活。 ${He} 似乎在检查那名男子侧腹一处小伤口的缝合线。 "Don't squirm!" ${he} says with an annoyed tone. "等我检查完这个，就帮你弄出来。" He chuckles and holds still; ${he} 重新包扎伤口，站起身，脱下衣服 ${his} tank top, allowing ${his} huge tits to swing free. ${He}'s quite young, but ${his} ${slave.skin} body is appealingly curvy. As ${he} 一条腿跨过坐着的雇佣兵, ${he} continues, "Please sit still and let me do the work. You need to take it easy for a day or two or you'll pop those sutures." Using ${his} hands, ${he} gently caresses his stiff prick with ${his} 柔软如枕的乳房，引得一声闷哼。 ${He}'s a strong ${girl}, 并取悦他，同时不让任何 ${his} weight rest on his body at all. When he climaxes, ${he} leans in to clean him with ${his} 嘴，然后动身去清洗 ${his} 乳沟。`);
 		} else {
-			r.push(`你一有机会就习惯性地去探望你的雇佣兵。当然，你会定期与他们那饱经风霜的队长会面，但突然出现去了解他们，纯粹是出于自我保护。他们越喜欢你，在决定为你冒险时就越可能不只是考虑报酬。`);
+			r.push(`你总是抓住每一个机会去探望你的雇佣兵。当然，你也会定期与他们那满脸皱纹、满脸沧桑的队长会面，但突然造访、去了解他们，完全是出于自我保护的考虑。他们越喜欢你，当你需要他们为你冒险时，他们就越是可能不仅仅只考虑薪水，而是会更愿意为你付出一切。`);
 
 			r.push(`当你进入他们的休息室时`);
 			if (V.barracks) {
 				r.push(`barracks,`);
 			} else {
-				r.push(`main living area,`);
+				r.push(`主要生活区域，`);
 			}
 			r.push(`you see ${slave.slaveName} 俯身在一个大部分盔甲已被脱下的雇佣兵身上。 ${He}'s the ${aNational(slave.nationality)} nurse they captured and enslaved, and ${he} 似乎在……方面做得相当不错 ${his} 新生活。 ${He} 似乎在检查那名男子侧腹一处小伤口的缝合线。 "Don't squirm," ${he} says quietly. "等我检查完这个，就帮你弄出来。" He chuckles and holds still; ${he} 重新包扎伤口，站起身，脱下衣服 ${his} fatigue pants.`);
 			if (V.pedoMode === 1) {

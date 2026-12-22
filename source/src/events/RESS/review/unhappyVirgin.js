@@ -86,7 +86,7 @@ App.Events.RESSUnhappyVirgin = class RESSUnhappyVirgin extends App.Events.BaseEv
 			const r = new SpacedTextAccumulator();
 			r.push(`尽管允许提问，${he}不应质疑${his} ${getWrittenTitle(eventSlave)}关于${his}性职责的选择。为了表明这一点，你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			r.push(`命令${him}躺在桌上，仰着${his}的背，${his}喉咙放松以便插入。`);
 			if (canDoAnal(eventSlave)) {

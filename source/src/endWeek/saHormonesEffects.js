@@ -671,7 +671,7 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 
 				if (slave.geneMods.NCS === 0) {
 					if (slave.dick.isBetween(0, 5)) {
-						r.push(`Hormonal effects add <span class="lime">a bit more heft to ${his} penis.</span>`);
+						r.push(`激素效果给${his}的阴茎增加<span class="lime">一点分量。</span>`);
 						slave.dick++;
 					}
 					if (slave.balls.isBetween(0, 5)) {
@@ -680,7 +680,7 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 					}
 
 					if (slave.clit < 5 && slave.dick === 0 && slave.vagina >= 0) {
-						r.push(`Hormonal effects cause <span class="lime">${his} clit to grow significantly.</span>`);
+						r.push(`激素效果导致<span class="lime">${his}的阴蒂显著增大。</span>`);
 						slave.clit++;
 					}
 					lowerWetness(slave, 0);
@@ -690,18 +690,18 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 						slave.muscles += 2 + V.hormoneUpgradePower + slave.geneticQuirks.mGain;
 					}
 					if (slave.waist < 80) {
-						r.push(`Hormonal effects cause ${his} <span class="orange">waist to broaden.</span>`);
+						r.push(`激素效应使${his} <span class="orange">的腰变宽。</span>`);
 						slave.waist = Math.clamp(slave.waist + 2 + V.hormoneUpgradePower, -100, 80);
 					}
 				}
 
 				if (slave.attrXX < 100) {
-					r.push(`Hormonal effects cause ${him} to become <span class="green">more attracted to women.</span>`);
+					r.push(`激素效应使${him}变得<span class="green">更喜欢女性。</span>`);
 					slave.attrXX += 2 + V.hormoneUpgradePower;
 				}
 
 				if (slave.devotion > 20 && slave.trust <= 20) {
-					r.push(`Hormonal effects <span class="mediumorchid">make ${him} a bit less docile.</span>`);
+					r.push(`激素效应<span class="mediumorchid">使${him}稍微不那么温顺。</span>`);
 					slave.devotion -= 1;
 				}
 			} else if (slave.hormoneBalance <= -300) {
@@ -799,7 +799,7 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 
 				if (slave.geneMods.NCS === 0) {
 					if (slave.dick.isBetween(0, 4)) {
-						r.push(`Hormonal effects add <span class="lime">a bit more heft to ${his} penis.</span>`);
+						r.push(`激素效果给${his}的阴茎增加<span class="lime">一点分量。</span>`);
 						slave.dick++;
 					}
 					if (slave.balls.isBetween(0, 4) && slave.ballType !== "sterile") {
@@ -808,7 +808,7 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 					}
 
 					if (slave.clit < 3 && slave.dick === 0 && slave.vagina >= 0) {
-						r.push(`Hormonal effects cause <span class="lime">${his} clit to grow significantly.</span>`);
+						r.push(`激素效果导致<span class="lime">${his}的阴蒂显著增大。</span>`);
 						slave.clit++;
 					}
 					lowerWetness(slave, 0);
@@ -818,18 +818,18 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 						slave.muscles += 2 + V.hormoneUpgradePower + slave.geneticQuirks.mGain;
 					}
 					if (slave.waist < 25) {
-						r.push(`Hormonal effects cause ${his} <span class="orange">waist to broaden.</span>`);
+						r.push(`激素效应使${his} <span class="orange">的腰变宽。</span>`);
 						slave.waist = Math.clamp(slave.waist + 2 + V.hormoneUpgradePower, -100, 25);
 					}
 				}
 
 				if (slave.attrXX < 95) {
-					r.push(`Hormonal effects cause ${him} to become <span class="green">more attracted to women.</span>`);
+					r.push(`激素效应使${him}变得<span class="green">更喜欢女性。</span>`);
 					slave.attrXX += 2 + V.hormoneUpgradePower;
 				}
 
 				if (slave.devotion > 20 && slave.trust <= 20) {
-					r.push(`Hormonal effects <span class="mediumorchid">make ${him} a bit less docile.</span>`);
+					r.push(`激素效应<span class="mediumorchid">使${him}稍微不那么温顺。</span>`);
 					slave.devotion -= 1;
 				}
 			} else if (slave.hormoneBalance <= -200) {
@@ -852,10 +852,10 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 				if (V.hormoneUpgradeShrinkage === 0) {
 					if (buttSize > 3 && rearLipedemaMod === 0) {
 						if (slave.geneMods.NCS === 1 && jsRandom(1, 100) > 50) {
-							r.push(`Hormonal effects work with ${his} <span class="orange">NCS</span> and cause <span class="orange">${his} butt to decrease a lot.</span>`);
+							r.push(`激素效应与${his} <span class="orange">NCS</span>共同作用，使<span class="orange">${his}的臀部大幅缩小。</span>`);
 							slave.butt -= 1;
 						} else {
-							r.push(`Hormonal effects cause <span class="orange">the natural size of ${his} butt to decrease.</span>`);
+							r.push(`激素效应使<span class="orange">${his}臀部的自然尺寸减小。</span>`);
 						}
 						slave.butt--;
 					}
@@ -870,7 +870,7 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 
 				if (slave.geneMods.NCS === 0) {
 					if (slave.dick.isBetween(0, 3)) {
-						r.push(`Hormonal effects add <span class="lime">a bit more heft to ${his} penis.</span>`);
+						r.push(`激素效果给${his}的阴茎增加<span class="lime">一点分量。</span>`);
 						slave.dick++;
 					}
 					if (slave.balls.isBetween(0, 3) && slave.ballType !== "sterile") {
@@ -879,7 +879,7 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 					}
 
 					if (slave.clit < 2 && slave.dick === 0 && slave.vagina >= 0) {
-						r.push(`Hormonal effects cause <span class="lime">${his} clit to grow significantly.</span>`);
+						r.push(`激素效果导致<span class="lime">${his}的阴蒂显著增大。</span>`);
 						slave.clit++;
 					}
 					lowerWetness(slave, 0);
@@ -889,18 +889,18 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 						slave.muscles += 2 + V.hormoneUpgradePower + slave.geneticQuirks.mGain;
 					}
 					if (slave.waist < 9) {
-						r.push(`Hormonal effects cause ${his} <span class="orange">waist to broaden.</span>`);
+						r.push(`激素效应使${his} <span class="orange">的腰变宽。</span>`);
 						slave.waist = Math.clamp(slave.waist + 2 + V.hormoneUpgradePower, -100, 9);
 					}
 				}
 
 				if (slave.attrXX < 90) {
-					r.push(`Hormonal effects cause ${him} to become <span class="green">more attracted to women.</span>`);
+					r.push(`激素效应使${him}变得<span class="green">更喜欢女性。</span>`);
 					slave.attrXX += 2 + V.hormoneUpgradePower;
 				}
 
 				if (slave.devotion > 20 && slave.trust <= 20) {
-					r.push(`Hormonal effects <span class="mediumorchid">make ${him} a bit less docile.</span>`);
+					r.push(`激素效应<span class="mediumorchid">使${him}稍微不那么温顺。</span>`);
 					slave.devotion -= 1;
 				}
 			} else if (slave.hormoneBalance <= -100) {
@@ -917,10 +917,10 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 				if (V.hormoneUpgradeShrinkage === 0) {
 					if (buttSize > 4 && rearLipedemaMod === 0) {
 						if (slave.geneMods.NCS === 1 && jsRandom(1, 100) > 50) {
-							r.push(`Hormonal effects work with ${his} <span class="orange">NCS</span> and cause <span class="orange">${his} butt to decrease a lot.</span>`);
+							r.push(`激素效应与${his} <span class="orange">NCS</span>共同作用，使<span class="orange">${his}的臀部大幅缩小。</span>`);
 							slave.butt -= 1;
 						} else {
-							r.push(`Hormonal effects cause <span class="orange">the natural size of ${his} butt to decrease.</span>`);
+							r.push(`激素效应使<span class="orange">${his}臀部的自然尺寸减小。</span>`);
 						}
 						slave.butt--;
 					}
@@ -936,7 +936,7 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 					}
 
 					if (slave.waist < 0) {
-						r.push(`Hormonal effects cause ${his} <span class="orange">waist to broaden.</span>`);
+						r.push(`激素效应使${his} <span class="orange">的腰变宽。</span>`);
 						slave.waist = Math.clamp(slave.waist + 2 + V.hormoneUpgradePower, -100, 0);
 					}
 
@@ -945,29 +945,29 @@ App.SlaveAssignment.hormonesEffects = function saHormonesEffects(slave) {
 						slave.dick++;
 					}
 					if (slave.balls.isBetween(0, 2)) {
-						r.push(`Hormonal effects cause <span class="lime">${his} balls to drop.</span>`);
+						r.push(`激素效应使<span class="lime">${his}的睾丸下垂。</span>`);
 						slave.balls++;
 					}
 
 					if (slave.clit < 1 && slave.dick === 0 && slave.vagina >= 0) {
-						r.push(`Hormonal effects cause <span class="lime">${his} clit to grow significantly.</span>`);
+						r.push(`激素效果导致<span class="lime">${his}的阴蒂显著增大。</span>`);
 						slave.clit++;
 					}
 					lowerWetness(slave, 1);
 				}
 
 				if (slave.attrXX < 80) {
-					r.push(`Hormonal effects cause ${him} to become <span class="green">more attracted to women.</span>`);
+					r.push(`激素效应使${him}变得<span class="green">更喜欢女性。</span>`);
 					slave.attrXX += 2 + V.hormoneUpgradePower;
 				}
 
 				if (slave.devotion > 20 && slave.trust <= 20) {
-					r.push(`Hormonal effects <span class="mediumorchid">make ${him} a bit less docile.</span>`);
+					r.push(`激素效应<span class="mediumorchid">使${him}稍微不那么温顺。</span>`);
 					slave.devotion -= 1;
 				}
 			} else if (slave.hormoneBalance <= -50) {
 				if (slave.attrXX < 70) {
-					r.push(`Hormonal effects cause ${him} to become <span class="green">more attracted to women.</span>`);
+					r.push(`激素效应使${him}变得<span class="green">更喜欢女性。</span>`);
 					slave.attrXX += 2 + V.hormoneUpgradePower;
 				}
 			}

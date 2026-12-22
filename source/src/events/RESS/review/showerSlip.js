@@ -35,21 +35,21 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 			`洗完${his}的晨浴，睡眼惺忪地转过身来擦干身体。${He}在潮湿的浴室地板上微微滑了一下，被${his}自己的脚绊到，开始踉跄起来。${His}的跌倒立刻被止住，因为${he}被一双强壮的`,
 		);
 		if (PC.title === 0) {
-			r.push(`yet feminine`);
+			r.push(`却又带着女性的柔美`);
 		}
 		r.push(`手臂。抵靠着`);
 		if (PC.boobs >= 1400 && PC.belly >= 10000) {
-			r.push(`a pair of enormous`);
+			r.push(`一对巨大的`);
 			if (PC.boobsImplant > 0) {
-				r.push(`air bags`);
+				r.push(`安全气囊`);
 			} else {
-				r.push(`pillowlike breasts`);
+				r.push(`如枕头般柔软的乳房`);
 			}
 			r.push(`以及高高隆起的孕腹，`);
 		} else if (PC.belly >= 10000) {
 			r.push(`一个极度隆起的孕腹，`);
 		} else if (PC.boobs >= 300) {
-			r.push(`a pair of`);
+			r.push(`一对`);
 			if (PC.boobsImplant === 0) {
 				r.push(`soft`);
 			} else {
@@ -57,7 +57,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 			}
 			r.push(`breasts,`);
 		} else if (PC.title === 0) {
-			r.push(`a flat chest,`);
+			r.push(`平坦的胸部，`);
 		} else {
 			r.push(`肌肉发达的胸膛，`);
 		}
@@ -80,11 +80,11 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 
 		r.push(`过去，英勇的机会并不会像现在这样轻易落入你的 lap，但如今，一群忙碌的性奴隶住在你附近并一起工作，这样的机会变得很常见。对于${his}来说，${eventSlave.slaveName}似乎并不介意扮演一些糟糕的浪漫喜剧。${He}没有迹象要回到${his}自己的脚边，而是将${his}${eventSlave.skin}的脸颊蹭在你的`);
 		if (PC.belly >= 10000) {
-			r.push(`taut middle,`);
+			r.push(`紧实的腰身，`);
 		} else if (PC.boobs >= 300) {
 			r.push(`boob,`);
 		} else if (PC.title === 0) {
-			r.push(`cute nipple,`);
+			r.push(`可爱的小乳头，`);
 		} else {
 			r.push(`chest,`);
 		}
@@ -139,7 +139,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 			if (eventSlave.voice === 0) {
 				r.push(`喘着气，因为 ${he} 无法尖叫，`);
 			} else {
-				r.push(`squeals cutely,`);
+				r.push(`可爱地尖叫，`);
 			}
 			r.push(`拼命抓住不放，并让 ${his} 的脸紧贴在 ${his} 的 ${getWrittenTitle(eventSlave)} 上。`);
 			if (eventSlave.belly >= 300000) {
@@ -183,7 +183,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 					}
 				}
 			} else if (eventSlave.boobs > 25000) {
-				r.push(`${His} enormous boobs`);
+				r.push(`${His} 巨大的胸部`);
 				if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 					r.push(`会极大地增加 ${his} 的体重，而且难以操控，但你足够 ${strong}，能带着 ${him} 走一段距离。`);
 				} else {
@@ -199,7 +199,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 					wasCarried = false;
 				}
 			} else if (eventSlave.balls > 100) {
-				r.push(`${His} enormous balls`);
+				r.push(`${His} 巨大的睾丸`);
 				if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 					r.push(`极大地增加了${his}的重量，沉甸甸地晃荡着，但你${strong}足以抱着${him}走一段距离，尽管你得笨拙地迈步以免膝盖撞到${his}敏感的囊袋。`);
 				} else {
@@ -209,7 +209,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 			} else if (eventSlave.dick > 20) {
 				r.push(`${His} 悬垂的阴茎极大地增加了 ${his} 的体重，走路时很不自然，但你 ${strong} 足够强壮，可以带着 ${him} 走一段距离。`);
 			} else if (eventSlave.butt > 18) {
-				r.push(`${His} expansive ass`);
+				r.push(`${His} 宽大的臀部`);
 				if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 					r.push(`会极大地增加 ${his} 的体重，而且难以应付，但你足够 ${strong}，能带着 ${him} 走一段距离。`);
 				} else {
@@ -268,7 +268,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 			} else if (eventSlave.weight > 95) {
 				r.push(`padded`);
 			} else if (eventSlave.muscles > 30) {
-				r.push(`heavily muscled`);
+				r.push(`肌肉发达的`);
 			} else if (eventSlave.weight > 30) {
 				r.push(`chubby`);
 			} else if (eventSlave.weight > 10) {
@@ -301,7 +301,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 					r.push(`${His}下垂的鸡巴大大增加了${his}的体重，还碰到了地面，很快迫使你把${him}推到淋浴墙边以获得支撑。`);
 				}
 			} else if (eventSlave.boobs > 25000) {
-				r.push(`${His} enormous boobs`);
+				r.push(`${His} 巨大的胸部`);
 				if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 					r.push(`它们会大幅增加${his}的体重，而且难以搬弄，但你足够${strong}，能抬起${him}。`);
 				} else {
@@ -315,7 +315,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 					r.push(`胖乎乎的，有点太大太重了，很快就逼得你把 ${him} 推到淋浴墙边，发出一声湿漉漉的拍响。`);
 				}
 			} else if (eventSlave.balls > 100) {
-				r.push(`${His} enormous balls`);
+				r.push(`${His} 巨大的睾丸`);
 				if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 					r.push(`大大增加${his}的重量并沉重地垂着，但你足够${strong}，能举起${him}。`);
 				} else {
@@ -324,7 +324,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 			} else if (eventSlave.dick > 20) {
 				r.push(`${His} 悬垂的阴茎极大地增加了 ${his} 的重量，摇晃着下垂，但你足够 ${strong} 来举起 ${him}。`);
 			} else if (eventSlave.butt > 18) {
-				r.push(`${His} expansive ass`);
+				r.push(`${His} 宽大的臀部`);
 				if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 					r.push(`它会大幅增加${his}的体重，而且难以搬动，但你足够${strong}，能抬起${him}。`);
 				} else {
@@ -372,7 +372,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 			} else {
 				r.push(`让${his}的双手在${his}的身体上游走，挑逗${his}的乳头`);
 				if (eventSlave.bellyPreg >= 5000) {
-					r.push(`and pregnant belly`);
+					r.push(`以及怀孕的腹部`);
 				}
 			}
 			r.push(`让 ${him} 很快达到高潮，`);
@@ -389,7 +389,7 @@ App.Events.RESSShowerSlip = class RESSShowerSlip extends App.Events.BaseEvent {
 			} else if (eventSlave.dick > 0) {
 				r.push(`${his} 疲软的阴茎在 ${he} 高潮时抽动。`);
 			} else {
-				r.push(`making ${him} shudder.`);
+				r.push(`让 ${him} 发抖。`);
 			}
 			r.push(`完事后，你放下${him}，而${he}做的第一件事就是在你怀里转过身，给你一个<span class="devotion inc">真诚的吻。</span>`);
 			r.push(VCheck.Simple(eventSlave, 1));

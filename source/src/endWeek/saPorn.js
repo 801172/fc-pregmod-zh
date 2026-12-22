@@ -122,7 +122,7 @@ App.SlaveAssignment.porn = function saPorn(slave) {
 			decayRate = 5000;
 			if (slave.fuckdoll > 0) {
 				face = 50;
-			} else if (slave.faceAccessory === "porcelain mask") {
+			} else if (slave.faceAccessory === "Porcelain mask") {
 				face = 20;
 			} else {
 				face = slave.face * 4;
@@ -132,7 +132,7 @@ App.SlaveAssignment.porn = function saPorn(slave) {
 			decayRate = 500;
 			if (slave.fuckdoll > 0) {
 				face = 20;
-			} else if (slave.faceAccessory === "porcelain mask") {
+			} else if (slave.faceAccessory === "Porcelain mask") {
 				face = 50;
 			} else {
 				face = slave.face * 2;
@@ -142,7 +142,7 @@ App.SlaveAssignment.porn = function saPorn(slave) {
 			decayRate = 30;
 			if (slave.fuckdoll > 0) {
 				face = 0;
-			} else if (slave.faceAccessory === "porcelain mask") {
+			} else if (slave.faceAccessory === "Porcelain mask") {
 				face = 0;
 			} else {
 				face = slave.face / 20;
@@ -181,7 +181,7 @@ App.SlaveAssignment.porn = function saPorn(slave) {
 	function faceCommentary(slave) {
 		if (slave.fuckdoll > 0) {
 			return;
-		} else if (slave.faceAccessory === "porcelain mask") {
+		} else if (slave.faceAccessory === "Porcelain mask") {
 			r += `${His} 面具为 ${him} 增添了一丝神秘感，`;
 			if (slave.porn.prestige > 1) {
 				r += `但人们怀疑${he}是否在试图隐瞒什么。 `;

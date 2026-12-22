@@ -8,7 +8,7 @@ App.UI.SlaveInteract.navigation = function(slave) {
 	if (V.cheatMode) {
 		/*
 		App.UI.DOM.appendNewElement("div", f,
-			App.UI.DOM.passageLink("Cheat Edit Slave OLD", "Cheat Edit JS", () => {
+			App.UI.DOM.passageLink("作弊编辑奴隶（旧）", "Cheat Edit JS", () => {
 				V.cheater = 1;
 				delete V.tempSlave;
 			}),
@@ -16,8 +16,8 @@ App.UI.SlaveInteract.navigation = function(slave) {
 		);
 		*/
 		App.UI.DOM.appendNewElement("div", f,
-			App.UI.DOM.passageLink("Cheat Edit Slave", "Cheat Edit Actor", () => {
-				App.Verify.slaveState(`获取奴隶(${V.temp.AS})`, getSlave(V.temp.AS), "main slave pool");
+			App.UI.DOM.passageLink("作弊编辑奴隶", "Cheat Edit Actor", () => {
+				App.Verify.slaveState(`获取奴隶(${V.temp.AS})`, getSlave(V.temp.AS), "主要奴隶池");
 				V.temp.cheatActor = clone(getSlave(V.temp.AS));
 			}),
 			"cheat-menu"
@@ -39,7 +39,7 @@ App.UI.SlaveInteract.navigation = function(slave) {
 	previous.append(
 		App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("prev-slave"), ['hotkey']),
 		" ",
-		App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Prev", "Slave Interact", () => {
+		App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("上一个", "Slave Interact", () => {
 			V.temp.AS = placeInLine[0];
 		}), ["adjacent-slave"]),
 	);

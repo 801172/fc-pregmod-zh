@@ -116,7 +116,7 @@ if (process.platform === "win32") {
 	if (wineExists === false) {
 		// there are no pre-compiled versions of FCHost for this os at this time and wine isn't installed.
 		console.log("目前没有适用于你的系统的 FCHost 预编译版本。");
-		console.log("你仍然可以使用FCHost，但你必须自己手动构建它。");
+		console.log("你仍然可以使用 FCHost，但你必须自己手动构建它。");
 		console.log("Instructions for doing so are here: https://gitgud.io/pregmodfan/fc-pregmod/-/blob/pregmod-master/FCHost/HowToBuild.md");
 		console.log("Alternatively you can install Wine (https://www.winehq.org/) and rerun this script to attempt to run the Windows version of FCHost.");
 	} else {

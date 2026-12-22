@@ -82,7 +82,7 @@ App.Facilities.Nursery.LongInfantDescription = function(child) {
 		}
 	}
 
-	r += ` is a ${age} <strong><span class="coral">${title}.</span></strong> ${He} was born in ${arcology.name} ${weeksOwned > 4 ? weeksOwned < 9 ? `about a month` : `${num(Math.trunc(weeksOwned / 4))} months` : weeksOwned <= 1 ? `last week` : `${num(weeksOwned)} weeks`}${weeksOwned > 1 ? ` ago` : ``}`;
+	r += ` is a ${age} <strong><span class="coral">${title}.</span></strong> ${He}出生于${arcology.name} ${weeksOwned > 4 ? weeksOwned < 9 ? `about a month` : `${num(Math.trunc(weeksOwned / 4))} months` : weeksOwned <= 1 ? `last week` : `${num(weeksOwned)} weeks`}${weeksOwned > 1 ? ` ago` : ``}`;
 
 	if (jsDef(child.counter)) {
 		const oral = child.counter.oral;
@@ -99,13 +99,13 @@ App.Facilities.Nursery.LongInfantDescription = function(child) {
 					r += `${num(vaginal)} vanilla, `;
 				}
 				if (anal > 0) {
-					r += `${num(anal)} anal, `;
+					r += `${num(anal)}肛门，`;
 				}
 				if (mammary > 0) {
-					r += `${num(mammary)} mammary `;
+					r += `${num(mammary)}乳腺 `;
 				}
 				if (penetrative > 0) {
-					r += `${num(penetrative)} penetrating, `;
+					r += `${num(penetrative)}穿透的， `;
 				}
 				r += ` and `;
 			}

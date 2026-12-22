@@ -36,9 +36,9 @@ App.Events.RESSDevotedVirgin = class RESSDevotedVirgin extends App.Events.BaseEv
 			if (canSee(eventSlave)) {
 				t.push(Spoken(eventSlave, `看到其他奴隶被性交，看起来非常有趣。`));
 			} else if (canHear(eventSlave)) {
-				t.push(Spoken(eventSlave, `听到其他奴隶被fuck的声音，听起来真的很有趣。`));
+				t.push(Spoken(eventSlave, `听到其他奴隶被操的声音，听起来真的很有趣。`));
 			} else {
-				t.push(Spoken(eventSlave, `了解到其他许多奴隶被fuck的样子，似乎让这显得非常有趣。`));
+				t.push(Spoken(eventSlave, `了解到其他许多奴隶被操弄的样子，似乎让这显得非常有趣。`));
 			}
 			t.push(Spoken(eventSlave, `我被它如此地激发了欲望。没有使用我的阴道，我就无法成为一个合格的性奴。请接受我的处女膜，${Master}。"`));
 		} else {
@@ -65,7 +65,7 @@ App.Events.RESSDevotedVirgin = class RESSDevotedVirgin extends App.Events.BaseEv
 			} else {
 				t.push("feet");
 			}
-			t.push(`and ${eventSlave.bellyPreg >= 5000 ? "gently" : ""} deposited on the couch. ${He} gasps with surprise when ${he} finds ${himself} being teased, fondled, and massaged rather than outright used. In no time at all ${he}'s pressing ${his} whole`);
+			t.push(`而${eventSlave.bellyPreg >= 5000 ? "gently" : ""}被安置在沙发上。当${he}发现${himself}正被挑逗、爱抚和按摩，而不是被直接使用时，${He}惊讶地倒吸一口气。没过多久，${he}就把${his}整个压住`);
 			if (eventSlave.belly >= 5000) {
 				t.push(`${eventSlave.bellyPreg >= 3000 ? "gravid" : "rounded"}`);
 			}
@@ -86,14 +86,14 @@ App.Events.RESSDevotedVirgin = class RESSDevotedVirgin extends App.Events.BaseEv
 			if (canTalk(eventSlave)) {
 				t.push(
 					`begs,`,
-					Spoken(eventSlave, `"我受不了了，${Master}！请 fucking 我，求你了。求你了！"`)
+					Spoken(eventSlave, `我受不了了，${Master}！请fuck我，求你了。求你了！`)
 				);
 			} else {
 				t.push(`开始伸手去抓你的 ${PC.dick === 0 ? "strap-on" : "cock"}，将其拉向 ${himself}。`);
 			}
-			t.push(`Finally, you lubricate your hand. Then you slowly and gently push a finger into ${his} invitingly tight virgin pussy. ${He}'已经濒临高潮，而你耐心地一寸寸挪动你的 ${PC.dick === 0 ? "strap-on" : "cock"} into ${his} pussy without making ${him} climax. You then start pumping and ${he} starts to moan and breathe more and more heavily. You continue pumping until ${he} finally starts to orgasm; ${PC.dick === 0 ? `${his} climactic shudders` : `the walls of ${his} tightening vagina`} 也会把你送过去。${He} 被留在一片 <span class="hotpink">性满足</span> 的迷雾中，这种感觉从 ${his} <span class="lime">新开启的阴道</span> 向外扩散，而 ${he} <span class="mediumaquamarine">现在对你信任得多</span>。`);
+			t.push(`最后，你润滑了你的手。然后你慢慢地、温柔地将一根手指邀请式地推入 ${his} 紧致的处女阴道。${He} 已经濒临高潮，而你耐心地一寸寸地将你的 ${PC.dick === 0 ? "strap-on" : "cock"} 推入 ${his} 的阴道，而没有让 ${him} 达到高潮。你开始抽插，${he} 开始发出越来越重的呻吟声和呼吸声。你继续抽插，直到 ${he} 最终开始高潮；${PC.dick === 0 ? `${his} climactic shudders` : `the walls of ${his} tightening vagina`} 也会把你送过去。${He} 被留在一片 <span class="hotpink">性满足</span> 的迷雾中，这种感觉从 ${his} <span class="lime">新开启的阴道</span> 向外扩散，而 ${he} <span class="mediumaquamarine">现在对你信任得多</span>。`);
 			if ((eventSlave.fetishKnown !== 1 || eventSlave.fetish !== "pregnancy") && fetishChangeChance(eventSlave) > jsRandom(1, 100)) {
-				t.push(`${He} 这周还没结束就又回来了，渴望 <span class="lightcoral"> 另一根 dick 插入 ${his} 的 fuckhole。</span>`);
+				t.push(`${He} 这周还没结束就又回来了，渴望 <span class="lightcoral"> 另一根阳具插入 ${his} 的肛门。</span>`);
 
 				eventSlave.fetishKnown = 1;
 				eventSlave.fetishStrength = 65;
@@ -113,7 +113,7 @@ App.Events.RESSDevotedVirgin = class RESSDevotedVirgin extends App.Events.BaseEv
 		function rape() {
 			t = [];
 
-			t.push(`你扔 ${him} onto the couch beside your desk; ${he} fails to stop ${himself} from losing balance with ${his} flailing ${isAmputee(eventSlave) ? "stumps" : "limbs"}. ${He} looks around doubtfully; ${he}'s already started to wonder whether this was a mistake. In a few moments ${he} knows it for sure as ${he} feels ${!canDoVaginal(eventSlave) ? `${his} vaginal chastity ripped off and` : ""} 润滑的 ${PC.dick === 0 ? "strap-on" : "dickhead"} 带来灼热感，强行将 ${his} 处女的阴道撑开。你的 ${his} 脸被塞进皮革垫子深处，你忽略来自 ${him} 的闷声。${He} 松弛地试图放松，以迎合 ${his} 亲爱的主人，但来自 ${his} 阴部的痛苦感觉让 ${him} 开始无法控制地扭动。${He} 抵抗着沙发，努力承受这猛烈的冲击。当你结束时，可怜的奴隶就躺在沙发上，脸上带着 ${PC.dick !== 0 ? `thin dribble of ejaculate escaping from ${his}` : ""} <span class="lime">新被侵犯的阴道，</span> 一串干涸的泪水沿着 ${his} 的脸庞两侧流下，${eventSlave.dick > 0 ? `在……顶端的一滴前液 ${his} totally flaccid dick,` : ""}，以及对<span class="gold">${his}在生活中的位置有了新的理解。</span>`);
+			t.push(`你把 ${him} 扔到沙发椅上，就在你书桌旁边；${he} 无法阻止 ${himself} 因为 ${his} 的 ${isAmputee(eventSlave) ? "stumps" : "limbs"} 摆动而失去平衡。${He} 犹豫地环顾四周；${he} 已经开始怀疑这是否是个错误。片刻之后，${he} 确认了这一点，因为 ${he} 感觉到 ${!canDoVaginal(eventSlave) ? `${his} vaginal chastity ripped off and` : ""} 润滑的 ${PC.dick === 0 ? "strap-on" : "dickhead"} 带来灼热感，强行将 ${his} 处女的阴道撑开。你的 ${his} 脸被塞进皮革垫子深处，你忽略来自 ${him} 的闷声。${He} 松弛地试图放松，以迎合 ${his} 亲爱的主人，但来自 ${his} 阴部的痛苦感觉让 ${him} 开始无法控制地扭动。${He} 抵抗着沙发，努力承受这猛烈的冲击。当你结束时，可怜的奴隶就躺在沙发上，脸上带着 ${PC.dick !== 0 ? `thin dribble of ejaculate escaping from ${his}` : ""} <span class="lime">新被侵犯的阴道，</span> 一串干涸的泪水沿着 ${his} 的脸庞两侧流下，${eventSlave.dick > 0 ? `在……顶端的一滴前液 ${his} totally flaccid dick,` : ""}，以及对<span class="gold">${his}在生活中的位置有了新的理解。</span>`);
 			if ((eventSlave.fetishKnown !== 1 || eventSlave.fetish !== "submissive") && fetishChangeChance(eventSlave) > jsRandom(1, 100)) {
 				t.push(`在这一周结束之前，很明显 ${he} 已经认真对待了那场强奸，现在将 ${his} 的身体视为某种 <span class="lightcoral">，供他人使用和虐待。</span>`);
 

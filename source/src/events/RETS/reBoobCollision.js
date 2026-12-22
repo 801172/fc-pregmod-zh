@@ -52,9 +52,9 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 		t.push(`${his}`);
 		if (eventSlave.belly >= 10000) {
 			if (eventSlave.bellyPreg >= 8000) {
-				t.push(`heavy pregnancy`);
+				t.push(`妊娠后期`);
 			} else {
-				t.push(`heavy belly`);
+				t.push(`腹部隆起`);
 			}
 			t.push(`and`);
 		}
@@ -71,13 +71,13 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 		} else {
 			t.push(girl2);
 		}
-		t.push(`crashes backwards, ${his2}`);
+		t.push(`向后撞去，${his2}`);
 		if (subSlave.butt > 8) {
-			t.push(`monstrous bottom`);
+			t.push(`怪物屁股`);
 		} else if (subSlave.butt > 4) {
-			t.push(`big behind`);
+			t.push(`臀部丰满`);
 		} else {
-			t.push(`hind end`);
+			t.push(`臀部`);
 		}
 		t.push(`啪的一声摔在地板上。${eventSlave.slaveName}落在${him2}身上，这一跌加上${eventSlave.slaveName}突然压在${him2}身上的重量，把${subSlave.slaveName}肺里的空气全挤了出来，发出一声呼。`);
 		App.Events.addParagraph(node, t);
@@ -95,7 +95,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 			}
 			t.push(`以及乳房让事情变得复杂。`);
 		} else if (eventSlave.belly >= 120000 || subSlave.belly >= 120000) {
-			t.push(`even though`);
+			t.push(`尽管`);
 			if (eventSlave.belly >= 120000) {
 				t.push(`${his} massive `);
 				if (eventSlave.bellyPreg >= 5000) {
@@ -111,7 +111,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 				} else {
 					t.push(`belly`);
 				}
-				t.push(`complicates reaching ${hers2}.`);
+				t.push(`使到达${hers2}变得困难。`);
 			}
 		} else {
 			t.push(`将胸部紧紧挤压在一起，以便 ${he} 能够穿过她们之间柔软的肉体。`);
@@ -157,7 +157,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 				if (subSlave.vagina === 0) {
 					t.push(`伸手向下，把${his}迅速硬起来的阴茎放到${subSlave.slaveName}的大腿之间磨蹭。`);
 				} else if (eventSlave.dick > 4) {
-					t.push(`reaches down`);
+					t.push(`向下伸手`);
 					if (subSlave.vagina > 1) {
 						t.push(`将 ${his} 巨大的阴茎插入 ${subSlave.slaveName} 松软湿润的阴道中`);
 					} else {
@@ -166,7 +166,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 					seX(subSlave, "vaginal", eventSlave, "penetrative");
 					tryKnockMeUp(subSlave, 5, 0, eventSlave);
 				} else {
-					t.push(`reaches down`);
+					t.push(`向下伸手`);
 					if (subSlave.vagina > 1) {
 						t.push(`并把 ${his} 的阴茎插入 ${subSlave.slaveName} 松软湿润的阴道中。`);
 					} else {
@@ -195,7 +195,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 				if (doubleChastity) {
 					return "自己的腰带，一副相当可悲的模样";
 				}
-				return "chastity belt";
+				return "贞洁带";
 			} else if (subSlave.dick > 0) {
 				return "dick";
 			} else if (subSlave.vagina === -1) {
@@ -214,12 +214,12 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 
 		App.Events.addParagraph(node, t);
 		App.Events.addResponses(node, [
-			new App.Events.Result("Fuck them", fuck),
+			new App.Events.Result("操他们", fuck),
 			(eventSlave.anus > 0 && canDoAnal(eventSlave))
 				? new App.Events.Result("支配笨拙奴隶的屁股", dominate)
 				: new App.Events.Result(),
 			((eventSlave.relationship === 0 || eventSlave.relationship === -1) && (subSlave.relationship === 0 || subSlave.relationship === -1))
-				? new App.Events.Result("What a cute couple", couple)
+				? new App.Events.Result("多可爱的一对", couple)
 				: new App.Events.Result(),
 		]);
 
@@ -231,7 +231,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 			if (canSee(subSlave)) {
 				t.push(`see.`);
 			} else {
-				t.push(`greet you.`);
+				t.push(`问候你。`);
 			}
 			t.push(`“嗨，${title2}，”${he2}齐声说道。${eventSlave.slaveName}在你的手下扭动${his}的臀部，<span class="trust inc">相信你的判断，</span>并且${subSlave.slaveName}`);
 			if (canSee(subSlave)) {
@@ -296,13 +296,13 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 		function dominate() {
 			const frag = document.createDocumentFragment();
 			t = [];
-			const Yessir = Spoken(eventSlave, `Yes ${title}`);
+			const Yessir = Spoken(eventSlave, `是${title}`);
 			const cm = V.showInches === 2 ? "inch" : "centimeter";
 
 			t.push(`你告诉${eventSlave.slaveName}，那确实是${him}非常笨拙的表现。奴隶们感到惊讶，因为他们不知道你在看着，这产生了令人愉快的胸部晃动。`);
 			t.push(`"${Yessir}，" ${eventSlave.slaveName} 顺从地 ${say}，怀疑你还没完。${He} 说得对。你以闲散、揣测的语气思忖着，有 ${his} 那巨大的胸部`);
 			if (eventSlave.belly >= 10000) {
-				t.push(`and big belly`);
+				t.push(`并且大肚子`);
 			}
 			t.push(`把 ${him} 按在地上，${subSlave.slaveName} 又那样抓着 ${his} 的屁股，${he} 起不来。"${Yessir}，" ${he} 同意道。颇为无奈，你继续说道。"${Yessir}，" ${he} 鹦鹉学舌道。无法逃脱，你总结道。"${Yessir}，${he} 呻吟道。`);
 			App.Events.addParagraph(frag, t);
@@ -310,7 +310,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 
 			t.push(`你让${subSlave.slaveName}去`);
 			if (canPenetrate(subSlave)) {
-				t.push(` sodomize ${him}。${subSlave.slaveName}急忙服从，将手塞进他们的臀部之间，`);
+				t.push(`肛交${him}。${subSlave.slaveName}急忙服从，将手塞进他们的臀部之间，`);
 				if (subSlave.dick > 4) {
 					if (eventSlave.anus > 2) {
 						t.push(`将 ${his2} 阴茎塞进 ${eventSlave.slaveName}'s 松弛的肛门。`);
@@ -328,7 +328,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 				}
 				t.push(`你`);
 				if (V.PC.dick === 0) {
-					t.push(`put on a strap-on,`);
+					t.push(`穿上 strapon，`);
 				}
 				t.push(`停止${his}绝望的耸动，然后把${his}`);
 				if (eventSlave.bellyPreg >= 1500) {
@@ -340,9 +340,9 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 				if (V.PC.dick === 0) {
 					t.push(`穿戴式假阳具的龟头`);
 				} else {
-					t.push(`your cockhead`);
+					t.push(`你的龟头`);
 				}
-				t.push(`press insistently against the outside of ${his} anus and then, ${cm} by agonizing ${cm}, seat itself up ${his} butt alongside ${subSlave.slaveName}'s 的鸡巴。 ${He} 当你开始抽送时，她颤抖起来。 ${subSlave.slaveName}, overstimulated, climaxes first; as the edge comes off ${his2} hard-on, ${his2} cock slides out of ${eventSlave.slaveName}'她的屁股，让你对那被撑松、浸满精液的穴口毫不留情。`);
+				t.push(`用力按压${his}的肛门，然后，${cm}在痛苦的${cm}中，将自己坐上${his}的屁股，紧挨着${subSlave.slaveName}的鸡巴。${He}当你开始抽送时，她颤抖起来。${subSlave.slaveName}，过度刺激，率先高潮；随着${his2}的硬棒边缘逐渐消退，${his2}的鸡巴滑出${eventSlave.slaveName}的屁股，让你对那被撑开、浸满精液的穴口毫不留情。`);
 				seX(eventSlave, "anal", subSlave, "penetrative");
 				seX(eventSlave, "anal", V.PC, "penetrative");
 				if (canPenetrate(V.PC)) {
@@ -361,7 +361,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 				seX(eventSlave, "anal", V.PC, "penetrative");
 				t.push(`一旦你确信 ${he} 能承受接下来的一切，你`);
 				if (V.PC.dick === 0) {
-					t.push(`put on a strap-on,`);
+					t.push(`穿上 strapon，`);
 				}
 				t.push(`稳住${his}的臀部，然后顶入${his}`);
 				if (eventSlave.bellyPreg >= 1500) {
@@ -373,7 +373,7 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 				if (V.PC.dick === 0) {
 					t.push(`穿戴式假阳具的龟头`);
 				} else {
-					t.push(`your cockhead`);
+					t.push(`你的龟头`);
 				}
 				t.push(`从${subSlave.slaveName}的手指间滑过，被令人痛苦的${cm}所${cm}，然后顶入${his}的臀部。当你开始抽插时，${He}颤抖起来。${subSlave.slaveName}让${his2}的手指留在原处，尽${his2}最大努力用它们在${eventSlave.slaveName}的屁股里为你手淫。`);
 				if (canPenetrate(V.PC)) {
@@ -386,13 +386,13 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 			} else {
 				t.push(`smiles`);
 			}
-			t.push(`at you over ${his2} shoulder. ${Spoken(subSlave, `"真有趣，${title2}，"`)} ${he2} ${say2}s brightly. "<span class="devotion inc">${Spoken(subSlave, `Can we do that again`)}</span> ${Spoken(subSlave, `soon, please?"`)}`);
+			t.push(`在你上方的${his2}肩膀上。${Spoken(subSlave, `"真有趣，${title2}，"`)} ${he2} ${say2}亮了起来。"<span class="devotion inc">${Spoken(subSlave, `Can we do that again`)}</span> ${Spoken(subSlave, `soon, please?"`)}`);
 			App.Events.addParagraph(frag, t);
 			t = [];
-			t.push(`"Ohh fffuck," ${eventSlave.slaveName} moans into ${his} 胸部，不知在对谁说话。`);
+			t.push(`哦，该死，${eventSlave.slaveName}呻吟着，将声音埋入${his}的胸部，不知是在对谁说话。`);
 			subSlave.devotion += 4;
 			if (eventSlave.anus < 3) {
-				t.push(Spoken(eventSlave, `"Please nooo, <span class="lime">我可怜的小穴再也回不到从前了啊啊啊。</span>"`));
+				t.push(Spoken(eventSlave, `"请不要，<span class="lime">我可怜的小穴再也回不到从前了啊啊啊。</span>"`));
 				eventSlave.anus += 1;
 			}
 
@@ -405,9 +405,9 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 			const frag = document.createDocumentFragment();
 			t = [];
 
-			t.push(`You tell them they make a cute couple. The slaves start with surprise, since they didn't know you were watching, producing a delightful jiggle of smashed-together boob. "Thank you, ${properMaster()}," they chorus correctly, before turning back to look at each other. They take your comment quite seriously, both of them seemingly forgetting that they're in the middle of having sex to consider it. ${eventSlave.slaveName} speaks first.`);
+			t.push(`你告诉他们他们看起来很般配。奴隶们一开始感到惊讶，因为他们不知道你在看着，挤压在一起的胸部产生了可爱的晃动。"谢谢您，${properMaster()}，"他们正确地齐声说道，然后又转过头去看对方。他们非常认真地对待你的评论，似乎都忘记了他们正处在性行为的中间。${eventSlave.slaveName}先开口了。`);
 			t.push(Spoken(eventSlave, `"我想我从来没那样想过你,"`));
-			t.push(`${he} says to the huge-boobed`);
+			t.push(`${he}对胸部丰满的`);
 			if (subSlave.physicalAge > 30) {
 				t.push(woman2);
 			} else if (subSlave.physicalAge > 18) {
@@ -417,22 +417,22 @@ App.Events.RETSBoobCollision = class RETSBoobCollision extends App.Events.BaseEv
 			} else {
 				t.push(loli2);
 			}
-			t.push(`trapped beneath ${him}.`);
+			t.push(`被困在${him}下面。`);
 			App.Events.addParagraph(frag, t);
 			t = [];
-			t.push(`${subSlave.slaveName}, who is still holding ${eventSlave.slaveName}'s的臀部，捏了一把。 ${Spoken(subSlave, `"Well, you silly ${girl}, 你现在怎么看？"`)}`);
+			t.push(`${subSlave.slaveName}，仍然抓着${eventSlave.slaveName}的臀部，捏了一把。${Spoken(subSlave, `"Well, you silly ${girl}, 你现在怎么看？"`)}`);
 			App.Events.addParagraph(frag, t);
 			t = [];
-			t.push(`${eventSlave.slaveName} stiffens with sudden embarrassment. "Uh, um," ${he} stammers, before saying in a rush, ${Spoken(eventSlave, `"${subSlave.slaveName}, will you go out with me?"`)}`);
+			t.push(`${eventSlave.slaveName}突然感到尴尬，僵住了。"呃，嗯，"${he}结结巴巴地说，然后急忙说道，${Spoken(eventSlave, `"${subSlave.slaveName}, will you go out with me?"`)}`);
 			App.Events.addParagraph(frag, t);
 			t = [];
-			t.push(`${subSlave.slaveName} 笑了，笑声纯净明朗，并给了 ${eventSlave.slaveName} 在……的尖端上可爱地轻啄一下 ${his} nose. ${Spoken(subSlave, `"<span class="relationship">Of course I will,</span>"`)} ${he2} purrs, and runs ${his2} hands up ${eventSlave.slaveName}'s back to hug ${him} tightly.`);
+			t.push(`${subSlave.slaveName} 笑了，笑声纯净明朗，并给了 ${eventSlave.slaveName} 在……的尖端上可爱地轻啄一下 ${his} nose. ${Spoken(subSlave, `"<span class="relationship">Of course I will,</span>"`)} ${he2}发出呼噜声，然后跑开${his2}举手${eventSlave.slaveName}背对着拥抱${him}紧紧地。`);
 			App.Events.addParagraph(frag, t);
 			t = [];
 
-			t.push(`你开口之后，这次相遇变得比之前真挚得多。 ${eventSlave.slaveName}, who seems affected, says self-consciously,`);
-			t.push(Spoken(eventSlave, `"Um, does this mean I get a ${girl2}每次我笨手笨脚的时候……朋友？"`));
-			t.push(`${subSlave.slaveName} giggles and shushes ${him}. They begin to kiss earnestly while they fuck, and you leave them to it. Each of them comes to you later to <span class="devotion inc">thank you</span> 为的是感谢你允许他们在一起。`);
+			t.push(`你开口之后，这次相遇变得比之前真挚得多。 ${eventSlave.slaveName}，似乎受到影响，不自在地说，`);
+			t.push(Spoken(eventSlave, `"嗯，这意味着我能得到一个 ${girl2}每次我笨手笨脚的时候……朋友？"`));
+			t.push(`${subSlave.slaveName} 咯咯笑并让 ${him}安静下来。他们开始认真地接吻，同时进行性行为，而你则让他们去做了。之后，他们各自来到你面前<span class="devotion inc">感谢你</span>，为的是感谢你允许他们在一起。`);
 			subSlave.devotion += 2;
 			eventSlave.devotion += 2;
 			subSlave.relationship = 3;

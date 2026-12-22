@@ -213,7 +213,7 @@ this.development - this.slaves - this.overhead - this.operations;
 			super();
 
 			this._const.category = App.Corporate.maintenance.divisionCategories[categoryId];
-			if (this._const.category == null) { throw Error("Invalid category id: " + categoryId); }
+			if (this._const.category == null) { throw Error("无效的分类ID：" + categoryId); }
 			this._var.divisions = [];
 		}
 		addDivision(division) {
@@ -269,7 +269,7 @@ this.development - this.slaves - this.overhead - this.operations;
 			return this._var.operatingCost;
 		}
 		set operatingCost(value) {
-			if (!Number.isFinite(value)) { throw Error("Operating cost wasn't finite "); }
+			if (!Number.isFinite(value)) { throw Error("运营成本不是有限的 "); }
 			this._var.operatingCost = Math.trunc(value);
 		}
 		get overhead() {

@@ -55,13 +55,13 @@ App.SlaveAssignment.stayConfined = function(slave) {
 			if (slave.health.illness === 1) {
 				t += ` 感觉身体不适`;
 			} else if (slave.health.illness === 2) {
-				t += ` somewhat ill`;
+				t += `略感不适`;
 			} else if (slave.health.illness === 3) {
 				t += ` sick`;
 			} else if (slave.health.illness === 4) {
-				t += ` very sick`;
+				t += `非常生病`;
 			} else if (slave.health.illness === 5) {
-				t += ` terribly ill`;
+				t += `病得很重`;
 			}
 			t += `,</span> so ${his} misery only grows.`;
 		}

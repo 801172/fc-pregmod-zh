@@ -45,7 +45,7 @@ App.SlaveAssignment.arena = function saArena(slave) {
 			}
 		}
 		if (slave.health.illness <= 1 && slave.health.tired <= 30 && slave.health.condition > -20) {
-			r.push(`${He} is in`);
+			r.push(`${He} 在`);
 			skillIncrease += 1;
 			if (slave.health.condition > 50) {
 				r.push(`perfect`);

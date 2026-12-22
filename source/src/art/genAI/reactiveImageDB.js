@@ -97,7 +97,7 @@ App.Art.GenAI.reactiveImageDB = (() => {
 	async function createDB() {
 		return AI_IDB.openDB('AIImages-Reactive', 2, {
 			blocked: () => {
-				throw new Error("You have an older version of the AI Image DB open in another tab. Please close it and refresh this page.");
+				throw new Error("您有另一个标签页正在打开旧版本的 AI 图像数据库。请关闭它并刷新此页面。");
 			},
 			upgrade: (database, oldVersion, newVersion, tx, ev) => {
 				// v1 DB spec
@@ -118,7 +118,7 @@ App.Art.GenAI.reactiveImageDB = (() => {
 				db.close();
 			},
 			terminated: () => {
-				console.error("Connection to xmAIImages IndexedDB unexpectedly closed.");
+				console.error("与 xmAIImages IndexedDB 的连接意外关闭。");
 			}
 		});
 	}
@@ -161,7 +161,7 @@ App.Art.GenAI.reactiveImageDB = (() => {
 	 * @returns {{
 	 * 	canReuse: boolean,
 	 * 	difference?: number
-	 * }} Difference score from 0 to infinity. 0 is identical, and 30 is "significantly different"
+	 * }} Difference score from 0 to infinity. 0 is identical, and 30 is "存在显著差异"
 	 */
 	function fuzzyCompareSlaves(s1, s2) {
 		// Potential performance setting: have different sets of dealbreakers, potentialImpact etc. for different powered machines
@@ -221,7 +221,7 @@ App.Art.GenAI.reactiveImageDB = (() => {
 
 		let differenceScore = 0;
 
-		// // Calculate and sum the "difference score" for each of these
+		// // Calculate and sum the "差异分数" for each of these
 		// // TODO: calibrate scores properly
 		// const potentialImpact = [
 		// 	App.Art.GenAI.BeautyPromptPart,
@@ -462,7 +462,7 @@ App.Art.GenAI.reactiveImageDB = (() => {
 			}
 		);
 
-		// Currently when there's a large amount of images being generated for the active slave, it'll spam the server with requests and eventually crash.
+		// Currently when there'由于正在为当前奴隶生成大量图像，它'll spam the server with requests and eventually crash.
 		// Maybe re-enable some other time if people find it important
 		//
 		// const interval = setInterval(async () => {
@@ -593,7 +593,7 @@ App.Art.GenAI.reactiveImageDB = (() => {
 
 		const promises =  await Promise.allSettled(keys.map((key) => tx.store.delete(key)));
 		if (!promises.every((p) => p.status === 'fulfilled')) {
-			return Promise.reject("Failed to delete all generated images.");
+			return Promise.reject("未能删除所有生成的图像。");
 		}
 
 		return Promise.resolve();

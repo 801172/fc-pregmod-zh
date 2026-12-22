@@ -72,7 +72,7 @@ App.Events.RESSTrustingHG = class RESSTrustingHG extends App.Events.BaseEvent {
 		r = [];
 		r.push(
 			`${He} 没想到会在这里遇到你，${he} 心事重重，没有立刻注意到你。当 ${he} 注意到时，${he} 微笑着。`,
-			Spoken(eventSlave, `"Good evening,`)
+			Spoken(eventSlave, `"晚上好，`)
 		);
 		if (V.HGFormality === 1) {
 			r.push(Spoken(eventSlave, `${Master},"`));
@@ -108,7 +108,7 @@ App.Events.RESSTrustingHG = class RESSTrustingHG extends App.Events.BaseEvent {
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Commend ${his} service`, commend),
+			new App.Events.Result(`称赞${his}的服务`, commend),
 			new App.Events.Result(`与${him}分享一些茶点`, share),
 		]);
 
@@ -143,7 +143,7 @@ App.Events.RESSTrustingHG = class RESSTrustingHG extends App.Events.BaseEvent {
 			if (V.assistant.personality !== 0) {
 				const {
 					heA, hisA, girlA, himselfA, loliA
-				} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+				} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 				r.push(`${capFirstChar(V.assistant.name)}的${V.assistant.appearance}头像出现在你的桌面上，发出明亮的光芒，破坏了这一刻。“${eventSlave.slaveName}超爱${his} `);
 				if (PC.customTitle) {
 					r.push(`${PC.customTitle},"`);
@@ -178,7 +178,7 @@ App.Events.RESSTrustingHG = class RESSTrustingHG extends App.Events.BaseEvent {
 						r.push(`意味深长地按摩${hisA}扭动的孕肚。`);
 						break;
 					case "loli":
-						r.push(`giggling playfully.`);
+						r.push(`咯咯笑着玩闹。`);
 						break;
 					case "preggololi":
 						r.push(`嬉闹地咯咯笑着，但 ${hisA} 的双手已经摸到了 ${hisA} 的胯部。`);
@@ -302,15 +302,15 @@ App.Events.RESSTrustingHG = class RESSTrustingHG extends App.Events.BaseEvent {
 			if (PC.refreshmentType === 0) {
 				r.push(`在你为${him}点燃${his}${PC.refreshment}之后，${he}握着 `);
 				if (canTaste(eventSlave)) {
-					r.push(`first taste`);
+					r.push(`初次品尝`);
 				} else {
 					r.push(`feeling`);
 				}
 				r.push(`把烟在${his}口中含了漫长而情欲的一刻，然后让它从${his}唇间缓缓流出。`);
 			} else if (PC.refreshmentType === 1 || PC.refreshmentType === 2) {
-				r.push(`${He} holds the `);
+				r.push(`${He}拿着 `);
 				if (canTaste(eventSlave)) {
-					r.push(`first taste`);
+					r.push(`初次品尝`);
 				} else {
 					r.push(`feeling`);
 				}

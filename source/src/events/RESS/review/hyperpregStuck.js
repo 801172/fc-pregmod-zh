@@ -30,7 +30,7 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 		} else if (eventSlave.broodmother === 1 && eventSlave.preg >= 30) {
 			r.push(`broodmother,`);
 		} else {
-			r.push(`debilitatingly pregnant slave,`);
+			r.push(`严重怀孕的奴隶，`);
 		}
 		r.push(contextualIntro(V.PC, eventSlave, true));
 		r.addToLast(`. 看来`);
@@ -69,7 +69,7 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 		} else if (eventSlave.ID === V.HeadGirlID && V.HGSuite === 1) {
 			r.push(`${his} suite`);
 		} else {
-			r.push(`the dorm`);
+			r.push(`宿舍`);
 		}
 		r.push(`向后，因此你能将${his}的壮丽景色尽收眼底`);
 		if (eventSlave.broodmother === 2 && eventSlave.preg >= 30) {
@@ -77,24 +77,24 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 		} else if (eventSlave.broodmother === 1 && eventSlave.preg >= 30) {
 			r.push(`巨大、因孕育而膨胀的腹部`);
 		} else {
-			r.push(`inhumanly gravid belly`);
+			r.push(`非人般隆起的腹部`);
 		}
 		r.push(`被过窄的门框挤得生疼，同时框出${his}身体其余部分的迷人背影，包括${his}`);
 		if (eventSlave.butt > 5) {
 			r.push(`大得令人难以承受的硕大臀瓣。`);
 		} else if (eventSlave.butt > 2) {
-			r.push(`plush ass.`);
+			r.push(`柔软的臀部。`);
 		} else {
-			r.push(`cute little ass.`);
+			r.push(`可爱的小屁股。`);
 		}
 		r.toParagraph();
 		r.push(`${He} 伸长 ${his} 脖子，越过 ${his} 肩膀瞥了你一眼，投来恳求的目光。`);
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Abuse ${him}`, abuse, virginityWarning()),
-			new App.Events.Result(`Fuck ${him}`, fuck, virginityWarning()),
-			new App.Events.Result(`Try the 'Butter Strategy'`, butter),
+			new App.Events.Result(`虐待${him}`, abuse, virginityWarning()),
+			new App.Events.Result(`操${him}`, fuck, virginityWarning()),
+			new App.Events.Result(`尝试“黄油策略”`, butter),
 			new App.Events.Result(`让 ${him} 自己去想办法`, leave),
 		]);
 
@@ -156,7 +156,7 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 			} else if (canDoAnal(eventSlave)) {
 				r.push(`进入 ${his} 饥渴的洞穴`);
 			} else {
-				r.push(`across ${his} back`);
+				r.push(`跨过 ${his} 的背部`);
 			}
 			r.push(`然后从${him}身上滑下来，指示你的仆人修好门框，再把${him}带去履行${his}当天的职责。`);
 			eventSlave.trust -= 20;
@@ -172,18 +172,18 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 			if (canSee(eventSlave)) {
 				r.push(`瞥向身后的目光落在你的阴茎上`);
 			} else if (canHear(eventSlave)) {
-				r.push(`ears perk up`);
+				r.push(`耳朵竖起`);
 			} else {
 				r.push(`头歪过来面向你`);
 			}
 			r.push(`and ${he}`);
 			if (eventSlave.devotion > 95) {
-				r.push(`licks ${his} lips,`);
+				r.push(`舔了舔 ${his} 的嘴唇，`);
 				if (hasAnyLegs(eventSlave)) {
 					if (hasBothLegs(eventSlave)) {
-						r.push(`spreading ${his} legs`);
+						r.push(`张开 ${his} 的双腿`);
 					} else {
-						r.push(`moving ${his} leg`);
+						r.push(`移动 ${his} 的腿`);
 					}
 					r.push(`并露出更多${his}巨大的下腹，同时调整${his}以显得渴望`);
 					if (canDoVaginal(eventSlave)) {
@@ -210,7 +210,7 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 			} else if (eventSlave.devotion > 20) {
 				r.push(`红着脸，靠向${his}的肚子，心里清楚会有什么。`);
 			} else if (eventSlave.trust < -20 && eventSlave.devotion > -10) {
-				r.push(`moans nervously.`);
+				r.push(`紧张地呻吟着。`);
 			} else if (eventSlave.trust < -50) {
 				r.push(`尖叫着，从你身边转开并`);
 				if (canSee(eventSlave)) {
@@ -261,9 +261,9 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 			} else if (eventSlave.trust < -50) {
 				r.push(`与您身体接触的冲击让这名惊恐的奴隶皮肤紧缩，仿佛${he}正试图抽身逃离，尽管${his}身处当前现实，而${his}对您的承诺的唯一回应就是抽泣。`);
 			} else {
-				r.push(`The slave`);
+				r.push(`奴隶`);
 				if (!canTalk(eventSlave)) {
-					r.push(`motions for you to`);
+					r.push(`示意你`);
 				} else {
 					r.push(`回应说让你`);
 				}
@@ -281,11 +281,11 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 			}
 			r.push(`你操${him}的时候，${his}那可怜而饱受折磨的肚子抵着束缚它的门框来回晃动，连门框本身也发出抗议的呻吟。${He}随着你抽插的节奏研磨，直到${his}晃荡肚子的来回运动压过了${his}的努力，让${him}在子宫如潮的运动与你毫不温柔的摆弄之间来回摇晃。操一个完全沦为${his}自己子宫运动奴隶的${woman}，这种感觉把你逼到了极限，你拔了出来，射得${his}到处都是`);
 			if (eventSlave.butt > 10) {
-				r.push(`enveloping ass cleavage.`);
+				r.push(`包裹着臀部的沟壑。`);
 			} else if (eventSlave.butt > 4) {
 				r.push(`肥厚而等待着的臀瓣。`);
 			} else {
-				r.push(`pert ass.`);
+				r.push(`丰满的臀部。`);
 			}
 			r.toParagraph();
 			r.push(`你退后一步，最后赞赏地看了一眼被困住的奴隶，然后叫来一队仆役把门从门框上拆下来，好放出${him}。虽然你的奴隶被救出时毫发无伤，但你在救${him}之前先使用${him}的决定让${girl}<span class="trust dec">对你更不信任了。</span>你可以花钱把门加宽，但那样你就不会再得到这样的机会了，不是吗？`);
@@ -320,11 +320,11 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 			}
 			r.push(`你走向${him}，把大量这种东西涂抹在${his}的背部和`);
 			if (eventSlave.butt > 10) {
-				r.push(`couch-smothering ass,`);
+				r.push(`压着沙发的臀部，`);
 			} else if (eventSlave.butt > 4) {
-				r.push(`fat ass cheeks,`);
+				r.push(`丰满的臀部脸颊，`);
 			} else {
-				r.push(`petite ass,`);
+				r.push(`小可爱，`);
 			}
 			r.push(`为了“彻底一点”。然后你向前移动，从后面尽可能覆盖${his}腹部的各个部位，并特别注意`);
 			if (eventSlave.boobs >= 20000) {
@@ -355,7 +355,7 @@ App.Events.RESSHyperpregStuck = class RESSHyperpregStuck extends App.Events.Base
 			r.toParagraph();
 			r.push(`奴隶的身体滴着厚厚的润肤膏，你叫${him}开始把${his}的肚子从门口拉出来，同时用身体顶住${his}的腹部帮忙推。你在给${his}怀孕的身躯涂黄油时没有费心脱掉衣服；当你一次次挤靠在${him}身上，拼命推顶${his}硕大的腹部时，湿滑的衣服在每次动作中贴着你的身体和${hers}摩擦，让你不禁情欲上涌。起初，${his}的肚子卡得很紧，纹丝不动，但劲头终于积攒起来，随着一声清晰的“噗”，这个可怜的孕母终于从${his}的束缚中挣脱出来，仰面倒在${his}背上，并把你也一起带进${him}，汇成一团荒诞又滑腻、四肢乱挥、咯咯直笑的混乱。你花了些时间把${him}翻到不会让${he}被${his}自己子宫的重量压住的位置，然后又花了一些时间享受你的劳动成果。`);
 			r.toParagraph();
-			r.push(`完事后，你让仆人们把你那位<span class="devotion inc">彻底满足的奴隶</span>抬去浴室，好好清洗一番。你本可以花钱把门拓宽，但那样的话，你不就没有这么完美的借口来给${him}涂抹乳霜了吗？`);
+			r.push(`完事后，你让仆人们把你那位<span class="devotion inc">彻底被满足、浑身颤抖、精液和汗水湿透的奴隶</span>抬去浴室，好好清洗一番。你本可以花钱把门拓宽，但那样的话，你不就没有这么完美的借口，用手指蘸着乳霜，缓缓涂抹在${him}那被抽打得通红、布满淤青的肌肤上，一边涂抹一边低声嘲笑他那副狼狈又顺从的模样了吗？`);
 			eventSlave.devotion += 5;
 			r.toParagraph();
 			return r.container();

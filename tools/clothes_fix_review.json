@@ -1,0 +1,59 @@
+{
+ "resolvable": 0,
+ "review": [
+  {
+   "file": "src/endWeek/saLiveWithHG.js",
+   "line": 1139,
+   "value": "忏悔修女的修道服",
+   "candidates": []
+  },
+  {
+   "file": "src/endWeek/saLiveWithHG.js",
+   "line": 1143,
+   "value": "性感的职业装",
+   "candidates": []
+  },
+  {
+   "file": "src/endWeek/saLiveWithHG.js",
+   "line": 1151,
+   "value": "鳞片铠甲比基尼",
+   "candidates": []
+  },
+  {
+   "file": "src/endWeek/saLiveWithHG.js",
+   "line": 1175,
+   "value": "性感珠宝",
+   "candidates": []
+  },
+  {
+   "file": "src/endWeek/saLiveWithHG.js",
+   "line": 1186,
+   "value": "性感女仆装",
+   "candidates": []
+  },
+  {
+   "file": "src/endWeek/saLiveWithHG.js",
+   "line": 1189,
+   "value": "有吸引力的内衣",
+   "candidates": []
+  },
+  {
+   "file": "src/endWeek/saLiveWithHG.js",
+   "line": 1195,
+   "value": "性感女仆装",
+   "candidates": []
+  },
+  {
+   "file": "src/endWeek/saLiveWithHG.js",
+   "line": 1199,
+   "value": "性感女仆装",
+   "candidates": []
+  },
+  {
+   "file": "src/npc/databases/slavesDatabase_XX.js",
+   "line": 987,
+   "value": "一套圣诞老人服装",
+   "candidates": []
+  }
+ ]
+}

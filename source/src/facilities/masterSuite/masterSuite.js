@@ -17,9 +17,9 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Master Suite";
+		App.UI.StoryCaption.encyclopedia = "主卧套房";
 
 		this.pregnantSlaves = 0;
 		this.pregnantWithMultiples = 0;
@@ -106,7 +106,7 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 					text.push(`这个坑设有自动清洁系统，这是非常必要的。`);
 
 					if (avg.dick > 4) {
-						text.push(`由于 fuckpit 中有如此多巨大的阴茎，每个可用的孔都会被频繁地猛烈地 fuck。`);
+						text.push(`由于 粪坑 中有如此多巨大的阴茎，每个可用的孔都会被频繁地猛烈地 做爱。`);
 					}
 
 					if (avg.cum > 4) {
@@ -159,7 +159,7 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 		if (V.masterSuiteUpgradeLuxury === 1) {
 			FS = {
 				"Roman Revivalist": `就像一位罗马皇帝的公寓。一间小神龛供奉着${properMaster()}所信仰的旧神，位于侧室，地面是带有情色图案的马赛克。最引人注目的是几组低矮的沙发，摆放在一起，可以容纳许多裸体。`,
-				"Neo-Imperialist": `作为一间配得上现代帝王的公寓。最高科技装饰着每一处空间，让你即使待在自己的房间里，也能与生态城的其他地方——你初生的帝国——保持持续联络。${properMaster()}的套房是一座精心打造的圣殿，纪念你的诸多胜利；里面摆着许多矮榻，足以容纳整个后宫，你家族的旗帜悬挂在四周。你私人公寓的核心装饰是一幅巨大的挂毯，采用古典风格设计，描绘了你的生态城从崩溃的旧世界一路建立至今的历程，而你头戴金冠，站在欢呼的庞大人群上方。你不禁想了一会儿，随着生态城进一步发展，自己是否还得委托制作更多挂毯。`,
+				"Neo-Imperialist": `作为一间配得上现代帝王的公寓。最高科技装饰着每一处空间，让你即使待在自己的房间里，也能与生态城的其他地方——你初生的帝国——保持持续联络。${properMaster()}的套房是一座精心打造的圣殿，纪念你的诸多胜利；里面摆着许多矮榻，足以容纳整个后宫，你家族的旗帜悬挂在四周，如同锁链般束缚着每一个进入者。你私人公寓的核心装饰是一幅巨大的挂毯，采用古典风格设计，描绘了你的生态城从崩溃的旧世界一路建立至今的历程，而你头戴金冠，站在欢呼的庞大人群上方，脚踏着那些曾经反抗你、如今跪倒在地的敌人。你不禁想了一会儿，随着生态城进一步发展，自己是否还得委托制作更多挂毯，让每一寸墙壁都铭刻着你至高无上的荣耀与那些被你征服者的惨叫与泪水。`,
 				"Aztec Revivalist": `作为这座城市的阿兹特克文化、精神与军事领袖，你享有极大的宽纵。${properMaster()}的房间被打造来满足你，如同人民真正的神。`,
 				"Egyptian Revivalist": `仿照古埃及宫殿的王室房间。侧室里有一座供奉${properMaster()}所偏爱的古老神明的小神龛，亚麻帷幔装饰着墙壁和天花板。一张气派的檀香木床占据房间中央。`,
 				"Edo Revivalist": `采用江户时代城堡最深处房间的简朴风格。纸拉门在其大片中央空间周围隔出许多小隔间。在那里，一张矮床周围铺着许多垫子，供仆从跪侍他们的 ${properMaster()}。`,
@@ -193,13 +193,13 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 		} else if (V.masterSuiteUpgradeLuxury === 2) {
 			FS = {
 				"Roman Revivalist": `像罗马皇帝的公寓。侧室里有一座供奉${properTitle()}所偏爱旧神的小神龛，地板是色情马赛克。`,
-				"Neo-Imperialist": `作为一座配得上现代皇帝的公寓。最尖端的技术装点着每个空间，让你即使身在房中，也能与生态建筑的其他部分——你初生的帝国——保持不间断的联系。${properMaster()} 的套房是一座精心打造的圣殿，纪念你的诸多胜利；里面有一张悬挂着金色床柱的大床，你家族的旗帜悬在四周。你私人公寓的核心是一幅巨大的挂毯，采用古代风格设计，描绘了你的生态建筑从崩溃的旧世界诞生直至今日的历程，而你头戴金冠，站在欢呼的巨大人群之上。你一时心想，随着生态建筑进一步发展，自己是否还得再定制更多挂毯。`,
+				"Neo-Imperialist": `作为一座配得上现代皇帝的公寓。最尖端的技术装点着每个空间，让你即使身在房中，也能与生态建筑的其他部分——你初生的帝国——保持不间断的联系。${properMaster()} 的套房是一座精心打造的圣殿，纪念你的诸多胜利；里面有一张悬挂着金色床柱的大床，你家族的旗帜悬在四周，仿佛在向你臣服。你私人公寓的核心是一幅巨大的挂毯，采用古代风格设计，描绘了你的生态建筑从崩溃的旧世界诞生直至今日的历程，而你头戴金冠，站在欢呼的巨大人群之上，汗水顺着你的额头滑落，滴落在那幅挂毯上，仿佛在为你的统治献上贡品。你一时心想，随着生态建筑进一步发展，自己是否还得再定制更多挂毯，让每一块布料都浸透你的荣耀与权力。`,
 				"Aztec Revivalist": `作为这座城市的阿兹特克文化、精神与军事领袖，你享有极大的宽纵。${properTitle()}的房间被打造得足以取悦你，让你如同人民心中真正的神祇。`,
 				"Egyptian Revivalist": `仿照古埃及宫殿中的王室房间布置。侧室里有一座供奉${properTitle()}所偏爱的古老神明的小神龛，亚麻帷幔装饰着墙壁和天花板。`,
 				"Edo Revivalist": `采用江户时代城堡最内层房间的简朴风格。宣纸屏风将围绕中央大空间的许多小隔间分隔开来。`,
 				"Arabian Revivalist": `宛如一层迷人的阿拉伯式颓靡薄雾。薄纱窗帘在温暖而醉人的微风中飘动。`,
 				"Chinese Revivalist": `仿佛这里是紫禁城最深处的圣所。墙壁是华丽的手工雕刻鎏金屏风，受宠神祇的沉重玉像蹲伏在角落里。`,
-				"Antebellum Revivalist": `布置着厚重、黑色的橡木家具，雕刻精美，并镶嵌着珍珠母。一个舒适的休息区围绕着一座带大理石立面的宏伟壁炉展开，其中最显眼的是一张铺着深紫色织物的皇家躺椅。由从北美进口的异国硬木做框的大窗户，可以俯瞰下方生态建筑，景色绝佳。`,
+				"Antebellum Revivalist": `布置着厚重、黑色的橡木家具，每一处都雕刻得极其精细，镶嵌着闪烁着光泽的珍珠母贝。一个舒适的休息区围绕着一座宏伟的壁炉展开，壁炉的大理石立面映照出房间的奢华，其中最引人注目的是那张铺着深紫色织物的皇家躺椅，柔软的织物在灯光下泛着诱人的光泽。由从北美进口的异国硬木制成的大型窗户，镶嵌在精致的框架中，从高处俯瞰下方的生态建筑，透出一种令人无法抗拒的、俯视众生的快感。`,
 				"Chattel Religionist": `作为一处由冰冷石头和硬木构成的肃穆之地。一束阳光照亮了中央空间。`,
 				"Degradationist": `带有哥特式的宏伟气派。血红色的软包和阴森的硬木装饰着墙壁。`,
 				"Repopulationist": `舒适，有许多靠垫和座椅供怀孕的奴隶躺卧。还有各种专用玩具，以及随手可得的乳液和乳霜。`,
@@ -227,7 +227,7 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 		} else {
 			FS = {
 				"Roman Revivalist": `像罗马贵族的公寓。侧室里有一座供奉${properTitle()}所偏爱旧神的小神龛，地板是色情马赛克。`,
-				"Neo-Imperialist": `作为配得上现代国王的公寓。最高的科技装饰着每一个空间，让你即使在房间里也能与生态建筑的其他部分——你初生的帝国——保持持续联系。${properMaster()}的套房是一座精心打造的圣殿，纪念你的诸多胜利，配有特大号舱床，你家族的旗帜悬挂在四周。你私人公寓的核心是一幅巨大的挂毯，以古代风格设计，描绘了你的生态建筑从崩溃的旧世界诞生，一直到现代，你头戴金冠站在欢呼的人群之上。你一时想，随着生态建筑进一步发展，你是否还得委托制作更多挂毯。`,
+				"Neo-Imperialist": `作为配得上现代国王的公寓。最先进的科技装饰着每一个角落，让你即便在房间内也能随时与整个生态建筑——你初生的帝国——保持联系。${properMaster()}的套房是一座奢华的圣殿，用来供奉你无数的胜利，内置一张巨大的舱床，你家族的旗帜在四周高高悬挂，仿佛在向你臣服。你私人公寓的中心是一幅庞大的挂毯，采用古朴的风格，描绘了你的生态建筑从旧世界的废墟中崛起，一路发展到如今的辉煌，画面中你头戴黄金王冠，站在一片欢腾的人群之上，接受着他们的狂热崇拜与跪拜。你一时之间不禁思索，随着生态建筑的不断扩张，你是否还需要再委托制作更多的挂毯来记录这些荣耀的时刻。`,
 				"Aztec Revivalist": `作为这座城市的阿兹特克文化、精神与军事领袖，你享有极大的宽纵。${properTitle()}的房间被打造得足以取悦你，让你如同人民心中真正的神祇。`,
 				"Egyptian Revivalist": `仿照古埃及宅邸中最好的房间布置。侧室里有一座供奉${properTitle()}所偏爱的古老神明的小神龛，亚麻帷幔装饰着墙壁和天花板。`,
 				"Edo Revivalist": `采用江户时代宅邸最内室的简朴风格。宣纸屏风将其分隔成若干小间，每间里几乎只有一张矮床。`,
@@ -239,8 +239,8 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 				"Eugenics": `舒适地，配备大量易于清洁的皮革，以及丰富的工具、玩具和润滑剂，让与奴隶女孩发生性关系变得非常有趣。避孕套和杀精剂在整个套房内随处可见。`,
 				"Degradationist": `带有哥特式的宏伟气派。血红色的软垫和威胁感十足的硬木。有许多地方可以约束不听话的奴隶。`,
 				"Asset Expansionist": `舒适宜人，配有许多易于清洁的皮革制品，以及大量工具、玩具和润滑剂，让与身材火辣的奴隶做爱尽可能有趣。`,
-				"Transformation Fetishist": `舒适，配有大量易于清洁的皮革以及充足的器具、玩具和润滑剂，让与bimbo奴隶的性爱尽可能有趣。`,
-				"Gender Radicalist": `舒适地布置，有大量易于清洁的皮革和丰富的工具、玩具和润滑剂，让与奴隶女孩的肛交变得非常有趣。用于限制不愿接受肛交的奴隶女孩的皮带目前暂时隐藏起来。`,
+				"Transformation Fetishist": `舒适，配有大量易于清洁的皮革以及充足的器具、玩具和润滑剂，让与笨蛋奴隶的性爱尽可能有趣。`,
+				"Gender Radicalist": `舒适地布置，配有大量易于清洁的皮革，以及丰富的工具、玩具和润滑剂，让与奴隶女孩的肛交变得极其刺激和令人兴奋。那些用于束缚不愿接受肛交的奴隶女孩的皮带目前暂时被隐藏了起来。`,
 				"Gender Fundamentalist": `舒适地布置着，有许多易于清洁的皮革和大量工具、玩具和润滑剂，让与奴隶女孩发生性关系变得非常愉快。用来束缚不愿被性交的奴隶女孩的皮带目前暂时隐藏了起来。`,
 				"Physical Idealist": `作为对主人身体的圣殿。运动奖杯和过往胜利的照片沿墙排列。几乎到处都是镜子，包括床上方的天花板。`,
 				"Supremacist": `就像${V.arcologies[0].FSSupremacistRace}人故国宅邸里的主卧一样。`,
@@ -263,7 +263,7 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 		const res = FS[V.masterSuiteDecoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 V.masterSuiteDecoration 值 '${V.masterSuiteDecoration}'。`);
+			throw new Error(`在 decorations() 中发现未知的 V.masterSuiteDecoration 值 '${fsDecoCn(V.masterSuiteDecoration)}'。`);
 		}
 
 		return res;
@@ -273,10 +273,10 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 	get expand() {
 		return {
 			amount: 2,
-			desc: `${capFirstChar(V.masterSuiteName)} has room for ${numberWithPluralOne(V.masterSuite, "slave")} to live comfortably${V.masterSuiteUpgradeLuxury === 2
+			desc: `${capFirstChar(V.masterSuiteName)} 有空间让 ${numberWithPluralOne(V.masterSuite, "slave")} 舒适地生活${V.masterSuiteUpgradeLuxury === 2
 				? ` 在她们不在淫坑里的时刻`
 				: V.masterSuiteUpgradeLuxury === 1 ? ` on its huge bed` : ``}. There ${this.facility.hostedSlaves() === 1 ? `is ${num(this.facility.hostedSlaves())} slave` : `are ${num(this.facility.hostedSlaves())} slaves`} in ${V.masterSuiteName}.`,
-			removeSlave: "please you",
+			removeSlave: "令您满意",
 		};
 	}
 
@@ -362,14 +362,14 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 						get text() {
 							return `怀孕的奴隶没有额外奢侈品来减轻压力。`;
 						},
-						link: `Normal duties`,
+						link: `正常职责`,
 						value: 0,
 					},
 					{
 						get text() {
 							return `怀孕的奴隶正获得一些奢侈品以减轻压力。`;
 						},
-						link: `Lighter duties`,
+						link: `较轻职责`,
 						value: 1,
 					},
 				],
@@ -382,14 +382,14 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 						get text() {
 							return `未给有生育能力的奴隶服用生育药物。`;
 						},
-						link: `No fertility drugs`,
+						link: `不使用生育药物`,
 						value: 0,
 					},
 					{
 						get text() {
 							return `正在给有生育能力的奴隶服用促生育药物，以促进受孕和多胎妊娠。`;
 						},
-						link: `Standard fertility drugs`,
+						link: `标准生育药物`,
 						value: 1,
 					},
 				],
@@ -411,7 +411,7 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 						get text() {
 							return `生育力强的奴隶正在服用超级生育药物，鼓励受孕和多胎妊娠。`;
 						},
-						link: `Super fertility drugs`,
+						link: `超级生育药物`,
 						value: 1,
 					},
 				],
@@ -426,14 +426,14 @@ App.Facilities.MasterSuite.masterSuite = class MasterSuite extends App.Facilitie
 						get text() {
 							return `未给有生育能力的奴隶补充生育药物。`;
 						},
-						link: `No supplements`,
+						link: `无补充`,
 						value: 0,
 					},
 					{
 						get text() {
 							return `易孕奴隶的生育药物正在被添加补充剂，进一步提高多胎妊娠的几率。`;
 						},
-						link: `Fertility supplements`,
+						link: `生育补充剂`,
 						value: 1,
 					},
 				],

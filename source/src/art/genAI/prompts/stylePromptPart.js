@@ -37,7 +37,7 @@ App.Art.GenAI.StylePromptPart = class StylePromptPart extends App.Art.GenAI.Prom
 				if (this.helper.isXL()) {
 					return [...parts, "masterpiece, best quality"]; // SDXL gets flat when asked for 2d or anime, and gets old looking when asked for hentai
 				} else if (this.helper.isPony()) {
-					return [...parts, "评分_9, 评分_8_以上, 评分_7_以上, 来源_动漫, 来源_卡通"]; // Pony does better with scoring; `source_anime, source_cartoon` is much better than `2d, anime, hentai`
+					return [...parts, "score_9, score_8_up, score_7_up, source_anime, source_cartoon"]; // Pony does better with scoring; `source_anime, source_cartoon` is much better than `2D，动漫，成人内容`
 				}
 				return [...parts, "2d, anime, hentai"];
 			case 3: // No extra styling
@@ -51,9 +51,9 @@ App.Art.GenAI.StylePromptPart = class StylePromptPart extends App.Art.GenAI.Prom
 	negative() {
 		let parts = [];
 		if (V.aiStyle !== 0) {
-			parts.push("文字, 水印, 低质量, 打码, 马赛克打码, 条形打码, 低分辨率, 解剖结构错误, 手部错误");
+			parts.push("text, watermark, low quality, censored, mosaic_censoring, bar_censor, lowres, bad anatomy, bad hands");
 			if (this.helper.isPony()) {
-				parts.push("评分_4, 评分_5, 评分_6, 来源_小马, derpibooru_p_低");
+				parts.push("score_4, score_5, score_6, source_pony, derpibooru_p_low");
 			}
 		}
 		if (this.censored) {
@@ -83,7 +83,7 @@ App.Art.GenAI.StylePromptPart = class StylePromptPart extends App.Art.GenAI.Prom
 				if (this.helper.isXL()) {
 					parts.push("worst quality, low quality");
 				}
-				return [...parts, "灰度, 单色, 摄影, 3D渲染, 对话气泡"];
+				return [...parts, "greyscale, monochrome, photography, 3d render, speech bubble"];
 			case 3: // None
 				return parts;
 		}
@@ -102,7 +102,7 @@ App.Art.GenAI.StylePromptPart = class StylePromptPart extends App.Art.GenAI.Prom
 				if (this.helper.isXL()) {
 					return ["masterpiece, best quality"];
 				} else if (this.helper.isPony()) {
-					return ["评分9，评分8以上，评分7以上，评分6以上，来源动画，来源卡通"];
+					return ["score_9, score_8_up, score_7_up, score_6_up, source_anime, source_cartoon"];
 				}
 				return ["2d, anime, hentai"];
 			case 3: // None

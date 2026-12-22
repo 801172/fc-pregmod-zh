@@ -62,11 +62,11 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 		} else {
 			r.push(`差点撞上你。`);
 		}
-		r.push(`${He} stops and`);
+		r.push(`${He}停下并`);
 		if (canSee(eventSlave)) {
 			r.push(`stares,`);
 		} else {
-			r.push(`faces you,`);
+			r.push(`面对你，`);
 		}
 		r.push(`努力想找些合适的话说或事情做，但已经累得做不到。尽管${he}在每次做爱间隙都乖乖地清理${himself}，${he}看起来还是被用尽了。${His} ${eventSlave.skin}的皮肤到处泛红。`);
 		if (eventSlave.belly >= 750000) {
@@ -107,7 +107,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 		if (eventSlave.nipples !== "fuckable") {
 			r.push(`即使${his}的乳头也比平常更粉红，因为被残忍地捏过。`);
 			if (eventSlave.lactation > 0) {
-				r.push(`and milked`);
+				r.push(`并挤出乳汁`);
 			}
 			r.push(r.pop() + `.`);
 			if (eventSlave.lactation > 0) {
@@ -123,7 +123,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Use ${him} anyway`, anyway),
+			new App.Events.Result(`照样使用${him}`, anyway),
 			new App.Events.Result(`操纵${him}主动请求为你口交`, manipulate),
 			new App.Events.Result(`只要和${him}谈谈`, talk),
 		]);
@@ -136,14 +136,14 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 			} else {
 				r.push(
 					`${He} 勉强哀求道，`,
-					Spoken(eventSlave, `"Please no, ${Master}—"`)
+					Spoken(eventSlave, `"求你别这样，${Master}—"`)
 				);
 			}
 			r.push(`随后你狠狠拍了${him}的屁股一下以示警告，让${him}闭嘴。${He}安静下来，但当${he}感觉到`);
 			if (PC.dick === 0) {
 				r.push(`穿戴式假阳具的龟头`);
 			} else {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`against ${his}`);
 			if (canDoAnal(eventSlave)) {
@@ -182,9 +182,9 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 						);
 					}
 				}
-				r.push(`as you shove`);
+				r.push(`当你推入`);
 				if (PC.dick === 0) {
-					r.push(`the strap-on`);
+					r.push(`套具`);
 				} else {
 					r.push(`yourself`);
 				}
@@ -203,7 +203,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 				r.push(`在${his}泪流满面地继续哀求了一阵之后，${he}放弃了，只是<span class="trust dec">任由你</span>强奸${his}酸痛的屁股。`);
 				r.push(VCheck.Anal(eventSlave, 1));
 			} else {
-				r.push(`pussy lips.`);
+				r.push(`阴唇。`);
 				if (eventSlave.vagina > 2) {
 					r.push(`还没等你碰它，它就已经张开了，但显然疼得厉害，${he} 无论如何都害怕被插入。`);
 				} else if (eventSlave.vagina > 1) {
@@ -227,9 +227,9 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 						Spoken(eventSlave, `"求你了，让我给你口交吧！"`)
 					);
 				}
-				r.push(`as you shove`);
+				r.push(`当你推入`);
 				if (PC.dick === 0) {
-					r.push(`the strap-on`);
+					r.push(`套具`);
 				} else {
 					r.push(`yourself`);
 				}
@@ -248,7 +248,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 				r.push(`在${his}泪流满面地继续哀求了一阵之后，${he}放弃了，只是<span class="trust dec">任由你</span>强奸${his}酸痛的阴道。`);
 				r.push(VCheck.Vaginal(eventSlave, 1));
 			}
-			r.push(`When you finally`);
+			r.push(`当你终于`);
 			if (PC.dick !== 0) {
 				r.push(`fill ${his}`);
 				if (canDoAnal(eventSlave)) {
@@ -276,14 +276,14 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 			} else {
 				r.push(
 					`${He} 勉强哀求道，`,
-					Spoken(eventSlave, `"Please no, ${Master}—"`)
+					Spoken(eventSlave, `"求你别这样，${Master}—"`)
 				);
 			}
 			r.push(`随后你狠狠拍了${him}的屁股一下以示警告，让${him}闭嘴。${He}安静下来，但当${he}感觉到`);
 			if (PC.dick === 0) {
 				r.push(`穿戴式假阳具的龟头`);
 			} else {
-				r.push(`an invading`);
+				r.push(`入侵时`);
 				if (PC.vagina !== -1) {
 					r.push(`futa`);
 				}
@@ -300,7 +300,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 					r.push(`不知怎么的它还没被撑开，而${he}害怕又要被撑开一次。`);
 				}
 			} else {
-				r.push(`pussy lips.`);
+				r.push(`阴唇。`);
 				if (eventSlave.vagina > 2) {
 					r.push(`还没等你碰它，它就已经张开了，但显然疼得厉害，${he} 无论如何都害怕被插入。`);
 				} else if (eventSlave.vagina > 1) {
@@ -346,7 +346,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 			}
 			r.push(`嘴唇与你的平齐`);
 			if (PC.dick === 0) {
-				r.push(`fake dick,`);
+				r.push(`假阴茎，`);
 			} else {
 				r.push(`dick,`);
 			}
@@ -355,15 +355,15 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 			}
 			r.push(`然后不等${him}准备好，就把它塞进${his}的嘴里。${He}干呕了一下，但还是尽${his}所能用${his}疲惫的嘴服务。当你终于满足并让${him}抬起头时，你又朝${his}扇了一巴掌`);
 			if (eventSlave.butt > 12) {
-				r.push(`inhuman ass`);
+				r.push(`非人类的屁股`);
 			} else if (eventSlave.butt > 5) {
-				r.push(`massive ass`);
+				r.push(`巨大的屁股`);
 			} else if (eventSlave.butt > 2) {
-				r.push(`big butt`);
+				r.push(`丰满的臀部`);
 			} else if (eventSlave.butt > 0) {
-				r.push(`nice ass`);
+				r.push(`好看的屁股`);
 			} else {
-				r.push(`flat ass`);
+				r.push(`平坦的屁股`);
 			}
 			r.push(`and let ${him} see it coming; ${he} <span class="devotion inc">accepts</span> 因害怕你可能做出什么而挨的打，如果 ${he} dodged before fleeing.`);
 			eventSlave.devotion += 4;
@@ -380,9 +380,9 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`gravid`);
 				}
-				r.push(`bulk against you`);
+				r.push(`隆起抵着你`);
 			} else {
-				r.push(`lean against you`);
+				r.push(`瘦削抵着你`);
 			}
 			r.push(`而不会给${his}那可怜、被过度使用的屁眼造成太大负担。你向${him}问起${his}的一天。`);
 			if (!canTalk(eventSlave)) {
@@ -397,7 +397,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 			if (canSee(eventSlave)) {
 				r.push(`睁着大大的${App.Desc.eyesColor(eventSlave)}抬头看着你`);
 			} else {
-				r.push(`gazes at you`);
+				r.push(`盯着你`);
 			}
 			r.push(`好一会儿，最后一滴泪从${his}${eventSlave.skin}脸颊滑落，随后${he}突然`);
 			if (!canTalk(eventSlave)) {
@@ -416,7 +416,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 				case "a Futanari Sister":
 				case "a slave":
 				case "a slave since birth":
-					r.push(`once upon a time.`);
+					r.push(`很久很久以前。`);
 					break;
 				default:
 					r.push(`回到${he}还是${convertCareer(eventSlave)}的时候。`);
@@ -434,8 +434,8 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 
 			App.Events.addParagraph(frag, r);
 			App.Events.addResponses(frag, [
-				new App.Events.Result(`Kiss ${him} back`, kiss),
-				new App.Events.Result(`Rape ${him}`, rape),
+				new App.Events.Result(`回吻${him}`, kiss),
+				new App.Events.Result(`强暴${him}`, rape),
 			]);
 			return frag;
 
@@ -463,9 +463,9 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 				}
 				r.push(`身体靠着你放松下来。${He}向你挪近，把${his}双腿蜷到${him}身下的沙发坐垫上，好让${he}能舒服地面对你。${He}将一只`);
 				if (eventSlave.weight > 160) {
-					r.push(`extremely well padded`);
+					r.push(`极度厚实的填充`);
 				} else if (eventSlave.weight > 95) {
-					r.push(`well padded`);
+					r.push(`厚实的填充`);
 				} else if (eventSlave.muscles > 30) {
 					r.push(`muscular`);
 				} else if (eventSlave.weight > 10) {
@@ -492,7 +492,7 @@ App.Events.RESSUsedWhore = class RESSUsedWhore extends App.Events.BaseEvent {
 				if (eventSlave.belly >= 300000) {
 					r.push(`横跨${his} ${belly}腹部`);
 				} else {
-					r.push(`face first`);
+					r.push(`脸朝前`);
 				}
 				r.push(`你面前的地板上。${He}试着像乖巧的${girl}那样掰开${his}屁股、翘起${his}臀部，但你拍开${his}的手，把自己的`);
 				if (PC.dick === 0) {

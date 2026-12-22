@@ -23,7 +23,7 @@ App.Markets.wetware = function() {
 	const el = new DocumentFragment();
 	let r = [];
 	const {heU, hisU} = getNonlocalPronouns(V.seeDicks).appendSuffix('U');
-	r.push(`你身处奴隶市场中由科学家和程序员占据的角落，他们是通过消除一切外部刺激，并让奴隶接受模拟性爱与职业训练的非人道方案来完善奴隶技能的先驱。尽管这些奴隶的身体已经残破不堪，但可以保证他们聪慧、熟练，并接受过多种工作的训练。如果你愿意进行大范围的修复${(V.bodyswapAnnounced) ? `, or have a spare body ready` : ``}，这些奴隶在你的巨型建筑中几乎任何岗位上都有很高的潜力。`);
+	r.push(`你身处奴隶市场中由科学家和程序员占据的角落，他们是通过消除一切外部刺激，并让奴隶接受模拟性爱与职业训练的非人道方案来完善奴隶技能的先驱。尽管这些奴隶的身体已经残破不堪，但可以保证他们聪慧、熟练，并接受过多种工作的训练。如果你愿意进行大范围的修复${(V.bodyswapAnnounced) ?`, or have a spare body ready` : ``}，这些奴隶在你的巨型建筑中几乎任何岗位上都有很高的潜力。`);
 
 	let wetware = jsRandom(1, 4);
 	if (wetware === 1) {
@@ -37,7 +37,7 @@ App.Markets.wetware = function() {
 	} else if (wetware === 3) {
 		r.push(`一排排被摧残的身体摆放在桌上，牌子上标明奴隶的智商、职业和性技能考试成绩。`);
 	} else {
-		r.push(`你好奇地问一名技术员，为什么必须如此粗暴地对待这些商品。他回答说：“对硬件强行施加刺激会对其神经和循环系统造成巨大负担。无功能的组件会按需禁用并移除，以确保对印刻过程产生最佳反应。”`);
+		r.push(`你好奇地问一名技术员，为什么必须如此粗暴地对待这些商品。他回答说：“对硬件强行施加刺激会对其神经和循环系统造成巨大负担。那些无法正常运作的组件会被逐一撕裂、扯断，然后被生生挖出，丢弃在血肉模糊的废料堆里，以确保它们对印刻过程产生最佳反应。”`);
 	}
 	el.append(r.join(" "));
 	el.append(App.Markets.purchaseFramework("wetware"));
@@ -48,7 +48,7 @@ App.Markets.kidnappers = function() {
 	const el = new DocumentFragment();
 	let r = [];
 	const {hisU} = getNonlocalPronouns(V.seeDicks).appendSuffix('U');
-	r.push(`你来到了奴隶市场中由奴隶绑架者聚集的区域，当然，他们更喜欢更礼貌的头衔。这里的奴隶很便宜，看上去也确实如此。他们几乎都是刚从旧世界糟糕地区抓来的，大多数人在被抓到进入你的生态建筑之间都遭受过相当多的虐待。`);
+	r.push(`你来到了由奴隶贩子盘踞的奴隶市场区域，尽管他们当然更喜欢用更文雅的称呼来包装自己。这里的奴隶价格低廉，他们的模样也清楚地表明了这一点。他们几乎全是从旧世界那些破败不堪的区域刚抓来的，而大多数人在被俘虏到进入你的生态穹顶之前，都经历了令人发指的折磨与虐待，皮肉上布满伤痕，身体干瘦虚弱，眼神空洞无神，仿佛连活下去的欲望都被剥夺殆尽。`);
 	if (V.arcologies[0].FSPaternalistSMR === 1) {
 		r.push(`幸运的是，这里不允许这样的行为。尽管他们仍然害怕和愤怒，但至少目前是安全的，不会遭到强奸。`);
 	} else {
@@ -65,9 +65,9 @@ App.Markets.kidnappers = function() {
 		}
 		r.push(`至少有一名奴隶贩子正在自娱自乐`);
 		if (!FutureSocieties.isActive('FSGenderFundamentalist')) {
-			r.push(`(or herself)`);
+			r.push(`(或她自己)`);
 		}
-		r.push(`back there.`);
+		r.push(`在后面。`);
 	}
 
 	el.append(r.join(" "));
@@ -79,7 +79,7 @@ App.Markets.indentures = function() {
 	const el = new DocumentFragment();
 	let r = [];
 	const {girlU, hisU} = getNonlocalPronouns(V.seeDicks).appendSuffix('U');
-	r.push(`你在奴隶市场中交易契约仆役的区域。这里被出售的人也是奴隶，但他们是临时奴隶，许多人的契约中都有条款禁止某些最严酷的做法。他们呈现出一种奇怪的多样性：有些人看起来比最落魄的奴隶还要惊恐，有些人则几乎显得兴高采烈。`);
+	r.push(`你在奴隶市场中交易契约仆役的区域。这里被出售的人也是奴隶，但他们是临时奴隶，许多人的契约中都有条款禁止某些最严酷的做法。他们呈现出一种奇怪的多样性：有些人看起来比最落魄的奴隶还要惊恐，浑身颤抖着，汗水浸透了衣衫，眼神中充满了绝望与恐惧；有些人则几乎显得兴高采烈，嘴角带着诡异的微笑，甚至主动撩起衣角展示自己被烙印的肌肤，仿佛在向买主邀功。`);
 	if (V.arcologies[0].FSPaternalistSMR === 1) {
 		r.push(`你的生态建筑中对奴隶的慷慨保护让最后这群人获得了额外的信心。`);
 	} else {
@@ -106,7 +106,7 @@ App.Markets.hunters = function() {
 	const el = new DocumentFragment();
 	let r = [];
 	const {hisU, himU} = getNonlocalPronouns(V.seeDicks).appendSuffix('U');
-	r.push(`你身处奴隶市场中由逃奴捕手占据的区域，他们是一群自豪的人。这里的奴隶已经熟悉自由城市的奴隶制度，眼神警惕。他们大多数人可能还怀有再次逃跑的念头，尽管奴隶贩子们竭力打消他们这种想法。`);
+	r.push(`你身处奴隶市场中由逃奴捕手占据的区域，这群人以捕猎逃亡奴隶为荣，冷酷无情。这里的奴隶早已熟悉自由城市中残酷的奴隶制度，他们的眼神中充满了警惕与压抑，仿佛随时准备反抗，却又被铁链与皮鞭牢牢束缚。他们中的大多数内心仍怀有再次逃跑的渴望，尽管那些冷血的奴隶贩子不断用皮鞭、镣铐和恐吓来彻底粉碎他们心中的希望。`);
 	if (V.arcologies[0].FSPaternalistSMR === 1) {
 		r.push(`他们的方法有些局限，因为你在你的摩天大楼里的规则排除了更有效的惩罚方法。`);
 	} else {
@@ -123,9 +123,9 @@ App.Markets.hunters = function() {
 		}
 		r.push(`至少有一名逃跑的猎人在自娱自乐`);
 		if (!FutureSocieties.isActive('FSGenderFundamentalist')) {
-			r.push(`(or herself)`);
+			r.push(`(或她自己)`);
 		}
-		r.push(`back there.`);
+		r.push(`在后面。`);
 	}
 
 	el.append(r.join(" "));
@@ -133,10 +133,10 @@ App.Markets.hunters = function() {
 	return el;
 };
 
-App.Markets["underage raiders"] = function() {
+App.Markets["未成年掠夺者"] = function() {
 	const el = new DocumentFragment();
 	let r = [];
-	r.push(`你正身处奴隶市场最肮脏的区域，这里聚集着“摇篮掠夺者”——一群为人所不齿的奴隶贩子，以袭击小学、孤儿院甚至幼儿园而臭名昭著。${V.fertilityAge >= V.minimumSlaveAge ? `他们专门针对那些尚未经历初潮的人。 ` : ``}这些袭击的极端风险让这里的奴隶贩子变得好斗而自信，`);
+	r.push(`你正身处奴隶市场最肮脏的区域，这里聚集着“摇篮掠夺者”——一群为人所不齿的奴隶贩子，以袭击小学、孤儿院甚至幼儿园而臭名昭著。${V.fertilityAge >= V.minimumSlaveAge ?`他们专门针对那些尚未经历初潮的人。 ` : ``}这些袭击的极端风险让这里的奴隶贩子变得好斗而自信，`);
 	if (V.arcologies[0].FSPaternalistSMR === 1) {
 		r.push(`尽管他们确实遵守你的生态城中限制他们虐待奴隶的规则。`);
 	} else {
@@ -153,13 +153,13 @@ App.Markets["underage raiders"] = function() {
 		}
 		r.push(`至少有一名掠夺者正在自娱自乐`);
 		if (!FutureSocieties.isActive('FSGenderFundamentalist')) {
-			r.push(`(or herself)`);
+			r.push(`(或她自己)`);
 		}
-		r.push(`back there.`);
+		r.push(`在后面。`);
 	}
 
 	el.append(r.join(" "));
-	el.append(App.Markets.purchaseFramework("underage raiders"));
+	el.append(App.Markets.purchaseFramework("未成年掠夺者"));
 	return el;
 };
 App.Markets.raiders = function() {
@@ -182,9 +182,9 @@ App.Markets.raiders = function() {
 		}
 		r.push(`至少有一名掠夺者正在自娱自乐`);
 		if (!FutureSocieties.isActive('FSGenderFundamentalist')) {
-			r.push(`(or herself)`);
+			r.push(`(或她自己)`);
 		}
-		r.push(`back there.`);
+		r.push(`在后面。`);
 	}
 
 	el.append(r.join(" "));
@@ -199,7 +199,7 @@ App.Markets.neighbor = function() {
 	App.UI.DOM.appendNewElement("span", el, `${arcology.name}.`, "bold");
 	el.append(` 有些人在那里接受训练，专门用于出售，而另一些人则只是被出售。`);
 	const opinion = App.Neighbor.opinion(V.arcologies[0], arcology);
-	const modifiers = [{factor: -(opinion/100) * 0.05, reason: opinion > 0 ? "cultural ties" : "cultural friction"}];
+	const modifiers = [{factor: -(opinion/100) * 0.05, reason: opinion > 0 ? "cultural ties" : "文化摩擦"}];
 	if (opinion > 2) {
 		el.append(` 你与${arcology.name}的文化联系有助于将价格保持在合理水平。`);
 	} else if (opinion < -2) {

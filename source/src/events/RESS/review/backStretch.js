@@ -49,63 +49,63 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 			}
 			r.push(`${relation.slaveName} 仍在里面熟睡，而 ${his2} 的轮廓`);
 			if (relation.belly >= 120000) {
-				r.push(`${belly} belly is`);
+				r.push(`${belly} 肚子是`);
 			} else if (relation.boobs > 25000) {
 				r.push(`immense`);
 				if (relation.boobsImplant/relation.boobs >= .60) {
 					r.push(`fake`);
 				}
-				r.push(`breasts are`);
+				r.push(`乳房是`);
 			} else if (relation.dick > 10) {
-				r.push(`monster dick is`);
+				r.push(`怪物阴茎是`);
 			} else if (relation.balls > 50) {
-				r.push(`immense testicles are`);
+				r.push(`巨大的睾丸是`);
 			} else if (relation.weight > 130) {
-				r.push(`gigantic body is`);
+				r.push(`巨型躯体是`);
 			} else if (relation.butt > 12) {
 				r.push(`inhuman ass is`);
 			} else if (relation.weight > 96) {
-				r.push(`fat form is`);
+				r.push(`肥硕的形态是`);
 			} else if (relation.hips > 2) {
-				r.push(`inhuman hips are`);
+				r.push(`非人类的臀部是`);
 			} else if (relation.dick > 6) {
-				r.push(`huge soft cock is`);
+				r.push(`巨大的柔软阴茎是`);
 			} else if (canAchieveErection(relation)) {
-				r.push(`half-erect dick is`);
+				r.push(`半硬的阴茎是`);
 			} else if (relation.belly >= 5000) {
 				r.push(`big`);
 				if (relation.bellyPreg >= 3000) {
 					r.push(`pregnant`);
 				}
-				r.push(`belly is`);
+				r.push(`腹部是`);
 			} else if (relation.nipples === "huge") {
-				r.push(`huge nipples are`);
+				r.push(`巨大的乳头是`);
 			} else if (relation.boobs > 5000) {
 				r.push(`monstrous`);
 				if (relation.boobsImplant/relation.boobs >= .60) {
 					r.push(`fake`);
 				}
-				r.push(`breasts are`);
+				r.push(`乳房是`);
 			} else if (relation.boobs > 2000) {
 				r.push(`huge`);
 				if (relation.boobsImplant/relation.boobs >= .60) {
 					r.push(`fake`);
 				}
-				r.push(`tits are`);
+				r.push(`胸部是`);
 			} else if (relation.butt > 5) {
-				r.push(`monstrous ass is`);
+				r.push(`巨大的臀部是`);
 			} else if (relation.balls > 8) {
-				r.push(`giant balls are`);
+				r.push(`巨大的睾丸是`);
 			} else if (relation.weight > 95) {
-				r.push(`chubby body is`);
+				r.push(`丰满的身体是`);
 			} else if (relation.muscles > 30) {
-				r.push(`muscular body is`);
+				r.push(`肌肉发达的身体是`);
 			} else if (relation.weight > 10) {
-				r.push(`chubby belly is`);
+				r.push(`丰满的腹部是`);
 			} else if (relation.weight >= -10) {
-				r.push(`feminine form is`);
+				r.push(`女性形态是`);
 			} else {
-				r.push(`thin body is`);
+				r.push(`纤细的身躯是`);
 			}
 			r.push(`显然在床单下可见。他们当然光着身子睡觉。)`);
 		} else {
@@ -126,13 +126,13 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 		if (eventSlave.boobsImplant/eventSlave.boobs >= .60) {
 			r.push(`植入物。`);
 		} else if (eventSlave.lactation) {
-			r.push(`milk-bearing udders.`);
+			r.push(`产奶的乳房。`);
 		} else if (eventSlave.boobsImplant > 0) {
 			r.push(`乳房。`);
 		} else {
-			r.push(`natural breasts.`);
+			r.push(`自然的乳房。`);
 		}
-		r.push(`${He} can manage it`);
+		r.push(`${He}可以应付`);
 		if (eventSlave.muscles <= 10) {
 			r.push(`只是很吃力，因为${he}的状态不太好。`);
 		} else if (eventSlave.physicalAge >= 18 && eventSlave.boobs <= 30000+(eventSlave.muscles*100)) {
@@ -220,9 +220,9 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 			if (canSee(eventSlave)) {
 				r.push(`带着审视地看着你，`);
 			} else if (canHear(eventSlave)) {
-				r.push(`listens closely,`);
+				r.push(`仔细聆听，`);
 			} else {
-				r.push(`waits patiently,`);
+				r.push(`耐心等待，`);
 			}
 			r.push(`显然希望被fuck。`);
 		} else if (eventSlave.trust > 20) {
@@ -233,34 +233,34 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 			}
 			r.push(`并让${his}的躯干俏皮地左右摇晃，使${his}的胸部动起来很有趣。${He}`);
 			if (canSee(eventSlave)) {
-				r.push(`watches you trustingly,`);
+				r.push(`信任地注视你，`);
 			} else {
-				r.push(`calmly faces you,`);
+				r.push(`冷静地面对你，`);
 			}
 			r.push(`显然在想你是否愿意享受 ${his} 的身体。`);
 		} else {
 			if (canTalk(eventSlave)) {
-				r.push(Spoken(eventSlave, `"Good morning, ${Master},"`), `${he} ${say}s 得体地，`);
+				r.push(Spoken(eventSlave, `"早上好，${Master}，"`), `${he} ${say}s 得体地，`);
 			} else {
 				r.push(`${He} 无声地向你低下${his}头，承认你的存在，并且`);
 			}
 			r.push(`正在尽${his}最大努力表现良好。${He}`);
 			if (canSee(eventSlave)) {
-				r.push(`watches you closely,`);
+				r.push(`密切地注视着你，`);
 			} else if (canHear(eventSlave)) {
-				r.push(`listens closely,`);
+				r.push(`仔细聆听，`);
 			} else {
-				r.push(`waits patiently,`);
+				r.push(`耐心等待，`);
 			}
 			r.push(`准备好服从你给${him}的任何命令。`);
 		}
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Fuck ${his} boobs`, boobs),
-			new App.Events.Result(`Hurt ${him}`, hurt),
+			new App.Events.Result(`操${his}的奶子`, boobs),
+			new App.Events.Result(`伤害${him}`, hurt),
 			(eventSlave.lactation > 0)
-				? new App.Events.Result(`Drink from ${him}`, drink)
+				? new App.Events.Result(`喝${him}的奶`, drink)
 				: new App.Events.Result()
 		]);
 
@@ -269,27 +269,27 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 			const r = new SpacedTextAccumulator(frag);
 			r.push(`当 ${he}`);
 			if (canSee(eventSlave)) {
-				r.push(`sees you`);
+				r.push(`看到你`);
 				if (V.PC.dick !== 0) {
-					r.push(`get your dick out,`);
+					r.push(`把你的阴茎拿出来，`);
 				} else {
 					r.push(`眼中带着女同的欲望靠近${him}，`);
 				}
 			} else if (canHear(eventSlave)) {
-				r.push(`hears you`);
+				r.push(`听到你`);
 				if (V.PC.dick !== 0) {
-					r.push(`get your dick out,`);
+					r.push(`把你的阴茎拿出来，`);
 				} else {
-					r.push(`hungrily approach,`);
+					r.push(`饥渴地靠近，`);
 				}
 			} else {
 				r.push(`感受到指尖轻触${his}乳头，`);
 			}
 			r.push(`${he}`);
 			if (eventSlave.energy > 80) {
-				r.push(`grins with anticipation,`);
+				r.push(`带着期待微笑着，`);
 			} else if (eventSlave.trust > 20) {
-				r.push(`smiles appealingly,`);
+				r.push(`露出迷人的微笑，`);
 			} else {
 				r.push(`${his}尽力装出顺从的样子，`);
 			}
@@ -318,7 +318,7 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 				} else {
 					r.push(`沉重、柔软而女性化。`);
 				}
-				r.push(`You ride ${him} 就这样轻柔地持续一小会儿，享受着那女性身体的重量 ${him} 以及这种亲密对 ${his} face. Once you're ready for some more stimulation, you pull one of ${his} hands down between ${his} breasts; ${he} gets ${his} thumb down into ${his} cleavage, all the way down until it can stimulate your button and bring you to a soft orgasm. Pleased, you slide down until you're face to face with ${him}, and give ${him} a kiss.`);
+				r.push(`你骑在${him}身上，就这样轻柔地持续一小会儿，享受着那女性身体的重量 ${him} 以及这种亲密对 ${his} face. 一旦你准备好接受更多的刺激，你拉起${his}的一只手，放在${his}的乳房之间；${he}将${his}的拇指滑入${his}的胸沟，一直滑到可以刺激你的按钮，让你达到一次柔和的高潮。满意后，你滑下来，直到与${him}面对面，给了${him}一个吻。`);
 			}
 			r.push(He);
 			if (eventSlave.energy > 80) {
@@ -339,13 +339,13 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 			const r = new SpacedTextAccumulator(frag);
 			r.push(`你决定使点坏。你向前迈出一步，露出一种`);
 			if (eventSlave.energy > 80) {
-				r.push(`lustful anticipation,`);
+				r.push(`充满欲望的期待，`);
 			} else if (eventSlave.trust > 20) {
 				r.push(`expectation,`);
 			} else {
 				r.push(`trepidation,`);
 			}
-			r.push(`but then you stop,`);
+			r.push(`但然后你停下了，`);
 			if (canSee(eventSlave)) {
 				r.push(`无言地指向${him}`);
 			} else if (canHear(eventSlave)) {
@@ -355,7 +355,7 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 			}
 			r.push(`继续。${He}照做了，把${him}向前向后弯来弯去，凹下又凸起，在${his}的胯上稍稍滚动${himself}，还让${his}`);
 			if (eventSlave.belly >= 5000) {
-				r.push(`${belly} belly and`);
+				r.push(`${belly} 肚子和`);
 			}
 			r.push(`乳房迷人地摆动着。最终，${he} 深深地伸展到`);
 			if (eventSlave.trust <= 50) {
@@ -398,12 +398,12 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 			}
 			r.push(`突如其来的剧痛让${him}彻底乱了方寸，有那么一会儿，${he}完全不知道发生了什么，${his}的双手本能地向前伸去。${He}在最后一刻及时停住了${himself}，意识到试图把${his}的手从可怜的乳头上拍开实在是个非常糟糕的主意。${He}抬头看着你，眼中带着`);
 			if (canSee(eventSlave)) {
-				r.push(`huge eyes,`);
+				r.push(`巨大的眼睛，`);
 			} else {
 				r.push(`恐惧漫上${his}的脸，`);
 			}
 			if (canTalk(eventSlave, false)) {
-				r.push(`mewling helplessly,`);
+				r.push(`无助地呜咽着，`);
 			}
 			r.push(`<span class="trust dec">${his}的眼角开始泛起泪水。</span>你满意地转身离开。`);
 			eventSlave.trust -= 5;
@@ -417,9 +417,9 @@ App.Events.RESSBackStretch = class RESSBackStretch extends App.Events.BaseEvent 
 			const r = new SpacedTextAccumulator(frag);
 			r.push(`${His}`);
 			if (canSee(eventSlave)) {
-				r.push(`eyes widen`);
+				r.push(`眼睛睁大`);
 			} else {
-				r.push(`face light up`);
+				r.push(`脸上露出惊喜的神色`);
 			}
 			r.push(`当你……时露出惊讶`);
 			if (eventSlave.belly >= 300000) {

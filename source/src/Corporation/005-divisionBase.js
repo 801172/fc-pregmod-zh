@@ -232,92 +232,92 @@ App.Corporate.Division.Base = class {
 	 * @abstract
 	 * @returns {boolean}
 	 */
-	get fromMarket() { throw Error("Must be defined"); }
+	get fromMarket() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {boolean}
 	 */
-	get toMarket() { throw Error("Must be defined"); }
+	get toMarket() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {number}
 	 */
-	get heldSlaves() { throw Error("Must be defined"); }
+	get heldSlaves() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @param {number} value
 	 */
-	set heldSlaves(value) { throw Error("Must be defined"); }
+	set heldSlaves(value) { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {number}
 	 */
-	get activeSlaves() { throw Error("Must be defined"); }
+	get activeSlaves() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @param {number} value
 	 */
-	set activeSlaves(value) { throw Error("Must be defined"); }
+	set activeSlaves(value) { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {number}
 	 */
-	get processRate() { throw Error("Must be defined"); }
+	get processRate() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {number}
 	 */
-	get initialSlaveValue() { throw Error("Must be defined"); }
+	get initialSlaveValue() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {number}
 	 */
-	get soldSlaveValue() { throw Error("Must be defined"); }
+	get soldSlaveValue() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {string}
 	 */
-	get slaveAction() { throw Error("Must be defined"); }
+	get slaveAction() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {string}
 	 */
-	get nounFinishedSlave() { throw Error("Must be defined"); }
+	get nounFinishedSlave() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {string}
 	 */
-	get nounSlaveFromMarket() { throw Error("Must be defined"); }
+	get nounSlaveFromMarket() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {string}
 	 */
-	messageSlaveCount() { throw Error("Must be defined"); }
+	messageSlaveCount() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @returns {string}
 	 */
-	messageSlaveOutput() { throw Error("Must be defined"); }
+	messageSlaveOutput() { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
 	 * @param {object} divLedger
 	 * @returns {string}
 	 */
-	message_endWeek_Slaves(divLedger) { throw Error("Must be defined"); }
+	message_endWeek_Slaves(divLedger) { throw Error("必须定义"); }
 
 	/**
 	 * @abstract
@@ -325,7 +325,7 @@ App.Corporate.Division.Base = class {
 	 * @param {object} divLedger
 	 * @returns {string}
 	 */
-	endWeek_Slaves(ledger, divLedger) { throw Error("Must be defined"); }
+	endWeek_Slaves(ledger, divLedger) { throw Error("必须定义"); }
 
 	/**
 	 * The value of a slave ignoring enhancements from founded divisions
@@ -467,7 +467,7 @@ App.Corporate.Division.Base = class {
 
 	create() {
 		if (this.founded) {
-			throw Error(`${this.name} has already been founded.`);
+			throw Error(`${this.name} 已经被建立。`);
 		}
 
 		App.Corporate.expandedDivision();

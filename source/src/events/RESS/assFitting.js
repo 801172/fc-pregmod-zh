@@ -10,7 +10,7 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 				s => s.assignment !== Job.QUARTER,
 				s => s.devotion > 20,
 				s => s.butt > 5,
-				s => ["a ball gown", "a bimbo outfit", "a biyelgee costume", "a bunny outfit", "a burkini", "a cheerleader outfit", "a comfortable bodysuit", "邦联军制服", "a dirndl", "a fallen nuns habit", "a huipil", "a latex catsuit", "a leotard", "a long qipao", "a maternity dress", "a military uniform", "a monokini", "a mounty outfit", "a nice nurse outfit", "a red army uniform", "a scalemail bikini", "a schoolgirl outfit", "a schutzstaffel uniform", "一个 slutty 的护士装", "a slutty outfit", "a slutty qipao", "一个 slutty 的党卫军制服", "a succubus outfit", "一件紧身的帝国式连体衣", "an evening dress", "孕妇穿的迷人内衣", "attractive lingerie", "battlearmor", "chains", "clubslut netting", "conservative clothing", "毛边短裤和T恤", "Imperial Plate", "kitty lingerie", "lederhosen", "nice business attire", "overalls", "overalls and flannel", "restrictive latex", "slutty business attire", "slutty jewelry", "腿套和背心", "紧身长裤和短款上衣", "striped panties", "uncomfortable straps", "Western clothing"].includes(s.clothes),
+				s => ["舞会礼服", "一套傻瓜装", "一套比雅尔格服饰", "一套兔女郎服装", "a burkini", "一套啦啦队服装", "舒适的连体睡衣", "邦联军制服", "a dirndl", "一件掉落的修女长袍", "a huipil", "乳胶猫装", "a leotard", "一件长旗袍", "一件孕妇裙", "军装", "a monokini", "山地警察的服装", "一套漂亮的护士服装", "红军制服", "鳞片铠甲比基尼", "女学生装", "党卫军制服", "一个性感的护士装", "一套性感的服装", "一件性感的旗袍", "一件性感的党卫军制服", "魅魔装", "一件紧身的帝国式连体衣", "晚礼服", "孕妇穿的迷人内衣", "有吸引力的内衣", "battlearmor", "chains", "俱乐部 slut 网状物", "保守服装", "毛边短裤和T恤", "帝国板甲", "猫咪主题内衣", "lederhosen", "得体的职业装", "overalls", "工装裤和法兰绒衬衫", "限制性乳胶", "性感的职业装", "性感珠宝", "腿套和背心", "紧身长裤和短款上衣", "条纹内裤", "不舒服的肩带", "西式服装"].includes(s.clothes),
 				hasAnyArms,
 				canStand,
 			]
@@ -30,20 +30,20 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 
 
 		let t = [];
-		t.push(`你的奴隶在一个靠近宿舍、房间和淋浴间的大型衣帽间里穿上衣服。总是有奴隶在工作，所以可以经常看到一群奴隶在这里一天多次地穿上衣服。你的裸体性奴隶匆忙穿上你为他们挑选的服装，这无疑是一个极具诱惑的景象。有时这很滑稽，尤其是当你对奴隶身体的改造产生了一些有趣而尴尬的不便时。今天，`);
+		t.push(`你的奴隶们在一个靠近宿舍、房间和淋浴间的大型衣帽间里穿上衣服。这里总是有奴隶在忙碌，因此你经常能看到一群奴隶在这里一天多次地穿衣服。你的裸体性奴隶们匆忙地穿上你为他们精心挑选的服装，这无疑是一幅极具诱惑的场景。有时场面显得滑稽可笑，尤其是当你对他们的身体进行改造，导致他们不得不面对一些尴尬和令人发笑的不便时。今天，`);
 		t.push(App.UI.DOM.slaveDescriptionDialog(eventSlave));
 		t.push(`正遇到麻烦。${His}`);
 		if (eventSlave.buttImplant / eventSlave.butt >= 0.5) {
 			t.push(`fake`);
 		} else if (eventSlave.butt > 12) {
-			t.push(`ridiculously massive`);
+			t.push(`荒谬地巨大`);
 		} else if (eventSlave.butt > 8) {
 			t.push(`gigantic`);
 		} else {
 			t.push(`plush`);
 		}
-		t.push(`ass is`);
-		if (eventSlave.drugs === "butt injections" || eventSlave.drugs === "intensive butt injections") {
+		t.push(`屁股是`);
+		if (eventSlave.drugs === "Butt injections" || eventSlave.drugs === "intensive butt injections") {
 			t.push(`因膨胀注射而爆炸式增长。`);
 		} else if (eventSlave.drugs === "hyper butt injections") {
 			t.push(`因超强扩张注射剂而爆炸式增长。`);
@@ -108,7 +108,7 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 				t.push(`把 ${his} 的牛仔短裤拉起并翻过 ${his} 的臀部。${He} 得手了`);
 				break;
 			case "a slutty outfit":
-				t.push(`把${his}的 slutty 裙子拉上并盖过${his}的臀部。${He}已经拿到了。`);
+				t.push(`把${his}的性感裙子拉上并盖过${his}的臀部。${He}已经拿到了。`);
 				break;
 			case "a slutty nurse outfit":
 				t.push(`把 ${his} 紧身的护士裙拉上并盖住 ${his} 的臀部。${He} 有办法做到。`);
@@ -123,7 +123,7 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 				t.push(`把${his}剪裁合体的西装裙撩到${his}臀部上方，难免冒着撑裂缝线的风险。${He}搞得定`);
 				break;
 			case "slutty business attire":
-				t.push(`把 ${his} 那件 slutty 小西装裙拉到 ${his} 的臀部上方，但不可避免地冒着撕裂接缝的风险。${He} 把它`);
+				t.push(`把 ${his} 那件露骨的小西装裙拉到 ${his} 的臀部上方，但不可避免地冒着撕裂接缝的风险。${He} 把它`);
 				break;
 			case "a comfortable bodysuit":
 				t.push(`把${his}紧身衣往上扭动着拉过${his}的臀部。${He}来搞定`);
@@ -234,9 +234,9 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 		}
 		App.Events.addParagraph(node, t);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Help ${him}`, help),
+			new App.Events.Result(`帮助 ${him}`, help),
 			(canDoAnal(eventSlave) || canDoVaginal(eventSlave))
-				? new App.Events.Result(`Fuck ${him}`, fuck, fuckNote())
+				? new App.Events.Result(`操${him}`, fuck, fuckNote())
 				: new App.Events.Result(),
 		]);
 
@@ -265,9 +265,9 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 				t.push(`并脱下${himself}，然后郑重地向你道谢。${He}对你微笑，${he}换上大一码的衣物，显然很高兴你会<span class="mediumaquamarine">协助${him}处理一件微不足道的小事</span>，这不在${his}作为性奴隶的直接职责之内。`);
 			} else {
 				t.push(`${He}感觉到你的手放在${his}的臀部上，身体一僵，不确定你是不是要猛插`);
-				t.push(V.PC.dick !== 0 ? "your dick" : "something");
+				t.push(V.PC.dick !== 0 ? "你的阴茎" : "something");
 				t.push(`向上${his}毫无防备的屁眼。你透过${his}臀部下方的柔软，感到那里的肌肉微微绷紧。不过你并不打算那样做，最终${he}意识到你是想帮忙。${He}迟疑地向你道谢，然后弯下腰，把碍事的衣物向下滑到${his}`);
-				t.push(hasBothLegs(eventSlave) ? "大腿。" : "thigh.");
+				t.push(hasBothLegs(eventSlave) ? "thighs." : "thigh.");
 				t.push(`${he}脱困后，${he}紧张地再次向你道谢，对${himself}有些不确定，但<span class="mediumaquamarine">对你愿意帮${him}处理这样的小事印象深刻。</span>`);
 			}
 			eventSlave.trust += 5;
@@ -276,22 +276,22 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 		function fuck() {
 			t = [];
 			t.push(`觉得这情形实在好得不容错过，你等到${he}不在`);
-			t.push(canSee(eventSlave) ? "looking at" : "paying attention to");
+			t.push(canSee(eventSlave) ? "looking at" : "注意");
 			t.push(`你，然后从后面靠近${him}。`);
 			if ((eventSlave.fetishKnown === 1) && (eventSlave.fetish === "buttslut") && canDoAnal(eventSlave)) {
 				t.push(`${He} 放荡地喘息，${he} 感受到熟悉的`);
-				t.push(V.PC.dick !== 0 ? "your dick" : "a strap-on");
+				t.push(V.PC.dick !== 0 ? "你的阴茎" : "a strap-on");
 				t.push(`渗入${his}的两瓣之间并朝${his}而去`);
 				if (eventSlave.anus >= 3) {
 					t.push(`loose`);
 				} else if (eventSlave.anus >= 2) {
 					t.push(`relaxed`);
 				} else {
-					t.push(`tight little`);
+					t.push(`紧贴的小`);
 				}
 				t.push(`肛门。${He}松开了${his}紧贴着束缚着${his}大腿的衣物，将${his}的臀部往你身上磨蹭，确保每一个`);
 				t.push(V.showInches === 2 ? "inch" : "centimeter");
-				t.push(`of your`);
+				t.push(`你的`);
 				t.push(V.PC.dick !== 0 ? "hard member" : "phallus");
 				t.push(`能塞进去的东西都会进入${his}的屁眼。过了一段时间，猛烈的撞击把衣物顶松，它滑落到${his}`);
 				t.push(hasBothLegs(eventSlave) ? "legs" : "leg");
@@ -303,7 +303,7 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 				t.push(`${He}欲火焚身，${he}根本不需要任何前戏。${he}也没有得到任何前戏。你抓住${his}的臀部，拍打你的`);
 				t.push(V.PC.dick !== 0 ? "dick" : "strap-on");
 				t.push(`你对着${his}颤动的臀部顶了几下，让${his}在即将获得性释放的期待中既急切又难耐地弹动。你大发慈悲，把${his}的屁股向后拉向你，并调整姿势`);
-				t.push(V.PC.dick !== 0 ? "yourself" : "your instrument");
+				t.push(V.PC.dick !== 0 ? "yourself" : "你的乐器");
 				t.push(`进入${him}，享受着${his}因${his}的希望得到<span class="hotpink">满足而颤抖。</span>紧绷的衣物把${his}双腿夹在一起，你按住${his}手臂贴在${his}身体两侧，让${his}的背紧贴着你的`);
 				if (V.PC.belly > 1500) {
 					t.push(`pregnancy`);
@@ -313,22 +313,22 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 					}
 					t.push(`breasts`);
 				} else if (V.PC.title === 0) {
-					t.push(`flat chest`);
+					t.push(`平坦的胸部`);
 				} else {
-					t.push(`muscular chest`);
+					t.push(`肌肉发达的胸部`);
 				}
-				t.push(`as you take ${him}.`);
+				t.push(`当你拿起${him}。`);
 				t.push(canDoVaginal(eventSlave) ? VCheck.Vaginal(eventSlave, 1) : VCheck.Anal(eventSlave, 1));
 			} else if (eventSlave.trust > 20) {
 				t.push(`${He} 顺从地放松下来，当 ${he} 感觉到你抓住 ${his} 巨大的屁股并滑动你的`);
 				t.push(V.PC.dick !== 0 ? "dick" : "strap-on");
 				t.push(`在${his}臀瓣之间，然后进入${his}内部`);
-				t.push(canDoVaginal(eventSlave) ? "小穴。" : "肛门。");
+				t.push(canDoVaginal(eventSlave) ? "pussy." : "肛门。");
 				t.push(`${His}的双腿其实已被紧束的衣物并拢捆在一起，你握住${his}的手腕，从背后搂住${him}，一边操着${him}，一边将${his}抱紧，让这束缚的效果更甚`);
 				t.push(hasBothLegs(eventSlave) ? "arms crossed" : "arm");
 				t.push(`across ${his}`);
 				if (eventSlave.boobs > 2000) {
-					t.push(`massive breasts.`);
+					t.push(`丰满的胸部。`);
 				} else if (eventSlave.boobs > 300) {
 					t.push(`boobs.`);
 				} else {
@@ -343,7 +343,7 @@ App.Events.RESSAssFitting = class RESSAssFitting extends App.Events.BaseEvent {
 				t.push(canDoVaginal(eventSlave) ? "pussy," : "anus");
 				t.push(`努力调整${his}臀部角度，使站姿插入不那么难受。衣物把${his}双腿绑在一起，使${him}只能尽量把${his}屁股撅出去，尽${he}所能减轻对你的抽送`);
 				t.push(V.PC.dick !== 0 ? "cock," : "phallus,");
-				t.push(`invading ${his} helpless`);
+				t.push(`入侵${his}无助的`);
 				if (canDoVaginal(eventSlave)) {
 					t.push("cunt.");
 					t.push(VCheck.Vaginal(eventSlave, 1));

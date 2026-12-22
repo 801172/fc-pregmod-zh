@@ -6,11 +6,11 @@ App.Events.recetsAddictMotherDaughter = class recetsAddictMotherDaughter extends
 	}
 
 	get eventName() {
-		return `Addict Mother Daughter`;
+		return `成瘾的母亲与女儿`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		let r = [];
 		const contractCost = 1000;
 
@@ -69,7 +69,7 @@ App.Events.recetsAddictMotherDaughter = class recetsAddictMotherDaughter extends
 
 		if (V.cash >= contractCost) {
 			choices.push(new App.Events.Result(`接受${his}的提议并奴役${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来 ${cashFormat(cost - contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来 ${cashFormat(cost - contractCost)}`));
 			if (V.cash >= (contractCost * 2)) {
 				choices.push(new App.Events.Result(`操纵${him}把母亲和${daughter2}都变成奴隶`, both, `这将花费 ${cashFormat(contractCost * 2)}`));
 			}
@@ -86,13 +86,13 @@ App.Events.recetsAddictMotherDaughter = class recetsAddictMotherDaughter extends
 			cashX(forceNeg(contractCost), "slaveTransfer", mother);
 			r.push(`尽管 ${himself}，当你同意时，${he} 如释重负地抽泣起来。${He} 主动提出`);
 			if (V.PC.dick !== 0) {
-				r.push(`suck you off`);
+				r.push(`吸你`);
 				if (V.PC.vagina !== -1) {
 					r.push(`and`);
 				}
 			}
 			if (V.PC.vagina !== -1) {
-				r.push(`eat you out`);
+				r.push(`请你吃饭`);
 			}
 			r.push(`你一边办完必要的法律手续，一边用……`);
 			if (V.PC.dick !== 0) {
@@ -107,7 +107,7 @@ App.Events.recetsAddictMotherDaughter = class recetsAddictMotherDaughter extends
 
 		function sell() {
 			cashX((cost - contractCost), "slaveTransfer", mother);
-			return `${mother.slaveName} 毫无怨言地接受再次被转卖。 ${He}'s merely exchanged one unknown owner for another. For all ${he} knows ${his} 新买家不会像你那样虐待人。 ${He} would be less complacent if ${he} knew who ${his} buyers are; ${he}'一小时内就会被关进拱廊里。`;
+			return `${mother.slaveName} 毫无怨言地接受再次被转卖。 ${He} 只不过是把一个未知的主人换成了另一个。对于 ${he} 来说，${his} 新买家可能不会像你那样虐待人。如果 ${He} 知道 ${he} 的买家是谁，${his} 就不会这么安于现状了；${he} 一小时内就会被关进拱廊里。`;
 		}
 
 		function both() {
@@ -121,9 +121,9 @@ App.Events.recetsAddictMotherDaughter = class recetsAddictMotherDaughter extends
 
 			r.push(`尽管 ${himself}，当你同意时，${he} 如释重负地抽泣起来。${He} 主动提出`);
 			if (V.PC.dick !== 0) {
-				r.push(`suck you off`);
+				r.push(`吸你`);
 			} else {
-				r.push(`eat you out`);
+				r.push(`请你吃饭`);
 			}
 			r.push(`在你完成必要的法律手续时，你却闲散地在桌上放了一大剂催情药，并告诉${him}安静等待。经过十分钟的精心操控，${he}在不知不觉中签掉了${his}自己的自由以及${his} ${daughter2}的自由，以换取药物。当${his} ${daughter2}到来时，${He}正坐在椅子上疯狂自慰。${He}立刻意识到发生了什么，${his}眼中充满彻骨的仇恨，但${he}无法停止摩擦。`);
 			App.Events.addParagraph(frag, r);

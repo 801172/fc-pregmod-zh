@@ -19,15 +19,15 @@ App.Facilities.Nursery.childList = function childList() {
 			list.appendChild(App.UI.sectionBreak());
 
 			if (child.actualAge < 3) {
-				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "Infant Interact"));
+				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "婴儿互动"));
 				$(list).append(App.Facilities.Nursery.InfantSummary(child));
 			} else {
-				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "Child Interact"));
+				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "儿童互动"));
 				$(list).append(App.Facilities.Nursery.ChildSummary(child));
 			}
 
 			if (weeksLeft <= 0 || child.actualAge >= V.targetAgeNursery) {
-				const targetText = child.targetLocation === "slavery" ? `让${him}体验奴隶生活` : `Set ${him} free`;
+				const targetText = child.targetLocation === "slavery" ? `让${him}体验奴隶生活` : `释放${him}`;
 
 				list.appendChild(document.createElement("br"));
 
@@ -76,7 +76,7 @@ App.Facilities.Nursery.infantToChild = function infantToChild(child) {
 	child.rules.living = "normal";
 	child.muscles = jsRandom(-10, 10);
 	if (child.boobs > 500 || child.weight > 95) {
-		child.nipples = jsEither(["cute", "puffy", "partially inverted", "inverted", "tiny"]);
+		child.nipples = jsEither(["cute", "puffy", "部分内陷", "inverted", "tiny"]);
 	} else {
 		child.nipples = jsEither(["cute", "cute", "cute", "tiny"]);
 	}
@@ -147,53 +147,55 @@ App.Facilities.Nursery.nameChild = function nameChild(child) {
 	r += `如果你愿意，你可以给新生儿取名。`;
 
 	r += `<br><<textbox "${child.slaveName}" ${child.slaveName}>>`;
-	r += App.UI.passageLink("Commit name", "Nursery Workaround", `${child.birthName = child.slaveName}, ${App.UI.replace("#naming", `You instruct ${V.assistant.name} to register the new ${girl} as "${child.slaveName}" in the slave registry.`)}`);
+	r += App.UI.passageLink("提交名称", "Nursery Workaround", `${child.birthName = child.slaveName}, ${App.UI.replace("#naming", `You instruct ${V.assistant.name} to register the new ${girl} as "${child.slaveName}" in the slave registry.`)}`);
 	r += `<br>`;
 	r += App.UI.passageLink(`让你的私人助理给${him}起一个随机的名字`, "Nursery Workaround", `${App.UI.replace("#naming", `${newChildName(child)}<br>${V.assistant.name} registers the new ${girl} as "${child.slaveName}" in your registry.`)}`);
 
 	if (FutureSocieties.isActive('FSPastoralist', arcology)) {
 		if (child.lactation > 0) {
-			r += `<br>\n\t\t\t<<link "让你的 PA 给 ${him} 随机取一个奶牛名字">>\n\t\t\t<<replace "#naming">>`;
+			r += `<br>
+			<<link "让你的 PA 给 ${him}随机取一个奶牛名字">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 			child.slaveName = App.Data.misc.cowSlaveNames.random();
 			child.birthName = child.slaveName;
 			r += `${V.assistant.name} 在你的登记册中将新的 ${girl} 登记为“${child.slaveName}”。\n\t\t\t<</replace>>\n\t\t\t<</link>>`;
 		}
 	}
 	if (child.race === "catgirl") {
-		r += `<br>\n\t\t<<link "让你的私人助理为${him}随机取一个猫名">>\n\t\t<<replace "#naming">>`;
+		r += `<br>
+		<<link "让你的私人助理为${him}随机取一个猫名">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 		child.slaveName = App.Data.misc.catSlaveNames.random();
 		child.birthName = child.slaveName;
 		r += `${V.assistant.name}在你的名册中将新的${girl}登记为“${child.slaveName}”。\n\t\t<</replace>>\n\t\t<</link>>`;
 	}
 	if (FutureSocieties.isActive('FSChattelReligionist', arcology)) {
-		r += `<br>\n\t\t<<link "让你的私人助理为${him}随机取一个宗教名">>\n\t\t\t<<replace "#naming">>`;
+		r += `<br>\n\t\t<<link "让你的私人助理为${him}随机取一个宗教名">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 		child.slaveName = App.Data.misc.chattelReligionistSlaveNames.random();
 		child.birthName = child.slaveName;
 		r += `${V.assistant.name}在你的名册中将新的${girl}登记为“${child.slaveName}”。\n\t\t\t<</replace>>\n\t\t<</link>>`;
 	}
 	if (FutureSocieties.isActive('FSRomanRevivalist', arcology)) {
-		r += `<br>\n\t\t<<link "让你的私人助理为 ${him} 随机取一个罗马名字">>\n\t\t\t<<replace "#naming">>`;
+		r += `<br>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<link "让你的私人助理为 ${him}随机取一个罗马名字">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 		child.slaveName = App.Data.misc.romanSlaveNames.random();
 		child.birthName = child.slaveName;
 		r += `${V.assistant.name}在你的名册中将新的${girl}登记为“${child.slaveName}”。\n\t\t\t<</replace>>\n\t\t<</link>>`;
 	} else if (FutureSocieties.isActive('FSAztecRevivalist', arcology)) {
-		r += `<br>\n\t\t<<link "让你的私人助理为 ${him} 随机取一个阿兹特克名字">>\n\t\t\t<<replace "#naming">>`;
+		r += `<br>\n\t\t<<link "让你的私人助理为 ${him}随机取一个阿兹特克名字">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 		child.slaveName = App.Data.misc.aztecSlaveNames.random();
 		child.birthName = child.slaveName;
 		r += `${V.assistant.name}在你的名册中将新的${girl}登记为“${child.slaveName}”。\n\t\t\t<</replace>>\n\t\t<</link>>`;
 	} else if (FutureSocieties.isActive('FSEgyptianRevivalist', arcology)) {
-		r += `<br>\n\t\t<<link "让你的私人助理为 ${him} 随机取一个古埃及名字">>\n\t\t\t<<replace "#naming">>`;
+		r += `<br>\n\t\t<<link "让你的私人助理为 ${him}随机取一个古埃及名字">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 		child.slaveName = App.Data.misc.ancientEgyptianSlaveNames.random();
 		child.birthName = child.slaveName;
 		r += `${V.assistant.name}在你的名册中将新的${girl}登记为“${child.slaveName}”。\n\t\t\t<</replace>>\n\t\t<</link>>`;
 	} else if (FutureSocieties.isActive('FSEdoRevivalist', arcology)) {
-		r += `<br>\n\t\t<<link "让你的私人助理为 ${him} 随机取一个日本封建时代名字">>\n\t\t\t<<replace "#naming">>`;
+		r += `<br>\n\t\t<<link "让你的私人助理为 ${him}随机取一个日本封建时代名字">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 		child.slaveName = App.Data.misc.edoSlaveNames.random();
 		child.birthName = child.slaveName;
 		r += `${V.assistant.name}在你的名册中将新的${girl}登记为“${child.slaveName}”。\n\t\t\t<</replace>>\n\t\t<</link>>`;
 	}
 	if (FutureSocieties.isActive('FSDegradationist', arcology)) {
-		r += `<br>\n\t\t<<link "让您的私人助理给 ${him} 起一个羞辱性的名字">>\n\t\t\t<<replace "#naming">>`;
+		r += `<br>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<link "让您的私人助理给 ${him} 为<replace "#naming">起一个羞辱性的名字">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 		DegradingName(child);
 		child.birthName = child.slaveName;
 		r += `${V.assistant.name}在你的名册中将新的${girl}登记为“${child.slaveName}”。\n\t\t\t<</replace>>\n\t\t<</link>>`;
@@ -201,31 +203,39 @@ App.Facilities.Nursery.nameChild = function nameChild(child) {
 	if (mother !== PC && mother !== 0) {
 		const {He2, he2, his2} = getPronouns(mother).appendSuffix('2');
 		if (mother.ID === V.ConcubineID) {
-			r += `<br>\n\t\t\t<<link "允许您的妃妾为 ${his2} 的女儿取名">>\n\t\t\t\t<<replace "#naming">>`;
+			r += `<br>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<link "允许您的妃妾为 ${his2} 为<replace "#naming">的女儿命名">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 			parentNames(mother, child);
 			child.birthName = child.slaveName;
-			r += `After some careful consideration, ${mother.slaveName} picks a name ${he2} thinks you might find attractive; from now on ${his2} daughter will be known as "${child.slaveName}".
+			r += `经过一番慎重考虑，${mother.slaveName} 为${he2} thinks you might find attractive; from now on ${his2}的女儿选了一个名字，她将被称为"${child.slaveName}".
 				<</replace>>
 			<</link>>`;
 		} else if (mother.relationship === -3 && mother.devotion >= -20) {
-			r += `<br>\n\t\t\t<<link "允许您的妻子为 ${his2} 的女儿取名">>\n\t\t\t\t<<replace "#naming">>`;
+			r += `<br>
+			<<link "允许您的妻子为 ${his2} 的女儿取名">>\n\t\t\t\t<<replace "#naming">>`;
 			parentNames(mother, child);
 			child.birthName = child.slaveName;
-			r += `After some careful consideration, ${mother.slaveName} 为您的女儿选择一个合适的名字; from now on ${he2} will be known as "${child.slaveName}".
+			r += `After some careful consideration, ${mother.slaveName} 为您的女儿选择一个合适的名字; from now on ${he2} 将被称为 "${child.slaveName}".
 				<</replace>>
 			<</link>>`;
 		} else if (mother.ID === V.BodyguardID) {
-			r += `<br>\n\t\t\t<<link "允许您的保镖为 ${his2} 的女儿取名">>\n\t\t\t\t<<replace "#naming">>`;
+			r += `<br>
+			<<link "允许您的保镖为 "${his2} 的女儿取名">>\n\t\t\t\t<<replace "#naming">>`;
 			parentNames(mother, child);
 			child.birthName = child.slaveName;
-			r += `经过一番慎重考虑，${mother.slaveName} 为 ${his2} 的女儿定下了“${child.slaveName}”这个名字。${He2} 希望你会觉得这名字配得上 ${his} 的身份。\n\t\t\t\t<</replace>>\n\t\t\t<</link>>`;
+			r += `经过一番慎重考虑，${mother.slaveName} 为 ${his2} 的女儿定下了“${child.slaveName}”这个名字。${He2} 希望你会觉得这名字配得上 ${his} 的身份。
+				<</replace>>
+			<</link>>`;
 		} else if (mother.ID === V.HeadGirlID) {
-			r += `<br>\n\t\t\t<<link "允许你的首席女奴为 ${his2} 的女儿命名">>\n\t\t\t\t<<replace "#naming">>`;
+			r += `<br>
+			<<link "允许你的首席女奴为 ${his2} 为<replace "#naming">的女儿命名">>\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t<<replace "#naming">>`;
 			parentNames(mother, child);
 			child.birthName = child.slaveName;
-			r += `经过一番慎重考虑，${mother.slaveName} 为 ${his2} 的女儿定下了“${child.slaveName}”这个名字，并希望你的其他奴隶会学着尊重这个名字。\n\t\t\t\t<</replace>>\n\t\t\t<</link>>`;
+			r += `经过一番慎重考虑，${mother.slaveName} 为 ${his2} 的女儿定下了“${child.slaveName}给</replace>取个名字，并希望你的其他奴隶会学着尊重这个名字。
+				<</replace>>
+			<</link>>`;
 		} else if (mother.devotion > 50 && mother.trust > 50) {
-			r += `<br>\n\t\t\t<<link "允许 ${his} 这位慈爱的母亲为 ${his2} 的女儿命名">>\n\t\t\t\t<<replace "#naming">>`;
+			r += `<br>
+			<<link "允许"${his} 这位慈爱的母亲为 ${his2} 的女儿命名">>\n\t\t\t\t<<replace "#naming">>`;
 			parentNames(mother, child);
 			child.birthName = child.slaveName;
 			r += `After some careful consideration, ${mother.slaveName} picks a name ${he2} hopes you'll like; from now on ${his2} daughter will be known as "${child.slaveName}".
@@ -253,14 +263,20 @@ App.Facilities.Nursery.nameChild = function nameChild(child) {
 			r += `<br>\n\t\t\t<<link "允许您的保镖为 ${his2} 的女儿取名">>\n\t\t\t\t<<replace "#naming">>`;
 			parentNames(father, child);
 			child.birthName = child.slaveName;
-			r += `经过一番深思熟虑，${father.slaveName}决定为${his2}的女儿取名“${child.slaveName}”。${He2}希望你会觉得这配得上${his}的身份。\n\t\t\t\t<</replace>>\n\t\t\t<</link>>`;
+			r += `经过一番深思熟虑，${father.slaveName}决定为${his2}的女儿取名“${child.slaveName}”。${He2}希望你会觉得这配得上${his}的身份。
+				<</replace>>
+			<</link>>`;
 		} else if (father.ID === V.HeadGirlID) {
 			r += `<br>\n\t\t\t<<link "允许你的首席女奴为 ${his2} 的女儿命名">>\n\t\t\t\t<<replace "#naming">>`;
 			parentNames(father, child);
 			child.birthName = child.slaveName;
-			r += `经过一番深思熟虑，${father.slaveName}决定为${his2}的女儿取名“${child.slaveName}”，并希望你的其他奴隶会学会尊重这个名字。\n\t\t\t\t<</replace>>\n\t\t\t<</link>>`;
+			r += `经过一番深思熟虑，${father.slaveName}决定为${his2}的女儿取名“${child.slaveName}”，并希望你的其他奴隶会学会尊重这个名字。
+				<</replace>>
+			<</link>>`;
 		} else if (father.devotion > 50 && father.trust > 50) {
-			r += `<br>\n\t\t\t<<link "允许${his}这位尽职的父亲为${his2}的女儿取名">>\n\t\t\t\t<<replace "#naming">>`;
+			r += `<br>
+			<<link "允许${his}这位尽职的父亲为${his2}的女儿取名">>
+				<<replace "#naming">>`;
 			parentNames(father, child);
 			child.birthName = child.slaveName;
 			r += `After some careful consideration, ${father.slaveName} picks a name ${he2} hopes you'll like; from now on ${his2} daughter will be known as "${child.slaveName}".
@@ -353,11 +369,11 @@ App.Facilities.Nursery.nurserySort = function nurserySort() {
 	let nurseryHasReservedChildren = false;
 	let reservedChildrenNursery = FetusGlobalReserveCount("nursery");
 
-	r += `<br><i>Sorting:</i> <b><span id="ql-nursery-sort">${sortNurseryList}.</span></b> `;
+	r += `<br><i>排序:</i> <b><span id="ql-nursery-sort">${sortNurseryList}.</span></b> `;
 	r += `${App.UI.passageLink("Sort by Name", "Nursery", `${sortNurseryList = "Name"}, ${App.UI.replace(`#ql-nursery-sort`, sortNurseryList)}, ${byName()}`)} | `;
-	r += `${App.UI.passageLink("Sort by Reserved Nursery Spots", "Nursery", `${sortNurseryList = "Reserved Nursery Spots"}, ${App.UI.replace(`#ql-nursery-sort`, sortNurseryList)}, ${byReservedSpots()}`)} | `;
-	r += `${App.UI.passageLink("Sort by Pregnancy Week", "Nursery", `${sortNurseryList = "Pregnancy Week"}, ${App.UI.replace(`#ql-nursery-sort`, sortNurseryList)}, ${byPregnancyWeek()}`)} | `;
-	r += `${App.UI.passageLink("Sort by Number of Children", "Nursery", `${sortNurseryList = "Number of Children"}, ${App.UI.replace(`#ql-nursery-sort`, sortNurseryList)}, ${byPregnancyCount()}`)}`;
+	r += `${App.UI.passageLink("Sort by Reserved Nursery Spots", "Nursery", `${sortNurseryList = "预留的育婴室名额"}, ${App.UI.replace(`#ql-nursery-sort`, sortNurseryList)}, ${byReservedSpots()}`)} | `;
+	r += `${App.UI.passageLink("Sort by Pregnancy Week", "Nursery", `${sortNurseryList = "怀孕周数"}, ${App.UI.replace(`#ql-nursery-sort`, sortNurseryList)}, ${byPregnancyWeek()}`)} | `;
+	r += `${App.UI.passageLink("Sort by Number of Children", "Nursery", `${sortNurseryList = "子女数量"}, ${App.UI.replace(`#ql-nursery-sort`, sortNurseryList)}, ${byPregnancyCount()}`)}`;
 	r += `<br>`;
 
 	r += `<div id="ql-nursery">`;
@@ -380,7 +396,7 @@ App.Facilities.Nursery.nurserySort = function nurserySort() {
 
 				switch (slave.pregSource) {
 					case SID.GENERIC:
-						r += `someone's${slave.preg <= 5 ? `, 不过现在判断是谁的还为时过早,` : ``}`;
+						r += `某人的${slave.preg <= 5 ? `, 不过现在判断是谁的还为时过早,` : ``}`;
 						break;
 					case SID.PC:
 						r += `your`;
@@ -389,25 +405,25 @@ App.Facilities.Nursery.nurserySort = function nurserySort() {
 						r += `a citizen's`;
 						break;
 					case SID.FORMERMASTER:
-						r += `your Master's`;
+						r += `你的导师的`;
 						break;
 					case SID.ARCOWNER:
 						r += `另一位弧塔拥有者的`;
 						break;
 					case SID.CLIENT:
-						r += `your client's`;
+						r += `你的客户的`;
 						break;
 					case SID.ELITE:
 						r += `社会精英的`;
 						break;
 					case SID.LAB:
-						r += `the lab's`;
+						r += `实验室的`;
 						break;
 					case SID.FUTA:
 						r += `扶她修女的`;
 						break;
 					case SID.RAPIST:
-						r += `your rapist`;
+						r += `你的强奸犯`;
 						break;
 					default:
 						if (slave.preg <= 5) {
@@ -436,7 +452,7 @@ App.Facilities.Nursery.nurserySort = function nurserySort() {
 
 					if ((reservedIncubator + reservedNursery < WL) && (reservedChildrenNursery < freeCribs)) {
 						r += `<br>&nbsp;&nbsp;&nbsp;&nbsp;`;
-						r += App.UI.passageLink("Keep another child", "Nursery", `${WombAddToGenericReserve(slave, "nursery", 1)}`);
+						r += App.UI.passageLink("再留一个孩子", "Nursery", `${WombAddToGenericReserve(slave, "nursery", 1)}`);
 						if (reservedNursery > 0) {
 							r += ` | ${App.UI.passageLink("Keep one less child", "Nursery", `${WombCleanGenericReserve(slave, "nursery", 1)}`)}`;
 						}
@@ -448,7 +464,7 @@ App.Facilities.Nursery.nurserySort = function nurserySort() {
 						}
 					} else if (reservedNursery === WL || reservedChildrenNursery === freeCribs || reservedIncubator + reservedNursery === WL) {
 						r += `<br>&nbsp;&nbsp;&nbsp;&nbsp;`;
-						r += App.UI.passageLink("Keep one less child", "Nursery", `${WombCleanGenericReserve(slave, "nursery", 1)}`);
+						r += App.UI.passageLink("少留一个孩子", "Nursery", `${WombCleanGenericReserve(slave, "nursery", 1)}`);
 						if (reservedNursery > 1) {
 							r += ` | ${App.UI.passageLink(`Keep none of ${his} children`, "Nursery", `${WombCleanGenericReserve(slave, "nursery", 9999)}`)}`;
 						}
@@ -508,7 +524,7 @@ App.Facilities.Nursery.nurserySort = function nurserySort() {
 
 			if (reservedNursery < WL && reservedChildrenNursery < freeCribs && reservedNursery - reservedIncubator > 0) {
 				r += `<br>&nbsp;&nbsp;&nbsp;&nbsp;`;
-				r += App.UI.passageLink("Keep another child", "Nursery", `${reservedNursery += 1}, ${reservedChildrenNursery += 1}`);
+				r += App.UI.passageLink("再留一个孩子", "Nursery", `${reservedNursery += 1}, ${reservedChildrenNursery += 1}`);
 				if (reservedNursery > 0) {
 					r += ` | ${App.UI.passageLink("Keep one less child", "Nursery", `${reservedNursery -= 1}, ${reservedChildrenNursery -= 1}`)}`;
 				}
@@ -522,7 +538,7 @@ App.Facilities.Nursery.nurserySort = function nurserySort() {
 				}
 			} else if (reservedNursery === WL || reservedChildrenNursery === freeCribs || reservedNursery - reservedIncubator >= 0) {
 				r += `<br>&nbsp;&nbsp;&nbsp;&nbsp;`;
-				r += App.UI.passageLink("Keep one less child", "Nursery", `${reservedNursery -= 1}, ${reservedChildrenNursery -= 1}`);
+				r += App.UI.passageLink("少留一个孩子", "Nursery", `${reservedNursery -= 1}, ${reservedChildrenNursery -= 1}`);
 				if (reservedNursery > 1) {
 					r += App.UI.passageLink("不留下你的任何孩子", "Nursery", `${reservedChildrenNursery -= reservedNursery}, ${reservedNursery = 0}`);
 				}

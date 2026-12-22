@@ -407,7 +407,7 @@ App.Verify.I.futureSocieties = () => {
 		}
 
 		if (society !== "FSNull") {
-			const decoName = `${society}Decoration`;
+			const decoName = `${society}装饰`;
 			V.arcologies[0][decoName] = Math.clamp(+V.arcologies[0][decoName], 0, 100) ?? 0;
 		}
 

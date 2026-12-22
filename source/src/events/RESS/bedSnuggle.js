@@ -22,7 +22,7 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 			He, he, His, his, him, woman, girl, himself
 		} = getPronouns(eventSlave);
 		const {say} = getEnunciation(eventSlave);
-		const {hisA, girlA, womanA, loliA} = getPronouns(assistant.pronouns().main).appendSuffix('一个');
+		const {hisA, girlA, womanA, loliA} = getPronouns(assistant.pronouns().main).appendSuffix('A');
 		const belly = bellyAdjective(eventSlave);
 
 		let womanTerm = "kid";
@@ -100,7 +100,7 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 		r.push(contextualIntro(V.PC, eventSlave, true, false, true));
 		r.push(`已经依偎在你身边${his}睡觉了。${He}是赤裸的，你也是；在你的顶层公寓里，每个人都赤裸入睡。床单垂到你们的臀部，露出你们上半身的裸露肌肤。`);
 		if (!hasAnyArms(eventSlave)) {
-			r.push(`${He} 已经蠕动着钻入 ${his}`);
+			r.push(`${He} 已经钻入 ${his}`);
 			if (isAmputee(eventSlave)) {
 				r.push(`limbless`);
 			} else {
@@ -112,9 +112,9 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 			if (V.PC.boobs >= 300) {
 				r.push(`胸部，就在你乳房的下方，`);
 			} else if (V.PC.title === 1) {
-				r.push(`manly chest`);
+				r.push(`健壮的胸膛`);
 			} else {
-				r.push(`flat chest,`);
+				r.push(`平坦的胸部，`);
 			}
 		}
 		r.push(`而且正把你的肩膀当枕头。你能感觉到${his}温热的气息拂过`);
@@ -131,11 +131,11 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 			r.push(`${His}柔软的胸部温暖地贴在你的肋部。`);
 		}
 		if (eventSlave.belly >= 10000) {
-			r.push(r.pop() + `, beneath them, ${his} ${belly}`);
+			r.push(r.pop() + `, 在它们之下，${his} ${belly}`);
 			if (eventSlave.bellyPreg >= 8000) {
 				r.push(`pregnant`);
 			}
-			r.push(`belly rests`);
+			r.push(`腹部着地`);
 			if (V.PC.belly >= 1500) {
 				r.push(`贴着你自己的孕肚，`);
 			} else {
@@ -146,7 +146,7 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 		if (!hasAnyLegs(eventSlave)) {
 			r.push(`让 ${his} 无腿骨盆正靠在你的 ${eventSlave.height <= V.PC.height ? "hip" : "thigh"} 上。`);
 		} else {
-			r.push(`straddling your thigh.`);
+			r.push(`跨坐在你的大腿上。`);
 		}
 		App.Events.addParagraph(node, r);
 		r = [];
@@ -161,9 +161,9 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result("Make the meeting", meeting),
+			new App.Events.Result("参加会议", meeting),
 			new App.Events.Result("从你所在的地方呼叫", call),
-			new App.Events.Result("Go back to sleep", sleep),
+			new App.Events.Result("继续睡觉", sleep),
 			new App.Events.Result("在床上度过一天", bed),
 		]);
 
@@ -184,9 +184,9 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 			}
 			r.push(`你赶上了会议，安慰自己说，你并不缺乏机会去`);
 			if (V.PC.dick !== 0) {
-				r.push(`stick your dick in`);
+				r.push(`把你的阴茎插进去`);
 			} else {
-				r.push(`have sex with`);
+				r.push(`与...发生关系`);
 			}
 			r.push(`${eventSlave.slaveName}。这个商业机会结果 <span class="cash inc">相当有利可图；</span> 你很庆幸自己没有错过它。`);
 			cashX(meetingBonus, "event", eventSlave);
@@ -202,16 +202,16 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 			} else if (meetingBonus < 1000) {
 				meetingBonus = 1000;
 			}
-			r.push(`你告诉${V.assistant.name}让你的商业联系人知道你将通过远程出席参加会议。安装在你上方的摄像头紧紧聚焦在你的脸上，看起来你正在放松，但隐藏了你身上披着一个赤裸的${womanTerm}的事实。会议时间足够长，你的对话者最终意识到有些事情不太对劲，尤其是当${he}醒来并开始昏昏欲睡地`);
+			r.push(`你告诉${V.assistant.name}让你的商业联系人知道你将通过远程出席参加会议。安装在你上方的摄像头紧紧聚焦在你的脸上，让你看起来仿佛正悠然自得地放松，实则你身上披着一个赤裸的${womanTerm}，她的肌肤紧贴着你的身体，湿润的体液顺着你的大腿缓缓滑落。会议持续了很长时间，你的对话者最终察觉到事情有些不对劲，尤其是当${he}缓缓睁开眼睛，迷迷糊糊地睁开双眼，嘴里含混不清地呢喃着，手指无力地摸索着你的身体，仿佛还沉溺在梦中未醒。`);
 			if (V.PC.dick !== 0) {
-				r.push(`sucking your dick`);
+				r.push(`吸你的 dick`);
 				if (V.PC.vagina !== -1) {
 					r.push(`and`);
 				}
 				seX(eventSlave, "oral", V.PC, "penetrative");
 			}
 			if (V.PC.vagina !== -1) {
-				r.push(`eating you out`);
+				r.push(`吃你`);
 				seX(eventSlave, "oral", V.PC, "vaginal");
 			}
 			r.push(r.pop() + `，都在画面之外。他们<span class="reputation dec">略显恼火</span>，因为开会时做爱仍算是一种小失礼，但你<span class="cash inc">敲定了交易</span>，而${eventSlave.slaveName}<span class="devotion inc">非常高兴</span>你竟会重新安排自己的事务，腾出时间来`);
@@ -244,9 +244,9 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 
 			r.push(`既然你醒着，${he} 翻滚到 ${his} 脸上，然后再翻过去，让 ${his} 背对着`);
 			if (eventSlave.butt > 5) {
-				r.push(`massive ass`);
+				r.push(`巨大的屁股`);
 			} else if (eventSlave.butt > 2) {
-				r.push(`healthy rear`);
+				r.push(`健康的臀部`);
 			} else {
 				r.push(`butt`);
 			}
@@ -286,7 +286,7 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 					if (hasBothArms(eventSlave)) {
 						r.push(`用另一个人自慰`);
 					} else {
-						r.push(`grind against you.`);
+						r.push(`摩擦你。`);
 					}
 				}
 			}
@@ -343,12 +343,12 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 						} else {
 							r.push(`${his}并拢大腿，好让你可以摩擦${him}。`);
 						}
-						r.push(`After making love`);
+						r.push(`做爱之后`);
 					}
 				} else {
 					r.push(`你`);
 					if (!hasBothLegs(eventSlave)) {
-						r.push(`grind against ${him}`);
+						r.push(`摩擦 ${him}`);
 					} else {
 						r.push(`frot ${him}`);
 					}
@@ -406,7 +406,7 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 
 			r.push(`如果你必须一直遵守规则，那在无政府自由意志主义天堂里当个富有的巨头又有什么意义？你让 ${V.assistant.name} 取消约会。然后，你叫醒你的床伴，并`);
 			if (V.PC.dick !== 0) {
-				r.push(`get a blowjob`);
+				r.push(`得到一个口交`);
 				seX(eventSlave, "oral", V.PC, "penetrative");
 				if (V.PC.vagina !== -1) {
 					r.push(`并给予你的阴蒂一些关注`);
@@ -418,32 +418,32 @@ App.Events.RESSBedSnuggle = class RESSBedSnuggle extends App.Events.BaseEvent {
 			}
 			r.push(`在床单下，你透过卧室的玻璃墙欣赏着绚丽刺眼的日出。当太阳升起，你已经`);
 			if (V.PC.dick !== 0) {
-				r.push(`把你的精液射${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`},`);
+				r.push(`把你的精液射到${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`},`);
 			} else {
-				r.push(`climaxed twice,`);
+				r.push(`高潮了两次，`);
 			}
 			r.push(`你再次把茫然的${girl}拉到身边，把床单盖在你们两人身上，打开墙屏，并问${him}有没有什么${he}想`);
 			if (canSee(eventSlave)) {
 				r.push(`watch.`);
 			} else if (canHear(eventSlave)) {
-				r.push(`listen to.`);
+				r.push(`听。`);
 			} else {
-				r.push(`put on.`);
+				r.push(`穿上。`);
 			}
 			r.push(`${He}难以置信地笑了笑，但在你鼓励${him}之后，${he}<span class="trust inc">找回了${his}自信</span>，并承认有一部关于奴隶生活的《自由都市》连续剧是${he}喜欢的。你放上它，和${him}一起看了三集。剧情极其乏味，但有很多露骨的性爱场面来增添趣味，而且所有女演员都相当养眼。${eventSlave.slaveName}全程舒适地依偎着你，`);
 			if (canSee(eventSlave)) {
-				r.push(`watching raptly`);
+				r.push(`全神贯注地观看`);
 			} else if (canHear(eventSlave)) {
-				r.push(`listening intently`);
+				r.push(`全神贯注地听`);
 			} else {
-				r.push(`enjoying your company`);
+				r.push(`享受你的陪伴`);
 			}
 			r.push(`并${his}尽全力解释你错过的那些俗套透顶的剧情。你让人送来一顿饭，`);
 			if (eventSlave.vagina > 0 && canDoVaginal(eventSlave)) {
 				r.push(`fuck ${him},`);
 				didVaginal = true;
 			} else if (eventSlave.anus > 0 && canDoAnal(eventSlave)) {
-				r.push(`fuck ${his} butt,`);
+				r.push(`fuck ${his} 的屁股，`);
 				didAnal = true;
 			} else {
 				r.push(`fuck ${him},`);

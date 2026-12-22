@@ -1,7 +1,7 @@
 App.Intro.CustomSlaveTrade = function() {
 	let baseControlsFilter = "all";
 	/**
-	 * @typedef  {"c1"|"c2"|"c3"|"percent"|"10th percent"} adjustModeValue
+	 * @typedef  {"c1"|"c2"|"c3"|"percent"|"10% 的人"} adjustModeValue
 	 */
 	/** @type {adjustModeValue} */
 	let adjustMode = "c2";
@@ -13,7 +13,7 @@ App.Intro.CustomSlaveTrade = function() {
 	};
 
 	const outerContainer = new DocumentFragment();
-	App.UI.DOM.appendNewElement("p", outerContainer, `当文明转而反噬自身时，一些国家欣然奴役自己的国民。另一些国家则因国民抢手且有利可图而遭到邻国袭掠。哪些民族受奴隶贸易繁荣的影响最大，因而更可能出现在你当地的奴隶市场上？`);
+	App.UI.DOM.appendNewElement("p", outerContainer, `当文明开始自相残杀时，一些国家乐此不疲地将本国人民沦为奴隶。而另一些国家则因国民极具吸引力且能带来巨大利润，成为邻国掠夺的目标。哪些民族最受蓬勃发展的奴隶贸易所影响，因而更有可能出现在你本地的奴隶市场上？`);
 
 	let dynamicDiv = document.createElement("div");
 	dynamicDiv.append(dynamicContent());
@@ -28,7 +28,7 @@ App.Intro.CustomSlaveTrade = function() {
 			App.UI.DOM.appendNewElement("p", f, `没有奴隶贸易就不能成为奴隶主。请添加国籍以继续。`, ["note"]);
 		} else {
 			App.UI.DOM.appendNewElement("p", f, App.UI.DOM.passageLink(
-				"Confirm customization",
+				"确认自定义",
 				// @ts-ignore
 				V.customWA ? "Extreme Intro" : "Intro Summary",
 				// @ts-ignore
@@ -39,10 +39,10 @@ App.Intro.CustomSlaveTrade = function() {
 		f.append(App.UI.nationalitiesDisplay());
 
 		const tabBar = new App.UI.Tabs.TabBar("customST");
-		tabBar.addTab("Adjust slave populations", "custom", customControls());
-		tabBar.addTab("Presets", "presets", presetControls());
-		tabBar.addTab("Dynamic World", "dynamic", worldMap());
-		tabBar.addTab("Import/Export", "import-export", importExport());
+		tabBar.addTab("调整奴隶人口", "custom", customControls());
+		tabBar.addTab("预设", "presets", presetControls());
+		tabBar.addTab("动态世界", "dynamic", worldMap());
+		tabBar.addTab("导入/导出", "import-export", importExport());
 		f.append(tabBar.render());
 
 		return f;
@@ -66,11 +66,11 @@ App.Intro.CustomSlaveTrade = function() {
 
 		/* Filter controls */
 		const raceDiv = document.createElement("div");
-		raceDiv.append("Filter by Race: ");
+		raceDiv.append("按种族筛选： ");
 		const raceLinks = [];
 		for (const [race, capRace] of App.Data.misc.filterRaces) {
 			if (baseControlsFilter === race) {
-				raceLinks.push(App.UI.DOM.disabledLink(capRace, ["Currently selected race"]));
+				raceLinks.push(App.UI.DOM.disabledLink(capRace, ["当前选定的种族"]));
 			} else {
 				raceLinks.push(App.UI.DOM.link(capRace,
 					() => {
@@ -84,11 +84,11 @@ App.Intro.CustomSlaveTrade = function() {
 		frag.append(raceDiv);
 
 		const regionDiv = document.createElement("div");
-		regionDiv.append("Filter by Region: ");
+		regionDiv.append("按地区筛选： ");
 		const regionLinks = [];
 		for (const region of App.Data.misc.filterRegions) {
 			if (baseControlsFilter === uncapFirstChar(region).replace(/[ -]/g, '')) {
-				regionLinks.push(App.UI.DOM.disabledLink(region, ["Currently selected region"]));
+				regionLinks.push(App.UI.DOM.disabledLink(region, ["当前选定的地区"]));
 			} else {
 				regionLinks.push(App.UI.DOM.link(region,
 					() => {
@@ -108,15 +108,15 @@ App.Intro.CustomSlaveTrade = function() {
 	 */
 	function adjustSelector() {
 		const div = document.createElement("div");
-		div.append("Adjustment amount: ");
+		div.append("调整数量： ");
 		/**
 		 * @type {Array<[string, adjustModeValue]>}
 		 */
-		const options = [["Constant Small", "c1"], ["Constant Medium", "c2"], ["Constant Large", "c3"], ["Single Percent", "percent"], ["一个 10th percent", "10th percent"]];
+		const options = [["常量 小", "c1"], ["常量 中", "c2"], ["常量 大", "c3"], ["单百分比", "percent"], ["一个 10th 百分位", "10% 的人"]];
 		const links = [];
 		for (const o of options) {
 			if (adjustMode === o[1]) {
-				links.push(App.UI.DOM.disabledLink(o[0], ["Mode selected"]));
+				links.push(App.UI.DOM.disabledLink(o[0], ["已选择模式"]));
 			} else {
 				links.push(App.UI.DOM.link(o[0], () => {
 					adjustMode = o[1];
@@ -135,7 +135,7 @@ App.Intro.CustomSlaveTrade = function() {
 		const div = document.createElement("div");
 		div.append(
 			App.UI.DOM.link(
-				"Reset filters",
+				"重置筛选",
 				() => {
 					baseControlsFilter = "all";
 					refresh();
@@ -145,7 +145,7 @@ App.Intro.CustomSlaveTrade = function() {
 		div.append(" | ");
 		div.append(
 			App.UI.DOM.link(
-				"Clear all nationalities",
+				"清除所有国籍",
 				() => {
 					V.nationalities = {};
 					refresh();
@@ -173,7 +173,7 @@ App.Intro.CustomSlaveTrade = function() {
 		}
 		for (const nation of nationalities) {
 			const div = document.createElement("div");
-			div.append(nation);
+			div.append(App.Data.misc.nationalityNames[nation] || nation);
 
 			const span = document.createElement("span");
 			span.classList.add("controls-container");
@@ -225,7 +225,7 @@ App.Intro.CustomSlaveTrade = function() {
 
 			if (racialNationalities.length > 0) {
 				const div = document.createElement("div");
-				div.append(App.UI.DOM.spanWithTooltip(race, racialNationalities.length > 0 ? racialNationalities.join(", ") : "(none)"));
+				div.append(App.UI.DOM.spanWithTooltip(race, racialNationalities.length > 0 ? racialNationalities.map(n => App.Data.misc.nationalityNames[n] || n).join(", ") : "(none)"));
 
 				const span = document.createElement("span");
 				span.classList.add("controls-container");
@@ -311,8 +311,8 @@ App.Intro.CustomSlaveTrade = function() {
 
 	function presetControls() {
 		const f = new DocumentFragment();
-		f.append(`Vanilla presets: `, generatePresetLinks(App.Data.NationalityPresets.Vanilla));
-		f.append(`Mod presets: `, generatePresetLinks(App.Data.NationalityPresets.Mod));
+		f.append(`原版预设： `, generatePresetLinks(App.Data.NationalityPresets.Vanilla));
+		f.append(`模组预设： `, generatePresetLinks(App.Data.NationalityPresets.Mod));
 		return f;
 	}
 
@@ -330,7 +330,7 @@ App.Intro.CustomSlaveTrade = function() {
 			const span = document.createElement("span");
 			span.classList.add("controls-container");
 
-			const setButton = App.UI.DOM.appendNewElement("button", span, "Set", ["set-button"]);
+			const setButton = App.UI.DOM.appendNewElement("button", span, "设置", ["set-button"]);
 			setButton.onclick = () => {
 				V.nationalities = clone(nationalities);
 				refresh();
@@ -377,17 +377,17 @@ App.Intro.CustomSlaveTrade = function() {
 		let options = new App.UI.OptionsGroup();
 		options.customRefresh(refresh);
 
-		options.addSlider("Travel Friction Exponent", -2, 1, "travelFrictionExponent", dynamicModeSettings)
+		options.addSlider("旅行摩擦指数", -2, 1, "travelFrictionExponent", dynamicModeSettings)
 			.setStep(0.01)
 			.addEndLabels("Global", "Local").addTextBox();
-		options.addSlider("Population Scale Factor", 1, 50, "popScaleFactor", dynamicModeSettings)
+		options.addSlider("人口比例因子", 1, 50, "popScaleFactor", dynamicModeSettings)
 			.setStep(0.1)
 			.addEndLabels("Homogenous", "Diverse").addTextBox();
 
 		/** @type {Array<[string,number,number]>} */
-		const presets = [["默认值 (Balanced)", App.Data.World.TravelFrictionExponent, App.Data.World.PopScaleFactor],
-			["Greenland (Local)", 0.55, 10],
-			["Hyper Global Realistic", -2, 50], ["Hyper Global Equal", -2, 1]];
+		const presets = [["默认值 (平衡)", App.Data.World.TravelFrictionExponent, App.Data.World.PopScaleFactor],
+			["格陵兰（本地）", 0.55, 10],
+			["超全球真实", -2, 50], ["超全球均衡", -2, 1]];
 
 		const o = options.addCustomOption("Presets");
 		for (const p of presets) {
@@ -398,8 +398,8 @@ App.Intro.CustomSlaveTrade = function() {
 			});
 		}
 
-		options.addOption("Debug View", "debugView", dynamicModeSettings)
-			.addValue("Off", 0).off()
+		options.addOption("调试视图", "debugView", dynamicModeSettings)
+			.addValue("关闭", 0).off()
 			.addValue("一个", 1).on()
 			.addValue("B", 2).on();
 
@@ -523,8 +523,7 @@ App.Intro.CustomSlaveTrade = function() {
 
 	/**
 	 * The distribution of population within the grid square must be uniform, but the data is essentially concentrated at the center point
-	 * When the user clicks within a populated grid square, provide an alternative "distance" for that grid square's population
-	 * Basically this stabilizes the weight of the grid you clicked inside, so clicking at the center or the edge of the cell doesn't affect it
+	 * When the user clicks within a populated grid square, provide an alternative "distance" for that grid square's population\n\t * 基本上这会稳定你点击的网格的权重，因此点击单元格的中心或边缘时't affect it
 	 * @param {number} lat Latitude of grid cell center
 	 * @param {number} lon Longitude of grid cell center
 	 */
@@ -533,7 +532,7 @@ App.Intro.CustomSlaveTrade = function() {
 		const latCell = 180 / App.Data.World.GridDimensions.height;
 
 		// take one third of the corner-to-corner measurement of the grid cell as our alternate distance.
-		// ideally we want the average distance between coordinates within the grid cell and the grid cell's center, but that's hard to calculate, and it's about the same.
+		// ideally we want the average distance between coordinates within the grid cell and the grid cell's中心，但那's hard to calculate, and it's about the same.
 		// the actual value for a square is around 0.3826, and for an equilateral triangle is 0.289. grid cells are almost square near the equator and almost triangular near the poles.
 		return distanceInKmBetweenEarthCoordinates(lat - 0.5 * latCell, lon - 0.5 * lonCell, lat + 0.5 * latCell, lon + 0.5 * lonCell) / 3;
 	}
@@ -615,7 +614,7 @@ App.Intro.CustomSlaveTrade = function() {
 			"span",
 			span,
 			App.UI.DOM.link(
-				"Export Settings",
+				"导出设置",
 				() => {
 					settingsExport(importExportContainer);
 				}
@@ -626,7 +625,7 @@ App.Intro.CustomSlaveTrade = function() {
 			"span",
 			span,
 			App.UI.DOM.link(
-				"Import Settings",
+				"导入设置",
 				() => {
 					settingsImport(importExportContainer);
 				}
@@ -658,7 +657,7 @@ App.Intro.CustomSlaveTrade = function() {
 			try {
 				V.nationalities = Serial.parse(textArea.value);
 			} catch (SyntaxError) {
-				Dialog.create("Invalid Input");
+				Dialog.create("无效输入");
 				Dialog.append("输入不是有效的国籍对象。");
 				Dialog.open();
 				return;

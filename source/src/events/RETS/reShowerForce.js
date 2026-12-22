@@ -72,7 +72,7 @@ App.Events.RETSShowerForce = class RETSShowerForce extends App.Events.BaseEvent 
 		if (subSlave.belly >= 5000) {
 			t.push(`${his2} face`);
 		}
-		t.push(`因痛苦和恐惧而扭曲。当你注意到可见的腿有 ${numLegs} 条时，表面的谜团便解开了：有一个 ${hasBothLegs(eventSlave) ? `pair of` : ""}`);
+		t.push(`因痛苦和恐惧而扭曲。当你注意到可见的腿有 ${numLegs} 条时，表面的谜团便解开了：有一个 ${hasBothLegs(eventSlave) ?`pair of` : ""}`);
 		if (eventSlave.muscles > 95) {
 			t.push(`ripped`);
 		} else if (eventSlave.muscles > 30) {
@@ -83,7 +83,7 @@ App.Events.RETSShowerForce = class RETSShowerForce extends App.Events.BaseEvent 
 			t.push(`soft`);
 		}
 		t.push(`${eventSlave.skin} ${hasBothLegs(eventSlave) ? "calves" : "calf"} 在 ${subSlave.slaveName} 的身后。`);
-		t.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, eventSlave, true), "'s' face appears at"));
+		t.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, eventSlave, true), "'的'脸出现在"));
 		t.push(App.UI.DOM.combineNodes(contextualIntro(eventSlave, subSlave, true), `'s耳，虽然你听不清${he}到底说了什么，但大致是"拿去，你这个爱哭的小婊子。" ${He}显然得到了${canPenetrate(eventSlave) ? `${his} cock` : `a couple of fingers`} up ${subSlave.slaveName}'s asshole.`));
 		App.Events.addParagraph(node, t);
 		t = [];
@@ -91,7 +91,7 @@ App.Events.RETSShowerForce = class RETSShowerForce extends App.Events.BaseEvent 
 		App.Events.addParagraph(node, t);
 		App.Events.addResponses(node, [
 			new App.Events.Result(`指示${him}稍微友善一些`, nicer),
-			new App.Events.Result("Double anal", double),
+			new App.Events.Result("双重肛交", double),
 		]);
 
 		function nicer() {
@@ -134,11 +134,11 @@ App.Events.RETSShowerForce = class RETSShowerForce extends App.Events.BaseEvent 
 			if (V.PC.dick === 0) {
 				t.push(`a strap-on`);
 			} else {
-				t.push(`your cock`);
+				t.push(`你的阴茎`);
 			}
 			t.push(`坚定地抬起${his2}已经被操过的`);
 			if (subSlave.anus > 2) {
-				t.push(`anal slit,`);
+				t.push(`肛门裂口，`);
 			} else if (subSlave.anus > 1) {
 				t.push(`asshole,`);
 			} else {
@@ -146,9 +146,9 @@ App.Events.RETSShowerForce = class RETSShowerForce extends App.Events.BaseEvent 
 			}
 			t.push(`抓住${his2}膝盖后侧，将${him2}拉起成蹲坐在你身上的姿势。你让${him2}上下起伏`);
 			if (V.PC.dick === 0) {
-				t.push(`the strap-on`);
+				t.push(`套具`);
 			} else {
-				t.push(`your dick`);
+				t.push(`你的阴茎`);
 			}
 			t.push(`一段时间，让${eventSlave.slaveName}继续${his}`);
 			if (canPenetrate(eventSlave)) {
@@ -164,7 +164,7 @@ App.Events.RETSShowerForce = class RETSShowerForce extends App.Events.BaseEvent 
 			}
 			t.push(`引得……发出长长的哀号`);
 			if (subSlave.belly >= 10000) {
-				t.push(`the overfilled`);
+				t.push(`溢出的`);
 			}
 			t.push(`${subSlave.slaveName}。这个姿势对于猛干来说不是最好的，但${subSlave.slaveName}痛苦带来的施虐快感足以让你和${eventSlave.slaveName}迅速高潮。${subSlave.slaveName}痛苦地踉跄着回到淋浴间，带着<span class="trust dec">难以掩饰的恐惧，</span>而${eventSlave.slaveName}则冲动地给了你<span class="devotion inc">一个快速的拥抱。</span>`);
 			eventSlave.devotion += 4;

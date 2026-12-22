@@ -54,14 +54,14 @@ App.Events.REFIDominant = class REFIDominant extends App.Events.BaseEvent {
 		}
 		t.push(`奴隶${girlU}一直不听话，${hisU}的惩罚是让`);
 		t.push(contextualIntro(V.PC, subSlave, true));
-		t.push(`dominate ${himU}. The truth is this is also ${his2} reward; ${he2} is such a dominant that ${he2}'容易对你的其他奴隶大发雷霆，如果 ${he2} isn't given a proper outlet. Sure enough, ${his2} 呻吟声开始音调升高、频率加快，达到高潮，当 ${he2} comes to an orgasm. Once you feel the poor ${girlU} beneath ${him2} has had enough, you give ${subSlave.slaveName} the order to dismount. ${He2}`);
+		t.push(`dominate ${himU}。事实上，这也是 ${his2} 的奖赏；${he2} 是如此具有支配性，如果 ${he2} 没有得到适当的发泄，${he2} 容易对你其他的奴隶大发雷霆。果然，当 ${he2} 达到高潮时，${his2} 的呻吟声开始音调升高、频率加快。一旦你觉得在 ${him2} 下面的可怜的 ${girlU} 已经受够了，你就给 ${subSlave.slaveName} 下达命令，让他下马。${He2}`);
 		if (canMove(subSlave)) {
 			t.push(`leaves`);
 		} else {
-			t.push(`is taken from`);
+			t.push(`被取走`);
 		}
 		t.push(`你的办公室，${his2}脸上带着微笑，经过`);
-		t.push(App.UI.DOM.combineNodes(contextualIntro(subSlave, eventSlave, true), ", who is"));
+		t.push(App.UI.DOM.combineNodes(contextualIntro(subSlave, eventSlave, true), ", 是"));
 		if (isAmputee(eventSlave)) {
 			t.push(`无肢地倚靠在附近。${He}已经`);
 		} else if (!hasAnyLegs(eventSlave)) {
@@ -120,7 +120,7 @@ App.Events.REFIDominant = class REFIDominant extends App.Events.BaseEvent {
 		if (canMove(subSlave)) {
 			t.push(`passed`);
 		} else {
-			t.push(`was carried`);
+			t.push(`被带走`);
 		}
 		t.push(`在${subSlave.slaveName}支配另一名奴隶${girlU}的过程中，发现${canSee(eventSlave) ? "sight" : "sounds"}相当有吸引力。应该既可以鼓励这种对支配的迷恋，也可以暂时引导${him}远离它。`);
 
@@ -156,19 +156,19 @@ App.Events.REFIDominant = class REFIDominant extends App.Events.BaseEvent {
 
 			t.push(`好的奴隶会根据主人的意愿而兴奋，而不是他们自己的愚蠢倾向。你在 ${he}能表达 ${his}对支配的兴趣之前叫来 ${eventSlave.slaveName}，和`);
 			if (canDoVaginal(eventSlave) && eventSlave.vagina > 0) {
-				t.push(`make ${him} take`);
+				t.push(`让${him}带走`);
 				if (V.PC.dick === 0) {
 					t.push(`你戴上的假阳具，硬邦邦的。`);
 				} else {
-					t.push(`your dick, hard.`);
+					t.push(`你的阴茎，坚硬。`);
 				}
 				t.push(VCheck.Vaginal(eventSlave, 1));
 			} else if (canDoAnal(eventSlave) && eventSlave.anus > 0) {
-				t.push(`make ${him} take`);
+				t.push(`让${him}带走`);
 				if (V.PC.dick === 0) {
 					t.push(`你戴上的假阳具，硬邦邦的。`);
 				} else {
-					t.push(`your dick, hard.`);
+					t.push(`你的阴茎，坚硬。`);
 				}
 				t.push(VCheck.Anal(eventSlave, 1));
 			} else {

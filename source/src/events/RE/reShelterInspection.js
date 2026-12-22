@@ -39,14 +39,14 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 		const {
 			HisA,
 			heA, hisA, girlA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {himP} = getPronouns(V.PC).appendSuffix("P");
 
 		App.Events.drawEventArt(node, [inspector, inspectee]);
 
 		r.push(`你的助手在顶层公寓的入口处通报有访客到来，并补充说`);
 		if (V.assistant.personality > 0) {
-			r.push(`with disapproval`);
+			r.push(`带着不满`);
 		}
 		r.push(`那是一位来自奴隶收容所的检查员。`);
 		if (V.assistant.personality > 0) {
@@ -112,7 +112,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 		App.Events.addParagraph(node, r);
 
 		const responses = [
-			new App.Events.Result(`Amusing. Enslave ${him2}`, enslaveInspector, `这将花费 ${cashFormat(enslaveCost)}`)
+			new App.Events.Result(`有趣。将 ${him2} 奴役`, enslaveInspector, `这将花费 ${cashFormat(enslaveCost)}`)
 		];
 		if (S.Bodyguard || V.mercenaries > 1 || (V.SF.Toggle && V.SF.Active >= 1)) {
 			responses.push(new App.Events.Result(`将 ${him2} 护送离开你的地产`, escortInspectorOut));
@@ -134,7 +134,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 		} else if (inspectee.fuckdoll > 0) {
 			responses.push(new App.Events.Result(`这名奴隶不过是个乳胶包裹的人偶，检查员也将如此`, fuckdollInspector, `这将花费 ${cashFormat(enslaveCost / 2)}`));
 		} else {
-			responses.push(new App.Events.Result(`Allow the inspection`, allow));
+			responses.push(new App.Events.Result(`允许检查`, allow));
 		}
 
 		App.Events.addResponses(node, responses);
@@ -158,7 +158,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 		function escortInspectorOut() {
 			const r = [];
 			const el = new DocumentFragment();
-			r.push(`You along with`);
+			r.push(`你和`);
 			if (S.Bodyguard) {
 				r.push(`你的保镖${SlaveFullName(S.Bodyguard)}`);
 				if (V.mercenaries > 1 || (V.SF.Toggle && V.SF.Active >= 1)) {
@@ -183,7 +183,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 		function dairyInspector() {
 			const r = [];
 			const el = new DocumentFragment();
-			assignJob(inspector, "work in the dairy");
+			assignJob(inspector, "在乳制品工厂工作");
 			inspector.lactation = 1;
 			inspector.lactationDuration = 2;
 			inspector.clothes = "no clothing";
@@ -210,7 +210,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 		function arcadeInspector() {
 			const r = [];
 			const el = new DocumentFragment();
-			assignJob(inspector, "被关在拱廊里");
+			assignJob(inspector, "被限制在游戏机中");
 			inspector.clothes = "no clothing";
 			cashX(forceNeg(enslaveCost / 2), "slaveTransfer", inspector);
 			r.push(`${inspectee.slaveName}被密封在一个箱子里，目前正在使用中，所以让检查员报告${inspectee.slaveName}在服务行业中的永久职位是极不明智的。于是，你礼貌地迎接${him2}，并带${him2}下到${V.arcadeName}，让${him2}看看${inspectee.slaveName}。检查员只有一瞬间因眼前的景象而震惊僵住，随后${he2}便因安保无人机将${him2}电击昏迷而不由自主地僵直。花些信用点上下打点，绕过收容所的各种法律和合同防线——这些防线本该阻止奴隶主做出你正在做的事——但你这一天结束时又多了三个可操的洞。当检查员醒来时，发现有一根阴茎正侵入${his2}身体，一片漆黑和隔音让${him2}迷失方向。`);
@@ -269,14 +269,14 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 				r.push(`你可能已经砍掉了可怜的${girl}的胳膊和腿，检查员也注意到了这一点。${He2}几乎无法掩饰${his2}恐惧，${he2}在${his2}平板上做了冗长的记录，然后几乎是跑着离开了顶层公寓。`);
 				V.shelterAbuse += 10;
 			} else if (inspectee.fetish === Fetish.MINDBROKEN) {
-				if (inspectee.origin === "你在奴隶收容所得到了$him。自从$he带着破碎的心智来到收容所以来，$He从未透露过任何关于$his背景的信息。") {
+				if (inspectee.origin.includes("he带着破碎的心智来到收容所以来")) {
 					r.push(`当然，可怜的${girl}依旧和往常一样精神崩溃。检查员草草问了几个问题就放弃了。`);
-					r.push(Spoken(inspector, `"Don't worry,"`));
+					r.push(Spoken(inspector, `"别担心，"`));
 					r.push(`${he2} says.`);
 					r.push(Spoken(inspector, `"我知道你得到 ${him} 的时候，${he} 也是这样。只是——只是继续努力，好吗？"`));
-				} else if (inspectee.origin === "你在奴隶庇护所得到了$him。$He是在下层穹顶建筑中被发现的，她阴部张开，腹部塌陷，没有反应。不清楚到底发生了什么到$him.") {
+				} else if (inspectee.origin.includes("He是在下层穹顶建筑中被发现的")) {
 					r.push(`当然，可怜的${girl}依旧和往常一样精神崩溃。检查员草草问了几个问题就放弃了。`);
-					r.push(Spoken(inspector, `"Don't worry,"`));
+					r.push(Spoken(inspector, `"别担心，"`));
 					r.push(`${he2} says.`);
 					r.push(Spoken(inspector, `"我知道你得到 ${him} 的时候，${he} 也是这样。只是——只是继续努力，好吗？"`));
 					r.push(`${He2} 离开了，神情苦涩。`);
@@ -304,9 +304,9 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 
 			if (inspectionContinues === 1) {
 				switch (inspectee.origin) {
-					case "You got $him at the Slave Shelter. $He has never communicated anything about $his background, since $he arrived at the shelter with a broken mind.":
+					case "你在奴隶收容所得到了$him。自从$he带着破碎的心智来到收容所以来，$He从未透露过任何关于$his背景的信息。":
 						r.push(`检查员草草问了几个问题，并对${he}的回答感到震惊。"`);
-						r.push(Spoken(inspector, `"${He} came back?"`));
+						r.push(Spoken(inspector, `"${He}回来了？"`));
 						r.push(`${he2} mutters,`);
 						r.push(Spoken(inspector, `"你恢复了他的神智；真不敢相信。这太不可思议了。"`));
 						r.push(`${He2}一边继续，一边在${his2}平板上做笔记，`);
@@ -315,7 +315,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 						inspectionContinues = 0;
 						V.shelterAbuse -= 5;
 						break;
-					case "You got $him at the Slave Shelter. It's not clear why $his previous owner cut $his arms and legs off.":
+					case "你在奴隶收容所得到了$him。不清楚$his的前任主人为什么砍掉了$his的胳膊和腿。":
 						if (!hasAnyLimbs(inspectee)) {
 							r.push(`不出所料，可怜的 ${girl} 仍然没有胳膊和腿，所以检查员只是继续下去。`);
 						} else {
@@ -324,7 +324,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 							V.shelterAbuse -= 3;
 						}
 						break;
-					case "$His owner purposely deafened $him by piercing $his eardrums with knitting needles.":
+					case "$His的主人故意用织针刺穿$his的耳膜，使$him失聪。":
 						r.push(`检查员示意${inspectee.slaveName}从${him2}面前转过身去，等${he}照做后，问道`);
 						r.push(Spoken(inspector, `“你能听见我吗，${inspectee.slaveName}？”`));
 						if (inspectee.hears > originSlave.hears) {
@@ -334,13 +334,13 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 									r.push(Spoken(inspectee, `“还是很难，但我能做到。”`));
 								} else {
 									r.push(`${He} 点头回应`);
-									r.push(Spoken(inspectee, `"Loud and clear."`));
+									r.push(Spoken(inspectee, `"听得很清楚。"`));
 								}
 							} else {
 								if (inspectee.hears < 0) {
 									r.push(`${He}的阴茎朝${his}的头部靠近，倾听，并缓慢地点头。`);
 								} else {
-									r.push(`${He} nods confidently.`);
+									r.push(`${He}自信地点头。`);
 								}
 							}
 							r.push(`检查员的表情缓和下来，${he2}停顿片刻，然后在${his2}的平板电脑上记下更多笔记。`);
@@ -353,10 +353,10 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 						} else {
 							r.push(`由于听不见 ${him2}，${he} 没有反应。`);
 							r.push(Spoken(inspector, `"Pity,"`));
-							r.push(`the inspector says.`);
+							r.push(`检查员说。`);
 						}
 						break;
-					case "You got $him at the Slave Shelter. $His owner purposely blinded $him by dumping boiling water into $his eyes.":
+					case "你在奴隶收容所得到了 $him。$His 的主人故意将沸水倒入 $his 眼中，弄瞎了 $him。":
 						r.push(Spoken(inspector, `"真希望疤痕没那么严重，那样别人就不会老盯着看了。"`));
 						if (canSee(inspectee)) {
 							if (canTalk(inspectee)) {
@@ -374,9 +374,9 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 							V.shelterAbuse--;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $He was found unresponsive in the lower arcology with a gaping pussy and deflated belly. It is unclear what happened to $him.":
+					case "你在奴隶庇护所得到了$him。$He是在下层穹顶建筑中被发现的，她阴部张开，腹部塌陷，没有反应。不清楚到底发生了什么到$him.":
 						r.push(`检查员草草问了几个问题，并对${he}的回答感到震惊。`);
-						r.push(Spoken(inspector, `"He came back?"`));
+						r.push(Spoken(inspector, `"他回来了？"`));
 						r.push(`${he2} mutters,`);
 						r.push(Spoken(inspector, `"你恢复了他的神智；真不敢相信。这太不可思议了。"`));
 						r.push(`${He2}一边继续，一边在${his2}平板上做笔记，`);
@@ -385,7 +385,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 						inspectionContinues = 0;
 						V.shelterAbuse -= 5;
 						break;
-					case "You got $him at the Slave Shelter. $His previous owner forced $him to cut off $his dick and balls and cook them.":
+					case "你在奴隶收容所买下了$him。$His的前主人强迫$him割下$his的鸡巴和睾丸并煮熟。":
 						if (inspectee.dick > originSlave.dick) {
 							r.push(`"我看到你给 ${him} 换了个替代工具，" ${he2} 说道，同时 ${he2} 伸手向下，试探性地抚摸起来，`);
 							if (canAchieveErection(inspectee)) {
@@ -409,23 +409,23 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 							V.shelterAbuse -= 3;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $His previous owner forced $him to cut off $his breasts and cook them.":
+					case "你从奴隶收容所得到了 $him。 $His 的前主人强迫 $him 割下 $his 的乳房并煮了它们。":
 						if (inspectee.boobs > originSlave.boobs) {
 							r.push(`检查员可以看出${he}有一对新的乳房。检查员显得沮丧，不情愿地在${his2}的平板上写下了正面的评价。`);
 							V.shelterAbuse -= 2;
 						}
-						if (!["apathetic", "neglectful", "self hating"].includes(inspectee.sexualFlaw) && !["anorexic", "odd"].includes(inspectee.behavioralFlaw) && !["none", "masochist"].includes(inspectee.fetish)) {
+						if (!["apathetic", "neglectful", "自我憎恨"].includes(inspectee.sexualFlaw) && !["anorexic", "odd"].includes(inspectee.behavioralFlaw) && !["none", "masochist"].includes(inspectee.fetish)) {
 							r.push(`检查员能看出${his}的性格比之前好多了。检查员显得泄了气，不情愿地在${his2}平板上记下一个正面评价。`);
 							V.shelterAbuse -= 3;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $He is an enslaved Daughter of Liberty, caught some weeks after the failed coup. $His previous owner used $him as a punching bag and dart board, then when he was bored of $him tattooed obscenities all over $his body and threw $him away.":
+					case "你在奴隶收容所得到了$him。$He是一名被奴役的自由之女，在政变失败数周后被捕。$His的前主人把$him当作沙袋和飞镖靶，之后玩腻了$him，便在$his全身刺满淫秽字样，然后把$him扔掉了。":
 						if (inspectee.slaveName !== originSlave.slaveName) {
 							r.push(`检查官注意到${inspectee.birthName}的新名字。检查官显得泄了气，不情愿地在${his2}的平板电脑上记下一条正面评语。`);
 							V.shelterAbuse--;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $His previous owner gelded $him and used $him for anal abuse.":
+					case "你从奴隶庇护所得到了 $him。$His 的前主人阉割了 $him 并用 $him 进行肛交虐待。":
 						if (inspectee.anus < originSlave.anus) {
 							r.push(`检查员可以看出 ${his} 的肛门更好。检查员显得沮丧，不情愿地在 ${his2} 的平板上写下了正面的评价。`);
 							V.shelterAbuse--;
@@ -435,31 +435,31 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 							V.shelterAbuse--;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $His background is obscure, but seems to have involved terrible abuse of $his huge cock and balls.":
+					case "你在奴隶庇护所得到了$him。$His的背景模糊不清，但似乎涉及了对$his巨大阴茎和睾丸的严重虐待。":
 						if (inspectee.energy > originSlave.energy) {
 							r.push(`检查员注意到${inspectee.birthName}精力更充沛了。检查员看起来泄了气，不情愿地在${his2}的平板上记下了一条正面评语。`);
 							V.shelterAbuse--;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $His holes were cruelly stretched by constant plug use.":
+					case "你在奴隶收容所得到了 $him。$His 的孔洞因长期使用塞子而被残忍地撑大。":
 						if (inspectee.vagina < originSlave.vagina) {
 							r.push(`检查员注意到${inspectee.birthName}的洞更紧了。检查员看起来很泄气，不情愿地在${his2}的平板上记下了正面评价。`);
 							V.shelterAbuse--;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $His previous owner discarded $him after many pregnancies.":
+					case "你在奴隶收容所得到了$him。$His前任主人在多次怀孕后抛弃了$him。":
 						if (inspectee.vagina < originSlave.vagina) {
 							r.push(`检查员注意到 ${inspectee.birthName}的阴道更紧了。检查员显得沮丧，不情愿地在 ${his2}的平板上写下了正面的记录。`);
 							V.shelterAbuse--;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $He was worn out by twenty years of brothel service.":
+					case "你是在奴隶收容所得到$him的。$He被二十年的妓院服务耗得精疲力尽。":
 						if (inspectee.vagina < originSlave.vagina) {
 							r.push(`检查员注意到${inspectee.birthName}的洞更紧了。检查员看起来很泄气，不情愿地在${his2}的平板上记下了正面评价。`);
 							V.shelterAbuse--;
 						}
 						break;
-					case "You got $him at the Slave Shelter. $He was discarded after suffering a terrible reaction to growth hormone treatment.":
+					case "你在奴隶收容所得到了 $him。$He 因对生长激素治疗产生严重不良反应而被遗弃。":
 						if (inspectee.chem < originSlave.chem) {
 							r.push(`扫描 ${inspectee.birthName} 后，检查员发现 ${his} 的化学损伤已经减轻。检查员显得十分泄气，不情愿地在 ${his2} 的平板上记下了一条正面备注。`);
 							V.shelterAbuse--;
@@ -493,14 +493,14 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 			}
 			*/
 
-			if (inspectee.origin === "你在奴隶收容所得到了$him。自从$he带着破碎的心智来到收容所以来，$He从未透露过任何关于$his背景的信息。") {
+			if (inspectee.origin.includes("he带着破碎的心智来到收容所以来")) {
 				if (inspectee.fetish === Fetish.MINDBROKEN) {
 					r.push(`当然，可怜的${girl}依旧像以前一样精神崩溃。检查员草草问了几个问题便放弃了。“别担心，”${he2} ${say2}s。`);
 					r.push(Spoken(inspector, `"我知道你得到 ${him} 的时候，${he} 也是这样。只是——只是继续努力，好吗？"`));
 					r.push(`${He2} 离开了，神情苦涩。`);
 				} else {
 					r.push(`检查员草草问了几个问题，并对${he}的回答感到震惊。`);
-					r.push(Spoken(inspector, `"${He} came back?"`));
+					r.push(Spoken(inspector, `"${He}回来了？"`));
 					r.push(`${he2} mutters,`);
 					r.push(Spoken(inspector, `"你恢复了 ${his} 的心智；我简直不敢相信。这太不可思议了。"`));
 					r.push(`${He2}一边继续，一边在${his2}平板上做笔记，`);
@@ -508,10 +508,10 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					r.push(`你发誓，当 ${he2} 离开你的顶层公寓时，${he2} 看起来精神好多了。`);
 					V.shelterAbuse -= 5;
 				}
-			} else if (inspectee.origin === "你在奴隶庇护所得到了$him。$He是在下层穹顶建筑中被发现的，她阴部张开，腹部塌陷，没有反应。不清楚到底发生了什么到$him.") {
+			} else if (inspectee.origin.includes("He是在下层穹顶建筑中被发现的")) {
 				if (inspectee.fetish === Fetish.MINDBROKEN) {
 					r.push(`当然，可怜的${girl}依旧和往常一样精神崩溃。检查员草草问了几个问题就放弃了。`);
-					r.push(Spoken(inspector, `"Don't worry,"`));
+					r.push(Spoken(inspector, `"别担心，"`));
 					r.push(`${he2} ${say2}s.`);
 					r.push(Spoken(inspector, `"我知道你得到 ${him} 的时候，${he} 也是这样。只是——只是继续努力，好吗？"`));
 					if (inspectee.vagina > 3 && inspectee.bellySag > 1) {
@@ -531,7 +531,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					r.push(`${He2} 离开了，神情苦涩。`);
 				} else {
 					r.push(`检查员草草问了几个问题，并对${he}的回答感到震惊。`);
-					r.push(Spoken(inspector, `"${He} came back?"`));
+					r.push(Spoken(inspector, `"${He}回来了？"`));
 					r.push(`${he2} mutters,`);
 					r.push(Spoken(inspector, `"你恢复了 ${his} 的心智；我简直不敢相信。这太不可思议了。"`));
 					r.push(`${He2}一边继续，一边在${his2}平板上做笔记，`);
@@ -549,7 +549,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 				r.push(`${He}非常怕你，以至于${he}对检查员说了${he}认为你会希望${him}说的话。检查员对此经验丰富，并不觉得好笑。${He2}对你说了几句刻薄话，在${his2}平板上做了记录，然后怒气冲冲地离开了。`);
 			} else if (inspectee.anus > 2) {
 				r.push(`${He}配合检查员，检查员戴上一双乳胶手套并进行全面检查。当${he2}扒开${girl}的臀部并探查奴隶的肛门时，${he2}像被烫到一样把${his2}的手抽开。`);
-				r.push(Spoken(inspector, `"Oh my God,"`));
+				r.push(Spoken(inspector, `"天哪，"`));
 				r.push(`${he2} ${say2}s.`);
 				r.push(Spoken(inspector, `"${inspectee.birthName}，你的肛门怎么了？"`));
 				App.Events.addParagraph(el, r);
@@ -559,7 +559,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 						r.push(Spoken(inspectee, `"W-well,"`));
 						r.push(`${he} ${say}s,`);
 						r.push(Spoken(inspectee, `"我戴了肛塞。"`));
-						r.push(`The inspector frowns.`);
+						r.push(`检查员皱起了眉头。`);
 						r.push(Spoken(inspector, `"一个肛塞不应该这样做！"`));
 						r.push(`奴隶看起来很担心，回答道，`);
 						r.push(Spoken(inspectee, `“是有点大？而且我一直戴着。但——但我喜欢它！它不——不疼了。嗯，现在不疼了。”`));
@@ -568,15 +568,15 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 						r.push(Spoken(inspectee, `"W-well,"`));
 						r.push(`${he} ${say}s,`);
 						r.push(Spoken(inspectee, `"我在工作中那里被操。"`));
-						r.push(`The inspector frowns.`);
-						r.push(Spoken(inspector, `"How often!?"`));
+						r.push(`检查员皱起了眉头。`);
+						r.push(Spoken(inspector, `"多久一次？！"`));
 						r.push(`奴隶看起来很担心，回答道，`);
 						r.push(Spoken(inspectee, `“让——让我想想。今天四次？到第三次之后，它通常就不会在鸡巴之间再次合拢了。”`));
 						r.push(`检查员并不觉得好笑。${He2}对你说了几句难听的话，在${his2}的平板上做了记录，然后怒气冲冲地离开了。`);
 					} else if (inspectee.fetish === "buttslut") {
 						r.push(Spoken(inspectee, `"Hey,"`));
 						r.push(`${he} protests,`);
-						r.push(Spoken(inspectee, `"that's normal."`));
+						r.push(Spoken(inspectee, `"这很正常。"`));
 						r.push(`检查员看起来难以置信。`);
 						r.push(Spoken(inspector, `"What!?"`));
 						r.push(`奴隶看起来很受冒犯，回答道，`);
@@ -586,7 +586,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					} else if (inspectee.energy > 95) {
 						r.push(Spoken(inspectee, `"Hey,"`));
 						r.push(`${he} protests,`);
-						r.push(Spoken(inspectee, `"that's normal."`));
+						r.push(Spoken(inspectee, `"这很正常。"`));
 						r.push(`检查员看起来难以置信。`);
 						r.push(Spoken(inspectee, `"我喜欢性！不要评判我。我会在所有洞里接受阴茎，而且我喜欢。我一离开你就会恳求你给我肛交。"`));
 						r.push(`${He}挑衅地把${his}臀部朝你撅起。检查员看起来很泄气，不情愿地在${his2}平板上记下一条正面评语。`);
@@ -594,8 +594,8 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					} else {
 						r.push(Spoken(inspectee, `"W-well,"`));
 						r.push(`${he} ${say}s,`);
-						r.push(Spoken(inspectee, `"I'm a slave."`));
-						r.push(`The inspector frowns.`);
+						r.push(Spoken(inspectee, `"我是个奴隶。"`));
+						r.push(`检查员皱起了眉头。`);
 						r.push(Spoken(inspector, `那跟这有什么关系？"`));
 						r.push(`奴隶看起来很担心，回答道，`);
 						r.push(Spoken(inspectee, `"我……那是个洞对吧？我会在所有洞里被操。"`));
@@ -613,7 +613,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					} else if ([Job.WHORE, Job.BROTHEL, Job.PUBLIC, Job.CLUB].includes(inspectee.assignment)) {
 						r.push(Spoken(inspectee, `"我在工作中那里被操！"`));
 						r.push(`${he} 自信地 ${say}s。检查员皱起了眉头。`);
-						r.push(Spoken(inspector, `"How often!?"`));
+						r.push(Spoken(inspector, `"多久一次？！"`));
 						r.push(`奴隶思索片刻，回答道：`);
 						r.push(Spoken(inspectee, `"今天已经四次了。第三次之后，通常不会再在两个阴茎之间闭合。我工作得很棒！"`));
 						r.push(`检查员看上去泄了气，不情愿地在${his2}的平板上记下了一条正面评语。`);
@@ -621,7 +621,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					} else if (inspectee.fetish === "buttslut") {
 						r.push(Spoken(inspectee, `"Hey,"`));
 						r.push(`${he} protests,`);
-						r.push(Spoken(inspectee, `"that's normal."`));
+						r.push(Spoken(inspectee, `"这很正常。"`));
 						r.push(`检查员看起来难以置信。`);
 						r.push(Spoken(inspector, `"What!?"`));
 						r.push(`奴隶看起来很受冒犯，回答道，`);
@@ -631,13 +631,13 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					} else if (inspectee.energy > 95) {
 						r.push(Spoken(inspectee, `"Hey,"`));
 						r.push(`${he} protests,`);
-						r.push(Spoken(inspectee, `"that's normal."`));
+						r.push(Spoken(inspectee, `"这很正常。"`));
 						r.push(`检查员看起来难以置信。`);
 						r.push(Spoken(inspectee, `"我喜欢性！不要评判我。我会在所有洞里接受阴茎，而且我喜欢。我一离开你就会恳求你给我肛交。"`));
 						r.push(`${He}挑衅地把${his}臀部朝你撅起。检查员看起来很泄气，不情愿地在${his2}平板上记下一条正面评语。`);
 						V.shelterAbuse -= 1;
 					} else {
-						r.push(Spoken(inspectee, `"I'm a slave,"`));
+						r.push(Spoken(inspectee, `"我是个奴隶，"`));
 						r.push(`${he} 自信地 ${say}s。检查员皱起了眉头。`);
 						r.push(Spoken(inspector, `"那跟这有什么关系？"`));
 						r.push(`奴隶笑容满面地答道，`);
@@ -649,7 +649,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 			} else if (inspectee.devotion <= 20) {
 				r.push(`${He}不喜欢你，也并不特别怕你，所以${he}并不中听。${He}还没蠢到真敢批评你，但${he}很诚实，也不费心掩饰那些令人不安的细节。检查员做了大量笔记。${He2}对你说了几句难听话，在${his2}的平板电脑上记了笔记，然后怒气冲冲地走了。`);
 			} else {
-				r.push(`The inspector asks,`);
+				r.push(`检查员问，`);
 				r.push(Spoken(inspector, `"你是做什么工作的，${inspectee.birthName}？"`));
 				App.Events.addParagraph(el, r);
 				r = [];
@@ -658,14 +658,14 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					case "work in the brothel":
 						if (inspectee.fetishStrength > 95 || inspectee.energy > 95) {
 							r.push(`${inspectee.slaveName} 高兴地 ${say}s，`);
-							r.push(Spoken(inspectee, `"I'm a whore!"`));
+							r.push(Spoken(inspectee, `"我是个妓女！"`));
 							r.push(`检查员做了个“继续”的手势，奴隶便继续道，`);
 							r.push(Spoken(inspectee, `"太棒了。每天只有阴茎，什么都没有。"`));
 							r.push(`检查员看上去泄了气，不情愿地在${his2}的平板上记下了一条正面评语。`);
 							V.shelterAbuse -= 1;
 						} else {
 							r.push(`${inspectee.slaveName} 自信地 ${say}s，`);
-							r.push(Spoken(inspectee, `"I'm a whore!"`));
+							r.push(Spoken(inspectee, `"我是个妓女！"`));
 							r.push(`检查员做了个“继续”的手势，奴隶便继续道，`);
 							r.push(Spoken(inspectee, `“有时候很辛苦，但我还好。和现在的主人在一起我开心多了，谢谢。”`));
 							r.push(`检查官看起来很满意，${say2}的 ${he2}会为你<span class="reputation inc">美言</span>。`);
@@ -677,14 +677,14 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					case "serve in the club":
 						if (inspectee.fetishStrength > 95 || inspectee.energy > 95) {
 							r.push(`${inspectee.slaveName} 高兴地 ${say}s，`);
-							r.push(Spoken(inspectee, `"I'm a slut!`));
+							r.push(Spoken(inspectee, `"我是个荡妇！`));
 							r.push(`检查员做了个“继续”的手势，奴隶便继续道，`);
 							r.push(Spoken(inspectee, `"太棒了。每天只有可爱的男孩和女孩。"`));
 							r.push(`检查员看上去泄了气，不情愿地在${his2}的平板上记下了一条正面评语。`);
 							V.shelterAbuse -= 1;
 						} else {
 							r.push(`${inspectee.slaveName} 自信地 ${say}s，`);
-							r.push(Spoken(inspectee, `"I'm a slut!"`));
+							r.push(Spoken(inspectee, `“我是个妓女！”`));
 							r.push(`检查员做了个“继续”的手势，奴隶便继续道，`);
 							r.push(Spoken(inspectee, `"还不错。我跟着现在的主人开心多了，谢谢。"`));
 							r.push(`检查官看起来很满意，${say2}的 ${he2}会为你<span class="reputation inc">美言</span>。`);
@@ -696,9 +696,9 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 					case "work in the dairy":
 						if (inspectee.lactation > 0) {
 							r.push(`${inspectee.slaveName} 高兴地 ${say}s，`);
-							r.push(Spoken(inspectee, `"I'm a milk cow!"`));
+							r.push(Spoken(inspectee, `“我是个奶牛！”`));
 							r.push(`检查员怀疑地扬起一边眉毛，那名奴隶继续说道，`);
-							r.push(Spoken(inspectee, `"I give milk. See?"`));
+							r.push(Spoken(inspectee, `“我产奶。看？”`));
 							r.push(`${He} 挤出一股 ${inspectee.milkFlavor === "none" ? `` : `${inspectee.milkFlavor}-flavored `}milk from one nipple.`);
 							r.push(Spoken(inspectee, `“生活挺好的。跟着现在的主人，我幸福多了，谢谢。”`));
 							r.push(`检查官看起来很满意，${say2}的 ${he2}会为你<span class="reputation inc">美言</span>。`);
@@ -706,7 +706,7 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 							V.shelterAbuse -= 1;
 						} else {
 							r.push(`${inspectee.slaveName} 高兴地 ${say}s，`);
-							r.push(Spoken(inspectee, `"I get cockmilked!"`));
+							r.push(Spoken(inspectee, `“我会被鸡奸！”`));
 							r.push(`检查员怀疑地扬起一边眉毛，那名奴隶继续说道，`);
 							r.push(Spoken(inspectee, `"我提供精液。其实这还挺有趣的！"`));
 							r.push(`${He}摇晃着${his}的阴茎以强调。`);
@@ -766,9 +766,9 @@ App.Events.REShelterInspection = class REShelterInspection extends App.Events.Ba
 			inspector.hLength = 40;
 			inspector.hStyle = "bun";
 			inspector.energy = random(5, 50);
-			inspector.behavioralFlaw = either("gluttonous", "hates men", "hates women", "liberated");
+			inspector.behavioralFlaw = either("gluttonous", "憎恨男人", "憎恨女人", "liberated");
 			inspector.sexualFlaw = either("apathetic", "idealistic");
-			inspector.clothes = either("conservative clothing", "nice business attire");
+			inspector.clothes = either("保守服装", "得体的职业装");
 			inspector.shoes = either("flats", "heels");
 			return inspector;
 		}

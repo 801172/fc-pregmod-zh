@@ -22,7 +22,7 @@ globalThis.isItemAccessible = (function() {
 		const selectedDB = App.Data.slaveWear[category] || App.Data[category];
 		const item = selectedDB.get(string);
 		if (!item) {
-			console.log(`${string} is not a registered piece of clothing! Check App.Data.slaveWear.${category}`);
+			console.log(`${string} 不是已注册的衣物！检查 App.Data.slaveWear.${category}`);
 			return false; /* couldn't be found */
 		}
 		return isAvailable(item, category, slave);
@@ -76,7 +76,7 @@ globalThis.isItemAccessible = (function() {
 				return true;
 			}
 		}
-		if (slaveResults && slaveResults !== true) { // If we still haven't returned true or false, then we display why this particular slave can't use the item.
+		if (slaveResults && slaveResults !== true) { // If we still haven'返回了真或假，然后我们显示为什么这个特定的奴隶能够't use the item.
 			return slaveResults;
 		}
 		return false;

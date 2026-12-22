@@ -43,7 +43,7 @@ App.Events.RERebels = class RERebels extends App.Events.BaseEvent {
 			App.UI.DOM.slaveDescriptionDialog(thingOne),
 			`and`,
 			contextualIntro(thingOne, thingTwo, true),
-			`两者都完好无损，而且似乎彼此之间汲取力量。他们对此很谨慎，但穹顶建筑始终警觉的系统偶尔会发现他们在其中一人被惩罚后互相点头，或在他们以为没人听到时，悄悄地互相鼓励。这是极其危险的，应立即处理。`
+			`两者都完好无损，而且似乎彼此之间汲取力量。他们对此很谨慎，但穹顶建筑始终警觉的系统偶尔会发现他们在其中一人被惩罚后互相点头，或在他们以为没人听到时，悄悄地互相鼓励，有时甚至用手指轻轻抚摸对方被鞭打后的伤痕，低声在耳边呢喃，仿佛在诉说着只有他们两人知道的羞辱与慰藉。这是极其危险的，应立即处理。`
 		);
 
 		App.Events.addParagraph(node, r);
@@ -77,7 +77,7 @@ App.Events.RERebels = class RERebels extends App.Events.BaseEvent {
 		function privately() {
 			const frag = new DocumentFragment();
 			let r = [];
-			r.push(`在旧世界，有句俗语说，以牙还牙是公平的。但在自由之城，以牙还牙往往是一场铁一般的折磨。你每周只要一有空闲，就会让他们互相竞争，进行一些降级或痛苦的比赛。你让他们互相打屁股，打的最轻的奴隶会受到你的惩罚。你让他们比赛谁先吸吮其他奴隶，输的人必须为赢家口交。如此这般，到周末时 <span class="trust dec">他们忘记了友谊</span>，为了逃避惩罚而互相较劲。`);
+			r.push(`在旧世界，有句俗语说，以牙还牙是公平的。但在自由之城，以牙还牙往往是一场铁一般的折磨。你每周只要一有空闲，就会让他们互相竞争，进行一些降级或痛苦的比赛。你让他们互相抽打对方的屁股，打得最轻的奴隶会被你狠狠抽打一顿，鞭痕纵横，血肉模糊。你让他们比赛谁先吸吮其他奴隶的阴茎，输的人必须跪在地上，张开嘴，吞咽赢家的精液，直到喉头被塞满，脸上布满唾液和精液的污渍。如此这般，到周末时 <span class="trust dec">他们忘记了友谊</span>，为了逃避惩罚而互相较劲，彼此羞辱，甚至不惜撕裂彼此的皮肉，只为让对方承受更剧烈的痛楚。`);
 			for (const thing of [thingOne, thingTwo]) {
 				thing.trust -= 5;
 				seX(thing, "oral", "slaves", "penetrative", 6);
@@ -97,7 +97,7 @@ App.Events.RERebels = class RERebels extends App.Events.BaseEvent {
 				thingTwo.trust -= 20;
 				removeSlave(thingOne, {dead: true});
 			} else if (thingTwo.vagina > 3) {
-				r.push(`You start with ${thingOne.slaveName} before moving to ${thingTwo.slaveName} as ${he} holds ${his} life between ${his} netherlips. Setting the spoon inside ${thingTwo.slaveName}, 你准备踢开他们脚下的凳子; but the telltale clatter of the spoon hitting the floor saves you the trouble. With a simple kick, the unfortunately loose ${thingTwo.slaveName} 只能在空中挣扎。 ${thingOne.slaveName} 惊恐地看着生命从 ${his} former accomplice. <span class="trust dec">${He} 承诺再也不与你作对。</span>`);
+				r.push(`你从${thingOne.slaveName}开始，然后前往${thingTwo.slaveName}，因为${he}拥有${his}生命在${his}冥唇之间。将勺子放入${thingTwo.slaveName}，你准备踢开他们脚下的凳子；但勺子掉落在地的响声让你省去了麻烦。只需轻轻一踢，不幸松动的${thingTwo.slaveName}只能在空中挣扎。${thingOne.slaveName}惊恐地看着生命从${his}前同伙身上流逝。<span class="trust dec">${He}承诺再也不与你作对。</span>`);
 				thingOne.trust -= 20;
 				removeSlave(thingTwo, {dead: true});
 			} else if (random(1, 100) === 69) {
@@ -160,7 +160,7 @@ App.Events.RERebels = class RERebels extends App.Events.BaseEvent {
 
 		function arcade() {
 			for (const thing of [thingOne, thingTwo]) {
-				assignJob(thing, "被关在拱廊里");
+				assignJob(thing, "be confined in the arcade");
 				thing.sentence = 4;
 			}
 			return `他们意识到自己将受到怎样的惩罚时，会尖叫并恳求，但你毫不动摇。每个人都试图揭发对方，以避免这样的命运，但毫无成效。在他们被妥善关押后，唯一表现出不安的迹象，就是他们拼命挣扎时，屁股略微扭动了一下。`;

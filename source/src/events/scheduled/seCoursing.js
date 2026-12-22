@@ -74,7 +74,7 @@ App.Events.SECoursing = class SECoursing extends App.Events.BaseEvent {
 		r.push(`一旦场地准备就绪，当天的野兔就会被带出并沿着广场的一侧排成一行，赤裸裸地被锁链束缚。你和其他成员会仔细观看这个过程，因为你们将无法从他们身上获得比通过观察所能学到的更多信息。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`规则已经向野兔们解释清楚了：如果他们能不被释放出来的lurchers抓住并强奸，成功到达广场的另一边，他们就会被释放。`);
+		r.push(`规则已经向野兔们解释清楚了：如果他们能不被释放出来的捕兽夹抓住并强奸，成功到达广场的另一边，他们就会被释放。`);
 
 		App.Events.addParagraph(node, r);
 		r = [];
@@ -952,7 +952,7 @@ App.Events.SECoursing = class SECoursing extends App.Events.BaseEvent {
 					} else if (hare.origin === "starved") {
 						r.push(`从 ${him2} 的肛门进入。${He2} 被困在几乎晕倒的疲惫和 ${activeLurcher.slaveName} 的阴茎对 ${his2} 肛门的摧残之间的痛苦中。`);
 					} else if (hare.origin === "discarded whore") {
-						r.push(`很好地 fucking ${his2}的常用肛门。${He2}很快停止挣扎并接受${his2}的命运。${He2}显然有肛交经验。`);
+						r.push(`很好地操 ${his2}的常用肛门。${He2}很快停止挣扎并接受${his2}的命运。${He2}显然有肛交经验。`);
 					} else if (hare.origin === "athlete") {
 						r.push(`在${him2}的肛门里进行性交。${He2}从未停止挣扎，绝望地希望可以设法逃脱。肛交强奸只会增加失去自由的痛苦。`);
 					} else {
@@ -989,7 +989,7 @@ App.Events.SECoursing = class SECoursing extends App.Events.BaseEvent {
 					if (hare.origin === "virgin") {
 						r.push(`将 ${his} 的 dildo 插入奴隶的处女肛门。这个混蛋必须 fucking 奴隶以将 ${him2} 据为己有，而 ${he} 知道处女的阴道比处女的肛门更有价值。这个 dildo 大小适中，润滑良好，但可怜的奴隶仍然因肛门疼痛而尖叫。`);
 					} else if (hare.origin === "heavily pregnant") {
-						r.push(`将 ${his} 的 dildo 插入奴隶肥沃的阴道中。为了保住 ${his2} 的孩子，奴隶尽 ${he2} 所能地顺从。受到启发，你的 lurcher 轻抚 ${him2}，制造出一种令人作呕的伪爱怀孕性行为，吸引着人群的注意。`);
+						r.push(`将 ${his} 的 假阴茎 插入奴隶肥沃的阴道中。为了保住 ${his2} 的孩子，奴隶尽 ${he2} 所能地顺从。受到启发，你的 混血狗 轻抚 ${him2}，制造出一种令人作呕的伪爱怀孕性行为，吸引着人群的注意。`);
 					} else if (hare.origin === "housewife") {
 						r.push(`把 ${his} 假阳具推入奴隶的屁股。像 ${him2} 这样被包养的 ${woman2} 不太可能对性玩具感到陌生，但从 ${his2} 的反应来看，${he2} 可能更喜欢把它们放进 ${his2} 的屄里。`);
 					} else if (hare.origin === "feminized") {
@@ -1025,7 +1025,7 @@ App.Events.SECoursing = class SECoursing extends App.Events.BaseEvent {
 					} else if (hare.origin === "starved") {
 						r.push(`将 ${his} 快感尾的尖端推入奴隶的屁股。${He2} 已精疲力竭，无力挣扎，只能惊恐而难以置信地看着那根奇异的触手状附肢在 ${his2} 体内越钻越深。`);
 					} else if (hare.origin === "discarded whore") {
-						r.push(`将${his}的愉悦尾巴尖推入妓女那被反复使用过的肛门中，迫使这个可怜的东西因震惊而僵硬。${He2}显然曾将各种各样的东西塞入${his2}的肛门，但显然，这是${his2}第一次被尾巴 fucking。`);
+						r.push(`将${his}的愉悦尾巴尖推入妓女那被反复使用过的肛门中，迫使这个可怜的东西因震惊而僵硬。${He2}显然曾将各种各样的东西塞入${his2}的肛门，但显然，这是${his2}第一次被尾巴贯穿。`);
 					} else if (hare.origin === "athlete") {
 						r.push(`将 ${his} 快感尾的尖端推入奴隶的屁股。${He2} 不停地挣扎，拼命希望以某种方式逃脱。一条尾巴钻进 ${his2} 的屁股，只让自由溜走带来的痛苦更甚。`);
 					} else {

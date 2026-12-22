@@ -82,7 +82,7 @@ App.Art.revampedVectorArtElement = function(slave, displayClass) {
 		return App.Art._revampedVectorArtElement(slave, displayClass);
 	} catch (err) {
 		if (typeof console !== "undefined" && console.error) {
-			console.error(`vector revamp: art failed for clothes "${slave && slave.clothes}"`, err);
+			console.error(`矢量重制：衣服的"${slave && slave.clothes}"艺术失败`, err);
 		}
 		App.Art.revampLastError = String(err && err.stack ? err.stack : err);
 		try {
@@ -94,11 +94,11 @@ App.Art.revampedVectorArtElement = function(slave, displayClass) {
 			return App.Art._revampedVectorArtElement(plain, displayClass);
 		} catch (err2) {
 			if (typeof console !== "undefined" && console.error) {
-				console.error("vector revamp: fallback art failed too", err2);
+				console.error("矢量重制：备用艺术也失败了", err2);
 			}
 			const box = document.createElement("div");
 			box.className = "revamp-art-error";
-			box.textContent = `art error: ${err && err.message ? err.message : err}`;
+			box.textContent = `艺术错误：${err && err.message ? err.message : err}`;
 			return box;
 		}
 	}
@@ -106,7 +106,7 @@ App.Art.revampedVectorArtElement = function(slave, displayClass) {
 
 /**
  * Diagnostic helper for the browser console: reports what the revamp renderer does for a clothes key.
- * Usage: App.Art.debugOutfit("a baroque dress") or App.Art.debugOutfit(null, slaveID)
+ * Usage: App.Art.debugOutfit("一件巴洛克风格的连衣裙") or App.Art.debugOutfit(null, slaveID)
  * @param {string|null} clothes
  * @param {number} [slaveID]
  * @returns {object}
@@ -140,7 +140,7 @@ App.Art.debugOutfit = function(clothes, slaveID) {
 		outfitLayers: layers.filter((l) => /Outfit|Accessory|Headdress|Anklet|Stocking/.test(l)),
 		error: App.Art.revampLastError || null
 	};
-	console.log("vector revamp debug", report);
+	console.log("向量改造调试", report);
 	console.table(report.outfitLayers.map((l) => ({layer: l, cached: cache.has(l)})));
 	return report;
 };
@@ -296,23 +296,23 @@ class ArtStyleControl {
 			["white", "#feebe5"],
 			["fair", "#feebe5"],
 			["lightened", "#feebe5"],
-			["extremely pale", "#fff8f8"],
+			["极其苍白", "#fff8f8"],
 			["pale", "#f9ebf0"],
 			["tanned", "#e8b693"],
 			["natural", "#e8b693"],
 			["olive", "#a46237"],
-			["light olive", "#d4c6bb"],
+			["浅橄榄色", "#d4c6bb"],
 			["dark", "#a46237"],
 			["brown", "#845c44"],
-			["dark brown", "#845c44"],
+			["深棕色", "#845c44"],
 			["black", "#463a3a"],
-			["camouflage patterned", "#78875a"],
-			["dyed red", "#bc4949"],
-			["dyed green", "#A6C373"],
-			["dyed blue", "#5b8eb7"],
-			["dyed pink", "#fe62b0"],
-			["dyed gray", "#bdbdbd"],
-			["tiger striped", "#e2d75d"]
+			["迷彩图案", "#78875a"],
+			["染成红色", "#bc4949"],
+			["染成绿色", "#A6C373"],
+			["染成蓝色", "#5b8eb7"],
+			["染成粉色", "#fe62b0"],
+			["染成灰色", "#bdbdbd"],
+			["虎纹条纹", "#e2d75d"]
 		];
 	*/
 
@@ -1539,7 +1539,7 @@ class ClothingControl {
 			case "a mounty outfit": {
 				clothing = this.joinSettings(clothing, this.shirt);
 				clothing = this.joinSettings(clothing, this.suitpants);
-				const uniCol = this.slave.clothes === "a red army uniform" ? "#A60F1A" : "#3A4A3A";
+				const uniCol = this.slave.clothes === "Red Army uniform" ? "#A60F1A" : "#3A4A3A";
 				clothing.styleSettings.top_primary = {fill: uniCol, "fill-opacity": 1};
 				break;
 			}
@@ -1708,7 +1708,7 @@ class ClothingControl {
 		if ((clothing === null || clothing === undefined) && !["no clothing"].includes(this.slave.clothes)) {
 			this.unmatchedClothes = this.slave.clothes;
 			if (typeof console !== "undefined" && console.warn) {
-				console.warn(`vector revamp: no art case for clothes "${this.slave.clothes}", using the generic outfit`);
+				console.warn(`矢量改造：没有衣服艺术案例用于衣物 "${this.slave.clothes}"，使用通用服装`);
 			}
 			clothing = this.joinSettings(clothing, this.tanktop);
 			clothing = this.joinSettings(clothing, this.skirt);
@@ -1863,7 +1863,7 @@ class ClothingControl {
 		// These outfits are made by coloring the leg skin instead of adding a layer on top
 		// They are not compatible with stockings, as there is nothing to go on top of the stockings
 		if (this.slave.fuckdoll > 0 ||
-			["restrictive latex", "a latex catsuit", "a comfortable bodysuit"].includes(this.slave.clothes) ||
+			["限制性乳胶", "乳胶猫装", "舒适的连体睡衣"].includes(this.slave.clothes) ||
 			this.piecewiseClothing.spats) {
 			this.accessories.longStockings = false;
 			this.accessories.shortStockings = false;
@@ -3728,14 +3728,14 @@ class RevampedArtControl {
 				// Heels, Pumps, and Platform Heels
 				const ShoeType = (this.artSlave.shoes === "pumps") ? ("Pumps") : ("Heel");
 
-				OutfitSandal = ["a toga", "shibari ropes", "no clothing"];
-				OutfitSlim = ["attractive lingerie", "kitty lingerie", "attractive lingerie for a pregnant woman",
-					"a succubus outfit", "a fallen nuns habit", "a chattel habit", "a string bikini", "clubslut netting",
-					"a slave gown", "slutty business attire", "nice business attire", "a ball gown", "a halter top dress",
-					"a nice pony outfit", "a slutty pony outfit", "leather pants and pasties", "leather pants",
-					"leather pants and a tube top", "a bunny outfit", "a courtesan dress"];
-				OutfitTrainer = ["body oil", "striped panties", "a cheerleader outfit", "cutoffs and a t-shirt",
-					"spats and a tank top", "a sports bra", "sport shorts and a t-shirt", "sport shorts", "sport shorts and a sports bra", "a leotard"];
+				OutfitSandal = ["a toga", "绑缚绳", "no clothing"];
+				OutfitSlim = ["有吸引力的内衣", "猫咪主题内衣", "适合孕妇的性感内衣",
+					"魅魔装", "一件掉落的修女长袍", "一件奴隶装长袍", "吊带比基尼", "俱乐部 slut 网状物",
+					"一件奴隶长袍", "性感的职业装", "得体的职业装", "舞会礼服", "一件吊带裙",
+					"一套好看的马装", "一套下流的马装", "皮革裤子和乳贴", "皮革长裤",
+					"皮裤和抹胸上衣", "一套兔女郎服装", "一件侍女礼服"];
+				OutfitTrainer = ["身体油", "条纹内裤", "一套啦啦队服装", "一条短裤和一件T恤",
+					"一双套鞋和一件背心", "一件运动内衣", "运动短裤和T恤", "运动短裤", "运动短裤和运动文胸", "a leotard"];
 
 				// Select shoe type based on description in footwear.js
 				if (OutfitSandal.includes(this.artSlave.clothes)) {
@@ -3746,7 +3746,7 @@ class RevampedArtControl {
 					variant = 'Trainer';
 				}
 				result.push(`Art_Vector_Revamp_Shoes_${ShoeType}_${variant}`);
-				if (this.artSlave.shoes === "platform heels") {
+				if (this.artSlave.shoes === "Platform heels") {
 					result.push(`Art_Vector_Revamp_Shoes_Platform_Heel_${variant}`);
 				}
 				break;
@@ -3754,12 +3754,12 @@ class RevampedArtControl {
 			case "extreme heels":
 			case "extreme platform heels":
 			// Extreme Heels and Extreme Platform Heels
-				OutfitTrainer = ["striped panties", "a cheerleader outfit", "spats and a tank top", "a sports bra", "sport shorts and a t-shirt",
-					"sport shorts", "sport shorts and a sports bra", "a leotard", "a schoolgirl outfit"];
-				OutfitSandal = ["a toga", "a huipil", "a skimpy loincloth", "uncomfortable straps",
-					"uncomfortable straps", "shibari ropes", "a maternity dress", "stretch pants and a crop-top", "a succubus outfit",
-					"a chattel habit", "a penitent nuns habit", "a string bikini", "a scalemail bikini", "a slave gown",
-					"a one-piece swimsuit", "a monokini", "a bunny outfit", "harem gauze", "slutty jewelry"];
+				OutfitTrainer = ["条纹内裤", "一套啦啦队服装", "一双套鞋和一件背心", "一件运动内衣", "运动短裤和T恤",
+					"运动短裤", "运动短裤和运动文胸", "a leotard", "女学生装"];
+				OutfitSandal = ["a toga", "a huipil", "一条暴露的缠腰布", "不舒服的肩带",
+					"不舒服的肩带", "绑缚绳", "一件孕妇裙", "弹性长裤和上衣", "魅魔装",
+					"一件奴隶装长袍", "忏悔修女的修道服", "吊带比基尼", "鳞片铠甲比基尼", "一件奴隶长袍",
+					"连体泳衣", "a monokini", "一套兔女郎服装", "哈莱姆纱裙", "性感珠宝"];
 				// Select shoe type based on description in footwear.js
 				if (OutfitSandal.includes(this.artSlave.clothes)) {
 					variant = 'Sandal';
@@ -3778,16 +3778,16 @@ class RevampedArtControl {
 				}
 				variant = `Leather_${this.legSize}_${pants}`;
 
-				let OutfitThigh = ["body oil", "a huipil", "a latex catsuit", "a succubus outfit", "a fallen nuns habit",
-					"a chattel habit", "a string bikini", "clubslut netting", "slutty business attire", "nice business attire",
-					"a mini dress", "a burkini", "a one-piece swimsuit", "an apron", "a Santa dress", "a slutty nurse outfit", "a long qipao",
-					"a slutty nurse outfit", "no clothing"];
-				OutfitTrainer = ["striped panties", "a cheerleader outfit", "spats and a tank top", "a sports bra", "sport shorts and a t-shirt",
-					"sport shorts", "sport shorts and a sports bra", "a leotard"];
-				let OutfitUtility = ["chains", "overalls", "a military uniform", "a police uniform", "a schutzstaffel uniform", "a penitent nuns habit",
-					"a slutty schutzstaffel uniform", "a red army uniform", "a mounty outfit", "battlearmor", "Imperial Plate", "battledress"];
-				let OutfitAncle = ["attractive lingerie", "kitty lingerie", "attractive lingerie for a pregnant woman",
-					"stretch pants and a crop-top", "cutoffs and a t-shirt", "a ball gown", "a nice maid outfit", "slutty jewelry"];
+				let OutfitThigh = ["身体油", "a huipil", "乳胶猫装", "魅魔装", "一件掉落的修女长袍",
+					"一件奴隶装长袍", "吊带比基尼", "俱乐部 slut 网状物", "性感的职业装", "得体的职业装",
+					"一条迷你裙", "a burkini", "连体泳衣", "一条围裙", "一件圣诞裙", "性感护士装", "一件长旗袍",
+					"性感护士装", "no clothing"];
+				OutfitTrainer = ["条纹内裤", "一套啦啦队服装", "一双套鞋和一件背心", "一件运动内衣", "运动短裤和T恤",
+					"运动短裤", "运动短裤和运动文胸", "a leotard"];
+				let OutfitUtility = ["chains", "overalls", "军装", "警服", "党卫军制服", "忏悔修女的修道服",
+					"性感的党卫军制服", "红军制服", "山地警察的服装", "battlearmor", "帝国板甲", "battledress"];
+				let OutfitAncle = ["有吸引力的内衣", "猫咪主题内衣", "适合孕妇的性感内衣",
+					"弹性长裤和上衣", "一条短裤和一件T恤", "舞会礼服", "得体女仆装", "性感珠宝"];
 
 				if (this.clothingControl.piecewiseClothing.suitpants) {
 					variant = 'Suit';
@@ -3808,13 +3808,13 @@ class RevampedArtControl {
 			case "flats":
 			case "platform shoes":
 				// Flats and Platform Shoes
-				OutfitSandal = ["conservative clothing", "a toga", "a huipil", "a skimpy loincloth", "uncomfortable straps",
-					"uncomfortable straps", "shibari ropes", "a maternity dress", "stretch pants and a crop-top", "a succubus outfit",
-					"a chattel habit", "a penitent nuns habit", "a string bikini", "a scalemail bikini", "a slave gown",
-					"a one-piece swimsuit", "a monokini", "a bunny outfit", "harem gauze", "slutty jewelry"];
-				OutfitTrainer = ["overalls", "body oil", "striped panties", "a cheerleader outfit", "cutoffs and a t-shirt",
-					"spats and a tank top", "a sports bra", "sport shorts and a t-shirt", "sport shorts",
-					"sport shorts and a sports bra", "a leotard", "a schoolgirl outfit"];
+				OutfitSandal = ["保守服装", "a toga", "a huipil", "一条暴露的缠腰布", "不舒服的肩带",
+					"不舒服的肩带", "绑缚绳", "一件孕妇裙", "弹性长裤和上衣", "魅魔装",
+					"一件奴隶装长袍", "忏悔修女的修道服", "吊带比基尼", "鳞片铠甲比基尼", "一件奴隶长袍",
+					"连体泳衣", "a monokini", "一套兔女郎服装", "哈莱姆纱裙", "性感珠宝"];
+				OutfitTrainer = ["overalls", "身体油", "条纹内裤", "一套啦啦队服装", "一条短裤和一件T恤",
+					"一双套鞋和一件背心", "一件运动内衣", "运动短裤和T恤", "运动短裤",
+					"运动短裤和运动文胸", "a leotard", "女学生装"];
 				// Select shoe type based on description in footwear.js
 				if (OutfitSandal.includes(this.artSlave.clothes)) {
 					variant = 'Sandal';
@@ -5132,7 +5132,7 @@ class RevampedArtControl {
 
 		if (this.showEyes) {
 			switch (this.artSlave.eyewear) {
-				case "corrective glasses":
+				case "glasses":
 				case "glasses":
 				case "blurring glasses":
 					result.push("Art_Vector_Revamp_Glasses");

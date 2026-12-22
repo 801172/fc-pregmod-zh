@@ -1,4 +1,4 @@
-App.Markets["Custom Slave"] = function() {
+App.Markets["自定义奴隶"] = function() {
 	const el = document.createElement("p");
 	const slave = V.customSlave;
 	el.append(intro());
@@ -43,7 +43,7 @@ App.Markets["Custom Slave"] = function() {
 	return el;
 
 	function intro() {
-		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix('一个');
+		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix('A');
 		let r = [];
 		if (V.customSlaveOrdered === 0) {
 			r.push(`你拟定了一份新的奴隶订单并张贴出去，奴隶商人可以据此来完成它。`);
@@ -118,7 +118,7 @@ App.Markets["Custom Slave"] = function() {
 			// If the top of the band is too high, substitute retirement age - 1.
 			const highAge = (slave.age < V.retirementAge - 1) ? slave.age : V.retirementAge - 1;
 
-			return `${lowAge}-${highAge} years old. `;
+			return `${lowAge}-${highAge}岁。 `;
 		}
 	}
 
@@ -126,7 +126,7 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "health";
 		const choices = new Map([
-			[1, "Extremely healthy"],
+			[1, "极其健康"],
 			[0, "Healthy"],
 		]);
 		createDescription(el, description, slaveProperty);
@@ -149,11 +149,11 @@ App.Markets["Custom Slave"] = function() {
 		const choices = new Map([
 			[96, "Ripped"],
 			[65, "Muscular"],
-			[45, "Well built"],
+			[45, "体型健壮"],
 			[20, "Toned"],
 			[0, "Normal"],
 			[-21, "Weak"],
-			[-51, "Very weak"],
+			[-51, "非常虚弱"],
 			[-97, "Frail"],
 		]);
 
@@ -190,9 +190,9 @@ App.Markets["Custom Slave"] = function() {
 			for (const [value, text] of choices) {
 				if (slave.lips >= value) {
 					if (value < 100) {
-						return `Lips are ${text.toLowerCase()}. `;
+						return `嘴唇是${text.toLowerCase()}。 `;
 					} else {
-						return `Lips are a ${text.toLowerCase()}. `;
+						return `嘴唇是${text.toLowerCase()}的。 `;
 					}
 				}
 			}
@@ -205,11 +205,11 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "voice";
 		const choices = new Map([
-			[3, "High, girly"],
+			[3, "高而娇小"],
 			[2, "Feminine"],
 			[1, "Deep"],
 			[0, "Mute"],
-			[-1, "Voice is unimportant"],
+			[-1, "声音不重要"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -225,7 +225,7 @@ App.Markets["Custom Slave"] = function() {
 					}
 				}
 			}
-			return `Voice is unimportant. `;
+			return `声音不重要。 `;
 		}
 
 		return el;
@@ -235,11 +235,11 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "heightMod";
 		const choices = new Map([
-			["greatly below average", "Petite"],
-			["below average", "Short"],
+			["远低于平均水平", "Petite"],
+			["低于平均水平", "Short"],
 			["normal", "Average"],
-			["above average", "Tall"],
-			["greatly above average", "Very tall"],
+			["高于平均水平", "Tall"],
+			["远高于平均水平", "非常高"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -261,13 +261,13 @@ App.Markets["Custom Slave"] = function() {
 		const slaveProperty = "weight";
 		const choices = new Map([
 			[200, "Immobile"],
-			[150, "Very Fat"],
+			[150, "非常胖"],
 			[100, "Fat"],
 			[50, "Chubby"],
 			[15, "Plush"],
 			[0, "Average"],
 			[-15, "Thin"],
-			[-50, "Very thin"],
+			[-50, "非常瘦"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -288,11 +288,11 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "face";
 		const choices = new Map([
-			[55, "Very attractive"],
+			[55, "非常有吸引力"],
 			[15, "Attractive"],
 			[0, "Average"],
 			[-15, "Unattractive"],
-			[-55, "Very unattractive"],
+			[-55, "非常无吸引力"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -312,7 +312,7 @@ App.Markets["Custom Slave"] = function() {
 	function race() {
 		const el = document.createElement("div");
 		const slaveProperty = "race";
-		const choices = [{key: "ethnicity is unimportant", name: "Ethnicity is unimportant"}];
+		const choices = [{key: "种族不重要", name: "种族不重要"}];
 		for (const [race, capRace] of App.Data.misc.filterRacesPublic) {
 			choices.push({key: race, name: capRace});
 		}
@@ -346,7 +346,7 @@ App.Markets["Custom Slave"] = function() {
 	function skin() {
 		const el = document.createElement("div");
 		const slaveProperty = "skin";
-		const choices = [{key: "left natural", name: "Left natural"}];
+		const choices = [{key: "左自然", name: "左自然"}];
 		for (const skin of App.Medicine.Modification.naturalSkins) {
 			choices.push({key: skin, name: capFirstChar(skin)});
 		}
@@ -361,7 +361,7 @@ App.Markets["Custom Slave"] = function() {
 
 		function description() {
 			const el = new DocumentFragment();
-			el.append("Skin tone: ");
+			el.append("肤色： ");
 			el.append(
 				App.UI.DOM.makeTextBox(
 					slave.skin,
@@ -381,7 +381,7 @@ App.Markets["Custom Slave"] = function() {
 	function hairColor() {
 		const el = document.createElement("div");
 		const slaveProperty = "hairColor";
-		const choices = [{key: "hair color is unimportant", name: "Hair color is unimportant"}];
+		const choices = [{key: "发色不重要", name: "发色不重要"}];
 		for (const hair of App.Medicine.Modification.Color.Primary) {
 			choices.push({key: hair.value, name: capFirstChar(hair.value)});
 		}
@@ -396,7 +396,7 @@ App.Markets["Custom Slave"] = function() {
 
 		function description() {
 			const el = new DocumentFragment();
-			el.append("Natural hair color: ");
+			el.append("自然发色： ");
 			el.append(
 				App.UI.DOM.makeTextBox(
 					slave.hairColor,
@@ -416,7 +416,7 @@ App.Markets["Custom Slave"] = function() {
 	function eyesColor() {
 		const el = document.createElement("div");
 		const slaveProperty = "eyesColor";
-		const choices = [{key: "eye color is unimportant", name: "Eye color is unimportant"}];
+		const choices = [{key: "眼睛颜色不重要", name: "眼睛颜色不重要"}];
 		for (const eyes of App.Medicine.Modification.eyeColor) {
 			choices.push({key: eyes.value, name: capFirstChar(eyes.value)});
 		}
@@ -431,7 +431,7 @@ App.Markets["Custom Slave"] = function() {
 
 		function description() {
 			const el = new DocumentFragment();
-			el.append("Natural eye color: ");
+			el.append("自然眼睛颜色： ");
 			el.append(
 				App.UI.DOM.makeTextBox(
 					slave.eyesColor,
@@ -451,7 +451,7 @@ App.Markets["Custom Slave"] = function() {
 	function boobs() {
 		const el = document.createElement("div");
 		const slaveProperty = "boobs";
-		// The "No preference" option allows the game to generate the boobs size with the other body proportions, making it
+		// The "无偏好" option allows the game to generate the boobs size with the other body proportions, making it
 		// more likely that the proportions will match.
 		const choices = new Map([
 			[6000, "Massive"],
@@ -460,7 +460,7 @@ App.Markets["Custom Slave"] = function() {
 			[800, "Big"],
 			[500, "Healthy"],
 			[200, "Flat"],
-			[-1, "No preference"],
+			[-1, "无偏好"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -486,14 +486,14 @@ App.Markets["Custom Slave"] = function() {
 	function butt() {
 		const el = document.createElement("div");
 		const slaveProperty = "butt";
-		// The "No preference" option allows the game to generate the butt size with the other body proportions, making it
+		// The "无偏好" option allows the game to generate the butt size with the other body proportions, making it
 		// more likely that the proportions will match.
 		const choices = new Map([
 			[8, "Massive"],
 			[5, "Huge"],
 			[3, "Healthy"],
 			[1, "Flat"],
-			[-1, "No preference"],
+			[-1, "无偏好"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -527,9 +527,9 @@ App.Markets["Custom Slave"] = function() {
 		function description() {
 			switch (slave.sex) {
 				case 3:
-					return `Futanari (clit options not applied). `;
+					return `扶她（未应用阴蒂选项）。`;
 				case 2:
-					return `Male (pussy options not applied). `;
+					return `男性（未应用女穴选项）。`;
 				case 1:
 					return `Female (cock & balls options not applied). `;
 			}
@@ -542,8 +542,8 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "virgin";
 		const choices = new Map([
-			[1, "Not Important"],
-			[0, "Vaginal virgin"],
+			[1, "不重要"],
+			[0, "阴道处女"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -555,7 +555,7 @@ App.Markets["Custom Slave"] = function() {
 					return `${text}. `;
 				}
 			}
-			return `Virginity not important. `;
+			return `处女膜不重要。 `;
 		}
 
 		return el;
@@ -565,9 +565,9 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "dick";
 		const choices = new Map([
-			[4, "Large penis"],
-			[2, "Small penis"],
-			[0, "No penis"],
+			[4, "大阴茎"],
+			[2, "小阴茎"],
+			[0, "无阴茎"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -588,10 +588,10 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "balls";
 		const choices = new Map([
-			[6, "Huge testicles"],
-			[4, "Large testicles"],
-			[2, "Small testicles"],
-			[0, "No testicles"],
+			[6, "巨大的睾丸"],
+			[4, "较大的睾丸"],
+			[2, "较小的睾丸"],
+			[0, "没有睾丸"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -612,10 +612,10 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "clit";
 		const choices = new Map([
-			[5, "Clit dick"],
-			[3, "Enormous clitoris"],
-			[1, "Big clitoris"],
-			[0, "Normal clitoris"],
+			[5, "阴蒂阴茎"],
+			[3, "巨大的阴蒂"],
+			[1, "较大的阴蒂"],
+			[0, "正常的阴蒂"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -640,10 +640,10 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "labia";
 		const choices = new Map([
-			[3, "Enormous labia"],
-			[2, "Huge labia"],
-			[1, "Big labia"],
-			[0, "Normal labia"],
+			[3, "巨大的阴唇"],
+			[2, "巨大的阴唇"],
+			[1, "较大的阴唇"],
+			[0, "正常的阴唇"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -664,9 +664,9 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "vaginaLube";
 		const choices = new Map([
-			[2, "Sopping wet vagina"],
-			[1, "Wet vagina"],
-			[0, "Dry vagina"],
+			[2, "湿漉漉的阴道"],
+			[1, "湿润的阴道"],
+			[0, "干燥的阴道"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -687,8 +687,8 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "analVirgin";
 		const choices = new Map([
-			[1, "Anal virginity is not important"],
-			[0, "Anal virgin"],
+			[1, "肛门处的处女膜并不重要"],
+			[0, "肛交处女"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -719,11 +719,11 @@ App.Markets["Custom Slave"] = function() {
 
 		function description() {
 			if (slave.skills < 35) {
-				return `Sexually unskilled. `;
+				return `性技能生疏。 `;
 			} else if (slave.skills < 65) {
-				return `Sexually skilled. `;
+				return `性技能熟练。 `;
 			} else {
-				return `Sexually expert. `;
+				return `性技能专家。 `;
 			}
 		}
 
@@ -769,11 +769,11 @@ App.Markets["Custom Slave"] = function() {
 
 		function description() {
 			if (slave.skill.combat <= 10) {
-				return `Unskilled at fighting. `;
+				return `战斗技能生疏。 `;
 			} else if (slave.skill.combat <= 30) {
-				return `Basic skills at fighting. `;
+				return `战斗技能基础。 `;
 			} else {
-				return `Skilled at fighting. `;
+				return `战斗技能熟练。 `;
 			}
 		}
 
@@ -785,11 +785,11 @@ App.Markets["Custom Slave"] = function() {
 		const slaveProperty = "intelligence";
 		const choices = new Map([
 			[-3, "Moronic"],
-			[-2, "Very stupid"],
+			[-2, "非常愚蠢"],
 			[-1, "Stupid"],
-			[0, "Average intelligence"],
+			[0, "平均智力"],
 			[1, "Smart"],
-			[2, "Very smart"],
+			[2, "非常聪明"],
 			[3, "Brilliant"],
 		]);
 
@@ -811,7 +811,7 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "intelligenceImplant";
 		const choices = new Map([
-			[30, "Well educated"],
+			[30, "受过良好教育"],
 			[15, "Educated"],
 			[0, "Uneducated"],
 		]);
@@ -843,7 +843,7 @@ App.Markets["Custom Slave"] = function() {
 		if (V.seeExtreme) {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Blind",
+					"失明",
 					() => {
 						eyeSurgery(slave, "both", "blind");
 						jQuery(`#${descText.id}`).empty().append(description());
@@ -853,7 +853,7 @@ App.Markets["Custom Slave"] = function() {
 		}
 		linkArray.push(
 			App.UI.DOM.link(
-				"Nearsighted",
+				"近视",
 				() => {
 					eyeSurgery(slave, "both", "blur");
 					jQuery(`#${descText.id}`).empty().append(description());
@@ -862,7 +862,7 @@ App.Markets["Custom Slave"] = function() {
 		);
 		linkArray.push(
 			App.UI.DOM.link(
-				"Normal Vision",
+				"普通视力",
 				() => {
 					eyeSurgery(slave, "both", "fix");
 					jQuery(`#${descText.id}`).empty().append(description());
@@ -875,7 +875,7 @@ App.Markets["Custom Slave"] = function() {
 			const vision = getBestVision(slave);
 			switch (vision) {
 				case 2:
-					return "Normal Vision. ";
+					return "正常视力。 ";
 				case 1:
 					return "Nearsighted. ";
 				case 0:
@@ -892,8 +892,8 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "hears";
 		const choices = new Map([
-			[0, "Normal Hearing"],
-			[-1, "Hard of Hearing"],
+			[0, "正常听力"],
+			[-1, "听力障碍"],
 		]);
 		if (V.seeExtreme) {
 			choices.set(-2, "Deaf");
@@ -908,7 +908,7 @@ App.Markets["Custom Slave"] = function() {
 					return `${text}. `;
 				}
 			}
-			return `Hard of hearing. `;
+			return `听力障碍。 `;
 		}
 
 		return el;
@@ -918,8 +918,8 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "smells";
 		const choices = new Map([
-			[0, "Normal Sense of smell"],
-			[-1, "No Sense of smell"],
+			[0, "正常嗅觉"],
+			[-1, "无嗅觉"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -931,7 +931,7 @@ App.Markets["Custom Slave"] = function() {
 					return `${text}.`;
 				}
 			}
-			return `Normal Sense of smell. `;
+			return `正常嗅觉。 `;
 		}
 
 		return el;
@@ -941,8 +941,8 @@ App.Markets["Custom Slave"] = function() {
 		const el = document.createElement("div");
 		const slaveProperty = "tastes";
 		const choices = new Map([
-			[0, "Normal Sense of taste"],
-			[-1, "No Sense of taste"],
+			[0, "正常味觉"],
+			[-1, "无味觉"],
 		]);
 
 		createDescription(el, description, slaveProperty);
@@ -954,7 +954,7 @@ App.Markets["Custom Slave"] = function() {
 					return `${text}.`;
 				}
 			}
-			return `Normal Sense of taste. `;
+			return `正常的味觉。`;
 		}
 
 		return el;
@@ -963,10 +963,10 @@ App.Markets["Custom Slave"] = function() {
 	function limbs() {
 		const el = new DocumentFragment();
 		const limbs = new Map([
-			["arm.left", "Left arm"],
-			["arm.right", "Right arm"],
-			["leg.left", "Left leg"],
-			["leg.right", "Right leg"],
+			["arm.left", "左臂"],
+			["arm.right", "右臂"],
+			["leg.left", "左腿"],
+			["leg.right", "右腿"],
 		]);
 
 		for (const [value, text] of limbs) {
@@ -982,7 +982,7 @@ App.Markets["Custom Slave"] = function() {
 			const linkArray = [];
 			linkArray.push(
 				App.UI.DOM.link(
-					"Add",
+					"添加",
 					() => {
 						const limb = value.startsWith("leg.") ? new App.Entity.LegState() : new App.Entity.ArmState();
 						_.set(slave, value, limb);
@@ -992,7 +992,7 @@ App.Markets["Custom Slave"] = function() {
 			);
 			linkArray.push(
 				App.UI.DOM.link(
-					"Remove",
+					"移除",
 					() => {
 						_.set(slave, value, null);
 						jQuery(`#${descText.id}`).empty().append(description(false, text));
@@ -1014,12 +1014,12 @@ App.Markets["Custom Slave"] = function() {
 	function nationality() {
 		const el = document.createElement("div");
 		const slaveProperty = "nationality";
-		const choices = [{key: "slave", name: "Slave"},
-			{key: "Stateless", name: "Stateless"},
-			{key: "Nationality is unimportant", name: "Nationality is unimportant"},
+		const choices = [{key: "slave", name: "奴隶"},
+			{key: "Stateless", name: "无国籍"},
+			{key: "国籍不重要", name: "国籍不重要"},
 		];
 		for (const nationality of App.Data.misc.baseNationalities) {
-			choices.push({key: nationality, name: nationality});
+			choices.push({key: nationality, name: App.Data.misc.nationalityNames[nationality] || nationality});
 		}
 
 		createDescription(el, description, slaveProperty);
@@ -1045,10 +1045,10 @@ App.Markets["Custom Slave"] = function() {
 		return App.UI.DOM.makeElement(
 			"p",
 			App.UI.DOM.link(
-				"Reset custom order form",
+				"重置自定义订单表单",
 				() => {
 					V.customSlave = new App.Entity.CustomSlaveOrder();
-					V.market = new App.Markets.Global("Custom Slave");
+					V.market = new App.Markets.Global("自定义奴隶");
 				},
 				[],
 				"Market"
@@ -1061,13 +1061,13 @@ App.Markets["Custom Slave"] = function() {
 		if (V.customSlaveOrdered === 1) {
 			linkArray.push(
 				App.UI.DOM.passageLink(
-					"Update custom slave order",
+					"更新自定义奴隶订单",
 					"Buy Slaves"
 				)
 			);
 			linkArray.push(
 				App.UI.DOM.link(
-					"Withdraw custom slave order",
+					"撤回自定义奴隶订单",
 					() => { V.customSlaveOrdered = 0; },
 					[],
 					"Buy Slaves"
@@ -1076,7 +1076,7 @@ App.Markets["Custom Slave"] = function() {
 		} else {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Post custom slave order",
+					"发布自定义奴隶订单",
 					() => { V.customSlaveOrdered = 1; },
 					[],
 					"Buy Slaves"

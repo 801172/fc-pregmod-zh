@@ -16,7 +16,7 @@ App.Events.assistantFS = class assistantFS extends App.Events.BaseEvent {
 		const {
 			HeA, HisA,
 			heA, hisA, girlA, himA, womanA, himselfA, loliA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const arcInfo = new App.Utils.Arcology(V.arcologies[0]);
 		let r = [];
 		App.Events.drawEventArt(node, "assistant");
@@ -24,56 +24,56 @@ App.Events.assistantFS = class assistantFS extends App.Events.BaseEvent {
 		r.push(`一天晚上，在漫长的一天性事和生意之后，你正开始想着上床睡觉，这时`);
 		switch (V.assistant.appearance) {
 			case "monstergirl":
-				r.push(`monstrous appearance`);
+				r.push(`怪异的外表`);
 				break;
 			case "shemale":
-				r.push(`bimboish appearance`);
+				r.push(`娇憨的外表`);
 				break;
 			case "amazon":
-				r.push(`muscular appearance`);
+				r.push(`健硕的外表`);
 				break;
 			case "businesswoman":
-				r.push(`professional appearance`);
+				r.push(`专业的外表`);
 				break;
 			case "fairy":
 			case "pregnant fairy":
-				r.push(`tiny appearance`);
+				r.push(`娇小的外表`);
 				break;
 			case "goddess":
-				r.push(`gravid appearance`);
+				r.push(`怀孕的外表`);
 				break;
 			case "hypergoddess":
-				r.push(`massive appearance`);
+				r.push(`庞大的外表`);
 				break;
 			case "loli":
-				r.push(`thin appearance`);
+				r.push(`瘦削的外表`);
 				break;
 			case "preggololi":
-				r.push(`short, gravid appearance`);
+				r.push(`短小、丰腴的外观`);
 				break;
 			case "angel":
-				r.push(`angelic appearance`);
+				r.push(`天使般的外表`);
 				break;
 			case "cherub":
-				r.push(`fluttering appearance`);
+				r.push(`飘逸的外观`);
 				break;
 			case "incubus":
-				r.push(`hung appearance`);
+				r.push(`垂挂的外观`);
 				break;
 			case "succubus":
-				r.push(`sultry appearance`);
+				r.push(`妖娆的外观`);
 				break;
 			case "imp":
-				r.push(`mischievous appearance`);
+				r.push(`顽皮的外观`);
 				break;
 			case "witch":
-				r.push(`hatted appearance`);
+				r.push(`戴帽的外观`);
 				break;
 			case "ERROR_1606_APPEARANCE_FILE_CORRUPT":
-				r.push(`pulsating appearance`);
+				r.push(`脉动的外观`);
 				break;
 			case "schoolgirl":
-				r.push(`studently appearance`);
+				r.push(`学生气的外观`);
 		}
 		r.push(`你的个人助理在最近的屏幕上弹了出来。"${properTitle()}！"${HeA} 兴奋地说道，"我想，既然您正在塑造社会本身，我也应该尽自己的一份力，跟随您的步伐！"你依旧睡眼惺忪地盯着，促使 ${himA} 直接说到 ${hisA} 的要点。"我可以调整自己的外表，以便更好地融入您的社会，${properTitle()}——让我来演示一下。"${HeA} 专注地集中了一会儿，然后`);
 		switch (V.assistant.appearance) {
@@ -1035,9 +1035,9 @@ App.Events.assistantFS = class assistantFS extends App.Events.BaseEvent {
 				} else if (arcInfo.fsActive('FSRestart')) {
 					r.push(`施放避孕咒语； ${hisA} 的阴道消失了。`);
 				} else if (arcInfo.fsActive('FSBodyPurist')) {
-					r.push(`casts a purifying spell; 起初什么也没发生。 ${hisA} robes, above ${hisA} lower belly, steadily becomes transparent. Moments later, ${hisA} 皮肤也加入其中，露出藏在里面的一个未启动的震动蛋 ${hisA} 小穴。 ${V.assistant.name} 尴尬地尖叫一声，匆匆跑出画面。`);
+					r.push(`施放了一个净化咒语；起初什么也没发生。${hisA}的长袍，覆盖在${hisA}的下腹部，逐渐变得透明。片刻之后，${hisA}的皮肤也加入了其中，露出藏在里面的未启动的震动蛋${hisA}的小穴。${V.assistant.name}尴尬地尖叫一声，匆匆跑出画面。`);
 				} else if (arcInfo.fsActive('FSTransformationFetishist')) {
-					r.push(`casts a spell to inflate ${hisA} breasts; they rapidly swell, along with ${hisA} ass, belly, thighs and lips until ${heA} 看起来像个充气过度的充气娃娃。 ${HeA} 费力地抬起一条橡胶般的手臂去 ${hisA} O形嘴唇，然后放弃并弹回原位; ${heA} 真的是个充气性爱娃娃！`);
+					r.push(`施放了一个让${hisA}的胸部膨胀的咒语；它们迅速膨胀，连同${hisA}的臀部、腹部、大腿和嘴唇一起膨胀，直到${heA}看起来像一个过度充气的充气娃娃。${HeA}费力地抬起一条橡胶般的手臂去${hisA}O形的嘴唇，然后放弃并弹回原位；${heA}真的就是一个充气性爱娃娃！`);
 				} else if (arcInfo.fsActive('FSYouthPreferentialist')) {
 					r.push(`施放法术让自己显得更年轻；`);
 					if (V.minimumSlaveAge === 3) {
@@ -1088,9 +1088,9 @@ App.Events.assistantFS = class assistantFS extends App.Events.BaseEvent {
 				} else if (arcInfo.fsActive('FSAntebellumRevivalist')) {
 					r.push(`施放法术让${himselfA}显得像南方人；${heA}成功变成了战前南方贵族的夸张漫画形象。`);
 				} else if (arcInfo.fsActive('FSSupremacist')) {
-					r.push(`casts a spell to look more ${V.arcologies[0].FSSupremacistRace}; ${heA} 做得太过头了，结果看起来像夸张过度的 ${V.arcologies[0].FSSupremacistRace} stereotype.`);
+					r.push(`施放了一个让${V.arcologies[0].FSSupremacistRace}看起来更…的咒语；${heA}做得太过头了，结果看起来像夸张过度的${V.arcologies[0].FSSupremacistRace}刻板印象。`);
 				} else if (arcInfo.fsActive('FSSubjugationist')) {
-					r.push(`casts a spell to look more ${V.arcologies[0].FSSubjugationistRace}; ${heA} 做得太过火了，结果看起来像是过度夸张的 ${V.arcologies[0].FSSubjugationistRace} stereotype.`);
+					r.push(`施放了一个让${V.arcologies[0].FSSubjugationistRace}看起来更…的咒语；${heA}做得太过火了，结果看起来像是过度夸张的${V.arcologies[0].FSSubjugationistRace}刻板印象。`);
 				}
 				break;
 			case "ERROR_1606_APPEARANCE_FILE_CORRUPT":
@@ -1236,59 +1236,59 @@ App.Events.assistantFS = class assistantFS extends App.Events.BaseEvent {
 			if (arcInfo.fsActive('FSPaternalist')) {
 				V.assistant.fsAppearance = "paternalist";
 			} else if (arcInfo.fsActive('FSRepopulationFocus')) {
-				V.assistant.fsAppearance = "repopulation focus";
+				V.assistant.fsAppearance = "人口增长重点";
 			} else if (arcInfo.fsActive('FSRestart')) {
 				V.assistant.fsAppearance = "eugenics";
 			} else if (arcInfo.fsActive('FSGenderRadicalist')) {
-				V.assistant.fsAppearance = "gender radicalist";
+				V.assistant.fsAppearance = "性别激进分子";
 			} else if (arcInfo.fsActive('FSGenderFundamentalist')) {
-				V.assistant.fsAppearance = "gender fundamentalist";
+				V.assistant.fsAppearance = "性别原教旨主义者";
 			} else if (arcInfo.fsActive('FSDegradationist')) {
 				V.assistant.fsAppearance = "degradationist";
 			} else if (arcInfo.fsActive('FSBodyPurist')) {
-				V.assistant.fsAppearance = "body purist";
+				V.assistant.fsAppearance = "身体纯粹主义者";
 			} else if (arcInfo.fsActive('FSTransformationFetishist')) {
-				V.assistant.fsAppearance = "transformation fetishist";
+				V.assistant.fsAppearance = "变形癖好者";
 			} else if (arcInfo.fsActive('FSYouthPreferentialist')) {
-				V.assistant.fsAppearance = "youth preferentialist";
+				V.assistant.fsAppearance = "青年优先主义者";
 			} else if (arcInfo.fsActive('FSMaturityPreferentialist')) {
-				V.assistant.fsAppearance = "maturity preferentialist";
+				V.assistant.fsAppearance = "成熟优先主义者";
 			} else if (arcInfo.fsActive('FSSlimnessEnthusiast')) {
-				V.assistant.fsAppearance = "slimness enthusiast";
+				V.assistant.fsAppearance = "苗条爱好者";
 			} else if (arcInfo.fsActive('FSAssetExpansionist')) {
-				V.assistant.fsAppearance = "asset expansionist";
+				V.assistant.fsAppearance = "资产扩张主义者";
 			} else if (arcInfo.fsActive('FSHedonisticDecadence')) {
-				V.assistant.fsAppearance = "hedonistic decadence";
+				V.assistant.fsAppearance = "享乐主义的堕落";
 			} else if (arcInfo.fsActive('FSPastoralist')) {
 				V.assistant.fsAppearance = "pastoralist";
 			} else if (arcInfo.fsActive('FSPhysicalIdealist')) {
-				V.assistant.fsAppearance = "physical idealist";
+				V.assistant.fsAppearance = "身体理想主义者";
 			} else if (arcInfo.fsActive('FSIntellectualDependency')) {
-				V.assistant.fsAppearance = "intellectual dependency";
+				V.assistant.fsAppearance = "智识依赖者";
 			} else if (arcInfo.fsActive('FSSlaveProfessionalism')) {
-				V.assistant.fsAppearance = "slave professionalism";
+				V.assistant.fsAppearance = "奴隶专业性";
 			} else if (arcInfo.fsActive('FSPetiteAdmiration')) {
-				V.assistant.fsAppearance = "petite admiration";
+				V.assistant.fsAppearance = "小人物崇拜者";
 			} else if (arcInfo.fsActive('FSStatuesqueGlorification')) {
-				V.assistant.fsAppearance = "statuesque glorification";
+				V.assistant.fsAppearance = "雕像式崇拜者";
 			} else if (arcInfo.fsActive('FSChattelReligionist')) {
-				V.assistant.fsAppearance = "chattel religionist";
+				V.assistant.fsAppearance = "财产宗教信徒";
 			} else if (arcInfo.fsActive('FSRomanRevivalist')) {
-				V.assistant.fsAppearance = "roman revivalist";
+				V.assistant.fsAppearance = "罗马复兴者";
 			} else if (arcInfo.fsActive('FSNeoImperialist')) {
 				V.assistant.fsAppearance = "neoimperialist";
 			} else if (arcInfo.fsActive('FSAztecRevivalist')) {
-				V.assistant.fsAppearance = "aztec revivalist";
+				V.assistant.fsAppearance = "阿兹特克复兴者";
 			} else if (arcInfo.fsActive('FSEgyptianRevivalist')) {
-				V.assistant.fsAppearance = "egyptian revivalist";
+				V.assistant.fsAppearance = "埃及复兴者";
 			} else if (arcInfo.fsActive('FSEdoRevivalist')) {
-				V.assistant.fsAppearance = "edo revivalist";
+				V.assistant.fsAppearance = "江户复兴派";
 			} else if (arcInfo.fsActive('FSArabianRevivalist')) {
-				V.assistant.fsAppearance = "arabian revivalist";
+				V.assistant.fsAppearance = "阿拉伯复兴者";
 			} else if (arcInfo.fsActive('FSChineseRevivalist')) {
-				V.assistant.fsAppearance = "chinese revivalist";
+				V.assistant.fsAppearance = "中国复兴派";
 			} else if (arcInfo.fsActive('FSAntebellumRevivalist')) {
-				V.assistant.fsAppearance = "antebellum revivalist";
+				V.assistant.fsAppearance = "战前复兴派";
 			} else if (arcInfo.fsActive('FSSupremacist')) {
 				V.assistant.fsAppearance = "supremacist";
 			} else if (arcInfo.fsActive('FSSubjugationist')) {

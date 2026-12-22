@@ -35,11 +35,11 @@ App.Corporate.Division.Working = class extends App.Corporate.Division.Base {
 	get nounSlaveFromMarket() { return this._const.slaveWorkDescription.market; }
 
 	messageSlaveCount() {
-		return App.Corporate.Shared.MessageProcessedSlaves(this, `has to replace`, 'red');
+		return App.Corporate.Shared.MessageProcessedSlaves(this, `必须替换`, 'red');
 	}
 
 	messageSlaveOutput() {
-		/* TODO: originally some divisions had a slight description for what the work was; ie, "the escorts generate" */
+		/* TODO: originally some divisions had a slight description for what the work was; ie, "护卫生成" */
 		return `该部门平均每名奴隶产生<span class="yellowgreen">${cashFormat(this.slaveRevenue)}</span>。`;
 	}
 

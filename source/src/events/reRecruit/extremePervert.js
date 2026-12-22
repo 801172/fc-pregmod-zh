@@ -10,13 +10,13 @@ App.Events.recExtremePervert = class recExtremePervert extends App.Events.BaseEv
 	}
 
 	get eventName() {
-		return "Extreme Pervert";
+		return "极端变态";
 	}
 
 	execute(node) {
 		const slave = makeSlave();
 		const {He, he, his, him, himself, woman} = getPronouns(slave);
-		const {himselfA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {himselfA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		let r = [];
 
 		r.push(`${capFirstChar(V.assistant.name)}提醒你，有一名恳求者来到了顶层公寓门口。源源不断的抱有希望的人出现在你门前，而${V.assistant.name}通过筛选他们，使${himselfA}变得不可或缺。少数几类总会被放行的申请者之一，是出于某种原因愿意沦为奴隶的人；站在你面前的这个古怪家伙正是这样一个${woman}。`);
@@ -35,7 +35,7 @@ App.Events.recExtremePervert = class recExtremePervert extends App.Events.BaseEv
 		const contractCost = 1000;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}

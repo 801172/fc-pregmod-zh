@@ -1,3 +1,9 @@
+const INFLATION_CN = {
+	food: "食物", milk: "牛奶", cum: "精液", water: "水", air: "空气",
+	aphrodisiacs: "催情药", curatives: "治疗药物", semen: "精液", slime: "黏液"
+};
+function inflationTypeCn(v) { return INFLATION_CN[v] || v; }
+
 // cSpell:ignore RA-Exmt, Anaph, Relx, Chas
 
 App.UI.SlaveSummaryRenderers = function() {
@@ -45,71 +51,71 @@ App.UI.SlaveSummaryRenderers = function() {
 			const styles = "strong";
 			switch (slave.rules.living) {
 				case "luxurious":
-					makeSpan(c, "LS:Lux", styles);
+					makeSpan(c, "生活:奢华", styles);
 					break;
 				case "normal":
-					makeSpan(c, "LS:Nor", styles);
+					makeSpan(c, "生活:普通", styles);
 					break;
 				default:
-					makeSpan(c, "LS:Spa", styles);
+					makeSpan(c, "生活:简朴", styles);
 					break;
 			}
 			if (canTalk(slave, false)) {
 				switch (slave.rules.speech) {
 					case "permissive":
-						makeSpan(c, "SpR:P", styles);
+						makeSpan(c, "言语:自由", styles);
 						break;
 					case "accent elimination":
-						makeSpan(c, "SpR:NoAcc", styles);
+						makeSpan(c, "言语:无口音", styles);
 						break;
 					case "language lessons":
-						makeSpan(c, "SpR:LL", styles);
+						makeSpan(c, "言语:语言课", styles);
 						break;
 					default:
-						makeSpan(c, "SpR:R", styles);
+						makeSpan(c, "言语:严格", styles);
 						break;
 				}
 			}
 			switch (slave.rules.relationship) {
 				case "permissive":
-					makeSpan(c, "ReR:P", styles);
+					makeSpan(c, "关系:自由", styles);
 					break;
 				case "just friends":
-					makeSpan(c, "ReR:Fr", styles);
+					makeSpan(c, "关系:友人", styles);
 					break;
 				default:
-					makeSpan(c, "ReR:R", styles);
+					makeSpan(c, "关系:严格", styles);
 					break;
 			}
 			switch (slave.rules.punishment) {
 				case "confinement":
-					makeSpan(c, "Pun:Conf", styles);
+					makeSpan(c, "惩:禁闭", styles);
 					break;
 				case "whipping":
-					makeSpan(c, "Pun:Whip", styles);
+					makeSpan(c, "惩:鞭打", styles);
 					break;
 				case "chastity":
-					makeSpan(c, "Pun:Chas", styles);
+					makeSpan(c, "惩:贞操", styles);
 					break;
 				default:
-					makeSpan(c, "Pun:Situ", styles);
+					makeSpan(c, "惩:视情况", styles);
 					break;
 			}
 			switch (slave.rules.reward) {
 				case "relaxation":
-					makeSpan(c, "Rew:Relx", styles);
+					makeSpan(c, "奖:放松", styles);
 					break;
 				case "drugs":
-					makeSpan(c, "Rew:Drug", styles);
+					makeSpan(c, "奖:药物", styles);
 					break;
 				case "orgasm":
-					makeSpan(c, "Rew:Orga", styles);
+					makeSpan(c, "奖:高潮", styles);
 					break;
 				default:
-					makeSpan(c, "Rew:Situ", styles);
+					makeSpan(c, "奖:视情况", styles);
 					break;
 			}
-			makeSpan(c, "MaR:" + App.Utils.releaseSummaryShort(slave), styles);
+			makeSpan(c, "奖惩:" + App.Utils.releaseSummaryShort(slave), styles);
 		},
 
 		/**
@@ -224,7 +230,7 @@ App.UI.SlaveSummaryRenderers = function() {
 
 			styles = ["mediumseagreen", "strong"];
 			if (slave.bellyImplant > -1) {
-				makeSpan(c, "Belly Imp", styles);
+				makeSpan(c, "腹部隆起", styles);
 			} else if (((slave.preg <= -2) || (slave.ovaries === 0)) && (slave.vagina !== -1)) {
 				makeSpan(c, "Barr", styles);
 			} else if (slave.pubertyXX === 0 && (slave.ovaries === 1 || slave.mpreg === 1)) {
@@ -240,7 +246,7 @@ App.UI.SlaveSummaryRenderers = function() {
 			} else if (V.menstruation === 1 && isMenstruating(slave)) {
 				makeSpan(c, "Men", styles);
 			} else if (V.menstruation === 1 && fertKnown(slave) && (slave.ovaries === 1 || slave.mpreg === 1) && slave.fertLate < 0 && !slave.pregKnown) {
-				makeSpan(c, "Preg?", styles);
+				makeSpan(c, "怀孕？", styles);
 			} else if (V.menstruation === 1 && fertKnown(slave) && slave.fertPeak > 0 && (slave.preg === 0 || (slave.preg > 0 && slave.pregKnown === 0)) && (slave.ovaries === 1 || slave.mpreg === 1)) {
 				makeSpan(c, "Safe", styles);
 			} else if (V.menstruation === 1 && V.menstruationKnown === 0 && slave.fertPeak <= 0 && (slave.preg === 0 || (slave.preg > 0 && slave.pregKnown === 0)) && (slave.ovaries === 1 || slave.mpreg === 1)) {
@@ -252,9 +258,9 @@ App.UI.SlaveSummaryRenderers = function() {
 			} else if (slave.preg === 0 && (slave.ovaries === 1 || slave.mpreg === 1)) {
 				makeSpan(c, "Fert+", styles);
 			} else if (slave.pregKnown === 1 && slave.pregWeek === 1) {
-				makeSpan(c, "Preg?", styles);
+				makeSpan(c, "怀孕？", styles);
 			} else if (slave.pregKnown === 1 && (slave.preg >= 36) && (slave.broodmother > 0)) {
-				makeSpan(c, "Perm preg", styles);
+				makeSpan(c, "永久怀孕", styles);
 			} else if (slave.pregKnown === 1) {
 				if (V.pregnancyKnown === 1 && !pregnancyScanned(slave)) {
 					makeSpan(c, "Preg", styles);
@@ -263,10 +269,10 @@ App.UI.SlaveSummaryRenderers = function() {
 				}
 			}
 			if (isInduced(slave)) {
-				makeSpan(c, "Early Labor", ["orange", "strong"]);
+				makeSpan(c, "早产", ["orange", "strong"]);
 			}
 			if (slave.pubertyXY === 0 && slave.balls > 0) {
-				makeSpan(c, "Prepub balls", "strong");
+				makeSpan(c, "青春期睾丸", "strong");
 			}
 			if (slave.balls > 0 && slave.vasectomy === 1) {
 				makeSpan(c, "Vasect", "strong");
@@ -276,13 +282,13 @@ App.UI.SlaveSummaryRenderers = function() {
 				makeSpan(c, `（HPreg ${slave.pregWeek} 周${slave.pregWeek === 1 ? '' : 's'}）`, styles);
 			}
 			if (slave.inflation === 3) {
-				makeSpan(c, `8 ltr ${slave.inflationType}`, styles);
+				makeSpan(c, `8 升 ${inflationTypeCn(slave.inflationType)}`, styles);
 			} else if (slave.inflation === 2) {
-				makeSpan(c, `4 ltr ${slave.inflationType}`, styles);
+				makeSpan(c, `4 升 ${inflationTypeCn(slave.inflationType)}`, styles);
 			} else if (slave.inflation === 1) {
-				makeSpan(c, `2 ltr ${slave.inflationType}`, styles);
+				makeSpan(c, `2 升 ${inflationTypeCn(slave.inflationType)}`, styles);
 			} else if (slave.bellyFluid > 0) {
-				makeSpan(c, `${slave.bellyFluid}毫升 ${slave.inflationType}`, styles);
+				makeSpan(c, `${slave.bellyFluid}毫升 ${inflationTypeCn(slave.inflationType)}`, styles);
 			}
 		},
 		/**
@@ -342,7 +348,7 @@ App.UI.SlaveSummaryRenderers = function() {
 					b.attraction(slave, c);
 				}
 			}
-			if (slave.piercing.genitals.smart || dildoVibeLevel(slave) > 1 || slave.dickAccessory === "smart bullet vibrator") {
+			if (slave.piercing.genitals.smart || dildoVibeLevel(slave) > 1 || slave.dickAccessory === "Smart bullet vibrator") {
 				b.smartPiercing(slave, c);
 			}
 			b.behaviorFlaw(slave, c);
@@ -410,7 +416,7 @@ App.UI.SlaveSummaryRenderers = function() {
 		 */
 		rulesets: function(slave, c) {
 			if (slave.useRulesAssistant === 0) {
-				helpers.makeSpan(c, "RA-Exmt", "lightgreen");
+				helpers.makeSpan(c, "规则豁免", "lightgreen");
 			}
 		},
 
@@ -456,9 +462,9 @@ App.UI.SlaveSummaryRenderers = function() {
 			const style1 = ["pink", "strong"];
 			const style2 = ["coral", "strong"];
 			// Beauty
-			makeSpan(c, "Beauty[" + Beauty(slave) + "].", style1);
+			makeSpan(c, "美貌[" + Beauty(slave) + "].", style1);
 			// FResult
-			makeSpan(c, "Sex Score[" + FResult(slave) + "].", style2);
+			makeSpan(c, "性评分[" + FResult(slave) + "].", style2);
 		},
 
 		/**
@@ -513,7 +519,7 @@ App.UI.SlaveSummaryRenderers = function() {
 			}
 			if (dickDesc) {
 				if (slave.dick === 0 && slave.scrotum === 0) {
-					dickDesc = "Internal balls.";
+					dickDesc = "内部睾丸。";
 				}
 				helpers.makeSpan(c, dickDesc, "pink");
 			}
@@ -529,7 +535,7 @@ App.UI.SlaveSummaryRenderers = function() {
 				helpers.makeSpan(c, "赤裸、赤脚、怀孕。", "pink");
 			}
 			if (slave.anus === 0) {
-				helpers.makeSpan(c, "Anal virgin.", "lime");
+				helpers.makeSpan(c, "处女肛门。", "lime");
 			}
 			const holesDesc = App.Ratings.multiNumeric(data.long.body.genitalia.holes, [slave.vagina, slave.anus]);
 			if (holesDesc) {
@@ -546,7 +552,7 @@ App.UI.SlaveSummaryRenderers = function() {
 			helpers.makeMappedSpan(c, data.long.diet, slave.diet, "teal");
 			const sd = data.long.specialDiet[slave.dietCum + 3 * slave.dietMilk];
 			if (sd) {
-				helpers.addText(c, "Diet base: ");
+				helpers.addText(c, "饮食基础： ");
 				helpers.makeSpan(c, sd, "cyan");
 			}
 		},
@@ -563,59 +569,59 @@ App.UI.SlaveSummaryRenderers = function() {
 				makeSpan(c, `On ${slave.drugs}.`, "tan");
 			}
 			if (slave.curatives === 2) {
-				makeSpan(c, "On curatives.", "lightgreen");
+				makeSpan(c, "关于治疗药物。", "lightgreen");
 			} else if (slave.curatives === 1) {
-				makeSpan(c, "On preventatives.", "lightgreen");
+				makeSpan(c, "关于预防药物。", "lightgreen");
 			}
 			if (slave.aphrodisiacs > 0) {
 				makeSpan(c, `服用了 ${slave.aphrodisiacs > 1 ? 'extreme' : ''} 剂催情药。`, "lightblue");
 			} else if (slave.aphrodisiacs === -1) {
-				makeSpan(c, "On anaphrodisiacs.", "lightblue");
+				makeSpan(c, "关于抑制性药物。", "lightblue");
 			}
 			if (slave.addict !== 0) {
 				makeSpan(c, "Addict.", "cyan");
 			}
 			if (slave.hormones > 1) {
-				makeSpan(c, "Heavy female hormones.", "lightsalmon");
+				makeSpan(c, "高剂量女性荷尔蒙。", "lightsalmon");
 			} else if (slave.hormones > 0) {
-				makeSpan(c, "Female hormones.", "lightsalmon");
+				makeSpan(c, "女性荷尔蒙。", "lightsalmon");
 			} else if (slave.hormones < -1) {
-				makeSpan(c, "Heavy male hormones.", "lightsalmon");
+				makeSpan(c, "高剂量男性荷尔蒙。", "lightsalmon");
 			} else if (slave.hormones < 0) {
-				makeSpan(c, "Male hormones.", "lightsalmon");
+				makeSpan(c, "男性荷尔蒙。", "lightsalmon");
 			}
 			let styles = "mediumseagreen";
 			if (slave.bellyImplant > -1) {
-				makeSpan(c, "Belly Implant.", styles);
+				makeSpan(c, "腹部植入物。", styles);
 			} else if ((slave.preg <= -2) && (slave.ovaries === 1 || slave.mpreg === 1)) {
 				makeSpan(c, "Barren.", styles);
 			} else if ((slave.ovaries === 0 && slave.mpreg === 0) && (slave.vagina !== -1) && (slave.genes === "XX")) {
 				makeSpan(c, "Barren.", styles);
 			} else if (V.menstruation && !fertKnown(slave) && (slave.ovaries > 0 || slave.mpreg > 0) && slave.pubertyXX === 1 && slave.physicalAge <= V.fertilityAge) {
-				makeSpan(c, "Not ovulating yet.", styles);
+				makeSpan(c, "尚未排卵。", styles);
 			} else if (slave.pubertyXX === 0 && (slave.ovaries === 1 || slave.mpreg === 1)) {
-				makeSpan(c, "Not ovulating yet.", styles);
+				makeSpan(c, "尚未排卵。", styles);
 			} else if (slave.ovaryAge >= 47 && slave.preg <= 0 && (slave.ovaries === 1 || slave.mpreg === 1)) {
 				makeSpan(c, "Menopausal.", styles);
 			} else if (slave.pregWeek < 0) {
 				makeSpan(c, "Postpartum.", styles);
 				if (slave.contraceptives === 1) {
-					makeSpan(c, "On contraceptives.", styles);
+					makeSpan(c, "正在使用避孕措施。", styles);
 				}
 			} else if (slave.contraceptives === 1) {
-				makeSpan(c, "On contraceptives.", styles);
+				makeSpan(c, "正在使用避孕措施。", styles);
 			} else if (V.menstruation === 1 && isMenstruating(slave)) {
 				makeSpan(c, "Menstruating.", styles);
 			} else if (V.menstruation === 1 && fertKnown(slave) && (slave.ovaries === 1 || slave.mpreg === 1) && slave.fertLate < 0 && !slave.pregKnown) {
 				if (visiblyPregnant(slave)) {
-					makeSpan(c, "May be pregnant.");
+					makeSpan(c, "可能怀孕。");
 				} else {
 					makeSpan(c, `月经未至${slave.fertLate > -4 ? '' : 's'}次。`, styles);
 				}
 			} else if (V.menstruation === 1 && fertKnown(slave) && slave.fertPeak > 0 && (slave.preg === 0 || (slave.preg > 0 && slave.pregKnown === 0)) && (slave.ovaries === 1 || slave.mpreg === 1)) {
-				makeSpan(c, "Safe week.", styles);
+				makeSpan(c, "安全期。", styles);
 			} else if (V.menstruation === 1 && V.menstruationKnown === 0 && slave.fertPeak <= 0 && (slave.preg === 0 || (slave.preg > 0 && slave.pregKnown === 0)) && (slave.ovaries === 1 || slave.mpreg === 1)) {
-				makeSpan(c, "Risky week.", styles);
+				makeSpan(c, "危险期。", styles);
 			} else if (V.menstruation === 1 && !fertKnown(slave) && !slave.pregKnown && (slave.ovaries === 1 || slave.mpreg === 1)) {
 				makeSpan(c, "Fertile?", styles);
 			} else if (V.menstruation === 1 && V.menstruationKnown === 2 && !slave.pregKnown && (slave.ovaries === 1 || slave.mpreg === 1)) {
@@ -623,13 +629,13 @@ App.UI.SlaveSummaryRenderers = function() {
 			} else if ( (slave.preg === 0 || (slave.preg > 0 && slave.pregKnown === 0)) && (slave.ovaries === 1 || slave.mpreg === 1)) {
 				makeSpan(c, "Fertile.", styles);
 			} else if (slave.pregKnown === 1 && (slave.preg >= 36) && (slave.broodmother > 0)) {
-				makeSpan(c, "Permanently pregnant.", styles);
+				makeSpan(c, "永久怀孕。", styles);
 			} else if (slave.pregKnown === 1 && swd.litters.length > 1) {
 				let pregTxt = `同时怀孕：（${swd.litters.length}组）。`;
 				pregTxt += ` 最大：${swd.litters[0]} / 最小：${swd.litters[swd.litters.length - 1]} 周。`;
 				makeSpan(c, pregTxt, "lime");
 			} else if (slave.pregKnown === 1 && slave.pregWeek === 1) {
-				makeSpan(c, "May be pregnant.");
+				makeSpan(c, "可能怀孕。");
 			} else if (slave.pregKnown === 1) {
 				if (V.pregnancyKnown === 1 && !pregnancyScanned(slave)) {
 					makeSpan(c, `Pregnant.`);
@@ -728,7 +734,7 @@ App.UI.SlaveSummaryRenderers = function() {
 		hormoneBalance: function(slave, c) {
 			const colorClass = slave.hormoneBalance <= -21 ? "deepskyblue" : "pink";
 			const desc = App.Ratings.numeric(data.long.hormoneBalance, slave.hormoneBalance + 500);
-			helpers.makeSpan(c, desc + " hormone balance", colorClass, true, slave.hormoneBalance);
+			helpers.makeSpan(c, desc + "激素平衡", colorClass, true, slave.hormoneBalance);
 		},
 
 		/**
@@ -788,7 +794,7 @@ App.UI.SlaveSummaryRenderers = function() {
 					b.attraction(slave, c);
 				}
 			}
-			if (slave.piercing.genitals.smart || dildoVibeLevel(slave) > 1 || slave.dickAccessory === "smart bullet vibrator") {
+			if (slave.piercing.genitals.smart || dildoVibeLevel(slave) > 1 || slave.dickAccessory === "Smart bullet vibrator") {
 				b.smartPiercing(slave, c);
 			}
 			b.behaviorFlaw(slave, c);
@@ -820,13 +826,13 @@ App.UI.SlaveSummaryRenderers = function() {
 			function descStr(slave) {
 				switch (slave.nationality) {
 					case "a Cook Islander":
-						return `Cook Islander.`;
+						return `库克岛人。`;
 					case "a Liechtensteiner":
 						return `Liechtensteiner.`;
 					case "a New Zealander":
-						return `New Zealander.`;
+						return `新西兰人。`;
 					case "a Solomon Islander":
-						return `Solomon Islander.`;
+						return `所罗门群岛人。`;
 					case "Zimbabwean":
 						if (slave.race === "white") {
 							return `Rhodesian.`;
@@ -862,7 +868,7 @@ App.UI.SlaveSummaryRenderers = function() {
 		 */
 		rulesets: function(slave, c) {
 			if (slave.useRulesAssistant === 0) {
-				helpers.makeSpan(c, "RA-Exempt", "lightgreen");
+				helpers.makeSpan(c, "规则助手豁免", "lightgreen");
 			} else if ((slave.currentRules !== undefined) && (slave.currentRules.length > 0)) {
 				c.innerHTML = `Rules: ${V.defaultRules.filter(x => ruleApplied(slave, x)).map(x => x.name).join(", ")}`;
 			}
@@ -877,7 +883,7 @@ App.UI.SlaveSummaryRenderers = function() {
 			if (slave.origin !== "") {
 				const para = helpers.makeParagraph(c);
 				para.classList.add("gray");
-				para.textContent = pronounsForSlaveProp(slave, slave.origin);
+				para.textContent = pronounsForSlaveProp(slave, originCn(slave.origin));
 			}
 		},
 
@@ -985,7 +991,7 @@ App.UI.SlaveSummary = function() {
 
 	function settingsChanged(newState = V) {
 		if (!V.UI) {
-			// When loading "Alpha Disclaimer" the state is not initialized yet.
+			// When loading "Alpha免责声明" the state is not initialized yet.
 			return;
 		}
 		try {
@@ -1058,7 +1064,7 @@ App.UI.SlaveSummary = function() {
 	 * @param {InstanceType<App.UI.OptionsGroup>} optionsGroup
 	 */
 	function addOptions(optionsGroup) {
-		// SAH is "Summarized, Abbreviated, Hidden"
+		// SAH is "总结、缩写、隐藏"
 		const SAHOptions = {
 			"Summarized": 2,
 			"Abbreviated": 1,
@@ -1076,28 +1082,28 @@ App.UI.SlaveSummary = function() {
 			appendOption(name, desc, SAHOptions);
 		}
 
-		appendSAHOption("devotion", "Mental stats are");
+		appendSAHOption("devotion", "精神状态是");
 		appendSAHOption("beauty", "美貌与性评分属性为");
-		appendSAHOption("mental", "Mental attributes are");
-		appendSAHOption("rules", "Rules are");
-		appendSAHOption("health", "Health is");
-		appendSAHOption("diet", "Diet and weight are");
+		appendSAHOption("mental", "精神属性是");
+		appendSAHOption("rules", "规则是");
+		appendSAHOption("health", "健康是");
+		appendSAHOption("diet", "饮食和体重是");
 		appendSAHOption("drugs", "毒品与成瘾是");
-		appendSAHOption("hormoneBalance", "Hormone balance is");
-		appendSAHOption("genitalia", "Genitalia are");
-		appendSAHOption("physicals", "Physical traits are");
-		appendSAHOption("skills", "Skills are");
-		appendSAHOption("nationality", "Nationality is");
-		appendSAHOption("race", "Race is");
+		appendSAHOption("hormoneBalance", "荷尔蒙平衡是");
+		appendSAHOption("genitalia", "生殖器是");
+		appendSAHOption("physicals", "身体特征是");
+		appendSAHOption("skills", "技能是");
+		appendSAHOption("nationality", "国籍是");
+		appendSAHOption("race", "种族是");
 		appendOption("rulesets", "规则助手规则集是", {
 			"Summarized": 2,
 			"Abbreviated": 1
 		});
-		appendOption("clothes", "Clothes are", {
+		appendOption("clothes", "衣服是", {
 			"Summarized": 2,
 			"Hidden": 0
 		});
-		appendOption("origins", "Origins are", {
+		appendOption("origins", "起源是", {
 			"Summarized": 2,
 			"Hidden": 0
 		});

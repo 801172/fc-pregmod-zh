@@ -10,11 +10,11 @@ App.Events.recetsDesperateBroodmother = class recetsDesperateBroodmother extends
 	}
 
 	get eventName() {
-		return `Desperate Broodmother`;
+		return `绝望的母性`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		const contractCost = 1000;
 		const pram = {
 			minAge: V.fertilityAge + 4, maxAge: (V.pedoMode === 1 ? 18 : 24), disableDisability: 1, ageOverridesPedoMode: 1
@@ -178,11 +178,11 @@ App.Events.recetsDesperateBroodmother = class recetsDesperateBroodmother extends
 			He2,
 			him2, his2, girl2
 		} = getPronouns(child).appendSuffix("2");
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		let r = [];
 
-		App.Events.addParagraph(node, [`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`]);
+		App.Events.addParagraph(node, [`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`]);
 
 		App.Events.addParagraph(node, r);
 		r = [];
@@ -219,9 +219,9 @@ App.Events.recetsDesperateBroodmother = class recetsDesperateBroodmother extends
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave the mother`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`奴役母亲`, enslave, `这将花费${cashFormat(contractCost)}`));
 			if (V.minimumSlaveAge <= 3 && V.cash >= (contractCost * 2)) {
-				choices.push(new App.Events.Result(`Accept ${his} offer`, both, `这将花费${cashFormat(2 * contractCost)}`));
+				choices.push(new App.Events.Result(`接受${his}的提议`, both, `这将花费${cashFormat(2 * contractCost)}`));
 			}
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));

@@ -834,7 +834,7 @@ App.Interact.fFeet = function(slave) {
 			} else if (V.PC.balls >= 5) {
 				r.push(`而且 ${legsAdj} ${legs} 着你大量的精液`);
 			}
-			r.push(r.pop() + `, and ${he} moans softly in pleasure as ${he} feels your hot semen run down ${his} ${hasBothLegs(slave) ? `soles` : `sole`}.`);
+			r.push(r.pop() + `，${he}愉悦地轻声呻吟，${he}感到你滚烫的精液顺着${his} ${hasBothLegs(slave) ? 流下`soles` : `sole`}.`);
 		}
 	}
 
@@ -933,7 +933,7 @@ App.Interact.fFeet = function(slave) {
 					if (slave.chastityPenis === 1) {
 						r.push(`${his} 的阴茎即使在没有刺激的笼子里仍在射精，`);
 					} else {
-						r.push(`furiously ${he} 正在自慰，`);
+						r.push(`狂热地 ${he} 正在自慰，`);
 					}
 					r.push(`${he}再开心不过了。`);
 				} else {

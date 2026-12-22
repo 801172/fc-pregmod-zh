@@ -321,7 +321,7 @@ App.Art.GenAI.Ill.BreastsPromptPart = class BreastsPromptPart extends App.Art.Ge
 					nippleDescriptors.push(`${nipples} nipples`);
 					break;
 				case "inverted":
-				case "partially inverted":
+				case "inverted":
 					nippleDescriptors.push("inverted nipples");
 					break;
 				case "fuckable":

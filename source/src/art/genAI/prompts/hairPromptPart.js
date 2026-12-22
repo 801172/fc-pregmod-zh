@@ -15,18 +15,18 @@ App.Art.GenAI.HairPromptPart = class HairPromptPart extends App.Art.GenAI.Prompt
 		let hairLength = '';
 		if (heightVhLength > 0.9) {
 			if (this.helper.isPony()) {
-				hairLength = `absurdly long`;
+				hairLength = `异常长`;
 			} else {
-				hairLength = `(very long:1.2)`;
+				hairLength = `(非常长:1.2)`;
 			}
 		} else if (heightVhLength > 0.7) {
 			if (this.helper.isPony()) {
-				hairLength = `extremely long`;
+				hairLength = `极其长`;
 			} else {
-				hairLength = `(very long:1.1)`;
+				hairLength = `(非常长:1.1)`;
 			}
 		} else if (heightVhLength >= 0.4) {
-			hairLength = `very long`;
+			hairLength = `非常长`;
 		} else if (heightVhLength >= 0.2) {
 			hairLength = `long`;
 		} else if (this.slave.hLength >= 15) {
@@ -38,9 +38,9 @@ App.Art.GenAI.HairPromptPart = class HairPromptPart extends App.Art.GenAI.Prompt
 		if (stylePostfix) {
 			parts.push(`${hairLength} ${this.slave.hColor} hair ${styleStr}`);
 		} else if (this.helper.isXLBased()) {
-			parts.push(`${hairLength} ${this.slave.hStyle} hair, ${this.slave.hColor} hair`);
+			parts.push(`${hairLength} ${this.slave.hStyle}头发，${this.slave.hColor}头发`);
 		} else {
-			parts.push(`${this.slave.hStyle} hair, ${hairLength} ${this.slave.hColor} hair`);
+			parts.push(`${this.slave.hStyle}头发，${hairLength} ${this.slave.hColor}头发`);
 		}
 
 		return parts;
@@ -51,7 +51,7 @@ App.Art.GenAI.HairPromptPart = class HairPromptPart extends App.Art.GenAI.Prompt
 	 */
 	negative() {
 		if (this.slave.hStyle === "bald" || this.slave.hStyle === "shaved" || this.slave.hLength === 0) {
-			return [`hair, long hair, short hair`];
+			return [`头发，长发，短发`];
 		}
 		return [];
 	}

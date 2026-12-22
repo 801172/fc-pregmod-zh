@@ -8,7 +8,7 @@ App.Events.PCoupAftermath = class PCoupAftermath extends App.Events.BaseEvent {
 			HeR,
 			heR, himR,
 		} = getPronouns({pronoun: (V.rival.gender === 2) ? App.Data.Pronouns.Kind.male : App.Data.Pronouns.Kind.female}).appendSuffix("R");
-		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		const rivalArc = V.rival.state === 2 ? V.arcologies.find(arc => arc.rival === 1) : null;
 		V.fcnn.push("...证据还表明，自由之女组织也曾计划对……发动恐怖袭击...");
@@ -16,16 +16,16 @@ App.Events.PCoupAftermath = class PCoupAftermath extends App.Events.BaseEvent {
 		if (V.mercenaries > 3) {
 			r.push(`你的 ${V.mercenariesTitle}`);
 		} else if (V.mercenaries > 0) {
-			r.push(`Your mercenaries`);
+			r.push(`你的雇佣兵`);
 		} else if (V.arcologyUpgrade.drones > 0) {
-			r.push(`Your security drones`);
+			r.push(`你的安保无人机`);
 		} else {
-			r.push(`Private security teams`);
+			r.push(`私人安保团队`);
 		}
-		r.push(`执行处理袭击中丧生的‘女儿’组织成员尸体的可怕任务。他们剥下任何可能有助于清理未遂政变后局面的东西——通讯设备、掌上电脑、计算机，甚至手写笔记。原始情报被扫描并转交给${V.assistant.name}。其中大部分都是垃圾。`);
+		r.push(`执行处理袭击中丧生的‘女儿’组织成员尸体的可怕任务。他们撕开尸体，剥下任何可能有助于清理未遂政变后局面的东西——通讯设备、掌上电脑、计算机，甚至手写笔记。他们用沾满血污的手指翻动尸体的内脏，将那些残破的器官从腹腔中扯出，丢进焚化炉中。原始情报被扫描并转交给${V.assistant.name}。其中大部分都是垃圾。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`其中一些并非如此。有证据表明来自${V.rival.state < 2 ? "nearby Free City" : "neighboring arcology"}的付款流向“女儿们”的领导层。${capFirstChar(V.assistant.name)}沉默了很长时间，交叉核对记录以拼凑出完整情况，尽管你的敌人试图掩盖这些交易。最后，${V.assistant.name}完成了核对并展示出一张图片，几乎占满了你桌面的整个表面以增强效果。`);
+		r.push(`其中一些并非如此。有证据表明来自${V.rival.state < 2 ? "nearby Free City" : "neighboring arcology"}的付款流向“女儿们”的领导层。${capFirstChar(V.assistant.name)}沉默了很长时间，交叉核对记录，拼凑出完整的画面，尽管你的敌人试图掩盖这些交易。最终，${V.assistant.name}完成了核对，展示出一张图片，几乎占满了你桌面的整个表面，以增强视觉冲击力。`);
 		if (V.assistant.personality > 0) {
 			r.push(`"这个，"${heA}满意地说，"就是`);
 			if (V.rival.gender === 2) {
@@ -35,7 +35,7 @@ App.Events.PCoupAftermath = class PCoupAftermath extends App.Events.BaseEvent {
 			} else {
 				r.push(`cunt`);
 			}
-			r.push(`you want, ${properTitle()}."`);
+			r.push(`你想要，${properTitle()}。"`);
 		} else {
 			r.push(`"这个，"${heA} 不带感情地说，"就是罪魁祸首，${properTitle()}。"`);
 		}
@@ -83,7 +83,7 @@ App.Events.PCoupAftermath = class PCoupAftermath extends App.Events.BaseEvent {
 			const frag = new DocumentFragment();
 			let r = [];
 			unlock();
-			r.push(`你的拱城所有者同僚对你的信函非常乐于接受，这也理所当然。你击败“女儿们”一事对奴隶主公开讨论奴隶起义的意愿产生了重大影响，任何被证实资助反奴隶制暴力的拱城所有者，即使是被迫的，也会遭到排斥。几乎不需要什么催促，${heR}就转来了一笔<span class="cash inc">巨额赔偿金。</span>这远不足以导致破产，但足以在你们再次发生冲突时给你带来巨大优势。`);
+			r.push(`你的拱城所有者同僚对你的信函非常乐意接受，这也在情理之中。你击败“女儿们”一事，使得奴隶主们在公开场合讨论奴隶起义的意愿大受打击。任何被证实资助反奴隶制暴力的拱城所有者，哪怕只是被迫的，也会遭到彻底的羞辱与排斥。几乎不需要任何催促，${heR}就主动转来了一个<span class="cash inc">庞大的赔偿金。</span>这笔钱虽不足以让他们破产，但在你们再次发生冲突时，却足以让你占据压倒性的优势。`);
 			cashX(100000, "war");
 			V.maximumRep += 7500;
 			App.Events.addParagraph(frag, r);

@@ -13,7 +13,7 @@ App.SlaveAssignment.nonAssignmentRelease = function(slave) {
 	if (subSlaves && subSlaves.length > 0 && isSlaveAvailable(slave)) { // Check if slave is actually available.
 		// if a slave has been assigned a specific personal subslave, or several, go to them first for relief
 		// there is no check for release rules in this case...permission is implicit in the assignment (saServeYourOtherSlaves also does not check)
-		const whom = subSlaves.length > 1 ? "several slaves" : getSlave(subSlaves[0]).slaveName;
+		const whom = subSlaves.length > 1 ? "几名奴隶" : getSlave(subSlaves[0]).slaveName;
 		r.push(`<span class="devotion inc">很高兴</span>你把${whom}分配给${him}供${his}个人使用，并且<span class="trust inc">享受</span>被服侍的感觉。`);
 		// note rapid trust increase...power is dangerous if the target isn't devoted yet!
 		if (subSlaves.length > 1) {
@@ -30,14 +30,14 @@ App.SlaveAssignment.nonAssignmentRelease = function(slave) {
 		slave.need = 0;
 	} else if (!App.Utils.hasNonassignmentSex(slave) && release.masturbation === 0) {
 		if (release.master === 1) {
-			const toYou = assignmentVisible(slave) ? `to you` : `up to the penthouse`;
+			const toYou = assignmentVisible(slave) ? `对你` : `到顶层公寓`;
 			if (slave.devotion <= 20 && slave.trust >= -20) {
 				if ([Job.HOUSE, Job.QUARTER].includes(slave.assignment)) {
 					r.push(`拒绝将${himself}献给你`);
 				} else {
 					r.push(`拒绝来到${toYou}`);
 				}
-				r.push(`for sexual release,`);
+				r.push(`为了性释放，`);
 				if (slave.assignment === Job.SPA) {
 					r.push(`或者与您共浴，`);
 				}
@@ -160,10 +160,10 @@ App.SlaveAssignment.nonAssignmentRelease = function(slave) {
 		}
 		r.push(App.EndWeek.Rules.masturbationDrugEffects(slave));
 	} else { /* hasNonassignmentSex is true */
-		const whom = (release.slaves === 1) ? "other slaves" : `${his} family`;
+		const whom = (release.slaves === 1) ? "其他奴隶" : `${his} family`;
 		if (!App.Utils.hasFamilySex(slave) && release.slaves === 0) {
 			/* no family and no other slaves, so release comes from her partner */
-			r.push(`finds frequent sexual release with ${his} ${relationshipTerm(slave)} <span class="relationship">${getSlave(slave.relationshipTarget).slaveName}</span> which ${he} is <span class="trust inc">thankful for.</span>`);
+			r.push(`与${his} ${relationshipTerm(slave)} <span class="relationship">${getSlave(slave.relationshipTarget).slaveName}</span>频繁获得性释放，${he}对此<span class="trust inc">心怀感激。</span>`);
 			r.push(App.EndWeek.Rules.partnerDrugEffects(slave));
 			slave.trust++;
 			slave.need -= 20; /* TODO: probably should be based on BOTH slaves' need, leaving the less needy partner slightly frustrated */
@@ -190,7 +190,7 @@ App.SlaveAssignment.nonAssignmentRelease = function(slave) {
 					} else {
 						r.push(`<span class="trust dec">严厉惩罚</span>`);
 					}
-					r.push(`for illicit masturbation.`);
+					r.push(`为了非法手淫。`);
 					slave.trust -= 2;
 					slave.need -= 10;
 				}

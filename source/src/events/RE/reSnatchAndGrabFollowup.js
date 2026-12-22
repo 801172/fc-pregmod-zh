@@ -9,7 +9,7 @@ App.Events.RESnatchAndGrabFollowup = class RESnatchAndGrabFollowup extends App.E
 
 	actorPrerequisites() {
 		return [[
-			(s) => s.origin === "$He是你手下佣兵突袭非法实验室后分给你的份额。",
+			(s) => s.origin ==="$He是你手下佣兵突袭非法实验室后分给你的份额。",
 			(s) => s.newGamePlus === 0,
 			(s) => s.health.condition > 25,
 			(s) => s.devotion > 50,
@@ -77,7 +77,7 @@ App.Events.RESnatchAndGrabFollowup = class RESnatchAndGrabFollowup extends App.E
 		const choices = [];
 		choices.push(new App.Events.Result(`完成激活序列`, finish, `这将花费${cashFormat(surgeryCost)}`));
 		choices.push(new App.Events.Result(`彻底停用该序列`, deactivate, `这将花费${cashFormat(surgeryCost)}`));
-		choices.push(new App.Events.Result(`Let it be`, ignore));
+		choices.push(new App.Events.Result(`随它去吧`, ignore));
 		App.Events.addResponses(node, choices);
 
 		function flawBreak() {
@@ -106,7 +106,7 @@ App.Events.RESnatchAndGrabFollowup = class RESnatchAndGrabFollowup extends App.E
 			if (V.PC.skill.medicine >= 100) {
 				r.push(`you`);
 			} else {
-				r.push(`the remote surgeon`);
+				r.push(`远程的外科医生`);
 			}
 			r.push(`将血清注射遍${his}的全身，每隔几`);
 			if (V.showInches === 2) {
@@ -136,7 +136,7 @@ App.Events.RESnatchAndGrabFollowup = class RESnatchAndGrabFollowup extends App.E
 			if (V.PC.skill.medicine >= 100) {
 				r.push(`you`);
 			} else {
-				r.push(`the remote surgeon`);
+				r.push(`远程的外科医生`);
 			}
 			r.push(`将血清注射遍${his}的全身，每隔几`);
 			if (V.showInches === 2) {

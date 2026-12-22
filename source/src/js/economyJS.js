@@ -853,7 +853,7 @@ globalThis.calculateCosts = (function() {
 		}
 		switch (V.PC.diet) {
 			case 'fattening':
-			case 'muscle building':
+			case '增肌':
 				costs += foodCost;
 				break;
 			case 'restricted':
@@ -1278,43 +1278,43 @@ globalThis.getSlaveCostArray = function(s) {
 	const foodCost = App.Facilities.Farmyard.foodBuyCost(slimnessFoodMod);
 	const drugsCost = V.drugsCost;
 
-	retval.push({text: "Living Expenses", value: getSlaveLivingExpenses(s)});
+	retval.push({text: "生活开支", value: getSlaveLivingExpenses(s)});
 
 	// Food
 	retval.push({
-		text: "Basic slave food cost",
+		text: "基础奴隶食物成本",
 		value: Math.trunc(foodCost * 4)
 	});
 
 	switch (s.diet) {
 		case 'fattening':
-		case 'muscle building':
+		case '增肌':
 			retval.push({
-				text: "Heavy diet",
+				text: "高热量饮食",
 				value: Math.trunc(foodCost)
 			});
 			break;
 		case 'restricted':
 		case 'slimming':
 			retval.push({
-				text: "Light diet, reduced by",
+				text: "轻量饮食，减少@",
 				value: -Math.abs(Math.trunc(foodCost))
 			});
 			break;
 	}
 	if (s.weight > 130) {
 		retval.push({
-			text: "Heavy weight",
+			text: "重负荷",
 			value: Math.trunc(foodCost * 2)
 		});
 	} else if (s.weight > 50) {
 		retval.push({
-			text: "High weight",
+			text: "高负荷",
 			value: Math.trunc(foodCost)
 		});
 	} else if (s.weight < -50) {
 		retval.push({
-			text: "Light weight, reduced by",
+			text: "轻便，减少@",
 			value: -Math.abs(Math.trunc(foodCost))
 		});
 	}
@@ -1326,7 +1326,7 @@ globalThis.getSlaveCostArray = function(s) {
 			});
 		} else {
 			retval.push({
-				text: "Adjustment for unusual dietary deficiencies",
+				text: "针对异常饮食缺乏的调整",
 				value: Math.trunc(foodCost * 0.5)
 			});
 		}
@@ -1334,12 +1334,12 @@ globalThis.getSlaveCostArray = function(s) {
 	if (s.geneticQuirks.rearLipedema === 2) {
 		if (V.geneticMappingUpgrade > 0) {
 			retval.push({
-				text: "Additional dietary supplements due to lipedema",
+				text: "因脂肪水肿而额外补充膳食补充剂",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		} else {
 			retval.push({
-				text: "Adjustment for unusual dietary deficiencies",
+				text: "针对异常饮食缺乏的调整",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		}
@@ -1347,12 +1347,12 @@ globalThis.getSlaveCostArray = function(s) {
 	if (s.geneticQuirks.macromastia === 2) {
 		if (V.geneticMappingUpgrade > 0) {
 			retval.push({
-				text: "Additional dietary supplements due to macromastia",
+				text: "因巨乳症而额外补充膳食补充剂",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		} else {
 			retval.push({
-				text: "Adjustment for unusual dietary deficiencies",
+				text: "针对异常饮食缺乏的调整",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		}
@@ -1360,12 +1360,12 @@ globalThis.getSlaveCostArray = function(s) {
 	if (s.geneticQuirks.gigantomastia === 2) {
 		if (V.geneticMappingUpgrade > 0) {
 			retval.push({
-				text: "Additional dietary supplements due to gigantomastia",
+				text: "因巨大乳房症而额外补充膳食补充剂",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		} else {
 			retval.push({
-				text: "Adjustment for unusual dietary deficiencies",
+				text: "针对异常饮食缺乏的调整",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		}
@@ -1378,7 +1378,7 @@ globalThis.getSlaveCostArray = function(s) {
 			});
 		} else {
 			retval.push({
-				text: "Adjustment for unusual dietary deficiencies",
+				text: "针对异常饮食缺乏的调整",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		}
@@ -1386,36 +1386,36 @@ globalThis.getSlaveCostArray = function(s) {
 	if (s.geneticQuirks.wGain === 2 && s.geneticQuirks.wLoss !== 2) {
 		if (V.geneticMappingUpgrade > 0) {
 			retval.push({
-				text: "Additional dietary supplements due to hyperleptinemia",
+				text: "因高瘦素血症而额外补充膳食补充剂",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		} else {
 			retval.push({
-				text: "Adjustment for unusual dietary deficiencies",
+				text: "针对异常饮食缺乏的调整",
 				value: Math.trunc(foodCost * 0.2)
 			});
 		}
 	}
 	if (s.drugs === 'appetite suppressors') {
 		retval.push({
-			text: "Food saved via suppressed appetite",
+			text: "通过抑制食欲节省的食物",
 			value: -Math.abs(Math.trunc(foodCost))
 		});
 	}
 	if (s.lactation > 0) {
-		t = "Food to support ";
+		t = "用于支持@的食品";
 		if (s.lactation > 1) {
 			t += "heavy ";
 		} else {
 			t += "natural ";
 		}
-		t += "lactation from ";
+		t += "来自@的泌乳";
 		if (Math.trunc(s.boobs / 10000) > 2) {
-			t += "absurd udders";
+			t += "荒谬的乳房";
 		} else if (Math.trunc(s.boobs / 10000) > 1) {
-			t += "enormous boobs";
+			t += "巨大的胸部";
 		} else {
-			t += "reasonable breasts";
+			t += "合理的乳房";
 		}
 		retval.push({
 			text: t,
@@ -1453,11 +1453,11 @@ globalThis.getSlaveCostArray = function(s) {
 			// Extra feeding costs to support pregnancy are covered by master suite luxuries.
 			// TODO: Include them here anyway?
 			retval.push({
-				text: `支持怀孕所需的额外喂养费用由 ${V.masterSuiteName} luxuries`,
+				text: `支持怀孕所需的额外喂养费用由 ${V.masterSuiteName} 豪华品`,
 				value: 0
 			});
 		} else {
-			t = "Extra feeding to support ";
+			t = "额外的喂养以支持@";
 			if (s.pregControl === "speed up") {
 				t += "accelerated ";
 			}
@@ -1484,20 +1484,20 @@ globalThis.getSlaveCostArray = function(s) {
 				});
 			} else if (s.pregType >= 10) {
 				retval.push({
-					text: "Specialized food blend to support multiples",
+					text: "用于支持多胎妊娠的专用混合食品",
 					value: Math.trunc(foodCost * s.pregType * (s.pregControl === 'speed up' ? 3 : 1))
 				});
 			}
 		}
 	}
 	if (s.diet === 'XX' || s.diet === 'XY') {
-		retval.push({text: "Hormone enriched diet", value: 25});
+		retval.push({text: "富含激素的饮食", value: 25});
 	} else if (s.diet === 'fertility') {
-		retval.push({text: "Specialized fertility diet", value: 25});
+		retval.push({text: "专业生育饮食", value: 25});
 	} else if (s.diet === 'cleansing') {
-		retval.push({text: "Chemical cleansing diet", value: 50});
+		retval.push({text: "化学排毒饮食", value: 50});
 	} else if (s.diet === 'XXY') {
-		retval.push({text: "Specialized hermaphrodite diet", value: 75});
+		retval.push({text: "专业双性人饮食", value: 75});
 	}
 
 	// Accessibility costs
@@ -1536,19 +1536,19 @@ globalThis.getSlaveCostArray = function(s) {
 	}
 	if ((s.assignment !== Job.DAIRY || V.dairyRestraintsSetting < 2) && (s.assignment !== Job.ARCADE)) {
 		if (!canMove) {
-			retval.push({text: "Increased living expenses due to immobility", value: rulesCost});
+			retval.push({text: "因无法行动而增加的生活费用", value: rulesCost});
 		} else if (!canWalk) {
 			retval.push({text: "因行动不便而增加的生活开支", value: rulesCost * 0.50});
 		} else {
 			if (!hasAllLimbs(s)) {
 				retval.push({
-					text: "Increased living expenses due to limblessness",
+					text: "因无肢而增加的生活费用",
 					value: Math.trunc(getLimbCount(s, 0) * 0.25 * rulesCost)
 				});
 			}
 			if (hasAnyProstheticLimbs(s)) {
 				retval.push({
-					text: "Increased living expenses due to prosthetics",
+					text: "因假肢而增加的生活费用",
 					value: Math.trunc(getLimbCount(s, 102) * 0.125 * rulesCost)
 				});
 			}
@@ -1557,24 +1557,24 @@ globalThis.getSlaveCostArray = function(s) {
 
 	// Maintenance
 	if (s.boobsImplant > 10000 && s.boobsImplantType === "string") {
-		retval.push({text: "Maintenance cost for oversized string implants", value: 50});
+		retval.push({text: "超大尺寸串珠植入物的维护费用", value: 50});
 	}
 	if (s.buttImplant > 5 && s.buttImplantType === "string") {
-		retval.push({text: "Maintenance cost for oversized string implants", value: 50});
+		retval.push({text: "超大尺寸串珠植入物的维护费用", value: 50});
 	}
 	if ((s.assignment !== Job.DAIRY || V.dairyRestraintsSetting < 2) && (s.assignment !== Job.ARCADE)) {
 		if (s.preg > s.pregData.minLiveBirth && V.universalRulesBirthing === 1) {
-			retval.push({text: "Coverage cost for daily pregnancy scanning", value: 50});
+			retval.push({text: "每日妊娠扫描的保障费用", value: 50});
 		}
 	}
 
 	// Retirement account
 	if (V.policies.retirement.menial2Citizen === 1 && V.policies.retirement.fate !== "citizen") {
-		retval.push({text: "Retirement account payments for menials", value: 2});
+		retval.push({text: "仆役的退休账户付款", value: 2});
 	}
 
 	if (V.policies.retirement.fate === "citizen") {
-		retval.push({text: "Retirement account payments", value: 250});
+		retval.push({text: "退休账户支付", value: 250});
 	}
 
 	// Enemas
@@ -1633,62 +1633,62 @@ globalThis.getSlaveCostArray = function(s) {
 
 	// Drugs
 	switch (s.drugs) {
-		case 'anti-aging cream':
-			retval.push({text: "Anti-aging creams", value: drugsCost * 10});
+		case '抗衰老面霜':
+			retval.push({text: "抗衰老面霜", value: drugsCost * 10});
 			break;
-		case 'female hormone injections':
-		case 'male hormone injections':
-			retval.push({text: "Hormonal injections", value: drugsCost * 5});
+		case '女性激素注射':
+		case '男性激素注射':
+			retval.push({text: "荷尔蒙注射", value: drugsCost * 5});
 			break;
-		case 'intensive breast injections':
-		case 'intensive butt injections':
-		case 'intensive penis enhancement':
-		case 'intensive clitoris enhancement':
-		case 'intensive testicle enhancement':
-		case 'hyper breast injections':
-		case 'hyper butt injections':
-		case 'hyper penis enhancement':
-		case 'hyper testicle enhancement':
-			retval.push({text: "Intensive drugs", value: drugsCost * 5});
+		case '强化胸部注射':
+		case '密集臀部注射':
+		case '强力阴茎增大':
+		case '强化阴蒂':
+		case '强化睾丸':
+		case '超级隆胸注射':
+		case '过度臀部注射':
+		case '强化阴茎':
+		case '超睾丸增强':
+			retval.push({text: "强效药物", value: drugsCost * 5});
 			break;
-		case 'growth stimulants':
-			retval.push({text: "Growth stimulants", value: drugsCost * 5});
+		case '生长刺激剂':
+			retval.push({text: "生长刺激剂", value: drugsCost * 5});
 			break;
 		case 'psychostimulants':
-			retval.push({text: "Mental stimulants", value: drugsCost * 5});
+			retval.push({text: "精神刺激剂", value: drugsCost * 5});
 			break;
 		case 'sag-B-gone':
-			retval.push({text: "Questionable infomercial creams", value: Math.trunc(drugsCost * 0.1)});
+			retval.push({text: "可疑的电视购物霜", value: Math.trunc(drugsCost * 0.1)});
 			break;
-		case 'no drugs':
+		case '无药物':
 			break;
 		default:
-			retval.push({text: "Standard drugs", value: drugsCost * 2});
+			retval.push({text: "标准药物", value: drugsCost * 2});
 			break;
 	}
 	if (s.curatives > 0 && assignmentVisible(s)) {
-		retval.push({text: "Health drugs", value: drugsCost * s.curatives});
+		retval.push({text: "健康药物", value: drugsCost * s.curatives});
 	}
 	if (s.aphrodisiacs !== 0) {
-		retval.push({text: "Aphrodisiacs/Anaphrodisiacs", value: Math.trunc(drugsCost * Math.abs(s.aphrodisiacs))});
+		retval.push({text: "春药/抗春药", value: Math.trunc(drugsCost * Math.abs(s.aphrodisiacs))});
 	}
 	if (s.hormones !== 0) {
-		retval.push({text: "Hormones", value: Math.trunc((drugsCost * Math.abs(s.hormones) * 0.5))});
+		retval.push({text: "激素", value: Math.trunc((drugsCost * Math.abs(s.hormones) * 0.5))});
 	}
 	if (s.bodySwap > 0) {
 		retval.push({text: "JS-Suppressants", value: Math.trunc(drugsCost * s.bodySwap * 10)});
 	}
 	if (s.contraceptives === 1) {
-		retval.push({text: "Contraceptives", value: Math.trunc(drugsCost * 0.5)});
+		retval.push({text: "避孕药", value: Math.trunc(drugsCost * 0.5)});
 	}
 
 	if ((Job.CONCUBINE === s.assignment || s.relationship === -3) && V.arcologies[0].FSPetiteAdmirationLaw === 1) {
-		retval.push({text: "Big & Small Subsidy", value: -200});
+		retval.push({text: "大与小补贴", value: -200});
 	}
 
 	// Tutoring
 	if (tutorForSlave(s) && (Job.CLASSES === s.assignment || Job.SCHOOL === s.assignment)) {
-		retval.push({text: "Tutoring expenses", value: 7500});
+		retval.push({text: "辅导费用", value: 7500});
 	}
 
 	return retval;
@@ -1810,7 +1810,7 @@ globalThis.NPCSexSupply = function(lowerDemandLeft, lowerTotalDemand, middleDema
 	return NPCSexSupply;
 };
 
-// The function for calculating and storing a slave's sexual interaction with citizens/'the outside'
+// The function for calculating and storing a slave'与市民的性互动/'the outside'
 globalThis.slaveJobValues = function(lowerClassSexDemandRef, middleClassSexDemandRef, upperClassSexDemandRef, topClassSexDemandRef) {
 	const slaveJobValues = {
 		arcade: 0,
@@ -1914,11 +1914,11 @@ globalThis.slaveJobValues = function(lowerClassSexDemandRef, middleClassSexDeman
 			} else if (areRelated(madam, slave)) {
 				App.EndWeek.saVars.madamBonus += 0.05;
 			}
-			if (slave.prestigeDesc === "$他是自由城邦中著名的男妓，能要到最高价。") {
+			if (slave.prestigeDesc ==="$He is a famed Free Cities whore, and commands top prices.") {
 				App.EndWeek.saVars.madamBonus += 0.15;
-			} else if (slave.prestigeDesc === "$他是自由城邦中著名的骚货，能取悦任何人。") {
+			} else if (slave.prestigeDesc ==="$He is a famed Free Cities slut, and can please anyone.") {
 				App.EndWeek.saVars.madamBonus += 0.15;
-			} else if (slave.prestigeDesc === "$她因作为奶牛赢得最佳展示奖而被铭记。") {
+			} else if (slave.prestigeDesc ==="$He is remembered for winning best in show as a dairy cow.") {
 				if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 					if (slave.muscles > 60 && slave.weight < 30 && slave.lactation > 0 && slave.boobs - slave.boobsImplant > 6000) {
 						App.EndWeek.saVars.madamBonus += 0.15;
@@ -1926,7 +1926,7 @@ globalThis.slaveJobValues = function(lowerClassSexDemandRef, middleClassSexDeman
 				} else if (slave.lactation > 0 && slave.boobs - slave.boobsImplant > 6000) {
 					App.EndWeek.saVars.madamBonus += 0.10;
 				}
-			} else if (slave.prestigeDesc === "$他因作为榨精者赢得最佳展示奖而被铭记。") {
+			} else if (slave.prestigeDesc ==="$He is remembered for winning best in show as a cockmilker.") {
 				if (FutureSocieties.isActive('FSGenderFundamentalist')) {
 					if (slave.balls === 0 && slave.dick === 0 && slave.vagina > -1) { /* this needs review - doesn't fit right. An XY slave would be expected to be masculine. 5.0.0 */
 						App.EndWeek.saVars.madamBonus += 0.20;
@@ -1934,7 +1934,7 @@ globalThis.slaveJobValues = function(lowerClassSexDemandRef, middleClassSexDeman
 				} else if ((slave.balls > 5 && slave.dick !== 0) || (slave.balls > 4 && slave.dick !== 0 && slave.prostate > 1)) {
 					App.EndWeek.saVars.madamBonus += 0.15;
 				}
-			} else if (slave.prestigeDesc === "$他作为繁育者，因赢得最佳展品奖而被人铭记。") {
+			} else if (slave.prestigeDesc ==="$He is remembered for winning best in show as a breeder.") {
 				if (canGetPregnant(slave, !fertKnown(slave))) {
 					App.EndWeek.saVars.madamBonus += 0.15;
 				} else if (isPreg(slave) && slave.bellyPreg >= 5000) {
@@ -2907,7 +2907,7 @@ globalThis.supplyPoliciesReport = function(NPCclass) {
 	if (overSupply > 0) {
 		r += ` and the arcology provides ${overSupply / 10}% more sexual services than required which <span class='red'>drives prices down,</span>`;
 	}
-	r += ` ${V.NPCMarketShare[varName] / 10 === V.sexDemandResult[varName] / 10 ? `the entire` : `${V.NPCMarketShare[varName] / 10}% 的`} 市场由在你的穹顶都市内经营的其他供应商提供服务。</i><br>`;
+	r += ` ${V.NPCMarketShare[varName] / 10 === V.sexDemandResult[varName] / 10 ? `全部` : `${V.NPCMarketShare[varName] / 10}% 的`} 市场由在你的穹顶都市内经营的其他供应商提供服务。</i><br>`;
 
 	// charge supply barriers (unreported, since it's a flat amount that you were told when you enacted the policy)
 	const supplyCosts = [0, 1000, 5000, 20000, 60000];
@@ -2922,7 +2922,7 @@ globalThis.supplyPoliciesReport = function(NPCclass) {
 
 		// warn about conflicting policies
 		if (V.sexSupplyBarriers[varName] > 0) {
-			r += `<i>, 然而同样存在的障碍 <span class="red">reduce its effectiveness and increase</span> your costs</i>`;
+			r += `<i>, 然而同样存在的障碍 <span class="red">降低其效果并增加</span>你的成本</i>`;
 		}
 		r += `.<br>`;
 	}

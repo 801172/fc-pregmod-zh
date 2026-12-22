@@ -75,7 +75,7 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 		// TODO: expand this
 		const {he, him, his} = getPronouns(Matron);
 
-		const theChildren = CL > 1 ? `the children` : `${child.slaveName}`;
+		const theChildren = CL > 1 ? `孩子们` : `${child.slaveName}`;
 
 		if (Matron.intelligence + Matron.intelligenceImplant > 65) {
 			child.intelligenceImplant += 3;
@@ -135,7 +135,7 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 		// TODO: expand this
 		const firstNanny = nannies[0];
 		const theNanniesAre = NL > 1 ? `保姆大多是` : `${firstNanny.slaveName} is`;
-		const theChildren = CL > 1 ? `the children` : child.slaveName;
+		const theChildren = CL > 1 ? `孩子们` : child.slaveName;
 
 		if (medianNannyIntelligence + medianNannyIntelligenceImplant > 65) {
 			child.intelligenceImplant += 3;
@@ -172,7 +172,7 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 			const caretaker = Matron ? Matron.slaveName : NL > 1 ? `A nanny` : firstNanny.slaveName;
 
 			if (V.nurseryWeightSetting === 1) {
-				const weightSpan = App.UI.DOM.makeElement("span", 'rapid weight gain.', ["health", "dec"]);
+				const weightSpan = App.UI.DOM.makeElement("span", '体重迅速增加。', ["health", "dec"]);
 
 				if (child.weight < 200) {
 					child.weight += 5;
@@ -203,7 +203,7 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 
 					child.weight -= 40;
 
-					span.append(`${His} developing body `, weightSpan);
+					span.append(`${His}发育中的身体 `, weightSpan);
 				}
 			}
 		} else {
@@ -212,7 +212,7 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 
 				child.weight -= 40;
 
-				span.append(`${His} developing body `, weightSpan);
+				span.append(`${His}发育中的身体 `, weightSpan);
 			}
 		}
 
@@ -233,7 +233,7 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 			const caretaker = Matron ? Matron.slaveName : NL > 1 ? `A nanny` : firstNanny.slaveName;
 			const {His, He, he} = getPronouns(child);
 
-			const muscleSpan = App.UI.DOM.makeElement("span", 'rapid muscle development. ', ["improvement"]);
+			const muscleSpan = App.UI.DOM.makeElement("span", '肌肉迅速发育。', ["improvement"]);
 
 			div.append(`${He} 正在尽可能频繁地锻炼，结果是 `, muscleSpan);
 
@@ -244,16 +244,16 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 					child.muscles -= 5;
 				}
 
-				div.append(`${caretaker} notices ${he} is overly muscular and `, muscleSpan);
+				div.append(`${caretaker}注意到${he}过于健壮且`, muscleSpan);
 			} else if (V.nurseryMusclesSetting === 1) {
 				if (child.muscles < -10) {
 					const muscleSpan = App.UI.DOM.makeElement("span", `increases the amount of exercise ${he} 获得。 `, ["improvement"]);
 
 					child.muscles--;
 
-					div.append(`${caretaker} notices ${he} is weak and `, muscleSpan);
+					div.append(`${caretaker}注意到${he}虚弱且`, muscleSpan);
 				} else if (child.muscles > 10) {
-					const muscleSpan = App.UI.DOM.makeElement("span", 'a healthy musculature;', ["change", "positive"]);
+					const muscleSpan = App.UI.DOM.makeElement("span", '健康的肌肉组织；', ["change", "positive"]);
 
 					child.muscles++;
 
@@ -261,14 +261,14 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 				} else {
 					const muscleSpan = App.UI.DOM.makeElement("span", '迅速失去已获得的肌肉。', ["health", "dec"]);
 
-					div.append(`${His} developing body `, muscleSpan);
+					div.append(`${His}发育中的身体 `, muscleSpan);
 				}
 			} else if (V.nurseryMusclesSetting === 0) {
 				const muscleSpan = App.UI.DOM.makeElement("span", '迅速失去已获得的肌肉。', ["health", "dec"]);
 
 				if (child.muscles > 100) {
 					child.muscles -= 40;
-					div.append(`${His} developing body `, muscleSpan);
+					div.append(`${His}发育中的身体 `, muscleSpan);
 				}
 			}
 		}
@@ -286,7 +286,7 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 
 		for (const target of cribsFiltered.values()) {
 			const becomeFriends = () => `${child.slaveName} and ${target.slaveName} 发现彼此的共通之处比原先以为的更多，并成了朋友。 `;
-			const becomeRivals = () => `${child.slaveName} and ${target.slaveName} have more differences between them than they could put aside and have become rivals. `;
+			const becomeRivals = () => `${child.slaveName}和${target.slaveName}之间的分歧太多，无法搁置，他们已经成为了对手。`;
 			const haveSameFetish = () => child.fetish === target.fetish && child.fetish !== Fetish.NONE;
 			const haveSameBehavioralQuirk = () => child.behavioralQuirk && child.behavioralQuirk === target.behavioralQuirk && child.behavioralQuirk !== BehavioralQuirk.NONE;
 			const haveSameSexualQuirk = () => child.sexualQuirk && child.sexualQuirk === target.sexualQuirk && child.sexualQuirk !== SexualQuirk.NONE;
@@ -313,17 +313,17 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 				}
 
 				if (haveSameSexualQuirk()) {
-					div.append(`Because ${sameSexualQuirk(child, target, haveSameBehavioralQuirk())}, the two grow a bit closer. `);
+					div.append(`因为${sameSexualQuirk(child, target, haveSameBehavioralQuirk())}，两人变得亲近了一些。`);
 
 					friend++;
 				}
 
 				if (target.fetish === Fetish.SADIST || target.fetish === Fetish.DOM) {
-					div.append(`${target.slaveName} is a ${target.fetish}, and ${child.slaveName} is often ${his} target, which ${child.slaveName} doesn't particularly like. `);
+					div.append(`${target.slaveName}是${target.fetish}，而${child.slaveName}常常是${his}的目标，${child.slaveName}对此并不特别喜欢。`);
 
 					rival++;
 				} else if (child.fetish === Fetish.SADIST || child.fetish === Fetish.DOM) {
-					div.append(`${child.slaveName} is a ${child.fetish}, and ${target.slaveName} is often ${his} target, which ${target.slaveName} doesn't particularly like. `);
+					div.append(`${child.slaveName}是${child.fetish}，而${target.slaveName}常常是${his}的目标，${target.slaveName}对此并不特别喜欢。`);
 
 					rival++;
 				}
@@ -405,23 +405,23 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 		function sameFetish(child, target) {
 			switch (child.fetish) {
 				case Fetish.SUBMISSIVE:
-					return `${child.slaveName} and ${target.slaveName} are both sexually submissive`;
+					return `${child.slaveName}和${target.slaveName}在性方面都很顺从`;
 				case Fetish.CUMSLUT:
-					return `Neither ${child.slaveName} nor ${target.slaveName} can get enough cum`;
+					return `${child.slaveName}和${target.slaveName}都嫌精液不够`;
 				case Fetish.HUMILIATION:
 					return `二者 ${child.slaveName} and ${target.slaveName} have a fetish for humiliation`;
 				case Fetish.BUTTSLUT:
-					return `Neither ${child.slaveName} nor ${target.slaveName} can get enough assplay`;
+					return `${child.slaveName}和${target.slaveName}都嫌后庭玩弄不够`;
 				case Fetish.BOOBS:
-					return `${child.slaveName} and ${target.slaveName} both love breastplay`;
+					return `${child.slaveName}和${target.slaveName}都喜欢胸部游戏`;
 				case Fetish.SADIST:
 					return `二者 ${child.slaveName} are ${target.slaveName} are sadists`;
 				case Fetish.MASOCHIST:
-					return `${child.slaveName} and ${target.slaveName} are both masochists`;
+					return `${child.slaveName} 和 ${target.slaveName} 都是受虐狂`;
 				case Fetish.DOM:
 					return `二者 ${child.slaveName} and ${target.slaveName} are sexually dominant`;
 				case Fetish.PREGNANCY:
-					return `The idea of pregnancy titillates both ${child.slaveName} and ${target.slaveName}`;
+					return `怀孕的念头让${child.slaveName}和${target.slaveName}都感到兴奋`;
 				default:
 					throw Error(`Unexpected .fetish value of "${child.fetish}" in sameFetish(). 请报告此问题。`);
 			}
@@ -435,21 +435,21 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 		function sameBehavioralQuirk(child, target) {
 			switch (child.behavioralQuirk) {
 				case BehavioralQuirk.CONFIDENT:
-					return `${child.slaveName} and ${target.slaveName} are both naturally confident`;
+					return `${child.slaveName} 和 ${target.slaveName} 都天生自信`;
 				case BehavioralQuirk.CUTTING:
-					return `both ${child.slaveName} and ${target.slaveName} have a cutting wit about them`;
+					return `${child.slaveName} 和 ${target.slaveName} 都言辞犀利、机智过人`;
 				case BehavioralQuirk.FUNNY:
-					return `${child.slaveName} and ${target.slaveName} can both make the other laugh`;
+					return `${child.slaveName} 和 ${target.slaveName} 都能逗对方笑`;
 				case BehavioralQuirk.FITNESS:
 					return `${child.slaveName} and ${target.slaveName} 都喜欢努力保持身材`;
 				case BehavioralQuirk.ADORESWOMEN:
-					return `${child.slaveName} and ${target.slaveName} both adore women`;
+					return `${child.slaveName} 和 ${target.slaveName} 都非常崇拜女性`;
 				case BehavioralQuirk.ADORESMEN:
 					return `both ${child.slaveName} are ${target.slaveName} adore men`;
 				case BehavioralQuirk.INSECURE:
-					return `${child.slaveName} and ${target.slaveName} are both equally insecure`;
+					return `${child.slaveName} 和 ${target.slaveName} 都同样缺乏安全感`;
 				case BehavioralQuirk.SINFUL:
-					return `both ${child.slaveName} and ${target.slaveName} love breaking cultural and religious mores`;
+					return `${child.slaveName} 和 ${target.slaveName} 都热衷于打破文化与宗教习俗`;
 				case BehavioralQuirk.ADVOCATE:
 					return `${child.slaveName} and ${target.slaveName} 都能为奴隶制提出有力的论据`;
 				default:
@@ -497,21 +497,21 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 	function newChildFetish(fetish = "none") {
 		switch (fetish) {
 			case Fetish.SUBMISSIVE:
-				return `is now sexually submissive`;
+				return `现在变得性情顺从`;
 			case Fetish.CUMSLUT:
-				return `is now a cumslut`;
+				return `现在变成了一个淫荡的妓女`;
 			case Fetish.HUMILIATION:
-				return `now has a fetish for humiliation`;
+				return `现在对羞辱产生了癖好`;
 			case Fetish.BUTTSLUT:
-				return `is now a buttslut`;
+				return `现在变成了一个淫荡的荡妇`;
 			case Fetish.BOOBS:
 				return `现在对一切与乳房相关的事物产生了恋物癖`;
 			case Fetish.SADIST:
-				return `now gets off on causing pain`;
+				return `现在以施加痛苦为快感`;
 			case Fetish.MASOCHIST:
-				return `now gets off on pain`;
+				return `现在从痛苦中获得快感`;
 			case Fetish.DOM:
-				return `is now very sexually dominant`;
+				return `现在变得非常性情强势`;
 			case Fetish.PREGNANCY:
 				return `对一切与怀孕相关的事物产生了迷恋`;
 			case Fetish.BESTIALITY:
@@ -527,7 +527,7 @@ App.Facilities.Nursery.childrenReport = function childrenReport() {
 	 */
 	function childGrowTime(child) {
 		const nameSpan = App.UI.DOM.makeElement("span", child.slaveName, ["pink"]);
-		const limeSpan = App.UI.DOM.makeElement("span", 'ready for release.', ["lime"]);
+		const limeSpan = App.UI.DOM.makeElement("span", '准备好被释放了。', ["lime"]);
 		const mainSpan = document.createElement("span");
 
 		const {He} = getPronouns(child);

@@ -27,7 +27,7 @@ App.UI.Theme = (function() {
 				const themeFile = selector.files[0];
 				loadTheme(themeFile.name);
 			}
-		}), " ", App.UI.DOM.link("Unload", unloadTheme));
+		}), " ", App.UI.DOM.link("卸载", unloadTheme));
 
 		return div;
 	}

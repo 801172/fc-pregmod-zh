@@ -12,9 +12,9 @@ App.Art.GenAI.Ill.WaistPromptPart = class WaistPromptPart extends App.Art.GenAI.
 		} else if (this.slave.waist > -40) {
 			return [];
 		} else if (this.slave.waist > -95) {
-			return [`narrow waist`];
+			return [`细腰`];
 		} else {
-			return [`(narrow waist:1.1)`];
+			return [`(细腰:1.1)`];
 		}
 	}
 
@@ -25,7 +25,7 @@ App.Art.GenAI.Ill.WaistPromptPart = class WaistPromptPart extends App.Art.GenAI.
 		if (this.slave.waist > 95) {
 			return ["(narrow waist:1.1)"];
 		} else if (this.slave.waist > 30) {
-			return [`narrow waist`];
+			return [`细腰`];
 		} else {
 			return [];
 		}

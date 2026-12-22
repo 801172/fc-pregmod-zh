@@ -13,7 +13,7 @@ App.Interact.fFuckdollAnal = function(slave) {
 	} = getPronouns(slave);
 
 	seX(slave, "anal", V.PC, "penetrative");
-	r.push(`你决定使用 Fuckdoll 的`);
+	r.push(`你决定使用 fuckdoll 的`);
 	if (slave.anus > 3) {
 		r.push(`gaping`);
 	} else if (slave.anus === 3) {
@@ -133,7 +133,7 @@ App.Interact.fFuckdollAnal = function(slave) {
 		if (slave.fetish !== Fetish.MINDBROKEN) {
 			r.push(`当你回到自己的事务上时，${he}在原地微微颤抖，${his}的嘴里传出几声低沉的呻吟。这大概是因为失去了${his}的肛门处女之身。`);
 		} else {
-			r.push(`${He} 给出 no external indication that ${he} 的 aware that ${he} 的 just lost ${his} anal virginity.`);
+			r.push(`${He} 给出没有外部迹象表明${he}意识到${he}刚刚失去了${his}的肛门处女膜。`);
 		}
 		r.push(`无论如何，<span class="virginity loss">${his} 的后穴已经被开发过了。</span>`);
 		slave.anus = 1;

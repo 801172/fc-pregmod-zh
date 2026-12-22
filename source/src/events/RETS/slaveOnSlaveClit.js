@@ -39,7 +39,7 @@ App.Events.RETSSlaveOnSlaveClit = class RETSSlaveOnSlaveClit extends App.Events.
 		t.push(contextualIntro(V.PC, eventSlave, true));
 		t.push(`fucking`);
 		t.push(App.UI.DOM.combineNodes(contextualIntro(eventSlave, subSlave, true), `.`));
-		t.push(`Odd, since ${he} doesn't have a penis; it seems ${subSlave.slaveName} likes ${him} 足以尝试进行阴蒂插入。 ${eventSlave.slaveName}'s ${V.seeRace === 1 ? eventSlave.race : ""} clit is certainly big enough to make it possible. Since you gave ${him} orders that permit ${him} to fuck your other slaves, ${he}'一直和他们做爱次数一样多 ${he} 能。 ${subSlave.slaveName} is enjoying ${himself2} even though the clit in ${his2} 比起真正的阴茎，小穴有点令人失望。`);
+		t.push(`奇怪，因为${he}没有阴茎；看来${subSlave.slaveName}喜欢${him}足以尝试进行阴蒂插入。${eventSlave.slaveName}的${V.seeRace === 1 ? eventSlave.race : ""}阴蒂显然足够大，可以实现这一点。既然你给了${him}允许${him}去和你的其他奴隶发生性关系的命令，${he}一直和他们做爱次数一样多${he}能。${subSlave.slaveName}正在享受${himself2}，尽管${his2}的阴蒂比起真正的阴茎，小穴有点令人失望。`);
 		App.Events.addParagraph(node, t);
 		t = [];
 

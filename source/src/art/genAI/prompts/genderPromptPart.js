@@ -30,7 +30,7 @@ App.Art.GenAI.GenderPromptPart = class GenderPromptPart extends App.Art.GenAI.Pr
 			}
 		}
 		if (this.censored && typeof prompt !== "undefined") {
-			prompt = `${this.slave.visualAge} year old ${prompt}`;
+			prompt = `${this.slave.visualAge}岁 ${prompt}`;
 		}
 		return [prompt];
 	}
@@ -44,14 +44,14 @@ App.Art.GenAI.GenderPromptPart = class GenderPromptPart extends App.Art.GenAI.Pr
 			if (perceivedGender(this.slave) < -1) {  // Feminine hormone but Masculine appearing
 				return [];
 			} else { // Feminine hormone, Feminine appearing
-				return [`${facialHair}man, boy`];
+				return [`${facialHair}人，男孩`];
 			}
 		}
 		if (this.isMasculine) {
 			if (perceivedGender(this.slave) > 1) { // Masculine hormone but Feminine appearing
 				return [];
 			} else { // Masculine hormone, Masculine appearing
-				return [`${facialHair}woman, girl`];
+				return [`${facialHair}女人，女孩`];
 			}
 		}
 		return [];

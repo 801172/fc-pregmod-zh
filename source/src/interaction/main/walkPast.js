@@ -278,29 +278,29 @@ globalThis.walkPast = (function() {
 							} else if (partnerSlave.vagina === 0) {
 								t += `${name} 在 ${partnerName} 的阴唇之间有 ${his} 个阴茎，并且正在热情地调戏 ${his} 的处女恋人。`;
 							} else if (fuckSeed > 90 && hasBothLegs(partnerSlave)) {
-								t += `${name}让${partnerName}跪在${his2}的膝盖上，并热情地以狗式姿势 fucking ${his2}的阴道。`;
+								t += `${name}让${partnerName}跪在${his2}的膝盖上，并热情地以狗式姿势fuck ${his2}的阴道。`;
 							} else if (fuckSeed > 80 && !isAmputee(activeSlave)) {
-								t += `${name}将${partnerName}推到墙上，并从后面 fucking ${his2}的阴道。`;
+								t += `${name}将${partnerName}推到墙上，并从后面狠狠地操了${his2}的阴道。`;
 							} else if (fuckSeed > 70) {
 								t += `${partnerName} 让 ${name} 躺在 ${his} 背上，正热情地在 ${his} 的鸡巴上上下弹动。`;
 							} else if (fuckSeed > 60) {
 								t += `${name} 把 ${partnerName} 放在 ${his2} 的背上，热情地以传教士姿势与 ${his2} 的阴道交配。`;
 							} else {
-								t += `${name} 正热情地 fucking ${partnerName} 的阴道。`;
+								t += `${name} 正热情地操弄 ${partnerName} 的阴道。`;
 							}
 						} else if (canDoAnal(partnerSlave)) {
 							if (partnerSlave.anus === 0) {
-								t += `${name}的${his} cock夹在${partnerName}的屁股之间，热情地在${his2}的后臀上进行着hotdogging。`;
+								t += `${name}的${his} cock夹在${partnerName}的屁股之间，热情地在${his2}的后臀上进行着热狗式插入。`;
 							} else if (fuckSeed > 90 && hasBothLegs(partnerSlave)) {
 								t += `${name}让${partnerName}跪在${his2}的膝盖上，并热情地以狗式姿势 fucking ${his2}的屁股。`;
 							} else if (fuckSeed > 80 && !isAmputee(activeSlave)) {
-								t += `${name}将${partnerName}推到墙上，并从后面 fucking ${his2}的屁股。`;
+								t += `${name}将${partnerName}推到墙上，并从后面狠狠地操了${his2}的屁股。`;
 							} else if (fuckSeed > 70) {
 								t += `${partnerName} 让 ${name} 躺在 ${his} 背上，正热情地在 ${his} 的鸡巴上上下弹动。`;
 							} else if (fuckSeed > 60) {
 								t += `${name}把${partnerName}放在${his2}的肚子上，并热情地与${his2}的臀部发生性关系。`;
 							} else {
-								t += `${name} 正热情地 fucking ${partnerName} 的屁股。`;
+								t += `${name} 正热情地操 ${partnerName} 的屁股。`;
 							}
 						} else if (partnerSlave.boobs > 800) {
 							t += `${name}把${partnerName}放在${his2}的背上，并热情地与${his2}的乳房发生性关系。`;
@@ -311,7 +311,7 @@ globalThis.walkPast = (function() {
 						t += `${partnerName} 用 ${his2} 的嘴唇包裹着 ${name} 的阴茎，热情地为 ${him} 吸吮。`;
 					} else if (canDoVaginal(activeSlave) && fuckSeed > 30) {
 						if (canPenetrate(partnerSlave) && activeSlave.vagina > 0) {
-							t += `${partnerName} 正热情地 fucking ${name} 的阴道。`;
+							t += `${partnerName} 正热情地操弄 ${name} 的阴道。`;
 						} else if (canDoVaginal(partnerSlave)) {
 							t += `它们热情地互相夹紧并玩弄彼此的乳房。`;
 						} else {
@@ -319,7 +319,7 @@ globalThis.walkPast = (function() {
 						}
 					} else if (canDoAnal(activeSlave) && activeSlave.anus > 0 && fuckSeed > 10) {
 						if (canPenetrate(partnerSlave)) {
-							t += `${partnerName} 正热情地 fucking ${name} 的屁股。`;
+							t += `${partnerName} 正热情地操 ${name} 的屁股。`;
 						} else if (hasAnyArms(partnerSlave)) {
 							t += `${partnerName} 正热情地把拳头塞进 ${name} 的屁股。`;
 						} else {
@@ -423,7 +423,7 @@ globalThis.walkPast = (function() {
 									}
 									if (hasAnyArms(partnerSlave)) {
 										if (activeSlave.anus > 2) {
-											t += ` 或者更准确地说，是一个拳头 fuck，因为这样才能满足 ${his2} ${activeSlaveRel} 那个 gaping hole。`;
+											t += `或者更准确地说，是一个拳头插入，因为这样才能满足 ${his2} ${activeSlaveRel} 那个巨大的空洞。`;
 										} else if (activeSlave.anus > 1) {
 											t += ` ${partnerName}正用三根手指撑开${his2} ${activeSlaveRel}的屁眼。`;
 										} else {
@@ -472,7 +472,7 @@ globalThis.walkPast = (function() {
 										t += `用 ${name} 饥饿地吸吮着 ${his} ${partnerSlaveRel} 软绵绵的阴茎，希望能从 ${he} 那里引诱出点什么。`;
 									}
 								} else if (partnerSlave.balls > 0) {
-									t += `与${name}贪婪地吸吮着${his} ${partnerSlaveRel}'s crotch上那个小孔，那里${he2}喷射出精液。`;
+									t += `与${name}贪婪地吸吮着${his} ${partnerSlaveRel}大腿根部的那个小孔，那里${he2}喷射出精液。`;
 								} else {
 									t += `而${name}目前正通过急切地舔弄${his} ${partnerSlaveRel}的珍珠，来满足${his}的口部固着。`;
 								}
@@ -1025,7 +1025,7 @@ globalThis.walkPast = (function() {
 					if (activeSlave.energy < 20) {
 						t += `in sexually frigid, `;
 					} else {
-						t += `在工作中被 fucking， `;
+						t += `在工作中被狠狠羞辱，`;
 					}
 					t += `${partnerName}明白${he}真正想从${him2}那里得到的是情感亲密。他们安静地依偎着，彼此给予无声的安慰和陪伴。`;
 				} else if (canPenetrate(activeSlave) && (partnerSlave.vagina > 0) && canDoVaginal(partnerSlave) && hasAllLimbs(partnerSlave) && (activeSlave.belly + partnerSlave.belly < 10000)) {
@@ -3495,7 +3495,7 @@ globalThis.walkPast = (function() {
 						default:
 							t += `${His}赤裸晃动的硕大肚子吸引了你的目光。`;
 					}
-				} else if (slave.belly >= 10000 || (slave.bellyAccessory === "一个巨大的共情孕肚") || (slave.bellyAccessory === "一个大型共情孕肚")) {
+				} else if (slave.belly >= 10000 || (slave.bellyAccessory === "a huge empathy belly") || (slave.bellyAccessory === "a large empathy belly")) {
 					switch (slave.clothes) {
 						case "conservative clothing":
 							t += `${His}紧身的衬衫凸显出${his}巨大的肚子。`;
@@ -3597,7 +3597,7 @@ globalThis.walkPast = (function() {
 							break;
 						case "a comfortable bodysuit":
 							t += `${His}的巨腹淫靡地塞满${his}紧身衣。`;
-							if ((slave.bellyAccessory !== "一个巨大的共情孕肚") && (slave.bellyAccessory !== "一个大型共情孕肚")) {
+							if ((slave.bellyAccessory !== "a huge empathy belly") && (slave.bellyAccessory !== "a large empathy belly")) {
 								t += ` 你发誓你能看到${his}的婴儿在紧身材质下踢动。`;
 							}
 							break;
@@ -3682,7 +3682,7 @@ globalThis.walkPast = (function() {
 							break;
 						case "a leotard":
 							t += `${His}的巨腹淫靡地撑紧${his}连体衣。`;
-							if ((slave.bellyAccessory !== "一个巨大的共情孕肚") && (slave.bellyAccessory !== "一个大型共情孕肚")) {
+							if ((slave.bellyAccessory !== "a huge empathy belly") && (slave.bellyAccessory !== "a large empathy belly")) {
 								t += ` 你发誓你能看到${his}的婴儿在紧身材质下踢动。`;
 							}
 							break;
@@ -4185,7 +4185,7 @@ globalThis.walkPast = (function() {
 						default:
 							t += `${His} 赤裸硕大、晃动的肚腩吸引了你的目光。`;
 					}
-				} else if (slave.bellyPreg >= 5000 || (slave.bellyAccessory === "一个中等共情肚")) {
+				} else if (slave.bellyPreg >= 5000 || (slave.bellyAccessory === "a medium empathy belly")) {
 					switch (slave.clothes) {
 						case "conservative clothing":
 							t += `${His}紧身的衬衫凸显出${his}大肚子。`;
@@ -4281,11 +4281,11 @@ globalThis.walkPast = (function() {
 							t += `${His}宽松的长袍为${his}肿胀的肚子留出了充足的空间。`;
 							break;
 						case "a huipil":
-							t += `${His} 孕肚大得连 huipil 罩衫都遮不到 ${his} 凸出的肚脐。`;
+							t += `${His} 孕肚大得连罩衫都遮不到 ${his} 凸出的肚脐。`;
 							break;
 						case "a comfortable bodysuit":
 							t += `${His}的大肚子撑满了${his}紧身衣。`;
-							if (slave.bellyAccessory !== "一个中等共情肚") {
+							if (slave.bellyAccessory !== "a medium empathy belly") {
 								t += ` 你发誓你能看到${his}的婴儿在紧身材质下踢动。`;
 							}
 							break;
@@ -4370,7 +4370,7 @@ globalThis.walkPast = (function() {
 							break;
 						case "a leotard":
 							t += `${His}的大肚子撑紧了${his}体操服。`;
-							if (slave.bellyAccessory !== "一个中等共情肚") {
+							if (slave.bellyAccessory !== "a medium empathy belly") {
 								t += ` 你发誓你能看到${his}的婴儿在紧身材质下踢动。`;
 							}
 							break;
@@ -4645,7 +4645,7 @@ globalThis.walkPast = (function() {
 						default:
 							t += `${His} 赤裸、晃动着的肥胖肚腩吸引了你的目光。`;
 					}
-				} else if (slave.bellyPreg >= 1500 || (slave.bellyAccessory === "一个小型共情孕肚")) {
+				} else if (slave.bellyPreg >= 1500 || (slave.bellyAccessory === "a small empathy belly")) {
 					switch (slave.clothes) {
 						case "a Fuckdoll suit":
 							t += `${His} 套装专为便于使用${his}洞而设计。`;
@@ -5655,7 +5655,7 @@ globalThis.walkPast = (function() {
 							t += `${His}宽松的长袍为${his}肿胀的肚子留出了充足的空间。`;
 							break;
 						case "a huipil":
-							t += `${His}的肚子太大，huipil 甚至连${his}凸出的肚脐都够不到。`;
+							t += `${His}的肚子太大，衣裙甚至连${his}凸出的肚脐都够不到。`;
 							break;
 						case "a courtesan dress":
 							t += `${His}巨大的肚子在${he}移动时几乎要撑破${his}束腰的骨架。`;
@@ -6375,7 +6375,7 @@ globalThis.walkPast = (function() {
 							t += `${His}宽松的长袍为${his}肿胀的肚子留出了充足的空间。`;
 							break;
 						case "a huipil":
-							t += `${His} 孕肚大得连 huipil 罩衫都遮不到 ${his} 凸出的肚脐。`;
+							t += `${His} 孕肚大得连罩衫都遮不到 ${his} 凸出的肚脐。`;
 							break;
 						case "a courtesan dress":
 							t += `${His} 大肚子随着${his}的动作优雅地摇摆。`;
@@ -8681,7 +8681,7 @@ globalThis.walkPast = (function() {
 				break;
 			case "attractive lingerie":
 				if ((slave.dick > 4) && (slave.balls > 3)) {
-					t += `当${he}移动时，${his}漂亮的g-string完全无法约束${his}巨大的阴茎和睾丸，它们在${his}可爱的外表下淫荡地弹跳。`;
+					t += `当${he}移动时，${his}漂亮的g-string完全无法约束${his}巨大的阴茎和睾丸，它们淫荡地弹跳着，嘲弄着${his}可爱的外表。`;
 				} else if (slave.dick > 4) {
 					t += `当${he}移动时，${his}那条漂亮的丁字裤完全无法束缚住${his}那巨大的阴茎，它在${his}可爱的外表前肆意摇晃着，显得格外淫秽。`;
 				} else if ((slave.dick !== 0) && (slave.vagina !== -1)) {
@@ -9349,7 +9349,7 @@ globalThis.walkPast = (function() {
 				break;
 			case "attractive lingerie":
 				if ((slave.dick > 4) && (slave.balls > 3)) {
-					t += `当${he}移动时，${his}漂亮的g-string完全无法约束${his}巨大的阴茎和睾丸，它们在${his}可爱的外表下淫荡地弹跳。`;
+					t += `当${he}移动时，${his}漂亮的g-string完全无法约束${his}巨大的阴茎和睾丸，它们淫荡地弹跳着，嘲弄着${his}可爱的外表。`;
 				} else if (slave.dick > 4) {
 					t += `当${he}移动时，${his}那条漂亮的丁字裤完全无法束缚住${his}那巨大的阴茎，它在${his}可爱的外表前肆意摇晃着，显得格外淫秽。`;
 				} else if ((slave.dick !== 0) && (slave.vagina !== -1)) {
@@ -10017,7 +10017,7 @@ globalThis.walkPast = (function() {
 				break;
 			case "attractive lingerie":
 				if ((slave.dick > 4) && (slave.balls > 3)) {
-					t += `当${he}移动时，${his}漂亮的g-string完全无法约束${his}巨大的阴茎和睾丸，它们在${his}可爱的外表下淫荡地弹跳。`;
+					t += `当${he}移动时，${his}漂亮的g-string完全无法约束${his}巨大的阴茎和睾丸，它们淫荡地弹跳着，嘲弄着${his}可爱的外表。`;
 				} else if (slave.dick > 4) {
 					t += `当${he}移动时，${his}那条漂亮的丁字裤完全无法束缚住${his}那巨大的阴茎，它在${his}可爱的外表前肆意摇晃着，显得格外淫秽。`;
 				} else if ((slave.dick !== 0) && (slave.vagina !== -1)) {
@@ -10798,7 +10798,7 @@ globalThis.walkPast = (function() {
 					if (slave.butt > 5) {
 						t += `一条带拉链的皮裙，可以随时方便地接触${his}的臀部。`;
 					} else {
-						t += `鱼网袜上有一个洞开在 ${his} 的肛门上方，这样 ${he} 可以在不移除或损坏 ${his} 衣服的情况下被 sodomize。`;
+						t += `鱼网袜上有一个洞开在 ${his} 的肛门上方，这样 ${he} 可以在不移除或损坏 ${his} 衣服的情况下被施暴。`;
 					}
 					break;
 				case "a slave gown":
@@ -11003,7 +11003,7 @@ globalThis.walkPast = (function() {
 				t += `${His}的领带让人想起旧世界的生意，尽管${his}的身体让人想起世上最古老的行业。`;
 				break;
 			case "ancient Egyptian":
-				t += `${His} 的 wesekh 项圈随着${he}的动作熠熠生辉，闪烁着奢华与性感的光芒。`;
+				t += `${His} 的 项圈 项圈随着${he}的动作熠熠生辉，闪烁着奢华与性感的光芒。`;
 				break;
 			default:
 				if (slave.clothes === "a Fuckdoll suit") {

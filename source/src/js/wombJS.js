@@ -1,7 +1,7 @@
 /*
 This is a womb processor/simulator script. It takes care of calculation of belly sizes based on individual fetus sizes, with full support of broodmothers implant random turning on and off possibility. Also this can be expanded to store more parents data in each individual fetus in future.
 Design limitations:
-- Mother can'不能同时以不同速度孕育孩子。所有速度变化适用于所有胎儿。\n- 单个胎儿的大小仅在调用 WombGetVolume 时更新——而不是每次调用 WombProgress 时都更新。这是为了提高整体代码速度。\n- 对于母巢，我们现在需要真正的“新卵子释放”代码。但它's possible to control how many children will be added each time, and so - how much children is ready to birth each time.
+- Mother can'能同时以不同速度孕育孩子。所有速度变化适用于所有胎儿。\n- 单个胎儿的大小仅在调用 WombGetVolume 时更新——而不是每次调用 WombProgress 时都更新。这是为了提高整体代码速度。\n- 对于母巢，我们现在需要真正的“新卵子释放”代码。但它是's possible to control how many children will be added each time, and so - how much children is ready to birth each time.
 
 Usage from SugarCube code (samples):
 
@@ -27,7 +27,7 @@ globalThis.WombInit = function(actor) {
 	let i;
 
 	if (!Array.isArray(actor.womb)) {
-		// alert("creating new womb"); // debugging
+		// alert("创建新子宫"); // debugging
 		actor.womb = [];
 	}
 
@@ -143,7 +143,7 @@ App.Entity.Fetus = class {
 		this.twinID = "";
 		this.motherID = mother.ID;
 		const childNumber = ordinalSuffix(mother.counter.birthsTotal + mother.womb.length + 1);
-		const name = `${SlaveFullName(mother)}'s ${childNumber} child`;
+		const name = `${SlaveFullName(mother)}'s ${childNumber}孩子`;
 		this.genetics = generateGenetics(mother, fatherID, name);
 	}
 };
@@ -167,7 +167,7 @@ globalThis.WombImpregnate = function(actor, fCount, fatherID, age, surrogate) {
 		} catch (err) {
 			WombInit(actor);
 			actor.womb.push(tf);
-			alert("WombImpregnate warning - " + actor.slaveName + " " + err);
+			alert("子宫受孕警告 - " + actor.slaveName + " " + err);
 		}
 	}
 	MissingParentIDCorrection(actor);
@@ -229,7 +229,7 @@ globalThis.WombImpregnateClone = function(actor, fCount, mother, age) {
 		} catch (err) {
 			WombInit(actor);
 			actor.womb.push(tf);
-			alert("WombImpregnate warning - " + actor.slaveName + " " + err);
+			alert("子宫受孕警告 - " + actor.slaveName + " " + err);
 		}
 	}
 	WombUpdatePregVars(actor);
@@ -252,7 +252,7 @@ globalThis.WombProgress = function(actor, ageToAdd, realAgeToAdd = ageToAdd) {
 		});
 	} catch (err) {
 		WombInit(actor);
-		alert("WombProgress warning - " + actor.slaveName + " " + err);
+		alert("子宫进度警告 - " + actor.slaveName + " " + err);
 	}
 };
 
@@ -265,14 +265,14 @@ globalThis.WombBirth = function(actor, readyAge) {
 		WombSort(actor); // For normal processing fetuses that more old should be first. Now - they are.
 	} catch (err) {
 		WombInit(actor);
-		alert("WombBirth warning - " + actor.slaveName + " " + err);
+		alert("子宫分娩警告 - " + actor.slaveName + " " + err);
 	}
 
 	let birthed = [];
 	let ready = WombBirthReady(actor, readyAge);
 	let i;
 
-	for (i = 0; i < ready; i++) { // here can't be used "for .. in .." syntax.
+	for (i = 0; i < ready; i++) { // here can't be used "对于 .. 在 .." syntax.
 		birthed.push(actor.womb.shift());
 	}
 
@@ -296,7 +296,7 @@ globalThis.WombBirthReady = function(actor, readyAge) {
 		return actor.womb.countWith(ft => ft.age >= readyAge);
 	} catch (err) {
 		WombInit(actor);
-		alert("WombBirthReady warning - " + actor.slaveName + " " + err);
+		alert("子宫分娩准备就绪警告 - " + actor.slaveName + " " + err);
 		return 0;
 	}
 };
@@ -325,7 +325,7 @@ globalThis.PregDataAtAge = function(pregData, age) {
 
 	const rate = rateMin + (rateOne * cAge);
 	const size = min + (one * cAge);
-	// console.log("min:"+min+" max:"+max+" ageMin:"+ageMin+" ageMax:"+ageMax+" one:"+one+" rateOne:"+rateOne+" cAge:"+cAge+" rate:"+rate+" cSize:"+cSize+" final size:"+cSize*rate);
+	// console.log("min:"+min+" max:"+max+" ageMin:"+ageMin+" ageMax:"+ageMax+" one:"+one+" rateOne:"+rateOne+" cAge:"+cAge+" rate:"+rate+" cSize:"+cSize+" 最终尺寸："+cSize*rate);
 
 	return {rate, size};
 };
@@ -392,7 +392,7 @@ globalThis.WombGetVolume = function(actor) {
 
 			// oldVol = ((4 / 3) * (Math.PI) * (phi / 2) * (Math.pow((oldLen / 2), 3))); // for debug
 
-			// console.log("fetus.age:" + ft.age + " oldLen:"+oldLen+" len:"+len+" ft.volume:"+ft.volume+ " old volume:"+oldVol );
+			// console.log("fetus.age:" + ft.age + " oldLen:"+oldLen+" len:"+len+" ft.体积："+ft.volume+ "旧音量："+oldVol );
 			/*
 				I found, that previous targetLen calculation not exactly accurate if compared to the actual medical data chart for fetal length. It's been rough approximation based only on pregnancy week (giving smaller fetus size then it should in most cases). So I need all this debug code to compare data and verify calculations. After final tweaking I will remove or comment out legacy code. Please not touch this before it.
 				Pregmodfan.
@@ -549,10 +549,10 @@ globalThis.WombNormalizePreg = function(mother) {
 
 		if (max < mother.preg) {
 			WombProgress(mother, mother.preg - max, mother.preg - max);
-			// console.log("progress in womb");
+			// console.log("子宫内进展");
 		} else if (max > mother.preg) {
 			mother.preg = max;
-			// console.log("advancing .preg");
+			// console.log("推进妊娠");
 		}
 
 		if (mother.womb[0].age >= 10 && mother.pregKnown === 0) {
@@ -562,7 +562,7 @@ globalThis.WombNormalizePreg = function(mother) {
 		mother.pregType = mother.womb.length;
 	} else if (mother.womb.length === 0 && mother.broodmother < 1) {
 		// not broodmother
-		// console.log("preg fixing");
+		// console.log("妊娠修复");
 		mother.pregType = 0;
 		mother.pregKnown = 0;
 
@@ -632,7 +632,7 @@ globalThis.fetalSplit = function(actor, chance) {
 			// add cloned fetus to the womb
 			actor.womb.push(nft);
 
-			// rename twinned fetuses to be `${fetus.name} (twin ${letter})`
+			// rename twinned fetuses to be `${fetus.name} (双生${letter})`
 			if (twinsAlreadyExist) {
 				let count = actor.womb.countWith((fetus) => (fetus.twinID === s.twinID));
 				// check if original twin has lettering
@@ -668,9 +668,9 @@ globalThis.fetalSplit = function(actor, chance) {
 			number -= 1;
 		}
 		if (number >= 26) {
-			throw new Error(`Number cannot be greater than ${startingAtZero ? "25": "26"}`);
+			throw new Error(`数字不能大于${startingAtZero ? "25": "26"}`);
 		} else if (number < 0) {
-			throw new Error(`Number cannot be less than ${startingAtZero ? "0": "1"}`);
+			throw new Error(`数字不能小于${startingAtZero ? "0": "1"}`);
 		}
 		return (number + 10).toString(36).toUpperCase();
 	}

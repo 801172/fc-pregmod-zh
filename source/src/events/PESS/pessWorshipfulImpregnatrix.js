@@ -29,7 +29,7 @@ App.Events.pessWorshipfulImpregnatrix = class pessWorshipfulImpregnatrix extends
 		}
 		r.push(`靠着办公室沙发的靠背${hasAnyProstheticArms(S.HeadGirl) ? `, ${his} mechanical hand hard against the leather` : ``}. Your Head Girl is a`);
 		if (S.HeadGirl.fetish === "dom") {
-			r.push(`very dominant ${desc},`);
+			r.push(`非常强势 ${desc},`);
 		} else if (S.HeadGirl.fetish === "sadist") {
 			r.push(`施虐而强势的${desc}，`);
 		} else {
@@ -48,7 +48,7 @@ App.Events.pessWorshipfulImpregnatrix = class pessWorshipfulImpregnatrix extends
 		}
 		r.push(`臀部微微翘起，${his}`);
 		if (S.HeadGirl.muscles > 95) {
-			r.push(`incredibly muscular`);
+			r.push(`肌肉非常发达`);
 		} else if (S.HeadGirl.weight > 10) {
 			r.push(`soft`);
 		} else if (S.HeadGirl.muscles > 10) {
@@ -72,7 +72,7 @@ App.Events.pessWorshipfulImpregnatrix = class pessWorshipfulImpregnatrix extends
 
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Fuck ${him}`, fuck),
+			new App.Events.Result(`操${him}`, fuck),
 			new App.Events.Result(`给${him}一些充满爱意的赞扬`, praise)
 		]);
 
@@ -85,11 +85,11 @@ App.Events.pessWorshipfulImpregnatrix = class pessWorshipfulImpregnatrix extends
 			} else if (S.HeadGirl.fetish === "sadist") {
 				r.push(`明显地任由${his}的施虐欲发作，`);
 			} else {
-				r.push(`softens visibly,`);
+				r.push(`明显软化了,`);
 			}
 			r.push(`看上去松了口气，能由别人来主导。你在${him}唇上落下一个充满欲念的吻，然后伸手向下，握住${his}的大腿，把${him}转了个身，抬起${his}的腿，让${his}的脚搭在沙发扶手上。`);
 			if (V.PC.dick !== 0) {
-				r.push(`You slide your dick`);
+				r.push(`你滑动你的阴茎`);
 			} else {
 				r.push(`${He} 伸手到 ${himself} 身下和背后，抚摸你的阴道，当你把臀部压向 ${him} 时，你滑动手指`);
 			}
@@ -109,7 +109,7 @@ App.Events.pessWorshipfulImpregnatrix = class pessWorshipfulImpregnatrix extends
 			if (V.PC.dick !== 0) {
 				r.push(`one`);
 			} else {
-				r.push(`your free`);
+				r.push(`你的自由`);
 			}
 			r.push(`arm`);
 			if (S.HeadGirl.boobs > 4000) {
@@ -125,19 +125,19 @@ App.Events.pessWorshipfulImpregnatrix = class pessWorshipfulImpregnatrix extends
 			if (V.PC.boobs >= 300) {
 				r.push(`bosom.`);
 			} else {
-				r.push(`hard chest.`);
+				r.push(`坚硬的胸部。`);
 			}
 			r.push(
 				`${He}在你怀中疲惫地喘息着，你占有${him}，而当${he}达到高潮时，${he}只勉强射出了一小股，落在沙发上。你心生怜悯，更加用力地操弄${him}，让自己更快地达到高潮，也让${him}瘫落在${his}自己弄出的狼藉之中。`,
 				Spoken(S.HeadGirl, `"我`),
-				App.UI.DOM.makeElement("span", Spoken(S.HeadGirl, "love you,"), ["devotion", "inc"]),
+				App.UI.DOM.makeElement("span", Spoken(S.HeadGirl, "爱你,"), ["devotion", "inc"]),
 				Spoken(S.HeadGirl, `${Master},"`),
 				`${he} 对着靠垫含糊地嘟囔。`
 			);
 			if (V.PC.dick !== 0) {
 				r.push(`你的精液闪闪发光，开始从${his}中滴落出来`);
 				if (canDoVaginal(S.HeadGirl)) {
-					r.push(`well-fucked pussy.`);
+					r.push(`被狠狠操过的阴道。`);
 				} else {
 					r.push(`松弛的肛门，随着${his}的呼吸微微收紧又放松。`);
 				}

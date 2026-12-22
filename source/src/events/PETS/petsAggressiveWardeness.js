@@ -78,7 +78,7 @@ App.Events.petsAggressiveWardeness = class petsAggressiveWardeness extends App.E
 			if (V.PC.dick === 0) {
 				r.push(`那大得残忍的阳具`);
 			} else {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`插入到位。${He2}因你毫不留情地顶进${his2}可怜的肛门的感觉，发出一声被扼住般的抗议尖叫，${S.Wardeness.slaveName}因${subSlave.slaveName}对着${his}胯间嚎叫的感觉而吃惊地一颤。二十分钟后，你和${S.Wardeness.slaveName}把${him2} <span class="devotion inc">瘫软</span>地留在牢房的地板上。${he}在${himself}身后锁上门后，${S.Wardeness.slaveName}忍不住<span class="devotion inc">愉快地和你击了个掌。</span>`);
 			S.Wardeness.devotion += 10;
@@ -100,7 +100,7 @@ App.Events.petsAggressiveWardeness = class petsAggressiveWardeness extends App.E
 			if (V.PC.dick === 0) {
 				r.push(`那大得残忍的阳具`);
 			} else {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`插入到位。${He2}因你毫不留情地顶进${his2}可怜的小穴的感觉，发出一声被扼住般的抗议尖叫，${S.Wardeness.slaveName}因${subSlave.slaveName}对着${his}胯间嚎叫的感觉而吃惊地一颤。二十分钟后，你和${S.Wardeness.slaveName}把${him2} <span class="devotion inc">瘫软</span>地留在牢房的地板上。${he}在${himself}身后锁上门后，${S.Wardeness.slaveName}忍不住<span class="devotion inc">愉快地和你击了个掌。</span>`);
 			S.Wardeness.devotion += 10;

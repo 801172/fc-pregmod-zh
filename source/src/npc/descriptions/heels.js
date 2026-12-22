@@ -22,9 +22,9 @@ App.Desc.heels = function(slave, descType) {
 			} else {
 				r.push(`由于${he}没有它们，${he}只能爬行`);
 				if (!hasAllLimbs(slave)) {
-					r.push(`the ground.`);
+					r.push(`地面。`);
 				} else {
-					r.push(`all fours.`);
+					r.push(`四肢着地。`);
 				}
 			}
 		}

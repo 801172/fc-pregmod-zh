@@ -7,12 +7,12 @@ App.Events.SEHuskSlaveDelivery = class SEHuskSlaveDelivery extends App.Events.Ba
 
 	execute(node) {
 		V.huskSlaveOrdered = 0;
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 
 		const pram = {
 			mature: 0, nationality: V.huskSlave.nationality, minAge: V.huskSlave.age, maxAge: V.huskSlave.age, ageOverridesPedoMode: 1
 		};
-		if (V.huskSlave.race !== "not important") {
+		if (V.huskSlave.race !== "Not Important") {
 			pram.race = V.huskSlave.race;
 		}
 

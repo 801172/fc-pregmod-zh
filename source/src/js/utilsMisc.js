@@ -80,7 +80,7 @@ globalThis.Categorizer = class {
  *
  * @example Set
  * toSentence(new Set(["apple", "banana"]), ", ", " or ");
- * // returns "apple or banana"
+ * // returns "苹果或香蕉"
  */
 globalThis.toSentence = function(iterable, delimiter = ", ", lastDelimiter = " and ") {
 	const itr = iterable[Symbol.iterator]();
@@ -213,7 +213,7 @@ globalThis.isPlayer = (human, log=false) => {
 		return propsObj[key] !== undefined;
 	});
 	if (!human || typeof human === "number") {
-		if (log) { console.warn(`isPlayer：human 是数字或未定义`); }
+		if (log) { console.warn(`isPlayer：人类是数字或未定义`); }
 		return false;
 	}
 	const missing = App.Utils.listMissingProps(human, props);
@@ -247,11 +247,11 @@ globalThis.isSlave = (human, log=false) => {
 		return propsObj[key] !== undefined;
 	});
 	if (!human || typeof human === "number") {
-		if (log) { console.warn(`isSlave: human is a number or undefined`); }
+		if (log) { console.warn(`isSlave: human 是一个数字或未定义`); }
 		return false;
 	}
 	const missing = App.Utils.listMissingProps(human, props);
-	if (log && missing) { console.warn(`isSlave: human with ID ${human.ID} was missing these properties: ${JSON.stringify(missing)}`); }
+	if (log && missing) { console.warn(`isSlave: ID 为 ${human.ID} 的 human 缺少这些属性: ${JSON.stringify(missing)}`); }
 	return !missing;
 };
 
@@ -281,7 +281,7 @@ globalThis.isChild = (human, log=false) => {
 		return propsObj[key] !== undefined;
 	});
 	if (!human || typeof human === "number") {
-		if (log) { console.warn(`isChild：human 是数字或未定义`); }
+		if (log) { console.warn(`isChild：人类 是数字或未定义`); }
 		return false;
 	}
 	const missing = App.Utils.listMissingProps(human, props);
@@ -315,11 +315,11 @@ globalThis.isInfant = (human, log=false) => {
 		return propsObj[key] !== undefined;
 	});
 	if (!human || typeof human === "number") {
-		if (log) { console.warn(`isInfant: human is a number or undefined`); }
+		if (log) { console.warn(`isInfant: human 是一个数字或未定义`); }
 		return false;
 	}
 	const missing = App.Utils.listMissingProps(human, props);
-	if (log && missing) { console.warn(`isInfant: human with ID ${human.ID} was missing these properties: ${JSON.stringify(missing)}`); }
+	if (log && missing) { console.warn(`isInfant: ID 为 ${human.ID} 的 human 缺少这些属性: ${JSON.stringify(missing)}`); }
 	return !missing;
 };
 
@@ -501,7 +501,7 @@ App.Utils.totalNetWorth = function() {
 /** Calculate the target number of slaves to recruit when the recruiter is set to fill facilities */
 App.Utils.recruiterFacilitySpace = function() {
 	let fcs = App.Entity.facilities;
-	/* Note on target sum: HG and Recruiter are the initial 2 counted (no facility req'd), while HGSuite counts the HG's girl, other facilities count associated leader */
+	/* Note on target sum: HG and Recruiter are the initial 2 counted (no facility req'd), 而 HGSuite 计算了 HG's girl, other facilities count associated leader */
 	let idleTarget = (2 + V.brothel + V.club + V.arcade + V.dairy + App.Entity.facilities.servantsQuarters.capacity + V.masterSuite);
 	if (V.HGSuite) {
 		idleTarget++;
@@ -547,17 +547,17 @@ App.Utils.recruiterFacilitySpace = function() {
 
 globalThis.generalRefreshment = function name() {
 	if (V.PC.refreshmentType === 1) {
-		return `glass of ${V.PC.refreshment}`;
+		return `一杯 ${V.PC.refreshment}`;
 	} else if (V.PC.refreshmentType === 2) {
-		return `plate of ${V.PC.refreshment}`;
+		return `${V.PC.refreshment} 的盘`;
 	} else if (V.PC.refreshmentType === 3) {
-		return `line of ${V.PC.refreshment}`;
+		return `${V.PC.refreshment} 的行`;
 	} else if (V.PC.refreshmentType === 4) {
-		return `syringe of ${V.PC.refreshment}`;
+		return `${V.PC.refreshment} 的注射器`;
 	} else if (V.PC.refreshmentType === 5) {
-		return `pill of ${V.PC.refreshment}`;
+		return `${V.PC.refreshment} 的药片`;
 	} else if (V.PC.refreshmentType === 6) {
-		return `tab of ${V.PC.refreshment}`;
+		return `${V.PC.refreshment} 的标签`;
 	} else { // 0 and default
 		return `${V.PC.refreshment}`;
 	}
@@ -579,7 +579,7 @@ globalThis.addTrinket = (name, object) => {
 			trinket.data = trinket.data ?? new Set();
 			trinket.data.add(object);
 		} else {
-			throw new Error(`Attempted to add SlaveTrinketData to "${name}" which is not a slave trinket`);
+			throw new Error(`尝试将 SlaveTrinketData 添加到 "${name}"，但 "${name}" 不是奴隶饰品`);
 		}
 	} else {
 		if (!trinket) {
@@ -697,7 +697,7 @@ globalThis.geneToGender = (karyotype, options = {
 		X0: 'Turner Syndrome Female',
 		XYY: 'XYY Syndrome Male',
 		XXY: 'Klinefelter Syndrome Male',
-		XXX: 'triple X Syndrome Female'
+		XXX: '三X综合征女性'
 	}[String(karyotype).toUpperCase()] || `Unknown Gender: ${字符串(karyotype)}`;
 	if (options.lowercase === true) {
 		gender = gender.toLowerCase();
@@ -806,7 +806,7 @@ globalThis.continental = function(continent) {
 	if (typeof continent !== "string") {
 		throw new Error(`Continent 不是字符串。实际得到类型 "${typeof continent}"。`);
 	} else if (continent === "the Middle East") {
-		return "Middle Eastern";
+		return "中东";
 	} else if (continent === "Japan") {
 		return "Japanese";
 	} else if (continent === "Brazil") {

@@ -17,7 +17,7 @@ App.Facilities.Clinic.clinic = class Clinic extends App.Facilities.Facility {
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Clinic";
 	}
@@ -70,7 +70,7 @@ App.Facilities.Clinic.clinic = class Clinic extends App.Facilities.Facility {
 			"Youth Preferentialist": `明亮欢快，弧形墙壁和柔和的色彩旨在让病人保持良好心情。每张床都配有轻度的娱乐设施。`,
 			"Body Purist": `以实用为主，丝毫不迁就样式。每一处可用的 ${V.showInches === 2 ? `inch` : `centimeter`} 的空间里摆满了旨在让医疗操作尽可能低影响的设备。`,
 			"Slimness Enthusiast": `温暖宜人，弧形墙壁与暖色调的设计让病人放松。每张床都配备了丰富的娱乐选择。`,
-			"Hedonistic": `温暖舒适，配有格外宽大柔软的加热床和充足的吗啡。康复病房里会送入宜人的气味，有大量娱乐项目可供享用，而一位穿着过小连衣裙、端着大碗奴隶食物的胖护士只需按一下按钮就会到来。要说服病人离开可能相当困难。`,
+			"Hedonistic": `温暖舒适，配有格外宽大、柔软、加热的床铺，以及充足的吗啡。康复病房里不断泵入令人愉悦的香气，各种娱乐设备一应俱全，而那位穿着过于紧身的连衣裙、丰满的护士端着满满一大碗奴隶食物，只要轻轻一按按钮，她就会立刻出现在你面前。要说服病人离开这里，往往是一件极其困难的事。`,
 			"Intellectual Dependency": `明亮而欢快，有许多简单的娱乐设施让无脑女分心并留在床上。复杂的锁定装置保证奴隶没有机会溜出去发泄欲望。`,
 			"Slave Professionalism": `洁净而冰冷，满是擦洗过的瓷砖与冰凉的钢铁。康复上的任何耽搁，都不过是未能用来磨炼自身才能的时间。`,
 			"Petite Admiration": `由于缩短床铺腾出了额外空间，显得开阔通风。为高个奴隶提供的唯一便利是一个脚凳。`,
@@ -81,7 +81,7 @@ App.Facilities.Clinic.clinic = class Clinic extends App.Facilities.Facility {
 		const res = FS[V.clinicDecoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 V.clinicDecoration 值 '${V.clinicDecoration}'。`);
+			throw new Error(`在 decorations() 中发现未知的 V.clinicDecoration 值 '${fsDecoCn(V.clinicDecoration)}'。`);
 		}
 
 		return res;
@@ -212,7 +212,7 @@ App.Facilities.Clinic.clinic = class Clinic extends App.Facilities.Facility {
 					},
 					{
 						get text() { return `${capFirstChar(V.clinicName)}有助于在长期程序中保持奴隶健康。${V.clinicName}中装有可充气腹部植入物的奴隶会在${S.Nurse.slaveName}的监督下被填充，以在最大限度促进生长的同时尽量减少健康并发症。`; },
-						link: `Fill belly implants`,
+						link: `填充腹部植入物`,
 						value: 1,
 					},
 				],
@@ -223,7 +223,7 @@ App.Facilities.Clinic.clinic = class Clinic extends App.Facilities.Facility {
 				options: [
 					{
 						text: `怀孕的患者将不会被留院观察。`,
-						link: `Stop observing pregnancies`,
+						link: `停止观察怀孕`,
 						value: 0,
 					},
 					{
@@ -246,12 +246,12 @@ App.Facilities.Clinic.clinic = class Clinic extends App.Facilities.Facility {
 				options: [
 					{
 						get text() { return `${S.Nurse.slaveName}会优先帮助${V.clinicName}的病人，而不是为你其余的奴隶做检查。${V.clinicName}的奴隶会恢复得更快，但疾病可能会在其他设施中迅速爆发和传播。`; },
-						link: `Stop regular checkups`,
+						link: `停止定期检查`,
 						value: 0,
 					},
 					{
 						get text() { return `${S.Nurse.slaveName}除了治疗${V.clinicName}的病人外，还会定期为你所有的奴隶做检查。这有助于防止新疾病扎根和传播，但${V.clinicName}的病人会恢复得更慢。`; },
-						link: `Perform regular checkups`,
+						link: `进行定期检查`,
 						value: 1,
 					},
 				],

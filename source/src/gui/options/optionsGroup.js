@@ -50,6 +50,7 @@ App.UI.OptionsGroup = (function() {
 		 * @returns {OptionButtonRow}
 		 */
 		addValue(name, value = name, callback = undefined) {
+			if (typeof globalThis.optLabelCn === "function") { name = globalThis.optLabelCn(name); }
 			this.valuePairs.push({
 				name: name, value: value, mode: "=", callback: callback
 			});
@@ -89,6 +90,7 @@ App.UI.OptionsGroup = (function() {
 		 * @param {string} [name=value]
 		 */
 		addRange(value, compareValue, mode, name = value) {
+			if (typeof globalThis.optLabelCn === "function") { name = globalThis.optLabelCn(name); }
 			this.valuePairs.push({
 				name: name, value: value, mode: mode, compareValue: compareValue
 			});

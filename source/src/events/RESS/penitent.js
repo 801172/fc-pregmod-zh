@@ -11,7 +11,7 @@ App.Events.RESSPenitent = class RESSPenitent extends App.Events.BaseEvent {
 				canStand,
 				canTalk,
 				s => s.assignment !== Job.QUARTER,
-				s => s.clothes === "一件忏悔修女袍",
+				s => s.clothes ==="a penitent nuns habit",
 				s => s.devotion >= -20 && s.devotion <= 50
 			]
 		];
@@ -101,7 +101,7 @@ App.Events.RESSPenitent = class RESSPenitent extends App.Events.BaseEvent {
 			} else {
 				r.push(`小穴。`);
 			}
-			r.push(`${He} gasps out:`);
+			r.push(`${He} 惊呼道：`);
 			r.push(Spoken(eventSlave, `“哦，${Master}，我的主人、保护者和我孩子的父亲，请宽恕我的罪过，正如你宽恕在我之前沦为奴隶的姐妹们一样。不要计算我违背你规则的过失，而要数算我子宫的泪水。不要记住我的不义，而要记住我愿为你孕育子嗣的心意。我渴望侍奉你的`));
 			if (V.PC.vagina !== -1) {
 				r.push(`futa`);
@@ -154,16 +154,16 @@ App.Events.RESSPenitent = class RESSPenitent extends App.Events.BaseEvent {
 			}
 			r.push(Spoken(eventSlave, `并乞求你使用我，将你的居所安置在我的`));
 			if (eventSlave.vagina === 0) {
-				r.push(Spoken(eventSlave, `virgin folds.`));
+				r.push(Spoken(eventSlave, `处女的褶皱。`));
 			} else {
-				r.push(Spoken(eventSlave, `feminine slit.`));
+				r.push(Spoken(eventSlave, `女性的缝隙。`));
 			}
 			r.push(Spoken(eventSlave, `我承诺在服侍的日子里，作为你的阴道奴隶完全服从你。"`));
 			r.push(`当 ${he} 感觉到你在 ${his} 背诵到一半时抽回插入的手指，${He} 如释重负地呻吟起来；但等到 ${he} 结束时，你已经塞入`);
 			if (V.PC.dick === 0) {
 				r.push(`a strap-on`);
 			} else {
-				r.push(`your dick`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`捅进 ${his} 等待中的小穴。${He} <span class="devotion inc">尽${his}最大努力</span>放松并继续，`, Spoken(eventSlave, `"Oh ${Master}..."`));
 			r.push(VCheck.Vaginal(eventSlave, 1));
@@ -199,7 +199,7 @@ App.Events.RESSPenitent = class RESSPenitent extends App.Events.BaseEvent {
 			if (V.PC.dick === 0) {
 				r.push(`a strap-on`);
 			} else {
-				r.push(`your dick`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`捅进 ${his} 松弛的屁股。${He} <span class="devotion inc">尽${his}最大努力</span>放松并继续，`, Spoken(eventSlave, `"Oh ${Master}..."`));
 			r.push(VCheck.Anal(eventSlave, 1));

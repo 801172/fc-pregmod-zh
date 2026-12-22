@@ -267,7 +267,7 @@ App.Interact.fSlaveImpreg = function(slave, impregnatrix) {
 		slave.trust -= 5;
 		impregnatrix.devotion += 4;
 	} else if (slave.devotion <= 20 || impregnatrix.devotion <= 20) {
-		r.push(`你命令${slave.slaveName}躺到沙发上，并告诉${impregnatrix.slaveName}开始吧。他们机械地发生关系，彼此眼中满是翻涌的情绪。他们似乎达成了某种非语言的理解，明白必须完成这件事，当他们结束并分开时，彼此都没有真正的不开心，${impregnatrix.slaveName}的${hasPenis ? `rapidly softening dick` : `fluid covered strap-on`} slipping easily out of ${slave.slaveName}'s cum-filled ${assPussy}.`);
+		r.push(`你命令${slave.slaveName}躺到沙发上，并告诉${impregnatrix.slaveName}开始吧。他们机械地发生关系，彼此眼中满是翻涌的情绪。他们似乎达成了某种非语言的理解，明白必须完成这件事，当他们结束并分开时，彼此都没有真正的不开心，${impregnatrix.slaveName}的${hasPenis ?`rapidly softening dick` : `fluid covered strap-on`} slipping easily out of ${slave.slaveName}'s cum-filled ${assPussy}.`);
 	} else if (slave.devotion <= 50 || impregnatrix.devotion <= 50) {
 		r.push(`你命令 ${slave.slaveName} 和 ${impregnatrix.slaveName} 快点开始。他们一开始机械地进行性交，目光中带着翻滚的情绪注视着彼此的眼睛。最终，他们开始享受这种极端亲密的行为，在彼此之间发现了一丝奴隶制之前的生活中，男人和女人为了生育而在婚姻的纽带中发生性关系的线索${(superfetation === 1) ? `, 尽管其中一人已经身怀六甲` : ``}。他们完事后重新过起奴隶的生活，这份亲密的光芒渐渐黯淡，${hasPenis ? `softening with ${impregnatrix.slaveName}'s dick and ` : ``}dripping away with the contents of ${slave.slaveName}'s cum-filled ${assPussy}.`);
 	} else if (slave.mpreg === 1) {

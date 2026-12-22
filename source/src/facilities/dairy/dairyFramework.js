@@ -77,27 +77,27 @@ App.Entity.Facilities.DairyCowJob = class extends App.Entity.Facilities.Facility
 			// the slave does not produce useful liquids now or their cum is inaccessible. Let's find out can the dairy make it lactate
 			if (!App.Facilities.Dairy.forcedLacation()) {
 				// dairy settings disallow any procedures
-				r.push(`${slave.slaveName} is not lactating ` + ((V.seeDicks > 0 && slave.balls === 0) ? 'or producing semen ' : '') + `and ${this.facility.name}'s current settings forbid the automatic implantation of lactation inducing drugs or manual stimulation to induce it, and thus cannot be a cow.`);
+				r.push(`${slave.slaveName} 不在泌乳 ` + ((V.seeDicks > 0 && slave.balls === 0) ? '或产生精液 ' : '') + `且${this.facility.name}当前设置禁止自动植入催乳药物或通过人工刺激催乳，因此无法成为奶牛。`);
 			} else if (slave.boobs <= 300) {
-				r.push(`${slave.slaveName} is not lactating ` + ((V.seeDicks > 0 && slave.balls === 0) ? 'or producing semen ' : '') + '而且确实没有足够的乳腺组织来诱导泌乳。');
+				r.push(`${slave.slaveName} 不在泌乳 ` + ((V.seeDicks > 0 && slave.balls === 0) ? '或产生精液 ' : '') + '而且确实没有足够的乳腺组织来诱导泌乳。');
 			}
 			const {his} = getPronouns(slave);
 			// Only check for free-range, industrial will strip everything.
 			if (V.dairyRestraintsSetting < 2) {
 				if (cumMilkingBlocked) {
 					if (slave.dick > 0) {
-						r.push(`${slave.slaveName}'s ${dickDesc(slave, true)} is blocked by a chastity cage and cannot be properly milked`);
+						r.push(`${slave.slaveName}的${dickDesc(slave, true)}被贞操笼锁住，无法正常挤奶`);
 					} else {
-						r.push(`${slave.slaveName} lacks access to ${his} ${anusDesc(slave, true)} in order to properly milk ${his} dickless balls.`);
+						r.push(`${slave.slaveName}无法使用${his} ${anusDesc(slave, true)}来正常挤出${his}的无蛋囊袋中的奶。`);
 					}
 				}
 			}
 		}
 		if ((V.dairyStimulatorsSetting >= 2) && (slave.anus <= 2) && (V.dairyPrepUpgrade !== 1)) {
-			r.push(`${slave.slaveName}'s anus cannot accommodate current machine settings.`);
+			r.push(`${slave.slaveName}的肛门无法适应当前的机器设置。`);
 		}
 		if ((V.dairyPregSetting >= 2) && (slave.vagina <= 2) && (slave.ovaries !== 0) && (V.dairyPrepUpgrade !== 1)) {
-			r.push(`${slave.slaveName}'s vagina cannot accommodate current machine settings.`);
+			r.push(`${slave.slaveName}的阴道无法适应当前的机器设置。`);
 		}
 
 		return r;

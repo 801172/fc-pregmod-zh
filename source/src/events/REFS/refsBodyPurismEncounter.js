@@ -28,12 +28,12 @@ App.Events.refsBodyPurismEncounter = class refsBodyPurismEncounter extends App.E
 
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`由于${V.arcologies[0].name}采纳了身体纯净主义，许多恢复性水疗中心、植入物移除诊所和其他净化业务开始在巨构城市各处的步道和购物区涌现。${V.arcologies[0].name}的市民已经接受了以神圣态度对待自己身体的想法——不过并非所有人都会仅仅因为这种潮流正流行就迅速跟风。`]);
+		App.Events.addParagraph(node, [`由于${V.arcologies[0].name}采纳了身体纯净主义，许多恢复性水疗中心、植入物移除诊所和其他净化业务开始在巨构城市各处的步道和购物区涌现。这些地方不仅提供各种身体净化服务，还常常伴随着令人作呕的体液排放和令人羞辱的检查程序。${V.arcologies[0].name}的市民已经接受了以神圣态度对待自己身体的想法——不过并非所有人都会仅仅因为这种潮流正流行就迅速跟风，有些人甚至在被强行拖入这些诊所时，还在挣扎着试图保护自己尚未被彻底清洗的皮肤和身体。`]);
 
 		App.Events.addParagraph(node, [`在一次特别的外出中，你遇到一位市民站在一家著名健康水疗中心外，神情若有所思地盯着一张海报，海报上宣传着机构提供的各种净化程序。这位市民的表情略带惆怅，神情严肃，与上方${him}那明亮的广告内容显得格格不入，广告上展示着纯粹无瑕的身体、昂贵的健康治疗和各种天然美容程序。这位市民的衣着破旧单薄，露出${his}胸部和背部的多处植入物疤痕，这些疤痕很可能是由于一次昂贵的尝试，试图通过移除${his}之前的植入物，让${himself}变得时尚。如此明显的疤痕，使得${he}很可能不是这座摩天大楼中较为富裕的居民之一，因为${he}已经付出了代价，让${his}的身体恢复到自然、未植入的状态。`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Keep walking`, ignore));
+		choices.push(new App.Events.Result(`继续走`, ignore));
 		if (V.cash >= cost) {
 			choices.push(new App.Events.Result(`为 ${him} 支付一天的治疗费用`, pay, `治疗将花费${cashFormat(cost)}。`));
 		} else {

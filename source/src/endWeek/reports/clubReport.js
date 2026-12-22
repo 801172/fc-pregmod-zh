@@ -69,7 +69,7 @@ App.EndWeek.clubReport = function() {
 			r.push(`每天 ${he} 都能享受数百道目光落在 ${his} 的皮肤上，并且 <span class="lightsalmon"> 变得更像个暴露狂。</span>`);
 		}
 		if (getBestVision(S.DJ) === 0) {
-			r.push(`${His} lack of eyesight doesn't slow ${him} down; rather, it strengthens ${his} other senses. ${His} tracks have a distinct sound, since ${he} experiences noise as ${his} sight.`);
+			r.push(`${His} 视力缺失不会减缓 ${him} down; rather, it strengthens ${his}其他感官。${His} 轨道有独特的声音，因为 ${he} experiences noise as ${his} 视力。`);
 		}
 		if (S.DJ.skill.entertainment <= 10) {
 			r.push(`尽管${S.DJ.slaveName}尽${his}所能领导俱乐部，但由于${his}缺乏技巧，${he}能做的很少。`);
@@ -245,7 +245,7 @@ App.EndWeek.clubReport = function() {
 		b.profit = b.totalIncome / b.totalExpenses;
 
 		if (V.clubDecoration !== "standard") {
-			App.Events.addNode(afterFrag, [`${capFirstChar(V.clubName)}的顾客喜欢<span class="green">在${V.clubDecoration}的环境中做爱。</span>`], "p", "indent");
+			App.Events.addNode(afterFrag, [`${capFirstChar(V.clubName)}的顾客喜欢<span class="green">在${fsDecoCn(V.clubDecoration)}的环境中做爱。</span>`], "p", "indent");
 		}
 
 		// Club stats

@@ -8,22 +8,22 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 		},
 		"a Fuckdoll suit": {  // NG good gen requires LoRA, but below will work without LoRA as well
 			"positive": "black latex bodysuit, long sleeves" + App.Art.GenAI.PromptHelpers?.lora("xxmaskedxx_lora_v01", .8, " xxmaskedxx", ", "),
-			"negative": "裸露肩膀、裸露皮肤、裸露腿、裸露手臂、短袖、裸体、阴户、乳头",
+			"negative": "bare shoulders, exposed skin, exposed legs, exposed arms, short sleeves, nude, pussy, nipples",
 		},
 		"conservative clothing": {
 			"positive": "black pants, white silk blouse",
 			"negative": "",
 		},
 		"chains": {
-			"positive": "金属链束带，带短链的腕铐，腰链，大腿链，站立",
-			"negative": "衣物，牛仔裤，内衣，长裤，短裤，裙子，内裤",
+			"positive": "metal chain harness, wrist cuffs with short chains, waist chain, thigh chains, standing",
+			"negative": "clothes, jeans, underwear, pants, shorts, skirt, panties",
 		},
 		"Western clothing": {
-			"positive": "牛仔帽，白色系结上衣，牛仔热裤，站立，双手叉腰",
+			"positive": "cowboy hat, white tied blouse, jeans hotpants, standing, hands on hips",
 			"negative": "",
 		},
 		"body oil": {  // Doesn't work well
-			"positive": "身体油，完全裸体，湿润的皮肤，闪亮的皮肤，下半身",
+			"positive": "body oil, completely nude, wet skin, shiny skin, lower body",
 			"negative": "clothes, jeans, underwear, pants, shorts, skirt, panties",
 		},
 		"a toga": {  // Doesn't work well
@@ -31,15 +31,15 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a huipil": {  // Doesn't work well
-			"positive": "编织裹身上衣，彩色短斗篷，装饰腰带，流苏迷你裙，层叠手链，图案织物",
+			"positive": "woven wrap top,  colorful short poncho, decorative sash, fringed mini skirt, layered bracelets, patterned textiles",
 			"negative": "",
 		},
 		"a slutty qipao": {
-			"positive": "红色短款丝绸旗袍，金色刺绣，高立领，侧开衩至大腿，无袖，胸部镂空，传统盘扣，面料织有隐约的花卉图案",
+			"positive": "short red silk qipao with gold embroidery, high mandarin collar, side slit up to the thigh, sleeveless, breast cutout, traditional frog buttons, subtle floral pattern woven into the fabric",
 			"negative": "",
 		},
 		"a kimono": {
-			"positive": "传统和服，仙鹤与樱花图案，宽腰带，长而飘逸的袖子",
+			"positive": "traditional kimono, crane and cherry blossom patterns, wide obi sash, long flowing sleeves",
 			"negative": "",
 		},
 		"spats and a tank top": {  // Spats don't work well
@@ -47,23 +47,23 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "bike, jeans, nude, pussy, nipples",
 		},
 		"uncomfortable straps": {
-			"positive": "皮革束带，环形束带，大腿绑带，臂环，皮带",
+			"positive": "leather harness, ring harness, thigh bands, armlet,  leather belt",
 			"negative": "",
 		},
 		"shibari ropes": {
 			"positive": "shibari rope, bondage, rope harness thigh ropes",
-			"negative": "衣物，牛仔裤，内衣，长裤，短裤，裙子，内裤",
+			"negative": "clothes, jeans, underwear, pants, shorts, skirt, panties",
 		},
 		"restrictive latex": {  // Doesn't work well
-			"positive": "乳胶紧身衣，长袖，长手套，胸部镂空，亮面处理，光泽乳胶质感，反光材质，挺直站姿，双臂垂于身侧",
-			"negative": "裸露肩膀，暴露皮肤，裸露双腿，裸露手臂，短袖，裸体，阴部，腹部",
+			"positive": "latex catsuit, long sleeves, long gloves, breast cutout, glossy finish,  glossy latex texture, reflective material, straight posture, arms on side",
+			"negative": "bare shoulders, exposed skin, exposed legs, exposed arms, short sleeves, nude, pussy, midriff",
 		},
 		"a latex catsuit": {  // Doesn't work well
-			"positive": "乳胶紧身衣，长袖，长手套，光泽表面，光泽乳胶质感，反光材质",
-			"negative": "露肩，裸露皮肤，露腿，露臂，短袖，裸体，外阴",
+			"positive": "latex catsuit, long sleeves, long gloves,  glossy finish,  glossy latex texture, reflective material",
+			"negative": "bare shoulders, exposed skin, exposed legs, exposed arms, short sleeves, nude, pussy",
 		},
 		"attractive lingerie": {
-			"positive": "$颜色蕾丝丁字裤、蕾丝胸罩、蕾丝长筒袜",
+			"positive": "$color lace g-string, lace bra, lace stockings",
 			"negative": "clothes, jeans, pants",
 		},
 		"attractive lingerie for a pregnant woman": {  // Cupless part doesn't work well
@@ -83,19 +83,19 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a succubus outfit": {
-			"positive": "魅魔服装、红色皮革束胸、红色皮革迷你裙、黑色恶魔角、黑色蕾丝长筒袜",
+			"positive": "succubus costume, red leather corset, red leather miniskirt, black demon horns, black lace stockings",
 			"negative": "",
 		},
 		"a fallen nuns habit": {
-			"positive": "乳胶迷你连衣裙，乳胶修女头纱，长款乳胶手套，十字护符，乳胶长袜，光泽表面，光泽乳胶质感，反光材质",
+			"positive": "latex mini dress, latex nun veil, long latex gloves, cross amulet, latex stockings, glossy finish,  glossy latex texture, reflective material",
 			"negative": "",
 		},
 		"a penitent nuns habit": {
-			"positive": "长款粗麻连衣裙，长款粗麻袖，长款粗麻裙，米色修女头纱，绳腰带",
+			"positive": "long burlap dress, long burlap sleeves, long  burlap skirt, beige nun veil, rope belt",
 			"negative": "jeans, nude, pussy, nipples",
 		},
 		"a chattel habit": {
-			"positive": "白色乳胶迷你连衣裙，白色乳胶修女头纱，长款乳胶手套，十字护符，金色腰带，乳胶长袜，透明衣物，光泽表面，光泽乳胶质感，反光材质",
+			"positive": "white latex mini dress, white latex nun veil, long latex gloves, cross amulet, gold belt, latex stockings, transparent clothing, glossy finish,  glossy latex texture, reflective material",
 			"negative": "",
 		},
 		"a string bikini": {  // Cupless part doesn't work well
@@ -103,7 +103,7 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a scalemail bikini": {  // Doesn't work well
-			"positive": "铆钉皮革比基尼、锁子甲覆盖、比基尼下装、皮革护腕",
+			"positive": "studded leather bikini, chainmail covering, bikini bottom, leather bracer",
 			"negative": "",
 		},
 		"striped panties": {
@@ -111,11 +111,11 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a cheerleader outfit": {
-			"positive": "$颜色啦啦队服、短裙、露脐上衣、校徽",
+			"positive": "$color cheerleader outfit, skirt, crop top, school emblem",
 			"negative": "pom pom",
 		},
 		"clubslut netting": {
-			"positive": "transparent clothing, $颜色开裆渔网连体衣、渔网手套、渔网长筒袜",
+			"positive": "transparent clothing, $color crotchless fishnet bodysuit, fishnet gloves, fishnet stockings",
 			"negative": "",
 		},
 		"cutoffs and a t-shirt": {
@@ -123,23 +123,23 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"slutty business attire": {
-			"positive": "白色修身西装外套、白色铅笔裙、黑色内衣、黑色长筒袜",
+			"positive": "closed white blazer, white pencil skirt, black underwear, black stockings",
 			"negative": ""
 		},
 		"nice business attire": {
-			"positive": "白色西装外套，有领衬衫，黑色短裙，黑色连裤袜",
+			"positive": "white blazer, collared shirt, black skirt, black pantyhose",
 			"negative": "",
 		},
 		"a ball gown": {
-			"positive": "$color luxurious $材质连衣裙，长手套，长裙，抹胸",
+			"positive": "$color luxurious $material dress, long gloves, long skirt, strapless",
 			"negative": "",
 		},
 		"a slave gown": {
-			"positive": "透明蕾丝连衣裙，透明衣物，脚链，长裙，抹胸",
+			"positive": "transparent lace dress, transparend clothing, anklet, long skirt, strapless",
 			"negative": "",
 		},
 		"a halter top dress": {
-			"positive": "$color $材质挂脖连衣裙，奢华连衣裙，露背，长裙",
+			"positive": "$color $material halterneck  dress, luxurious dress, bare back, long skirt",
 			"negative": "jeans, nude, pussy, nipples",
 		},
 		"an evening dress": {
@@ -151,7 +151,7 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a comfortable bodysuit": {
-			"positive": "$colorLatex乳胶紧身连体衣，露肩，长袖",
+			"positive": "$colorLatex latex catsuit, off shoulder, long sleeves",
 			"negative": "",
 		},
 		"a leotard": {
@@ -159,11 +159,11 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a monokini": {  // This one likely will never do quite right since the monokini was a topless bikini, but if you search for it you get a lot of other bikini designs - franklygeorge
-			"positive": `sporty $color 连体泳衣，无上装连体泳衣，monokini${V.aiAgeFilter ? "" : ", nipples"}`,
+			"positive": `运动型 $color 连体泳衣，无上装连体泳衣，monokini${V.aiAgeFilter ? "" : ", nipples"}`,
 			"negative": "",
 		},
 		"an apron": {
-			"positive": "白色短款厨房围裙，里面不穿衣服，两侧敞开，露出大腿，裸露臀部，侧胸外露，裸露双腿，赤脚",
+			"positive": "short white kitchen apron, no clothes underneath, open sides, thighs, bare hips, side boob, bare legs, barefoot",
 			"negative": "",
 		},
 		"overalls": {
@@ -175,43 +175,43 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a cybersuit": {  // Doesn't work well
-			"positive": "futuristic $color 乳胶紧身连体衣，霓虹点缀，发光线条，光泽材质",
+			"positive": "futuristic $colorLatex catsuit, neon accents, glowing lines, shiny material",
 			"negative": "",
 		},
 		"a tight Imperial bodysuit": {  // Doesn't work well
-			"positive": "未来感紧身连体衣，长裤，霓虹点缀，发光线条，光泽材质，赛博朋克，多功能腰带，护腕，装甲束腰，装甲护肩",
+			"positive": "futuristic catsuit, long pants, neon accents, glowing lines, shiny material, cyberpunk, utility belt, bracers, armored corset, armored pauldron",
 			"negative": "bare shoulders, exposed skin, exposed legs, exposed arms, short sleeves, nude, pussy, nipples",
 		},
 		"battlearmor": {  // Doesn't work well
-			"positive": "骑士盔甲，高领，长款装甲裤，大肩甲，长款骑士手套，装甲束腰，尖刺，反光材质",
+			"positive": "knight armor, high collar, long armored pants, big pauldron, long knight gloves, armored corset, spikes, reflective material",
 			"negative": "",
 		},
 		"Imperial Plate": {  // Doesn't work well
-			"positive": "黑色罗马式盔甲，高领，长裙罩在长裤外，长裤，装甲裙，超大肩甲，及膝长靴，层叠盔甲，长骑士手套，装甲束腰，反光材质，飘逸长披风",
+			"positive": "black roman armor, high collar, long skirt over pants, long pants, armored skirt, oversized pauldron, knee boots, layered armor, long knight gloves, armored corset, reflective material, long flowing cape",
 			"negative": "",
 		},
 		"a bunny outfit": {
-			"positive": "黑色缎面紧身衣，无肩带，连裤袜，长袜，头带，兔耳",
+			"positive": "black satin leotard, strapless, pantyhose, stockings, headband, bunny ears",
 			"negative": "",
 		},
 		"a reverse bunny suit": {
-			"positive": "反穿兔女郎装，躯干完全赤裸，上身赤裸，裸露乳房，乳头，裸露下体，仅佩戴兔耳头带，黑色领结项圈，白色腕套，黑色短款小披肩，黑色过膝长袜，毛绒兔尾，高跟鞋",
-			"negative": "紧身衣，连体衣，胸罩，内裤，泳衣，遮住乳房，遮住下体，连衣裙，衬衫",
+			"positive": "reverse bunnysuit, completely nude torso, topless, bare breasts, nipples, bare crotch, wearing only bunny ears headband, black bow tie collar, white wrist cuffs, black shrug bolero, black thigh-high stockings, fluffy bunny tail, high heels",
+			"negative": "leotard, bodysuit, bra, panties, swimsuit, covered breasts, covered crotch, dress, shirt",
 		},
 		"a reverse bunny suit with pasties": {
-			"positive": "反穿兔女郎装，躯干赤裸，上身赤裸，乳贴遮住乳头，裸露下体，仅佩戴兔耳头带，黑色领结项圈，白色腕套，黑色短款小披肩，黑色过膝长袜，毛绒兔尾，高跟鞋",
-			"negative": "紧身连体衣、连身衣、胸罩、内裤、泳衣、遮住乳房、遮住裆部、连衣裙、衬衫、乳头",
+			"positive": "reverse bunnysuit, nude torso, topless, pasties covering nipples, bare crotch, wearing only bunny ears headband, black bow tie collar, white wrist cuffs, black shrug bolero, black thigh-high stockings, fluffy bunny tail, high heels",
+			"negative": "leotard, bodysuit, bra, panties, swimsuit, covered breasts, covered crotch, dress, shirt, nipples",
 		},
 		"a slutty maid outfit": {
-			"positive": "淫荡女仆装、女仆裙、长筒袜、束腰、荷叶边发带、围裙",
+			"positive": "slutty french maid outfit, maid skirt, stockings, corset, frilly headband, apron",
 			"negative": "",
 		},
 		"a nice maid outfit": {
-			"positive": "女仆装、长衬裙、高领、长袖、束腰、荷叶边发带、围裙",
+			"positive": "french maid outfit, long petticoat skirt, high collar, long sleeves,  corset, frilly headband, apron",
 			"negative": "",
 		},
 		"a slutty nurse outfit": {
-			"positive": "护士、白色乳胶短款连衣裙、乳胶长筒袜、护士帽",
+			"positive": "nurse, short white latex mini dress, latex stockings, nurse cap",
 			"negative": "",
 		},
 		"a nice nurse outfit": {
@@ -219,23 +219,23 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a dirndl": {
-			"positive": "阿尔卑斯传统连衣裙、带花卉图案的荷叶边白色衬衫、束腰、荷叶边棉裙",
+			"positive": "dirndl, frilly white blouse with floral motif, corset, frilly cotton skirt",
 			"negative": "",
 		},
 		"a long qipao": {
-			"positive": "金色刺绣长款红色丝绸旗袍，高立领，侧开衩至大腿，长袖，传统盘扣，面料织有细腻花卉纹样",
+			"positive": "long red silk qipao with gold embroidery, high mandarin collar,  side slit up to the thigh, long sleeves, traditional frog buttons, subtle floral pattern woven into the fabric",
 			"negative": "",
 		},
 		"lederhosen": {
-			"positive": "传统棕色麂皮皮短裤，精致刺绣，背带，白色泡泡袖方领上衣，及膝羊毛袜",
+			"positive": "traditional brown suede lederhosen, detailed embroidery, suspenders, white puff-sleeve blouse with a square neckline, knee-high wool socks",
 			"negative": "",
 		},
 		"a biyelgee costume": {  // Doesn't work well
-			"positive": "传统比耶尔格舞服饰，长裙，精美刺绣丝绸，宽装饰腰带，带华丽袖口的长袖，繁复图案，带珠饰和织物点缀的传统头饰",
+			"positive": "traditional biyelgee costume, long skirt, richly embroidered silk, wide decorative belt, long sleeves with ornate cuffs, intricate patterns, traditional headdress with beadwork and fabric accents",
 			"negative": "",
 		},
 		"a hanbok": {
-			"positive": "传统韩服，淡粉色赤古里短上衣配白色袖口，饰有精致的花卉刺绣，下搭飘逸的天蓝色长裙，裙摆褶裥柔和，宽丝带在身前整齐系好，配白色布袜",
+			"positive": "traditional hanbok with a pastel pink jeogori, white cuffs, delicate floral embroidery, over a flowing sky blue chima, with soft pleats, wide ribbon, tied neatly at the front, paired with white beoseon",
 			"negative": "",
 		},
 		"a burkini": { // Doesn't work well
@@ -263,7 +263,7 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a gothic lolita dress": {
-			"positive": "黑色长款蕾丝连衣裙，长衬裙，蕾丝花边，长袖，长手套",
+			"positive": "long black lace dress, long petticoat skirt, lace trim, long sleeves, long gloves",
 			"negative": "",
 		},
 		"a one-piece swimsuit": {
@@ -320,23 +320,23 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 		},
 		"pasties": {  // Doesn't work well
 			"positive": "pasties, nude, (bottomless:1.1), thighs",
-			"negative": "牛仔裤，长裤，裙子，短裤，乳头",
+			"negative": "jeans, pants, skirt, shorts, nipples",
 		},
 		"a tube top and thong": {
 			"positive": "tube top, bare shoulders, (nude:1.1), (bottomless:1.1), g-string, thighs",
-			"negative": "牛仔裤，长裤，裙子，短裤，乳头，阴部",
+			"negative": "jeans, pants, skirt, shorts, nipples, pussy",
 		},
 		"a sweater and panties": {  // Often not bottomless
 			"positive": "sweater, oversized clothes, panties, thighs",
-			"negative": "牛仔裤，长裤，裙子，短裤，乳头，阴部",
+			"negative": "jeans, pants, skirt, shorts, nipples, pussy",
 		},
 		"a tank-top and panties": {  // Often not bottomless
 			"positive": "tank top, bare shoulders, panties, thighs",
-			"negative": "牛仔裤，长裤，裙子，短裤，乳头，阴部",
+			"negative": "jeans, pants, skirt, shorts, nipples, pussy",
 		},
 		"a t-shirt and thong": {  // Often not bottomless
 			"positive": "t-shirt, g-string, thighs",
-			"negative": "牛仔裤，长裤，裙子，短裤，乳头，阴部",
+			"negative": "jeans, pants, skirt, shorts, nipples, pussy",
 		},
 		"an oversized t-shirt and boyshorts": {  // Doesn't work well
 			"positive": "t-shirt, oversized clothes, boyshort panties, thighs",
@@ -364,7 +364,7 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 		},
 		"a skimpy loincloth": {  // Doesn't work well
 			"positive": "loincloth, topless",
-			"negative": "牛仔裤、长裤、裙子、短裤、阴部",
+			"negative": "jeans, pants, skirt, shorts, pussy",
 		},
 		"boyshorts": {
 			"positive": "boyshort panties, topless",
@@ -400,11 +400,11 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 		},
 		"leather pants and pasties": {  // Doesn't work well
 			"positive": "leather pants, pasties, topless",
-			"negative": "牛仔裤，长裤，裙子，短裤，阴部，乳头",
+			"negative": "jeans, pants, skirt, shorts, pussy, nipples",
 		},
 		"leather pants": {
 			"positive": "leather pants, topless",
-			"negative": "牛仔裤、长裤、裙子、短裤、阴部",
+			"negative": "jeans, pants, skirt, shorts, pussy",
 		},
 		"jeans": {
 			"positive": "jeans, topless",
@@ -415,7 +415,7 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a red army uniform": { // not red army, but soviet is at least close
-			"positive": "苏联制服，军装，衬衫，领带，裙子",
+			"positive": "soviet uniform, military uniform, shirt, necktie, skirt",
 			"negative": "",
 		},
 		"battledress": {
@@ -427,15 +427,15 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "jeans, shorts, pussy, nipples",
 		},
 		"harem gauze": {
-			"positive": "面纱，腹链，肚皮舞服装，宽松连衣裙，透视，透明衣物",
+			"positive": "face veil, belly chain, belly dancer outfit, loose dress, see-through, transparent clothes",
 			"negative": "",
 		},
 		"slutty jewelry": {
-			"positive": "完全赤裸，宝石护符，腹链，金链胸罩，金链，臂镯，金色头饰",
+			"positive": "completely nude, gem amulet, belly chains, gold chain bra, gold chains, armlet, gold headdress",
 			"negative": ""
 		},
 		"a Santa dress": {
-			"positive": "圣诞老人服装，圣诞连衣裙，长袜，毛皮镶边",
+			"positive": "santa costume, santa dress, stockings, fur trim",
 			"negative": ""
 		},
 		"a bimbo outfit": {
@@ -443,23 +443,23 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "jeans, nude, pussy, nipples",
 		},
 		"a slutty outfit": {
-			"positive": "(pink:1.1) 露脐上衣，粉色低腰超短裙，髋骨，腹股沟，紧身衣物，腹部，肚脐, (thighs:1.1)",
+			"positive": "(pink:1.1) crop top, pink lowleg microskirt, hip bones, groin, tight clothes, midriff, navel, (thighs:1.1)",
 			"negative": "jeans, nude, nipples",
 		},
 		"a courtesan dress": {  // Corset was messing stuff up, so I removed it
-			"positive": "长连衣裙，层叠布料，束腰，露肩，长袖，分离式袖子，长袜",
+			"positive": "long dress, layered fabric, corset, bare shoulders, long sleeves, detached sleeves, stockings",
 			"negative": "",
 		},
 		"a schoolgirl outfit": {
-			"positive": "白色紧身上衣于肚脐上方系结，格纹超短裙，长袜",
+			"positive": "white tight blouse tied above navel, plaid micro skirt, stockings",
 			"negative": "",
 		},
 		"a revealing schoolgirl outfit": {
-			"positive": "暴露的白色紧身上衣于肚脐上方系结，裸露肌肤，露出阴部，暴露的格纹超短裙，长袜",
+			"positive": "skimpy white tight blouse tied above navel, exposed skin, exposed pussy, skimpy plaid micro skirt, stockings",
 			"negative": "",
 		},
 		"a conservative schoolgirl outfit": {
-			"positive": "白色衬衫、校服西装外套、长格纹裙、长袜",
+			"positive": "white blouse, school blazer, long plaid skirt, stockings",
 			"negative": "exposed skin",
 		},
 		"a superhero outfit": {
@@ -467,39 +467,39 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a cardigan": {
-			"positive": "露脐上衣、宽松开衫、皮裤、及膝靴",
+			"positive": "crop top, loose cardigan, leather pants, knee boots",
 			"negative": "",
 		},
 		"a streetwear outfit": {
-			"positive": "破洞渔网袜、短牛仔裙、露脐上衣、皮夹克",
+			"positive": "ripped fishnet stockings, short denim skirt, crop top, leather jacket",
 			"negative": "",
 		},
 		"a country outfit": {
-			"positive": "紧身刺绣束腰上衣、泡泡袖、花卉刺绣、喇叭民族风裙、过膝靴",
+			"positive": "tight embroidered corset top, puffed sleeves, flower embroidery, flared folk skirt, thigh-high boots",
 			"negative": "",
 		},
 		"a leather outfit": {
-			"positive": "黑色皮革束腰、无袖、紧身皮裤、皮革护腕、及膝靴",
+			"positive": "black leather corset, sleeveless, tight leather pants, leather bracer, knee boots",
 			"negative": "",
 		},
 		"a turtleneck and miniskirt": {
-			"positive": "贴身高领毛衣，皮质迷你裙，过膝长靴",
+			"positive": "form-fitting turtleneck sweater, leather mini skirt, thigh-high boots",
 			"negative": "",
 		},
 		"a red priestess outfit": {
-			"positive": "深红长袍，分离式袖子，长裙，骨质头饰，束身衣，仪式红宝石项链，蕾丝长袜，高跟鞋，站立，祈祷",
+			"positive": "crimson red robe, detached sleeves, long skirt, bone headdress, corset, ritual ruby necklace, lace stockings, high heels, standing, praying",
 			"negative": "",
 		},
 		"an eastern european outfit": {
-			"positive": "刺绣衬衫，束身衣，长款碎花裙，花冠，高跟鞋",
+			"positive": "embroidered blouse, corset, long floral skirt, floral crown, high heels",
 			"negative": "",
 		},
 		"a samba outfit": {
-			"positive": "狂欢节服饰，精致羽毛头饰，珠宝比基尼，闪烁胸衣，串珠丁字裤，高跟鞋，羽毛背饰，亮片，装饰臂环，闪亮质感",
+			"positive": "carnival outfit, elaborate feathered headdress, jeweled bikini, sparkling bra top, beaded thong, high heels, feathered backpiece, sequins, decorative arm bands, shimmering textures",
 			"negative": "",
 		},
 		"a tribal outfit": {
-			"positive": "部落风服饰，串珠挂脖上衣，装饰羽毛，羽毛头饰，皮革臂环，流苏迷你裙，皮革绑带，装饰图案，编织配饰，高筒靴，性感部落时尚",
+			"positive": "tribal-inspired outfit, beaded halter top, decorative feathers, feather headdress, leather armband, fringed mini skirt, leather straps, ornamental patterns, braided accessories, high boots, sensual tribal fashion",
 			"negative": "",
 		},
 		"a tropical outfit": {
@@ -507,23 +507,23 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a valkyrie outfit": {
-			"positive": "毛边皮革束腰，金属配饰，金属护腕，迷你裙，皮草大衣，编织发饰，战士风优雅，及膝长靴，女武神",
+			"positive": "fur-trimmed leather corset, metal accents, metal bracer, mini skirt, fur coat, braided hair accessories, warrior elegance, knee boots, valkyrie",
 			"negative": "",
 		},
 		"a baroque dress": {
-			"positive": "$彩色衬裙巴洛克礼服，及地长裙，高跟鞋，站姿",
+			"positive": "$color petticoat baroque dress, floor length skirt, high heels, standing",
 			"negative": "",
 		},
 		"a cocktail dress": {
-			"positive": "$彩色荷叶边鸡尾酒礼服，露肩设计，收腰，高跟鞋，丝袜，及膝长度，站姿",
+			"positive": "$color frill cocktail dress, off-the-shoulder design, fitted waist, high heels, stockings, knee length, standing",
 			"negative": "",
 		},
 		"an ice queen outfit": {
-			"positive": "白色长蕾丝连衣裙，皮草大衣，高跟鞋，白色丝袜，白色王冠",
+			"positive": "long white lace dress, fur coat, high heels, white stockings, white crown",
 			"negative": "",
 		},
 		"a magical girl costume": {
-			"positive": "魔法少女服装，荷叶边短裙，柔和色彩，高跟鞋，丝袜",
+			"positive": "magical girl costume, frilly skirt, pastel colors, high heels, stockings",
 			"negative": "",
 		},
 		"a sundress": {
@@ -531,23 +531,23 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "",
 		},
 		"a wedding dress": {
-			"positive": "白色婚纱，头纱，高跟鞋，手持玫瑰花束",
+			"positive": "white wedding dress, veil, high heels, holding a rose bouquet",
 			"negative": "",
 		},
 		"an armored dress": {
-			"positive": "奇幻盔甲，长裙，金属束腰，金色刺绣，皇室斗篷，金属配饰，护肩，护腕，高筒靴",
+			"positive": "Fantasy armor, long skirt, metallic corset, gold embroidery, royal cloak, metal accessories, shoulder pads, bracer, high boots",
 			"negative": "",
 		},
 		"a babydoll": {
-			"positive": "$彩色娃娃睡裙，透明面料，蝴蝶结，过膝袜",
+			"positive": "$color babydoll nightgown, transparent fabric, bows, thighhighs",
 			"negative": "",
 		},
 		"a coat and corset": {
-			"positive": "黑色风衣，束腰，蕾丝长袜，蕾丝裙",
+			"positive": "black trench coat, corset, lace stockings, lace skirt",
 			"negative": "",
 		},
 		"a frilly bikini": {
-			"positive": "$彩色荷叶边比基尼套装，荷叶边比基尼，荷叶边比基尼下装，荷叶边细节",
+			"positive": "$color ruffled bikini set, frill bikini, frill bikini bottom, frilly details",
 			"negative": "",
 		},
 		"a klan robe": {
@@ -665,7 +665,7 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "jeans, pants, corset",
 		},
 		"a slave gown": {
-			"positive": "舞会礼服，长裙，奢华礼服，低胸，奴隶束带",
+			"positive": "ballgown, long dress, luxurious dress, cleavage, slave straps",
 			"negative": "jeans",
 		},
 		"a halter top dress": {
@@ -697,11 +697,11 @@ App.Art.GenAI.ClothesPromptPart = class ClothesPromptPart extends App.Art.GenAI.
 			"negative": "jeans, nude, rabbit ears",
 		},
 		"a reverse bunny suit": {
-			"positive": "兔女郎服装、兔耳发箍、黑色领结项圈、白色护腕、黑色短款披肩、黑色无肩带泳装、黑色过膝袜",
+			"positive": "bunny costume, bunny ears headband, black bow tie collar, white wrist cuffs, black shrug bolero, black strapless swimsuit, black thighhighs",
 			"negative": "jeans, nude, rabbit ears",
 		},
 		"a reverse bunny suit with pasties": {
-			"positive": "兔女郎服装、兔耳发箍、黑色领结项圈、白色护腕、黑色短款披肩、黑色无肩带泳装、黑色过膝袜",
+			"positive": "bunny costume, bunny ears headband, black bow tie collar, white wrist cuffs, black shrug bolero, black strapless swimsuit, black thighhighs",
 			"negative": "jeans, nude, rabbit ears",
 		},
 		"a gothic lolita dress": {

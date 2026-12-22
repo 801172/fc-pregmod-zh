@@ -8,21 +8,21 @@ App.Desc.mouth = function(slave) {
 		he, him, his, He, His, woman, girl
 	} = getPronouns(slave);
 
-	r.push(`${He} has`);
+	r.push(`${He}有`);
 	if (slave.lips <= 10) {
-		r.push(`thin, unattractive lips.`);
+		r.push(`瘦削、不吸引人的嘴唇。`);
 	} else if (slave.lips <= 20) {
-		r.push(`normal lips.`);
+		r.push(`普通的嘴唇。`);
 	} else if (slave.lips <= 40) {
-		r.push(`full, attractive lips.`);
+		r.push(`丰满、有吸引力的嘴唇。`);
 	} else if (slave.lips <= 70) {
-		r.push(`plump, beestung lips.`);
+		r.push(`丰润、泛红的嘴唇。`);
 	} else if (slave.lips <= 95) {
 		r.push(`巨大、明显经过改造的嘴唇。`);
 	} else {
 		r.push(`一处面部阴户：${his}的阴唇如此巨大，中间总是微微分开，形成湿润而诱人的`);
 		if (V.PC.dick !== 0) {
-			r.push(`hole for cock.`);
+			r.push(`用于插入阴茎的孔。`);
 		} else {
 			r.push(`hole.`);
 		}
@@ -36,9 +36,9 @@ App.Desc.mouth = function(slave) {
 			if (V.arcologies[0].FSTransformationFetishist > 20) {
 				if (slave.lips > 70) {
 					if (slave.lipsImplant / slave.lips < .50) {
-						r.push(`${His} 的嘴唇很大，而且对于这个尺寸来说，<span class="red">自然得令人作呕</span>。`);
+						r.push(`${His}的嘴唇很大，而且对于这个尺寸来说，<span class="red">自然得令人作呕</span>。`);
 					} else {
-						r.push(`${His} 的嘴唇很大，<span class="green">明显是植入物，</span>正如它们本该如此。`);
+						r.push(`${His}的嘴唇很大，<span class="green">明显是植入物，</span>正如它们本该如此。`);
 					}
 				}
 			}
@@ -75,7 +75,7 @@ App.Desc.mouth = function(slave) {
 			if (slave.teeth === "crooked") {
 				r.push(`${His}的牙齿<span class="yellow">歪斜，</span>每当${his}张开${he}嘴巴时，都会削弱${his}的美丽。`);
 			} else if (slave.teeth === "straightening braces") {
-				r.push(`${He} has braces,`);
+				r.push(`${He}戴着牙套，`);
 				if (slave.visualAge > 35) {
 					r.push(`在如此成熟的${woman}身上，这景象颇为有趣。`);
 				} else if ((slave.visualAge > 14) && (slave.visualAge < 18)) {
@@ -90,7 +90,7 @@ App.Desc.mouth = function(slave) {
 				} else if ((slave.visualAge > 14) && (slave.visualAge < 18)) {
 					r.push(`在如此年轻的${girl}身上显得很可爱的神情。`);
 				} else {
-					r.push(`just for appearances.`);
+					r.push(`只是为了外观。`);
 				}
 			} else if (slave.teeth === "gapped") {
 				r.push(`${He} 的 ${his} 前部之间有明显缝隙`);
@@ -147,15 +147,15 @@ App.Desc.mouth = function(slave) {
 
 	if (slave.fuckdoll > 0) {
 		if (V.PC.dick !== 0) {
-			r.push(`Sticking a dick`);
+			r.push(`插入阴茎`);
 		} else {
-			r.push(`Sliding a dildo`);
+			r.push(`滑入一个 dildo`);
 		}
-		r.push(`into ${his}`);
+		r.push(`进入 ${his}`);
 		if (slave.lips > 95) {
 			r.push(`facepussy`);
 		} else {
-			r.push(`mouth insert`);
+			r.push(`嘴部插入`);
 		}
 		if (slave.fuckdoll <= 45) {
 			r.push(`大多会导致干呕。`);

@@ -59,14 +59,14 @@ App.Interact.fKiss = function(slave) {
 	} else if (slave.relationship === -2) {
 		r.push(`${He} 急忙服从，乐于靠近 ${his} 渴望的对象。等 ${he} 靠近后，你花了一点时间深情凝视`);
 		if (canSee(slave)) {
-			r.push(`into ${his} ${App.Desc.eyesColor(slave)}. ${He} finds the intense look from the ${womanP} ${he} loves overwhelming, and ${his} 片刻之后，目光向下瞟去。`);
+			r.push(`into ${his} ${App.Desc.eyesColor(slave)}. ${He} finds the intense look from the ${womanP} ${he} 热爱被压倒，而 ${his} 片刻之后，目光向下瞟去。`);
 		} else {
 			r.push(`落在${his}的脸上。${He}感觉到来自${he}所爱的${womanP}的强烈注视，觉得难以承受，过了一会儿便移开了目光。`);
 		}
-		r.push(`${He} blushes furiously.`);
+		r.push(`${He} 激烈地脸红了。`);
 	} else if (slave.relationship === -3) {
 		if (slave.fetish === Fetish.MINDBROKEN) {
-			r.push(`${He} complies mechanically. ${He} remembers that when ${getWrittenTitle(slave)}'s commands are not obeyed, there is punishment. You kiss ${him} deeply and intensely; ${he} doesn't understand why.`);
+			r.push(`${He} 机械地服从着。${He} 记得当 ${getWrittenTitle(slave)}'的命令没有被遵守时，会有惩罚。你吻了 ${him} deeply and intensely; ${he} doesn't understand why.`);
 		} else if (slave.devotion + slave.trust >= 175) {
 			r.push(`${He} 以一种 ${wife} 的方式顺从，移动 ${his} 的身体，当 ${he} 靠近时，以最佳方式迎合你的欲望。一旦 ${he} 靠近，你花一点时间深情凝视`);
 			if (canSee(slave)) {
@@ -268,7 +268,7 @@ App.Interact.fKiss = function(slave) {
 			if (canSee(slave)) {
 				r.push(`${his} ${App.Desc.eyesColor(slave)} 探寻地凝视着你的眼睛，`);
 			} else {
-				r.push(`${he} gazes at you,`);
+				r.push(`${he} 盯着你，`);
 			}
 			r.push(`寻找着并不存在的答案。`);
 			if (!hasAnyArms(slave) && !canTalk(slave)) {
@@ -333,7 +333,7 @@ App.Interact.fKiss = function(slave) {
 		} else {
 			r.push(`aggressively.`);
 		}
-		r.push(`${He} takes ${his} 倾向于性支配，几乎到了不服从的边缘, ${his} active tongue only retreating when yours presses against it. When you finally shove ${him} away, ${he}'s breathing hard through ${his} grin.`);
+		r.push(`${He} takes ${his} 倾向于性支配，几乎到了不服从的边缘, ${his}主动的舌头只在你压上去时才退开。当你终于推着 ${him}离开时，${he}喘着气，透过 ${his}的微笑。`);
 		if (slave.accent >= 3) {
 			r.push(`${He} 尽 ${his} 最大努力用 ${his} 表达兴奋`);
 			if (canSee(slave)) {
@@ -483,7 +483,7 @@ App.Interact.fKiss = function(slave) {
 		} else {
 			r.push(`${girl};`);
 		}
-		r.push(`${he}正通过顺从你的意愿来履行${his}作为奴隶的职责，此刻大概正挣扎于抗拒、服从，甚至可能还有奉献之情交织在一起——你的嘴唇和舌头将这些情绪强行推到了${his}的脑海前沿。当你终于结束这个吻时，`);
+		r.push(`${he}正以奴隶的身份履行着${his}的职责，顺从着你的每一个愿望，此刻他的脑海里正充斥着抗拒、屈服，甚至可能还夹杂着一丝被迫滋生的献媚——你的嘴唇和舌头狠狠地撬开他的防线，将这些复杂的情绪狠狠压进${his}的意识深处。当你终于撕开这个吻，他的喉结剧烈滚动，口水和喘息混合着从齿缝间溢出，仿佛下一秒就要跪倒在地，任由你将他彻底碾碎。`);
 		if (canSee(slave)) {
 			r.push(`${his} ${App.Desc.eyesColor(slave)} 探寻地凝视着你的眼睛，`);
 		} else {
@@ -501,7 +501,7 @@ App.Interact.fKiss = function(slave) {
 		} else if (!canTalk(slave)) {
 			r.push(`${He} 迟疑地打着手势，问是不是就这样。`);
 		} else {
-			r.push(`${He} asks hesitantly,`);
+			r.push(`${He}犹豫地问，`);
 			r.push(Spoken(slave, `"就、就这样吗，${Master}？"`));
 		}
 	} else if (slave.devotion >= -20 && slave.trust < -20) {
@@ -566,7 +566,7 @@ App.Interact.fKiss = function(slave) {
 			r.push(`${He} 烦躁地打着手势，问是不是就这样。`);
 		} else {
 			r.push(
-				`${He} splutters,`,
+				`${He}结结巴巴地说，`,
 				Spoken(slave, `“就这样吗，${Master}！？”`)
 			);
 		}

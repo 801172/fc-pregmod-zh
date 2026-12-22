@@ -138,7 +138,7 @@ App.MainView.full = function() {
 			}
 		} else {
 			newError().append(App.UI.DOM.makeElement("span", "INCOMPATIBLE SAVE WARNING:", "major-warning"),
-				` 你的存档创建于版本：${V.ver}，而你正在使用更新的版本，New Game Plus 无法兼容。请开始新游戏。`);
+				`你的存档创建于版本：${V.ver}，而你正在使用更新的版本，New Game Plus 无法兼容。请开始新游戏。`);
 		}
 
 		// check for correct rules

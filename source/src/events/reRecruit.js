@@ -111,7 +111,7 @@ App.Events.RERecruit = class RERecruit extends App.Events.BaseEvent {
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		if (V.debugMode && V.debugModeEventSelection) {
 			const el = App.UI.DOM.appendNewElement("span", node);
 			App.UI.DOM.appendNewElement("span", el, `以下招募事件之一本应出现：`);

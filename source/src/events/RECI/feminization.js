@@ -98,7 +98,7 @@ App.Events.RECIFeminization = class RECIFeminization extends App.Events.BaseEven
 			}
 			t.push(Spoken(eventSlave, `一个身体为被 fuck 而生的女孩。`));
 		} else if (eventSlave.balls === 0) {
-			t.push(Spoken(eventSlave, `没有睾丸对我来说反而更容易，不过。我软绵绵的 girldick 只有在插入 cock 的时候才会勃起。`));
+			t.push(Spoken(eventSlave, `没有睾丸对我来说反而更容易，不过。我软绵绵的阴茎只有在插入阳具的时候才会勃起。`));
 		} else {
 			t.push(Spoken(eventSlave, `但训练和规矩推着我熬了过来。`));
 		}
@@ -116,7 +116,7 @@ App.Events.RECIFeminization = class RECIFeminization extends App.Events.BaseEven
 		App.Events.addParagraph(node, t);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Yes ${he} can`, gentleSex),
+			new App.Events.Result(`是的，${he}可以`, gentleSex),
 			new App.Events.Result(`${He} 一直是个乖巧的奴隶女孩，不只是现在`, poundingSex),
 			(canImpreg(eventSlave, V.PC, !fertKnown(eventSlave)))
 				? new App.Events.Result(`女孩应该赤裸、赤脚并且怀孕`, breedingSex)
@@ -144,19 +144,19 @@ App.Events.RECIFeminization = class RECIFeminization extends App.Events.BaseEven
 			}
 			t.push(`臀部正好以合适的角度向你提供 ${his} 的肛门，没有任何前戏或铺垫。但你从 ${him} 身后靠近，并环绕着 ${his} 的`);
 			if (eventSlave.weight > 95) {
-				t.push(`bountiful belly`);
+				t.push(`丰盈的腹部`);
 			} else if (eventSlave.weight > 30) {
-				t.push(`soft stomach`);
+				t.push(`柔软的腹部`);
 			} else if (eventSlave.muscles > 95) {
-				t.push(`ripped abs`);
+				t.push(`肌肉分明的腹肌`);
 			} else if (eventSlave.weight > 10) {
-				t.push(`plush belly`);
+				t.push(`柔软的腹部`);
 			} else if (eventSlave.muscles > 30) {
-				t.push(`muscular waist`);
+				t.push(`肌肉发达的腰部`);
 			} else if (eventSlave.muscles > 5) {
-				t.push(`firm stomach`);
+				t.push(`紧实的腹部`);
 			} else {
-				t.push(`trim waist`);
+				t.push(`匀称的腰部`);
 			}
 			t.push(`用你灵巧的双手，嘴唇沿着${his}的线条轻啃`);
 			if (eventSlave.weight > 95) {
@@ -200,13 +200,13 @@ App.Events.RECIFeminization = class RECIFeminization extends App.Events.BaseEven
 			if (eventSlave.voice > 1) {
 				t.push(`feminine`);
 			} else {
-				t.push(`unbecomingly deep`);
+				t.push(`不协调地深`);
 			}
 			t.push(`轻叹一声，它滑入 ${him}，在你的怀抱中轻柔地动着，尽 ${his} 所能用 ${his} 女孩般的屁股取悦你。${He} 本就已经很接近高潮，而你充满爱意的抚摸让 ${him} 如此兴奋，以至于仅仅几下抽插之后，${he} 就喘息着绷紧了身体，`);
 			if (eventSlave.chastityPenis === 1) {
 				t.push(`shuddering`);
 			} else if (canAchieveErection(eventSlave)) {
-				t.push(`${his} dick twitching`);
+				t.push(`${his} 肉体抽动`);
 			} else if (eventSlave.dick > 6) {
 				t.push(`${his}粗大的鸡巴微微抽动。`);
 			} else if (eventSlave.dick > 0) {
@@ -235,11 +235,11 @@ App.Events.RECIFeminization = class RECIFeminization extends App.Events.BaseEven
 			if (hasBothLegs(eventSlave)) {
 				t.push(`沙发：${he} 一条膝盖跪在坐垫上，另一条腿向上伸展，做着劈叉`);
 				if (V.PC.boobs >= 300) {
-					t.push(`between your breasts.`);
+					t.push(`在你的乳房之间。`);
 				} else if (V.PC.title === 0) {
-					t.push(`your flat chest.`);
+					t.push(`你平坦的胸部。`);
 				} else {
-					t.push(`your muscular chest.`);
+					t.push(`你肌肉发达的胸部。`);
 				}
 			} else {
 				t.push(`couch.`);
@@ -313,11 +313,11 @@ App.Events.RECIFeminization = class RECIFeminization extends App.Events.BaseEven
 			t.push(Spoken(eventSlave, `"这在……不会成问题——！"`));
 			t.push(`${He} 的话被截断，因为你将阴茎一插到底进入 ${his} 的屁股，把 ${his} 的脸按到地上，开始猛干 ${his}`);
 			if (eventSlave.anus > 2) {
-				t.push(`slutty asspussy.`);
+				t.push(`下贱的屁股和阴道。`);
 			} else if (eventSlave.anus > 1) {
-				t.push(`loose hole.`);
+				t.push(`松散的洞。`);
 			} else {
-				t.push(`tight hole.`);
+				t.push(`紧致的洞。`);
 			}
 			t.push(`${He}像发情的母狗一样对你扭动着屁股，`);
 			if (eventSlave.chastityPenis === 1) {
@@ -345,7 +345,7 @@ App.Events.RECIFeminization = class RECIFeminization extends App.Events.BaseEven
 		function partyGirl() {
 			// replace slave art
 			$(artDiv).empty();
-			App.Events.drawEventArt(artDiv, eventSlave, "a mini dress");
+			App.Events.drawEventArt(artDiv, eventSlave, "一条迷你裙");
 
 			t = [];
 			t.push(`你告诉 ${him}，你已经把 ${him} 雇出去参加一位显要公民举办的派对，并且 ${he} 应该做个乖巧的奴隶女孩，把 ${himself} 留到那时再用。${He} 在 ${himself} 面前语无伦次地保证 ${he} 一定会做到。你后来通过视频监控查看 ${him} 的情况，映入眼帘的是 ${him} 穿着一条紧身鸡尾酒裙，不过“穿着”这个词也许不太准确。${He} 正俯身趴在一张吧台凳上，裙子的上半部分被拉了下来`);

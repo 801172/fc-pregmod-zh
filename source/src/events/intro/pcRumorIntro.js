@@ -4,7 +4,7 @@ App.Intro.PCRumorIntro = function() {
 	delete V.showSecExp;
 
 	App.Events.addParagraph(node, [
-		`你是谁，必须由你通过自己的行动来定义。一旦你拥有了一座生态建筑，就没有人能再对你进行道德评判。在自由城市这个勇敢的新世界里，你将可以自由地把自己定义为你所作所为的总和，而不是过去的产物。作为生态建筑所有者，第一个决定你是谁的选择，就是你获取它的方式。`,
+		`你是谁，必须由你自己通过行动来定义。一旦你拥有了一座生态建筑，再也没有人能对你进行道德的评判。在自由城市这个全新的世界里，你将可以自由地定义自己为所有行为的总和，而不是你过去的产物。作为生态建筑的拥有者，你所做出的第一个决定，将定义你是谁——而这个决定，就是你获取它的方式。`,
 		App.UI.DOM.makeElement("span", `你会采取什么方式？`, ["intro", "question"])
 	]);
 
@@ -24,12 +24,12 @@ App.Intro.PCRumorIntro = function() {
 	);
 
 	makeOption(
-		"Clever social engineering", "social engineering",
+		"巧妙的社会工程学", "社会工程",
 		App.Events.makeNode([`开局解锁 <span class="positive">第一个社会选项，</span>，因为你操纵了生态建筑的市民。`])
 	);
 
 	makeOption(
-		"Blind luck", "luck",
+		"纯属侥幸", "luck",
 		App.Events.makeNode([`从<span class="positive">良好的声望</span>开始，因为你意外掌权的故事将会广为人知。`])
 	);
 

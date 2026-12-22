@@ -48,8 +48,8 @@ App.Events.REAnalPunishment = class REAnalPunishment extends App.Events.BaseEven
 				`，显然是那个恶徒，把${himself}扔到你的脚边。${He}痉挛般地紧紧抱住你的一条腿，泣不成声，而${he}仰头看着你，试图挤出一个解释。两次开口都没能说成后，${he}终于开始哀求。`
 			),
 			Spoken(slave, `"请, ${Master},"`),
-			`${he} wails miserably.`,
-			Spoken(slave, `"Please don't let ${him2} rape my butt."`)
+			`${he}痛苦地哀嚎。`,
+			Spoken(slave, `"请不要让${him2}强奸我的屁股。"`)
 		);
 
 		App.Events.addParagraph(node, r);
@@ -75,16 +75,16 @@ App.Events.REAnalPunishment = class REAnalPunishment extends App.Events.BaseEven
 		} else if (S.HeadGirl.dick > 0) {
 			r.push(`自从 ${his2} 的阴茎不是施加肛门疼痛的适当工具，${he2} 准备了一个大象般的 dildo。${He2} 将它拍打在 ${his2} 的手掌上，`);
 		} else {
-			r.push(`${He2}准备了一个大象般的 dildo，而${he2}将其拍打在${his2}的掌心上，`);
+			r.push(`${He2} 准备了一个大象般的 dildo，而 ${he2} 将其拍打在 ${his2} 的掌心上，`);
 		}
 		r.push(`迫使${slave.slaveName}发出惊恐的呻吟。`);
 
 		App.Events.addParagraph(node, r);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Carry on`, carryOn));
-		choices.push(new App.Events.Result(`Take part`, takePart));
-		choices.push(new App.Events.Result(`Take pity`, takePity));
+		choices.push(new App.Events.Result(`继续`, carryOn));
+		choices.push(new App.Events.Result(`参与`, takePart));
+		choices.push(new App.Events.Result(`施以怜悯`, takePity));
 		App.Events.addResponses(node, choices);
 
 		function carryOn() {
@@ -138,14 +138,14 @@ App.Events.REAnalPunishment = class REAnalPunishment extends App.Events.BaseEven
 			}
 			r.push(`${His}${App.Desc.eyesColor(slave)}<span class="trust dec">惊恐地瞪大了眼</span>，你跪下来，把它的头朝${his}狠狠一撞`);
 			if (slave.vagina > -1) {
-				r.push(`poor pussy,`);
+				r.push(`可怜的贱人，`);
 			} else {
-				r.push(`stretched taint,`);
+				r.push(`被拉伸的肛门，`);
 			}
 			r.push(
 				`但 ${he} 直到你将它按在 ${his} 已经扩张的肛门括约肌顶部时，才意识到 ${he} 被彻底地搞了。`,
 				Spoken(slave, `"Please no, ${Master}! It won't fit! 请 ${(slave.vagina > 0) ? "put it in my pussy" : "let me suck it"} instead,"`),
-				`${he} begs desperately.`,
+				`${he} 绝望地哀求。`,
 				Spoken(slave, `"我保、保证我会做个好`),
 			);
 			if (girl === "girl") {

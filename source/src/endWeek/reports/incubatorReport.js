@@ -688,14 +688,14 @@ App.EndWeek.incubatorReport = function() {
 							tank.boobs += 50;
 						}
 						if (tank.boobs > origBoobs) {
-							r.push(`The added estrogen <span class="green">causes ${his} breasts to swell.</span>`);
+							r.push(`添加的雌激素 <span class="green">会使 ${his} 的乳房胀大。</span>`);
 						}
 						if (tank.hips < 2 && random(1, 100) > 90) {
-							r.push(`The added estrogen <span class="green">causes ${his} hips to widen.</span>`);
+							r.push(`添加的雌激素 <span class="green">会使 ${his} 的臀部变宽。</span>`);
 							tank.hips++;
 						}
 						if (tank.butt < 5 * rearQuirk && random(1, 100) > 80 / rearQuirk) {
-							r.push(`The added estrogen <span class="green">causes ${his} butt to grow.</span>`);
+							r.push(`添加的雌激素 <span class="green">会使 ${his} 的屁股变大。</span>`);
 							tank.butt++;
 						}
 					}
@@ -704,14 +704,14 @@ App.EndWeek.incubatorReport = function() {
 					tank.hormoneBalance = -250;
 					if (tank.geneMods.NCS === 1) {
 						/* NCS blocks hormonal growth of all secondary sexual characteristics */
-						r.push(`${His} <span class="orange">NCS blocks all growth</span> despite the added testosterone.`);
+						r.push(`${His} <span class="orange">NCS 会阻止所有发育</span>，尽管添加了睾酮。`);
 					} else {
 						if (tank.balls < 3 && random(1, 100) > 80) {
-							r.push(`The added testosterone <span class="green">causes ${his} balls to swell.</span>`);
+							r.push(`添加的睾酮 <span class="green">会使 ${his} 的睾丸肿胀。</span>`);
 							tank.balls++;
 						}
 						if (tank.dick < 3 && random(1, 100) > 60) {
-							r.push(`The added testosterone <span class="green">causes ${his} penis to grow.</span>`);
+							r.push(`添加的睾酮 <span class="green">会使 ${his} 的阴茎变大。</span>`);
 							tank.dick++;
 						}
 					}
@@ -808,7 +808,7 @@ App.EndWeek.incubatorReport = function() {
 						case 1:
 							if (tank.preg > -2) {
 								tank.preg = -2;
-								r.push(`It caused <span class="red">reproductive damage</span> 当过度干预损害了器官时。`);
+								r.push(`它导致了<span class="red">生殖损伤</span>，当过度干预损害了器官时。`);
 							}
 							break;
 						case 2:
@@ -819,7 +819,7 @@ App.EndWeek.incubatorReport = function() {
 								if (tank.balls > 0) {
 									tank.ballType = "sterile";
 								}
-								r.push(`It caused <span class="red">severe reproductive damage</span> 当激素过量导致相关器官停止运作时。`);
+								r.push(`它导致了<span class="red">严重的生殖损伤</span>，当激素过量导致相关器官停止运作时。`);
 							}
 							break;
 						case 3:
@@ -837,24 +837,24 @@ App.EndWeek.incubatorReport = function() {
 							break;
 						case 5:
 							tank.health.condition -= 15;
-							r.push(`Overzealous prodding caused some <span class="red">internal bleeding.</span>`);
+							r.push(`过度粗暴的刺激造成了一些 <span class="red">内出血。</span>`);
 							break;
 						case 6:
 							if (tank.weight < 200) {
 								tank.weight += 50;
-								r.push(`An unexpected shift in hormones spurred <span class="red">massive weight gain</span> 在它被修正之前。`);
+								r.push(`一种意外的荷尔蒙变化引发了<span class="red">巨大的体重增加</span> 在它被修正之前。`);
 							}
 							break;
 						case 7:
 							if (tank.weight > -100) {
 								tank.weight -= 50;
-								r.push(`An unexpected shift in hormones spurred <span class="red">massive weight loss</span> 在它被修正之前。`);
+								r.push(`一种意外的荷尔蒙变化引发了<span class="red">剧烈的体重下降</span> 在它被修正之前。`);
 							}
 							break;
 						case 8:
 							tank.boobs += 5000;
 							tank.boobShape = BreastShape.SAGGY;
-							r.push(`An unexpected shift in hormones encouraged <span class="green">explosive breast growth</span> 在它被修正之前。`);
+							r.push(`一种意外的荷尔蒙变化鼓励了<span class="green">爆炸性的乳房增长</span> 在它被修正之前。`);
 							break;
 						case 9:
 							if (tank.hips < 3) {

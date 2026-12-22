@@ -20,15 +20,15 @@ App.Intro.takeoverTarget = function() {
 
 	r.push(`在你部署`);
 	if (V.PC.rumor === "wealth") {
-		r.push(`financial reserves that`);
+		r.push(`储备资金`);
 	} else if (V.PC.rumor === "diligence") {
 		r.push(`精心构思的计划，`);
 	} else if (V.PC.rumor === "force") {
-		r.push(`mercenaries and`);
+		r.push(`雇佣兵和`);
 		if (V.continent === "Eastern Europe") {
 			r.push(`maskirovka`);
 		} else {
-			r.push(`cover plan`);
+			r.push(`掩护计划`);
 		}
 		r.push(`that`);
 	} else if (V.PC.rumor === "social engineering") {
@@ -40,13 +40,13 @@ App.Intro.takeoverTarget = function() {
 	if (V.PC.rumor === "wealth") {
 		r.push(`试图敌意收购`);
 	} else if (V.PC.rumor === "diligence") {
-		r.push(`work to take over`);
+		r.push(`努力夺取`);
 	} else if (V.PC.rumor === "force") {
 		r.push(`attack`);
 	} else if (V.PC.rumor === "social engineering") {
 		r.push(`infiltrate`);
 	} else {
-		r.push(`aspire to take over`);
+		r.push(`渴望夺取`);
 	}
 	r.push(`有相当大的成功机会。自由城市是动荡不安的地方，即使与世界其他地区的混乱状况相比也是如此。总有一些生态建筑的主人濒临失败，你可以把其中一个作为目标。`);
 	if (V.PC.career === "arcology owner") {
@@ -74,7 +74,7 @@ App.Intro.takeoverTarget = function() {
 
 	generateArcologiesSet(arcologiesNode);
 
-	node.append(App.UI.DOM.link('Consider more options', () => {
+	node.append(App.UI.DOM.link('考虑更多选项', () => {
 		arcologiesNode.innerHTML = '';
 		generateArcologiesSet(arcologiesNode);
 	}));

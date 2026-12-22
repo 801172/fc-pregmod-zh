@@ -27,12 +27,12 @@ App.Art.GenAI.getOpenPoseData = (function() {
 								return blobToBase64(blob);
 							});
 					default:
-						throw new Error("Unexpected custom pose type");
+						throw new Error("无法识别的自定义姿势类型");
 				}
 			} else {
 				// TODO: pick a pose programmatically. should align with the prompts in PosturePromptPart, otherwise weirdness will ensue.
-				return null; // for now, bail out here - lines below dummied out to prevent "unreachable code after return" debugger complaints
-				// let pose = "Standing, Neutral";
+				return null; // for now, bail out here - lines below dummied out to prevent "return 之后存在不可达代码" debugger complaints
+				// let pose = "站立，中立";
 				// return poseFromLibrary(pose);
 			}
 		}
@@ -46,7 +46,7 @@ App.Art.GenAI.getOpenPoseData = (function() {
 	async function poseFromLibrary(name) {
 		const entry = App.Data.Art.Poses[name];
 		if (!entry) {
-			throw new Error(`Could not find pose in library: ${name}`);
+			throw new Error(`在库中找不到姿势：${name}`);
 		}
 		if (!entry.cache) {
 			entry.cache = await App.Art.GenAI.sdClient.renderOpenPoseJSON(entry.poseData);

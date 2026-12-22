@@ -13,7 +13,7 @@ App.Events.PPeacekeepersInfluence = class PPeacekeepersInfluence extends App.Eve
 
 		App.Events.addParagraph(node, [`${V.peacekeepers.generalName} 将军已成功宣布脱离其母国独立。那个国家招募、训练并指挥了他以及他麾下所有的男女军人，但随后却派他去一个饱受战争蹂躏的地区维持和平，未能给予他所需的支持；而当他们愿意提供的支持所付出的代价超过了旧世界尚存的微弱政治意愿所能承受的限度时，又试图将他撤回。事实上，对 ${V.peacekeepers.generalName} 将军和他的部队来说，从维和部队到政府只有半步之遥。他们已经是该地区唯一的公共秩序来源。`]);
 		let r = [];
-		r.push(`You provided money to General ${V.peacekeepers.generalName} to help him through this difficult time of transition, making him an investment of yours. That investment has already shown a small return; the first regular tribute of slaves arrived this week, free of charge. General ${V.peacekeepers.generalName} 似乎决心妥善偿还他的债务，他给你送来了上好的货色——健康的仆役，随时可以`);
+		r.push(`你提供了资金给将军${V.peacekeepers.generalName}，帮助他度过这段艰难的过渡时期，使他成为你的一个投资。这项投资已经显示出一些回报；本周第一批定期的奴隶贡品已经到达，而且是免费的。将军${V.peacekeepers.generalName}似乎决心妥善偿还他的债务，他给你送来了上好的货色——健康的仆役，随时可以`);
 		if (V.menials) {
 			r.push(`work${(sweatshopCount() > 0) ? `. 他们'已经在${V.arcologies[0].name}里辛勤劳作's sweatshops` : ``}.`);
 		} else {
@@ -29,7 +29,7 @@ App.Events.PPeacekeepersInfluence = class PPeacekeepersInfluence extends App.Eve
 			const {
 				HeA, HisA,
 				heA, hisA, himA, girlA, himselfA, womanA, loliA
-			} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+			} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 			r.push(`${V.assistant.name} 的头像弹了出来。`);
 			switch (V.assistant.appearance) {
 				case "monstergirl":
@@ -75,7 +75,7 @@ App.Events.PPeacekeepersInfluence = class PPeacekeepersInfluence extends App.Eve
 					r.push(`那个阴茎巨大的性恶魔出现了，向上弹跳着，使${hisA}的勃起阴茎沿着${hisA}的腹部滑动。刺激刚刚好，${heA}在你桌前发出淫秽的呻吟，射出一大团精液；${heA}知道如何引起你的注意。`);
 					break;
 				case "succubus":
-					r.push(`这个 slutty 的小性恶魔出现了。`);
+					r.push(`这个下流的小性恶魔出现了。`);
 					switch (V.assistant.fsAppearance) {
 						case "paternalist":
 							r.push(`"${V.PC.slaveName}，你能帮我拉一下这条拉链吗？"`);
@@ -213,7 +213,7 @@ App.Events.PPeacekeepersInfluence = class PPeacekeepersInfluence extends App.Eve
 					r.push(`${HeA} 意味深长地撸动着 ${hisA} 的鸡巴。“哦，而且如果向他们出售独特又有价值的女孩，这甚至能发展成一个固定的市场。我们完全应该让他们对肛交婊子上瘾。” 为了让 ${hisA} 的意思一清二楚，${heA} 撅起 ${hisA} 屁股，眨动着 ${hisA} 淫荡的小肛门。`);
 					break;
 				case "schoolgirl":
-					r.push(`${HeA}展示${hisA}的乳房，仿佛是在一个欣赏的观众面前。"如果我们卖掉这些 hotties，他们会更加习惯我们，" ${heA}调皮地说。"让他们习惯于Free Cities的女孩经常吸他们的阴茎！"`);
+					r.push(`${HeA}展示${hisA}的乳房，仿佛是在一个欣赏的观众面前。"如果我们卖掉这些hotties，他们会更加习惯我们，" ${heA}调皮地说。"让他们习惯于Free Cities的女孩经常吸他们的阴茎！"`);
 					break;
 				case "goddess":
 					r.push(`${HeA}抚摸着${hisA}的孕肚。"如果我们卖给他们一些我们最好的奴隶，我相信她们的品德会赢得${V.peacekeepers.generalName}将军手下的男女们的心，"${heA}自信地说。"这就像把我自己的一些人送出去爱他们每一个人。"`);
@@ -264,7 +264,7 @@ App.Events.PPeacekeepersInfluence = class PPeacekeepersInfluence extends App.Eve
 					r.push(`${HisA}符号快速连续地变换成脉动的淫秽形状，表示着弧光城一些较好的性奴品种。“如果能卖给他们好货，他们可能会成为可靠的市场，”${heA}断言道。`);
 			}
 		} else {
-			r.push(`你的私人助理出现，似乎要提出建议。“我已整理好${V.peacekeepers.generalName}将军部队使用非官方性奴的数据，”它汇报道。“尽管他的部队战备程度很高，但慰安妇的使用似乎已变得普遍。将军一如既往地以接受新现状来应对，并正在设立娱乐中心，以确保这种做法不会造成混乱。他的一名军官被指派获取合适的性奴，但没有足够资源支付自由城市的价格。<span class="yellow">这名采购军官可能会通过标准奴隶交易界面显示为奴隶买家。</span>通过向他们出售高品质奴隶，或许有可能影响他们。”`);
+			r.push(`你的私人助理现身，似乎想提出一些建议。“我已经汇总了关于${V.peacekeepers.generalName}将军部队使用非官方性奴隶的情报，”它冷冰冰地汇报着。“虽然他的部队战备状态极高，但慰安妇的使用已经变得非常普遍。将军一如既往地接受了这种新现状，甚至还在设立娱乐中心，以确保这种行为不会造成混乱。他指派了一名军官负责获取合适的性奴，但这名军官没有足够的资源来支付自由城市的价格。<span class="yellow">这名采购军官可能会以奴隶买家的身份出现在标准的奴隶交易界面上。</span>也许通过出售高品质的奴隶，可以影响他的判断。”`);
 		}
 		App.Events.addParagraph(node, r);
 	}

@@ -13,7 +13,7 @@ App.Facilities.Spa.spa = class Spa extends App.Facilities.Facility {
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Spa";
 	}
@@ -82,7 +82,7 @@ App.Facilities.Spa.spa = class Spa extends App.Facilities.Facility {
 		const res = FS[V.spaDecoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 V.spaDecoration 值 '${V.spaDecoration}'。`);
+			throw new Error(`在 decorations() 中发现未知的 V.spaDecoration 值 '${fsDecoCn(V.spaDecoration)}'。`);
 		}
 
 		return res;
@@ -133,7 +133,7 @@ App.Facilities.Spa.spa = class Spa extends App.Facilities.Facility {
 
 							return `${S.Attendant.slaveName}没有接到任何特殊命令，正按照${he}认为合适的方式照料你的奴隶。`;
 						},
-						link: `Free rein`,
+						link: `自由放任`,
 						value: 0,
 					},
 					{
@@ -142,7 +142,7 @@ App.Facilities.Spa.spa = class Spa extends App.Facilities.Facility {
 
 							return `${S.Attendant.slaveName} 正专注于 ${his} 照管下的奴隶的健康与福祉，并试图让精神崩溃的奴隶恢复过来，同时无视奴隶可能有的任何心理障碍。`;
 						},
-						link: `Only mindbroken slaves`,
+						link: `只接受精神崩溃的奴隶`,
 						value: 1,
 					},
 					{
@@ -151,7 +151,7 @@ App.Facilities.Spa.spa = class Spa extends App.Facilities.Facility {
 
 							return `${S.Attendant.slaveName}只专注于${his}照管下奴隶的健康与福祉，服从你的命令，不去试图纠正精神缺陷。`;
 						},
-						link: `Don't fix any flaws`,
+						link: `不修复任何缺陷`,
 						value: 2,
 					},
 				],
@@ -167,21 +167,21 @@ App.Facilities.Spa.spa = class Spa extends App.Facilities.Facility {
 						get text() {
 							return `${S.Attendant.slaveName}是允许所有奴隶进入主水池，无论其基因改造如何。`;
 						},
-						link: `Free rein`,
+						link: `自由放任`,
 						value: 0,
 					},
 					{
 						get text() {
 							return `${S.Attendant.slaveName}已禁止接受增强精子治疗的奴隶进入主池${V.seePreg ? "and causing random pregnancies" : "and clogging up the filters"}。`;
 						},
-						link: `No optimized sperm`,
+						link: `不优化精子`,
 						value: 1,
 					},
 					{
 						get text() {
 							return `${S.Attendant.slaveName} 会确保没有任何增强的精子能到达你的繁殖后宫。`;
 						},
-						link: `Protect your harem`,
+						link: `保护你的后宫`,
 						value: 2,
 						prereqs: [
 							V.propOutcome === 1,

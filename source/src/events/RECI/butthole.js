@@ -67,11 +67,11 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 		t.push(`and ${he}'s`);
 		if (eventSlave.butt > 6) {
 			if (hasBothArms(eventSlave)) {
-				t.push(`using both hands to`);
+				t.push(`用双手`);
 			} else if (hasAnyArms(eventSlave)) {
 				t.push(`使用 ${his} 的手来`);
 			} else if (eventSlave.belly >= 300000) {
-				t.push(`letting gravity`);
+				t.push(`让重力`);
 			} else {
 				t.push(`利用水槽的边缘来`);
 			}
@@ -80,7 +80,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			if (hasAnyArms(eventSlave)) {
 				t.push(`使用 ${his} ${hands} 来`);
 			} else if (eventSlave.belly >= 300000) {
-				t.push(`letting gravity`);
+				t.push(`让重力`);
 			} else {
 				t.push(`利用水槽的边缘来`);
 			}
@@ -100,7 +100,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 		}
 		t.push(`hole,`);
 		if ((eventSlave.analArea - eventSlave.anus) > 1) {
-			t.push(`lewdly flexing`);
+			t.push(`淫荡地展示肌肉`);
 		} else {
 			t.push(`交替紧缩与放松`);
 		}
@@ -125,7 +125,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			}
 			t.push(`转身迎接你，同时让`);
 			if (eventSlave.belly >= 300000) {
-				t.push(`${his} heavy buttocks`);
+				t.push(`${his} 肥硕的臀部`);
 			} else {
 				t.push(`them`);
 			}
@@ -134,7 +134,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			if (eventSlave.belly >= 300000) {
 				t.push(`滑回 ${his} 的脚上`);
 			} else if (hasAnyArms(eventSlave)) {
-				t.push(`lets ${his} butt go`);
+				t.push(`让 ${his} 的臀部落下`);
 			} else {
 				t.push(`将${his}的屁股从台面上滑下`);
 			}
@@ -166,9 +166,9 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 					if (eventSlave.bellyPreg >= 3000) {
 						t.push(`pregnancy`);
 					} else {
-						t.push(`greatly bloated middle`);
+						t.push(`严重臃肿的中段`);
 					}
-					t.push(`room to hang.`);
+					t.push(`有地方可以挂。`);
 				}
 			} else {
 				t.push(`在它前面把一条膝盖抬到浴室台面上。`);
@@ -178,11 +178,11 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 		if (eventSlave.butt > 6) {
 			t.push(`绕到后面拉开一个臀部，开始明显地对${his}的肛门眨眼`);
 			if (hasAnyArms(eventSlave)) {
-				t.push(`you, using ${his}`);
+				t.push(`你，使用${his}`);
 				if (hasBothArms(eventSlave)) {
 					t.push(`other`);
 				}
-				t.push(`hand to`);
+				t.push(`手去`);
 				if (eventSlave.nipples !== "fuckable") {
 					t.push(`tweak`);
 				} else {
@@ -228,7 +228,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			t.push(Spoken(eventSlave, `"我迫不及待想感受${V.PC.dick !== 0 ? 'your cock' : 'you'}在里面的感觉。"`));
 		} else {
 			t.push(`${he} ${say}s.`);
-			t.push(Spoken(eventSlave, `"Use me."`));
+			t.push(Spoken(eventSlave, `"用我。"`));
 		}
 		App.Events.addParagraph(node, t);
 
@@ -247,9 +247,9 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 				: new App.Events.Result(),
 			new App.Events.Result(`谈论 ${his} 的屁股`, talk),
 			(eventSlave.anus < 3)
-				? new App.Events.Result(`Change it some more`, assFuck)
+				? new App.Events.Result(`再修改一下`, assFuck)
 				: new App.Events.Result(),
-			new App.Events.Result(`Don't like anal`, wrongHole),
+			new App.Events.Result(`不喜欢肛交`, wrongHole),
 		]);
 
 		function chaste() {
@@ -285,7 +285,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 				t.push(`${he} ${say}，<span class="trust dec">泪水开始在 ${his} 眼中打转。</span>你告诉 ${him} 没关系，毕竟 ${he} 没有违反规则。不过 ${he} 最好以后多注意。还有别把 ${his} 贞操带落在水槽里，你不需要一直更换。`);
 				eventSlave.trust -= 2;
 			} else {
-				t.push(Spoken(eventSlave, `"Um? No?"`));
+				t.push(Spoken(eventSlave, `"呃？不？"`));
 				t.push(`${he}一脸困惑地说道。你追问${him}，问${he}是不是忘了规则。`);
 				t.push(Spoken(eventSlave, `“看看你的屁股！”`));
 				t.push(`你逼视${him}，明确表示那不是正确答案。${He}绞尽${his}的脑汁，拼命想弄明白${he}可能遗漏了什么。`);
@@ -315,9 +315,9 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			t = [];
 			t.push(`你告诉 ${him} ${he} 的屁眼很不错，然后彻底地摸遍 ${him}，一只手托着 ${his} 的臀部，另一只手揉捏着乳房。${eventSlave.slaveName} 看起来`);
 			if (eventSlave.fetish === "buttslut") {
-				t.push(`desperately eager,`);
+				t.push(`极度渴望的，`);
 			} else {
-				t.push(`ready and willing,`);
+				t.push(`准备就绪且愿意的，`);
 			}
 			t.push(`并把 ${himself} 的角度调得恰到好处，但你还是轻轻拍了下 ${his} 的 ${eventSlave.skin} 屁股，然后继续，告诉 ${him} 感觉太好了，好到你想分享。${He} 的`);
 			if (eventSlave.fetish === "buttslut" || eventSlave.energy > 95) {
@@ -340,13 +340,13 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			} else {
 				t.push(`${partnerSlave.slaveName}`);
 				if (!canPenetrate(partnerSlave)) {
-					t.push(`dons a strap-on and`);
+					t.push(`戴上 strapon 并`);
 				}
 				t.push(`clambers`);
 			}
 			t.push(`爬上了（建造得结实的）浴室台面。既然口水对 ${eventSlave.slaveName} 经验丰富的屁股来说已经足够充当润滑，${he2} 便意味深长地伸出手指指向`);
 			if (!canPenetrate(partnerSlave)) {
-				t.push(`the phallus,`);
+				t.push(`阴茎，`);
 			} else {
 				t.push(`${his2} cock,`);
 			}
@@ -357,15 +357,15 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			t = [];
 			t.push(`既然 ${eventSlave.slaveName} 表现得这么好，你决定帮忙让 ${him} 做好准备，并推`);
 			if (eventSlave.belly < 100000) {
-				t.push(`${him} sideways so`);
+				t.push(`${him} 侧身以便`);
 				if (eventSlave.belly >= 3000) {
 					t.push(`${he}被迫费力搬起${his}`);
 					if (eventSlave.bellyPreg >= 3000) {
 						t.push(`pregnancy`);
 					} else {
-						t.push(`greatly bloated middle`);
+						t.push(`严重臃肿的中段`);
 					}
-					t.push(`onto the counter.`);
+					t.push(`到柜台前。`);
 				} else {
 					t.push(`${he}跨坐在柜台边缘。`);
 				}
@@ -378,13 +378,13 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 				t.push(`在${his}嘴里，而${he}感受到${his}`);
 				if (eventSlave.dick > 0) {
 					if (eventSlave.chastityPenis === 1) {
-						t.push(`chastity cage`);
+						t.push(`贞洁笼`);
 					} else if (eventSlave.hormoneBalance >= 100 || eventSlave.balls === 0 || eventSlave.ballType === "sterile") {
-						t.push(`soft dickclit`);
+						t.push(`柔软的阴蒂`);
 					} else if (!canAchieveErection(eventSlave)) {
-						t.push(`oversized cock`);
+						t.push(`硕大的阴茎`);
 					} else {
-						t.push(`hard cock`);
+						t.push(`坚硬的阴茎`);
 					}
 				} else {
 					t.push(`mons`);
@@ -392,9 +392,9 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 				t.push(`擦过硬质台面，随后在你刺入${his}后穴时僵住。`);
 			} else {
 				if (eventSlave.bellyPreg >= 3000) {
-					t.push(`the obscenely pregnant`);
+					t.push(`异常怀孕的`);
 				} else {
-					t.push(`the obscenely swollen`);
+					t.push(`异常肿胀的`);
 				}
 				t.push(`${girl} 来好好前后夹击 ${him}。${He} 呜咽着埋进`);
 				if (!canPenetrate(partnerSlave)) {
@@ -425,7 +425,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			} else {
 				t.push(`cock`);
 			}
-			t.push(`inside the`);
+			t.push(`进入`);
 			if (eventSlave.fetish === "buttslut") {
 				t.push(`enthusiastic`);
 			} else {
@@ -442,15 +442,15 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 				if (eventSlave.chastityPenis === 1) {
 					t.push(`midsection`);
 				} else if (eventSlave.hormoneBalance >= 100 || eventSlave.balls === 0 || eventSlave.ballType === "sterile") {
-					t.push(`soft dick`);
+					t.push(`软弱的阴茎`);
 				} else if (!canAchieveErection(eventSlave)) {
-					t.push(`oversized cock`);
+					t.push(`硕大的阴茎`);
 				} else {
 					t.push(`erection`);
 				}
 				t.push(`被困在 ${him} 和`);
 			} else {
-				t.push(`pussy pressed against`);
+				t.push(`阴唇紧贴着`);
 			}
 			t.push(`${partnerSlave.slaveName}.`);
 			seX(eventSlave, "anal", partnerSlave, "penetrative");
@@ -510,7 +510,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 				t.push(`并且很乐意再来一轮。`);
 			}
 			t.push(`<span class="devotion inc">`);
-			t.push(Spoken(eventSlave, `"Please nooo,"`));
+			t.push(Spoken(eventSlave, `"求你别这样，"`));
 			t.push(`</span>`);
 			t.push(`地板上传来一声低低的哀号。`);
 			if (canPenetrate(V.PC)) {
@@ -564,7 +564,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			if (V.PC.dick !== 0) {
 				t.push(`hardening`);
 				if (V.PC.vagina !== -1) {
-					t.push(`dick and`);
+					t.push(`阴茎和`);
 				} else {
 					t.push(`dick;`);
 				}
@@ -577,7 +577,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			} else {
 				t.push(`it.`);
 			}
-			t.push(`You pat your`);
+			t.push(`你轻拍你的`);
 			// consider muscles and weight here
 			if (V.PC.title === 1) {
 				t.push(`hard`);
@@ -602,7 +602,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 				t.push(`你决定不使用 strapon，于是你将几根手指滑入${him}体内，而${he}则用手从${himself}下方伸入，来照顾你的阴道。你的另一只手臂`);
 			}
 			if (V.PC.belly < 5000) {
-				t.push(`wraps around`);
+				t.push(`缠绕住`);
 				if (eventSlave.boobs > 4000) {
 					t.push(`${him} 和 ${his} 的丰满胸部，安息在柔软的乳房组织构成的茧中。`);
 				} else if (eventSlave.boobs > 800) {
@@ -625,17 +625,17 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			} else {
 				t.push(`在你目前的状态下尽可能抓牢`);
 				if (eventSlave.weight > 95) {
-					t.push(`${his} love handle.`);
+					t.push(`${his} 爱的把手。`);
 				} else if (eventSlave.hips > 2) {
-					t.push(`${his} massive hip.`);
+					t.push(`${his} 巨大的臀部。`);
 				} else if (eventSlave.hips >= 2) {
-					t.push(`${his} wide hip.`);
+					t.push(`${his}宽大的臀部。`);
 				} else if (eventSlave.hips >= 1) {
-					t.push(`${his} womanly hip.`);
+					t.push(`${his}女性化的臀部。`);
 				} else if (eventSlave.hips >= 0) {
 					t.push(`${his} hip.`);
 				} else if (eventSlave.hips >= -1) {
-					t.push(`${his} narrow hip.`);
+					t.push(`${his}狭窄的臀部。`);
 				} else {
 					t.push(`本应是髋部的位置。`);
 				}
@@ -659,14 +659,14 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			} else {
 				t.push(`hand.`);
 			}
-			t.push(Spoken(eventSlave, `"但我想那时候我其实没怎么想过自己的屁眼，对吧？比如，我去上厕所，然后在淋浴时洗一洗，就这样。但用液体奴隶食物后，我不——抱歉，${Master}，我在犯傻。你都知道的。"`));
+			t.push(Spoken(eventSlave, `"但我想那时候我其实根本没怎么在意过自己的屁股眼，对吧？比如，我就是去厕所，然后在淋浴时随便冲两下，就完事了。但现在用那种液体奴隶食物，我就不——对不起，${Master}，我有点傻乎乎的。你肯定全都清楚的，对吧？"`));
 			t.push(`你让${him}还是解释一下。${He}困惑了片刻，但<span class="trust inc">想起${he}可以信任你，</span>便转过身，笨拙地吻上你的`);
 			if (V.PC.belly >= 5000) {
 				t.push(`navel`);
 			} else {
 				t.push(`chin`);
 			}
-			t.push(`before continuing.`);
+			t.push(`在继续之前。`);
 			t.push(Spoken(eventSlave, `"Well,"`));
 			t.push(`${he}装出严肃的样子${say}。`);
 			t.push(Spoken(eventSlave, `在这里的摩天大楼中，我们奴隶吃一种特殊的液体饮食，让我们保持健康和强壮，随时准备 fuck。而且，它会被完全吸收，所以我们的屁股总是干净整洁。这样，${Master} 可以 –"`));
@@ -677,7 +677,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 				t.push(`抵着你侵入的手指“——玩弄`);
 			}
 			t.push(
-				Spoken(eventSlave, `our asses –"`),
+				Spoken(eventSlave, `我们的屁股–"`),
 				`<i>clench</i>`,
 				Spoken(eventSlave, `"– whenever –"`),
 				`<i>clench</i>`,
@@ -728,7 +728,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			}
 			t.push(`and`);
 			if (hasAnyArms(eventSlave)) {
-				t.push(`removes ${his} plug.`);
+				t.push(`移除${his}塞子。`);
 			} else {
 				t.push(`呈上${his}的肛塞以供取出。`);
 			}
@@ -758,7 +758,7 @@ App.Events.RECIButthole = class RECIButthole extends App.Events.BaseEvent {
 			t.push(Spoken(eventSlave, `"Yes, ${Master},"`));
 			t.push(`${he} ${say}，然后服从了。`);
 			if (V.PC.dick !== 0 && V.PC.balls > 0) {
-				t.push(`This releases`);
+				t.push(`这释放了`);
 				if (V.PC.balls >= 30) {
 					t.push(`随着${his}的肚子缓缓瘪下，射出了多得离谱的精液。`);
 				} else if (V.PC.balls >= 14) {

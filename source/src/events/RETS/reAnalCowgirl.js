@@ -75,7 +75,7 @@ App.Events.RETSAnalCowgirl = class RETSAnalCowgirl extends App.Events.BaseEvent 
 		if (eventSlave.belly >= 5000 && subSlave.belly >= 5000) {
 			t.push(`以一个别扭的角度。`);
 		} else {
-			t.push(`almost double.`);
+			t.push(`几乎翻倍。`);
 		}
 		t.push(`${eventSlave.slaveName} 有 ${his} ${eventSlave.skin}`);
 		if (hasBothArms(eventSlave)) {
@@ -94,9 +94,9 @@ App.Events.RETSAnalCowgirl = class RETSAnalCowgirl extends App.Events.BaseEvent 
 				t.push(`and`);
 			}
 		}
-		t.push(`up against ${his2}`);
+		t.push(`与 ${his2} 对抗`);
 		if (subSlave.boobs > 2000) {
-			t.push(`inconveniently big boobs.`);
+			t.push(`不方便的大胸部。`);
 		} else {
 			t.push(`肩头卸下。`);
 		}
@@ -255,9 +255,9 @@ App.Events.RETSAnalCowgirl = class RETSAnalCowgirl extends App.Events.BaseEvent 
 			} else if (subSlave.labia > 0) {
 				t.push(`手指抚弄 ${his2} 美妙的阴唇。`);
 			} else if (subSlave.vagina === -1) {
-				t.push(`fingering ${his2} 肛门。`);
+				t.push(`用手指抚摸${his2}的肛门。`);
 			} else {
-				t.push(`fingering ${his2} clit.`);
+				t.push(`抚摸${his2}的阴蒂。`);
 			}
 			t.push(`被刺激得浑身一颤，${subSlave.slaveName}催促${his2}把屁股向下压向${eventSlave.slaveName}的胯部，用身体乞求继续肛交。${eventSlave.slaveName}施加${himself}，逼得${subSlave.slaveName}发出越来越响的呜咽，因为${his2}的屁眼正被无情地操弄。`);
 			if (subSlave.chastityPenis) {
@@ -271,7 +271,7 @@ App.Events.RETSAnalCowgirl = class RETSAnalCowgirl extends App.Events.BaseEvent 
 						t.push(`rounded`);
 					}
 				} else {
-					t.push(`chest and`);
+					t.push(`胸部和`);
 				}
 				t.push(`腹部，精液滴顺着${him2}渗下，${eventSlave.slaveName}达到了${his}自己的高潮。当${eventSlave.slaveName}让${him2}起身时，`);
 			} else if (subSlave.vagina === -1) {
@@ -298,7 +298,7 @@ App.Events.RETSAnalCowgirl = class RETSAnalCowgirl extends App.Events.BaseEvent 
 			if (V.PC.dick !== 0) {
 				t.push(`向前靠近沙发，脱下衣服，露出勃起的阴茎。`);
 				if (V.PC.vagina !== -1) {
-					t.push(`and ready cunt.`);
+					t.push(`以及准备好的阴道。`);
 				}
 			} else {
 				t.push(`走到旁边的桌子，挑选一根令人畏惧的假阳具。`);
@@ -325,7 +325,7 @@ App.Events.RETSAnalCowgirl = class RETSAnalCowgirl extends App.Events.BaseEvent 
 			if (canP) {
 				t.push(`闪闪发光，润滑剂和精液来自${eventSlave.slaveName}的阴茎`);
 			} else {
-				t.push("glistening with lube.");
+				t.push("闪闪发光地涂满了润滑剂。");
 			}
 			t.push(`但你决定更加谨慎。按下你的`);
 			if (V.PC.dick !== 0) {
@@ -350,11 +350,11 @@ App.Events.RETSAnalCowgirl = class RETSAnalCowgirl extends App.Events.BaseEvent 
 			}
 			t.push(`有你站在那儿，${eventSlave.slaveName}实在无法`);
 			if (canSee(eventSlave)) {
-				t.push(`see much,`);
+				t.push(`看到很多，`);
 			} else {
 				t.push(`在下面摸索，`);
 			}
-			t.push(`and ${he} can't`);
+			t.push(`而${he}却不能`);
 			if (hasBothArms(eventSlave)) {
 				t.push(`放下${subSlave.slaveName}的双腿`);
 			} else {
@@ -405,7 +405,7 @@ App.Events.RETSAnalCowgirl = class RETSAnalCowgirl extends App.Events.BaseEvent 
 				}
 				seX(subSlave, "anal", V.PC, "penetrative");
 			} else {
-				t.push(`${subSlave.slaveName}'的后穴对于双插来说有点紧，而且 ${he2}'s already quite dominated; you mean to use ${him2} thoroughly, not destroy ${him2}. So, you and ${eventSlave.slaveName} switch off: you use ${subSlave.slaveName}'s butt while ${eventSlave.slaveName} pins ${him2} 为你，然后你回到 ${subSlave.slaveName}'s mouth for a while and let ${eventSlave.slaveName} take over sodomizing duties. ${He}`);
+				t.push(`${subSlave.slaveName}的后穴对于双插来说有点紧，而且 ${he2}已经相当被支配了；你的意思是彻底使用${him2}，而不是摧毁${him2}。所以，你和${eventSlave.slaveName}轮流：你使用${subSlave.slaveName}的屁股，而${eventSlave.slaveName}则按住${him2}为你，然后你回到${subSlave.slaveName}的嘴中待一会儿，让${eventSlave.slaveName}接管肛交的职责。${He}`);
 				if (canP || clitP) {
 					t.push(`很快达到高潮，因为${he}发现一个被你使用过而变得温暖的洞穴非常炽热。`);
 				} else {

@@ -26,8 +26,8 @@ App.Events.JESlaveDisputeSlaveDeal = class JESlaveDisputeSlaveDeal extends App.E
 		slave.vagina = random(1, 2);
 		slave.ovaries = 1;
 		slave.counter.birthsTotal = 1;
-		slave.shouldersTat = either("flowers", "tribal patterns");
-		slave.stampTat = either("flowers", "tribal patterns");
+		slave.shouldersTat = either("flowers", "部落图案");
+		slave.stampTat = either("flowers", "部落图案");
 		const {
 			He,
 			he, his, him, himself, woman

@@ -18,11 +18,11 @@ App.Desc.face = function(slave, describeMakeup = true) {
 			} else if (slave.face < -40) {
 				r.push(`丑陋而男性化，使${him}从外表看是个糟糕的奴隶女孩。`);
 			} else if (slave.face < -10) {
-				r.push(`unattractively masculine.`);
+				r.push(`不吸引人的男性化。`);
 			} else if (slave.face <= 10) {
 				r.push(`有男子气概，但并非完全不动人。`);
 			} else if (slave.face <= 40) {
-				r.push(`attractively masculine.`);
+				r.push(`具有吸引力的男性气质。`);
 			} else if (slave.face <= 95) {
 				r.push(`以一种男性化的方式相当英俊。`);
 			} else {
@@ -37,7 +37,7 @@ App.Desc.face = function(slave, describeMakeup = true) {
 			} else if (slave.face < -10) {
 				r.push(`奇怪地雌雄莫辨，而且相当没有吸引力。`);
 			} else if (slave.face <= 10) {
-				r.push(`strangely androgynous.`);
+				r.push(`奇怪的中性气质。`);
 			} else if (slave.face <= 40) {
 				r.push(`雌雄莫辨，而且颇具吸引力，这种模糊感反而令人着迷。`);
 			} else if (slave.face <= 95) {
@@ -116,17 +116,17 @@ App.Desc.face = function(slave, describeMakeup = true) {
 			break;
 		default:
 			if (slave.face < -95) {
-				r.push(`very ugly.`);
+				r.push(`非常丑陋。`);
 			} else if (slave.face < -40) {
-				r.push(`quite ugly.`);
+				r.push(`相当丑陋。`);
 			} else if (slave.face < -10) {
-				r.push(`unattractive.`);
+				r.push(`不吸引人。`);
 			} else if (slave.face <= 10) {
 				r.push(`普通且符合传统女性气质。`);
 			} else if (slave.face <= 40) {
-				r.push(`conventionally attractive.`);
+				r.push(`传统意义上的有吸引力。`);
 			} else if (slave.face <= 95) {
-				r.push(`conventionally beautiful.`);
+				r.push(`传统意义上的美丽。`);
 			} else {
 				r.push(`传统女性美的极致。`);
 			}
@@ -200,9 +200,9 @@ App.Desc.face = function(slave, describeMakeup = true) {
 			if (slave.faceImplant > 30) {
 				r.push(`你的改造主义社会不认为这`);
 				if (slave.face >= -10) {
-					r.push(`reduces ${his} attractiveness.`);
+					r.push(`降低了${his}的吸引力。`);
 				} else {
-					r.push(`makes ${him} uglier.`);
+					r.push(`让${him}变得更丑。`);
 				}
 			}
 		} else {

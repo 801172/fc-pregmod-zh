@@ -33,10 +33,10 @@ App.Events.recFSIntellectualDependency = class recFSIntellectualDependency exten
 			He,
 			his, he, him
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = 2000;
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`电话来自一个中产阶级社区。打电话的那位面容疲惫的女士似乎有一个有特殊需求的孩子，再也无力继续提供${he}所需的照料。让${him}悄然进入${V.arcologies[0].name}并就此消失，会是解决这一局面的便利方式。你的社会对智力迟缓者的偏好，给了他们一个看似合理的借口来安抚抛弃自己孩子的良心，同时也给了${him}一个家，让${he}能在那里茁壮成长。`);
@@ -48,8 +48,8 @@ App.Events.recFSIntellectualDependency = class recFSIntellectualDependency exten
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

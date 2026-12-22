@@ -8,7 +8,7 @@ App.Desc.horns = function(slave) {
 		he, his, He
 	} = getPronouns(slave);
 	if (slave.horn === "curved succubus horns") {
-		r.push(`${He} has`);
+		r.push(`${He}有`);
 		if (slave.face > 40) {
 			r.push(`威严的${slave.hornColor}犄角从${his}后脑伸出并向前弯曲，看起来几乎像一顶王冠。`);
 		} else if (slave.face > 0) {

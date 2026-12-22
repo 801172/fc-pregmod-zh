@@ -120,20 +120,20 @@ App.Mods.SF.upgrades = (function() {
 		}
 
 		if (App.Mods.SF.unlocked.garage()) {
-			App.UI.DOM.appendNewElement("div", node, "Garage", "bold");
+			App.UI.DOM.appendNewElement("div", node, "车库", "bold");
 			App.UI.DOM.appendNewElement("div", node, checkUnit("AV"));
 			App.UI.DOM.appendNewElement("div", node, checkUnit("TV"));
 			App.UI.DOM.appendNewElement("div", node, checkUnit("PGT"));
 		}
 		if (App.Mods.SF.unlocked.hangar()) {
-			App.UI.DOM.appendNewElement("div", node, "Hangar", "bold");
+			App.UI.DOM.appendNewElement("div", node, "机库", "bold");
 			App.UI.DOM.appendNewElement("div", node, checkUnit("AA"));
 			App.UI.DOM.appendNewElement("div", node, checkUnit("TA"));
 			App.UI.DOM.appendNewElement("div", node, checkUnit("SpacePlane"));
 			App.UI.DOM.appendNewElement("div", node, checkUnit("GunS"));
 		}
 		if (App.Mods.SF.unlocked.launchBay()) {
-			App.UI.DOM.appendNewElement("div", node, "Launch Bay", "bold");
+			App.UI.DOM.appendNewElement("div", node, "发射舱", "bold");
 			App.UI.DOM.appendNewElement("div", node, checkUnit("Satellite"));
 			if (V.terrain !== "oceanic") {
 				App.UI.DOM.appendNewElement("div", node, checkUnit("GiantRobot"));
@@ -141,7 +141,7 @@ App.Mods.SF.upgrades = (function() {
 			}
 		}
 		if (App.Mods.SF.unlocked.navalYard()) {
-			App.UI.DOM.appendNewElement("div", node, "Naval Yard", "bold");
+			App.UI.DOM.appendNewElement("div", node, "海军船坞", "bold");
 			App.UI.DOM.appendNewElement("div", node, checkUnit("AircraftCarrier"));
 			App.UI.DOM.appendNewElement("div", node, checkUnit("Sub"));
 			App.UI.DOM.appendNewElement("div", node, checkUnit("HAT"));
@@ -170,31 +170,31 @@ App.Mods.SF.upgrades = (function() {
 					break;
 				case "Drugs":
 					cost = 40000;
-					text = "Drug Lab";
+					text = "毒品实验室";
 					break;
 				case "Drones":
 					cost = 45000;
-					text = "Drone Bay";
+					text = "无人机港";
 					break;
 				case "AV":
 					cost = 60000;
-					text = "Attack Vehicle Fleet";
+					text = "攻击车辆舰队";
 					break;
 				case "TV":
 					cost = 60000;
-					text = "Transport Vehicle Fleet";
+					text = "运输车辆舰队";
 					break;
 				case "PGT":
 					cost = 60000;
-					text = "Prototype Goliath Tank";
+					text = "歌利亚坦克原型机";
 					break;
 				case "AA":
 					cost = 70000;
-					text = "Attack Aircraft Fleet";
+					text = "攻击机群";
 					break;
 				case "TA":
 					cost = 70000;
-					text = "Transport Aircraft Fleet";
+					text = "运输机群";
 					break;
 				case "SpacePlane":
 					cost = 250000;
@@ -209,15 +209,15 @@ App.Mods.SF.upgrades = (function() {
 					break;
 				case "GiantRobot":
 					cost = 550000;
-					text = 'Giant Robot';
+					text = '巨型机器人';
 					break;
 				case "MissileSilo":
 					cost = 565000;
-					text = 'Cruise Missile';
+					text = '巡航导弹';
 					break;
 				case "AircraftCarrier":
 					cost = 650000;
-					text = 'Aircraft Carrier';
+					text = '航空母舰';
 					break;
 				case "Sub":
 					cost = 700000;
@@ -225,7 +225,7 @@ App.Mods.SF.upgrades = (function() {
 					break;
 				case "HAT":
 					cost = 665000;
-					text = 'Amphibious Transport';
+					text = '两栖运输舰';
 					break;
 			}
 

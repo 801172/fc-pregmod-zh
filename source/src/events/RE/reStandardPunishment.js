@@ -20,7 +20,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			he, his, him, himself
 		} = getPronouns(slave);
 		const {He2} = getPronouns(S.HeadGirl || {pronoun: 0}).appendSuffix("2");
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		/** @type {EventArtObject[]} */
 		const artArray = [slave];
@@ -39,14 +39,14 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 		if (canDoAnal(slave)) {
 			if (slave.fetish !== "buttslut") {
 				if (slave.anus !== 0) {
-					sinsArray.push("anal reluctance");
+					sinsArray.push("肛门抗拒");
 				}
 			}
 		}
 		if (canDoVaginal(slave)) {
 			if (slave.vagina !== 0) {
 				if (slave.fetish !== "pregnancy") {
-					sinsArray.push("vaginal reluctance");
+					sinsArray.push("阴道抗拒");
 				}
 			}
 		}
@@ -55,12 +55,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 		}
 		if (V.universalRulesConsent === 0) {
 			if (slave.energy <= 60) {
-				sinsArray.push("slave refusal");
+				sinsArray.push("奴隶拒绝");
 			}
 		} else {
 			if (slave.energy > 40) {
 				if (slave.rules.release.slaves === 1 || App.Utils.hasFamilySex(slave)) {
-					sinsArray.push("slave molestation");
+					sinsArray.push("奴隶被猥亵");
 				}
 			}
 		}
@@ -88,7 +88,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				r.push(`与你在奴隶之间发生性行为前所要求的同意作斗争。${His}对释放的需求促使${him}越过${his}界限。你偶然撞见了一起${his}性攻击行为的后果，当时`);
 				break;
 			default:
-				r.push(`ERROR: bad sin`);
+				r.push(`错误：坏罪`);
 		}
 
 		if (V.HeadGirlID !== 0) {
@@ -138,11 +138,11 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 		switch (slave.rules.punishment) {
 			case "confinement":
 				choices.push(new App.Events.Result(`严格而公正地关押${him}`, confine));
-				choices.push(new App.Events.Result(`Confine ${him} cruelly`, confineCruelly));
+				choices.push(new App.Events.Result(`残忍地囚禁 ${him}`, confineCruelly));
 				break;
 			case "whipping":
 				choices.push(new App.Events.Result(`给${him}一顿痛打`, whip));
-				choices.push(new App.Events.Result(`Whip ${him} cruelly`, whipCruelly));
+				choices.push(new App.Events.Result(`残忍地鞭打 ${him}`, whipCruelly));
 				break;
 			case "chastity":
 				choices.push(new App.Events.Result(`在办公室约束 ${him}`, chastity));
@@ -153,16 +153,16 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 		/* SITUATIONAL PUNISHMENTS */
 		switch (sin) {
 			case "anal reluctance":
-				choices.push(new App.Events.Result(`Punish ${his} ass`, ass));
+				choices.push(new App.Events.Result(`惩罚${his}的屁股`, ass));
 				break;
 			case "vaginal reluctance":
-				choices.push(new App.Events.Result(`Punish ${his} pussy`, pussy));
+				choices.push(new App.Events.Result(`惩罚${his}的小穴`, pussy));
 				break;
 			case "chatting":
 				choices.push(new App.Events.Result(`让${his}的嘴得到更好的利用`, mouth));
 				break;
 			case "dawdling":
-				choices.push(new App.Events.Result(`Make ${him} run`, run));
+				choices.push(new App.Events.Result(`让${him}跑步`, run));
 				break;
 			case "slave refusal":
 				choices.push(new App.Events.Result(`确保${he}知道${he}是供使用的`, use));
@@ -171,7 +171,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				choices.push(new App.Events.Result(`让${him}道歉，然后支配${him}`, dominate));
 				break;
 			default:
-				r.push(`ERROR: bad sin`);
+				r.push(`错误：坏罪`);
 		}
 
 		App.Events.addResponses(node, choices);
@@ -191,7 +191,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			} else {
 				r.push(`警惕地，愿意配合，直到出现真正值得抵抗的事情。`);
 			}
-			r.push(`牢房内衬有软垫，并配有皮革束缚带; you use these to secure ${him} to the wall, preventing ${him} from doing anything to relieve boredom in the tiny space. You restate the rule ${he} broke, state the length of ${his} punishment, and remonstrate firmly with ${him} before closing the door. As it shuts on ${him}, plunging ${him} into darkness, you hear`);
+			r.push(`牢房内衬有软垫，并配有皮革束缚带；你用这些将 ${him} 固定在墙上，防止 ${him} 在狭小的空间里做任何事情来缓解无聊。你重申 ${he} 违反的规则，说明 ${his} 惩罚的时长，并在关门之前严厉地训斥 ${him}。当门关上 ${him}，将 ${him} 抛入黑暗时，你听到`);
 			if (canTalk(slave)) {
 				r.push(`${him} 用细小的声音试着道歉`);
 			} else if (slave.voice !== 0) {
@@ -221,7 +221,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				r.push(`没有向它移动。${He}知道主动抵抗只会延长${his}的刑期，于是任由你把${his}抽泣的身体塞进去。一旦${he}进去，`);
 			}
 			if (canTalk(slave)) {
-				r.push(`${he} begs tearfully`);
+				r.push(`${he} 感到痛苦地恳求`);
 			} else if (slave.voice !== 0) {
 				r.push(`${he} 拼命地试图乞求`);
 			} else if (hasAnyArms(slave)) {
@@ -274,11 +274,11 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`镣铐可以上下移动，你将它向下移，迫使哭泣的奴隶分开${his}双腿。你让${him}长时间预想着疼痛，然后才开始鞭打${his}的臀部。你的皮革器具设计精巧、配重均衡，能制造疼痛而不破皮或留下永久痕迹，而你残忍地利用了它。在短暂地初步抽打臀部之后，你变换落鞭的位置，让${him}感受到鞭子落在${his} ${hasBothLegs(slave) ? "thighs" : "thigh"}、${hasBothLegs(slave) ? "calves" : "calf"}和${hasBothLegs(slave) ? "flanks" : "flank"}上，然后再抽向${his}`);
 			if (slave.scrotum > 0) {
-				r.push(`poor ballsack.`);
+				r.push(`可怜的家伙。`);
 			} else if (slave.dick > 0) {
-				r.push(`poor penis.`);
+				r.push(`可怜的家伙。`);
 			} else {
-				r.push(`poor pussy.`);
+				r.push(`可怜的家伙。`);
 			}
 			r.push(`${He} 完全失控，`);
 			if (canTalk(slave)) {
@@ -315,9 +315,9 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				if (canSee(slave)) {
 					r.push(`watches`);
 				} else if (canHear(slave)) {
-					r.push(`listens to`);
+					r.push(`聆听`);
 				} else {
-					r.push(`is aware of`);
+					r.push(`意识到`);
 				}
 				r.push(`怀着绝望的渴望关注办公室里发生的一切。不久之后，`);
 			} else if (slave.devotion > 20) {
@@ -327,7 +327,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				} else if (canHear(slave)) {
 					r.push(`hears`);
 				} else {
-					r.push(`is surrounded by`);
+					r.push(`被...包围`);
 				}
 				r.push(`${he}觉得有吸引力的人在办公室里做${he}认为性感的事情。不久之后，`);
 			} else if (slave.devotion >= -50) {
@@ -339,7 +339,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				} else if (canHear(slave)) {
 					r.push(`hears`);
 				} else {
-					r.push(`is surrounded by`);
+					r.push(`被...包围`);
 				}
 				r.push(`整天都有许多赤裸且有吸引力的人做着性感的事情。尽管${his}有抵抗，但几个小时后，`);
 			}
@@ -388,14 +388,14 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			if (!slave.piercing.genitals.smart) {
 				r.push(`你给${him}装备了一套智能振动器。第一个固定在`);
 				if (slave.dick > 0) {
-					r.push(`to ${his} dickhead,`);
+					r.push(`对${his}混蛋，`);
 				} else {
-					r.push(`against ${his} clit,`);
+					r.push(`对抗${his}阴蒂，`);
 				}
 			} else {
 				r.push(`${His}智能穿刺让下一步变得轻松。${He}总共得到三根振动棒：`);
 			}
-			r.push(`the second`);
+			r.push(`第二`);
 			if (slave.vagina > 0) {
 				r.push(`舒适地填满了${his}的阴道,`);
 			} else if (slave.vagina === 0) {
@@ -403,7 +403,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			} else {
 				r.push(`是 ${his} 软嫩的肛门的一种不错的子弹感觉，`);
 			}
-			r.push(`and the third`);
+			r.push(`以及第三`);
 			if (slave.anus > 0) {
 				r.push(`当然是给${his}屁眼骚穴用的振动塞。`);
 			} else {
@@ -413,9 +413,9 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			if (canTalk(slave)) {
 				r.push(`在你身后拼命呼喊，乞求怜悯`);
 			} else if (slave.voice !== 0) {
-				r.push(`moaning desperately.`);
+				r.push(`绝望地呻吟着。`);
 			} else {
-				r.push(`panting mutely.`);
+				r.push(`无声地喘息着。`);
 			}
 			r.push(`当你终于回来并放下${him}时，${he}的`);
 			if (canStand(slave)) {
@@ -437,13 +437,13 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			if (hasBothLegs(slave)) {
 				r.push(`${his} knees`);
 			} else {
-				r.push(`the floor`);
+				r.push(`地板`);
 			}
-			r.push(`and stuff`);
+			r.push(`以及一些东西`);
 			if (V.PC.dick !== 0) {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			} else {
-				r.push(`a formidable dildo`);
+				r.push(`一个强大的假阴茎`);
 			}
 			r.push(`up ${his}`);
 			if (slave.anus > 2) {
@@ -451,9 +451,9 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				if (V.PC.dick !== 0) {
 					r.push(`yourself`);
 				} else {
-					r.push(`the phallus`);
+					r.push(`阴茎`);
 				}
-				r.push(`off inside ${him}.`);
+				r.push(`插入${him}内部。`);
 			} else if (slave.anus > 1) {
 				r.push(`毫无防备的混蛋。你遇到些美妙的阻力，并强行顶了进去，享受着奴隶的括约肌随之痉挛的感觉。你狠狠地操着${him}，远比${he}的后庭能舒服承受的力度大得多。`);
 			} else {
@@ -472,9 +472,9 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			let r = [];
 			r.push(`决定最合适的惩罚是进行一些矫正性强奸，你将奴隶压在${his}背上并推搡`);
 			if (V.PC.dick !== 0) {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			} else {
-				r.push(`a formidable dildo`);
+				r.push(`一个强大的假阴茎`);
 			}
 			r.push(`inside ${his}`);
 			if (slave.vagina > 2) {
@@ -482,9 +482,9 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				if (V.PC.dick !== 0) {
 					r.push(`yourself`);
 				} else {
-					r.push(`the phallus`);
+					r.push(`阴茎`);
 				}
-				r.push(`off inside ${him}.`);
+				r.push(`插入${him}内部。`);
 			} else if (slave.vagina > 1) {
 				r.push(`贫穷的女性。你狠狠地fuck ${him}，故意拉出足够远，让你必须再次刺入${him}。你利用${his}贫穷的乳房作为杠杆，向后拉扯以更猛烈地撞击${him}。`);
 			} else {
@@ -511,7 +511,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`${him} 到地上。${He} 毫无抵抗地倒下，`);
 			if (V.PC.dick !== 0) {
 				if (useDildo) {
-					r.push(`${his} 不安的表情在 ${he} 看到你拿出一个巨大的 dildo 时消失了。${He} 今天不会吸你的小鸡鸡；今天 ${he} 会被灌满喉咙。`);
+					r.push(`${his} 不安的表情在 ${he} 看到你拿出一个巨大的 dildo 时消失了。${He} 今天不会吸你的小鸡鸡；今天 ${he} 将会被灌满喉咙。`);
 				} else {
 					r.push(`已经为你的硬挺阴茎张得大开。`);
 				}
@@ -519,18 +519,18 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				r.push(`${his} 面无表情的样子在 ${he} 看到你拿出 strapon 时消失了。今天 ${He} 不能享受阴蒂，今天 ${he} 将被从脸上插入。`);
 			}
 			r.push(`你把它硬塞给${his}`);
-			if (slave.sexualQuirk === "gagfuck queen") {
+			if (slave.sexualQuirk ==="gagfuck queen") {
 				r.push(`的喉咙令人难以置信地顺从。这个被 gag 的女王完全没有 gag 反射，但即使 ${he} 也有 ${his} 的极限。你毫不留情地强奸 ${his} 的脸，故意破坏 ${his} 练习过的呼吸能力，以给阴茎做深度的口交。`);
 			} else if (slave.fetish === "cumslut") {
 				r.push(`急切的喉咙。${slave.fetishKnown === 1 ? "cumslut" : "bitch"}喜欢做口交，但很快意识到你没有让${him}享受这个的打算。你毫不留情地强奸了${his}的脸，将${his}的嘴唇紧紧抵住`);
 				if (V.PC.dick !== 0) {
 					if (useDildo) {
-						r.push(`your base.`);
+						r.push(`你的基地。`);
 					} else {
-						r.push(`your hand.`);
+						r.push(`你的手牌。`);
 					}
 				} else {
-					r.push(`the harness.`);
+					r.push(` harness（ harness 通常翻译为“ harness ”，但此处可能指某种装备或装置，保留原词。）`);
 				}
 			} else {
 				r.push(`喉咙被堵住，享受着 ${his} 的嘴唇和舌头缠绕着你的感觉，而 ${he} 正拼命试图容纳入侵者。`);
@@ -562,9 +562,9 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			if (slave.trust > 20) {
 				r.push(`trustingly`);
 			} else if (slave.trust >= -20) {
-				r.push(`rather fearfully,`);
+				r.push(`相当害怕地，`);
 			} else {
-				r.push(`shaking with fear,`);
+				r.push(`因恐惧而颤抖地，`);
 			}
 			r.push(`当你们到达那里时，你让${him}跑去执行${his}下一项任务。${He}犹豫了一瞬，直到你`);
 			if (V.PC.title === 1) {
@@ -586,17 +586,17 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			if (slave.dick > 3) {
 				r.push(`${his}`);
 				if (slave.dick > 5) {
-					r.push(`ridiculous penis`);
+					r.push(`荒谬的阴茎`);
 				} else {
-					r.push(`big dick`);
+					r.push(`大阴茎`);
 				}
 				r.push(`痛苦地甩来甩去，拍打着${his}的大腿，但${he}尽量不去理会。`);
 			} else if (slave.scrotum > 3) {
 				r.push(`${his}`);
 				if (slave.scrotum > 5) {
-					r.push(`huge ballsack`);
+					r.push(`巨大的睾丸`);
 				} else {
-					r.push(`generous scrotum`);
+					r.push(`宽大的阴囊`);
 				}
 				r.push(`被${his}的大腿夹得生疼，但${he}试图忽略它。`);
 			} else if (slave.belly >= 10000) {
@@ -642,15 +642,15 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				} else {
 					r.push(`cheeks`);
 				}
-				r.push(`apart, leaving ${his}`);
+				r.push(`分开，留下${his}`);
 				if (slave.vagina > 2) {
 					r.push(`loose`);
 				} else if (slave.vagina > 1) {
 					r.push(`poor`);
 				} else {
-					r.push(`tight little`);
+					r.push(`紧贴的小`);
 				}
-				r.push(`阴道脆弱。你狠狠地fuck ${him}，使其成为一种惩罚。`);
+				r.push(`阴道脆弱。你狠狠地 fuck ${him}，使其成为一种惩罚。`);
 				r.push(VCheck.Vaginal(slave, 1));
 			} else if (canDoAnal(slave) && (slave.anus !== 0)) {
 				r.push(`抚摸${his}的屁股，用几根手指挑逗${his}`);
@@ -659,9 +659,9 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 				} else if (slave.anus > 1) {
 					r.push(`slutty`);
 				} else {
-					r.push(`tight little`);
+					r.push(`紧贴的小`);
 				}
-				r.push(`在插入之前，这是一个 asshole。你狠狠地 fuck ${him}，让它成为一种惩罚。`);
+				r.push(`在插入之前，这是一个混蛋。你狠狠地操 ${him}，让它成为一种惩罚。`);
 				r.push(VCheck.Anal(slave, 1));
 			} else {
 				r.push(`push ${his}`);
@@ -678,7 +678,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 					r.push(`tribbing`);
 					seX(slave, "anal", V.PC, "vaginal", 1);
 				}
-				r.push(`to preserve ${his}`);
+				r.push(`为了保留${his}`);
 				if (slave.vagina === -1) {
 					r.push(`virginity.`);
 				} else {

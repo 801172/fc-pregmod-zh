@@ -118,7 +118,7 @@ App.SlaveAssignment.workTheFarm = function(slave) {
 	function results() {
 		const text = [];
 
-		text.push(`All said and done,`);
+		text.push(`一切已成定局，`);
 
 		if (foodAmount) {
 			text.push(`${he} 产出 <span class="chocolate">${massFormat(foodAmount)}</span> 食物`);

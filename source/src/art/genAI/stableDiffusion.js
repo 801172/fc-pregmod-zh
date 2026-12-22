@@ -21,7 +21,7 @@ App.Art.GenAI.StableDiffusionSettings = class {
 	 * @param {number} [height=768]
 	 * @param {boolean} [restore_faces=true] Whether to use a model to restore faces or not
 	 * @param {string} [negative_prompt=""]
-	 * @param {string[]} [override_settings=["Discard penultimate sigma: True"]]
+	 * @param {string[]} [override_settings=["丢弃倒数第二个 sigma：True"]]
 	 * @param {object} [alwayson_scripts={}] Always on Scripts (e.g. ADetailer)
 	 */
 
@@ -332,18 +332,18 @@ App.Art.GenAI.StableDiffusionClientQueue = class {
 						this.resetWorkingOnProperties();
 					}).catch(err => {
 						this.resetWorkingOnProperties();
-						top.rejects.forEach(reject => reject(`${top.slaveID}: Error fetching Stable Diffusion image - status: ${err}`));
+						top.rejects.forEach(reject => reject(`${top.slaveID}: 获取 Stable Diffusion 图像时出错 - 状态：${err}`));
 					});
 					ws.close();
 				}
 				if (message.type === 'execution_error') {
 					this.resetWorkingOnProperties();
-					top.rejects.forEach(reject => reject(`${top.slaveID}: Error during comfyUi execution`));
+					top.rejects.forEach(reject => reject(`${top.slaveID}: comfyUi 执行期间出错`));
 					ws.close();
 				}
 				if (message.type === 'execution_interrupted') {
 					this.resetWorkingOnProperties();
-					top.rejects.forEach(reject => reject(`${top.slaveID}: Execution interrupted`));
+					top.rejects.forEach(reject => reject(`${top.slaveID}: 执行被中断`));
 					ws.close();
 				}
 				if (message.type === "progress") {
@@ -367,7 +367,7 @@ App.Art.GenAI.StableDiffusionClientQueue = class {
 
 		ws.onerror = () => {
 			this.resetWorkingOnProperties();
-			top.rejects.forEach(reject => reject(`${top.slaveID}: Error connecting to ComfyUi`));
+			top.rejects.forEach(reject => reject(`${top.slaveID}: 连接到 ComfyUi 时出错`));
 		};
 
 		ws.onclose = () => {
@@ -403,9 +403,9 @@ App.Art.GenAI.StableDiffusionClientQueue = class {
 		try {
 			this.workingOnID = top.slaveID;
 			this.workingOnBody = top.body;
-			console.debug(`Fetching image for slave ${top.slaveID}, ${this.queue.length} requests remaining in the queue; ${this.backlogQueue.length} in backlog.`);
+			console.debug(`Fetching image for slave ${top.slaveID}, ${this.queue.length} requests remaining in the queue; ${this.backlogQueue.length}在待办事项中。`);
 			if (V.debugMode) {
-				console.debug(`SD generation settings`, JSON.parse(top.body));
+				console.debug(`SD 生成设置`, JSON.parse(top.body));
 			}
 			const options = {
 				method: "POST",
@@ -439,7 +439,7 @@ App.Art.GenAI.StableDiffusionClientQueue = class {
 					})
 					.catch(err => {
 						this.resetWorkingOnProperties();
-						top.rejects.forEach(reject => reject(`${top.slaveID}: Error fetching Stable Diffusion image - status: ${err}`));
+						top.rejects.forEach(reject => reject(`${top.slaveID}: 获取 Stable Diffusion 图像时出错 - 状态：${err}`));
 						this.updateQueueCounts();
 						this.process();
 					})
@@ -561,7 +561,7 @@ App.Art.GenAI.StableDiffusionClientQueue = class {
 		while (this.backlogQueue.length > 0) {
 			const item = this.backlogQueue.pop();
 			if (item) {
-				item.rejects.forEach(r => r(`${item.slaveID}: Stable Diffusion fetch interrupted`));
+				item.rejects.forEach(r => r(`${item.slaveID}: Stable Diffusion 获取中断`));
 			}
 		}
 		this.backlogQueue = [];
@@ -570,7 +570,7 @@ App.Art.GenAI.StableDiffusionClientQueue = class {
 		while (this.queue.length > 0) {
 			const item = this.queue.pop();
 			if (item) {
-				item.rejects.forEach(r => r(`${item.slaveID}: Stable Diffusion fetch interrupted`));
+				item.rejects.forEach(r => r(`${item.slaveID}: Stable Diffusion 获取中断`));
 			}
 		}
 		this.queue = [];
@@ -592,7 +592,7 @@ App.Art.GenAI.StableDiffusionClientQueue = class {
 		let relative_url = V.aiUserInterface === 0 ? '/sdapi/v1/interrupt' : '/interrupt';
 		fetchWithTimeout(`${V.aiApiUrl}${relative_url}`, 1000, options)
 			.then(() => {
-				console.log("Stable Diffusion: Interrupt Sent.");
+				console.log("Stable Diffusion: 中断已发送。");
 			}).catch(() => {
 				// ignore errors
 			});
@@ -678,7 +678,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 						"multi_inputs_gallery": [],
 						"pixel_perfect": false,
 						"processor_res": 0.5,
-						"resize_mode": "Resize and Fill",
+						"resize_mode": "调整大小并填充",
 						"save_detected_map": true,
 						"threshold_a": 0.5,
 						"threshold_b": 0.5,
@@ -708,7 +708,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 						"multi_inputs_gallery": [],
 						"pixel_perfect": false,
 						"processor_res": 0.5,
-						"resize_mode": "Resize and Fill",
+						"resize_mode": "调整大小并填充",
 						"save_detected_map": true,
 						"threshold_a": 0.5,
 						"threshold_b": 0.5,
@@ -758,21 +758,21 @@ App.Art.GenAI.StableDiffusionClient = class {
 			}
 
 			if (V.aiDynamicCfgEnabled) {
-				alwaysOnScripts['Dynamic Thresholding (CFG Scale Fix)'] = {
+				alwaysOnScripts['动态阈值（CFG 比例修正）'] = {
 					"args": [
 						true, // Enabled
 						V.aiDynamicCfgMimic, // mimic scale (5-12 ish)
 						100, // threshold percentile
-						"Half Cosine Up", // mimic mode
+						"半余弦放大", // mimic mode
 						V.aiDynamicCfgMinimum, // mimic scale
-						"Half Cosine Up", // cfg mode
+						"半余弦放大", // cfg mode
 						V.aiDynamicCfgMinimum // cfg scale
 					]
 				};
 			}
 
 			if (V.aiSpectrumEnabled) {
-				alwaysOnScripts['Spectrum Integrated'] = {
+				alwaysOnScripts['光谱集成'] = {
 					"args": [
 						true, // enable
 						0.5,  // w (Prediction Weighting)
@@ -898,7 +898,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				return this.#checkpointCachedList;
 			}
 			if (V.aiUserInterface === 0) {
-				await this.fetchAPIQuery("/sdapi/v1/refresh-checkpoints", "POST");
+				await this.fetchAPIQuery("/sdapi/v1/刷新检查点", "POST");
 				return this.fetchAPIQuery(`/sdapi/v1/sd-models`)
 					.then((value) => {
 						return value.json();
@@ -963,7 +963,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 					return;
 				})
 				.catch(err => {
-					console.log(`Failed to get checkpoint metadata from Stable Diffusion - ${err}`);
+					console.log(`无法从 Stable Diffusion 获取检查点元数据 - ${err}`);
 					return;
 				});
 		} else if (V.aiUserInterface === 1) {
@@ -976,7 +976,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 					return value.json();
 				})
 				.catch(err => {
-					console.log(`Failed to get checkpoint metadata from Stable Diffusion - ${err}`);
+					console.log(`无法从 Stable Diffusion 获取检查点元数据 - ${err}`);
 					return;
 				});
 		}
@@ -1020,7 +1020,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				};
 
 				if (metadata) {
-					console.debug("checkpoint metadata:", metadata);
+					console.debug("检查点元数据：", metadata);
 					if ("modelspec.architecture" in metadata) {
 						hasUsefulMetadata = true;
 						if (metadata["modelspec.architecture"] === "stable-diffusion-xl-v1-base") {
@@ -1060,7 +1060,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				}
 			})
 			.catch(err => {
-				console.log(`Failed to get upscaler list from Stable Diffusion.`);
+				console.log(`无法从 Stable Diffusion 获取放大算法列表。`);
 				return [];
 			});
 	}
@@ -1082,7 +1082,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				}
 			})
 			.catch(err => {
-				console.log(`Failed to get sampler list from Stable Diffusion.`);
+				console.log(`无法从 Stable Diffusion 获取采样器列表。`);
 				return [];
 			});
 	}
@@ -1105,7 +1105,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				}
 			})
 			.catch(err => {
-				console.log(`Failed to get scheduler list from Stable Diffusion.`);
+				console.log(`无法从 Stable Diffusion 获取调度器列表。`);
 				return [];
 			});
 	}
@@ -1121,7 +1121,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				return value.json();
 			})
 			.catch(err => {
-				console.log(`Failed to get sysinfo from Stable Diffusion.`);
+				console.log(`无法从 Stable Diffusion 获取系统信息。`);
 				return {};
 			});
 	}
@@ -1138,7 +1138,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				return list.some(o => !!o.cmd_dir);
 			})
 			.catch(err => {
-				console.log(`Failed to get face restorers from Stable Diffusion.`);
+				console.log(`无法从 Stable Diffusion 获取面部修复器列表。`);
 				return false;
 			});
 	}
@@ -1190,7 +1190,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				return obj.module_list.some(o => o === "openpose");
 			})
 			.catch(err => {
-				console.log(`Failed to get ControlNet Module information from Stable Diffusion.`);
+				console.log(`无法从 Stable Diffusion 获取 ControlNet 模块信息。`);
 				return false;
 			});
 	}
@@ -1252,7 +1252,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 	 * Creates a ReActor face model using the api
 	 *
 	 * @param {string[]} images B64 encoded images
-	 * @param {string} modelName What the new model will be named. Please prefix this with `zz-fc--${modelName} to keep it separate from the user's other models`
+	 * @param {string} modelName What the new model will be named. Please prefix this with `zz-fc--${modelName} 以与用户的其他模型区分开`
 	 * @param {number} compute_method What operation to blend the faces. 0 = mean, 1 = median, 2 = mode. Recommended to leave it at 0.
 	 * @returns {Promise<boolean>} If it was successful
 	 */
@@ -1381,7 +1381,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 						.then((value) => { return value.json(); })
 						.then((metadata) => {
 							if (!metadata || typeof metadata !== "object") {
-								// console.debug(`getLoraList(): Failed to get metadata object for "${metaURL}"`);
+								// console.debug(`getLoraList(): 无法获取 "${metaURL}" 的元数据对象`);
 								addComfyPath(path);
 								return;
 							}
@@ -1403,13 +1403,13 @@ App.Art.GenAI.StableDiffusionClient = class {
 							}
 						});
 				} catch {
-					// console.debug(`getLoraList(): Failed to get metadata for "${metaURL}"`);
+					// console.debug(`getLoraList(): 无法获取 "${metaURL}" 的元数据`);
 					addComfyPath(path);
 				}
 			}
 			this.#loraCachedList = list;
 			if (V.debugMode) {
-				console.debug("Available LoRAs", list);
+				console.debug("可用的 LoRAs", list);
 			}
 			return (!V.aiLoraPack) ? [] : list;
 		};
@@ -1446,7 +1446,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				return false; // This lora isn't valid for the selected base model
 			}
 		} else {
-			console.error(new Error(`"${loraKey}" is missing from App.Art.GenAI.UI.Options.recommendedLoRAs`));
+			console.error(new Error(`"${loraKey}" 缺失于 App.Art.GenAI.UI.Options.recommendedLoRAs`));
 			// This lora isn't in App.Art.GenAI.UI.Options.recommendedLoRAs, but we let things continue anyways
 		}
 		return (this.#loraCachedList.includes(loraKey));
@@ -1464,7 +1464,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				return list.some(o => o.match("ComfyUI-Impact-Pack"));
 			})
 			.catch(err => {
-				console.log(`Failed to get Impact-Pack extension from ComfyUI.`);
+				console.log(`无法从 ComfyUI 获取 Impact-Pack 扩展。`);
 				return false;
 			});
 	}
@@ -1498,7 +1498,7 @@ App.Art.GenAI.StableDiffusionClient = class {
 				return list.some(o => o.match("rgthree-comfy"));
 			})
 			.catch(err => {
-				console.log(`Failed to get RGThree-Comfy extension from ComfyUI.`);
+				console.log(`无法从 ComfyUI 获取 RGThree-Comfy 扩展。`);
 				return false;
 			});
 	}
@@ -1553,7 +1553,7 @@ App.Art.GenAI.StaticCaching = class {
 					// remove request from the queue as soon as possible
 					App.Art.GenAI.sdQueue.queue.splice(rIndex, 1);
 					// reject the associated promises
-					rejects.forEach(r => r(`${slave.ID} (Event): Stable Diffusion fetch interrupted`));
+					rejects.forEach(r => r(`${slave.ID} (事件): 稳定扩散获取中断`));
 				} else if (App.Art.GenAI.sdQueue.workingOnID === slave.ID) {
 					// if this request is already in progress, send interrupt request
 					App.Art.GenAI.sdQueue.sendInterrupt();
@@ -1608,7 +1608,7 @@ App.Art.GenAI.StaticCaching = class {
 				(async () => {
 					const base64Image = await this.fetchImageForSlave(slave, isEventImage);
 					if (base64Image === null) {
-						console.log('Image already present in queue, skipping');
+						console.log('图像已在队列中，跳过');
 						return;
 					}
 					const imageData = getImageData(base64Image);
@@ -1635,7 +1635,7 @@ App.Art.GenAI.StaticCaching = class {
 						}
 						// If image already exists, just update the display idx to it
 					} else {
-						console.log('Generated redundant image, no image stored');
+						console.log('生成的图像重复，未存储图像');
 						slave.custom.aiDisplayImageIdx = imagePreexisting;
 					}
 
@@ -1713,7 +1713,7 @@ App.Art.GenAI.ReactiveCaching = class {
 					// remove request from the queue as soon as possible
 					App.Art.GenAI.sdQueue.queue.splice(rIndex, 1);
 					// reject the associated promises
-					rejects.forEach(r => r(`${slave.ID} (Event): Stable Diffusion fetch interrupted`));
+					rejects.forEach(r => r(`${slave.ID} (事件): 稳定扩散获取中断`));
 				} else if (App.Art.GenAI.sdQueue.workingOnID === slave.ID) {
 					// if this request is already in progress, send interrupt request
 					App.Art.GenAI.sdQueue.sendInterrupt();
@@ -1746,7 +1746,7 @@ App.Art.GenAI.ReactiveCaching = class {
 	async updateSlave(slave, replacementImageIndex = null, isEventImage = null) {
 		const base64Image = await this.fetchImageForSlave(slave, isEventImage);
 		if (base64Image === null) {
-			console.log('Image already present in queue, skipping');
+			console.log('图像已在队列中，跳过');
 			return;
 		}
 		const imageData = getImageData(base64Image);
@@ -1768,7 +1768,7 @@ App.Art.GenAI.ReactiveCaching = class {
 			}
 			// If image already exists, just update the display idx to it
 		} else {
-			console.log('Generated redundant image, no image stored');
+			console.log('生成的图像重复，未存储图像');
 			slave.custom.aiDisplayImageIdx = imagePreexisting;
 		}
 	}
@@ -1806,7 +1806,7 @@ function getImageData(base64Image) {
 		return base64Image;
 	}
 	const mimeType = getMimeType(base64Image);
-	return `data:${mimeType};base64,${base64Image}`;
+	return `数据：${mimeType};base64,${base64Image}`;
 }
 
 /**

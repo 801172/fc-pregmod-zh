@@ -1,5 +1,5 @@
 App.Facilities.Nursery.fChildOral = function fChildOral(child) {
-	"use strict";
+	"使用严格模式";
 
 	let r = ``;
 
@@ -11,7 +11,7 @@ App.Facilities.Nursery.fChildOral = function fChildOral(child) {
 };
 
 App.Facilities.Nursery.fChildVaginal = function fChildVaginal(child) {
-	"use strict";
+	"使用严格模式";
 
 	let r = ``;
 
@@ -23,7 +23,7 @@ App.Facilities.Nursery.fChildVaginal = function fChildVaginal(child) {
 };
 
 App.Facilities.Nursery.fChildAnal = function fChildAnal(child) {
-	"use strict";
+	"使用严格模式";
 
 	let r = ``;
 

@@ -21,23 +21,23 @@ App.Art.GenAI.TattooPromptPart = class TattooPromptPart extends App.Art.GenAI.Pr
 		if (this.helper.isPony()) { // Most SDXL models don't work the best with tattoos, so they have also been excluded - franklygeorge
 			// TODO: add tattoo descriptions back in where/when they work
 			if (loc.arm) {
-				parts.push('arm tattoo');
+				parts.push('手臂纹身');
 			}
 			if (loc.leg) {
-				parts.push('leg tattoo');
+				parts.push('腿部纹身');
 			}
 			if (loc.shoulder) {
-				parts.push('shoulder tattoo');
+				parts.push('肩部纹身');
 			}
 			if (loc.belly) {
-				parts.push('belly tattoo');
+				parts.push('腹部纹身');
 			}
 			if (loc.breast) {
-				parts.push('breast tattoo');
+				parts.push('胸部纹身');
 				switch (this.slave.boobsTat) {
 					case "tribal patterns":
 					case "flowers":
-						parts.push('floral chest tattoo');
+						parts.push('花卉胸部纹身');
 						break;
 					case "scenes":
 					case "Asian art":
@@ -53,13 +53,13 @@ App.Art.GenAI.TattooPromptPart = class TattooPromptPart extends App.Art.GenAI.Pr
 				}
 			}
 			// if (loc.dick) {
-			// 	parts.push('dick tattoo');
+			// 	parts.push('阴茎纹身');
 			// }
 			if (loc.vagina) {
-				parts.push('womb tattoo');
+				parts.push('子宫纹身');
 			}
 			// if (loc.lips) {
-			// 	parts.push('lip tattoo');
+			// 	parts.push('嘴唇纹身');
 			// }
 		} else { // SD1.X and SDXL
 			// SD1.X and SDXL models do really bad with tattoos - franklygeorge
@@ -70,22 +70,22 @@ App.Art.GenAI.TattooPromptPart = class TattooPromptPart extends App.Art.GenAI.Pr
 			// https://civitai.com/models/355902/tattoos (SD1.X) shows promise in general if we can figure out how to isolate it to a single location - franklygeorge
 
 			// if (loc.arm) {
-			// 	parts.push('arm tattoo');
+			// 	parts.push('手臂纹身');
 			// }
 			// if (loc.leg) {
-			// 	parts.push('leg tattoo');
+			// 	parts.push('腿部纹身');
 			// }
 			// if (loc.shoulder) {
-			// 	parts.push('shoulder tattoo');
+			// 	parts.push('肩部纹身');
 			// }
 			// if (loc.belly) {
-			// 	parts.push('belly tattoo');
+			// 	parts.push('腹部纹身');
 			// }
 			// if (loc.breast) {
-			// 	parts.push('breast tattoo');
+			// 	parts.push('胸部纹身');
 			// }
 			// if (loc.dick) {
-			// 	parts.push('dick tattoo');
+			// 	parts.push('阴茎纹身');
 			// }
 			if (loc.vagina) {
 				switch (this.slave.vaginaTat) {
@@ -107,19 +107,19 @@ App.Art.GenAI.TattooPromptPart = class TattooPromptPart extends App.Art.GenAI.Pr
 						if (this.helper.isXL()) {
 							if (this.helper.hasLora("lewd_crest_crotch_tattoo_sdxl")) {
 								// This doesn't work with most realistic models - franklygeorge
-								parts.push(this.helper.lora("lewd_crest_crotch_tattoo_sdxl", 0.8, '(pubic tattoo)'));
+								parts.push(this.helper.lora("lewd_crest_crotch_tattoo_sdxl", 0.8, '(阴部纹身)'));
 							}
 						} else if (this.helper.hasLora("womb_tattoo")) {
 							// Note that this lora seems to work with all the SD1.X models I tested to some degree or another
 							// except for Life Like where it doesn't work until you turn it up so high that it disorts everything else.
 							// This is interesting since it works pretty well with Life Like if you remove all the rest of our prompting. - franklygeorge
-							parts.push(this.helper.lora("womb_tattoo", 0.8, '(womb tattoo, pubic tattoo)'));
+							parts.push(this.helper.lora("womb_tattoo", 0.8, '（子宫纹身，阴部纹身）'));
 						}
 						break;
 				}
 			}
 			// if (loc.lips) {
-			// 	parts.push('lip tattoo');
+			// 	parts.push('嘴唇纹身');
 			// }
 		}
 
@@ -134,25 +134,25 @@ App.Art.GenAI.TattooPromptPart = class TattooPromptPart extends App.Art.GenAI.Pr
 		const loc = this.locations();
 		if (this.positive().includes('tattoo')) { // only add negative prompting if it is actually needed
 			if (!loc.arm) {
-				parts.push('arm tattoo');
+				parts.push('手臂纹身');
 			}
 			if (!loc.leg) {
-				parts.push('leg tattoo');
+				parts.push('腿部纹身');
 			}
 			if (!loc.shoulder) {
-				parts.push('shoulder tattoo');
+				parts.push('肩部纹身');
 			}
 			if (!loc.belly) {
-				parts.push('belly tattoo');
+				parts.push('腹部纹身');
 			}
 			if (!loc.breast) {
-				parts.push('breast tattoo');
+				parts.push('胸部纹身');
 			}
 			// if (!loc.dick) {
 
 			// }
 			if (!loc.vagina) {
-				parts.push('womb tattoo');
+				parts.push('子宫纹身');
 			}
 			// if (!loc.lips) {
 

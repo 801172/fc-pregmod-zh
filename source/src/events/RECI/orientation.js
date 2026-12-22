@@ -47,7 +47,7 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 		}
 		t.push(`${He}耐心等待，但并未试图隐藏对${his}的兴奋之情，`);
 		if (canSee(eventSlave)) {
-			t.push(`lewd sight.`);
+			t.push(`淫秽的景象。`);
 		} else {
 			t.push(`皮肉相击的声音。`);
 		}
@@ -65,11 +65,11 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 		} else {
 			t.push(`${his}的阴唇上泛着光泽，`);
 		}
-		t.push(`${his} nipples are`);
+		t.push(`${his}的乳头`);
 		if (eventSlave.nipples !== "fuckable") {
 			t.push(`stiff,`);
 		} else {
-			t.push(`swollen tight,`);
+			t.push(`肿胀紧绷，`);
 		}
 		t.push(`而${he}也开始有些喘息急促。`);
 		App.Events.addParagraph(node, t);
@@ -117,8 +117,8 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			t.push(Spoken(eventSlave, `“我现在太想要了，谁上都行。我是说，要不是这本来就是做奴隶的本分，我谁都会让上。”`));
 		} else if (eventSlave.fetish === "cumslut" && eventSlave.fetishStrength > 60) {
 			t.push(Spoken(eventSlave, `"鸡鸡真热。光是想想它们就让我全身兴奋。它们跳动、温暖，然后射精……"`));
-			t.push(`${He} trails off.`);
-			t.push(Spoken(eventSlave, `"Sorry, got distracted.`));
+			t.push(`${He}停顿了一下。`);
+			t.push(Spoken(eventSlave, `“抱歉，分心了。`));
 		} else if (eventSlave.fetish === "buttslut" && eventSlave.fetishStrength > 60) {
 			t.push(Spoken(eventSlave, `"我以前不知道当时肛交有多好玩。"`));
 		} else if (eventSlave.fetish === "pregnancy" && eventSlave.fetishStrength > 60) {
@@ -147,17 +147,17 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			t = [];
 			t.push(`你`);
 			if (V.PC.belly >= 10000) {
-				t.push(`push yourself`);
+				t.push(`推动自己`);
 			} else {
-				t.push(`rise fluidly`);
+				t.push(`优雅起身`);
 			}
-			t.push(`out of your chair,`);
+			t.push(`离开椅子，`);
 			if (canSee(eventSlave)) {
 				t.push(`指着地板`);
 				if (eventSlave.belly >= 100000 || eventSlave.boobs > 50000) {
 					t.push(`at ${his} 脚。`);
 				} else {
-					t.push(`in front of ${him}.`);
+					t.push(`走到${him}面前。`);
 				}
 			} else {
 				t.push(`命令${him}准备${himself}。`);
@@ -166,12 +166,12 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			if (V.PC.dick === 0) {
 				t.push(`给你 strapon 吸吮`);
 			} else {
-				t.push(`sucks you off`);
+				t.push(`吸你精液`);
 				if (V.PC.vagina !== -1) {
-					t.push(`and eats you out`);
+					t.push(`并带着愉悦`);
 				}
 			}
-			t.push(`with relish,`);
+			t.push(`亲吻你，`);
 			if (V.PC.belly >= 10000) {
 				t.push(`头发搔弄着你小腹的下方，`);
 			} else {
@@ -185,13 +185,13 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			}
 			t.push(`粗大的茎身。这样过了一会儿，你抽出`);
 			if (V.PC.dick === 0) {
-				t.push(`the phallus`);
+				t.push(`阴茎`);
 			} else {
 				t.push(`yourself`);
 			}
 			t.push(`伴着一声美妙的爆裂声挣脱出来，并把奴隶拖`);
 			if (canWalk(eventSlave)) {
-				t.push(`to ${his} feet`);
+				t.push(`到${his}脚边`);
 			} else {
 				t.push(`upright`);
 			}
@@ -201,10 +201,10 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			} else {
 				t.push(`shoulders`);
 			}
-			t.push(`in a firm hold and`);
+			t.push(`牢牢抓住你并`);
 			// TODO: fucking height
 			if (V.PC.belly >= 1000) {
-				t.push(`guide ${him} forward`);
+				t.push(`引导 ${him} 向前`);
 				if (eventSlave.belly >= 300000) {
 					t.push(`到${his}的${belly}肚子上`);
 				}
@@ -217,37 +217,37 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			} else {
 				t.push(`${his}大腿间的缝隙。`);
 			}
-			t.push(`This motion slides`);
+			t.push(`这个动作滑动`);
 			if (V.PC.dick === 0) {
-				t.push(`the strap-on`);
+				t.push(`套具`);
 			} else {
-				t.push(`your hard dick`);
+				t.push(`你的坚硬阴茎`);
 			}
 			if (eventSlave.vagina > -1) {
 				t.push(`贴着${his}湿润的阴唇，`);
 			} else if (eventSlave.scrotum > 0) {
-				t.push(`against ${his} 肛门 and then past ${his} 睾丸袋,`);
+				t.push(`反对 ${his} 肛门 and 然后 过去 ${his} 睾丸袋,`);
 			} else {
 				t.push(`沿着${his}敏感的会阴，`);
 			}
 			t.push(`引得一声震惊的抽气，随后是一阵绵长的愉悦呻吟。${He}随着${himself}一起耸动`);
 			if (V.PC.dick === 0) {
-				t.push(`the phallus`);
+				t.push(`阴茎`);
 			} else {
-				t.push(`your shaft`);
+				t.push(`你的阴茎`);
 				if (V.PC.vagina !== -1) {
-					t.push(`and mons`);
+					t.push(`和阴毛`);
 				}
 			}
 			t.push(`毫无羞耻地，转过头来在你身上落下无数亲吻`);
 			if (V.PC.belly >= 10000) {
-				t.push(`baby bump.`);
+				t.push(`宝宝的隆起。`);
 			} else {
-				t.push(`jawline and neck.`);
+				t.push(`下颌线和脖子。`);
 			}
 			t.push(`当你轻轻把${his}的脸从你面前推开时，用`);
 			if (V.PC.belly >= 10000) {
-				t.push(`leaning into ${him},`);
+				t.push(`向 ${him} 倾斜，`);
 			} else {
 				t.push(`将${his}的躯干向前倾，`);
 			}
@@ -282,7 +282,7 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 					} else {
 						t.push(`tight`);
 					}
-					t.push(`pussy some more.`);
+					t.push(`再玩一会儿。`);
 				}
 			} else {
 				t.push(`against ${his}`);
@@ -299,16 +299,16 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			if (canSee(eventSlave)) {
 				t.push(`最后偷瞄一眼`);
 				if (V.PC.dick === 0) {
-					t.push(`your strap-on.`);
+					t.push(`你的 strapon。`);
 				} else {
-					t.push(`your junk.`);
+					t.push(`你的私处。`);
 				}
 			} else {
 				t.push(`稍稍幻想一下下次${he}与……亲热。`);
 				if (V.PC.dick === 0) {
-					t.push(`your strap-on.`);
+					t.push(`你的 strapon。`);
 				} else {
-					t.push(`your junk.`);
+					t.push(`你的私处。`);
 				}
 			}
 			eventSlave.trust += 4;
@@ -339,7 +339,7 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			t = [];
 			t.push(`你调出一张方舟城的设计图，并`);
 			if (canSee(eventSlave)) {
-				t.push(`point out a`);
+				t.push(`指出一个`);
 			} else {
 				t.push(`详细说明通往附近的路线`);
 			}
@@ -353,9 +353,9 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			t.push(Spoken(eventSlave, `“我在那里该做什么，${Master}？”`));
 			t.push(`${he}想要什么，你就告诉${him}。${He}看起来仍有些困惑，但${he}`);
 			if (canWalk(eventSlave)) {
-				t.push(`heads down`);
+				t.push(`低头`);
 			} else {
-				t.push(`accepts help down`);
+				t.push(`接受帮助下`);
 			}
 			t.push(`还是去了健身房。当${he}到达那里时，${he}`);
 			if (canSee(eventSlave)) {
@@ -363,7 +363,7 @@ App.Events.RECIOrientation = class RECIOrientation extends App.Events.BaseEvent 
 			} else {
 				t.push(`听到肌肉发达的男性市民在去淋浴前干得满头大汗，`);
 			}
-			t.push(`并明白了。${He} 向最近的摄像头愉快地挥手，然后向你吹了个吻，然后走进更衣室。这是自由城市，对一个赤裸的 ${girl} 进入一个男性主导的健身房并没有太多反应。直到 ${he} 从健身房里刚做完力量训练的汗流浃背的男士中挑选出一个，走到他身边，愉快地说，`);
+			t.push(`并明白了。${He} 向最近的摄像头愉快地挥手，然后向你吹了个湿漉漉的吻，随后走进更衣室。这是自由城市，一个赤裸的 ${girl} 赤身裸体地走进这个以男性为主的健身房，并没有引起太多人的注意。直到 ${he} 从刚从力量训练区走出来、浑身湿透、肌肉滚烫的男士中挑出一个，缓缓地靠了过去，用沾满汗水的手指轻轻勾住对方的下巴，低声笑着说，`);
 			t.push(Spoken(eventSlave, `"你好！你想和我做爱吗？"`));
 			t.push(`他确实如此，<span class="reputation inc">他的许多朋友也一样。</span>事实上，人数多到随着一天过去，淋浴设施就在旁边反而对${him}来说变得很方便。`);
 			repX(1250, "event", eventSlave);

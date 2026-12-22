@@ -92,8 +92,8 @@ App.SlaveAssignment.rewardAndPunishment = function rewardAndPunish(forSlave) {
 						r.push(`通常和你一起放松度过。`);
 					}
 				} else if (V.spa !== 0) {
-					const where = (slave.assignment !== Job.SPA || slave.breedingMark) ? V.spaName : `a private bath`;
-					const attendant = S.Attendant ? `, enjoying ${S.Attendant.slaveName}'s care` : ``;
+					const where = (slave.assignment !== Job.SPA || slave.breedingMark) ? V.spaName : `私人浴池`;
+					const attendant = S.Attendant ? `, 正在享受 ${S.Attendant.slaveName} 的照顾` : ``;
 					r.push(`通常在${where}${attendant}中度过。`);
 					if (slave.assignment !== Job.SPA && slave.breedingMark === 0 && App.EndWeek.saVars.poolJizz > ((S.Attendant && canSee(S.Attendant)) ? 5000 : 1000)) {
 						if (slave.fetish === Fetish.CUMSLUT && (canSee(slave) || canTaste(slave) || canSmell(slave))) {
@@ -128,13 +128,13 @@ App.SlaveAssignment.rewardAndPunishment = function rewardAndPunish(forSlave) {
 					} else if (slave.assignment === Job.FARMER && App.Entity.facilities.farmyard.employeesIDs().size > 0) {
 						roomActivity = ` 用最柔软的奶牛`; // FIXME: needs improvement
 					} else if (canSee(slave) && (slave.intelligence + slave.intelligenceImplant > 50)) {
-						roomActivity = ` reading books`;
+						roomActivity = `阅读书籍`;
 					} else if (canSee(slave) && canHear(slave)) {
-						roomActivity = ` watching television`;
+						roomActivity = `看电视`;
 					} else if (canSee(slave)) {
-						roomActivity = ` reading magazines`;
+						roomActivity = `阅读杂志`;
 					} else if (canHear(slave)) {
-						roomActivity = ` listening to music`;
+						roomActivity = `正在听音乐`;
 					}
 					r.push(`通常待在${his}私人房间${roomActivity}里放松。`);
 				} else if (slave.assignment === Job.SCHOOL) {
@@ -240,7 +240,7 @@ App.SlaveAssignment.rewardAndPunishment = function rewardAndPunish(forSlave) {
 		const r = [];
 		switch (type) {
 			case "confinement":
-				r.push(`当 ${he} disobeys,`);
+				r.push(`当 ${he} 违抗命令，`);
 				if (slave.assignment === Job.CLINIC) {
 					r.push(`${he} 花 ${his} 时间<span class="gold">被绑</span>在 ${his} 床上，直到 ${he} 乖乖听话。`);
 				} else if (slave.assignment === Job.DAIRY) {
@@ -251,22 +251,22 @@ App.SlaveAssignment.rewardAndPunishment = function rewardAndPunish(forSlave) {
 					} else if (slave.assignment === Job.SCHOOL) {
 						r.push(`${he} <span class="gold">放学后被罚在${fcs.cellblock.name}</span>${S.Wardeness ? 留堂`, where ${he} can experience ${S.Wardeness.slaveName}'s teaching methods` : ``}.`);
 					} else if (slave.assignment === Job.QUARTER) {
-						r.push(`${he} <span class="gold">spends ${his} day (and night) cleaning the cells in ${fcs.cellblock.name}</span>${S.Wardeness ? `, where ${he} can experience ${S.Wardeness.slaveName}'s tender mercies` : ``}.`);
+						r.push(`${he} <span class="gold">花${his}一天（和整夜）打扫${fcs.cellblock.name}</span>${S.Wardeness ? 的牢房`, where ${he} can experience ${S.Wardeness.slaveName}'s tender mercies` : ``}.`);
 					} else {
-						r.push(`${he} <span class="gold">spends ${his} off hours in ${fcs.cellblock.name}</span>${S.Wardeness ? `, where ${he} can experience ${S.Wardeness.slaveName}'s tender mercies` : ``}.`);
+						r.push(`${he} <span class="gold">花费 ${his} off hours in ${fcs.cellblock.name}</span>${S.Wardeness ? `, where ${he} can experience ${S.Wardeness.slaveName}'s tender mercies` : ``}.`);
 					}
 				} else {
-					r.push(`${he} spends ${his} off hours <span class="gold">shut up in a box</span> until ${he} behaves.`);
+					r.push(`${he}把${his}休息时间都花在<span class="gold">被关在箱子里</span>，直到${he}表现良好。`);
 				}
 				slave.trust -= punishments;
 				return r;
 
 			case "whipping":
-				r.push(`当 ${he} disobeys, ${he}'s`);
+				r.push(`当 ${he} 违抗， ${he}'s`);
 				if (slave.assignment === Job.SCHOOL) {
 					r.push(`被拖到全班前面，并且`);
 				}
-				r.push(`<span class="gold">whipped,</span> not hard enough to mark ${him}${slave.assignment === Job.CLINIC ? `或让${his}的停留更复杂` : ``}, but hard enough to <span class="health dec">hurt,</span> breaking ${him} quickly.`);
+				r.push(`<span class="gold">被鞭打，</span>但力度不足以在${him}${slave.assignment === Job.CLINIC ? 留下痕迹`或让${his}的停留更复杂` : ``}, but hard enough to <span class="health dec">hurt,</span> breaking ${him} 快速地。`);
 				healthDamage(slave, punishments);
 				slave.trust -= 2 * punishments;
 				return r;
@@ -274,21 +274,21 @@ App.SlaveAssignment.rewardAndPunishment = function rewardAndPunish(forSlave) {
 			case "chastity":
 				r.push(`当 ${he} disobeys,`);
 				if (slave.assignment === Job.BROTHEL) {
-					r.push(`${he} finds ${his} next client is into <span class="gold">orgasm denial,</span>`);
+					r.push(`${he}发现${his}下一位客户喜欢<span class="gold">高潮剥夺，</span>`);
 				} else if (slave.assignment === Job.CLUB) {
-					r.push(`${he} finds ${his} 下一支舞既要极度性感，又要 <span class="gold">completely unsatisfying,</span>`);
+					r.push(`${he} finds ${his} 下一支舞既要极度性感，又要 <span class="gold">完全令人失望,</span>`);
 				} else if (slave.assignment === Job.CELLBLOCK) {
-					r.push(`${he}'s被给了一剂温和的催情药，并且 <span class="gold">left to squirm without release,</span>`);
+					r.push(`${he}'s被给了一剂温和的催情药，并且 <span class="gold">被留下扭动却无法释放,</span>`);
 				} else if (slave.assignment === Job.SCHOOL) {
-					r.push(`${he}'s因为一堂关于控制高潮边缘的课而被拖到全班前面。 ${He} is kept <span class="gold">just shy of orgasm</span> for the rest of the day,`);
+					r.push(`${he}'s因为一堂关于控制高潮边缘的课而被拖到全班前面。 ${He} is kept <span class="gold">距离高潮仅一步之遥</span> 整天如此,`);
 				} else if (slave.assignment === Job.QUARTER) {
-					r.push(`${he} finds ${himself} 在一场正在进行的群交狂欢旁清理，却 <span class="gold">forbidden from getting off,</span>`);
+					r.push(`${he} finds ${himself} 在一场正在进行的群交狂欢旁清理，却 <span class="gold">被禁止达到高潮,</span>`);
 				} else if (slave.assignment === Job.DAIRY) {
-					r.push(`${he} finds ${his} <span class="gold">milkings fewer and farther between,</span>`);
+					r.push(`${he}发现${his} <span class="gold">榨乳越来越少、间隔越来越长，</span>`);
 				} else {
-					r.push(`${he}'s <span class="gold">denied</span> ${his} next orgasm,`);
+					r.push(`${he}'s <span class="gold">被拒绝</span> ${his} 下一次高潮,`);
 				}
-				r.push(`<span class="libido dec">reducing ${his} libido</span> but breaking ${him} to <span class="hotpink">sexual obedience.</span>`);
+				r.push(`<span class="libido dec">降低${his}性欲</span>，但使${him}屈服于<span class="hotpink">性服从。</span>`);
 				if (slave.energy > 2) {
 					slave.energy -= 2 * punishments;
 				}
@@ -298,7 +298,7 @@ App.SlaveAssignment.rewardAndPunishment = function rewardAndPunish(forSlave) {
 
 			case "situational":
 				if (!combinedText) {
-					r.push(`当 ${he} disobeys, ${he}'s <span class="gold">punished</span> situationally, letting ${him} develop normally.`);
+					r.push(`当 ${he} disobeys, ${he}'s <span class="gold">punished</span> situationally, letting ${him}正常发展。`);
 				}
 				slave.trust -= punishments;
 				return r;

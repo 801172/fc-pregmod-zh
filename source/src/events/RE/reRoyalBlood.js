@@ -31,10 +31,10 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 
 		finalTweaks();
 
-		const {HeA, heA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA, heA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		const r = [];
-		r.push(`One unfortunate consequence of existing in a global world is that business opportunities continue to crop up unabated by the onset of night in one corner of the world or another, an inconsiderate phenomenon for arcology owners who happen to be asleep when an event of importance takes place outside the walls of their arcology. This particular evening you are awoken by an alert from ${V.assistant.name}, 在这个深夜时分显得异常激烈。`);
+		r.push(`存在于一个全球化世界的一个不幸后果是，商业机会在世界任何一个角落的夜晚降临之时依然层出不穷，这对于那些恰好在自己的弧形城市之外发生重要事件时正在睡觉的弧形城市所有者来说，是一种极其不体贴的现象。这个夜晚你被${V.assistant.name}的警报唤醒，这个深夜时分显得异常激烈。`);
 		if (V.assistant.personality > 0) {
 			r.push(`"${properMaster()}, 如果你有兴趣，目前有一个限时的奴役机会。" ${HeA}停顿了一下才继续。 "这个机会你一定会想看看 ${properMaster()}."`);
 		} else {
@@ -44,17 +44,17 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 
 		App.Events.addParagraph(el, [`调出一段便捷的视频画面，简明地以视觉方式概述了眼前的机会。`]);
 
-		App.Events.addParagraph(el, [`看来旧世界的一座堡垒已经陷落; a royal family of ancient blood and reputation has been overthrown by a local populist leader and his fellow revolutionaries. Furthermore, the leader of the revolution has designs to transform the outmoded monarchy into an arcology of his own, and has transmitted a request for aid to his new peers in the Free Cities.`]);
+		App.Events.addParagraph(el, [`看来旧世界的一座堡垒已经陷落；一个拥有古老血统和声誉的王室已经被一位地方民粹领袖及其革命同伴推翻。此外，这位革命领袖有计划将过时的君主制转变为他自己的弧形城市，并已向自由城市的新同僚们发出援助请求。`]);
 
-		App.Events.addParagraph(el, [`Of course, nothing in the Free Cities is free and international aid is no exception. This new arcology owner is no fool, however, and has outlined a number of rewards to be delivered to his most generous benefactors.`]);
+		App.Events.addParagraph(el, [`当然，自由城市里没有什么是免费的，国际援助也不例外。不过，这位新的生态建筑所有者可不是傻瓜，他已经列出了若干将要提供给最慷慨捐助者的回报。`]);
 
-		App.Events.addParagraph(el, [`Though the ${aNational(king.nationality)} King himself is dead, murdered in his bed by bloodthirsty revolutionaries, the rest of his family and the majority of his court have been captured and enslaved by their former subjects. The new arcology owner, having decided that a large injection of credits or a shipment of goods is superior to deflowering a royal pussy or asshole, has directed his followers to slake their lust and vengeance on the King's ${wife3} 而宁愿宫廷而非他的孩子们，尽管他们也都已过了成年年龄。`]);
+		App.Events.addParagraph(el, [`尽管${aNational(king.nationality)}国王本人已经死亡，被嗜血的革命者在床上谋杀，但其余的王室成员和大部分宫廷人员已被他们的前臣民俘虏并奴役。新的弧形城市所有者决定，比起玷污王后的私处或肛门，大量注入信用点或运送货物更为重要，因此他命令他的追随者将他们的欲望和复仇发泄在国王的${wife3}上，而不是宫廷，尽管宫廷成员也都已过了成年年龄。`]);
 
-		App.Events.addParagraph(el, [`Time is short, but you are well placed to acquire some choice slaves. With an adequate donation${(activeSF) ? `, or the use of ${V.SF.Lower}` : ``}, 当然。`]);
+		App.Events.addParagraph(el, [`时间紧迫，但你处于有利地位，可以获得一些上等奴隶。只要捐助足够${(activeSF) ? `, or the use of ${V.SF.Lower}` : ``}, 当然。`]);
 
 		const choices = [];
 		choices.push(new App.Events.Result(
-			"Go back to sleep",
+			"继续睡觉",
 			() => {
 				return `你告知你的私人助理，你并不'不打算采取任何行动。它'旧世界有一个君主国崩溃并非天天发生，但也并不特别罕见。`;
 			}
@@ -69,7 +69,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 			choices.push(new App.Events.Result(
 				"利用你的声望和信用点援助新的生态建筑城，以换取一位漂亮的公主。",
 				getPrincess,
-				`你将需要动用一部分声望，并 ${cashFormat(princessCashCost)} to enslave ${him}.`
+				`你将需要动用一部分声望，并 ${cashFormat(princessCashCost)} 以奴役 ${him}。`
 			));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏必要的资金和声望来奴役一位公主。`));
@@ -78,7 +78,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		if (activeSF) {
 			if (V.rep > princessSF) {
 				choices.push(new App.Events.Result(
-					`Dispatch a ${V.SF.Lower} 在一次夜袭中俘获一位漂亮的公主。`,
+					`派遣一名 ${V.SF.Lower} 在一次夜袭中俘获一位漂亮的公主。`,
 					() => getPrincess(false),
 					`你的这一行为将招致唾弃，贸易将受到严重损害。`));
 			} else {
@@ -106,7 +106,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 			if (activeSF) {
 				if (V.rep > princeSF) {
 					choices.push(new App.Events.Result(
-						`Dispatch ${V.SF.Lower} 在夜间突袭中夺取王储。`,
+						`派遣 ${V.SF.Lower} 在夜间突袭中夺取王储。`,
 						() => getPrince(false),
 						`你的这一行为将招致唾弃，贸易将受到严重损害。`
 					));
@@ -121,21 +121,21 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				choices.push(new App.Events.Result(
 					`利用你雄厚的声望和巨额信用点来援助这座新的生态建筑城，以换取王子和公主两人。`,
 					getPrinceAndPrincess,
-					`你需要动用相当大一部分声望，并且 ${cashFormat(princeAndPrincessCash)} to enslave them.`
+					`你需要动用相当大一部分声望，并且 ${cashFormat(princeAndPrincessCash)}以奴役他们。`
 				));
 			} else {
-				choices.push(new App.Events.Result(null, null, `You lack the necessary funds and reputation to enslave both the crown prince and princess.`));
+				choices.push(new App.Events.Result(null, null, `你缺乏必要的资金和声望，无法将王储和公主都收为奴隶。`));
 			}
 
 			if (activeSF) {
 				if (V.rep > princeAndPrincessSF) {
 					choices.push(new App.Events.Result(
-						`Dispatch ${V.SF.Lower} 在一次夜间突袭中，将王子和公主一并掳走。`,
+						`派遣 ${V.SF.Lower} 在一次夜间突袭中，将王子和公主一并掳走。`,
 						() => getPrinceAndPrincess(false),
 						`你的这一行为将招致唾弃，贸易将受到严重损害。`
 					));
 				} else {
-					choices.push(new App.Events.Result(null, null, `You lack the necessary reputation to capture and enslave both the crown prince and princess with ${V.SF.Lower}.`));
+					choices.push(new App.Events.Result(null, null, `你缺乏必要的声望，无法用${V.SF.Lower}抓获并奴役王储和公主两人。`));
 				}
 			}
 		}
@@ -144,12 +144,12 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		// COURT LADIES
 		const courtLadiesCost = 25000;
 		const courtLadiesCostSF = 10000;
-		const courtLadiesName = (V.pedoMode ? "the princess's friends" : "court ladies");
+		const courtLadiesName = (V.pedoMode ? "the princess's friends" : "宫廷女官");
 		if (V.cash >= courtLadiesCost) {
 			choices.push(new App.Events.Result(
 				`转移一笔可观的信用点以换取几名 ${courtLadiesName}.`,
 				getCourtLadies,
-				`It will cost about ${cashFormat(courtLadiesCost)} to enslave them.`
+				`奴役她们大约需要花费 ${cashFormat(courtLadiesCost)}。`
 			));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏必要的资金来奴役几名 ${courtLadiesName}.`));
@@ -174,9 +174,9 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		if (V.pedoMode) {
 			if (V.cash >= princessAndCourtCost) {
 				choices.push(new App.Events.Result(
-					`提供一笔慷慨的现金以援助新生态建筑，换取公主和 ${his} friends.`,
+					`提供一笔慷慨的现金以援助新生态建筑，换取公主和 ${his} 朋友。`,
 					getPrincessAndCourt,
-					`It will cost about ${cashFormat(princessAndCourtCost)} to enslave the princess and ${his} friends.`
+					`奴役公主和 ${his} 位朋友大约需要花费 ${cashFormat(princessAndCourtCost)}。`
 				));
 			} else {
 				choices.push(new App.Events.Result(null, null, `你缺少奴役公主所需的资金和 ${his} friends.`));
@@ -191,7 +191,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 					`你的这一行为将招致唾弃，贸易将受到严重损害。`
 				));
 			} else {
-				choices.push(new App.Events.Result(null, null, `你缺少俘获并奴役公主所需的声望和 ${his} friends with ${V.SF.Lower}.`));
+				choices.push(new App.Events.Result(null, null, `你缺少俘获并奴役公主所需的声望和 ${his} 与 朋友${V.SF.Lower}.`));
 			}
 		}
 
@@ -203,7 +203,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 			choices.push(new App.Events.Result(
 				`为女王转移适量信用点 ${himself3}.`,
 				getQueen,
-				`It will cost about ${cashFormat(queenCash)} to enslave ${him3}.`
+				`奴役 ${him3} 大约需要 ${cashFormat(queenCash)}。`
 			));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役女王所需的资金。`));
@@ -212,7 +212,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		if (activeSF) {
 			if (V.rep >= queenSF) {
 				choices.push(new App.Events.Result(
-					`Dispatch ${V.SF.Lower} 在夜间突袭中俘获女王 ${himself3}.`,
+					`Dispatch ${V.SF.Lower} 在夜间突袭中俘获女王 ${himself3}。`,
 					() => getQueen(false),
 					`你的这一行为将招致唾弃，贸易将受到严重损害。`
 				));
@@ -230,7 +230,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 			choices.push(new App.Events.Result(
 				`送出一大笔信用点和货物，以换回公主和女王二人。`,
 				getPrincessAndQueen,
-				`It will cost about ${cashFormat(princessAndQueenCash)} 以奴役公主和女王二人。`
+				`这将花费大约 ${cashFormat(princessAndQueenCash)} 以奴役公主和女王二人。`
 			));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏足够的资金和声望来同时奴役女王和公主。`));
@@ -244,7 +244,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 					`你的这一行为将招致唾弃，贸易将受到严重损害。`
 				));
 			} else {
-				choices.push(new App.Events.Result(null, null, `You lack the necessary reputation to capture and enslave both the Queen and princess with ${V.SF.Lower}.`));
+				choices.push(new App.Events.Result(null, null, `你缺乏足够的声望，无法用 ${V.SF.Lower} 抓获并奴役女王和公主。`));
 			}
 		}
 
@@ -255,12 +255,12 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		if (!V.pedoMode) {
 			if (V.cash >= queenAndCourtCost) {
 				choices.push(new App.Events.Result(
-					`提供一大笔现金，换取女王以及 ${his3} court ladies.`,
+					`提供一大笔现金，换取女王以及 ${his3} 宫廷女士。`,
 					getQueenAndCourt,
-					`It will cost about ${cashFormat(queenAndCourtCost)} to enslave the Queen and ${his3} court ladies.`
+					`奴役女王和 ${his3} 位宫廷贵妇大约需要花费 ${cashFormat(queenAndCourtCost)}。`
 				));
 			} else {
-				choices.push(new App.Events.Result(null, null, `你缺乏将女王奴役所需的资金，并且 ${his3} ladies.`));
+				choices.push(new App.Events.Result(null, null, `你缺乏将女王奴役所需的资金，并且 ${his3} 女士。`));
 			}
 		}
 
@@ -272,7 +272,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 					`你的这一行为将招致唾弃，贸易将受到严重损害。`
 				));
 			} else {
-				choices.push(new App.Events.Result(null, null, `你缺乏必要的声望来俘获并奴役女王并 ${his3} ladies with ${V.SF.Lower}.`));
+				choices.push(new App.Events.Result(null, null, `你缺乏必要的声望来俘获并奴役女王并 ${his3} 与 女士${V.SF.Lower}.`));
 			}
 		}
 
@@ -307,19 +307,19 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function getPrincess(buy = true) {
 			const text = new DocumentFragment();
 			if (buy) {
-				App.UI.DOM.appendNewElement("p", text, `你抓起一块平板，几乎是从床上滚下来，疯狂工作，充分利用每一项功能 ${V.assistant.name} to the utmost. It's not easy, but you call in a number of favors and grease a handful of palms, and soon a flight of VTOLs are landing in the new arcology laden with goods. When they take off again they have the princess aboard clad in chains, and make a direct course towards your waiting penthouse.`);
+				App.UI.DOM.appendNewElement("p", text, `你抓起一块平板，几乎是从床上滚下来，疯狂工作，充分利用每一项功能 ${V.assistant.name} 到极致。这并不容易，但你动用了一些人情，还打通了一些关节，不久之后，一批 VTOL 降落到新建成的摩天大楼中，满载着货物。当它们再次起飞时，公主被锁链束缚着，直奔你等待已久的公寓。`);
 
 				// Princess
 				cashX(-princessCashCost, "slaveTransfer", princess);
 				repX(-princessRepCost, "event", princess);
 			} else {
-				App.UI.DOM.appendNewElement("p", text, `你抓起一块平板，迅速发送消息给 ${App.Mods.SF.SFC()}. After dark, a flight of VTOLs land in the new arcology laden with troops. When they take off again they have the princess aboard clad in chains and make a direct course towards your waiting penthouse.`);
+				App.UI.DOM.appendNewElement("p", text, `你抓起一块平板，迅速发送消息给 ${App.Mods.SF.SFC()}。天黑后，一批 VTOL 降落在新建成的摩天大楼中，满载着士兵。当它们再次起飞时，公主被锁链束缚着，直奔你等待已久的公寓。`);
 				V.arcologies[0].prosperity -= 15;
 
 				// Princess
 				repX(-princessSF, "event", princess);
 			}
-			App.UI.DOM.appendNewElement("p", text, `Eventually ${he} 来到你的顶层公寓，活脱脱一位端庄而沉静的公主。 ${His} clearly practiced faç然而，那份优雅从容的伪装在审视之下渐渐褪去。 ${princessArrives()}`);
+			App.UI.DOM.appendNewElement("p", text, `最终 ${he} 来到你的顶层公寓，活脱脱一位端庄而沉静的公主。 ${His} 显然练习过伪装，然而，那份优雅从容的伪装在审视之下渐渐褪去。 ${princessArrives()}`);
 
 			orphan(princess);
 			text.append(App.UI.newSlaveIntro(princess));
@@ -330,13 +330,13 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function getPrince(buy = true) {
 			const text = new DocumentFragment();
 			if (buy) {
-				App.UI.DOM.appendNewElement("p", text, `你抓起一台平板电脑，几乎是滚下床来，干劲十足地忙碌着，充分利用 ${V.assistant.name} to the utmost. It's not easy, but your credits pave your way to sending a flight of VTOLs laden with goods to the new arcology. They take off again with the crown prince aboard and in chains, where ${he2} 对着VTOL冷漠的金属舱壁怒骂，长达 ${his2} journey to your penthouse.`);
+				App.UI.DOM.appendNewElement("p", text, `你抓起一台平板电脑，几乎是滚下床来，干劲十足地忙碌着，充分利用 ${V.assistant.name} 到极致。虽然不容易，但你的信用点为你铺平了道路，让你能够派遣一批满载货物的 VTOL 飞往新的弧形建筑。他们再次起飞，载着被锁链束缚的王子，前往 ${he2} 对着 VTOL 冷漠的金属舱壁怒骂，长达 ${his2} 的旅程前往你的顶层公寓。`);
 
 				// Prince
 				cashX(-princeCost, "slaveTransfer", prince);
 			} else {
-				App.UI.DOM.appendNewElement("p", text, `Seizing a tablet, you quickly send a message to The Colonel. After dark, a flight of VTOLs land in the new arcology laden with troops. They take off again with the crown prince aboard and in chains, where ${he2} 对着垂直起降机冰冷的金属舱壁怒骂，持续了整整 ${his2} journey to your penthouse.`);
-				prince.origin = `$他曾是一个王国的王储，直到 $his family was overthrown and $he was acquired by ${V.SF.Lower}.`;
+				App.UI.DOM.appendNewElement("p", text, `抓起平板，你迅速给 The Colonel 发送了一条信息。天黑后，一批载满士兵的 VTOL 降落在新弧形建筑中。他们再次起飞，载着被锁链束缚的王子，${he2} 对着垂直起降机冰冷的金属舱壁怒骂，持续了整整 ${his2} journey to your penthouse.`);
+				prince.origin = `他曾是一个王国的王储，直到$his的家族被推翻，$he被${V.SF.Lower}买下。`;
 				V.arcologies[0].prosperity -= 15;
 				// Prince
 				repX(-princeSF, "event", prince);
@@ -353,7 +353,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function getPrinceAndPrincess(buy = true) {
 			const text = new DocumentFragment();
 			if (buy) {
-				App.UI.DOM.appendNewElement("p", text, `你抓起一块平板，几乎是从床上滚下来，疯狂工作，充分利用每一项功能 ${V.assistant.name} to the utmost. It's not easy, but you call in a number of favors and grease a handful of palms, and soon a flight of VTOLs are landing in the new arcology laden with goods. When they take off again they have the prince and princess aboard, clad in chains and bound face to face in a forced embrace, and make a direct course towards your waiting penthouse.`);
+				App.UI.DOM.appendNewElement("p", text, `你抓起一块平板，几乎是从床上滚下来，疯狂工作，充分利用每一项功能 ${V.assistant.name} 到极致。虽然不容易，但你动用了一些人情，贿赂了一些人，很快一批满载货物的 VTOL 降落在新的弧形建筑中。当他们再次起飞时，王子和公主被锁链束缚着，面对面地被强迫拥抱，直奔你等待的顶层公寓。`);
 				const cashShares = princeAndPrincessCash / 5;
 				const repShares = princeAndPrincessRep / 5;
 
@@ -367,8 +367,8 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				repX(-repShares * 2, "event", prince);
 				newSlave(prince); // skip New Slave Intro
 			} else {
-				App.UI.DOM.appendNewElement("p", text, `Seizing a tablet, you quickly send a message to The Colonel. After dark, a flight of VTOLs land in the new arcology laden with troops. When they take off again they have the prince and princess aboard, clad in chains and bound face to face in a forced embrace, and make a direct course towards your waiting penthouse.`);
-				prince.origin = `$他曾是一个王国的王储，直到 $his family was overthrown and $he was acquired by ${V.SF.Lower}.`;
+				App.UI.DOM.appendNewElement("p", text, `你抓起一台平板，迅速给上校发去消息。入夜后，一队垂直起降运输机满载士兵降落在新生态城。当它们再次起飞时，王子和公主已在机上，身披锁链，面对面被强行捆在一起相拥，径直飞向你等候着的顶层公寓。`);
+				prince.origin = `他曾是一个王国的王储，直到$his的家族被推翻，$he被${V.SF.Lower}买下。`;
 				V.arcologies[0].prosperity -= 15;
 				const shares = princeAndPrincessSF / 9;
 
@@ -381,7 +381,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				newSlave(prince); // skip New Slave Intro
 			}
 
-			App.UI.DOM.appendNewElement("p", text, `Eventually they arrive in your penthouse, faces flushed with embarrassment at their compromising position. The former prince is beside ${himself2} 怒火中烧，但似乎正在克制 ${himself2} back for ${his2} little ${relativeTerm(prince, princess)}'s sake, while ${he} struggles to maintain a façade of poise and grace. ${princessArrives()} 然而，王子是否甘于奴隶生活则完全是另一回事。`);
+			App.UI.DOM.appendNewElement("p", text, `最终他们抵达你的顶层公寓，因尴尬的姿势而满脸通红。前王子在你旁边 ${himself2} 怒火中烧，但似乎正在克制 ${himself2} back for ${his2} little ${relativeTerm(prince, princess)}'s sake, while ${he}努力维持优雅和从容的外表。${princessArrives()} 然而，王子是否甘于奴隶生活则完全是另一回事。`);
 
 			// the queen is missing
 			princess.mother = SID.GENERIC;
@@ -394,13 +394,13 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 
 		function getCourtLadies(buy = true) {
 			const text = new DocumentFragment();
-			const ladiesName = (V.pedoMode ? "friends of the princess" : "court ladies");
+			const ladiesName = (V.pedoMode ? "公主的朋友" : "宫廷女官");
 			const arrivalDesc = (V.pedoMode
 				? `当这些年轻贵族女子来到你的顶层公寓时，她们显然迷失了方向。`
 				: `当这些女士来到你的顶层公寓时，面对新环境的奢华，她们似乎几乎松了一口气。`
 			);
 			if (buy) {
-				App.UI.DOM.appendNewElement("p", text, `你拿起一台平板电脑，浏览着新生的生态建筑提供的各种 ${ladiesName} on offer by the fledgling arcology. You single out a few interesting individuals for purchase that might suit your tastes, but the slapdash descriptions provided for each slave by the revolutionaries make it likely that any similarities to your aesthetic leanings will be coincidental. Once you are satisfied with your selection, you electronically transfer the credits to the new arcology and soon receive a receipt for your donation and an estimated delivery schedule.`);
+				App.UI.DOM.appendNewElement("p", text, `你拿起一台平板电脑，浏览着新生的生态建筑所提供的各种${ladiesName}。你挑选出几个可能符合你品味的有趣个体进行购买，但革命者为每个奴隶提供的粗略描述，使得任何与你审美倾向的相似之处很可能只是巧合。一旦你对选择感到满意，你便会将信用点电子转账至新的生态建筑，不久后便会收到捐赠收据和预计的送货时间表。`);
 				const share = Math.trunc(courtLadiesCost / 3);
 
 				// Ladies
@@ -410,7 +410,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 					newSlave(slave); // skip New Slave Intro
 				}
 			} else {
-				App.UI.DOM.appendNewElement("p", text, `你拿起一台平板电脑，浏览着新生的生态建筑提供的各种 ${ladiesName} on offer by the fledgling arcology. You single out a few interesting individuals for acquisition that might suit your tastes, but the slapdash descriptions provided for each by ${V.SF.Lower} Intelligence make it likely that any similarities to your aesthetic leanings will be coincidental. Once you are satisfied with your selection, you electronically transfer the order to The Colonel and soon receive a mission success notice along with an estimated delivery schedule.`);
+				App.UI.DOM.appendNewElement("p", text, `你拿起一台平板电脑，浏览着新生的生态建筑所提供的各种${ladiesName}。你挑选出几个可能符合你品味的有趣个体进行收购，但${V.SF.Lower}情报部门为每个个体提供的粗略描述，使得任何与你审美倾向的相似之处很可能只是巧合。一旦你对选择感到满意，你便会将订单电子发送给上校，不久后便会收到任务成功通知和预计的送货时间表。`);
 				const share = Math.trunc(courtLadiesCostSF / 3);
 
 				// Ladies
@@ -430,7 +430,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function getPrincessAndCourt(buy = true) {
 			const text = new DocumentFragment();
 			if (buy) {
-				App.UI.DOM.appendNewElement("p", text, `You take a tablet and transmit a communication request to the new arcology owner with your intent. Once his shock wears off, he readily accepts with little need for negotiation. Soon, a flight of VTOLs land in the new arcology laden with goods. When they take off again they have the princess and a gaggle of ${his} terrified friends chained together.`);
+				App.UI.DOM.appendNewElement("p", text, `你拿起平板，向新生态城的主人发送通讯请求，说明你的意图。他的震惊消退后，几乎无需谈判便爽快地答应了。不久，一队垂直起降运输机满载货物降落在新生态城。当它们再次起飞时，机上载着公主和 ${his} 个惊恐万分的朋友，被锁链拴在一起。`);
 				const costShare = queenAndCourtCost / 5;
 
 				// Friends
@@ -444,7 +444,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				cashX(-costShare * 2, "slaveTransfer", queen);
 				newSlave(princess); // skip New Slave Intro
 			} else {
-				App.UI.DOM.appendNewElement("p", text, `Seizing a tablet, you quickly send a message to The Colonel. After dark, a flight of VTOLs land in the new arcology laden with troops. When they take off again they have the princess and a gaggle of ${his} terrified friends chained together.`);
+				App.UI.DOM.appendNewElement("p", text, `你抓起一台平板，迅速给上校发去消息。入夜后，一队垂直起降运输机满载士兵降落在新生态城。当它们再次起飞时，机上载着公主和 ${his} 个惊恐万分的朋友，被锁链拴在一起。`);
 				V.arcologies[0].prosperity -= 17;
 				const share = queenAndCourtSF / 17;
 
@@ -460,7 +460,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				newSlave(princess); /* skip New Slave Intro */
 			}
 
-			App.UI.DOM.appendNewElement("p", text, `Eventually they all arrive in your penthouse. The princess presents the perfect image of a demure yet composed royal. ${His} clearly practiced faç然而，那份优雅从容的伪装在审视之下渐渐褪去。 ${princessArrives()} Meanwhile, ${his} friends are decidedly disoriented. ${ladiesArrive()}`);
+			App.UI.DOM.appendNewElement("p", text, `最终，他们全都抵达你的顶层公寓。公主呈现出一个温婉而沉着的皇家形象。${His}显然经过了精心的伪装，然而，那份优雅从容的伪装在审视之下渐渐褪去。${princessArrives()}与此同时，${his}的朋友则明显感到迷失。${ladiesArrive()}`);
 
 			return text;
 		}
@@ -468,13 +468,13 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function getQueen(buy = true) {
 			const text = new DocumentFragment();
 			if (buy) {
-				App.UI.DOM.appendNewElement("p", text, `You take a tablet and transmit a communication request to the new arcology owner. It doesn't take long for him to accept but when his video feed connects on your screen, you find yourself staring at the pained expression of the Queen ${himself3}. 事情变得再明显不过：有人正在 ${him3} from behind as ${his3} body shakes and spasms from the intensity of their thrusts. You note that the Queen appears to be getting fucked on an extravagant, yet bloodstained, four-poster bed, likely the site of ${his3} former husband's demise. The mysterious individual unsurprisingly turns out to be the new arcology owner, revealing himself by shoving the Queen's face down against the stained bed sheets as he lowers his own face into frame. "How can I help you?"`);
-				App.UI.DOM.appendNewElement("p", text, `The man seems somewhat surprised that you want to purchase the Queen and the Queen alone, given the breadth and quality of his other merchandise available, but not unduly so. Soon enough negotiations begin and a short time later an equitable price is agreed upon. Your new peer even throws in a slight discount, in exchange for allowing him to use the Queen himself for the remainder of the night.`);
+				App.UI.DOM.appendNewElement("p", text, `你拿起一块平板，向新弧形建筑的所有者发送了一条通信请求。他很快就接受了，但当他视频画面连接到你的屏幕上时，你发现自己正盯着女王痛苦的表情${himself3}. 事情变得再明显不过：有人正在 ${him3} 从背后作为 ${his3}身体因猛烈的撞击而颤抖和抽搐。你注意到女王似乎正在一张奢华却沾满血迹的四柱床上被强奸，很可能是 ${his3} 前任丈夫的死亡。神秘人物不出所料地被证明是新任弧形都市的主人，他通过将女王的脸按在污渍斑斑的床单上，同时将自己脸部贴近镜头来展示自己。"我能帮您什么？"`);
+				App.UI.DOM.appendNewElement("p", text, `此人似乎有些意外，你只想买下女王，且只要女王一人，毕竟他手头还有其他种类繁多、品质上乘的货物，不过他也没有过分惊讶。谈判很快开始，不久便谈妥了一个公道的价格。你这位新同僚甚至还稍微打了个折，条件是让他自己在余下的夜里享用女王。`);
 
 				// Queen
 				cashX(-queenCash, "slaveTransfer", queen);
 			} else {
-				App.UI.DOM.appendNewElement("p", text, `Seizing a tablet, you quickly send a message to The Colonel. After dark, a flight of VTOLs land in the new arcology laden with troops. When they take off again they have the Queen aboard and make a direct course towards your waiting penthouse.`);
+				App.UI.DOM.appendNewElement("p", text, `你抓起一台平板，迅速给上校发去消息。入夜后，一队垂直起降运输机满载士兵降落在新生态城。当它们再次起飞时，女王已在机上，径直飞向你等候着的顶层公寓。`);
 				V.arcologies[0].prosperity -= 12;
 
 				// Queen
@@ -483,7 +483,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 
 			commitKingToMissingTable();
 
-			App.UI.DOM.appendNewElement("p", text, `当女王抵达你的顶层公寓时, ${he3} 似乎几乎如释重负，几乎沉醉于……的奢华之中 ${his3} new surroundings. ${queenArrives()}`);
+			App.UI.DOM.appendNewElement("p", text, `当女王抵达你的顶层公寓时，${he3}似乎几乎如释重负，几乎沉醉于……的奢华之中${his3}新环境。${queenArrives()}`);
 			text.append(App.UI.newSlaveIntro(queen));
 
 			return text;
@@ -492,7 +492,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function getPrincessAndQueen(buy = true) {
 			const text = new DocumentFragment();
 			if (buy) {
-				App.UI.DOM.appendNewElement("p", text, `You take a tablet and transmit a communication request to the new arcology owner with your intent. Once his shock wears off, he readily accepts with little need for negotiation. Soon, a flight of VTOLs land in the new arcology laden with goods. When they take off again they have the princess and the Queen, who is resigned to ${his3} 身披锁链，随后被迫面对面紧紧相拥。`);
+				App.UI.DOM.appendNewElement("p", text, `你拿起一个平板，向新弧形建筑的所有者发送了一条通信请求，并表明了你的意图。一旦他震惊过去，他很快就接受了，几乎没有谈判的必要。不久后，一批VTOL飞行器满载货物降落在新弧形建筑中。当它们再次起飞时，他们载着公主和女王，女王被迫${his3}身披锁链，随后被迫面对面紧紧相拥。`);
 				const shares = princessAndQueenCash / 5;
 
 				// Princess
@@ -503,7 +503,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				cashX(-shares, "slaveTransfer", queen);
 				newSlave(queen); // skip New Slave Intro
 			} else {
-				App.UI.DOM.appendNewElement("p", text, `Seizing a tablet, you quickly send a message to The Colonel. After dark, a flight of VTOLs land in the new arcology laden with troops. When they take off again they have the princess and Queen aboard, making a direct course towards your waiting penthouse.`);
+				App.UI.DOM.appendNewElement("p", text, `你抓起一台平板，迅速给上校发去消息。入夜后，一队垂直起降运输机满载士兵降落在新生态城。当它们再次起飞时，机上载着公主和女王，径直飞向你等候着的顶层公寓。`);
 				V.arcologies[0].prosperity -= 13;
 				const shares = princessAndQueenSF / 13;
 
@@ -518,7 +518,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 
 			commitKingToMissingTable();
 
-			App.UI.DOM.appendNewElement("p", text, `Eventually they both arrive in your penthouse. The princess is flushed with embarrassment at ${his} 这不体面的姿势而羞得满脸通红，竭力维持着一副çade of poise and grace. ${princessArrives()} 而女王则似乎如释重负，沉浸于 ${his3} new surroundings. ${queenArrives()}`);
+			App.UI.DOM.appendNewElement("p", text, `最终，他们两人抵达你的顶层公寓。公主因${his}这种不体面的姿势而羞得满脸通红，竭力维持着一副优雅和端庄的姿态。${princessArrives()}而女王则似乎如释重负，沉浸于${his3}新环境。${queenArrives()}`);
 
 			return text;
 		}
@@ -526,7 +526,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function getQueenAndCourt(buy = true) {
 			const text = new DocumentFragment();
 			if (buy) {
-				App.UI.DOM.appendNewElement("p", text, `You take a tablet and transmit a communication request to the new arcology owner with your intent. Once his shock wears off, he readily accepts with little need for negotiation. Soon, a flight of VTOLs land in the new arcology laden with goods. When they take off again they have the Queen, who is resigned to ${his3} 命运，以及一群被链子拴在一起、惊恐万分的宫廷贵妇。`);
+				App.UI.DOM.appendNewElement("p", text, `你拿起一片平板，向新弧形建筑的所有者发送了一条通信请求，表达你的意图。等他最初的震惊消退后，他几乎无需谈判就欣然接受了。不久后，一批垂直起降飞行器满载货物降落在新弧形建筑中。当它们再次起飞时，里面载着女王，她已接受了${his3}命运，以及一群被锁链拴在一起、惊恐万分的宫廷贵妇。`);
 				const costShare = queenAndCourtCost / 5;
 
 				// Ladies
@@ -540,7 +540,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				cashX(-costShare * 2, "slaveTransfer", queen);
 				newSlave(queen); // skip New Slave Intro
 			} else {
-				App.UI.DOM.appendNewElement("p", text, `Seizing a tablet, you quickly send a message to The Colonel. After dark, a flight of VTOLs land in the new arcology laden with troops. When they take off again they have the Queen, who is resigned to ${his3} 命运，以及一群被链子拴在一起、惊恐万分的宫廷贵妇。`);
+				App.UI.DOM.appendNewElement("p", text, `你拿起一片平板，迅速向上校发送了一条信息。天黑后，一批垂直起降飞行器满载士兵降落在新弧形建筑中。当它们再次起飞时，里面载着女王，她已接受了${his3}命运，以及一群被锁链拴在一起、惊恐万分的宫廷贵妇。`);
 				V.arcologies[0].prosperity -= 13;
 				const share = queenAndCourtSF / 13;
 
@@ -551,7 +551,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 					newSlave(slave); // skip New Slave Intro
 				}
 
-				App.UI.DOM.appendNewElement("p", text, `Eventually they all arrive in your penthouse. The Queen seems almost relieved and basks in the opulence of ${his3} new surroundings. ${queenArrives()} 与此同时，女士们似乎因新环境的奢华而感到安心。 ${ladiesArrive()}`);
+				App.UI.DOM.appendNewElement("p", text, `最终，他们全都抵达了你的顶层公寓。女王似乎如释重负，沉浸在${his3}新环境的奢华之中。${queenArrives()}与此同时，女士们似乎因新环境的奢华而感到安心。${ladiesArrive()}`);
 
 				// Queen
 				repX(-share * 4, "event", queen);
@@ -566,43 +566,43 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function getEntireCourt(buy = true) {
 			function everyoneArrives() {
 				const r = [];
-				r.push(`Eventually they all arrive in your penthouse. The`);
+				r.push(`最终她们全都来到了你的顶层公寓。这`);
 				if (V.seeDicks > 0) {
-					r.push(`prince and princess`);
+					r.push(`王子和公主`);
 				} else {
-					r.push(`princess and queen`);
+					r.push(`公主和女王`);
 				}
 				r.push(`她们在这种尴尬的处境中因难堪而满脸通红。`);
 				if (V.seeDicks > 0) {
-					r.push(`前王子在旁 ${himself2} 怒火中烧，但似乎正在克制 ${himself2} back for ${his2} little ${relativeTerm(prince, princess)}'s sake, while ${he} struggles to maintain a façade of poise and grace.`);
+					r.push(`前王子在一旁${himself2}怒火中烧，但似乎正在克制${himself2}为${his2}小家伙${relativeTerm(prince, princess)}着想，而${he}则努力维持着优雅和端庄的外表。`);
 				} else {
-					r.push(`公主竭力维持着 façade of poise and grace.`);
+					r.push(`公主竭力维持着优雅和端庄的外表。`);
 				}
 				r.push(princessArrives());
 				if (V.seeDicks > 0) {
-					r.push(`However, the prince's submission to life as a slave is another question entirely. The Queen, on the other hand,`);
+					r.push(`然而，王子是否甘心屈从于奴隶生活完全是另一回事。女王则不同，`);
 				} else {
-					r.push(`The Queen`);
+					r.push(`女王`);
 				}
 				const ladiesArrivalDesc = (V.pedoMode
 					? `公主的朋友们显然晕头转向`
 					: `女士们似乎对新环境的奢华感到些许安慰`
 				);
-				r.push(`似乎几乎松了一口气，并沉醉于……的奢华之中 ${his3} new surroundings. ${queenArrives()} Lastly, ${ladiesArrivalDesc}. ${ladiesArrive()}`);
+				r.push(`似乎几乎松了一口气，并沉醉于……的奢华之中 ${his3} 新环境。 ${queenArrives()} 最后，${ladiesArrivalDesc}。 ${ladiesArrive()}`);
 				return r;
 			}
 
 			const text = new DocumentFragment();
 			const r = [];
-			const ladiesName = (V.pedoMode ? "friends of the princess" : "court ladies");
+			const ladiesName = (V.pedoMode ? "公主的朋友" : "宫廷女官");
 			if (buy) {
-				r.push(`You take a tablet and transmit a communication request to the new arcology owner with your intent. Once his shock wears off, he readily accepts with little need for negotiation. Soon, a flight of VTOLs land in the new arcology laden with goods. When they take off again they have the`);
+				r.push(`你拿起平板电脑，向新生态建筑的所有者发送通信请求并说明你的意图。等他从震惊中缓过神后，几乎无需谈判便欣然接受。不久，一队垂直起降飞行器降落在新生态建筑中，满载货物。当它们再次起飞时，机上载着`);
 				if (V.seeDicks > 0) {
-					r.push(`王子和公主身戴锁链，面对面被强行绑在一起拥抱，女王则已听天由命 ${his3} fate,`);
+					r.push(`王子和公主身戴锁链，面对面被强行绑在一起拥抱，女王则已听天由命 ${his3} 命运，`);
 				} else {
-					r.push(`princess and ${his} 母亲，身缠锁链，被迫面对面紧紧相拥,`);
+					r.push(`公主和 ${his} 母亲，身缠锁链，被迫面对面紧紧相拥，`);
 				}
-				r.push(`and a gaggle of terrified ${ladiesName}.`);
+				r.push(`以及一群惊慌的${ladiesName}。`);
 				App.Events.addParagraph(text, r);
 				App.Events.addParagraph(text, everyoneArrives());
 				const costShare = entireCourtCost / 250;
@@ -630,15 +630,15 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				}
 			} else {
 				const loot = random(10, 300) * 100;
-				r.push(`Seizing a tablet, you quickly send a message to The Colonel. After dark, a flight of VTOLs land in the new arcology laden with troops. When they take off again they have the`);
+				r.push(`你抓起平板电脑，迅速给上校发去消息。天黑后，一队垂直起降飞行器降落在新生态建筑中，满载士兵。当它们再次起飞时，机上载着`);
 				if (V.seeDicks > 0) {
-					r.push(`王子和公主身戴锁链，面对面被强行绑在一起拥抱，女王则已听天由命 ${his3} fate,`);
+					r.push(`王子和公主身戴锁链，面对面被强行绑在一起拥抱，女王则已听天由命 ${his3} 命运，`);
 				} else {
-					r.push(`princess and ${his} 母亲，身缠锁链，被迫面对面紧紧相拥,`);
+					r.push(`公主和 ${his} 母亲，身缠锁链，被迫面对面紧紧相拥，`);
 				}
-				r.push(`a gaggle of terrified ${ladiesName}, 以及尽可能多的战利品。`);
+				r.push(`一群惊恐的 ${ladiesName}，以及尽可能多的战利品。`);
 				App.Events.addParagraph(text, r);
-				App.Events.addParagraph(text, [...everyoneArrives(), `You also scored <span class="cash inc">${cashFormat(loot)}</span> in valuables from the raid.`]);
+				App.Events.addParagraph(text, [...everyoneArrives(), `你还在这次突袭中缴获了价值 <span class="cash inc">${cashFormat(loot)}</span> 的贵重物品。`]);
 
 				V.arcologies[0].prosperity = 2;
 				cashX(loot, "event");
@@ -711,7 +711,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 						race = "white";
 						break;
 					case "Spanish":
-						race = "southern european";
+						race = "南欧";
 						break;
 					case "Moroccan":
 					case "Omani":
@@ -720,7 +720,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 					case "Kuwaiti":
 					case "Qatari":
 					case "Saudi":
-						race = "middle eastern";
+						race = "中东";
 						break;
 					case "Bruneian":
 					case "Malaysian":
@@ -730,7 +730,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 						race = "indo-aryan";
 						break;
 					case "Tongan":
-						race = "pacific islander";
+						race = "太平洋岛民";
 						break;
 					case "Swazi":
 					case "Mosotho":
@@ -745,7 +745,7 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				} else if (slave.nationality === "Luxembourgian") {
 					slave.birthSurname = "Luxembourg-Nassau";
 				} else if (slave.nationality === "Belgian") {
-					slave.birthSurname = "Saxe-Coburg and Gotha";
+					slave.birthSurname = "萨克森-科堡和哥达";
 				} else if (slave.nationality === "Danish") {
 					slave.birthSurname = "Glücksburg";
 				} else if (slave.nationality === "Dutch") {
@@ -761,23 +761,23 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 				} else if (slave.nationality === "Moroccan") {
 					slave.birthSurname = "Alawi";
 				} else if (slave.nationality === "Omani") {
-					slave.birthSurname = "Al Said";
+					slave.birthSurname = "阿勒萨德";
 				} else if (slave.nationality === "Jordanian") {
 					slave.birthSurname = "Hāshim";
 				} else if (slave.nationality === "Bruneian") {
 					slave.birthSurname = "Bolkiah";
 				} else if (slave.nationality === "Emirati") {
-					slave.birthSurname = "Al Nahyan";
+					slave.birthSurname = "阿勒纳哈扬";
 				} else if (slave.nationality === "Bahraini") {
-					slave.birthSurname = "Al Khalifah";
+					slave.birthSurname = "阿勒哈利法";
 				} else if (slave.nationality === "Kuwaiti") {
-					slave.birthSurname = "Al Sabah";
+					slave.birthSurname = "阿勒萨巴赫";
 				} else if (slave.nationality === "Malaysian") {
 					slave.birthSurname = "Pahang";
 				} else if (slave.nationality === "Qatari") {
-					slave.birthSurname = "Al Thani";
+					slave.birthSurname = "阿勒泰尼";
 				} else if (slave.nationality === "Saudi") {
-					slave.birthSurname = "Al Saud";
+					slave.birthSurname = "阿勒沙特";
 				} else if (slave.nationality === "Tongan") {
 					slave.birthSurname = "Tupou";
 				} else if (slave.nationality === "Swazi") {
@@ -812,8 +812,8 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function generatePrincess() {
 			const slave = generateRelatedSlave(prince, "younger sister", undefined, 0, 2, 3);
 			slave.career = "a princess";
-			slave.origin = "$他曾是一个王国的公主，直到 $his family was overthrown and $他被卖给你以换取援助。";
-			slave.prestigeDesc = "$他曾是一个古老王国的公主。";
+			slave.origin = "他曾是一个王国的公主，直到他的家族被推翻，他被卖给你以换取援助。";
+			slave.prestigeDesc = "$He。";
 			slave.devotion = random(-80, -60);
 			slave.trust = random(-50, -60);
 			slave.face = random(25, 100);
@@ -848,8 +848,8 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 			const slave = generateRelatedSlave(queen, "son", undefined, 0, 19);
 			slave.father = king.ID;
 			slave.career = "a prince";
-			slave.origin = "$他曾是一个王国的王储，直到 $his family was overthrown and $他被卖给你以换取援助。";
-			slave.prestigeDesc = "$他曾是一个古老王国的王储。";
+			slave.origin = "$He曾是一个王国的王储，直到$his的家族被推翻，$he被卖给你以换取援助。";
+			slave.prestigeDesc = "$He。";
 			if (["crooked", "gapped"].includes(slave.teeth)){
 				slave.teeth = "normal";
 			}
@@ -874,8 +874,8 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 		function generateQueen() {
 			const slave = generateTemplate("XX");
 			slave.career = "a Queen";
-			slave.origin = "$他曾是一个王国的女王，直到 $his husband was overthrown and $他被卖给你以换取信用点。";
-			slave.prestigeDesc = "$他曾是一个古老王国的女王。";
+			slave.origin = "他曾是一个王国的女王，直到他的丈夫被推翻，她被卖给你以换取信用点。";
+			slave.prestigeDesc = "$He。";
 			slave.face = random(25, 100);
 			slave.faceImplant = 0;
 			if (["crooked", "gapped"].includes(slave.teeth)){
@@ -926,11 +926,11 @@ App.Events.RERoyalBlood = class RERoyalBlood extends App.Events.BaseEvent {
 			const slave = GenerateNewSlave("XX", {
 				minAge: minAge, maxAge: maxAge, disableDisability: 1, nationality: princess.nationality
 			});
-			slave.origin = "$他曾是某个古老王国的宫廷成员，直到王国被推翻，而 $他被卖给你以换取信用点。";
+			slave.origin = "$He，直到王国被推翻，$he。";
 			slave.career = "a lady courtier";
 			slave.prestige = 1;
-			const ladyName = (V.pedoMode ? "friend of the princess" : "lady of the court");
-			slave.prestigeDesc = `$He was once a ${ladyName} of an ancient kingdom.`;
+			const ladyName = (V.pedoMode ? "公主的朋友" : "宫廷贵妇");
+			slave.prestigeDesc = `$He 曾经是 ${ladyName} 的一个古代王国。`;
 			slave.face = random(25, 76);
 			if (["crooked", "gapped"].includes(slave.teeth)){
 				slave.teeth = "normal";

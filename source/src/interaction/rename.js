@@ -49,9 +49,9 @@ App.UI.SlaveInteract.rename = function(slave, {oldName = "", oldSurname = ""} = 
 		} else {
 			r.push(`由于${slave.slaveName}已经有了新名字`);
 			if (slave.devotion > 20) {
-				r.push(`given to`);
+				r.push(`给予`);
 			} else {
-				r.push(`forced on`);
+				r.push(`被迫接受`);
 			}
 			r.push(`对${him}而言，此前仅仅再次改变它这一事实并不会真正影响${him}。`);
 		}
@@ -90,10 +90,10 @@ App.UI.SlaveInteract.rename = function(slave, {oldName = "", oldSurname = ""} = 
 					if (slaveWife.slaveSurname) {
 						const {wife2} = getPronouns(slaveWife).appendSuffix('2');
 						if (slave.slaveSurname === slaveWife.slaveSurname) {
-							r.push(`${He}'s touched that ${he} now shares a surname with ${his} ${wife2} ${slaveWife.slaveName} ${slaveWife.slaveSurname}, and is <span class="trust inc">more confident than ever</span> 你打算让他们在婚姻的幸福中继续在一起。`);
+							r.push(`${He}'s touched that ${he} now shares a surname with ${his} ${wife2} ${slaveWife.slaveName} ${slaveWife.slaveSurname}, and is <span class="trust inc">更加自信</span> 你打算让他们在婚姻的幸福中继续在一起。`);
 							slave.trust += 5;
 						} else if (oldSurname === slaveWife.slaveSurname) {
-							r.push(`${He}'s concerned that ${he} no longer shares a surname with ${his} ${wife2} ${slaveWife.slaveName} ${slaveWife.slaveSurname}, and is <span class="trust dec">very worried</span> 你可能正在考虑拆散他们。`);
+							r.push(`${He}'s concerned that ${he} no longer shares a surname with ${his} ${wife2} ${slaveWife.slaveName} ${slaveWife.slaveSurname}, and is <span class="trust dec">非常担心</span> 你可能正在考虑拆散他们。`);
 							slave.trust -= 5;
 						}
 					}

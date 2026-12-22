@@ -5,7 +5,7 @@ App.UI.SlaveInteract.remoteSurgery = function(slave) {
 	updateHealth(slave);
 
 	V.surgeryType = 0;
-	App.UI.StoryCaption.encyclopedia = "The Remote Surgery";
+	App.UI.StoryCaption.encyclopedia = "远程手术";
 	/* get all prosthetics that are ready for this slave */
 	V.adjustProsthetics = V.adjustProsthetics.filter(function(p) {
 		if (p.workLeft <= 0 && p.slaveID === slave.ID) {
@@ -15,7 +15,7 @@ App.UI.SlaveInteract.remoteSurgery = function(slave) {
 		return true;
 	});
 
-	App.UI.DOM.appendNewElement("h1", el, "The Remote Surgery");
+	App.UI.DOM.appendNewElement("h1", el, "远程手术");
 
 	const introP = document.createElement("p");
 	introP.classList.add("scene-intro");
@@ -64,13 +64,13 @@ App.UI.SlaveInteract.remoteSurgery = function(slave) {
 		App.Events.drawEventArt(f, slave, 'no clothing');
 		tabBar.customNode = f;
 
-		tabBar.addTab("Hair and Face", "hairAndFace", App.UI.surgeryPassageHairAndFace(slave, refresh));
-		tabBar.addTab("Upper", "upper", App.UI.surgeryPassageUpper(slave, refresh));
-		tabBar.addTab("Lower", "lower", App.UI.surgeryPassageLower(slave, refresh));
-		tabBar.addTab("Structural", "structural", App.UI.surgeryPassageStructural(slave, refresh));
-		tabBar.addTab("Exotic", "exotic", App.UI.surgeryPassageExotic(slave, refresh));
+		tabBar.addTab("发型与面容", "hairAndFace", App.UI.surgeryPassageHairAndFace(slave, refresh));
+		tabBar.addTab("上层", "upper", App.UI.surgeryPassageUpper(slave, refresh));
+		tabBar.addTab("更低", "lower", App.UI.surgeryPassageLower(slave, refresh));
+		tabBar.addTab("结构", "structural", App.UI.surgeryPassageStructural(slave, refresh));
+		tabBar.addTab("异域风情", "exotic", App.UI.surgeryPassageExotic(slave, refresh));
 		if (V.seeExtreme) {
-			tabBar.addTab("Extreme", "extreme", App.UI.surgeryPassageExtreme(slave, refresh));
+			tabBar.addTab("极端", "extreme", App.UI.surgeryPassageExtreme(slave, refresh));
 		}
 		return tabBar.render();
 	}

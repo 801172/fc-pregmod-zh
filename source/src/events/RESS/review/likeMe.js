@@ -38,21 +38,21 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 		} else {
 			r.push(
 				Spoken(eventSlave, `“请…fuck我，${Master},”`),
-				`${he} chokes out.`
+				`${he} 咳出声来。`
 			);
 		}
 		r.push(`从 ${his} 的行为来看，${he} 实际上很可能渴望`);
 		if (PC.dick === 0) {
-			r.push(`eat pussy,`);
+			r.push(`吃阴蒂，`);
 		} else {
-			r.push(`take a dick,`);
+			r.push(`接受阴茎，`);
 		}
 		r.push(`更不用说你的了，小得几乎可以忽略不计。`);
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Fuck ${him}`, fuck, virginityWarning()),
-			new App.Events.Result(`Rape ${him}`, rape, virginityWarning()),
+			new App.Events.Result(`操${him}`, fuck, virginityWarning()),
+			new App.Events.Result(`强暴${him}`, rape, virginityWarning()),
 			new App.Events.Result(`从 ${him} 口中套出真相`, truth),
 		]);
 
@@ -82,7 +82,7 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 				} else {
 					r.push(`把${him}按倒，使其跪在你脚边`);
 				}
-				r.push(`with ${his} face`);
+				r.push(`用 ${his} 的脸`);
 				if (PC.belly >= 5000) {
 					r.push(`被塞在你怀孕的腹部下，与你的阴道齐平。`);
 				} else {
@@ -96,13 +96,13 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 				}
 				r.push(r.pop() + `. ${He} 匆忙赶来，然后`);
 				if (eventSlave.belly >= 5000) {
-					r.push(`gently eases ${his}`);
+					r.push(`轻轻将 ${his}`);
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`pregnant`);
 					} else {
 						r.push(`swollen`);
 					}
-					r.push(`body to the ground,`);
+					r.push(`身体倒在地上，`);
 				} else {
 					r.push(`kneels,`);
 				}
@@ -164,13 +164,13 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 				}
 				r.push(r.pop() + `. ${He} 匆忙赶来，然后`);
 				if (eventSlave.belly >= 5000) {
-					r.push(`gently eases ${his}`);
+					r.push(`轻轻将 ${his}`);
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`pregnant`);
 					} else {
 						r.push(`swollen`);
 					}
-					r.push(`body to the ground,`);
+					r.push(`身体倒在地上，`);
 				} else {
 					r.push(`kneels,`);
 				}
@@ -214,7 +214,7 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 			r.push(`你用极具杀伤力的直白和不容违抗的语气问 ${him}，${he} 到底为什么在这里。${He} 畏缩了，${his} 肩膀垮了下来，因为 ${he}`);
 			if (eventSlave.belly >= 1500) {
 				if (eventSlave.pregKnown === 1) {
-					r.push(`hugs ${his} pregnancy`);
+					r.push(`拥抱${his}的怀孕`);
 				} else {
 					r.push(`试图拥抱 ${himself}，但 ${his} ${belly} 肚子挡着`);
 				}
@@ -225,7 +225,7 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 			if (canSee(eventSlave)) {
 				r.push(`让不耐烦爬上你的眉头`);
 			} else {
-				r.push(`cough with impatience`);
+				r.push(`不耐烦地咳嗽`);
 			}
 			r.push(`而${he}急忙解释道${himself}。`);
 			if (!canTalk(eventSlave)) {
@@ -234,12 +234,12 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 				r.push(
 					Spoken(eventSlave, `“${Master}，我，呃，问了其他女孩我能做些什么来，你知道的，在这里表现得更好，”`),
 					`${he} ${say}s.`,
-					Spoken(eventSlave, `"他们说要让你喜欢上我。当我问他们怎么做到时，他们说要你让我fuck我。"`)
+					Spoken(eventSlave, `他们说要让你喜欢上我。当我问他们怎么做到时，他们说要你让我操我。`)
 				);
 			}
 			r.push(`然后${he}咬了咬${his}的嘴唇，`);
 			if (canSee(eventSlave)) {
-				r.push(`watches you`);
+				r.push(`看着你`);
 			} else if (canHear(eventSlave)) {
 				r.push(`listens`);
 			} else {
@@ -249,8 +249,8 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 
 			App.Events.addParagraph(frag, r);
 			App.Events.addResponses(frag, [
-				new App.Events.Result(`They're not wrong`, wrong, virginityWarning()),
-				new App.Events.Result(`Now rape ${him}`, rape2, virginityWarning()),
+				new App.Events.Result(`他们说得没错`, wrong, virginityWarning()),
+				new App.Events.Result(`现在就强奸 ${him}`, rape2, virginityWarning()),
 				new App.Events.Result(`没那么简单`, simple)
 			]);
 			return frag;
@@ -276,7 +276,7 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 					} else {
 						r.push(`把${him}按倒，使其跪在你脚边`);
 					}
-					r.push(`with ${his} face`);
+					r.push(`用 ${his} 的脸`);
 					if (PC.belly >= 5000) {
 						r.push(`被塞在你怀孕的腹部下，与你的阴道齐平。`);
 					} else {
@@ -290,13 +290,13 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 					}
 					r.push(r.pop() + `. ${He} 匆忙赶来，然后`);
 					if (eventSlave.belly >= 5000) {
-						r.push(`gently eases ${his}`);
+						r.push(`轻轻将 ${his}`);
 						if (eventSlave.bellyPreg >= 3000) {
 							r.push(`pregnant`);
 						} else {
 							r.push(`swollen`);
 						}
-						r.push(`body to the ground,`);
+						r.push(`身体倒在地上，`);
 					} else {
 						r.push(`kneels,`);
 					}
@@ -355,13 +355,13 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 					}
 					r.push(r.pop() + `. ${He} 匆忙赶来，然后`);
 					if (eventSlave.belly >= 5000) {
-						r.push(`gently eases ${his}`);
+						r.push(`轻轻将 ${his}`);
 						if (eventSlave.bellyPreg >= 3000) {
 							r.push(`pregnant`);
 						} else {
 							r.push(`swollen`);
 						}
-						r.push(`body to the ground,`);
+						r.push(`身体倒在地上，`);
 					} else {
 						r.push(`kneels,`);
 					}
@@ -417,7 +417,7 @@ App.Events.RESSLikeMe = class RESSLikeMe extends App.Events.BaseEvent {
 					}
 				}
 				if (PC.vagina !== -1) {
-					r.push(`eating you out`);
+					r.push(`吃你`);
 				}
 				r.push(r.pop() + `.`);
 				eventSlave.devotion += 4;

@@ -1,7 +1,7 @@
 App.UI.sellSlaves = function() {
 	const el = new DocumentFragment();
 
-	App.UI.DOM.appendNewElement("h2", el, "Selling slaves");
+	App.UI.DOM.appendNewElement("h2", el, "出售奴隶");
 
 	const div = document.createElement("div");
 	div.append(`当你在市场时，你可能想 `);

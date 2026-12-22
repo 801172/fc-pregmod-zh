@@ -6,7 +6,7 @@ App.Facilities.Farmyard.animals = function() {
 	const frag = new DocumentFragment();
 	const hrMargin = '0';
 
-	App.UI.DOM.appendNewElement("h1", frag, 'Animals');
+	App.UI.DOM.appendNewElement("h1", frag, '动物');
 
 	const activeDiv = App.UI.DOM.appendNewElement("div", frag, activeAnimals(), ['margin-bottom']);
 
@@ -30,7 +30,7 @@ App.Facilities.Farmyard.animals = function() {
 
 			hr.style.margin = hrMargin;
 
-			App.UI.DOM.appendNewElement("h2", div, 'Active Animals');
+			App.UI.DOM.appendNewElement("h2", div, '活跃动物');
 
 			div.append(hr);
 
@@ -53,7 +53,7 @@ App.Facilities.Farmyard.animals = function() {
 			const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 			const options = new App.UI.OptionsGroup();
 
-			App.UI.DOM.appendNewElement("h3", div, 'Canine');
+			App.UI.DOM.appendNewElement("h3", div, '犬科');
 
 			const option = options.addOption(null, "canine", V.active);
 			V.animals.canine.forEach(canine => {
@@ -73,7 +73,7 @@ App.Facilities.Farmyard.animals = function() {
 			const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 			const options = new App.UI.OptionsGroup();
 
-			App.UI.DOM.appendNewElement("h3", div, 'Hooved');
+			App.UI.DOM.appendNewElement("h3", div, '蹄类');
 
 			const option = options.addOption(null, "hooved", V.active);
 			V.animals.hooved.forEach(hooved => {
@@ -93,7 +93,7 @@ App.Facilities.Farmyard.animals = function() {
 			const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 			const options = new App.UI.OptionsGroup();
 
-			App.UI.DOM.appendNewElement("h3", div, 'Feline');
+			App.UI.DOM.appendNewElement("h3", div, '猫科');
 
 			const option = options.addOption(null, "feline", V.active);
 			V.animals.feline.forEach(feline => {
@@ -115,7 +115,7 @@ App.Facilities.Farmyard.animals = function() {
 	function domestic() {
 		const frag = new DocumentFragment();
 
-		App.UI.DOM.appendNewElement("h2", frag, 'Domestic Animals');
+		App.UI.DOM.appendNewElement("h2", frag, '家养动物');
 
 		frag.append(
 			canine(),
@@ -132,7 +132,7 @@ App.Facilities.Farmyard.animals = function() {
 
 				hr.style.margin = hrMargin;
 
-				App.UI.DOM.appendNewElement("span", div, 'Dogs', ['bold']);
+				App.UI.DOM.appendNewElement("span", div, '狗', ['bold']);
 				div.append(hr, animalList('canine', 'domestic', 5000, 'canine', 'dog'));
 
 				if ([...App.Data.animals].some(animal =>
@@ -143,7 +143,7 @@ App.Facilities.Farmyard.animals = function() {
 
 					hr.style.margin = hrMargin;
 
-					App.UI.DOM.appendNewElement("span", div, 'Other Canines', ['bold']);
+					App.UI.DOM.appendNewElement("span", div, '其他犬科动物', ['bold']);
 					div.append(hr, animalList('canine', 'domestic', 5000, 'canine', null, 'dog'));
 				}
 
@@ -160,7 +160,7 @@ App.Facilities.Farmyard.animals = function() {
 
 				hr.style.margin = hrMargin;
 
-				App.UI.DOM.appendNewElement("span", div, 'Hooved Animals', ['bold']);
+				App.UI.DOM.appendNewElement("span", div, '蹄类动物', ['bold']);
 				div.append(hr, animalList('hooved', 'domestic', 20000, 'hooved'));
 
 				return div;
@@ -176,7 +176,7 @@ App.Facilities.Farmyard.animals = function() {
 
 				hr.style.margin = hrMargin;
 
-				App.UI.DOM.appendNewElement("span", div, 'Cats', ['bold']);
+				App.UI.DOM.appendNewElement("span", div, '猫', ['bold']);
 				div.append(hr, animalList('feline', 'domestic', 1000, 'feline', 'cat'));
 
 				if ([...App.Data.animals].some(animal =>
@@ -187,7 +187,7 @@ App.Facilities.Farmyard.animals = function() {
 
 					hr.style.margin = hrMargin;
 
-					App.UI.DOM.appendNewElement("span", div, 'Other Felines', ['bold']);
+					App.UI.DOM.appendNewElement("span", div, '其他猫科动物', ['bold']);
 					div.append(hr, animalList('feline', 'domestic', 5000, 'feline', null, 'cat'));
 				}
 
@@ -204,7 +204,7 @@ App.Facilities.Farmyard.animals = function() {
 		const frag = new DocumentFragment();
 
 		if (V.farmyardKennels > 1 || V.farmyardStables > 1 || V.farmyardCages > 1) {
-			App.UI.DOM.appendNewElement("h2", frag, 'Exotic Animals');
+			App.UI.DOM.appendNewElement("h2", frag, '异域动物');
 		}
 
 		frag.append(
@@ -222,7 +222,7 @@ App.Facilities.Farmyard.animals = function() {
 
 				hr.style.margin = hrMargin;
 
-				App.UI.DOM.appendNewElement("span", div, 'Canines', ['bold']);
+				App.UI.DOM.appendNewElement("span", div, '犬科动物', ['bold']);
 
 				div.append(hr, animalList('canine', 'exotic', 50000, 'canine'));
 
@@ -239,7 +239,7 @@ App.Facilities.Farmyard.animals = function() {
 
 				hr.style.margin = hrMargin;
 
-				App.UI.DOM.appendNewElement("span", div, 'Hooved Animals', ['bold']);
+				App.UI.DOM.appendNewElement("span", div, '蹄类动物', ['bold']);
 
 				div.append(hr, animalList('hooved', 'exotic', 75000, 'hooved'));
 
@@ -256,7 +256,7 @@ App.Facilities.Farmyard.animals = function() {
 
 				hr.style.margin = hrMargin;
 
-				App.UI.DOM.appendNewElement("span", div, 'Felines', ['bold']);
+				App.UI.DOM.appendNewElement("span", div, '猫科动物', ['bold']);
 
 				div.append(hr, animalList('feline', 'exotic', 100000, 'feline'));
 
@@ -300,7 +300,7 @@ App.Facilities.Farmyard.animals = function() {
 		}
 
 		if (animal.isCustom) {
-			options.push(App.UI.DOM.link(`Remove custom ${type}`, removeCustomHandler));
+			options.push(App.UI.DOM.link(`移除自定义 ${type}`, removeCustomHandler));
 		}
 
 		if (options.length) {
@@ -390,7 +390,7 @@ App.Facilities.Farmyard.animals = function() {
 		const animal = new App.Entity.Animal(null, null, "canine", "domestic", true);
 		let animalName = animal.name || 'animal';
 
-		App.UI.DOM.appendNewElement("h2", frag, `Custom Animals`);
+		App.UI.DOM.appendNewElement("h2", frag, `自定义动物`);
 
 		frag.append(
 			name(),
@@ -415,7 +415,7 @@ App.Facilities.Farmyard.animals = function() {
 
 					refresh();
 				}),
-				App.UI.DOM.makeElement("span", ` Can be lowercase.`, ['note']),
+				App.UI.DOM.makeElement("span", ` 可以是小写。`, ['note']),
 			);
 
 			return nameDiv;
@@ -438,9 +438,9 @@ App.Facilities.Farmyard.animals = function() {
 		function type() {
 			const options = new App.UI.OptionsGroup().customRefresh(refresh);
 			options.addOption(null, "type", animal)
-				.addValue('Canine', 'canine')
-				.addValue('Hooved', 'hooved')
-				.addValue('Feline', 'feline');
+				.addValue('犬科', 'canine')
+				.addValue('蹄类', 'hooved')
+				.addValue('猫科', 'feline');
 
 			if (animal.type === "canine") {
 				typeDiv.append(`${animalName}是犬科动物。`, options.render());
@@ -456,8 +456,8 @@ App.Facilities.Farmyard.animals = function() {
 		function rarity() {
 			const options = new App.UI.OptionsGroup().customRefresh(refresh);
 			options.addOption(null, "rarity", animal)
-				.addValue('Domestic', 'domestic')
-				.addValue('Exotic', 'exotic');
+				.addValue('家养', 'domestic')
+				.addValue('异域风情', 'exotic');
 
 			if (animal.rarity === "domestic") {
 				rarityDiv.append(`${animalName}是驯养的。`, options.render());
@@ -471,8 +471,8 @@ App.Facilities.Farmyard.animals = function() {
 		function article() {
 			const options = new App.UI.OptionsGroup().customRefresh(refresh);
 			options.addOption(null, "articleAn", animal)
-				.addValue('Yes', 'an')
-				.addValue('No', 'a');
+				.addValue('是', 'an')
+				.addValue('否', 'a');
 
 			articleDiv.append(`${animalName}的名字前是否有“an”？`, options.render());
 
@@ -523,7 +523,7 @@ App.Facilities.Farmyard.animals = function() {
 				App.UI.DOM.makeTextBox(5, value => {
 					animal.setDick(value);
 				}, true),
-				App.UI.DOM.makeElement("span", ` Default is 5.`, ['note']),
+				App.UI.DOM.makeElement("span", ` 默认值为 5。`, ['note']),
 			);
 
 			return deadlinessDiv;
@@ -603,16 +603,16 @@ App.Facilities.Farmyard.animals.init = function() {
 			new Animal("bulldog", dog, canine, domestic),
 			new Animal("Chihuahua", dog, canine, domestic)
 				.setDeadliness(2),
-			new Animal("French bulldog", dog, canine, domestic)
+			new Animal("法国斗牛犬", dog, canine, domestic)
 				.setDeadliness(2),
-			new Animal("German shepherd", dog, canine, domestic),
-			new Animal("golden retriever", dog, canine, domestic),
-			new Animal("Labrador retriever", dog, canine, domestic),
+			new Animal("德国牧羊犬", dog, canine, domestic),
+			new Animal("金毛寻回犬", dog, canine, domestic),
+			new Animal("拉布拉多寻回犬", dog, canine, domestic),
 			new Animal("poodle", dog, canine, domestic)
 				.setDeadliness(2),
 			new Animal("Rottweiler", dog, canine, domestic),
-			new Animal("Siberian husky", dog, canine, domestic),
-			new Animal("Yorkshire terrier", dog, canine, domestic)
+			new Animal("西伯利亚雪橇犬", dog, canine, domestic),
+			new Animal("约克夏梗犬", dog, canine, domestic)
 				.setDeadliness(2),
 
 			new Animal("coyote", "coyote", canine, exotic),
@@ -638,12 +638,12 @@ App.Facilities.Farmyard.animals.init = function() {
 				.setArticle(an),
 			new Animal("Bengal", cat, feline, domestic),
 			new Animal("Birman", cat, feline, domestic),
-			new Animal("Maine coon", cat, feline, domestic),
-			new Animal("Oriental shorthair", cat, feline, domestic)
+			new Animal("缅因猫", cat, feline, domestic),
+			new Animal("东方短毛猫", cat, feline, domestic)
 				.setArticle(an),
 			new Animal("Persian", cat, feline, domestic),
 			new Animal("Ragdoll", cat, feline, domestic),
-			new Animal("Russian blue", cat, feline, domestic),
+			new Animal("俄罗斯蓝猫", cat, feline, domestic),
 			new Animal("Siamese", cat, feline, domestic),
 			new Animal("Sphynx", cat, feline, domestic),
 

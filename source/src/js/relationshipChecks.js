@@ -4,11 +4,11 @@
  */
 globalThis.rivalryTerm = function(actor) {
 	if (actor.rivalry === 1) {
-		return "growing rival";
+		return "正在崛起的对手";
 	} else if (actor.rivalry === 2) {
-		return "rival";
+		return "对手";
 	} else {
-		return "bitter rival";
+		return "势同水火的对手";
 	}
 };
 
@@ -18,13 +18,13 @@ globalThis.rivalryTerm = function(actor) {
  */
 globalThis.relationshipTerm = function(actor) {
 	if (actor.relationship === 1) {
-		return "friend";
+		return "朋友";
 	} else if (actor.relationship === 2) {
-		return "best friend";
+		return "最好的朋友";
 	} else if (actor.relationship === 3) {
-		return "friend with benefits";
+		return "带性关系的好友";
 	} else if (actor.relationship === 4) {
-		return "lover";
+		return "情人";
 	} else {
 		return `奴隶${getPronouns(actor).wife}`;
 	}
@@ -36,13 +36,13 @@ globalThis.relationshipTerm = function(actor) {
  */
 globalThis.relationshipTermShort = function(actor) {
 	if (actor.relationship === 1) {
-		return "friend";
+		return "朋友";
 	} else if (actor.relationship === 2) {
-		return "BFF";
+		return "最好的朋友";
 	} else if (actor.relationship === 3) {
-		return "FWB";
+		return "炮友";
 	} else if (actor.relationship === 4) {
-		return "lover";
+		return "情人";
 	} else {
 		return `${getPronouns(actor).wife}`;
 	}
@@ -54,7 +54,7 @@ globalThis.relationshipTermShort = function(actor) {
  */
 globalThis.PCrelationshipTerm = function(id) {
 	if (id.relationship === -2) {
-		return "lover";
+		return "情人";
 	} else if (id.relationship === -3) {
 		return `${getPronouns(id).wife}`;
 	}
@@ -62,14 +62,14 @@ globalThis.PCrelationshipTerm = function(id) {
 
 /**
  * Introduces an actor by using any meaningful relationship(s) with an already on-screen actor, and their name.
- * Returns strings like: "your husband John", "他日益壮大的对手兼母亲爱丽丝", or "她最好的朋友兼双胞胎姐妹卡拉".
+ * Returns strings like: "你的丈夫约翰", "他日益壮大的对手兼母亲爱丽丝", or "她最好的朋友兼双胞胎姐妹卡拉".
  * If there is no known relationship between them, returns the name alone.
- * Use this function instead of just printing the slave's name when you'd like to let the player to know if two actors are related,
+ * Use this function instead of just printing the slave'她名字的时候你'd like to let the player to know if two actors are related,
  * even though it's not going to have any mechanical impact on the scene.
  * @param {FC.HumanState} context
  * @param {FC.HumanState} actor
  * @param {boolean} [asLink] When true, instead of using the slave's first name, use their full name with a link to the slave description dialog.
- * @param {boolean} [insertComma] When true, if a relationship is found, it will be separated from the actor's name by a comma ("her father, Dave" instead of "her father Dave")
+ * @param {boolean} [insertComma] When true, if a relationship is found, it will be separated from the actor's name by a comma ("她的父亲，戴夫" instead of "她的父亲戴夫")
  * @param {boolean} [capitalize] When true, capitalizes the first letter of the intro. Use if called at the beginning of a sentence.
  * @returns {string|DocumentFragment}
  */

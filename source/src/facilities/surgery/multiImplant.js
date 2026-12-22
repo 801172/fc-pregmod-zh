@@ -5,7 +5,7 @@ App.UI.multipleOrganImplant = function() {
 
 	node.append(intro(), organs());
 
-	App.UI.DOM.appendNewElement("h1", node, "Implant Prosthetics");
+	App.UI.DOM.appendNewElement("h1", node, "植入式假肢");
 
 	/* prosthetics */
 	for (const slave of getSlaves().values()) {
@@ -22,7 +22,7 @@ App.UI.multipleOrganImplant = function() {
 		*/
 		if (slave.health.health - (prostheticCount * 20) < -75) {
 			App.UI.DOM.appendNewElement("hr", node);
-			App.UI.DOM.appendNewElement("div", node, `Estimated health impact too great; ${slave.slaveName} skipped.`, ["health", "dec"]);
+			App.UI.DOM.appendNewElement("div", node, `估计对健康的影响过大；已跳过 ${slave.slaveName}。`, ["health", "dec"]);
 			continue;
 		}
 
@@ -95,7 +95,7 @@ App.UI.multipleOrganImplant = function() {
 					case "equineL":
 					case "cyberneticL":
 						if (slave.fuckdoll !== 0) {
-							App.UI.DOM.appendNewElement("span", div, `Since a Fuckdoll can't use prosthetic limbs the ${App.Data.prosthetics[p.id].name} will be put into storage.`, "note");
+							App.UI.DOM.appendNewElement("span", div, `由于性爱玩偶无法使用假肢，${App.Data.prosthetics[p.id].name} 将被收入仓库。`, "note");
 						} else if (hasAllNaturalLimbs(slave)) {
 							App.UI.DOM.appendNewElement("span", div, `自从 ${he} 需要一条截肢的肢体才能安装假肢的 ${App.Data.prosthetics[p.id].name} will be put into storage.`, "note");
 						} else if (slave.PLimb === 0) {
@@ -228,7 +228,7 @@ App.UI.multipleOrganImplant = function() {
 						} else if (slave.tail !== "none") {
 							App.UI.DOM.appendNewElement("span", div, `自从 ${he} currently has a tail attached the ${App.Data.prosthetics[p.id].name} will be put into storage.`, "note");
 						} else if (p.id === "modT") {
-							App.UI.DOM.appendNewElement("span", div, `Since installing ${addA(App.Data.prosthetics.modT.name)} is complicated it can't be automated.`, "note");
+							App.UI.DOM.appendNewElement("span", div, `由于安装 ${addA(App.Data.prosthetics.modT.name)} 过程复杂，无法自动化。`, "note");
 							/* Reason: there are different designs player can choose from.*/
 						} else if (p.id === "combatT") {
 							V.temp.prostheticsConfig = "attachTail";
@@ -261,7 +261,7 @@ App.UI.multipleOrganImplant = function() {
 						} else if (slave.appendages !== "none") {
 							App.UI.DOM.appendNewElement("span", div, `自从 ${he} currently has dorsal appendages attached the ${App.Data.prosthetics[p.id].name} will be put into storage.`, "note");
 						} else if (p.id === "modW") {
-							App.UI.DOM.appendNewElement("span", div, `Since installing ${addA(App.Data.prosthetics.modT.name)} is complicated it can't be automated.`, "note");
+							App.UI.DOM.appendNewElement("span", div, `由于安装 ${addA(App.Data.prosthetics.modT.name)} 过程复杂，无法自动化。`, "note");
 							/* Reason: there are different designs player can choose from.*/
 						} else if (p.id === "combatW") {
 							V.temp.prostheticsConfig = "attachAppendages";
@@ -270,12 +270,12 @@ App.UI.multipleOrganImplant = function() {
 						} else if (p.id === "combatA1") {
 							V.temp.prostheticsConfig = "attachAppendages";
 							slave.appendages = "arachnid";
-							slave.appendagesColor = "jet black";
+							slave.appendagesColor = "纯黑";
 							node.append(App.UI.prostheticsConfigPassage(slave));
 						} else if (p.id === "combatA2") {
 							V.temp.prostheticsConfig = "attachAppendages";
 							slave.appendages = "kraken";
-							slave.appendagesColor = "jet black";
+							slave.appendagesColor = "纯黑";
 							node.append(App.UI.prostheticsConfigPassage(slave));
 						} else if (p.id === "flightW") {
 							V.temp.prostheticsConfig = "attachAppendages";
@@ -290,7 +290,7 @@ App.UI.multipleOrganImplant = function() {
 						}
 						break;
 					default:
-						// @ts-expect-error - p.id must be inferred as `never` 如果开关是详尽的\n\t\t\t\t\t\tApp.UI.DOM.appendNewElement("span", div, `Since there is no automated procedure to implant/attach ${App.Data.prosthetics[p.id].name} it will be put into storage.`, "note");
+						// @ts-expect-error - p.id must be inferred as `never` 如果开关是详尽的\n\t\t\t\t\t\tApp.UI.DOM.appendNewElement("span", div, `由于没有植入/安装 ${App.Data.prosthetics[p.id].name} 的自动化程序，它将被收入仓库。`, "note");
 				}
 			}
 		}
@@ -309,7 +309,7 @@ App.UI.multipleOrganImplant = function() {
 		// TODO: dedupe with organfarm and main surgery
 		const result = App.Medicine.Surgery.apply(procedure, false);
 		if (result === null) {
-			App.UI.DOM.includePassage(node, "Surgery Death");
+			App.UI.DOM.includePassage(node, "手术死亡");
 			return;
 		}
 
@@ -340,13 +340,13 @@ App.UI.multipleOrganImplant = function() {
 		}
 
 		let r = [];
-		r.push("You head down to your");
+		r.push("你前往你的");
 		if (V.surgeryUpgrade === 1) {
-			r.push("heavily upgraded and customized");
+			r.push("经过大幅升级和定制的");
 		}
-		r.push(`remote surgery and start having the ${ids.size > 1 ? "slaves" : "slave"} with`);
+		r.push(`远程手术，并开始与${ids.size > 1 ? "slaves" : "slave"}进行`);
 		if (V.completedOrgans.length > 0 && prostheticsReady > 0) {
-			r.push("organs or prosthetics");
+			r.push("器官或义体");
 		} else if (V.completedOrgans.length > 1) {
 			r.push("organs");
 		} else if (prostheticsReady > 1) {

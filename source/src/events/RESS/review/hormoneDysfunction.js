@@ -40,7 +40,7 @@ App.Events.RESSHormoneDysfunction = class RESSHormoneDysfunction extends App.Eve
 			} else if (eventSlave.piercing.lips.weight + eventSlave.piercing.tongue.weight > 2) {
 				r.push(`阴茎和${say}的通过${his}的穿刺,`);
 			} else {
-				r.push(`penis and ${say}s,`);
+				r.push(`阴茎和${say}s,`);
 			}
 			r.push(Spoken(eventSlave, `"${Master}，我硬不起来。"`));
 		}
@@ -73,7 +73,7 @@ App.Events.RESSHormoneDysfunction = class RESSHormoneDysfunction extends App.Eve
 			r = [];
 			r.push(`你耐心地解释，${he} 需要停止把注意力放在自己爽上。${He} 是性奴隶，重要的是 ${he} 取悦他人。如果 ${he} 没能让 ${himself} 高潮，那是不幸，但并非真的重要。${He} 看起来非常凄凉，所以为了把这一点讲清楚，你把 ${him} 推倒在地，粗暴地操了 ${him} 的嘴，然后让 ${him} 头发凌乱地离开，`);
 			if (V.PC.dick === 0) {
-				r.push(`a tired tongue,`);
+				r.push(`疲倦的舌头,`);
 			} else {
 				r.push(`一口精液，`);
 			}
@@ -100,7 +100,7 @@ App.Events.RESSHormoneDysfunction = class RESSHormoneDysfunction extends App.Eve
 			}
 			r.push(`顶进${his}的屁股。${He}尖叫着，踮着脚尖贴着墙扭动，被你的`);
 			if (V.PC.dick === 0) {
-				r.push(`fake cock.`);
+				r.push(`假阴茎。`);
 			} else {
 				r.push(`member.`);
 			}

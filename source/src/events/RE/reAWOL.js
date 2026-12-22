@@ -8,7 +8,7 @@ App.Events.REAWOL = class REAWOL extends App.Events.BaseEvent {
 	}
 
 	get weight() {
-		return either(0, 1); // Originally rolled opposed to "RE Poker Night"
+		return either(0, 1); // Originally rolled opposed to "RE 赌博之夜"
 	}
 
 	execute(node) {
@@ -44,10 +44,10 @@ App.Events.REAWOL = class REAWOL extends App.Events.BaseEvent {
 		} = getPronouns(slave);
 		const {
 			HeA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`人类士兵在许多方面优于无人机——他们具有怀疑的能力、理解人际互动的能力，并且不受无处不在的网络战威胁影响。话虽如此，任何有知觉的战士的一个关键缺陷就是他们的自主性。`]);
+		App.Events.addParagraph(node, [`人类士兵在许多方面都胜过无人机——他们不仅拥有怀疑与判断的能力，能够深刻理解复杂的人际互动，而且对无处不在的网络战威胁免疫。然而，任何具有意识的战士都存在着一个致命的缺陷：他们拥有自主意识，这种不可控的意志使他们成为战场上最难以预测的变量。`]);
 		let r = [];
 		r.push(`就在这个晚上，你的工作被来自${V.assistant.name}${(V.seeImages === 1) ? ", accompanied by a recent picture" : ""}的紧急警报打断。`);
 		if (V.assistant.personality > 0) {
@@ -61,7 +61,7 @@ App.Events.REAWOL = class REAWOL extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, [`你行动的机会窗口正在关闭。如果你有计划惩罚这种对你权威的疏忽，现在就必须开始行动。`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Let them go`, release));
+		choices.push(new App.Events.Result(`放她们走`, release));
 		choices.push(new App.Events.Result(`让你的佣兵处理${him}`, merc));
 		if (V.SF.Toggle && V.SF.Active >= 1) {
 			choices.push(new App.Events.Result(`让你的${V.SF.Lower}来处理${him}`, SF));
@@ -76,12 +76,12 @@ App.Events.REAWOL = class REAWOL extends App.Events.BaseEvent {
 		function release() {
 			repX(-1000, "event", slave);
 			newRumor.weakness();
-			return `你告知私人助理你不打算采取任何行动。到了第二天早上，消息已传遍你的穹顶城市其余地方：冒犯你显然是可以的，结果你的 <span class="reputation dec">声誉受到了损害</span>。`;
+			return `你告诉你的私人助理你不会采取任何行动。到了第二天早上，消息已经传遍了你所在的穹顶城市：冒犯你似乎是可以接受的，而你的 <span class="reputation dec">声誉也因此受到了严重的损害</span>。`;
 		}
 
 		function merc() {
 			if (random(1, 100) > 50) {
-				return `尽管${he}给你带来了麻烦，但这位雇佣兵肆意逃离其余的${V.mercenariesTitle}所带来的结果却明显是令人失望的。你最后一次听到这件事的消息是，你的雇佣兵们在返回弧形建筑时发出的一阵低沉的咕哝声和点头声。这件事已经结束了。`;
+				return `尽管${he}给你带来了麻烦，但这位雇佣兵肆意逃离其余的${V.mercenariesTitle}所带来的结果却明显是令人失望的。你最后一次听到这件事的消息是，你的雇佣兵们在返回弧形建筑时发出的一阵低沉的咕哝声和点头声，他们的身体还沾着泥浆和血迹，某些人甚至在裤裆处留有暗红的痕迹。这件事已经结束了。`;
 			} else {
 				return `你的雇佣兵回来告诉你，他们没能找到那个叛徒。可能是${he}成功逃出了他们的追捕范围，或者你那些‘忠诚’的随从之一让${him}逃过了你的审判，但遗憾的是，现在已很难弥补这个问题。不过，除了弧形建筑内的一些轻微抱怨外，很少有人会因为你允许${V.mercenariesTitle}重新夺回他们的一员而责怪你——即使他们未能成功做到这一点。`;
 			}
@@ -114,7 +114,7 @@ App.Events.REAWOL = class REAWOL extends App.Events.BaseEvent {
 				App.Events.addParagraph(frag, r);
 
 				const choices = [];
-				choices.push(new App.Events.Result(`Enslave ${him}`, enslave));
+				choices.push(new App.Events.Result(`奴役 ${him}`, enslave));
 				choices.push(new App.Events.Result(`公开鞭打${him}，然后将${him}逐出生态建筑`, () => flog(true)));
 				App.Events.addResponses(frag, choices);
 
@@ -149,7 +149,7 @@ App.Events.REAWOL = class REAWOL extends App.Events.BaseEvent {
 				cashX(-bountyFee, "event", slave);
 				App.Events.addParagraph(frag, r);
 				const choices = [];
-				choices.push(new App.Events.Result(`Enslave ${him}`, enslave));
+				choices.push(new App.Events.Result(`奴役 ${him}`, enslave));
 				choices.push(new App.Events.Result(`公开鞭打${him}，然后将${him}逐出生态建筑`, () => flog(false)));
 				App.Events.addResponses(frag, choices);
 				return frag;

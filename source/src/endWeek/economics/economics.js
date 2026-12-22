@@ -31,22 +31,22 @@ App.EndWeek.economics = function() {
 	/** @type {Map<string, economicsReport>} */
 	const reportsMap = new Map([
 		["arcologies", {
-			name: "Arcologies",
+			name: "摩天大楼",
 			requirements: true,
 			get report() { return App.EndWeek.neighborsDevelopment(); }
 		}],
 		["management", {
-			name: "Arcology Management",
+			name: "生态建筑管理",
 			requirements: true,
 			get report() { return App.EndWeek.arcManagement(); }
 		}],
 		["societies", {
-			name: "Society Development",
+			name: "社会发展",
 			get requirements() { return V.FSAnnounced > 0; },
 			get report() { return App.EndWeek.FSDevelopments(); }
 		}],
 		["corporation", {
-			name: "Corporation Developments",
+			name: "公司发展",
 			get requirements() { return V.corp.Incorporated === 1; },
 			get report() { return App.EndWeek.corporationDevelopments(); }
 		}],
@@ -56,22 +56,22 @@ App.EndWeek.economics = function() {
 			get report() { return App.Mods.SecExp.authorityReport(); }
 		}],
 		["securityReport", {
-			name: "Security",
+			name: "安保",
 			get requirements() { return V.secExpEnabled > 0; },
 			get report() { return App.Mods.SecExp.securityReport(oldACitizens); }
 		}],
 		["reputation", {
-			name: "Reputation",
+			name: "声望",
 			requirements: true,
 			get report() { return App.EndWeek.reputation(); }
 		}],
 		["business", {
-			name: "Personal Business",
+			name: "个人事务",
 			requirements: true,
 			get report() { return App.EndWeek.personalBusiness(); }
 		}],
 		["personal", {
-			name: "Personal Notes",
+			name: "个人笔记",
 			requirements: true,
 			get report() { return App.EndWeek.personalNotes(); }
 		}],

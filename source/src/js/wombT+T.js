@@ -6,7 +6,7 @@
  * @returns {boolean} true if the fetus can be terminated, false otherwise
  */
 globalThis.canTerminateFetus = (mother, fetus) => {
-	if (mother.womb.indexOf(fetus) === -1) { throw new Error("mother.womb 必须包含胎儿"); }
+	if (mother.womb.indexOf(fetus) === -1) { throw new Error("母亲.子宫 必须包含胎儿"); }
 	return (
 		(
 			fetus.age <= 4 &&
@@ -116,7 +116,7 @@ globalThis.BulkTerminateTool = (mother, fetuses, bulkTerminateDiv, terminatingCo
 		processing.forEach(fetus => {
 			let jDiv = $(`#胎儿-id-${fetus.ID}`);
 			if (jDiv && jDiv.length !== 0) {
-				jDiv.empty().append("Fetus terminated");
+				jDiv.empty().append("胎儿终止");
 			}
 		});
 		// terminate fetuses
@@ -158,7 +158,7 @@ globalThis.transplantFetus = (mother, receptrix, fetuses, dialogInsteadOfPassage
 	cashX(forceNeg(calculateTransplantingCost(fetuses.length)), (receptrix.ID === SID.PC) ? "PCmedical": "slaveSurgery");
 	V.surgeryType = "transplant";
 	if (dialogInsteadOfPassageTraversal) {
-		Dialog.create("Transplant Fetus");
+		Dialog.create("移植胎儿");
 		Dialog.append(App.UI.surrogacy());
 		Dialog.open();
 	} else {
@@ -227,9 +227,9 @@ globalThis.transplantingTool = (
 			dialogInsteadOfPassageTraversal
 		);
 	});
-	let option = options.addOption(`Select a host`, "receptrix");
+	let option = options.addOption(`选择宿主`, "receptrix");
 
-	App.UI.DOM.appendNewElement("h4", transplantDiv, "Slave details");
+	App.UI.DOM.appendNewElement("h4", transplantDiv, "奴隶详情");
 	for (const slave of getSlaves().values()) {
 		if ((mother.ID !== slave.ID && slave.ovaries > 0 || slave.mpreg > 0) &&
 			isSlaveAvailable(slave) && slave.preg >= 0 && slave.preg < slave.pregData.normalBirth / 10 &&
@@ -255,15 +255,15 @@ globalThis.transplantingTool = (
 
 	if (V.PC.vagina !== -1 && mother.ID !== SID.PC && V.PC.preg >= 0 && V.PC.preg < 4 && V.PC.pregType < 8 && V.PC.physicalAge < 70) {
 		if (V.PC.womb.length === 0) { // TODO:@franklygeorge adaptive to the amount of fetuses selected for transplanting
-			App.UI.DOM.appendNewElement("h4", transplantDiv, "Your womb is empty.", ["green"]);
+			App.UI.DOM.appendNewElement("h4", transplantDiv, "你的子宫是空的。", ["green"]);
 		} else if (V.PC.pregType >= 4) { // TODO:@franklygeorge adaptive to the amount of fetuses selected for transplanting
 			App.UI.DOM.appendNewElement("span", transplantDiv, `再往你的子宫里放一个孩子并不可取；你的子宫里已经有 ${num(V.PC.pregType)} 个胎儿了。`, ["red"]);
 		} else { // TODO:@franklygeorge adaptive to the amount of fetuses selected for transplanting
 			App.UI.DOM.appendNewElement("h4", transplantDiv, `你的子宫有足够的空间容纳${(transplantingCount === 1) ? "another child": "more children"}。`, ["yellow"]);
 		}
-		option.addValue("Use your own womb", SID.PC);
+		option.addValue("使用自己的子宫", SID.PC);
 	}
-	option.addValue("Undecided", 0);
+	option.addValue("未决定", 0);
 	transplantDiv.append(options.render());
 
 	// finalize button
@@ -311,11 +311,11 @@ globalThis.transplantingTool = (
 		});
 		let transplantCommitOption = transplantCommitButton.addOption("", "do", {do: false});
 		if (transplantingCount === 1) {
-			transplantCommitOption.addValue(`Transplant fetus into ${(V.receptrix === SID.PC) ? "your womb" : SlaveFullName(getSlave(V.receptrix)) + "'s womb"}`, true);
+			transplantCommitOption.addValue(`将胎儿移植到 ${(V.receptrix === SID.PC) ? "your womb" : SlaveFullName(getSlave(V.receptrix)) + "'s womb"}`, true);
 		} else {
-			transplantCommitOption.addValue(`Transplant ${num(transplantingCount)} fetuses into ${(V.receptrix === SID.PC) ? "your womb" : SlaveFullName(getSlave(V.receptrix)) + "'s womb"}`, true);
+			transplantCommitOption.addValue(`将 ${num(transplantingCount)} 个胎儿移植到 ${(V.receptrix === SID.PC) ? "your womb" : SlaveFullName(getSlave(V.receptrix)) + "'s womb"}`, true);
 		}
-		transplantCommitButton.addComment(`This will cost ${cashFormat(calculateTransplantingCost(transplantingCount))}`);
+		transplantCommitButton.addComment(`这将花费 ${cashFormat(calculateTransplantingCost(transplantingCount))}`);
 		transplantDiv.append(transplantCommitButton.render());
 	}
 };
@@ -388,7 +388,7 @@ globalThis.transplantAndTerminateButtons = function(mother, element, options = {
 					}
 				});
 				terminateButton.addOption("", "do", {do: false})
-					.addValue(`Terminate fetus`, true);
+					.addValue(`终止胎儿`, true);
 				div.append(terminateButton.render());
 			} else {
 				BulkTerminateTool(mother, terminatable, div, terminatable.length, options.callback, options.callbackArgs);
@@ -428,7 +428,7 @@ globalThis.transplantAndTerminateButtons = function(mother, element, options = {
 			}
 		}
 		if (choice.choice !== "close") {
-			buttons.addValue("Close", "close");
+			buttons.addValue("关闭", "close");
 		}
 	}
 	// add buttons to dom

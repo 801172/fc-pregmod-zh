@@ -42,7 +42,7 @@ globalThis.terrainAndTactics = function() {
 
 	// Row summarizing average of each tactic.
 	row = table.insertRow();
-	App.UI.DOM.appendNewElement("td", row, "Strength");
+	App.UI.DOM.appendNewElement("td", row, "兵力");
 	for (const value of tacticTotal.values()) {
 		App.UI.DOM.appendNewElement("td", row, stringy(value));
 	}
@@ -346,7 +346,7 @@ App.Data.SecExp.TerrainAndTactics = new Map([
 			tacChance: 0.25,
 		},
 	}],
-	["international waters", {
+	["国际水域", {
 		"Bait and Bleed": {
 			atkMod: -0.05,
 			defMod: -0.10,
@@ -388,7 +388,7 @@ App.Data.SecExp.TerrainAndTactics = new Map([
 			tacChance: 0.25,
 		},
 	}],
-	["an underwater cave", {
+	["一个水下洞穴", {
 		"Bait and Bleed": {
 			atkMod: -0.05,
 			defMod: -0.05,
@@ -430,7 +430,7 @@ App.Data.SecExp.TerrainAndTactics = new Map([
 			tacChance: -0.25,
 		},
 	}],
-	["a sunken ship", {
+	["一艘沉船", {
 		"Bait and Bleed": {
 			atkMod: 0.30,
 			defMod: 0.30,

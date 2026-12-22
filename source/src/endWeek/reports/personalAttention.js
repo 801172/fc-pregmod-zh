@@ -24,43 +24,43 @@ App.PersonalAttention.slaveReport = function(slave) {
 	if (onBedRest(V.PC, true)) {
 		r.push(`你`);
 		if (pa.objective === "health") {
-			r.push(`wanted to care for`);
+			r.push(`想要照顾`);
 		} else if (pa.objective === "ravish") {
 			r.push(`真的很想在其中满足你的欲望`);
 		} else if (pa.objective === "ravished") {
 			r.push(`真的很想用……来满足你的冲动`);
 		} else if (pa.objective === "torture") {
-			r.push(`wanted to torment`);
+			r.push(`想要折磨`);
 		} else {
-			r.push(`wanted to train`);
+			r.push(`想要训练`);
 		}
 		r.push(App.UI.DOM.makeElement("span", slave.slaveName, ["slave-name"]));
 		r.push(`这周，但你提不起劲。`);
 		App.Events.addNode(el, r, "div", "indent");
 		return el;
-	} else if (["combat training", "spar"].includes(pa.objective) && (!canWalk(V.PC) || !hasAnyArms(V.PC) || !hasAnyArms(slave) || !canWalk(slave) || slave.fetish === Fetish.MINDBROKEN || !canSee(slave))) {
+	} else if (["战斗训练", "spar"].includes(pa.objective) && (!canWalk(V.PC) || !hasAnyArms(V.PC) || !hasAnyArms(slave) || !canWalk(slave) || slave.fetish === Fetish.MINDBROKEN || !canSee(slave))) {
 		r.push(`尽管你很想训练`);
 		r.push(App.UI.DOM.makeElement("span", slave.slaveName, ["slave-name"]));
-		r.push(`this week,`);
+		r.push(`本周，`);
 		if (!canWalk(V.PC)) {
 			r.push(`在你重新振作起来之前，你无法做到。`);
 			if (!hasBothLegs(V.PC) || V.PC.physicalImpairment > 1) {
 				r.push(`既然那永远不会发生，`);
 				r.push(App.UI.DOM.makeElement("span", `你暂时会专注于培养${his}的忠诚度。`, ["yellow"]));
-				pa.objective = "build devotion";
+				pa.objective = "建立奉献";
 			}
 		} else if (!hasAnyArms(V.PC)) {
 			r.push(`没有帮手你做不到，而且那样也就不真的是你在训练 ${him} 了，不是吗？`);
 			r.push(App.UI.DOM.makeElement("span", `${His}的任务已默认转为培养虔诚。`, ["yellow"]));
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 		} else if (!canWalk(slave)) {
 			r.push(`在找到让${him}重新用${his}的双脚站起来的办法之前，你无法做到；`);
 			r.push(App.UI.DOM.makeElement("span", `${his} 分配已默认改为培养虔诚。`, ["yellow"]));
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 		} else {
 			r.push(`${he}无力反抗；`);
 			r.push(App.UI.DOM.makeElement("span", `${his} 分配已默认改为培养虔诚。`, ["yellow"]));
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 		}
 		App.Events.addNode(el, r, "div", "indent");
 		return el;
@@ -68,9 +68,9 @@ App.PersonalAttention.slaveReport = function(slave) {
 		if (pcFrigid) {
 			r.push(`你刚刚没心情去 fucking`);
 			r.push(App.UI.DOM.makeElement("span", slave.slaveName, ["slave-name"]));
-			r.push(`at all lately.`);
+			r.push(`最近一直`);
 			r.push(App.UI.DOM.makeElement("span", `${His}的任务已默认转为培养虔诚。`, ["yellow"]));
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 			App.Events.addNode(el, r, "div", "indent");
 			return el;
 		} else if (!canAchieveErection(V.PC) && V.PC.vagina === -1 && V.PC.clit < 3) {
@@ -79,7 +79,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 			r.push(`当你自己也从中得不到任何快感时，毫无知觉可就不是那么回事了。`);
 			r.push(App.UI.DOM.makeElement("span", `${His}的任务已默认转为培养虔诚`, ["yellow"]));
 			r.push(`为了更好地让${him}为将来的性交做准备。`);
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 			App.Events.addNode(el, r, "div", "indent");
 			return el;
 		} else if (!canDoVaginal(slave) && !canDoAnal(slave)) {
@@ -87,7 +87,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 			r.push(`被完全锁在贞操装置中，没有任何可供频繁性交的孔洞。`);
 			r.push(App.UI.DOM.makeElement("span", `${His}的任务已默认转为培养虔诚`, ["yellow"]));
 			r.push(`直到你决定如何处置${him}。`);
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 			App.Events.addNode(el, r, "div", "indent");
 			return el;
 		}
@@ -95,9 +95,9 @@ App.PersonalAttention.slaveReport = function(slave) {
 		if (pcFrigid) {
 			r.push(`你就是不想与`);
 			r.push(App.UI.DOM.makeElement("span", slave.slaveName, ["slave-name"]));
-			r.push(`right now.`);
+			r.push(`现在。`);
 			r.push(App.UI.DOM.makeElement("span", `${His}的任务已默认转为培养虔诚。`, ["yellow"]));
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 			App.Events.addNode(el, r, "div", "indent");
 		} else if (!canPenetrate(slave)) {
 			r.push(`你发现当……时很难被干`);
@@ -109,7 +109,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 			}
 			r.push(App.UI.DOM.makeElement("span", `${His}的任务已默认转为培养虔诚`, ["yellow"]));
 			r.push(`直到你想好怎么处理${him}为止。`);
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 			App.Events.addNode(el, r, "div", "indent");
 			return el;
 		}
@@ -132,22 +132,22 @@ App.PersonalAttention.slaveReport = function(slave) {
 	const pcHorny = isPlayerLusting();
 	const nymphoMod = pcHorny ? .75 : 1;
 	if (pa.objective === "health") {
-		r.push(App.UI.DOM.makeElement("span", `You care for`, ["bold"]));
+		r.push(App.UI.DOM.makeElement("span", `你照料`, ["bold"]));
 	} else if (pa.objective === "spar") {
-		r.push(App.UI.DOM.makeElement("span", `You train with`, ["bold"]));
+		r.push(App.UI.DOM.makeElement("span", `你与……一起训练`, ["bold"]));
 	} else if (pa.objective === "torture") {
 		if (isAmputee(slave)) {
-			r.push(`You strap down and`);
+			r.push(`你系上安全带，`);
 		} else if (hasBothArms(slave)) {
-			r.push(`You chain up and`);
+			r.push(`你戴上手铐，`);
 		} else {
 			r.push(`你紧紧捆绑并`);
 		}
-		r.push(App.UI.DOM.makeElement("span", `brutally torment`, ["bold"]));
+		r.push(App.UI.DOM.makeElement("span", `残酷折磨`, ["bold"]));
 	} else if (pa.objective === "ravish" || pa.objective === "ravished") {
 		r.push(App.UI.DOM.makeElement("span", `每当你的欲望达到顶峰，你便趁机`, ["bold"]));
 	} else {
-		r.push(App.UI.DOM.makeElement("span", `You train`, ["bold"]));
+		r.push(App.UI.DOM.makeElement("span", `你训练`, ["bold"]));
 	}
 	r.push(App.UI.DOM.makeElement("span", slave.slaveName, ["slave-name"]));
 	if (pa.objective === "ravish" || pa.objective === "ravished") {
@@ -233,12 +233,12 @@ App.PersonalAttention.slaveReport = function(slave) {
 				r.push(App.UI.DOM.makeElement("span", `培养${his}对你的忠诚`, ["devotion", "inc"]));
 				r.push(`通过满足${his}被支配的欲望。已经对${himself}露出微笑，${he}换上了束缚装备，`);
 				if (canSee(slave)) {
-					r.push(`blinds ${him},`);
+					r.push(`窗帘 ${him},`);
 				} else {
-					r.push(`covers ${his} face,`);
+					r.push(`遮住${his}的脸，`);
 				}
 				if (hasAnyArms(slave)) {
-					r.push(`迫使 ${his} ${(hasBothArms(slave)) ? `arms` : `arm`} behind ${his} back,`);
+					r.push(`迫使 ${his} ${(hasBothArms(slave)) ? `arms` : `arm`} 后面 ${his} 返回，`);
 				}
 				if (slave.vagina <= 0 && slave.anus <= 0) {
 					r.push(`and`);
@@ -269,9 +269,9 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else {
 					r.push(`只要在合理范围内且不留下明显痕迹就行；毕竟你还要维护自己的名声。`);
 				}
-				r.push(`Already smiling, ${he}`);
+				r.push(`已经微笑着，${he}`);
 				if (hasAnyArms(slave)) {
-					r.push(`pushes you down`);
+					r.push(`把你压下去`);
 				} else {
 					r.push(`把你压在${his}身下`);
 				}
@@ -282,19 +282,19 @@ App.PersonalAttention.slaveReport = function(slave) {
 				r.push(App.UI.DOM.makeElement("span", `培养${his}对你的忠诚`, ["devotion", "inc"]));
 				r.push(`通过纵容${him}。你允许${him}在${his}的空闲时间里跟随你。${He}被允许作为你的私人精液接收器。如果你使用其他奴隶，你通常`);
 				if (canPenetrate(V.PC)) {
-					r.push(`pull out`);
+					r.push(`拔出`);
 				} else if (V.PC.clit >= 3) {
 					r.push(`将${him}置于你的尿道下方`);
 				} else if (V.PC.dick === 0) {
-					r.push(`substitute ${him} in`);
+					r.push(`将 ${him} 代入`);
 				} else {
 					r.push(`redirect`);
 				}
 				r.push(`并给${his}带着笑意的脸来一次颜射。当你改在另一个奴隶体内射精时，${slave.slaveName}无论如何都允许得到你的精液，不管那需要另一个奴隶把它吐进${his}的嘴里，还是${slave.slaveName}从另一个奴隶的阴道或直肠里吸出来。无论哪种方式，${he}`);
 				if (hasAnyArms(slave)) {
-					r.push(`rubs ${his} stomach`);
+					r.push(`揉 ${his} 的肚子`);
 				} else {
-					r.push(`licks ${his} lips`);
+					r.push(`舔 ${his} 的嘴唇`);
 				}
 				r.push(`在${he}将它咽下后，开心地。`);
 				if (V.PC.dick > 0 || V.PC.clit >= 3) {
@@ -317,7 +317,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else if (V.PC.boobs >= 300) {
 					r.push(`由于 ${slave.slaveName} 喜欢胸部，所以你`);
 					r.push(App.UI.DOM.makeElement("span", `培养${his}对你的忠诚`, ["devotion", "inc"]));
-					r.push(`by indulging ${him}.`);
+					r.push(`通过纵容 ${him}。`);
 					if (hasAnyArms(slave)) {
 						r.push(`你打赌${him} ${he}不可能一整天都把${his} ${hasBothArms(slave) ? "hands" : "hand"}放在你的乳房上，始终不取下${hasBothArms(slave) ? "them" : "it"}，${he}兴致勃勃地接受了这个挑战。无论你是在处理事务、操弄另一个奴隶，还是只是享用一顿饭，${he}都会在那里玩弄你的胸口，仿佛如果${he}赢了，${he}就能获得${V.PC.lactation > 0 ? "drinking your milk" : "sucking on your nipples"}的特权。`);
 					} else if (V.PC.belly >= 1500 || onBedRest(V.PC)) {
@@ -354,7 +354,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else {
 					r.push(App.UI.DOM.makeElement("span", `培养${his}对你的忠诚`, ["devotion", "inc"]));
 					r.push(`通过纵容${him}。你`);
-					if (isItemAccessible.entry("a small empathy belly", "bellyAccessory") && slave.weight < 130) {
+					if (isItemAccessible.entry("一个小小的共情肚子", "bellyAccessory") && slave.weight < 130) {
 						r.push(`给${him}绑上巨大的同情肚，然后`);
 					} else {
 						r.push(`在${his}腰间绑个枕头，给${him}一件超大号衬衫，然后`);
@@ -383,7 +383,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 						if (V.PC.dick !== 0) {
 							r.push(`dick`);
 						} else if (V.PC.clit >= 3) {
-							r.push(`phallic clit`);
+							r.push(`阴茎状的阴蒂`);
 						} else if (V.PC.vagina >= 0) {
 							r.push(`pussy`);
 						} else {
@@ -392,7 +392,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 						r.push(`在拥挤的公共生态建筑电梯里，一边${he}一边操${him}的嘴`);
 					}
 					if (hasAnyArms(slave)) {
-						r.push(`masturbates fervently.`);
+						r.push(`激烈地自慰。`);
 					} else {
 						r.push(`试图 ${his} 最努力地自慰。`);
 					}
@@ -453,17 +453,17 @@ App.PersonalAttention.slaveReport = function(slave) {
 				r.push(`你还没有决定是否要取用 ${slave.slaveName} 的肛门，所以你有 ${him}`);
 				if (slave.rules.release.master) {
 					if (V.PC.dick > 0 || V.PC.clit >= 3) {
-						r.push(`suck you off`);
+						r.push(`吸你`);
 					} else if (V.PC.vagina >= 0) {
-						r.push(`eat you out`);
+						r.push(`请你吃饭`);
 					} else {
-						r.push(`massage your crotch`);
+						r.push(`按摩你的大腿根`);
 					}
 					r.push(`并允许${him}在${he}做事时与${himself}玩耍。你抚摸着${his}的头发，`);
 					if (slave.boobs >= 300) {
 						r.push(`玩弄 ${his} 的乳房,`);
 					} else {
-						r.push(`rub ${his} chest,`);
+						r.push(`揉${his}胸部，`);
 					}
 					r.push(`并且通常一边溺爱${him}，一边让${he}用嘴服侍你。${He}已经习惯了奴隶生活，所以这种温情的体验对${him}来说很新鲜，而${he}则`);
 					r.push(App.UI.DOM.makeElement("span", `被这份情意所触动。`, ["devotion", "inc"]));
@@ -475,17 +475,17 @@ App.PersonalAttention.slaveReport = function(slave) {
 					}
 				} else {
 					if (V.PC.dick > 0 || V.PC.clit >= 3) {
-						r.push(`jerk you off`);
+						r.push(`手淫你`);
 					} else if (V.PC.vagina >= 0) {
 						r.push(`玩弄你的阴道`);
 					} else {
-						r.push(`explore your crotch`);
+						r.push(`探索你的大腿根`);
 					}
 					r.push(`并允许${him}在${he}做事时与${himself}玩耍。你抚摸着${his}的头发，`);
 					if (slave.boobs >= 300) {
 						r.push(`玩弄 ${his} 的乳房,`);
 					} else {
-						r.push(`rub ${his} chest,`);
+						r.push(`揉${his}胸部，`);
 					}
 					r.push(`并百般宠爱 ${him}，同时让 ${he} 服侍你。${He} 习惯了奴隶生活，所以这种关爱的体验对 ${him} 来说很新奇，而 ${he} 则`);
 					r.push(App.UI.DOM.makeElement("span", `被这份情意所触动。`, ["devotion", "inc"]));
@@ -512,13 +512,13 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else {
 					r.push(`nipples`);
 				}
-				r.push(`while ${he}`);
+				r.push(`同时${he}`);
 				if (V.PC.dick > 0 || V.PC.clit >= 3) {
-					r.push(`sucks you off,`);
+					r.push(`吸你，`);
 				} else if (V.PC.vagina >= 0) {
-					r.push(`eats you out,`);
+					r.push(`请你吃饭，`);
 				} else {
-					r.push(`rubs your crotch,`);
+					r.push(`揉你的大腿根，`);
 				}
 				r.push(`在你引导下，${him}达到呻吟的高潮。`);
 				if (V.PC.clit >= 3) {
@@ -550,8 +550,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 			}
 			if (V.PC.skill.slaving >= 100) {
 				r.push(`你的`);
-				r.push(App.UI.DOM.makeElement("span", `slave training experience`, ["skill", "player"]));
-				r.push(`allows you to`);
+				r.push(App.UI.DOM.makeElement("span", `奴隶训练经验`, ["skill", "player"]));
+				r.push(`允许你`);
 				r.push(App.UI.DOM.makeElement("span", `使${him}屈从于你的意志`, ["devotion", "inc"]));
 				r.push(`更快地而不引起抵抗。`);
 				slave.devotion += 1;
@@ -598,7 +598,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 				}
 				if (slave.health.tired > 10) {
 					r.push(`在${he}熟睡时，你注视着${him}，确保${he}得到`);
-					r.push(App.UI.DOM.makeElement("span", `some undisturbed rest,`, ["health", "inc"]));
+					r.push(App.UI.DOM.makeElement("span", `一段不受打扰的休息，`, ["health", "inc"]));
 					r.push(`即使你一边看着 ${his} 赤裸的身体一边自慰。`);
 					slave.health.tired = Math.clamp(slave.health.tired - 5, 0, 1000);
 				}
@@ -647,24 +647,24 @@ App.PersonalAttention.slaveReport = function(slave) {
 				coloredText.push(`${his} 的训练任务已默认设为`);
 				if (App.Data.misc.paraphiliaList.includes(slave.sexualFlaw) && slave.sexualFlaw !== SexualFlaw.NONE) {
 					if (slave.devotion <= 20 && slave.trust >= -20) {
-						coloredText.push(`breaking ${his} will.`);
-						pa.objective = "break will";
+						coloredText.push(`打破 ${his} 将会。`);
+						pa.objective = "打破意志";
 					} else {
-						coloredText.push(`fostering devotion.`);
-						pa.objective = "build devotion";
+						coloredText.push(`培养虔诚。`);
+						pa.objective = "建立奉献";
 					}
 				} else {
 					coloredText.push(`正在减轻${his}的性缺陷。`);
-					pa.objective = "soften sexual flaw";
+					pa.objective = "缓解性缺陷";
 				}
 				r.push(App.UI.DOM.makeElement("span", coloredText.join(" "), ["noteworthy"]));
 			} else {
 				if (slave.behavioralFlaw === BehavioralFlaw.ARROGANT) {
 					r.push(`${slave.slaveName}认为${he}比所有人都优秀。${He}对${himself}有如此高的评价并非毫无根据；否则你也不会`);
 					if (pcHorny) {
-						r.push(`masturbating to the sight of`);
+						r.push(`对着`);
 					} else {
-						r.push(`bothering with`);
+						r.push(`费心于`);
 					}
 					r.push(`${him}.`);
 					if (pcHorny) {
@@ -803,11 +803,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 						slave.fetishKnown = 1;
 					} else if (slave.fetish === Fetish.MASOCHIST) {
 						r.push(`当你给予${him}个人纠正时，你偶然发现`);
-						r.push(App.UI.DOM.makeElement("span", `${he} likes pain!`, ["pink"]));
+						r.push(App.UI.DOM.makeElement("span", `${he}喜欢疼痛！`, ["pink"]));
 						slave.fetishKnown = 1;
 					} else if (slave.fetish === Fetish.HUMILIATION) {
 						r.push(`当你在公共场合给予${him}个人关注时，你偶然发现`);
-						r.push(App.UI.DOM.makeElement("span", `${he} likes humiliation!`, ["pink"]));
+						r.push(App.UI.DOM.makeElement("span", `${he}喜欢羞辱！`, ["pink"]));
 						slave.fetishKnown = 1;
 					}
 				}
@@ -820,15 +820,15 @@ App.PersonalAttention.slaveReport = function(slave) {
 							coloredText.push(`缓解你的性紧张。`);
 							pa.objective = "ravish";
 						} else if (slave.devotion <= 20 && slave.trust >= -20) {
-							coloredText.push(`breaking ${his} will.`);
-							pa.objective = "break will";
+							coloredText.push(`打破 ${his} 将会。`);
+							pa.objective = "打破意志";
 						} else {
-							coloredText.push(`fostering devotion.`);
-							pa.objective = "build devotion";
+							coloredText.push(`培养虔诚。`);
+							pa.objective = "建立奉献";
 						}
 					} else {
 						coloredText.push(`正在减轻${his}的性缺陷。`);
-						pa.objective = "soften sexual flaw";
+						pa.objective = "缓解性缺陷";
 					}
 					r.push(App.UI.DOM.makeElement("span", coloredText.join(" "), ["noteworthy"]));
 				}
@@ -844,22 +844,22 @@ App.PersonalAttention.slaveReport = function(slave) {
 						coloredText.push(`缓解你的性紧张。`);
 						pa.objective = "ravish";
 					} else if (slave.devotion <= 20 && slave.trust >= -20) {
-						coloredText.push(`breaking ${his} will.`);
-						pa.objective = "break will";
+						coloredText.push(`打破 ${his} 将会。`);
+						pa.objective = "打破意志";
 					} else {
-						coloredText.push(`fostering devotion.`);
-						pa.objective = "build devotion";
+						coloredText.push(`培养虔诚。`);
+						pa.objective = "建立奉献";
 					}
 				} else {
 					coloredText.push(`正在减轻${his}的行为缺陷。`);
-					pa.objective = "soften behavioral flaw";
+					pa.objective = "缓和行为缺陷";
 				}
 				r.push(App.UI.DOM.makeElement("span", coloredText.join(" "), ["noteworthy"]));
 			} else {
 				r.push(`${slave.slaveName}`);
 				switch (slave.sexualFlaw) {
 					case SexualFlaw.HATESORAL:
-						r.push(`有很强的咽反射。虽然训练${him}消除它会更简单，但你还是尽力训练${him}安全地承受粗暴的口交，同时不失去强迫奴隶吞下阳具的乐趣——比如挣扎、干呕和眼泪。`);
+						r.push(`有极强的喉部反射。尽管训练${him}将其彻底消除会更加简单，但你仍竭尽全力训练${him}在承受粗暴的面部性交时，仍能保留那种强迫奴隶吞咽阳具的快感——比如奴隶的挣扎、剧烈的干呕、口水和眼泪混合在一起的狼狈模样，以及他们被羞辱至极时的惨叫与抽搐。`);
 						if (pcHorny) {
 							r.push(`你的性欲经常<span class="stat drop">碍事，</span>迫使你停止在${his}的脸上摩擦，并让自己重新控制住自己。`);
 							seX(slave, "oral", V.PC, "penetrative", 10);
@@ -887,7 +887,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 							r.push(`不喜欢被肛交。虽然训练${him}改掉这个习惯会更简单，但你尽最大努力训练${him}能够安全地接受粗暴的肛交，同时保留肛交强奸的乐趣，比如挣扎、哀叫和流泪。`);
 							r.push(VCheck.Anal(slave, 10));
 						} else {
-							r.push(`不会把阴茎塞进${his}嘴里。虽然训练${him}改掉这一点会更简单，但你尽力训练${him}安全地承受粗暴的口交，同时不失去强迫奴隶吞下阴茎的乐趣，比如挣扎、干呕和眼泪。`);
+							r.push(`不会将阴茎插入${his}的口中。虽然训练${him}改掉这个习惯会更简单，但你努力训练${him}在承受粗暴的口交时保持安全，同时不失去强迫奴隶吞咽阴茎时的乐趣，比如挣扎、喉咙发出的干呕声、口水与泪水混合的滑腻感，以及那副被强迫吞咽时扭曲的痛苦表情。`);
 							seX(slave, "oral", V.PC, "penetrative", 10);
 						}
 						if (pcHorny) {
@@ -932,9 +932,9 @@ App.PersonalAttention.slaveReport = function(slave) {
 						if (pcHorny) {
 							r.push(`ram`);
 							if (V.PC.dick > 0) {
-								r.push(`your cock`);
+								r.push(`你的阴茎`);
 							} else if (V.PC.clit >= 3) {
-								r.push(`your clit`);
+								r.push(`你的阴蒂`);
 							} else {
 								r.push(`a dildo`);
 							}
@@ -950,11 +950,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 						} else {
 							r.push(`尽力训练${him}无论${his}伴侣的禀赋如何都能表现良好，目标是达成一种微妙的平衡，让${him}能与任何人获得高潮，同时允许${him}保留甚至增强${his}对大屌的欲望。你只允许${him}在${he}配合得很好时才获得释放`);
 							if (V.PC.dick > 3) {
-								r.push(`your thick cock`);
+								r.push(`你粗壮的阴茎`);
 							} else if (V.PC.clit >= 5) {
-								r.push(`your fat clit`);
+								r.push(`你的肥唇`);
 							} else {
-								r.push(`a fat dildo`);
+								r.push(`一个肥大的 dildo`);
 							}
 							if (slave.vagina > 0 && canDoVaginal(slave)) {
 								r.push(`嵌入到${his}阴道中。`);
@@ -963,13 +963,13 @@ App.PersonalAttention.slaveReport = function(slave) {
 								r.push(`塞在${his}的屁股里。`);
 								r.push(VCheck.Anal(slave, 10));
 							} else {
-								r.push(`down ${his} 喉咙。`);
+								r.push(`向下 ${his} 喉咙。`);
 								seX(slave, "oral", V.PC, "penetrative", 10);
 							}
 						}
 						break;
 					case SexualFlaw.SHAMEFAST:
-						r.push(`is shamefast. You`);
+						r.push(`感到羞耻。你`);
 						if (pcHorny) {
 							r.push(`干脆在${his}还穿着衣服时操${him}，等到${he}让${his}放松警惕时偷看${he}藏着什么。这引发的羞窘尖叫，加上你汹涌的性欲，只会助长你的本能冲动。${He}也许还没意识到，但${he}正在<span class="stat gain">稳步学习</span>如何用${his}身体来挑逗和唤起观看者，即使${he}并非有意如此。`);
 							SimpleSexAct.Player(slave, 15);
@@ -991,7 +991,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 						}
 						break;
 					case SexualFlaw.REPRESSED:
-						r.push(`is repressed.`);
+						r.push(`被压抑了。`);
 						if (pcHorny) {
 							r.push(`幸运的是，打破这种习惯的最好方法，就是尽可能多地通过<span class="stat gain">操弄来教会${him}性的欢愉。</span> ${He}自然而然地开始把${himself}视为一个扭曲、变态的人，但你正好借此机会提醒${him}，只要${he}接受这就是${he}的本性，事情会有多么刺激有趣。`);
 							slave.training += 5;
@@ -1018,11 +1018,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 							coloredText.push(`缓解你的性紧张。`);
 							pa.objective = "ravish";
 						} else if (slave.devotion <= 20 && slave.trust >= -20) {
-							coloredText.push(`breaking ${his} will.`);
-							pa.objective = "break will";
+							coloredText.push(`打破 ${his} 将会。`);
+							pa.objective = "打破意志";
 						} else {
-							coloredText.push(`fostering devotion.`);
-							pa.objective = "build devotion";
+							coloredText.push(`培养虔诚。`);
+							pa.objective = "建立奉献";
 						}
 						r.push(App.UI.DOM.makeElement("span", coloredText.join(" "), ["noteworthy"]));
 						break;
@@ -1055,11 +1055,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 						slave.fetishKnown = 1;
 					} else if (slave.fetish === Fetish.MASOCHIST) {
 						r.push(`当你给予${him}个人纠正时，你偶然发现`);
-						r.push(App.UI.DOM.makeElement("span", `${he} likes pain!`, ["pink"]));
+						r.push(App.UI.DOM.makeElement("span", `${he}喜欢疼痛！`, ["pink"]));
 						slave.fetishKnown = 1;
 					} else if (slave.fetish === Fetish.HUMILIATION) {
 						r.push(`当你在公共场合给予${him}个人关注时，你偶然发现`);
-						r.push(App.UI.DOM.makeElement("span", `${he} likes humiliation!`, ["pink"]));
+						r.push(App.UI.DOM.makeElement("span", `${he}喜欢羞辱！`, ["pink"]));
 						slave.fetishKnown = 1;
 					}
 				}
@@ -1072,15 +1072,15 @@ App.PersonalAttention.slaveReport = function(slave) {
 							coloredText.push(`缓解你的性紧张。`);
 							pa.objective = "ravish";
 						} else if (slave.devotion <= 20 && slave.trust >= -20) {
-							coloredText.push(`breaking ${his} will.`);
-							pa.objective = "break will";
+							coloredText.push(`打破 ${his} 将会。`);
+							pa.objective = "打破意志";
 						} else {
-							coloredText.push(`fostering devotion.`);
-							pa.objective = "build devotion";
+							coloredText.push(`培养虔诚。`);
+							pa.objective = "建立奉献";
 						}
 					} else {
 						coloredText.push(`正在减轻${his}的行为缺陷。`);
-						pa.objective = "soften behavioral flaw";
+						pa.objective = "缓和行为缺陷";
 					}
 					r.push(App.UI.DOM.makeElement("span", coloredText.join(" "), ["noteworthy"]));
 				}
@@ -1142,17 +1142,17 @@ App.PersonalAttention.slaveReport = function(slave) {
 				r.push(`${His}的愚蠢让${him}缓慢地吸收${his}的课程。`);
 			}
 			if (V.PC.visualAge <= 12 && V.PC.visualAge < V.minimumSlaveAge && !acceptsUnderage(slave)) {
-				r.push(`${He} is visibly`);
-				r.push(App.UI.DOM.makeElement("span", `uncomfortable`, ["devotion", "dec"]));
+				r.push(`${He} 明显`);
+				r.push(App.UI.DOM.makeElement("span", `不舒服`, ["devotion", "dec"]));
 				r.push(`被未成年的${girlP}教授性技巧。`);
 				slave.devotion -= 2;
 			}
 			if (slave.skill.oral <= 10) {
 				r.push(`由于${he}口技生疏，你先从${his}的嘴开始。${He}`);
 				if (V.PC.dick !== 0) {
-					r.push(`sucks your dick,`);
+					r.push(`吸你的 dick,`);
 				} else {
-					r.push(`eats you out,`);
+					r.push(`请你吃饭，`);
 				}
 				r.push(`当然，但${his}训练比那更有创意。你给${him}`);
 				if (canTaste(slave)) {
@@ -1186,11 +1186,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else {
 					r.push(`cock`);
 				}
-				r.push(`as training tools. ${He} becomes expert enough that ${he} 能在你完全不抽插、对方也不骑乘的情况下让你高潮 ${him}; ${he} just flexes ${his} muscles enough to`);
+				r.push(`作为训练工具。${He}变得足够熟练以至于${he} 能在你完全不抽插、对方也不骑乘的情况下让你高潮 ${him}; ${he}只是随意展示${his}肌肉足以`);
 				if (V.PC.dick === 0) {
 					r.push(`将假阴茎磨蹭回你的阴道。`);
 				} else {
-					r.push(`stimulate you.`);
+					r.push(`刺激你。`);
 				}
 				r.push(App.UI.DOM.makeElement("span", `${His} 阴道技能已提升。`, "lime"));
 				r.push(slaveSkillIncrease('vaginal', slave, trainingEfficiency));
@@ -1201,11 +1201,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else {
 					r.push(`cock`);
 				}
-				r.push(`as training tools. ${He} becomes expert enough that ${he} 能在你完全不抽插、对方也不骑乘的情况下让你高潮 ${him}; ${he} just flexes ${his} muscles enough to`);
+				r.push(`作为训练工具。${He}变得足够熟练以至于${he} 能在你完全不抽插、对方也不骑乘的情况下让你高潮 ${him}; ${he}只是随意展示${his}肌肉足以`);
 				if (V.PC.dick === 0) {
 					r.push(`挤压那根假阳具。`);
 				} else {
-					r.push(`stimulate you.`);
+					r.push(`刺激你。`);
 				}
 				r.push(App.UI.DOM.makeElement("span", `${His} 的肛交技巧已提升。`, "lime"));
 				r.push(slaveSkillIncrease('anal', slave, trainingEfficiency));
@@ -1231,9 +1231,9 @@ App.PersonalAttention.slaveReport = function(slave) {
 				if (slave.vagina === 0 && !canDoVaginal(slave)) {
 					r.push(`戴着贞操锁，还是个处女，`);
 				} else if (slave.vagina === 0) {
-					r.push(`and a virgin,`);
+					r.push(`和一个处女,`);
 				} else {
-					r.push(`and in chastity,`);
+					r.push(`并且保持贞洁，`);
 				}
 				r.push(`你向${him}解释了性爱的基本知识。`);
 				r.push(App.UI.DOM.makeElement("span", `${His} 阴道技能已提升。`, "lime"));
@@ -1243,7 +1243,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 				if (slave.anus === 0 && !canDoAnal(slave)) {
 					r.push(`处女肛门，且保持贞洁，`);
 				} else if (slave.anus === 0) {
-					r.push(`and an anal virgin,`);
+					r.push(`并且是处女，`);
 				} else {
 					r.push(`以及在肛门贞洁状态下，`);
 				}
@@ -1265,7 +1265,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 			} else if (slave.skill.oral < 100) {
 				r.push(`${He} 已经是个熟练的口交妓女，但 ${his} 的技能还可以进一步打磨。你训练 ${him} 学习`);
 				if (V.seePee === 1) {
-					r.push(`urine play,`);
+					r.push(`尿液游戏，`);
 				}
 				r.push(`按摩、宠物扮演、针刺游戏以及许多其他小众技巧。你还提升了${his}的口交耐力，使${him}能够长时间深喉。`);
 				r.push(App.UI.DOM.makeElement("span", `${His}的口交技巧有所提高。`, "lime"));
@@ -1273,7 +1273,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 			} else if (slave.skill.vaginal < 100 && slave.vagina > 0 && canDoVaginal(slave)) {
 				r.push(`${He} 已经是个熟练的阴道妓女，但 ${his} 的技能还可以进一步打磨。你训练 ${him} 学习`);
 				if (V.seePee === 1) {
-					r.push(`urine play,`);
+					r.push(`尿液游戏，`);
 				}
 				r.push(`按摩、宠物游戏、针灸游戏以及许多其他小众技能。你还会与 ${him} 一起制定一套个人的阴道肌肉锻炼方案。这将使 ${him} 能够用 ${his} 练习过的阴道壁来挤压和按摩阴茎。`);
 				r.push(App.UI.DOM.makeElement("span", `${His} 阴道技能已提升。`, "lime"));
@@ -1281,7 +1281,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 			} else if (slave.skill.anal < 100 && slave.anus > 0 && canDoAnal(slave)) {
 				r.push(`${He} 已经是个熟练的肛交奴婢，但 ${his} 的技能还可以进一步打磨。你训练 ${him} 学习`);
 				if (V.seePee === 1) {
-					r.push(`urine play,`);
+					r.push(`尿液游戏，`);
 				}
 				r.push(`按摩、宠物玩、针灸玩以及其他许多小众技能。你还会扩展${his}对性爱姿势的知识。${He}学会让${himself}踮起脚尖，以挑战在没有支撑的情况下进行站立式肛交。`);
 				r.push(App.UI.DOM.makeElement("span", `${His}的性技巧有所提高。`, "lime"));
@@ -1315,9 +1315,9 @@ App.PersonalAttention.slaveReport = function(slave) {
 				if (slave.vagina === 0 && !canDoVaginal(slave)) {
 					r.push(`保持着贞洁，而且还是处女，`);
 				} else if (slave.vagina === 0) {
-					r.push(`and still a virgin,`);
+					r.push(`并且仍是处女，`);
 				} else {
-					r.push(`and is in chastity,`);
+					r.push(`并且保持贞洁，`);
 				}
 				r.push(`你花时间教${him}各种性交体位，以及将来如何充分发挥${his}的阴道的潜力。你让${him}整周锻炼${his}的凯格尔肌，为${him}将来做好准备。`);
 				r.push(App.UI.DOM.makeElement("span", `${His} 阴道技能已提升，`, "lime"));
@@ -1354,11 +1354,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else if (slave.vagina === 0) {
 					r.push(`尽管仍是处女，`);
 				} else {
-					r.push(`despite ${his} chastity,`);
+					r.push(`尽管${his}贞洁，`);
 				}
 				r.push(`但缺乏实践经验。你训练${him}的基础`);
 				if (V.seePee === 1) {
-					r.push(`urine play,`);
+					r.push(`尿液游戏，`);
 				}
 				r.push(`按摩、宠物游戏、针灸游戏，以及许多其他小众技能。你还与${him}一起制定了一套阴道肌肉锻炼的个人计划。这将使${him}能够用${his}经过训练的阴道壁挤压和按摩阴茎。你花时间扩展了${his}对性爱姿势的知识。`);
 				r.push(App.UI.DOM.makeElement("span", `${His} 阴道技能已提升，`, "lime"));
@@ -1375,7 +1375,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 				}
 				r.push(`但缺乏实践经验。你训练${him}的基础`);
 				if (V.seePee === 1) {
-					r.push(`urine play,`);
+					r.push(`尿液游戏，`);
 				}
 				r.push(`按摩、宠物玩、针灸玩以及其他许多小众技能。你还会扩展${his}对性爱姿势的知识。${He}学会让${himself}踮起脚尖，以挑战在没有支撑的情况下进行站立式肛交。`);
 				r.push(App.UI.DOM.makeElement("span", `${His} 操纵技巧已提升，`, "lime"));
@@ -1399,7 +1399,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 					r.push(`slave;`);
 				}
 				r.push(App.UI.DOM.makeElement("span", `${his} 分配已默认改为培养虔诚。`, ["yellow"]));
-				pa.objective = "build devotion";
+				pa.objective = "建立奉献";
 			}
 			currentSlaveValue = 0.1;
 			slave.training = 0;
@@ -1433,39 +1433,39 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (nymphoMod < 1) {
 				r.push(`像这样的活动绝对得裸着进行，而${his}的景象`);
 				if (slave.weight > 160) {
-					r.push(`rippling flesh`);
+					r.push(`起伏的肉体`);
 				} else if (slave.weight > 95) {
-					r.push(`soft body`);
+					r.push(`柔软的身体`);
 				} else if (slave.muscles > 95) {
-					r.push(`ripped body`);
+					r.push(`撕裂的身体`);
 				} else if (slave.muscles > 30) {
-					r.push(`muscular body`);
+					r.push(`肌肉发达的身体`);
 				} else if (slave.muscles > 5) {
-					r.push(`toned body`);
+					r.push(`线条分明的身体`);
 				} else if (slave.weight > 30) {
-					r.push(`soft body`);
+					r.push(`柔软的身体`);
 				} else {
-					r.push(`lithe body`);
+					r.push(`柔韧的身体`);
 				}
 				if (slave.weight > 160) {
-					r.push(`bouncing around`);
+					r.push(`蹦蹦跳跳`);
 				} else {
-					r.push(`in motion`);
+					r.push(`处于运动中`);
 				}
 				r.push(`正是你的性欲所渴望的。它确实会削弱你的教学，但当课程以`);
 				if (canDoVaginal(slave) && slave.vagina > 0 && (canPenetrate(V.PC) || V.PC.vagina >= 0)) {
 					if (canPenetrate(V.PC)) {
-						r.push(`some sweaty sex.`);
+						r.push(`一些出汗的性行为。`);
 						seX(slave, "vaginal", V.PC, "penetrative");
 						tryKnockMeUp(slave, 5, 0, V.PC);
 					} else {
-						r.push(`some sweaty tribbing.`);
+						r.push(`一些出汗的摩擦。`);
 						seX(slave, "vaginal", V.PC, "vaginal");
 						tryKnockMeUp(slave, 3, 0, V.PC);
 						tryKnockMeUp(V.PC, 3, 0, slave);
 					}
 				} else if (canDoAnal(slave) && slave.anus > 0 && canPenetrate(V.PC)) {
-					r.push(`some sweaty anal.`);
+					r.push(`一些汗湿的肛门。`);
 					seX(slave, "anal", V.PC, "penetrative");
 					tryKnockMeUp(slave, 5, 1, V.PC);
 				} else if ((V.policies.sexualOpenness === 1 || slave.toyHole === ToyHole.DICK) && (V.PC.dick > 0 || V.PC.vagina >= 0) && ((slave.dick > 0 && slave.chastityPenis === 0) || canDoVaginal(slave)) && V.PC.belly + slave.belly < 5000) {
@@ -1509,7 +1509,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 					r.push(`${He}已经学会了你所能教${him}的一切，但你们俩通过对练也许还能发现更多战斗心得。`);
 				}
 				r.push(App.UI.DOM.makeElement("span", `${His}的任务已默认转为培养虔诚。`, ["yellow"]));
-				pa.objective = "build devotion";
+				pa.objective = "建立奉献";
 			}
 			currentSlaveValue = 0.1;
 			slave.training = 0;
@@ -1518,49 +1518,49 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (nymphoMod < 1) {
 				r.push(`你赤身裸体地对练，好尽情欣赏 ${his} 的身姿。`);
 				if (slave.weight > 160) {
-					r.push(`rippling flesh`);
+					r.push(`起伏的肉体`);
 				} else if (slave.weight > 95) {
-					r.push(`soft body`);
+					r.push(`柔软的身体`);
 				} else if (slave.muscles > 95) {
-					r.push(`ripped body`);
+					r.push(`撕裂的身体`);
 				} else if (slave.muscles > 30) {
-					r.push(`muscular body`);
+					r.push(`肌肉发达的身体`);
 				} else if (slave.muscles > 5) {
-					r.push(`toned body`);
+					r.push(`线条分明的身体`);
 				} else if (slave.weight > 30) {
-					r.push(`soft body`);
+					r.push(`柔软的身体`);
 				} else {
-					r.push(`lithe body`);
+					r.push(`柔韧的身体`);
 				}
 				if (slave.weight > 160) {
 					r.push(`战斗时晃来晃去，`);
 				} else {
-					r.push(`in motion,`);
+					r.push(`在运动中，`);
 				}
 				r.push(`很快你的动作带上了性爱的`);
 				if (isHorny(slave)) {
 					r.push(`轮到你时，却被同样兴奋的奴隶${girl}所匹配。很快，这场会话就退化成只能被描述为“冥想式摔跤”的状态，直到你们两人精疲力尽才结束。你们谁都没有考虑过提高自己的战斗技巧，但你们都发现这场比赛是`);
-					r.push(App.UI.DOM.makeElement("span", `rather stimulating`, ["hotpink"]));
+					r.push(App.UI.DOM.makeElement("span", `相当刺激`, ["hotpink"]));
 					r.push(`而且这种事应该再来一次。没过多久，${he} 就向你挑战再进行一场对练，你欣然应允。`);
 					SimpleSexAct.Player(slave, 30);
 					slave.devotion += 5;
 					V.PC.need = 0;
 				} else if (slave.skill.combat > 60) {
-					r.push(`turn, forcing ${him} 迅速把你按倒在地。 ${He} expected you to take this seriously; why invite ${him} to hone ${his} 技能，只为借机偷瞄 ${him}? ${He}`);
+					r.push(`转身，迫使${him} 迅速把你按倒在地。 ${He}原本以为你会认真对待这件事；为何邀请${him}来磨练${his} 技能，只为借机偷瞄 ${him}? ${He}`);
 					r.push(App.UI.DOM.makeElement("span", `结束会面时心怀怨恨`, ["mediumorchid"]));
 					r.push(`白白浪费了时间，并固执地拒绝更多挑战。`);
 					r.push(App.UI.DOM.makeElement("span", `${His}的指派已默认恢复${his}对你的忠诚。`, ["yellow"]));
-					pa.objective = "build devotion";
+					pa.objective = "建立奉献";
 					slave.devotion -= 20;
 				} else if (slave.energy > 20) {
 					r.push(`轮到。${He}不太确定这是哪种性游戏，但很快就进入了状态并配合起来。你们俩都没学到什么新东西，但`);
-					r.push(App.UI.DOM.makeElement("span", `${he} had fun`, ["hotpink"]));
-					r.push(`doing it.`);
+					r.push(App.UI.DOM.makeElement("span", `${he}玩得很开心`, ["hotpink"]));
+					r.push(`正在做这件事。`);
 					SimpleSexAct.Player(slave, 3);
 					slave.devotion += 2;
 				} else {
 					r.push(`回合. ${He} 不期待被强奸，而且给 ${him} 一个机会来捍卫 ${himself} 抵抗你`);
-					r.push(App.UI.DOM.makeElement("span", `bolsters ${his} confidence.`, ["mediumorchid"]));
+					r.push(App.UI.DOM.makeElement("span", `增强${his}的信心。`, ["mediumorchid"]));
 					r.push(`${He}瞪着你在地板上喘息的身影看了一会儿`);
 					const judgement = overpowerCheck(slave, V.PC);
 					if (slave.devotion < -20 && slave.trust > 20 && judgement < 20) {
@@ -1571,7 +1571,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 							} else if (slave.dick === 2) {
 								r.push(`小东西已经准备好了，`);
 							} else if (slave.dick === 3) {
-								r.push(`erection in hand,`);
+								r.push(`手握勃起，`);
 							} else if (slave.dick === 4) {
 								r.push(`抚摸 ${his} 显著的勃起,`);
 							} else if (slave.dick === 5) {
@@ -1647,11 +1647,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 								} else if (slave.vaginaLube > 0) {
 									r.push(`并将女精涂满了你的脸。`);
 								} else {
-									r.push(`on your face.`);
+									r.push(`在你的脸上。`);
 								}
 								seX(slave, "vaginal", V.PC, "oral");
 							} else if (canDoAnal(slave)) {
-								r.push(`坐在你的脸上，迫使你给${him}一个舔阴。一点激励再次点燃了你的性欲，你的舌头开始工作。${He}最终厌倦了羞辱这个自愿的奴隶，当明显看出${he}不会因为这个而达到高潮时，悄悄离开了。`);
+								r.push(`骑上你的脸，强迫你为${him}舔舐阴茎。一点点刺激再次点燃了你的欲望，你的舌头开始疯狂地蠕动。${He}最终厌倦了羞辱这个甘愿服从的奴隶，当明显看出${he}无法从这种屈辱中获得高潮时，悄悄地溜走了。`);
 								seX(slave, "anal", V.PC, "oral");
 							} else {
 								r.push(`迫使你回到地面`);
@@ -1672,7 +1672,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 							} else if (cumTotal >= 1.5) {
 								r.push(`还有一个鼓胀的肚子，里面有什么在晃荡，`);
 							} else if (cumTotal >= .1) {
-								r.push(`and a full belly,`);
+								r.push(`和一个饱腹的胃，`);
 							}
 							r.push(`while ${he}`);
 							r.push(App.UI.DOM.makeElement("span", `基本上强暴了你却逍遥法外。`, ["mediumaquamarine"]));
@@ -1683,7 +1683,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 							r.push(App.UI.DOM.makeElement("span", `${his} 脸上掠过一丝恐惧`, ["gold"]));
 							r.push(`当 ${him} 意识到 ${he} 处境有多糟时。${He} 显然需要重新认清 ${his} 的本分，所以`);
 							r.push(App.UI.DOM.makeElement("span", `${his}的任务已被调整为严厉摧毁${his}的意志。`, ["yellow"]));
-							pa.objective = "harshly break will";
+							pa.objective = "严厉打破意志";
 							slave.trust -= 20;
 						}
 					} else if (slave.devotion <= 20 && slave.trust > 20 && judgement < 50) {
@@ -1694,7 +1694,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 							} else if (slave.dick === 2) {
 								r.push(`小东西已经准备好了，`);
 							} else if (slave.dick === 3) {
-								r.push(`erection in hand,`);
+								r.push(`手握勃起，`);
 							} else if (slave.dick === 4) {
 								r.push(`抚摸 ${his} 显著的勃起,`);
 							} else if (slave.dick === 5) {
@@ -1729,7 +1729,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 									} else {
 										r.push(`然后慢慢将它推入，希望`);
 										r.push(App.UI.DOM.makeElement("span", `让你的第一次没那么难忘，`, ["red"]));
-										r.push(`for ${his} sake.`);
+										r.push(`为了${his}的缘故。`);
 										V.PC.vagina++;
 									}
 									r.push(`抽插了几下，你的性欲便重新占了上风，随着 ${he} 无套地猛干你，你迎着 ${him} 不断挺动。${He} 的性耐力并不强，但 ${he} 确保花上 ${his} 时间，好提高把你操到神魂颠倒的几率。${He} 还彻彻底底地内射了你，权当额外保险，然后才继续赶 ${his} 的路。`);
@@ -1783,7 +1783,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 								} else if (slave.vaginaLube > 0) {
 									r.push(`并将女精涂满了你的脸。`);
 								} else {
-									r.push(`on your face.`);
+									r.push(`在你的脸上。`);
 								}
 								seX(slave, "vaginal", V.PC, "oral");
 							} else if (canDoAnal(slave)) {
@@ -1812,7 +1812,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 							} else if (cumTotal + milkTotal >= 1.5) {
 								r.push(`如果有点胀胀的，`);
 							} else if (cumTotal + milkTotal >= .1) {
-								r.push(`and pleasantly full,`);
+								r.push(`并且感到舒适满足，`);
 							}
 							r.push(`while ${he}`);
 							r.push(App.UI.DOM.makeElement("span", `强奸了你却逍遥法外。`, ["mediumaquamarine"]));
@@ -1823,7 +1823,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 							r.push(App.UI.DOM.makeElement("span", `${his} 脸上掠过一丝迟疑`, ["gold"]));
 							r.push(`当${him}意识到${he}不可能靠${his}的巧舌摆脱这件事时。${He}显然需要重新认清${his}的位置，所以`);
 							r.push(App.UI.DOM.makeElement("span", `${his} 的任务已被更正为摧毁 ${his} 的意志。`, ["yellow"]));
-							pa.objective = "break will";
+							pa.objective = "打破意志";
 							slave.trust -= 5;
 						}
 					} else {
@@ -1834,7 +1834,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 			} else if (Math.abs(V.PC.skill.combat - slave.skill.combat) > 30) {
 				r.push(`你们之间的技艺差距实在太大，你们的对局不可能不瞬间结束；`);
 				r.push(App.UI.DOM.makeElement("span", `${his} 分配已默认改为培养虔诚。`, ["yellow"]));
-				pa.objective = "build devotion";
+				pa.objective = "建立奉献";
 			} else {
 				r.push(`你们互相切磋战斗技巧，力求完善已知的技艺，并发现新的自我提升方法。`);
 				if (isHindered(V.PC) && isHindered(slave)) {
@@ -1854,7 +1854,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 						skillgainS = true;
 					}
 				} else if (isHindered(slave)) {
-					r.push(`${He} 行动极其笨拙，大部分 ${his} 时间都在学习如何在 ${his} 身体碍手碍脚的情况下勉强战斗，实际上拖了你的后腿。你尽其所能帮助你适应，但你们的对练仍然无疑是一边倒的。`);
+					r.push(`${He} 行动极其笨拙，大部分 ${his} 时间都在学习如何在 ${his} 身体碍手碍脚、不断撞到你、压在你身上、扭动着缠住你的四肢的情况下勉强战斗，实际上拖了你的后腿。你尽其所能帮助你适应，甚至一次次把你按在地上，用身体压住你，让你动弹不得，但你们的对练仍然无疑是一边倒的。`);
 					if (V.PC.skill.combat < 100 && random(1, 100) < Math.max(V.PC.intelligence, 20)) {
 						skillgainP = true;
 					}
@@ -1915,8 +1915,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 				}
 				r.push(`你这周很忙，有许多商务面试，所以每当面试者令你满意，你就在对方离开时让其使用那个可怜奴隶的身体。椅子经过特殊设计，座椅、靠背和扶手可相对地面垂直旋转，因此可以转动 ${his} 的身体，让 ${his} 任何一个可用的孔穴都便于使用。幸运的是，椅子下方还有一个托盘，用来接住从 ${him} 滴落的大量精液和润滑液，以免弄脏地板。${He} 忍不住`);
 				r.push(App.UI.DOM.makeElement("span", `习惯了虐待`, ["gold"]));
-				r.push(`despite ${his}`);
-				r.push(App.UI.DOM.makeElement("span", `resentment.`, ["mediumorchid"]));
+				r.push(`尽管 ${his}`);
+				r.push(App.UI.DOM.makeElement("span", `怨恨。`, ["mediumorchid"]));
 				r.push(VCheck.Both(slave, 10, 5));
 			} else if (slave.devotion < -60 && slave.anus !== 0) {
 				r.push(`${slave.slaveName}实在太过狂野，必须采取严厉措施。所以，${he}被`);
@@ -1925,31 +1925,31 @@ App.PersonalAttention.slaveReport = function(slave) {
 				}
 				r.push(`${him}挣扎尖叫着被强行套上一件乳胶服，这件乳胶服让${him}完全看不见、听不见，也无法动弹。如此穿戴后，除了无尽的乳胶黑暗之外，${he}唯一还能感受到任何感觉的部位就是${his}`);
 				if (slave.dick !== 0 && slave.vagina !== -1) {
-					r.push(`pussy, and cock`);
+					r.push(`宝贝，和阴茎`);
 				} else if (slave.dick !== 0) {
 					r.push(`cock`);
 				} else {
 					r.push(`pussy`);
 				}
 				r.push(`以及后门。对 ${him} 来说，时间变成了一种没有特征的、折磨人的无聊，只有偶尔的强奸才能打破这种无聊。最终，${he} 变得如此`);
-				r.push(App.UI.DOM.makeElement("span", `desperate`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `绝望`, ["mediumorchid"]));
 				r.push(`盼着有什么东西、随便什么来打破这种单调，${he}开始期待下一次阴茎将`);
-				r.push(App.UI.DOM.makeElement("span", `force`, ["gold"]));
+				r.push(App.UI.DOM.makeElement("span", `强迫`, ["gold"]));
 				r.push(`探入${him}。`);
 				r.push(VCheck.Both(slave, 6, 3));
 			} else if (slave.devotion < -50 && slave.hStyle !== "shaved" && random(1, 100) > 90) {
 				r.push(`${slave.slaveName}需要被挫挫锐气。幸运的是，你正好知道该怎么做。你把${him}带进浴室，在浴缸里放了一把椅子，把${him}牢牢绑在椅子上。${He}倒不太惊慌——${he}大概以为是在流水下被口交之类的——但${he}开始哭了起来，当${he}`);
 				if (canHear(slave)) {
-					r.push(`hears you switch on`);
+					r.push(`听到你打开`);
 				} else if (canSee(slave)) {
-					r.push(`sees you pull out`);
+					r.push(`看到你拿出`);
 				} else {
 					r.push(`感受到……的清凉触感`);
 				}
-				r.push(`an electric shaver. ${He} luxuriates in ${his} hair, flaunting it every chance ${he} gets; 在黯淡的奴隶世界里，这是有价值的东西，而且 ${he} sobs as you shave it off ${him}. Afterward, ${he} sniffles and`);
+				r.push(`一个电动剃须刀。${He} 沉浸于 ${his}头发，每次机会都炫耀它${he} gets; 在黯淡的奴隶世界里，这是有价值的东西，而且 ${he} 哭泣着看着你把它剃掉 ${him}. 之后， ${he} 咳嗽和`);
 				r.push(App.UI.DOM.makeElement("span", `恐惧地看着你`, ["gold"]));
 				r.push(`and`);
-				r.push(App.UI.DOM.makeElement("span", `unhappiness`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `不快`, ["mediumorchid"]));
 				r.push(`当你抚摸 ${his} 刚剃光的光头时。当然，如果你觉得 ${he} 已经配得上让 ${his} 重新长出头发，随时可以去找身体改造工作室。`);
 				slave.hStyle = "shaved";
 				slave.hLength = 0;
@@ -1962,8 +1962,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 				}
 				r.push(`被塞进${his}的屁股里。${he}不知道发生了什么，挣扎着，但因为${he}已经躺在${his}的床上，你只是压在${him}身上，把${his}扭动的身体按进床单里，同时鸡奸${him}。接下来的一周里，${he}发现${himself}被抓住并被操。${He}忍不住`);
 				r.push(App.UI.DOM.makeElement("span", `习惯了虐待`, ["gold"]));
-				r.push(`despite ${his}`);
-				r.push(App.UI.DOM.makeElement("span", `resentment.`, ["mediumorchid"]));
+				r.push(`尽管 ${his}`);
+				r.push(App.UI.DOM.makeElement("span", `怨恨。`, ["mediumorchid"]));
 				r.push(VCheck.Anal(slave, 6));
 			} else if (canDoVaginal(slave) && (random(1, 100) < 10)) {
 				r.push(`有时候，不需要耍小聪明。${he} 第一次得知你决定本周训练 ${him}，是在 ${he} 半夜突然醒来，感到被填满的感觉，那是一个`);
@@ -1974,37 +1974,37 @@ App.PersonalAttention.slaveReport = function(slave) {
 				}
 				r.push(`被塞进${his}的阴道里。${he}不知道发生了什么，挣扎着，但因为${he}已经躺在${his}的床上，你只是压在${him}身上，把${his}扭动的身体按进床单里，同时强奸${him}。接下来的一周里，${he}发现${himself}被抓住并被操。${He}忍不住`);
 				r.push(App.UI.DOM.makeElement("span", `习惯了虐待`, ["gold"]));
-				r.push(`despite ${his}`);
-				r.push(App.UI.DOM.makeElement("span", `resentment.`, ["mediumorchid"]));
+				r.push(`尽管 ${his}`);
+				r.push(App.UI.DOM.makeElement("span", `怨恨。`, ["mediumorchid"]));
 				r.push(VCheck.Vaginal(slave, 6));
 			} else {
 				r.push(`只要${he}能，${slave.slaveName}就会剧烈反抗你。这是不能允许的，因此在一次特别严重的肢体反抗之后，你决定采用一种古老的方法：在不损伤身体的情况下摧毁心智。你把${him}固定在木板上，用湿布轻轻擦拭${his}的脸。${He}轻蔑地吐了口唾沫，却在你将木板放低，使${his}的双脚高于${his}的头部时吃了一惊。你把布绑在${his}脸上。一股细水流浇在布上，会带来全部的感觉，却完全没有缓慢溺水而死的真实。水刑对套取情报没多大用处，但很适合用于`);
-				r.push(App.UI.DOM.makeElement("span", `slavebreaking.`, ["gold"]));
+				r.push(App.UI.DOM.makeElement("span", `奴隶驯化。`, ["gold"]));
 			}
 			if (V.PC.skill.slaving >= 100) {
 				r.push(`你的`);
-				r.push(App.UI.DOM.makeElement("span", `slavebreaking experience`, ["skill", "player"]));
-				r.push(`allows you to apply`);
-				r.push(App.UI.DOM.makeElement("span", `exquisitely calibrated`, ["gold"]));
-				r.push(`mental pressure.`);
+				r.push(App.UI.DOM.makeElement("span", `奴隶驯化经验`, ["skill", "player"]));
+				r.push(`允许你应用`);
+				r.push(App.UI.DOM.makeElement("span", `精细校准的`, ["gold"]));
+				r.push(`心理压力。`);
 				slave.trust -= 2;
 			}
 			if (slave.trust < -20 && slave.fetishKnown === 0) {
 				r.push(`${He} 现在已被彻底驯服；`);
 				r.push(App.UI.DOM.makeElement("span", `${his}的训练安排已默认转为探索${his}的性取向。`, ["yellow"]));
-				pa.objective = "explore sexuality";
+				pa.objective = "探索性取向";
 			} else if (slave.trust < -20) {
 				r.push(`${He} 现在已被彻底驯服；`);
 				r.push(App.UI.DOM.makeElement("span", `${his}的训练任务已默认改为培养忠诚。`, ["yellow"]));
-				pa.objective = "build devotion";
+				pa.objective = "建立奉献";
 			} else if (slave.devotion > 20 && slave.fetishKnown === 0) {
 				r.push(`${He} 现在顺从且专注；`);
 				r.push(App.UI.DOM.makeElement("span", `${his}的训练安排已默认转为探索${his}的性取向。`, ["yellow"]));
-				pa.objective = "explore sexuality";
+				pa.objective = "探索性取向";
 			} else if (slave.devotion > 20) {
 				r.push(`${He} 现在顺从且专注；`);
 				r.push(App.UI.DOM.makeElement("span", `${his}的训练任务已默认改为培养忠诚。`, ["yellow"]));
-				pa.objective = "build devotion";
+				pa.objective = "建立奉献";
 			}
 			currentSlaveValue = 0.7;
 			slave.training = 0;
@@ -2014,18 +2014,18 @@ App.PersonalAttention.slaveReport = function(slave) {
 			slave.trust -= 10;
 			healthDamage(slave, 1);
 			if (slave.fetish === Fetish.MINDBROKEN) {
-				slave.minorInjury = either("black eye", "bruise", "split lip");
+				slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 				r.push(`${slave.slaveName}的精神已经崩溃。${He}只是一个无聊的奴隶，尽管${his}的身体仍会偶尔对剧烈的疼痛做出反应。无论你尝试什么，都无法真正触及${his}那被摧毁的灵魂。痛苦确实`);
 				r.push(App.UI.DOM.makeElement("span", `影响${his}的健康，使${him}留下${slave.minorInjury}。`, ["health", "dec"]));
 			} else if (slave.devotion < -90) {
-				slave.minorInjury = either("black eye", "bruise", "split lip");
+				slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 				r.push(`古老的传统不应被遗忘。鞭刑是人类已知最古老的驯奴工具，对于没有好好服从${womenP}的奴隶${girl}，理应如此。整整一周里，只要${slave.slaveName}不服从你，或者你一时兴起，就把${him}牢牢捆住，毫不留情地鞭打${him}。你使用柔软的皮革器具，事后给予医疗护理，因此不会留下永久疤痕，但`);
 				r.push(App.UI.DOM.makeElement("span", `${his} 的健康受到影响，殴打给 ${him} 留下了 ${slave.minorInjury}。`, ["health", "dec"]));
 				r.push(`${He} 遭受`);
-				r.push(App.UI.DOM.makeElement("span", `immense mental pressure`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `巨大的精神压力`, ["mediumorchid"]));
 				r.push(App.UI.DOM.makeElement("span", `赞成服从。`, ["gold"]));
 			} else if (slave.devotion < -50 && canDoAnal(slave)) {
-				slave.minorInjury = either("black eye", "bruise", "split lip");
+				slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 				r.push(`${slave.slaveName}愿意为了保护${himself}免受性侵犯而进行身体反抗。把${him}的这种反叛训练掉，是一种不错的性爱调剂。整整一周里，只要${he}犯下一点小错，你就把${him}打到身体屈服的状态，然后鸡奸${him}。这通常需要长时间殴打使${him}安静下来，再按住${him}，好让${his}的挣扎不会使你的`);
 				if (V.PC.dick !== 0) {
 					r.push(`cock`);
@@ -2033,62 +2033,62 @@ App.PersonalAttention.slaveReport = function(slave) {
 					r.push(`strap-on`);
 				}
 				r.push(`来自 ${his} 令人愉悦地抽搐的肛门。${He} 正承受着`);
-				r.push(App.UI.DOM.makeElement("span", `immense mental pressure`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `巨大的精神压力`, ["mediumorchid"]));
 				r.push(App.UI.DOM.makeElement("span", `赞成服从，`, ["gold"]));
 				r.push(`但极度的压力`);
 				r.push(App.UI.DOM.makeElement("span", `影响${his}的健康，使${him}留下${slave.minorInjury}。`, ["health", "dec"]));
 				r.push(VCheck.Anal(slave, 6));
 			} else if (slave.scrotum > 0) {
-				slave.minorInjury = either("black eye", "bruise", "split lip");
+				slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 				r.push(`${slave.slaveName} 有着无可辩驳、显而易见的严厉调教目标。每当 ${he} 有最细微的不足，你就以某种方式束缚 ${him}，让 ${his}`);
 				if (slave.dick) {
-					r.push(`cock and`);
+					r.push(`阴茎和`);
 				}
 				r.push(`睾丸无助地悬垂着，而${he}无法移动来躲避打击。然后你尽情发挥创意，对${his}施加夹子、重物和简单的殴打`);
 				if (slave.dick) {
-					r.push(`member and`);
+					r.push(`成员和`);
 				}
 				r.push(`麻袋，同时彻底殴打${him}的其余部分。${He}被迫遭受`);
-				r.push(App.UI.DOM.makeElement("span", `immense mental pressure`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `巨大的精神压力`, ["mediumorchid"]));
 				r.push(App.UI.DOM.makeElement("span", `赞成服从，`, ["gold"]));
-				r.push(`but the beatings`);
+				r.push(`但殴打`);
 				r.push(App.UI.DOM.makeElement("span", `影响${his}的健康，使${him}留下${slave.minorInjury}。`, ["health", "dec"]));
 			} else if (slave.dick > 0) {
-				slave.minorInjury = either("black eye", "bruise", "split lip");
+				slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 				r.push(`${slave.slaveName}有一个无法防御的明显目标可供严厉驯服。只要${he}有最微小的失误，你就把${him}捆绑起来，使${his}的鸡巴无助地悬垂着，而${he}无法移动来躲避打击。然后你尽情发挥创意，对${his}的器官施加夹子、重物和简单的殴打，同时彻底殴打${him}的其余部位。${He}遭受`);
-				r.push(App.UI.DOM.makeElement("span", `immense mental pressure`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `巨大的精神压力`, ["mediumorchid"]));
 				r.push(App.UI.DOM.makeElement("span", `赞成服从，`, ["gold"]));
-				r.push(`but the beatings`);
+				r.push(`但殴打`);
 				r.push(App.UI.DOM.makeElement("span", `影响${his}的健康，使${him}留下${slave.minorInjury}。`, ["health", "dec"]));
 			} else if (slave.clit > 0) {
-				slave.minorInjury = either("black eye", "bruise", "split lip");
+				slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 				r.push(`${slave.slaveName}有一个无从防护的、明显的残酷调教目标。每当${he}有一丁点做得不够好，你就把${him}绑起来，让${his}异常巨大的阴蒂暴露在外、毫无防备，而${he}无法移动来躲避打击。然后你尽情发挥创意，把夹子、重物和简单的拍打施加到${his}的阴部上，同时彻底殴打${him}的其余部分。${He}被迫承受`);
-				r.push(App.UI.DOM.makeElement("span", `immense mental pressure`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `巨大的精神压力`, ["mediumorchid"]));
 				r.push(App.UI.DOM.makeElement("span", `赞成服从，`, ["gold"]));
-				r.push(`but the beatings`);
+				r.push(`但殴打`);
 				r.push(App.UI.DOM.makeElement("span", `影响${his}的健康，使${him}留下${slave.minorInjury}。`, ["health", "dec"]));
 			} else if (slave.nipples === NippleShape.HUGE) {
-				slave.minorInjury = either("black eye", "bruise", "split lip");
+				slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 				r.push(`${slave.slaveName}的乳头渴求惩罚。每当${he}有一丁点做得不够好，你就把${him}绑起来，让双乳悬垂，${his}的乳头自由暴露、任你处置，而${he}只能勉强移动，导致${his}的乳房在${he}因疼痛而畏缩时淫靡地晃动。然后你尽情发挥创意，把夹子、重物和简单的虐待施加到${his}的乳头上，同时彻底殴打${him}的其余部分。${He}被迫承受`);
-				r.push(App.UI.DOM.makeElement("span", `immense mental pressure`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `巨大的精神压力`, ["mediumorchid"]));
 				r.push(App.UI.DOM.makeElement("span", `赞成服从，`, ["gold"]));
-				r.push(`but the beatings`);
+				r.push(`但殴打`);
 				r.push(App.UI.DOM.makeElement("span", `影响${his}的健康，使${him}留下${slave.minorInjury}。`, ["health", "dec"]));
 			} else if (slave.anus > 0 && canDoAnal(slave)) {
 				r.push(`你把${slave.slaveName}绑好，让一个尺寸大得令人不适的假阳具的头部刚好抵进${his}的肛门。这个布置给${him}一个选择：${he}要么站着，只让前端顶在${his}的臀部，要么${he}可以把${his}的重量从${his}的双腿上移开，让一根巨大的阳具捅进屁股。你就这样让${him}保持数小时之久。起初${he}一直试图站着。然后，${he}试着短时间靠在上面休息，但意识到这种上下起伏实际上只会导致${him}鸡奸${himself}。最后，${he}变得如此`);
-				r.push(App.UI.DOM.makeElement("span", `tired and apathetic`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `疲惫而麻木`, ["red"]));
 				r.push(`那个 ${he} 接受将 dildo 插入肛门，然后坐下来。${He} 被迫`);
-				r.push(App.UI.DOM.makeElement("span", `immense mental pressure`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `巨大的精神压力`, ["mediumorchid"]));
 				r.push(App.UI.DOM.makeElement("span", `赞成服从，`, ["gold"]));
 				r.push(`但极度的压力`);
-				r.push(App.UI.DOM.makeElement("span", `affects ${his} health.`, ["health", "dec"]));
+				r.push(App.UI.DOM.makeElement("span", `影响 ${his} 的健康。`, ["health", "dec"]));
 				slave.health.tired = Math.clamp(slave.health.tired + 20, 0, 1000);
 			} else {
-				slave.minorInjury = either("black eye", "bruise", "split lip");
+				slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 				r.push(`这周你第一次强迫${slave.slaveName}取悦你时，${he}若认为性虐待就是${his}的判决，也是情有可原的。到周末时，${he}只记得害怕被强奸是一种美梦。这种变化要归因于你的计划：粗暴地使用${him}，只要${he}表现出任何睡意。你偶尔用短暂的小睡奖励${him}，但${he}正慢慢被削弱到一种几乎失去知觉的状态，`);
-				r.push(App.UI.DOM.makeElement("span", `agonizing fatigue.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `痛苦的疲劳。`, ["red"]));
 				r.push(`${He} 遭受`);
-				r.push(App.UI.DOM.makeElement("span", `immense mental pressure`, ["mediumorchid"]));
+				r.push(App.UI.DOM.makeElement("span", `巨大的精神压力`, ["mediumorchid"]));
 				r.push(App.UI.DOM.makeElement("span", `赞成服从，`, ["gold"]));
 				r.push(`但极度的压力和粗暴的对待`);
 				r.push(App.UI.DOM.makeElement("span", `影响 ${his} 的健康，并给 ${him} 留下一个 ${slave.minorInjury}。`, ["health", "dec"]));
@@ -2119,32 +2119,32 @@ App.PersonalAttention.slaveReport = function(slave) {
 					slave.behavioralFlaw = BehavioralFlaw.ODD;
 				}
 			}
-			r.push(`A week of agony`);
+			r.push(`一周的痛苦`);
 			if (slave.trust > 20) {
-				r.push(App.UI.DOM.makeElement("span", `reduces ${his} trust`, ["gold"]));
-				r.push(`in you.`);
+				r.push(App.UI.DOM.makeElement("span", `降低 ${his} 的信任`, ["gold"]));
+				r.push(`在你身上。`);
 				slave.trust -= 10;
 			} else {
-				r.push(App.UI.DOM.makeElement("span", `encourages ${his} fear`, ["gold"]));
+				r.push(App.UI.DOM.makeElement("span", `助长 ${his} 的恐惧`, ["gold"]));
 				r.push(`对你。`);
 				slave.trust -= 10;
 			}
 			if (V.PC.skill.slaving >= 100) {
 				r.push(`你的`);
-				r.push(App.UI.DOM.makeElement("span", `slave-breaking experience`, ["skill", "player"]));
-				r.push(`allows you to apply`);
-				r.push(App.UI.DOM.makeElement("span", `exquisite agony`, ["gold"]));
+				r.push(App.UI.DOM.makeElement("span", `奴隶驯化经验`, ["skill", "player"]));
+				r.push(`允许你应用`);
+				r.push(App.UI.DOM.makeElement("span", `极致的痛苦`, ["gold"]));
 				r.push(`而伤害没有任何增加。`);
 				slave.trust -= 5;
 			}
 			if (slave.trust < -20) {
 				r.push(`${He} 现在已被彻底驯服；`);
 				r.push(App.UI.DOM.makeElement("span", `${his}的训练任务已默认改为培养忠诚。`, ["yellow"]));
-				pa.objective = "build devotion";
+				pa.objective = "建立奉献";
 			} else if (slave.devotion > 20) {
 				r.push(`${He} 现在顺从且专注；`);
 				r.push(App.UI.DOM.makeElement("span", `${his}的训练任务已默认改为培养忠诚。`, ["yellow"]));
-				pa.objective = "build devotion";
+				pa.objective = "建立奉献";
 			}
 			currentSlaveValue = 1.4;
 			slave.training = 0;
@@ -2152,41 +2152,41 @@ App.PersonalAttention.slaveReport = function(slave) {
 		case "torture": {
 			let FSApproves = 0;
 			// Effectively sacrifices a slave's health to terrify your penthouse slaves. Does not affect deaf slaves. Mute slaves give no benefit.
-			r.push(`当你积攒了精力时，你会殴打 ${him}. When you're bored, you lash ${him}. If you even see ${him} 因疲惫或疼痛而昏厥时，你会电击 ${him} back awake. If ${he} isn'在绝望中呻吟，那'就是你所需的全部理由来使 ${him} bleed.`);
+			r.push(`当你积攒了精力时，你会殴打 ${him}. 当你感到无聊时，你会抽打 ${him}. 如果你甚至看到 ${him} 因疲惫或疼痛而昏厥时，你会电击 ${him} 回到清醒状态。如果 ${he} 不在绝望中呻吟，那'就是你所需的全部理由来使 ${him} 流血。`);
 			if (V.PC.energy > 20) {
-				r.push(`作为额外的羞辱，你选择粗暴地强暴 ${him} throughout the day; 有些出其不意，有些则刻意拖长，好让对即将到来之事的恐惧加以补足 ${his} anguish.`);
+				r.push(`作为额外的羞辱，你选择粗暴地强暴 ${him} 一整天；有些出其不意，有些则刻意拖长，好让对即将到来之事的恐惧加以补足 ${his} 痛苦。`);
 			}
-			r.push(`You spare ${him} no amount of`);
-			r.push(App.UI.DOM.makeElement("span", `suffering;`, ["mediumorchid"]));
+			r.push(`你对${him}毫不留情`);
+			r.push(App.UI.DOM.makeElement("span", `痛苦；`, ["mediumorchid"]));
 			r.push(`在你身边度过的每一秒，都是度过的一秒`);
-			r.push(App.UI.DOM.makeElement("span", `dreading`, ["gold"]));
-			r.push(`your next assault.`);
+			r.push(App.UI.DOM.makeElement("span", `恐惧`, ["gold"]));
+			r.push(`你的下一次攻击。`);
 			if (App.EndWeek.saVars.slaveTortured === "broken") {
 				if (slave.fetish !== Fetish.MINDBROKEN) {
-					r.push(`You can't wait to hear ${him} properly scream next week now that ${he}'恢复了${his}意识。你不禁想知道${he}还能持续多久'll manage to keep them for.`);
+					r.push(`你迫不及待想听到 ${him} 正确地在下周尖叫现在 ${he}'恢复了${his}意识。你不禁想知道${he}还能持续多久'll manage to keep them for.`);
 				} else {
-					r.push(`It's good stress release, but since ${he} 对其毫无反应，你很快就感到无聊了。`);
+					r.push(`这是很好的减压方式，但因为 ${he} 对其毫无反应，你很快就感到无聊了。`);
 					if (slave.kindness) {
 						slave.kindness = 0;
 					}
 				}
 			} else if (App.EndWeek.saVars.slaveTortured === "mute") {
-				r.push(`It's good stress release, but since ${he} is mute and can't cry out in agony, it only really serves to lower ${his} resale value.`);
+				r.push(`这是很好的压力释放，但由于${he}是哑巴，无法痛苦地叫喊，这实际上只会降低${his}的转售价值。`);
 			} else if (App.EndWeek.saVars.slaveTortured === "self hating") {
-				r.push(`The way ${he}`);
-				r.push(App.UI.DOM.makeElement("span", `enjoys and encourages it`, ["hotpink"]));
+				r.push(`关于${he}`);
+				r.push(App.UI.DOM.makeElement("span", `享受并鼓励此举`, ["hotpink"]));
 				r.push(`有些诡异，让乐趣打了些折扣`);
 				slave.devotion += 5;
 				slave.trust -= 1;
 			} else if (App.EndWeek.saVars.slaveTortured === "fetish") {
 				if (slave.fetish !== Fetish.MASOCHIST) {
-					r.push(`看来你已经把受虐的毛病从 ${him}. Perhaps next week ${his} 惨叫声会更真实。`);
+					r.push(`看来你已经把受虐的毛病从 ${him}. 也许下周 ${his} 惨叫声会更真实。`);
 				} else {
-					r.push(`Unfortunately, ${he} 对此有点过于享受了，所以回荡在顶层公寓走廊里的只有`);
-					r.push(App.UI.DOM.makeElement("span", `screams of pleasure,`, ["hotpink"]));
+					r.push(`不幸的是， ${he} 对此有点过于享受了，所以回荡在顶层公寓走廊里的只有`);
+					r.push(App.UI.DOM.makeElement("span", `愉悦的尖叫，`, ["hotpink"]));
 					r.push(`而这并不算太反常。`);
 					if (slave.fetishStrength > random(80, 180)) {
-						r.push(`Beset by your constant torment, ${his} 受虐倾向加深，转变为对……的性愉悦欣赏 ${his} 作为人肉沙包的生活。 <span class="paraphilia gain">${He}'s 已陷入真正的自我厌恶。</span>`);
+						r.push(`在你不断的折磨下， ${his} 受虐倾向加深，转变为对……的性愉悦欣赏 ${his} 作为人肉沙包的生活。<span class="paraphilia gain">${He}'s 已陷入真正的自我厌恶。</span>`);
 						FSApproves = 1;
 						slave.sexualFlaw = SexualFlaw.SELFHATING;
 						slave.fetishStrength = 100;
@@ -2195,14 +2195,14 @@ App.PersonalAttention.slaveReport = function(slave) {
 					slave.trust -= 5;
 				}
 			} else if (App.EndWeek.saVars.slaveTortured === "love") {
-				r.push(`The baleful cries of a ${girl} 被背叛者尤其令人痛心，应有助于让你的其他奴隶感到不安。`);
+				r.push(`令人不快的哭喊声来自一个 ${girl} 被背叛者尤其令人痛心，应有助于让你的其他奴隶感到不安。`);
 			} else {
 				r.push(`${His} 痛苦的哭喊声日夜回荡在顶层公寓的走廊里，应能提醒你的其他奴隶你能做出什么事来。`);
 				if (slave.devotion + slave.trust < -195) {
-					r.push(`${He} falls so deeply into hopelessness that ${he} becomes completely unresponsive. You can't seem to provoke anything more than a physical reflex from ${him} no matter what you try; it seems <span class="mindbreak">${his} mind gave out</span> before ${his} body did.`);
+					r.push(`${He}陷入绝望如此之深，以至于 ${he}完全失去了反应能力。无论你尝试什么，似乎都无法从 ${him}那里引出任何多于身体反射的回应；看起来<span class="mindbreak">${his} 精神崩溃</span>之前 ${his}身体之前就已经崩溃了。`);
 					applyMindbroken(slave);
 				} else if (slave.fetish === Fetish.MASOCHIST) {
-					r.push(`You can't help be feel ${he} is starting to enjoy this.`);
+					r.push(`你不禁觉得${he}开始享受这个了。`);
 				}
 			}
 			if (slave.fetish !== Fetish.MINDBROKEN && slave.fetish !== Fetish.MASOCHIST) {
@@ -2214,21 +2214,21 @@ App.PersonalAttention.slaveReport = function(slave) {
 				SimpleSexAct.Player(slave, Math.max(Math.round(V.PC.need / 10), 1)); // review with .need
 				V.PC.need = 0;
 			}
-			slave.minorInjury = either("black eye", "bruise", "split lip");
+			slave.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开");
 			// App.Medicine.Modification.addScourged(slave); Needs improvement first.
-			r.push(`${He} ends ${his} week thoroughly`);
-			r.push(App.UI.DOM.makeElement("span", `beaten`, ["health", "dec"]));
+			r.push(`${He}彻底结束${his}周`);
+			r.push(App.UI.DOM.makeElement("span", `被殴打`, ["health", "dec"]));
 			r.push(`and`);
-			r.push(App.UI.DOM.makeElement("span", `exhausted.`, ["red"]));
+			r.push(App.UI.DOM.makeElement("span", `精疲力竭。`, ["red"]));
 			if (slave.health.tired < 120) {
 				slave.health.tired = 120;
 			}
 			if (slave.pregKnown === 1 && slave.fetish !== Fetish.MINDBROKEN) {
-				r.push(`You took care to not harm ${his} pregnancy, but ${he} doesn'不需要知道那个。如果你真的想以这种方式堕掉它，你'd make more a show of it to ${him}.`);
+				r.push(`你小心地避免伤害 ${his} 怀孕，但 ${he} 不需要知道那个。如果你真的想以这种方式堕掉它，你'd make more a show of it to ${him}.`);
 			}
 			if (FSApproves) {
 				if (FutureSocieties.isActive('FSHedonisticDecadence')) {
-					r.push(`Indulging in ${his} fetish until ${he} 变得痴迷于此，助长享乐主义，并且 <span class="reputation inc">bolsters your reputation.</span>`);
+					r.push(`沉溺于 ${his} 痴迷直到 ${he} 变得痴迷于此，助长享乐主义，并且 <span class="reputation inc">bolsters your reputation.</span>`);
 					FutureSocieties.Change("Hedonistic", 2);
 				}
 			}
@@ -2239,12 +2239,12 @@ App.PersonalAttention.slaveReport = function(slave) {
 			const holeCheck = canDoVaginal(slave) ? "vaginal" : "anal";
 			let bigDick = canAchieveErection(V.PC) && (V.PC.dick > 5 || V.PC.dick - (holeCheck === "vaginal" ? slave.vagina : slave.anus) > 3 || (slave.physicalAge <= 12 && V.PC.dick > 2));
 			if (canAchieveErection(V.PC) && !canPenetrate(V.PC)) {
-				r.push(`你花了大半个星期试图想出一个办法，把你的鸡巴与 ${his} ${holeCheck === "vaginal" ? "genitals" : "rear"} 同时尽可能从中榨取快感 ${him} as possible. Eventually the urges can no longer be ignored; your cock is going in ${him} one way or another. As you line your inhuman erection up with ${his} ${holeCheck === "vaginal" ? "vagina" : "anus"} 变得无比清楚地表明，你并不'不会那么容易塞进去，但那's not going to stop you; 你需要干，而且现在就要！ ${He} shivers in ${slave.fetish === Fetish.MASOCHIST && slave.devotion > 20 ? "anticipation" : "fear"} as you ram it as deep into ${him} as it will go and start vigorously humping away, the sheer tightness quickly sending you over the edge. In a moment of post-climax clarity, you realize you've`);
+				r.push(`你花了大半个星期试图想出一个办法，把你的鸡巴与 ${his} ${holeCheck === "vaginal" ? "genitals" : "rear"} 同时尽可能从中榨取快感 ${him} 尽可能地。最终，这些冲动再也无法被忽视；你的阴茎将不得不进入 ${him} 无论哪种方式。当你将你那非人类的勃起对准 ${his} ${holeCheck === "vaginal" ? "vagina" : "anus"} 变得无比清楚地表明，你并不'不会那么容易塞进去，但那's not going to stop you; 你需要干，而且现在就要！ ${He} 在 ${slave.fetish === Fetish.MASOCHIST && slave.devotion > 20 ? "anticipation" : "fear"} 中猛烈地插入 ${him} 中，直到无法再深入，然后开始剧烈地抽插，这种紧致感很快让你达到了高潮。在高潮过后的一刻清醒中，你意识到你已经`);
 				if (V.seeExtreme) {
-					r.push(App.UI.DOM.makeElement("span", `ripped ${his} ${holeCheck === "vaginal" ? "pussy" : "asshole"} completely apart`, ["health", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `将 ${his} 的 ${holeCheck === "vaginal" ? "pussy" : "asshole"} 彻底撕裂`, ["health", "dec"]));
 					r.push(`而失血正迅速夺走 ${him}.`);
 				} else {
-					r.push(App.UI.DOM.makeElement("span", `seriously injured`, ["health", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `严重受伤`, ["health", "dec"]));
 					r.push(`${him}.`);
 				}
 				r.push(`你按捺住再来一轮的冲动，急忙 ${him} 赶往自动手术室，试图把一切归回原位。`);
@@ -2252,42 +2252,42 @@ App.PersonalAttention.slaveReport = function(slave) {
 				if (slave.fetish === Fetish.MASOCHIST && slave.devotion > 20) {
 					slave.trust -= 10;
 					slave.devotion += 2;
-					r.push(`当 ${he} wakes up, ${he}'s`);
-					r.push(App.UI.DOM.makeElement("span", `clearly distraught`, ["trust", "dec"]));
+					r.push(`当 ${he} 醒来了， ${he}'s`);
+					r.push(App.UI.DOM.makeElement("span", `明显心烦意乱`, ["trust", "dec"]));
 					r.push(`从这场磨难中，但总体上似乎`);
-					r.push(App.UI.DOM.makeElement("span", `found the sex exquisite.`, ["devotion", "inc"]));
+					r.push(App.UI.DOM.makeElement("span", `觉得性爱妙不可言。`, ["devotion", "inc"]));
 				} else if (slave.fetish !== Fetish.MINDBROKEN) {
 					slave.trust -= 40;
 					slave.devotion -= 20;
-					r.push(`当 ${he} wakes up, ${he}'s`);
-					r.push(App.UI.DOM.makeElement("span", `completely terrified`, ["trust", "dec"]));
+					r.push(`当 ${he} 醒来了， ${he}'s`);
+					r.push(App.UI.DOM.makeElement("span", `完全吓坏了`, ["trust", "dec"]));
 					r.push(`关于你和你那话儿，还有`);
-					r.push(App.UI.DOM.makeElement("span", `brutally reminded`, ["devotion", "dec"]));
-					r.push(`that ${he} 终究只是一个性玩具，用坏了就扔掉。`);
+					r.push(App.UI.DOM.makeElement("span", `被残酷地提醒`, ["devotion", "dec"]));
+					r.push(`那 ${he} 终究只是一个性玩具，用坏了就扔掉。`);
 				}
 				seX(slave, holeCheck, V.PC, "penetrative");
 				r.push(`不用说，已经没剩下多少 ${his}`);
 				if (holeCheck === "vaginal") {
 					if (slave.vagina === 0) {
-						r.push(App.UI.DOM.makeElement("span", `once virgin hole.`, ["virginity", "loss"]));
+						r.push(App.UI.DOM.makeElement("span", `曾经是处女的穴。`, ["virginity", "loss"]));
 						slave.vagina = 6;
 					} else if (slave.vagina < 6) {
-						r.push(`cunt other than the`);
-						r.push(App.UI.DOM.makeElement("span", `cavernous excavation`, ["change", "negative"]));
-						r.push(`you've left.`);
+						r.push(`除了`);
+						r.push(App.UI.DOM.makeElement("span", `洞穴式开凿`, ["change", "negative"]));
+						r.push(`你留下的。`);
 						slave.vagina = 6;
 					} else {
-						r.push(`cunt, but you can't say there was to begin with. At least you're sure ${he} felt you inside ${him}, 这本身就是一项成就。`);
+						r.push(`，但你不能说一开始就有。至少你可以确定 ${he} 在 ${him}, 这本身就是一项成就。`);
 					}
 				} else if (holeCheck === "anal") {
 					if (slave.anus === 0) {
-						r.push(App.UI.DOM.makeElement("span", `once virgin hole.`, ["virginity", "loss"]));
-						slave.anus = 4; // 6 -> 4, TODO: Expand "anus size" to account for values above 4
+						r.push(App.UI.DOM.makeElement("span", `曾经是处女的穴。`, ["virginity", "loss"]));
+						slave.anus = 4; // 6 -> 4, TODO: Expand "肛门尺寸" to account for values above 4
 					} else {
-						r.push(`rectum other than the`);
-						r.push(App.UI.DOM.makeElement("span", `cavernous excavation`, ["change", "negative"]));
-						r.push(`you've left.`);
-						slave.anus = 4; // 6 -> 4, TODO: Expand "anus size" to account for values above 4
+						r.push(`除了的直肠`);
+						r.push(App.UI.DOM.makeElement("span", `洞穴式开凿`, ["change", "negative"]));
+						r.push(`你留下的。`);
+						slave.anus = 4; // 6 -> 4, TODO: Expand "肛门尺寸" to account for values above 4
 					}
 				}
 				// Attempt to scramble fetus
@@ -2300,33 +2300,33 @@ App.PersonalAttention.slaveReport = function(slave) {
 						startLabor(slave);
 					} else if (slave.fetish === Fetish.MASOCHIST && slave.devotion > 20) {
 						r.push(`你对${his}生殖器官造成的破坏，毫不意外地`);
-						r.push(App.UI.DOM.makeElement("span", `caused ${him} to miscarry,`, ["miscarriage"]));
-						r.push(`but it seems ${he} 你踏入的那一刻便接受了这一必然 ${him}.`);
+						r.push(App.UI.DOM.makeElement("span", `导致${him}流产，`, ["miscarriage"]));
+						r.push(`内部感受到了你，但似乎 ${he} 你踏入的那一刻便接受了这一必然 ${him}.`);
 						aborted = true;
 					} else if (slave.fetish === Fetish.MINDBROKEN) {
 						r.push(`你对${his}生殖器官造成的破坏，毫不意外地`);
-						r.push(App.UI.DOM.makeElement("span", `caused ${him} to miscarry,`, ["miscarriage"]));
-						r.push(`but ${his} 残破的心智在诸多损伤之中未能察觉这一点。`);
+						r.push(App.UI.DOM.makeElement("span", `导致${him}流产，`, ["miscarriage"]));
+						r.push(`但 ${his} 残破的心智在诸多损伤之中未能察觉这一点。`);
 						aborted = true;
 					} else {
 						r.push(`你对${his}生殖器官造成的破坏，毫不意外地`);
-						r.push(App.UI.DOM.makeElement("span", `caused ${him} to miscarry.`, ["miscarriage"]));
+						r.push(App.UI.DOM.makeElement("span", `导致${him}流产。`, ["miscarriage"]));
 						if (slave.sexualFlaw === SexualFlaw.BREEDER) {
 							r.push(`${He} is`);
 							r.push(App.UI.DOM.makeElement("span", `充满了狂暴的、吞噬一切的仇恨`, ["devotion", "dec"]));
-							r.push(`at you for doing this to ${him}.`);
+							r.push(`对你做这件事${him}。`);
 							if (slave.pregType > 4) {
 								r.push(`一次性失去如此多的孩子`);
 								r.push(App.UI.DOM.makeElement("span", `彻底击垮了这位悲痛欲绝的配种者的心智。`, ["mindbreak"]));
 								applyMindbroken(slave);
 							} else {
-								r.push(`${He} cares little for what punishment awaits ${his} actions.`);
+								r.push(`${He}不在乎${his}的行为会招致什么惩罚。`);
 								slave.devotion -= 25 * slave.pregType;
 							}
 						} else {
-							r.push(`adding additional`);
-							r.push(App.UI.DOM.makeElement("span", `insult`, ["devotion", "dec"]));
-							r.push(`to ${his} injuries.`);
+							r.push(`添加额外的`);
+							r.push(App.UI.DOM.makeElement("span", `侮辱`, ["devotion", "dec"]));
+							r.push(`对${his}的伤害。`);
 							slave.devotion -= 10;
 						}
 						aborted = true;
@@ -2340,7 +2340,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 						actX(slave, "abortions");
 						if (slave.abortionTat > -1) {
 							slave.abortionTat++;
-							r.push(`孩子的临时纹身已被替换为 ${his} ${ordinalSuffix(slave.abortionTat)} crossed out infant.`);
+							r.push(`孩子的临时纹身已被替换为 ${his} ${ordinalSuffix(slave.abortionTat)} 已经被划掉了婴儿。`);
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 						}
 					}
@@ -2352,160 +2352,160 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else if (V.PC.clit >= 3) {
 					r.push(`你的阴蒂又大又敏感，成了绝佳的工具，可以来回抽插 ${his} ${holeCheck === "vaginal" ? "pussy" : "ass"} 直到快感让你的身体变得麻木。`);
 				} else if (V.PC.vagina === 0) {
-					r.push(`You don't care if it`);
+					r.push(`你不在乎它`);
 					r.push(App.UI.DOM.makeElement("span", `弄破了你的处女膜，毁了你的童贞,`, ["virginity", "loss"]));
-					r.push(`你需要被双头假阳具插入带来的刺激，一边操着 ${his} ${holeCheck === "vaginal" ? "pussy" : "ass"} with it.`);
+					r.push(`你需要被双头假阳具插入带来的刺激，一边操着 ${his} ${holeCheck === "vaginal" ? "pussy" : "ass"}使用它。`);
 					V.PC.vagina++;
 				} else {
-					r.push(`A simple strap-on isn't enough; 你需要被一根双头假阳具插入带来的刺激，一边操着 ${his} ${holeCheck === "vaginal" ? "pussy" : "ass"} to sate your needs.`);
+					r.push(`一个简单的假阳具不够；你需要被一根双头假阳具插入带来的刺激，一边操着 ${his} ${holeCheck === "vaginal" ? "pussy" : "ass"}以满足你的需求。`);
 				}
 				if (slave.fetish === Fetish.MINDBROKEN) {
 					r.push(`至少你是在追求数量而非质量，因为那个心智被摧毁的 ${V.PC.balls > 0 ? "cumdump" : "slut"} 在床上几乎派不上用场。`);
 				} else if (slave.energy < 20) {
 					r.push(`自从 ${he} 性冷淡，这样的存在不过是`);
-					r.push(App.UI.DOM.makeElement("span", `torment`, ["devotion", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `折磨`, ["devotion", "dec"]));
 					r.push(`to ${him}.`);
 					if (bigDick) {
-						r.push(`随着 ${he} suffers your dick warping ${his} body to your desires, ${he} can't shake the`);
-						r.push(App.UI.DOM.makeElement("span", `fear`, ["trust", "dec"]));
-						r.push(`that ${he}'对你来说不过是个用完即弃的性玩具。`);
+						r.push(`随着 ${he}承受你阴茎扭曲 ${his}的身体屈从于你的欲望， ${he}无法摆脱`);
+						r.push(App.UI.DOM.makeElement("span", `恐惧`, ["trust", "dec"]));
+						r.push(`那 ${he}'对你来说不过是个用完即弃的性玩具。`);
 						slave.devotion -= 10;
 						slave.trust -= 10;
 					} else {
 						r.push(`${He} is`);
-						r.push(App.UI.DOM.makeElement("span", `terrified`, ["trust", "dec"]));
-						r.push(`that ${he}'终将沦落到不过是个用完即弃的性玩具的地步。`);
+						r.push(App.UI.DOM.makeElement("span", `惊恐`, ["trust", "dec"]));
+						r.push(`那 ${he}'终将沦落到不过是个用完即弃的性玩具的地步。`);
 						slave.devotion -= 8;
 						slave.trust -= 8;
 					}
 				} else if (slave.devotion < -20 && slave.trust < -20) {
 					if (bigDick) {
 						r.push(`被如此硕大的阳具彻底支配，要求 ${his}`);
-						r.push(App.UI.DOM.makeElement("span", `submission to you,`, ["devotion", "inc"]));
-						r.push(`but also reinforces the`);
-						r.push(App.UI.DOM.makeElement("span", `fear`, ["trust", "dec"]));
+						r.push(App.UI.DOM.makeElement("span", `顺从你，`, ["devotion", "inc"]));
+						r.push(`但也强化了`);
+						r.push(App.UI.DOM.makeElement("span", `恐惧`, ["trust", "dec"]));
 						r.push(`这就是全部的人生，而且将永远如此，对于 ${him}.`);
 						slave.devotion += 1;
 						slave.trust -= 8;
 					} else {
-						r.push(`Being chain raped is a`);
-						r.push(App.UI.DOM.makeElement("span", `horrible experience`, ["devotion", "dec"]));
-						r.push(`and serves to confirm ${his}`);
-						r.push(App.UI.DOM.makeElement("span", `fears`, ["trust", "dec"]));
+						r.push(`被连环强奸是一种`);
+						r.push(App.UI.DOM.makeElement("span", `可怕的经历`, ["devotion", "dec"]));
+						r.push(`并用于确认${his}`);
+						r.push(App.UI.DOM.makeElement("span", `恐惧`, ["trust", "dec"]));
 						r.push(`身为奴隶意味着什么。`);
 						slave.devotion -= 8;
 						slave.trust -= 8;
 					}
 				} else if (slave.energy > 95) {
 					r.push(`${He}'s像你一样性欲旺盛，而且自然`);
-					r.push(App.UI.DOM.makeElement("span", `draws closer`, ["devotion", "inc"]));
-					r.push(`对任何能跟得上的人 ${his} sex drive; ${he} understands that ${he} can`);
-					r.push(App.UI.DOM.makeElement("span", `trust in you`, ["trust", "inc"]));
-					r.push(`to satisfy ${his} 需求，哪怕只是为了你自己。`);
+					r.push(App.UI.DOM.makeElement("span", `更加亲近`, ["devotion", "inc"]));
+					r.push(`对任何能跟得上的人 ${his}的性欲； ${he}明白这一点${he}可以`);
+					r.push(App.UI.DOM.makeElement("span", `对你的信任`, ["trust", "inc"]));
+					r.push(`以满足 ${his} 需求，哪怕只是为了你自己。`);
 					slave.energy = Math.clamp(slave.energy + 1, 0, 100);
 					slave.devotion += 6;
 					slave.trust += 6;
 				} else if (slave.devotion > 20) {
 					if (slave.energy > 60) {
 						r.push(`虽然这可能比……更频繁一些 ${he}'d like, ${he} is`);
-						r.push(App.UI.DOM.makeElement("span", `happy`, ["devotion", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `开心`, ["devotion", "inc"]));
 						r.push(`你觉得${him}有用，而且`);
-						r.push(App.UI.DOM.makeElement("span", `pleased`, ["trust", "inc"]));
-						r.push(`看到你愿意坚持到 ${he} is satisfied as well. Getting fucked all the time`);
-						r.push(App.UI.DOM.makeElement("span", `builds ${his} already healthy libido`, ["libido", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `满意`, ["trust", "inc"]));
+						r.push(`看到你愿意坚持到 ${he}也会感到满意。经常被fuck`);
+						r.push(App.UI.DOM.makeElement("span", `增强${his}本就健康的性欲`, ["libido", "inc"]));
 						r.push(`as ${his} 身体逐渐习惯了这不停歇的性爱。`);
 						slave.energy = Math.clamp(slave.energy + 2, 0, 100);
 						slave.devotion += 3;
 						slave.trust += 5;
 					} else if (tinyDick) {
 						r.push(`而 ${he} is`);
-						r.push(App.UI.DOM.makeElement("span", `pleased`, ["devotion", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `满意`, ["devotion", "inc"]));
 						r.push(`为了对你有用，${he}情不自禁地`);
-						r.push(App.UI.DOM.makeElement("span", `find you unthreatening`, ["trust", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `觉得你没有威胁`, ["trust", "inc"]));
 						r.push(`当你只有这么寒酸的家伙时。`);
 						slave.devotion += 1;
 						slave.trust += 3;
 					} else if (bigDick && slave.sexualQuirk !== SexualQuirk.SIZEQUEEN) {
-						r.push(`不断被你的鸡巴填满，令人难以招架, ${he} can do nothing but`);
-						r.push(App.UI.DOM.makeElement("span", `submit`, ["devotion", "inc"]));
+						r.push(`不断被你的鸡巴填满，令人难以招架, ${he}只能`);
+						r.push(App.UI.DOM.makeElement("span", `顺从`, ["devotion", "inc"]));
 						r.push(`${himself} 对你。`);
 						slave.devotion += 3;
 					} else {
-						r.push(`While it may be a bit much, ${he} is`);
-						r.push(App.UI.DOM.makeElement("span", `happy`, ["devotion", "inc"]));
+						r.push(`虽然可能有点过分，${he}是`);
+						r.push(App.UI.DOM.makeElement("span", `开心`, ["devotion", "inc"]));
 						r.push(`帮助你保持自控。`);
 						slave.devotion += 2;
 					}
 				} else if (slave.trust > 20) {
 					if (slave.energy > 80) {
-						r.push(`虽然这可能比……更频繁一些 ${he} wants, ${he}`);
-						r.push(App.UI.DOM.makeElement("span", `appreciates`, ["trust", "inc"]));
-						r.push(`your efforts in keeping ${him} satisfied; ${he} finds ${himself} starting to`);
-						r.push(App.UI.DOM.makeElement("span", `warm up`, ["devotion", "inc"]));
-						r.push(`to you. Getting fucked all the time`);
-						r.push(App.UI.DOM.makeElement("span", `builds ${his} already healthy libido`, ["libido", "inc"]));
+						r.push(`虽然这可能比……更频繁一些 ${he}想要的，${he}`);
+						r.push(App.UI.DOM.makeElement("span", `感激`, ["trust", "inc"]));
+						r.push(`保持 ${him}满意；${he}找到${himself} 开始`);
+						r.push(App.UI.DOM.makeElement("span", `热络起来`, ["devotion", "inc"]));
+						r.push(`对你。一直被操`);
+						r.push(App.UI.DOM.makeElement("span", `增强${his}本就健康的性欲`, ["libido", "inc"]));
 						r.push(`as ${his} 身体逐渐习惯了这不停歇的性爱。`);
 						slave.energy = Math.clamp(slave.energy + 2, 0, 100);
 						slave.devotion += 2;
 						slave.trust += 2;
 					} else if (tinyDick) {
-						r.push(`${He} quickly realizes that you'你如此之小，以至于${he}能一直忍受你对它的性行为。${He}'s`);
-						r.push(App.UI.DOM.makeElement("span", `appalled`, ["devotion", "dec"]));
+						r.push(`${He} 很快意识到你如此之小，以至于${he}能一直忍受你对它的性行为。${He}'s`);
+						r.push(App.UI.DOM.makeElement("span", `震惊`, ["devotion", "dec"]));
 						r.push(`被这个念头，但感觉你会`);
-						r.push(App.UI.DOM.makeElement("span", `scrutinize ${him} less`, ["trust", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `减少对${him}的审视`, ["trust", "inc"]));
 						r.push(`如果 ${he} 给了你想要的。`);
 						slave.devotion -= 2;
 						slave.trust += 6;
 					} else if (bigDick && slave.sexualQuirk !== SexualQuirk.SIZEQUEEN) {
-						r.push(`不断被你的鸡巴填满有助于消磨 ${his} defiant streak. ${He} realizes that ${he} is`);
-						r.push(App.UI.DOM.makeElement("span", `slowly losing ${himself} to you;`, ["devotion", "inc"]));
+						r.push(`不断被你的鸡巴填满有助于消磨 ${his} 叛逆的 streak。 ${He} 意识到 ${he} is`);
+						r.push(App.UI.DOM.makeElement("span", `正慢慢把${himself}输给你；`, ["devotion", "inc"]));
 						r.push(`a`);
-						r.push(App.UI.DOM.makeElement("span", `worrisome`, ["trust", "dec"]));
+						r.push(App.UI.DOM.makeElement("span", `令人担忧`, ["trust", "dec"]));
 						r.push(`prospect.`);
 						slave.devotion += 2;
 						slave.trust -= 2;
 					} else {
-						r.push(`虽然这可能比……更频繁一些 ${he} wants, ${he} can't deny that ${he}`);
-						r.push(App.UI.DOM.makeElement("span", `enjoys`, ["trust", "inc"]));
+						r.push(`虽然这可能比……更频繁一些 ${he}想要的，${he} 无法否认 ${he}`);
+						r.push(App.UI.DOM.makeElement("span", `享受`, ["trust", "inc"]));
 						r.push(`你在满足 ${his} 的需要。${he} 没有意识到的是 ${he} 开始`);
-						r.push(App.UI.DOM.makeElement("span", `tolerate`, ["devotion", "inc"]));
-						r.push(`your company.`);
+						r.push(App.UI.DOM.makeElement("span", `容忍`, ["devotion", "inc"]));
+						r.push(`你的公司。`);
 						slave.devotion += 1;
 						slave.trust += 2;
 					}
 				} else {
 					if (slave.energy > 80) {
-						r.push(`虽然这可能比……更频繁一些 ${he} wants, ${he}`);
-						r.push(App.UI.DOM.makeElement("span", `enjoys`, ["devotion", "inc"]));
+						r.push(`虽然这可能比……更频繁一些 ${he}想要的，${he}`);
+						r.push(App.UI.DOM.makeElement("span", `享受`, ["devotion", "inc"]));
 						r.push(`你花在性交上的时间。尽管 ${he} 能感觉到`);
-						r.push(App.UI.DOM.makeElement("span", `${his} urges intensifying,`, ["libido", "inc"]));
-						r.push(`${he} feels like ${he} can`);
-						r.push(App.UI.DOM.makeElement("span", `depend on you`, ["trust", "inc"]));
-						r.push(`to keep them in check.`);
+						r.push(App.UI.DOM.makeElement("span", `${his} 的催促愈发强烈，`, ["libido", "inc"]));
+						r.push(`${he}感觉${he}可以`);
+						r.push(App.UI.DOM.makeElement("span", `依赖你`, ["trust", "inc"]));
+						r.push(`来控制他们。`);
 						slave.energy = Math.clamp(slave.energy + 2, 0, 100);
 						slave.devotion += 2;
 						slave.trust += 1;
 					} else if (tinyDick) {
 						r.push(`在不断的性交下，${he} 不禁`);
-						r.push(App.UI.DOM.makeElement("span", `disappointed`, ["devotion", "dec"]));
+						r.push(App.UI.DOM.makeElement("span", `失望`, ["devotion", "dec"]));
 						r.push(`被你阴茎的大小。${He} 开始`);
-						r.push(App.UI.DOM.makeElement("span", `slip into routine,`, ["trust", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `渐渐陷入例行公事，`, ["trust", "inc"]));
 						r.push(`迅速让你释放出来，好让${he}继续${his}的一天。`);
 						slave.devotion -= 1;
 						slave.trust += 1;
 					} else if (bigDick && slave.sexualQuirk !== SexualQuirk.SIZEQUEEN) {
 						r.push(`不断被你的鸡巴填满真的很有帮助 ${him} to`);
-						r.push(App.UI.DOM.makeElement("span", `understand`, ["devotion", "inc"]));
-						r.push(`that ${his} 不过，身体正为了你的享乐而被扭曲。 ${he}'s`);
-						r.push(App.UI.DOM.makeElement("span", `terrified`, ["trust", "dec"]));
-						r.push(`that you may grow tired of ${him} 并丢弃你被玩坏的性玩具。`);
+						r.push(App.UI.DOM.makeElement("span", `理解`, ["devotion", "inc"]));
+						r.push(`那 ${his} 不过，身体正为了你的享乐而被扭曲。 ${he}'s`);
+						r.push(App.UI.DOM.makeElement("span", `惊恐`, ["trust", "dec"]));
+						r.push(`你可能会对 ${him} 并丢弃你被玩坏的性玩具。`);
 						slave.devotion += 3;
 						slave.trust -= 3;
 					} else {
-						r.push(`The chain raping forces ${him} to`);
-						r.push(App.UI.DOM.makeElement("span", `submit`, ["devotion", "inc"]));
+						r.push(`这条锁链迫使${him}`);
+						r.push(App.UI.DOM.makeElement("span", `顺从`, ["devotion", "inc"]));
 						r.push(`顺从你的欲望，但 ${he} 却忍不住觉得`);
-						r.push(App.UI.DOM.makeElement("span", `disposable.`, ["trust", "dec"]));
+						r.push(App.UI.DOM.makeElement("span", `可随意丢弃的。`, ["trust", "dec"]));
 						slave.devotion += 2;
 						slave.trust -= 2;
 					}
@@ -2514,49 +2514,49 @@ App.PersonalAttention.slaveReport = function(slave) {
 				slave.health.tired = Math.clamp(slave.health.tired + 10, 0, 100);
 				if (bigDick) {
 					r.push(`${He}'s left`);
-					r.push(App.UI.DOM.makeElement("span", `tired and sore`, ["health", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `疲惫酸痛`, ["health", "dec"]));
 					r.push(`因为所有猛烈的撞击，但最糟糕的莫过于`);
 					if (canDoVaginal(slave)) {
-						r.push(App.UI.DOM.makeElement("span", `dull ache`, ["health", "dec"]));
+						r.push(App.UI.DOM.makeElement("span", `钝痛`, ["health", "dec"]));
 						r.push(`在${his}的阴道深处，你的阴茎不断猛击着${him}。`);
 					} else {
-						r.push(App.UI.DOM.makeElement("span", `dull ache`, ["health", "dec"]));
+						r.push(App.UI.DOM.makeElement("span", `钝痛`, ["health", "dec"]));
 						r.push(`在${his}的直肠里，你的鸡巴不停地猛击${him}。`);
 					}
 					healthDamage(slave, 5);
 				} else {
 					r.push(`到本周末, ${he}'s`);
-					r.push(App.UI.DOM.makeElement("span", `tired and sore`, ["health", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `疲惫酸痛`, ["health", "dec"]));
 					r.push(`来自所有猛烈的撞击。`);
 				}
 				if (!canLift(V.PC, slave)) {
-					r.push(`${He} was unable to properly support your weight, effectively`);
-					r.push(App.UI.DOM.makeElement("span", `crushing ${him}`, ["health", "dec"]));
+					r.push(`${He}无法好好支撑你的体重，实际上是`);
+					r.push(App.UI.DOM.makeElement("span", `压碎 ${him}`, ["health", "dec"]));
 					r.push(`在你身下，在狂乱的性爱中。`);
 					healthDamage(slave, 5);
 				}
 				if (holeCheck === "vaginal") {
 					if (slave.vagina === 0) {
-						r.push(`如果 ${he} was a virgin,`);
-						r.push(App.UI.DOM.makeElement("span", `${he} definitely isn't now;`, ["virginity", "loss"]));
-						r.push(`开始时你并没有想过这件事，现在也肯定没有 ${his} after all the orgasms.`);
+						r.push(`如果 ${he} 是一个处女，`);
+						r.push(App.UI.DOM.makeElement("span", `${he} 现在肯定不是了；`, ["virginity", "loss"]));
+						r.push(`开始时你并没有想过这件事，现在也肯定没有 ${his}毕竟经历了那么多高潮之后。`);
 						slave.vagina += 1;
 					} else if (bigDick) {
 						if (slave.vagina === 1) {
-							r.push(`考虑到你花了多少时间深深插在 ${him}, it's not very surprising that ${his} pussy has`);
-							r.push(App.UI.DOM.makeElement("span", `adapted to your size.`, ["change", "positive"]));
+							r.push(`考虑到你花了多少时间深深插在 ${him}，它并不令人感到意外的是 ${his} pussy has`);
+							r.push(App.UI.DOM.makeElement("span", `已适应你的尺寸。`, ["change", "positive"]));
 							slave.vagina += 1;
 						} else if (slave.vagina === 2) {
 							if (V.PC.dick > 4 && random(1, 100) > 80) {
-								r.push(`With how much ${he} 每次你挺入时都会在你周围撑开 ${him}, it comes of little surprise when ${his} pussy`);
-								r.push(App.UI.DOM.makeElement("span", `stays opened`, ["change", "positive"]));
+								r.push(`用多少 ${he} 每次你挺入时都会在你周围撑开 ${him}, 它并不令人感到意外，当 ${his} 该内容无法显示`);
+								r.push(App.UI.DOM.makeElement("span", `保持张开`, ["change", "positive"]));
 								r.push(`期待着下一轮。`);
 								slave.vagina += 1;
 							}
 						} else if (slave.vagina === 3) {
 							if (V.PC.dick > 5 && random(1, 100) > 80) {
-								r.push(`With how much ${he} 每次你插入时都会向外鼓出 ${him}, it comes of little surprise when ${his} pussy`);
-								r.push(App.UI.DOM.makeElement("span", `stays gaped`, ["change", "positive"]));
+								r.push(`用多少 ${he} 每次你插入时都会向外鼓出 ${him}, 它并不令人感到意外，当 ${his} 该内容无法显示`);
+								r.push(App.UI.DOM.makeElement("span", `保持撑开`, ["change", "positive"]));
 								r.push(`期待着下一轮。`);
 								slave.vagina += 1;
 							}
@@ -2568,8 +2568,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 				} else {
 					if (slave.anus === 0) {
 						r.push(`如果 ${he} was a anal virgin,`);
-						r.push(App.UI.DOM.makeElement("span", `you've definitely broken in ${his} backdoor;`, ["virginity", "loss"]));
-						r.push(`it wasn'你开始猛干时并没有想着它，而且它肯定不是't on ${his} with the asspain.`);
+						r.push(App.UI.DOM.makeElement("span", `你肯定已经把 ${his} 的后庭开发好了；`, ["virginity", "loss"]));
+						r.push(`it'你开始猛干时并没有想着它，而且它肯定不是't on ${his} with the asspain.`);
 						slave.anus += 1;
 					} else if (bigDick) {
 						if (slave.anus === 1) {
@@ -2578,15 +2578,15 @@ App.PersonalAttention.slaveReport = function(slave) {
 							slave.anus += 1;
 						} else if (slave.anus === 2) {
 							if (V.PC.dick > 4 && random(1, 100) > 80) {
-								r.push(`With how much ${his} 每次抽插时肛门都围绕着你被撑开，因此毫不奇怪它会`);
-								r.push(App.UI.DOM.makeElement("span", `stays gaped`, ["change", "positive"]));
+								r.push(`用多少 ${his} 每次抽插时肛门都围绕着你被撑开，因此毫不奇怪它会`);
+								r.push(App.UI.DOM.makeElement("span", `保持撑开`, ["change", "positive"]));
 								r.push(`满怀期待地等待下一轮。`);
 								slave.anus += 1;
 							}
 						} else if (slave.anus === 3) {
 							if (V.PC.dick > 5 && random(1, 100) > 80) {
-								r.push(`With how much ${his} 每次抽插时小腹都会向外鼓出，因此毫不奇怪 ${his} anus`);
-								r.push(App.UI.DOM.makeElement("span", `stays gaped`, ["change", "positive"]));
+								r.push(`用多少 ${his} 每次抽插时小腹都会向外鼓出，因此毫不奇怪 ${his} 肛门`);
+								r.push(App.UI.DOM.makeElement("span", `保持撑开`, ["change", "positive"]));
 								r.push(`从你的粗度把它撑开了多少来看 ${him}.`);
 								slave.anus += 1;
 							}
@@ -2604,12 +2604,12 @@ App.PersonalAttention.slaveReport = function(slave) {
 				if (V.PC.visualAge <= 12 && V.PC.visualAge < V.minimumSlaveAge && slave.fetish !== Fetish.MINDBROKEN && slave.career !== "a slave since birth") {
 					if (slave.behavioralQuirk === BehavioralQuirk.SINFUL) {
 						r.push(`${He} 可能会试图否认，但你看得出来 ${he}`);
-						r.push(App.UI.DOM.makeElement("span", `enjoyed`, ["devotion", "inc"]));
-						r.push(`having sex with an underaged ${girlP}.`);
+						r.push(App.UI.DOM.makeElement("span", `享受`, ["devotion", "inc"]));
+						r.push(`与未成年${girlP}发生性关系。`);
 						slave.devotion += 2;
 					} else if (slave.devotion < 50 && slave.trust < 50) {
 						r.push(`很明显，${he} 是`);
-						r.push(App.UI.DOM.makeElement("span", `uncomfortable`, ["devotion", "dec"]));
+						r.push(App.UI.DOM.makeElement("span", `不舒服`, ["devotion", "dec"]));
 						r.push(`被推入与未成年人的性情境中 ${girlP}.`);
 						slave.devotion -= 2;
 					}
@@ -2630,22 +2630,22 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (canAchieveErection(V.PC) && !canPenetrate(V.PC)) {
 				// send to clinic/rest
 				if (V.clinic > App.Entity.facilities.clinic.employeesIDs().size) {
-					r.push(`${He}'ll be`);
-					r.push(App.UI.DOM.makeElement("span", `spending some time in ${V.clinicName} recovering,`, ["job", "change"]));
+					r.push(`${He}将会`);
+					r.push(App.UI.DOM.makeElement("span", `花些时间在 ${V.clinicName} 里恢复，`, ["job", "change"]));
 					r.push(`所以眼下你得另找别的东西来操了。`);
 					r.push(assignJob(slave, Job.CLINIC));
 				} else {
-					r.push(`${He}'ll need to`);
-					r.push(App.UI.DOM.makeElement("span", `rest and recover`, ["job", "change"]));
+					r.push(`${He}将需要`);
+					r.push(App.UI.DOM.makeElement("span", `休息恢复`, ["job", "change"]));
 					r.push(`after being split in half;`);
-					r.push(App.UI.DOM.makeElement("span", `${his} 训练任务已默认分配为照料 ${his} health`, ["noteworthy"]));
+					r.push(App.UI.DOM.makeElement("span", `${his} 训练任务已默认分配为照料 ${his} 健康`, ["noteworthy"]));
 					r.push(`以便你能留意 ${him}. 不过你仍然相当饥渴。`);
 					pa.objective = "health";
 					r.push(assignJob(slave, Job.REST));
 				}
 			} else if (!isHorny(V.PC)) {
 				r.push(`随着你的性欲重新得到控制，你把注意力转向布置 ${his} pieces back where they belong;`);
-				r.push(App.UI.DOM.makeElement("span", `${his} 训练任务已默认分配为照料 ${his} health.`, ["noteworthy"]));
+				r.push(App.UI.DOM.makeElement("span", `${his} 训练任务已默认分配为照料 ${his} 健康值。`, ["noteworthy"]));
 				pa.objective = "health";
 			} else {
 				r.push(`虽然你设法控制住了自己的性欲,`);
@@ -2662,68 +2662,68 @@ App.PersonalAttention.slaveReport = function(slave) {
 			r.push(`你最近积压了太多性欲，以至于经常需要借助 ${his} 鸡巴，好让自己被操回点理智。`);
 			if (V.PC.vagina === 0) {
 				r.push(`你被填满的欲望如此强烈，以至于你愿意`);
-				r.push(App.UI.DOM.makeElement("span", `throw away your virginity`, ["virginity", "loss"]));
+				r.push(App.UI.DOM.makeElement("span", `抛弃你的童贞`, ["virginity", "loss"]));
 				r.push(`只为了暂时止痒。`);
 			}
 			if (!inControl) {
-				r.push(`像你这样放荡的婊子显然需要被调教 ${hisP} place and ${he} decides it's ${his} job to do it. After a brief power struggle, you find yourself trapped under ${him} as ${he} 用即将到来的东西挑逗你的阴缝，驱散任何关于 ${his} 抗命到了简直丧失理智的地步。`);
+				r.push(`像你这样放荡的婊子显然需要被调教 ${hisP}放置并 ${he}决定由 ${his}来完成这项工作。在短暂的权力斗争之后，你发现自己被困在 ${him} as ${he} 用即将到来的东西挑逗你的阴缝，驱散任何关于 ${his} 抗命到了简直丧失理智的地步。`);
 			} else if (!playerOnTop) {
-				r.push(`You're forced to concede control to ${him} as you are physically incapable of taking the lead; you'得留意${him}，确保它不't go to ${his} 头部。`);
+				r.push(`你被迫将控制权让给 ${him}，因为你身体上无法担任领导；你得留意 ${him}，确保它不't go to ${his} 头部。`);
 			}
 			if (slave.fetish === Fetish.MINDBROKEN) {
 				r.push(`而 ${his} 身体很乐意满足你，但心智已被摧毁的肉玩具在床上毫无贡献，迫使你独自承担所有活儿。`);
 			} else if (slave.devotion < -20 && slave.trust < -20) {
 				if (slave.drugs === Drug.PRIAPISM) {
-					r.push(`The priapism agents have ${him} ready to go, whether or not ${he} 想要它，而且作为额外好处，还能保持 ${him} from going soft on you.`);
+					r.push(`这些勃起障碍特工已经 ${him}准备就绪，无论 ${he} 想要它，而且作为额外好处，还能保持 ${him}是否对你软弱下来。`);
 				} else {
-					r.push(`While you can force ${him} 稍加挑逗就会不自觉地勃起，但不可能保持 ${him} hard long enough to fully satisfy you. Luckily, there are vasodilators for when ${he} starts to run out of steam.`);
+					r.push(`虽然你可以强迫 ${him} 稍加挑逗就会不自觉地勃起，但不可能保持 ${him} 硬得足够久以完全满足你。幸运的是，当 ${he}开始失去动力。`);
 				}
 				if (!playerOnTop) {
-					r.push(`${He} 可以被允许拥有一些自主权，只要 ${he} performs to your standards, ${he} still finds your manipulation over ${his} body`);
-					r.push(App.UI.DOM.makeElement("span", `frightening`, ["trust", "dec"]));
+					r.push(`${He} 可以被允许拥有一些自主权，只要 ${he}达到了你的标准，${he} still finds your manipulation over ${his}身体`);
+					r.push(App.UI.DOM.makeElement("span", `可怕`, ["trust", "dec"]));
 					r.push(`and`);
-					r.push(App.UI.DOM.makeElement("span", `hates`, ["devotion", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `憎恨`, ["devotion", "dec"]));
 					r.push(`被迫服侍你。`);
 					slave.devotion -= 8;
 					slave.trust -= 5;
 				} else {
 					r.push(`被强行骑在身上并强奸至高潮是一种`);
-					r.push(App.UI.DOM.makeElement("span", `horrible experience`, ["devotion", "dec"]));
-					r.push(`only made worse by the`);
-					r.push(App.UI.DOM.makeElement("span", `terrifying`, ["trust", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `可怕的经历`, ["devotion", "dec"]));
+					r.push(`只会让情况更糟的`);
+					r.push(App.UI.DOM.makeElement("span", `恐怖`, ["trust", "dec"]));
 					r.push(`level of control you exert over ${his} 身体。`);
 					slave.devotion -= 10;
 					slave.trust -= 10;
 				}
 			} else if (slave.energy < 20) {
 				if (!inControl) {
-					r.push(`${He} may be sexually frigid, but ${he} 绝不会放过……的机会`);
-					r.push(App.UI.DOM.makeElement("span", `take a little sexual revenge`, ["devotion", "dec"]));
-					r.push(`on you. ${He} 放慢节奏，将你一步步推到高潮边缘，却在最后一秒将其毁掉。 ${He} 设法让你一直保持在边缘状态，足以`);
-					r.push(App.UI.DOM.makeElement("span", `avoid punishment,`, ["trust", "inc"]));
-					r.push(`but ultimately finds ${himself} 当你开始迎合着顶撞时，只能任凭饥渴的性欲摆布 ${him} 以将自己推向高潮。`);
+					r.push(`${He} 可能性冷，但 ${he} 绝不会放过……的机会`);
+					r.push(App.UI.DOM.makeElement("span", `进行一点性报复`, ["devotion", "dec"]));
+					r.push(`在你身上。 ${He} 放慢节奏，将你一步步推到高潮边缘，却在最后一秒将其毁掉。 ${He} 设法让你一直保持在边缘状态，足以`);
+					r.push(App.UI.DOM.makeElement("span", `逃避惩罚，`, ["trust", "inc"]));
+					r.push(`但最终发现 ${himself} 当你开始迎合着顶撞时，只能任凭饥渴的性欲摆布 ${him} 以将自己推向高潮。`);
 					slave.devotion -= 6;
 					slave.trust += 8;
 				} else if (!playerOnTop) {
 					r.push(`${He} 可能性冷淡且对与你做爱毫无兴趣，但`);
-					r.push(App.UI.DOM.makeElement("span", `opportunities`, ["trust", "inc"]));
-					r.push(`如此占你便宜的机会并不常有。 ${He} tries to enjoy ${himself} but quickly finds that ${he} 要么达到你的标准，要么会被注射药物使其 ${him} do so; both options`);
-					r.push(App.UI.DOM.makeElement("span", `sour`, ["devotion", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `机会`, ["trust", "inc"]));
+					r.push(`如此占你便宜的机会并不常有。 ${He}试图享受 ${himself}但很快发现 ${he} 要么达到你的标准，要么会被注射药物使其 ${him}这样做；两种选择`);
+					r.push(App.UI.DOM.makeElement("span", `酸`, ["devotion", "dec"]));
 					r.push(`这其中原本存在的任何快感 ${him}.`);
 					slave.devotion -= 4;
 					slave.trust += 4;
 				} else {
-					r.push(`自从 ${he} is sexually frigid and physically unable to go for hours,`);
+					r.push(`自从 ${he}她性冷淡且身体无法持续数小时,`);
 					if (slave.drugs === Drug.PRIAPISM) {
-						r.push(`it's a good thing that ${he}'关于阴茎异常勃起药物的内容，以及为你硬如坚石。`);
+						r.push(`幸好 ${he}'关于阴茎异常勃起药物的内容，以及为你硬如坚石。`);
 					} else {
-						r.push(`a quick injection of vasodilators gets ${him} 硬得足以让你骑上去了。`);
+						r.push(`快速注射血管扩张剂得到了 ${him} 硬得足以让你骑上去了。`);
 					}
 					r.push(`仅仅作为满足你欲望的肉制假阳具，是`);
-					r.push(App.UI.DOM.makeElement("span", `torment`, ["devotion", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `折磨`, ["devotion", "dec"]));
 					r.push(`为 ${him} 而备，而你骑乘 ${him} 如此粗暴，只留给 ${him}`);
-					r.push(App.UI.DOM.makeElement("span", `terrified`, ["trust", "dec"]));
-					r.push(`that ${he}'ll ultimately be disposed of if ${he} is incapable of satisfying you.`);
+					r.push(App.UI.DOM.makeElement("span", `惊恐`, ["trust", "dec"]));
+					r.push(`如果${he}无法满足你，${he}最终会被处理掉。`);
 					slave.devotion -= 10;
 					slave.trust -= 10;
 				}
@@ -2731,15 +2731,15 @@ App.PersonalAttention.slaveReport = function(slave) {
 				if (!inControl) {
 					r.push(`${He}'s got you right where ${he} wants you and wastes no time with foreplay, instead skipping straight to plowing you. Of course, you quickly adjust to ${his} pace and bounce against ${him} 恰好是以能同时满足你们两人的角度。`);
 				} else if (!playerOnTop) {
-					r.push(`Presented with such a tantalizing opportunity, ${he} wastes no time with foreplay, instead skipping straight to plowing you. You quickly adjust to ${his} pace and bounce against ${him} 恰好是以能同时满足你们两人的角度。`);
+					r.push(`面对如此诱人的机会， ${he} 不浪费时间做前戏，而是直接开始猛烈进攻。你很快适应了 ${his} pace and bounce against ${him} 恰好是以能同时满足你们两人的角度。`);
 				} else {
 					r.push(`你狠狠地骑乘着 ${him}，而 ${he} 更用力地顶撞着你。你们都知道明早会酸痛不已，但感觉如此美妙，谁都不在乎。`);
 				}
-				r.push(`在一起多次高潮之后，而且丝毫看不到结束的迹象, ${he} can't help but`);
-				r.push(App.UI.DOM.makeElement("span", `become attached`, ["devotion", "inc"]));
-				r.push(`to the ${womanP} capable of keeping pace with ${his} sex drive. Just when ${he} thinks it's over, you signal "again" and ${he} knows ${he} can`);
-				r.push(App.UI.DOM.makeElement("span", `trust in you`, ["trust", "inc"]));
-				r.push(`to satisfy ${his} needs.`);
+				r.push(`在一起多次高潮之后，而且丝毫看不到结束的迹象, ${he}不得不`);
+				r.push(App.UI.DOM.makeElement("span", `产生依恋`, ["devotion", "inc"]));
+				r.push(`到${womanP}能够跟上${his}性欲的节奏。就在${he}以为结束了的时候，你发出"再来一次"的信号，${he}知道${he}可以`);
+				r.push(App.UI.DOM.makeElement("span", `对你的信任`, ["trust", "inc"]));
+				r.push(`来满足${his}的需求。`);
 				slave.energy = Math.clamp(slave.energy + 1, 0, 100);
 				slave.devotion += 6;
 				slave.trust += 6;
@@ -2747,29 +2747,29 @@ App.PersonalAttention.slaveReport = function(slave) {
 			} else if (slave.devotion > 20) {
 				if (slave.energy > 60) {
 					r.push(`虽然这可能比……更频繁一些 ${he}'d like, ${he} is`);
-					r.push(App.UI.DOM.makeElement("span", `happy`, ["devotion", "inc"]));
+					r.push(App.UI.DOM.makeElement("span", `开心`, ["devotion", "inc"]));
 					if (!playerOnTop) {
-						r.push(`to be`);
-						r.push(App.UI.DOM.makeElement("span", `trusted`, ["trust", "inc"]));
+						r.push(`成为`);
+						r.push(App.UI.DOM.makeElement("span", `值得信赖`, ["trust", "inc"]));
 						r.push(`尽职尽责地操着你。${He} 竭尽 ${his} 所能，想让你达到猛烈的高潮，希望周到的服务比单纯的数量更能让你满足。可你最终还是把 ${him} 榨取得更多了。`);
 						slave.trust += 2;
 					} else {
-						r.push(`to be of service to you. ${He}'s`);
-						r.push(App.UI.DOM.makeElement("span", `pleased`, ["trust", "inc"]));
-						r.push(`that you'll never leave ${him} 欲求不满，因为你非常乐意继续骑乘 ${him} well past ${his} 极限。`);
+						r.push(`为你效劳。${He}的`);
+						r.push(App.UI.DOM.makeElement("span", `满意`, ["trust", "inc"]));
+						r.push(`那将是你永远无法离开的地方${him} 欲求不满，因为你非常乐意继续骑乘 ${him}早已${his} 极限。`);
 					}
 					r.push(`对性的持续需求`);
-					r.push(App.UI.DOM.makeElement("span", `builds ${his} already healthy libido`, ["libido", "inc"]));
+					r.push(App.UI.DOM.makeElement("span", `增强${his}本就健康的性欲`, ["libido", "inc"]));
 					r.push(`as ${his} 身体逐渐习惯了你的索求。`);
 					slave.energy = Math.clamp(slave.energy + 2, 0, 100);
 					slave.devotion += 3;
 					slave.trust += 5;
 				} else {
-					r.push(`While it may be a bit much, ${he} is`);
-					r.push(App.UI.DOM.makeElement("span", `happy`, ["devotion", "inc"]));
+					r.push(`虽然可能有点过分，${he}是`);
+					r.push(App.UI.DOM.makeElement("span", `开心`, ["devotion", "inc"]));
 					if (!playerOnTop) {
-						r.push(`to be`);
-						r.push(App.UI.DOM.makeElement("span", `trusted`, ["trust", "inc"]));
+						r.push(`成为`);
+						r.push(App.UI.DOM.makeElement("span", `值得信赖`, ["trust", "inc"]));
 						r.push(`肩负着让你保持自我控制的责任。`);
 						slave.trust += 2;
 					} else {
@@ -2782,23 +2782,23 @@ App.PersonalAttention.slaveReport = function(slave) {
 				if (slave.energy > 80) {
 					if (!inControl) {
 						r.push(`${He}的${himself}相当饥渴，所以幸好${he}有`);
-						r.push(App.UI.DOM.makeElement("span", `a cumdump like you to relieve ${himself} in.`, ["trust", "inc"]));
-						r.push(`Sure all the sex is`);
-						r.push(App.UI.DOM.makeElement("span", `boosting ${his} libido even more,`, ["libido", "inc"]));
-						r.push(`but as long as ${he} can keep you thoroughly sexed, ${he}'总有个洞可以填。`);
+						r.push(App.UI.DOM.makeElement("span", `像你这样的精液容器来供${himself}发泄。`, ["trust", "inc"]));
+						r.push(`当然，所有的性行为都是`);
+						r.push(App.UI.DOM.makeElement("span", `进一步提升${his}的性欲，`, ["libido", "inc"]));
+						r.push(`但只要 ${he} 能让你彻底兴奋， ${he}'总有个洞可以填。`);
 						slave.trust += 8;
 					} else if (!playerOnTop) {
-						r.push(`虽然这可能比 ${he} would like, ${he} still services you dutifully. Though ${he} knows all the sex is only`);
-						r.push(App.UI.DOM.makeElement("span", `building ${his} libido up more,`, ["libido", "inc"]));
-						r.push(`${he} 没有理由担心，因为 ${he} has a hole`);
-						r.push(App.UI.DOM.makeElement("span", `just begging for`, ["trust", "inc"]));
-						r.push(`${his} dick to fill it.`);
+						r.push(`虽然这可能比 ${he} 就会喜欢， ${he} 仍然忠实地为你服务。虽然 ${he} 知道所有这些性行为只是`);
+						r.push(App.UI.DOM.makeElement("span", `进一步积累${his}的性欲，`, ["libido", "inc"]));
+						r.push(`${he} 没有理由担心，因为 ${he} 有个洞`);
+						r.push(App.UI.DOM.makeElement("span", `简直是在渴求`, ["trust", "inc"]));
+						r.push(`${his}的阴茎来填满它。`);
 						slave.trust += 4;
 					} else {
-						r.push(`虽然这可能比 ${he} wants, ${he}`);
-						r.push(App.UI.DOM.makeElement("span", `appreciates`, ["trust", "inc"]));
-						r.push(`getting to put ${his} dick to work; ${he} finds ${himself} starting to`);
-						r.push(App.UI.DOM.makeElement("span", `get used to`, ["devotion", "inc"]));
+						r.push(`虽然这可能比 ${he}想要的，${he}`);
+						r.push(App.UI.DOM.makeElement("span", `感激`, ["trust", "inc"]));
+						r.push(` 得到把 ${his} 阴茎派上用场的机会; ${he}找到${himself} 开始`);
+						r.push(App.UI.DOM.makeElement("span", `习惯`, ["devotion", "inc"]));
 						r.push(`与你配对。所有的性生活开始让${his}`);
 						r.push(App.UI.DOM.makeElement("span", `本就旺盛的性欲变得过度炽烈`, ["libido", "inc"]));
 						r.push(`as ${his} 身体开始渴望插入你。`);
@@ -2809,8 +2809,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 					slave.energy = Math.clamp(slave.energy + 2, 0, 100);
 				} else {
 					if (!inControl) {
-						r.push(`${He} gets to fuck you to ${his} heart's content, however ${he} wants. And the best thing is, as long as ${he} keeps your pussy stuffed with cock, ${he} 能比……更过分而不被发现 ${he} could dream of.`);
-						r.push(App.UI.DOM.makeElement("span", `What a boon!`, ["trust", "inc"]));
+						r.push(`${He} gets to fuck you to ${his} 心满意足，然而 ${he}想要。而且最好的是，只要 ${he} 使你的阴道充满阴茎， ${he} 能比……更过分而不被发现 ${he} 可以梦想的。`);
+						r.push(App.UI.DOM.makeElement("span", `真是天大的好事！`, ["trust", "inc"]));
 						slave.trust += 15;
 						enjoyed = true;
 					} else if (!playerOnTop) {
@@ -2819,11 +2819,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 						slave.trust += 8;
 						enjoyed = true;
 					} else {
-						r.push(`虽然这可能比 ${he} wants, ${he} certainly`);
-						r.push(App.UI.DOM.makeElement("span", `likes getting ${his} dick in you.`, ["trust", "inc"]));
+						r.push(`虽然这可能比 ${he}想要的，${he}当然`);
+						r.push(App.UI.DOM.makeElement("span", `喜欢让${his}的鸡巴插进你体内。`, ["trust", "inc"]));
 						r.push(`如果你不像${he}那样骑着${him}`);
-						r.push(App.UI.DOM.makeElement("span", `nothing more`, ["devotion", "dec"]));
-						r.push(`than a fleshy dildo, ${he} 甚至可能本来会享受你的陪伴。`);
+						r.push(App.UI.DOM.makeElement("span", `仅此而已`, ["devotion", "dec"]));
+						r.push(`比一个肉体的假阴茎，${he} 甚至可能本来会享受你的陪伴。`);
 						slave.devotion -= 2;
 						slave.trust += 2;
 					}
@@ -2831,39 +2831,39 @@ App.PersonalAttention.slaveReport = function(slave) {
 			} else {
 				if (slave.energy > 80) {
 					if (!playerOnTop) {
-						r.push(`虽然这可能比 ${he} wants, ${he}`);
-						r.push(App.UI.DOM.makeElement("span", `enjoys`, ["devotion", "inc"]));
+						r.push(`虽然这可能比 ${he}想要的，${he}`);
+						r.push(App.UI.DOM.makeElement("span", `享受`, ["devotion", "inc"]));
 						r.push(`能操到你。虽然 ${he} 能感觉到`);
-						r.push(App.UI.DOM.makeElement("span", `${his} urges intensifying`, ["libido", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `${his}的冲动不断加剧`, ["libido", "inc"]));
 						r.push(`与你的相配，${he} 觉得 ${he} 能`);
-						r.push(App.UI.DOM.makeElement("span", `simply keep using you`, ["trust", "inc"]));
-						r.push(`to keep them in check.`);
+						r.push(App.UI.DOM.makeElement("span", `只是继续利用你`, ["trust", "inc"]));
+						r.push(`来控制他们。`);
 						slave.energy = Math.clamp(slave.energy + 2, 0, 100);
 						slave.devotion += 1;
 						slave.trust += 3;
 					} else {
-						r.push(`虽然这可能比 ${he} wants, ${he}`);
-						r.push(App.UI.DOM.makeElement("span", `enjoys`, ["devotion", "inc"]));
+						r.push(`虽然这可能比 ${he}想要的，${he}`);
+						r.push(App.UI.DOM.makeElement("span", `享受`, ["devotion", "inc"]));
 						r.push(`你花在性交上的时间。尽管 ${he} 能感觉到`);
-						r.push(App.UI.DOM.makeElement("span", `${his} urges intensifying`, ["libido", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `${his}的冲动不断加剧`, ["libido", "inc"]));
 						r.push(`与你的相配，${he} 觉得 ${he} 能`);
-						r.push(App.UI.DOM.makeElement("span", `depend on you`, ["trust", "inc"]));
-						r.push(`to keep them in check.`);
+						r.push(App.UI.DOM.makeElement("span", `依赖你`, ["trust", "inc"]));
+						r.push(`来控制他们。`);
 						slave.energy = Math.clamp(slave.energy + 2, 0, 100);
 						slave.devotion += 2;
 						slave.trust += 1;
 					}
 				} else {
 					if (!playerOnTop) {
-						r.push(`${He} 只要……就被允许拥有一些自主权 ${he} keeps satisfying your desires, but ${he} still feels like you're`);
-						r.push(App.UI.DOM.makeElement("span", `only using ${him}`, ["trust", "dec"]));
-						r.push(` for ${his} 鸡巴。`);
+						r.push(`${He} 只要……就被允许拥有一些自主权 ${he}持续满足你的欲望，但${he}仍然感觉你`);
+						r.push(App.UI.DOM.makeElement("span", `只利用${him}`, ["trust", "dec"]));
+						r.push(` 因为 ${his} 鸡巴。`);
 						slave.trust -= 2;
 					} else {
 						r.push(`被强行骑上并强奸至高潮会迫使 ${him}`);
-						r.push(App.UI.DOM.makeElement("span", `submit`, ["devotion", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `顺从`, ["devotion", "inc"]));
 						r.push(`迎合你的欲望，但 ${he} 忍不住觉得你`);
-						r.push(App.UI.DOM.makeElement("span", `only care about ${his} 鸡巴。`, ["trust", "dec"]));
+						r.push(App.UI.DOM.makeElement("span", `只在乎 ${his} 鸡巴。`, ["trust", "dec"]));
 						slave.devotion += 2;
 						slave.trust -= 2;
 					}
@@ -2873,13 +2873,13 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (V.PC.visualAge <= 12 && V.PC.visualAge < V.minimumSlaveAge && slave.fetish !== Fetish.MINDBROKEN && slave.career !== "a slave since birth") {
 				if (slave.behavioralQuirk === BehavioralQuirk.SINFUL) {
 					r.push(`${He} 可能会试图否认，但你看得出来 ${he}`);
-					r.push(App.UI.DOM.makeElement("span", `enjoyed`, ["devotion", "inc"]));
-					r.push(`having sex with an underaged ${girlP}.`);
+					r.push(App.UI.DOM.makeElement("span", `享受`, ["devotion", "inc"]));
+					r.push(`与未成年${girlP}发生性关系。`);
 					slave.devotion += 2;
 					enjoyed = false;
 				} else if (slave.devotion < 50 && slave.trust < 50) {
 					r.push(`很明显，${he} 是`);
-					r.push(App.UI.DOM.makeElement("span", `uncomfortable`, ["devotion", "dec"]));
+					r.push(App.UI.DOM.makeElement("span", `不舒服`, ["devotion", "dec"]));
 					r.push(`被推入与未成年人的性情境中 ${girlP}.`);
 					slave.devotion -= 2;
 					enjoyed = false;
@@ -2892,11 +2892,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 						if (hasAnyArms(slave)) {
 							r.push(`${he} 操你的时候，${he} 对你的奶子倾注了那么多关注，`);
 						} else {
-							r.push(`With how hard ${he} 不停抽送，好让你的乳房晃来晃去,`);
+							r.push(`以多硬 ${he} 不停抽送，好让你的乳房晃来晃去,`);
 						}
 						if (slave.fetishKnown === 0) {
-							r.push(`it's impossible for ${him} to hide ${his}`);
-							r.push(App.UI.DOM.makeElement("span", `lust for breasts.`, ["fetish", "gain"]));
+							r.push(`${him} 不可能隐藏 ${his}`);
+							r.push(App.UI.DOM.makeElement("span", `对乳房的渴望。`, ["fetish", "gain"]));
 							slave.fetishKnown = 1;
 						} else {
 							r.push(`那个乳房狂魔显然玩得很开心。`);
@@ -2906,72 +2906,72 @@ App.PersonalAttention.slaveReport = function(slave) {
 					if (slave.fetish === Fetish.PREGNANCY && V.PC.bellyPreg >= 1500) {
 						r.push(`${He} 费尽心机与你怀着孩子的腹部保持身体接触;`);
 						if (slave.fetishKnown === 0) {
-							r.push(`a dead giveaway that ${he}'s got a`);
-							r.push(App.UI.DOM.makeElement("span", `pregnancy kink.`, ["fetish", "gain"]));
+							r.push(`一个明显的迹象表明 ${he} 有`);
+							r.push(App.UI.DOM.makeElement("span", `怀孕癖。`, ["fetish", "gain"]));
 							slave.fetishKnown = 1;
 						} else {
-							r.push(`no wonder ${he} 迫切地想让你仰面躺下。`);
+							r.push(`难怪 ${he} 迫切地想让你仰面躺下。`);
 						}
 						increaseDev++;
 					}
 					if (slave.fetish === Fetish.DOM && !playerOnTop) {
-						r.push(`脸上毫不掩饰地挂着饥渴的欢欣 ${his} face;`);
+						r.push(`脸上毫不掩饰地挂着饥渴的欢欣 ${his}脸；`);
 						if (slave.fetishKnown === 0) {
 							r.push(`很明显，${he} 有一种`);
-							r.push(App.UI.DOM.makeElement("span", `dominant streak.`, ["fetish", "gain"]));
+							r.push(App.UI.DOM.makeElement("span", `支配欲。`, ["fetish", "gain"]));
 							slave.fetishKnown = 1;
 						} else {
-							r.push(`${he} 成功扭转局面并重新掌控局势，并 ${him} there is no greater glory.`);
+							r.push(`${he} 成功扭转局面并重新掌控局势，并 ${him}没有比这更大的荣耀。`);
 						}
 						increaseDev++;
 					}
 					if (increaseDev > 0) {
 						r.push(`看来 ${he} is`);
-						r.push(App.UI.DOM.makeElement("span", `becoming attached`, ["devotion", "inc"]));
-						r.push(`to ${his} plaything.`);
+						r.push(App.UI.DOM.makeElement("span", `逐渐产生依恋`, ["devotion", "inc"]));
+						r.push(`成为 ${his} 的玩物。`);
 						slave.devotion += increaseDev;
 					}
 				} else {
 					if (slave.fetish === Fetish.BOOBS && V.PC.boobs > 1000 && canSee(slave)) {
 						r.push(`你的奶子一晃荡起来，${he}就`);
-						r.push(App.UI.DOM.makeElement("span", `transfixed`, ["devotion", "inc"]));
-						r.push(`and couldn't take ${his} eyes off you.`);
+						r.push(App.UI.DOM.makeElement("span", `被迷住`, ["devotion", "inc"]));
+						r.push(`而且${his}的眼睛无法从你身上移开。`);
 						if (slave.fetishKnown === 0) {
-							r.push(`It's pretty obvious that ${he}`);
-							r.push(App.UI.DOM.makeElement("span", `really likes breasts.`, ["fetish", "gain"]));
+							r.push(`很明显 ${he}`);
+							r.push(App.UI.DOM.makeElement("span", `非常喜欢乳房。`, ["fetish", "gain"]));
 							slave.fetishKnown = 1;
 						}
 						slave.devotion++;
 					}
 					if (slave.fetish === Fetish.PREGNANCY && V.PC.bellyPreg >= 1500) {
-						r.push(`You could feel ${him}`);
-						r.push(App.UI.DOM.makeElement("span", `quivering with excitement`, ["devotion", "inc"]));
+						r.push(`你能感受到 ${him}`);
+						r.push(App.UI.DOM.makeElement("span", `兴奋得颤抖`, ["devotion", "inc"]));
 						r.push(`当您那丰腴的隆起紧抵着${him}时。`);
 						if (slave.fetishKnown === 0) {
 							r.push(`Somebody`);
-							r.push(App.UI.DOM.makeElement("span", `likes preggo ${girlP}s`, ["fetish", "gain"]));
+							r.push(App.UI.DOM.makeElement("span", `喜欢怀孕的${girlP}`, ["fetish", "gain"]));
 							r.push(`再也隐瞒不住了。`);
 							slave.fetishKnown = 1;
 						}
 					}
 					if (slave.fetish === Fetish.DOM && !playerOnTop) {
 						r.push(`${He}`);
-						r.push(App.UI.DOM.makeElement("span", `thoroughly enjoyed`, ["devotion", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `非常享受`, ["devotion", "inc"]));
 						r.push(`得以主导着让你达到高潮。`);
 						if (slave.fetishKnown === 0) {
-							r.push(`${He} clearly is a`);
-							r.push(App.UI.DOM.makeElement("span", `natural dominant.`, ["fetish", "gain"]));
+							r.push(`${He} 显然是一名`);
+							r.push(App.UI.DOM.makeElement("span", `天生具有支配倾向。`, ["fetish", "gain"]));
 							slave.fetishKnown = 1;
 						}
 						slave.devotion++;
 					}
 					if (slave.fetish === Fetish.SUB && playerOnTop) {
 						r.push(`${He}`);
-						r.push(App.UI.DOM.makeElement("span", `thoroughly enjoyed`, ["devotion", "inc"]));
+						r.push(App.UI.DOM.makeElement("span", `非常享受`, ["devotion", "inc"]));
 						r.push(`遭受你咄咄逼人的追求。`);
 						if (slave.fetishKnown === 0) {
-							r.push(`${He} would seem ${he} has`);
-							r.push(App.UI.DOM.makeElement("span", `a submissive streak.`, ["fetish", "gain"]));
+							r.push(`${He} 看起来 ${he} 有`);
+							r.push(App.UI.DOM.makeElement("span", `有顺从的一面。`, ["fetish", "gain"]));
 							slave.fetishKnown = 1;
 						}
 						slave.devotion++;
@@ -2979,8 +2979,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 				}
 			}
 			if (playerOnTop && !canLift(V.PC, slave)) {
-				r.push(`${He} was unable to properly support your weight as you bounced on ${his} cock, effectively`);
-				r.push(App.UI.DOM.makeElement("span", `crushing ${him}`, ["health", "dec"]));
+				r.push(`当你骑在${his}的鸡巴上上下起伏时，${He}无法好好支撑你的体重，实际上是`);
+				r.push(App.UI.DOM.makeElement("span", `压碎 ${him}`, ["health", "dec"]));
 				r.push(`在你身下，在狂乱的性爱中。`);
 				healthDamage(slave, 10);
 			}
@@ -2988,34 +2988,34 @@ App.PersonalAttention.slaveReport = function(slave) {
 			slave.health.tired = Math.clamp(slave.health.tired + 20, 0, 100);
 			r.push(`到本周末, ${he}'s left`);
 			if (playerOnTop) {
-				r.push(App.UI.DOM.makeElement("span", `battered, bruised, and exhausted.`, ["health", "dec"]));
+				r.push(App.UI.DOM.makeElement("span", `饱受摧残、浑身淤伤，精疲力竭。`, ["health", "dec"]));
 			} else {
-				r.push(App.UI.DOM.makeElement("span", `exhausted and sore`, ["health", "dec"]));
+				r.push(App.UI.DOM.makeElement("span", `精疲力竭且浑身酸痛`, ["health", "dec"]));
 				r.push(`因为你不断要求做爱。`);
 			}
 			if (bigDick) {
-				r.push(`While your urges appreciated ${his} 大阴茎，你阴道的深处是`);
-				r.push(App.UI.DOM.makeElement("span", `little sore`, ["health", "dec"]));
-				r.push(`from the pummeling.`);
+				r.push(`虽然你的冲动得到了认可 ${his} 大阴茎，你阴道的深处是`);
+				r.push(App.UI.DOM.makeElement("span", `有点酸痛`, ["health", "dec"]));
+				r.push(`从那场殴打中。`);
 				healthDamage(V.PC, 5);
 				if (V.PC.vagina === 0) {
 					V.PC.vagina++;
 				} else if (V.PC.vagina === 1 && !V.PC.newVag) {
-					r.push(`You're definitely`);
-					r.push(App.UI.DOM.makeElement("span", `looser`, ["change", "negative"]));
-					r.push(`from it, though.`);
+					r.push(`你肯定`);
+					r.push(App.UI.DOM.makeElement("span", `更松了`, ["change", "negative"]));
+					r.push(`来自它，尽管如此。`);
 					V.PC.vagina += 1;
 				} else if (V.PC.vagina === 2 && !V.PC.newVag) {
 					if (slave.dick > 4 && random(1, 100) > 80) {
-						r.push(`It's also left you`);
-						r.push(App.UI.DOM.makeElement("span", `thoroughly loosened.`, ["change", "negative"]));
+						r.push(`它也让你`);
+						r.push(App.UI.DOM.makeElement("span", `彻底被撑松了。`, ["change", "negative"]));
 						V.PC.vagina += 1;
 					}
 				} else if (V.PC.vagina === 3 && !V.PC.newVag) {
 					if (slave.dick > 5 && random(1, 100) > 80) {
-						r.push(`你本来就不紧，然而 ${he} still managed to`);
-						r.push(App.UI.DOM.makeElement("span", `stretch you out`, ["change", "negative"]));
-						r.push(`even more.`);
+						r.push(`你本来就不紧，然而 ${he}仍然设法`);
+						r.push(App.UI.DOM.makeElement("span", `把你撑开`, ["change", "negative"]));
+						r.push(`更加痛苦。`);
 						V.PC.vagina += 1;
 					}
 				}
@@ -3041,8 +3041,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 				V.PC.energy += 11 - Math.max(Math.round(V.PC.energy / 10), 1);
 			}
 			if (!isHorny(V.PC)) {
-				r.push(`随着你的性欲重新得到控制，你把注意力转向确保 ${his} battered dick doesn't give on you;`);
-				r.push(App.UI.DOM.makeElement("span", `${his} 训练任务已默认分配为照料 ${his} health.`, ["noteworthy"]));
+				r.push(`随着你的性欲重新得到控制，你把注意力转向确保 ${his} 破损的阴茎不会在你身上出现;`);
+				r.push(App.UI.DOM.makeElement("span", `${his} 训练任务已默认分配为照料 ${his} 健康值。`, ["noteworthy"]));
 				pa.objective = "health";
 			} else {
 				r.push(`虽然你设法控制住了自己的性欲,`);
@@ -3052,96 +3052,96 @@ App.PersonalAttention.slaveReport = function(slave) {
 		}
 		case "fix behavioral flaw":
 			if (slave.behavioralFlaw === BehavioralFlaw.ARROGANT) {
-				r.push(`${slave.slaveName} seems to think ${he}'s better than everyone else. Naturally, as ${his} owner you have the means to correct this sad misapprehension. As you train ${him} during the week, you ensure that ${he} 顺从于任何人。 ${He} 在您的教导下很少被允许享受性爱，而是被要求用 ${his} 嘴和手让别人达到高潮。 ${He} cleans, washes, and serves.`);
+				r.push(`${slave.slaveName}似乎认为 ${he}'s better than everyone else. Naturally, as ${his} owner 你有办法纠正这个令人遗憾的误解。随着你训练 ${him} 在一周内，你确保 ${he} 顺从于任何人。 ${He} 在您的教导下很少被允许享受性爱，而是被要求用 ${his} 嘴和手让别人达到高潮。 ${He} 清洁、洗涤并呈上。`);
 				seX(slave, "oral", V.PC, "penetrative", 10);
 			} else if (slave.behavioralFlaw === BehavioralFlaw.BITCHY) {
-				r.push(`${slave.slaveName} always has a cutting remark ready. The more obedient ${he}'${he}的感受，${he}越是把这些感受指向${his} ${getWrittenTitle(slave)}以外的人，但它's still a serious problem. When you train ${him} 本周，你一直留心倾听 ${him}. 每当 ${he} bitches out, you require ${him} to promptly offer the target of ${his} pissiness the use of ${his} 嘴。 ${He}'ll either shut ${his} 嘴，或者让它被粗暴地塞满。`);
+				r.push(`${slave.slaveName} always has a cutting remark ready. The more obedient ${he}'${he}的感受，${he}越是把这些感受指向${his} ${getWrittenTitle(slave)}以外的人，但它's still a serious problem. When you train ${him} 本周，你一直留心倾听 ${him}. 每当 ${he} 暴怒了，你需要 ${him} 以及时向 ${his} pissiness the use of ${his} 嘴。 ${He}'ll either shut ${his} 嘴，或者让它被粗暴地塞满。`);
 				seX(slave, "oral", V.PC, "penetrative", 10);
 			} else if (slave.behavioralFlaw === BehavioralFlaw.ODD) {
 				r.push(`${slave.slaveName} is odd. ${He} behaves strangely, speaking randomly at times and doing things for no apparent reason. In earlier times this might have been considered 'adorable' or 'unique,' but in a slave it's just annoying. You punish ${him} severely whenever ${he} 未能出于正确的理由做对事、说对话。`);
 			} else if (slave.behavioralFlaw === BehavioralFlaw.HATESMEN) {
-				r.push(`${slave.slaveName} does not like spending time around men. This is of course a huge obstacle to ${him} performing ${his} duties well. Breaking ${him} 要做到这一点是异常困难的任务,`);
+				r.push(`${slave.slaveName} does not like spending time around men. This is of course a huge obstacle to ${him} 执行 ${his} 职责良好。打破 ${him} 要做到这一点是异常困难的任务,`);
 				if (V.PC.dick !== 0) {
-					r.push(`so you approach it subtly. You simply require ${him} 尽可能多地待在你身边，吃饭、睡觉，处理日常事务。 ${He} 已经明白自己对于奴隶而言在性方面意味着什么; ${he} 现在已经习惯了你那话儿不在一个舒服的洞里猛干时的样子。`);
+					r.push(`所以你得委婉地接近它。你只需要 ${him} 尽可能多地待在你身边，吃饭、睡觉，处理日常事务。 ${He} 已经明白自己对于奴隶而言在性方面意味着什么; ${he} 现在已经习惯了你那话儿不在一个舒服的洞里猛干时的样子。`);
 				} else {
-					r.push(`all the more so since you cannot use yourself as a teaching tool. Fortunately, there are any number of men coming and going as you do business, and it's trivial to force ${him} 依靠他们来进行社交接触。`);
+					r.push(`更加如此，因为你不能用自己作为教学工具。幸运的是，有许多人像你一样来来往往地做生意，强迫他们做这件事轻而易举。${him} 依靠他们来进行社交接触。`);
 				}
 				seX(slave, "oral", V.PC, "penetrative", 10);
 			} else if (slave.behavioralFlaw === BehavioralFlaw.HATESWOMEN) {
-				r.push(`${slave.slaveName} does not like spending time around girls. This is of course a huge obstacle to ${him} performing ${his} duties well. Breaking ${him} 要做到这一点是异常困难的任务,`);
+				r.push(`${slave.slaveName} 不喜欢花时间在女孩身边。这当然是对 ${him} performing ${his} duties well. Breaking ${him} 要做到这一点是异常困难的任务,`);
 				if (V.PC.dick !== 0) {
-					r.push(`all the more so since you cannot use your penis-equipped self as a teaching tool. Fortunately, there are any number of girls around, and it's trivial to force ${him} 依靠他们来进行社交接触。`);
+					r.push(`更加如此，因为你不能用你那装备了阴茎的身体作为教学工具。幸运的是，周围有许多女孩，强迫她们做这件事轻而易举。${him} 依靠他们来进行社交接触。`);
 				} else {
 					r.push(`so you approach it subtly. You simply require ${him} 尽可能多地待在你身边，吃饭、睡觉，处理日常事务。 ${He} 已经明白自己对于奴隶而言在性方面意味着什么; ${he} 现在已经习惯了你不在性交时的模样。`);
 				}
 				seX(slave, "oral", V.PC, "penetrative", 10);
 			} else if (slave.behavioralFlaw === BehavioralFlaw.ANOREXIC) {
-				r.push(`${slave.slaveName} 有一种不合理的、基于心理的信念，认为 ${he} is too fat. This is a serious enough condition in the clinical sense that the usual routine of punishment will not affect it. Instead, you apply a regime of positive reinforcement: ${he} is given attention and approval for ${his} curves when they grow.`);
+				r.push(`${slave.slaveName} 有一种不合理的、基于心理的信念，认为 ${he} 太胖了。从临床角度来看，这是一个严重的问题，通常的惩罚程序对它无效。相反，你采用一种积极强化的制度：${he} 被给予关注和认可，因为 ${his}当它们生长时会弯曲。`);
 			} else if (slave.behavioralFlaw === BehavioralFlaw.GLUTTONOUS) {
-				r.push(`${slave.slaveName}'的饮食已经受到严格控制，但暴饮暴食的冲动在 ${him} and like most gluttons ${he} manages to be quite cunning. You watch ${him} 密切地……并施以严厉惩罚，使暴食与痛苦联系在一起 ${his} 心思。`);
+				r.push(`${slave.slaveName}'的饮食已经受到严格控制，但暴饮暴食的冲动在 ${him} 和大多数贪吃的人一样 ${he} 竟然相当狡猾。你注视着 ${him} 密切地……并施以严厉惩罚，使暴食与痛苦联系在一起 ${his} 心思。`);
 			} else if (slave.behavioralFlaw === BehavioralFlaw.LIBERATED) {
-				r.push(`${slave.slaveName} has not yet accepted that ${his} world has changed. You could wait for the weight of circumstances to bear it home to ${him}, 但你通过下达加速了这一过程 ${him} 尽可能多的琐碎命令。 ${He} 被要求接受命令，去执行最丢人现眼的明显任务。`);
+				r.push(`${slave.slaveName} has not yet accepted that ${his}世界已经改变。你可以等待形势的重量让你明白${him}, 但你通过下达加速了这一过程 ${him} 尽可能多的琐碎命令。 ${He} 被要求接受命令，去执行最丢人现眼的明显任务。`);
 			} else if (slave.behavioralFlaw === BehavioralFlaw.DEVOUT) {
-				r.push(`${slave.slaveName} 仍然忠于一种旧世界信仰，它充当 ${him} as a reservoir of mental resilience. You carefully select pressure points to break ${him} of this by forcing ${him} to violate ${his} faith's purity codes, constantly. ${He} 被迫以某种方式进食、穿衣和性交，以此说服 ${him} that ${he} must either condemn ${himself} as an irredeemable sinner, or abandon ${his} beliefs.`);
+				r.push(`${slave.slaveName} 仍然忠于一种旧世界信仰，它充当 ${him} as a reservoir of mental resilience. You carefully select pressure points to break ${him}通过强制实现这一点${him} 违反 ${his} 信仰的纯洁准则，不断。 ${He} 被迫以某种方式进食、穿衣和性交，以此说服 ${him} that ${he} 必须谴责 ${himself} 为不可救药的罪人，或放弃 ${his} 信仰。`);
 			}
 			slave.training += 40; // fixing is easier than softening
 			if (slave.training < 100) {
-				r.push(`You make progress, but ${he}'s在周末时也是如此。`);
+				r.push(`你取得进展，但 ${he}'s在周末时也是如此。`);
 			} else {
 				slave.training = 0;
 				r.push(`到本周末,`);
-				r.push(App.UI.DOM.makeElement("span", `you break ${him} of ${his} bad habits.`, "green"));
-				r.push(App.UI.DOM.makeElement("span", `${His} obedience has increased.`, ["hotpink"]));
+				r.push(App.UI.DOM.makeElement("span", `你让${him}改掉了${his}个坏习惯。`, "green"));
+				r.push(App.UI.DOM.makeElement("span", `${His}的服从度提高了。`, ["hotpink"]));
 				slave.behavioralFlaw = BehavioralFlaw.NONE;
 				slave.devotion += 4;
 			}
 			if (slave.fetishKnown !== 1) {
 				if (slave.fetish === Fetish.SUBMISSIVE) {
 					r.push(`${He} really takes to your close attention;`);
-					r.push(App.UI.DOM.makeElement("span", `${he}'s a natural submissive!`, "pink"));
+					r.push(App.UI.DOM.makeElement("span", `${he}天生就是个顺从者！`, "pink"));
 					(slave.fetishKnown = 1);
 				} else if (slave.fetish === Fetish.CUMSLUT) {
-					r.push(`While you're giving ${his} 在亲自关注下，你偶然发现`);
-					r.push(App.UI.DOM.makeElement("span", `${he} has an oral fixation!`, "pink"));
+					r.push(`当你给予 ${his} 在亲自关注下，你偶然发现`);
+					r.push(App.UI.DOM.makeElement("span", `${he}有口欲癖！`, "pink"));
 					(slave.fetishKnown = 1);
 				} else if (slave.fetish === Fetish.MASOCHIST) {
 					r.push(`While you're giving ${his} 个人矫正，你偶然发现`);
-					r.push(App.UI.DOM.makeElement("span", `${he} likes pain!`, "pink"));
+					r.push(App.UI.DOM.makeElement("span", `${he}喜欢疼痛！`, "pink"));
 					(slave.fetishKnown = 1);
 				} else if (slave.fetish === Fetish.HUMILIATION) {
 					r.push(`While you're giving ${his} 公开场合的个人关注，你偶然发现`);
-					r.push(App.UI.DOM.makeElement("span", `${he} likes humiliation!`, "pink"));
+					r.push(App.UI.DOM.makeElement("span", `${he}喜欢羞辱！`, "pink"));
 					(slave.fetishKnown = 1);
 				}
 			}
 			if (slave.behavioralFlaw === BehavioralFlaw.NONE) {
-				r.push(`随着 ${his} behavioral flaw trained out,`);
+				r.push(`随着 ${his} 行为缺陷被训练消除，`);
 				if (slave.sexualFlaw === SexualFlaw.NONE) {
 					if (slave.devotion <= 20 && slave.trust >= -20) {
 						r.push(App.UI.DOM.makeElement("span", `${his}的训练任务已默认改为摧毁${his}的意志。`, ["yellow"]));
-						pa.objective = "break will";
+						pa.objective = "打破意志";
 					} else {
 						r.push(App.UI.DOM.makeElement("span", `${his} 训练任务已默认设为培养忠诚。`, ["yellow"]));
-						pa.objective = "build devotion";
+						pa.objective = "建立奉献";
 					}
 				} else {
 					r.push(App.UI.DOM.makeElement("span", `${his}的训练任务已默认改为纠正${his}在性方面的缺陷。`, ["yellow"]));
-					pa.objective = "fix sexual flaw";
+					pa.objective = "修复性缺陷";
 				}
 			}
 			break;
 		case "fix sexual flaw":
 			switch (slave.sexualFlaw) {
 				case SexualFlaw.HATESORAL:
-					r.push(`${slave.slaveName} has a powerful gag reflex. As a result, it's pretty unpleasant to receive oral sex from ${him}, no matter how hard ${he} tries. You apply various inventive techniques for addressing this, all of which involve requiring ${him} 反复为某个物件做深喉。`);
+					r.push(`${slave.slaveName} 有强烈的干呕反射。因此，接受口交相当不舒服。${him}, 不管多么努力 ${he} 尝试。你尝试各种富有创意的方法来解决这个问题，所有方法都涉及要求 ${him} 反复为某个物件做深喉。`);
 					seX(slave, "oral", V.PC, "penetrative", 10);
 					break;
 				case SexualFlaw.HATESANAL:
 					if (canDoAnal(slave)) {
-						r.push(`${slave.slaveName} 不喜欢被插入后庭。 ${He} views ${his} rectum as a dirty place that should not be involved in sex. Naturally, this is an unacceptable view for a Free Cities sex slave to hold. The best way to address this foolishness is by long practice, so you take every opportunity to stick things up ${his} 后面，等你对此感到厌倦了，你就要求 ${him} to assfuck ${himself} with a dildo instead.`);
+						r.push(`${slave.slaveName} 不喜欢被插入后庭。 ${He} 将 ${his} 肛门视为一个肮脏的地方，不应该参与性行为。自然地，这种观点对于一个自由城市性奴隶来说是不可接受的。解决这种愚蠢想法的最佳方式是通过长期的实践，因此你抓住每一个机会，用 dildo 把东西插进 ${his} 后面，等你对此感到厌倦了，你就要求 ${him} 的屁股里进行肛交。${himself} 将 `);
 						r.push(VCheck.Anal(slave, 10));
 					} else {
-						r.push(`${slave.slaveName} 不喜欢被插入后庭。 ${He} views ${his} rectum as a dirty place that should not be involved in sex. Naturally, this is an unacceptable view for a Free Cities sex slave to hold. The best way to address this foolishness is by long practice, so you take every opportunity to toy with ${his} rear. The inability to actually penetrate ${his} 不过，屁股却妨碍了你的努力。`);
+						r.push(`${slave.slaveName} 不喜欢被插入后庭。 ${He} views ${his} 肛门视为一个肮脏的地方，不应该参与性行为。自然地，这种观点对于一个自由城市性奴隶来说是不可接受的。解决这种愚蠢想法的最佳方式是通过长期的实践，因此你抓住每一个机会，用玩具逗弄 ${his} 臀部。无法真正插入 ${his} 不过，屁股却妨碍了你的努力。`);
 						slave.training -= 20; // more difficult training
 					}
 					break;
@@ -3149,84 +3149,84 @@ App.PersonalAttention.slaveReport = function(slave) {
 					if (slave.vagina > -1) {
 						r.push(`${slave.slaveName} does not like sex. In earlier times, it was accepted and understood that some, particularly some women, had a low sex drive. No Free Cities sex slave is allowed to engage in such foolishness. It's a hard flaw to fix, and for now you substitute obedience for honest enjoyment, and just get ${him} 习惯强烈的刺激，而不往里面放任何东西 ${him}.`);
 					} else if (canDoAnal(slave)) {
-						r.push(`${slave.slaveName} 不喜欢被插入后庭。 ${He} views ${his} rectum as a dirty place that should not be involved in sex. Naturally, this is an unacceptable view for a Free Cities slut to hold. The best way to address this foolishness is by long practice, so you take every opportunity to stick things up ${his} 后面，等你对此感到厌倦了，你就要求 ${him} to assfuck ${himself} instead.`);
+						r.push(`${slave.slaveName} 不喜欢被插入后庭。 ${He} views ${his} rectum as a dirty place that should not be involved in sex. Naturally, this is an unacceptable view for a Free Cities slut to hold. The best way to address this foolishness is by long practice, so you take every opportunity to stick things up ${his} 后面，等你对此感到厌倦了，你就要求 ${him} to assfuck ${himself}而不是。`);
 						r.push(VCheck.Anal(slave, 10));
 					} else {
 						r.push(`${slave.slaveName} 不喜欢被插入后庭。 ${He} views ${his} rectum as a dirty place that should not be involved in sex. Naturally, this is an unacceptable view for a Free Cities slut to hold. It's a hard flaw to fix when you can't introduce ${his} 肛门去接纳各种事物，但眼下你用顺从来代替真正的享受，只是得到 ${him} 习惯强烈的刺激，而不往里面放任何东西 ${him}.`);
 					}
 					break;
 				case SexualFlaw.APATHETIC:
-					r.push(`You are well practiced at forcing slaves to get you off or suffer punishment. To address ${slave.slaveName}'的性冷淡，你调整方法，要求 ${him} to work ${his} 你办公时桌下的嘴。 ${He} 从头到尾包揽所有工作，并且 ${he} does it well if ${he} wants to avoid pain.`);
+					r.push(`你很擅长强迫奴隶让你离开，否则就会遭受惩罚。为了解决 ${slave.slaveName}'的性冷淡，你调整方法，要求 ${him} 以工作 ${his} 你办公时桌下的嘴。 ${He} 从头到尾包揽所有工作，并且 ${he} does it well if ${he} wants to avoid pain.`);
 					seX(slave, "oral", V.PC, "penetrative", 10);
 					break;
 				case SexualFlaw.CRUDE:
-					r.push(`${slave.slaveName} does not pay enough attention to standards when having sex, leading to crude comments and unsexy noises. To remedy this, you have ${him} give you oral regularly: a sacrifice, but you make sacrifices for your slaves' improvement. Oral sex can be difficult to make elegant, but you work with ${him} 尽可能让它优美，并拍打 ${him} cruelly when ${he} fails.`);
+					r.push(`${slave.slaveName} does not pay enough attention to standards when having sex, leading to crude comments and unsexy noises. To remedy this, you have ${him}定期给你口交：一种牺牲，但你为奴隶的提升而做出牺牲。口交可能难以优雅地进行，但你与@${him} 尽可能让它优美，并拍打 ${him}残忍地对待@${he}失败时。`);
 					seX(slave, "oral", V.PC, "penetrative", 10);
 					break;
 				case SexualFlaw.JUDGEMENT:
-					r.push(`${slave.slaveName} 有个坏习惯，在性方面爱评头论足，贬低任何达不到 ${his} pretensions of standards. To ${his} regret, ${he} frequently implies that ${he} prefers partners with big dicks: regret, because whenever ${he}'s caught doing this, you have ${him} brought to you and`);
+					r.push(`${slave.slaveName} 有个坏习惯，在性方面爱评头论足，贬低任何达不到 ${his}对标准的虚伪要求。要${his}后悔，${he}频繁地暗示${he}更喜欢有大阴茎的伴侣：后悔，因为每当${he}被抓住做这件事时，你就有${him} brought to you and`);
 					if (V.PC.dick !== 0) {
-						r.push(`apply your big dick`);
+						r.push(`将你的大阴茎`);
 					} else {
-						r.push(`apply a big dildo`);
+						r.push(`将一个大 dildo`);
 					}
 					if (slave.anus > 0 && canDoAnal(slave)) {
-						r.push(`to ${his} anus without mercy.`);
+						r.push(`毫不留情地施加到 ${his} 的肛门上。`);
 						r.push(VCheck.Anal(slave, 10));
 					} else {
-						r.push(`to ${his} gagging throat.`);
+						r.push(`施加到 ${his} 咽喉上，让它窒息。`);
 						seX(slave, "oral", V.PC, "penetrative", 10);
 					}
 					break;
 				case SexualFlaw.SHAMEFAST:
-					r.push(`Fortunately, shamefastness is a simple problem to break. Whenever you feel the inclination, you strip ${slave.slaveName} naked, drag ${him} 走到外面任何你心仪的公共场所，强行 ${him} to`);
+					r.push(`Fortunately, shamefastness is a simple problem to break. Whenever you feel the inclination, you strip ${slave.slaveName}光着身子，拖着${him} 走到外面任何你心仪的公共场所，强行 ${him} to`);
 					if (V.PC.dick !== 0) {
-						r.push(`suck your dick.`);
+						r.push(`吸你的 dick。`);
 					} else {
-						r.push(`eat you out.`);
+						r.push(`吃掉你。`);
 					}
 					r.push(`为了确保${he}在${his}羞耻感下确实起了作用，尽管${his}脸埋在你身上，你强迫${him}分开${his}臀部，展示${his}肛门，同时${he}`);
 					if (V.PC.dick !== 0) {
 						r.push(`sucks.`);
 					} else {
-						r.push(`licks you.`);
+						r.push(`舔了你。`);
 					}
 					seX(slave, "oral", V.PC, "penetrative", 10);
 					break;
 				case SexualFlaw.IDEAL:
 					r.push(`${slave.slaveName}仍天真地看待性，希望能被追求、被挑逗到兴奋，并被征求同意。若不是打破这种观念如此有趣，这种无知的观点或许会令人恼火。到第十次，每当${his}稍有犹豫，你就扇${slave.skin}耳光时，`);
 					if (V.PC.dick !== 0) {
-						r.push(`suck your cock,`);
+						r.push(`吸你的 cock,`);
 					} else {
-						r.push(`eat your pussy,`);
+						r.push(`吃你的小鸡鸡，`);
 					}
-					r.push(`${his} illusions are guttering low.`);
+					r.push(`${his} 的幻象正在逐渐消散。`);
 					seX(slave, "oral", V.PC, "penetrative", 10);
 					break;
 				case SexualFlaw.REPRESSED:
 					r.push(`${slave.slaveName}'的天真以及对性的犹疑恐怕撑不了多久了，但你决定加快这一进程，通过让 ${him}`);
 					if (V.PC.dick !== 0) {
-						r.push(`eat dick`);
+						r.push(`吃屎`);
 					} else {
-						r.push(`eat your pussy`);
+						r.push(`吃你的小鸡鸡`);
 					}
-					r.push(`while masturbating. ${He}'s 压抑得足够深，以至于自慰仍是一种部分惩罚，对 ${him}, but ${he} usually gets ${himself} 无论如何都要高潮，颤抖着释放，为破碎的幻想而抽泣。`);
+					r.push(`while masturbating. ${He}'s 压抑得足够深，以至于自慰仍是一种部分惩罚，对 ${him}, but ${he} 通常会 ${himself} 无论如何都要高潮，颤抖着释放，为破碎的幻想而抽泣。`);
 					seX(slave, "oral", V.PC, "penetrative", 10);
 					break;
 				case SexualFlaw.CUMADDICT:
-					r.push(`${slave.slaveName} is utterly addicted to cum. You keep ${him} 只要有空就在你的办公室里，并让 ${him} to a strict sexual diet of`);
+					r.push(`${slave.slaveName} 对精液极度上瘾。你一直 ${him} 只要有空就在你的办公室里，并让 ${him}严格限制性饮食的`);
 					if (canDoVaginal(slave)) {
 						r.push(`sex,`);
 					} else if (canDoAnal(slave)) {
 						r.push(`buttsex,`);
 					} else {
-						r.push(`breast play,`);
+						r.push(`胸部游戏，`);
 					}
-					r.push(`不允许口交，无论多么 ${he} begs to be permitted to`);
+					r.push(`不允许口交，无论多么 ${he}请求许可`);
 					if (V.PC.dick !== 0) {
-						r.push(`suck you off.`);
+						r.push(`吸你，`);
 					} else {
-						r.push(`eat you out.`);
+						r.push(`吃掉你。`);
 					}
 					if (canDoVaginal(slave)) {
 						VCheck.Vaginal(slave, 10);
@@ -3235,11 +3235,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 					}
 					break;
 				case SexualFlaw.ANALADDICT:
-					r.push(`${slave.slaveName} is utterly addicted to buttsex. You keep ${him} 只要有空就在你的办公室里，并让 ${him} to a strict sexual diet of`);
+					r.push(`${slave.slaveName} 对屁股性行为完全上瘾。你一直 ${him} 只要有空就在你的办公室里，并让 ${him} to a strict sexual diet of`);
 					if (canDoVaginal(slave)) {
-						r.push(`vanilla sex,`);
+						r.push(`普通性爱，`);
 					} else {
-						r.push(`oral and manual intercourse,`);
+						r.push(`口交和手淫，`);
 					}
 					r.push(`无论多么想要，也不允许肛交 ${he} 恳求你随便塞点什么东西进去 ${his} 臀部。`);
 					if (slave.vagina > -1 && canDoVaginal(slave)) {
@@ -3249,7 +3249,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 					}
 					break;
 				case SexualFlaw.ATTENTION:
-					r.push(`${slave.slaveName} is an obnoxious attention whore. You keep ${him} 在你的办公室里，一有机会就与 ${him} whenever you can, but only whenever you're alone in the office. You even instruct ${V.assistant.name} 在奴隶接受的时候不要打扰你 ${his} therapy.`);
+					r.push(`${slave.slaveName} 是个令人讨厌的爱出风头的人。你一直 ${him} 在你的办公室里，一有机会就与 ${him} 你可以在任何时候进行，但只有在办公室里独自一人时才能进行。你甚至会指导 ${V.assistant.name} 在奴隶接受的时候不要打扰你 ${his} 治疗。`);
 					if (canDoVaginal(slave)) {
 						VCheck.Vaginal(slave, 10);
 					} else if (canDoAnal(slave)) {
@@ -3261,11 +3261,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 					if (canDoVaginal(slave)) {
 						r.push(`fucking ${him}`);
 					} else if (canDoAnal(slave)) {
-						r.push(`fucking ${his} ass`);
+						r.push(` 他妈的 ${his} 肛门`);
 					} else {
-						r.push(`fucking ${his} face`);
+						r.push(` fucking ${his} 脸`);
 					}
-					r.push(`in positions that offer ${his} boobs no stimulation at all. When you'没有拓宽${his}的性视界，${he}'s restrained to keep ${him} from touching ${his} 自己的乳头，尽管可怜的乞求。`);
+					r.push(`在提供 ${his} 乳房没有任何刺激的姿势中。当你没有拓宽${his}的性视界，${he}'s 被束缚以防止 ${him} 触摸 ${his} 自己的乳头，尽管可怜的乞求。`);
 					if (canDoVaginal(slave)) {
 						VCheck.Vaginal(slave, 10);
 					} else if (canDoAnal(slave)) {
@@ -3274,7 +3274,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 					break;
 				case SexualFlaw.ABUSIVE:
 				case SexualFlaw.MALICIOUS:
-					r.push(`${slave.slaveName} seems to have forgotten that ${he}'是你的小狗，所以你提醒${him}。你每次${he}在办公室时都会让${him}待在那里's not otherwise occupied, and hold ${him} down and fuck ${him} whenever you feel like it. It's been a long time since ${he} 这么频繁地处于下位了。`);
+					r.push(`${slave.slaveName} 看起来似乎忘记了 ${he}'是你的小狗，所以你提醒${him}。你每次${he}在办公室时都会让${him}待在那里's not otherwise occupied, and hold ${him} down and fuck ${him} 你想什么时候做就什么时候做。已经很久没有 ${he} 这么频繁地处于下位了。`);
 					if (canDoVaginal(slave)) {
 						VCheck.Vaginal(slave, 10);
 					} else if (canDoAnal(slave)) {
@@ -3282,15 +3282,15 @@ App.PersonalAttention.slaveReport = function(slave) {
 					}
 					break;
 				case SexualFlaw.SELFHATING:
-					r.push(`${slave.slaveName} hates ${himself} 远超一个训练有素的性奴的正常程度，以至于 ${he} actively seeks out unhealthy and destructive assignments. You build up ${his} 性自尊，靠的是源源不断的`);
+					r.push(`${slave.slaveName} 讨厌 ${himself} 远超一个训练有素的性奴的正常程度，以至于 ${he} 积极寻找不健康且具有破坏性的任务。你逐渐积累 ${his} 性自尊，靠的是源源不断的`);
 					if (canDoVaginal(slave)) {
-						r.push(`missionary lovemaking,`);
+						r.push(`传教士式做爱，`);
 					} else if (canDoAnal(slave)) {
-						r.push(`gentle anal loving,`);
+						r.push(`温柔的肛交，`);
 					} else {
-						r.push(`gentle oral sex,`);
+						r.push(`温和的口交，`);
 					}
-					r.push(`and make sure to praise ${him} and keep ${his} 尽可能让自己振作精神。`);
+					r.push(`和确保称赞 ${him} 和保留 ${his} 尽可能让自己振作精神。`);
 					if (canDoVaginal(slave)) {
 						VCheck.Vaginal(slave, 10);
 					} else if (canDoAnal(slave)) {
@@ -3306,20 +3306,20 @@ App.PersonalAttention.slaveReport = function(slave) {
 					}
 					break;
 				case SexualFlaw.BREEDER:
-					r.push(`${slave.slaveName} 对怀孕的性痴迷已经到了如此地步，以至于让⟦0⟧受孕对她来说已没什么吸引力 ${him} than being pregnant.`);
+					r.push(`${slave.slaveName} 对怀孕的性痴迷已经到了如此地步，以至于让受孕对她来说已没什么吸引力 ${him} 而是怀孕。`);
 					if (slave.pregKnown === 1) {
 						r.push(`自从 ${he}'s pregnant, getting ${him} 摆脱这种变态癖好比单纯地操她更难 ${him}.`);
 					} else if (!canDoAnal(slave)) {
 						r.push(`幸运的是，所有奴隶都有一个方便的洞，可以尽情操弄而完全不必担心怀孕。`);
-						r.push(`自从 ${his} 屁股是禁区，你通过操弄⟦0⟧来解决这个问题 ${his} throat, and making sure ${he} enjoys it, too.`);
+						r.push(`自从 ${his} 屁股是禁区，你通过操弄来解决这个问题 ${his}喉咙，并确保 ${he}也享受它。`);
 						seX(slave, "oral", V.PC, "penetrative", 10);
 					} else if (slave.mpreg === 1) {
-						r.push(`幸运的是，所有奴隶都有一个方便的洞，可以随意操弄而完全不必担心怀孕，这，在 ${his} case, is not ${his} fertile ass.`);
+						r.push(`幸运的是，所有奴隶都有一个方便的洞，可以随意操弄而完全不必担心怀孕，这，在 ${his}这种情况，不是 ${his}肥沃的屁股。`);
 						r.push(`所以，你通过操弄来解决这一情况 ${his} throat, and making sure ${he} enjoys it, too.`);
 						seX(slave, "oral", V.PC, "penetrative", 10);
 					} else {
 						r.push(`幸运的是，所有奴隶都有一个方便的洞，可以尽情操弄而完全不必担心怀孕。`);
-						r.push(`所以，你通过操弄来解决这一情况 ${him} up the ass, and making sure ${he} gets off to it, too.`);
+						r.push(`所以，你通过操弄来解决这一情况 ${him}插入屁股，并确保 ${he}也对此感到兴奋。`);
 						r.push(VCheck.Anal(slave, 10));
 					}
 			}
@@ -3329,45 +3329,45 @@ App.PersonalAttention.slaveReport = function(slave) {
 			} else {
 				slave.training = 0;
 				r.push(`到本周末,`);
-				r.push(App.UI.DOM.makeElement("span", `you break ${him} of ${his} bad habits.`, "green"));
-				r.push(App.UI.DOM.makeElement("span", `${His} obedience has increased.`, ["hotpink"]));
+				r.push(App.UI.DOM.makeElement("span", `你让${him}改掉了${his}个坏习惯。`, "green"));
+				r.push(App.UI.DOM.makeElement("span", `${His}的服从度提高了。`, ["hotpink"]));
 				slave.sexualFlaw = SexualFlaw.NONE;
 				slave.devotion += 4;
 			}
 			if (slave.fetishKnown !== 1) {
 				if (slave.fetish === Fetish.SUBMISSIVE) {
 					r.push(`${He} really takes to your close attention;`);
-					r.push(App.UI.DOM.makeElement("span", `${he}'s a natural submissive!`, "pink"));
+					r.push(App.UI.DOM.makeElement("span", `${he}天生就是个顺从者！`, "pink"));
 					(slave.fetishKnown = 1);
 				} else if (slave.fetish === Fetish.CUMSLUT) {
 					r.push(`While you're giving ${him} 在亲自关注下，你偶然发现`);
-					r.push(App.UI.DOM.makeElement("span", `${he} has an oral fixation!`, "pink"));
+					r.push(App.UI.DOM.makeElement("span", `${he}有口欲癖！`, "pink"));
 					(slave.fetishKnown = 1);
 				} else if (slave.fetish === Fetish.MASOCHIST) {
 					r.push(`While you're giving ${him} 个人矫正，你偶然发现`);
-					r.push(App.UI.DOM.makeElement("span", `${he} likes pain!`, "pink"));
+					r.push(App.UI.DOM.makeElement("span", `${he}喜欢疼痛！`, "pink"));
 					(slave.fetishKnown = 1);
 				} else if (slave.fetish === Fetish.HUMILIATION) {
 					r.push(`While you're giving ${him} 公开场合的个人关注，你偶然发现`);
-					r.push(App.UI.DOM.makeElement("span", `${he} likes humiliation!`, "pink"));
+					r.push(App.UI.DOM.makeElement("span", `${he}喜欢羞辱！`, "pink"));
 					(slave.fetishKnown = 1);
 				}
 			}
 			if (slave.sexualFlaw === SexualFlaw.NONE) {
-				r.push(`随着 ${his} sexual flaw trained out,`);
+				r.push(`随着 ${his}性缺陷被训练消除，`);
 				coloredText = [];
-				coloredText.push(`${his} training assignment has defaulted to`);
+				coloredText.push(`${his} 训练任务已默认为`);
 				if (slave.behavioralFlaw === BehavioralFlaw.NONE) {
 					if (slave.devotion <= 20 && slave.trust >= -20) {
-						coloredText.push(`breaking ${his} will.`);
-						pa.objective = "break will";
+						coloredText.push(`打破 ${his} 将会。`);
+						pa.objective = "打破意志";
 					} else {
-						coloredText.push(`fostering devotion.`);
-						pa.objective = "build devotion";
+						coloredText.push(`培养虔诚。`);
+						pa.objective = "建立奉献";
 					}
 				} else {
-					coloredText.push(`addressing ${his} behavioral flaw.`);
-					pa.objective = "fix behavioral flaw";
+					coloredText.push(`针对 ${his} 的行为缺陷。`);
+					pa.objective = "修复行为缺陷";
 				}
 				r.push(App.UI.DOM.makeElement("span", coloredText.join(" "), ["yellow"]));
 			}
@@ -3376,58 +3376,58 @@ App.PersonalAttention.slaveReport = function(slave) {
 			slave.attrKnown = 1;
 			r.push(`你着手调查${his}的性取向。`);
 			if (slave.devotion < -20 && slave.trust >= -20) {
-				r.push(`${He}'如此抗拒，以至于你必须填满 ${him} with psychoactive drugs and restrain ${him} painfully in order to learn anything. This abuse`);
-				r.push(App.UI.DOM.makeElement("span", `increases ${his} hatred.`, ["mediumorchid"]));
+				r.push(`${He}'如此抗拒，以至于你必须填满 ${him}使用致幻药物和束缚 ${him}痛苦地才能学到任何东西。这种虐待`);
+				r.push(App.UI.DOM.makeElement("span", `增加${his}的憎恨。`, ["mediumorchid"]));
 				slave.devotion -= 5;
 			} else if (slave.devotion <= 20) {
-				r.push(`You anticipate that ${he} 不会足够顺从于你打算调查的一些极端做法，所以你给 ${him} 一大剂催情药，然后把 ${him} in bondage gear. ${He} isn'不高兴，但很快 ${he}'s too horny to care.`);
+				r.push(`你预见到 ${he} 不会足够顺从于你打算调查的一些极端做法，所以你给 ${him} 一大剂催情药，然后把 ${him}穿着束缚装备。 ${He}不高兴，但很快 ${he}太兴奋了，根本不在乎。`);
 			} else {
-				r.push(`${He}'足够顺从，以至于你施加给${him}的任何性癖好都不会有麻烦。有些${he}更喜欢，但${he}'s not enjoying ${himself}, ${he} grits ${his} 牙齿，专心服从你。`);
+				r.push(`${He}'足够顺从，以至于你施加给${him}的任何性癖好都不会有麻烦。有些${he}更喜欢，但${he}不享受 ${himself}, ${he}咬紧牙关 ${his} 牙齿，专心服从你。`);
 			}
 			r.push(`你先让${him}观看各种色情内容的合集，同时${V.assistant.name}监测${him}是否产生性兴奋。看来${he}是`);
 			if (slave.attrXY <= 5) {
-				r.push(App.UI.DOM.makeElement("span", `disgusted by men`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `对男人感到恶心`, ["red"]));
 			} else if (slave.attrXY <= 15) {
-				r.push(App.UI.DOM.makeElement("span", `turned off by men`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `对男人性致全无`, ["red"]));
 			} else if (slave.attrXY <= 35) {
-				r.push(App.UI.DOM.makeElement("span", `not attracted to men`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `对男人没有性趣`, ["red"]));
 			} else if (slave.attrXY <= 65) {
-				r.push(`indifferent to men,`);
+				r.push(`对人类漠不关心，`);
 			} else if (slave.attrXY <= 85) {
-				r.push(App.UI.DOM.makeElement("span", `attracted to men`, "green"));
+				r.push(App.UI.DOM.makeElement("span", `对男人有性趣`, "green"));
 			} else if (slave.attrXY <= 95) {
-				r.push(App.UI.DOM.makeElement("span", `aroused by men`, "green"));
+				r.push(App.UI.DOM.makeElement("span", `被男人唤起性欲`, "green"));
 			} else {
-				r.push(App.UI.DOM.makeElement("span", `passionate about men`, "green"));
+				r.push(App.UI.DOM.makeElement("span", `对男人充满激情`, "green"));
 			}
 			r.push(`and`);
 			if (slave.attrXX <= 5) {
-				r.push(App.UI.DOM.makeElement("span", `disgusted by women.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `对女人感到恶心。`, ["red"]));
 			} else if (slave.attrXX <= 15) {
-				r.push(App.UI.DOM.makeElement("span", `turned off by women.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `对女人性致全无。`, ["red"]));
 			} else if (slave.attrXX <= 35) {
-				r.push(App.UI.DOM.makeElement("span", `not attracted to women.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `对女人没有性趣。`, ["red"]));
 			} else if (slave.attrXX <= 65) {
-				r.push(`indifferent to women.`);
+				r.push(`对女性漠不关心。`);
 			} else if (slave.attrXX <= 85) {
-				r.push(App.UI.DOM.makeElement("span", `attracted to women.`, "green"));
+				r.push(App.UI.DOM.makeElement("span", `对女人有性趣。`, "green"));
 			} else if (slave.attrXX <= 95) {
-				r.push(App.UI.DOM.makeElement("span", `aroused by women.`, "green"));
+				r.push(App.UI.DOM.makeElement("span", `被女人唤起性欲。`, "green"));
 			} else {
-				r.push(App.UI.DOM.makeElement("span", `passionate about women.`, "green"));
+				r.push(App.UI.DOM.makeElement("span", `对女性充满热情。`, "green"));
 			}
 			if (slave.fetishKnown !== 1) {
 				slave.fetishKnown = 1;
 				r.push(`然后你对${him}进行了一番仔细的探索性抚摸。你玩弄${his}的乳头和${his}的每一个孔穴，并判断${his}的反应。`);
 				if (slave.fetish === Fetish.BOOBS) {
-					r.push(`You've barely touched ${his} nipples before ${he} moans. After some experimentation, it becomes clear that ${his} 乳头简直就像一对稍微不那么敏感的`);
+					r.push(`你才刚刚触碰 ${his}乳头之前 ${he}呻吟。经过一些尝试，很明显，${his} 乳头简直就像一对稍微不那么敏感的`);
 					if (slave.nipples === NippleShape.FUCKABLE) {
 						r.push(`阴户。`);
 					} else {
 						r.push(`clits.`);
 					}
 					r.push(`发现${his}对你的乳房依恋已经`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.fetish === Fetish.BUTTSLUT) {
 					if (slave.vagina >= 0) {
@@ -3435,66 +3435,66 @@ App.PersonalAttention.slaveReport = function(slave) {
 					} else {
 						r.push(`当你从抚弄${his}的嘴转向${his}的肛门时，`);
 					}
-					r.push(`you've barely touched ${his} butt before ${he} comes explosively. After some experimentation, it becomes clear that ${his} G点或许位于 ${his} ass. Finding ${his} anal fixation with you has`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(`你几乎还没碰过 ${his}屁股之前 ${he}会突然爆发。经过一些尝试，很明显，${his} G点或许位于 ${his}肛门。发现${his}你对肛交有执念`);
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.energy > 95) {
 					r.push(`${He} 当你的手指从一个孔移到另一个孔时并没有真正的反应，因为 ${he} 似乎对任何一个孔里的手指都会产生性奋反应。`);
 				} else {
-					r.push(`Nothing unusual happens.`);
+					r.push(`没有发生任何异常的事情。`);
 				}
-				r.push(`Next, you demand extreme submission from ${him}. 您让 ${him} change into bondage gear that blinds ${him}, restricts ${his} movement, forces ${him} to present ${his} breasts uncomfortably, and holds vibrators against ${him}. Thus attired, ${he} 被迫以你能想到的任何琐碎方式为你服务。`);
+				r.push(`接下来，你要求对方极度服从 ${him}. 您让 ${him} 更换为使盲的束缚装备 ${him}, 限制 ${his} 移动，力量 ${him} 以展示 ${his} 不适地挺起胸部，将振动器抵住 ${him}. 因此着装， ${he} 被迫以你能想到的任何琐碎方式为你服务。`);
 				if (slave.fetish === Fetish.SUBMISSIVE) {
-					r.push(`在这种治疗的第一小时里, ${he} 抵着振动器猛烈高潮。 ${He}'s a natural submissive! 发现她这一点 ${himself} under your hands has`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(`在这种治疗的第一小时里, ${he} 抵着振动器猛烈高潮。 ${He}'s a natural submissive! 发现她这一点 ${himself}在你手中的`);
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.energy > 95) {
 					r.push(`${He} 顺从照做，对此表现出与对其他性行为一样的热情。`);
 				} else {
 					r.push(`${He}顺从了，但${he}并不是天生的顺从者。`);
 				}
-				r.push(`Before you let ${him} 从极端束缚中出来后，你一连串轻打落在 ${his} nipples and buttocks.`);
+				r.push(`Before you let ${him} 从极端束缚中出来后，你一连串轻打落在 ${his}乳头和臀部。`);
 				if (slave.fetish === Fetish.MASOCHIST) {
-					r.push(`${He} 因刺痛几乎达到高潮。 ${He}'s a masochist! This discovery has`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(`${He} 因刺痛几乎达到高潮。 ${He}'是个受虐狂！这一发现让`);
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.energy > 95) {
-					r.push(`${He} enjoys the pain play, but ${he} 似乎很享受你尝试的一切。`);
+					r.push(`${He}喜欢疼痛游戏，但${he} 似乎很享受你尝试的一切。`);
 				} else {
 					r.push(`${He} 挣扎着试图躲避击打。`);
 				}
 				App.Events.addNode(el, r, "div", "indent");
 				r = [];
-				r.push(`The next day, ${he} continues to accompany you. Whenever cum is involved in your day's affairs in any way, you require ${him} to clean it up with ${his} 嘴。`);
+				r.push(`第二天，${he}继续陪伴你。每当你的日常事务中涉及到精液，你都需要${him}用${his} 嘴。`);
 				if (slave.fetish === Fetish.CUMSLUT) {
-					r.push(`${He} enjoys this treatment. ${He}'s a cumslut! 发现她这一点 ${himself} under your hands has`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(`${He}享受这种治疗。${He}'是个精液狂！发现她这一点${himself} under your hands has`);
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.energy > 95) {
-					r.push(`${He} enjoys using ${his} 口交，但不比其他类型的性行为更多。`);
+					r.push(`${He}享受使用${his} 口交，但不比其他类型的性行为更多。`);
 				} else {
-					r.push(`如果 ${he} 如果对精液有任何特殊喜好，你会知道的，而且 ${he} doesn't.`);
+					r.push(`如果 ${he} 如果对精液有任何特殊喜好，你会知道的，而且 ${he}不享受。`);
 				}
 				const {himU, hisU, girlU} = getNonlocalPronouns(0).appendSuffix('U');
-				r.push(`You carefully watch ${his} reaction as you let ${him} 花片刻时间与怀孕的奴隶一起放松。`);
+				r.push(`你仔细观察${his} reaction as you let ${him} 花片刻时间与怀孕的奴隶一起放松。`);
 				if (slave.fetish === Fetish.PREGNANCY) {
 					r.push(`${He}着迷了。${He}对生育有恋物癖！与你一起发现这一点已经`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.energy > 95) {
 					r.push(`${He} 其余大部分时间都色眯眯地盯着怀孕奴隶的胸部。`);
 				} else {
-					r.push(`${He} simply enjoys the rest.`);
+					r.push(`${He}只是享受剩下的部分。`);
 				}
 				r.push(`你束缚住怀孕的奴隶，并短暂地抽打 ${hisU} 裸露的臀部，确保造成的疼痛足以让她流下几滴眼泪、哀求几声并挣扎几下。`);
 				if (slave.fetish === Fetish.SADIST) {
-					r.push(`${He}'s almost painfully aroused. ${He}'因造成痛苦的想法而兴奋不已！ 发现她这一点 ${himself} under your direction has`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(`${He}几乎痛苦地被激发了。${He}'因造成痛苦的想法而兴奋不已！ 发现她这一点 ${himself}在你的指导下已经`);
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.energy > 95) {
-					r.push(`${He} 喜欢看着可怜的怀孕奴隶扭动身体，但 ${he}'s watching ${hisU} 臀部而不是鞭打。`);
+					r.push(`${He} 喜欢看着可怜的怀孕奴隶扭动身体，但 ${he}正在观察${hisU} 臀部而不是鞭打。`);
 				} else {
-					r.push(`${He}'s a bit disturbed by the`);
+					r.push(`${He}有点被`);
 					if (canSee(slave)) {
 						r.push(`sight`);
 					} else if (canHear(slave)) {
@@ -3502,39 +3502,39 @@ App.PersonalAttention.slaveReport = function(slave) {
 					} else {
 						r.push(`idea`);
 					}
-					r.push(`of you punishing the pregnant ${girlU}.`);
+					r.push(`对怀孕的${girlU}进行惩罚。`);
 				}
 				r.push(`在放走可怜的怀孕奴隶之前，你要求 ${slave.slaveName} 在束缚装置上加一个眼罩。`);
 				if (slave.fetish === Fetish.DOM) {
-					r.push(`${He} 似乎真的很喜欢蒙住可怜的 ${girlU}, reassuring ${himU} as ${he} does. ${He}'s a natural sexual top! 发现她这一点 ${himself} under your direction has`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(`${He} 似乎真的很喜欢蒙住可怜的 ${girlU}，令人安心${himU} as ${he} does. ${He}'s a natural sexual top! 发现她这一点 ${himself} under your direction has`);
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.energy > 95) {
-					r.push(`${He} 喜欢与奴隶走得更近，主要是为了 ${he} can give ${hisU} 彻底抚摸怀孕的阴部。`);
+					r.push(`${He} 喜欢与奴隶走得更近，主要是为了 ${he} 可以给予 ${hisU} 彻底抚摸怀孕的阴部。`);
 				} else {
-					r.push(`${He} just follows orders.`);
+					r.push(`${He} 只是服从命令。`);
 				}
-				r.push(`Lastly, you place ${him} in a special room in your penthouse filled with live video equipment. They get to see ${him} 被抚摸、深喉、颜射、挑逗和折磨。`);
+				r.push(`最后，你放置 ${him}在你豪宅中一个特别的房间里，那里布满了实时视频设备。他们可以看到 ${him} 被抚摸、深喉、颜射、挑逗和折磨。`);
 				if (slave.fetish === Fetish.HUMILIATION) {
-					r.push(`The more viewers ${he} gets, the harder ${he} comes. ${He}'s a slut for humiliation! 发现她这一点 ${himself} under your hands has`);
-					r.push(App.UI.DOM.makeElement("span", `increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(`观众越多 ${he}得到的，越难 ${he} 来了。 ${He}'s a slut for humiliation! 发现她这一点 ${himself} under your hands has`);
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献增加了。`, ["hotpink"]));
 					slave.devotion += 4;
 				} else if (slave.energy > 95) {
-					r.push(`${He} 喜欢炫耀自己的性魅力，但首先专注于性爱。 ${He} got off on everything, and is clearly a nympho. Discovering this about ${himself} under your hands has`);
-					r.push(App.UI.DOM.makeElement("span", `greatly increased ${his} devotion to you.`, ["hotpink"]));
+					r.push(`${He} 喜欢炫耀自己的性魅力，但首先专注于性爱。 ${He}对一切都感到兴奋，显然是个 nympho。发现这一点的 ${himself} under your hands has`);
+					r.push(App.UI.DOM.makeElement("span", `使${his}对你的奉献大幅增加了。`, ["hotpink"]));
 					slave.devotion += 9;
 				} else {
 					r.push(`${He}熬了过去，但${he}似乎并不享受`);
 					if (canSee(slave)) {
-						r.push(`seeing ${his} audience on the screen.`);
+						r.push(`在屏幕上看到 ${his} 的观众。`);
 					} else if (canHear(slave)) {
-						r.push(`hearing ${his} 屏幕上嘲笑声不断的观众。`);
+						r.push(`听到 ${his} 屏幕上嘲笑声不断的观众。`);
 					} else {
 						r.push(`被注视的感觉。`);
 					}
 				}
 			} else {
-				r.push(`You already know that ${he}`);
+				r.push(`你已经知道 ${he}`);
 				switch (slave.fetish) {
 					case Fetish.BUTTSLUT:
 					case Fetish.CUMSLUT:
@@ -3547,7 +3547,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 						break;
 					case Fetish.MINDBROKEN:
 						r.push(`is`);
-						r.push(App.UI.DOM.makeElement("span", `mindbroken,`, ["red"]));
+						r.push(App.UI.DOM.makeElement("span", `精神崩溃，`, ["red"]));
 						break;
 					case Fetish.BOOBS:
 					case Fetish.HUMILIATION:
@@ -3556,21 +3556,21 @@ App.PersonalAttention.slaveReport = function(slave) {
 						r.push(App.UI.DOM.makeElement("span", `${slave.fetish},`, ["coral"]));
 						break;
 					default:
-						r.push(`lacks a fetish,`);
+						r.push(`缺乏一种癖好，`);
 				}
 				r.push(`这样你的调查就完成了。`);
 			}
 			r.push(basicTrainingDefaulter(slave));
 			break;
 		case "induce arrogance":
-			r.push(`Since you'你决定煽动${him}的傲慢，你热情洋溢地称赞${him}，并下令其他人也这样做。其他奴隶因${he}而受到惩罚's allowed to get away with.`);
+			r.push(`你决定煽动${him}的傲慢，你热情洋溢地称赞${him}，并下令其他人也这样做。其他奴隶因${he}而受到惩罚's allowed to get away with.`);
 			r.push(induceFlawLenityEffects(slave));
 			if (slave.training < 100) {
-				r.push(`${He} isn'未受到严重影响；你'下周得更加隐蔽一些。`);
+				r.push(`${He}没受到严重影响；你'下周得更加隐蔽一些。`);
 			} else {
 				slave.training = 0;
 				r.push(`${He} 开始觉得 ${himself} 很特别，现在`);
-				r.push(App.UI.DOM.makeElement("span", `arrogant.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `傲慢。`, ["red"]));
 				slave.behavioralFlaw = BehavioralFlaw.ARROGANT;
 				r.push(basicTrainingDefaulter(slave));
 			}
@@ -3581,15 +3581,15 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (slave.training < 100) {
 				r.push(`${He} 配合了，但仍保持谨慎，还需要更多练习。`);
 			} else {
-				r.push(`${He} starts making`);
-				r.push(App.UI.DOM.makeElement("span", `bitchy`, ["red"]));
-				r.push(`remarks without being prompted.`);
+				r.push(`${He} 开始发表`);
+				r.push(App.UI.DOM.makeElement("span", `刻薄`, ["red"]));
+				r.push(`未经提示的评论。`);
 				slave.behavioralFlaw = BehavioralFlaw.BITCHY;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce odd behavior":
-			r.push(`Since you've decided to abuse ${him} into odd behavior, you target ${him} for a campaign of surprise sex. You constantly ambush ${him}, shove ${him} onto the ground, and fuck ${him}. Sometimes ${he} 从噩梦中醒来，发现你正在插入 ${him}.`);
+			r.push(`既然你决定滥用 ${him}导致奇怪的行为，你针对 ${him}展开一场突如其来的性爱活动。你不断突袭 ${him}, 推 ${him} 到地上，然后 fuck ${him}。有时候 ${he} 从噩梦中醒来，发现你正在插入 ${him}.`);
 			r.push(induceFlawAbuseEffects(slave));
 			if (canDoVaginal(slave)) {
 				VCheck.Vaginal(slave, 10);
@@ -3601,9 +3601,9 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (slave.training < 100) {
 				r.push(`${He} 尽 ${his} 最大努力去忍受这种虐待。`);
 			} else {
-				r.push(`${He} starts`);
-				r.push(App.UI.DOM.makeElement("span", `behaving oddly,`, ["red"]));
-				r.push(`jumping at noises and mumbling to ${himself}.`);
+				r.push(`${He} 开始`);
+				r.push(App.UI.DOM.makeElement("span", `举止古怪，`, ["red"]));
+				r.push(`对噪音做出反应并低声对 ${himself} 说话。`);
 				slave.behavioralFlaw = BehavioralFlaw.ODD;
 				r.push(basicTrainingDefaulter(slave));
 			}
@@ -3627,9 +3627,9 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (slave.training < 100) {
 				r.push(`${He}更关注你，而不是这件事中男性化的方面。下周你需要更隐晦一些。`);
 			} else {
-				r.push(`你注意到 ${him} starting to`);
-				r.push(App.UI.DOM.makeElement("span", `shoot hateful glances`, ["red"]));
-				r.push(`at any men ${he} sees.`);
+				r.push(`你注意到 ${him} 开始`);
+				r.push(App.UI.DOM.makeElement("span", `投去憎恨的目光`, ["red"]));
+				r.push(`在任何男人 ${he} 看见的地方。`);
 				slave.behavioralFlaw = BehavioralFlaw.HATESMEN;
 				r.push(basicTrainingDefaulter(slave));
 			}
@@ -3639,28 +3639,28 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (V.PC.vagina === -1) {
 				r.push(`让${him}舔其他奴隶的下体`);
 			} else {
-				r.push(`sit on ${his} face`);
+				r.push(`坐在 ${his} 的脸上`);
 			}
-			r.push(`until ${he}'s thoroughly sick of pussy.`);
+			r.push(`直到 ${he} 彻底厌倦阴道。`);
 			r.push(induceFlawAbuseEffects(slave));
 			if (slave.training < 100) {
 				r.push(`${He}更关注你，而不是这件事中女性化的方面。下周你需要更隐晦一些。`);
 			} else {
-				r.push(`你注意到 ${him} starting to`);
-				r.push(App.UI.DOM.makeElement("span", `shoot hateful glances`, ["red"]));
-				r.push(`at any vaginas ${he} sees.`);
+				r.push(`你注意到 ${him} 开始`);
+				r.push(App.UI.DOM.makeElement("span", `投去憎恨的目光`, ["red"]));
+				r.push(`在任何阴道 ${he} 看见的地方。`);
 				slave.behavioralFlaw = BehavioralFlaw.HATESWOMEN;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce gluttony":
-			r.push(`诱发暴食比诱发性厌食更困难; you force ${him} to orgasm when ${he}'s eating, and praise ${him} effusively when ${he} gains weight. You also provide ${him} 充足的口粮，以便应对压力进食。`);
+			r.push(`诱发暴食比诱发性厌食更困难; you force ${him} 在高潮时，当 ${he}吃东西时，会 effusively 赞美 ${him}，当 ${he} 增加体重时。你也会提供 ${him} 充足的口粮，以便应对压力进食。`);
 			slave.training -= 20; // more difficult training
 			if (slave.training < 100) {
 				r.push(`${He} eats when ordered, but isn'没有受到深刻影响。${He}'还需要更多练习才能当好一头猪。`);
 			} else {
-				r.push(`你注意到 ${him} starting to`);
-				r.push(App.UI.DOM.makeElement("span", `enjoy eating`, ["red"]));
+				r.push(`你注意到 ${him} 开始`);
+				r.push(App.UI.DOM.makeElement("span", `喜欢进食`, ["red"]));
 				r.push(`只为吃而吃，即使${he}并不饿。`);
 				slave.behavioralFlaw = BehavioralFlaw.GLUTTONOUS;
 				r.push(basicTrainingDefaulter(slave));
@@ -3672,34 +3672,35 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (slave.training < 100) {
 				r.push(`${He} continues consuming ${his} 接到命令时才会吃口粮，还需要进一步训练。`);
 			} else {
-				r.push(`${He} begins to`);
+				r.push(`${He} 开始`);
 				r.push(App.UI.DOM.makeElement("span", `只有被反复命令才会进食。`, ["red"]));
 				slave.behavioralFlaw = BehavioralFlaw.ANOREXIC;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce religious devotion":
-			r.push(`你对以下对象展开了一场辱骂与威胁的行动： ${him}, 并暗中确保一点来自 ${his} 祖国的消息辗转流入位于……的一处藏身处 ${his} living area.`);
+			r.push(`你对以下对象展开了一场辱骂与威胁的行动： ${him}, 并暗中确保一点来自 ${his} 祖国的消息辗转流入位于……的一处藏身处 ${his} 生活区。`);
 			r.push(induceFlawAbuseEffects(slave));
 			if (slave.training < 100) {
-				r.push(`${He} keeps ${his} 低着头，看不出有任何宗教反省的迹象，至少本周如此。`);
+				r.push(`${He} 保留 ${his} 低着头，看不出有任何宗教反省的迹象，至少本周如此。`);
 			} else {
 				r.push(`当${he}以为${he}独自一人时，${He}开始读它，并且`);
-				r.push(App.UI.DOM.makeElement("span", `talks to God`, ["red"]));
-				r.push(`when ${he} 认为只有祂在倾听。`);
+				r.push(App.UI.DOM.makeElement("span", `与上帝交谈`, ["red"]));
+				r.push(`当 ${he} 认为只有祂在倾听。`);
 				slave.behavioralFlaw = BehavioralFlaw.DEVOUT;
 				r.push(basicTrainingDefaulter(slave));
 			}
+			App.Religion.induceDevotion(slave, r);
 			break;
 		case "induce liberation":
-			r.push(`你对以下对象展开了一场辱骂与威胁的行动： ${him}, making sure to threaten ${him} with the absolute worst of slavery in your arcology. You also arrange for ${him} to witness other citizen'让奴隶处于并不't much fun.`);
+			r.push(`你对以下对象展开了一场辱骂与威胁的行动： ${him}, making sure to threaten ${him}与你在摩天大楼中所经历的最糟糕的奴隶制相比。你还会安排 ${him} to witness other citizen'让奴隶处于并不't much fun.`);
 			r.push(induceFlawAbuseEffects(slave));
 			if (slave.training < 100) {
-				r.push(`${He} does ${his} 最好忍受虐待，在不知不觉中连累了 ${himself} to more.`);
+				r.push(`${He} does ${his} 最好忍受虐待，在不知不觉中连累了 ${himself}前往更多。`);
 			} else {
 				r.push(`A deep`);
-				r.push(App.UI.DOM.makeElement("span", `anger about slavery`, ["red"]));
-				r.push(`builds within ${him}.`);
+				r.push(App.UI.DOM.makeElement("span", `对奴役制度感到愤怒`, ["red"]));
+				r.push(`在 ${him} 内部建立`);
 				slave.behavioralFlaw = BehavioralFlaw.LIBERATED;
 				r.push(basicTrainingDefaulter(slave));
 			}
@@ -3712,7 +3713,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 				r.push(`${He} does ${his} 最好顺从这些言语辱骂，不知不觉地谴责 ${himself} to more.`);
 			} else {
 				r.push(`在干呕了足够多次之后，${he}终于开始`);
-				r.push(App.UI.DOM.makeElement("span", `hate oral.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `讨厌口交。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.HATESORAL;
 				r.push(basicTrainingDefaulter(slave));
 			}
@@ -3720,21 +3721,21 @@ App.PersonalAttention.slaveReport = function(slave) {
 		case "induce hatred of anal":
 			r.push(`Since you'你决定强迫 ${him} 不喜欢肛交，你'被迫使用复杂而精细的奴隶驯服技巧: constantly raping ${his} 臀部。`);
 			if (!canDoAnal(slave)) {
-				r.push(`Every time you catch ${him} with ${his} chastity off, you're there to penetrate ${his} 直肠。`);
+				r.push(`每次你捕获 ${him} with ${his}贞洁关闭，你来这里是为了穿透${his} 直肠。`);
 			}
 			r.push(induceFlawAbuseEffects(slave));
 			r.push(VCheck.Anal(slave, 10));
 			if (slave.training < 100) {
-				r.push(`${He} does ${his} 最好顺从你对 ${his} butthole, unknowingly condemning ${himself} to more assrape.`);
+				r.push(`${He} does ${his} 最好顺从你对 ${his}屁股眼，不知不觉地定罪${himself} to more assrape.`);
 			} else {
 				r.push(`在感觉到${his}可怜的括约肌越来越酸痛之后，${he}开始`);
-				r.push(App.UI.DOM.makeElement("span", `hate anal.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `讨厌肛交。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.HATESANAL;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce hatred of penetration":
-			r.push(`Since you've decided to force ${him} 不喜欢被插入，你被迫使用复杂而精细的奴隶驯服技巧: constantly raping ${him}.`);
+			r.push(`既然你决定强行 ${him} 不喜欢被插入，你被迫使用复杂而精细的奴隶驯服技巧: constantly raping ${him}.`);
 			r.push(induceFlawAbuseEffects(slave));
 			if (canDoVaginal(slave)) {
 				VCheck.Vaginal(slave, 10);
@@ -3747,49 +3748,49 @@ App.PersonalAttention.slaveReport = function(slave) {
 				r.push(`${He} does ${his} 最好顺从你的虐待，不知不觉地谴责 ${himself} to more of it.`);
 			} else {
 				r.push(`在感觉${his}可怜的洞越来越酸痛之后，${he}开始`);
-				r.push(App.UI.DOM.makeElement("span", `hate getting fucked.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `讨厌被操。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.HATESPEN;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce shame":
-			r.push(`既然你决定把羞耻强加给 ${him}, you keep ${him} in your office whenever ${he}'反正也没别的安排，便大肆嘲弄 ${him} 抓住一切机会，甚至邀请访客一起议论其多么缺乏魅力、多么一文不值 ${he} 是。`);
+			r.push(`既然你决定把羞耻强加给 ${him}, 你继续${him}在你的办公室 whenever ${he}'反正也没别的安排，便大肆嘲弄 ${him} 抓住一切机会，甚至邀请访客一起议论其多么缺乏魅力、多么一文不值 ${he} 是。`);
 			r.push(induceFlawAbuseEffects(slave));
 			if (slave.training < 100) {
 				r.push(`${He}尽${his}所能让${his}振作起来，却不知不觉地让${himself}遭受更多这种虐待。`);
 			} else {
 				r.push(`${He} 只想躲在角落里哭泣，而现在`);
-				r.push(App.UI.DOM.makeElement("span", `shamefast.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `羞怯。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.SHAMEFAST;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce sexual idealism":
-			r.push(`Since you've decided to induce ${him} to sexual idealism, you keep ${him} 在你的办公室里，当你们两人独处时，闲聊 ${him} about other slaves and even citizens. You do your best to encourage ${him} to believe absurdities.`);
+			r.push(`由于你决定引发 ${him} 至于性理想主义，你保持 ${him} 在你的办公室里，当你们两人独处时，闲聊 ${him} 关于其他奴隶甚至公民的情况。你尽你所能去鼓励 ${him}相信荒谬之言。`);
 			r.push(induceFlawLenityEffects(slave));
 			if (slave.training < 100) {
 				r.push(`${He} doesn'不明白这是怎么回事；你'll have to keep at it.`);
 			} else {
-				r.push(`${He} follows along, and is now`);
-				r.push(App.UI.DOM.makeElement("span", `sexually idealistic.`, ["red"]));
+				r.push(`${He} 跟随而来，现在是`);
+				r.push(App.UI.DOM.makeElement("span", `对性抱有理想主义。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.IDEAL;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce sexual repression":
-			r.push(`Since you'已决定强迫${him}变得性压抑，每当${he}时，你就把${him}留在你的办公室。's not otherwise occupied. You use the monitoring systems to reveal ${his} 无论何时出现的性唤起，并严加训斥和惩罚 ${him} for it.`);
+			r.push(`Since you'已决定强迫${him}变得性压抑，每当${he}时，你就把${him}留在你的办公室。's not otherwise occupied. You use the monitoring systems to reveal ${his} 无论何时出现的性唤起，并严加训斥和惩罚 ${him} 为此。`);
 			r.push(induceFlawAbuseEffects(slave));
 			if (slave.training < 100) {
 				r.push(`${He}尽${his}所能让${his}振作起来，却不知不觉地让${himself}遭受更多这种虐待。`);
 			} else {
-				r.push(`${He} 拼命试图避免甚至去思考那些会引发 ${him} punished, and is now`);
-				r.push(App.UI.DOM.makeElement("span", `sexually repressed.`, ["red"]));
+				r.push(`${He} 拼命试图避免甚至去思考那些会引发 ${him}受到惩罚，现在`);
+				r.push(App.UI.DOM.makeElement("span", `性压抑。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.REPRESSED;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce sexual apathy":
-			r.push(`Since you'已决定强迫${him}变得性冷淡，每当${he}时，你就把${him}留在你的办公室。's not otherwise occupied. You use ${him} regularly, and punish ${him} whenever ${he} 表现出任何享受的迹象。`);
+			r.push(`Since you'已决定强迫${him}变得性冷淡，每当${he}时，你就把${him}留在你的办公室。's not otherwise occupied. You use ${him} regularly, and punish ${him}每当@${he} 表现出任何享受的迹象。`);
 			r.push(induceFlawAbuseEffects(slave));
 			if (canDoVaginal(slave)) {
 				VCheck.Vaginal(slave, 10);
@@ -3802,13 +3803,13 @@ App.PersonalAttention.slaveReport = function(slave) {
 				r.push(`${He} 在被操时仍持续体验到性唤起，需要更多此类对待。`);
 			} else {
 				r.push(`${He} 拼命试图避免性唤起，现在`);
-				r.push(App.UI.DOM.makeElement("span", `sexually apathetic.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `对性冷淡。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.APATHETIC;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce crudity":
-			r.push(`Since you'已决定强迫${him}变得性粗俗，每当${he}时，你就把${him}留在你的办公室。's not otherwise occupied, and degrade ${him} cruelly. You relax the normal cleanliness rules, and require ${him} to leave ${his} used holes as they are until ${he}'s too disgusting to fuck.`);
+			r.push(`Since you'已决定强迫${him}变得性粗俗，每当${he}时，你就把${him}留在你的办公室。's not otherwise occupied, and degrade ${him}残酷地。你放松了正常的清洁规则，并要求 ${him}离开${his}一直保留这些洞穴直到${he}'太肮脏了，无法进行性行为。`);
 			if (canDoVaginal(slave)) {
 				VCheck.Vaginal(slave, 10);
 			} else if (canDoAnal(slave)) {
@@ -3818,10 +3819,10 @@ App.PersonalAttention.slaveReport = function(slave) {
 			}
 			r.push(induceFlawAbuseEffects(slave));
 			if (slave.training < 100) {
-				r.push(`${He} does ${his} 最好忍受这种不洁的感觉，谴责 ${himself} to more of this.`);
+				r.push(`${He} does ${his} 最好忍受这种不洁的感觉，谴责 ${himself}想要更多这样的事情。`);
 			} else {
 				r.push(`${He}慢慢变得不在意了，现在`);
-				r.push(App.UI.DOM.makeElement("span", `sexually crude.`, ["red"]));
+				r.push(App.UI.DOM.makeElement("span", `言语粗俗。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.CRUDE;
 				r.push(basicTrainingDefaulter(slave));
 			}
@@ -3837,48 +3838,48 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (slave.training < 100) {
 				r.push(`${He} 把这当作虚张声势，还需要更多训练。`);
 			} else {
-				r.push(`${He} starts to consider ${himself} 留作特殊性的性对待，现在是`);
-				r.push(App.UI.DOM.makeElement("span", `sexually judgemental.`, ["red"]));
+				r.push(`${He}开始考虑${himself} 留作特殊性的性对待，现在是`);
+				r.push(App.UI.DOM.makeElement("span", `对性爱评头论足。`, ["red"]));
 				slave.sexualFlaw = SexualFlaw.JUDGEMENT;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce cum addiction":
-			r.push(`当你下令时，这个精液婊子相当满意 ${him} to stay in your office whenever ${he} can for use as one of your personal oral toys. You carefully limit ${his} orgasms to when`);
+			r.push(`当你下令时，这个精液婊子相当满意 ${him}只要在你的办公室里待着${he}可以作为你的个人口腔玩具之一。你小心地限制${his}在...时达到高潮`);
 			if (V.PC.dick !== 0) {
 				r.push(`你把精液灌进${his}的喉咙，`);
 			} else {
-				r.push(`${he}'s swallowing your pussyjuice,`);
+				r.push(`${he} 正在吞咽你的阴道分泌物，`);
 			}
 			r.push(`并让${his}的口交经历变得一成不变地规律。`);
 			seX(slave, "oral", V.PC, "penetrative", 10);
 			if (slave.training < 100) {
 				r.push(`${He} 喜欢为你做大量囗交，但还需要更多训练才能对此产生心理成瘾。`);
 			} else {
-				r.push(`${He} begins to develop a psychological`);
-				r.push(App.UI.DOM.makeElement("span", `addiction to cum.`, ["yellow"]));
+				r.push(`${He} 开始发展出一种心理上的`);
+				r.push(App.UI.DOM.makeElement("span", `对精液上瘾。`, ["yellow"]));
 				slave.sexualFlaw = SexualFlaw.CUMADDICT;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce anal addiction":
-			r.push(`当您下令时，这个屁股荡妇非常高兴 ${him} to stay in your office`);
+			r.push(`当您下令时，这个屁股荡妇非常高兴 ${him}留在办公室`);
 			if (!canDoAnal(slave)) {
-				r.push(`and remove ${his} chastity`);
+				r.push(`并移除 ${his} 的贞洁`);
 			}
-			r.push(`whenever ${he} can for use as one of your personal anal toys. You make ${his} 肛门高潮按预期规律发生，尽您所能培养对它们的依赖。`);
+			r.push(`无论何时 ${he}可以用于作为你的个人肛交玩具之一。你制作 ${his} 肛门高潮按预期规律发生，尽您所能培养对它们的依赖。`);
 			r.push(VCheck.Anal(slave, 10));
 			if (slave.training < 100) {
 				r.push(`${He} 享受所有对肛门的关注，但需要更多训练才能形成对肛交的心理成瘾。`);
 			} else {
-				r.push(`${He} begins to develop a psychological`);
-				r.push(App.UI.DOM.makeElement("span", `addiction to anal sex.`, ["yellow"]));
+				r.push(`${He} 开始发展出一种心理上的`);
+				r.push(App.UI.DOM.makeElement("span", `对肛交上瘾。`, ["yellow"]));
 				slave.sexualFlaw = SexualFlaw.ANALADDICT;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce attention whoring":
-			r.push(`当您下令时，这个羞辱荡妇非常高兴 ${him} to stay in your office whenever ${he} can, and fucking ${him} whenever other slaves are present. You do your best to focus ${his} 注意力集中在其他人对这一场景的反应上。`);
+			r.push(`当您下令时，这个羞辱荡妇非常高兴 ${him} to stay in your office whenever ${he}可以，并且 fucking ${him}无论其他奴隶是否在场。你尽你所能专注于 ${his} 注意力集中在其他人对这一场景的反应上。`);
 			if (canDoVaginal(slave)) {
 				VCheck.Vaginal(slave, 10);
 			} else if (canDoAnal(slave)) {
@@ -3889,52 +3890,52 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (slave.training < 100) {
 				r.push(`${He} 享受这一切羞辱，但还需要更多训练才能成为真正的爱出风头者。`);
 			} else {
-				r.push(`${He} becomes a`);
-				r.push(App.UI.DOM.makeElement("span", `true attention whore,`, ["yellow"]));
+				r.push(`${He}变成一个`);
+				r.push(App.UI.DOM.makeElement("span", `十足的关注成瘾者，`, ["yellow"]));
 				r.push(`比起性爱，更在意观众。`);
 				slave.sexualFlaw = SexualFlaw.ATTENTION;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce breast growth obsession":
-			r.push(`You inspect ${his} 每天多次乳房，并称赞 ${him} effusively when they grow at all. You treat it as though it were something ${he} could control personally.`);
+			r.push(`你检查 ${his} 每天多次乳房，并称赞 ${him}热情洋溢地当它们开始生长时。你把它当作某种 ${he}可以亲自控制。`);
 			if (slave.training < 100) {
-				r.push(`${He} enjoys your attention to ${his} favorite part of ${himself}, 但并未真正将你对她们成长的关注内化于心。`);
+				r.push(`${He}喜欢你对${his}最喜欢的部分是${himself}, 但并未真正将你对她们成长的关注内化于心。`);
 			} else {
 				r.push(`${He}不顾${himself}，开始相信你，并变得`);
-				r.push(App.UI.DOM.makeElement("span", `obsessed with breast growth.`, ["yellow"]));
+				r.push(App.UI.DOM.makeElement("span", `痴迷于乳房发育。`, ["yellow"]));
 				slave.sexualFlaw = SexualFlaw.BREASTEXP;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce abusiveness":
-			r.push(`当你下令时，主人会感到满意 ${him} to stay in your office whenever ${he} 可以随意拉来任何你想上的奴隶 ${his} way. You do your best to limit ${his} 对不情愿甚至叛逆的奴隶使用菜单项，并给予赞美 ${him} when ${he} forces ${himself} on them.`);
+			r.push(`当你下令时，主人会感到满意 ${him} to stay in your office whenever ${he} 可以随意拉来任何你想上的奴隶 ${his}方式。你尽力限制${his} 对不情愿甚至叛逆的奴隶使用菜单项，并给予赞美 ${him} 当 ${he}力量${himself}在他们身上。`);
 			seX(slave, "penetrative", "slaves", "penetrative", 10);
 			if (slave.training < 100) {
-				r.push(`${He} has fun, but ${he} 继续更享受获得性满足，而不是去使用那些婊子。 ${He}'ll need more practice.`);
+				r.push(`${He}玩得开心，但${he} 继续更享受获得性满足，而不是去使用那些婊子。 ${He}需要更多练习。`);
 			} else {
-				r.push(`${He} becomes`);
-				r.push(App.UI.DOM.makeElement("span", `sexually abusive,`, ["yellow"]));
+				r.push(`${He} 变成`);
+				r.push(App.UI.DOM.makeElement("span", `性虐待倾向，`, ["yellow"]));
 				r.push(`打量每一个走进你办公室的奴隶，希望他们会反抗。`);
 				slave.sexualFlaw = SexualFlaw.ABUSIVE;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce maliciousness":
-			r.push(`当你发号施令时，施虐者会感到满足 ${him} to stay in your office whenever ${he} can to have ${his} 对任何你想扔过来的奴隶为所欲为 ${his} way. You do your best to limit ${his} 对叛逆奴隶的菜单选项，以及称赞 ${him} when ${his} sadism makes ${him} an effective punishment tool.`);
+			r.push(`当你发号施令时，施虐者会感到满足 ${him} to stay in your office whenever ${he} 可以拥有 ${his} 对任何你想扔过来的奴隶为所欲为 ${his} way. You do your best to limit ${his} 对叛逆奴隶的菜单选项，以及称赞 ${him} when ${his} 悲惨主义使 ${him} 成为一种有效的惩罚工具。`);
 			seX(slave, "penetrative", "slaves", "penetrative", 10);
 			if (slave.training < 100) {
-				r.push(`${He} enjoys ${himself}, 但当奴隶真的被这些彻底摧垮时，仍偶尔流露出关心 ${he} does to them. ${He}'ll need more practice.`);
+				r.push(`${He} 享受 ${himself}, 但当奴隶真的被这些彻底摧垮时，仍偶尔流露出关心 ${he} 对他们所做的。${He}'ll need more practice.`);
 			} else {
 				r.push(`${He} becomes`);
-				r.push(App.UI.DOM.makeElement("span", `sexually malicious,`, ["yellow"]));
-				r.push(`甚至到了舔掉眼泪的地步 ${his} victims' faces.`);
+				r.push(App.UI.DOM.makeElement("span", `性恶意，`, ["yellow"]));
+				r.push(`甚至到了舔掉眼泪的地步 ${his} 受害者的脸。`);
 				slave.sexualFlaw = SexualFlaw.MALICIOUS;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce self hatred":
-			r.push(`你命令这个受虐狂待在你的办公室，每当 ${he}'s not working or resting. You fuck ${him} cruelly, going beyond the pain ${he} enjoys into harsh degradation. And every time you use ${him}, you make sure to tell ${him} how useless ${he} 是。`);
+			r.push(`你命令这个受虐狂待在你的办公室，每当 ${he}'s 不在工作或休息。你他妈的 ${him} 残忍地，超越痛苦 ${he}享受着残酷的堕落。每次你使用@${him}时，一定要告诉@${him}多么享受@${he} 是。`);
 			if (canDoVaginal(slave)) {
 				VCheck.Vaginal(slave, 10);
 			} else if (canDoAnal(slave)) {
@@ -3943,17 +3944,17 @@ App.PersonalAttention.slaveReport = function(slave) {
 				seX(slave, "oral", V.PC, "penetrative", 10);
 			}
 			if (slave.training < 100) {
-				r.push(`${He} gets off on the pain, but ${his} 自我意识本周未受到严重影响。`);
+				r.push(`${He}的痛苦，但@${his} 自我意识本周未受到严重影响。`);
 			} else {
 				r.push(`${He} becomes`);
-				r.push(App.UI.DOM.makeElement("span", `sexually self hating,`, ["yellow"]));
-				r.push(`并含泪乞求你更狠地对待 ${him}, no matter how bad it gets.`);
+				r.push(App.UI.DOM.makeElement("span", `性自我厌恶，`, ["yellow"]));
+				r.push(`并含泪乞求你更狠地对待 ${him}，无论情况多么糟糕。`);
 				slave.sexualFlaw = SexualFlaw.SELFHATING;
 				r.push(basicTrainingDefaulter(slave));
 			}
 			break;
 		case "induce sexual self neglect":
-			r.push(`你命令这名奴隶待在你的办公室里，只要 ${he}'她不工作或不休息，并使用 ${his} body for your pleasure. The instant you climax, you go back to your work or to another slave, treating ${him} 像用过的纸巾一样。`);
+			r.push(`你命令这名奴隶待在你的办公室里，只要 ${he}'她不工作或不休息，并使用 ${his}的身体来取乐。你一达到高潮，就回到你的工作或另一个奴隶身边，对待@${him} 像用过的纸巾一样。`);
 			if (canDoVaginal(slave)) {
 				VCheck.Vaginal(slave, 10);
 			} else if (canDoAnal(slave)) {
@@ -3962,11 +3963,11 @@ App.PersonalAttention.slaveReport = function(slave) {
 				seX(slave, "oral", V.PC, "penetrative", 10);
 			}
 			if (slave.training < 100) {
-				r.push(`${He} accepts ${his} utterly submissive role, but ${his} 自我意识本周未受到严重影响。`);
+				r.push(`${He}接受@${his}完全顺从的角色，但${his} 自我意识本周未受到严重影响。`);
 			} else {
 				r.push(`${He} becomes`);
-				r.push(App.UI.DOM.makeElement("span", `sexually self neglectful,`, ["yellow"]));
-				r.push(`并彻底不再指望那些使用 ${him} will address ${his} pleasure at all.`);
+				r.push(App.UI.DOM.makeElement("span", `性自我忽视，`, ["yellow"]));
+				r.push(`并彻底不再指望那些使用 ${him} 将会处理 ${his} 一点也不愉快。`);
 				slave.sexualFlaw = SexualFlaw.NEGLECT;
 				r.push(basicTrainingDefaulter(slave));
 			}
@@ -3976,13 +3977,13 @@ App.PersonalAttention.slaveReport = function(slave) {
 			if (slave.pregKnown === 0) {
 				r.push(`自从 ${he}'没有怀孕时，当 ${he} 时你会一直给 ${him} 装上巨大的同情孕肚's there.`);
 			}
-			r.push(`Rather than fucking ${him}, you praise ${his} pregnancy effusively, and only allow ${him} 在你这样做时让你发泄。`);
+			r.push(`与其 fucking ${him}，你称赞 ${his} 怀孕热情洋溢，只允许 ${him} 在你这样做时让你发泄。`);
 			if (slave.training < 100) {
-				r.push(`${He} enjoys ${himself}, 但主要是因为快感。 ${He}'ll need more training.`);
+				r.push(`${He} enjoys ${himself}, 但主要是因为快感。 ${He}你将需要更多的训练。`);
 			} else {
-				r.push(`${He} develops an`);
-				r.push(App.UI.DOM.makeElement("span", `obsession with breeding,`, ["yellow"]));
-				r.push(`and begins to stroke ${his} 腹部，以一种令人不安的自慰式方式。`);
+				r.push(`${He} 发展出一个`);
+				r.push(App.UI.DOM.makeElement("span", `对生育的执念，`, ["yellow"]));
+				r.push(`并开始抚摸 ${his} 腹部，以一种令人不安的自慰式方式。`);
 				slave.sexualFlaw = SexualFlaw.BREEDER;
 				r.push(basicTrainingDefaulter(slave));
 			}
@@ -4003,18 +4004,18 @@ App.PersonalAttention.slaveReport = function(slave) {
 		slave.trust -= 5;
 		el.append(`${He}'s `);
 		if (slave.devotion > 20) {
-			App.UI.DOM.appendNewElement("span", el, `desperately confused`, ["mediumorchid"]);
-			el.append(` 因这种疗法而受益，因为如果你向⟦0⟧解释，效果就会被破坏 ${him}, and ${his} `);
-			App.UI.DOM.appendNewElement("span", el, `trust in you is reduced. `, ["gold"]);
+			App.UI.DOM.appendNewElement("span", el, `极度困惑`, ["mediumorchid"]);
+			el.append(` 因这种疗法而受益，因为如果你向解释，效果就会被破坏 ${him}, and ${his} `);
+			App.UI.DOM.appendNewElement("span", el, `对你的信任降低了。`, ["gold"]);
 		} else if (slave.devotion >= -20) {
-			App.UI.DOM.appendNewElement("span", el, `confused, depressed`, ["mediumorchid"]);
+			App.UI.DOM.appendNewElement("span", el, `困惑、抑郁`, ["mediumorchid"]);
 			el.append(` and `);
-			App.UI.DOM.appendNewElement("span", el, `frightened`, ["gold"]);
-			el.append(` 因这种疗法而受益，因为如果你向⟦0⟧解释，效果就会被破坏 ${him}. `);
+			App.UI.DOM.appendNewElement("span", el, `惊恐`, ["gold"]);
+			el.append(` 因这种疗法而受益，因为如果你向解释，效果就会被破坏 ${him}. `);
 		} else {
-			App.UI.DOM.appendNewElement("span", el, `angry`, ["mediumorchid"]);
+			App.UI.DOM.appendNewElement("span", el, `愤怒`, ["mediumorchid"]);
 			el.append(` and `);
-			App.UI.DOM.appendNewElement("span", el, `afraid`, ["gold"]);
+			App.UI.DOM.appendNewElement("span", el, `害怕`, ["gold"]);
 			el.append(` 你会这样对待${him}。 `);
 		}
 		if (slave.energy > 10) {
@@ -4034,7 +4035,7 @@ App.PersonalAttention.slaveReport = function(slave) {
 			const {He, him} = getPronouns(slave);
 			slave.trust += 5;
 			el.append(`${He} 不明白你这种奇怪疗法意欲何为，但它确实让 ${him} `);
-			App.UI.DOM.appendNewElement("span", el, `inappropriately trusting. `, ["mediumaquamarine"]);
+			App.UI.DOM.appendNewElement("span", el, `不恰当的信任。`, ["mediumaquamarine"]);
 		}
 		return el;
 	}
@@ -4048,26 +4049,26 @@ App.PersonalAttention.slaveReport = function(slave) {
 		if (slave.devotion > 20 && slave.behavioralFlaw !== BehavioralFlaw.NONE && slave.behavioralQuirk === BehavioralQuirk.NONE) {
 			el.append(`自从 ${he}'s obedient, `);
 			App.UI.DOM.appendNewElement("span", el, `${his} 的训练任务已默认设定为软化 ${his} 的行为缺陷。`, ["yellow"]);
-			pa.objective = "soften behavioral flaw";
+			pa.objective = "缓和行为缺陷";
 		} else if ((slave.devotion > 20) && (slave.sexualQuirk === SexualQuirk.NONE) && !App.Data.misc.paraphiliaList.includes(slave.sexualFlaw) && slave.sexualFlaw !== SexualFlaw.NONE) {
 			el.append(`自从 ${he}'s obedient, `);
 			App.UI.DOM.appendNewElement("span", el, `${his} 的训练任务已默认设定为软化 ${his} 的性缺陷。`, ["yellow"]);
-			pa.objective = "soften sexual flaw";
+			pa.objective = "缓解性缺陷";
 		} else if (slave.devotion > 20 && slave.behavioralFlaw !== BehavioralFlaw.NONE && slave.behavioralQuirk !== BehavioralQuirk.NONE) {
 			el.append(`自从 ${he}'s 顺从且已有一个行为怪癖, `);
 			App.UI.DOM.appendNewElement("span", el, `${his} 的训练任务已默认设定为消除 ${his} 的行为缺陷。`, ["yellow"]);
-			pa.objective = "fix behavioral flaw";
+			pa.objective = "修复行为缺陷";
 		} else if ((slave.devotion > 20) && !App.Data.misc.paraphiliaList.includes(slave.sexualFlaw) && slave.sexualFlaw !== SexualFlaw.NONE) {
 			el.append(`自从 ${he}'s 顺从且已有一个性怪癖, `);
 			App.UI.DOM.appendNewElement("span", el, `${his} 的训练任务已默认设定为消除 ${his} 的性缺陷。`, ["yellow"]);
-			pa.objective = "fix sexual flaw";
+			pa.objective = "修复性缺陷";
 		} else if (slave.devotion <= 20 && slave.trust >= -20) {
 			App.UI.DOM.appendNewElement("span", el, `${His} 的训练任务已默认设定为击垮 ${his} 的意志。`, ["yellow"]);
-			pa.objective = "break will";
+			pa.objective = "打破意志";
 		} else {
 			el.append(`${He} is now fully broken; `);
 			App.UI.DOM.appendNewElement("span", el, `${his} 训练任务已默认设为培养忠诚。 `, ["yellow"]);
-			pa.objective = "build devotion";
+			pa.objective = "建立奉献";
 		}
 		slave.training = 0;
 		return el;

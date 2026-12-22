@@ -24,7 +24,7 @@ App.Events.RESSMuscles = class RESSMuscles extends App.Events.BaseEvent {
 		App.Events.drawEventArt(node, eventSlave, "no clothing");
 
 		let t = [];
-		t.push(`Early one morning,`);
+		t.push(`某个清晨，`);
 		t.push(contextualIntro(V.PC, eventSlave, true));
 		if (!canWalk(eventSlave)) {
 			t.push(`crawls`);
@@ -39,13 +39,13 @@ App.Events.RESSMuscles = class RESSMuscles extends App.Events.BaseEvent {
 		if (eventSlave.bellyPreg >= 15000) {
 			// no abs
 		} else if (eventSlave.bellyPreg >= 10000) {
-			t.push(`pregnancy ruined abs,`);
+			t.push(`怀孕毁掉的腹肌，`);
 		} else if (eventSlave.belly >= 10000) {
 			t.push(`在${his} ${bellyAdjective(eventSlave)}紧绷的腹部隐约可见昔日腹肌的痕迹，`);
 		} else if (eventSlave.belly >= 1500) {
-			t.push(`broadening abs,`);
+			t.push(`逐渐变宽的腹肌，`);
 		} else {
-			t.push(`washboard abs,`);
+			t.push(`洗衣板般的腹肌，`);
 		}
 		t.push(`线条分明的肱二头肌和强壮的背阔肌。`);
 		if (eventSlave.dick > 3) {

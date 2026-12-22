@@ -3,7 +3,7 @@
  */
 App.EndWeek.marketsReport = function() {
 	const el = document.createElement("p");
-	App.UI.DOM.appendNewElement("span", el, "FC Markets Report: ", "note");
+	App.UI.DOM.appendNewElement("span", el, "FC 市场报告：", "note");
 
 	const assetAffected = either("capture", "drugs", "entrapment", "general", "slaves", "surgical", "training");
 	const assetsUp = (random(1, 100) > 50);

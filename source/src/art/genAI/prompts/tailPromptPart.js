@@ -73,7 +73,7 @@ App.Art.GenAI.TailPromptPart = class TailPromptPart extends App.Art.GenAI.Prompt
 			}
 		}
 		if (this.slave.tail === "mod" && this.slave.tailShape && this.slave.tailShape !== "none" && noCustomEars) {
-			parts.push(`(animal ears, ${this.slave.tailShape} ears:2)`);
+			parts.push(`(动物耳朵，${this.slave.tailShape} 耳:2)`);
 			// Also explicitly downweight generic cat ears
 			parts.push("cat ears");
 		}

@@ -49,15 +49,15 @@ App.Events.RESSHeavyPiercing = class RESSHeavyPiercing extends App.Events.BaseEv
 			r = [];
 			r.push(`你命令 ${him} 确保 ${his} 的所有穿孔都戴上环，并在 ${he} 做完后过来与你会合。${He} 走进你的办公室，${his} 脸上带着恐惧与好奇交织的神情。你把 ${him} 放在`);
 			if (hasAllLimbs(eventSlave)) {
-				r.push(`all fours`);
+				r.push(`四肢着地`);
 			} else {
-				r.push(`the ground`);
+				r.push(`地面`);
 			}
 			if (hasBothLegs(eventSlave)) {
 				r.push(`${his} 双腿分开，`);
 			}
 			if (eventSlave.belly >= 50000) {
-				r.push(r.pop() + `, belly brushing the floor,`);
+				r.push(r.pop() + `, 肚子擦着地板,`);
 			}
 			if (canSee(eventSlave)) {
 				r.push(`blindfold ${him},`);
@@ -92,7 +92,7 @@ App.Events.RESSHeavyPiercing = class RESSHeavyPiercing extends App.Events.BaseEv
 			} else {
 				r.push(`${his}的阴道和地上的一个环。`);
 			}
-			r.push(`你操 ${his} ass to check the bondage; it's good. The chain is out of the way, and ${he} 滑稽地抽搐挣扎，不让它拉扯 ${him} painfully. You pull out to leave ${his} 操了她的屁股，精液从里面滴出来，然后离开 ${him} 任由不断聚集的人群摆布。 <span class="reputation inc">人群中的施虐者对此感激不已。</span>`);
+			r.push(`你操 ${his} 的屁股以检查束缚；很好。链条已经移开，而 ${he} 滑稽地抽搐挣扎，不让它拉扯 ${him} 疼痛。你抽出并留下 ${his} 操她的屁股，精液从里面滴落，然后离开 ${him} 任由不断聚集的人群摆布。 <span class="reputation inc"> 人群中施虐者对此感激不已。</span>`);
 			if (canDoAnal(eventSlave) && canDoVaginal(eventSlave)) {
 				if (eventSlave.vagina === 0 && eventSlave.anus === 0) {
 					r.push(`他们以夺取<span class="virginity loss">处女膜和肛门处女膜${his}为乐。</span>`);

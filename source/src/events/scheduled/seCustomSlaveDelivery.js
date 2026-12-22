@@ -12,7 +12,7 @@ App.Events.SEcustomSlaveDelivery = class SEcustomSlaveDelivery extends App.Event
 
 	execute(node) {
 		V.customSlaveOrdered = 0;
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 
 		const delivery = generateDelivery();
 		const {
@@ -222,14 +222,14 @@ App.Events.SEcustomSlaveDelivery = class SEcustomSlaveDelivery extends App.Event
 				delivery.origSkin = V.customSlave.skin;
 				delivery.skin = getGeneticSkinColor(delivery);
 			}
-			if (V.customSlave.hairColor !== "发色无关紧要") {
+			if (V.customSlave.hairColor !=="hair color is unimportant") {
 				delivery.origHColor = V.customSlave.hairColor;
 				delivery.hColor = getGeneticHairColor(delivery);
 				delivery.eyebrowHColor = getGeneticHairColor(delivery);
 				delivery.pubicHColor = getGeneticHairColor(delivery);
 				delivery.underArmHColor = getGeneticHairColor(delivery);
 			}
-			if (V.customSlave.eyesColor !== "眼睛颜色并不重要") {
+			if (V.customSlave.eyesColor !=="eye color is unimportant") {
 				delivery.eye.origColor = V.customSlave.eyesColor;
 				delivery.eye.left.iris = getGeneticEyeColor(delivery, "left");
 				delivery.eye.right.iris = getGeneticEyeColor(delivery, "right");

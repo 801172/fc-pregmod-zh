@@ -1,5 +1,5 @@
 globalThis.rulesAutosurgery = (function() {
-	"use strict";
+	"使用严格模式";
 
 	return rulesAutoSurgery;
 
@@ -246,14 +246,14 @@ globalThis.rulesAutosurgery = (function() {
 			// No idea where NCS is right now but i don't think its far enough along right now to implement it
 			/* if (thisSurgery.genes.NCS === 1 && slave.geneMods.NCS !== 1) {
 				/*const ImmortalityTreatment = new App.Medicine.Surgery.Procedures.ncs(slave)
-				surgeries.push(`surgery to alter ${his} genetic code to encourage ${his} body to stretch`);
+				surgeries.push(`通过手术改变${his}的遗传密码，以促使${his}的身体伸展`);
 				App.Medicine.Surgery.apply(ImmortalityTreatment, V.cheatMode === 1);
 			}*/
 			if (thisSurgery.genes.aggressiveSperm === 1 && slave.geneMods.aggressiveSperm !== 1 && V.optimizedSpermFormula === 1) {
 				geneModProcedure(`surgery to alter ${his} genetic code to encourage ${his} 使身体产生更具攻击性的精子细胞`,
 					new App.Medicine.Surgery.Procedures.OptimizedSpermTreatment(slave));
 			} else if (thisSurgery.genes.flavoring === 1 && slave.geneMods.flavoring !== 1 && V.bioEngineeredFlavoringResearch === 1) {
-				geneModProcedure(`surgery to alter ${his} genetics to allow flavored milk`,
+				geneModProcedure(`通过手术改变${his}的基因，使其能产出调味乳汁`,
 					new App.Medicine.Surgery.Procedures.milkFlavoring(slave));
 			} else if (thisSurgery.genes.immortality === 1 && slave.geneMods.immortality !== 1 && V.immortalityFormula === 1) {
 				geneModProcedure(`surgery to alter ${his} 逆转并预防衰老的遗传密码，有效抵御年老带来的损耗`,
@@ -265,7 +265,7 @@ globalThis.rulesAutosurgery = (function() {
 				geneModProcedure(`surgery to alter ${his} 使生育孩子的效率大幅提高的遗传密码`,
 					new App.Medicine.Surgery.Procedures.OptimizedBreedingTreatment(slave));
 			} else if (thisSurgery.genes.rapidCellGrowth === 1 && slave.geneMods.rapidCellGrowth !== 1 && V.RapidCellGrowthFormula === 1) {
-				geneModProcedure(`surgery to alter ${his} genetic code to encourage ${his} body to stretch`,
+				geneModProcedure(`通过手术改变${his}的遗传密码，以促使${his}的身体伸展`,
 					new App.Medicine.Surgery.Procedures.ElasticityTreatment(slave));
 			}
 
@@ -276,10 +276,10 @@ globalThis.rulesAutosurgery = (function() {
 				if (slave.health.health >= 0) {
 					if (thisSurgery.genes[key] >= 2 && typeof slave.geneticQuirks[key] !== "string" && slave.geneticQuirks[key] < 2) {
 						const add = new App.Medicine.Surgery.Procedures.AddGene(slave, key);
-						geneModProcedure(`surgery to add ${key} to ${his} genetic code`, add);
+						geneModProcedure(`手术将 ${key} 添加到 ${his} 基因代码中`, add);
 					} else if (thisSurgery.genes[key] === 0 && slave.geneticQuirks[key] !== 0 && V.geneticFlawLibrary === 1) {
 						const remove = new App.Medicine.Surgery.Procedures.RemoveGene(slave, key, "");
-						geneModProcedure(`surgery to remove ${key} from ${his} genetic code`, remove);
+						geneModProcedure(`通过手术从${his}的遗传密码中移除${key}`, remove);
 					}
 				}
 			}
@@ -295,12 +295,12 @@ globalThis.rulesAutosurgery = (function() {
 			if (hasAnyNaturalEyes(slave)) {
 				// possibly two surgeries at once, in turn health cost is halved
 				if (getLeftEyeVision(slave) === 1) {
-					commitProcedure(`surgery to correct ${his} left vision`, s => {
+					commitProcedure(`手术矫正 ${his} 左眼视力`, s => {
 						eyeSurgery(s, "left", "fix");
 					}, 5);
 				}
 				if (getRightEyeVision(slave) === 1) {
-					commitProcedure(`surgery to correct ${his} right vision`, s => {
+					commitProcedure(`手术矫正 ${his} 右眼视力`, s => {
 						eyeSurgery(s, "right", "fix");
 					}, 5);
 				}
@@ -309,36 +309,36 @@ globalThis.rulesAutosurgery = (function() {
 			if (hasAnyNaturalEyes(slave)) {
 				// possibly two surgeries at once, in turn health cost is halved
 				if (getLeftEyeVision(slave) === 2) {
-					commitProcedure(`surgery to blur ${his} left vision`, s => {
+					commitProcedure(`手术模糊 ${his} 左眼视力`, s => {
 						eyeSurgery(s, "left", "blur");
 					}, 5);
 				}
 				if (getRightEyeVision(slave) === 2) {
-					commitProcedure(`surgery to blur ${his} right vision`, s => {
+					commitProcedure(`手术模糊 ${his} 右眼视力`, s => {
 						eyeSurgery(s, "right", "blur");
 					}, 5);
 				}
 			}
 		} else if (slave.heels === 1 && thisSurgery.heels === 1) {
-			commitProcedure(`surgery to repair ${his} tendons`, new App.Medicine.Surgery.Procedures.ReplaceTendons(slave));
+			commitProcedure(`手术修复 ${his} 肌腱`, new App.Medicine.Surgery.Procedures.ReplaceTendons(slave));
 		} else if (slave.heels === 0 && thisSurgery.heels === -1) {
-			commitProcedure(`surgery to shorten ${his} tendons`, new App.Medicine.Surgery.Procedures.ShortenTendons(slave));
+			commitProcedure(`缩短${his}肌腱的手术`, new App.Medicine.Surgery.Procedures.ShortenTendons(slave));
 		} else if (slave.hears === -1 && thisSurgery.hears === 0) {
-			commitProcedure(`surgery to correct ${his} hearing`, new App.Medicine.Surgery.Procedures.EarFix(slave));
+			commitProcedure(`矫正${his}听力的手术`, new App.Medicine.Surgery.Procedures.EarFix(slave));
 		} else if (slave.hears === 0 && thisSurgery.hears === -1) {
-			commitProcedure(`surgery to muffle ${his} hearing`, new App.Medicine.Surgery.Procedures.EarMuffle(slave));
+			commitProcedure(`减弱${his}听力的手术`, new App.Medicine.Surgery.Procedures.EarMuffle(slave));
 		} else if (slave.smells === -1 && thisSurgery.smells === 0) {
-			commitProcedure(`surgery to correct ${his} sense of smell`, new App.Medicine.Surgery.Procedures.Resmell(slave));
+			commitProcedure(`矫正${his}嗅觉的手术`, new App.Medicine.Surgery.Procedures.Resmell(slave));
 		} else if (slave.smells === 0 && thisSurgery.smells === -1) {
-			commitProcedure(`surgery to muffle ${his} sense of smell`, new App.Medicine.Surgery.Procedures.Desmell(slave));
+			commitProcedure(`减弱${his}嗅觉的手术`, new App.Medicine.Surgery.Procedures.Desmell(slave));
 		} else if (slave.tastes === -1 && thisSurgery.tastes === 0) {
-			commitProcedure(`surgery to correct ${his} sense of taste`, new App.Medicine.Surgery.Procedures.Retaste(slave));
+			commitProcedure(`矫正${his}味觉的手术`, new App.Medicine.Surgery.Procedures.Retaste(slave));
 		} else if (slave.tastes === 0 && thisSurgery.tastes === -1) {
-			commitProcedure(`surgery to muffle ${his} sense of taste`, new App.Medicine.Surgery.Procedures.Detaste(slave));
+			commitProcedure(`减弱${his}味觉的手术`, new App.Medicine.Surgery.Procedures.Detaste(slave));
 		} else if (_.isNumber(thisSurgery.voice) && slave.voice !== thisSurgery.voice) {
 			if (slave.electrolarynx !== 1 && thisSurgery.voice) {
 				const voiceDifference = thisSurgery.voice - slave.voice;
-				commitProcedure(`surgery to ${(voiceDifference < 0) ? "lower" : "raise"} ${his} voice`, s => {
+				commitProcedure(`改变${(voiceDifference < 0) ? "lower" : "raise"}${his}声音的手术`, s => {
 					s.voice += voiceDifference;
 					s.voiceImplant += voiceDifference;
 				});
@@ -346,9 +346,9 @@ globalThis.rulesAutosurgery = (function() {
 		}
 
 		if (slave.lactation === 2 && thisSurgery.lactation === 0) {
-			commitProcedure(`surgery to remove ${his} lactation implants`, new App.Medicine.Surgery.Procedures.EndLactation(slave));
+			commitProcedure(`移除 ${his} 催乳植入物的手术`, new App.Medicine.Surgery.Procedures.EndLactation(slave));
 		} else if (slave.lactation !== 2 && (thisSurgery.lactation === 1)) {
-			commitProcedure("lactation inducing implanted drugs", s => {
+			commitProcedure("植入催乳药物", s => {
 				s.lactation = 2;
 				s.lactationDuration = 2;
 				s.induceLactation = 0;
@@ -357,9 +357,9 @@ globalThis.rulesAutosurgery = (function() {
 				s.rules.lactation = "none";
 			});
 		} else if (["saggy", "downward-facing"].includes(slave.boobShape) && (thisSurgery.cosmetic || thisSurgery.boobLift) && slave.breastMesh !== 1) {
-			commitProcedure("a breast lift", s => { s.boobShape = "normal"; });
+			commitProcedure("乳房提升手术", s => { s.boobShape = "normal"; });
 		} else if (["normal", "wide-set"].includes(slave.boobShape) && thisSurgery.cosmetic && slave.breastMesh !== 1 && thisSurgery.boobShape === null) {
-			commitProcedure("more interestingly shaped breasts", () => {
+			commitProcedure("更有趣形状的乳房", () => {
 				if (slave.boobs > 800) {
 					slave.boobShape = "torpedo-shaped";
 				} else {
@@ -369,7 +369,7 @@ globalThis.rulesAutosurgery = (function() {
 		} else if (thisSurgery.boobShape !== null && slave.boobShape !== thisSurgery.boobShape && !["saggy", "downward-facing"].includes(slave.boobShape) && slave.boobsImplant === 0 && slave.boobs > 250 && slave.indentureRestrictions < 2 && slave.breastMesh === 0) {
 			commitProcedure(`${thisSurgery.boobShape} breasts`, new App.Medicine.Surgery.Procedures.BreastReconstruction(slave, thisSurgery.boobShape));
 		} else if (thisSurgery.boobMesh) {
-			commitProcedure("a breast mesh", new App.Medicine.Surgery.Procedures.BreastShapePreservation(slave));
+			commitProcedure("乳房网状物", new App.Medicine.Surgery.Procedures.BreastShapePreservation(slave));
 		} else if (thisSurgery.boobs) {
 			bodyPartSizing("boobs", thisSurgery.boobs, thisSurgery.boobsImplantTypes, thisSurgery.boobsImplantAllowReplacing);
 		}
@@ -383,11 +383,11 @@ globalThis.rulesAutosurgery = (function() {
 		}
 
 		if (slave.anus > 3 && !!thisSurgery.holes) {
-			commitProcedure("a restored anus", new App.Medicine.Surgery.Procedures.RepairAnus(slave));
+			commitProcedure("修复过的肛门", new App.Medicine.Surgery.Procedures.RepairAnus(slave));
 		} else if (slave.anus > 0 && V.surgeryUpgrade === 1 && thisSurgery.holes === 2) {
-			commitProcedure("a virgin anus", new App.Medicine.Surgery.Procedures.RestoreAnalVirginity(slave));
+			commitProcedure("处女肛门", new App.Medicine.Surgery.Procedures.RestoreAnalVirginity(slave));
 		} else if (slave.anus > 1 && thisSurgery.holes === 1) {
-			commitProcedure("a tighter anus", () => {
+			commitProcedure("更紧致的肛门", () => {
 				slave.anus = 1;
 				if (slave.skill.anal > 10) {
 					slave.skill.anal -= 10;
@@ -396,11 +396,11 @@ globalThis.rulesAutosurgery = (function() {
 		}
 
 		if (slave.vagina > 3 && !!thisSurgery.holes) {
-			commitProcedure("a restored pussy", new App.Medicine.Surgery.Procedures.RepairVagina(slave));
+			commitProcedure("修复过的阴道", new App.Medicine.Surgery.Procedures.RepairVagina(slave));
 		} else if (slave.vagina > 0 && V.surgeryUpgrade === 1 && thisSurgery.holes === 2) {
-			commitProcedure("a virgin pussy", new App.Medicine.Surgery.Procedures.RestoreVirginity(slave));
+			commitProcedure("处女的阴道", new App.Medicine.Surgery.Procedures.RestoreVirginity(slave));
 		} else if (slave.vagina > 1 && thisSurgery.holes === 1) {
-			commitProcedure("a tighter pussy", () => {
+			commitProcedure("更紧的阴道", () => {
 				slave.vagina = 1;
 				if (slave.skill.vaginal > 10) {
 					slave.skill.vaginal -= 10;
@@ -409,26 +409,26 @@ globalThis.rulesAutosurgery = (function() {
 		}
 
 		if (slave.prostate === 2 && thisSurgery.prostate === 1) {
-			commitProcedure(`surgery to remove ${his} prostate implant`, new App.Medicine.Surgery.Procedures.EndPrecum(slave));
+			commitProcedure(`移除${his}的前列腺植入物的手术`, new App.Medicine.Surgery.Procedures.EndPrecum(slave));
 		} else if (slave.prostate === 1 && thisSurgery.prostate === 2) {
-			commitProcedure("a precum production enhancing drug implant", new App.Medicine.Surgery.Procedures.Precum(slave));
+			commitProcedure("一种增强前液分泌的药物植入物", new App.Medicine.Surgery.Procedures.Precum(slave));
 		} else if (slave.balls) {
 			if (slave.vasectomy === 0 && !slave.indentureRestrictions && thisSurgery.vasectomy === true) {
 				commitProcedure("vasectomy", new App.Medicine.Surgery.Procedures.Vasectomy(slave));
 			} else if (slave.vasectomy === 1 && thisSurgery.vasectomy === false) {
-				commitProcedure("undo vasectomy", new App.Medicine.Surgery.Procedures.VasectomyUndo(slave));
+				commitProcedure("撤销输精管结扎", new App.Medicine.Surgery.Procedures.VasectomyUndo(slave));
 			} else if (thisSurgery.geld) {
-				commitProcedure(`remove ${his} testicles`, new App.Medicine.Surgery.Procedures.Geld(slave));
+				commitProcedure(`移除${his}的睾丸`, new App.Medicine.Surgery.Procedures.Geld(slave));
 			} else if (slave.scrotum && !slave.indentureRestrictions && thisSurgery.internalBalls) {
-				commitProcedure(`move ${his} testicles into the abdomen and remove ${his} scrotum`, new App.Medicine.Surgery.Procedures.RelocateBalls(slave));
+				commitProcedure(`将${his}的睾丸移入腹腔并移除${his}的阴囊`, new App.Medicine.Surgery.Procedures.RelocateBalls(slave));
 			} else if (slave.ballType !== "sterile" && thisSurgery.chemicallyCastrate) {
-				commitProcedure(`chemically castrate ${him}`, new App.Medicine.Surgery.Procedures.ChemCastrate(slave));
+				commitProcedure(`化学阉割${him}`, new App.Medicine.Surgery.Procedures.ChemCastrate(slave));
 			}
 		}
 
 		if (slave.dick) {
 			if (thisSurgery.removeDick) {
-				commitProcedure(`removing ${his} dick`, new App.Medicine.Surgery.Procedures.ChopPenis(slave));
+				commitProcedure(`移除${his}的阴茎`, new App.Medicine.Surgery.Procedures.ChopPenis(slave));
 			} else if (slave.foreskin && slave.indentureRestrictions < 2 && thisSurgery.circumcision) {
 				commitProcedure("circumcision", new App.Medicine.Surgery.Procedures.RemoveForeskin(slave));
 			}
@@ -436,14 +436,14 @@ globalThis.rulesAutosurgery = (function() {
 
 		const restricted = slave.indentureRestrictions || (slave.breedingMark && V.propOutcome && !V.eugenicsFullControl && FutureSocieties.isActive('FSRestart'));
 		if (slave.vagina >= 0 && !restricted && thisSurgery.removePussy) {
-			commitProcedure(`removing ${his} pussy`, new App.Medicine.Surgery.Procedures.VaginaRemoval(slave));
+			commitProcedure(`移除${his}的阴道`, new App.Medicine.Surgery.Procedures.VaginaRemoval(slave));
 		} else if (slave.ovaries && (slave.preg <= 0 || !slave.pregKnown) && !restricted && thisSurgery.oophorectomy) {
 			commitProcedure("oophorectomy", new App.Medicine.Surgery.Procedures.Oophorectomy(slave));
 		} else if ((slave.ovaries || slave.mpreg) && thisSurgery.sterilize !== null) {
 			if (slave.preg && !slave.pregKnown && !restricted && thisSurgery.sterilize) {
-				commitProcedure(`tie ${his} tubes`, new App.Medicine.Surgery.Procedures.Sterilize(slave));
+				commitProcedure(`绑住${his}管道`, new App.Medicine.Surgery.Procedures.Sterilize(slave));
 			} else if (slave.preg === -2 && !thisSurgery.sterilize) {
-				commitProcedure(`untie ${his} tubes`, new App.Medicine.Surgery.Procedures.RestoreFertility(slave));
+				commitProcedure(`解开${his}管道`, new App.Medicine.Surgery.Procedures.RestoreFertility(slave));
 			}
 		} else if (slave.vagina >= 0 && slave.labia && slave.indentureRestrictions < 2 && thisSurgery.labiaplasty) {
 			commitProcedure("labiaplasty", new App.Medicine.Surgery.Procedures.Labiaplasty(slave));
@@ -452,33 +452,33 @@ globalThis.rulesAutosurgery = (function() {
 		if ((slave.ovaries === 1 || slave.mpreg === 1) && slave.ovaImplant !== OvaryImplantType.ASEXUAL) {
 			if (thisSurgery.ovaImplant === OvaryImplantType.SYMPATHY && V.sympatheticOvaries) {
 				if (slave.ovaImplant === 0) {
-					commitProcedure(`link ${his} ovaries via implant`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.SYMPATHY));
+					commitProcedure(`通过植入物连接${his}卵巢`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.SYMPATHY));
 				} else if (slave.ovaImplant === "fertility" && thisSurgery.ovaImplantAllowReplacing) {
-					commitProcedure(`remove ${his} fertility implants and link ${his} ovaries via implant`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.SYMPATHY));
+					commitProcedure(`移除${his}的生育植入物，并通过植入物连接${his}的卵巢`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.SYMPATHY));
 				}
 			} else if (thisSurgery.ovaImplant === OvaryImplantType.FERTILITY && V.fertilityImplant) {
 				if (slave.ovaImplant === 0) {
-					commitProcedure(`attach fertility implants to ${his} ovaries`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.FERTILITY));
+					commitProcedure(`将生育植入物连接到${his}卵巢`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.FERTILITY));
 				} else if (slave.ovaImplant === "sympathy" && thisSurgery.ovaImplantAllowReplacing) {
-					commitProcedure(`unlink ${his} ovaries and attach fertility implants`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.FERTILITY));
+					commitProcedure(`断开${his}卵巢的连接并安装生育植入物`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.FERTILITY));
 				}
 			} else if (thisSurgery.ovaImplant === OvaryImplantType.NONE && slave.ovaImplant !== OvaryImplantType.NONE) {
 				if (slave.ovaImplant === "sympathy") {
-					commitProcedure(`unlink ${his} ovaries`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.NONE));
+					commitProcedure(`断开${his}卵巢连接`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.NONE));
 				} else if (slave.ovaImplant === "fertility") {
-					commitProcedure(`remove the fertility implants from ${his} ovaries`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.NONE));
+					commitProcedure(`从${his}的卵巢中移除生育植入物`, new App.Medicine.Surgery.Procedures.InstallOvaImplant(slave, OvaryImplantType.NONE));
 				}
 			}
 		}
 
 		if (slave.faceImplant <= 15 && slave.face <= 95 && thisSurgery.cosmetic) {
-			commitProcedure("a nicer face", () => {
+			commitProcedure("更漂亮的脸", () => {
 				if (slave.faceShape === "masculine") { slave.faceShape = "androgynous"; }
 				slave.faceImplant += 25 - 5 * Math.trunc(V.PC.skill.medicine / 50) - 5 * V.surgeryUpgrade;
 				slave.face = Math.clamp(slave.face + 20, -100, 100);
 			});
 		} else if (slave.faceImplant <= 15 && slave.ageImplant !== 1 && slave.visualAge >= 25 && thisSurgery.cosmetic) {
-			commitProcedure("an age lift", () => {
+			commitProcedure("提升年龄", () => {
 				slave.faceImplant += 25 - 5 * Math.trunc(V.PC.skill.medicine / 50) - 5 * V.surgeryUpgrade;
 				applyAgeImplant(slave);
 			});
@@ -486,12 +486,12 @@ globalThis.rulesAutosurgery = (function() {
 			(slave.underArmHStyle !== "bald" && slave.underArmHStyle !== "hairless") ||
 			(slave.pubicHStyle !== "bald" && slave.pubicHStyle !== "hairless")
 		)) {
-			commitProcedure("body hair removal", () => {
+			commitProcedure("去除体毛", () => {
 				if (slave.underArmHStyle !== "hairless") { slave.underArmHStyle = "bald"; }
 				if (slave.pubicHStyle !== "hairless") { slave.pubicHStyle = "bald"; }
 			}, 0);
 		} else if ((slave.bald === 0 || slave.hStyle !== "bald" || slave.eyebrowHStyle !== "bald") && thisSurgery.hair === 2) {
-			commitProcedure("hair removal", () => {
+			commitProcedure("脱毛", () => {
 				slave.eyebrowHStyle = "bald";
 				slave.hStyle = "bald";
 				slave.bald = 1;
@@ -499,32 +499,32 @@ globalThis.rulesAutosurgery = (function() {
 		} else if (slave.weight >= 60 && thisSurgery.cosmetic) {
 			commitProcedure("liposuction", new App.Medicine.Surgery.Procedures.Liposuction(slave));
 		} else if ((slave.bellySagPreg > 0 || slave.bellySag > 0) && (thisSurgery.cosmetic || thisSurgery.tummy)) {
-			commitProcedure("a tummy tuck", new App.Medicine.Surgery.Procedures.TummyTuck(slave), 20);
+			commitProcedure("腹部整形手术", new App.Medicine.Surgery.Procedures.TummyTuck(slave), 20);
 		} else if (slave.voice === 1 && slave.voiceImplant === 0 && thisSurgery.cosmetic) {
-			commitProcedure("a feminine voice", new App.Medicine.Surgery.Procedures.VoiceRaise(slave));
+			commitProcedure("女性化的声音", new App.Medicine.Surgery.Procedures.VoiceRaise(slave));
 		} else if (slave.scar.hasOwnProperty("belly") && slave.scar.belly["c-section"] > 0 && thisSurgery.cosmetic) {
-			commitProcedure("surgery to remove a c-section scar", s => { App.Medicine.Modification.removeScar(s, "belly", "c-section"); });
+			commitProcedure("去除剖腹产疤痕的手术", s => { App.Medicine.Modification.removeScar(s, "belly", "c-section"); });
 		} else if (slave.faceImplant <= 45 && slave.face <= 95 && thisSurgery.cosmetic === 2) {
-			commitProcedure("a nicer face", () => {
+			commitProcedure("更漂亮的脸", () => {
 				if (slave.faceShape === "masculine") { slave.faceShape = "androgynous"; }
 				slave.faceImplant += 25 - 5 * Math.trunc(V.PC.skill.medicine / 50) - 5 * V.surgeryUpgrade;
 				slave.face = Math.clamp(slave.face + 20, -100, 100);
 			});
 		} else if (slave.faceImplant <= 45 && slave.ageImplant !== 1 && slave.visualAge >= 25 && thisSurgery.cosmetic === 2) {
-			commitProcedure("an age lift", () => {
+			commitProcedure("提升年龄", () => {
 				applyAgeImplant(slave);
 				slave.faceImplant += 25 - 5 * Math.trunc(V.PC.skill.medicine / 50) - 5 * V.surgeryUpgrade;
 			});
 		} else if (slave.voice < 3 && slave.voiceImplant === 0 && thisSurgery.cosmetic === 2) {
-			commitProcedure("a bimbo's voice", new App.Medicine.Surgery.Procedures.VoiceRaise(slave));
+			commitProcedure("傻瓜般的声音", new App.Medicine.Surgery.Procedures.VoiceRaise(slave));
 		}
 
 		if (slave.waist >= -10 && thisSurgery.cosmetic) {
-			commitProcedure("a narrower waist", new App.Medicine.Surgery.Procedures.WaistReduction(slave));
+			commitProcedure("更细的腰身", new App.Medicine.Surgery.Procedures.WaistReduction(slave));
 		} else if (slave.waist >= -95 && V.seeExtreme === 1 && thisSurgery.cosmetic === 2) {
-			commitProcedure("a narrower waist", s => { s.waist = Math.clamp(s.waist - 20, -100, 100); });
+			commitProcedure("更细的腰身", s => { s.waist = Math.clamp(s.waist - 20, -100, 100); });
 		} else if (thisSurgery.hips !== null && slave.hips < 3 && V.surgeryUpgrade === 1 && (slave.hips < thisSurgery.hips)) {
-			commitProcedure("wider hips", new App.Medicine.Surgery.Procedures.BroadenPelvis(slave));
+			commitProcedure("更宽的臀部", new App.Medicine.Surgery.Procedures.BroadenPelvis(slave));
 		}
 
 		if (slave.bellyImplant < 0 && V.bellyImplants > 0 && thisSurgery.bellyImplant === "install" && slave.womb?.length === 0 && slave.broodmother === 0) {
@@ -533,13 +533,13 @@ globalThis.rulesAutosurgery = (function() {
 				slave.preg = -2;
 			};
 			if (slave.ovaries === 1 || slave.mpreg === 1) {
-				commitProcedure("belly implant", proc, 10);
+				commitProcedure("腹部植入物", proc, 10);
 			} else {
-				commitProcedure("male belly implant", proc, 50);
+				commitProcedure("男性腹部植入物", proc, 50);
 			}
 			bellyIn(slave);
 		} else if (slave.bellyImplant >= 0 && thisSurgery.bellyImplant === "remove") {
-			commitProcedure("belly implant removal", () => {
+			commitProcedure("腹部植入物移除", () => {
 				slave.bellyImplant = -1;
 				slave.cervixImplant = 0;
 				SetBellySize(slave);
@@ -549,19 +549,19 @@ globalThis.rulesAutosurgery = (function() {
 
 		if (thisSurgery.horn) {
 			/** @type {FC.HornType[]} */
-			const hornTypes = [ "none", "curved succubus horns", "backswept horns", "cow horns", "one long oni horn", "two long oni horns", "small horns" ];
+			const hornTypes = [ "none", "弯曲的恶魔角", "向后弯曲的角", "牛角", "一个长长的鬼面角", "两只长长的鬼怪角", "小角" ];
 			const hornType = hornTypes[thisSurgery.horn - 1];
 			if (slave.horn !== hornType) {
 				if (hornType === "none") {
-					commitProcedure(`surgery to remove ${his} implanted horns`, new App.Medicine.Surgery.Procedures.HornGone(slave));
+					commitProcedure(`移除${his}植入的角的手术`, new App.Medicine.Surgery.Procedures.HornGone(slave));
 				} else {
-					commitProcedure(`surgery to implant ${him} with ${hornType}`, new App.Medicine.Surgery.Procedures.Horn(slave, hornType, hornType, "white"));
+					commitProcedure(`将${him}植入${hornType}的手术`, new App.Medicine.Surgery.Procedures.Horn(slave, hornType, hornType, "white"));
 				}
 			}
 		}
 
 		if (slave.earShape !== "normal" && thisSurgery.earShape === 1) {
-			commitProcedure(`surgery to restore ${his} modified ears`, new App.Medicine.Surgery.Procedures.EarRestore(slave));
+			commitProcedure(`修复${his}改造耳朵的手术`, new App.Medicine.Surgery.Procedures.EarRestore(slave));
 		} else if (slave.earShape !== "pointy" && thisSurgery.earShape === 2) {
 			commitProcedure(`surgery to modify ${his} 把耳朵变成一对小而尖的耳朵`, new App.Medicine.Surgery.Procedures.EarMinorReshape(slave, "pointy", "pointy"));
 		} else if (slave.earShape !== "elven" && thisSurgery.earShape === 3) {

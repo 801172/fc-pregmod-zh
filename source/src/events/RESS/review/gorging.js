@@ -28,7 +28,7 @@ App.Events.RESSGorging = class RESSGorging extends App.Events.BaseEvent {
 		} = getPronouns(eventSlave);
 		const {
 			heA, hisA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {title: Master} = getEnunciation(eventSlave);
 		const home = V.arcologies[0];
 
@@ -42,7 +42,7 @@ App.Events.RESSGorging = class RESSGorging extends App.Events.BaseEvent {
 		let r = [];
 		r.push(
 			`当夜幕降临${home.name}，你发现自己无法入睡，于是决定在顶层公寓里漫步，整理思绪。生态建筑总是充满生机，尤其是在夜晚，但当你靠近厨房时，一阵不寻常的吞咽声夹杂着偶尔的呻吟盖过了其他声响。不出所料，你看到了那个贪吃的`,
-			contextualIntro(V.PC, eventSlave, true), `拼命喝下尽可能多的液态奴隶食物，${he}几乎要把能喝的都喝光了。你问${V.assistant.name}，${he}究竟是怎么让分配器无视系统本应追踪的单次供应量限制，一直不停地往外输送食物的。`
+			contextualIntro(V.PC, eventSlave, true), `拼命喝下尽可能多的液态奴隶食物，${he}几乎要把喉咙撑裂，黏稠的液体顺着喉管滑入胃袋，溢出的口水滴落在胸口，浸湿了胸前的金属项圈。你问${V.assistant.name}，${he}究竟是怎么让分配器无视系统本应追踪的单次供应量限制，一直不停地往外输送食物的。`
 		);
 
 		if (V.assistant.personality === 1) {
@@ -72,7 +72,7 @@ App.Events.RESSGorging = class RESSGorging extends App.Events.BaseEvent {
 			} else if (eventSlave.trust > 50) {
 				r.push(`${His} eyes meet yours, but ${he} doesn't cease ${his} feasting; ${he}'很舒适，还有空间容纳更多，而且很确定你不会停下 ${him}.`);
 			} else {
-				r.push(`${His} eyes meet yours, but ${he} doesn't cease ${his} feasting; ${he} 决心通过暴食来试探你的极限 ${himself} as much as possible before ${he} 最终难免会被从喂食器旁移开。`);
+				r.push(`${His} 的眼睛与你相遇，但 ${he} 并没有停止 ${his} 的暴食；${he} 决心通过暴食来试探你的极限 ${himself} 尽可能多地吃 ${he} 最终难免会被从喂食器旁移开。`);
 			}
 		} else if (eventSlave.trust < -50) {
 			r.push(`${He}试图迅速起身，恐惧笼罩着${his}的脸。然而，${his}笨重的肚子妨碍了${his}的动作，在${his}的匆忙中，${he}滑倒在奴隶食物的水洼里。${He}迅速在你面前俯伏${himself}，乞求你的原谅。`);
@@ -119,14 +119,14 @@ App.Events.RESSGorging = class RESSGorging extends App.Events.BaseEvent {
 			} else if (eventSlave.boobs >= 300) {
 				r.push(`${His}的乳房上下摆动`);
 			} else {
-				r.push(`${His} chest heaves`);
+				r.push(`${His} 胸部起伏`);
 			}
 
 			r.push(`当${he}努力用${his}的鼻子呼吸时，食物仍在不断灌入${his}的喉咙。你走进食堂时看到的${his}腹部那点微微隆起，如今向前鼓胀起来，随着一份又一份食物被泵入这个被撑大的器官，里面翻搅着、咕噜作响。当喂食系统提醒你已有近两加仑食物被强行灌入${eventSlave.slaveName}时，${his} ${canSee(eventSlave) ? "eyes roll back" : "head whips back"}朝向天花板`);
 			if (eventSlave.vagina >= 0) {
-				r.push(`and vaginal fluids`);
+				r.push(`以及阴道分泌物`);
 				if (eventSlave.dick > 0) {
-					r.push(`and cum`);
+					r.push(`以及精液`);
 				}
 				r.push(`洒入${him}下方的混合物中。`);
 			} else if (eventSlave.dick > 0) {
@@ -193,9 +193,9 @@ App.Events.RESSGorging = class RESSGorging extends App.Events.BaseEvent {
 			}
 			r.push(`被按在喂食器上。你伸手向下，稳住那不断鼓胀的隆起，以免${him}在${his}的身体因你的顶撞而愈发摇晃时倒下。你走进食堂时看到的${his}腹部那点微隆，此刻正向前鼓胀起来，随着一份又一份食物被泵入被撑大的器官，翻搅着、咕噜作响。当喂食系统提醒你已有将近两加仑食物被强行灌入${eventSlave.slaveName}时，你感到`);
 			if (canDoVaginal(eventSlave)) {
-				r.push(`${him} clench down`);
+				r.push(`${him} 紧缩`);
 			} else {
-				r.push(`${his} anus clench`);
+				r.push(`${his} 肛门紧缩`);
 			}
 			r.push(`在昏倒之前达到高潮，倒在 ${his} 紧绷如鼓的腹部，那里积聚着食物和性液体的混合物。`);
 
@@ -270,7 +270,7 @@ App.Events.RESSGorging = class RESSGorging extends App.Events.BaseEvent {
 				eventSlave.trust += 7;
 				cashX(5000, "event");
 			} else if (FutureSocieties.isActive('FSSlimnessEnthusiast')) {
-				r.push(`一个 <span class="devotion dec">worried</span> look crosses ${his} features as ${he} 察觉到投向 ${his} 方向的轻蔑与厌恶，既来自你，也来自目前正在服侍你的奴隶。 ${He} 飞快地窜开，急于逃离你的身旁; ${he}'s had <span class="trust dec">plenty of torment thrown ${his} way</span> today already, and so ${he} will spend the night eating away ${his} sorrows.`);
+				r.push(`一个 <span class="devotion dec">worried</span> 的神情掠过 ${his} 的面容，当 ${he} 意识到有轻蔑与厌恶的目光投向 ${his} 的方向，既来自你，也来自目前正在服侍你的奴隶。 ${He} 飞快地窜开，急于逃离你的身旁；${he} 今天已经承受了 <span class="trust dec">plenty of torment thrown ${his} way</span> 的折磨，因此 ${he} 将在今晚独自咀嚼着 ${his} 的悲伤。`);
 				eventSlave.devotion -= 5;
 				eventSlave.trust -= 5;
 			} else {

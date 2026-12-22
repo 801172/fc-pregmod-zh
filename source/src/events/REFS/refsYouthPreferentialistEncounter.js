@@ -31,7 +31,7 @@ App.Events.refsYouthPreferentialistEncounter = class refsYouthPreferentialistEnc
 
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`你走出顶层公寓、进入整个生态建筑的出行，常常让你与各社会阶层的公民近距离接触。毕竟，他们自己在${V.arcologies[0].name}的高墙之内也有自己的生活。`]);
+		App.Events.addParagraph(node, [`你频繁地从顶层公寓走出，深入整个生态建筑的内部，这使你经常与来自各个社会阶层的市民近距离接触。毕竟，他们自己在${V.arcologies[0].name}的高墙内也有着属于自己的生活，那生活充满了汗水、欲望与屈辱，每一天都在这密不透风的墙壁中重复上演。`]);
 
 		let womanTerm = `little ${girl}`;
 		if (slave.physicalAge > 19) {
@@ -44,13 +44,13 @@ App.Events.refsYouthPreferentialistEncounter = class refsYouthPreferentialistEnc
 		App.Events.addParagraph(node, [`在这次外出中，你碰巧遇到一位年轻性感的${womanTerm}，由${his}父亲陪同。从${his}朴素的衣着和粗糙的妆容来看，很明显${he}并非这座生态建筑中的富裕居民。${He}很快认出了你，并因你的高贵地位而低下${his}头，${(V.PC.visualAge >= 50) ? `${his} 因一位年迈的生态建筑城主对一名年轻之人的青睐而羞喜交加，双颊泛起红晕 ${girl} like ${him}.` : `${his} 因面前站着一位生态建筑所有者而面露敬畏。 ${him}.`}`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Let them pass`, ignore));
+		choices.push(new App.Events.Result(`让他们通过`, ignore));
 		if (V.cash >= cost) {
-			choices.push(new App.Events.Result(`Fuck ${him} over dinner`, pay, `This will cost ${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`晚餐时操 ${him}`, pay, `这将花费${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏必要的资金来接收 ${him} on a date.`));
 		}
-		choices.push(new App.Events.Result(`Manipulate ${him} into having sex with you`, fuck));
+		choices.push(new App.Events.Result(`操控 ${him} 与你发生性关系`, fuck));
 		App.Events.addResponses(node, choices);
 
 		function ignore() {
@@ -61,7 +61,7 @@ App.Events.refsYouthPreferentialistEncounter = class refsYouthPreferentialistEnc
 		function pay() {
 			repX(2500, "event");
 			cashX(-cost, "event");
-			return `你花了一点时间才说服这位年轻的 ${girl} and ${his} 父亲，你并不是在跟他们开什么残忍的玩笑，但一旦你这么做 ${he} enthusiastically agrees to be your companion for the evening. With a pretty young thing on your arm for the rest of the night, and ${his} 父亲保持着恭敬的距离跟在你们两人身后，你带着 ${V.arcologies[0].name} by storm amidst a flurry of speculative whispers and contemplative rumors. Later that night, you conclude your date with a pleasant meal at one of ${V.arcologies[0].name}'s choicest restaurants with fine dining and even finer conversation. To the credit of ${his} 父亲，他礼貌地继续吃晚饭，当你……时连眼皮都不眨一下${(V.PC.dick === 0) ? ` don a strap-on and` : ''} take his ${num(slave.physicalAge)}-year-old ${daughter} over the dinner table. When you part ways, the young ${girl} is clearly smitten with you — 所以难怪到了第二天，你们相遇的故事已经 <span class="reputation inc">spread across ${V.arcologies[0].name} like wildfire.</span>`;
+			return `你花了一点时间才说服这位年轻的 ${girl} and ${his} 父亲，你并不是在跟他们开什么残忍的玩笑，但一旦你这么做 ${he} 热情地同意在当晚做你的同伴。随着一位漂亮的年轻女子在你臂弯中度过余下的夜晚，而 ${his} 父亲则恭敬地保持距离跟在你们两人身后，你带着 ${V.arcologies[0].name} 风风火火地在一阵猜测的低语和沉思的谣言中闯入人群。那天晚上稍晚时，你与这位年轻伴侣在 ${V.arcologies[0].name} 最精选的餐厅之一共进晚餐，享受精致的美食和更精致的对话。值得称赞的是 ${his} 父亲，他礼貌地继续用餐，当你……时连眼皮都不眨一下${(V.PC.dick === 0) ? ` don a strap-on and` : ''} take his ${num(slave.physicalAge)}-year-old ${daughter} over the dinner table. When you part ways, the young ${girl} is clearly smitten with you — 所以难怪到了第二天，你们相遇的故事已经 <span class="reputation inc">spread across ${V.arcologies[0].name} like wildfire.</span>`;
 		}
 
 		function fuck() {
@@ -71,10 +71,10 @@ App.Events.refsYouthPreferentialistEncounter = class refsYouthPreferentialistEnc
 			const frag = new DocumentFragment();
 			App.Events.addParagraph(frag, [`It only takes a moment for ${V.assistant.name} 只需片刻就能揭开父亲的财务记录和其中堆积如山的债务，再只需片刻就能威逼惊恐的父亲允许他的 ${num(slave.physicalAge)}-year-old ${daughter} 以买下他们全部债务并立即将其奴役相威胁，与你同床 ${him}.`]);
 
-			App.Events.addParagraph(frag, [`你们两人退入私人套房后，你剥下 ${girl}'s clothes off as easily as one might shed a gift of its wrapping. In the nude ${his} 身体带着一种雅致的青春气息，臀部窄小，双乳紧实，一抹淡淡的红晕泛在 ${his} shamefaced, rosy cheeks. Despite the circumstances of your sexual conquest of ${him}, ${he} 从声音听来，似乎挺享受被操的 ${his} frenzied moans — citizens like ${him} 往往确实如此，因为对奴隶的性顺从对一位显要公民来说会是毁灭性的丑闻，更不用说……中的一员了 ${his} diminished social stature.`]);
+			App.Events.addParagraph(frag, [`你们两人退入私人套房后，你剥下 ${girl}'s clothes off as easily as one might shed a gift of its wrapping. In the nude ${his} 身体带着一种雅致的青春气息，臀部窄小，双乳紧实，一抹淡淡的红晕泛在 ${his} 惭愧的、红润的脸颊上。尽管你征服 ${him} 的性行为的背景，从 ${he} 的声音听来，似乎挺享受被操的 ${his} 激烈的呻吟声 — 像 ${him} 这样的市民往往确实如此，因为对奴隶的性顺从对一位显要公民来说会是毁灭性的丑闻，更不用说……中的一员了 ${his} 降低的社会地位。`]);
 			const choices = [];
 			if (V.cash >= (enslaveCost)) {
-				choices.push(new App.Events.Result(`Enslave ${him} afterwards`, enslave, `Purchasing ${his} outstanding debts will cost ${cashFormat(enslaveCost)}.`));
+				choices.push(new App.Events.Result(`之后奴役 ${him}`, enslave, `购买 ${his} 的未偿债务将花费 ${cashFormat(enslaveCost)}。`));
 			} else {
 				choices.push(new App.Events.Result(null, null, `你缺少奴役所需的资金 ${him}.`));
 			}

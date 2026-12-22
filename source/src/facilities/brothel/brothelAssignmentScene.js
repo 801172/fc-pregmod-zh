@@ -27,7 +27,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 	} else if (slave.devotion > 50) {
 		r.push(`devoted ${girl}`);
 		if (hasAnyLegs(slave)) {
-			r.push(`hurries in promptly,`);
+			r.push(`匆忙赶来，`);
 		} else {
 			r.push(`${he}一找到另一个奴隶把${him}抬进来，便立刻进来，`);
 		}
@@ -35,29 +35,29 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 	} else if (slave.devotion > 20) {
 		r.push(`${girl}，屈服于你的意志，`);
 		if (hasAnyLegs(slave)) {
-			r.push(`comes in promptly,`);
+			r.push(`及时赶到，`);
 		} else {
 			r.push(`${he}一找到另一个奴隶把${him}抬进来，便立刻进来，`);
 		}
 		r.push(`显然已准备好服从命令。`);
 	} else if (slave.trust < -20 && slave.devotion > -10) {
-		r.push(`fearful slave`);
+		r.push(`恐惧的奴隶`);
 		if (hasAnyLegs(slave)) {
-			r.push(`comes in promptly,`);
+			r.push(`及时赶到，`);
 		} else {
 			r.push(`${he}一找到另一个奴隶把${him}抬进来，便立刻进来，`);
 		}
 		r.push(`担心如果 ${he} 不这样做，${him} 会遭遇什么。`);
 	} else if (slave.trust < -50) {
-		r.push(`terrified slave`);
+		r.push(`惊恐的奴隶`);
 		if (hasAnyLegs(slave)) {
-			r.push(`comes in hurriedly,`);
+			r.push(`匆忙赶来，`);
 		} else {
 			r.push(`${he}一找到另一个奴隶把${him}抬进来，便立刻进来，`);
 		}
 		r.push(`几乎被恐惧吓得瘫软，害怕如果${he}不这么做，${him}会遭遇什么。`);
 	} else {
-		r.push(`rebellious slave`);
+		r.push(`叛逆的奴隶`);
 		if (hasAnyLegs(slave)) {
 			r.push(`缓缓走进来，心想等${he}听到你的要求后，${he}总可以决定是否反抗。`);
 		} else {
@@ -75,13 +75,13 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 	} else {
 		r.push(`${V.brothelName}立即前往那里服务`);
 	}
-	r.push(`until further notice.`);
+	r.push(`另行通知。`);
 
 	App.Events.addParagraph(node, r);
 	r = [];
 	if (slave.devotion > 50) {
 		if (slave.fetishKnown === 1 && slave.fetishStrength > 60 && slave.fetish !== Fetish.NONE) {
-			r.push(`${He} looks excited.`);
+			r.push(`${He}看起来很兴奋。`);
 			if (canTalk(slave)) {
 				r.push(Spoken(slave, `"${Master}，我一直盼着你能找个时候把我派下去！`));
 				switch (slave.fetish) {
@@ -90,7 +90,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 							Spoken(slave, `我是说，顾客付钱让我做什么，我就得做什么，对吧？"`),
 							`${His} 双眼有些失焦。`,
 							Spoken(slave, `“而且，他们会把我按住……”`),
-							`${He} trails off.`
+							`${He}停顿了一下。`
 						);
 						break;
 					case "masochist":
@@ -121,7 +121,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 						if (slave.attrXX > slave.attrXY) {
 							r.push(Spoken(slave, `"肯定有女士想要肛交一个妓女吧？至少，我真的希望有。"`));
 						} else {
-							r.push(Spoken(slave, `"其他奴隶告诉我，那里的妓女整天整夜都被fuck入肛门。听起来挺好玩的。"`));
+							r.push(Spoken(slave, `其他奴隶告诉我，那里的妓女整天整夜都被操入肛门。听起来挺好玩的。`));
 						}
 						break;
 					case "boobs":
@@ -133,16 +133,16 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 							r.push(
 								Spoken(slave, `"我听说其他奴隶说，那里有一位好心的女士每天早上都会去，花钱让一名妓女吸她的乳头，大约一小时。我，"`),
 								`${he} 舔了舔 ${his} 的嘴唇，`,
-								Spoken(slave, `"could do that."`)
+								Spoken(slave, `“可以这么做。”`)
 							);
 						} else {
-							r.push(Spoken(slave, `"其他奴隶告诉我，那里的妓女经常被 tittyfucked。听起来对我来说很有趣。"`));
+							r.push(Spoken(slave, `其他奴隶告诉我，那里的妓女经常被乳头奸淫。听起来对我来说很有趣。`));
 						}
 						break;
 					case "pregnancy":
 						r.push(
 							Spoken(slave, `I mean,"`),
-							`${he} says meditatively,`
+							`${he}若有所思地说，`
 						);
 						if (slave.attrXX > slave.attrXY) {
 							r.push(Spoken(slave, `“我听其他奴隶说，有个怀孕的女士每晚都去那里，花钱让一个妓女抱着她。只是抱着，一整晚。那听起来有点难，只是抱着，但我觉得我可以做到。”`));
@@ -177,9 +177,9 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 					case "cumslut":
 						r.push(`${He} 无意识地舔了舔${his}嘴唇，并示意`);
 						if (slave.attrXX > slave.attrXY) {
-							r.push(`tonguing a clit.`);
+							r.push(`舔着阴蒂。`);
 						} else {
-							r.push(`sucking cock.`);
+							r.push(`吸吮着阴茎。`);
 						}
 						break;
 					case "humiliation":
@@ -247,7 +247,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 							Spoken(slave, `“${Master}，顾客付了钱让我做什么，我就得做什么，对吧？”`),
 							`${His} 双眼有些失焦。`,
 							Spoken(slave, `“而且，他们会把我按住……”`),
-							`${He} trails off.`
+							`${He}停顿了一下。`
 						);
 						break;
 					case "masochist":
@@ -274,7 +274,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 						if (slave.attrXX > slave.attrXY) {
 							r.push(Spoken(slave, `"肯定有女士想要肛交一个妓女吧？至少，我真的希望有。"`));
 						} else {
-							r.push(Spoken(slave, `"其他奴隶告诉我，那里的妓女整天整夜都被fuck入肛门。听起来挺好玩的。"`));
+							r.push(Spoken(slave, `其他奴隶告诉我，那里的妓女整天整夜都被操入肛门。听起来挺好玩的。`));
 						}
 						break;
 					case "boobs":
@@ -399,7 +399,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 							Spoken(slave, `"Okay,"`),
 							`${he} ${say}s，思索着。`,
 							Spoken(slave, `“我可怜的后穴要变成一条精液下水道了。”`),
-							`${He} looks doubtful.`,
+							`${He}看起来有些怀疑。`,
 							Spoken(slave, `“我是不是不该那么说，${Master}？”`)
 						);
 						break;
@@ -416,7 +416,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 					`${He} 努力鼓起勇气。`,
 					Spoken(slave, `"${Master}, 我会尽我所能做一个好妓女。"`),
 					`然后，${he}半对着${himself}，小声补充道，`,
-					Spoken(slave, `"I can do this."`)
+					Spoken(slave, `“我可以做到。”`)
 				);
 			}
 		} else {
@@ -569,7 +569,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 						}
 						r.push(
 							`${His}的下唇颤抖，${he}出于恐惧试图控制${himself}，但最终还是喘息着说出：`,
-							Spoken(slave, `"Oh God, I'm scared,"`),
+							Spoken(slave, `"哦天啊，我好害怕，"`),
 							`并突然哭了起来。`
 						);
 						break;
@@ -592,7 +592,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 						}
 						r.push(
 							`${His}的下唇颤抖着，${he}出于恐惧试图控制${himself}，但最终还是喘息着说出：`,
-							Spoken(slave, `"Oh God, I'm scared,"`),
+							Spoken(slave, `"哦天啊，我好害怕，"`),
 							`并突然哭了起来。`
 						);
 						break;
@@ -637,7 +637,7 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 							Spoken(slave, `"Okay,"`),
 							`${he} ${say}s，思索着。`,
 							Spoken(slave, `“我可怜的后穴要变成一条精液下水道了。”`),
-							`${He} looks doubtful.`,
+							`${He}看起来有些怀疑。`,
 							Spoken(slave, `“我是不是不该那么说，${Master}？”`)
 						);
 						break;
@@ -716,11 +716,11 @@ App.Facilities.Brothel.assignmentScene = function(slave) {
 			}
 		}
 	} else {
-		r.push(`${He} manages to`);
+		r.push(`${He}设法`);
 		if (canTalk(slave)) {
 			r.push(
 				`get`,
-				Spoken(slave, `"Oh fuck n-"`),
+				Spoken(slave, `"哦该死n-"`),
 				`out`
 			);
 		} else if (hasAnyArms(slave)) {

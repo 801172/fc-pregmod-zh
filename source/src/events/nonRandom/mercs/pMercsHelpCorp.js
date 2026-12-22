@@ -60,11 +60,11 @@ App.Events.PMercsHelpCorp = class PMercsHelpCorp extends App.Events.BaseEvent {
 
 		App.Events.addResponses(node, [
 			new App.Events.Result(`拒绝`, decline),
-			new App.Events.Result(`Make it so`, makeItSo)
+			new App.Events.Result(`就这么办`, makeItSo)
 		]);
 
 		function decline() {
-			return `最好把${V.mercenariesTitle}留作预备。你拒绝了，指挥官轻笑一声。“好吧，${properTitle()}，如果你坚持的话，我想我们可以找些办法在生态建筑里保持忙碌。我是说，我们这里有点缺少${V.seeDicks !== 0 ? "female" : "intimate"}的陪伴，但我们能应付过去。”`;
+			return `最好把${V.mercenariesTitle}留作预备。你拒绝了，指挥官轻笑一声，眼神中带着一丝玩味。“好吧，${properTitle()}，如果你坚持的话，我想我们可以找些办法在生态建筑里保持忙碌。我是说，我们这里极度缺乏${V.seeDicks !== 0 ? "female" : "intimate"}的陪伴，连空气都显得那么干燥，但我们可以想办法让彼此……更充实一点。”`;
 		}
 
 		function makeItSo() {
@@ -72,7 +72,7 @@ App.Events.PMercsHelpCorp = class PMercsHelpCorp extends App.Events.BaseEvent {
 			App.Utils.updateUserButton();
 			const {girlU, heU} = getNonlocalPronouns(V.seeDicks).appendSuffix("U");
 			V.mercenariesHelpCorp = 1;
-			return `这是个好主意，你同意了。指挥官看起来如此热情，以至于你觉得有必要请他不要过度冒险。他笑了。“没有又老又大胆的雇佣兵，${properTitle()}，而我他妈的肯定已经老了。我确信在你的合同下还会变得更老。现在，除非还有别的事，我刚买了一个不错的${girlU}来充实指挥官的套房，而${heU}让我感觉年轻了一点。”`;
+			return `这是个好主意，你同意了。指挥官看起来兴奋得几乎要脱裤子，你忍不住提醒他不要太过冒险。他大笑着，笑声中带着一丝沙哑和粗鄙。“世上没有又老又大胆的雇佣兵，${properTitle()}，而我他妈的早就老了。在和你们签约之后，我一定会变得老得连骨头都快腐烂了。不过，现在除非还有别的事，我刚刚买了一个相当不错的${girlU}，准备放进指挥官的套房里，而那件东西，${heU}，让我感觉年轻了不少，甚至有点冲动。”`;
 		}
 	}
 };

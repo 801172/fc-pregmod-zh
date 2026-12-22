@@ -92,7 +92,7 @@ App.Art.GenAI.Archiving = class Archiving {
 			imagesCount += s.custom.aiImageIds.length;
 			manifest[s.ID] = [];
 		}
-		Dialog.setup("Archiving all images");
+		Dialog.setup("正在归档所有图片");
 		Dialog.append(`<p>${imagesCount} images to export.</p>`);
 		Dialog.append(`<p id="dialog-ai-archiving"></p>`);
 		Dialog.append(`<progress id="dialog-ai-archiving-progress" value="0" max="${imagesCount}" style="width: 100%"></progress>`);
@@ -128,7 +128,7 @@ App.Art.GenAI.Archiving = class Archiving {
 		Archiving.lastAIUserInterface = V.aiUserInterface;
 		V.aiUserInterface = 0;
 		let imagesCount = s.custom.aiImageIds.length;
-		Dialog.setup("Archiving all images");
+		Dialog.setup("正在归档所有图片");
 		Dialog.append(`<p>${imagesCount} images to export.</p>`);
 		Dialog.append(`<p id="dialog-ai-archiving"></p>`);
 		Dialog.append(`<progress id="dialog-ai-archiving-progress" value="0" max="${imagesCount}" style="width: 100%"></progress>`);
@@ -150,7 +150,7 @@ App.Art.GenAI.Archiving = class Archiving {
 	}
 
 	/**
-	 * Takes a zip container and downloads it as the filename given. No "Save As" dialog will be shown.
+	 * Takes a zip container and downloads it as the filename given. No "另存为" dialog will be shown.
 	 *
 	 * @param {JSZip} zip - the zip container to use
 	 * @param {string} filename
@@ -196,7 +196,7 @@ App.Art.GenAI.Archiving = class Archiving {
 					const z = await zip.loadAsync(contents, {base64: true});
 					const manifestFile = z.file("manifest.json");
 					if (manifestFile === null) {
-						throw new Error("Unable to load manifest");
+						throw new Error("无法加载清单");
 					}
 
 					await process(zip, JSON.parse(await manifestFile.async("string")));
@@ -224,12 +224,12 @@ App.Art.GenAI.Archiving = class Archiving {
 		function updateProgress() {
 			document.getElementById("dialog-ai-archiving-progress").value += 1;
 		}
-		Dialog.create("Importing an arcology");
+		Dialog.create("导入一个摩天大楼");
 		Dialog.append(`<p id="dialog-ai-archiving"></p>`);
 		Dialog.append(`<progress id="dialog-ai-archiving-progress" value="0" max="0" style="width: 100%"></progress>`);
 		const message = document.getElementById("dialog-ai-archiving");
 		Dialog.open();
-		message.textContent = `Opening the archive...`;
+		message.textContent = `正在打开存档...`;
 		await Archiving.importContainer(async (zip, manifest) => {
 			document.getElementById("dialog-ai-archiving-progress").max = Object.values(manifest).reduce((a, c) => a + Object.keys(c).length, 0);
 			let i = 1;
@@ -265,7 +265,7 @@ App.Art.GenAI.Archiving = class Archiving {
 		function updateProgress() {
 			document.getElementById("dialog-ai-archiving-progress").value += 1;
 		}
-		Dialog.create("Importing a character");
+		Dialog.create("导入一个角色");
 		Dialog.append(`<p id="dialog-ai-archiving"></p>`);
 		Dialog.append(`<progress id="dialog-ai-archiving-progress" value="0" max="0" style="width: 100%"></progress>`);
 		const message = document.getElementById("dialog-ai-archiving");
@@ -273,7 +273,7 @@ App.Art.GenAI.Archiving = class Archiving {
 		Dialog.open();
 		await Archiving.importContainer(async (zip, manifest) => {
 			progress.max = Object.keys(manifest[s.ID]).length;
-			message.textContent = `Import ${progress.max} images for ${s.slaveSurname} ${s.slaveName}`;
+			message.textContent = `为 ${s.slaveSurname} ${s.slaveName} 导入 ${progress.max} 张图片`;
 			await Archiving.#processCharacter(zip, s, manifest, updateProgress);
 			finalize();
 			Archiving.signatureCache = new Map();
@@ -318,7 +318,7 @@ App.Art.GenAI.Archiving = class Archiving {
 					}
 					s.custom.aiImageIds.push(imageId);
 				} else {
-					console.log(`Path "${img.path}" is listed in the manifest but doesn't exist in the archive. The archive may be corrupted.`);
+					console.log(`路径 "${img.path}" 在清单中列出，但存档中不存在。存档可能已损坏。`);
 				}
 				callback();
 			}

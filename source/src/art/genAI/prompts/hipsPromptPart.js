@@ -7,17 +7,17 @@ App.Art.GenAI.HipsPromptPart = class HipsPromptPart extends App.Art.GenAI.Prompt
 			return [];
 		}
 		if (this.slave.hips <= -2) {
-			return [`(narrow hips:1.1)`];
+			return [`(窄臀:1.1)`];
 		} else if (this.slave.hips === -1) {
-			return [`narrow hips`];
+			return [`窄臀`];
 		} else if (this.slave.hips === 0) {
 			return [];
 		} else if (this.slave.hips === 1) {
 			return [`hips`];
 		} else if (this.slave.hips === 2) {
-			return [`wide hips`];
+			return [`宽胯`];
 		} else {
-			return [`(wide hips:1.1)`];
+			return [`(宽臀:1.1)`];
 		}
 	}
 
@@ -26,11 +26,11 @@ App.Art.GenAI.HipsPromptPart = class HipsPromptPart extends App.Art.GenAI.Prompt
 	 */
 	negative() {
 		if (this.slave.hips <= -2) {
-			return [`wide hips`];
+			return [`宽胯`];
 		} else if (this.slave.hips <= 1) {
 			return [];
 		} else {
-			return [`narrow hips`];
+			return [`窄臀`];
 		}
 	}
 };

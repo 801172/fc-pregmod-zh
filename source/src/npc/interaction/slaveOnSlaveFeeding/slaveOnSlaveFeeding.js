@@ -51,7 +51,7 @@ App.UI.SlaveInteract.slaveOnSlaveFeedingSelection = function(slave) {
 			} else if (inflationType === "cum") {
 				output = (tapSlave.balls > 0 && tapSlave.dick > 0 && tapSlave.chastityPenis !== 1) ? cumLoad(tapSlave) : 0;
 			} else {
-				throw Error(`未找到 inflationType "${inflationType}"`);
+				throw Error(`未找到 ${inflationType} 类型`);
 			}
 			if (tapSlave.ID !== slave.ID && (inflationType !== "milk" || tapSlave.nipples !== "fuckable")) {
 				if (output >= 2) {
@@ -158,8 +158,8 @@ App.UI.SlaveInteract.slaveOnSlaveFeedingSelection = function(slave) {
 
 	function tabs() {
 		const tabBar = new App.UI.Tabs.TabBar("SlaveOnSlaveFeeding");
-		tabBar.addTab("Milk Slaves", "milk", slaveChoice("milk"));
-		tabBar.addTab("Cum Slaves", "cum", slaveChoice("cum"));
+		tabBar.addTab("产乳奴隶", "milk", slaveChoice("milk"));
+		tabBar.addTab("精液奴隶", "cum", slaveChoice("cum"));
 		el.append(tabBar.render());
 	}
 };

@@ -155,7 +155,7 @@ globalThis.DefaultRules = function(slave, options) {
 
 		const job = App.Utils.jobForAssignment(rule.setAssignment);
 		if (job === undefined) {
-			r += `<span class="red">No job for assignment '${rule.setAssignment}'.</span>`;
+			r += `<span class="red">没有任务分配给 '${rule.setAssignment}'.</span>`;
 			return rule;
 		}
 		const removeAssignment = () => {
@@ -175,12 +175,12 @@ globalThis.DefaultRules = function(slave, options) {
 					removeAssignment();
 				} else if (job instanceof App.Entity.Facilities.ManagingJob && job.facility.manager.employeesIDs().size !== 0 && slave.assignment !== rule.setAssignment) {
 					r += "<br>" + getAssignmentDescription({
-						rule, slave, assignmentResult: "unable", append: " because the position was already occupied"
+						rule, slave, assignmentResult: "unable", append: "，因为该位置已被占用"
 					});
 					removeAssignment();
 				} else if (!(job instanceof App.Entity.Facilities.ManagingJob) && !job.facility.hasFreeSpace && slave.assignment !== rule.setAssignment) {
 					r += "<br>" + getAssignmentDescription({
-						rule, slave, assignmentResult: "unable", append: " because it was full"
+						rule, slave, assignmentResult: "unable", append: "因为已满"
 					});
 					removeAssignment();
 				}
@@ -214,13 +214,13 @@ globalThis.DefaultRules = function(slave, options) {
 	 */
 	function getAssignmentDescription({rule, slave, assignmentResult, append = null}) {
 		const assignment = rule.setAssignment === Job.CHOICE ? {
-			work: `select ${pronouns.his} own assignments`,
-			success: "is allowed",
-			unable: "could not be allowed"
+			work: `选择 ${pronouns.his} 的任务`,
+			success: "是允许的",
+			unable: "不允许"
 		} : {
 			work: App.Utils.jobForAssignment(rule.setAssignment).assignment,
-			success: "has been automatically assigned",
-			unable: "could not be assigned"
+			success: "已被自动分配",
+			unable: "无法分配"
 		};
 
 		const hasBeenAssigned = assignment[assignmentResult];
@@ -236,7 +236,7 @@ globalThis.DefaultRules = function(slave, options) {
 		if ((rule.customOutfit !== undefined) && (rule.customOutfit !== null)) {
 			if (slave.customOutfit !== rule.customOutfit) {
 				slave.customOutfit = rule.customOutfit;
-				message(`${slave.slaveName} is now wearing [${slave.customOutfit}].`, sourceRecord.customOutfit);
+				message(`${slave.slaveName} 现在正在佩戴[${slave.customOutfit}].`, sourceRecord.customOutfit);
 			}
 		}
 	}
@@ -252,16 +252,16 @@ globalThis.DefaultRules = function(slave, options) {
 			if (slave.clothes !== rule.clothes && !facilityControlledAspects.has(FacilityControlledAspect.CLOTHES)) {
 				slave.clothes = rule.clothes;
 				slave.choosesOwnClothes = 0;
-				message(`${slave.slaveName} is now wearing ${slave.clothes}.`, sourceRecord.clothes);
+				message(`${slave.slaveName} 现在穿着 ${slave.clothes}。`, sourceRecord.clothes);
 			}
 		}
 		if ((rule.choosesOwnClothes !== undefined) && (rule.choosesOwnClothes !== null)) {
 			if (slave.choosesOwnClothes !== rule.choosesOwnClothes && !facilityControlledAspects.has(FacilityControlledAspect.CLOTHES)) {
 				slave.choosesOwnClothes = rule.choosesOwnClothes;
 				if (slave.choosesOwnClothes) {
-					message(`${slave.slaveName} is now allowed to choose ${his} own clothes.`, sourceRecord.choosesOwnClothes);
+					message(`${slave.slaveName}现在可以自己选择${his}的衣服了。`, sourceRecord.choosesOwnClothes);
 				} else {
-					message(`${slave.slaveName} is now forbidden from choosing ${his} own clothes.`, sourceRecord.choosesOwnClothes);
+					message(`${slave.slaveName}现在被禁止自己选择${his}的衣服了。`, sourceRecord.choosesOwnClothes);
 				}
 			}
 		}
@@ -279,18 +279,18 @@ globalThis.DefaultRules = function(slave, options) {
 				let m = "";
 				if (rule.collar === "preg biometrics" && slave.preg <= -1 && slave.ovaries === 0 && slave.mpreg === 0) {
 					slave.collar = "none";
-					m = `${slave.slaveName} cannot utilize preg biometrics. `;
+					m = `${slave.slaveName} 无法使用妊娠生物特征数据。`;
 				} else {
 					slave.collar = rule.collar;
 				}
 				if (slave.collar === "none") {
-					message(`${m}${slave.slaveName} has been given no collar.`, sourceRecord.collar);
+					message(`${m}${slave.slaveName} 没有被给任何项圈。`, sourceRecord.collar);
 				} else if (slave.collar === "pretty jewelry") {
-					message(`${m}${slave.slaveName} has been given ${slave.collar}.`, sourceRecord.collar);
-				} else if ((["bell collar", "bowtie", "neck corset", "neck tie"].includes(slave.collar))) {
-					message(`${m}${slave.slaveName} has been given a ${slave.collar}.`, sourceRecord.collar);
+					message(`${m}${slave.slaveName} 被给了 ${slave.collar}。`, sourceRecord.collar);
+				} else if ((["铃铛项圈", "bowtie", "颈束", "领带"].includes(slave.collar))) {
+					message(`${m}${slave.slaveName} 被给了一个 ${slave.collar}。`, sourceRecord.collar);
 				} else {
-					message(`${m}${slave.slaveName} has been given a ${slave.collar} collar.`, sourceRecord.collar);
+					message(`${m}${slave.slaveName} 被给了一个 ${slave.collar} 项圈。`, sourceRecord.collar);
 				}
 			}
 		}
@@ -307,9 +307,9 @@ globalThis.DefaultRules = function(slave, options) {
 			if (slave.faceAccessory !== rule.faceAccessory && !facilityControlledAspects.has(FacilityControlledAspect.FACE_ACCESSORY)) {
 				slave.faceAccessory = rule.faceAccessory;
 				if (slave.faceAccessory === "none") {
-					message(`${slave.slaveName} has had their mask removed.`, sourceRecord.faceAccessory);
+					message(`${slave.slaveName}的面具已被取下。`, sourceRecord.faceAccessory);
 				} else {
-					message(`${slave.slaveName} has been given a ${slave.faceAccessory}.`, sourceRecord.faceAccessory);
+					message(`${slave.slaveName} 被给了一个 ${slave.faceAccessory}。`, sourceRecord.faceAccessory);
 				}
 			}
 		}
@@ -327,14 +327,14 @@ globalThis.DefaultRules = function(slave, options) {
 				let m = "";
 				if (rule.mouthAccessory === "massive dildo gag" && slave.skill.oral <= 50) {
 					slave.mouthAccessory = "dildo gag";
-					m = `${slave.slaveName} lacks the oral skill to successfully keep the massive dildo gag in ${his} throat and instead `;
+					m = `${slave.slaveName} 缺乏口交技巧，无法将巨大的假阳具口塞稳稳含在 ${his} 的喉咙里，反而 `;
 				} else {
 					slave.mouthAccessory = rule.mouthAccessory;
 				}
 				if (slave.mouthAccessory === "none") {
-					message(`${m}${slave.slaveName} has been given no gag.`, sourceRecord.mouthAccessory);
+					message(`${m}${slave.slaveName} 没有被给任何 gag。`, sourceRecord.mouthAccessory);
 				} else {
-					message(`${m}${slave.slaveName} has been given a ${slave.mouthAccessory}.`, sourceRecord.mouthAccessory);
+					message(`${m}${slave.slaveName} 被给了一个 ${slave.mouthAccessory}。`, sourceRecord.mouthAccessory);
 				}
 			}
 		}
@@ -351,14 +351,14 @@ globalThis.DefaultRules = function(slave, options) {
 				case "correct with glasses":
 					if (anyVisionEquals(slave, 1)) {
 						if (slave.eyewear !== "corrective glasses") {
-							slave.eyewear = "corrective glasses";
+							slave.eyewear = "矫正眼镜";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 已获配矫正眼镜。`, sourceRecord.eyewear);
 						}
 					} else {
 						if (slave.eyewear !== "none") {
 							slave.eyewear = "none";
-							message(`${slave.slaveName}'s eyewear has been removed.`, sourceRecord.eyewear);
+							message(`${slave.slaveName}的视力矫正设备已被移除。`, sourceRecord.eyewear);
 						}
 					}
 					break;
@@ -366,14 +366,14 @@ globalThis.DefaultRules = function(slave, options) {
 				case "correct with contacts":
 					if (anyVisionEquals(slave, 1)) {
 						if (slave.eyewear !== "corrective contacts") {
-							slave.eyewear = "corrective contacts";
+							slave.eyewear = "矫正接触镜";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 被配发了矫正隐形眼镜。`, sourceRecord.eyewear);
 						}
 					} else {
 						if (slave.eyewear !== "none") {
 							slave.eyewear = "none";
-							message(`${slave.slaveName}'s eyewear has been removed.`, sourceRecord.eyewear);
+							message(`${slave.slaveName}的视力矫正设备已被移除。`, sourceRecord.eyewear);
 						}
 					}
 					break;
@@ -381,14 +381,14 @@ globalThis.DefaultRules = function(slave, options) {
 				case "blur with glasses":
 					if (anyVisionEquals(slave, 2)) {
 						if (slave.eyewear !== "blurring glasses") {
-							slave.eyewear = "blurring glasses";
+							slave.eyewear = "模糊眼镜";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 被配发了模糊眼镜。`, sourceRecord.eyewear);
 						}
 					} else {
 						if (slave.eyewear !== "none") {
 							slave.eyewear = "none";
-							message(`${slave.slaveName}'s eyewear has been removed.`, sourceRecord.eyewear);
+							message(`${slave.slaveName}的视力矫正设备已被移除。`, sourceRecord.eyewear);
 						}
 					}
 					break;
@@ -396,14 +396,14 @@ globalThis.DefaultRules = function(slave, options) {
 				case "blur with contacts":
 					if (anyVisionEquals(slave, 2)) {
 						if (slave.eyewear !== "blurring contacts") {
-							slave.eyewear = "blurring contacts";
+							slave.eyewear = "模糊联系";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 被配发了模糊隐形眼镜。`, sourceRecord.eyewear);
 						}
 					} else {
 						if (slave.eyewear !== "none") {
 							slave.eyewear = "none";
-							message(`${slave.slaveName}'s eyewear has been removed.`, sourceRecord.eyewear);
+							message(`${slave.slaveName}的视力矫正设备已被移除。`, sourceRecord.eyewear);
 						}
 					}
 					break;
@@ -411,7 +411,7 @@ globalThis.DefaultRules = function(slave, options) {
 				case "universal glasses":
 					if (anyVisionEquals(slave, 1)) {
 						if (slave.eyewear !== "corrective glasses") {
-							slave.eyewear = "corrective glasses";
+							slave.eyewear = "矫正眼镜";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 已获配矫正眼镜。`, sourceRecord.eyewear);
 						}
@@ -427,7 +427,7 @@ globalThis.DefaultRules = function(slave, options) {
 				default:
 					if (slave.eyewear !== "none") {
 						slave.eyewear = "none";
-						message(`${slave.slaveName}'s eyewear has been removed.`, sourceRecord.eyewear);
+						message(`${slave.slaveName}的视力矫正设备已被移除。`, sourceRecord.eyewear);
 					}
 					break;
 			}
@@ -454,11 +454,11 @@ globalThis.DefaultRules = function(slave, options) {
 							slave.earwear = "none";
 						}
 						// TODO:@franklygeorge handing of slave.earT as a valid hearing aid target here and in all other places that handle hearing aids
-						message(`${slave.slaveName} cannot use hearing aids, as they have no ears.`, sourceRecord.earwear);
+						message(`${slave.slaveName} 没有耳朵，无法使用助听器。`, sourceRecord.earwear);
 					} else {
 						if (slave.earwear !== "none") {
 							slave.earwear = "none";
-							message(`${slave.slaveName}'s earwear has been removed.`, sourceRecord.earwear);
+							message(`${slave.slaveName}的听力矫正设备已被移除。`, sourceRecord.earwear);
 						}
 					}
 					break;
@@ -473,7 +473,7 @@ globalThis.DefaultRules = function(slave, options) {
 					} else {
 						if (slave.earwear !== "none") {
 							slave.earwear = "none";
-							message(`${slave.slaveName}'s earwear has been removed.`, sourceRecord.earwear);
+							message(`${slave.slaveName}的听力矫正设备已被移除。`, sourceRecord.earwear);
 						}
 					}
 					break;
@@ -488,7 +488,7 @@ globalThis.DefaultRules = function(slave, options) {
 					} else {
 						if (slave.earwear !== "none") {
 							slave.earwear = "none";
-							message(`${slave.slaveName}'s earwear has been removed.`, sourceRecord.earwear);
+							message(`${slave.slaveName}的听力矫正设备已被移除。`, sourceRecord.earwear);
 						}
 					}
 					break;
@@ -496,7 +496,7 @@ globalThis.DefaultRules = function(slave, options) {
 				default:
 					if (slave.earwear !== "none") {
 						slave.earwear = "none";
-						message(`${slave.slaveName}'s earwear has been removed.`, sourceRecord.earwear);
+						message(`${slave.slaveName}的听力矫正设备已被移除。`, sourceRecord.earwear);
 					}
 					break;
 			}
@@ -534,10 +534,10 @@ globalThis.DefaultRules = function(slave, options) {
 				switch (slave.vaginalAccessory) {
 					case "huge dildo":
 						if (slave.vagina >= 2) {
-							message(`${m} massive dildo to permanently gape ${his} cunt.`, sourceRecord.virginAccessory);
+							message(`${m} 用巨型假阳具永久撑开 ${his} 的屄。`, sourceRecord.virginAccessory);
 						} else {
-							message(`${m} large dildo for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.virginAccessory);
-							slave.vaginalAccessory = "large dildo";
+							message(`${m} 大型 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.virginAccessory);
+							slave.vaginalAccessory = "大的阴茎";
 						}
 						break;
 
@@ -551,21 +551,21 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对已标记的奴隶使用穿透子宫颈的假阳具，因此这名处女 ${slave.slaveName} 被给予了一根标准长度的大型假阳具，用于 ${his} 小穴。`, sourceRecord.virginAccessory);
-							slave.vaginalAccessory = "large dildo";
+							slave.vaginalAccessory = "大的阴茎";
 						}
 						break;
 
 					case "long, huge dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对已标记的奴隶使用穿透子宫颈的假阳具，因此这名处女 ${slave.slaveName} 被给予了一根标准长度的巨型假阳具，用于 ${his} 小穴。`, sourceRecord.virginAccessory);
-							slave.vaginalAccessory = "huge dildo";
+							slave.vaginalAccessory = "巨大的阴茎";
 						} else {
 							const m = `${slave.slaveName} 是处女，并被赐予了一个`;
 							if (slave.vagina >= 2) {
-								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} cunt.`, sourceRecord.virginAccessory);
+								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} 肛门。`, sourceRecord.virginAccessory);
 							} else {
-								message(`${m} long, large dildo for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.virginAccessory);
-								slave.vaginalAccessory = "long, large dildo";
+								message(`${m} 长而大的 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.virginAccessory);
+								slave.vaginalAccessory = "又长又大的阴茎";
 							}
 						}
 						break;
@@ -575,7 +575,7 @@ globalThis.DefaultRules = function(slave, options) {
 						break;
 
 					default:
-						message(`${slave.slaveName} 是处女，并被赐予了一个 ${slave.vaginalAccessory} for ${his} 小穴。`, sourceRecord.virginAccessory);
+						message(`${slave.slaveName} 是处女，并被赐予了一个 ${slave.vaginalAccessory} 因为 ${his} 小穴。`, sourceRecord.virginAccessory);
 						break;
 				}
 			}
@@ -596,10 +596,10 @@ globalThis.DefaultRules = function(slave, options) {
 				switch (slave.vaginalAccessory) {
 					case "huge dildo":
 						if (slave.vagina >= 2) {
-							message(`${m} massive dildo to permanently gape ${his} cunt.`, sourceRecord.aVirginAccessory);
+							message(`${m} 用巨型假阳具永久撑开 ${his} 的屄。`, sourceRecord.aVirginAccessory);
 						} else {
-							message(`${m} large dildo for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.aVirginAccessory);
-							slave.vaginalAccessory = "large dildo";
+							message(`${m} 大型 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.aVirginAccessory);
+							slave.vaginalAccessory = "大的阴茎";
 						}
 						break;
 
@@ -613,20 +613,20 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对已标记的奴隶使用穿透子宫颈的假阳具，因此这名处女 ${slave.slaveName} 被给予了一根标准长度的大型假阳具，用于 ${his} 小穴。`, sourceRecord.aVirginAccessory);
-							slave.vaginalAccessory = "large dildo";
+							slave.vaginalAccessory = "大的阴茎";
 						}
 						break;
 
 					case "long, huge dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对已标记的奴隶使用穿透子宫颈的假阳具，因此这名处女 ${slave.slaveName} 被给予了一根标准长度的巨型假阳具，用于 ${his} 小穴。`, sourceRecord.aVirginAccessory);
-							slave.vaginalAccessory = "huge dildo";
+							slave.vaginalAccessory = "巨大的阴茎";
 						} else {
 							if (slave.vagina >= 2) {
-								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} cunt.`, sourceRecord.aVirginAccessory);
+								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} 肛门。`, sourceRecord.aVirginAccessory);
 							} else {
-								message(`${m} long, large dildo for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.aVirginAccessory);
-								slave.vaginalAccessory = "long, large dildo";
+								message(`${m} 长而大的 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.aVirginAccessory);
+								slave.vaginalAccessory = "又长又大的阴茎";
 							}
 						}
 						break;
@@ -636,7 +636,7 @@ globalThis.DefaultRules = function(slave, options) {
 						break;
 
 					default:
-						message(`${slave.slaveName} 是处女，并被赐予了一个 ${slave.vaginalAccessory} for ${his} 小穴。`, sourceRecord.aVirginAccessory);
+						message(`${slave.slaveName} 是处女，并被赐予了一个 ${slave.vaginalAccessory} 因为 ${his} 小穴。`, sourceRecord.aVirginAccessory);
 						break;
 				}
 			}
@@ -655,12 +655,12 @@ globalThis.DefaultRules = function(slave, options) {
 				slave.vaginalAccessory = rule.vaginalAccessory;
 				switch (slave.vaginalAccessory) {
 					case "huge dildo": {
-						const m = `${slave.slaveName} has been given a`;
+						const m = `${slave.slaveName} 已被给予一个`;
 						if (slave.vagina >= 2) {
-							message(`${m} massive dildo to permanently gape ${his} cunt.`, sourceRecord.vaginalAccessory);
+							message(`${m} 用巨型假阳具永久撑开 ${his} 的屄。`, sourceRecord.vaginalAccessory);
 						} else {
-							message(`${m} large dildo for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.vaginalAccessory);
-							slave.vaginalAccessory = "large dildo";
+							message(`${m} 大型 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.vaginalAccessory);
+							slave.vaginalAccessory = "大的阴茎";
 						}
 						break;
 					}
@@ -675,21 +675,21 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁育规定禁止对带有标记的奴隶使用穿透宫颈的假阳具，因此 ${slave.slaveName} 被给予了一根标准长度的大型假阳具，用于 ${his} 小穴。`, sourceRecord.vaginalAccessory);
-							slave.vaginalAccessory = "large dildo";
+							slave.vaginalAccessory = "大的阴茎";
 						}
 						break;
 
 					case "long, huge dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁育规定禁止对带有标记的奴隶使用穿透宫颈的假阳具，因此 ${slave.slaveName} 被给予了一根标准长度的巨型假阳具，用于 ${his} 小穴。`, sourceRecord.vaginalAccessory);
-							slave.vaginalAccessory = "huge dildo";
+							slave.vaginalAccessory = "巨大的阴茎";
 						} else {
-							const m = `${slave.slaveName} has been given a`;
+							const m = `${slave.slaveName} 已被给予一个`;
 							if (slave.vagina >= 2) {
-								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} cunt.`, sourceRecord.vaginalAccessory);
+								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} 肛门。`, sourceRecord.vaginalAccessory);
 							} else {
-								message(`${m} long, large dildo for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.vaginalAccessory);
-								slave.vaginalAccessory = "long, large dildo";
+								message(`${m} 长而大的 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.vaginalAccessory);
+								slave.vaginalAccessory = "又长又大的阴茎";
 							}
 						}
 						break;
@@ -698,7 +698,7 @@ globalThis.DefaultRules = function(slave, options) {
 						break;
 
 					default:
-						message(`${slave.slaveName} has been given a ${slave.vaginalAccessory} for ${his} 小穴。`, sourceRecord.vaginalAccessory);
+						message(`${slave.slaveName} 已经被给予一个 ${slave.vaginalAccessory} 因为 ${his} 小穴。`, sourceRecord.vaginalAccessory);
 						break;
 				}
 			}
@@ -720,7 +720,7 @@ globalThis.DefaultRules = function(slave, options) {
 				if (slave.vaginalAccessory !== "none") {
 					switch (slave.vaginalAttachment) {
 						case "none":
-							message(`${slave.slaveName} 已被要求不要使用用于……的配件 ${his} dildo.`, sourceRecord.vaginalAttachment);
+							message(`${slave.slaveName} 已被要求不要使用用于……的配件 ${his} 恋爱玩具。`, sourceRecord.vaginalAttachment);
 							break;
 
 						case "vibrator":
@@ -732,7 +732,7 @@ globalThis.DefaultRules = function(slave, options) {
 							break;
 
 						default:
-							message(`${slave.slaveName} has been given a ${slave.vaginalAttachment}.`, sourceRecord.vaginalAttachment);
+							message(`${slave.slaveName} 已被给予一个 ${slave.vaginalAttachment}。`, sourceRecord.vaginalAttachment);
 							break;
 					}
 				} else {
@@ -742,7 +742,7 @@ globalThis.DefaultRules = function(slave, options) {
 							break;
 
 						default:
-							message(`${slave.slaveName} has been given a ${slave.vaginalAttachment}.`, sourceRecord.vaginalAttachment);
+							message(`${slave.slaveName} 已被给予一个 ${slave.vaginalAttachment}。`, sourceRecord.vaginalAttachment);
 							break;
 					}
 				}
@@ -765,7 +765,7 @@ globalThis.DefaultRules = function(slave, options) {
 						if (slave.dickAccessory === "none") {
 							message(`${slave.slaveName} 是处女，且已被指示不得佩戴阴茎配件。`, sourceRecord.aVirginDickAccessory);
 						} else {
-							message(`${slave.slaveName} 是处女，并被赐予了一个 ${slave.dickAccessory} accessory for ${his} 肉棒。`, sourceRecord.aVirginDickAccessory);
+							message(`${slave.slaveName} 是处女，并被赐予了一个 ${slave.dickAccessory} 的 ${his} 肉棒。`, sourceRecord.aVirginDickAccessory);
 						}
 					}
 				}
@@ -776,7 +776,7 @@ globalThis.DefaultRules = function(slave, options) {
 						if (slave.dickAccessory === "none") {
 							message(`${slave.slaveName} 已被指示不得佩戴阴茎配件。`, sourceRecord.aVirginDickAccessory);
 						} else {
-							message(`${slave.slaveName} has been given a ${slave.dickAccessory} accessory for ${his} 肉棒。`, sourceRecord.aVirginDickAccessory);
+							message(`${slave.slaveName} 已经被给予一个 ${slave.dickAccessory} 的 ${his} 肉棒。`, sourceRecord.aVirginDickAccessory);
 						}
 					}
 				}
@@ -849,7 +849,7 @@ globalThis.DefaultRules = function(slave, options) {
 			if (slave.shoes !== rule.shoes) {
 				if (hasAnyLegs(slave)) {
 					slave.shoes = rule.shoes;
-					message(`${slave.slaveName}'s shoes have been set to ${slave.shoes}.`, sourceRecord.shoes);
+					message(`${slave.slaveName}的鞋子已设置为${slave.shoes}。`, sourceRecord.shoes);
 				}
 			}
 		}
@@ -864,14 +864,14 @@ globalThis.DefaultRules = function(slave, options) {
 		if ((rule.bellyAccessory !== undefined) && (rule.bellyAccessory !== null)) {
 			if (slave.bellyAccessory !== rule.bellyAccessory) {
 				if ((slave.belly >= 1500 || slave.weight >= 130) && App.Data.misc.fakeBellies.includes(rule.bellyAccessory)) {
-					message(`${slave.slaveName}'s natural belly is too big to properly wear an empathy belly.`, sourceRecord.bellyAccessory);
+					message(`${slave.slaveName} 天生的肚子太大，无法正常佩戴共情孕肚。`, sourceRecord.bellyAccessory);
 					slave.bellyAccessory = "none";
 				} else {
 					slave.bellyAccessory = rule.bellyAccessory;
 					if (slave.bellyAccessory === "none") {
 						message(`${slave.slaveName} 已被要求不要佩戴躯干配饰。`, sourceRecord.bellyAccessory);
 					} else {
-						message(`${slave.slaveName} has been given ${slave.bellyAccessory} to wear.`, sourceRecord.bellyAccessory);
+						message(`${slave.slaveName}已被赋予${slave.bellyAccessory}来穿戴。`, sourceRecord.bellyAccessory);
 					}
 				}
 			}
@@ -885,7 +885,7 @@ globalThis.DefaultRules = function(slave, options) {
 	function ProcessArmAccessory(slave, rule) {
 		if (rule.armAccessory !== undefined && rule.armAccessory !== null && hasAnyArms(slave) && slave.armAccessory !== rule.armAccessory) {
 			slave.armAccessory = rule.armAccessory;
-			message(`${slave.slaveName}'s arm accessory was set to ${rule.armAccessory}.`, sourceRecord.armAccessory);
+			message(`${slave.slaveName}的手臂配件已设置为${rule.armAccessory}。`, sourceRecord.armAccessory);
 		}
 	}
 
@@ -896,7 +896,7 @@ globalThis.DefaultRules = function(slave, options) {
 	function ProcessLegAccessory(slave, rule) {
 		if (rule.legAccessory !== undefined && rule.legAccessory !== null && hasAnyLegs(slave) && slave.legAccessory !== rule.legAccessory) {
 			slave.legAccessory = rule.legAccessory;
-			message(`${slave.slaveName}'s leg accessory was set to ${rule.legAccessory}.`, sourceRecord.legAccessory);
+			message(`${slave.slaveName}的腿部配件已设置为${rule.legAccessory}。`, sourceRecord.legAccessory);
 		}
 	}
 
@@ -931,10 +931,10 @@ globalThis.DefaultRules = function(slave, options) {
 				switch (slave.buttplug) {
 					case "huge plug":
 						if (slave.anus >= 2) {
-							message(`${m} massive plug to permanently gape ${his} 混蛋。`, sourceRecord.aVirginButtplug);
+							message(`${m} 超大号扩张器，用于永久扩张 ${his} 混蛋。`, sourceRecord.aVirginButtplug);
 						} else {
-							slave.buttplug = "large plug";
-							message(`${m} large buttplug for ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.aVirginButtplug);
+							slave.buttplug = "较大的插头";
+							message(`${m} 大号臀部插件，用于 ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.aVirginButtplug);
 						}
 						break;
 
@@ -948,21 +948,21 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large plug":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖条例禁止对标记奴隶使用可能伤害发育中胎儿的肛塞，所以这个肛门处女 ${slave.slaveName} 已获配一根标准长度的大号肛塞，用于 ${his} 肛门。`, sourceRecord.aVirginButtplug);
-							slave.buttplug = "large plug";
+							slave.buttplug = "较大的插头";
 						}
 						break;
 
 					case "long, huge plug":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖条例禁止对标记奴隶使用可能伤害发育中胎儿的肛塞，所以这个肛门处女 ${slave.slaveName} 已获配一根标准长度的特大号肛塞，用于 ${his} 肛门。`, sourceRecord.aVirginButtplug);
-							slave.buttplug = "huge plug";
+							slave.buttplug = "巨大的插头";
 						} else {
 							const m = `${slave.slaveName} 是肛门处女，并被给予了一个`;
 							if (slave.anus >= 2) {
 								message(`${m} 巨大过大的肛塞，造成永久性扩张 ${his} 混蛋。`, sourceRecord.aVirginButtplug);
 							} else {
-								message(`${m} long, large buttplug for ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.aVirginButtplug);
-								slave.buttplug = "long, large plug";
+								message(`${m} 长而大的臀部插件，用于 ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.aVirginButtplug);
+								slave.buttplug = "又长又大的插头";
 							}
 						}
 						break;
@@ -972,7 +972,7 @@ globalThis.DefaultRules = function(slave, options) {
 						break;
 
 					default:
-						message(`${slave.slaveName} 是肛门处女，并被给予了一个 ${slave.buttplug} for ${his} 混蛋。`, sourceRecord.aVirginButtplug);
+						message(`${slave.slaveName} 是肛门处女，并被给予了一个 ${slave.buttplug} 因为 ${his} 混蛋。`, sourceRecord.aVirginButtplug);
 						break;
 				}
 			}
@@ -989,14 +989,14 @@ globalThis.DefaultRules = function(slave, options) {
 		if ((rule.buttplug !== undefined) && (rule.buttplug !== null)) {
 			if (slave.buttplug !== rule.buttplug && !facilityControlledAspects.has(FacilityControlledAspect.BUTTPLUG)) {
 				slave.buttplug = rule.buttplug;
-				const m = `${slave.slaveName} has been given a`;
+				const m = `${slave.slaveName} 已被给予一个`;
 				switch (slave.buttplug) {
 					case "huge plug":
 						if (slave.anus >= 2) {
-							message(`${m} massive plug to permanently gape ${his} 混蛋。`, sourceRecord.buttplug);
+							message(`${m} 超大号扩张器，用于永久扩张 ${his} 混蛋。`, sourceRecord.buttplug);
 						} else {
-							slave.buttplug = "large plug";
-							message(`${m} large buttplug for ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.buttplug);
+							slave.buttplug = "较大的插头";
+							message(`${m} 大号臀部插件，用于 ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.buttplug);
 						}
 						break;
 
@@ -1010,21 +1010,21 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large plug":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对标记奴隶使用可能损害发育中胎儿的肛塞，因此 ${slave.slaveName} 已获配一根标准长度的大号肛塞，用于 ${his} 肛门。`, sourceRecord.buttplug);
-							slave.buttplug = "large plug";
+							slave.buttplug = "较大的插头";
 						}
 						break;
 
 					case "long, huge plug":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对标记奴隶使用可能损害发育中胎儿的肛塞，因此 ${slave.slaveName} 已获配一根标准长度的特大号肛塞，用于 ${his} 肛门。`, sourceRecord.buttplug);
-							slave.buttplug = "huge plug";
+							slave.buttplug = "巨大的插头";
 						} else {
-							const m = `${slave.slaveName} has been given a`;
+							const m = `${slave.slaveName} 已被给予一个`;
 							if (slave.anus >= 2) {
 								message(`${m} 巨大过大的肛塞，造成永久性扩张 ${his} 混蛋。`, sourceRecord.buttplug);
 							} else {
-								message(`${m} long, large buttplug for ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.buttplug);
-								slave.buttplug = "long, large plug";
+								message(`${m} 长而大的臀部插件，用于 ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.buttplug);
+								slave.buttplug = "又长又大的插头";
 							}
 						}
 						break;
@@ -1034,7 +1034,7 @@ globalThis.DefaultRules = function(slave, options) {
 						break;
 
 					default:
-						message(`${slave.slaveName} has been given a ${slave.buttplug} for ${his} 混蛋。`, sourceRecord.buttplug);
+						message(`${slave.slaveName} 已经被给予一个 ${slave.buttplug} 因为 ${his} 混蛋。`, sourceRecord.buttplug);
 						break;
 				}
 			}
@@ -1056,11 +1056,11 @@ globalThis.DefaultRules = function(slave, options) {
 				slave.buttplugAttachment = rule.buttplugAttachment;
 				switch (slave.buttplugAttachment) {
 					case "none":
-						message(`${slave.slaveName} 已被要求不要使用用于……的配件 ${his} anal accessory.`, sourceRecord.buttplugAttachment);
+						message(`${slave.slaveName} 已被要求不要使用用于……的配件 ${his} 肛门配件。`, sourceRecord.buttplugAttachment);
 						break;
 
 					default:
-						message(`${slave.slaveName} has been given a ${slave.buttplugAttachment} to attach to ${his} buttplug.`, sourceRecord.buttplugAttachment);
+						message(`${slave.slaveName} 得到了一个 ${slave.buttplugAttachment}，可装在 ${his} 的肛塞上。`, sourceRecord.buttplugAttachment);
 						break;
 				}
 			}
@@ -1159,7 +1159,7 @@ globalThis.DefaultRules = function(slave, options) {
 				return;
 			}
 			if (rule.preg && slave.pregKnown === 0 && slave.contraceptives === 0) {
-				message(`${slave.slaveName} is being given contraceptives.`, sourceRecord.preg);
+				message(`${slave.slaveName} 正在被给予避孕药。`, sourceRecord.preg);
 				slave.contraceptives = 1;
 			} else if (slave.contraceptives === 1 && rule.preg === false) {
 				message(`${slave.slaveName} 已不再使用避孕药。`, sourceRecord.preg);
@@ -1199,29 +1199,29 @@ globalThis.DefaultRules = function(slave, options) {
 					if (slave.preg < 4 || (slave.fetish === Fetish.MINDBROKEN || slave.fuckdoll !== 0)) {
 						message(`${slave.slaveName}'的妊娠已终止。`, sourceRecord.abortion);
 					} else {
-						const m = `${slave.slaveName}'s pregnancy has been terminated;`;
+						const m = `${slave.slaveName}'s 怀孕已被终止；`;
 						if (slave.sexualFlaw === "breeder") {
-							message(`${m} it broke ${his} 心思。`, sourceRecord.abortion);
+							message(`${m} 它碎裂了。${his} 心思。`, sourceRecord.abortion);
 							applyMindbroken(slave);
 						} else if (slave.devotion < -50) {
-							message(`${m} ${he} did not handle it well.`, sourceRecord.abortion);
+							message(`${m} ${he} 处理得不好。`, sourceRecord.abortion);
 							slave.trust -= 10;
 							slave.devotion -= 25;
 						} else if (slave.devotion < -20) {
-							message(`${m} ${he} did not handle it well.`, sourceRecord.abortion);
+							message(`${m} ${he} 处理得不好。`, sourceRecord.abortion);
 							slave.trust -= 10;
 							slave.devotion -= 10;
 						} else if (slave.fetish === "pregnancy") {
-							message(`${m} ${he} did not handle it well.`, sourceRecord.abortion);
+							message(`${m} ${he} 处理得不好。`, sourceRecord.abortion);
 							let fetishModifier = slave.fetishStrength / 2;
 							slave.devotion -= fetishModifier;
 							slave.trust -= fetishModifier;
 						} else if (slave.devotion <= 20) {
-							message(`${m} ${he} did not handle it well.`, sourceRecord.abortion);
+							message(`${m} ${he} 处理得不好。`, sourceRecord.abortion);
 							slave.trust -= 10;
 							slave.devotion -= 5;
 						} else if (slave.devotion <= 50) {
-							message(`${m} ${he} did not handle it well.`, sourceRecord.abortion);
+							message(`${m} ${he} 处理得不好。`, sourceRecord.abortion);
 							slave.trust -= 10;
 						} else {
 							message(`${m} 这对心理几乎没有影响。`, sourceRecord.abortion);
@@ -1249,7 +1249,7 @@ globalThis.DefaultRules = function(slave, options) {
 				} else if (ar.startsWith("race:")) { // ar is the race name in the notation "race:<lowercase_race_name>"
 					const race = ar.substr("race:".length);
 					if (conditionalTermination(slave, fetus => fetus.genetics.race === race)) {
-						message(`${slave.slaveName}'s ${race} fetuses have been terminated.`, sourceRecord.abortion);
+						message(`${slave.slaveName} 的 ${race} 胎儿已被终止。`, sourceRecord.abortion);
 					}
 				}
 				SetBellySize(slave);
@@ -1377,7 +1377,7 @@ globalThis.DefaultRules = function(slave, options) {
 				const interpreter = new Function("slave", "return (" + target.val + ");");
 				const newVal = runWithReadonlyProxy(() => interpreter(createReadonlyProxy(slave)));
 				if (V.debugMode) {
-					console.log(asset + " expression for '" + slave.slaveName + "' resolves to " + newVal.toString());
+					console.log(asset + " 表达式为 '" + slave.slaveName + "' 解析为 " + newVal.toString());
 				}
 				drugsImpl(slave, asset, {cond: target.cond, val: newVal}, priorities, step, source.cond);
 			} else {
@@ -1424,7 +1424,7 @@ globalThis.DefaultRules = function(slave, options) {
 				puffy: 3,
 				huge: 4,
 				// the next ones are not directly reachable by drugs
-				"partially inverted": NaN,
+				"部分内陷": NaN,
 				inverted: NaN,
 				fuckable: NaN,
 			};
@@ -1461,17 +1461,17 @@ globalThis.DefaultRules = function(slave, options) {
 			if (slave.drugs !== action.drug) {
 				slave.drugs = action.drug;
 				actionsObjectForSlave(slave, true).sizingDrug = action.drug;
-				let m = `${slave.slaveName} has been put on ${slave.drugs}, since `;
+				let m = `${slave.slaveName} 被放在 ${slave.drugs} 上，因为 `;
 				if (action.drug.startsWith("intensive")) {
 					m += `${he}'s的健康状况足以承受它们，而且 `;
 				}
 				if (priorities.length > 1) {
-					m += `that part of ${his} body is `;
+					m += `这部分 ${his} 的身体是 `;
 					if (!isNaN(action.weight)) {
 						m += `${Math.trunc(action.weight * 100)}% `;
 					}
 					m += action.weight < 1 ? "below " : "above ";
-					m += "the targeted size.";
+					m += "目标大小。";
 				} else {
 					m += `that is the only part of ${his} 不符合目标尺寸的身体。`;
 				}
@@ -1484,7 +1484,7 @@ globalThis.DefaultRules = function(slave, options) {
 					message(`${slave.slaveName}'s的身体已达到所有相关生长目标，因此 ${his} 药物方案已终止。`, sourceRecord.drug);
 					if (rule.drug === null) {
 						slave.drugs = Drug.NONE;
-						message(`${slave.slaveName} has been defaulted to ${slave.drugs}`, sourceRecord.drug);
+						message(`${slave.slaveName} 已设置为默认值 ${slave.drugs}。`, sourceRecord.drug);
 					}
 				}
 				if (actionsObj) {
@@ -1560,7 +1560,7 @@ globalThis.DefaultRules = function(slave, options) {
 					break;
 
 				case Drug.GROWNIPPLE:
-					if (!(["inverted", "partially inverted", "cute", "tiny", "puffy", "flat"].includes(slave.nipples))) {
+					if (!(["inverted", "部分内陷", "cute", "tiny", "puffy", "flat"].includes(slave.nipples))) {
 						flag = false;
 					}
 					break;
@@ -1686,7 +1686,7 @@ globalThis.DefaultRules = function(slave, options) {
 			}
 			if (flag) {
 				slave.drugs = rule.drug;
-				message(`${slave.slaveName} has been put on ${slave.drugs}.`, sourceRecord.drug);
+				message(`${slave.slaveName} 已被放置到 ${slave.drugs}。`, sourceRecord.drug);
 			} else if (slave.drugs !== "no drugs") {
 				slave.drugs = "no drugs";
 				message(`${slave.slaveName} cannot benefit from ${his} 已分配药物，并已默认设置为 ${slave.drugs}`, sourceRecord.drug);
@@ -1745,7 +1745,7 @@ globalThis.DefaultRules = function(slave, options) {
 				} else {
 					if (App.Entity.facilities.pit.job("trainee").checkRequirements(slave).length !== 0) {
 						removeJob(slave, Job.ARENA, true);
-						message(`${slave.slaveName} is not eligible to train.`, sourceRecord.arenaRules);
+						message(`${slave.slaveName} 没有资格训练。`, sourceRecord.arenaRules);
 					} else if (!App.Entity.facilities.pit.job("trainee").isEmployed(slave)) {
 						assignJob(slave, Job.ARENA);
 						message(`${slave.slaveName} 已被自动分配至竞技场训练。`, sourceRecord.arenaRules);
@@ -1761,7 +1761,7 @@ globalThis.DefaultRules = function(slave, options) {
 				} else {
 					if (App.Entity.facilities.pit.job("fighter").checkRequirements(slave).length !== 0) {
 						removeJob(slave, Job.PIT, true);
-						message(`${slave.slaveName} is not eligible to fight.`, sourceRecord.pitRules);
+						message(`${slave.slaveName} 没有资格战斗。`, sourceRecord.pitRules);
 					} else if (!App.Entity.facilities.pit.job("fighter").isEmployed(slave)) {
 						assignJob(slave, Job.PIT);
 						message(`${slave.slaveName} 已被自动分配至角斗坑战斗。`, sourceRecord.pitRules);
@@ -1857,7 +1857,7 @@ globalThis.DefaultRules = function(slave, options) {
 					slave.diet = "muscle building";
 					message(`${slave.slaveName}已被安排进行增肌锻炼计划。`, sourceRecord.muscles.val);
 				}
-			} else if (!isAmputee(slave) && ["slimming", "muscle building"].includes(slave.diet)) {
+			} else if (!isAmputee(slave) && ["slimming", "增肌"].includes(slave.diet)) {
 				message(`${slave.slaveName} 的肌肉量已达到目标，因此 ${his} 的饮食已恢复正常。`, sourceRecord.diet);
 				dietRule(slave, rule);
 			} else {
@@ -1872,7 +1872,7 @@ globalThis.DefaultRules = function(slave, options) {
 			} else if ((slave.boobs >= 1600) && (slave.muscles > 5) && (slave.diet === "muscle building") && ((rule.muscles === null) || (rule.muscles.val < 5))) {
 				slave.diet = "healthy";
 				message(`${slave.slaveName}有巨大的胸部，但${he}已经拥有足够的背部肌肉来支撑它们，因此${he}被指派停止这么努力地锻炼。`, sourceRecord.diet);
-			} else if ((rule.dietGrowthSupport === 1) && ((slave.drugs === "breast injections") || (slave.drugs === "butt injections")) && (slave.weight <= 95)) {
+			} else if ((rule.dietGrowthSupport === 1) && ((slave.drugs === "breast injections") || (slave.drugs === "Butt injections")) && (slave.weight <= 95)) {
 				if (slave.diet !== "fattening") {
 					slave.diet = "fattening";
 					message(`${slave.slaveName}正在服用旨在扩张主要身体部位的药物，因此${he}被安排吃增肥饮食，尽可能为${his}的身体提供生长燃料。`, sourceRecord.diet);
@@ -2163,7 +2163,7 @@ globalThis.DefaultRules = function(slave, options) {
 				}
 			} else if (slave.accent === 4) {
 				if ((rule.speechRules === "accent elimination" || rule.speechRules === "permissive") && slave.rules.speech !== "language lessons") {
-					slave.rules.speech = "language lessons";
+					slave.rules.speech = "语言课程";
 					message(`由于 ${slave.slaveName} 不会说话，${his} 的言语规则已设为语言学习。`, sourceRecord.speechRules);
 				} else if (slave.rules.speech !== "language lessons" && slave.rules.speech !== "restrictive") {
 					slave.rules.speech = "restrictive";
@@ -2171,7 +2171,7 @@ globalThis.DefaultRules = function(slave, options) {
 				}
 			} else if (rule.speechRules === "accent elimination") {
 				if (slave.accent > 0) {
-					slave.rules.speech = "accent elimination";
+					slave.rules.speech = "口音消除";
 					message(`${slave.slaveName}的言语规则已设置为${rule.speechRules}。`, sourceRecord.speechRules);
 				} else {
 					slave.rules.speech = "restrictive";
@@ -2299,7 +2299,7 @@ globalThis.DefaultRules = function(slave, options) {
 					slave.toyHole = rule.toyHole;
 					message(`${slave.slaveName} 已被指示使用 ${his} ${rule.toyHole} 来取悦你。`, sourceRecord.toyHole);
 				} else if (slave.toyHole !== "all her holes") {
-					slave.toyHole = "all her holes";
+					slave.toyHole = "所有她的洞";
 					message(`${slave.slaveName}的洞偏好已默认设置为所有${his}洞。`, sourceRecord.toyHole);
 				}
 			} else if (rule.toyHole === "ass") {
@@ -2307,7 +2307,7 @@ globalThis.DefaultRules = function(slave, options) {
 					slave.toyHole = rule.toyHole;
 					message(`${slave.slaveName} 已被指示使用 ${his} ${rule.toyHole} 来取悦你。`, sourceRecord.toyHole);
 				} else if (slave.toyHole !== "all her holes") {
-					slave.toyHole = "all her holes";
+					slave.toyHole = "所有她的洞";
 					message(`${slave.slaveName}的洞偏好已默认设置为所有${his}洞。`, sourceRecord.toyHole);
 				}
 			} else if (rule.toyHole === "dick") {
@@ -2315,7 +2315,7 @@ globalThis.DefaultRules = function(slave, options) {
 					slave.toyHole = rule.toyHole;
 					message(`${slave.slaveName} 已被指示使用 ${his} ${rule.toyHole} 来取悦你。`, sourceRecord.toyHole);
 				} else if (slave.toyHole !== "all her holes") {
-					slave.toyHole = "all her holes";
+					slave.toyHole = "所有她的洞";
 					message(`${slave.slaveName}的洞偏好已默认设置为所有${his}洞。`, sourceRecord.toyHole);
 				}
 			} else {
@@ -2508,7 +2508,7 @@ globalThis.DefaultRules = function(slave, options) {
 				}
 			}
 			const lens = toSentence(lensDesc);
-			message(`${slave.slaveName}已被给予${hasBothEyes(slave) ? `contact lenses` : `a contact lens`} with ${lens}.`, [sourceRecord.iris, sourceRecord.pupil, sourceRecord.sclera]);
+			message(`${slave.slaveName}已被给予${hasBothEyes(slave) ? `contact lenses` : `a contact lens`}与@${lens}.`, [sourceRecord.iris, sourceRecord.pupil, sourceRecord.sclera]);
 		}
 	}
 
@@ -2572,7 +2572,7 @@ globalThis.DefaultRules = function(slave, options) {
 							if (style.value === rule.hStyle) {
 								if (slave.hLength > style.hLength) {
 									slave.hLength = style.hLength;
-									m += ` and shortened`;
+									m += ` 并缩短`;
 								}
 								break;
 							}
@@ -2962,8 +2962,8 @@ globalThis.DefaultRules = function(slave, options) {
 	 * @param {FC.RA.RuleSetters} rule
 	 */
 	function ProcessSmartPiercings(slave, rule) {
-		const hasSmartVibe = dildoVibeLevel(slave) > 1 || slave.dickAccessory === "smart bullet vibrator";
-		const smartThing = (slave.piercing.genitals.smart) ? "smart piercing" : "smart vibrator";
+		const hasSmartVibe = dildoVibeLevel(slave) > 1 || slave.dickAccessory === "Smart bullet vibrator";
+		const smartThing = (slave.piercing.genitals.smart) ? "smart piercing" : "智能振动器";
 		if (slave.piercing.genitals.smart || hasSmartVibe) {
 			if (rule.clitSetting !== undefined && rule.clitSetting !== null) {
 				let fetish = rule.clitSetting;
@@ -3111,11 +3111,11 @@ globalThis.DefaultRules = function(slave, options) {
 				cashX(forceNeg(V.modCost), "slaveMod", slave);
 				let m = `${slave.slaveName}'s `;
 				if (hasBothArms(slave)) {
-					m += `arms have`;
+					m += `手臂有`;
 				} else {
-					m += `arm has`;
+					m += `手臂有`;
 				}
-				message(`${m} been tattooed.`, sourceRecord.armsTat);
+				message(`${m} 被纹身。`, sourceRecord.armsTat);
 			}
 		}
 
@@ -3200,43 +3200,43 @@ globalThis.DefaultRules = function(slave, options) {
 		let right;
 
 		// Brand location needs to be split into a left and right
-		if (["ankles", "calves", "feet", "hands", "lower arms", "shoulders", "upper arms", "wrists", "cheeks", "ears", "buttocks", "breasts"].includes(rule.brandTarget)) {
+		if (["ankles", "calves", "feet", "hands", "小臂", "shoulders", "大臂", "wrists", "cheeks", "ears", "buttocks", "breasts"].includes(rule.brandTarget)) {
 			if (rule.brandTarget === "ankles") {
-				left = "left ankle";
-				right = "right ankle";
+				left = "左脚踝";
+				right = "右脚踝";
 			} else if (rule.brandTarget === "calves") {
-				left = "left calf";
-				right = "right calf";
+				left = "左小腿";
+				right = "右小腿";
 			} else if (rule.brandTarget === "feet") {
-				left = "left foot";
-				right = "right foot";
+				left = "左脚";
+				right = "右脚";
 			} else if (rule.brandTarget === "hands") {
-				left = "left hand";
-				right = "right hand";
+				left = "左手";
+				right = "右手";
 			} else if (rule.brandTarget === "lower arms") {
-				left = "left lower arm";
-				right = "right lower arm";
+				left = "左下臂";
+				right = "右下臂";
 			} else if (rule.brandTarget === "shoulders") {
-				left = "left shoulder";
-				right = "right shoulder";
+				left = "左肩";
+				right = "右肩";
 			} else if (rule.brandTarget === "upper arms") {
-				left = "left upper arm";
-				right = "right upper arm";
+				left = "左上臂";
+				right = "右上臂";
 			} else if (rule.brandTarget === "wrists") {
-				left = "left wrist";
-				right = "right wrist";
+				left = "左腕";
+				right = "右腕";
 			} else if (rule.brandTarget === "cheeks") {
-				left = "left cheek";
-				right = "right cheek";
+				left = "左脸颊";
+				right = "右脸颊";
 			} else if (rule.brandTarget === "ears") {
-				left = "left ear";
-				right = "right ear";
+				left = "左耳";
+				right = "右耳";
 			} else if (rule.brandTarget === "buttocks") {
-				left = "left buttock";
-				right = "right buttock";
+				left = "左臀部";
+				right = "右臀部";
 			} else if (rule.brandTarget === "breasts") {
-				left = "left breast";
-				right = "right breast";
+				left = "左胸";
+				right = "右胸";
 			}
 			if (rule.brandDesign !== brands[left] && rule.brandDesign !== brands[right]) {
 				brandPlace = "both";
@@ -3247,7 +3247,7 @@ globalThis.DefaultRules = function(slave, options) {
 			}
 
 			// Check for amputations:
-			if (["upper arms", "lower arms", "wrists", "hands"].includes(rule.brandTarget)) {
+			if (["大臂", "小臂", "wrists", "hands"].includes(rule.brandTarget)) {
 				// Arms
 				if (!hasAnyArms(slave)) {
 					brandPlace = "";
@@ -3295,12 +3295,12 @@ globalThis.DefaultRules = function(slave, options) {
 			// Brand location does NOT need to be split into a left and right, (and may or may not contain left OR right already.)
 		} else if (brands[rule.brandTarget] !== rule.brandDesign) {
 			if (
-				(!hasLeftArm(slave) && ["left upper arm", "left lower arm", "left wrist", "left hand"].includes(rule.brandTarget)) ||
-				(!hasRightArm(slave) && ["right upper arm", "right lower arm", "right wrist", "right hand"].includes(rule.brandTarget)) ||
-				(!hasLeftLeg(slave) && ["left thigh", "left calf", "left ankle", "left foot"].includes(rule.brandTarget)) ||
-				(!hasRightLeg(slave) && ["right thigh", "right calf", "right ankle", "right foot"].includes(rule.brandTarget)) ||
-				(slave.earShape === "none" && ["left ear"].includes(rule.brandTarget)) ||
-				(slave.earShape === "none" && ["right ear"].includes(rule.brandTarget))
+				(!hasLeftArm(slave) && ["左上臂", "左下臂", "左腕", "左手"].includes(rule.brandTarget)) ||
+				(!hasRightArm(slave) && ["右上臂", "右下臂", "右腕", "右手"].includes(rule.brandTarget)) ||
+				(!hasLeftLeg(slave) && ["左大腿", "左小腿", "左脚踝", "左脚"].includes(rule.brandTarget)) ||
+				(!hasRightLeg(slave) && ["右大腿", "右小腿", "右脚踝", "右脚"].includes(rule.brandTarget)) ||
+				(slave.earShape === "none" && ["左耳"].includes(rule.brandTarget)) ||
+				(slave.earShape === "none" && ["右耳"].includes(rule.brandTarget))
 			) {
 				brandPlace = "";
 			} else {
@@ -3322,7 +3322,7 @@ globalThis.DefaultRules = function(slave, options) {
 				App.Medicine.Modification.addBrand(slave, rule.brandTarget, rule.brandDesign);
 				m += `${rule.brandTarget}`;
 			}
-			message(`${m}，带着<span class="trust dec">恐惧</span>${slave.devotion < 18 ? `, <span class="devotion dec">regard,</span>` : ``} and <span class="health dec">health</span> consequences.`, sourceRecord.brandDesign);
+			message(`${m}，带着<span class="trust dec">恐惧</span>${slave.devotion < 18 ? `, <span class="虔诚度减少">regard,</span>` : ``} and <span class="health dec">health</span> consequences.`, sourceRecord.brandDesign);
 			if (slave.devotion < 18) {
 				slave.devotion -= 5;
 			}
@@ -3331,7 +3331,7 @@ globalThis.DefaultRules = function(slave, options) {
 			App.Medicine.Modification.addBrand(slave, left, rule.brandDesign);
 			App.Medicine.Modification.addBrand(slave, right, rule.brandDesign);
 			healthDamage(slave, 20);
-			message(`${slave.slaveName}的${rule.brandTarget}都被烙上了印记，<span class="trust dec">恐惧</span>${slave.devotion < 18 ? `, <span class="devotion dec">regard,</span>` : ``} and <span class="health dec">health</span> consequences.`, sourceRecord.brandDesign);
+			message(`${slave.slaveName}的${rule.brandTarget}都被烙上了印记，<span class="trust dec">恐惧</span>${slave.devotion < 18 ? `, <span class="虔诚度减少">regard,</span>` : ``} and <span class="health dec">health</span> consequences.`, sourceRecord.brandDesign);
 			if (slave.devotion < 18) {
 				slave.devotion -= 10;
 			}
@@ -3351,7 +3351,7 @@ globalThis.DefaultRules = function(slave, options) {
 			return;
 		}
 		slave.porn.feed = rule.pornFeed;
-		let yesNo = slave.porn.feed ? "are now" : "are no longer";
+		let yesNo = slave.porn.feed ? "are now" : "不再是";
 		if (slave.porn.feed === 0) {
 			slave.porn.spending = 0;
 		}
@@ -3408,14 +3408,14 @@ globalThis.DefaultRules = function(slave, options) {
 		for (i in removeTags) {
 			if (removeTags[i] !== null && removeTags[i] !== '' && slave.custom.label.includes(`[${removeTags[i]}]`)) {
 				slave.custom.label = slave.custom.label.replace(`[${removeTags[i]}]`, "");
-				message(`${slave.slaveName}'s tag [${removeTags[i]}] is removed.`, sourceRecord.removeLabel);
+				message(`${slave.slaveName}'s tag [${removeTags[i]}]已被移除。`, sourceRecord.removeLabel);
 			}
 		}
 
 		for (i in addTags) {
 			if (addTags[i] != null && addTags[i] !== '' && !slave.custom.label.includes(`[${addTags[i]}]`)) {
 				slave.custom.label = `${slave.custom.label}[${addTags[i]}]`;
-				message(`${slave.slaveName} has been tagged as ${addTags[i]}`, sourceRecord.label);
+				message(`${slave.slaveName} 被标记为 ${addTags[i]}`, sourceRecord.label);
 			}
 		}
 	}
@@ -3427,7 +3427,7 @@ globalThis.DefaultRules = function(slave, options) {
 	function ProcessReminder(slave, rule) {
 		// make sure there is a reminder
 		if (rule.createReminder != null && rule.createReminder !== '') {
-			App.Reminders.add(rule.createReminder, V.week + 1, "Rules Assistant", slave.ID); // for now reminders are always for the week the RA triggers, i.e. next week
+			App.Reminders.add(rule.createReminder, V.week + 1, "规则助手", slave.ID); // for now reminders are always for the week the RA triggers, i.e. next week
 		}
 	}
 
@@ -3487,14 +3487,14 @@ globalThis.DefaultRules = function(slave, options) {
 				}
 				slave.custom.aiPrompts.positiveRA = newPrompts.toString();
 				// toString is used partially as a lazy solution and as a way to differentiate prompts added by rules assistant
-				message(`${slave.slaveName} has had positive prompts ${override}`, sourceRecord.positivePrompt);
+				message(`${slave.slaveName} 已获得 ${override} 正面提示`, sourceRecord.positivePrompt);
 			} else if (promptField === "negative" && rule.negativePrompt) {
 				if (!slave.custom.aiPrompts) {
 					slave.custom.aiPrompts = new App.Entity.SlaveCustomAIPrompts();
 				}
 				slave.custom.aiPrompts.negativeRA = newPrompts.toString();
 				// toString is used partially as a lazy solution and as a way to differentiate prompts added by rules assistant
-				message(`${slave.slaveName} has had negative prompts ${override}`, sourceRecord.negativePrompt);
+				message(`${slave.slaveName} 已获得 ${override} 负面提示`, sourceRecord.negativePrompt);
 			}
 		}
 
@@ -3508,7 +3508,7 @@ globalThis.DefaultRules = function(slave, options) {
 		if (rule.posePrompt != null && rule.posePrompt !== '') {
 			if (slave.custom.aiPrompts.pose !== rule.posePrompt) {
 				slave.custom.aiPrompts.pose = rule.posePrompt;
-				message(`${slave.slaveName} has had ${his} posture set.`, sourceRecord.posePrompt);
+				message(`${slave.slaveName} 已设置 ${his} 姿势`, sourceRecord.posePrompt);
 			}
 		}
 
@@ -3516,7 +3516,7 @@ globalThis.DefaultRules = function(slave, options) {
 		if (rule.expressionPositivePrompt != null && rule.expressionPositivePrompt !== '') {
 			if (slave.custom.aiPrompts.expressionPositive !== rule.expressionPositivePrompt) {
 				slave.custom.aiPrompts.expressionPositive = rule.expressionPositivePrompt;
-				message(`${slave.slaveName} has had ${his} positive expression prompt set.`, sourceRecord.expressionPositivePromptPrompt);
+				message(`${slave.slaveName} 已设置 ${his} 正面表情提示词。`, sourceRecord.expressionPositivePromptPrompt);
 			}
 		}
 
@@ -3524,7 +3524,7 @@ globalThis.DefaultRules = function(slave, options) {
 		if (rule.expressionNegativePrompt != null && rule.expressionNegativePrompt !== '') {
 			if (slave.custom.aiPrompts.expressionNegative !== rule.expressionNegativePrompt) {
 				slave.custom.aiPrompts.expressionNegative = rule.expressionNegativePrompt;
-				message(`${slave.slaveName} has had ${his} negative expression prompt set.`, sourceRecord.expressionNegativePromptPrompt);
+				message(`${slave.slaveName} 已设置 ${his} 负面表情提示词。`, sourceRecord.expressionNegativePromptPrompt);
 			}
 		}
 
@@ -3554,7 +3554,7 @@ globalThis.DefaultRules = function(slave, options) {
 					slave.custom.aiPrompts = new App.Entity.SlaveCustomAIPrompts();
 				}
 				slave.custom.aiPrompts.facePromptRA = newPrompts.toString();
-				message(`${slave.slaveName} has had face prompts ${override}`, sourceRecord.facePrompt);
+				message(`${slave.slaveName} 已设置 ${override} 面部提示`, sourceRecord.facePrompt);
 			}
 		}
 
@@ -3583,7 +3583,7 @@ globalThis.DefaultRules = function(slave, options) {
 				c.aiPose.name = rule.openPoseName;
 			} else {
 				if (rule.openPoseName === '') {
-					message(`${slave.slaveName} has NOT been posed with OpenPose ("Resource is missing").`, sourceRecord.openPoseName);
+					message(`${slave.slaveName} 没有使用 OpenPose 进行姿势生成 ("资源缺失")。`, sourceRecord.openPoseName);
 					c.aiPose = null;
 				} else {
 					let success;
@@ -3613,7 +3613,7 @@ globalThis.DefaultRules = function(slave, options) {
 				message(`${slave.slaveName} 不会自动生成新图像`, sourceRecord.aiAutoRegenExclude);
 			} else {
 				slave.custom.aiAutoRegenExclude = 0;
-				message(`${slave.slaveName} will have new images auto generated`, sourceRecord.aiAutoRegenExclude);
+				message(`${slave.slaveName} 将自动生成新图像`, sourceRecord.aiAutoRegenExclude);
 			}
 		}
 	}

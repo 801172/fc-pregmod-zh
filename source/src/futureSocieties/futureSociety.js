@@ -277,7 +277,7 @@ globalThis.FutureSocieties = (function() {
 		const arcology = V.arcologies[0];
 		const FSDecoration = `${FS}Decoration`;
 		const FSSMR = `${FS}SMR`;
-		let FSLaw = `${FS}Law`;
+		let FSLaw = `${FS}法律`;
 		if (arcology[FS] === undefined) {
 			// eslint-disable-next-line no-console
 			console.log(`错误：FS 引用错误，$arcologies[0].${FS} 未定义`);
@@ -477,7 +477,7 @@ globalThis.FutureSocieties = (function() {
 		} else if (!Number.isFinite(V.arcologies[0][activeFS])) {
 			if (FutureSocieties.isActive(activeFS)) {
 				// eslint-disable-next-line no-console
-				console.error(`Error: $arcologies[0].${activeFS} is ${V.arcologies[0][activeFS]}`);
+				console.error(`错误：$arcologies[0].${activeFS} is ${V.arcologies[0][activeFS]}`);
 			}
 			facility.decoration = "standard";
 		}
@@ -559,15 +559,15 @@ globalThis.FutureSocieties = (function() {
 		const arcSupportTexts = (fs, arc) => {
 			switch (fs) {
 				case "FSSupremacist": return [
-					`${arc.name} believes implicitly in ${arc.FSSupremacistRace} superiority.`,
-					`${arc.name} agrees strongly with ${arc.FSSupremacistRace} superiority.`,
-					`${arc.name} is sympathetic to ${arc.FSSupremacistRace} superiority.`,
-					`${arc.name} is unconvinced of ${arc.FSSupremacistRace} superiority.`
+					`${arc.name} 无条件相信 ${arc.FSSupremacistRace} 优势。`,
+					`${arc.name}强烈赞同${arc.FSSupremacistRace} superiority.`,
+					`${arc.name}对...表示同情${arc.FSSupremacistRace} superiority.`,
+					`${arc.name}对...持怀疑态度${arc.FSSupremacistRace} superiority.`
 				];
 				case "FSSubjugationist": return [
-					`${arc.name} believes implicitly in the inferiority of ${arc.FSSubjugationistRace} people.`,
-					`${arc.name} agrees strongly with the inferiority of ${arc.FSSubjugationistRace} people.`,
-					`${arc.name} is sympathetic to the inferiority of ${arc.FSSubjugationistRace} people.`,
+					`${arc.name}坚信${arc.FSSubjugationistRace}人种低劣。`,
+					`${arc.name}强烈认同${arc.FSSubjugationistRace}人种低劣。`,
+					`${arc.name} is sympathetic to the inferiority of ${arc.FSSubjugationistRace}人。`,
 					`${arc.name} is unconvinced of the inferiority of ${arc.FSSubjugationistRace} people.`
 				];
 				case "FSRepopulationFocus": return [
@@ -626,9 +626,9 @@ globalThis.FutureSocieties = (function() {
 					`${arc.name} 对植入物不好看的说法不以为然。`
 				];
 				case "FSTransformationFetishist": return [
-					`${arc.name} passionately fetishizes implants.`,
-					`${arc.name} strongly fetishizes implants.`,
-					`${arc.name} fetishizes implants.`,
+					`${arc.name} 强烈迷恋植入物。`,
+					`${arc.name} 强烈迷恋植入物。`,
+					`${arc.name} 迷恋植入物。`,
 					`${arc.name} 开始对植入物产生迷恋。`
 				];
 				case "FSMaturityPreferentialist": return [
@@ -768,7 +768,7 @@ globalThis.FutureSocieties = (function() {
 	 * @returns {boolean}
 	 */
 	function researchAvailable(fs, arcology) {
-		return (arcology ?? V.arcologies[0])[`FS${fs}Research`] === 1;
+		return (arcology ?? V.arcologies[0])[`FS${fs}研究`] === 1;
 	}
 
 	/**

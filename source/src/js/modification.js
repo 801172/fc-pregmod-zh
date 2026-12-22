@@ -208,19 +208,19 @@ App.Medicine.Modification.removeScar = function(slave, location, design) {
  * @param {number} [weight]
  */
 App.Medicine.Modification.addScourged = function(slave, weight) {
-	let scarArray = ["left breast", "right breast", "back", "lower back", "left buttock", "right buttock"];
+	let scarArray = ["左胸", "右胸", "back", "下背部", "左臀部", "右臀部"];
 	// Whip
 	if (getLeftArmID(slave) === 1) {
-		scarArray.push("left upper arm");
+		scarArray.push("左上臂");
 	}
 	if (getRightArmID(slave) === 1) {
-		scarArray.push("right upper arm");
+		scarArray.push("右上臂");
 	}
 	if (getLeftLegID(slave) === 1) {
-		scarArray.push("left thigh");
+		scarArray.push("左大腿");
 	}
 	if (getRightLegID(slave) === 1) {
-		scarArray.push("right thigh");
+		scarArray.push("右大腿");
 	}
 
 	for (let i = 0; i < scarArray.length; i++) {
@@ -229,16 +229,16 @@ App.Medicine.Modification.addScourged = function(slave, weight) {
 	// Manacles
 	scarArray = [];
 	if (getLeftArmID(slave) === 1) {
-		scarArray.push("left wrist");
+		scarArray.push("左腕");
 	}
 	if (getRightArmID(slave) === 1) {
-		scarArray.push("right wrist");
+		scarArray.push("右腕");
 	}
 	if (getLeftLegID(slave) === 1) {
-		scarArray.push("left ankle");
+		scarArray.push("左脚踝");
 	}
 	if (getRightLegID(slave) === 1) {
-		scarArray.push("right ankle");
+		scarArray.push("右脚踝");
 	}
 	for (let i = 0; i < scarArray.length; i++) {
 		App.Medicine.Modification.addScar(slave, scarArray[i], "chain", weight);
@@ -259,39 +259,39 @@ App.Medicine.Modification.addBulkScars = function(slave, location, type, weight)
 
 	/* Top left */
 	if (["full", "left", "upper"].includes(location)) {
-		scarArray.push("left breast");
+		scarArray.push("左胸");
 		if (getLeftArmID(slave) === 1) {
-			scarArray.push("left upper arm", "left lower arm", "left hand");
+			scarArray.push("左上臂", "左下臂", "左手");
 		}
 	}
 
 	/* Top right */
 	if (["full", "right", "upper"].includes(location)) {
-		scarArray.push("right breast");
+		scarArray.push("右胸");
 		if (getRightArmID(slave) === 1) {
-			scarArray.push("right upper arm", "right lower arm", "right hand");
+			scarArray.push("右上臂", "右下臂", "右手");
 		}
 	}
 
 	/* Lower left */
 	if (["full", "left", "lower"].includes(location)) {
-		scarArray.push("left buttock");
+		scarArray.push("左臀部");
 		if (getLeftLegID(slave) === 1) {
-			scarArray.push("left thigh", "left calf", "left foot");
+			scarArray.push("左大腿", "左小腿", "左脚");
 		}
 	}
 
 	/* Lower Right */
 	if (["full", "lower", "right"].includes(location)) {
-		scarArray.push("right buttock");
+		scarArray.push("右臀部");
 		if (getRightLegID(slave) === 1) {
-			scarArray.push("right thigh", "right calf", "right foot");
+			scarArray.push("右大腿", "右小腿", "右脚");
 		}
 	}
 
 	/* Extra */
 	if (["full", "upper"].includes(location)) {
-		scarArray.push("back", "lower back");
+		scarArray.push("back", "下背部");
 	}
 
 	for (let i = 0; i < scarArray.length; i++) {
@@ -433,7 +433,7 @@ App.Medicine.Modification.setPiercing = function(slave, location, weight) {
 	}
 
 	if (slave.genes === "XY" && slave.attrXY <= 35 && ["ear", "eyebrow", "lips", "navel", "nose"].includes(location)) {
-		r.push(`${His} girly new`);
+		r.push(`${His} 娇小女孩新`);
 		switch (location) {
 			case "ear":
 				r.push(`穿耳孔应该能帮助 ${him} 一点，解决 ${his} 关于 ${his} 作为可被强奸奴隶女孩的自我形象问题。`);
@@ -482,26 +482,26 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 	if (location === "vagina" && design === "lewd crest") {
 		if (canSee(slave)) {
 			if (slave.fetish === "pregnancy") {
-				r.push(`${He} smiles, pleased at the attention ${his} womb is getting.`);
+				r.push(`${He} 微笑着，对 ${his} 的子宫受到的关注感到满意。`);
 			} else if (slave.fetish === Fetish.SUBMISSIVE) {
-				r.push(`${He} flushes, understanding that ${he} 已被标记为放荡。`);
+				r.push(`${He} 冲洗，明白 ${he} 已被标记为放荡。`);
 			} else if (slave.fetish === "humiliation") {
-				r.push(`${He} smiles, pleased that ${he}'s been marked erotic.`);
+				r.push(`${He} 微笑着，对 ${he} 被标记为性感感到满意。`);
 			} else if (slave.devotion > 50) {
-				r.push(`${He} 微笑着，对你给予⟦0⟧的关注感到满意。 ${his} 身体。`);
-				r.push(Spoken(slave, `"Thank you, ${Master},"`));
+				r.push(`${He} 微笑着，对你给予的关注感到满意。 ${his} 身体。`);
+				r.push(Spoken(slave, `"谢谢您，${Master}，"`));
 				r.push(`${he} ${say}s devotedly.`);
 				r.push(Spoken(slave, `"我爱你，我会用我的身体尽我所能地服侍你。"`));
 			} else if (slave.devotion > 20) {
 				r.push(`${He} 凝视着，既赞叹于精巧的设计，又意识到 ${his} 腹部已被永久纹身。`);
-				r.push(Spoken(slave, `"Thank you, ${Master},"`));
+				r.push(Spoken(slave, `"谢谢您，${Master}，"`));
 				r.push(`${he} ${say}s，借礼节来掩饰。`);
-				r.push(Spoken(slave, `"Um, d-does this mean I'm even more of a, um, s-slut now?"`));
+				r.push(Spoken(slave, `"呃，这、这意味着我现在更、更像一个，呃，荡妇吗？"`));
 				r.push(`${he} 犹豫地问，听起来不太热情。`);
 			} else if (slave.trust < -20) {
-				r.push(`${He} 凝视着，神情悲伤，因为明白了永久展示……的意义 ${his} status as lewd slut sinks in. After a short pause ${he} remembers ${his} duties and stammers,`);
-				r.push(Spoken(slave, `"T-thank you, ${Master}."`));
-				r.push(`After a while longer ${he} turns ${his} 头撇向一边，显然不想深究如何 ${his} 身体正被烙上印记，以吸引性方面的注意。`);
+				r.push(`${He} 凝视着，神情悲伤，因为明白了永久展示……的意义 ${his} 状态作为荡妇沉入。短暂停顿后 ${he} 记得 ${his}职责和结巴，`);
+				r.push(Spoken(slave, `"谢、谢谢您，${Master}。"`));
+				r.push(`过了一段时间 ${he} turns ${his} 头撇向一边，显然不想深究如何 ${his} 身体正被烙上印记，以吸引性方面的注意。`);
 			} else {
 				r.push(`${He} 惊恐万分地盯着如今装饰着……的淫秽纹章 ${his} lower belly.`);
 			}
@@ -511,107 +511,107 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 		if (canSee(slave) && canTalk(slave)) {
 			const anus = (function(s) {
 				if (s.anus > 3) {
-					return "anal gape";
+					return "肛门张开";
 				} else if (s.anus === 3) {
-					return "relaxed asspussy";
+					return "松弛的屁股";
 				} else if (s.anus === 2) {
-					return "soft butthole";
+					return "柔软的肛门";
 				} else {
-					return "tight butthole";
+					return "紧致的肛门";
 				}
 			})(slave);
 
 			if (design === "bleached") {
-				r.push(`${He} knew ${he} was getting ${his} ass bleached, of course. The stinging sensation was hard to miss. Even so, ${he} cranes ${his} 尽可能快地扭过头去看 ${his} ${anus} in the mirror.`);
+				r.push(`${He} knew ${he}开始变得 ${his}屁股被漂白了，当然。刺痛感很难忽视。即使如此， ${he}在镜子里 ${his} 尽可能快地扭过头去看 ${his} ${anus}在镜子里。`);
 			} else {
-				r.push(`${He} knew ${he} was getting ${his} asshole tattooed, of course. ${He} cranes ${his} 尽可能快地扭过头去看 ${his} ${anus} in the mirror.`);
+				r.push(`${He} knew ${he} was getting ${his}当然，屁股上纹了身。 ${He} cranes ${his} 尽可能快地扭过头去看 ${his} ${anus} in the mirror.`);
 				if (slave.butt > 5) {
-					r.push(`${His} 巨大的臀部仍被撑开器撑开着，那撑开器是为了让纹身执行器能够接触到 ${his} most intimate area, giving ${him} a good view.`);
+					r.push(`${His} 巨大的臀部仍被撑开器撑开着，那撑开器是为了让纹身执行器能够接触到 ${his}最私密的部位，给予 ${him} 一个不错的景色。`);
 				}
 			}
 			if (slave.fetishKnown && slave.fetish === "buttslut") {
 				switch (design) {
 					case "bleached":
-						r.push(`${He} giggles at ${his} 皱褶的操穴干净、可操的外观，然后开始收缩挤压 ${his} sphincter muscles experimentally.`);
-						r.push(Spoken(slave, `"Thank you, ${Master},"`));
-						r.push(`${he} gasps, flushing.`);
+						r.push(`${He} 对 ${his} 皱褶的操穴干净、可操的外观，然后开始收缩挤压 ${his} 的括约肌进行实验性地尝试。`);
+						r.push(Spoken(slave, `"谢谢您，${Master}，"`));
+						r.push(`${he} 吸气，脸红。`);
 						break;
 					case "flowers":
 					case "tribal patterns":
 						r.push(`${He} 惊叹于美丽的设计，然后突然哭了起来。`);
 						r.push(Spoken(slave, `"谢、谢谢你，${Master}，"`));
-						r.push(`${he} blubbers.`);
+						r.push(`${he} 呜咽起来。`);
 						r.push(Spoken(slave, `"我是个…是个肛门妓女。"`));
 						break;
 					case "advertisements":
-						r.push(`${He} stares, ${his} mouth working as ${he} spells out`);
+						r.push(`${He} 盯着看，${his} 的嘴动着，${he} 拼出`);
 						if (slave.vagina > -1) {
-							r.push(`'Fucktoy's Favorite Fuckhole.' ${He} smiles naughtily.`);
-							r.push(Spoken(slave, `"${Master}, it sure is,"`));
-						} else {
-							r.push(`'Spit First.' ${He} smiles naughtily.`);
-							r.push(Spoken(slave, `"${Master}, that works for me. Lube's good too. Or, um, dry's fine too,"`));
-						}
-						r.push(`${he} giggles.`);
-						break;
-					case "rude words":
-						r.push(`${He} stares, ${his} mouth working as ${he} spells out`);
-						if (slave.vagina > -1) {
-							r.push(`'Fucktoy's Favorite Fuckhole.' ${He} smiles naughtily.`);
+							r.push(`'Fucktoy的最爱Fuckhole。' ${He}狡黠地微笑。`);
 							r.push(Spoken(slave, `"${Master}，确实如此，"`));
 						} else {
-							r.push(`'Sissy Slut's Sodomy Slit.' ${He} smiles naughtily.`);
+							r.push(`'先吐一口。' ${He}狡黠地微笑。`);
+							r.push(Spoken(slave, `"${Master}，那对我来说正合适。润滑剂也不错。或者，呃，干的也可以，"`));
+						}
+						r.push(`${he} 咯咯笑。`);
+						break;
+					case "rude words":
+						r.push(`${He} 盯着看，${his} 的嘴动着，${he} 拼出`);
+						if (slave.vagina > -1) {
+							r.push(`'Fucktoy的最爱Fuckhole。' ${He}狡黠地微笑。`);
+							r.push(Spoken(slave, `"${Master}，确实如此，"`));
+						} else {
+							r.push(`'Sissy Slut的肛门裂缝。' ${He}狡黠地微笑。`);
 							r.push(Spoken(slave, `"${Master}, 我最喜欢你操我淫荡的后穴了,"`));
 						}
 						r.push(`${he} giggles.`);
 						break;
 					case "sacrilege":
-						r.push(`${He} stares, ${his} mouth working as ${he} 读着周围一圈阿拉米语的亵渎铭文 ${his} hole. Getting it, ${he} smiles naughtily.`);
-						r.push(Spoken(slave, `"${Master}, I'm a horrible little butthole succubus. Please, ${Master}, feed me. I need cum in my ass to survive."`));
+						r.push(`${He} 盯着，${his}嘴巴正在作为 ${he} 读着周围一圈阿拉米语的亵渎铭文 ${his} 洞。拿到它， ${he} 微笑狡黠地。`);
+						r.push(Spoken(slave, `"${Master}，我是个糟糕的小屁股恶魔。请，${Master}，喂我吧。我需要精液注入我的屁股才能生存。"`));
 						break;
 					case "sacrament":
-						r.push(`${He} stares, ${his} mouth working as ${he} reads the ring of Aramaic around ${his} hole. Getting it, ${he} smiles beatifically.`);
+						r.push(`${He} 盯着看，${his} 的嘴动着，${he} 读出 ${his} 孔洞周围环绕的阿拉姆文。明白了之后，${he} 露出极乐般的微笑。`);
 						r.push(Spoken(slave, `"${Master}, 我一直都知道肛交是一种圣礼。"`));
 						break;
 					case "degradation":
-						r.push(`${He} stares, ${his} mouth working as ${he} spells out '${getWrittenTitle(slave)} Made Me An Anal Slut.' ${He} smiles naughtily.`);
-						r.push(Spoken(slave, `"Oh ${Master}, you did,"`));
-						r.push(`${he} ${say}s gratefully.`);
-						r.push(Spoken(slave, `"And I love you for it."`));
+						r.push(`${He}盯着，${his}的嘴动着，${he}念出'${getWrittenTitle(slave)}让我成了一个肛门妓女。' ${He}狡黠地笑了。`);
+						r.push(Spoken(slave, `"哦，${Master}，你确实做到了。"`));
+						r.push(`${he} ${say} 感激地。`);
+						r.push(Spoken(slave, `"而且我为你感到骄傲。"`));
 						break;
 					case "counting":
 						r.push(`${He} 盯着看，意识到这些标记表示的是多少次 ${he}'s been sodomized.`);
 						r.push(Spoken(slave, `"${Master}, 谢谢你，还有，还有，我希望我以后得经常回到这里来,"`));
 						r.push(`${he} ${say}s.`);
-						r.push(Spoken(slave, `"Um, because I have to have that updated. Because I'm being fucked in the butt a lot,"`));
+						r.push(Spoken(slave, `"呃，因为我需要更新一下。因为我最近经常被肛交。"`));
 						r.push(`${he} 补充道，想要完全说清楚。`);
 						break;
 					case "bovine patterns":
-						r.push(`${He} stares at ${his} new cow's anus. Finally, ${he} 专注于像这样被永久改造所带来的好处。`);
+						r.push(`${He} 盯着 ${his} 新牛的肛门。终于， ${he} 专注于像这样被永久改造所带来的好处。`);
 						r.push(Spoken(slave, `"${Master}, 我希望这意味着我得经常被从屁股灌食,"`));
 						r.push(`${he} ${say}说道，指的是挤奶系统的肛门喂食器。`);
 						break;
 					case "possessive":
-						r.push(`${He} 盯着看，意识到环绕⟦0⟧的数字圈 ${his} anus give the date ${he} was enslaved by you.`);
+						r.push(`${He} 盯着看，意识到环绕的数字圈 ${his} 肛门给出日期 ${he} 被你奴役了。`);
 						r.push(Spoken(slave, `"那场约会的最佳地点，${Master}，"`));
 						r.push(`${he} ${say}s.`);
 						r.push(Spoken(slave, `"现在当个屁股奴隶就是我的生活。"`));
 						break;
 					case "paternalist":
-						r.push(`${He} stares, ${his} mouth working as ${he} spells out '${getWrittenTitle(slave)}帮助我爱上了肛交。'`);
+						r.push(`${He} stares, ${his} mouth working as ${he} 拼写出 '${getWrittenTitle(slave)}帮助我爱上了肛交。'`);
 						r.push(Spoken(slave, `"哦 ${Master}，你做到了，"`));
-						r.push(`${he} coos.`);
+						r.push(`${he} 呢喃道。`);
 						r.push(Spoken(slave, `"你做到了！非常感谢你帮助我成为我一直注定要成为的肛交妓女！"`));
 						break;
 					default:
-						r.push(`${He} smiles, pleased at the attention ${his} ${anus} is getting.`);
+						r.push(`${He} 微笑着，对 ${his} ${anus} 受到的关注感到满意。`);
 				}
 			} else if (slave.devotion > 50) {
 				switch (design) {
 					case "bleached":
-						r.push(`${He} 倒吸一口气，因为⟦0⟧周围皱巴巴的皮肤贴得如此之近 ${his} anal opening matches the rest of ${his} ${slave.skin} 身体。`);
-						r.push(Spoken(slave, `"Oh, it's so beautiful! Thank you, ${Master}, thank you,"`));
-						r.push(`${he} exclaims lovingly.`);
+						r.push(`${He} 倒吸一口气，因为周围皱巴巴的皮肤贴得如此之近 ${his} 的肛门开口与其余部分匹配${his} ${slave.skin} 身体。`);
+						r.push(Spoken(slave, `"哦，太美了！谢谢你，${Master}，谢谢你，"`));
+						r.push(`${he}充满爱意地喊道。`);
 						break;
 					case "flowers":
 					case "tribal patterns":
@@ -628,25 +628,25 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 					case "sacrament":
 					case "sacrilege":
 						r.push(`${He} stares, ${his} mouth working as ${he} 逐字读出纹在周围一圈的文字 ${his} 混蛋。`);
-						r.push(Spoken(slave, `"Thank you, ${Master},"`));
+						r.push(Spoken(slave, `"谢谢您，${Master}，"`));
 						r.push(`${he} ${say}s devotedly.`);
 						r.push(Spoken(slave, `"我爱你，我会尽我所能用我的屁眼侍奉你。"`));
 						break;
 					default:
-						r.push(`${He} 微笑着，对你给予⟦0⟧的关注感到满意。 ${his} 身体。`);
-						r.push(Spoken(slave, `"Thank you, ${Master},"`));
+						r.push(`${He} 微笑着，对你给予的关注感到满意。 ${his} 身体。`);
+						r.push(Spoken(slave, `"谢谢您，${Master}，"`));
 						r.push(`${he} ${say}s devotedly.`);
 						r.push(Spoken(slave, `"我爱你，我会尽我所能用我的屁眼侍奉你。"`));
 				}
 			} else if (slave.sexualFlaw === "hates anal") {
-				r.push(`${He} stares,`);
+				r.push(`${He} 盯着,`);
 				switch (design) {
 					case "bleached":
-						r.push(`horrified, and then shudders convulsively, but can't look away.`);
+						r.push(`惊恐万分，随后痉挛般地颤抖，但无法移开视线。`);
 						break;
 					case "flowers":
 					case "tribal patterns":
-						r.push(`在着迷于精巧设计与对拥有的恐惧之间左右为难 ${his} anus permanently tattooed.`);
+						r.push(`在着迷于精巧设计与对拥有的恐惧之间左右为难 ${his} 肛门上永久纹有纹身。`);
 						break;
 					case "advertisements":
 					case "degradation":
@@ -658,17 +658,17 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 						r.push(`${his} mouth working as ${he} 逐字读出纹在周围一圈的文字 ${his} 混蛋。 ${He} 当其中的含义逐渐渗入心底时，哭了起来。`);
 						break;
 					default:
-						r.push(`lower lip quivering.`);
+						r.push(`下唇颤抖。`);
 				}
 				r.push(`${He} 讨厌被肛交，并且知道这意味着以后还有很多等着 ${him}.`);
 				r.push(Spoken(slave, `"${Master}, p-please,"`));
-				r.push(`${he} moans halfheartedly.`);
+				r.push(`${he} 有气无力地呻吟着。`);
 				r.push(Spoken(slave, `"我、我受不了被肛交。"`));
 			} else if (slave.devotion > 20) {
 				r.push(`${He} stares,`);
 				switch (design) {
 					case "bleached":
-						r.push(`fascinated. ${He} 似乎不知道该如何看待这件事。`);
+						r.push(`着迷。${He} 似乎不知道该如何看待这件事。`);
 						break;
 					case "flowers":
 					case "tribal patterns":
@@ -681,14 +681,14 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 					case "rude words":
 					case "sacrament":
 					case "sacrilege":
-						r.push(`${his} mouth working as ${he} 逐字读出纹在周围一圈的文字 ${his} 混蛋。 ${He} 当它们刺入时，微微颤抖，并且 ${he} internalizes what they say about ${him} and ${his} 混蛋。`);
+						r.push(`${his} mouth working as ${he} 逐字读出纹在周围一圈的文字 ${his} 混蛋。 ${He} 当它们刺入时，微微颤抖，并且 ${he} 内心接受了他们对 ${him} and ${his} 混蛋。`);
 						break;
 					default:
-						r.push(`realizing that ${his} anus has been permanently tattooed. It's yet another proof that ${he}'s permanently a sex slave, and ${his} anus is for fucking.`);
+						r.push(`意识到${his}的肛门已被永久纹身。这再次证明${he}永久是性奴隶，而${his}的肛门就是用来操的。`);
 				}
-				r.push(Spoken(slave, `"Thank you, ${Master},"`));
+				r.push(Spoken(slave, `"谢谢您，${Master}，"`));
 				r.push(`${he} ${say}s，借礼节来掩饰。`);
-				r.push(Spoken(slave, `"Um, d-does this mean I'm going to be more of a, um, b-buttslut?"`));
+				r.push(Spoken(slave, `"呃，这、这意味着我以后会更、更、像个、呃、屁股 slut 吗？"`));
 				r.push(`${he} 犹豫地问，听起来不太热情。`);
 			} else if (slave.trust < -20) {
 				r.push(`${He} stares,`);
@@ -698,7 +698,7 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 						break;
 					case "flowers":
 					case "tribal patterns":
-						r.push(`难以接受这样一个事实：其中一处 ${his} most intimate areas has been tattooed. Beautifully tattooed, but still."`);
+						r.push(`难以接受这样一个事实：其中一处 ${his} 最私密的部位都纹了身。漂亮地纹了身，但依然。"`);
 						break;
 					case "advertisements":
 					case "degradation":
@@ -707,7 +707,7 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 					case "rude words":
 					case "sacrament":
 					case "sacrilege":
-						r.push(`${his} mouth working as ${he} 逐字读出纹在周围一圈的文字 ${his} 混蛋。 ${He} shudders as ${he} does ${his} best to conceal ${his} 对于如此永久地展示 ${his} status as an anal slave.`);
+						r.push(`${his} mouth working as ${he} 逐字读出纹在周围一圈的文字 ${his} 混蛋。 ${He} 抖动着 ${he} does ${his} best to conceal ${his} 对于如此永久地展示 ${his} 被视为肛门奴隶的地位。`);
 						break;
 					default:
 						r.push(`神情悲伤，因为意识到永久展示 ${his} 身为肛奴的身份渐渐深入人心。`);
@@ -718,70 +718,70 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 			} else {
 				switch (design) {
 					case "bleached":
-						r.push(`${His} face darkens as ${he} sees ${his} 皱褶操洞那干净、可操的外观。`);
+						r.push(`${His} 面色变得阴沉，${he} sees ${his} 皱褶操洞那干净、可操的外观。`);
 						r.push(Spoken(slave, `"你他妈敢肛我试试！"`));
 						r.push(`${he} 脱口而出。`);
 						break;
 					case "flowers":
 					case "tribal patterns":
-						r.push(`${He}'一时被这漂亮的设计惊到，但随后 ${his} face darkens.`);
-						r.push(Spoken(slave, `"That's permanent!"`));
+						r.push(`${He}'一时被这漂亮的设计惊到，但随后 ${his}脸色变暗了。`);
+						r.push(Spoken(slave, `"这是永久的！"`));
 						r.push(`${he} 脱口而出。`);
 						r.push(Spoken(slave, `"我的屁眼这辈子都会是那个样子了！"`));
 						break;
 					case "advertisements":
-						r.push(`${He} stares, ${his} mouth working as ${he} spells out`);
+						r.push(`${He} 盯着看，${his} 的嘴动着，${he} 拼出`);
 						if (slave.vagina > -1) {
-							r.push(`'Second Pussy.' ${His} face darkens.`);
+							r.push(`'第二个婊子。'${His} 面色阴沉。`);
 							r.push(Spoken(slave, `"No it's not,"`));
 							r.push(`${he} 脱口而出。`);
 							r.push(Spoken(slave, `"Anal is dirty."`));
 						} else {
-							r.push(`'Spit First.' ${His} face darkens.`);
+							r.push(`'先吐出来。' ${His} 的脸色变暗了。`);
 							r.push(Spoken(slave, `"Gross,"`));
 							r.push(`${he} 脱口而出。`);
-							r.push(Spoken(slave, `"Gross and wrong!"`));
+							r.push(Spoken(slave, `"肮脏且错误！"`));
 						}
 						break;
 					case "rude words":
-						r.push(`${He} stares, ${his} mouth working as ${he} spells out`);
+						r.push(`${He} 盯着看，${his} 的嘴动着，${he} 拼出`);
 						if (slave.vagina > -1) {
-							r.push(`'Fucktoy's Favorite Fuckhole.' ${His} face darkens.`);
+							r.push(`'玩物最喜欢被操的洞。'${His} 面色阴沉。`);
 							r.push(Spoken(slave, `"No it's not,"`));
 							r.push(`${he} 脱口而出。`);
-							r.push(Spoken(slave, `"It's my ass!"`));
+							r.push(Spoken(slave, `"这是我的屁股！"`));
 						} else {
-							r.push(`'Sissy Slut's Sodomy Slit.' ${His} face darkens.`);
+							r.push(`'娘娘腔妓女的肛门裂口。'${His} 面色阴沉。`);
 							r.push(Spoken(slave, `"No it's not,"`));
 							r.push(`${he} 脱口而出。`);
-							r.push(Spoken(slave, `"I'm not a sissy! Or a slut! And it's not a slit!"`));
+							r.push(Spoken(slave, `"我可不是娘娘腔！也不是妓女！而且那不是裂口！"`));
 							r.push(`那些还不好说，不过它们当然都是可以改变的。`);
 						}
 						break;
 					case "sacrament":
 					case "sacrilege":
-						r.push(`${He} stares, ${his} mouth working as ${he} reads the ring of Aramaic around ${his} hole. ${He} doesn't understand it, but ${he}'对周围被永久刻上东西感到不满 ${his} 臀部。`);
+						r.push(`${He} stares, ${his} mouth working as ${he}读着围绕着${his}洞的阿拉米语环。${He}不懂它，但${he}'对周围被永久刻上东西感到不满 ${his} 臀部。`);
 						break;
 					case "degradation":
-						r.push(`${He} stares, ${his} mouth working as ${he} spells out '${getWrittenTitle(slave)} Made Me An Anal Slut.' ${His} face darkens.`);
-						r.push(Spoken(slave, `"No I'm not,"`));
-						r.push(`${he} bursts out. That remains to be seen.`);
+						r.push(`${He} 盯着看，${his} 嘴巴动着，${he} 说出 '${getWrittenTitle(slave)}让我成了一个肛门妓女。${His} 面色阴沉。`);
+						r.push(Spoken(slave, `"我不是！"`));
+						r.push(`${he}突然爆发。那还得拭目以待。`);
 						break;
 					case "counting":
 						r.push(`${He} 盯着看，意识到这些标记表示的是多少次 ${he}'s been sodomized. ${His} face darkens.`);
-						r.push(Spoken(slave, `"I see there's room for more,"`));
-						r.push(`he bursts out.`);
-						r.push(Spoken(slave, `"Fucking gross."`));
+						r.push(Spoken(slave, `"看来还有更多空间，"`));
+						r.push(`他突然爆发出来。`);
+						r.push(Spoken(slave, `"他妈的真恶心。"`));
 						break;
 					case "bovine patterns":
-						r.push(`${He} stares at ${his} new cow's anus.`);
-						r.push(Spoken(slave, `"Fucking gross,"`));
+						r.push(`${He} 盯着 ${his} 新牛的肛门。`);
+						r.push(Spoken(slave, `"他妈的真恶心，"`));
 						r.push(`${he} 脱口而出。`);
-						r.push(Spoken(slave, `"I'm not an animal."`));
+						r.push(Spoken(slave, `"我不是动物。"`));
 						r.push(`这还有待观察。`);
 						break;
 					case "possessive":
-						r.push(`${He} 盯着看，意识到环绕⟦0⟧的数字圈 ${his} anus give the date ${he} was enslaved by you. ${His} face darkens.`);
+						r.push(`${He} 盯着看，意识到环绕的数字圈 ${his} anus give the date ${he} was enslaved by you. ${His} face darkens.`);
 						r.push(Spoken(slave, `"我一生中最糟糕的一天，"`));
 						r.push(`${he} 脱口而出。`);
 						break;
@@ -789,16 +789,16 @@ App.Medicine.Modification.setTattoo = function(slave, location, design, cheat) {
 						r.push(`${He} stares, ${his} mouth working as ${he} spells out '${getWrittenTitle(slave)}帮助我爱上了肛交。'`);
 						r.push(Spoken(slave, `"I don't,"`));
 						r.push(`${he} 脱口而出。`);
-						r.push(Spoken(slave, `"It's fucking gross."`));
+						r.push(Spoken(slave, `"他妈的真恶心。"`));
 						break;
 					default:
-						r.push(`${He} stares, horrified that you have defaced ${his} body in this way.`);
+						r.push(`${He}盯着看，惊恐于你竟以这种方式毁损了${his}的身体。`);
 				}
 			}
 		}
 	}
 	// TODO: maybe some reactions for other kinds of tattoos would be nice too?
 
-	slave[`${location}Tat`] = design;
+	slave[`${location}塔特`] = design;
 	return r.join(" ");
 };

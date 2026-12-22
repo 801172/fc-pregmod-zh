@@ -3,10 +3,10 @@ App.Facilities.ConcubineSelect = function() {
 
 	if (S.Concubine) {
 		f.append(`${SlaveFullName(S.Concubine)} 是你的妾室，主动负责满足你的欲望。 `);
-		f.append(App.UI.DOM.link("Remove Concubine", () => {
+		f.append(App.UI.DOM.link("移除妾室", () => {
 			removeJob(S.Concubine, Job.CONCUBINE);
 		},
-		[], "Master Suite"
+		[], "主卧套房"
 		));
 	} else {
 		f.append(`未指派妃嫔，请从你忠心的奴隶中任命一位。`);

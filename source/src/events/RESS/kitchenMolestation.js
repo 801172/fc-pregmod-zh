@@ -71,7 +71,7 @@ App.Events.RESSKitchenMolestation = class RESSKitchenMolestation extends App.Eve
 			let doubleVaginal;
 			let subLove;
 
-			t.push(`你暂时离开了，但在下一顿饭时间，甚至比${he}还早就出现了。你关闭了除一个之外所有阳具式喂食器，并宣布一项法令：仅在这一顿饭，${eventSlave.slaveName}要躺在唯一还运作的喂食器前，${canPenetrate(eventSlave) ? `${his} cock in the air` : `with a dildo jutting up from ${his} crotch`} 为了进食，每个奴隶都必须骑在 ${eventSlave.slaveName} 只要花上足够的时间把他们下面的东西吸干 ${eventSlave.belly >= 5000 ? `meal (given the ${belly} mass jutting from ${his} 中间，那场面应该相当壮观)` : "meal"}.`);
+			t.push(`你暂时离开了，但在下一顿饭时间，甚至比${he}还早就出现了。你关闭了除一个之外的所有阳具式喂食器，并宣布一项法令。你宣布，仅在这一顿饭，${eventSlave.slaveName}要躺在唯一还运作的喂食器前，${canPenetrate(eventSlave) ?`${his} cock in the air` : `with a dildo jutting up from ${his} crotch`} 为了进食，每个奴隶都必须骑在 ${eventSlave.slaveName} 只要花上足够的时间把他们下面的东西吸干 ${eventSlave.belly >= 5000 ? `meal (given the ${belly} mass jutting from ${his} 中间，那场面应该相当壮观)` : "meal"}.`);
 			t.push(`${eventSlave.slaveName} 张着嘴呆呆地看了你许久，看上去就像 ${he} wants to <span class="hotpink">declaim a speech of thanks,</span> but you cut ${him} off by pointing peremptorily at ${his} place; ${he} almost runs over, ${his} <span class="mediumaquamarine">trust in your whim</span> nearly absolute. But the true shape of your plan isn't apparent yet. When the first slave seats ${himselfU} on ${eventSlave.slaveName} 并开始吮吸分配器上的假阳具，你蹲在后面 ${himU} and insert yourself as well; the bitch is now airtight. ${HeU} 因不适而干呕呛咳，但仍继续卖力地吞吐，直到 ${heU} gets ${hisU} 咽下餐食，挣扎着从三根假阳具上脱身 ${heU} has in ${himU}. 下一个排队的人有些忐忑地开始动手: 就这样一个接一个奴隶地继续下去。`);
 
 			for (const s of targetSlaves.values()) {

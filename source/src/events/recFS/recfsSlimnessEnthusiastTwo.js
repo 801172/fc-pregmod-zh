@@ -31,15 +31,15 @@ App.Events.recFSSlimnessEnthusiastTwo = class recFSSlimnessEnthusiastTwo extends
 			He,
 			his, he, him, woman, women
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = 3000;
 		const cost = slaveCost(slave) - contractCost;
 		const sir = (V.PC.title !== 0) ? `sir` : `ma'am`;
 		const {say} = getEnunciation(slave);
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`这通电话来自一个公共电话亭，这通常表明电话另一端的人是个决定用奴役取代无家可归的流浪者。结果却并非如此，你自然感到惊讶；视频通话里的年轻${woman}穿着相当得体，所以${his}落得这般境地一定还没多久。${he}毫不犹豫，立刻请求被奴役。`);
+		r.push(`这通电话来自一个公共电话亭，这通常意味着电话另一端的人是一个选择以奴隶身份取代流浪生活的流亡者。然而，当你看到视频通话中的年轻${woman}穿着得体，衣着整洁，甚至带着一丝优雅，你才意识到这并非你想象中的那种潦倒之人。显然，${his}被拖入这般境地的时间还很短，也许仅仅几天，甚至更少。而${he}则毫不犹豫地、几乎是迫不及待地开口，请求被奴役，声音里带着一种近乎卑微的渴望，仿佛他早已在等待这一刻的降临。`);
 		r.push(Spoken(slave, `“我男朋友想把我变成某种花瓶，”`));
 		r.push(`${he}含着${his}的泪水${say}。`);
 		r.push(Spoken(slave, `"我找到了他藏起来的所有手术宣传册，${sir}。但是，"`));
@@ -53,8 +53,8 @@ App.Events.recFSSlimnessEnthusiastTwo = class recFSSlimnessEnthusiastTwo extends
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

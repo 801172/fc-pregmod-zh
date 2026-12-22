@@ -59,9 +59,9 @@ App.Underperformers.expensive = function() {
 
 App.Underperformers.passage = function() {
 	const node = new DocumentFragment();
-	// App.UI.DOM.appendNewElement("h1", node, `Underperforming Slaves`);
+	// App.UI.DOM.appendNewElement("h1", node, `表现不佳的奴隶`);
 	const r = [];
-	r.push(App.UI.DOM.makeElement("div", `${properMaster()}，虽然你的许多奴隶每周都努力工作赚取¤，但有些人赚得比其他人多。作为一名奴隶商人，你可能会珍惜当一个特别有价值的奴隶上周没赚到多少钱时出现的机会。又或者你只是想有机会调整这些有问题的奴隶并训练他们变得更好？选择权在你。`));
+	r.push(App.UI.DOM.makeElement("div", `${properMaster()}，虽然你的许多奴隶每周都努力工作赚取¤，但有些人赚得比其他人多。作为一名奴隶商人，你可能会珍惜当一个特别有价值的奴隶上周没赚到多少钱时出现的机会。又或者你只是想有机会狠狠教训这些有问题的奴隶，让他们在皮肉与羞辱中学会服从与顺从？选择权在你。`));
 	if (V.slaveCostFactor > 1.1) {
 		r.push(`由于奴隶市场行情看涨，<span class="green">现在是出售的大好时机。</span>`);
 	} else if (V.slaveCostFactor > 1) {
@@ -77,7 +77,7 @@ App.Underperformers.passage = function() {
 
 	const tabBar = new App.UI.Tabs.TabBar("underperformingSlaves");
 	tabBar.addTab("价值很高但收入很少", "little", App.Underperformers.highSale());
-	tabBar.addTab("Costing vs earning", "earning", App.Underperformers.expensive());
+	tabBar.addTab("成本与收益", "earning", App.Underperformers.expensive());
 	node.append(tabBar.render());
 
 	const g = new App.UI.OptionsGroup();

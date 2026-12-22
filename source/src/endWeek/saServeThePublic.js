@@ -72,17 +72,17 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 	 */
 	function jobPreface(slave) {
 		if (slave.devotion > 95 || slave.energy > 95) {
-			r += `enthusiastically serves`;
+			r += `热情地服务`;
 		} else if (slave.devotion > 50) {
-			r += `willingly serves`;
+			r += `乐意地服务`;
 		} else if (slave.devotion > 20) {
-			r += `obediently serves`;
+			r += `顺从地服务`;
 		} else if (slave.trust < -20) {
-			r += `reluctantly serves`;
+			r += `不情愿地服务`;
 		} else {
-			r += `is forced to serve`;
+			r += `被迫服务`;
 		}
-		r += ` the public.`;
+		r += ` 公众。`;
 	}
 
 	/**
@@ -142,11 +142,11 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 						if (slave.assignment === Job.PUBLIC) {
 							r += ` Working`;
 						} else {
-							r += ` Living and working`;
+							r += `生活和工作`;
 						}
 						r += ` 离开俱乐部后，${he}落入${SlaveFullName(S.DJ)}的 `;
 						if (DJRepBonus() < 0.1) {
-							r += `completely inept`;
+							r += `完全无能`;
 						} else if (DJRepBonus() < 0.2) {
 							r += `unskilled`;
 						} else if (DJRepBonus() < 0.3) {
@@ -182,7 +182,7 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 	function usageCountDescriptions(slave) {
 		r += ` ${His} 的外貌吸引了 ${slave.sexAmount} 名公众（每天 ${Math.trunc(slave.sexAmount / 7)} 名）`;
 		if (slave.sexAmount > 160) {
-			r += `, so many that `;
+			r += `, 多到 `;
 			if (canDoVaginal(slave) && canDoAnal(slave)) {
 				r += `${his}的每个洞都`;
 			} else if (canDoVaginal(slave) || canDoAnal(slave)) {
@@ -194,25 +194,25 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 		} else if (slave.sexAmount > 140) {
 			r += `，数量如此之多，以至于${he}花了${his}大部分时间被人轮奸`;
 		} else if (slave.sexAmount > 120) {
-			r += `, so many that citizens often `;
+			r += `, 多到市民经常 `;
 			if (canDoAnal(slave) || canDoVaginal(slave)) {
 				r += `spitroasted`;
 			} else {
 				r += `double-teamed`;
 			}
-			r += ` the slut`;
+			r += `那个荡妇`;
 		} else if (slave.sexAmount > 100) {
 			r += `，多到${he}频繁同时与多名市民发生性关系`;
 		} else if (slave.sexAmount > 70) {
 			r += `，多到${he}偶尔会同时与多名市民发生性关系`;
 		}
-		r += `. Most of them `;
+		r += `. 大多数人 `;
 		if (slave.sexQuality > 15) {
 			r += `${his}手中的软泥`;
 			if (hasBothArms(slave) || !hasAnyArms(slave)) {
 				r += `s`;
 				if (!hasAnyArms(slave)) {
-					r += `, so to speak`;
+					r += `, 俗话说`;
 				}
 			}
 			r += `.`;
@@ -221,7 +221,7 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 		} else if (slave.sexQuality > 5) {
 			r += `enjoyed ${his} 身体。`;
 		} else {
-			r += `liked using ${him}.`;
+			r += `喜欢使用${him}.`;
 		}
 		const pMod = App.SlaveAssignment.PartTime.efficiencyModifier(slave);
 		if (pMod < 1) {
@@ -286,13 +286,13 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 			if (slave.health.illness === 1) {
 				r += ` 感觉身体不适`;
 			} else if (slave.health.illness === 2) {
-				r += ` somewhat ill`;
+				r += `略感不适`;
 			} else if (slave.health.illness === 3) {
 				r += ` sick`;
 			} else if (slave.health.illness === 4) {
-				r += ` very sick`;
+				r += `非常生病`;
 			} else if (slave.health.illness === 5) {
-				r += ` terribly ill`;
+				r += `病得很重`;
 			}
 			if (slave.health.illness > 0 && slave.health.tired > 60) {
 				r += ` and`;
@@ -318,7 +318,7 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 				slave.devotion -= 10;
 				slave.trust -= 5;
 			} else {
-				r += ` It gets tiring `;
+				r += ` 这让人感到厌倦 `;
 				if (hasBothLegs(slave)) {
 					r += `整天跳舞和做爱，`;
 				} else {
@@ -348,7 +348,7 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 
 		if (slave.assignment !== Job.CLUB) {
 			if (slave.curatives > 0 || slave.inflationType === InflationLiquid.CURATIVE) {
-				r += ` The drugs `;
+				r += ` 这些药物 `;
 				if (slave.inflationType === InflationLiquid.CURATIVE) {
 					r += `${he} 腹中怀着 ${his}`;
 				} else {
@@ -541,17 +541,17 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 			if (canDoVaginal(slave)) {
 				r += `whose`;
 			} else {
-				r += `and despite `;
+				r += `尽管 `;
 				if (slave.vagina < 0) {
-					r += `${his} lack of a`;
+					r += `${his} 缺乏`;
 				} else {
 					r += `${his}的难以接近`;
 				}
-				r += ` front hole, ${his}`;
+				r += ` 前面的洞，${his}`;
 			}
 			r += ` 魅力只留给<span class="green">最显赫的市民。</span> 当${he}不`;
 			if (slave.sexAmount > 70 && jsRandom(1, 3) === 1) {
-				r += `getting gangbanged,`;
+				r += `被群殴，`;
 			} else if (adjustedPenSkill(slave, true) >= 100 && canPenetrate(slave) && jsRandom(1, 3) === 1) {
 				r += `plunging ${his} `;
 				if (slave.prestige > 1 || slave.porn.prestige > 2) {
@@ -559,7 +559,7 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 				} else {
 					r += `renowned`;
 				}
-				r += ` cock into some lucky hole,`;
+				r += `把鸡巴插进某个走运的洞里，`;
 			} else if (canDoVaginal(slave) && jsRandom(1, 2) === 1) {
 				r += `用${his}取悦上流社会 `;
 				if (slave.prestige > 1 || slave.porn.prestige > 2) {
@@ -957,7 +957,7 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 			} else if (arcologyInfo.fsActive('FSGenderFundamentalist')) {
 				r += ` 对奴隶生育能力的新尊重确保${he}能像没有怀孕肚子的奴隶一样得到同样多的爱`;
 				if (App.Data.misc.fakeBellies.includes(slave.bellyAccessory) || slave.bellyImplant >= 1500) {
-					r += `, even if ${his} bump isn't real`;
+					r += `, 即使 ${his} 的碰撞并不存在`;
 				}
 				r += `.`;
 			} else {
@@ -1332,7 +1332,7 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 			} else if (slave.assignment === Job.PUBLIC) {
 				repX(Math.trunc((slave.sexAmount * slave.sexQuality) * (1 + (0.003 * slave.skill.entertainment)) * 0.15), "publicServant", slave);
 			} else {
-				repX(Math.trunc((slave.sexAmount * slave.sexQuality) * (1 + (0.003 * slave.skill.entertainment)) * 0.15), "在未登记的建筑中为公众服务", slave);
+				repX(Math.trunc((slave.sexAmount * slave.sexQuality) * (1 + (0.003 * slave.skill.entertainment)) * 0.15), "publicServant", slave);
 			}
 		}
 		incomeStats.income += Math.trunc((slave.sexAmount * slave.sexQuality) * (1 + (0.003 * slave.skill.entertainment)) * 0.15);
@@ -1527,7 +1527,7 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 			} else {
 				r += ` ${slave.slaveName}注意到${his} <span class="change positive">腹部肿胀了</span>`;
 			}
-			r += ` from all the `;
+			r += `来自所有 `;
 			if (slave.cervixImplant === 1) {
 				r += `vaginal`;
 			} else if (slave.cervixImplant === 2) {
@@ -1576,9 +1576,9 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 					}
 				} else {
 					if (vignette.effect > 0) {
-						cashX(cashVign, "短篇：未注册建筑内公共性奴隶的收入", slave);
+						cashX(cashVign, "slaveAssignmentPublicVign", slave);
 					} else if (vignette.effect < 0) {
-						cashX(forceNeg(cashVign), "短篇：未注册建筑内公共性奴隶的支出", slave);
+						cashX(forceNeg(cashVign), "slaveAssignmentPublicVign", slave);
 					}
 				}
 				incomeStats.income += cashVign;
@@ -1668,11 +1668,11 @@ App.SlaveAssignment.serveThePublic = function saServeThePublic(slave) {
 		if (jsRandom(0, 99) < pregChance) {
 			let citizenDesc = `a citizen`;
 			if (fertileUseCount > 100) {
-				citizenDesc = `masses of citizens`;
+				citizenDesc = `成群的市民`;
 			} else if (fertileUseCount > 50) {
 				citizenDesc = `大量市民`;
 			} else if (fertileUseCount > 10) {
-				citizenDesc = `several citizens`;
+				citizenDesc = `几位市民`;
 			} else if (fertileUseCount > 1) {
 				citizenDesc = `citizens`;
 			}

@@ -31,12 +31,12 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 
 		const r = new SpacedTextAccumulator(node);
 		r.push(
-			`You encounter`,
+			`你遇到`,
 			contextualIntro(PC, eventSlave, true),
 			`在${his}一天开始的时候，当${he}完成${his}晨间洗漱并前往`,
 		);
 		if (eventSlave.clothes !== "no clothing") {
-			r.push(`get dressed.`);
+			r.push(`穿衣服。`);
 		} else {
 			r.push(`${his}任务，因为${he}不被允许穿衣服，因此不需要着装。`);
 		}
@@ -83,15 +83,15 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 		} else if (eventSlave.voice === 2) {
 			r.push(`soft`);
 		} else {
-			r.push(`bubblegum bimbo's`);
+			r.push(`泡泡糖甜心的`);
 		}
 		r.push(
-			`voice, ${say}ing,`,
-			Spoken(eventSlave, `"这不是 <b>坏。</b> 它很容易被插入。当我走路时，我能感觉到我的肛门裂口在那儿来回活动，这有点有趣。但就在洗澡时，我突然想到，如果我能拥有`)
+			`语音，${say}ing，`,
+			Spoken(eventSlave, `"这不是 <b>坏。</b> 它很容易被插入。当我走路时，我能感觉到我的肛门裂口在那儿来回蠕动，那种湿润的触感和紧绷的肌肉随着步伐轻轻抽搐，仿佛在主动迎合什么，这简直令人兴奋到发疯。但就在洗澡时，我突然想到，如果我能拥有……"`)
 		);
 		switch (eventSlave.fetish) {
 			case "submissive":
-				r.push(Spoken(eventSlave, `在脸朝下即将被fuck时，感到一点点害怕。`));
+				r.push(Spoken(eventSlave, `在脸朝下即将被操时，感到一点点害怕。`));
 				break;
 			case "cumslut":
 				r.push(Spoken(eventSlave, `能够把大量的精液储存在我的屁股里以备后用，而不是让它们直接流出来。`));
@@ -111,7 +111,7 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 			if (eventSlave.bellyPreg >= 3000) {
 				r.push(`pregnant`);
 			}
-			r.push(`belly while`);
+			r.push(`腹部时`);
 		}
 		r.push(`弯下腰`);
 		if (eventSlave.butt > 6) {
@@ -124,7 +124,7 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 		r.toParagraph();
 		App.Events.addResponses(node, [
 			new App.Events.Result(`给${him}做手术`, give),
-			new App.Events.Result(`Fill ${his} gape`, fill),
+			new App.Events.Result(`填满${his}张开的穴口`, fill),
 			(V.HeadGirlID !== 0 && eventSlave.assignment !== Job.HEADGIRL)
 				? new App.Events.Result(`与你的首席女孩一起加倍享用 ${his} 的屁股`, double)
 				: new App.Events.Result()
@@ -152,7 +152,7 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 				const r = new SpacedTextAccumulator();
 				r.push(`${His}的屁股又完全属于你了。${his}新收紧的菊花一恢复得差不多，你就去手术室探望${him}，甚至没等${him}离开。你把${him}翻过身按在恢复床上，强行`);
 				if (V.PC.dick !== 0) {
-					r.push(`your cock`);
+					r.push(`你的阴茎`);
 				} else {
 					r.push(`a strap-on`);
 				}
@@ -179,11 +179,11 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 			if (eventSlave.belly >= 300000) {
 				r.push(`倚靠在${his}${belly}的肚子上`);
 			} else {
-				r.push(`face the ground`);
+				r.push(`面朝地面`);
 			}
 			r.push(`并把${his}的屁股献给你。做这个你需要一些润滑剂，但${SlaveTitle(eventSlave)}的唾液应该就够了。当你`);
 			if (V.PC.dick !== 0) {
-				r.push(`aim your dick`);
+				r.push(`对准你的阴茎`);
 			} else {
 				r.push(`迅速戴上假阳具并将其对准`);
 			}
@@ -197,7 +197,7 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 			if (V.PC.dick !== 0) {
 				r.push(`yourself`);
 			} else {
-				r.push(`the phallus`);
+				r.push(`阴茎`);
 			}
 			r.push(`插入${him}体内。${He}毫无反应地承受着，${his}被撑开的穴口只是松松地含住它。你抓住${him}的肩膀，把${his}的躯干拽起来，使其贴在你的`);
 			if (V.PC.belly >= 5000) {
@@ -210,7 +210,7 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 			} else if (V.PC.title === 0) {
 				r.push(`平坦的胸部，上方是坚硬如石的乳头，`);
 			} else {
-				r.push(`muscular chest,`);
+				r.push(`健壮的胸膛，`);
 			}
 			r.push(`并把三根手指伸进${his}的嘴里。${He}惊讶地干呕起来，但你把手指推得更深，尽可能多地沾取能够到的唾液。然后你让${him}再次倒下。${He}知道你要做什么，当你把手指和你的`);
 			if (V.PC.dick !== 0) {
@@ -220,9 +220,9 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 			}
 			r.push(`${he}感到${his}的括约肌承受着粗暴侵入，剧烈地颤抖着大口喘气。你慢慢地把拇指也滑进去，将它四处推动`);
 			if (V.PC.dick !== 0) {
-				r.push(`your stiff prick`);
+				r.push(`你坚硬的阴茎`);
 			} else {
-				r.push(`the unyielding phallus`);
+				r.push(`坚挺的阴茎`);
 			}
 			r.push(`直到你像自慰一样握住它。然后你开始自慰。在${his}的屁眼里。${He}开始尖叫，但设法阻止了${himself}反抗。${He}尽了${his}绝望的最大努力来承受你对${his}疲惫不堪的穴口的摧残，当你终于高潮并放开${him}时，${He}瘫倒下来。${He}尽了${his}最大努力表达某种<span class="devotion inc">顺从的感谢，</span>但几乎语无伦次，然后爬去再次淋浴，${his}淫荡的括约肌在${he}离开时抽动着。`);
 			eventSlave.devotion += 5;
@@ -246,9 +246,9 @@ App.Events.RESSGapedAsshole = class RESSGapedAsshole extends App.Events.BaseEven
 			}
 			r.push(`当 ${he2} 到达时，看到的是 ${eventSlave.slaveName} 坐在你的腿上，`);
 			if (!canDoAnal(eventSlave)) {
-				r.push(`anal chastity discarded,`);
+				r.push(`肛门贞洁被丢弃，`);
 			}
-			r.push(`with your`);
+			r.push(`用你的`);
 			if (V.PC.dick !== 0) {
 				r.push(`cock`);
 			} else {

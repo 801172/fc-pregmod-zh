@@ -665,7 +665,7 @@ App.Interact.fondleVagina = function(slave) {
 		} else {
 			r.push(`faces`);
 		}
-		r.push(`passionately as you stop moving your hand.`);
+		r.push(`当你停下手的动作时，仍饱含激情。`);
 	}
 	App.Events.addParagraph(node, r);
 	return node;

@@ -3,7 +3,7 @@ App.Facilities.AttendantSelect = function() {
 
 	if (S.Attendant) {
 		f.append(`${SlaveFullName(S.Attendant)}正担任你的侍从，宠爱并开导你的奴隶。`);
-		f.append(App.UI.DOM.link("Remove Attendant", () => {
+		f.append(App.UI.DOM.link("移除服务员", () => {
 			removeJob(S.Attendant, Job.ATTENDANT);
 		},
 		[], "Spa"

@@ -116,13 +116,13 @@ App.Mods.SecExp.generator = (function() {
 				type = "raiders";
 				troops = random(40, 80); L = 1;
 			} else if (roll <= raider + oldWorld) {
-				type = "old world";
+				type = "旧世界";
 				troops = random(25, 50);
 			} else if (roll <= raider + oldWorld + freeCity) {
-				type = "free city";
+				type = "自由城市";
 				troops = random(20, 40);
 			} else if (roll <= raider + oldWorld + freeCity + free) {
-				type = "freedom fighters";
+				type = "自由斗士";
 				troops = random(30, 60);
 			}
 
@@ -136,7 +136,7 @@ App.Mods.SecExp.generator = (function() {
 			} else if (V.terrain === "marine") {
 				terrain = either("coast", "hills", "outskirts", "wasteland");
 			} else if (V.terrain === "oceanic") {
-				terrain = either("international waters", "an underwater cave", "a sunken ship");
+				terrain = either("国际水域", "一个水下洞穴", "一艘沉船");
 			} else {
 				terrain = "error";
 			}
@@ -159,7 +159,7 @@ App.Mods.SecExp.generator = (function() {
 
 			if (V.SecExp.settings.battle.major.enabled === 1) { // major battles have a 50% chance of firing after week 120
 				if ((V.week >= 120 && random(1, 100) >= 50) || V.SecExp.settings.battle.major.force === 1) {
-					V.SecExp.war.type = 'Major Attack';
+					V.SecExp.war.type = '重大攻击';
 					const sfActive = V.SF.Toggle && V.SF.Active >= 1;
 					troops *= sfActive ? random(4, 6) : random(2, 3);
 					equip = sfActive ? either(3, 4) : either(2, 3, 4);
@@ -178,7 +178,7 @@ App.Mods.SecExp.generator = (function() {
 			V.SecExp.war.deploySF = 0;
 			V.SecExp.war.saveValid = 0;
 			V.SecExp.war.tacticsSuccessful = 0;
-			V.SecExp.war.chosenTactic = either("Bait and Bleed", "Blitzkrieg", "Choke Points", "Defense In Depth", "Guerrilla", "Human Wave", "Interior Lines", "Pincer Maneuver");
+			V.SecExp.war.chosenTactic = either("诱饵与消耗", "Blitzkrieg", "咽喉要道", "纵深防御", "Guerrilla", "人海战术", "内线防御", "钳形攻势");
 			V.SecExp.war.estimatedMen = normalRandInt(troops, troops * (4 - App.Mods.SecExp.battle.recon()) * 0.05);
 			V.SecExp.war.expectedEquip = normalRandInt(equip, (4 - App.Mods.SecExp.battle.recon()) * 0.25);
 			V.SecExp.war.deployed = [];
@@ -262,7 +262,7 @@ App.Mods.SecExp.militiaCap = function(x = 0) {
 };
 
 App.Mods.SecExp.battle = (function() {
-	"use strict";
+	"使用严格模式";
 	const unitFunctions = App.Mods.SecExp.unit;
 	return {
 		deployedUnits,
@@ -399,7 +399,7 @@ App.Mods.SecExp.battle = (function() {
 })();
 
 App.Mods.SecExp.Check = (function() {
-	"use strict";
+	"使用严格模式";
 	return {
 		secRestPoint,
 		crimeCap,
@@ -516,7 +516,7 @@ App.Mods.SecExp.inflictBattleWound = (function() {
 			effects: (s) => {
 				clampedDamage(s, 30);
 				eyeSurgery(s, "both", "blind");
-				App.Medicine.Modification.addScar(s, "damaged eyes", "率领军队时被弹片击中留下的伤疤");
+				App.Medicine.Modification.addScar(s, "受伤的眼睛", "率领军队时被弹片击中留下的伤疤");
 			}
 		},
 		voice: {
@@ -525,7 +525,7 @@ App.Mods.SecExp.inflictBattleWound = (function() {
 			effects: (s) => {
 				clampedDamage(s, 60);
 				s.voice = 0;
-				App.Medicine.Modification.addScar(s, "damaged throat", "率领军队时被弹片击中留下的伤疤");
+				App.Medicine.Modification.addScar(s, "受伤的喉咙", "率领军队时被弹片击中留下的伤疤");
 			}
 		},
 		legs: {
@@ -533,10 +533,10 @@ App.Mods.SecExp.inflictBattleWound = (function() {
 			allowed: (s) => hasAnyNaturalLegs(s),
 			effects: (s) => {
 				clampedDamage(s, 80);
-				removeLimbs(s, "left leg");
-				removeLimbs(s, "right leg");
-				App.Medicine.Modification.addScar(s, "left buttock", "因战伤截肢留下的伤疤");
-				App.Medicine.Modification.addScar(s, "right buttock", "因战伤截肢留下的伤疤");
+				removeLimbs(s, "左腿");
+				removeLimbs(s, "右腿");
+				App.Medicine.Modification.addScar(s, "左臀部", "因战伤截肢留下的伤疤");
+				App.Medicine.Modification.addScar(s, "右臀部", "因战伤截肢留下的伤疤");
 			}
 		},
 		arm: {
@@ -545,7 +545,7 @@ App.Mods.SecExp.inflictBattleWound = (function() {
 			effects: (s) => {
 				clampedDamage(s, 60);
 				const side = jsEither(["left", "right"]);
-				removeLimbs(s, side === "left" ? "left arm" : "right arm");
+				removeLimbs(s, side === "left" ? "left arm" : "右臂");
 				App.Medicine.Modification.addScar(s, `${side} shoulder`, "因战伤截肢留下的伤疤");
 			}
 		},
@@ -554,7 +554,7 @@ App.Mods.SecExp.inflictBattleWound = (function() {
 			allowed: () => true,
 			effects: (s) => {
 				clampedDamage(s, 30);
-				App.Medicine.Modification.addScar(s, either("left shoulder", "right shoulder", "back", "lower back", "belly", "left buttock", "right buttock"), "带领军队时被流弹击中留下的伤疤");
+				App.Medicine.Modification.addScar(s, either("左肩", "右肩", "back", "下背部", "belly", "左臀部", "右臀部"), "带领军队时被流弹击中留下的伤疤");
 			}
 		}
 		// TODO: add more wound types? destroy prosthetics?

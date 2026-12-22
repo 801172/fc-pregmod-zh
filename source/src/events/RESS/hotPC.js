@@ -37,7 +37,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 		if (FutureSocieties.isActive('FSPhysicalIdealist')) {
 			t.push(`你保持着极其严格的锻炼习惯：一个崇尚身体完美的社会的领袖，可不能有半点松懈。锻炼维持你的外形，让你保持敏锐，并使你成为体格理想的典范——为了实现你对未来的愿景，你必须成为这样的典范。因此，你为自己的${PC.title === 1 ? "muscles" : "toned body"}付出了铁一般的代价。和生态城里大多数显要公民一样，你经常公开举重，也参加其他业余运动，但你在顶层公寓里还有一间私人重量训练室，并且花很多时间待在那里。`);
 		} else if (PC.physicalAge >= 50) {
-			t.push(`你要照顾好自己。你已不再像从前那样年轻，因此几乎必须刻苦而规律地锻炼。事实上，绝大多数能长期保住地位的生态建筑所有者都体格健壮。自由城市素有摧毁旧世界败家子的名声——那些人继承了财富，便以为自己能在无政府资本主义世界中生存。懒惰和缺乏自律并不是你那些成功同侪的常见品质。更不用说，保持好看的外表很有用，而在不久的将来，拥有强健体魄很可能至关重要。`);
+			t.push(`你要好好照顾自己。你已经不再像从前那样年轻，所以几乎必须刻苦而规律地锻炼，否则就只能等着被抛弃。事实上，绝大多数能够长期保住地位的生态建筑所有者，都拥有着令人艳羡的健美身材，肌肉线条分明，汗水在他们身上流淌，仿佛是某种仪式。自由城市以残酷著称，它一向以摧毁那些旧世界里继承了财富却毫无生存能力的败家子而闻名——这些人以为拥有金钱就能在无政府资本主义的世界里存活，但他们的懒惰和无法自律的毛病，注定会被这座城市撕碎。你那些成功的同侪们，没有一个会容忍这种软弱。更不用说，拥有一个令人垂涎的外表，不仅是一种优势，甚至可以说是生存的必需。而在不久的将来，如果你无法展现出强健的体魄，甚至可能连最基本的生存权都会被剥夺。`);
 		} else {
 			t.push(`你照顾好自己。认为存在任何明确要求你必须刻苦、规律地锻炼，当然是荒谬的；但事实仍然是，绝大多数能长期保住地位的穹顶城市所有者都身体健康。自由城市有着摧毁旧世界败家子的名声——那些人继承财富，并以为这就能让他们在无政府资本主义世界中生存下去。懒惰和缺乏自治能力并不是你那些成功同侪中常见的品质。更不用说，外表好看很有用，而在不久的将来，具备身体能力很可能会被证明至关重要。`);
 		}
@@ -61,9 +61,9 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 		} else if (PC.belly >= 5000) {
 			t.push(`极度膨胀的腹部和几乎绷到疼痛的腹肌。你也真不能怪 ${him}；尽管你已变得这么大，你还是剩下一些腹肌。`);
 		} else if (PC.boobs >= 1400) {
-			t.push(`穿着运动文胸的胸部以几乎痛苦的强度被挤压。你真的不能责怪 ${him}；文胸小了三个尺码，迫使你巨大的 ${PC.boobsImplant > 0 ? "假胸部在紧绷的布料周围鼓胀起来" : "胸部淫荡地鼓出紧绷的布料"}，浸满汗水${PC.lactation > 0 ? " and breast milk" : ""}，并且你的乳头在拉伸的薄布料下清晰可见。`);
+			t.push(`穿着运动文胸的胸部以几乎痛苦的强度被挤压。你真的不能责怪 ${him}；文胸小了三个尺码，迫使你巨大的 ${PC.boobsImplant > 0 ? "fake breasts to balloon around the strained material" : "胸部淫荡地鼓出紧绷的布料"}，浸满汗水${PC.lactation > 0 ? " and breast milk" : ""}，并且你的乳头在拉伸的薄布料下清晰可见。`);
 		} else if (PC.boobs >= 1200) {
-			t.push(`穿着运动文胸的胸部，几乎以痛苦的强度进行着。你真的不能责怪${him}；这件文胸小了两个尺码，让你巨大的${PC.boobsImplant > 0 ? "fake" : ""}乳房从里面露出来，被汗水浸湿${PC.lactation > 0 ? " and breast milk" : ""}，而你的乳头在紧绷的布料上清晰可见，形成凸起。`);
+			t.push(`穿着运动文胸的胸部，几乎以痛苦的强度挤压着。你真的不能责怪${him}；这件文胸小了两个尺码，让你巨大的${PC.boobsImplant > 0 ? "fake" : ""}乳房从里面突突地胀出来，被汗水浸得湿透${PC.lactation > 0 ? " and breast milk" : ""}，而你的乳头在紧绷的布料下清晰可见，像尖锐的凸起刺破束缚，渗出黏腻的汁液，随着每一次呼吸剧烈颤动，仿佛随时要从撕裂的布料中喷涌而出。`);
 		} else if (PC.boobs >= 1000) {
 			t.push(`穿着运动文胸的胸部以几乎痛苦的强度紧贴着。你真的不能责怪${him}；文胸的尺寸太小了，让你的大${PC.boobsImplant > 0 ? "fake" : ""}乳房从里面鼓出来，被汗水浸透${PC.lactation > 0 ? " and breast milk" : ""}，而你的乳头在紧绷的布料上清晰可见，形成凸起。`);
 		} else if (PC.boobs >= 300) {
@@ -72,7 +72,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 			t.push(`隆起的中腹和腹部肌肉紧绷得近乎疼痛。你不能真的怪${him}；尽管怀着日渐长大的孩子${PC.pregType > 1 ? "ren" : ""}，他们仍然相当精壮。`);
 		} else if (PC.belly >= 100) {
 			if (PC.title === 0) {
-				t.push(`略微隆起的腹部肌肉和平坦的胸部，几乎痛得难以忍受。你真的不能责怪${him}；他们的身材确实很棒，而且你的运动内衣已经被汗水浸透了${PC.lactation > 0 ? "and breast milk" : ""}，你的乳头在紧身的材质下清晰可见，形成明显的凸起。`);
+				t.push(`略微隆起的腹部肌肉和平坦的胸部，几乎痛得难以忍受。你真的不能责怪${him}；他们的身材确实很棒，而且你的运动内衣已经被汗水浸透了${PC.lactation > 0 ? "and breast milk" : ""}，乳汁顺着内衣边缘滴落，浸透了布料，你的乳头在紧身的材质下清晰可见，坚硬地挺起，如同两颗凸起的肉瘤，随着每一次呼吸剧烈颤动。`);
 			} else {
 				t.push(`微微鼓起的腹肌，带着几乎令人疼痛的强度。你不能真的怪${him}；它们线条相当分明，而你裸露的胸膛上覆着一层薄薄的闪亮汗水。`);
 			}
@@ -81,7 +81,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 			}
 		} else {
 			if (PC.title === 0) {
-				t.push(`腹部肌肉和平坦的胸部几乎以痛苦的强度显现出来。你真的不能责怪 ${him}；它们非常紧实，而你的运动内衣被汗水浸透了${PC.lactation > 0 ? " and breast milk" : ""}，并且你的乳头在紧身的材料中清晰可见，形成凸起。`);
+				t.push(`腹部肌肉和平坦的胸部几乎以近乎痛苦的强度突显出来，紧绷得仿佛随时会撕裂。你真的不能责怪 ${him}；它们紧实得令人难以置信，而你的运动内衣早已被汗水浸透${PC.lactation > 0 ? " and breast milk" : ""}，紧紧贴在肌肤上，湿漉漉的布料下，你的乳头清晰可见，坚硬地挺起，在紧身的材质中形成明显的凸起，仿佛在向你挑衅。`);
 			} else {
 				t.push(`腹肌紧绷到几乎令人疼痛的程度。你真不能怪 ${him}；它们线条分明，而你赤裸的胸膛上覆着一层薄薄的闪亮汗水。`);
 			}
@@ -96,15 +96,15 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 			t.push(`${He}用颤抖的${hasBothArms(eventSlave) ? "hands" : "gestures"}请求你去 fuck ${him}，`);
 		} else {
 			t.push(Spoken(eventSlave, `“对不起，${Master}，我只是，呃，路过，然后我想，呃，我看到了，呃，对不起${Master}，我现在走了。”`));
-			t.push(`${he} babbles,`);
+			t.push(`${he} 啰嗦，`);
 		}
-		t.push("and turns to flee.");
+		t.push("并转身逃跑。");
 
 		App.Events.addParagraph(node, t);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result("Not so fast", caught),
-			new App.Events.Result(`Let ${him} go`, released),
+			new App.Events.Result("别急", caught),
+			new App.Events.Result(`放走 ${him}`, released),
 		]);
 
 		function caught() {
@@ -113,39 +113,39 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 			t = [];
 			t.push(`当${he}走开时，${he}在尴尬之下遵循人的自然冲动，坚决把${his}的头转开不看你，极力想忘记让${himself}出了这样的洋相。这意味着${he}没有看见你对${him}迅速而捕食般的追逐，${he}也没有${canHear(eventSlave) ? "hear" : "notice"}你小心地跨过地板。${His}第一次察觉${he}的猎物，是在你的双手抓住${him}的${his}周围时。`);
 			if (eventSlave.bellyPreg >= 5000) {
-				t.push(`pregnant belly`);
+				t.push(`怀孕的肚子`);
 			} else if (eventSlave.belly >= 5000) {
 				t.push(`${belly} belly`);
 			} else if (eventSlave.weight > 130) {
 				t.push("gut");
 			} else if (eventSlave.weight > 95) {
-				t.push("fat belly");
+				t.push("肥胖的肚子");
 			} else if (eventSlave.muscles > 30) {
 				t.push("自己肌肉结实的腰腹");
 			} else if (eventSlave.weight > 10) {
-				t.push("plush belly");
+				t.push("柔软的腹部");
 			} else {
 				t.push("middle");
 			}
 			t.push(`并紧紧将 ${him} 搂向你的`);
 			if (PC.belly >= 100000) {
-				t.push("massive sweaty pregnancy.");
+				t.push("巨大的汗湿怀孕。");
 			} else if (PC.belly >= 60000) {
-				t.push("giant sweaty pregnancy.");
+				t.push("巨大的汗湿怀孕。");
 			} else if (PC.belly >= 15000) {
-				t.push("huge sweaty pregnancy.");
+				t.push("巨大的汗湿怀孕。");
 			} else if (PC.belly >= 5000) {
-				t.push("sweaty pregnancy.");
+				t.push("汗湿怀孕。");
 			} else if (PC.boobs >= 1400) {
-				t.push("enormous sweaty boobs.");
+				t.push("巨大的汗湿乳房。");
 			} else if (PC.boobs >= 1200) {
-				t.push("huge sweaty boobs.");
+				t.push("巨大的汗湿乳房。");
 			} else if (PC.boobs >= 1000) {
-				t.push("big sweaty boobs.");
+				t.push("大的汗湿乳房。");
 			} else if (PC.boobs >= 300) {
-				t.push("sweaty boobs.");
+				t.push("汗湿乳房。");
 			} else {
-				t.push(PC.title === 0 ? "sweaty, flat chest." : "sweaty, bare chest.");
+				t.push(PC.title === 0 ? "sweaty, flat chest." : "汗津津的裸露胸膛。");
 			}
 			t.push(`${He}因惊讶而绷紧了${eventSlave.voice !== 0 ? "and shrieks" : ""}，但在你的怀抱中顺从地放松下来。你温暖而野性的气息立刻起了作用。你听到${him}吸进${his}气，随后感觉到${him}的呼吸越来越急促，随着你的${canSmell(eventSlave) ? "scent" : "body heat"}沉入${him}，${his}的尴尬也渐渐消退。`);
 
@@ -194,15 +194,15 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 					} else if (eventSlave.scrotum > 0 && eventSlave.balls > 1) {
 						t.push("testicles,");
 					} else if (eventSlave.chastityPenis === 1) {
-						t.push("caged dick,");
+						t.push("被囚禁的阴茎，");
 					} else if (eventSlave.chastityVagina) {
-						t.push("chastity belt,");
+						t.push("贞洁带，");
 					} else if (eventSlave.vagina === -1) {
 						t.push("perineum,");
 					}
-					t.push(`making ${him} play with ${himself}. 与此同时，你另一只手照料着自己的女人部位，熟练地揉弄着，同时握着 ${him} close, ensuring that ${he} feels every motion of what you're doing. When your fingers are thoroughly coated with pussyjuice, you drop ${his} hand, letting ${him} continue masturbating on ${his} own, and then use the freed hand to replace the one you're using to touch yourself. Then, you take the wet fingers and push them into ${his} mouth; ${he} willingly sucks them clean, using ${his} tongue to gather every trace of your secretions. You gather sweat from between your breasts, and make ${him} suck that off ${his} fingers too. When ${he} orgasms, you shove ${him} against the wall and hump against ${him} 还有你的手，让自己达到高潮。`);
+					t.push(`让 ${him} play with ${himself}. 与此同时，你另一只手照料着自己的女人部位，熟练地揉弄着，同时握着 ${him} 关闭，确保 ${he} 感受到你所做的一切动作。当你的手指彻底被精液覆盖时，你放下了 ${his} 手，让 ${him} continue masturbating on ${his} 自己，然后用解放出来的那只手替换正在用来触摸自己的那只手。接着，你用湿润的手指将它们插入 ${his} mouth; ${he} 愿意吸得干干净净，使用 ${his}用舌头收集你所有分泌物的痕迹。你从乳房之间收集汗水，并制作${him} 把那玩意儿吸掉 ${his} 也包括手指。当 ${he}高潮，你强行插入 ${him} 背靠墙并顶住 ${him} 还有你的手，让自己达到高潮。`);
 				} else {
-					t.push(`你把${him}拉起 ${hasAnyLegs(eventSlave) ? `onto ${his} toes` : "to face you"} and slide yourself inside ${him}, the slave gasping when ${he} feels your hot dick enter ${his}`);
+					t.push(`你把${him}拉起 ${hasAnyLegs(eventSlave) ? `onto ${his} toes` : "to face you"} and slide yourself inside ${him}, the slave gasping when ${he}感受到你炽热的阴茎进入@${his}`);
 					t.push(canDoVaginal(eventSlave) ? "cunt." : "肛门。");
 					if (PC.belly >= 5000 && eventSlave.belly >= 10000) {
 						t.push(`你想把 ${him} 抬起来进行站立式性交，但你们之间有太多膨胀的腹部，这使得这变得不可能，因此你选择了一个你们都能穿透 ${him} 并继续锻炼的姿势。`);
@@ -214,7 +214,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 							t.push((canDoVaginal(eventSlave)) ? fuckVagina() : fuckAss());
 						}
 					} else if (PC.belly >= 5000) {
-						t.push(`你想把${him}抬起来进行站立式性交，但你怀孕得太厉害了，无法做到。于是你仰面躺下，让${him}帮你摆动双腿，然后你去fuck ${him}。`);
+						t.push(`你想把${him}抬起来进行站立式性交，但你怀孕得太厉害了，无法做到。于是你仰面躺下，让${him}帮你摆动双腿，然后你去fuck@${him}。`);
 						if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
 							t.push(`过了一会儿，你尽可能地把${him}高高抬起，让自己的阳具脱出，然后又把${him}放低回去，不顾奴隶焦急的哀求，强行顶进${his}的臀部。`);
 							t.push(VCheck.Both(eventSlave, 1, 1));
@@ -223,7 +223,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 							t.push((canDoVaginal(eventSlave)) ? fuckVagina() : fuckAss());
 						}
 					} else if (eventSlave.belly >= 300000) {
-						t.push(`You'd like to lift ${him} up into a standing fuck, but even you aren't strong enough to lift ${his} extreme weight. Instead, you choose to have ${him} ride you; supporting ${his} ${belly} 中间的位置本身就是一项锻炼。`);
+						t.push(`你很想把${him}抬起来进行站立式性交，但即使是你，也没有力气举起${his}那极端的重量。于是你选择让${him}骑在你身上；支撑${his} ${belly} 中间的位置本身就是一项锻炼。`);
 						if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
 							t.push(`过了一会儿，你尽可能地把${him}向上推高，让自己的阳具脱出，然后又把${him}放低回去，不顾奴隶焦急的哀求，强行顶进${his}的臀部。`);
 							t.push(VCheck.Both(eventSlave, 1, 1));
@@ -261,7 +261,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 					return `${VCheck.Anal(eventSlave, 1)} 不久之后，你就会把精液填满 ${his} 的肛门。`;
 				}
 
-				t.push(`你告诉颤抖的性玩具，${he}不必为${his}的需求感到难为情。<span class="mediumaquamarine">${He}似乎松了口气</span>，因为${he}正在成为的这个性存在至少对你而言是可以接受的。`);
+				t.push(`你告诉颤抖的性玩具，${he}不必为${his}对这方面的需求感到难为情。<span class="mediumaquamarine">${He}似乎松了口气</span>，因为${he}正在成为的这个性存在至少对你而言是可以接受的。`);
 				eventSlave.trust += 4;
 				return t;
 			}
@@ -271,7 +271,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 
 				t.push(`你牵起${him}的手，带着${PC.belly >= 10000 ? "waddle" : "walk"}走向淋浴间。突然失去你的贴近，粗暴地把${him}从${his}的性幻想中拽了出来，但${he}还是心甘情愿地跟了上来，也许是被你一路上脱掉运动服时的景象分了神。到了那里，你把${him}也拉了进去，却没有打开水。相反，你让${him}给你洗澡。${he}没明白，转身要去开淋浴，但你抓住了${him}，把两根汗湿的手指伸进奴隶顺从的嘴里。${He}吮吸着它们，在这简单的任务中寻求逃避，随后明白了你的意思。${He}用${his}的舌头沿着你的手臂向上舔，尽${he}所能吮吸掉你身上咸涩的汗水。很快，${he}弯下腰，朝你的`);
 				if (PC.dick !== 0 && PC.vagina !== -1) {
-					t.push("cock and cunt");
+					t.push("阴茎和阴道");
 				} else if (PC.dick !== 0) {
 					t.push("cock");
 				} else if (PC.vagina !== -1) {
@@ -304,7 +304,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 				} else {
 					t.push(`坚硬的阴茎，而${he}给你一个热情的口交 ${PC.vagina !== -1 ? `before turning ${his} oral attentions to your pussy` : ""}`);
 				}
-				t.push(`随着水流在你们身上流淌。在抬头凝视片刻，让水流顺着脸颊滑落许久后，你轻声告诉${him}去自慰，然后张开嘴喝下倾泻而下的雨水。你闭着眼睛抵挡着水流，唯一能表明${he}听从命令的迹象，是${he}吸吮力度的略微增强，以及一丝微弱的`);
+				t.push(`随着水流在你们身上冲刷，肌肤在冰冷的水柱下颤抖。你抬起脸，任由雨水沿着脸颊缓缓滑落，片刻后，你低声命令${him}去自慰，然后张开嘴，贪婪地啜饮着从他身上倾泻而下的雨水。你闭上眼睛，任由水流冲刷着脸庞，唯一能证明${he}听从你命令的，是${he}吸吮的力道微微增强，以及一丝几乎难以察觉的液体从他口中溢出，混着雨水滑落，沾湿了你的下巴。`);
 				if (canDoVaginal(eventSlave)) {
 					t.push("schlicking");
 				} else if (eventSlave.dick > 0 && canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
@@ -312,7 +312,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 				} else {
 					t.push("rubbing");
 				}
-				t.push(`${he}自慰时的声响。${He}一定<span class="devotion inc">觉得你相当迷人，</span>因为一边在淋浴时为你口交一边玩弄${himself}，让${him}几乎以有失体面的速度达到了高潮。`);
+				t.push(`${he}自慰时的声响。${He}一定<span class="devotion inc">觉得你相当迷人，</span>因为一边在淋浴时为你口交一边玩弄@${himself}，让${him}几乎以有失体面的速度达到了高潮。`);
 				eventSlave.devotion += 4;
 				seX(eventSlave, "oral", PC, "penetrative");
 				return t;
@@ -322,7 +322,7 @@ App.Events.RESSHotPC = class RESSHotPC extends App.Events.BaseEvent {
 
 		function released() {
 			t = [];
-			t.push(`你放开了${him}，${he}便匆匆离开，继续过${his}的一天。但${his}对你的迷恋并未消退，在你面前让${himself}出丑的尴尬也同样挥之不去。这段经历让${him}<span class="trust dec">有些担心</span>身为你的奴隶的生活会如何影响${him}，但<span class="devotion inc">越来越迷恋</span>你。不久之后，爱意将战胜疑虑。`);
+			t.push(`你放开了${him}，${he}便匆匆离开，继续过${his}的一天。但${his}对你的迷恋并未消退，在你面前让${himself}出丑的尴尬也同样挥之不去。这段经历让${him}<span class="trust dec">有些担心</span>身为你的奴隶的生活会如何影响@${him}，但<span class="devotion inc">越来越迷恋</span>你。不久之后，爱意将战胜疑虑。`);
 			eventSlave.devotion += 4;
 			eventSlave.trust -= 2;
 			return t;

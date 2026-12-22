@@ -61,9 +61,9 @@ App.EndWeek.schoolroomReport = function() {
 				r.push(`作为你亲爱的${wife}，${he}尽${his}最大努力教导${his}的学生如何取悦你。`);
 			}
 			if (FLsFetish === 1) {
-				r.push(`${He}'s 被允许甚至被期望使用 ${his} students for ${his} 满足自己的性欲，并以他们自己的方式 ${his} students are complicit, offering sexual favors for an easier time in the classroom. Before long, ${he}'贪婪地扫视着新学员的胸脯和屁股; ${he} is now <span class="lightcoral">more dominant.</span>`);
+				r.push(`${He}'s 被允许甚至被期望使用 ${his}为学生提供${his} 满足自己的性欲，并以他们自己的方式 ${his}学生参与其中，以性交易换取课堂上的便利。不久之后，${he}'贪婪地扫视着新学员的胸脯和屁股; ${he}现在<span class="lightcoral">更加主导。</span>`);
 			} else if (FLsFetish === 2) {
-				r.push(`课堂上的每一位新学生都是 ${his} 个人教学关注的新目标。<span class="lightsalmon">${He} 变得更具支配欲。</span>`);
+				r.push(`课堂上的每一位新学生都是 ${his}个人教学关注的新目标。<span class="lightsalmon">${He} 变得更具支配欲。</span>`);
 			}
 			if (App.Data.Careers.Leader.schoolteacher.includes(S.Schoolteacher.career)) {
 				r.push(`${He} 有与学生相处的经验，并从 ${his} 在 ${he} 成为奴隶前的生活中学习，使 ${him} 更有效率。`);
@@ -89,7 +89,7 @@ App.EndWeek.schoolroomReport = function() {
 				if (V.schoolroomRemodelBimbo !== 0) {
 					r.push(`如何最好地应用新课程计划。`);
 				} else {
-					r.push(`${his} students.`);
+					r.push(`${his}学生。`);
 				}
 				idleBonus++;
 			}
@@ -98,13 +98,13 @@ App.EndWeek.schoolroomReport = function() {
 				idleBonus++;
 			}
 			if (S.Schoolteacher.accent >= 2) { // really accent === 2, because accent > 2 can't teach anyway
-				r.push(`${He}'s been tasked with teaching ${V.language}, but ${he}'s barely understandable ${himself}.`);
-				r.push(`这个 <span class="warning">slows ${his} students' progress</span> with the language.`);
+				r.push(`${He}被委派教导${V.language}，但${he}的${himself}几乎让人听不懂。`);
+				r.push(`这个 <span class="warning">减缓了${his}学生在</span>语言方面的进步。`);
 				if (S.Schoolteacher.devotion > 50) {
-					r.push(`${He} 想要做得更好，并把所有额外的时间 ${he} can find to improving ${his} own competency in ${V.language}.`);
+					r.push(`${He} 想要做得更好，并把所有额外的时间 ${he}可以找到提高 ${his}自身能力的 ${V.language}.`);
 					idleBonus--;
 					if (S.Schoolteacher.intelligence + S.Schoolteacher.intelligenceImplant > random(-110, 110)) { // similar chances to saTakeClasses.speechLessons
-						r.push(`本周, ${he} makes a breakthrough, <span class="improvement">reducing ${his} accent</span> 投入到一种鲜明、怡人的异域情调中。`);
+						r.push(`本周, ${he}取得突破，<span class="improvement">减少 ${his}口音</span> 投入到一种鲜明、怡人的异域情调中。`);
 						S.Schoolteacher.accent--;
 					}
 				}
@@ -113,7 +113,7 @@ App.EndWeek.schoolroomReport = function() {
 			for (const slave of slaves) {
 				const {he2} = getPronouns(slave).appendSuffix('2');
 				if (S.Schoolteacher.rivalryTarget === slave.ID) {
-					r.push(`自从 ${his} ${rivalryTerm(S.Schoolteacher)} was enrolled, ${he} 开始拎着一块大桨板在教室里来回巡视，令 ${slave.slaveName}'s terror.`);
+					r.push(`自从 ${his} ${rivalryTerm(S.Schoolteacher)}被录取后， ${he} 开始拎着一块大桨板在教室里来回巡视，令 ${slave.slaveName}的恐惧。`);
 					slave.devotion -= 4;
 					slave.trust -= 4;
 					if (jsRandom(1, 100) > 35) {
@@ -121,7 +121,7 @@ App.EndWeek.schoolroomReport = function() {
 						slave.rivalry++;
 					}
 				} else if (S.Schoolteacher.relationshipTarget === slave.ID) {
-					r.push(`${He} dedicates most of ${his} attention to ${his} ${relationshipTerm(S.Schoolteacher)}, ${slave.slaveName}, making sure ${he2} understands that day's lesson.`);
+					r.push(`${He}把${his}的大部分注意力都放在${his}的${relationshipTerm(S.Schoolteacher)}、${slave.slaveName}上，确保${he2}理解当天的课程。`);
 					slave.devotion += 2;
 					slave.trust += 2;
 				} else if (areRelated(S.Schoolteacher, slave)) {
@@ -132,13 +132,13 @@ App.EndWeek.schoolroomReport = function() {
 			const pMod = App.SlaveAssignment.PartTime.efficiencyModifier(S.Schoolteacher);
 			idleBonus *= pMod;
 			if (pMod < 1) {
-				r.push(`Some part of ${his} day is taken up by ${his} part-time job, making ${him} less effective.`);
+				r.push(`${his}每天有一部分时间被${his}的兼职工作占用，导致${him}的效果降低。`);
 			}
 
 			if (slaves.length < V.schoolroom && !slaveResting(S.Schoolteacher)) {
 				const idlePay = Math.ceil(jsRandom(1, 10) + ((V.schoolroom - slaves.length) * (jsRandom(150, 170) + (idleBonus * 10))));
 				cashX(idlePay, "school", S.Schoolteacher);
-				r.push(`<div class="indent">自从 ${he} doesn'没有足够的学生来占满${his}的全部时间，${V.schoolroomName}便收留市民' slaves on a contract basis and ${he} teaches them too, earning <span class="yellowgreen">${cashFormat(idlePay)}.</span></div>`);
+				r.push(`<div class="indent">自从 ${he}没有足够的学生来占满${his}的全部时间，${V.schoolroomName}便收留市民' slaves on a contract basis and ${he}也教他们，赚取<span class="yellowgreen">${cashFormat(idlePay)}.</span></div>`);
 			}
 
 			App.Events.addNode(frag, r);
@@ -153,7 +153,7 @@ App.EndWeek.schoolroomReport = function() {
 		if (slaves.length > 1) {
 			r.push(`<strong>共有 ${slaves.length} slaves studying in ${V.schoolroomName}.</strong>`);
 		} else {
-			r.push(`<strong>There is one slave studying in ${V.schoolroomName}.</strong>`);
+			r.push(`<strong>这里有一个奴隶在学习${V.schoolroomName}.</strong>`);
 		}
 		App.Events.addNode(intro, r);
 	}
@@ -217,7 +217,7 @@ App.EndWeek.schoolroomReport = function() {
 			const reassignment = App.UI.DOM.appendNewElement("p", beforeFrag, '');
 			const {he, his} = getPronouns(slave);
 			let r = [];
-			r.push(`<span class="slave-name">${slave.slaveName}</span> can learn little from further classes,`);
+			r.push(`<span class="slave-name">${slave.slaveName}</span>无法从更多课程中学到什么，`);
 			r.push(`<span class="noteworthy">`);
 			if (V.assignmentRecords[slave.ID]) {
 				const oldJob = V.assignmentRecords[slave.ID];
@@ -228,10 +228,10 @@ App.EndWeek.schoolroomReport = function() {
 					if (oldJob !== Job.REST) {
 						r.push(`and since ${he} was unable to return to ${his} old task to ${oldJob}, ${his} 该任务已默认设为休息。`);
 					} else {
-						r.push(`so ${he} has returned to rest.`);
+						r.push(`因此${he}已返回休息。`);
 					}
 				} else {
-					r.push(`so ${he} goes back to ${slave.assignment}.`);
+					r.push(`所以 ${he} 返回了 ${slave.assignment}。`);
 				}
 			} else {
 				r.push(`so ${his} 该任务已默认设为休息。`);
@@ -250,10 +250,10 @@ App.EndWeek.schoolroomReport = function() {
 			let leaderTraining = '';
 			for (const role of Object.keys(V.slaveTutor)) {
 				if (V.slaveTutor[role].includes(slave.ID)) {
-					leaderTraining = ` on being a ${role}`; break;
+					leaderTraining = `在成为 ${role} 时`; break;
 				}
 			}
-			slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `is studying in ${V.schoolroomName}${leaderTraining}.`));
+			slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `正在 ${V.schoolroomName}${leaderTraining} 学习。`));
 			App.Events.addNode(slaveEntry, [He, App.SlaveAssignment.takeClasses(slave)], "div", ["indent"]);
 			slaveEntry.append(App.SlaveAssignment.standardSlaveReport(slave, false));
 			App.SlaveAssignment.appendSlaveArt(artSpan, slave);
@@ -273,17 +273,17 @@ App.EndWeek.schoolroomReport = function() {
 
 	if (restedSlaves > 0) {
 		const r = [];
-		r.push((restedSlaves === 1) ? `One slave has ` : `${restedSlaves} slaves have`);
-		r.push(App.UI.DOM.makeElement("span", "learned", ["green"]));
+		r.push((restedSlaves === 1) ? `有一个奴隶有 ` : `${restedSlaves} 名奴隶`);
+		r.push(App.UI.DOM.makeElement("span", "有学识", ["green"]));
 		r.push(`尽其所能，并将在本周结束前从教室放出来。`);
 		App.Events.addNode(afterFrag, r, "p", ["indent"]);
 	}
 
 	if (V.schoolroomDecoration !== "standard") {
 		const r = [];
-		r.push(`${capFirstChar(V.schoolroomName)}'s ${V.schoolroomDecoration} atmosphere <span class="hotpink">对学生有轻微影响。</span>`);
+		r.push(`${capFirstChar(V.schoolroomName)}'s ${fsDecoCn(V.schoolroomDecoration)} atmosphere <span class="hotpink">对学生有轻微影响。</span>`);
 		if (App.Entity.facilities.schoolroom.revivalistLanguageDecorationBonus()) {
-			r.push(`They also <span class="positive">learn ${V.language} more quickly</span> in this environment.`);
+			r.push(`在这种环境中，他们也会<span class="positive">更快地学习${V.language}</span>。`);
 		}
 		App.Events.addNode(afterFrag, r, "p", ["indent"]);
 	}

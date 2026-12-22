@@ -251,7 +251,7 @@ App.Facilities.Farmyard.foodRemove = (foodAmount) => {
  */
 App.Facilities.Farmyard.foodBuy = (foodAmount) => {
 	if (foodAmount > App.Facilities.Farmyard.foodStorageAvailable()) {
-		throw new Error(`App.Facilities.Farmyard.foodBuy() 被传入的数量大于 App.Facilities.Farmyard.foodStorageAvailable()`);
+		throw new Error(`设施.Farmyard.食物购买() 被传入的数量大于 设施.Farmyard.食物存储可用()`);
 	}
 	cashX(forceNeg(App.Facilities.Farmyard.foodBuyCost(foodAmount)), "food");
 	V.mods.food.amount += foodAmount;

@@ -268,8 +268,8 @@ App.Data.Policies.Selection = {
 		"policies.vaginalAppeal": [
 			{
 				title: "Vaginal Sex Encouragement",
-				text: "你将利用你个人的影响力，让 pussies 成为 arcology 中最时尚的洞穴。",
-				activatedText: "你正在利用个人影响力，让阴户在 arcology 中成为最时尚的洞穴。",
+				text: "你将利用你个人的影响力，让 懦夫 成为 建筑学 中最时尚的洞穴。",
+				activatedText: "你正在利用个人影响力，让阴户在 建筑学 中成为最时尚的洞穴。",
 				note: "将增加奴隶阴道技能的权重"
 			},
 			{
@@ -617,9 +617,9 @@ App.Data.Policies.Selection = {
 		"policies.publicFuckdolls": [
 			{
 				title: "Free Fuckdolls",
-				text: "你将不再为弧形城市中被束缚的奴隶洞穴收费，从Fuckdolls到游戏厅，应有尽有。",
+				text: "你将不再为弧形城市中被束缚的奴隶洞穴收费，从Fuckdolls到游戏厅，一应俱全。",
 				activatedText: "你正在免费提供 Fuckdolls，这种慷慨会提升你的地位。",
-				note: `分配到这些工作的奴隶将停止赚钱，而 Fuckdolls 将开始花钱`
+				note: `分配到这些工作的奴隶将停止赚钱，而 Fuckdolls 将开始花费金钱`
 			}
 		],
 		"policies.mixedMarriage": [
@@ -1247,7 +1247,7 @@ App.Data.Policies.Selection = {
 			{
 				title: "Futanari Focused Radicalism",
 				titleClass: "lime",
-				text: "你将用两个 dicks 和 pussies 鼓励对奴隶的崇拜。",
+				text: "你将用阴茎和阴道鼓励对奴隶的崇拜。",
 				activatedText: "你正在鼓励对拥有两个 dick 和 pussy 的奴隶的崇拜，这是性别激进主义。",
 				enable: 1,
 				get requirements() {
@@ -1671,7 +1671,7 @@ App.Data.Policies.Selection = {
 			{
 				title: "Universal Slave Lactation SMR",
 				titleClass: "lime",
-				text: "为了在 arcology 中出售，奴隶将被要求积极地哺乳。",
+				text: "为了在 建筑学 中出售，奴隶将被要求积极地哺乳。",
 				activatedText: "为了能在弧形建筑中出售，奴隶必须积极地泌乳。",
 				note: `将有助于推进畜牧主义`,
 				get requirements() { return (V.arcologies[0].FSPastoralist >= 40); },
@@ -2081,7 +2081,7 @@ App.Data.Policies.Selection = {
 				title: "Neo-Imperial Knighthood",
 				titleClass: "lime",
 				text: "你巨构城市中的显要公民可被册封为帝国骑士，授予他们更高的地位和社会声望，以换取他们竭尽全力保卫你的巨构城市免受入侵，并率领公民民兵。",
-				activatedText: "杰出的生态建筑公民已被你授予爵士头衔，获得微薄津贴以及显赫的帝国骑士贵族称号——并随之享有拥有个人纹章的权利——他们统领你公民的民兵，英勇地保卫着你的生态建筑。",
+				activatedText: "杰出的生态建筑公民已被你授予爵士头衔，获得微薄津贴以及显赫的帝国骑士贵族称号——并随之享有拥有个人纹章的权利——他们统领你公民的民兵，用血肉之躯在战场上冲锋陷阵，英勇地保卫着你的生态建筑。",
 				get requirements() { return (V.arcologies[0].FSNeoImperialist >= 60); },
 				note: `将在危机期间提升你的巨构城市的战斗力`
 			}
@@ -2090,8 +2090,8 @@ App.Data.Policies.Selection = {
 			{
 				title: "Neo-Imperial Baronies",
 				titleClass: "lime",
-				text: "你生态建筑中最精英的公民可以被授予帝国男爵头衔，代表你监管生态建筑的一部分。虽然他们会从各自辖区收取一部分租金，但密切而细致的微观管理应该会增加你的总体收入。在优生主义社会中，男爵只会从正式的社会精英中选拔，使他们实际上成为同一群体。",
-				activatedText: "你的生态建筑的社会精英已被授予帝国男爵的高级头衔，并获得了监管生态建筑各区块、收取租金以及向在其管理区域内生活和工作者执行你的法令的权利。尽管他们会从中抽取一部分收入据为己有，但他们对生态建筑各个区块的细致微观管理确保了整个系统运转得更加顺畅，并且许多小问题在任何人需要来找你之前就早已得到解决。",
+				text: "你生态建筑中最精英的公民可以被授予帝国男爵头衔，代表你监管生态建筑的一部分。他们将从各自辖区的居民身上榨取租金，而你必须通过严密的监控与残酷的压榨，确保每一滴汗水都为你所用。在优生主义社会中，男爵只能从正式的精英阶层中挑选，确保他们与你一样，都是被精心培育出的完美个体，毫无例外。",
+				activatedText: "你的生态建筑的社会精英已被授予帝国男爵的高级头衔，并获得了监管生态建筑各区块、收取租金以及向在其管理区域内生活和工作者执行你的法令的权利。他们不仅会从租金中抽走一部分作为私利，还以极其残酷的方式掌控着每一个角落。他们用鞭子抽打那些稍有不满的居民，用铁链锁住那些试图反抗的人，以血腥的手段镇压任何异见。他们对生态建筑各个区块的细致微观管理确保了整个系统运转得更加顺畅，并且许多小问题在任何人需要来找你之前就早已被碾碎在血泊之中，彻底消失得无影无踪。",
 				get requirements() { return (V.arcologies[0].FSNeoImperialist >= 90); },
 				note: `将适度提高租金`
 			}
@@ -2125,7 +2125,7 @@ App.Data.Policies.Selection = {
 				get text() {
 					let text = `根据战前复兴主义确立的理念，符合条件的公民应当能够拥有武器并组建民兵来保卫自己和财产，这是一项理所当然的权利。`;
 					if (V.secExpEnabled && V.SecExp.edicts.weaponsLaw === 0) {
-						text += ` 根据你的法令，市民目前被禁止持有枪械。颁布这项法律将自动把 arcology 内允许的武器范围设为非自动、非大口径，且无需通常的授权费用。`;
+						text += `根据你的法令，市民目前被禁止持有枪械。颁布这项法律将自动把弧形建筑内允许的武器范围设为非自动、非大口径，且无需通常的授权费用。`;
 					}
 					return text;
 				},

@@ -53,13 +53,13 @@ App.Events.RETSSiblingTussle = class RETSSiblingTussle extends App.Events.BaseEv
 		App.Events.addParagraph(node, t);
 
 		t = [];
-		t.push(`他们周围的其他奴隶大多在匆忙准备一天的工作时忽略了他们，但仍然湿漉漉且赤裸的${sib1.slaveName}和${sib2.slaveName}确实引起了你的注意，因为他们互相击打、踢踹和扭打。你怀疑他们不会造成什么持久的伤害，也许释放一些敌意能量会让他们在一天中更顺从，但你也在考虑是否实施一些纪律措施可能是个好主意。`);
+		t.push(`他们周围的其他奴隶大多在匆忙准备一天的工作时忽略了他们，但仍然湿漉漉且赤裸的${sib1.slaveName}和${sib2.slaveName}确实引起了你的注意，因为他们互相击打、踢踹、撕扯着彼此的皮肤，汗水顺着他们的身体滑落，混杂着尿液与血液的痕迹在他们的大腿和腹部蔓延。你怀疑他们不会造成什么持久的伤害，也许释放一些敌意能量会让他们在一天中更顺从，但你也在考虑是否实施一些纪律措施可能是个好主意。`);
 		App.Events.addParagraph(node, t);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result("让他们亲吻和好", kissAndMakeUp), // don't think there's a need for an incest guard here, they'll break off early if necessary
-			new App.Events.Result("Punish them together", punish),
-			new App.Events.Result("Just watch and see what happens", watch)
+			new App.Events.Result("让他们亲吻和好", kissAndMakeUp), // don't认为那里's a need for an incest guard here, they'll break off early if necessary
+			new App.Events.Result("一起惩罚他们", punish),
+			new App.Events.Result("静观其变", watch)
 		]);
 
 		/** @returns {DocumentFragment} */
@@ -67,8 +67,8 @@ App.Events.RETSSiblingTussle = class RETSSiblingTussle extends App.Events.BaseEv
 			const frag = document.createDocumentFragment();
 
 			t = [];
-			t.push(`You walk into the dressing area and clear your throat loudly. The other slaves pause what they're doing and turn to look at you, either from devotion or fear.`);
-			t.push(`After a few seconds, ${sib2.slaveName} ${canHear(sib2) ? "realizes" : "manages to realize"} 察觉到事情变得异常安静，于是慌忙站起来，注意着你，并且 ${sib1.slaveName} follows suit when ${he} 意识到他们打斗的性质已经发生了变化。`);
+			t.push(`你走进更衣区，大声清了清嗓子。其他奴隶停下手中的事，转头看向你，或是出于忠诚，或是出于恐惧。`);
+			t.push(`几秒钟后，${sib2.slaveName} ${canHear(sib2) ? "realizes" : "manages to realize"} 察觉到事情变得异常安静，于是慌忙站起来，注意着你，并且 ${sib1.slaveName} follows suit when ${he} 意识到他们打斗的性质已经发生了变化。`);
 			App.Events.addParagraph(frag, t);
 
 			t = [];
@@ -76,19 +76,19 @@ App.Events.RETSSiblingTussle = class RETSSiblingTussle extends App.Events.BaseEv
 			App.Events.addParagraph(frag, t);
 
 			t = [];
-			t.push(`${He2} gets the idea, and apologizes (with somewhat questionable sincerity) to ${sib1.slaveName} for ${his2} part in things. You turn to ${sib1.slaveName} expectantly, and ${he} also apologizes to ${his} ${siblingTerm(sib1, sib2)}, and then leans in for a ${V.seeIncest === 0 ? "chaste" : ""} kiss, as directed.`);
+			t.push(`${He2}明白了，并为${his2}在这件事中的角色向${sib1.slaveName}道歉（诚意略显可疑）。你满怀期待地转向${sib1.slaveName}，${he}也向${his} ${siblingTerm(sib1, sib2)}道歉，然后按照指示凑上前，给了一个${V.seeIncest === 0 ? "chaste" : ""}的吻。`);
 			App.Events.addParagraph(frag, t);
 
 			if (V.seeIncest > 0 && (sib1.energy > 60 || sib2.energy > 60)) {
 				if (App.Utils.sexAllowed(sib1, sib2)) {
 					t = [];
-					t.push(`The kiss begins to get a little more heated and they glance at you for permission to continue instead of getting back to work immediately. While you know you should really tell them to get back to work, the rules you've set allow them to go further, and they'至少相处得还不错。而且这's相当火辣，所以你很想看下去。`);
+					t.push(`吻开始变得有些火热，他们看向你，等待你的许可继续下去，而不是立刻回到工作中去。虽然你知道自己真的应该告诉他们回去工作k, the rules you've set allow them to go further, and they'至少相处得还不错。而且这's相当火辣，所以你很想看下去。`);
 					App.Events.addParagraph(frag, t);
 
 					t = [];
 					t.push(`他们一意识到你不会阻止，吻就变得更深，摸索也认真起来。`);
 					if (sib1.dick > 0) {
-						t.push(`${sib2.slaveName} immediately reaches for ${his2} ${siblingTerm(sib2, sib1)}'的阴茎，抚弄并拉扯它，以确保它's ${canAchieveErection(sib1) ? `hard` : `勉强半硬`} 为他们即将要做的事。`);
+						t.push(`${sib2.slaveName} 立即伸手 ${his2} ${siblingTerm(sib2, sib1)}'的阴茎，抚弄并拉扯它，以确保它's ${canAchieveErection(sib1) ? `hard` : `勉强半硬`} 为他们即将要做的事。`);
 					} else if (sib1.vagina >= 0) {
 						t.push(`${sib2.slaveName} immediately reaches for ${his2} ${siblingTerm(sib2, sib1)}'s柔软的缝隙，揉搓按摩着以确保 ${he}'s good and wet.`);
 					} else if (sib1.boobs >= 300) {
@@ -143,7 +143,7 @@ App.Events.RETSSiblingTussle = class RETSSiblingTussle extends App.Events.BaseEv
 			t.push(`然后你迫使${sib1.slaveName}跪成跪姿，并将你的`);
 			if (V.PC.dick > 0) {
 				if (canPenetrateThroat(V.PC)) {
-					t.push(`dick ${his} throat`);
+					t.push(` 耻辱 ${his} 喉咙`);
 				} else {
 					t.push(`阴茎插入 ${his} 的嘴中`);
 				}
@@ -172,7 +172,7 @@ App.Events.RETSSiblingTussle = class RETSSiblingTussle extends App.Events.BaseEv
 			if (Math.abs(dead1 - dead2) <= 1) {
 				// fight between equals
 				t = [];
-				t.push(`这两个兄弟姐妹在体型和技能上相当接近，赤裸的搏斗持续了几分钟，其他奴隶则继续为他们的一天做准备。最终，${sib1.slaveName}注意到他们可能会迟到，于是他们达成了一项休战协议。`);
+				t.push(`这两个兄弟姐妹在体型和技能上不相上下，赤裸的搏斗持续了几分钟，汗水顺着他们的身体滑落，肌肉在激烈的扭打中紧绷，其他奴隶则继续为他们的一天做准备。最终，${sib1.slaveName}注意到他们可能会迟到，于是他们达成了一项休战协议。`);
 				t.push(`当他们迅速穿好衣服时，看见你站在门口，意识到你很可能已经看到了全过程，脸上飞快地掠过一丝<span class="trust dec">恐惧</span>。`);
 				t.push(`当他们意识到如果你想要惩罚他们，你可能早就做了，恐惧便被一种释然取代了，但他们将带着你一直在注视着他们的印象离开。`);
 
@@ -192,61 +192,61 @@ App.Events.RETSSiblingTussle = class RETSSiblingTussle extends App.Events.BaseEv
 				} = getPronouns(loser).appendSuffix("L");
 
 				t = [];
-				t.push(`${winner.slaveName} has a clear advantage over ${hisW} ${siblingTerm(winner, loser)} and quickly subdues ${himL}.`);
+				t.push(`${winner.slaveName}明显比${hisW}${siblingTerm(winner, loser)}更有优势，很快就制服了${himL}。`);
 				if (V.seeIncest && App.Utils.sexAllowed(winner, loser) && (winner.energy > 40 || winner.fetish === "dom")) {
-					t.push(`Excited by ${hisW} dominance of ${hisW} weaker ${siblingTerm(winner, loser)}, ${heW} quickly begins to take advantage of ${himL}.`);
+					t.push(`被${hisW}压制较弱的${hisW}${siblingTerm(winner, loser)}所激起的兴奋驱使，${heW}迅速开始占${himL}的便宜。`);
 					/** @type {FC.SlaveActs} */
 					let sexType = "oral";
 					if (canPenetrate(winner)) {
 						// no taking of virginities here
 						if (canDoVaginal(loser) && loser.vagina > 0) {
-							t.push(`${HeW} flips ${himL} onto ${hisL} back, spreads ${hisL} legs and positions ${himselfW} to penetrate ${himL}.`);
+							t.push(`${HeW} 把 ${himL} 翻转到 ${hisL} 背上，张开 ${hisL} 的腿并让 ${himselfW} 准备插入 ${himL} 。`);
 							sexType = "vaginal";
 						} else if (canDoAnal(loser) && loser.anus > 0) {
-							t.push(`${HeW} flips ${himL} onto ${hisL} belly, spreads ${hisL} buttocks and positions ${himselfW} to penetrate ${hisL} 臀部。`);
+							t.push(`${HeW} 翻转 ${himL} 至 ${hisL} 腹部，扩散 ${hisL} 臀部和姿势 ${himselfW} 以穿透 ${hisL} 臀部。`);
 							sexType = "anal";
 						}
 					}
 					if (sexType === "oral") {
-						t.push(`${HeW} moves over ${loser.slaveName}'s prone body until ${heW}'s above ${hisL} mouth, and orders ${hisW} ${siblingTerm(winner, loser)} to orally service ${himW}.`);
+						t.push(`${HeW}跨过${loser.slaveName}俯卧的身体，直到${heW}来到${hisL}的嘴上方，并命令${hisW}${siblingTerm(winner, loser)}用嘴伺候${himW}。`);
 					}
 					if (loser.fetish === Fetish.SUBMISSIVE) {
-						t.push(`${loser.slaveName} 反正喜欢被支配，所以这种情况很适合 ${himL} too.`);
+						t.push(`${loser.slaveName} 反正喜欢被支配，所以这种情况很适合 ${himL}也会影响。`);
 					} else if (V.universalRulesConsent === 1) {
-						t.push(`${loser.slaveName} knows ${heL}'s lost; technically ${heL} could reject ${winner.slaveName}'的求欢，但${heL}不'反正也不是完全反对这件事。`);
+						t.push(`${loser.slaveName} knows ${heL}'s lost; technically ${heL} 可以拒绝 ${winner.slaveName}'的求欢，但${heL}不'反正也不是完全反对这件事。`);
 					} else {
-						t.push(`Whether ${loser.slaveName} 对此没问题，或者只是接受了这一事实'发生在${himL}身上的事尚不清楚，但它不't really matter.`);
+						t.push(`是否 ${loser.slaveName} 对此没问题，或者只是接受了这一事实'发生在${himL}身上发生的事情尚不清楚，但其实并不重要。`);
 					}
 					seX(winner, "penetrative", loser, sexType);
 					if (sexType === "vaginal") {
-						t.push(`${winner.slaveName} slides ${hisW} ${winner.dick > 3 ? "stiff prick" : "hard little dick"} into ${hisW} ${siblingTerm(winner, loser)}'s ${loser.vagina < 2 ? "tight slit" : "cunt"} and starts pounding away.`);
+						t.push(`${winner.slaveName}将${hisW}${winner.dick > 3 ? "stiff prick" : "hard little dick"}滑入${hisW}${siblingTerm(winner, loser)}的${loser.vagina < 2 ? "tight slit" : "cunt"}，开始猛力抽送。`);
 						if (canPenetrate(winner)) {
 							tryKnockMeUp(loser, 10, 0, winner);
 						}
 					} else if (sexType === "anal") {
-						t.push(`${winner.slaveName} slides ${hisW} ${winner.dick > 3 ? "stiff prick" : "hard little dick"} into ${hisW} ${siblingTerm(winner, loser)}'s ${loser.anus < 2 ? "tight ass" : "well-used ass"} and starts pounding away.`);
+						t.push(`${winner.slaveName}将${hisW}${winner.dick > 3 ? "stiff prick" : "hard little dick"}滑入${hisW}${siblingTerm(winner, loser)}的${loser.anus < 2 ? "tight ass" : "well-used ass"}，开始猛力抽送。`);
 						if (canPenetrate(winner)) {
 							tryKnockMeUp(loser, 10, 1, winner);
 						}
 					} else {
-						t.push(`${winner.slaveName} encourages ${loser.slaveName} to ${winner.dick > 0 ? `suck ${himW} off` : `eat ${himW} out`} 迅速地，因为他们俩还得去上班。`);
+						t.push(`${winner.slaveName}鼓励${loser.slaveName} to ${winner.dick > 0 ? `suck ${himW} off` : `eat ${himW} out`} 迅速地，因为他们俩还得去上班。`);
 					}
 					if (loser.fetish !== "submissive") {
-						t.push(`It's not long before ${heW} 来了，两个奴隶便分开去完成上班前的准备。 ${winner.slaveName} 今早玩得很开心，但仍然明显 <span class="libido inc">up for more.</span>`);
+						t.push(`不久之后${heW} 来了，两个奴隶便分开去完成上班前的准备。 ${winner.slaveName}今早玩得很开心，但仍然明显<span class="libido inc">渴望更多。</span>`);
 						if (fetishChangeChance(loser) > jsRandom(0, 100)) {
 							loser.fetishKnown = 1;
 							loser.fetish = "submissive";
 							loser.fetishStrength = 20;
-							t.push(`${loser.slaveName}, 与此同时，非常享受被支配的感觉 ${hisL} ${siblingTerm(loser, winner)}, and has become <span class="fetish gain">submissive.</span>`);
+							t.push(`${loser.slaveName}, 与此同时，非常享受被支配的感觉 ${hisL} ${siblingTerm(loser, winner)}, 并且已经变得<span class="fetish gain">顺从。</span>`);
 						}
 						winner.energy += 4;
 					} else {
-						t.push(`${HisW} ${siblingTerm(winner, loser)} really gets off on ${hisL} submissive position and comes before ${heW} 会，而且完事后两人都心满意足地离开, <span class="libido inc">heightening their sex drives.</span>`);
+						t.push(`${HisW} ${siblingTerm(winner, loser)}真的很享受${hisL}顺从的位置并排在前面${heW} 会，而且完事后两人都心满意足地离开, <span class="libido inc">增强他们的性欲.</span>`);
 						sib1.energy += 4;
 						sib2.energy += 4;
 					}
 				} else {
-					t.push(`${HeW} quickly extracts a promise from ${loser.slaveName} to help ${himW} with ${hisW} 先工作一番才让他起身，随后两人继续穿衣准备去工作，没有再出现别的状况。`);
+					t.push(`${HeW}迅速从 ${loser.slaveName}帮助${himW} with ${hisW} 先工作一番才让他起身，随后两人继续穿衣准备去工作，没有再出现别的状况。`);
 					// no stat changes
 				}
 				return t;

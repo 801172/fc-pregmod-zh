@@ -63,7 +63,7 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 
 			r.push(`你命令${him}坐到你旁边。果不其然，${he}犹豫了，但${he}似乎听懂了“坐到你旁边”这部分，小心翼翼地走了过来，`);
 			if (canSee(eventSlave)) {
-				r.push(`watching you`);
+				r.push(`看着你`);
 			} else {
 				r.push(`listening`);
 			}
@@ -75,19 +75,19 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 					r.push(`${his} ${belly} belly`);
 				}
 			} else if (eventSlave.piercing.nipple.weight > 0) {
-				r.push(`a nipple piercing`);
+				r.push(`乳头穿刺`);
 			} else if (eventSlave.nipples === "fuckable") {
 				r.push(`a nipplecunt`);
 			} else if (eventSlave.lactation > 0) {
-				r.push(`a milky nipple`);
+				r.push(`乳白色的乳头`);
 			} else {
 				r.push(`a nipple`);
 			}
-			r.push(`并轻轻向下拉。`, Spoken(eventSlave, `"Sorry ${Master},"`), `${he} 用${his}野蛮的 ${eventSlave.nationality !== "Stateless" ? `${aNational(eventSlave.nationality)}` : ""} accent, and sits`);
+			r.push(`并轻轻向下拉。`, Spoken(eventSlave, `"抱歉 ${Master},"`), `${he} 用${his}野蛮的 ${eventSlave.nationality !== "Stateless" ? `${aNational(eventSlave.nationality)}` : ""} accent, and sits`);
 			if (eventSlave.belly >= 5000) {
-				r.push(`carefully down.`);
+				r.push(`小心地喝下去。`);
 			} else {
-				r.push(`hurriedly down.`);
+				r.push(`匆忙地喝下去。`);
 			}
 			App.Events.addParagraph(frag, r);
 
@@ -121,7 +121,7 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 				if (canSee(eventSlave)) {
 					r.push(`进入 ${his} 的视野，`);
 				} else {
-					r.push(`to ${his} attention,`);
+					r.push(`致 ${his} 的注意，`);
 				}
 				r.push(`并告诉${him}，这些是${his}的手。"${Spoken(eventSlave, "Hands")}，"${he}鹦鹉学舌般地重复着，${V.language}明白这是一堂语言课。你自己的双手滑过${his}的手腕，握住${his}`);
 				if (eventSlave.weight > 160) {
@@ -133,13 +133,13 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 				} else {
 					r.push(`soft`);
 				}
-				r.push(`forearms, producing a little shiver; you name them, and ${he} repeats after you, "${Spoken(eventSlave, "Arms")}." You reach`);
+				r.push(`forearms, producing a little shiver; you name them, and ${he} 在你之后重复， "${Spoken(eventSlave, "Arms")}." 你到达`);
 			} else {
 				r.push(`手。你轻轻抬起它，将它带到`);
 				if (canSee(eventSlave)) {
 					r.push(`进入 ${his} 的视野，`);
 				} else {
-					r.push(`to ${his} attention,`);
+					r.push(`致 ${his} 的注意，`);
 				}
 				r.push(`并且告诉 ${him} 这是 ${his} 的手。“手，”${he} 重复道，${V.language} 明白这是一堂语言课。你自己的手滑过 ${his} 的手腕，握住 ${his}`);
 				if (eventSlave.weight > 160) {
@@ -156,7 +156,7 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 			if (eventSlave.height >= 185) {
 				r.push(`要向上走很长一段才能到达那高高的`);
 			} else if (eventSlave.height >= 160) {
-				r.push(`up to caress the`);
+				r.push(`轻抚至`);
 			} else {
 				r.push(`伸手去触碰那娇小的`);
 			}
@@ -167,7 +167,7 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 			r.push(`你从那里继续。`, Spoken(eventSlave, `"脖子。下巴。嘴唇。胸部。乳头。${eventSlave.nipples === "fuckable" ? "N-nipplecunts" : "N-nipples"}。腹部。臀部，"`));
 			if (eventSlave.dick > 0) {
 				if (eventSlave.balls > 0) {
-					r.push(Spoken(eventSlave, `c-cock, oh ${Master}, p-please, augh, balls,`));
+					r.push(Spoken(eventSlave, `c-阴茎，哦 ${Master}，求求你，啊，睾丸，`));
 				} else {
 					r.push(Spoken(eventSlave, `b-贱人阴蒂，哦 ${Master}，p-请，`));
 				}
@@ -175,10 +175,10 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 			if (eventSlave.vagina > -1) {
 				r.push(Spoken(eventSlave, `阴蒂。Cliiiiiit，哦${Master}的n-nuh，`));
 			}
-			r.push(Spoken(eventSlave, `Butt," and finally, "B-butt, um, butthole."`));
+			r.push(Spoken(eventSlave, `“臀部，" 最后是 "B-butt，嗯，肛门。"`));
 			App.Events.addParagraph(frag, r);
 			App.Events.addResponses(frag, [
-				new App.Events.Result(`Now let ${him} review`, review),
+				new App.Events.Result(`现在让${him}回顾`, review),
 				canDoVaginal(eventSlave)
 					? new App.Events.Result(`涵盖一些性词汇，并确保 ${he} 不会忘记`, sexual, eventSlave.vagina === 0 ? `此选项将夺走${his}的童贞` : null)
 					: new App.Events.Result(),
@@ -211,7 +211,7 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 					if (!canDoAnal(eventSlave)) {
 						r.push(`摇晃${his}的肛门贞操带朝你。`);
 					} else {
-						r.push(`winking it for you.`);
+						r.push(`为你眨着眼睛。`);
 					}
 				}
 				eventSlave.trust += 4;
@@ -229,12 +229,12 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 				if (V.PC.dick !== 0) {
 					r.push(Spoken(eventSlave, `"${Master} 的 ${V.PC.vagina !== -1 ? "futacock" : "cock"}，哦不，"`));
 				} else {
-					r.push(Spoken(eventSlave, `"Strap-on, oh no,"`));
+					r.push(Spoken(eventSlave, `“ strapon，天啊，",`));
 				}
-				r.push(`to repetition of`);
+				r.push(`重复的`);
 				r.push(Spoken(eventSlave, `"性交、性爱、嗯、操、干、呃、猛干，"`));
 				r.push(`等等。就在偷听的 ${girlU} 觉得这已经变得单调乏味、转身要去忙 ${hisU} 的事情时，${eventSlave.slaveName} 的声音音调骤然拔高。"啊！<span class="trust dec">强奸！</span>`);
-				r.push(Spoken(eventSlave, `Oh please, ${Master}, ohh, rape, rape,"`));
+				r.push(Spoken(eventSlave, `哦求求你，${Master}，哦，强奸，强奸，"`));
 				r.push(`接着是许多含泪重复着${him}身上发生的事，最后是一声悲伤的`);
 				if (V.PC.dick !== 0) {
 					r.push(Spoken(eventSlave, `"C-creampie,"`));
@@ -259,13 +259,13 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 				if (V.PC.dick !== 0) {
 					r.push(Spoken(eventSlave, `"${Master} 的 ${V.PC.vagina !== -1 ? "futacock" : "cock"}，哦不，"`));
 				} else {
-					r.push(Spoken(eventSlave, `"Strap-on, oh no,"`));
+					r.push(Spoken(eventSlave, `“ strapon，天啊，",`));
 				}
-				r.push(`to repetition of`);
+				r.push(`重复的`);
 				r.push(Spoken(eventSlave, `"肛交、屁股性交、嗯、操屁眼、鸡奸、呃、操屁股，"`));
 				const Assrape = Spoken(eventSlave, "Assrape");
 				r.push(`等等。就在偷听的 ${girlU} 觉得这已经变得单调乏味、转身去办 ${hisU} 的事时，${eventSlave.slaveName} 的声音音调骤然拔高。"啊！<span class="trust dec">${Assrape}！</span>`);
-				r.push(Spoken(eventSlave, `Oh please, ${Master}, ohh, assrape, assrape,"`));
+				r.push(Spoken(eventSlave, `哦，请${Master}，哦，肛交，肛交，`));
 				r.push(`接着是许多含泪重复着${him}身上发生的事，最后是一声悲伤的`);
 				if (V.PC.dick !== 0) {
 					r.push(Spoken(eventSlave, `"C-creampie,"`));
@@ -294,16 +294,16 @@ App.Events.RESSLanguageLesson = class RESSLanguageLesson extends App.Events.Base
 					V.PC.vagina = 1;
 				} else if (V.PC.vagina < 0 && V.PC.anus === 0) {
 					r.push(`a surprised`);
-					r.push(App.UI.DOM.makeElement('span', Spoken(eventSlave, `"Anus... virgin!?"`), ["virginity", "loss"]));
+					r.push(App.UI.DOM.makeElement('span', Spoken(eventSlave, `"肛门... 处女？！"`), ["virginity", "loss"]));
 					r.push(`化为一声叹息，愈发享受`);
 					V.PC.anus = 1;
 				}
 				r.push(Spoken(eventSlave, `"${Master} 的 ${V.PC.vagina !== -1 ? "pussy" : "butthole"}，啊，温暖，"`));
-				r.push(`to repetition of`);
+				r.push(`重复的`);
 				r.push(Spoken(eventSlave, `"性交，性爱，嗯，操，配种，呃，骑乘，"`));
 				const Orgasm = Spoken(eventSlave, "Orgasm");
 				r.push(`等等。就在偷听的 ${girlU} 觉得这对 ${hisU} 的身心健康来说可能过于淫靡、转身去办 ${hisU} 的事时，${eventSlave.slaveName} 的声音音调骤然拔高。"啊！<span class="trust inc">${Orgasm}！</span>`);
-				r.push(Spoken(eventSlave, `Oh ${Master}, ohh, orgasm, orgasm,"`));
+				r.push(Spoken(eventSlave, `哦${Master}，哦，高潮，高潮，`));
 				r.push(`接着是许多气喘吁吁地重复着即将发生的事，最后是一声狂喜的`);
 				r.push(Spoken(eventSlave, `"C-creampie!"`));
 				r.push(`用完全上气不接下气的声音。`);

@@ -297,7 +297,7 @@ App.Interact.fLips = function(slave) {
 	} else if (slave.devotion <= 20) {
 		r.push(`${He} 不情愿地走过来，开始`);
 		if (V.PC.dick !== 0) {
-			r.push(`给你一个口交。决定${he}没有表现出足够的热情，你抓住${his}的头并 fucking ${his}`);
+			r.push(`给你一个口交。决定${he}没有表现出足够的热情，你抓住${his}的头并fuck ${his}`);
 			if (V.seeRace === 1) {
 				r.push(slave.race);
 			}

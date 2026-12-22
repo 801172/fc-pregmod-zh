@@ -31,7 +31,7 @@ App.Events.RESSObedientBitchy = class RESSObedientBitchy extends App.Events.Base
 		t.push(App.UI.DOM.slaveDescriptionDialog(eventSlave));
 		t.push(`是个像样的奴隶，已经被相当彻底地驯服于你的意志，总体上很顺从。然而，${he}仍保留着一张刻薄的嘴。尽管${he}已经学会——${his}为此付出了相当大的代价——不把${his}的无礼冲着你来，${he}仍然会辱骂你的其他奴隶；更糟的是，还会对${he}遇到的公众出言讥讽。你已经为此下过功夫，但问题仍未解决。然而今天，${he}越界了。你当时正在办公室里与一位受人尊敬的女奴隶药品批发商谈生意。那女人四十多岁快五十了，虽然她算是个整容成瘾者，却任由头发变成了得体的铁灰色。${eventSlave.slaveName}经过你的办公室时，大声评论她看起来有多老，对`);
 		if (canStand(eventSlave)) {
-			t.push(`another slave.`);
+			t.push(`另一个奴隶。`);
 		} else {
 			t.push(`${his} aide.`);
 		}
@@ -53,11 +53,11 @@ App.Events.RESSObedientBitchy = class RESSObedientBitchy extends App.Events.Base
 
 			t.push(`当你把${eventSlave.slaveName}叫过来，并告知${him}你和这位女商人已经决定让${eventSlave.slaveName}今晚陪她过夜时，女商人的怒火变成了恶意的期待。此刻你打量自己的生意伙伴，发现她身上有某些施虐狂的特征。${eventSlave.slaveName}也注意到了，开始${eventSlave.bellyPreg >= 1500 ? 哭`and shield ${his} pregnancy` : ""} 商人承诺不会有"永久性伤害"。${eventSlave.slaveName}在凌晨时分被粗鲁地送回。${His}的背部和臀部被精心鞭打，直到伤害的边缘，留下愤怒的痕迹遍布${his} ${eventSlave.skin}的皮肤。${His}的嘴巴张开，仿佛${he}一直在做着口交。`);
 			if (eventSlave.vagina !== -1) {
-				t.push(`${His} pussy,`);
+				t.push(`${His}阴蒂,`);
 			} else if (eventSlave.dick === 0) {
 				t.push(`${His}羞耻的无毛生殖器，带着它的小孔，`);
 			} else {
-				t.push(`${His} dick,`);
+				t.push(`${His} 耻辱，`);
 			}
 			t.push(`肛门、${eventSlave.belly >= 10000 ? "popped navel," : ""}甚至${his}乳头都有受折磨的痕迹。以后每当${he}想说什么刻薄话时，<span class="hotpink">${he}就会想起这份疼痛，并闭上${his}嘴。</span>`);
 
@@ -80,16 +80,16 @@ App.Events.RESSObedientBitchy = class RESSObedientBitchy extends App.Events.Base
 			} else {
 				t.push("把你的贱兮兮的小性玩具安排在你和你的客人之间。");
 			}
-			t.push(`这位女商人显然想要${his}的屁股，所以你${!canDoAnal(eventSlave) ? `quickly unfasten ${his} anal chastity. You` : ""} ${PC.vagina !== -1 ? `ride ${eventSlave.slaveName}'s face` : `facefuck ${eventSlave.slaveName}`} roughly as ${eventSlave.slaveName} takes a painful anal raping from the huge dildo. The businesswoman winks at you companionably and extracts squeals from ${eventSlave.slaveName} that feel especially delicious ${PC.vagina !== -1 ? "against your cunt" : "along your dick"}.`);
+			t.push(`这位女商人显然想要${his}的屁股，所以你${!canDoAnal(eventSlave) ? `quickly unfasten ${his} anal chastity. You` : ""} ${PC.vagina !== -1 ? `ride ${eventSlave.slaveName}'s face` : `facefuck ${eventSlave.slaveName}`} roughly as ${eventSlave.slaveName}承受着巨大的 dildo 的痛苦肛交。那位女商人友好地对你眨了眨眼，并从 ${eventSlave.slaveName}那感觉特别美味 ${PC.vagina !== -1 ? "against your cunt" : "along your dick"}.`);
 			if (canMove(eventSlave)) {
-				t.push(`${eventSlave.slaveName} collapses ${eventSlave.belly >= 5000 ? `and rolls onto ${his} side` : ""} after a long punishment fuck;`);
+				t.push(`${eventSlave.slaveName}崩溃了 ${eventSlave.belly >= 5000 ? `and rolls onto ${his} side` : ""} after a long punishment fuck;`);
 			} else {
 				t.push(`${eventSlave.slaveName} ends the day a sore toy;`);
 			}
-			t.push(`${his} <span class="hotpink">submission</span> to you and <span class="gold">fear of you</span> have both increased.`);
+			t.push(`${his} <span class="hotpink">对你的顺从</span> 和 <span class="gold">对你的恐惧</span> 都增加了。`);
 
 			if (eventSlave.anus === 0) {
-				t.push(`The businesswoman considered ${his} <span class="lime">anal cherry</span> a <span class="green">respectable offer.</span>`);
+				t.push(`这位女商人认为 ${his} <span class="lime">后庭初夜</span> 是一份 <span class="green">体面的提议。</span>`);
 				eventSlave.anus++;
 				repX(500, "event", eventSlave);
 			}
@@ -104,25 +104,25 @@ App.Events.RESSObedientBitchy = class RESSObedientBitchy extends App.Events.Base
 		function arcade() {
 			t = [];
 
-			t.push(`${eventSlave.slaveName} screams and begs when ${he} realizes what ${his} 愚蠢的惩罚便是如此，但你顽固不化。`);
+			t.push(`${eventSlave.slaveName}尖叫并恳求，当${he}意识到${his}愚蠢的惩罚便是如此，但你顽固不化。`);
 			if (eventSlave.muscles > 30) {
 				t.push(`${His} 强壮的身躯必须被镇静下来，才能幽禁在拱廊中。`);
 			} else if (eventSlave.weight >= 190) {
-				t.push(`${He} is so massively fat that immuring ${him} 在拱廊里是一场挣扎，即使 ${he} isn't trying to.`);
+				t.push(`${He}胖得如此厉害，以至于将${him}关在拱廊里是一场挣扎，即使${he}并没有试图这样做。`);
 			} else if (eventSlave.belly >= 120000) {
-				t.push(`${He} is so enormously gravid that immuring ${him} 在拱廊里很麻烦，尽管 ${his} ${belly} middle limits ${his} ability to struggle.`);
+				t.push(`${He}如此巨大而充满孕意，以至于将其包裹 ${him} 在拱廊里很麻烦，尽管 ${his} ${belly}中等限制 ${his}挣扎的能力。`);
 			} else if (eventSlave.weight >= -10) {
-				t.push(`${His} desperate struggles make immuring ${him} in the arcade difficult.`);
+				t.push(`${His} 拼命的挣扎让把 ${him} 囚禁在拱廊中变得困难。`);
 			} else if (eventSlave.belly >= 1500) {
 				t.push(`${His} ${eventSlave.bellyPreg >= 3000 ? "pregnant" : `${belly}`} 身体使其略难装入 ${him} 妥善地进入束缚装置，以便幽禁在拱廊中。`);
 			} else if (eventSlave.muscles < -15) {
-				t.push(`${His} weak body makes immuring ${him} 在街机厅里，简直易如反掌。`);
+				t.push(`${His}虚弱的身体使得将${him}禁锢在街机厅里简直易如反掌。`);
 			} else {
-				t.push(`${His} thin form makes immuring ${him} 在街机厅里，简直易如反掌。`);
+				t.push(`${His}瘦弱的身躯使得将${him}禁锢在街机厅里简直易如反掌。`);
 			}
-			t.push(`After ${he}'被妥善禁锢后，唯一能表明 ${his} discomfiture is a slight movement of ${his} ${eventSlave.skin} butt as ${he} wriggles desperately against ${his} restraints.`);
+			t.push(`在${he}被妥善禁锢后，唯一能表明${his}不安的是${his} ${eventSlave.skin}臀部的一点轻微移动，因为${he}正拼命地挣扎着对抗${his}的束缚。`);
 
-			assignJob(eventSlave, "被关在拱廊里");
+			assignJob(eventSlave, "be confined in the arcade");
 			eventSlave.sentence = 4;
 			return t;
 		}

@@ -11,7 +11,7 @@ App.Events.REPokerNight = class REPokerNight extends App.Events.BaseEvent {
 		const buyIn = 5000;
 		const {
 			HeA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		r.push(`尽管你的雇佣兵持续存在于你的生态建筑中，但与他们的互动相对稀少。除了在街上互相点头致意和偶尔的简报之外，你的 ${V.mercenariesTitle} 享有一定程度的自主权。`);
 
@@ -28,7 +28,7 @@ App.Events.REPokerNight = class REPokerNight extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, r);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Politely decline`, decline));
+		choices.push(new App.Events.Result(`礼貌拒绝`, decline));
 		if (V.cash < buyIn) {
 			choices.push(new App.Events.Result(null, null, "你缺少参加高额赌注扑克局所需的资金。"));
 		} else {
@@ -47,8 +47,8 @@ App.Events.REPokerNight = class REPokerNight extends App.Events.BaseEvent {
 			App.Events.addParagraph(frag, r);
 
 			App.Events.addResponses(frag, [
-				new App.Events.Result(`Play it safe`, safe),
-				new App.Events.Result(`Up the ante`, ante)
+				new App.Events.Result(`稳妥行事`, safe),
+				new App.Events.Result(`加大赌注`, ante)
 			]);
 			return frag;
 
@@ -60,7 +60,7 @@ App.Events.REPokerNight = class REPokerNight extends App.Events.BaseEvent {
 					repX(5000, "event");
 					cashX(-2500, "event");
 				} else {
-					r.push(`尽管对风险的谨慎眼光让你撑过了整个晚上，但最终在几手接近的牌局中，决定胜负的还是幸运女神。不幸的是，你一丝不苟的打法限制了你赢得更大彩金的机会，这个晚上结束时，你只比来时多带了${cashFormat(1000)}，以及<span class="reputation inc">你的雇佣兵的敬意。</span>`);
+					r.push(`尽管你对风险的谨慎眼光让你撑过了整个晚上，但最终在几手接近的牌局中，决定胜负的还是幸运女神。不幸的是，你一丝不苟的打法限制了你赢得更大彩金的机会，这个晚上结束时，你只比来时多带了${cashFormat(1000)}，以及<span class="reputation inc">你的雇佣兵的敬意。</span>`);
 					repX(500, "event");
 					cashX(1000, "event");
 				}
@@ -105,12 +105,12 @@ App.Events.REPokerNight = class REPokerNight extends App.Events.BaseEvent {
 					he, his
 				} = getPronouns(slave);
 
-				r.push(`一些激进的打法，加上善于激怒其他玩家的本事，带来了巨额收益；随着局势升级，你的对手中除一人外都已弃牌。唯一仍在竞争的玩家是一个狡猾的老雇佣兵，在战场和牌桌上都经历过 ${his} 应得的那份战斗的老兵。然而，${He} 的筹码不够了，${he} 将不得不拿别的东西作为抵押来跟注。`);
+				r.push(`一些激进的打法，加上你那擅长挑逗和激怒对手的手段，让你赢得了一大笔钱；随着局势一步步升级，你的对手中只剩下最后一个还在坚持的人——一个狡猾的老雇佣兵，他曾在战场上和牌桌上经历过 ${his} 次足以改变命运的较量。然而，此时 ${He} 的筹码已经所剩无几，而 ${he} 将不得不以别的东西作为抵押，继续这场赌局。那东西或许不是金钱，而是某种更私密、更令人羞辱的赌注。`);
 				App.Events.addParagraph(frag, r);
 
 				const choices = [];
-				choices.push(new App.Events.Result(`A year of servitude`, serve));
-				choices.push(new App.Events.Result(`Dock ${his} wages`, wages));
+				choices.push(new App.Events.Result(`一年的奴役`, serve));
+				choices.push(new App.Events.Result(`扣除 ${his} 的工资`, wages));
 				App.Events.addResponses(frag, choices);
 				return frag;
 

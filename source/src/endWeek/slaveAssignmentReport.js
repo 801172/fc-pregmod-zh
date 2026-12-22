@@ -355,11 +355,11 @@ App.EndWeek.slaveAssignmentReport = function() {
 		[App.EndWeek.farmyardReport, App.Entity.facilities.farmyard],
 		[App.EndWeek.servantsQuartersReport, App.Entity.facilities.servantsQuarters],
 		[App.Facilities.Nursery.nurseryReport, App.Entity.facilities.nursery],
-		[App.Facilities.Nursery.childrenReport, "Nursery Children", V.nurseryCribs, V.nurseryChildren],
+		[App.Facilities.Nursery.childrenReport, "育婴室儿童", V.nurseryCribs, V.nurseryChildren],
 		[App.EndWeek.incubatorReport, App.Entity.facilities.incubator],
 		[App.EndWeek.masterSuiteReport, App.Entity.facilities.masterSuite],
-		[App.EndWeek.penthouseReport, "The Penthouse"],
-		[App.EndWeek.rulesAssistantReport, "Rules Assistant", V.rulesAssistantAuto], /** should be last — may reassign slaves **/
+		[App.EndWeek.penthouseReport, "顶层公寓"],
+		[App.EndWeek.rulesAssistantReport, "规则助手", V.rulesAssistantAuto], /** should be last — may reassign slaves **/
 		[App.EndWeek.labReport, "Lab", V.researchLab.level]
 	];
 
@@ -398,7 +398,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 
 	// create an accordion if fav report is enabled
 	const favHeader = document.createDocumentFragment();
-	App.UI.DOM.appendNewElement("span", favHeader, `Favorites Report`, ["title"]);
+	App.UI.DOM.appendNewElement("span", favHeader, `最爱报告`, ["title"]);
 	const favSpan = App.UI.DOM.makeElement("span"); // shows amount of slaves there
 	favHeader.appendChild(favSpan);
 	const favDiv = App.UI.DOM.makeElement("div");
@@ -416,7 +416,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 
 		if (stats.established) { // Do we have one of these facilities?
 			const header = document.createDocumentFragment();
-			App.UI.DOM.appendNewElement("span", header, `${stats.name} Report`, ["title"]);
+			App.UI.DOM.appendNewElement("span", header, `${stats.name} 报告`, ["title"]);
 
 			if (!stats.alwaysExists) {
 				const diffNum = stats.entriesNumber - stats.entriesNumberInitial;
@@ -430,10 +430,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 						} in ${stats.name}`, ["info", "green"]);
 				} else if (stats.manager && stats.manager.currentEmployee) {
 					App.UI.DOM.appendNewElement("span", header,
-						`${diffText} Only ${capFirstChar(stats.manager.desc.position)} in ${stats.name}`,
+						`${diffText} ${stats.name} 中仅有 ${capFirstChar(stats.manager.desc.position)}`,
 						["info", "orange"]);
 				} else {
-					App.UI.DOM.appendNewElement("span", header, `${diffText} ${stats.name} is empty`,
+					App.UI.DOM.appendNewElement("span", header, `${diffText} ${stats.name} 为空`,
 						["info", "gray"]);
 				}
 			}
@@ -498,7 +498,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 	};
 
 	const toggleAllButton = document.createElement("button");
-	toggleAllButton.textContent = "Open All Reports";
+	toggleAllButton.textContent = "打开所有报告";
 	toggleAllButton.classList.add("toggle-all-btn");
 	toggleAllButton.classList.add("assignment-report-btn");
 	toggleAllButton.addEventListener("click", toggleAllButtonClick);
@@ -543,7 +543,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 		switch (slave.assignment) {
 			case Job.HEADGIRL:
 				if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.HeadGirlID = 0;
 				} else if (!canTalk(slave)) {
 					_printSlaveUnassignedNote(slave, "无法向奴隶口头下令");
@@ -555,10 +555,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "再也管不住你的奴隶了");
 					V.HeadGirlID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.HeadGirlID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.HeadGirlID = 0;
 				} else if (slave.preg >= 37 && slave.broodmother === 2) {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}再也无法有效地担任你的女班长`);
@@ -574,7 +574,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 			case Job.RECRUITER:
 				V.RecruiterID = slave.ID;
 				if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.RecruiterID = 0;
 				} else if (!canTalk(slave)) {
 					_printSlaveUnassignedNote(slave, "无法用言语引诱目标");
@@ -586,10 +586,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "已无法独立行动");
 					V.RecruiterID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.RecruiterID = 0;
 				} else if (!canHear(S.Recruiter)) {
-					_printSlaveUnassignedNote(slave, "an no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.RecruiterID = 0;
 				}
 				if (V.RecruiterID === 0) {
@@ -604,16 +604,16 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的老鸨`);
 					V.MadamID = 0;
 				} else if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.MadamID = 0;
 				} else if (!canWalk(slave)) {
 					_printSlaveUnassignedNote(slave, "已无法独立行动");
 					V.MadamID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.MadamID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.MadamID = 0;
 				} else if (!canHold(slave)) {
 					_printSlaveUnassignedNote(slave, `再也无法管束 ${getPronouns(slave).his} 名手下`);
@@ -625,19 +625,19 @@ App.EndWeek.slaveAssignmentReport = function() {
 				break;
 			case Job.DJ:
 				if (!canTalk(slave)) {
-					_printSlaveUnassignedNote(slave, "can't speak");
+					_printSlaveUnassignedNote(slave, "无法说话");
 					V.djID = 0;
 				} else if (slave.preg >= 37 && slave.broodmother === 2) {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的DJ`);
 					V.djID = 0;
 				} else if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.djID = 0;
 				} else if (!canWalk(slave)) {
 					_printSlaveUnassignedNote(slave, "已无法独立行动");
 					V.djID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.djID = 0;
 				}
 				if (V.djID === 0) {
@@ -646,7 +646,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 				break;
 			case Job.MILKMAID:
 				if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.MilkmaidID = 0;
 				} else if (slave.preg >= 37 && slave.broodmother === 2) {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的挤奶女工`);
@@ -658,10 +658,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "再也无法管理或榨取你的奴隶");
 					V.MilkmaidID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.MilkmaidID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.MilkmaidID = 0;
 				} else if (V.dairyRestraintsSetting === 2) {
 					_printSlaveUnassignedNote(slave, `因 ${V.dairyName} 的工业化和自动化而变得多余`);
@@ -673,7 +673,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 				break;
 			case Job.FARMER:
 				if (S.Farmer.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.FarmerID = 0;
 				} else if (S.Farmer.preg > 37 && S.Farmer.broodmother === 2) {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的农夫`);
@@ -685,10 +685,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "再也无法握住东西");
 					V.FarmerID = 0;
 				} else if (!canSee(S.Farmer)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.FarmerID = 0;
 				} else if (!canHear(S.Farmer)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.FarmerID = 0;
 				}
 				if (V.FarmerID === 0) {
@@ -703,7 +703,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的女管家`);
 					V.StewardessID = 0;
 				} else if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.StewardessID = 0;
 				} else if (!canWalk(slave)) {
 					_printSlaveUnassignedNote(slave, "已无法独立行动");
@@ -712,10 +712,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, `再也管不住${getPronouns(slave).his}的手下，也无法有效地清理`);
 					V.StewardessID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.StewardessID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.StewardessID = 0;
 				}
 				if (V.StewardessID === 0) {
@@ -730,13 +730,13 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的教师`);
 					V.SchoolteacherID = 0;
 				} else if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.SchoolteacherID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.SchoolteacherID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.SchoolteacherID = 0;
 				}
 				if (V.SchoolteacherID === 0) {
@@ -754,10 +754,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的女看守`);
 					V.WardenessID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.WardenessID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.WardenessID = 0;
 				}
 				if (V.WardenessID === 0) {
@@ -766,7 +766,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 				break;
 			case Job.ATTENDANT:
 				if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.AttendantID = 0;
 				} else if (slave.preg >= 37 && slave.broodmother === 2) {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效担任你的侍从。`);
@@ -778,7 +778,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, `再也无法承担 ${getPronouns(slave).his} 项指控`);
 					V.AttendantID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.AttendantID = 0;
 				}
 				if (V.AttendantID === 0) {
@@ -787,7 +787,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 				break;
 			case Job.MATRON:
 				if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.MatronID = 0;
 				} else if (slave.preg >= 37 && slave.broodmother === 2) {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的女舍监`);
@@ -799,10 +799,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "再也无法抱住婴儿");
 					V.MatronID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.MatronID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.MatronID = 0;
 				}
 				if (V.MatronID === 0) {
@@ -811,7 +811,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 				break;
 			case Job.NURSE:
 				if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.NurseID = 0;
 				} else if (slave.preg >= 37 && slave.broodmother === 2) {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的护士`);
@@ -823,10 +823,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "再也无法留住患者");
 					V.NurseID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.NurseID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.NurseID = 0;
 				}
 				if (V.NurseID === 0) {
@@ -835,7 +835,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 				break;
 			case Job.BODYGUARD:
 				if (slave.fetish === Fetish.MINDBROKEN) {
-					_printSlaveUnassignedNote(slave, "is mindbroken");
+					_printSlaveUnassignedNote(slave, "精神错乱");
 					V.BodyguardID = 0;
 				} else if (!canWalk(slave)) {
 					_printSlaveUnassignedNote(slave, "已无法独立行动");
@@ -847,10 +847,10 @@ App.EndWeek.slaveAssignmentReport = function() {
 					_printSlaveUnassignedNote(slave, "花太多时间分娩和阵痛，以至于", `${getPronouns(slave).he}无法再有效地担任你的保镖`);
 					V.BodyguardID = 0;
 				} else if (!canSee(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer see");
+					_printSlaveUnassignedNote(slave, "无法再看见");
 					V.BodyguardID = 0;
 				} else if (!canHear(slave)) {
-					_printSlaveUnassignedNote(slave, "can no longer hear");
+					_printSlaveUnassignedNote(slave, "无法再听见");
 					V.BodyguardID = 0;
 				}
 				if (V.BodyguardID === 0) {
@@ -861,7 +861,7 @@ App.EndWeek.slaveAssignmentReport = function() {
 				if (slave.subTarget === -1) {
 					V.StudID = slave.ID;
 					if (slave.balls === 0) {
-						_printSlaveUnassignedNote(slave, "no longer has sperm", null, "@Stud");
+						_printSlaveUnassignedNote(slave, "不再有精子", null, "@Stud");
 						V.StudID = 0;
 					} else if (slave.ballType === "sterile") {
 						_printSlaveUnassignedNote(slave, "不再产生具有活力的精子", null, "@Stud");

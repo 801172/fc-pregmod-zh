@@ -17,7 +17,7 @@ App.Entity.GingeringParameters = class {
 			/* SMR prohibits gingering and is enforced for this seller - do nothing */
 		} else if (App.Data.misc.schools.has(market)) {
 			/* slave schools have a reputation to maintain, and will never ginger their slaves */
-		} else if (["wetware", "heap", "gangs and smugglers", "low tier criminals", "military prison", "juvenile detention", "white collar", "corporate"].includes(market)) {
+		} else if (["wetware", "heap", "帮派和走私者", "低级罪犯", "军事监狱", "少年拘留", "白领犯罪", "corporate"].includes(market)) {
 			/* these sellers see no reason to ginger their slaves */
 		} else if (market === "neighbor" && App.Neighbor.opinion(V.arcologies[0], V.arcologies[arcIndex]) >= 50) {
 			/* socially-aligned neighbors will not try to cheat you */

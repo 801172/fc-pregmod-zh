@@ -9,7 +9,7 @@ App.Art.GenAI.PiercingsPromptPart = class PiercingsPromptPart extends App.Art.Ge
 		if (this.slave.piercing.areola.weight > 0 && !this.censored && this.helper.exposesNipples(this.slave.clothes)) {
 			if (!isFuckdoll || this.slave.race === "catgirl") { // TODO: needs exposure check
 				let desc = this.slave.piercing.areola.desc ? (pronounsForSlaveProp(this.slave, this.slave.piercing.areola.desc) + ` `) : ``;
-				piercingParts.push(`${desc}areola piercing`);
+				piercingParts.push(`${desc}乳头穿刺`);
 			}
 		}
 		if (this.slave.piercing.ear.weight > 0) {
@@ -21,38 +21,38 @@ App.Art.GenAI.PiercingsPromptPart = class PiercingsPromptPart extends App.Art.Ge
 		if (this.slave.piercing.eyebrow.weight > 0) {
 			if (!isFuckdoll || this.slave.race === "catgirl") { // covered by fuckdoll mask or fur
 				let desc = this.slave.piercing.eyebrow.desc ? (pronounsForSlaveProp(this.slave, this.slave.piercing.eyebrow.desc) + ` `) : ``;
-				piercingParts.push(`${desc}eyebrow piercing`);
+				piercingParts.push(`${desc}眉毛穿刺`);
 			}
 		}
 		if (this.slave.piercing.lips.weight > 0) {
 			let desc = this.slave.piercing.lips.desc ? (pronounsForSlaveProp(this.slave, this.slave.piercing.lips.desc) + ` `) : ``;
-			piercingParts.push(`${desc}lip piercing`);
+			piercingParts.push(`${desc}嘴唇穿刺`);
 		}
 		if (this.slave.piercing.navel.weight > 0 && !this.censored && this.helper.exposesMidriff(this.slave.clothes)) {
 			if (!isFuckdoll || this.slave.race === "catgirl") { // covered by fuckdoll suit or fur
 				let desc = this.slave.piercing.navel.desc ? (pronounsForSlaveProp(this.slave, this.slave.piercing.navel.desc) + ` `) : ``;
-				piercingParts.push(`${desc}navel piercing`);
+				piercingParts.push(`${desc}肚脐穿刺`);
 			}
 		}
 		if (this.slave.piercing.nipple.weight > 0 && !this.censored && this.helper.exposesNipples(this.slave.clothes)) {
 			if (!isFuckdoll) { // TODO: needs exposure check
 				let desc = this.slave.piercing.nipple.desc ? (pronounsForSlaveProp(this.slave, this.slave.piercing.nipple.desc) + ` `) : ``;
-				piercingParts.push(`${desc}nipple piercing`);
+				piercingParts.push(`${desc}乳头穿刺`);
 			}
 		}
 		if (this.slave.piercing.nose.weight > 0) {
 			if (!isFuckdoll || this.slave.race === "catgirl") { // covered by fuckdoll mask or fur
 				let desc = this.slave.piercing.nose.desc ? (pronounsForSlaveProp(this.slave, this.slave.piercing.nose.desc) + ` `) : ``;
-				piercingParts.push(`${desc}nose piercing`);
+				piercingParts.push(`${desc}鼻子穿刺`);
 			}
 		}
 		if (this.slave.piercing.tongue.weight > 0) {
 			let desc = this.slave.piercing.tongue.desc ? (pronounsForSlaveProp(this.slave, this.slave.piercing.tongue.desc) + ` `) : ``;
-			piercingParts.push(`${desc}tongue piercing`);
+			piercingParts.push(`${desc}舌头穿刺`);
 		}
 		if (this.slave.piercing.vagina.weight > 0 && this.slave.dick <= 0 && !this.censored && this.helper.exposesCrotch(this.slave.clothes)) {
 			let desc = this.slave.piercing.vagina.desc ? (pronounsForSlaveProp(this.slave, this.slave.piercing.vagina.desc) + ` `) : ``;
-			piercingParts.push(`${desc}labia piercing`);
+			piercingParts.push(`${desc}阴唇穿刺`);
 		}
 
 		return piercingParts;

@@ -59,7 +59,7 @@ Health
 globalThis.illness = function(slave) {
 	const H = slave.health;
 
-	// Let's make sure agents don't get sick and accidentally die, they should take care of themselves
+	// Let's 确保代理不't get sick and accidentally die, they should take care of themselves
 	if (slave.assignment === Job.AGENTPARTNER || slave.assignment === Job.AGENT) {
 		if (H.illness !== 0) {
 			H.illness = 0;
@@ -75,8 +75,8 @@ globalThis.illness = function(slave) {
 		he, his, He, His
 	} = getPronouns(slave);
 
-	const sicknessDegree = ["fine", "minor illness", "illness", "bad illness", "severe illness",
-		"life-threatening illness"];
+	const sicknessDegree = ["fine", "轻微疾病", "illness", "严重疾病", "重度疾病",
+		"危及生命的疾病"];
 
 	// On the macro side of things disease could also happen to the arcology's population as the arcology becomes
 	// crowded, killing citizens and putting slaves at greater risk of getting ill. Again with upgrades/policies to
@@ -100,22 +100,22 @@ globalThis.illness = function(slave) {
 	}
 	if (random < 2 && canCatchIllness(slave)) { // Always a 2% (one week per slave per year) base chance of a slave even in otherwise-safe conditions spontaneously catching an illness
 		getIll(slave);
-		r += ` ${He} has come down with <span class="health dec">${addA(sicknessDegree[H.illness])}.</span>`;
+		r += ` ${He}患上了 <span class="health dec">${addA(sicknessDegree[H.illness])}.</span>`;
 	} else if (random < 6 && H.illness > 0) { // Always a 5% chance of a sick slave feeling worse
 		H.illness += 1 + Math.trunc((slave.chem / 10 + jsRandom(1, 50) + 15) / 100); // Illness progresses with 1, unless chem > 350, then there's a chance for 2
-		r += ` <span class="health dec">${His} sickness has progressed.</span>`;
+		r += ` <span class="health dec">${His}疾病已恶化。</span>`;
 		if (H.illness > 5) {
 			healthDamage(slave, 20 * (H.illness - 5)); // Condition penalty for going over maximum illness, very dangerous
 			H.illness = 5;
-			r += ` ${His} illness <span class="health dec">makes an attempt to claim ${his} life.</span>`;
+			r += ` ${His}的疾病<span class="health dec">试图夺走${his}的生命。</span>`;
 		}
 	} else if (random > 95 && H.illness > 0) { // Always a 5% chance of a sick slave getting better
 		H.illness -= 1;
 		if (H.illness === 0) {
 			improveCondition(slave, 5);
-			r += ` <span class="health inc">${His} sickness has waned</span> and ${he} now feels better.`;
+			r += ` <span class="health inc">${His}的病情已经减轻</span>，${he}现在感觉好些了。`;
 		} else {
-			r += ` ${His} immune system <span class="health inc">fights back</span> against ${his} illness.`;
+			r += ` ${His}的免疫系统<span class="health inc">反击</span>，对抗${his}的疾病。`;
 		}
 	} else {
 		const nurseEffect = nurseEffectiveness(slave); // small (~5 or less) for prevention, large (~20 or more) for cure
@@ -126,20 +126,20 @@ globalThis.illness = function(slave) {
 		const healthFactor = Math.clamp(1 + healthAdjusted / 100, 0.5, 1.5); // 0.5 to 1.5
 		const curativesBonus = (slave.curatives > 1 || slave.inflationType === InflationLiquid.CURATIVE) ? 2 : 1; // 1.0 or 2.0
 		if (V.debugMode) {
-			r += ` (Illness factors: health ${healthFactor}, nurse ${nurseFactor}, assignment ${assignmentFactor}, curative ${curativesBonus}${H.illness > 0 ? `; cure roll ${random}` : ``})`;
+			r += ` (疾病因素：健康 ${healthFactor}, 护理 ${nurseFactor}, 任务 ${assignmentFactor}, 治疗 ${curativesBonus}${H.illness > 0 ? `; cure roll ${random}` : ``})`;
 		}
 
 		// When ill, a slave in average health with a level 1 illness has a 60% chance of getting better the next week at complete default, 78% in the clinic with a great nurse, 80% with curatives alone, 89% with both benefits - note that bonus factors have a bigger effect on more advanced illnesses
 		if (H.illness > 0 && random > (30 + (H.illness * 10)) / (curativesBonus * assignmentFactor * nurseFactor * healthFactor)) {
 			if (nurseEffect > 30 && (jsRandom(1, 2) === 2 || slave.assignment === Job.CLINIC) && H.illness > 1) { // A particularly effective nurse can improve illness faster
 				H.illness -= 2;
-				r += ` ${S.Nurse.slaveName} <span class="health inc">successfully treats</span> ${his} illness.`;
+				r += ` ${S.Nurse.slaveName} <span class="health inc">成功治疗了</span> ${his} 疾病。`;
 			} else {
 				H.illness -= 1;
-				r += ` ${His} body <span class="health inc">fights back</span> against ${his} illness.`;
+				r += ` ${His}的身体<span class="health inc">反击</span>，对抗${his}的疾病。`;
 			}
 			if (H.illness === 0) {
-				r += ` ${He} no longer <span class="health inc">shows any signs</span> of ${his} previous sickness.`;
+				r += ` ${He}不再<span class="health inc">显示出${his}先前疾病的任何迹象</span>。`;
 			}
 		} else if (canCatchIllness(slave)) {
 			/** an adult slave in average condition in an otherwise unprotected environment (no drugs or modifiers) will have `baseChance` chance of catching an illness when exposed
@@ -171,14 +171,14 @@ globalThis.illness = function(slave) {
 						const chance = rel.assignment === Job.CLINIC ? 15 : 45; // you CAN still catch a disease from visiting your sick friend while she'在诊所接受治疗，但它's much less likely
 						if (catchesIllness(chance)) {
 							H.illness = rel.health.illness - 1; // reduced severity
-							r += ` ${He} has <span class="health dec">caught ${addA(sicknessDegree[H.illness])}</span> from ${his} ${relationshipTerm(rel)} ${rel.slaveName}.`;
+							r += ` ${He}已经<span class="health dec">感染了 ${addA(sicknessDegree[H.illness])}</span>来自 ${his} ${relationshipTerm(rel)} ${rel.slaveName}.`;
 						}
 					}
 				} else if (H.illness === 0 && slave.relationship === -3) {
 					if (V.PC.health.illness > 1) {
 						if (catchesIllness(10)) {
 							H.illness = V.PC.health.illness - 1; // reduced severity
-							r += ` ${He} has <span class="health dec">caught ${addA(sicknessDegree[H.illness])}</span> from you.`;
+							r += ` ${He} has <span class="health dec">caught ${addA(sicknessDegree[H.illness])}</span>来自你。`;
 						}
 					}
 				}
@@ -189,7 +189,7 @@ globalThis.illness = function(slave) {
 					for (const other of job.facility.employees().randomMany(contacts).filter(s => s.health.illness > 1)) {
 						if (catchesIllness(25)) {
 							H.illness = other.health.illness - 1; // reduced severity
-							r += ` ${He} has <span class="health dec">caught ${addA(sicknessDegree[H.illness])}</span> from ${his} coworker ${other.slaveName}.`;
+							r += ` ${He} has <span class="health dec">caught ${addA(sicknessDegree[H.illness])}</span> from ${his} 同事 ${other.slaveName}.`;
 							break;
 						}
 					}
@@ -209,7 +209,7 @@ globalThis.illness = function(slave) {
 				r += ` ${He}的<span class="health dec">在和小病纠缠了这么久后感觉糟糕多了</span>。`;
 				H.illness += 1;
 			} else {
-				r += ` ${He} <span class="health dec">suffers under ${his} ${sicknessDegree[H.illness]}.</span>`;
+				r += ` ${He} <span class="health dec">受苦于 ${his} ${sicknessDegree[H.illness]}.</span>`;
 			}
 			// note: health damage from continuing illness is deducted in endWeekHealthDamage
 		}

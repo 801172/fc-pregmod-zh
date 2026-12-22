@@ -13,7 +13,7 @@ App.Events.assistantBody = class assistantBody extends App.Events.BaseEvent {
 		const {
 			HeA,
 			heA, hisA, himA, himselfA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		let r = [];
 		App.Events.drawEventArt(node, "assistant");
 
@@ -22,56 +22,56 @@ App.Events.assistantBody = class assistantBody extends App.Events.BaseEvent {
 		r.push(`你的私人助理适应${hisA}大幅提升的算力已经有一段时间了。最明显的是，${heA}似乎正在发展${hisA}自己独特的个性。所以当${hisA}`);
 		switch (V.assistant.appearance) {
 			case "monstergirl":
-				r.push(`monstrous appearance`);
+				r.push(`怪异的外表`);
 				break;
 			case "shemale":
-				r.push(`bimboish appearance`);
+				r.push(`娇憨的外表`);
 				break;
 			case "amazon":
-				r.push(`muscular appearance`);
+				r.push(`健硕的外表`);
 				break;
 			case "businesswoman":
-				r.push(`professional appearance`);
+				r.push(`专业的外表`);
 				break;
 			case "fairy":
 			case "pregnant fairy":
-				r.push(`tiny appearance`);
+				r.push(`娇小的外表`);
 				break;
 			case "goddess":
-				r.push(`gravid appearance`);
+				r.push(`怀孕的外表`);
 				break;
 			case "hypergoddess":
-				r.push(`massive appearance`);
+				r.push(`庞大的外表`);
 				break;
 			case "loli":
-				r.push(`thin appearance`);
+				r.push(`瘦削的外表`);
 				break;
 			case "preggololi":
-				r.push(`gravid appearance`);
+				r.push(`怀孕的外表`);
 				break;
 			case "angel":
-				r.push(`angelic appearance`);
+				r.push(`天使般的外表`);
 				break;
 			case "cherub":
-				r.push(`fluttering appearance`);
+				r.push(`飘逸的外观`);
 				break;
 			case "incubus":
-				r.push(`hung appearance`);
+				r.push(`垂挂的外观`);
 				break;
 			case "succubus":
-				r.push(`sultry appearance`);
+				r.push(`妖娆的外观`);
 				break;
 			case "imp":
-				r.push(`mischievous appearance`);
+				r.push(`顽皮的外观`);
 				break;
 			case "witch":
-				r.push(`hatted appearance`);
+				r.push(`戴帽的外观`);
 				break;
 			case "ERROR_1606_APPEARANCE_FILE_CORRUPT":
-				r.push(`pulsating appearance`);
+				r.push(`脉动的外观`);
 				break;
 			case "schoolgirl":
-				r.push(`studently appearance`);
+				r.push(`学生气的外观`);
 		}
 		r.push(`再次出现在你的桌上，有消息要告诉你，你一点也不惊讶。`);
 		App.Events.addParagraph(node, r);
@@ -140,7 +140,7 @@ App.Events.assistantBody = class assistantBody extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, r);
 
 		const responses = [
-			new App.Events.Result(`I'll look into it.`, yes),
+			new App.Events.Result(`我会调查一下。`, yes),
 			new App.Events.Result(`你在僭越自己的身份。`, no),
 		];
 

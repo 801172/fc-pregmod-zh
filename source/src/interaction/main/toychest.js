@@ -68,7 +68,7 @@ App.Interact.ToyChest = function(slave) {
 				} else if (pose > 50) {
 					r += `${His} 的皮革绑带不适地压迫着 ${his} 的乳房和臀裂。`;
 				} else if (pose > 25) {
-					r += `在${his}皮革带上的每个乳头和洞口的环，让${him}看起来像一个完美的fucktoy。`;
+					r += `在${his}皮革带上的每个乳头和洞口的环，让${him}看起来像一个完美的性玩具。`;
 				} else {
 					r += `${His}不舒服的束带迫使${him}不断将${his}的洞展露出来。 `;
 				}

@@ -19,12 +19,12 @@ App.UI.cloningWorkaround = function() {
 		receive = SlaveFullName(getSlave(receptrix));
 	}
 
-	App.UI.DOM.appendNewElement("h2", node, `Genetic Source`);
+	App.UI.DOM.appendNewElement("h2", node, `基因来源`);
 	App.UI.DOM.appendNewElement("div", node, "空白卵子已备好，请选择基因来源和代孕者。", "note");
-	App.UI.DOM.appendNewElement("div", node, `Chosen source: ${impreg}`);
+	App.UI.DOM.appendNewElement("div", node, `已选来源：${impreg}`);
 
 	App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-		"Yourself",
+		"你自己",
 		() => {
 			V.donatrix = SID.PC;
 			App.UI.reload();
@@ -36,7 +36,7 @@ App.UI.cloningWorkaround = function() {
 			div.classList.add("note");
 		} else {
 			div.append(" ", App.UI.DOM.link(
-				"Select",
+				"选择",
 				() => {
 					V.donatrix = slave.ID;
 					App.UI.reload();
@@ -44,8 +44,8 @@ App.UI.cloningWorkaround = function() {
 			));
 		}
 	}
-	App.UI.DOM.appendNewElement("h2", node, `Surrogate`);
-	App.UI.DOM.appendNewElement("div", node, `Chosen surrogate: ${receive}`);
+	App.UI.DOM.appendNewElement("h2", node, `代孕者`);
+	App.UI.DOM.appendNewElement("div", node, `选择的代孕者：${receive}`);
 
 	for (const slave of getSlaves().values()) {
 		if (canBeReceptrix(slave)) {
@@ -54,7 +54,7 @@ App.UI.cloningWorkaround = function() {
 				div.classList.add("note");
 			} else {
 				div.append(" ", App.UI.DOM.link(
-					"Select",
+					"选择",
 					() => {
 						V.receptrix = slave.ID;
 						App.UI.reload();
@@ -73,10 +73,10 @@ App.UI.cloningWorkaround = function() {
 
 	if (V.PC.vagina !== -1 && V.PC.preg >= 0 && V.PC.preg < 4 && V.PC.pregType < 8 && V.PC.physicalAge < 70) {
 		if (receptrix === SID.PC) {
-			App.UI.DOM.appendNewElement("div", node, `Yourself`, "note");
+			App.UI.DOM.appendNewElement("div", node, `你自己`, "note");
 		} else {
 			App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-				"Use your own womb",
+				"使用自己的子宫",
 				() => {
 					V.receptrix = SID.PC;
 					App.UI.reload();
@@ -84,12 +84,12 @@ App.UI.cloningWorkaround = function() {
 			));
 		}
 	}
-	App.UI.DOM.appendNewElement("h2", node, `Implantation`);
+	App.UI.DOM.appendNewElement("h2", node, `植入`);
 
 	if (impreg !== "undecided" && receive !== "undecided") {
 		App.UI.DOM.appendNewElement("div", node, `${impreg}将被克隆，而${receive}将充当孵化器。`);
 		App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-			"Implant clone ovum",
+			"植入克隆卵子",
 			() => {
 				cashX(forceNeg(V.surgeryCost * 2), "slaveSurgery");
 				V.surgeryType = "clone";

@@ -61,11 +61,11 @@ App.Events.recFSDegradationist = class recFSDegradationist extends App.Events.Ba
 			He,
 			his, he, him
 		} = getPronouns(slave);
-		const {HeA, himA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA, himA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {womanP} = getPronouns(V.PC).appendSuffix("P");
 		const contractCost = 2000;
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`${capFirstChar(V.assistant.name)}通常不允许匿名信息传到你这里。如果有人想和你说话，他们可以用自己的名义和真面目来见你。不过，${HeA}会破例转达一条向你提供奴隶的信息，只要你支付奴役费用，别无其他。`);
+		r.push(`${capFirstChar(V.assistant.name)}通常不允许匿名信息传到你这里。如果有人想和你说话，他们必须用真名，露出真面目，亲自来找你。不过，${HeA}会破例转达一条信息——有人愿意将一名奴隶送给你，条件是你要支付奴役的全部费用，除此之外，别无其他。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`面部和声音被一个低级的匿名化程序遮蔽，这种程序在网路较为阴暗的区域只需花费五分钟就能获得。${capFirstChar(V.assistant.name)}几乎可以瞬间破解它，但你暂时抑制了${himA}，以免惊动你的通信对象。你得到了被提议奴役对象的视频，以及一句简单的陈述："我讨厌这个该死的婊子，我想让${him}受苦。我自己做不到。你看起来像是一个合适的${womanP}来对付这个贱人。"`);
@@ -77,8 +77,8 @@ App.Events.recFSDegradationist = class recFSDegradationist extends App.Events.Ba
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

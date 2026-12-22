@@ -47,7 +47,7 @@ App.Desc.Player.body = function(PC = V.PC) {
 			if (PC.visualAge > PC.actualAge) {
 				ageDifference = `你已采取措施，<span class="lime">让自己看起来像个更年长的${PC.visualAge}</span>，并借此赢得随之而来的尊重。`;
 			} else if (PC.visualAge < PC.actualAge) {
-				ageDifference = `你已经采取了措施来<span class="lime">看起来更年轻${PC.visualAge},</span> ${PC.visualAge < V.minimumSlaveAge ? "尽管社会可能觉得你的外貌令人不适" : "因为保持青春永远不嫌早"}。`;
+				ageDifference = `你已经采取了措施来<span class="lime">看起来更年轻${PC.visualAge},</span> ${PC.visualAge < V.minimumSlaveAge ? "even though society may find your looks uncomfortable" : "因为保持青春永远不嫌早"}。`;
 			}
 			r.push(`你<span class="orange">${PC.actualAge}</span>，而且精力充沛。`, ageDifference);
 		} else if (PC.actualAge >= V.minimumSlaveAge) {
@@ -59,7 +59,7 @@ App.Desc.Player.body = function(PC = V.PC) {
 			r.push(`你<span class="orange">${PC.actualAge}</span>，而且精力充沛。`, ageDifference);
 		} else {
 			if (PC.visualAge > PC.actualAge) {
-				ageDifference = `你已经采取了措施来<span class="lime">看起来更年长${PC.visualAge},</span> ${PC.visualAge >= V.minimumSlaveAge ? "潜在伴侣发现你的年龄后可能会感到不安" : "不过考虑到你的体格，它能起的作用也有限"}。`;
+				ageDifference = `你已经采取了措施来<span class="lime">看起来更年长${PC.visualAge},</span> ${PC.visualAge >= V.minimumSlaveAge ? "which may be upsetting to potential partners when they discover how old you are" : "不过考虑到你的体格，它能起的作用也有限"}。`;
 			} else if (PC.visualAge < PC.actualAge) {
 				ageDifference = `你已采取措施<span class="lime">让自己看起来更年轻的${PC.visualAge}，</span>这很可能会让任何你可能找的伴侣感到不安。`;
 			}

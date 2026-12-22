@@ -200,7 +200,7 @@ App.SlaveAssignment.rules = function(slave) {
 							default:
 								r.push(`${He} 喜欢 ${his} 在 ${V.brothelName} 中的小空间，即使`);
 								if (canSmell(slave)) {
-									r.push(`it smells of sex`);
+									r.push(`这里弥漫着性味`);
 								} else {
 									r.push(`充满了性爱的热度`);
 								}
@@ -216,7 +216,7 @@ App.SlaveAssignment.rules = function(slave) {
 							r.push(`它们几乎不能提供什么休息。`);
 						}
 					} else {
-						r.push(`They provide`);
+						r.push(`它们提供`);
 						if (slave.devotion > 20) {
 							r.push(`<span class="health inc">充足的休息</span>对于一个懂得管理${his}时间的${girl}来说。`);
 						} else {
@@ -244,7 +244,7 @@ App.SlaveAssignment.rules = function(slave) {
 							}
 						} else if (slave.rules.rest === "restrictive") {
 							if (slave.devotion <= -20) {
-								r.push(`${He}'允许在疲劳出现时休息，但不足以消除疲劳 ${his} tiredness; ${he} feels this <span class="gold">deprivation</span> is intentional.`);
+								r.push(`${He}'允许在疲劳出现时休息，但不足以消除疲劳 ${his} tiredness; ${he}感觉这种 <span class="gold">剥夺</span> 是有意为之。`);
 								slave.trust -= 1;
 							} else if (slave.devotion <= 20) {
 								r.push(`允许 ${He} 在疲惫时休息，而 <span class="hotpink">明白</span>这与其说是为了 ${his} 的福祉，不如说是为了防止 ${him} 变得低效。`);
@@ -398,19 +398,19 @@ App.SlaveAssignment.rules = function(slave) {
 					if (slave.devotion <= 20) {
 						r.push(`${He}与……同住一间房`);
 						if (App.Entity.facilities.club.employeesIDs().size > 4) {
-							r.push(`some of`);
+							r.push(`其中一些`);
 						}
 						r.push(`其他妓女，防止${him}变得过于自满。更糟糕的是，在营业时间里，${he}不得不让市民在${his}自己的床上过夜。`);
 					} else {
 						r.push(`${He} 喜欢 ${his} 在 ${V.clubName} 中的个人空间，即使`);
 						if (canSmell(slave)) {
-							r.push(`it smells of`);
+							r.push(`这里弥漫着`);
 						} else {
 							r.push(`它充满了来自`);
 						}
-						r.push(`sex and citizens.`);
+						r.push(`性和市民。`);
 					}
-					r.push(`It provides`);
+					r.push(`它提供`);
 					if (slave.devotion > 20) {
 						r.push(`<span class="health inc">充分休息</span>，对于一个懂得如何管理 ${his} 时间的妓女来说。`);
 					} else {
@@ -588,7 +588,7 @@ App.SlaveAssignment.rules = function(slave) {
 								slave.need = 0;
 								r.push(`在${his}逗留${V.clinicName}期间得到了很好的照料；${his}`);
 								if (slave.relationship === 3) {
-									r.push(`friend with benefits`);
+									r.push(`有好处的朋友`);
 								} else if (slave.relationship === 4) {
 									r.push(`sweetheart`);
 								} else {
@@ -598,7 +598,7 @@ App.SlaveAssignment.rules = function(slave) {
 								seX(partner.slave, "oral", slave, "penetrative", 14);
 								break;
 							case "family":
-								r.push(`is well-loved by ${his} family; this week, ${his} ${relativeTerm(slave, partner.slave)} <span class="lightgreen">${partner.slave.slaveName}</span> pays special attention to ${him}, making sure ${his} sexual needs are met.`);
+								r.push(`is well-loved by ${his} family; this week, ${his} ${relativeTerm(slave, partner.slave)} <span class="lightgreen">${partner.slave.slaveName}</span> 特别关注 ${him}, 确保 ${his}性需求得到满足。`);
 								slave.need = 0;
 								seX(partner.slave, "oral", slave, "penetrative", 7);
 								break;
@@ -625,14 +625,14 @@ App.SlaveAssignment.rules = function(slave) {
 								slave.need -= 60;
 								break;
 							case "sub":
-								r.push(`由指派的${his}定期服务${numberWithPlural(App.EndWeek.saVars.subSlaveMap[slave.ID].length, `subordinate slave`)} at ${his} pleasure.`);
+								r.push(`由指派的${his}定期服务${numberWithPlural(App.EndWeek.saVars.subSlaveMap[slave.ID].length, `subordinate slave`)} at ${his}愉悦。`);
 								// Sex taken care of on the sub side.
 								slave.need = 0;
 								break;
 							default:
 								if (release.masturbation === 1) {
 									if (slave.devotion <= 20 && slave.trust >= -20) {
-										r.push(`在 ${his} 被允许自慰而不是被迫寻找其他释放方式的许可中找到安慰，从而 <span class="mediumaquamarine"> 减少了 ${his} 对你的 </span> 恐惧。`);
+										r.push(`在 ${his}在被允许自慰而不是被迫寻找其他释放方式的许可中找到安慰，从而 <span class="mediumaquamarine"> 减少了 ${his}对你的 </span> 恐惧。`);
 										slave.trust += 2;
 										slave.need = 0;
 									} else if (slave.devotion <= 20) {
@@ -892,7 +892,7 @@ App.SlaveAssignment.rules = function(slave) {
 							}
 							r.push(`只要${he}一有机会就会使用顶层公寓的挤奶器，一周产出${milkResult.milk}升乳汁，出售后获得<span class="yellowgreen">${cashFormat(milkResult.milkSale)}.</span>`);
 						} else {
-							r.push(`${He} works maintaining ${his} lactation into ${his} duties; when ${he} feels ${his} 胸部已经变得太重了，最近的囚犯最好胃口够好，否则就会受到惩罚。`);
+							r.push(`${He} 维护 ${his} 乳汁分泌至 ${his} duties; when ${he} feels ${his} 胸部已经变得太重了，最近的囚犯最好胃口够好，否则就会受到惩罚。`);
 							slave.lactationDuration = 2;
 							slave.boobs -= slave.boobsMilk;
 							slave.boobsMilk = 0;
@@ -965,9 +965,9 @@ App.SlaveAssignment.rules = function(slave) {
 							} else {
 								r.push(`<span class="gold">害怕</span>试图`);
 								if (canAchieveErection(slave) && !slave.chastityPenis) {
-									r.push(`jack off`);
+									r.push(`手淫`);
 								} else {
-									r.push(`touch ${himself}`);
+									r.push(`触摸 ${himself}`);
 								}
 								r.push(`在${he}明知后果的情况下求得解脱。`);
 								slave.trust -= 1;
@@ -1110,11 +1110,11 @@ App.SlaveAssignment.rules = function(slave) {
 							actX(S.Attendant, "mammary", 14);
 						} else {
 							if (S.Attendant.lips > 40) {
-								r.push(`luscious lips.`);
+								r.push(`丰润的嘴唇。`);
 							} else if (S.Attendant.skill.oral > 30) {
-								r.push(`skilled tongue.`);
+								r.push(`熟练的舌头。`);
 							} else {
-								r.push(`willing mouth.`);
+								r.push(`愿意的嘴巴。`);
 							}
 							actX(S.Attendant, "oral", 14);
 							/* possible cumflation code here */
@@ -1147,7 +1147,7 @@ App.SlaveAssignment.rules = function(slave) {
 								slave.devotion += 1;
 								break;
 							case "Degradationist":
-								r.push(`${He} gets a little room all to ${himself}, allowing ${him} to feel self-reliant; 本该如此，要不是有无数摄像头在监视的话 ${his} every move. The conditions <span class="hotpink">get ${him} used</span> to the routine of`);
+								r.push(`${He} 得到一个属于自己的小房间 ${himself}, 允许 ${him} to feel self-reliant; 本该如此，要不是有无数摄像头在监视的话 ${his}每一步。条件 <span class="hotpink">获得${him}使用</span>来适应`);
 								if (slave.trust > 20) {
 									r.push(`奴隶制，以及 <span class="gold">让 ${him} 时刻意识到 ${his} 卑微的地位。</span>`);
 									slave.trust -= 1;
@@ -1158,7 +1158,7 @@ App.SlaveAssignment.rules = function(slave) {
 							case "Asset Expansionist":
 							case "Transformation Fetishist":
 							case "Pastoralist":
-								r.push(`${He} gets a little room all to ${himself}, allowing ${him} to feel self-reliant; 本该如此，要不是这里充斥着不断提醒着 ${his} changing body. The conditions <span class="hotpink">get ${him} used</span> to the routine of`);
+								r.push(`${He} gets a little room all to ${himself}, allowing ${him} to feel self-reliant; 本该如此，要不是这里充斥着不断提醒着 ${his}改变身体。条件<span class="hotpink">获得 ${him} used</span> to the routine of`);
 								if (slave.trust > 20) {
 									r.push(`奴隶制，以及 <span class="gold">让 ${him} 时刻意识到 ${his} 卑微的地位。</span>`);
 									slave.trust -= 1;
@@ -1183,11 +1183,11 @@ App.SlaveAssignment.rules = function(slave) {
 							case "Chattel Religionist":
 								r.push(`${He} 喜欢 ${his} 在 ${V.spaName} 中的个人空间，即使`);
 								if (canSmell(slave)) {
-									r.push(`it smells of`);
+									r.push(`这里弥漫着`);
 								} else {
 									r.push(`它充满了来自`);
 								}
-								r.push(`sex and steam.`);
+								r.push(`性与蒸汽。`);
 								break;
 							case "Degradationist":
 								if (slave.trust > 40) {
@@ -1322,11 +1322,11 @@ App.SlaveAssignment.rules = function(slave) {
 							actX(S.Matron, "mammary", 14);
 						} else {
 							if (S.Matron.lips > 40) {
-								r.push(`luscious lips.`);
+								r.push(`丰润的嘴唇。`);
 							} else if (S.Matron.skill.oral > 30) {
-								r.push(`skilled tongue.`);
+								r.push(`熟练的舌头。`);
 							} else {
-								r.push(`willing mouth.`);
+								r.push(`愿意的嘴巴。`);
 							}
 							actX(S.Matron, "oral", 14);
 							/* possible cumflation code here */
@@ -1790,7 +1790,7 @@ App.SlaveAssignment.rules = function(slave) {
 							r.push(`它们几乎不能提供什么休息。`);
 						}
 					} else {
-						r.push(`They provide`);
+						r.push(`它们提供`);
 						if (slave.devotion > 20) {
 							r.push(`<span class="health inc">充足的休息</span>对于一个懂得管理${his}时间的${girl}来说。`);
 						} else {
@@ -2013,7 +2013,7 @@ App.SlaveAssignment.rules = function(slave) {
 									}
 									r.push(`……不那么疼了，不会时刻提醒${him}${his}作为奶牛的角色。`);
 									if (slave.pregKnown && V.dairyPregSetting >= 1 && slave.bellyPreg >= 1500) {
-										r.push(`Getting comfortable`);
+										r.push(`放松下来`);
 										let belly;
 										if (slave.bellyPreg >= 750000) {
 											belly = bellyAdjective(slave);
@@ -2031,9 +2031,9 @@ App.SlaveAssignment.rules = function(slave) {
 										} else if (slave.bellyPreg >= 10000) {
 											r.push(`同时大腹便便地怀着`);
 											if (slave.pregType > 1) {
-												r.push(`contracted children`);
+												r.push(`契约儿童`);
 											} else {
-												r.push(`a contracted child`);
+												r.push(`一个契约儿童`);
 											}
 										} else if (slave.bellyPreg >= 5000) {
 											r.push(`带有 ${his} 契约怀孕`);
@@ -2094,7 +2094,7 @@ App.SlaveAssignment.rules = function(slave) {
 								if (adequateConditions) {
 									r.push(`它们<span class="health inc">相当令人放松</span>`);
 								} else {
-									r.push(`They suffice`);
+									r.push(`足够了`);
 								}
 								r.push(`给那些安分守己的母牛。`);
 							} else {
@@ -2105,7 +2105,7 @@ App.SlaveAssignment.rules = function(slave) {
 								}
 							}
 						} else {
-							r.push(`It provides`);
+							r.push(`它提供`);
 							if (slave.devotion > 20) {
 								r.push(`<span class="health inc">绰绰有余的休息</span>，足以让一头想放松身心的快乐奶牛惬意无比。`);
 							} else {
@@ -2301,7 +2301,7 @@ App.SlaveAssignment.rules = function(slave) {
 							default:
 								r.push(`合理的居住条件让${him}在工作一天后得以放松。`);
 								if (slave.pregKnown && V.farmyardPregSetting >= 1 && slave.bellyPreg >= 1500) {
-									r.push(`Getting comfortable`);
+									r.push(`放松下来`);
 									let belly;
 									if (slave.bellyPreg >= 750000) {
 										belly = bellyAdjective(slave);
@@ -2324,7 +2324,7 @@ App.SlaveAssignment.rules = function(slave) {
 											r.push(`a child`);
 										}
 									} else if (slave.bellyPreg >= 5000) {
-										r.push(`with ${his} pregnancy`);
+										r.push(`与${his}怀孕`);
 									} else {
 										r.push(`带着怀孕的微微隆起`);
 									}
@@ -2367,7 +2367,7 @@ App.SlaveAssignment.rules = function(slave) {
 								r.push(`${V.farmyardName}的生活条件或许简朴，但绝非有意让人感到不适。`);
 								break;
 							case "Roman Revivalist":
-								r.push(`${He}对${his}舒适的居住条件感到<span class="hotpink">非常满意</span>，并因此<span class="mediumaquamarine">更加信任你</span>。`);
+								r.push(`${He}对${his}对舒适的居住条件感到<span class="hotpink">非常满意</span>，并因此<span class="mediumaquamarine">更加信任你</span>。`);
 								slave.devotion += 2;
 								slave.trust += 2;
 								break;
@@ -2455,7 +2455,7 @@ App.SlaveAssignment.rules = function(slave) {
 						r.push(`性冷淡，对获得快感没什么兴趣。`);
 						slave.need = 0;
 					} else if (V.masterSuiteUpgradeLuxury === 2 && L.masterSuite > 3) {
-						r.push(`从不满足，因为fuckpit里有这么多动作。`);
+						r.push(`从不满足，因为粪坑里有这么多动作。`);
 						slave.need -= 80;
 					} else if (slave.need < App.EndWeek.saVars.needCapPerSlave[slave.ID] * 0.5) {
 						if (slave.devotion <= 20) {
@@ -2475,7 +2475,7 @@ App.SlaveAssignment.rules = function(slave) {
 						}
 					} else {
 						if (slave.devotion <= 20) {
-							r.push(`有时需要你的一点额外关注，<span class="hotpink"> 让 ${him} 习惯于性奴役。</span>`);
+							r.push(`有时需要你的一点额外关注，<span class="hotpink">让${him}习惯于性奴役。</span>`);
 							slave.devotion += 1;
 							if (slave.trust >= -20 && slave.devotion <= 20) {
 								r.push(`${He}憎恨${himself}在你的触碰下达到高潮，而且知道食物中的温和催情剂正在迫使${his}性兴奋，<span class="gold">这令${him}恐惧</span>。`);
@@ -2662,7 +2662,7 @@ App.SlaveAssignment.rules = function(slave) {
 							if (slave.need > 0) {
 								r.push(`性需求，但这还不够；${he}`);
 							} else {
-								r.push(`sexual need.`);
+								r.push(`性需求。`);
 							}
 						}
 						if (slave.need > 0) {
@@ -2725,9 +2725,9 @@ App.SlaveAssignment.rules = function(slave) {
 					if ([Job.HOUSE, Job.MILKED, Job.FUCKTOY, Job.PUBLIC, Job.WHORE, Job.FARMYARD, Job.GLORYHOLE].includes(slave.assignment)) {
 						if (slave.rules.living === "luxurious") {
 							if (slave.devotion <= 20) {
-								r.push(`They provide`);
+								r.push(`它们提供`);
 							} else {
-								r.push(`It provides a`);
+								r.push(`它提供一个`);
 							}
 							r.push(`<span class="health inc">令人满足的休息</span>，每当${he}入睡时。`);
 						} else if (slave.rules.living === "spare") {
@@ -2738,9 +2738,9 @@ App.SlaveAssignment.rules = function(slave) {
 							}
 						} else {
 							if (slave.devotion <= 20) {
-								r.push(`They provide`);
+								r.push(`它们提供`);
 							} else {
-								r.push(`It provides`);
+								r.push(`它提供`);
 							}
 							if (slave.devotion > 20) {
 								r.push(`<span class="health inc">充足的休息</span>对于一个懂得管理${his}时间的${girl}来说。`);

@@ -27,15 +27,15 @@ App.Events.recFSSubjugationist = class recFSSubjugationist extends App.Events.Ba
 		const {
 			his, he, him
 		} = getPronouns(slave);
-		const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = 1000;
 		const cost = slaveCost(slave) - contractCost;
 		if (V.arcologyUpgrade.drones > 0) {
-			r.push(`Your security drones`);
+			r.push(`你的安保无人机`);
 		} else {
 			r.push(`你雇用的保安`);
 		}
-		r.push(`在不需要你指示，甚至根本不通知你的情况下，平息生态建筑最底层、最贫穷区域的一场小骚乱。${capFirstChar(V.assistant.name)}很擅长筛选事件，只把需要你知道的情况上报，因此你通常把小事交给${hisA}自行决定。这一次，${V.assistant.name}直到明显看出那场斗殴导致有人受伤昏迷后，才通知你。`);
+		r.push(`在不需要你指挥，甚至根本不用通知你的情况下，平息生态建筑最底层、最贫穷区域的一场小骚乱。${capFirstChar(V.assistant.name)}很擅长筛选事件，只将你必须知道的情报上报，因此你通常把小事交给${hisA}自行处置。这一次，${V.assistant.name}直到那场斗殴明显导致某人受伤、流血、昏迷不醒时，才向你报告。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这起暴力事件似乎是出于种族动机。${V.arcologies[0].FSSubjugationistRace} 受害者被当众鸡奸，留下满身淤伤、流血不止，${his} 衣服被撕掉，被打得不省人事，${his} ${slave.skin} 皮肤上还被人粗陋地写满了反 ${V.arcologies[0].FSSubjugationistRace} 标语。看来 ${he} 是进入了这座生态建筑，尽管这里对自由身的 ${V.arcologies[0].FSSubjugationistRace} 亚人有着严厉的惩罚。你可以轻易地奴役 ${him} 以抵偿 ${his} 的医疗费用；不过无论情况如何，大概没人会反对你奴役一个 ${his} 同类。`);
@@ -47,8 +47,8 @@ App.Events.recFSSubjugationist = class recFSSubjugationist extends App.Events.Ba
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

@@ -1,7 +1,7 @@
 App.Facilities.Pit.init = function() {
 	/** @type {FC.Facilities.Pit} */
 	V.pit = {
-		name: "the Arena",
+		name: "竞技场",
 		// Arena section
 		trainingIDs: [],
 

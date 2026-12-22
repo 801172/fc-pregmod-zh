@@ -38,7 +38,7 @@ App.Events.petsStewardessBeating = class petsStewardessBeating extends App.Event
 		if (S.Stewardess.chastityPenis === 1) {
 			r.push(`用两根手指肛交${himself}`);
 		} else if (canAchieveErection(S.Stewardess)) {
-			r.push(`jacking off furiously`);
+			r.push(`疯狂地手淫`);
 		} else if (S.Stewardess.dick > 0) {
 			r.push(`揉搓着${his}可怜兮兮的软阴茎`);
 		} else if (S.Stewardess.vagina === -1) {
@@ -59,11 +59,11 @@ App.Events.petsStewardessBeating = class petsStewardessBeating extends App.Event
 			let r = [];
 			r.push(`你用闲聊般的语气让${S.Stewardess.slaveName}继续打屁股。${subSlave.slaveName}在痛苦的一瞬间意识到发生了什么，随后你把自己`);
 			if (V.PC.dick === 0) {
-				r.push(`against ${his2} 嘴。`);
+				r.push(`against ${his2} 的嘴。`);
 			} else if (canPenetrateThroat(V.PC)) {
-				r.push(`down ${his2} 喉咙。`);
+				r.push(`down ${his2} 的喉咙。`);
 			} else {
-				r.push(`into ${his} 嘴。`);
+				r.push(`into ${his} 的嘴。`);
 			}
 			r.push(`${He2} 条件反射地干呕起来，猛地向后一缩，可当 ${S.Stewardess.slaveName} 又一次打在 ${his2} 早已疼痛不堪的臀部上时，却又因本能的避痛反应而猛地向前一挺。${He2} 已经被打垮到明白 ${he2} 需要放松，任由 ${himself2} 被蹂躏，但 ${his2} 身体的本能反应却让 ${him2} 无法获得本可得到的解脱。虐待狂空姐 <span class="devotion inc"> 在你之前高潮了两次 </span>，${his} 脸上带着一种迷人又凶悍的神情。可怜的 ${subSlave.slaveName} 咳着踉跄离开，保证<span class="trust dec">再也不冒犯</span>。`);
 			S.Stewardess.devotion += 4;
@@ -76,13 +76,13 @@ App.Events.petsStewardessBeating = class petsStewardessBeating extends App.Event
 		function remembers() {
 			const frag = new DocumentFragment();
 			let r = [];
-			r.push(`你用闲聊般的语气告诉 ${S.Stewardess.slaveName} to continue the spanking. You watch the milieu impassively, your presence slightly cramping ${his} style. The poor beaten servant staggers out of the room when fully punished; ${S.Stewardess.slaveName} didn't bring ${himself} to climax, obviously over concern about why you're taking such an interest. When you tell ${him} that ${he} needs to remember that ${he} ⟦0⟧也是奴隶，只比⟦1⟧优越 ${his} charges by degree, ${his} face falls. ${He} 有几秒钟时间思考什么 ${his} punishment will be before ${he} finds ${himself} shoved roughly up against the wall. When ${he} feels`);
+			r.push(`你用闲聊般的语气告诉 ${S.Stewardess.slaveName} 继续鞭打。你冷眼旁观，你的存在略微影响了 ${his} 的风格。那个被打的仆人被完全惩罚后踉跄着走出房间；${S.Stewardess.slaveName} 显然过于担心你为何如此感兴趣，没有让 ${himself} 达到高潮。当你告诉 ${him} ${he} 需要记住 ${he} ${S.Stewardess.slaveName} 也是奴隶，只比 ${his} 优越 ${his} 的程度时，${his} 的脸色垮了下来。${He} 有几秒钟的时间思考 ${his} 会受到什么样的惩罚，直到 ${he} 发现 ${himself} 被粗暴地推到墙边。当 ${he} 感觉`);
 			if (V.PC.dick === 0) {
 				r.push(`a strap-on`);
 			} else {
-				r.push(`your cockhead`);
+				r.push(`你的龟头`);
 			}
-			r.push(`pressing against ${his}`);
+			r.push(`紧贴着${his}`);
 			if (S.Stewardess.anus > 2) {
 				r.push(`massive`);
 			} else if (S.Stewardess.anus > 1) {
@@ -94,9 +94,9 @@ App.Events.petsStewardessBeating = class petsStewardessBeating extends App.Event
 			if (S.Stewardess.anus > 2) {
 				r.push(`由于${his}的屁股太松，你并排伸入两根手指`);
 				if (V.PC.dick === 0) {
-					r.push(`the phallus,`);
+					r.push(`阴茎，`);
 				} else {
-					r.push(`your dick,`);
+					r.push(`你的阴茎，`);
 				}
 				r.push(`引发一声震惊的呜咽。`);
 			} else if (S.Stewardess.anus > 1) {
@@ -108,7 +108,7 @@ App.Events.petsStewardessBeating = class petsStewardessBeating extends App.Event
 			if (V.PC.dick === 0) {
 				r.push(`把精液射进${his}的屁股里。`);
 			} else {
-				r.push(`shudder with orgasm.`);
+				r.push(`因高潮而颤抖。`);
 			}
 			r.push(VCheck.Anal(S.Stewardess, 1));
 			S.Stewardess.devotion += 4;

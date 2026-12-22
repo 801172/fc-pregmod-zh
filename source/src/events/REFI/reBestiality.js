@@ -50,7 +50,7 @@ App.Events.REFIBestiality = class REFIBestiality extends App.Events.BaseEvent {
 			hole = () => either('throat', 'face');
 		}
 
-		t.push(`It's time for`);
+		t.push(`是时候了`);
 		t.push(contextualIntro(V.PC, subSlave, true));
 		t.push(`接受 ${his2} 每日例行的交配，而 ${he2} 正以几乎不成体统的程度享受 ${himself2}，同时`);
 		if (subOral) {

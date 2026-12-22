@@ -20,18 +20,18 @@ App.Events.recShemalePC = class recShemalePC extends App.Events.BaseEvent {
 	execute(node) {
 		const slave = makeSlave();
 		const {He, he, his, him, himself, girl} = getPronouns(slave);
-		const {himselfA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {himselfA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		let r = [];
 		r.push(`${capFirstChar(V.assistant.name)}提醒你，一名恳求者来到了顶层公寓门口。源源不断的满怀希望者出现在你的门前，而${V.assistant.name}通过筛选他们，使${himselfA}变得无比宝贵。少数总是会被接纳的申请者类别之一，是出于某种原因愿意被奴役的人；这正是这样一位${girl}。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(Spoken(slave, `"Hi",`));
-		r.push(`${he} says hesitantly. ${He}'s a pretty convincing girl; ${his} voice is the only giveaway. You tell ${him} that if ${he} 希望被考虑奴役，你需要检查 ${him} naked. To ${his} credit, ${he} 顺从地迅速脱光衣服，露出一具明显接受过大量激素治疗的身体。 ${He}'并不不健康，也不算太差，于是你要求 ${him} why ${he}'s here.`);
+		r.push(`${he} �将信将疑地说。${He} 是个很有说服力的女孩；${his} 的声音是唯一的破绽。你告诉 ${him}，如果 ${he} 希望被考虑奴役，你需要检查 ${him} 裸体。出于对 ${his} 的尊重，${he} 顺从地迅速脱光衣服，露出一具明显接受过大量激素治疗的身体。${He} 并不不健康，也不算太差，于是你要求 ${him} 说明 ${he} 为什么在这里。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(Spoken(slave, `“我赚的钱不太多，”`));
 		r.push(`${he} 说道，而你设法没有因这荒诞之处笑出声。`);
-		r.push(Spoken(slave, `"我真的想成为一个更漂亮的女孩。我——我还不太适应。但现代的手术和药物都很昂贵。我负担不起，除非我决定当妓女，否则在变老之前我都无法负担。所以我决定，如果我要这么做，那还不如在这里为你做，为你服务。你,"`));
+		r.push(Spoken(slave, `我真的想成为一个更漂亮的女孩。我——我还不太适应，身体还很僵硬，内心也充满了羞耻。但现代的手术和药物都很昂贵，那些刀锋划过皮肤、注射器刺入血管的滋味，我根本负担不起。除非我决定当妓女，出卖自己的身体，否则在变老之前我都无法负担。所以我决定，如果我要这么做，那还不如在这里为你做，为你服务，让你看到我最羞辱的模样。你，难道不觉得这很诱人吗？`));
 		r.push(`${he} blushes,`);
 		r.push(Spoken(slave, `"你很漂亮。我也想长得像你。"`));
 		App.Events.addParagraph(node, r);
@@ -39,11 +39,11 @@ App.Events.recShemalePC = class recShemalePC extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -105,7 +105,7 @@ App.Events.recShemalePC = class recShemalePC extends App.Events.BaseEvent {
 			slave.piercing.lips.weight = either(0, 1);
 			slave.piercing.genitals.weight = either(0, 1);
 			slave.piercing.nipple.weight = either(0, 1);
-			slave.stampTat = either("advertisements", "degradation", "flowers", "rude words", "tribal patterns", 0, 0);
+			slave.stampTat = either("advertisements", "degradation", "flowers", "粗俗的词语", "部落图案", 0, 0);
 			slave.anusTat = either("bleached");
 			slave.pubicHStyle = "waxed";
 			return slave;

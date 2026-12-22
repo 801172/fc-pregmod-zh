@@ -6,7 +6,7 @@ App.Facilities.DJSelect = function() {
 
 	if (S.DJ) {
 		f.append(`${SlaveFullName(S.DJ)}正担任你的DJ，管理${V.clubName}的娱乐活动。`);
-		f.append(App.UI.DOM.link("Remove DJ", () => {
+		f.append(App.UI.DOM.link("移除DJ", () => {
 			removeJob(S.DJ, Job.DJ);
 		},
 		[], "Club"

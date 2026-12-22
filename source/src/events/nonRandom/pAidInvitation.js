@@ -37,7 +37,7 @@ App.Events.pAidInvitation = class pAidInvitation extends App.Events.BaseEvent {
 		trapped.push("gradeSchool");
 		V.eventResults.aidTarget = trapped.random();
 
-		r.push(`穹顶城市附近的一个旧世界小国正经历严重动乱。其腐败政府在解决长期失业和普遍萎靡方面做得比大多数政府还要糟糕。迄今为止，它一直是奴隶贩子瞄准贫困人口的肥沃来源，除此之外别无他用。不过最近，它显示出更糟情况可能即将到来的迹象。你已经指示 ${V.assistant.name} 标记来自该地区的通讯；这个蒙昧国家总有可能出现商业机会，而且局势正变得如此不稳定，无论如何都应亲自留意。你正好接到了来自那里的一通此类电话。`);
+		r.push(`穹顶城市附近的一个旧世界小国正陷入前所未有的混乱。腐败的政府在处理长期失业和普遍精神萎靡的问题上，比大多数政权还要失败。到目前为止，这个国家只是为奴隶贩子提供了一个源源不断、贫穷到极点的人力资源库，别无其他用途。然而，最近的迹象表明，事情可能会变得更加糟糕。你已经指示 ${V.assistant.name} 标记来自该地区的所有通讯；这个被遗忘的国家或许会带来一些商业机会，而局势的不稳定程度已经高到必须亲自关注的地步。你刚刚接到了来自那里的一个电话。`);
 		if (V.eventResults.aidTarget === "convent") {
 			r.push(`一个面向女性的宗教静修会的领袖`);
 		} else if (V.eventResults.aidTarget === "school") {
@@ -49,9 +49,9 @@ App.Events.pAidInvitation = class pAidInvitation extends App.Events.BaseEvent {
 		} else if (V.eventResults.aidTarget === "conversion") {
 			r.push(`一个宗教性取向治疗营地的所有者`);
 		} else if (V.eventResults.aidTarget === "gradeSchool") {
-			r.push(`a student stranded`);
+			r.push(`一名滞留的学生`);
 		} else if (V.eventResults.aidTarget === "volleyballTeam") {
-			r.push(`a student athlete`);
+			r.push(`一名学生运动员`);
 		} else if (V.eventResults.aidTarget === "seizedMission") {
 			r.push(`一群传教士的首领`);
 		}
@@ -73,18 +73,18 @@ App.Events.pAidInvitation = class pAidInvitation extends App.Events.BaseEvent {
 			} else if (V.eventResults.aidTarget === "gradeSchool") {
 				r.push(`境况较好的市民，包括致电者本人。尽管其他大部分师生已经逃脱，但仍有少数学生被困在学校里，随着暴乱逐渐逼近校园，他们的选择越来越少。`);
 			} else if (V.eventResults.aidTarget === "volleyballTeam") {
-				r.push(`包括来电者在内的弱势市民。他们的大巴在前往冠军赛的路上抛锚了，所有出去求助的人都没回来。她和几名留下的队友正无计可施，而那些寻找容易下手目标的人正越逼越近。`);
+				r.push(`包括来电者在内的弱势市民。他们的大巴在前往冠军赛的路上抛锚了，所有出去求助的人都没回来。她和几名留下的队友正无计可施，而那些寻找容易下手目标的人正越逼越近，饥渴的眼神在黑暗中闪烁，仿佛野兽嗅到了猎物的血腥味，一步步逼近，随时准备撕裂他们的喉咙。`);
 			}
 		} else {
-			r.push(`在经历了多年的持续强奸和虐待后，一个逃脱的机会终于出现，当一个敌对派系突袭了他们被关押在其中的破败教堂时。然而，外面的情况并不好多少。暴力的暴动正在发生，暴民们急切地抢夺他们能拿到的任何战利品和女人。她和剩下的女人被困住，身体状况也不允许她们逃跑；特别是这个群体中最年轻的女孩，她怀孕了，而她自己和另一个女人也怀有强奸犯的孩子。他们完全没有选择，因为掠夺者正在沿着城市街道逐步推进。`);
+			r.push(`在经历了数年的持续强奸与虐待后，一个逃脱的机会终于降临，当敌对派系突袭了他们被囚禁的破败教堂时。然而，外面的情形同样糟糕。暴乱正在全市范围内爆发，暴徒们疯狂地掠夺一切能抢到的财物，甚至将手伸向任何能抓到的女人。她与其余的幸存女性被困在原地，身体早已不堪重负，根本无力逃跑；尤其是这群人中最年幼的那名女孩，她腹部隆起，怀着强奸犯的孩子，而她自己与另一名女性也同样腹中孕育着敌人的孽种。他们已彻底绝望，因为掠夺者正沿着街道步步逼近，步步紧逼，令人无处可逃。`);
 		}
 		r.push(`他们恳求你帮助他们撤离，并承诺一旦脱身就会付钱给你。`);
 		App.Events.addParagraph(node, r);
 		const price = 10000;
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Agree`, agree),
-			new App.Events.Result(`Do it for free`, free),
+			new App.Events.Result(`同意`, agree),
+			new App.Events.Result(`免费做`, free),
 			new App.Events.Result(`将他们空运去当奴隶`, enslave, `这将花费 ${cashFormat(price)}`),
 		]);
 
@@ -95,7 +95,7 @@ App.Events.pAidInvitation = class pAidInvitation extends App.Events.BaseEvent {
 			repX(1000, "event");
 			r.push(`你立即派出你的私人垂直起降飞行器。它降落在`);
 			if (V.eventResults.aidTarget === "volleyballTeam") {
-				r.push(`beside the bus`);
+				r.push(`在公交车旁`);
 			} else {
 				r.push(`在建筑物的屋顶上`);
 			}
@@ -111,11 +111,11 @@ App.Events.pAidInvitation = class pAidInvitation extends App.Events.BaseEvent {
 			repX(2500, "event");
 			r.push(`你立即派出你的私人垂直起降飞行器。它降落在`);
 			if (V.eventResults.aidTarget === "volleyballTeam") {
-				r.push(`beside the bus`);
+				r.push(`在公交车旁`);
 			} else {
 				r.push(`在建筑物的屋顶上`);
 			}
-			r.push(`他们避难的地方，并把他们带过最近的边境，送入一个运转更正常的国家。你接到一通电话，表达他们由衷的感谢；当你拒绝他们为这次空运支付报酬时，他们含泪承诺要讲述你如何<span class="reputation inc">向有需要的人施以慈善</span>的故事，从而驳斥关于奴隶主的谣言。`);
+			r.push(`他们躲进一个安全的地方，然后带你穿越最近的边境，进入一个运作更为正常的国家。你接到一通电话，对方满怀感激地向你道谢；而当你拒绝接受他们为这次空运支付的报酬时，他们泪流满面地承诺，要向所有人讲述你如何<span class="reputation inc">慷慨地向那些需要帮助的人伸出援手</span>，以此驳斥那些关于你是个奴隶主的谣言。`);
 			V.eventResults.aid = -1;
 			App.Events.addParagraph(el, r);
 			return el;
@@ -126,7 +126,7 @@ App.Events.pAidInvitation = class pAidInvitation extends App.Events.BaseEvent {
 			const el = new DocumentFragment();
 			r.push(`你把你私人的垂直起降飞行器送到工坊，立即对其货舱和乘客区进行一些非常昂贵的改装。由于这需要几天时间，你先拖住那些恳求者。`);
 			if (V.eventResults.aidTarget === "volleyballTeam") {
-				r.push(`有几个女孩决定离开，但她们被推到附近建筑物墙壁上，精瘦的身躯布满汗水和精液，俘虏者将她们强奸至屈服，这一幕让剩下的女孩们心甘情愿地留在了巴士上。那些留下的`);
+				r.push(`有几个女孩决定离开，但她们被粗暴地推到附近建筑物的墙壁上，精瘦的身躯在汗水和精液的混合下闪闪发亮，俘虏者一边粗暴地撕扯她们的衣衫，一边将她们轮番强奸至彻底屈服，这一幕血腥而淫秽的场景让剩下的女孩们吓得浑身发抖，只能心甘情愿地留在了巴士上。那些留下的`);
 			} else {
 				r.push(`她们的处境还不算真正危急，她们可以等。她们`);
 			}

@@ -7,7 +7,7 @@ App.Desc.legs = function(slave) {
 
 	if (hasAnyNaturalLegs(slave) && (slave.weight > 95 || slave.muscles > 5)) {
 		const thighs = hasBothNaturalLegs(slave) ? "thighs" : "thigh";
-		const thighMuscles = slave.muscles > 5 ? `${thighs} and ${muscleDesc()}` : thighs;
+		const thighMuscles = slave.muscles > 5 ? `${thighs}以及${muscleDesc()}` : thighs;
 		if (slave.weight > 190) {
 			if (hasBothNaturalLegs(slave)) {
 				return `${He} 的双腿极其肥胖，上面是极其柔软、相当不均匀的${thighMuscles}。`;
@@ -56,22 +56,22 @@ App.Desc.legs = function(slave) {
 			if (slave.weight > 95) {
 				return `隐藏在${his}柔软赘肉下的巨大肌肉`;
 			} else {
-				return `huge muscles`;
+				return `巨大的肌肉`;
 			}
 		} else if (slave.muscles > 30) {
 			if (slave.weight > 95) {
 				return `藏在${his}柔软赘肉下的明显肌肉`;
 			} else {
-				return `obvious muscles`;
+				return `明显的肌肉`;
 			}
 		} else if (slave.muscles > 5) {
 			if (slave.weight > 30) {
 				return `隐藏在${his}柔软赘肉下的结实肌肉`;
 			} else {
-				return `toned muscles`;
+				return `线条分明的肌肉`;
 			}
 		}
-		return `softness`;
+		return `柔软`;
 	}
 
 	return ``;

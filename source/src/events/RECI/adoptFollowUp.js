@@ -42,7 +42,7 @@ App.Events.RECIAdoptFollowUp = class RECIAdoptFollowUp extends App.Events.BaseEv
 				起初我觉得做你想要的那些事既可怕又恶心，但你给了我这么好的生活！
 				我不'不在乎我是不是得一直被人操，它's fun anyway!
 				I love being with you ${Master}, 你让我的生活变得好多了！
-				You're... you're everything to me!`
+				You'再...你're everything to me!`
 			)}"`], "p");
 		} else {
 			App.Events.addNode(node, [`反复感谢你收养${him}，并感谢自那以后${his}的生活有所改善，尽管起初并不顺利。`], "p");

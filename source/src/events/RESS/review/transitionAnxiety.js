@@ -37,21 +37,21 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 			`跌跌撞撞地赤裸地走进你的办公室接受${his}每周的检查，紧张得${he}几乎无法行走。${He}自从${he}成为你的性奴以来一直如此，`,
 		);
 		if (V.week-eventSlave.weekAcquired === 0) {
-			r.push(`just this week.`);
+			r.push(`就在本周。`);
 		} else if (V.week-eventSlave.weekAcquired === 1) {
-			r.push(`just last week.`);
+			r.push(`就在上周。`);
 		} else {
 			r.push(`${num(V.week-eventSlave.weekAcquired)} 周前。`);
 		}
-		r.push(`It's not surprising; slaves like ${him} 通常需要一些时间和训练才能接受自己是奴隶女孩。 ${He} 缺乏对男人的天然吸引力，而这种吸引力本可能让这个想法对 ${him}, 而由此产生的性焦虑，加上对遭受性利用的合理恐惧，使得 ${him} 在别人面前赤身裸体感到极度不快 ${he} knows can fuck ${him} at will.`);
+		r.push(`不足为奇；像 ${him} 这样的奴隶通常需要一些时间和训练才能接受自己是奴隶女孩。${He} 缺乏对男人的天然吸引力，而这种吸引力本可能让这个想法对 ${him} 更容易接受，而由此产生的性焦虑，加上对遭受性利用的合理恐惧，使得 ${him} 在别人面前赤身裸体感到极度不快 ${he} knows can fuck ${him} at will.`);
 		r.toParagraph();
 		r.push(`${He} 把 ${his} 双手在 ${his} 身侧攥成拳头，显然最想用它们遮住 ${his}`);
 		if (eventSlave.chastityPenis === 1) {
-			r.push(`pitiful caged dick.`);
+			r.push(`可怜的笼中鸡巴。`);
 		} else if (eventSlave.balls === 0) {
-			r.push(`pathetic, ballsless bitchclit.`);
+			r.push(`可悲的、无睾丸的贱内阴蒂。`);
 		} else if (eventSlave.aphrodisiacs > 0 || eventSlave.inflationType === "aphrodisiac") {
-			r.push(`aphrodisiac-induced erection.`);
+			r.push(`春药引起的勃起。`);
 		} else if (eventSlave.dick > 3) {
 			r.push(`尺寸惊人却软得可怜的阴茎。`);
 		} else {
@@ -59,7 +59,7 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 		}
 		r.push(`${He}知道那是不允许的，尽管很挣扎，还是让${his}的手留在原处。${He}`);
 		if (canSee(eventSlave)) {
-			r.push(`sees you looking at`);
+			r.push(`看到你在看`);
 		} else {
 			r.push(`知道你正打量着`);
 		}
@@ -68,7 +68,7 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 		r.toParagraph();
 		App.Events.addResponses(node, [
 			canDoAnal(eventSlave)
-				? new App.Events.Result(`Fuck ${him}`, fuck, eventSlave.anus === 0 ? `此选项将剥夺 ${his} 的肛门处女膜` : null)
+				? new App.Events.Result(`操${him}`, fuck, eventSlave.anus === 0 ? `此选项将剥夺 ${his} 的肛门处女膜` : null)
 				: new App.Events.Result(),
 			new App.Events.Result(`公开羞辱 ${him}`, humiliate)
 		]);
@@ -90,13 +90,13 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 			if (canSee(eventSlave)) {
 				r.push(`宽阔的 ${App.Desc.eyesColor(eventSlave)} 轨道`);
 			} else {
-				r.push(`terrified face follows`);
+				r.push(`惊恐的面孔紧随`);
 			}
 			r.push(`密切注视你的动作，当你站起身并`);
 			if (V.PC.dick !== 0) {
 				r.push(`露出那雄伟的阳物`);
 			} else {
-				r.push(`don the strap-on`);
+				r.push(`穿上 strapon`);
 			}
 			r.push(`你即将让 ${him} 受孕。你命令 ${him} 去`);
 			if (hasAnyLegs(eventSlave)) {
@@ -114,13 +114,13 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 			} else {
 				r.push(`尽管 ${his} 可爱的屁股不必被掰开`);
 			}
-			r.push(`to reveal ${his}`);
+			r.push(`以揭示 ${his}`);
 			if (eventSlave.anus > 2) {
-				r.push(`whorish anal slit.`);
+				r.push(`淫荡的肛门裂口。`);
 			} else if (eventSlave.butt > 1) {
-				r.push(`relaxed rear hole.`);
+				r.push(`松弛的后肛门。`);
 			} else {
-				r.push(`tight little rosebud.`);
+				r.push(`紧致的小花蕾。`);
 			}
 			r.push(`你让 ${him} soak in ${his} discomfort,`);
 			if (V.PC.dick !== 0) {
@@ -134,7 +134,7 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 			} else if (eventSlave.analArea > 1) {
 				r.push(`环绕着${his}肛门的褶皱皮肤`);
 			} else {
-				r.push(`${his} little pucker`);
+				r.push(`${his} 小的褶皱`);
 			}
 			r.push(`紧张地等待${he}进行肛交。`);
 			eventSlave.trust -= 3;
@@ -142,23 +142,23 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 			r.toParagraph();
 			App.Events.addResponses(frag, [
 				new App.Events.Result(`确保${he}从中获得快感`, off),
-				new App.Events.Result(`Rape ${him}`, rape),
+				new App.Events.Result(`强暴${him}`, rape),
 			]);
 			return r.container();
 
 			function off() {
 				const r = new SpacedTextAccumulator();
-				r.push(`You press`);
+				r.push(`你按下`);
 				if (V.PC.dick !== 0) {
 					r.push(`yourself`);
 				} else {
-					r.push(`your weapon`);
+					r.push(`你的武器`);
 				}
 				r.push(`小心地探过${his}的括约肌，当${he}意识到你不会伤害${him}时，${his}的姿态稍微放松了些。一旦你完全没入`);
 				if (V.PC.dick !== 0) {
-					r.push(`your cock`);
+					r.push(`你的阴茎`);
 				} else {
-					r.push(`the strap-on`);
+					r.push(`套具`);
 				}
 				r.push(`在${him}体内，你抚摸着${his}`);
 				if (eventSlave.belly >= 150000) {
@@ -196,19 +196,19 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 				}
 				r.push(`${He}随着振动的开始而屏住呼吸，然后又因${his}的肛门在刺激下不自主地收紧而再次屏住呼吸，挤压着`);
 				if (V.PC.dick !== 0) {
-					r.push(`warm penis`);
+					r.push(`温暖的阴茎`);
 				} else {
 					r.push(`phallus`);
 				}
 				r.push(`将其填满的。${He}`);
 				if (eventSlave.voice > 0) {
-					r.push(`moans openly`);
+					r.push(`公开地呻吟`);
 				} else {
-					r.push(`rasps mutely`);
+					r.push(`无声地摩擦`);
 				}
 				r.push(`当你抽出，随后又挺进 ${him}。这极违背 ${his} 的意愿，${he}`);
 				if (canAchieveErection(eventSlave)) {
-					r.push(`quickly becomes erect.`);
+					r.push(`迅速勃起。`);
 				} else {
 					r.push(`开始渗出精液，这是${his}无睾丸身体表达兴奋的方式。`);
 				}
@@ -328,9 +328,9 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 				const r = new SpacedTextAccumulator();
 				r.push(`你伸手绕过去，将一只充满支配意味的手放在${his}的肩膀上，把${him}拉到你身前，并将${him}按到${his}膝盖上。${He}很快意识到接下来会发生什么，而${his} ${eventSlave.skin}的脸颊涨得通红，当你露出你的`);
 				if (V.PC.dick !== 0) {
-					r.push(`meaty dick`);
+					r.push(`多肉的阴茎`);
 				} else {
-					r.push(`flushed pussy`);
+					r.push(`泛红的阴道`);
 				}
 				r.push(`并将它递给${him}。${He}立刻忙碌起来，把${his}的头埋向你，速度快得令人惊讶，直到你意识到这能让${him}遮住${his}的脸。你决定接受这个小小的妥协，于是用一只占有欲十足的手`);
 				if (eventSlave.hLength < 5) {
@@ -338,13 +338,13 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 				} else if (eventSlave.hLength < 20) {
 					r.push(`穿过${his}的短发`);
 				} else {
-					r.push(`through ${his} tresses`);
+					r.push(`穿过${his}的发丝`);
 				}
 				r.push(`并低声称赞${his}的热情。${He}因${he}想要成为的暗示而绷紧身体`);
 				if (V.PC.dick !== 0) {
-					r.push(`polishing your penis`);
+					r.push(`擦拭你的阴茎`);
 				} else {
-					r.push(`eating you out`);
+					r.push(`吃你`);
 				}
 				r.push(`大白天里，但稍作停顿后，${he} 觉得这倒也不坏。当`);
 				if (V.PC.dick !== 0) {
@@ -379,7 +379,7 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 				if (canSee(eventSlave)) {
 					r.push(`stare`);
 				} else {
-					r.push(`whistle catcalls`);
+					r.push(`吹口哨调情`);
 				}
 				r.push(`在${him}。你要求${him}把${his}阴茎露出来，同时你用橡皮筋将其中一个振动器固定在其龟头下侧。${He}不再能经常碰${himself}了，那种几乎被遗忘的触感让${him}几乎忘了${he}正赤身裸体地待在公共场合，而且几乎肯定即将做出非常尴尬的事。然后你命令${him}把${his}阴茎举起来，并放置另一个振动器`);
 				if (eventSlave.scrotum > 0) {
@@ -397,15 +397,15 @@ App.Events.RESSTransitionAnxiety = class RESSTransitionAnxiety extends App.Event
 				if (canSee(eventSlave)) {
 					r.push(`将${his}的视线从……移开`);
 				} else {
-					r.push(`tune out`);
+					r.push(`忽略`);
 				}
 				r.push(`当 ${he} 时盯着并大笑的市民`);
 				if (eventSlave.balls > 0) {
-					r.push(`spurts ${his} seed`);
+					r.push(`喷出${his}种子`);
 				} else {
-					r.push(`dribbles weakly`);
+					r.push(`虚弱地滴落`);
 				}
-				r.push(`onto the floor.`);
+				r.push(`掉到地上。`);
 				if (eventSlave.fetish === "humiliation") {
 					if (eventSlave.fetishKnown === 1) {
 						if (eventSlave.fetishStrength > 95) {

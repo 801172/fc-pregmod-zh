@@ -3,7 +3,7 @@ App.Facilities.MadamSelect = function() {
 
 	if (S.Madam) {
 		f.append(`老鸨：${SlaveFullName(S.Madam)}，管理妓院。`);
-		f.append(App.UI.DOM.link("Remove Madam", () => {
+		f.append(App.UI.DOM.link("移除老鸨", () => {
 			removeJob(S.Madam, Job.MADAM);
 		},
 		[], "Brothel"

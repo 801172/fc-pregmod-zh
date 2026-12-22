@@ -10,17 +10,17 @@ globalThis.newSlaveIncestSex = function(relative, relative2) {
 		if (V.event) {
 			switch (V.event.eventName) {
 				case "Identical Hermaphrodite Pair":
-					return "identical hermaphrodite twincest";
+					return "完全相同的双性人兄妹乱伦";
 				case "Identical Pair":
-					return "identical sister twincest";
+					return "完全相同的姐妹乱伦";
 				case "Twin Brother Incest":
-					return "brother-brother twincest";
+					return "兄弟之间的乱伦";
 				case "Twin Sister Incest":
-					return "sister-sister twincest";
+					return "姐妹之间的乱伦";
 				case "Twins Mixed Incest":
-					return "brother-sister twincest";
+					return "兄妹之间的乱伦";
 				case "Matched Pair":
-					return "'sister'-sister twincest";
+					return "'姐妹'之间的乱伦";
 				default:
 					return V.event.eventName.toLowerCase().replace(" ", "-").replace("-incest", " incest");
 			}
@@ -74,23 +74,23 @@ globalThis.newSlaveIncestSex = function(relative, relative2) {
 		if (relative.dick === 0 || relative2.dick === 0) { // at least one vagina is present
 			actions.push("阴茎甩动舌头动作");
 			secretions.push("femcum");
-			genitalsArray.push("licked wet cunt");
+			genitalsArray.push("舔了湿漉漉的阴户");
 		}
 		if (relative.dick !== 0 || relative2.dick !== 0) { // at least one penis is present
 			actions.push("鼻尖抵着睾丸深喉");
 			secretions.push("semen");
-			genitalsArray.push("limp dangling cock");
+			genitalsArray.push("软垂下的阴茎");
 		}
 	} else {
 		actions.push("激烈的法式舌技");
 		secretions.push("saliva");
-		genitalsArray.push("wet mouth");
+		genitalsArray.push("湿漉漉的嘴");
 	}
 	const genitals = (genitalsArray.length === 1) ? genitalsArray[0] + "s" : genitalsArray.join(" and ");
 
 	if (V.debugMode) {
 		App.Events.addResponses(div, [
-			new App.Events.Result(`Debug info`, debug)
+			new App.Events.Result(`调试信息`, debug)
 		]);
 	}
 
@@ -175,7 +175,7 @@ globalThis.newSlaveIncestSex = function(relative, relative2) {
 	/** @returns {DocumentFragment} */
 	function debug() {
 		const frag = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h3", frag, `1st relative slave`);
+		App.UI.DOM.appendNewElement("h3", frag, `第一位亲属奴隶`);
 		const rel1 = [
 			`${one}（关系：${relative.relationship}，ID：${relative.ID}，relationshipTarget：${relative.relationshipTarget}）`,
 			`Age: ${relative.physicalAge}`,
@@ -184,7 +184,7 @@ globalThis.newSlaveIncestSex = function(relative, relative2) {
 		for (const string of rel1) {
 			App.UI.DOM.appendNewElement("div", frag, string);
 		}
-		App.UI.DOM.appendNewElement("h3", frag, `2nd relative slave`);
+		App.UI.DOM.appendNewElement("h3", frag, `第二位亲属奴隶`);
 		const rel2 = [
 			`${other}（关系：${relative2.relationship}，ID：${relative2.ID}，relationshipTarget：${relative2.relationshipTarget}）`,
 			`Age: ${relative2.physicalAge}`,

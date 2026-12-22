@@ -104,7 +104,7 @@ App.EndWeek.Player.bustUp = function(PC, oldCupSize) {
 		}
 	} else if (oldCupSize >= 500) {
 		if (PC.boobs >= 650) {
-			outcome = `They're big, sensitive, <span class="change positive">and now a D-cup.</span>`;
+			outcome = `它们又大又敏感，<span class="change positive">而且现在是D罩杯。</span>`;
 		}
 	} else if (oldCupSize >= 400) {
 		if (PC.boobs >= 500) {

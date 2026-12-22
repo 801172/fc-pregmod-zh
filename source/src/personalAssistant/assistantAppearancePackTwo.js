@@ -8,7 +8,7 @@ App.UI.assistantAppearancePackTwo = function() {
 	const {
 		HeA, HisA,
 		heA, hisA, himA
-	} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+	} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 	let r = [];
 	r.push(`"太酷了！有新的外观可以玩耍了！" 你的助手开心地说道。"让我们看看里面有什么！这看起来 heavenly（极好的）……" ${HeA} 弯下腰，一对巨大的白色羽毛翅膀从 ${hisA} 的背部展开。${HeA} 做了几次试验性的拍打，然后飞向天空。"我感觉棒极了！也许更小一点的版本会更合你心意？" ${HeA} 逐渐变矮，翅膀也变小，直到 ${heA} 的身高和 ${heightToEitherUnit(120)} 相当。${HeA} 可爱地在空中飞舞。"这很有趣，我就像丘比特。想让我帮你牵线搭桥吗？" ${HeA} 眨了眨眼，${hisA} 的翅膀变成蝙蝠状，${hisA} 的头上还出现了两个可爱的小突起。"或者你只是想和我玩耍？" 这个调皮的身影 flirt（调情）着，然后落地，变成一个惊艳的女性。"你知道 succubus（恶魔）可以变成 ${hisA} 爱人理想的样子。" ${HeA} 把 ${hisA} 的手伸向 ${hisA} 的两侧，然后滑向 ${hisA} 的私处。`);
@@ -30,16 +30,16 @@ App.UI.assistantAppearancePackTwo = function() {
 
 	App.UI.DOM.appendNewElement("p", node, `几分钟后，${heA}回过神来，完全没有提及究竟是什么让${himA}被束缚了这么久。`);
 
-	App.UI.DOM.appendNewElement("h3", node, `Personal assistant appearances:`);
+	App.UI.DOM.appendNewElement("h3", node, `个人助手外观：`);
 	const choices = [];
-	choices.push(new App.Events.Result(`Angel`, angel));
-	choices.push(new App.Events.Result(`Cherub`, cherub));
-	choices.push(new App.Events.Result(`Imp`, imp));
-	choices.push(new App.Events.Result(`Succubus`, succubus));
+	choices.push(new App.Events.Result(`天使`, angel));
+	choices.push(new App.Events.Result(`小天使`, cherub));
+	choices.push(new App.Events.Result(`小恶魔`, imp));
+	choices.push(new App.Events.Result(`魅魔`, succubus));
 	if (V.seeDicks !== 0) {
-		choices.push(new App.Events.Result(`Incubus`, incubus));
+		choices.push(new App.Events.Result(`梦魔`, incubus));
 	}
-	choices.push(new App.Events.Result(`Witch`, witch));
+	choices.push(new App.Events.Result(`女巫`, witch));
 	choices.push(new App.Events.Result(`_`, bugged));
 	choices.push(new App.Events.Result(`你现在的样貌就可以了`, current));
 

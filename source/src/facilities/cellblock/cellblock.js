@@ -14,7 +14,7 @@ App.Facilities.Cellblock.cellblock = class Cellblock extends App.Facilities.Faci
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Cellblock";
 	}
@@ -55,8 +55,8 @@ App.Facilities.Cellblock.cellblock = class Cellblock extends App.Facilities.Faci
 			"Asset Expansionist": `是一座简简单单的监狱，只有一个例外。每间牢房都有一块屏幕，显示着囚犯的扩张计划。日夜之间，囚犯们都要面对自己被改造后的模样。`,
 			"Transformation Fetishist": `是一座简简单单的监狱，只有一个例外。每间牢房都有一块屏幕，显示着囚犯的扩张计划。日夜之间，囚犯们都要面对自己被改造后的模样。`,
 			"Gender Radicalist": `这是一座简单直接的监狱，只有一个例外。每间牢房都配有一块屏幕，显示着囚犯的荡妇化改造计划。囚犯们日夜面对着自己的模样：被染色、穿孔、纹身、被撑开、植入假体，或者以上全部。`,
-			"Gender Fundamentalist": `是一排带栅栏的牢房，其两侧能清楚看到整个监狱，颇具威慑力。任何人虐待囚犯时，都会在这里所有其他奴隶的众目睽睽之下进行，让这些囚犯始终惶恐不安，担心下一个就是自己。`,
-			"Physical Idealist": `是一个由带栏杆的牢房组成的区块，其侧面提供了整个监狱的清晰视野，提供了很多威胁。任何强奸囚犯的人都会在其他奴隶的注视下进行，让这些女人们始终处于恐惧中，担心自己的屁股会成为下一个目标。`,
+			"Gender Fundamentalist": `是一排带栅栏的牢房，其两侧能清楚地看到整个监狱，充满着令人不寒而栗的威慑力。任何人在虐待囚犯时，都必须在所有其他奴隶的注视下进行，这种公开的羞辱让这些囚犯始终处于极度恐惧之中，他们清楚地知道，下一个被虐待的可能就是自己。`,
+			"Physical Idealist": `是一个由带栏杆的牢房组成的区块，其侧面提供了整个监狱的清晰视野，充满了令人毛骨悚然的压迫感。任何强奸囚犯的人都会在其他所有奴隶的注视下进行，那些女人的臀部在铁窗后暴露无遗，被无数双眼睛盯着，她们始终处于极度恐惧中，担心自己那丰满的臀部随时可能成为下一个被侵犯的目标。`,
 			"Supremacist": `是一座直截了当的监狱，其威胁感来自背景——尽管微妙，却累积成噩梦。牢房外的每个人都是${V.arcologies[0].FSSupremacistRace}，而牢房内的每个人都不是。历史的黑暗在此触手可及。`,
 			"Subjugationist": `是一座直截了当的监狱，其威胁感来自背景——虽然微妙，却累积成一场噩梦。牢房里的囚犯是 ${V.arcologies[0].FSSubjugationistRace}，而牢房外的每个人都不是。历史的黑暗在这里触手可及。`,
 			"Repopulationist": `是一座简单的监狱，但有两个例外。一种牢房配有屏幕，显示囚犯的受孕计划；另一种则布满镜子，让囚犯观看自己怀孕的过程。日日夜夜，囚犯们都面对着自己被改变的模样。`,
@@ -64,7 +64,7 @@ App.Facilities.Cellblock.cellblock = class Cellblock extends App.Facilities.Faci
 			"Paternalist": `是一座监狱，但现代化且科学化。牢房、公共区域，甚至墙壁的颜色都经过精心设计，以传达囚犯能够自我提升的感觉。`,
 			"Pastoralist": `要求其囚犯尽可能多地饮用母乳。这听起来似乎是一件小事，但对于一个未曾被打破的奴隶来说，克服饮用另一个奴隶母乳的厌恶感是一个重要的步骤。`,
 			"Maturity Preferentialist": `被巧妙地设计成向囚犯非常清楚地表明他们是性对象。许多播放色情内容的屏幕让这里最成熟的奴隶也清楚地知道，他们仍然是欲望的对象，会被用来满足他人的快感。`,
-			"Youth Preferentialist": `经过巧妙设计，让生态城内进行的性行为之广泛对囚徒们一目了然。喧闹杂乱的色情内容让最天真的囚徒也明白，${V.seeDicks !== 100 ? `her pussy is a fuck hole, ` : ``}她的嘴是性交孔洞，她的肛门是性交孔洞，而且，事实上，${V.seeDicks !== 100 ? `all three` : `both`} can be fuck holes at once.`,
+			"Youth Preferentialist": `经过巧妙设计，让生态城内进行的性行为之广泛对囚徒们一目了然。喧闹杂乱的色情内容让最天真的囚徒也明白，${V.seeDicks !== 100 ?`her pussy is a fuck hole, ` : ``}她的嘴是性交孔洞，她的肛门是性交孔洞，而且，事实上，${V.seeDicks !== 100 ? `all three` : `both`} can be fuck holes at once.`,
 			"Body Purist": `要求其中的囚犯尽可能不停地喝过滤水。这听起来是件小事，但大多数囚犯都很清楚自己正在被冲洗。被清洁。这是一种莫名令人不安的想法。`,
 			"Slimness Enthusiast": `是对胖奴隶的酷刑。那些从这里经过的胖女人很快就会明白，她们终有一天会变得苗条漂亮，但这个过程可一点都不好玩。`,
 			"Hedonistic": `对瘦弱奴隶来说，这是折磨。他们首先注意到的是他们将居住的重加固的床垫。其次是将被固定在他们胃部的喂食管，这将持续整个拘留期间。被关押在这里的奴隶将被填满浓缩的奴隶食物，确保在他们服刑结束时，变成一个丰满、温顺的奴隶。`,
@@ -78,7 +78,7 @@ App.Facilities.Cellblock.cellblock = class Cellblock extends App.Facilities.Faci
 		const res = FS[this.facility.decoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 decoration 值 '${this.facility.decoration}'。`);
+			throw new Error(`在 装饰项() 中发现未知的 装饰项 值 '${this.facility.decoration}'。`);
 		}
 
 		return res;
@@ -90,7 +90,7 @@ App.Facilities.Cellblock.cellblock = class Cellblock extends App.Facilities.Faci
 			desc: `${this.facility.nameCaps}有空间严密关押${this.facility.capacity}名奴隶。在那里${this.facility.hostedSlaves() === 1
 				? `is currently ${num(this.facility.hostedSlaves())} slave`
 				: `are currently ${num(this.facility.hostedSlaves())} slaves`} kept in close confinement in ${this.facility.name}.`,
-			removeSlave: "stay confined",
+			removeSlave: "保持限制",
 		};
 	}
 

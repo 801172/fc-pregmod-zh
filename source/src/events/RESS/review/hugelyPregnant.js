@@ -30,15 +30,15 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			`日常护理包括频繁地将特制护肤品涂抹在${his} ${eventSlave.skin}极度肿胀的腹部上，以防${his}怀孕时难看的妊娠纹毁掉${his}的外表。每天数次，${he}会去洗手间去`
 		);
 		if (!hasAnyArms(eventSlave)) {
-			r.push(`have another slave`);
+			r.push(`再买一个奴隶`);
 		} else {
 			r.push(`carefully`);
 		}
 		r.push(`把那种东西涂满${his}整个${belly}肚子。${He}怀得太厉害了，很难够到`);
 		if (eventSlave.belly >= 150000) {
-			r.push(`most of its mass.`);
+			r.push(`大部分质量.`);
 		} else {
-			r.push(`the underside.`);
+			r.push(`底部。`);
 		}
 		r.push(`这项杂活会让${him}忙上很长一段时间且停留在原地；在${he}完成它时，没必要让${him}在性上闲着。`);
 
@@ -115,7 +115,7 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			if (V.PC.dick === 0) {
 				r.push(`你逐渐增强的兴奋感的温暖`);
 			} else {
-				r.push(`your erection hard`);
+				r.push(`你的勃起坚硬`);
 			}
 			r.push(`贴着${him}，因此${he}`);
 			if (isAmputee(eventSlave)) {
@@ -136,7 +136,7 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			}
 			r.push(`${him} 干得那么辛苦，不过考虑到这些倒也还好`);
 			if (V.PC.preg >= 5000) {
-				r.push(`your condition.`);
+				r.push(`你的状况。`);
 			} else {
 				r.push(`${his} 状况。`);
 			}
@@ -169,9 +169,9 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			if (hasAnyArms(eventSlave)) {
 				r.push(`${He} 尽 ${his} 所能让 ${himself} 抵住水槽站稳，但 ${his}`);
 				if (!hasBothArms(eventSlave)) {
-					r.push(`hand is`);
+					r.push(`手是`);
 				} else {
-					r.push(`hands are`);
+					r.push(`双手是`);
 				}
 				r.push(`因乳液而滑溜溜的，${he} 来回滑动了一阵，直到 ${he} 放弃并接受 ${he} 将度过一段不适的时光。`);
 			}
@@ -183,7 +183,7 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			}
 			r.push(`当你终于结束并抽出你的`);
 			if (V.PC.dick === 0) {
-				r.push(`vibrating strap-on,`);
+				r.push(`振动的 strapon,`);
 			} else {
 				r.push(`cock,`);
 			}
@@ -199,9 +199,9 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			if (hasAnyArms(eventSlave)) {
 				r.push(`${He} 尽 ${his} 所能让 ${himself} 抵住水槽站稳，但 ${his}`);
 				if (!hasBothArms(eventSlave)) {
-					r.push(`hand is`);
+					r.push(`手是`);
 				} else {
-					r.push(`hands are`);
+					r.push(`双手是`);
 				}
 				r.push(`因乳液而滑溜溜的，${he} 来回滑动了一阵，直到 ${he} 放弃并接受 ${he} 将度过一段不适的时光。`);
 			}
@@ -213,7 +213,7 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			}
 			r.push(`当你终于结束并抽出你的`);
 			if (V.PC.dick === 0) {
-				r.push(`vibrating strap-on,`);
+				r.push(`振动的 strapon,`);
 			} else {
 				r.push(`cock,`);
 			}
@@ -233,16 +233,16 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			if (hasAnyArms(eventSlave)) {
 				r.push(`${He}尽${his}所能让${himself}在扭动的人堆上保持平衡，但${his}`);
 				if (!hasBothArms(eventSlave)) {
-					r.push(`hand is`);
+					r.push(`手是`);
 				} else {
-					r.push(`hands are`);
+					r.push(`双手是`);
 				}
 				r.push(`因乳液而滑溜溜的，${he} 来回滑动了一阵，直到 ${he} 放弃并接受 ${he} 将度过一段不适的时光。`);
 			}
 			if (eventSlave.mpreg === 1) {
 				r.push(`被肛交`);
 			} else {
-				r.push(`Getting roughly fucked`);
+				r.push(`被粗暴地 fucking`);
 			}
 			r.push(`虽然大着肚子做爱不是最舒服的方式，被迫给已经过度充盈的器官施加更多压力也同样不舒服，但性奴隶的生活就是如此。`);
 			if (eventSlave.lactation === 1) {
@@ -252,7 +252,7 @@ App.Events.RESSHugelyPregnant = class RESSHugelyPregnant extends App.Events.Base
 			}
 			r.push(`当你终于结束并抽出你的`);
 			if (V.PC.dick === 0) {
-				r.push(`vibrating strap-on,`);
+				r.push(`振动的 strapon,`);
 			} else {
 				r.push(`cock,`);
 			}

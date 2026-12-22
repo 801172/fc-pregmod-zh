@@ -28,7 +28,7 @@ App.Desc.ears = function(slave) {
 				r.push(`${He} 在 ${his} 的头部两侧有细小难看的孔洞。`); // That can't be sanitary.
 			}
 		} else {
-			r.push(`The sides of ${his} head are smooth where ${his} 虽然看似耳朵，但仔细检查后会发现`);
+			r.push(`的两侧${his}的头部在...处是光滑的${his} 虽然看似耳朵，但仔细检查后会发现`);
 			if (slave.earwear === "hearing aids") {
 				r.push(`${his} 耳道内装有助听器，上面覆盖着与肤色相配的薄片以遮住洞口。`);
 			} else {
@@ -39,36 +39,36 @@ App.Desc.ears = function(slave) {
 		r.push(`${His} 外耳已严重受损。`);
 	} else if (slave.earShape === "normal" && slave.earT !== "none") {
 		// Ears are expected, so lets only mention them if we have two sets
-		r.push(`${He} has perfectly ordinary ears.`);
+		r.push(`${He}拥有完全普通的耳朵。`);
 	} else if (slave.earShape === "robot") {
 		r.push(`${He} 拥有高科技赛博耳，可能被误认为是耳机。`);// not yet implemented
 	} else if (slave.earShape === "pointy") {
-		r.push(`${His} small, ${either("elfin", "pointed")} ears are quite cute and give ${him} an exotic appearance.`);
+		r.push(`${His}娇小，${either("elfin", "pointed")}的耳朵十分可爱，让${him}带有异域风情。`);
 	} else if (slave.earShape === "elven") {
-		r.push(`${He} has long, thin elven ears that ${either(`tend to droop when ${he} is relaxed or sad`, `往往会上下晃动，当 ${he} is excited`, `twitch at the slightest touch`)}.`);
+		r.push(`${He}有着细长的精灵耳朵，${either(`tend to droop when ${he} is relaxed or sad`, `往往会上下晃动，当 ${he} is excited`, `twitch at the slightest touch`)}.`);
 	} else if (slave.earShape === "orcish") {
 		r.push(`${He} 有一对小巧尖尖的兽人耳朵。`);
 	} else if (slave.earShape === "cow") {
-		r.push(`${His} long, floppy ${App.Utils.translate("cow")} ears are adorably endearing and give ${him} an innocuous appearance. ${His} 耳朵似乎对触摸非常敏感。`); // that ${either(`tend to droop when ${he} is relaxed or sad`, `tend waggle up and down when ${he} is excited`, `twitch at the slightest touch`)}. These don't make sense for the most part.
+		r.push(`${His}又长又软的${App.Utils.translate("cow")}的耳朵可爱迷人并给予...${him}看起来无害。${His} 耳朵似乎对触摸非常敏感。`); // that ${either(`${he}放松或悲伤时往往会耷拉下来`, `${he}兴奋时往往会上下摆动`, `在最轻微的触碰下抽动`)}. These don't make sense for the most part.
 	} else if (slave.earShape === "sheep") {
-		r.push(`${His}捧着的${slave.hColor}色毛茸茸羊耳极其柔软可爱。${His}的耳朵似乎对触碰非常敏感。`);
+		r.push(`${His}捧着的${hairColorCn(slave.hColor)}色毛茸茸羊耳极其柔软可爱。${His}的耳朵似乎对触碰非常敏感。`);
 	} else if (slave.earShape === "gazelle") {
 		r.push(`${He}有着细长、杯状的瞪羚耳，${either(`tend to droop when ${he} is relaxed or sad`, `往往会上下晃动，当 ${he} is excited`, `twitch at the slightest touch`)}.`);
 	} else if (slave.earShape === "deer") {
 		r.push(`${He}有着细长、杯状的鹿耳，${either(`tend to droop when ${he} is relaxed or sad`, `往往会上下晃动，当 ${he} is excited`, `twitch at the slightest touch`)}.`);
 	} else if (slave.earShape === "bird") {
-		r.push(`${He}的${his}完全普通的耳朵后面伸出几小簇${slave.hColor}色的羽毛。这些羽毛 ${either(`tend to flatten out when ${he} is relaxed or sad`, `tend to get ruffled up when ${he} is excited`)}.`);
+		r.push(`${He}的${his}完全普通的耳朵后面伸出几小簇${hairColorCn(slave.hColor)}色的羽毛。这些羽毛 ${either(`tend to flatten out when ${he} is relaxed or sad`, `tend to get ruffled up when ${he} is excited`)}.`);
 	} else if (slave.earShape === "dragon") {
-		r.push(`${He} 长着细长的龙耳，上面有细小的${slave.hColor}鳞片。`);
+		r.push(`${He} 长着细长的龙耳，上面有细小的${hairColorCn(slave.hColor)}鳞片。`);
 	}
 
 	const topEarsPerkUp = () => {
 		if (canHear(slave) && workingTopEars(slave)) {
-			r.push(`perk up at`);
+			r.push(`在`);
 			if (slave.devotion > 35) {
 				r.push(`你的声音和`);
 			} else {
-				r.push(`sudden noises and`);
+				r.push(`突然的噪音和`);
 			}
 		}
 	};
@@ -93,7 +93,7 @@ App.Desc.ears = function(slave) {
 		} else {
 			r.push(`覆盖着柔软的${slave.earTColor}色毛发，这层毛发`);
 			if (slave.earTEffect !== "none") {
-				r.push(`${slave.earTEffect} and`);
+				r.push(`${slave.earTEffect}和`);
 			}
 			r.push(`${slave.patternColor}豹斑；它们`);
 		}
@@ -102,11 +102,11 @@ App.Desc.ears = function(slave) {
 	} else if (slave.earT === "tiger") {
 		r.push(`在${his}的头顶上，${he}有一对漂亮的虎耳；耳朵是`);
 		if (slave.earTColor === "hairless") {
-			r.push(`hairless but`);
+			r.push(`没有毛发但`);
 		} else {
 			r.push(`覆盖着浓密的${slave.earTColor}色毛发，这层毛发`);
 			if (slave.earTEffect !== "none") {
-				r.push(`${slave.earTEffect} and`);
+				r.push(`${slave.earTEffect}和`);
 			}
 			r.push(`明显的${slave.patternColor}竖条纹。它们`);
 		}
@@ -134,7 +134,7 @@ App.Desc.ears = function(slave) {
 			if (slave.earTEffect !== "none") {
 				r.push(`带有${slave.earTEffect}的。`);
 			}
-			r.push(`耳朵根部生有${slave.hColor}毛丛，并且`);
+			r.push(`耳朵根部生有${hairColorCn(slave.hColor)}毛丛，并且`);
 		}
 		topEarsPerkUp();
 		topEarsDroopTwitch();
@@ -251,7 +251,7 @@ App.Desc.ears = function(slave) {
 	} else if (slave.earT === "normal") {
 		r.push(`${his}头顶上${he}有`);
 		if (slave.earShape !== "none") {
-			r.push(`a second set`);
+			r.push(`另一组`);
 		} else {
 			r.push(`a pair`);
 		}

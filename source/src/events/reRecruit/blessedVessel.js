@@ -12,7 +12,7 @@ App.Events.recBlessedVessel = class recBlessedVessel extends App.Events.BaseEven
 	}
 
 	get eventName() {
-		return "Blessed Vessel";
+		return "圣洁之器";
 	}
 
 	execute(node) {
@@ -23,7 +23,7 @@ App.Events.recBlessedVessel = class recBlessedVessel extends App.Events.BaseEven
 		} = getPronouns(slave);
 		let r = [];
 
-		r.push(`在你每天的新闻下载中，作为一个小的补充信息，你看到又一个新宗教（实际上就是邪教）在自由之城中如杂草般涌现后，几乎不可避免地迎来了它的结局。即使有最有魅力的领袖，狂热的理想主义或无尽的贪婪通常都会迅速终结各种自封的教堂、寺庙和圣地。在这个案例中，邪教领袖成功地仓促逃跑了，留下了他的债权人和被欺骗的信徒。大量收债人被派出去，将"宗教场所"的内容和该男子所住的豪华公寓中的物品运走。`);
+		r.push(`在你每日新闻下载中，作为一个小小的补充信息，你看到又一个新兴宗教（严格来说就是邪教）在自由之城中如杂草般疯长后，几乎不可避免地迎来了它的结局。即使拥有最具魅力的领袖，狂热的理想主义或无尽的贪婪通常都会迅速终结那些自封的教堂、寺庙和圣地。在这个案例中，这位邪教领袖成功地仓促逃离，丢下了他的债主和被欺骗的信徒。大量收债人被派出去，将“宗教场所”内的所有东西，以及这位男子所居住的豪华公寓中的物品，一一搬走。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`想知道这个骗子可能收藏了哪些古怪器具或怪异性玩具来取乐，你随意调出了俯瞰该区域的一台监控摄像头的画面。果然，从那里搬出的许多箱子里的东西确实带着某种变态气息，促使你放大画面——就在这时，一个怀胎怀得惊人、腹部大得不堪入目的身体……`);
@@ -45,7 +45,7 @@ App.Events.recBlessedVessel = class recBlessedVessel extends App.Events.BaseEven
 		} else {
 			r.push(`child`);
 		}
-		r.push(`身体状况不太好，这也情有可原——毕竟已怀胎到快要撑破衣服的地步，而且对当前局势毫无察觉。 ${He} 很可能不过是一个牺牲品，充当他们主上降临世间的通道; 换句话说，不过是个借口，好把你灌满 ${girl} up with fertility drugs and fuck ${him} ridiculously pregnant before your followers while they shout praise to the heavens to every load of cum. Going by how distinctly you can see the life inside ${him} pushing against the thinning walls of ${his} abdomen, ${he}'很可能随时会生产，或者炸成一堆啼哭的婴儿，那些想廉价买下一份未来前途的人也并非没注意到这一点。`);
+		r.push(`身体状况不太好，这也情有可原——毕竟已怀胎到快要撑破衣服的地步，而且对当前局势毫无察觉。${He} 很可能不过是一个牺牲品，充当他们主上降临世间的通道; 换句话说，不过是个借口，好把你灌满 ${girl} up with fertility drugs and fuck ${him} ridiculously pregnant before your followers while they shout praise to the heavens to every load of cum. Going by how distinctly you can see the life inside ${him} pushing against the thinning walls of ${his} abdomen, ${he}'很可能随时会生产，或者炸成一堆啼哭的婴儿，那些想廉价买下一份未来前途的人也并非没注意到这一点。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(App.UI.DOM.makeElement("span", `已经有人开始为${him}出价，而且更多出价正迅速涌来。按照这类事情的惯例，你猜最终价格大约会是${cashFormat(5000)}。`, "note"));
@@ -58,11 +58,11 @@ App.Events.recBlessedVessel = class recBlessedVessel extends App.Events.BaseEven
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		App.Events.addResponses(node, responses);
 
 		function enslave() {

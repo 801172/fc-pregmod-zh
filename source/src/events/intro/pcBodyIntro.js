@@ -4,7 +4,7 @@ App.Intro.PCBodyIntro = function() {
 	const el = new DocumentFragment();
 	let r = [];
 
-	r.push(`自由城邦的大多数奴隶主都是男性。旧世界原有的权力结构大多迁移到了新世界，在自由城邦做一名自由女性往往非常艰难。有些人设法闯出了一条路，但在许多生态城里，男人是所有者，女人是被拥有者。作为生态城的所有者和领导者，你会显得格外引人注目，但`);
+	r.push(`自由城邦的绝大多数奴隶主都是男性。旧世界的权力结构在新世界依然根深蒂固，在自由城邦中，一个自由女性的生存往往充满艰辛与压迫。尽管有些人设法在残酷的环境中挣扎求生，但在许多生态城内，男人是真正的拥有者，而女人则沦为被任意支配的附属品。作为一座生态城的主人与统领者，你无疑会成为众人瞩目的焦点，但`);
 	r.push(App.UI.DOM.makeElement("span", `你的商务装下面是什么？`, ["intro", "question"]));
 	App.Events.addNode(el, r, "p");
 
@@ -21,7 +21,7 @@ App.Intro.PCBodyIntro = function() {
 		let r = [];
 
 		// Gender
-		r.push(`You are a`);
+		r.push(`你是`);
 		if (V.PC.genes === "XX") {
 			r.push(`woman`);
 		} else {
@@ -34,14 +34,14 @@ App.Intro.PCBodyIntro = function() {
 			r.push(`女性的身材，并将被称为<strong>女主人。</strong>`);
 		}
 		options.addOption(r.join(" "), "title", V.PC)
-			.addValue("Masculine appearance", 1)
-			.addValue("Feminine appearance", 0)
+			.addValue("男性化外表", 1)
+			.addValue("女性化外表", 0)
 			.addComment("此选项会影响场景。女性气质可能会在未来增加难度，但目前只有你的胸部和下体重要。");
 
 		// Chest
 		options.addOption("在我的西装外套下", "boobs", V.PC)
-			.addValue((V.PC.title > 0) ? `Masculine muscles` : `A flat chest`, 200)
-			.addValue("Feminine breasts", 900)
+			.addValue((V.PC.title > 0) ? `男性化的肌肉` : `平坦的胸部`, 200)
+			.addValue("女性化胸部", 900)
 			.addComment("这些选项将影响场景。拥有运动型乳房会增加难度");
 
 		// Lower deck
@@ -52,35 +52,35 @@ App.Intro.PCBodyIntro = function() {
 			if (V.PC.vagina !== -1) {
 				r.push(`裤子，<strong> 既有阴茎也有阴道。</strong>`);
 				option = options.addCustomOption(r.join(" "))
-					.addButton("Remove the penis", penisRemove)
-					.addButton("Remove the vagina", vaginaRemove);
+					.addButton("移除阴茎", penisRemove)
+					.addButton("移除阴道", vaginaRemove);
 			} else {
 				r.push(`裤子，一个 <strong> 阴茎。</strong>`);
 				option = options.addCustomOption(r.join(" "))
 					.addButton(
-						"Switch to vagina",
+						"切换到阴道",
 						() => {
 							penisRemove();
 							V.PC.genes = "XX";
 							vaginaAdd();
 						},
-						"PC Body Intro"
+						"PC身体介绍"
 					)
-					.addButton("Add a vagina", vaginaAdd);
+					.addButton("添加阴道", vaginaAdd);
 			}
 		} else {
 			r.push(`裙子，一个 <strong> 阴道。</strong>`);
 			option = options.addCustomOption(r.join(" "))
 				.addButton(
-					"Switch to penis",
+					"切换为阴茎",
 					() => {
 						penisAdd();
 						V.PC.genes = "XY";
 						vaginaRemove();
 					},
-					"PC Body Intro"
+					"PC身体介绍"
 				)
-				.addButton("Add a penis", penisAdd);
+				.addButton("添加阴茎", penisAdd);
 		}
 		option.addComment(`这些选项会影响性爱场景。女性化选项会增加难度。`);
 
@@ -117,7 +117,7 @@ App.Intro.PCBodyIntro = function() {
 		const el = document.createElement("p");
 		const options = new App.UI.OptionsGroup();
 
-		App.UI.DOM.appendNewElement("div", el, `How old are you?`, ["intro", "question"]);
+		App.UI.DOM.appendNewElement("div", el, `你多大了？`, ["intro", "question"]);
 		const r = [];
 		r.push(`你是`);
 		if (V.PC.actualAge >= 65) {
@@ -133,7 +133,7 @@ App.Intro.PCBodyIntro = function() {
 		} else {
 			r.push(`只是个孩子。你也许已经获得解放，但社会不会接受你当领袖。`);
 		}
-		r.push(`Your age:`);
+		r.push(`你的年龄：`);
 		options.addOption(r.join(" "), "actualAge", V.PC).showTextBox()
 			.addComment(`年长的玩家角色起始声望更高，维持声望也稍微容易些，但性精力略少。极其年轻的人物不会被社会接受，未成年者更是如此，并且会面临额外的障碍和麻烦。`);
 
@@ -165,7 +165,7 @@ App.Intro.PCBodyIntro = function() {
 					App.UI.Player.syncAgeBasedParameters();
 				},
 				[],
-				"PC Appearance Intro"
+				"PC外观介绍"
 			)
 		);
 

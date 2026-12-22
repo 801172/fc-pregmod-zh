@@ -9,7 +9,7 @@ App.Events.RESSHeels = class RESSHeels extends App.Events.BaseEvent {
 				s => s.fetish !== Fetish.MINDBROKEN,
 				s => (canDoAnal(s) || canDoVaginal(s)),
 				s => s.heels === 1, // tendons are shortened
-				s => shoeHeelCategory(s) > 0 // changed during conversion; previously accepted only "heels" and "extreme heels"
+				s => shoeHeelCategory(s) > 0 // changed during conversion; previously accepted only "heels" and "极端高跟鞋"
 			]
 		];
 	}
@@ -90,7 +90,7 @@ App.Events.RESSHeels = class RESSHeels extends App.Events.BaseEvent {
 
 		function crawl() {
 			r = [];
-			r.push(`${He} is surprised`);
+			r.push(`${He}感到惊讶`);
 			if (canSee(eventSlave)) {
 				r.push(`发现盒子是空的。`);
 			} else {
@@ -98,7 +98,7 @@ App.Events.RESSHeels = class RESSHeels extends App.Events.BaseEvent {
 			}
 			r.push(`等${he}意识到这意味着什么时，你已经没收了${his}旧高跟鞋并坐到了书桌前。被命令去吸吮，${he}小心翼翼地走过来`);
 			if (hasAllLimbs(eventSlave)) {
-				r.push(`on all fours,`);
+				r.push(`四肢着地，`);
 			} else {
 				r.push(`在地上爬行时，`);
 			}
@@ -109,7 +109,7 @@ App.Events.RESSHeels = class RESSHeels extends App.Events.BaseEvent {
 			}
 			r.push(`并用 ${his} 妓女的嘴让你达到高潮。对 ${him} 来说，这一周是艰难的体验。对 ${him} 来说，最舒适的行走姿势是`);
 			if (hasAllLimbs(eventSlave)) {
-				r.push(`on all fours`);
+				r.push(`四肢着地`);
 			}
 			r.push(`displays ${his}`);
 			if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
@@ -123,7 +123,7 @@ App.Events.RESSHeels = class RESSHeels extends App.Events.BaseEvent {
 				if (V.seeRace === 1) {
 					r.push(`${eventSlave.race}`);
 				}
-				r.push(`ass a lot.`);
+				r.push(`屁股真大。`);
 				r.push(VCheck.Anal(eventSlave, 10));
 			}
 			if (eventSlave.dick !== 0) {
@@ -146,7 +146,7 @@ App.Events.RESSHeels = class RESSHeels extends App.Events.BaseEvent {
 			} else if (eventSlave.belly >= 5000) {
 				r.push(`在${his}孕肚上愉悦地晃动`);
 			} else {
-				r.push(`sway freely`);
+				r.push(`自由摆动`);
 			}
 			r.push(`并赢得旁观者由衷的钦佩。`);
 			if (eventSlave.dick !== 0) {
@@ -167,7 +167,7 @@ App.Events.RESSHeels = class RESSHeels extends App.Events.BaseEvent {
 			if (V.PC.dick === 0) {
 				r.push(`当你佩戴假阳具时，它位于……并且`);
 			} else {
-				r.push(`your cock is at`);
+				r.push(`你的阴茎在`);
 			}
 			r.push(`当你站在 ${him} 身后时。当你开始向 ${him} 展示这样做的好处时，高跟鞋察觉到穿着者正在被干，开始播放灯光秀，并随着你的抽送节奏响起沉重的节拍。${He} 会笑出来，如果 ${he} 不是正专心于肛交的话。<span class="devotion inc">${His} 对你的服从度提高了。</span>`);
 			eventSlave.devotion += 4;

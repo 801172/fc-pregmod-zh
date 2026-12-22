@@ -69,7 +69,7 @@ async function eslintChecks(changed = false, files = undefined, parser = detectC
 		if (files === undefined && changed === false) {
 			console.log("如果这是你第一次对所有文件运行 ESLint，那么这会花上一段时间……");
 		} else if (files === undefined) {
-			console.log("对与 pregmodfan/fc-pregmod 相比有改动的文件运行 ESLint");
+			console.log("对与 预修改版本粉丝/fc-预修改 相比有改动的文件运行 ESLint");
 		} else {
 			console.log(`正在对 ${files.length} 个文件运行 ESLint`);
 		}

@@ -141,7 +141,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 							if (slave.piercing.lips.weight) {
 								t.push(`${He} 有点喜欢 ${his} `);
 								if (slave.piercing.lips.weight > 1) {
-									t.push(`带着淫荡的唇环，似乎 <span class="positive"> 不太受 ${his} 嘴作为 fuckhole 的想法困扰。</span>`);
+									t.push(`带着淫荡的唇环，似乎 <span class="positive"> 不太受 ${his} 嘴作为泄欲孔的想法困扰。</span>`);
 								} else {
 									t.push(`漂亮的小唇钉，感觉<span class="positive">${he}有一张好看的嘴。</span>`);
 								}
@@ -150,9 +150,9 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 							break;
 						case 4:
 							if (slave.piercing.navel.weight) {
-								t.push(`${He} sometimes`);
+								t.push(`${He} 有时`);
 								if (canSee(slave)) {
-									t.push(`stares at`);
+									t.push(`盯着`);
 								} else {
 									t.push(`considers`);
 								}
@@ -170,7 +170,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 								if (canSee(slave)) {
 									t.push(`每天早上，${he} 都会被镜中 ${his} 少女般的倒影迎接，`);
 									if (slave.piercing.ear.weight > 1) {
-										t.push(`其放荡的耳环让 ${him} <span class="positive"> 感觉更加容易被性侵。</span>`);
+										t.push(`其放荡的耳环让 ${him}<span class="positive"> 感觉更加容易被性侵。</span>`);
 									} else {
 										t.push(`还配有漂亮的穿环耳朵，<span class="positive">像个乖巧的奴隶女孩。</span>`);
 									}
@@ -202,7 +202,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					slave.attrXY += 3;
 				} else if (slave.fetish === Fetish.PREGNANCY) {
 					if (slave.fetishKnown === 1) {
-						t.push(`${His}对怀孕的幻想变得非常生动；${he}爱${slave.counter.vaginal === 0 ? `the idea of` : ``} 热烈的精液喷射到 ${him} 身上。${He} 现在对男人 <span class="positive"> 更加有吸引力了。</span>`);
+						t.push(`${His}对怀孕的幻想变得非常生动；${he}爱${slave.counter.vaginal === 0 ? `the idea of` : ``} 热烈的精液喷射到 ${him} 身上。${He}现在对男人 <span class="positive"> 更加有吸引力了。</span>`);
 					}
 					slave.attrXY += 3;
 				}
@@ -213,7 +213,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 				if (slave.dick > 0) {
 					if (slave.energy >= 60) {
 						if (slave.counter.anal > 0) {
-							t.push(`每当${he}因为感受到一根鸡巴深深插入${him}体内的感觉而射精时，${his} <span class="positive">对男性的冷漠就会减弱。</span>`);
+							t.push(`每当${he}因为感受到一根鸡巴深深插入${him}体内的感觉而射精时，${his}<span class="positive">对男性的冷漠就会减弱。</span>`);
 							slave.attrXY += 3;
 						}
 					}
@@ -364,7 +364,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					if (slave.fetishKnown === 1) {
 						t.push(`${He}一见到女人，就会尽${his}最大努力去得到${his}`);
 						if (!hasAnyArms(slave)) {
-							t.push(`face between`);
+							t.push(`脸夹在`);
 						} else {
 							t.push(`${(hasBothArms(slave)) ? `hands` : `hand`} on`);
 						}
@@ -796,7 +796,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 							break;
 						case SexualQuirk.TEASE:
 							if (slave.fetish !== Fetish.HUMILIATION) { // exhib
-								r.push(`${he} 在 ${he} 炫耀 ${himself} 时感到的兴奋，已经加深为对当众被操的癖好。<span class="fetish gain">${He} 是个受辱癖者！</span>`);
+								r.push(`${he} 在 ${he} 炫耀 ${himself}时感到的兴奋，已经加深为对当众被操的癖好。<span class="fetish gain">${He}是个受辱癖者！</span>`);
 								slave.fetish = Fetish.HUMILIATION;
 								slave.fetishKnown = 1;
 								slave.fetishStrength = 65;
@@ -804,7 +804,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 							break;
 						case SexualQuirk.ROMANTIC:
 							if (slave.fetish !== Fetish.PREGNANCY) {
-								r.push(`${His} 的浪漫情怀已变成关于安定下来并生个孩子的幻想。<span class="fetish gain">${He} 是个怀孕癖！</span>`);
+								r.push(`${His}的浪漫情怀已变成关于安定下来并生个孩子的幻想。<span class="fetish gain">${He}是个怀孕癖！</span>`);
 								slave.fetish = Fetish.PREGNANCY;
 								slave.fetishKnown = 1;
 								slave.fetishStrength = 65;
@@ -888,7 +888,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 				}
 			}
 			if (slave.fetishStrength <= 5) {
-				r.push(`<span class="fetish loss">${He}已对${his}的性癖完全失去兴趣，现在在性方面很普通。</span>`);
+				r.push(`<span class="fetish loss">${He}已对${his}对</span>的性癖完全失去兴趣，现在在性方面很普通。</span>`);
 				slave.fetish = Fetish.NONE;
 				slave.fetishStrength = 0;
 			}
@@ -906,7 +906,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					r.push(`${He}内心<span class="trust dec">惊恐</span>，因为${He}生活在${he}眼中一个强大且敌视${his}旧世界信仰的神权社会里。`);
 					slave.trust -= Math.trunc(V.arcologies[0].FSChattelReligionist / 25);
 				} else {
-					r.push(`${He} 对畜奴宗教主义充满<span class="devotion dec">仇恨与厌恶</span>，${he} 认为它是异端且错误的。`);
+					r.push(`${He}对畜奴宗教主义充满<span class="devotion dec">仇恨与厌恶</span>，${he} 认为它是异端且错误的。`);
 					slave.devotion -= Math.trunc(V.arcologies[0].FSChattelReligionist / 35);
 				}
 			} else if (slave.devotion <= 50) {
@@ -941,12 +941,12 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					}
 				} else if (slave.behavioralFlaw === BehavioralFlaw.BITCHY) {
 					if (slave.fetish === Fetish.HUMILIATION) {
-						r.push(`${His}需要被羞辱，已经把<span class="flaw break">软化了${his}的 bitchiness 变成了擅长机智应对的癖好。</span>`);
+						r.push(`${His}需要被羞辱，已经把<span class="flaw break">软化了${his}的尖刻变成了擅长机智应对的癖好。</span>`);
 						SoftenBehavioralFlaw(slave);
 					}
 				} else if (slave.behavioralFlaw === BehavioralFlaw.HATESMEN) {
 					if (slave.fetish === Fetish.PREGNANCY && (slave.ovaries === 1 || slave.mpreg === 1)) {
-						r.push(`${He} dislikes men, but fetishizes pregnancy; ${he} comes around, and decides that <span class="flaw break">${he} needs a man to knock ${him} 起来。</span>`);
+						r.push(`${He} dislikes men, but fetishizes pregnancy; ${he}有人出现，决定<span class="flaw break">${he} needs a man to knock ${him} 起来。</span>`);
 						slave.behavioralQuirk = BehavioralQuirk.ADORESMEN;
 						slave.behavioralFlaw = BehavioralFlaw.NONE;
 					} else if (slave.fetish === Fetish.BOOBS) {
@@ -963,7 +963,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					}
 				} else if (slave.behavioralFlaw === BehavioralFlaw.HATESWOMEN) {
 					if (slave.fetish === Fetish.PREGNANCY) {
-						r.push(`${He} dislikes women, but fetishizes pregnancy; ${he} comes around, and decides that <span class="flaw break">${he} loves pregnant girls.</span>`);
+						r.push(`${He} dislikes women, but fetishizes pregnancy; ${he} comes around, and decides that <span class="flaw break">${he}喜欢怀孕的姑娘。</span>`);
 						slave.behavioralQuirk = BehavioralQuirk.ADORESWOMEN;
 						slave.behavioralFlaw = BehavioralFlaw.NONE;
 					} else if (slave.fetish === Fetish.CUMSLUT) {
@@ -1005,13 +1005,13 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					}
 				} else if (slave.behavioralFlaw === BehavioralFlaw.HATESMEN) {
 					if (slave.fetish === Fetish.PREGNANCY) {
-						r.push(`${He} 不喜欢与男性相处，却对怀孕有恋物癖; ${he} decides that men, those hunky impregnators, can't be <i>that</i> bad, and <span class="flaw break">gets over ${his} hatred.</span>`);
+						r.push(`${He} 不喜欢与男性相处，却对怀孕有恋物癖; ${he}决定那些健壮的受孕者<i>那</i>坏，<span class="flaw break">克服了${his}仇恨。</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.NONE;
 					} else if (slave.fetish === Fetish.BOOBS) {
-						r.push(`${He} 不喜欢男人陪伴，钟爱胸部; ${he} finds that ${he} 不介意和哥们儿一起色眯眯地盯着胸部看，而且 <span class="flaw break">gets over ${his} hatred.</span>`);
+						r.push(`${He} 不喜欢男人陪伴，钟爱胸部; ${he}发现${he} 不介意和哥们儿一起色眯眯地盯着胸部看，而且 <span class="flaw break">gets over ${his} hatred.</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.NONE;
 					} else if (slave.attrXY > 85) {
-						r.push(`${He} 讨厌男人的陪伴，但喜欢他们的鸡巴; ${he} 如果它能得到什么，就会习惯于忍受男性特质 ${him} the dick, and <span class="flaw break">gets over ${his} hatred.</span>`);
+						r.push(`${He} 讨厌男人的陪伴，但喜欢他们的鸡巴; ${he} 如果它能得到什么，就会习惯于忍受男性特质 ${him} 阴茎，以及<span class="flaw break">克服 ${his} hatred.</span>`);
 						slave.behavioralFlaw = BehavioralFlaw.NONE;
 					} else if (slave.energy > 95) {
 						r.push(`${He} 厌恶男人的陪伴，且性需求不断; ${he} 承受不起缩小可选范围，而且 <span class="flaw break">gets over ${his} hatred.</span>`);
@@ -1099,20 +1099,20 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 						r.push(`${He}需要避免在肛交时发出不性感的声音，才能成为足够有吸引力的肛交伙伴，满足${his}的后门需求，<span class="flaw break">将${his}的粗俗软化为愿意做任何事。</span>`);
 						SoftenSexualFlaw(slave);
 					} else if (slave.energy > 95) {
-						r.push(`${He} 太需要性了，以至于 ${he} 再也承受不起让伴侣反感的代价，而 <span class="flaw break"> 将 ${his} 的性粗俗软化为愿意做任何事的意愿。</span>`);
+						r.push(`${He} 太需要性了，以至于 ${he}再也承受不起让伴侣反感的代价，而 <span class="flaw break"> 将 ${his}的性粗俗软化为愿意做任何事的意愿。</span>`);
 						SoftenSexualFlaw(slave);
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.JUDGEMENT) {
 					if (slave.fetish === Fetish.SUBMISSIVE && slave.fetishKnown === 1) {
-						r.push(`${His} 潜意识信念认为 ${he} 一文不值，<span class="flaw break"> 将 ${his} 爱评判的行为软化为渴望被最大的鸡巴操。</span>`);
+						r.push(`${His} 潜意识信念认为 ${he}一文不值，<span class="flaw break"> 将 ${his}爱评判的行为软化为渴望被最大的鸡巴操。</span>`);
 						SoftenSexualFlaw(slave);
 					} else if (slave.energy > 95) {
-						r.push(`${He} 太需要性了，以至于 ${he} 再也无法挑三拣四，而 <span class="flaw break"> 将 ${his} 爱评判的行为软化为对粗大鸡巴的喜爱，不过 ${he} 现在全都喜欢了。</span>`);
+						r.push(`${He} 太需要性了，以至于 ${he}再也无法挑三拣四，而 <span class="flaw break"> 将 ${his} 爱评判的行为软化为对粗大鸡巴的喜爱，不过 ${he}现在全都喜欢了。</span>`);
 						SoftenSexualFlaw(slave);
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.SHAMEFAST) {
 					if (slave.fetish === Fetish.HUMILIATION && slave.fetishKnown === 1) { // exhib
-						r.push(`${He} 断定躲藏不会让 ${him} 得到 ${he} 渴望的羞辱，而 <span class="flaw break"> 将 ${his} 的羞怯软化为愿意挑逗。</span>`);
+						r.push(`${He} 断定躲藏不会让 ${him} 得到 ${he}渴望的羞辱，而 <span class="flaw break"> 将 ${his} 的羞怯软化为愿意挑逗。</span>`);
 						SoftenSexualFlaw(slave);
 					} else if (slave.energy > 95) {
 						r.push(`${He} 决定，藏藏掖掖并不能让 ${him} 得到足够的性爱，于是 <span class="flaw break"> 把 ${his} 的羞怯软化成了一种乐于挑逗的意愿。</span>`);
@@ -1152,7 +1152,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.HATESORAL) {
 					if (slave.piercing.tongue.weight) {
-						r.push(`${He} 吮吸 ${his} 舌钉停不下来，于是 <span class="flaw break">${he} 克服了 ${his} 对口交的心理障碍。</span>`);
+						r.push(`${He} 吮吸 ${his}舌钉停不下来，于是 <span class="flaw break">${he} 克服了 ${his}对口交的心理障碍。</span>`);
 						slave.sexualFlaw = SexualFlaw.NONE;
 					} else if (slave.fetish === Fetish.CUMSLUT && slave.fetishKnown === 1) {
 						r.push(`${He}不口交就得不到${his}心爱的精液，所以<span class="flaw break">${he}强行克服了${his}强烈的咽反射。</span>`);
@@ -1177,15 +1177,15 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.APATHETIC) {
 					if (slave.fetish === Fetish.DOM && slave.fetishKnown === 1) {
-						r.push(`${He} 太喜欢在上面了，<span class="flaw break">${he} 再也无法忍受在床上偷懒。</span>`);
+						r.push(`${He}太喜欢在上面了，<span class="flaw break">${he}再也无法忍受在床上偷懒。</span>`);
 						slave.sexualFlaw = SexualFlaw.NONE;
 					} else if (slave.energy > 95) {
-						r.push(`${He} 渴求性爱到这种地步，<span class="flaw break">${he} 再也不能无动于衷地等着别人来操 ${him} 了。</span>`);
+						r.push(`${He}渴求性爱到这种地步，<span class="flaw break">${he} 再也不能无动于衷地等着别人来操 ${him}了。</span>`);
 						slave.sexualFlaw = SexualFlaw.NONE;
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.CRUDE) {
 					if (slave.energy > 95) {
-						r.push(`${He} 对性的需求如此强烈，以至于 <span class="flaw break">${he} 再也承受不起把伴侣恶心到放弃性交的后果。</span>`);
+						r.push(`${He}对性的需求如此强烈，以至于 <span class="flaw break">${he}再也承受不起把伴侣恶心到放弃性交的后果。</span>`);
 						slave.sexualFlaw = SexualFlaw.NONE;
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.JUDGEMENT) {
@@ -1195,10 +1195,10 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.SHAMEFAST) {
 					if (slave.fetish === Fetish.HUMILIATION && slave.fetishKnown === 1) { // split with exhib
-						r.push(`${His} 羞怯如今不过是一种伪装; <span class="flaw break">${he}'s decided ${he} 真的很喜欢在公共场合被操。</span>`);
+						r.push(`${His} 羞怯如今不过是一种伪装; <span class="flaw break">${he}'s decided ${he}真的很喜欢在公共场合被操。</span>`);
 						slave.sexualFlaw = SexualFlaw.NONE;
 					} else if (slave.energy > 95) {
-						r.push(`${He} 非常需要性，以至于 <span class="flaw break">${he} 再也无法因为公开性交而感到尴尬。</span>`);
+						r.push(`${He}非常需要性，以至于 <span class="flaw break">${he}再也无法因为公开性交而感到尴尬。</span>`);
 						slave.sexualFlaw = SexualFlaw.NONE;
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.IDEAL) {
@@ -1234,11 +1234,11 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 			case SexualFlaw.CUMADDICT:
 				if (slave.fetish !== Fetish.CUMSLUT) {
 					if (slave.fetishStrength > 60) {
-						r.push(`${His}的精液成瘾<span class="fetish loss">让${him}对${his}目前的性癖失去兴趣，</span>而性身份认同的冲突给${him} <span class="devotion dec">带来一些痛苦。</span>`);
+						r.push(`${His}的精液成瘾<span class="fetish loss">让${him}对${his}目前的性癖失去兴趣，</span>而性身份认同的冲突给${him}<span class="devotion dec">带来一些痛苦。</span>`);
 						slave.fetishStrength -= 5;
 						slave.devotion -= 3;
 					} else {
-						r.push(`${His} 可卡因成瘾 <span class="fetish gain">迫使 ${him} 回到口腔固着。</span>`);
+						r.push(`${His}可卡因成瘾 <span class="fetish gain">迫使 ${him}回到口腔固着。</span>`);
 						slave.fetish = Fetish.CUMSLUT;
 					}
 				} else {
@@ -1269,7 +1269,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 				} else if (slave.assignment === Job.DAIRY && V.dairyFeedersSetting > 0) {
 					// something involving cum production
 				} else {
-					r.push(`${He} 看起来觉得 ${he} 没有得到足够的精液，这让精液成瘾者 <span class="devotion dec"> 感到沮丧和焦虑。</span>`);
+					r.push(`${He} 看起来觉得 ${he}没有得到足够的精液，这让精液成瘾者 <span class="devotion dec"> 感到沮丧和焦虑。</span>`);
 					slave.devotion -= 2;
 					slave.paraphiliaSatisfied = -1;
 				}
@@ -1361,25 +1361,25 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 			case SexualFlaw.BREASTEXP:
 				if (slave.fetish !== Fetish.BOOBS) {
 					if (slave.fetishStrength > 60) {
-						r.push(`身为乳房膨胀的狂热爱好者，<span class="fetish inc">使${him}对${his}当前的性癖失去兴趣，</span>而性身份认同的冲突让${him} <span class="devotion dec">感到些许痛苦。</span>`);
+						r.push(`身为乳房膨胀的狂热爱好者，<span class="fetish inc">使${him}对${his}当前的性癖失去兴趣，</span>而性身份认同的冲突让${him}<span class="devotion dec">感到些许痛苦。</span>`);
 						slave.fetishStrength -= 5;
 						slave.devotion -= 3;
 					} else {
-						r.push(`${His} 对乳房增长的成瘾 <span class="fetish gain"> 强迫 ${him} 回到对乳房的迷恋。</span>`);
+						r.push(`${His}对乳房增长的成瘾 <span class="fetish gain"> 强迫 ${him}回到对乳房的迷恋。</span>`);
 						slave.fetish = Fetish.BOOBS;
 					}
 				} else {
 					if (slave.fetishStrength <= 95) {
-						r.push(`${His} 对乳房增长的成瘾<span class="fetish loss">迫使${him}回到${his}过去那种作为乳交卑贱荡妇的生活。</span>`);
+						r.push(`${His}对乳房增长的成瘾<span class="fetish loss">迫使${him}回到${his}过去那种作为乳交卑贱荡妇的生活。</span>`);
 						slave.fetishStrength += 5;
 						slave.devotion -= 3;
 					}
 				}
 				if (FutureSocieties.isActive('FSSlimnessEnthusiast')) {
-					r.push(`生活在一个公开排斥 ${his} 性癖的社会中，<span class="devotion dec">在精神和情感上摧残</span> ${him}。`);
+					r.push(`生活在一个公开排斥 ${his}在性癖的社会中，<span class="devotion dec">在精神和情感上摧残</span>${him}。`);
 					slave.devotion -= 10;
 				} else if (FutureSocieties.isActive('FSAssetExpansionist')) {
-					r.push(`生活在一个颂扬 ${his} 性癖的社会中，<span class="devotion inc">让 ${him} 永远处于狂喜之中。</span>`);
+					r.push(`生活在一个颂扬 ${his}在性癖的社会中，<span class="devotion inc">让 ${him}永远处于狂喜之中。</span>`);
 					slave.devotion += 5;
 				}
 				if (slave.drugs === Drug.INTENSIVEBREAST || slave.drugs === Drug.HYPERBREAST) {
@@ -1569,10 +1569,10 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 				if (FutureSocieties.isActive('FSRestart')) {
 					r.push(`生活在一个排斥${his}性癖的社会中`);
 					if (slave.breedingMark === 1 && V.propOutcome === 1) {
-						r.push(`would have mentally and emotionally crippled ${him}; but as a designated breeder, ${he} can't help but <span class="devotion inc">love ${his} role</span> in society.`);
+						r.push(`would have mentally and emotionally crippled ${him}; but as a designated breeder, ${he}忍不住<span class="devotion inc">爱@${his}在社会中的角色</span>。`);
 						slave.devotion++;
 					} else {
-						r.push(`<span class="devotion dec">在精神和情感上摧残</span> ${him}。`);
+						r.push(`<span class="devotion dec">在精神和情感上摧残</span>${him}。`);
 						slave.devotion -= 10;
 					}
 				} else if (FutureSocieties.isActive('FSRepopulationFocus')) {
@@ -1580,7 +1580,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					slave.devotion += 5;
 				}
 				if (slave.broodmother > 0 && slave.pregKnown === 1) {
-					r.push(`${He} 知道 ${he} 会一直怀孕，直到 ${his} 身体撑不住，而 <span class="devotion inc">${he} 再高兴不过了。</span>`);
+					r.push(`${He} 知道 ${he} 会一直怀孕，直到 ${his}身体撑不住，而<span class="devotion inc">${he}再高兴不过了。</span>`);
 					slave.paraphiliaSatisfied = 1;
 					slave.devotion += 5;
 				} else if (slave.pregControl === GestationDrug.LABOR && slave.preg >= slave.pregData.normalBirth) {
@@ -1643,7 +1643,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 	function careerEffects(slave) {
 		switch (slave.career) {
 			case "a slave":
-				r.push(`${He} 当奴隶太久，久到 ${he} 几乎记不得曾为 ${himself} 做过决定，而且 <span class="devotion inc"> 感到</span> 自然而然地被 ${his} ${getWrittenTitle(slave)} 吸引。`);
+				r.push(`${He} 当奴隶太久，久到 ${he} 几乎记不得曾为 ${himself}做过决定，而且 <span class="devotion inc"> 感到</span> 自然而然地被 ${his} ${getWrittenTitle(slave)} 吸引。`);
 				slave.devotion += 1;
 				break;
 			case "a dairy slave":
@@ -1656,7 +1656,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 				slave.devotion += 2;
 				break;
 			case "a Fuckdoll":
-				r.push(`${He} 曾经是一个Fuckdoll，这让 ${him} <span class="devotion inc"> 本能地愿意服从。</span>`);
+				r.push(`${He}曾经是一个Fuckdoll，这让 ${him} <span class="devotion inc"> 本能地愿意服从。</span>`);
 				slave.devotion += 5;
 				break;
 			case "a cum dump":
@@ -1666,11 +1666,11 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 				slave.trust += 1;
 				break;
 			case "a dairy cow":
-				r.push(`${His} 的精神调教 <span class="devotion inc">使 ${him} 变得</span> 温顺，并且 <span class="trust inc">信任。</span>`);
+				r.push(`${His}的精神调教 <span class="devotion inc">使 ${him}变得</span> 温顺，并且 <span class="trust inc">信任。</span>`);
 				slave.trust += 1;
 				slave.devotion += 1;
 				if (slave.lactation === 0) {
-					r.push(`然而，${he}因${his}干瘪的乳房而感到<span class="trust dec">陷入极度恐慌</span>。`);
+					r.push(`然而，${he}因${his}因干瘪的乳房而感到<span class="trust dec">陷入极度恐慌</span>。`);
 					slave.trust -= 10;
 				} else if (slave.pregKnown === 0 && slave.bellyImplant < 1500) {
 					r.push(`然而，${he} <span class="trust dec">陷入恐慌状态</span>，担心 ${his} 的乳汁会在 ${he} 未能尽快再次怀孕的情况下干涸。`);
@@ -1839,9 +1839,9 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 						if (fetishChangeChance(slave) > random(0, 100)) {
 							r.push(`作为性奴生活在`);
 							if (hasAllLimbs(slave)) {
-								r.push(`all fours`);
+								r.push(`四肢着地`);
 							} else {
-								r.push(`the ground`);
+								r.push(`地面`);
 							}
 							r.push(`<span class="fetish gain">使${him}成为性方面的顺从者。</span>`);
 							slave.fetish = Fetish.SUBMISSIVE;
@@ -1853,9 +1853,9 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 					if (slave.fetishKnown === 1) {
 						r.push(`作为性奴生活在`);
 						if (hasAllLimbs(slave)) {
-							r.push(`all fours`);
+							r.push(`四肢着地`);
 						} else {
-							r.push(`the floor`);
+							r.push(`地板`);
 						}
 						r.push(`<span class="fetish inc">使${him}更深地陷入顺从。</span>`);
 					}
@@ -2072,7 +2072,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 							if (V.geneticMappingUpgrade > 0) {
 								r.push(`巨乳症带来的每周增长`);
 							} else {
-								r.push(`mysterious weekly growth`);
+								r.push(`神秘的每周增长`);
 							}
 							r.push(`${him}开始觉得这比单纯的性更具吸引力。<span class="paraphilia gain">${His}的性认同如今已被 ${his} 不断胀大的胸部所主导。</span>`);
 							slave.sexualFlaw = SexualFlaw.BREASTEXP;
@@ -2168,7 +2168,7 @@ App.SlaveAssignment.longTermMentalEffects = function saLongTermMentalEffects(sla
 							} else {
 								r.push(`${He} 腹中塞满了孩子，每周都会带来新生命，无论有没有一次好的性交，`);
 							}
-							r.push(`导致 ${him} 更多地关注怀孕本身，而不是受孕。<span class="paraphilia gain">${He} 已经沉迷于繁殖。</span>`);
+							r.push(`导致 ${him}更多地关注怀孕本身，而不是受孕。<span class="paraphilia gain">${He}已经沉迷于繁殖。</span>`);
 							slave.sexualFlaw = SexualFlaw.BREEDER;
 							slave.fetishStrength = 100;
 							FSApproves = 1;

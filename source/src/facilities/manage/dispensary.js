@@ -62,7 +62,7 @@ App.UI.dispensary = function() {
 	 */
 	function intro() {
 		const f = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h1", f, "The Dispensary");
+		App.UI.DOM.appendNewElement("h1", f, "药房");
 
 		let p = document.createElement("p");
 		r = [];
@@ -94,13 +94,13 @@ App.UI.dispensary = function() {
 	 */
 	function hormones() {
 		const f = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", f, "Hormones Upgrades");
+		App.UI.DOM.appendNewElement("h2", f, "激素升级");
 
 		let p = document.createElement("p");
 
 		let text = "制造机正在生产";
 		if (V.injectionUpgrade === 0) {
-			text += " standard growth hormones.";
+			text += "标准生长激素。";
 			if (V.rep > 6000) {
 				p.append(upgrade("购买原型生长激素测试的数据",
 					["应该能提高各类生长注射的可靠性。"],
@@ -111,7 +111,7 @@ App.UI.dispensary = function() {
 				App.Events.addNode(p, r, "div", ["note"]);
 			}
 		} else if (V.injectionUpgrade === 1) {
-			text += " prototype growth hormones.";
+			text += "原型生长激素。";
 			if (V.rep > 10000) {
 				p.append(upgrade("升级制造机以定制每名奴隶的生长激素",
 					["应该能提高各类生长注射的可靠性。"],
@@ -122,7 +122,7 @@ App.UI.dispensary = function() {
 				App.Events.addNode(p, r, "div", ["note"]);
 			}
 		} else if (V.injectionUpgrade === 2) {
-			text += " customized growth hormones.";
+			text += "定制化生长激素。";
 			if (V.rep > 14000) {
 				p.append(upgrade("为制造机升级原型生物机械微型工厂",
 					["应该能提高各类生长注射的可靠性。"],
@@ -167,7 +167,7 @@ App.UI.dispensary = function() {
 
 		text = "激素替代疗法";
 		if (V.hormoneUpgradeShrinkage === 0) {
-			text += " are broad-spectrum.";
+			text += "具有广谱性。";
 			if (V.rep > 4000) {
 				p.append(upgrade("购买靶向激素替代疗法数据", ["应减轻与原性别相对应的器官萎缩。"], () => { V.hormoneUpgradeShrinkage = 1; }, 25000 * pcSkillCheck, text));
 			} else {
@@ -200,7 +200,7 @@ App.UI.dispensary = function() {
 	 */
 	function diet() {
 		const f = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", f, "Dietary Upgrades");
+		App.UI.DOM.appendNewElement("h2", f, "饮食升级");
 
 		let p = document.createElement("p");
 
@@ -262,7 +262,7 @@ App.UI.dispensary = function() {
 	 */
 	function pharma() {
 		const f = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", f, "Pharmacological Upgrades");
+		App.UI.DOM.appendNewElement("h2", f, "药物升级");
 
 		let p = document.createElement("p");
 
@@ -319,7 +319,7 @@ App.UI.dispensary = function() {
 	function fertility() {
 		const f = new DocumentFragment();
 
-		App.UI.DOM.appendNewElement("h2", f, "Fertility Focused Pharmacology");
+		App.UI.DOM.appendNewElement("h2", f, "专注生育的药理");
 
 		let p = document.createElement("p");
 
@@ -362,7 +362,7 @@ App.UI.dispensary = function() {
 	function futureSociety() {
 		const f = new DocumentFragment();
 
-		App.UI.DOM.appendNewElement("h2", f, "Future Societies Research");
+		App.UI.DOM.appendNewElement("h2", f, "未来社会研究");
 		let p = document.createElement("p");
 
 		if (V.ImplantProductionUpgrade === 1 && V.arcologies[0].FSTransformationFetishistDecoration >= 100) {
@@ -435,17 +435,17 @@ App.UI.dispensary = function() {
 					App.Events.addNode(p, ["你的声望不足以获取购买浓缩定型奴隶食物配方所需的研究。"], "div", ["note"]);
 				}
 			} else {
-				let text = `制造者已升级为生产各种熟悉形状和口味的美味、极度上瘾的固体奴隶食物。虽然它们看起来和尝起来像真正的食物，但它们的质地完全不对。大量食用这些食物的奴隶很可能会持续增重。${(!FutureSocieties.isActive('FSDegradationist') ? "" : " Since your slaves don't deserve luxuries, all food crafted will cause severe stomach cramps minutes after ingestion. Coupled with their addictive nature, it ought to be quite torturous.")}`;
+				let text = `制造者已升级为生产各种熟悉形状和口味的美味、极度上瘾的固体奴隶食物。虽然它们看起来和尝起来像真正的食物，但它们的质地完全不对——黏稠、滑腻，仿佛能渗入喉咙深处，令人无法抗拒。大量食用这些食物的奴隶很可能会持续增重，身体逐渐变得臃肿、松弛，仿佛被某种无形的力量缓缓填满，无法挣脱。${(!FutureSocieties.isActive('FSDegradationist') ? "" : " Since your slaves don't deserve luxuries, all food crafted will cause severe stomach cramps minutes after ingestion. Coupled with their addictive nature, it ought to be quite torturous.")}`;
 				if (V.arcologies[0].FSSlimnessEnthusiast > 50 && V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
-					p.append(upgrade("Purchase diet recipes", ["将防止体重失控增长毁掉你苗条的奴隶。"], () => { V.arcologies[0].FSHedonisticDecadenceDietResearch = 1; }, 10000 * pcSkillCheck, text));
+					p.append(upgrade("购买饮食食谱", ["将防止体重失控增长毁掉你苗条的奴隶。"], () => { V.arcologies[0].FSHedonisticDecadenceDietResearch = 1; }, 10000 * pcSkillCheck, text));
 				} else if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 1) {
 					App.Events.addNode(p, [text, "正在采用一种饮食配方来防止不必要的体重增加。"], "div");
 				}
 			}
 		} else if (V.arcologies[0].FSHedonisticDecadenceResearch === 1) {
-			let text = `制造者已升级为生产各种熟悉形状和口味的美味、极度上瘾的固体奴隶食物。虽然它们看起来和尝起来像真正的食物，但它们的质地完全不对。大量食用这些食物的奴隶很可能会持续增重。${!FutureSocieties.isActive('FSDegradationist') ? "" : "Since your slaves don't deserve luxuries, all food crafted will cause severe stomach cramps minutes after ingestion. Coupled with their addictive nature, it ought to be quite torturous."}`;
+			let text = `制造者已升级为生产各种熟悉形状和口味的美味、极度上瘾的固体奴隶食物。虽然它们看起来和尝起来像真正的食物，但它们的质地完全不对——像是某种黏腻、发胀的肉块，入口即化，却在胃中不断膨胀。大量食用这些食物的奴隶很可能会持续增重，身体变得臃肿、软弱，仿佛被某种腐败的液体从内部缓慢浸透。${!FutureSocieties.isActive('FSDegradationist') ? "" : "Since your slaves don't deserve luxuries, all food crafted will cause severe stomach cramps minutes after ingestion. Coupled with their addictive nature, it ought to be quite torturous."}`;
 			if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 0) {
-				p.append(upgrade("Purchase diet recipes", [`会防止失控的意外体重增加毁掉你的${V.arcologies[0].FSSlimnessEnthusiast > 20 ? "slim " : ""}奴隶。`], () => { V.arcologies[0].FSHedonisticDecadenceDietResearch = 1; }, 10000 * pcSkillCheck));
+				p.append(upgrade("购买饮食食谱", [`会防止失控的意外体重增加毁掉你的${V.arcologies[0].FSSlimnessEnthusiast > 20 ? "slim " : ""}奴隶。`], () => { V.arcologies[0].FSHedonisticDecadenceDietResearch = 1; }, 10000 * pcSkillCheck));
 			} else if (V.arcologies[0].FSHedonisticDecadenceDietResearch === 1) {
 				App.Events.addNode(p, [text, "正在采用一种饮食配方来防止不必要的体重增加。"], "div");
 			}

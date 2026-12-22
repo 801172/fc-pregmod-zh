@@ -16,7 +16,7 @@ App.Events.pessMadamStrategy = class pessMadamStrategy extends App.Events.BaseEv
 		App.Events.drawEventArt(node, S.Madam);
 
 		App.Events.addParagraph(node, [
-			`Your madam`,
+			`你的女主人`,
 			App.UI.DOM.slaveDescriptionDialog(S.Madam),
 			`is a perceptive whore mistress. You are a clever and well-informed manager, of course, and ${V.assistant.name} 对所内发生的一切都了如指掌，达到了物理上可能的极限 ${his} 传感器网络，但老鸨有着特殊的洞察力。 ${He} sees more sex in person than anyone in the arcology, not excepting you, and may even know some of your brothel slaves better than you do. This certainly extends to their sexualities and skills; if ${he} 对她们中的任何一个有过任何疑虑, ${he} usually fucks them ${himself} to get at the truth.`
 		]);
@@ -83,7 +83,7 @@ App.Events.pessMadamStrategy = class pessMadamStrategy extends App.Events.BaseEv
 					}
 				}
 			}
-			return `你唤 ${S.Madam.slaveName} up to your office; ${he} 带着明显的期待走进来，以为会被按倒在你的办公桌上，却发现 ${himself} 坐在对面，与你一起进行三方盘点审查，并与 ${V.assistant.name}. 你们三人仔细审视着每一个的容貌 ${his} 妓女。 ${He} is <span class="devotion inc">properly deferential,</span> but definitely has insight to offer about how many of them appeal to customers. With ${his} 的意见，你们共同制定了一项计划，以 <span class="change positive">correct</span> 当她们能从班次中被抽出来做快速手术改善时，她们的缺陷。`;
+			return `你唤 ${S.Madam.slaveName} 到你的办公室；${he} 带着明显的期待走进来，以为会被按倒在你的办公桌上，却发现 ${himself} 坐在对面，与你一起进行三方盘点审查，并与 ${V.assistant.name}。你们三人仔细审视着每一个的容貌 ${his} 妓女。${He} 是 <span class="devotion inc"> 谦恭有礼的，</span> 但肯定对其中有多少人能吸引顾客有见解。随着 ${his} 的意见，你们共同制定了一项计划，以 <span class="change positive">correct</span> 当她们能从班次中被抽出来做快速手术改善时，她们的缺陷。`;
 		}
 	}
 };

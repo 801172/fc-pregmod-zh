@@ -56,7 +56,7 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			} else if (eventSlave.piercing.lips.weight+eventSlave.piercing.tongue.weight > 2) {
 				r.push(`${he} 透过${his}碍事的口部穿孔，温顺地说着，`);
 			} else {
-				r.push(`${he} says meekly,`);
+				r.push(`${he} 温柔地说，`);
 			}
 			r.push(Spoken(eventSlave, `"${capFirstChar(Master)}，请和我发生关系好吗？"`));
 		}
@@ -66,14 +66,14 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 		if (canDoVaginal(eventSlave) || canDoAnal(eventSlave)){
 			choices.push(new App.Events.Result(`按照 ${he} 的要求与 ${him} 交配`, fuck, (eventSlave.anus === 0 && canDoAnal(eventSlave)) || (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) ? `此选项将夺走${his}的童贞` : null));
 			if (canDoVaginal(eventSlave)) {
-				choices.push(new App.Events.Result(`Rape ${him}`, rape, (eventSlave.vagina === 0) ? `此选项将夺走${his}的童贞` : null));
+				choices.push(new App.Events.Result(`强暴${him}`, rape, (eventSlave.vagina === 0) ? `此选项将夺走${his}的童贞` : null));
 			}
 			if (canDoAnal(eventSlave)) {
-				choices.push(new App.Events.Result(`Assrape ${him}`, assrape, (eventSlave.anus === 0) ? `此选项将剥夺 ${his} 的肛门处女膜` : null));
+				choices.push(new App.Events.Result(`肛奸${him}`, assrape, (eventSlave.anus === 0) ? `此选项将剥夺 ${his} 的肛门处女膜` : null));
 			}
 		}
-		choices.push(new App.Events.Result(`Play with ${him}`, play, (eventSlave.anus === 0 && canDoAnal(eventSlave)) || (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) ? `此选项将夺走${his}的童贞` : null));
-		choices.push(new App.Events.Result(`Send ${him} away`, away));
+		choices.push(new App.Events.Result(`玩弄${him}`, play, (eventSlave.anus === 0 && canDoAnal(eventSlave)) || (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) ? `此选项将夺走${his}的童贞` : null));
+		choices.push(new App.Events.Result(`把${him}送走`, away));
 		App.Events.addResponses(node, choices);
 
 		function fuck(){
@@ -82,17 +82,17 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			if (V.PC.dick === 0) {
 				r.push(`你的穿戴式假阳具进入`);
 			} else {
-				r.push(`you enter`);
+				r.push(`你进入`);
 			}
 			r.push(`${him}。你们两个已经`);
 			if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
 				r.push(`充满激情的口交、普通性交，最后是肛交`);
 			} else if (canDoVaginal(eventSlave)) {
-				r.push(`gentle vanilla sex`);
+				r.push(`温柔的普通性爱`);
 			} else {
-				r.push(`gentle anal sex`);
+				r.push(`温柔的肛交性爱`);
 			}
-			r.push(`for the rest of the`);
+			r.push(`剩下的`);
 			if (V.PC.vagina !== -1 && V.PC.dick !== 0) {
 				r.push(`夜晚；每当你软下来片刻，${he}只需为你口交，你就又硬如岩石`);
 			} else {
@@ -130,13 +130,13 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			r = [];
 			r.push(`你命令${him}跪下。${He}满怀希望地照做了，但当你……时，${his}对欢愉性爱的期待随着一声可悲的小小抽气声消散了`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
-			r.push(`把${him}推到地上。除了带着 arousal ${he}，你什么也没带，就粗暴地强奸了${him}，fuck ${his}`);
+			r.push(`把${him}推到地上。除了带着 唤醒 ${he}，你什么也没带，就粗暴地强奸了${him}，做爱 ${his}`);
 			if (V.seeRace === 1) {
 				r.push(eventSlave.race);
 			}
-			r.push(`将 pussy 推到你能做到的极限，而不会损坏${him}。`);
+			r.push(`将 ${him} 推到你能做到的极限，而不会损坏${him}。`);
 			if (((eventSlave.fetish === Fetish.SUBMISSIVE && (eventSlave.fetishStrength > 60 || eventSlave.energy > 95))) && (eventSlave.fetishKnown === 1)) {	// TODO: .energy should behave differently
 				r.push(`${He}的顺从程度如此之高，以至于一段时间后，愉悦压倒了痛苦，以至于${he}竟然达到了<span class="devotion inc">的哭泣式高潮。</span>`);
 			} else {
@@ -152,7 +152,7 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			r = [];
 			r.push(`你命令${him}跪下。${He}满怀希望地照做了，但当你……时，${his}对欢愉性爱的期待随着一声可悲的小小抽气声消散了`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			if (V.PC.vagina !== -1) {
 				r.push(`用几根手指沾取一些你的淫水作为临时润滑剂。`);
@@ -192,7 +192,7 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			if (App.Data.clothes.get(eventSlave.clothes).exposure <= 3) {
 				r.push(`匆匆脱下${his}的衣服，并`);
 			}
-			r.push(`bounces over,`);
+			r.push(`弹跳着，`);
 			if (eventSlave.chastityPenis === 1) {
 				r.push(`${his} 姿势传达着 ${his} 被关押的公鸡无法表达的兴奋。`);
 			} else if (eventSlave.dick > 0 && eventSlave.hormoneBalance >= 100) {
@@ -206,7 +206,7 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			} else if (eventSlave.dick > 4) {
 				r.push(`${his} 巨大的阴茎坚硬无比。`);
 			} else if (eventSlave.dick > 2) {
-				r.push(`${his} 突然挺立的 erection.`);
+				r.push(`${his} 突然挺立的勃起。`);
 			} else if (eventSlave.dick > 0) {
 				r.push(`${his} 小巧的阴茎硬挺地探出。`);
 			} else if (eventSlave.clit > 0) {
@@ -250,7 +250,7 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			if (V.PC.belly >= 10000) {
 				r.push(`抵着你小腹的下缘。`);
 			} else {
-				r.push(`into your chest.`);
+				r.push(`进入你的胸膛。`);
 			}
 			r.push(`你`);
 			if (eventSlave.belly >= 5000) {
@@ -258,7 +258,7 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`pregnant`);
 				}
-				r.push(`belly before you`);
+				r.push(`你腹部前方`);
 			} else if (eventSlave.weight > 95) {
 				r.push(`在你面前拥抱${his}柔软丰满的身体`);
 			}
@@ -269,7 +269,7 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			} else {
 				r.push(`按摩${his}漂亮的胸部`);
 			}
-			r.push(`and tease ${his}`);
+			r.push(`并挑逗 ${his}`);
 			if (eventSlave.nipples === "huge") {
 				r.push(`ridiculous`);
 			} else if (eventSlave.nipples === "flat") {
@@ -310,7 +310,7 @@ App.Events.RESSNightVisit = class RESSNightVisit extends App.Events.BaseEvent {
 			if (V.PC.dick === 0) {
 				r.push(`juices`);
 			} else {
-				r.push(`warm cum`);
+				r.push(`温暖的精液`);
 			}
 			r.push(`between ${his}`);
 			if (eventSlave.weight > 190) {

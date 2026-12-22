@@ -13,7 +13,7 @@ App.Interact.fFuckdollVaginal = function(slave) {
 	} = getPronouns(slave);
 
 	seX(slave, "vaginal", V.PC, "penetrative");
-	r.push(`你决定使用 Fuckdoll 的`);
+	r.push(`你决定使用 fuckdoll 的`);
 	if (slave.vagina > 3) {
 		r.push(`cavernous`);
 	} else if (slave.vagina === 3) {

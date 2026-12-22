@@ -1,7 +1,7 @@
 
 App.Patch.register({
 	releaseID: 1277,
-	descriptionOfChanges: "为现有的MissingParentRecords添加额外值。",
+	descriptionOfChanges: "为现有的缺失父级记录添加额外值。",
 	pre: (div) => {
 		for (const [ID, record] of Object.entries(V.missingTable)) {
 			const isKing = ["the late king", "the former king"].includes(record.slaveName.toLowerCase());

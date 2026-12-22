@@ -37,7 +37,7 @@ App.Events.recFSGenderFundamentalist = class recFSGenderFundamentalist extends A
 		} = getPronouns(slave);
 		const contractCost = 1000;
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`自由城正在发生的性与道德革命已蔓延回旧世界，并引发了不可避免的反作用。因此，世界上仍有许多地方，年轻女性亲属未婚先孕会令家庭在社会上蒙羞，而直接解决这一不幸状况的办法则不受欢迎。你收到来自这样一个地方的联系，来自一个传统主义家庭，其 ${daughter} 以这种方式让他们蒙羞。`);
+		r.push(`自由城正在发生的性与道德革命已蔓延回旧世界，并引发了不可避免的反作用。因此，世界上仍有许多地方，年轻女性亲属未婚先孕会令家庭在社会上蒙羞，而直接解决这一不幸状况的办法则不受欢迎。你收到来自这样一个地方的联系，来自一个传统主义家庭，其 ${daughter} 以这种方式让他们蒙羞，她的子宫里孕育着不属于任何合法婚姻的污秽生命，她的身体被肮脏的欲望玷污，她的名字成为家族耻辱的象征，她的存在让整个家族的尊严在血缘与道德的裂缝中崩塌。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`${him}悄无声息地消失在${V.arcologies[0].name}之中，将是一种方便又保全面子的解决方式。你们社会对奴隶怀孕的尊重，给了他们一个合理的途径来安抚自己对婴儿的良心。至于${girl}，让${him}离开才是他们关心的事。`);
@@ -49,8 +49,8 @@ App.Events.recFSGenderFundamentalist = class recFSGenderFundamentalist extends A
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

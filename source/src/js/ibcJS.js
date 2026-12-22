@@ -123,7 +123,7 @@ globalThis.ibc = (() => {
 						p2 = p_;
 					}
 
-					// ...one-with-another coancestry is (one-with-other's-father coancestry + one-with-other's-mother coancestry) / 2
+					// ...one-with-another coancestry is (one-with-other's-父亲 共祖 + 与他人合一's-mother coancestry) / 2
 					return (this.kinship(p1, p2.mother) + this.kinship(p1, p2.father)) / 2;
 				});
 		}

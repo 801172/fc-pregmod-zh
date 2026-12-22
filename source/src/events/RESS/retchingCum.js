@@ -28,7 +28,7 @@ App.Events.RESSRetchingCum = class RESSRetchingCum extends App.Events.BaseEvent 
 		let t = [];
 		t.push(`你在周初视察奴隶进食区，看着你的奴隶们来来往往，获取早晨所需的营养，并且`);
 		t.push(contextualIntro(V.PC, eventSlave, true));
-		t.push(`catches your attention.`);
+		t.push(`引起了你的注意。`);
 		if (V.cockFeeder === 1) {
 			t.push(`你看到${he}跪在喂食器前`);
 			t.push(canSee(eventSlave) ? `阴茎，盯着它，厌恶之情明显写在${his}脸上。` : `阳具，${his} 脸上带着厌恶的表情。`);
@@ -45,13 +45,13 @@ App.Events.RESSRetchingCum = class RESSRetchingCum extends App.Events.BaseEvent 
 		t.push(`你看着 ${eventSlave.slaveName}，${he} 难受地干呕着，`);
 		t.push(V.cockFeeder === 1 ? `用${his}的嘴刺激喂食者的阴茎` : `试探性地从${his}的杯中饮用`);
 		t.push(`硬吞下${his}的食物。${He}知道，如果${he}不自愿吃下去，${he}就会被强迫吃，而你几乎能看到${his}`);
-		t.push(eventSlave.intelligence + eventSlave.intelligenceImplant > 15 ? `intelligent mind` : `stupid mind`);
+		t.push(eventSlave.intelligence + eventSlave.intelligenceImplant > 15 ? `聪慧的头脑` : `愚蠢的头脑`);
 		t.push(`正在消化${his}的生活已变成何种现实。${He}现在只是一个容器，用来`);
 		if (eventSlave.dietCum === 2) {
 			t.push(`concentrated`);
 		}
 		t.push(`人类精液，而且纯粹是为了满足${his}主人的变态取乐。${he}几乎刚吞下${his}的食物，${he}就呜咽起来，打了个嗝，然后`);
-		t.push(eventSlave.belly >= 10000 ? `hastily waddles` : `quickly runs`);
+		t.push(eventSlave.belly >= 10000 ? `慌乱地蹒跚` : `迅速奔跑`);
 		t.push(`走到附近的浴室将它呕吐出来。这是未被破戒的奴隶在高潮饮食中的常见反应，`);
 		t.push(eventSlave.weight > 0 ? `而且这也可能是一种有效但不太健康的方式，迫使他们减肥。` : `但它也可能阻止已经太瘦的奴隶增加体重。`);
 

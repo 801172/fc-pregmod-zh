@@ -35,7 +35,7 @@ App.Events.SEfctvWatch = class SEfctvWatch extends App.Events.BaseEvent {
 
 			p.append(`漫长的一天后，你疲惫地告诉 `);
 			if (S.Concubine) {
-				p.append(`your concubine `);
+				p.append(`你的妾室 `);
 				App.UI.DOM.appendNewElement("span", p, S.Concubine.slaveName, ["slave", "name", "simple"]);
 			} else {
 				p.append(V.assistant.name);
@@ -44,11 +44,11 @@ App.Events.SEfctvWatch = class SEfctvWatch extends App.Events.BaseEvent {
 			if (!usedRemote) {
 				p.append(`把 FCTV 设为随机找节目。你那块超大屏幕闪亮开启，很快就开始播放热门流媒体服务的内容。`);
 				if (V.cheatMode > 0 || (V.debugMode > 0 && V.debugModeEventSelection > 0) || V.FCTV.remote) {
-					// Create "Use remote" link. Hide once clicked.
+					// Create "使用遥控器" link. Hide once clicked.
 					const span = document.createElement("span");
 					span.append(
 						App.UI.DOM.link(
-							"Use your remote",
+							"使用你的遥控器",
 							() => {
 								usedRemote = true;
 								remoteContainer.replaceChildren(createRemote(selectedChannel, seeAll));
@@ -91,11 +91,11 @@ App.Events.SEfctvWatch = class SEfctvWatch extends App.Events.BaseEvent {
 
 			p = document.createElement("p");
 			if (usedRemote) {
-				p.append(`You select `);
+				p.append(`你选择了 `);
 			} else {
 				p.append(`看起来随机函数选择了 `);
 			}
-			App.UI.DOM.appendNewElement("span", p, `channel number: ${selectedChannel}`, ["bold"]);
+			App.UI.DOM.appendNewElement("span", p, `频道号：${selectedChannel}`, ["bold"]);
 
 			// A little glue to get unique data based stuff to stick.
 			if (selectedChannel === 16) {
@@ -144,7 +144,7 @@ App.Events.SEfctvWatch = class SEfctvWatch extends App.Events.BaseEvent {
 							)
 						);
 					} else { // Already shown
-						const link = App.UI.DOM.disabledLink(i.toFixed(0), [`Current channel`]);
+						const link = App.UI.DOM.disabledLink(i.toFixed(0), [`当前频道`]);
 						link.classList.add("fctv-remote-selected");
 						buttons.push(link);
 					}
@@ -166,7 +166,7 @@ App.Events.SEfctvWatch = class SEfctvWatch extends App.Events.BaseEvent {
 			p.append(div);
 			App.UI.DOM.appendNewElement("div", p,
 				App.UI.DOM.link(
-					`Random`,
+					`随机`,
 					() => {
 						refresh(false, seeAll, selectedChannel);
 					}
@@ -176,7 +176,7 @@ App.Events.SEfctvWatch = class SEfctvWatch extends App.Events.BaseEvent {
 			if (V.debugMode > 0 && V.debugModeEventSelection > 0) {
 				App.UI.DOM.appendNewElement("div", p,
 					App.UI.DOM.link(
-						`Toggle inappropriate`,
+						`切换不适宜内容`,
 						() => {
 							seeAll = !seeAll;
 							refresh(true, seeAll, selectedChannel);
@@ -258,7 +258,7 @@ App.Events.SEfctvWatch = class SEfctvWatch extends App.Events.BaseEvent {
 			const frag = new DocumentFragment();
 			frag.append(`显示了一条通知：`);
 			App.UI.DOM.appendNewElement("span", frag, text, ["note"]);
-			frag.append(`, changing program.`);
+			frag.append(`，正在换节目。`);
 			return frag;
 		}
 
@@ -276,7 +276,7 @@ App.Events.SEfctvWatch = class SEfctvWatch extends App.Events.BaseEvent {
 
 			// Fail code, so we fail
 			if (epToShow === -1) {
-				frag.append(`no valid episodes`);
+				frag.append(`没有有效剧集`);
 				return frag;
 			}
 

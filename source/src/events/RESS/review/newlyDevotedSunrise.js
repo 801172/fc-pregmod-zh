@@ -27,11 +27,11 @@ App.Events.RESSNewlyDevotedSunrise = class RESSNewlyDevotedSunrise extends App.E
 		App.Events.drawEventArt(node, slave);
 
 		let r = [];
-		r.push(`早睡早起使生态建筑主人健康、富有且明智。它也让你能欣赏美丽的日出。地球的退化确实有其好处：空气中的垃圾常常把晨光染成醒目的颜色，而这就是这样一个早晨。你为这壮丽景象所吸引，走上阳台想要饱览一番，却发现`);
+		r.push(`早睡早起让生态建筑的主人保持健康、富有且睿智。它还让你得以尽情享受那令人陶醉的日出。尽管地球正在逐渐衰败，但这也有其独特的好处：空气中堆积的垃圾常常将晨光染成令人惊异的艳丽色彩，而今天便是如此。你被眼前的壮丽景象深深吸引，忍不住踏出脚步，走向阳台想要一览这令人窒息的美景，却在那一刻发现`);
 		r.push(contextualIntro(V.PC, slave, true));
 		r.push(`已经在外头做同样的事了。${he}享受的奢华规则为${him}提供了零星的短暂休息，而${he}显然已经出来享受了`);
 		if (canSee(slave)) {
-			r.push(`the sight`);
+			r.push(`这景象`);
 		} else {
 			r.push(`晨风拂面，朝阳的温暖洒在 ${his} 脸上`);
 		}
@@ -44,13 +44,13 @@ App.Events.RESSNewlyDevotedSunrise = class RESSNewlyDevotedSunrise extends App.E
 			r.push(`用一个恰如其分地混合了顺从与敬意的手势问道，${he}能否以任何方式为您效劳。`);
 		} else {
 			r.push(
-				`asks respectfully,`,
+				`恭敬地问，`,
 				Spoken(slave, `"我能以任何方式服侍你吗，${Master}？"`)
 			);
 		}
 		r.push(`你暂时摇头拒绝，只是欣赏着眼前的景色。在静静共同欣赏美丽日出几分钟后，${he}偷偷侧目看了你一眼，${his}脸上带着犹豫、询问的神情。你告诉${him}去问${his}问题，不管那是什么，然后${he}`);
 		if (!canTalk(slave)) {
-			r.push(`carefully uses ${his}`);
+			r.push(`小心地使用${his}`);
 			if (hasBothArms(slave)) {
 				r.push(`hands`);
 			} else {
@@ -68,7 +68,7 @@ App.Events.RESSNewlyDevotedSunrise = class RESSNewlyDevotedSunrise extends App.E
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
 			new App.Events.Result(`奴隶主不会对奴隶手把手帮扶`, no),
-			new App.Events.Result(`Hold ${his} hand`, hold),
+			new App.Events.Result(`牵 ${his} 的手`, hold),
 			(canDoAnal(slave))
 				? 	new App.Events.Result(`把 ${him} 抵在栏杆上肛交`, buttfuck, (slave.anus === 0) ? `此选项将剥夺 ${his} 的肛门处女膜` : null)
 				: new App.Events.Result(),
@@ -151,19 +151,19 @@ App.Events.RESSNewlyDevotedSunrise = class RESSNewlyDevotedSunrise extends App.E
 			} else if (V.PC.boobs >= 650) {
 				r.push(`breasts`);
 			} else if (V.PC.boobs >= 500) {
-				r.push(`average breasts`);
+				r.push(`普通乳房`);
 			} else if (V.PC.boobs >= 300) {
-				r.push(`small breasts`);
+				r.push(`小胸部`);
 			} else if (V.PC.title === 0) {
-				r.push(`flat chest`);
+				r.push(`平坦的胸部`);
 			} else {
 				r.push(`chest`);
 			}
 			r.push(`一会儿，直到${he}感受到你的`);
 			if (V.PC.dick === 0) {
-				r.push(`building warmth`);
+				r.push(`营造温暖`);
 			} else {
-				r.push(`hardening member`);
+				r.push(`硬化成员`);
 			}
 			r.push(`against`);
 			if (slave.height >= 160) {
@@ -173,11 +173,11 @@ App.Events.RESSNewlyDevotedSunrise = class RESSNewlyDevotedSunrise extends App.E
 			}
 			r.push(`${He}自动开始上下摩擦${himself}来刺激你；一旦${he}感觉到你达到`);
 			if (V.PC.dick === 0) {
-				r.push(`full arousal`);
+				r.push(`完全兴奋`);
 			} else {
-				r.push(`rock hardness`);
+				r.push(`岩石硬度`);
 				if (V.PC.vagina !== -1) {
-					r.push(`and total wetness`);
+					r.push(`和总体湿润度`);
 				}
 			}
 			r.push(he);

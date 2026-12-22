@@ -18,57 +18,57 @@ App.Desc.superfetation = function(slave, descType) {
 		} else if (daddyID in V.missingTable && V.showMissingSlaves) {
 			return V.missingTable[daddyID].fullName;
 		}
-		return "another slave";
+		return "另一个奴隶";
 	}
 
 	const r = [];
 	const {his, His} = getPronouns(slave);
 	const slaveWD = WombGetLittersData(slave);
 	if (slave.geneticQuirks.superfetation === 2 && slaveWD.litters.length > 1 && V.pregnancyMonitoringUpgrade === 1 && descType !== DescType.MARKET) {
-		r.push(`${His} womb contains ${num(slaveWD.litters.length)} separate pregnancies:`);
+		r.push(`${His} 子宫包含 ${num(slaveWD.litters.length)} 分离的妊娠：`);
 		for (let litCount = 0; litCount < slaveWD.litters.length; litCount++) {
 			const countLitter = slaveWD.litterData[litCount].length;
-			const is = countLitter > 1 ? "are" : "is";
-			const was = countLitter > 1 ? "were" : "was";
+			const is = "是";
+			const was = "是";
 			if (litCount === 0) {
-				r.push(`the eldest`);
+				r.push(`最年长的`);
 			} else if (litCount === slaveWD.litters.length - 1) {
-				r.push(`and the youngest`);
+				r.push(`以及最年幼的`);
 			} else {
-				r.push(`the next`);
+				r.push(`下一个`);
 			}
 			if (countLitter > 1) {
-				r.push(`set of ${num(countLitter)},`);
+				r.push(`${num(countLitter)} 个，`);
 			} else {
-				r.push(`one,`);
+				r.push(`一个，`);
 			}
-			r.push(`at ${numberWithPluralOne(slaveWD.litters[litCount], "week")} of development,`);
+			r.push(`在发育到 ${numberWithPluralOne(slaveWD.litters[litCount], "week")} 时，`);
 			if (slaveWD.litterData[litCount][0].fatherID === SID.LAB) {
-				r.push(`${is} from the gene lab`);
+				r.push(`${is}来自基因实验室的`);
 			} else if (slaveWD.litterData[litCount][0].age > slave.pregData.normalBirth / 8) {
 				if (slaveWD.litterData[litCount][0].fatherID === SID.PC) {
-					r.push(`${was} fathered by your seed`);
+					r.push(`${was}由你的精液所孕育`);
 				} else if (slaveWD.litterData[litCount][0].fatherID === SID.CITIZEN) {
-					r.push(`${was} fathered by one of your citizens`);
+					r.push(`${was}由你的市民所孕育`);
 				} else if (slaveWD.litterData[litCount][0].fatherID === SID.FORMERMASTER) {
-					r.push(`${was} fathered by your former Master`);
+					r.push(`${was}由你以前的主人所孕育`);
 				} else if (slaveWD.litterData[litCount][0].fatherID === SID.ARCOWNER) {
-					r.push(`${was} fathered by another arcology owner`);
+					r.push(`${was}由另一个摩天大楼的主人所孕育`);
 				} else if (slaveWD.litterData[litCount][0].fatherID === SID.CLIENT) {
-					r.push(`${was} fathered by one of your clients`);
+					r.push(`${was}由你的客户所孕育`);
 				} else if (slaveWD.litterData[litCount][0].fatherID === SID.ELITE) {
 					r.push(`${was} 父亲是社会精英中的一员`);
 				} else if (slaveWD.litterData[litCount][0].fatherID === SID.FUTA) {
-					r.push(`${was} fathered by the Futanari Sisters`);
+					r.push(`${was} 由双胞胎臀部姐妹所生`);
 				} else if (slaveWD.litterData[litCount][0].fatherID === SID.GENERIC) {
-					r.push(`${is} from an unidentifiable source`);
+					r.push(`${is} 来源于无法识别的来源`);
 				} else if (slaveWD.litterData[litCount][0].fatherID === slave.ID) {
-					r.push(`${is} from ${his} own handiwork`);
+					r.push(`${is} 来自 ${his} 自己的手工制品`);
 				} else {
-					r.push(`${was} fathered by ${daddyName(slaveWD.litterData[litCount][0].fatherID)}'s seed`);
+					r.push(`${was} 由 ... 所生${daddyName(slaveWD.litterData[litCount][0].fatherID)}'的种子`);
 				}
 			} else {
-				r.push(`${is} too young to tell the father of`);
+				r.push(`${is}太年轻，无法判断……的父亲`);
 			}
 			if (litCount === slaveWD.litters.length - 1) {
 				r.push(r.pop() + `.`);

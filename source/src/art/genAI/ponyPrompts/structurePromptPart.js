@@ -10,7 +10,7 @@ App.Art.GenAI.StructurePromptPart = class StructurePromptPart extends App.Art.Ge
 
 		const parts = [];
 
-		parts.push('portrait, solo'); // portrait structure prompt may become unnecessary once rest of body part prompts are in?
+		parts.push('肖像，独照'); // portrait structure prompt may become unnecessary once rest of body part prompts are in?
 
 		if (customPrompt) {
 			parts.push(customPrompt);
@@ -18,12 +18,12 @@ App.Art.GenAI.StructurePromptPart = class StructurePromptPart extends App.Art.Ge
 		}
 
 		if (isQuadrupedal(this.slave)) {
-			return 'all fours'; // too hard to do anything else with this stance
+			return '四肢着地'; // too hard to do anything else with this stance
 		} else if (canStand(this.slave)) {
 			parts.push('standing');
 
 			if (slave?.trust < -20) {
-				parts.push('look away, look down');
+				parts.push('避开，低头');
 			} else if (slave?.devotion < -20) {
 				parts.push('defiant, head up');
 			}
@@ -31,9 +31,9 @@ App.Art.GenAI.StructurePromptPart = class StructurePromptPart extends App.Art.Ge
 			parts.push('kneeling');
 
 			if ((slave?.trust < -20) && (slave?.devotion < 51)) {
-				parts.push('look down, bowing');
+				parts.push('低头，鞠躬');
 			} else if (slave?.devotion > 95) {
-				parts.push('from side, look up');
+				parts.push('从侧面看，抬头');
 			}
 		}
 
@@ -46,19 +46,19 @@ App.Art.GenAI.StructurePromptPart = class StructurePromptPart extends App.Art.Ge
 		} else if ((slave?.need > 100) && (slave?.fetishKnown === 1) && (slave?.fetishStrength > 60)) {
 			switch (slave?.fetish) {
 				case "boobs":
-					parts.push('holding breasts');
+					parts.push('抱着胸部');
 					break;
 				case "pregnancy":
-					parts.push('holding waist');
+					parts.push('持有腰部');
 					break;
 				case "cumslut":
-					parts.push('holding mouth');
+					parts.push('闭嘴');
 					break;
 				case "buttslut":
 					parts.push('holding ass');
 					break;
 				case "dom":
-					parts.push('hands on hips');
+					parts.push('双手叉腰');
 					break;
 			}
 		}

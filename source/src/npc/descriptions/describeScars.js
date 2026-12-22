@@ -1,6 +1,6 @@
 /**
- * Slave is the slave in question, but call the body part without modifiers. Rather than using "left breast" and
- * "right breast" just use "breast". The function will then describe any scars on the breasts, if present, in natural
+ * Slave is the slave in question, but call the body part without modifiers. Rather than using "左胸" and
+ * "右胸" just use "breast". The function will then describe any scars on the breasts, if present, in natural
  * language.
  * @param {FC.SlaveState} slave
  * @param {string|object} surface
@@ -44,11 +44,11 @@ App.Desc.scar = function(slave, surface) {
 					// we already described it on the left
 				} else if (left === right) {
 					// matching places and marks
-					// note that the 'scars' object won't have scars["upper armS"] with an S defined, just the left and right, so we just use the left since we know they match.
-					t.push(`${left} on both ${his} ${surface.both}`);
+					// note that the 'scars' object won't have scars["上臂"] with an S defined, just the left and right, so we just use the left since we know they match.
+					t.push(`${left}在两边的${his} ${surface.both}`);
 				} else if (scars[surface.left] && scars[surface.right]) {
 					// matching places but different marks
-					t.push(`both ${left} on ${his} ${surface.left}, and ${right} scared into ${his} ${surface.right}`);
+					t.push(`同时${left}在${his}${surface.left}，以及${right}被吓到${his}${surface.right}`);
 				} else if (scars[surface.left]) {
 					// left
 					t.push(`${left} on ${his} ${surface.left}`);
@@ -65,10 +65,10 @@ App.Desc.scar = function(slave, surface) {
 	} else if (surface) { /* describes a single scarred body part */
 		surface = App.Desc.oppositeSides(surface);
 		if (surface.center === "belly" && App.Data.misc.fakeBellies.includes(bellyAccessory) && scars.hasOwnProperty("belly")) {
-			r.push(`${His} fake belly has the same scar, ${App.Desc.expandScarString(slave, surface.center)}, as ${his} real one.`);
+			r.push(`${His}的假肚子留有与${his}真肚子相同的伤疤，${App.Desc.expandScarString(slave, surface.center)}。`);
 		} else {
 			if (scars[surface.center]) { // center defined, body part has no mirror.
-				r.push(`${He} has ${App.Desc.expandScarString(slave, surface.center)} on ${his} ${surface.center}.`);
+				r.push(`${He} 在 ${his} ${surface.center} 上有 ${App.Desc.expandScarString(slave, surface.center)}。`);
 			} else { // Center not defined, body part has a mirror.
 				let left = App.Desc.expandScarString(slave, surface.left);
 				let right = App.Desc.expandScarString(slave, surface.right);
@@ -76,7 +76,7 @@ App.Desc.scar = function(slave, surface) {
 					// no marks
 				} else if (left === right) {
 					// matching places and marks
-					// note that the 'scars' object won't have scars["upper armS"] with an S defined, just the left and right, so we just use the left since we know they match.
+					// note that the 'scars' object won't have scars["上臂"] with an S defined, just the left and right, so we just use the left since we know they match.
 					r.push(`${He} 的两个 ${his} ${surface.both} 上都有 ${left}。`);
 				} else if (scars[surface.left] && scars[surface.right]) {
 					// matching places but different marks
@@ -93,7 +93,7 @@ App.Desc.scar = function(slave, surface) {
 	} else { /* describes all scarred body parts */
 		for (let [key, value] of Object.entries(scars)) {
 			if (r.length === 0) {
-				r.push(`${He} has`);
+				r.push(`${He}有`);
 			}
 			if (key === "belly" && App.Data.misc.fakeBellies.includes(bellyAccessory) && scars.hasOwnProperty("belly")) {
 				r.push(`${value} 的 ${his} 真肚皮和 ${his} 假肚皮上都留下了疤痕，`);
@@ -112,7 +112,7 @@ App.Desc.scar = function(slave, surface) {
 
 /**
  *  Slave's scar. Slave is the slave in question, but call the body part without modifiers. Rather than using
- *  "left breast" and "right breast" just use "breast". The function will then describe any scars on the breasts, if
+ *  "左胸" and "右胸" just use "breast". The function will then describe any scars on the breasts, if
  *  present, in natural language.
  * @param {FC.SlaveState} slave
  * @param {string} surface
@@ -140,27 +140,27 @@ App.Desc.expandScarString = function(slave, surface) {
 		}
 		switch (kind) {
 			case "generic":
-				r.push("a generic scar");
+				r.push("一个普通的伤疤");
 				break;
 			case "whip":
 				if (["back"].includes(surface)) {
 					r.push("a");
 					if (scar > 2) {
-						r.push("deeply scored");
+						r.push("深刻刻痕");
 					}
 					if (scar > 1) {
 						r.push("纵横交错的鞭痕宛如地狱地图");
 					} else {
 						r.push("被殴打的记录");
 					}
-				} else if (["left breast", "right breast", "left buttock", "right buttock"].includes(surface)) {
+				} else if (["左胸", "右胸", "左臀部", "右臀部"].includes(surface)) {
 					if (scar > 2) {
 						r.push("thick");
 					} else {
 						r.push("thin");
 					}
 					r.push("鞭子抽出的凸起痕迹沿着曲线");
-				} else if (["left upper arm", "right upper arm"].includes(surface)) {
+				} else if (["左上臂", "右上臂"].includes(surface)) {
 					r.push(`鞭子抽打${his}皮肤留下的粗糙痕迹`);
 				} else {
 					if (scar > 2) {
@@ -168,21 +168,21 @@ App.Desc.expandScarString = function(slave, surface) {
 					} else if (scar > 1) {
 						r.push("serious");
 					}
-					r.push("whip scars");
+					r.push("鞭痕");
 				}
 				break;
 			case "chain":
-				if (["left wrist", "right wrist", "left ankle", "right ankle"].includes(surface)) {
+				if (["左腕", "右腕", "左脚踝", "右脚踝"].includes(surface)) {
 					if (scar > 1) {
 						r.push("沉重镣铐留下的疤痕");
 					} else {
-						r.push("scars from manacles");
+						r.push("手铐留下的伤疤");
 					}
 				} else {
 					if (scar > 1) {
 						r.push("沉重锁链留下的疤痕");
 					} else {
-						r.push("scars from chains");
+						r.push("锁链留下的伤疤");
 					}
 				}
 				break;
@@ -192,13 +192,13 @@ App.Desc.expandScarString = function(slave, surface) {
 				} else if (scar > 1) {
 					r.push("serious");
 				}
-				r.push("burn scars");
+				r.push("烧伤留下的伤疤");
 				break;
 			case "menacing":
-				r.push("a menacing scar");
+				r.push("一条威胁性的伤疤");
 				break;
 			case "exotic":
-				r.push("an exotic scar");
+				r.push("一条异域风情的伤疤");
 				break;
 			case "surgical":
 				if (surface === "left breast" || surface === "right breast") {
@@ -206,7 +206,7 @@ App.Desc.expandScarString = function(slave, surface) {
 				} else if (surface === "left buttock" || surface === "right buttock") {
 					implantScars(slave.buttImplant === 0, scar);
 				} else if (surface === "belly") {
-					r.push("scars from");
+					r.push("来自");
 					if (scar > 1) {
 						r.push("乱七八糟的疤痕网络，仿佛一个庸医尝试过内部手术");
 					} else {
@@ -219,7 +219,7 @@ App.Desc.expandScarString = function(slave, surface) {
 					} else {
 						r.push("faint");
 					}
-					r.push("surgical scar");
+					r.push("手术留下的伤疤");
 				}
 				break;
 			case "c-section":
@@ -230,7 +230,7 @@ App.Desc.expandScarString = function(slave, surface) {
 				r.push("难看的剖腹产疤痕");
 				break;
 			case "cutting":
-				if (["left wrist", "right wrist", "neck"].includes(surface)) {
+				if (["左腕", "右腕", "neck"].includes(surface)) {
 					r.push(`一些像是 ${he} 试图自残留下的疤痕`);
 				} else {
 					r.push("几道像是被剃刀划出的切口");
@@ -238,7 +238,7 @@ App.Desc.expandScarString = function(slave, surface) {
 				break;
 			default:
 				if (scar > 2) {
-					r.push(`serious ${kind}`);
+					r.push(`严肃 ${kind}`);
 				} else if (scar) {
 					r.push(kind);
 				}
@@ -254,23 +254,23 @@ App.Desc.expandScarString = function(slave, surface) {
 	 */
 	function implantScars(removed, scar) {
 		if (removed) {
-			r.push("scars from");
+			r.push("来自");
 			if (scar > 3) {
-				r.push("horribly botched");
+				r.push("糟糕透顶的");
 			} else if (scar > 2) {
-				r.push("sloppily done");
+				r.push("粗心大意的");
 			} else if (scar > 1) {
-				r.push("carelessly done");
+				r.push("轻率处理的");
 			}
 			r.push("取出植入物的手术");
 		} else {
-			r.push("scars from");
+			r.push("来自");
 			if (scar > 3) {
-				r.push("horribly botched");
+				r.push("糟糕透顶的");
 			} else if (scar > 2) {
-				r.push("sloppily inserted");
+				r.push("粗劣植入的");
 			} else if (scar > 1) {
-				r.push("carelessly inserted");
+				r.push("粗心插入");
 			}
 			r.push("implants");
 		}

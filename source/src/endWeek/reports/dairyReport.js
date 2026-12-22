@@ -188,21 +188,21 @@ App.EndWeek.dairyReport = function() {
 		if (S.Milkmaid.relationship === -3 && S.Milkmaid.devotion > 50) {
 			V.milkmaidDevotionBonus += 2;
 			V.milkmaidTrustBonus += 2;
-			r.push(`${He} tries ${his} best to be your perfect farm${wife}.`);
+			r.push(`${He} 尽 ${his} 最大努力成为您完美的农场${wife}。`);
 		}
 		if (milkmaidImpregnated > 0) {
-			r.push(`It's ${his} responsibility to keep ${his} charges pregnant, and ${he} constantly`);
+			r.push(`让 ${his} 管辖的人保持怀孕是 ${his} 的责任，而 ${he} 则不断`);
 			if (milkmaidImpregnated === 1) {
-				r.push(`breeds the one fertile cow.`);
+				r.push(`让唯一有生育能力的母牛受孕。`);
 			} else {
 				// mpregImpregnated === milkmaidImpregnated checks if there are only mpreg this week.
-				r.push(`fills the ${milkmaidImpregnated} cows'${mpregImpregnated === milkmaidImpregnated ? ` anal` : ``} wombs with ${his} cum.`);
+				r.push(`fills the ${milkmaidImpregnated} 牛的${mpregImpregnated === milkmaidImpregnated ? ` anal` : ``} wombs with ${his} cum.`);
 			}
 			if (S.Milkmaid.career === "a breeding bull") {
-				r.push(`${He} 被调教成填满空虚的子宫，所以 ${he} takes a <span class="hotpink">deep pleasure</span> in ${his} job.`);
+				r.push(`${He} 被调教成填满空虚的子宫，所以 ${he} 以 <span class="hotpink">深感愉悦</span> 的方式 ${his} 的工作。`);
 				S.Milkmaid.devotion++;
 			} else if (S.Milkmaid.fetish === Fetish.PREGNANCY && S.Milkmaid.fetishKnown === 1) {
-				r.push(`${He} has a pregnancy fetish, so ${he} finds ${his} job <span class="hotpink">quite enjoyable,</span> especially when ${he} 得以看着奶牛们因……而隆起 ${his} children.`);
+				r.push(`${He} 有怀孕的癖好，所以 ${he} finds ${his} 的工作 <span class="hotpink">相当愉快,</span> 尤其是当 ${he} 得以看着奶牛们因……而隆起 ${his} 孩子们时。`);
 				S.Milkmaid.devotion += Math.ceil(S.Milkmaid.fetishStrength / 25);
 				S.Milkmaid.fetishStrength += 2;
 			}
@@ -210,19 +210,19 @@ App.EndWeek.dairyReport = function() {
 		}
 		switch (FLsFetish) {
 			case 1:
-				r.push(`在 ${his} line of work, ${he} 摸过的乳房甚至比你还多。 ${He} 生活在颤抖起伏、乳汁充盈的乳肉氛围中; 那些在……时颤抖呻吟的女孩们的 ${he} touches their creamy nipples. ${He} has <span class="lightcoral">become more of a breast ${girl}.</span>`);
+				r.push(`在 ${his} 这一行当， ${he} 摸过的乳房甚至比你还多。 ${He} 生活在颤抖起伏、乳汁充盈的乳肉氛围中; 那些在……时颤抖呻吟的女孩们的 ${he} 摸着她们奶油般的乳头。 ${He} has <span class="lightcoral">become more of a breast ${girl}.</span>`);
 				break;
 			case 2:
-				r.push(`挤奶头、洗奶牛的日子很辛苦，但它确实 <span class="lightsalmon">make ${him} more of a breast fetishist.</span>`);
+				r.push(`挤奶头、洗奶牛的日子很辛苦，但它确实 <span class="lightsalmon">make ${him} 更倾向于胸部癖好.</span>`);
 				break;
 			case 3:
-				r.push(`在 ${his} line of work, ${he} 摸过的鸡巴和蛋蛋比大多数荡妇都多。 ${He} 生活在持续高潮与射精的氛围中; 那些在……时颤抖呻吟的女孩们的 ${he} touches their engorged members. ${He} has <span class="lightcoral">become more of a cum ${girl}.</span>`);
+				r.push(`在 ${his} line of work, ${he} 摸过的鸡巴和蛋蛋比大多数荡妇都多。 ${He} 生活在持续高潮与射精的氛围中; 那些在……时颤抖呻吟的女孩们的 ${he} 摸了摸其肿胀的成员。 ${He} has <span class="lightcoral">become more of a cum ${girl}.</span>`);
 				break;
 			case 4:
-				r.push(`捧睾丸、清洗阴茎、观察精液质量，日子虽然辛苦，但它确实 <span class="lightsalmon">make ${him} more of a cum fetishist.</span>`);
+				r.push(`捧睾丸、清洗阴茎、观察精液质量，日子虽然辛苦，但它确实 <span class="lightsalmon">make ${him} 更倾向于恋精癖.</span>`);
 				break;
 			case 5:
-				r.push(`在 ${his} line of work, ${he} 抚摸过的孕肚比大多数诊所都多。 ${He} 生活在充满肿胀下垂、孕育着婴儿的肚腹的氛围中; 那些在……时颤抖呻吟的女孩们的 ${he} runs ${his} hands across their bellies. ${He} has <span class="lightcoral">对怀胎女孩产生了嗜好。</span>`);
+				r.push(`在 ${his} line of work, ${he} 抚摸过的孕肚比大多数诊所都多。 ${He} 生活在充满肿胀下垂、孕育着婴儿的肚腹的氛围中; 那些在……时颤抖呻吟的女孩们的 ${he} 运行 ${his} 双手抱腹。 ${He} has <span class="lightcoral">对怀胎女孩产生了嗜好。</span>`);
 				break;
 			case 6:
 				r.push(`洗肚子、检查阴部的生活很辛苦，但它确实 <span class="lightsalmon">make ${him} 更像是怀孕恋物癖者。</span>`);
@@ -230,14 +230,14 @@ App.EndWeek.dairyReport = function() {
 		}
 		if (S.Milkmaid.muscles > 30) {
 			V.milkmaidHealthBonus++;
-			r.push(`${His} muscles help ${him} 应付最胖或最不情愿的奶牛。`);
+			r.push(`${His} 肌肉帮助 ${him} 应付最胖或最不情愿的奶牛。`);
 		}
 		if (MMWorkout > random(1, 30 - S.Milkmaid.geneticQuirks.mLoss + S.Milkmaid.geneticQuirks.mGain) && S.Milkmaid.muscles < 60) {
-			r.push(`总得跟不听话的奶牛较劲，或帮忙把沉重的奶牛弄进栏位，这迫使 ${him} to <span class="lime">build muscle.</span>`);
+			r.push(`总得跟不听话的奶牛较劲，或帮忙把沉重的奶牛弄进栏位，这迫使 ${him} 通过 <span class="lime">锻炼肌肉.</span>`);
 			S.Milkmaid.muscles++;
 		}
 		if (S.Milkmaid.skill.oral > 30) {
-			r.push(`${His} skilled tongue helps ${him} keep ${his} cattle happy.`);
+			r.push(`${His} 灵巧的舌头帮助 ${him} 让 ${his} 的牛群保持愉悦。`);
 		}
 		if (S.Milkmaid.skill.oral < 90) {
 			r.push(slaveSkillIncrease('oral', S.Milkmaid, 3));
@@ -248,7 +248,7 @@ App.EndWeek.dairyReport = function() {
 		}
 		if (S.Milkmaid.behavioralQuirk === BehavioralQuirk.FUNNY) {
 			V.milkmaidTrustBonus++;
-			r.push(`${He}'s funny, and does ${his} 最好让奶牛们信任 ${him} by keeping them laughing.`);
+			r.push(`${He}'s funny, and does ${his} 最好让奶牛们信任 ${him} 通过让他们一直笑下去。`);
 		}
 		if (App.Data.Careers.Leader.milkmaid.includes(S.Milkmaid.career)) {
 			V.milkmaidHealthBonus++;
@@ -262,11 +262,11 @@ App.EndWeek.dairyReport = function() {
 		}
 		if (prostateStim > 0) {
 			if (S.Milkmaid.skill.penetrative > 90) {
-				r.push(`${He} uses ${his} 勃起的阴茎与娴熟的技巧，能榨干每个奴隶的前列腺。`);
+				r.push(`${He} 使用 ${his} 勃起的阴茎与娴熟的技巧，能榨干每个奴隶的前列腺。`);
 			} else if (S.Milkmaid.skill.penetrative > 10) {
 				r.push(`${He} uses ${his} 用勃起的阴茎为需要帮助射精的奴隶提供前列腺刺激。`);
 			} else {
-				r.push(`${He} tries to use ${his} 用勃起的阴茎提供前列腺刺激并帮助奴隶射精，但完全不知道在哪里 ${he} needs to aim to do so.`);
+				r.push(`${He}试图使用${his} 用勃起的阴茎提供前列腺刺激并帮助奴隶射精，但完全不知道在哪里 ${he}需要瞄准才能这么做。`);
 			}
 			S.Milkmaid.need -= prostateStim * 10;
 		}
@@ -278,7 +278,7 @@ App.EndWeek.dairyReport = function() {
 		for (const slave of slaves) {
 			if (S.Milkmaid.rivalryTarget === slave.ID) {
 				const {he2} = getPronouns(slave).appendSuffix("2");
-				r.push(`${He} either neglects or harasses ${his} ${rivalryTerm(S.Milkmaid)}, ${slave.slaveName}, making sure ${he2} is unhappy and uncomfortable.`);
+				r.push(`${He} 要么忽视要么骚扰 ${his} ${rivalryTerm(S.Milkmaid)}，${slave.slaveName}，确保 ${he2} 不开心且不舒服。`);
 				slave.devotion -= 3;
 				slave.trust -= 3;
 				if (random(1, 100) > 65) {
@@ -287,32 +287,32 @@ App.EndWeek.dairyReport = function() {
 				}
 			} else if (S.Milkmaid.relationshipTarget === slave.ID) {
 				const {he2} = getPronouns(slave).appendSuffix("2");
-				r.push(`${He} dotes over ${his} ${relationshipTerm(S.Milkmaid)}, ${slave.slaveName}, making sure ${he2} is happy and comfortable.`);
+				r.push(`${He} 宠爱 ${his} ${relationshipTerm(S.Milkmaid)}，${slave.slaveName}，确保 ${he2} 开心舒适。`);
 				slave.devotion++;
 				slave.trust++;
 			} else if (areRelated(S.Milkmaid, slave)) {
 				const {he2} = getPronouns(slave).appendSuffix("2");
-				r.push(`${He} pays special attention to ${his} ${relativeTerm(S.Milkmaid, slave)}, ${slave.slaveName}, making sure ${he2} is well kept and happy.`);
+				r.push(`${He} 特别关注 ${his} ${relativeTerm(S.Milkmaid, slave)}，${slave.slaveName}，确保 ${he2} 得到妥善照料并保持快乐。`);
 				slave.trust++;
 			}
-			if (slave.prestigeDesc === "$她因作为奶牛赢得最佳展示奖而被铭记。") {
+			if (slave.prestigeDesc ==="$He is remembered for winning best in show as a dairy cow.") {
 				if (slave.lactation > 0 && (slave.boobs - slave.boobsImplant) > 6000) {
-					r.push(`${He} spends extra time with ${slave.slaveName}, the well-known cow. ${He} is fascinated by ${slave.slaveName}'s massive ${commaNum(slave.boobs)}cc 的乳房，并花额外的时间按摩和揉捏，以最大限度地提高产量。`);
+					r.push(`${He}花额外的时间与${slave.slaveName}，这位著名的奶牛。 ${He}对${slave.slaveName}'的巨大${commaNum(slave.boobs)}cc 的乳房，并花额外的时间按摩和揉捏，以最大限度地提高产量。`);
 					slave.devotion += 3;
 					slave.trust += 3;
 				} else {
-					r.push(`${He} is disappointed that the well-known cow ${slave.slaveName}${(slave.lactation === 0) ? ` 不再产奶了` : `的乳房在鼎盛时期后明显缩水了。`}.`);
+					r.push(`${He} 对知名奶牛 ${slave.slaveName}${(slave.lactation === 0) ?  感到失望` 不再产奶了` : `的乳房在鼎盛时期后明显缩水了。`}.`);
 				}
 			}
-			if (slave.prestigeDesc === "$他因作为榨精者赢得最佳展示奖而被铭记。") {
+			if (slave.prestigeDesc ==="$He is remembered for winning best in show as a cockmilker.") {
 				if ((slave.balls > 6 && slave.dick !== 0) || (slave.balls > 4 && slave.dick !== 0 && slave.prostate > 1)) {
-					r.push(`${He} spends extra time with ${slave.slaveName}, the massive ejaculating cow. ${He} can'忍不住按摩奶牛's 的阴茎和睾丸，进一步刺激它们，并从中榨取更多。`);
+					r.push(`${He} spends extra time with ${slave.slaveName}，这位巨大的射精奶牛。 ${He}忍不住按摩奶牛的阴茎和睾丸，进一步刺激它们，并从中榨取更多。`);
 					slave.devotion += 3;
 					slave.trust += 3;
 				} else {
-					r.push(`${He} is disappointed that the (formerly) massive ejaculating cow`);
+					r.push(`${He} 对那头（曾经）体型巨大的射精奶牛感到失望`);
 					if (slave.balls === 0 || slave.dick === 0) {
-						r.push(`${slave.slaveName} is incapable of giving cum.`);
+						r.push(`${slave.slaveName} 无法射精。`);
 					} else if (slave.prostate < 2) {
 						r.push(`${slave.slaveName} 不再拥有过度活跃的前列腺。`);
 					} else {
@@ -320,9 +320,9 @@ App.EndWeek.dairyReport = function() {
 					}
 				}
 			}
-			if (slave.prestigeDesc === "$他作为繁育者，因赢得最佳展品奖而被人铭记。" && slave.bellyPreg >= 1500) {
+			if (slave.prestigeDesc ==="$He is remembered for winning best in show as a breeder." && slave.bellyPreg >= 1500) {
 				const {his2} = getPronouns(slave).appendSuffix("2");
-				r.push(`${He} spends extra time with ${slave.slaveName}, the well-known breeder. ${S.Milkmaid.slaveName} is fascinated by ${his2} 日渐隆起的孕肚和备受光顾的子宫。 ${He} makes sure ${his2} 腹部和里面的住户都很好，很舒适。`);
+				r.push(`${He} spends extra time with ${slave.slaveName}, 著名的繁殖者。 ${S.Milkmaid.slaveName} is fascinated by ${his2} 日渐隆起的孕肚和备受光顾的子宫。 ${He}确保 ${his2} 腹部和里面的住户都很好，很舒适。`);
 				slave.devotion += 3;
 				slave.trust += 3;
 			}
@@ -334,15 +334,15 @@ App.EndWeek.dairyReport = function() {
 	if (DL + bioreactors > 0) {
 		r = [];
 		if (DL !== 1) {
-			r.push(App.UI.DOM.makeElement("span", `共有 ${DL} cows in ${V.dairyName}.`, "bold"));
+			r.push(App.UI.DOM.makeElement("span", `共有 ${DL} 头牛在 ${V.dairyName}.`, "bold"));
 		} else {
-			r.push(App.UI.DOM.makeElement("span", `There is one cow in ${V.dairyName}.`, "bold"));
+			r.push(App.UI.DOM.makeElement("span", `${V.dairyName}里有一头奶牛。`, "bold"));
 		}
 		if (V.dairyRestraintsSetting > 1) {
 			r.push(`该设施作为工业奴隶制品工厂运作。`);
 		}
 		if (bioreactors > 0) {
-			r.push(`${bioreactors} 挤奶机具有永久性生物组件，总计为 ${bioreactors + DL} milk-producing bodies.`);
+			r.push(`${bioreactors} 挤奶机具有永久性生物组件，总计为 ${bioreactors + DL} 产奶身体。`);
 		}
 		App.Events.addNode(beforeFrag, r, "div");
 	}
@@ -450,7 +450,7 @@ App.EndWeek.dairyReport = function() {
 		if (V.showEWD !== 0 || (V.favSeparateReport === 1 && V.favorites.includes(slave.ID))) {
 			const slaveEntry = App.UI.DOM.makeElement("div", null, ["slave-report"]);
 			const artSpan = App.UI.DOM.appendNewElement("span", slaveEntry);
-			slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `is serving as a cow in ${V.dairyName}.`));
+			slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `正在于 ${V.dairyName} 中充当母牛。`));
 
 			const {He} = getPronouns(slave);
 			App.Events.addNode(
@@ -1062,13 +1062,13 @@ App.EndWeek.dairyReport = function() {
 			cashValue = seed * 9;
 		}
 		cashX(cashValue, "menialBioreactors");
-		r.push(`${bioreactors} permanently converted biological`);
+		r.push(`${bioreactors} 永久转化为生物体`);
 		if (bioreactors > 1) {
-			r.push(`"machines" produce`);
+			r.push(`"机器"产生`);
 		} else {
-			r.push(`"machine" produces`);
+			r.push(`"机器"产生`);
 		}
-		r.push(`<span class="yellowgreen">${cashFormat(V.cash - tempCash)}</span> income.`);
+		r.push(`<span class="yellowgreen">${cashFormat(V.cash - tempCash)}</span> 收入。`);
 		App.Events.addParagraph(afterFrag, r);
 	}
 
@@ -1092,42 +1092,42 @@ App.EndWeek.dairyReport = function() {
 		r.push(`${chemMinor.length} 奶牛被下药和使用的时间已经太长，以至于需要加大治疗剂量，这略微降低了它们的产量。`);
 	} else if (chemMinor.length > 0) {
 		const {he, his} = getPronouns(chemMinor[0]);
-		r.push(`一头奶牛被下了药并使用了足够长的时间，以至于 ${he} requires increased curative doses, slightly reducing ${his} output.`);
+		r.push(`一头奶牛被下了药并使用了足够长的时间，以至于 ${he} 需要增加治疗剂量，略微减少 ${his} 输出。`);
 	}
 
 	if (desterilized.length > 1) {
 		r.push(`${desterilized.length} cows had minor health issues preventing their fertile womb from conceiving; 问题已经解决，她们已经怀孕了。`);
 	} else if (desterilized.length > 0) {
 		const {he, his} = getPronouns(desterilized[0]);
-		r.push(`One cow had minor health issues preventing ${his} fertile womb from conceiving; they have been resolved and ${he} has been impregnated.`);
+		r.push(` 一头牛有轻微健康问题，阻碍了 ${his} fertile womb from conceiving; they have been resolved and ${he} 已经受孕。`);
 	}
 
 	if (hateFilled.length > 1) {
 		r.push(`${hateFilled.length} 奶牛被机器操的时候不再那么挣扎了; 看起来他们已经陷入了神游状态。`);
 	} else if (hateFilled.length > 0) {
 		const {he} = getPronouns(hateFilled[0]);
-		r.push(`一头牛在被机器操时不再那么挣扎了; it seems ${he} has sunk into a fugue.`);
+		r.push(`一头牛在被机器操时不再那么挣扎了; it seems ${he} 已陷入昏迷状态。`);
 	}
 
 	if (horrified.length > 1) {
-		r.push(`${horrified.length} cows' emotional activity dropped significantly; 这表明已接受他们不太可能离开 ${V.dairyName}, ever again.`);
+		r.push(`${horrified.length} cows' emotional activity dropped significantly; 这表明已接受他们不太可能离开 ${V.dairyName}, 再也不会了。`);
 	} else if (horrified.length > 0) {
 		const {he} = getPronouns(horrified[0]);
-		r.push(`One cow's emotional activity dropped significantly; this indicates acceptance that ${he} is not likely to leave ${V.dairyName}, ever again.`);
+		r.push(`One cow's emotional activity dropped significantly; this indicates acceptance that ${he} 不太可能离开 ${V.dairyName}, ever again.`);
 	}
 
 	if (skillsLost.length > 1) {
-		r.push(`${skillsLost.length} cows forgot skills due to their inability to focus on anything but machine rape.`);
+		r.push(`由于 ${skillsLost.length} 的奶牛们只能把注意力放在机器强奸上，她们忘记了技能。`);
 	} else if (skillsLost.length > 0) {
 		const {his} = getPronouns(skillsLost[0]);
-		r.push(`One cow forgot skills due to ${his} inability to focus on anything but machine rape.`);
+		r.push(`由于 ${his} 只能把注意力放在机器强奸上，一头奶牛忘记了技能。`);
 	}
 
 	if (careerForgotten.length > 1) {
 		r.push(`${careerForgotten.length} 奶牛们忘记了过去职业生涯的细节; 他们现在能记得的只有这个。`);
 	} else if (careerForgotten.length > 0) {
 		const {he, his} = getPronouns(careerForgotten[0]);
-		r.push(`One cow forgot the details of ${his} past professional life; all ${he} can remember now is this.`);
+		r.push(`一头牛忘记了 的细节${his} past professional life; all ${he} 能记住的只有这个。`);
 	}
 
 	if (vaginasStretched > 1) {
@@ -1162,7 +1162,7 @@ App.EndWeek.dairyReport = function() {
 	}
 
 	if (boobtacular > 1) {
-		r.push(`${boobtacular} cows grew past 30 公斤的乳房，产能有了惊人的提升。`);
+		r.push(`${boobtacular} 头牛的乳房超过了30公斤，产能有了惊人的提升。`);
 	} else if (boobtacular > 0) {
 		r.push(`One cow grew past 30 公斤的乳房，产能有了惊人的提升。`);
 	}
@@ -1171,7 +1171,7 @@ App.EndWeek.dairyReport = function() {
 		r.push(`${balltacular.length} 奶牛的睾丸已达到药物治疗所能达到的最大尺寸; 机器现在将专注于以更大的力量对它们进行肛交。`);
 	} else if (balltacular.length > 0) {
 		const {him} = getPronouns(balltacular[0]);
-		r.push(`一头奶牛的睾丸达到了药物治疗所能达到的最大尺寸; 机器现在将专注于肛交 ${him} with extra force.`);
+		r.push(`一头奶牛的睾丸达到了药物治疗所能达到的最大尺寸; 机器现在将专注于肛交 ${him} 以更大的力量。`);
 	}
 
 	if (V.dairyPregUpgrade === 1) {
@@ -1194,11 +1194,11 @@ App.EndWeek.dairyReport = function() {
 	} else {
 		outputCum = 0;
 	}
-	r.push(`${dairyNameCaps} produced ${commaNum(milkWeek + outputMilk)} liters of milk`);
+	r.push(`${dairyNameCaps} 产生了 ${commaNum(milkWeek + outputMilk)} 升牛奶`);
 	if (cumWeek > 0) {
-		r.push(`and ${commaNum(cumWeek + outputCum)} liters of cum`);
+		r.push(`以及 ${commaNum(cumWeek + outputCum)} 升精液`);
 	}
-	r.push(`this week.`);
+	r.push(`这周。`);
 	if (inflatedSlaves.milk > 0) {
 		r.push(`${commaNum(outputMilk)} 本周有升牛奶被泵入你的顶层公寓，用于灌养奴隶。`);
 	}
@@ -1208,13 +1208,13 @@ App.EndWeek.dairyReport = function() {
 		}
 		r.push(`${commaNum(outputCum)} 升精液被泵入你的顶层公寓`);
 		if (inflatedSlaves.milk > 0) {
-			r.push(`as well.`);
+			r.push(`此外。`);
 		} else {
-			r.push(`this week.`);
+			r.push(`这周。`);
 		}
 	}
 	if (femCumWeek > 0) {
-		r.push(`The machines also managed to reclaim ${commaNum(femCumWeek)} 升可出售的阴道分泌物。`);
+		r.push(`机器还成功回收了 ${commaNum(femCumWeek)} 升可出售的阴道分泌物。`);
 	}
 
 	if (FutureSocieties.isActive('FSRestart') && V.eugenicsFullControl !== 1) {
@@ -1223,7 +1223,7 @@ App.EndWeek.dairyReport = function() {
 			V.failedElite += 5;
 		}
 		if (V.milkmaidImpregnates === 1) {
-			r.push(`The Societal Elite know you've ordered ${S.Milkmaid.slaveName} to impregnate your cows. <span class="red">他们对您对优生学的不感兴趣感到不满。</span>`);
+			r.push(`社会精英知道你已经订购了 ${S.Milkmaid.slaveName} 用于让您的奶牛受孕。<span class="red">他们对您对优生学的不感兴趣感到不满。</span>`);
 			V.failedElite += 10;
 		}
 	}
@@ -1251,15 +1251,15 @@ App.EndWeek.dairyReport = function() {
 	if (profits > 0) {
 		r.push(`这些产品的销售带来利润 <span class="yellowgreen">${cashFormat(profits)}.</span>`);
 	} else if (profits < 0) {
-		r.push(`Due to`);
+		r.push(`由于`);
 		if (V.dairyImplantsSetting !== 3) {
 			r.push(`为促进体液分泌而进行激素植入的一次性费用,`);
 		} else {
 			r.push(`为部分奶牛催乳的需要,`);
 		}
-		r.push(`your dairy made a loss of <span class="red">${cashFormat(profits)}.</span>`);
+		r.push(`您的乳制品企业亏损了 <span class="red">${cashFormat(profits)}.</span>`);
 	} else {
-		r.push(`Due to`);
+		r.push(`由于`);
 		if (V.dairyImplantsSetting !== 3) {
 			r.push(`为促进体液分泌而进行激素植入的一次性费用`);
 		} else {
@@ -1278,7 +1278,7 @@ App.EndWeek.dairyReport = function() {
 		if (V.arcologies[0].FSSlimnessEnthusiast > 80) {
 			r.push(`Because of your arcology'对胸小的奴隶有极大的热情，乳制品's 挤奶系统经过精心改造和优化，可从天赋较小的奴隶身上最大限度地产奶 — providing a significant boost to their otherwise modest output. This also prevents unfashionable breast expansion of already slim slaves through the milking process.`);
 		} else if (V.arcologies[0].FSSlimnessEnthusiast > 20) {
-			r.push(`In keeping with your arcology's ideals, ${V.dairyName} has been modified to handle slim slaves with minimal impact to their body shapes. This limits potential profitability, but prevents unfashionable breast expansion of already slim slaves through the milking process.`);
+			r.push(`为了符合你的生态建筑的理念，${V.dairyName} 已被改造，以便在尽量不影响苗条奴隶体型的情况下处理她们。这会限制潜在盈利能力，但能防止原本苗条的奴隶在挤奶过程中出现不合时宜的乳房增大。`);
 		} else {
 			r.push(`由于你的生态建筑对乳房较小的奴隶缺乏热情，乳品设施已停止使用那些在挤奶过程中防止乳房增大的挤奶技术。`);
 			V.dairySlimMaintain = 0;
@@ -1311,21 +1311,21 @@ App.EndWeek.dairyReport = function() {
 			const {he, He} = getPronouns(bioreactor);
 			const ageInWeeks = 52 * (V.retirementAge - bioreactor.physicalAge);
 			r = [];
-			r.push(`${SlaveFullName(bioreactor)}'s breasts,`);
+			r.push(`${SlaveFullName(bioreactor)}'的乳房，`);
 			if (bioreactor.balls > 0) {
 				r.push(`balls,`);
 			}
 			if (bioreactor.ovaries === 1) {
 				r.push(`belly,`);
 			}
-			r.push(`身体和心智已完全适应于合成有用产品。 ${He} 已被重新归类为机器的一部分 ${he}'s now permanently attached to. This combination is projected to produce approximately`);
+			r.push(`身体和心智已完全适应于合成有用产品。 ${He} 已被重新归类为机器的一部分 ${he}'现在永久地连接到。这种组合预计可以产生大约`);
 			if (bioreactor.balls > 0) {
 				r.push(commaNum(1000 * Math.trunc(BF[gender].cum * ageInWeeks) / 1000));
-				r.push(`liters of cum,`);
+				r.push(`升精液,`);
 			}
 			if (bioreactor.ovaries === 1) {
 				r.push(commaNum(100 * Math.trunc(BF[gender].femCum * ageInWeeks) / 100));
-				r.push(`liters of vaginal secretions,`);
+				r.push(`阴道分泌物升数，`);
 				if (V.dairyPregSetting === 3) {
 					r.push((13 * (V.retirementAge - bioreactor.physicalAge)).toString());
 				} else {
@@ -1335,7 +1335,7 @@ App.EndWeek.dairyReport = function() {
 			}
 			r.push(`and`);
 			r.push(commaNum(1000 * Math.trunc(BF[gender].milk * ageInWeeks) / 1000));
-			r.push(`liters of milk over a ${V.retirementAge - bioreactor.physicalAge} 年的周期，之后其生物组件必须更换。`);
+			r.push(`升的牛奶，持续 ${V.retirementAge - bioreactor.physicalAge} 年的周期，之后其生物组件必须更换。`);
 			App.Events.addParagraph(afterFrag, r);
 			if (isShelterSlave(bioreactor)) {
 				V.shelterAbuse++;
@@ -1345,7 +1345,7 @@ App.EndWeek.dairyReport = function() {
 	}
 
 	if (V.dairyDecoration !== "standard") {
-		App.Events.addNode(afterFrag, [`${dairyNameCaps}'s <span class="green">${V.dairyDecoration} style is well known.</span>`], "p", ["indent"]);
+		App.Events.addNode(afterFrag, [`${dairyNameCaps}'的<span class="green">${fsDecoCn(V.dairyDecoration)}'的风格是众所周知的。</span>`], "p", ["indent"]);
 	}
 
 	if (DL > 0) {

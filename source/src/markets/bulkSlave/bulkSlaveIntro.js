@@ -45,7 +45,7 @@ App.Markets.bulkSlaveIntro = function() {
 			} else {
 				r.push(`计入所有折扣后，你获得了<span class="yellowgreen">${(500 - discount) / 5}%</span>的折扣；`);
 			}
-			r.push(`You spent`, App.UI.DOM.cashFormat(V.market.totalCost), `on your new slaves.`);
+			r.push(`你花费了`, App.UI.DOM.cashFormat(V.market.totalCost), `在你的新奴隶身上。`);
 			break;
 		case "inStock":
 			r.push(`你清空了${App.Markets.marketName(V.market.slaveMarket, V.market.numArcology)}的${V.market.newSlaves.length}奴隶库存。`);
@@ -56,7 +56,7 @@ App.Markets.bulkSlaveIntro = function() {
 			} else {
 				r.push(`计入所有折扣后，你获得了<span class="yellowgreen">${(500 - discount) / 5}%</span>的折扣`);
 			}
-			r.push(`You spent`, App.UI.DOM.cashFormat(V.market.totalCost), `on your new slaves.`);
+			r.push(`你花费了`, App.UI.DOM.cashFormat(V.market.totalCost), `在你的新奴隶身上。`);
 			break;
 		case "liquidator":
 			r.push(`你的新一对奴隶看起来既害怕又不安，但似乎因彼此的存在而受到鼓舞。`);
@@ -101,14 +101,14 @@ App.Markets.bulkSlaveIntro = function() {
 		if (V.market.newSlaveIndex < (V.market.newSlaves.length - 1)) {
 			p.append(
 				App.UI.DOM.passageLink(
-					`Next Slave`,
+					`下一个奴隶`,
 					`Bulk Slave Intro`
 				)
 			);
 		} else {
 			p.append(
 				App.UI.DOM.passageLink(
-					`Finish introducing slaves`,
+					`完成奴隶介绍`,
 					V.returnTo
 				)
 			);

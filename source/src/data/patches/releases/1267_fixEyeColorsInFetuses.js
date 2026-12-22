@@ -1,6 +1,6 @@
 App.Patch.register({
 	releaseID: 1267,
-	descriptionOfChanges: "若胎儿因 getGenePoolRecord() 中的错误而缺少眼睛颜色，则为其添加眼睛颜色",
+	descriptionOfChanges: "若胎儿因获取基因库记录中的错误而缺少眼睛颜色，则为其添加眼睛颜色",
 	fetus: (div, fetus, mother) => {
 		if (fetus.genetics.eyeColor === undefined) {
 			const motherColor = getGenePoolRecord(mother).eye.origColor;

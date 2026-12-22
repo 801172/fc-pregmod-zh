@@ -49,12 +49,12 @@ App.Events.JESlaveDisputeBreedingDeal = class JESlaveDisputeBreedingDeal extends
 		if (V.seePreg === 1) {
 			r.push(`${he}即将分娩，`);
 		} else {
-			r.push(`that it's born,`);
+			r.push(`它诞生时,`);
 		}
 		r.push(`他拒绝转移资金，使整个行动陷入危险。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`父亲${(V.seePreg === 1) ? "-to-be" : ""}声称孩子不是他的，因此合同未履行。尽管繁育者提出进行亲子鉴定，他仍坚决坚持使用他私人的、相当昂贵的医生来做检测；这笔费用高得足以让他们破产。`);
+		r.push(`父亲${(V.seePreg === 1) ? "-to-be" : ""}声称孩子不是他的，因此合同并未真正履行。尽管繁育者一再提出进行亲子鉴定，他却固执地坚持要使用自己私人、价格高昂的医生来进行检测；这高昂的费用足以让他们彻底破产，甚至连最后一分钱都付不起。`);
 
 		App.Events.addParagraph(node, r);
 

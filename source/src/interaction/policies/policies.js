@@ -97,7 +97,7 @@ globalThis.policy = function(category) {
 			if (!(p.hasOwnProperty("hide") && p.hide.button === 1)) {
 				if (check === true) {
 					link = App.UI.DOM.link(
-						"Repeal",
+						"废除",
 						() => {
 							if (V.rep >= 1000) {
 								_.set(V, policyString, 0);
@@ -134,7 +134,7 @@ globalThis.policy = function(category) {
 			let link;
 			if (check === true) {
 				link = App.UI.DOM.link(
-					"Implement",
+					"实施",
 					() => {
 						if (V.rep >= 1000) {
 							_.set(V, policyString, enable);
@@ -154,7 +154,7 @@ globalThis.policy = function(category) {
 			linkArray.push(link);
 			if (V.cheatMode) {
 				linkArray.push(App.UI.DOM.link(
-					"Cheat apply",
+					"应用作弊",
 					() => {
 						_.set(V, policyString, enable);
 						if (p.hasOwnProperty("onImplementation")) {
@@ -193,7 +193,7 @@ globalThis.checkPolicyGameover = function() {
 	const arc = V.arcologies[0];
 	if (arc.FSSupremacistLawME && V.PC.race !== arc.FSSupremacistRace) {
 		V.nextLink = "Gameover";
-		V.temp.gameover = "Idiot Ball 2 The Dumbassening";
+		V.temp.gameover = "傻瓜球2：更傻的旅程";
 	} else if (arc.FSSubjugationistLawME && V.PC.race === arc.FSSubjugationistRace) {
 		V.nextLink = "Gameover";
 		V.temp.gameover = "白痴球3 完全不是白痴球2 重演";

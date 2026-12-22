@@ -38,7 +38,7 @@ App.Events.pessLovingHeadgirl = class pessLovingHeadgirl extends App.Events.Base
 		choices.push(new App.Events.Result(`以平等身份共度一夜`, equals));
 		choices.push(new App.Events.Result(`把${him}拉过来陪你工作`, company, (S.HeadGirl.anus === 0) ? `这将带走肛交处女膜` : null));
 		if (subSlave && canDoAnal(subSlave)) {
-			choices.push(new App.Events.Result(`Victimize something together`, victimize, subSlave.anus === 0 ? "这将带走肛交处女膜" : null));
+			choices.push(new App.Events.Result(`一起加害某人`, victimize, subSlave.anus === 0 ? "这将带走肛交处女膜" : null));
 		}
 
 		App.Events.addResponses(node, choices);
@@ -66,23 +66,23 @@ App.Events.pessLovingHeadgirl = class pessLovingHeadgirl extends App.Events.Base
 			let r = [];
 			r.push(`${He}开心地咯咯笑着，你抓住${his} ${S.HeadGirl.skin}的手腕，把${him}拉到地板上。${He}依偎在你的书桌下，在你两腿之间用${his}的嘴侍奉你一会儿，同时轻轻玩弄${his}`);
 			if (canDoVaginal(S.HeadGirl) && canPenetrate(S.HeadGirl)) {
-				r.push(`wonderfully strange bits`);
+				r.push(`奇妙而陌生的部分`);
 			} else if (canDoAnal(S.HeadGirl)) {
 				r.push(`anus`);
 			} else if ((S.HeadGirl.dick > 0) && !canAchieveErection(S.HeadGirl)) {
-				r.push(`limp cock`);
+				r.push(`软绵绵的阴茎`);
 			} else if (S.HeadGirl.dick > 0) {
-				r.push(`hard cock`);
+				r.push(`坚硬的阴茎`);
 			} else if (S.HeadGirl.clit > 0) {
-				r.push(`huge, hard clit`);
+				r.push(`巨大而坚硬的阴蒂`);
 			} else if (S.HeadGirl.vagina > -1) {
-				r.push(`soaking-wet cunt`);
+				r.push(`湿漉漉的阴道`);
 			} else {
 				r.push(`nipples`);
 			}
 			r.push(`并呻吟着进入你。${He}在那里待了很长时间，长到你高潮了两次。第三次时，${he}轻轻地吸吮你`);
 			if (V.PC.dick === 0) {
-				r.push(`to full arousal,`);
+				r.push(`达到完全的兴奋，`);
 			} else {
 				r.push(`hard,`);
 			}
@@ -90,7 +90,7 @@ App.Events.pessLovingHeadgirl = class pessLovingHeadgirl extends App.Events.Base
 			if (V.PC.dick === 0) {
 				r.push(`you`);
 			} else {
-				r.push(`your dickhead`);
+				r.push(`你的阴茎头`);
 			}
 			r.push(`一次愉快的触觉之旅，遍览${he}所能提供的一切，`);
 			if (V.PC.dick === 0) {
@@ -125,17 +125,17 @@ App.Events.pessLovingHeadgirl = class pessLovingHeadgirl extends App.Events.Base
 			if (canDoAnal(S.HeadGirl)) {
 				r.push(`肛门。`);
 			} else if (canDoVaginal(S.HeadGirl) && canPenetrate(S.HeadGirl)) {
-				r.push(`cock and cunt.`);
+				r.push(`阴茎和阴道。`);
 			} else if (S.HeadGirl.dick > 0 && !canAchieveErection(S.HeadGirl)) {
-				r.push(`limp cock.`);
+				r.push(`软弱的阴茎。`);
 			} else if (S.HeadGirl.dick > 0 && S.HeadGirl.balls > 0 && S.HeadGirl.scrotum > 0) {
-				r.push(`cock and balls.`);
+				r.push(`阴茎和睾丸。`);
 			} else if (S.HeadGirl.clit > 0) {
-				r.push(`huge, hard clit.`);
+				r.push(`巨大的、坚硬的阴唇。`);
 			} else if (!canDoVaginal(S.HeadGirl)) {
-				r.push(`soft perineum.`);
+				r.push(`柔软的会阴。`);
 			} else {
-				r.push(`soaking-wet cunt.`);
+				r.push(`湿漉漉的阴道。`);
 			}
 			r.push(`${subSlave.slaveName}只来得及用${his2}的腿踢出一脚，就被你压住双腿，你猛地顶进${his2}的臀部。${His2}针对${S.HeadGirl.slaveName}私处发出的抗议嚎叫，让你的首席女孩打了个寒颤。`);
 			if (S.HeadGirl.lips > 70) {

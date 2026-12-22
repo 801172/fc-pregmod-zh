@@ -99,7 +99,7 @@ App.Data.geneticQuirks = new Map([
 			title: "fertility",
 			abbreviation: "fert",
 			goodTrait: true,
-			description: "多胎率升高"
+			description: "多胎出生率升高"
 		}
 	],
 	["hyperFertility",
@@ -121,7 +121,7 @@ App.Data.geneticQuirks = new Map([
 		{
 			title: "polyhydramnios",
 			abbreviation: "polyhyd",
-			description: "羊水异常",
+			description: "羊水异常生产",
 			get requirements() { return (V.dangerousPregnancy === 1); }
 		}
 	],

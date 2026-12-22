@@ -175,7 +175,7 @@ App.Mods.SecExp.riotCenter = (function() {
 		if (V.SecExp.buildings.riotCenter.fort.waterway === 0) {
 			App.UI.DOM.appendNewElement("div", node,
 				makeLink(
-					"Reinforce the waterways",
+					"加强水道",
 					10000,
 					"将为水道增加保护，使其更不容易受损，并在我们的防御努力失败时加快修复速度。",
 					"waterway"

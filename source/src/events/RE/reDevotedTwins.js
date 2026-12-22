@@ -38,7 +38,7 @@ App.Events.REDevotedTwins = class REDevotedTwins extends App.Events.BaseEvent {
 			App.UI.DOM.slaveDescriptionDialog(alphaTwin),
 			`and`,
 			App.UI.DOM.slaveDescriptionDialog(betaTwin),
-			`如此忠诚且顺从的奴隶，他们乐于一起做任何事情。他们一起睡觉${hasBothArms(alphaTwin) && hasBothArms(betaTwin) ? "in each other's arms" : 'together'}，一起洗澡，只要有机会就一起工作，还一起发生关系。一段时间里，他们甚至一起自慰，直到他们对性奴役的习惯如此根深蒂固，以至于很难再区分自慰和与彼此发生关系之间的区别。此刻，他们正在为一天做准备，轻声交谈并互相帮助。`,
+			`如此忠诚且顺从的奴隶，他们乐于一起做任何事情。他们蜷缩在一起睡觉${hasBothArms(alphaTwin) && hasBothArms(betaTwin) ? "in each other's arms" : 'together'}，在温热的泉水中互相揉搓着身体一起洗澡，只要有机会就一起劳动，还一起交配。一段时间里，他们甚至并排跪在床边，互相握着对方的阴茎与阴道，一边抽动一边自慰，直到他们对性奴役的习惯如此根深蒂固，以至于很难再区分自慰和与彼此发生关系之间的区别。此刻，他们正在为一天做准备，轻声交谈并互相帮助，其中一人跪在另一人面前，用舌头舔舐着对方的阴毛，而另一人则用手指插进对方的肛门，轻柔地蠕动着。`,
 		);
 
 		App.Events.addParagraph(node, t);
@@ -75,7 +75,7 @@ App.Events.REDevotedTwins = class REDevotedTwins extends App.Events.BaseEvent {
 			if (V.PC.dick > 0) {
 				t.push(`把你吮吸得坚硬如石，`);
 			} else {
-				t.push(`building your arousal,`);
+				t.push(`建立你的兴奋，`);
 			}
 			if (canDoVaginal(alphaTwin) && canDoVaginal(betaTwin)) {
 				t.push(`并互相用手指探弄对方的孔洞`);

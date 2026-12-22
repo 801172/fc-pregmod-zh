@@ -30,7 +30,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 			`你在预定开始时间几分钟后，处理完其他事务进入办公室`,
 			contextualIntro(PC, eventSlave, true)
 		);
-		r.addToLast(`'s inspection. The`);
+		r.addToLast(`'的检查。The`);
 		if (V.boobAccessibility === 1) {
 			r.push(`为被固定乳房的奴隶提供的辅助工具`);
 		} else {
@@ -40,11 +40,11 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 		if (eventSlave.belly >= 120000) {
 			r.addToLast(`，除了${his}突出的那一团`);
 			if (eventSlave.pregType > 8) {
-				r.push(`hyper pregnant`);
+				r.push(`极度怀孕`);
 			} else if (eventSlave.pregType > 4) {
 				r.push(`${pregNumberName(eventSlave.pregType, 1)}填满的`);
 			} else {
-				r.push(`overly distended`);
+				r.push(`过度膨胀`);
 			}
 			r.push(`belly`);
 		}
@@ -53,7 +53,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 			if (eventSlave.bellyPreg > 100) {
 				r.push(`pregnancy,`);
 			} else if (eventSlave.belly > 100) {
-				r.push(`swollen stomach,`);
+				r.push(`肿胀的腹部`);
 			} else {
 				r.push(`abdomen,`);
 			}
@@ -78,7 +78,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 		}
 		r.push(`neck, ${eventSlave.skin},`);
 		if (eventSlave.muscles > 95) {
-			r.push(`hugely muscled`);
+			r.push(`肌肉极为发达`);
 		} else if (eventSlave.muscles > 30) {
 			r.push(`strong`);
 		} else if (eventSlave.shoulders > 0) {
@@ -94,7 +94,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 		if (eventSlave.belly >= 120000) {
 			r.push(`被${his} ${belly}圆顶般的肚子撑开`);
 		}
-		r.addToLast(`. ${He} greets you`);
+		r.addToLast(`. ${He} 向你打招呼`);
 		if (eventSlave.devotion > 50) {
 			r.push(`全心全意地，一举一动完全像是${he}乐在其中似的`);
 		} else if (eventSlave.devotion >= -20) {
@@ -109,7 +109,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 			new App.Events.Result(`按计划继续对${his}的检查`, scheduled),
 			new App.Events.Result(`把 ${him} 当作坐垫`, cushion),
 			(canDoAnal(eventSlave) || canDoVaginal(eventSlave))
-				? new App.Events.Result(`Enjoy ${his} helplessness`, helplessness, virginityWarning())
+				? new App.Events.Result(`享受${his}的无助`, helplessness, virginityWarning())
 				: new App.Events.Result()
 		]);
 
@@ -123,7 +123,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 
 		function scheduled() {
 			const r = new SpacedTextAccumulator();
-			r.push(`这次小会面你已经迟到了; you wouldn't want to keep ${him} ⟦0⟧在这里，而你们俩都有更有成效的事要做。 ${His} inspection is exemplarily routine; ${he} has nothing significant to report. When all is said and done, you dismiss ${him}, and ${he} stands up,`);
+			r.push(`这次小会面你已经迟到了；你可不想让 ${him} ${him} 在这里久等，而你们俩都有更有成效的事要做。${His} 的检查是例行公事；${he} 没有重要的报告。说到底，你解雇了 ${him}，而 ${he} 站了起来，`);
 			if (eventSlave.devotion > 20) {
 				r.push(`genuinely`);
 			} else {
@@ -154,7 +154,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 			}
 			r.push(`你开始在平板上敲敲打打，${he}意识到`);
 			if (eventSlave.devotion > 20) {
-				r.push(`with pleased surprise`);
+				r.push(`带着愉快的惊讶`);
 			} else {
 				r.push(`带着怨恨与释然的复杂心情`);
 			}
@@ -188,7 +188,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 			if (canSee(eventSlave)) {
 				r.push(`see`);
 			} else {
-				r.push(`figure out`);
+				r.push(`弄清楚`);
 			}
 			r.push(`明白你在做什么。你抓住${his}的脚踝，把${his}的双腿从${his}的乳房和身体下拖出来，然后向前推${him}，让${his}的身体平衡地架在${his}的乳房上，仿佛它们是一个健身球。`);
 			if (eventSlave.devotion > 20) {
@@ -198,7 +198,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 			}
 			r.push(`并试图用${his}手稳住${himself}，于是你把那双手拉到${him}身后，用一只手把${his}的双臂按在${his} ${eventSlave.skin}的后背上。你`);
 			if (V.PC.dick !== 0) {
-				r.push(`shove your dick up`);
+				r.push(`把你的阴茎塞进去`);
 			} else {
 				r.push(`用另一只手戴上假阳具，并将其插入`);
 			}
@@ -208,7 +208,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 			} else {
 				r.push(`混蛋。`);
 			}
-			r.push(`然后你 fucking ${him}.`);
+			r.push(`然后你 fucking ${him}。`);
 			r.push(VCheck.Simple(eventSlave, 1));
 			r.toParagraph();
 
@@ -251,7 +251,7 @@ App.Events.RESSTittymonsterInspection = class RESSTittymonsterInspection extends
 			} else {
 				r.push(`涂满润滑液，闪着诱人的光泽。`);
 			}
-			r.push(`You direct`);
+			r.push(`你指导`);
 			if (V.boobAccessibility === 1 || V.pregAccessibility === 1) {
 				r.push(`你办公室的无障碍辅助功能来`);
 			} else {

@@ -15,7 +15,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Club";
 	}
@@ -59,7 +59,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 				text.push(`各种大小和形状的乳房和臀部`);
 			}
 
-			text.push(`are on display, and`);
+			text.push(`正在展示，且`);
 
 			if (V.clubAdsImplanted === 1) {
 				text.push(`其中大部分都通过植入物得到了增强。`);
@@ -92,9 +92,9 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 			if (V.clubAdsXX === 1) {
 				text.push(`她们的阴蒂和肛门。`);
 			} else if (V.clubAdsXX === -1) {
-				text.push(`their assholes.`);
+				text.push(`他们的屁股。`);
 			} else {
-				text.push(`their holes.`);
+				text.push(`他们的洞。`);
 			}
 
 			text.push(`广告在整个生态建筑中展示。`);
@@ -123,7 +123,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 					text.push(`从其中一间私密房间里可以听到痛苦的尖叫声。`);
 					break;
 				case "Repopulationist":
-					text.push(`一间私人房间内传来湿漉漉的拍打声，那是非常丰满的乳房进行哺乳式性交时发出的声音。偶尔还能听到一间专门为客人设计的房间中传来哭泣声，那里是供客人在奴隶分娩时进行肛交的地方。`);
+					text.push(`一间私人房间内传来湿漉漉的拍打声，那是丰满的乳房在被激烈地揉捏和吮吸时，溢出浓郁乳汁所发出的黏腻声响。偶尔还能听到一间专门为客人设计的房间中传来撕心裂肺的哭喊声，那里是供客人在奴隶痛苦分娩时，强行将阴茎插入她紧绷肛门进行肛交的场所。`);
 					break;
 				case "Eugenics":
 					text.push(`从一间受限房间里传出轻微的窃窃私语声。`);
@@ -151,7 +151,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 					text.push(`可以听到一个奴隶经历真实高潮的明显声音，从其中一个私人房间传来。`);
 					break;
 				case "Body Purist":
-					text.push(`从一间私人房间中，可以听到奴隶在高潮时努力保持安静的微弱但 unmistakable 的声音。`);
+					text.push(`从一间私人房间中，可以听到奴隶在高潮时努力保持安静的微弱但明显的声音。`);
 					break;
 				case "Slimness Enthusiast":
 					text.push(`从私人房间中传来一声尖锐的高潮声，虽然微弱但毫无疑问。`);
@@ -174,7 +174,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 				case "Edo Revivalist":
 				case "Antebellum Revivalist":
 				case "Chinese Revivalist":
-					text.push(`从一间私人房间中，可以听到奴隶在高潮时努力保持安静的微弱但 unmistakable 的声音。`);
+					text.push(`从一间私人房间中，可以听到奴隶在高潮时努力保持安静的微弱但明显的声音。`);
 					break;
 				case "Maturity Preferentialist":
 					text.push(`从其中一间包间里可以隐约听到一名见多识广的奴隶在炫耀自己的经验。`);
@@ -246,7 +246,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 		const res = FS[V.clubDecoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 V.clubDecoration 值 '${V.clubDecoration}'。`);
+			throw new Error(`在 decorations() 中发现未知的 V.clubDecoration 值 '${fsDecoCn(V.clubDecoration)}'。`);
 		}
 
 		return res;
@@ -257,7 +257,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 		return {
 			desc: `从 ${V.clubName} 有房间支持奴隶在作为俱乐部妓女工作时使用。它们可以支持 ${num(V.club)} 名奴隶。那里 ${this.facility.hostedSlaves() === 1 ?`is currently ${num(this.facility.hostedSlaves())} slave` : `are currently ${num(this.facility.hostedSlaves())} slaves`} serving in ${V.clubName
 			}.`,
-			removeSlave: "serve the public",
+			removeSlave: "服务公众",
 		};
 	}
 
@@ -298,14 +298,14 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 						get text() {
 							return `${S.DJ.slaveName} 将尝试修复 ${V.clubName} 的妓女身上的缺陷。`;
 						},
-						link: `Fix flaws`,
+						link: `修复缺陷`,
 						value: 0,
 					},
 					{
 						get text() {
 							return `${S.DJ.slaveName} 已被指示忽略 ${V.clubName} 的妓女的缺陷。`;
 						},
-						link: `Ignore flaws`,
+						link: `忽略缺陷`,
 						value: 1,
 					},
 				],
@@ -321,7 +321,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 							const {he, him} = getPronouns(S.DJ);
 							return `${S.DJ.slaveName} 将会在 ${he} 没有足够的 slut 为 ${him} 服务时，把事情搞砸。`;
 						},
-						link: `Serve clients`,
+						link: `服务客户`,
 						value: 0,
 					},
 					{
@@ -329,7 +329,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 							const {he, himself} = getPronouns(S.DJ);
 							return `${S.DJ.slaveName} 即使 ${he} 有时间，也不会在 ${himself} 面前表现得像个荡妇。`;
 						},
-						link: `Don't serve clients`,
+						link: `不服务客户`,
 						value: 1,
 					},
 				],
@@ -351,7 +351,7 @@ App.Facilities.Club.club = class Club extends App.Facilities.Facility {
 			div.append(`${this.facility.nameCaps} 没有被宣传。`);
 		}
 
-		App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(`Manage club advertisements`, "Club Advertisement", () => {
+		App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(`管理俱乐部广告`, "Club Advertisement", () => {
 			V.nextLink = passage();
 			V.nextButton = "Back";
 		}), ["indent"]);

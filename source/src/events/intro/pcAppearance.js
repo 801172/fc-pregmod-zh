@@ -5,8 +5,8 @@ App.UI.Player = {};
 App.UI.Player.appearance = function(options, summary = false) {
 	let option;
 
-	options.addOption("Your nationality is", "nationality", V.PC).showTextBox()
-		.addValueList(App.Data.misc.baseNationalities)
+	options.addOption("你的国籍是", "nationality", V.PC).showTextBox()
+		.addValueList(App.Data.misc.nationalityChoices)
 		.addComment("为获得最佳效果，请将其首字母大写。").pulldown();
 
 	options.addOption(`你目前的族裔是`, "race", V.PC).showTextBox()
@@ -17,16 +17,16 @@ App.UI.Player.appearance = function(options, summary = false) {
 			.addValueList(Array.from(App.Data.misc.filterRacesBase, (k => [k[1], k[0]])));
 	}
 
-	options.addOption("You are genetically", "genes", V.PC)
+	options.addOption("你的基因是", "genes", V.PC)
 		.addValue("XY").addValue("XX");
 
 	if (V.PC.physicalAge >= 20) {
-		options.addOption(`You are`, "height", V.PC.natural).showTextBox({unit: "cm"})
+		options.addOption(`你是`, "height", V.PC.natural).showTextBox({unit: "cm"})
 			.addRange(145, 150, "<", "Petite")
 			.addRange(155, 160, "<", "Short")
 			.addRange(165, 170, "<", "Average")
 			.addRange(180, 185, "<", "Tall")
-			.addRange(190, 185, ">=", "Very tall")
+			.addRange(190, 185, ">=", "非常高")
 			.addComment(`平均身高为 ${heightToEitherUnit(Height.mean(V.PC))}`)
 			.addGlobalCallback(() => V.PC.height = V.PC.natural.height);
 	} else {
@@ -35,20 +35,20 @@ App.UI.Player.appearance = function(options, summary = false) {
 			.addRange(155, 160, "<", "Short")
 			.addRange(165, 170, "<", "Average")
 			.addRange(180, 185, "<", "Tall")
-			.addRange(190, 185, ">=", "Very tall");
+			.addRange(190, 185, ">=", "非常高");
 	}
 	option = options.addCustomOption()
 		.addButton(
-			"Make average",
+			"使平均",
 			() => resyncSlaveHeight(V.PC),
 			""
 		);
 	if (V.PC.physicalAge < 20) {
 		options.addOption(`但现在，你是`, "height", V.PC).showTextBox({unit: "cm"})
-			.addRange(Height.forAge(145, V.PC), Height.forAge(150, V.PC), "<", "Petite for your age")
-			.addRange(Height.forAge(155, V.PC), Height.forAge(160, V.PC), "<", "Short for your age")
+			.addRange(Height.forAge(145, V.PC), Height.forAge(150, V.PC), "<", "对于你的年龄来说娇小")
+			.addRange(Height.forAge(155, V.PC), Height.forAge(160, V.PC), "<", "年龄偏小")
 			.addRange(Height.forAge(165, V.PC), Height.forAge(170, V.PC), "<", "同龄人平均水平")
-			.addRange(Height.forAge(180, V.PC), Height.forAge(185, V.PC), "<", "Tall for your age")
+			.addRange(Height.forAge(180, V.PC), Height.forAge(185, V.PC), "<", "年龄偏大")
 			.addRange(Height.forAge(190, V.PC), Height.forAge(185, V.PC), ">=", "以你的年龄来说个子很高")
 			.addComment(`${V.PC.physicalAge}岁者的平均身高是${heightToEitherUnit(Height.mean(V.PC))}`);
 		option = options.addCustomOption()
@@ -59,7 +59,7 @@ App.UI.Player.appearance = function(options, summary = false) {
 			);
 	}
 
-	options.addOption("Your skin tone is", "skin", V.PC).showTextBox()
+	options.addOption("你的肤色是", "skin", V.PC).showTextBox()
 		.addValueList(makeAList(V.PC.race === "catgirl" ? App.Medicine.Modification.catgirlNaturalSkins : App.Medicine.Modification.naturalSkins));
 
 	if (V.cheatMode) {
@@ -71,7 +71,7 @@ App.UI.Player.appearance = function(options, summary = false) {
 		options.addOption("你原本的头发是", "origHColor", V.PC).showTextBox()
 			.addValueList(makeAList(App.Medicine.Modification.Color.Primary.map(color => color.value)));
 	} else {
-		options.addOption("Your hair is", "hColor", V.PC).showTextBox()
+		options.addOption("你的头发是", "hColor", V.PC).showTextBox()
 			.addValueList(makeAList(App.Medicine.Modification.Color.Primary.map(color => color.value)));
 	}
 
@@ -81,114 +81,114 @@ App.UI.Player.appearance = function(options, summary = false) {
 	options.addOption("你", "vision", V.PC.eye.right)
 		.addValueList([
 			["需要眼镜才能看清", 1, () => { V.PC.eye.right.vision = 1; V.PC.eye.left.vision = 1; }],
-			["have normal vision", 2, () => { V.PC.eye.right.vision = 2; V.PC.eye.left.vision = 2; }]
+			["视力正常", 2, () => { V.PC.eye.right.vision = 2; V.PC.eye.left.vision = 2; }]
 		]);
 
-	options.addOption("Your face is", "faceShape", V.PC)
+	options.addOption("你的脸型是", "faceShape", V.PC)
 		.addValueList([
-			["Normal", "normal"],
-			["Androgynous", "androgynous"],
-			["Masculine", "masculine"],
-			["Cute", "cute"],
-			["Sensual", "sensual"],
-			["Exotic", "exotic"]
+			["正常", "normal"],
+			["中性", "androgynous"],
+			["男性", "masculine"],
+			["可爱", "cute"],
+			["性感", "sensual"],
+			["异域风情", "exotic"]
 		]);
 
-	options.addOption("Your body", "markings", V.PC)
-		.addValueList([["无瑕疵", "none"], ["Has light freckling", "freckles"], ["Has heavy freckling", "heavily freckled"]]);
+	options.addOption("你的身体", "markings", V.PC)
+		.addValueList([["无瑕疵", "none"], ["有淡淡的雀斑", "freckles"], ["有浓密的雀斑", "heavily freckled"]]);
 
 	if (V.PC.geneticQuirks.albinism === 2 || V.PC.skin === "pure white" || V.PC.eye.origColor === "red" || V.PC.hColor === "white") {
-		options.addOption("You are", "albinism", V.PC.geneticQuirks)
+		options.addOption("你是", "albinism", V.PC.geneticQuirks)
 			.addValueList([
-				["An albino", 2],
-				["Not an albino", 0],
+				["白化病", 2],
+				["非白化病", 0],
 			])
 			.addGlobalCallback((val) => induceAlbinism(V.PC, val))
 			.addComment("一旦设定好，你就可以随意更改头发/眼睛/皮肤。你将以白化病患者的形象生成。");
 	}
 
-	options.addOption("你有", "lips", V.PC).addValue("Thin lips", 5)
+	options.addOption("你有", "lips", V.PC).addValue("薄唇", 5)
 		.addValueList([
-			["Normal lips", 15],
-			["Kissable lips", 25],
-			["Plush lips", 45],
+			["普通嘴唇", 15],
+			["适合接吻的嘴唇", 25],
+			["丰满的嘴唇", 45],
 		]);
 
-	options.addOption("You are", "weight", V.PC)
+	options.addOption("你是", "weight", V.PC)
 		.addValueList([
-			["Thin", -20],
-			["Healthy", 0],
-			["Curvy", 20],
-			["Chubby", 60],
+			["纤细", -20],
+			["健康", 0],
+			["曲线优美", 20],
+			["丰满", 60],
 		]);
 
-	option = options.addOption("Your shoulders are", "shoulders", V.PC).addValue("Very narrow", -2);
+	option = options.addOption("你的肩膀", "shoulders", V.PC).addValue("非常窄", -2);
 	option.addValueList([
-		["Narrow", -1],
-		["Average", 0],
+		["窄", -1],
+		["普通", 0],
 	]);
 	if (V.PC.physicalAge > 13) {
-		option.addValue("Broad", 1);
+		option.addValue("宽", 1);
 	}
 	if (V.PC.physicalAge > 18) {
-		option.addValue("Very broad", 2);
+		option.addValue("非常宽", 2);
 	}
 
-	options.addOption(`Your armpits`, "underArmHStyle", V.PC)
-		.addValueList([["Are naturally hairless", "hairless"], ["Can grow hair", "neat"]]);
+	options.addOption(`你的腋下`, "underArmHStyle", V.PC)
+		.addValueList([["天生无毛", "hairless"], ["可以长毛", "neat"]]);
 
 	if (V.PC.boobs >= 200 || summary) {
 		if (V.PC.title === 1 && V.PC.boobs <= 200) {
-			option = options.addOption("Your chest is", "boobs", V.PC).addValue("Manly", 200, () => { V.PC.boobsImplant = 0; V.PC.boobsImplantType = "none"; });
+			option = options.addOption("你的胸部", "boobs", V.PC).addValue("阳刚", 200, () => { V.PC.boobsImplant = 0; V.PC.boobsImplantType = "none"; });
 		} else {
-			option = options.addOption("Your breasts are", "boobs", V.PC).addValue("Non-existent", 200, () => { V.PC.boobsImplant = 0; V.PC.boobsImplantType = "none"; });
+			option = options.addOption("你的乳房", "boobs", V.PC).addValue("不存在", 200, () => { V.PC.boobsImplant = 0; V.PC.boobsImplantType = "none"; });
 		}
 		option.addValueList([
-			["A-cups", 300],
-			["B-cups", 400],
-			["C-cups", 500],
+			["A罩杯", 300],
+			["B罩杯", 400],
+			["C罩杯", 500],
 		]);
 		if (V.PC.physicalAge <= 13) {
 			option.addValueList([
-				["hefty D-cups", 650],
-				["heavy DD-cups", 900],
+				["丰满的D罩杯", 650],
+				["沉甸甸的DD罩杯", 900],
 			]);
 		} else {
 			option.addValueList([
-				["D-cups", 650],
-				["DD-cups", 900],
-				["F-cups", 1100],
-				["G-cups", 1300]
+				["D罩杯", 650],
+				["DD罩杯", 900],
+				["F罩杯", 1100],
+				["G罩杯", 1300]
 			]);
 		}
 		option.showTextBox({unit: "CCs"});
 		option.addCallback(() => V.PC.natural.boobs = V.PC.boobs);
 		if (V.PC.boobs >= 500) {
-			options.addOption("Your breasts are", "boobsImplant", V.PC)
+			options.addOption("你的乳房", "boobsImplant", V.PC)
 				.addValueList([
-					["All natural", 0, () => { V.PC.boobsImplant = 0; V.PC.boobsImplantType = "none"; }],
-					["Fake", V.PC.boobs / 2, () => V.PC.boobsImplantType = "normal"]
+					["纯天然", 0, () => { V.PC.boobsImplant = 0; V.PC.boobsImplantType = "none"; }],
+					["人造", V.PC.boobs / 2, () => V.PC.boobsImplantType = "normal"]
 				]);
 		}
 		if (V.PC.boobsImplant > 0) {
-			option = options.addOption("你有", "boobsImplantType", V.PC).addValue("Regular implants", "normal");
+			option = options.addOption("你有", "boobsImplantType", V.PC).addValue("普通植入物", "normal");
 			if (V.PC.boobsImplant > 400) {
-				option.addValue("string implants", "string");
+				option.addValue("线状植入物", "string");
 			}
 			if (V.PC.boobsImplant > 600) {
-				option.addValue("Fillable implants", "fillable");
+				option.addValue("可填充植入物", "fillable");
 			}
 		}
 		if (V.PC.boobs >= 300) {
-			option = options.addOption("Your nipples are", "nipples", V.PC).addValue("Tiny", "tiny");
-			option.addValue("Cute", "cute");
+			option = options.addOption("你的乳头是", "nipples", V.PC).addValue("极小", "tiny");
+			option.addValue("可爱", "cute");
 			if (V.PC.boobs >= 500) {
-				option.addValue("Puffy", "puffy");
-				option.addValue("Partially inverted", "partially inverted");
+				option.addValue("肿胀", "puffy");
+				option.addValue("部分内陷", "partially inverted");
 			}
 			if (V.PC.boobs >= 1000) {
-				option.addValue("Inverted", "inverted");
-				option.addValue("Huge", "huge");
+				option.addValue("内陷", "inverted");
+				option.addValue("巨大", "huge");
 			}
 		}
 		if (V.PC.genes === "XY" && V.PC.boobs <= 200) {
@@ -199,160 +199,160 @@ App.UI.Player.appearance = function(options, summary = false) {
 			option = options.addOption("如果你能重新长大，你的乳房会是", "boobs", V.PC.natural);
 		}
 		option.addValueList([
-			["non-existent", 200],
-			["A-cups", 300],
-			["B-cups", 400],
-			["C-cups", 500],
-			["D-cups", 650],
-			["DD-cups", 900],
-			["F-cups", 1100],
-			["G-cups", 1300],
-			["H-cups", 1500],
-			["I-cups", 1700],
-			["J-cups", 2000]
+			["不存在", 200],
+			["A罩杯", 300],
+			["B罩杯", 400],
+			["C罩杯", 500],
+			["D罩杯", 650],
+			["DD罩杯", 900],
+			["F罩杯", 1100],
+			["G罩杯", 1300],
+			["H罩杯", 1500],
+			["I罩杯", 1700],
+			["J罩杯", 2000]
 		]);
 		option.showTextBox({unit: "CCs"});
 		option.addComment(`你的基因乳房大小`);
 	}
 
-	option = options.addOption("Your hips are", "hips", V.PC).addValue("Very narrow", -2);
+	option = options.addOption("你的胯部是", "hips", V.PC).addValue("非常窄", -2);
 	option.addValueList([
-		["Narrow", -1],
-		["Average", 0],
+		["窄", -1],
+		["普通", 0],
 	]);
 	if (V.PC.physicalAge > 13) {
-		option.addValue("Wide", 1);
+		option.addValue("宽", 1);
 	}
 	if (V.PC.physicalAge > 18) {
-		option.addValue("Very Wide", 2);
+		option.addValue("非常宽", 2);
 	}
 
 
-	option = options.addOption("Your butt is", "butt", V.PC).addValue("Flat", 0, () => { V.PC.buttImplant = 0; V.PC.buttImplantType = "none"; });
+	option = options.addOption("你的臀部是", "butt", V.PC).addValue("扁平", 0, () => { V.PC.buttImplant = 0; V.PC.buttImplantType = "none"; });
 	option.addValueList([
-		["Small", 1],
-		["Plump", 2],
-		["Big", 3],
+		["小", 1],
+		["丰满", 2],
+		["大", 3],
 	]);
 	if (V.PC.physicalAge > 13) {
-		option.addValue("Huge", 4);
+		option.addValue("巨大", 4);
 	}
 	if (V.PC.physicalAge > 18) {
 		option.addValueList([
-			["Enormous", 5],
-			["Gigantic", 6],
+			["巨大", 5],
+			["巨大", 6],
 		]);
 	}
 	if (V.PC.butt >= 3) {
-		options.addOption("Your ass is", "buttImplant", V.PC)
+		options.addOption("你的屁股是", "buttImplant", V.PC)
 			.addValueList([
-				["All natural", 0, () => V.PC.buttImplantType = "none"],
-				["Fake", Math.round(V.PC.butt / 2), () => V.PC.buttImplantType = "normal"]
+				["纯天然", 0, () => V.PC.buttImplantType = "none"],
+				["人造", Math.round(V.PC.butt / 2), () => V.PC.buttImplantType = "normal"]
 			]);
 	}
 	if (V.PC.buttImplant > 0) {
-		option = options.addOption("你有", "buttImplantType", V.PC).addValue("Regular implants", "normal");
+		option = options.addOption("你有", "buttImplantType", V.PC).addValue("普通植入物", "normal");
 		if (V.PC.buttImplant > 1) {
-			option.addValue("string implants", "string");
-			option.addValue("Fillable implants", "fillable");
+			option.addValue("线状植入物", "string");
+			option.addValue("可填充植入物", "fillable");
 		}
 	}
 
 	if (V.PC.dick !== 0) {
-		option = options.addOption("Your dick is", "dick", V.PC).addValue("Tiny", 1, () => V.PC.foreskin = 2);
+		option = options.addOption("你的阴茎是", "dick", V.PC).addValue("极小", 1, () => V.PC.foreskin = 2);
 		option.addValueList([
-			["Small", 2, () => V.PC.foreskin = 3],
-			["Average", 3, () => V.PC.foreskin = 3],
-			["Big", 4, () => V.PC.foreskin = 4],
+			["小", 2, () => V.PC.foreskin = 3],
+			["普通", 3, () => V.PC.foreskin = 3],
+			["大", 4, () => V.PC.foreskin = 4],
 		]);
 		if (V.PC.physicalAge > 13) {
-			option.addValue("Huge", 5, () => V.PC.foreskin = 5);
+			option.addValue("巨大", 5, () => V.PC.foreskin = 5);
 		}
 		if (V.PC.physicalAge > 18) {
-			option.addValue("Gigantic", 6, () => V.PC.foreskin = 5);
+			option.addValue("巨大", 6, () => V.PC.foreskin = 5);
 		}
-		options.addOption("You are", "foreskin", V.PC)
+		options.addOption("你是", "foreskin", V.PC)
 			.addValueList([
-				["Cut", 0],
-				["Uncut", V.PC.dick]
+				["已割礼", 0],
+				["未环切", V.PC.dick]
 			])
 			.showTextBox()
 			.addComment("任何大于0的值都表示未割包皮。为舒适起见，保持等于或比阴茎尺寸大1。");
 	}
 
 	if (V.PC.balls !== 0) {
-		option = options.addOption("Your balls are", "balls", V.PC).addValue("Small", 2, () => V.PC.scrotum = 2);
+		option = options.addOption("你的睾丸是", "balls", V.PC).addValue("小", 2, () => V.PC.scrotum = 2);
 		option.addValueList([
-			["Average", 3, () => V.PC.scrotum = 4],
-			["Large", 4, () => V.PC.scrotum = 5],
+			["普通", 3, () => V.PC.scrotum = 4],
+			["大", 4, () => V.PC.scrotum = 5],
 		]);
 		if (V.PC.physicalAge > 13) {
-			option.addValue("Huge", 5, () => V.PC.scrotum = 5);
+			option.addValue("巨大", 5, () => V.PC.scrotum = 5);
 		}
 		if (V.PC.physicalAge > 18) {
-			option.addValue("Massive", 6, () => V.PC.scrotum = 6);
+			option.addValue("巨大", 6, () => V.PC.scrotum = 6);
 		}
 		option.addComment("小球可能位于体内。");
 		if (V.PC.balls <= 2) {
-			options.addOption("Your balls are", "scrotum", V.PC)
+			options.addOption("你的睾丸是", "scrotum", V.PC)
 				.addValueList([
-					["Internal", 0],
-					["External", V.PC.balls]
+					["内部", 0],
+					["外部", V.PC.balls]
 				])
 				.showTextBox()
 				.addComment("任何大于0的值都表示外置。为舒适起见，保持等于或比睾丸尺寸大1。");
 		}
 		if (V.PC.physicalAge < 14) {
-			options.addOption("You are", "pubertyXY", V.PC)
-				.addValueList([["尚未产生有活力的精子", 0], ["Producing potent sperm", 1]]);
+			options.addOption("你是", "pubertyXY", V.PC)
+				.addValueList([["尚未产生有活力的精子", 0], ["产生有活力的精子", 1]]);
 		}
 		if (V.PC.pubertyXY === 1) {
-			options.addOption("你经历青春期时年纪是", "pubertyAgeXY", V.PC).showTextBox({unit: "years old."});
+			options.addOption("你经历青春期时年纪是", "pubertyAgeXY", V.PC).showTextBox({unit: "岁。"});
 		}
 	}
 
 	if (V.PC.vagina !== -1) {
 		if (V.PC.dick === 0 && V.PC.physicalAge > 13) {
-			options.addOption("Your clit is", "clit", V.PC)
-				.addValueList([["Normal", 0, () => V.PC.foreskin = 1],
-					["Large", 1, () => V.PC.foreskin = 2],
-					["Huge", 2, () => V.PC.foreskin = 3],
-					["Enormous", 3, () => V.PC.foreskin = 4]
+			options.addOption("你的阴蒂是", "clit", V.PC)
+				.addValueList([["正常", 0, () => V.PC.foreskin = 1],
+					["大", 1, () => V.PC.foreskin = 2],
+					["巨大", 2, () => V.PC.foreskin = 3],
+					["巨大", 3, () => V.PC.foreskin = 4]
 				]);
-			options.addOption("Its hood is", "foreskin", V.PC)
+			options.addOption("其包皮是", "foreskin", V.PC)
 				.addValueList([
 					["因割礼而暴露", 0],
-					["Covered by a hood", V.PC.clit + 1]
+					["被包皮覆盖", V.PC.clit + 1]
 				])
 				.showTextBox()
 				.addComment("任何大于0的值都表示未割包皮。包皮过长会降低快感，而没有包皮或包皮过短则可能导致过度刺激。");
 		}
 		if (V.PC.physicalAge <= 18) {
-			options.addOption("You are", "vagina", V.PC)
-				.addValueList([["A virgin", 0], ["Not a virgin", 1]]);
+			options.addOption("你是", "vagina", V.PC)
+				.addValueList([["处女", 0], ["非处女", 1]]);
 			if (V.PC.physicalAge < 14 && V.PC.preg <= 0) {
 				options.addOption("你有", "pubertyXX", V.PC)
 					.addValueList([["尚未经历初潮", 0], ["经历了第一次月经", 1]]);
 			}
 		}
 		if (V.PC.pubertyXX === 1) {
-			options.addOption(`你${V.PC.pubertyXY === 1 ? "had your first period" : "went through puberty"}，那时你`, "pubertyAgeXX", V.PC).showTextBox({unit: "years old."});
+			options.addOption(`你${["进入了青春期", "经历了初潮"][V.PC.pubertyXY === 1 ? 1 : 0]}，那时你`, "pubertyAgeXX", V.PC).showTextBox({unit: "岁。"});
 		}
 	}
 
 	options.addOption(`你`, "pubicHStyle", V.PC)
-		.addValueList([["Are naturally hairless", "hairless"], ["Can grow pubic hair", "neat"]]);
+		.addValueList([["天生无毛", "hairless"], ["能长阴毛", "neat"]]);
 
-	options.addOption(`Your pubic hair ${V.PC.physicalAge >= Math.min(V.PC.pubertyAgeXX, V.PC.pubertyAgeXY) - 2 && !["bald", "hairless", "waxed"].includes(V.PC.pubicHStyle) ? "is" : "would be"}`, "pubicHColor", V.PC).showTextBox()
+	options.addOption(`你的阴毛${V.PC.physicalAge >= Math.min(V.PC.pubertyAgeXX, V.PC.pubertyAgeXY) - 2 && !["bald", "hairless", "waxed"].includes(V.PC.pubicHStyle) ? ["将会是", "是"][1] : "将会是"}`, "pubicHColor", V.PC).showTextBox()
 		.addValueList(makeAList(App.Medicine.Modification.Color.Primary.map(color => color.value)))
-		.addValue("Match the drapes", V.PC.hColor);
+		.addValue("与发色相配", V.PC.hColor);
 
-	options.addOption("You are", "anus", V.PC)
-		.addValueList([["An anal virgin", 0], ["Not an anal virgin", 1]]);
+	options.addOption("你是", "anus", V.PC)
+		.addValueList([["肛门处女", 0], ["非肛门处女", 1]]);
 
 	if (V.PC.vagina > -1) {
 		options.addOption("你更愿意被插入的部位是", "preferredHole", V.PC)
-			.addValueList([["No preference", -1], ["Vagina", 1], ["Anus", 0]]);
+			.addValueList([["无偏好", -1], ["阴道", 1], ["肛门", 0]]);
 	}
 
 	function makeAList(iterable) {
@@ -525,26 +525,26 @@ App.UI.Player.assignCareerByAge = function(selection) {
 App.UI.Player.refreshmentChoice = function(options, blackMarket = false) {
 	let option = options.addOption("你偏好的饮品是", "refreshmentType", V.PC);
 	for (const [key, value] of App.Data.player.refreshmentType) {
-		option.addValue(value.name, key, () => { V.PC.refreshment = value.suggestions.values().next().value; } );
+		option.addValue(optLabelCn(value.name), key, () => { V.PC.refreshment = value.suggestions.values().next().value; } );
 	}
-	let comment = `${blackMarket && (V.PC.ovaries === 1 || V.PC.mpreg === 1) ? "" : "Flavor only; no mechanical effect. "}如果输入自定义茶点，请指定合适的用途。`;
+	let comment = `${blackMarket && (V.PC.ovaries === 1 || V.PC.mpreg === 1) ? "" : "仅风味，无机制效果。"}如果输入自定义茶点，请为它指定合适的用途。`;
 	if (V.PC.refreshmentType === 0) {
-		comment += ` “Smoked”必须能填入以下句子：“I smoked a ${V.PC.refreshment}”，才能让事件正常匹配。`;
+		comment += `“吸食”必须能填入以下句子：“我吸了一支${optLabelCn(V.PC.refreshment)}”，才能让事件正常匹配。`;
 	} else if (V.PC.refreshmentType === 5) {
-		comment += `“Popped”必须能恰当地放进以下句子：“I shook the bottle of ${V.PC.refreshment}”，以使事件合理。`;
+		comment += `“口服”必须能恰当地放进以下句子：“我摇了摇那瓶${optLabelCn(V.PC.refreshment)}”，以使事件合理。`;
 	} else if (V.PC.refreshmentType === 6) {
 		comment += `“口服溶解”必须能恰当地套入下面这句话：“我把一片${V.PC.refreshment}放在舌下”，以便事件正确对应。`;
 	}
 	option.addComment(comment);
 
-	option = options.addOption("Specifically", "refreshment", V.PC).showTextBox().pulldown();
+	option = options.addOption("特定", "refreshment", V.PC).showTextBox().pulldown();
 	for (const refreshment of App.Data.player.refreshmentType.get(V.PC.refreshmentType).suggestions) {
-		option.addValue(capFirstChar(refreshment), refreshment);
+		option.addValue(optLabelCn(capFirstChar(refreshment)), refreshment);
 	}
 	if (V.PC.refreshmentType === 1 && blackMarket && (V.PC.ovaries === 1 || V.PC.mpreg === 1)) {
-		option.addValue("Fertility Syrup", "fertility syrup");
+		option.addValue("生育糖浆", "fertility syrup");
 	} else if (V.PC.refreshmentType === 4 && blackMarket && (V.PC.ovaries === 1 || V.PC.mpreg === 1)) {
-		option.addValue("Fertility Booster", "fertility booster");
+		option.addValue("生育增强剂", "fertility booster");
 	}
 };
 
@@ -553,22 +553,22 @@ App.UI.Player.refreshmentChoice = function(options, blackMarket = false) {
  */
 App.UI.Player.names = function(options) {
 	options.addCustomOption(`大家都叫你 <b>${PlayerName()}。</b>`);
-	options.addOption("Your given name is", "slaveName", V.PC).showTextBox();
+	options.addOption("你的名字是", "slaveName", V.PC).showTextBox();
 
 	if (V.cheatMode) {
-		options.addOption("Birth Name", "birthName", V.PC).showTextBox();
+		options.addOption("本名", "birthName", V.PC).showTextBox();
 	}
 
 	if (V.PC.slaveSurname === 0) {
-		options.addOption("And no surname", "slaveSurname", V.PC)
-			.addValue("Add a surname", "Anon")
+		options.addOption("且没有姓氏", "slaveSurname", V.PC)
+			.addValue("添加姓氏", "Anon")
 			.addComment("在游戏过程中，除非特殊情况，否则无法更改姓氏。");
 	} else {
-		options.addOption("And your surname is", "slaveSurname", V.PC).showTextBox()
-			.addValue("Go by a single name", 0)
+		options.addOption("你的姓氏是", "slaveSurname", V.PC).showTextBox()
+			.addValue("只使用一个名字", 0)
 			.addComment("在游戏过程中，除非特殊情况，否则无法更改姓氏。");
 		if (V.cheatMode) {
-			options.addOption("Birth Surname", "birthSurname", V.PC).showTextBox();
+			options.addOption("出生姓氏", "birthSurname", V.PC).showTextBox();
 		}
 	}
 };
@@ -583,8 +583,8 @@ App.UI.Player.design = function() {
 
 	// Title / age
 	if (allowEdits) {
-		options.addOption("You are a", "title", V.PC)
-			.addValue("Masculine Master", 1, () => V.PC.genes = "XY").addValue("Feminine Mistress", 0, () => V.PC.genes = "XX");
+		options.addOption("你是", "title", V.PC)
+			.addValue("男性主人", 1, () => V.PC.genes = "XY").addValue("女性女主人", 0, () => V.PC.genes = "XX");
 
 		App.UI.Player.names(options);
 
@@ -592,14 +592,14 @@ App.UI.Player.design = function() {
 		V.PC.visualAge = V.PC.actualAge;
 		V.PC.ovaryAge = V.PC.actualAge;
 		if (V.cheatMode) {
-			options.addOption("Actual Age", "actualAge", V.PC).showTextBox();
-			options.addOption("Physical Age", "physicalAge", V.PC).showTextBox();
-			options.addOption("Visual Age", "visualAge", V.PC).showTextBox();
-			options.addOption("Ovary Age", "ovaryAge", V.PC).showTextBox();
-			options.addOption("Age Implant", "ageImplant", V.PC).addValue("Age altering surgery", 1).on().addValue("No surgery", 0).off();
+			options.addOption("实际年龄", "actualAge", V.PC).showTextBox();
+			options.addOption("身体年龄", "physicalAge", V.PC).showTextBox();
+			options.addOption("外表年龄", "visualAge", V.PC).showTextBox();
+			options.addOption("卵巢年龄", "ovaryAge", V.PC).showTextBox();
+			options.addOption("年龄植入体", "ageImplant", V.PC).addValue("改变年龄的手术", 1).on().addValue("不进行手术", 0).off();
 		} else {
-			options.addOption("You are", "actualAge", V.PC).showTextBox()
-				.addRange(25, 35, "<", "Surprisingly young").addRange(40, 50, "<", "Entering middle age")
+			options.addOption("你是", "actualAge", V.PC).showTextBox()
+				.addRange(25, 35, "<", "出乎意料地年轻").addRange(40, 50, "<", "步入中年")
 				.addRange(55, 65, "<", "已步入中年").addRange(70, 65, ">=", "Old");
 
 			options.addOption(`你的生日是在<strong>${V.PC.birthWeek}</strong>周前。`, "birthWeek", V.PC).showTextBox();
@@ -612,7 +612,7 @@ App.UI.Player.design = function() {
 		}
 	} else {
 		r = [];
-		r.push(`You are a`);
+		r.push(`你是`);
 		if (V.PC.title === 1) {
 			r.push(`阳刚的<strong>主人</strong>`);
 		} else {
@@ -637,24 +637,24 @@ App.UI.Player.design = function() {
 		App.Events.addNode(el, r, "p");
 	}
 
-	option = options.addOption("Player aging is", "playerAging")
-		.addValue("Enabled", 2).on().addValue("庆祝生日，但不增长年龄。", 1).addValue("Disabled", 0).off();
+	option = options.addOption("玩家衰老状态为", "playerAging")
+		.addValue("已启用", 2).on().addValue("庆祝生日，但不增长年龄。", 1).addValue("已禁用", 0).off();
 	if (!V.cheatMode) {
 		option.addComment("此选项在游戏过程中无法更改。");
 	}
 
 	if (V.PC.customTitle) {
-		options.addOption("Custom title", "customTitle", V.PC).showTextBox()
-			.addValue("Reset to default", "", () => {
+		options.addOption("自定义头衔", "customTitle", V.PC).showTextBox()
+			.addValue("重置为默认", "", () => {
 				delete V.PC.customTitle;
 				delete V.PC.customTitleLisp;
 			});
 
-		options.addOption("Lisped custom title", "customTitleLisp", V.PC).showTextBox()
-			.addComment('如果使用自定义头衔，请选择 Master 或 Mistress 来设定头衔的性别。请务必将你的 "s" 替换为 "th"，这样你的口齿不清头衔才能正常显示口齿不清效果。');
+		options.addOption("口齿不清的自定义头衔", "customTitleLisp", V.PC).showTextBox()
+			.addComment('如果使用自定义头衔，请选择 Master 或 Mistress 来设定头衔的性别。请务必将你的 "s" 替换为 "th"，这样你的口齿不清头衔才能正确显示口齿不清效果。');
 	} else {
-		options.addCustomOption("Custom title")
-			.addButton("Set custom title", () => {
+		options.addCustomOption("自定义头衔")
+			.addButton("自定义称号", () => {
 				V.PC.customTitle = "Master";
 				V.PC.customTitleLisp = 'Mather';
 			});
@@ -670,8 +670,8 @@ App.UI.Player.design = function() {
 			State.temporary.vaginaPenis = 0;
 		}
 
-		option = options.addOption("You have a", "vaginaPenis", State.temporary)
-			.addValue("Penis", 0, () => {
+		option = options.addOption("你拥有", "vaginaPenis", State.temporary)
+			.addValue("阴茎", 0, () => {
 				V.PC.preg = 0;
 				V.PC.pregType = 0;
 				V.PC.dick = 4;
@@ -680,14 +680,14 @@ App.UI.Player.design = function() {
 				V.PC.prostate = 1;
 				V.PC.vagina = -1;
 				V.PC.ovaries = 0;
-			}).addValue("Vagina", 1, () => {
+			}).addValue("阴道", 1, () => {
 				V.PC.dick = 0;
 				V.PC.balls = 0;
 				V.PC.scrotum = 0;
 				V.PC.prostate = 0;
 				V.PC.vagina = 1;
 				V.PC.ovaries = 1;
-			}).addValue("Penis and Vagina", 2, () => {
+			}).addValue("阴茎和阴道", 2, () => {
 				V.PC.dick = 4;
 				V.PC.balls = 3;
 				V.PC.scrotum = 3;
@@ -706,11 +706,11 @@ App.UI.Player.design = function() {
 	} else {
 		r = [];
 
-		r.push(`你是一名${heightToEitherUnit(V.PC.height)}高挑的${V.PC.nationality} ${V.PC.race}，有着`);
+		r.push(`你是一名${heightToEitherUnit(V.PC.height)}高挑的${V.PC.nationality}${optLabelCn(V.PC.race)}，有着`);
 		if (V.PC.markings === "heavily freckled") {
-			r.push(`heavily freckled`);
+			r.push(`布满雀斑的`);
 		} else if (V.PC.markings === "freckles") {
-			r.push(`lightly freckled`);
+			r.push(`有轻微雀斑`);
 		} else {
 			r.push(`clear`);
 		}
@@ -735,50 +735,50 @@ App.UI.Player.design = function() {
 	// History
 	if (allowEdits) {
 		option = options.addOption("在你来到自由城之前，你曾是一名", "career", V.PC);
-		// option.addValue("Test subject", "test subject");
+		// option.addValue("实验对象", "test subject");
 		if (V.PC.career === "arcology owner") {
-			option.addValue("Arcology owner", "arcology owner");
+			option.addValue("生态建筑所有者", "arcology owner");
 		} else {
 			option.addValueList([
 				["闲置富裕阶层的一员", "wealth"],
-				["Business leader", "capitalist"],
-				["Mercenary", "mercenary"],
-				["Slaver", "slaver"],
-				["Engineer", "engineer"],
-				["Doctor", "medicine"],
-				["Hacker", "BlackHat"],
-				["Minor celebrity", "celebrity"],
-				["Escort", "escort"],
-				["Servant", "servant"],
-				["Gang leader", "gang"]]
+				["商业领袖", "capitalist"],
+				["雇佣兵", "mercenary"],
+				["奴隶贩子", "slaver"],
+				["工程师", "engineer"],
+				["医生", "medicine"],
+				["黑客", "BlackHat"],
+				["小有名气", "celebrity"],
+				["护卫", "escort"],
+				["仆人", "servant"],
+				["帮派头目", "gang"]]
 			);
 			if (PCCareerTier() === "child") {
 				option.addValueList([
 					["带着一大笔钱的小子", "rich kid"],
-					["Business kid", "business kid"],
-					["Child soldier", "child soldier"],
-					["Slave tender", "slave tender"],
-					["Worksite helper", "worksite helper"],
-					["Nurse", "nurse"],
-					["Wannabe hacker", "script kiddy"],
-					["Child star", "child star"],
-					["Child prostitute", "child prostitute"],
-					["Child servant", "child servant"],
-					["Street urchin", "street urchin"]]
+					["商贾子弟", "business kid"],
+					["child soldier", "童兵"],
+					["奴隶看管人", "slave tender"],
+					["工地帮工", "worksite helper"],
+					["护士", "nurse"],
+					["想当黑客的人", "script kiddy"],
+					["child star", "童星"],
+					["雏妓", "child prostitute"],
+					["child servant", "童仆"],
+					["街头流浪儿", "street urchin"]]
 				);
 			} else if (PCCareerTier() === "apprentice") {
 				option.addValueList([
-					["Trust funder", "trust fund"],
-					["Entrepreneur", "entrepreneur"],
-					["Mercenary recruit", "recruit"],
-					["Slaver overseer", "slave overseer"],
-					["Construction worker", "construction"],
-					["Medical assistant", "medical assistant"],
-					["Minor hacker", "hacker"],
-					["Rising star", "rising star"],
-					["Prostitute", "prostitute"],
-					["Handmaiden", "handmaiden"],
-					["Hoodlum", "hoodlum"]]
+					["信托基金继承人", "trust fund"],
+					["企业家", "entrepreneur"],
+					["雇佣兵新兵", "recruit"],
+					["slave overseer", "奴隶监工"],
+					["建筑工人", "construction"],
+					["医疗助理", "medical assistant"],
+					["初级黑客", "hacker"],
+					["rising star", "新星"],
+					["妓女", "prostitute"],
+					["侍女", "handmaiden"],
+					["小混混", "hoodlum"]]
 				);
 			}
 			option = options.addCustomOption("")
@@ -816,11 +816,11 @@ App.UI.Player.design = function() {
 
 		options.addOption("有传言说你获得弧城是通过", "rumor", V.PC)
 			.addValueList([
-				["Wealth", "wealth"],
-				["Hard work", "diligence"],
-				["Force", "force"],
-				["Social engineering", "social engineering"],
-				["Blind luck", "luck"]
+				["财富", "wealth"],
+				["苦工", "diligence"],
+				["武力", "force"],
+				["社交工程", "social engineering"],
+				["纯属侥幸", "luck"]
 			]);
 
 		el.append(options.render());
@@ -924,13 +924,13 @@ App.UI.Player.design = function() {
 				r.push(`一笔相当荒谬的钱。`);
 				break;
 			case "diligence":
-				r.push(`sheer effort.`);
+				r.push(`纯粹的努力。`);
 				break;
 			case "force":
-				r.push(`brutal force.`);
+				r.push(`残暴的力量。`);
 				break;
 			case "social engineering":
-				r.push(`clever social manipulation.`);
+				r.push(`巧妙的社会操控。`);
 				break;
 			case "luck":
 				r.push(`blind luck.`);
@@ -940,36 +940,36 @@ App.UI.Player.design = function() {
 	}
 
 	// Sexuality
-	App.UI.DOM.appendNewElement("h2", el, "Sexuality");
+	App.UI.DOM.appendNewElement("h2", el, "性取向");
 
 	if (allowEdits) {
 		options = new App.UI.OptionsGroup();
 
 		// obsolete?
 		if (V.cheatMode) {
-			options.addOption("Vagina", "vagina", V.PC).showTextBox();
-			options.addOption("New vagina", "newVag", V.PC).showTextBox();
-			options.addOption("Dick", "dick", V.PC).showTextBox();
-			options.addOption("Balls", "balls", V.PC).addValueList([
-				["Normal", 3],
-				["Big", 5],
-				["Huge", 9],
-				["Monstrous", 30]
+			options.addOption("阴道", "vagina", V.PC).showTextBox();
+			options.addOption("新阴道", "newVag", V.PC).showTextBox();
+			options.addOption("阴茎", "dick", V.PC).showTextBox();
+			options.addOption("睾丸", "balls", V.PC).addValueList([
+				["正常", 3],
+				["大", 5],
+				["巨大", 9],
+				["骇人巨大", 30]
 			])
 				.showTextBox();
-			options.addOption("Balls implant", "ballsImplant", V.PC).showTextBox();
+			options.addOption("睾丸植入物", "ballsImplant", V.PC).showTextBox();
 		}
 
 		if (V.PC.vagina !== -1 && V.PC.pubertyXX === 1) {
-			option = options.addOption("You are", "preg", V.PC)
-				.addValue("Not Pregnant", 0, () => { V.PC.pregType = 0; V.PC.labor = 0; })
+			option = options.addOption("你是", "preg", V.PC)
+				.addValue("未怀孕", 0, () => { V.PC.pregType = 0; V.PC.labor = 0; })
 				.addRange(16, 37, "<=", "Pregnant").addCallback(() => { V.PC.pregType = 1; V.PC.labor = 0; })
-				.addRange(40, 42, "<=", "Ready to drop").addCallback(() => { V.PC.pregType = 1; V.PC.labor = 0; })
+				.addRange(40, 42, "<=", "快要临盆").addCallback(() => { V.PC.pregType = 1; V.PC.labor = 0; })
 				.addRange(43, 42, ">", "即将产下八胞胎").addCallback(() => { V.PC.pregType = 8; V.PC.labor = 1; });
 			const r =[];
-			options.addOption("You are", "contraceptives", V.PC)
-				.addValue("Taking contraceptives", 1, () => { V.PC.pregType = 0; V.PC.labor = 0; V.PC.preg = 0; })
-				.addValue("Not taking contraceptives", 0);
+			options.addOption("你是", "contraceptives", V.PC)
+				.addValue("正在避孕", 1, () => { V.PC.pregType = 0; V.PC.labor = 0; V.PC.preg = 0; })
+				.addValue("未避孕", 0);
 
 			if (V.cheatMode) {
 				option.showTextBox();
@@ -986,11 +986,11 @@ App.UI.Player.design = function() {
 				option.addComment(r.join(" "));
 			}
 
-			option = options.addOption("Hormone effects", "pregMood", V.PC)
+			option = options.addOption("激素效果", "pregMood", V.PC)
 				.addValueList([
-					["None", 0],
-					["Caring and motherly", 1],
-					["Aggressive and domineering", 2]
+					["无", 0],
+					["关怀体贴、充满母性", 1],
+					["强势且专横", 2]
 				]);
 			if (V.PC.pregMood === 1) {
 				option.addComment("性爱场景改动；奴隶会更信任你，但可能会试图利用你的仁慈。");
@@ -999,19 +999,19 @@ App.UI.Player.design = function() {
 			}
 
 			if (V.cheatMode) {
-				options.addOption("Fetus Count", "pregType", V.PC).showTextBox().addComment(`你要生几个（1-8）`);
-				options.addOption("Pregnancy Source", "pregSource", V.PC)
+				options.addOption("胎儿数量", "pregType", V.PC).showTextBox().addComment(`你要生几个（1-8）`);
+				options.addOption("怀孕来源", "pregSource", V.PC)
 					.addValueList([
-						["Unknown", SID.GENERIC],
-						["Self-impregnation", SID.PC],
-						["Citizen", SID.CITIZEN],
-						["Former Master", SID.FORMERMASTER],
-						["Male arc owner", SID.ARCOWNER],
-						["Client", SID.CLIENT],
-						["Societal Elite", SID.ELITE],
-						["Designer baby", SID.LAB],
-						["Futanari Sister", SID.FUTA],
-						["Rapist", SID.RAPIST],
+						["未知", SID.GENERIC],
+						["自体受孕", SID.PC],
+						["公民", SID.CITIZEN],
+						["前主人", SID.FORMERMASTER],
+						["男性弧光拥有者", SID.ARCOWNER],
+						["客户", SID.CLIENT],
+						["社会精英", SID.ELITE],
+						["定制婴儿", SID.LAB],
+						["扶她姐妹", SID.FUTA],
+						["强奸犯", SID.RAPIST],
 					])
 					.showTextBox()
 					.pulldown();
@@ -1023,7 +1023,7 @@ App.UI.Player.design = function() {
 		r = [];
 
 		if (V.PC.boobs >= 300) {
-			r.push(`You have a`);
+			r.push(`你拥有`);
 			if (V.PC.title > 0) {
 				r.push(`masculine`);
 			} else {
@@ -1098,45 +1098,45 @@ App.UI.Player.design = function() {
 		} else if (V.PC.butt > 0) {
 			r.push(`a trim rear`);
 		} else {
-			r.push(`a flat ass`);
+			r.push(`一个平坦的屁股`);
 		}
 		r.push(`连接着一对`);
 		if (V.PC.hips > 2) {
-			r.push(`inhumanly wide hips.`);
+			r.push(`异常宽大的臀部。`);
 		} else if (V.PC.hips > 1) {
-			r.push(`very wide hips.`);
+			r.push(`非常宽的臀部。`);
 		} else if (V.PC.hips > 0) {
-			r.push(`wide hips.`);
+			r.push(`宽大的臀部。`);
 		} else if (V.PC.hips > -1) {
-			r.push(`average hips.`);
+			r.push(`平均的臀部。`);
 		} else if (V.PC.hips > -2) {
-			r.push(`narrow hips.`);
+			r.push(`窄臀部。`);
 		} else {
-			r.push(`very narrow hips.`);
+			r.push(`非常窄的臀部。`);
 		}
 
 		r.push(`在你的双腿之间，你有`);
 		if (V.PC.dick !== 0) {
 			if (V.PC.dick === 1) {
-				r.push(`a tiny, humiliating`);
+				r.push(`微小的，令人羞辱的`);
 			} else if (V.PC.dick === 2) {
 				r.push(`a small`);
 			} else if (V.PC.dick === 3) {
-				r.push(`an average`);
+				r.push(`一般`);
 			} else if (V.PC.dick === 4) {
 				r.push(`a big`);
 			} else if (V.PC.dick === 5) {
 				r.push(`a huge`);
 			} else if (V.PC.dick === 6) {
-				r.push(`a pussy wrecking`);
+				r.push(`毁掉阴茎的`);
 			} else if (V.PC.dick === 7) {
-				r.push(`a massive, unusable`);
+				r.push(`巨大而无法使用的`);
 			} else if (V.PC.dick === 8) {
 				r.push(`一只气派却无法使用的`);
 			} else if (V.PC.dick === 9) {
-				r.push(`a monster of a`);
+				r.push(`一个怪物般的`);
 			} else if (V.PC.dick === 10) {
-				r.push(`an inhuman`);
+				r.push(`非人类的`);
 			} else {
 				r.push(`一块无法使用的敏感肉片，你称之为`);
 			}
@@ -1148,7 +1148,7 @@ App.UI.Player.design = function() {
 				if (V.PC.scrotum === 0) {
 					r.push(`一对小小的内置球`);
 				} else {
-					r.push(`vestigial testicles`);
+					r.push(`退化的睾丸`);
 				}
 			} else if (V.PC.balls === 2) {
 				if (V.PC.scrotum === 0) {
@@ -1181,11 +1181,11 @@ App.UI.Player.design = function() {
 		}
 		if (V.PC.vagina !== -1) {
 			if (V.PC.vagina === 0) {
-				r.push(`an unsullied`);
+				r.push(`纯洁无瑕的`);
 			} else if (V.PC.vagina === 1 || V.PC.newVag === 1) {
 				// nothing
 			} else if (V.PC.vagina === 2) {
-				r.push(`an experienced`);
+				r.push(`有经验的`);
 			} else if (V.PC.vagina === 3) {
 				r.push(`a loose`);
 			} else if (V.PC.vagina === 4) {
@@ -1196,7 +1196,7 @@ App.UI.Player.design = function() {
 			r.push(`vagina.`);
 		}
 		if (V.PC.vagina !== -1 && V.PC.mpreg !== 0) {
-			r.push(`You are`);
+			r.push(`你是`);
 			if (V.PC.pregWeek < 0) {
 				r.push(`目前正在从上次怀孕中恢复。`);
 			} else if (V.PC.preg === -2) {
@@ -1205,14 +1205,14 @@ App.UI.Player.design = function() {
 				r.push(`服用避孕药以避免意外怀孕。`);
 			} else if (V.PC.preg === 0) {
 				if (V.PC.pubertyXX === 0) {
-					r.push(`not yet fertile.`);
+					r.push(`尚未生育。`);
 				} else {
 					r.push(`有生育能力，能够怀孕。`);
 				}
 			} else if (V.PC.preg > 37) {
 				r.push(`怀孕极重，可能很快就要生产。`);
 			} else if (V.PC.preg > 0) {
-				r.push(`currently pregnant.`);
+				r.push(`目前怀孕了。`);
 			}
 
 			linkArray = [];
@@ -1252,89 +1252,89 @@ App.UI.Player.design = function() {
 
 	if (V.cheatMode) {
 		// Skills
-		App.UI.DOM.appendNewElement("h2", el, "Skills");
+		App.UI.DOM.appendNewElement("h2", el, "技能");
 		options = new App.UI.OptionsGroup();
-		options.addOption(`Trading: ${tradingDescription()}`, "trading", V.PC.skill).addValueList([
-			["Economics master", 100],
-			["Economics expert", 90],
-			["Skilled in economics", 70],
-			["Amateur economist", 50],
-			["Economics beginner", 30],
-			["Basic trader", 0],
-			["Haggler", -10],
-			["Shopper", -30],
-			["Weak saver", -50],
-			["Money sieve", -70],
-			["What's a trading?", -90],
+		options.addOption(`交易：${tradingDescription()}`, "trading", V.PC.skill).addValueList([
+			["经济学大师", 100],
+			["经济学专家", 90],
+			["精通经济学", 70],
+			["业余经济学家", 50],
+			["经济学初学者", 30],
+			["基础商人", 0],
+			["讨价还价者", -10],
+			["购物者", -30],
+			["不擅储蓄", -50],
+			["漏财的筛子", -70],
+			["什么是交易？", -90],
 		]).showTextBox();
 
-		options.addOption(`Warfare: ${warfareDescription()}`, "warfare", V.PC.skill).addValueList([
-			["Warfare master", 100],
-			["Warfare expert", 90],
-			["Skilled in warfare", 70],
-			["Amateur combatant", 50],
-			["Combat beginner", 30],
-			["Basic fighter", 0],
-			["Gun haver", -10],
-			["Knife holder", -30],
-			["Throat puncher", -50],
-			["Groin kicker?", -70],
+		options.addOption(`战斗：${warfareDescription()}`, "warfare", V.PC.skill).addValueList([
+			["战斗大师", 100],
+			["战斗专家", 90],
+			["精通战斗", 70],
+			["业余战斗者", 50],
+			["战斗初学者", 30],
+			["基础战士", 0],
+			["有枪的人", -10],
+			["持刀者", -30],
+			["击喉者", -50],
+			["踢裆者？", -70],
 			["最可能被强奸", -90]
 		]).showTextBox();
 
-		options.addOption(`Slaving: ${slavingDescription()}`, "slaving", V.PC.skill).addValueList([
-			["Master slaver", 100],
-			["Expert slaver", 90],
-			["Skilled in slaving", 70],
-			["Amateur slaver", 50],
-			["Slaving beginner", 30],
-			["Basic slaver", 0],
+		options.addOption(`奴役：${slavingDescription()}`, "slaving", V.PC.skill).addValueList([
+			["大师级奴隶贩子", 100],
+			["专家级奴隶贩子", 90],
+			["奴役熟练", 70],
+			["业余奴隶贩子", 50],
+			["奴役初学者", 30],
+			["初级奴隶贩子", 0],
 			["不能把我变成奴隶", -10],
-			["Can read contracts", -30],
-			["Careful now", -50],
+			["能读懂契约", -30],
+			["小心点", -50],
 			["别相信那家伙", -70],
-			["Potential slave", -90]
+			["潜在奴隶", -90]
 		]).showTextBox();
 
-		options.addOption(`Engineering: ${engineeringDescription()}`, "engineering", V.PC.skill).addValueList([
-			["Master engineer", 100],
-			["Expert engineer", 90],
-			["Skilled in engineering", 70],
-			["Amateur engineer", 50],
-			["Engineering beginner", 30],
-			["Basic engineer", 0],
-			["Gingerbread house", -10],
+		options.addOption(`工程学：${engineeringDescription()}`, "engineering", V.PC.skill).addValueList([
+			["大师级工程师", 100],
+			["专家级工程师", 90],
+			["工程学熟练", 70],
+			["业余工程师", 50],
+			["工程学初学者", 30],
+			["初级工程师", 0],
+			["姜饼屋", -10],
 			// cSpell:disable-next-line
-			["Knot tyer", -30],
-			["You can use glue", -50],
-			["You aren't handy", -70],
+			["善打结者", -30],
+			["你能使用胶水", -50],
+			["你手不巧", -70],
 			["我的气垫船里全是鳗鱼", -90]
 		]).showTextBox();
 
-		options.addOption(`Medicine: ${medicineDescription()}`, "medicine", V.PC.skill).addValueList([
-			["Master surgeon", 100],
-			["Expert surgeon", 90],
-			["Skilled in medicine", 70],
-			["Amateur surgeon", 50],
-			["Medical beginner", 30],
-			["Basic medic", 0],
-			["Can treat wounds", -10],
-			["First-aid kit user", -30],
-			["Band-aid applier", -50],
-			["MEDIC!", -70],
+		options.addOption(`医学：${medicineDescription()}`, "medicine", V.PC.skill).addValueList([
+			["大师级外科医生", 100],
+			["专家外科医生", 90],
+			["精通医术", 70],
+			["业余外科医生", 50],
+			["医学初学者", 30],
+			["基础医护员", 0],
+			["能处理伤口", -10],
+			["急救包使用者", -30],
+			["只会贴创可贴", -50],
+			["医生！", -70],
 			["再给我一杯啤酒", -90]
 		]).showTextBox();
 
-		options.addOption(`Hacking: ${hackingDescription()}`, "hacking", V.PC.skill).addValueList([
-			["Master hacker", 100],
-			["Expert hacker", 90],
-			["Skilled hacker", 70],
-			["Amateur hacker", 50],
-			["Hacking beginner", 30],
-			["Basic hacker", 0],
-			["Mouse clicker", -10],
-			["You can press Enter", -30],
-			[`“any”键在哪儿？`, -50],
+		options.addOption(`黑客技术：${hackingDescription()}`, "hacking", V.PC.skill).addValueList([
+			["顶级黑客", 100],
+			["专家级黑客", 90],
+			["熟练黑客", 70],
+			["业余黑客", 50],
+			["黑客初学者", 30],
+			["基础黑客", 0],
+			["鼠标点击员", -10],
+			["你可以按回车", -30],
+			[`“任意键”在哪儿？`, -50],
 			["主屏幕开启？", -70],
 			["哇，好酷的发光小玩意儿！", -90]
 		]).showTextBox();
@@ -1342,11 +1342,11 @@ App.UI.Player.design = function() {
 		el.append(options.render());
 
 		// Potential
-		App.UI.DOM.appendNewElement("h2", el, "Misc");
+		App.UI.DOM.appendNewElement("h2", el, "杂项");
 		options = new App.UI.OptionsGroup();
-		options.addOption(`Cum Tap`, "cumTap", V.PC.skill).showTextBox();
-		options.addOption(`Stored Cum`, "storedCum", V.PC.counter).showTextBox();
-		options.addOption(`Forced Fertility Drugs`, "forcedFertDrugs", V.PC).showTextBox();
+		options.addOption(`精液龙头`, "cumTap", V.PC.skill).showTextBox();
+		options.addOption(`储存的精液`, "storedCum", V.PC.counter).showTextBox();
+		options.addOption(`强制生育药物`, "forcedFertDrugs", V.PC).showTextBox();
 		el.append(options.render());
 	}
 
@@ -1354,7 +1354,7 @@ App.UI.Player.design = function() {
 
 	function noChange() {
 		return App.UI.DOM.link(
-			"Change to no change",
+			"改为无变化",
 			() => { V.PC.pregMood = 0; },
 			[],
 			"Intro Summary"
@@ -1363,7 +1363,7 @@ App.UI.Player.design = function() {
 
 	function motherly() {
 		return App.UI.DOM.link(
-			"Change to motherly",
+			"改为慈母",
 			() => { V.PC.pregMood = 1; },
 			[],
 			"Intro Summary"
@@ -1372,7 +1372,7 @@ App.UI.Player.design = function() {
 
 	function aggressive() {
 		return App.UI.DOM.link(
-			"Change to aggressive",
+			"改为激进",
 			() => { V.PC.pregMood = 2; },
 			[],
 			"Intro Summary"
@@ -1423,7 +1423,7 @@ App.UI.Player.design = function() {
 		} else if (V.PC.skill.warfare >= -40) {
 			return `你知道如何用刀刺击。`;
 		} else if (V.PC.skill.warfare >= -60) {
-			return `Go for the throat?`;
+			return `直接攻击要害？`;
 		} else if (V.PC.skill.warfare >= -80) {
 			return `就踢他们的蛋蛋，对吧？`;
 		} else {
@@ -1525,9 +1525,9 @@ App.UI.Player.design = function() {
 		} else if (V.PC.skill.hacking >= -20) {
 			return `你知道怎么点击鼠标。`;
 		} else if (V.PC.skill.hacking >= -40) {
-			return `Enter does something?`;
+			return `按下Enter会做些什么？`;
 		} else if (V.PC.skill.hacking >= -60) {
-			return `“any”键在哪里？`;
+			return `“任意键”在哪里？`;
 		} else if (V.PC.skill.hacking >= -80) {
 			return `你可以按下电源按钮，干得好。`;
 		} else {

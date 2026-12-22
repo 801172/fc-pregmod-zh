@@ -16,3 +16,13 @@ __pycache__/
 key.txt
 *.key
 .env
+
+# 发布产物与上游参考副本（体积大、可重建）
+dist/
+tools/upstream_archive/
+tools/upstream/
+tools/upstream40/
+tools/upstream_keys/
+tools/patches/
+tools/backup/
+template/

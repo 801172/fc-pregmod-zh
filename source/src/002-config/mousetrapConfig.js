@@ -262,7 +262,7 @@ App.UI.Hotkeys = (function() {
 	function settingsPage() {
 		const f = document.createDocumentFragment();
 
-		App.UI.DOM.appendNewElement("h1", f, "Hotkey Settings");
+		App.UI.DOM.appendNewElement("h1", f, "热键设置");
 
 		const p = document.createElement("p");
 		const ul = document.createElement("ul");
@@ -281,8 +281,8 @@ App.UI.Hotkeys = (function() {
 		App.UI.DOM.appendNewElement("li", ul, "自定义快捷键因浏览器而异，且不会保存在存档中。");
 
 		li = document.createElement("li");
-		li.append("虽然我们尽量不覆盖浏览器或操作系统级别的组合键，但使用自定义快捷键时仍有可能发生覆盖。这也意味着在录制自定义快捷键期间，浏览器或操作系统级别的组合键不可用。不过，有些按键无法被覆盖，例如 ",
-			App.UI.DOM.makeElement("code", "Win key"), " on Windows.");
+		li.append("虽然我们尽量避免覆盖浏览器或操作系统级别的组合键，但使用自定义快捷键时仍有可能发生覆盖。这也意味着在录制自定义快捷键期间，浏览器或操作系统级别的组合键将被完全禁用，无法使用。不过，有些按键是无法被覆盖的，例如",
+			App.UI.DOM.makeElement("code", "Win 键"), " on Windows.");
 		ul.append(li);
 
 		p.append(ul);

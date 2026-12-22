@@ -76,7 +76,7 @@ App.Events.RESSBreastExpansionBlues = class RESSBreastExpansionBlues extends App
 			} else {
 				r.push(`一缕奶油流淌着`);
 			}
-			r.push(`it right now.`);
+			r.push(`现在就去吧。`);
 		} else if (eventSlave.preg > eventSlave.pregData.normalBirth/2.66) {
 			r.push(`${He} 抱怨自己感觉像一头没有明显讽刺意味的牛，尽管 ${he} 怀孕了，很可能很快就会开始泌乳。`);
 		}
@@ -100,7 +100,7 @@ App.Events.RESSBreastExpansionBlues = class RESSBreastExpansionBlues extends App
 		function growing() {
 			const {
 				heA, hisA, himA, himselfA
-			} = getPronouns(assistant.pronouns().main).appendSuffix('一个');
+			} = getPronouns(assistant.pronouns().main).appendSuffix('A');
 			const r = new SpacedTextAccumulator();
 			r.push(`你没有直接惩罚${him}，而是对私人助理发话。你命令${himA}在${eventSlave.slaveName}的用药日程中注明：${he}须继续接受乳房增大疗程，直至另行通知。当${he}时，${SlaveTitle(eventSlave)}的脸色沉了下来。`);
 			if (canHear(eventSlave)) {
@@ -128,21 +128,21 @@ App.Events.RESSBreastExpansionBlues = class RESSBreastExpansionBlues extends App
 			} else if (V.assistant.appearance === "hypergoddess") {
 				r.push(`按摩着 ${hisA} 自己起伏的乳房，并告诉 ${eventSlave.slaveName} ${he} 应该感到高兴，因为更大的乳房是健康和生育力的标志。`);
 			} else if (V.assistant.appearance === "loli") {
-				if (V.assistant.fsAppearance === "asset expansionist") {
+				if (V.assistant.fsAppearance === "Asset Expansionist") {
 					r.push(`正在用${hisA} oversized breasts under ${hisA} swimsuit 和告诉${eventSlave.slaveName} 丰满的胸部很棒。`);
 				} else if (V.assistant.fsAppearance === "pastoralist") {
 					r.push(`托着${hisA}那可怜的小乳粒，对${eventSlave.slaveName}说，如果${heA}处在${his}的境地，${heA}会非常乐意拥有丰满的胸部。`);
-				} else if (V.assistant.fsAppearance === "transformation fetishist") {
+				} else if (V.assistant.fsAppearance === "Transformation Fetishist") {
 					r.push(`正在和${hisA}玩荒谬的植入物，并告诉${eventSlave.slaveName}丰满是很好的，不过${he}看起来用大假气球当胸部会更好。`);
 				} else {
 					r.push(`托着${hisA}那根本不存在的乳房，对${eventSlave.slaveName}说，如果${heA}处在${his}的境地，${heA}会非常乐意拥有丰满的胸部。`);
 				}
 			} else if (V.assistant.appearance === "preggololi") {
-				if (V.assistant.fsAppearance === "asset expansionist") {
+				if (V.assistant.fsAppearance === "Asset Expansionist") {
 					r.push(`正在用${hisA} oversized breasts under ${hisA} swimsuit 和告诉${eventSlave.slaveName} 丰满的胸部很棒。`);
 				} else if (V.assistant.fsAppearance === "pastoralist") {
 					r.push(`托着${hisA}那盈满乳汁的一对丰乳，对${eventSlave.slaveName}说，如果${heA}处在${his}的境地，${heA}会非常乐意拥有那样丰满的胸部。`);
-				} else if (V.assistant.fsAppearance === "transformation fetishist") {
+				} else if (V.assistant.fsAppearance === "Transformation Fetishist") {
 					r.push(`正在和${hisA}玩荒谬的植入物，并告诉${eventSlave.slaveName}丰满是很好的，不过${he}看起来用大假气球当胸部会更好。`);
 				} else {
 					r.push(`捧着${hisA}娇小的乳房，告诉${eventSlave.slaveName}，如果${heA}处在${his}的境地，${heA}会非常乐意拥有丰满的胸部。`);
@@ -158,11 +158,11 @@ App.Events.RESSBreastExpansionBlues = class RESSBreastExpansionBlues extends App
 			} else if (V.assistant.appearance === "incubus") {
 				r.push(`一边狂躁地自慰，一边大声说出关于${eventSlave.slaveName}胸部的下流评论。`);
 			} else if (V.assistant.appearance === "succubus") {
-				if (V.assistant.fsAppearance === "asset expansionist") {
+				if (V.assistant.fsAppearance === "Asset Expansionist") {
 					r.push(`公开地抚摸 ${hisA} 自己巨大的乳房，同时评论你喜欢它们有多大。`);
 				} else if (V.assistant.fsAppearance === "pastoralist") {
 					r.push(`公然摸着${hisA}充满牛奶的四乳，同时评论说你爱它们又大又奶.`);
-				} else if (V.assistant.fsAppearance === "transformation fetishist") {
+				} else if (V.assistant.fsAppearance === "Transformation Fetishist") {
 					r.push(`公开揉捏${hisA}自己巨大的胸部气球，同时说着要用最大的植入物填满${eventSlave.slaveName}的话。`);
 				} else {
 					r.push(`挤压${hisA}的乳房并将它们来回摇晃，看着它们逐渐膨胀。`);
@@ -170,11 +170,11 @@ App.Events.RESSBreastExpansionBlues = class RESSBreastExpansionBlues extends App
 			} else if (V.assistant.appearance === "imp") {
 				r.push(`对 ${eventSlave.slaveName} 的乳头做出捏的动作，并假装拍打所有这些乳房的肉。`);
 			} else if (V.assistant.appearance === "witch") {
-				if (V.assistant.fsAppearance === "asset expansionist") {
+				if (V.assistant.fsAppearance === "Asset Expansionist") {
 					r.push(`施放一个咒语，使${hisA}的乳房膨胀到疯狂的比例。`);
 				} else if (V.assistant.fsAppearance === "pastoralist") {
 					r.push(`正在用${hisA}只手抚摸${hisA}许多胸部，这里捏一下乳头，那里揉一揉乳房。`);
-				} else if (V.assistant.fsAppearance === "transformation fetishist") {
+				} else if (V.assistant.fsAppearance === "Transformation Fetishist") {
 					r.push(`来回摆动${hisA}硕大而过度圆润的乳房。`);
 				} else {
 					r.push(`拉下 ${hisA} 连衣裙的上部，露出 ${hisA} 丰满的乳沟。`);
@@ -188,7 +188,7 @@ App.Events.RESSBreastExpansionBlues = class RESSBreastExpansionBlues extends App
 			if (PC.skill.medicine >= 100) {
 				r.push(`以多年全科实践练就的速度和准确度进行个人检查。`);
 			} else {
-				r.push(`thorough exam.`);
+				r.push(`彻底检查。`);
 			}
 			r.push(`完成这件事后，你向${V.assistant.name}提供了技术指导，对${eventSlave.slaveName}的用药方案做出小幅调整，旨在让${his}的<span class="lime">乳房稍微长得快一点。</span>效果微乎其微，但意思已经传达到了。${He}仍然不高兴被改造成大胸性奴，但${he}感到宽慰，因为这只是${his}对表达${his}对此不满的唯一惩罚。`);
 			if (eventSlave.geneMods.NCS === 0) {
@@ -266,7 +266,7 @@ App.Events.RESSBreastExpansionBlues = class RESSBreastExpansionBlues extends App
 			const r = new SpacedTextAccumulator();
 			r.push(`你决定安抚${him}，让${him}坐在你的腿上`);
 			if (PC.belly >= 100000) {
-				r.push(`as best ${he} can`);
+				r.push(`尽 ${he} 所能`);
 			}
 			r.addToLast(`.`);
 			if (eventSlave.height > 185) {
@@ -280,13 +280,13 @@ App.Events.RESSBreastExpansionBlues = class RESSBreastExpansionBlues extends App
 			}
 			r.push(`将${him}向后拉，抵着你的`);
 			if (PC.belly > 1500) {
-				r.push(`pregnant belly,`);
+				r.push(`怀孕的肚子，`);
 			} else if (PC.boobs >= 300) {
-				r.push(`own bosom,`);
+				r.push(`自己怀中，`);
 			} else if (PC.title === 0) {
-				r.push(`flat chest,`);
+				r.push(`平坦的胸部，`);
 			} else {
-				r.push(`muscular chest,`);
+				r.push(`健壮的胸膛，`);
 			}
 			r.push(`你伸手环到${him}身前，接手了托住乳房的责任。你一时没有说话，只是掂量着${his}沉甸甸的乳房，轻轻左右摇晃。等${him}习惯了这温柔的对待后，你告诉${him}，你是${his}主人，而且你觉得大胸非常迷人。你告诉${him}，你明白它们有时会不舒服，但你期望${him}能毫无怨言地忍受。生得漂亮并不容易，但当一个漂亮的奴隶总比当一个相貌平平的奴隶容易些。最后这一点触动了${him}，${he}似乎<span class="trust inc">从中得到了鼓舞，觉得你是在改善${him}，</span>至少从你的角度看来是这样。毕竟，${he}正坐在`);
 			if (PC.dick !== 0) {

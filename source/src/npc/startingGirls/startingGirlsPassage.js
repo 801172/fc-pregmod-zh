@@ -7,7 +7,7 @@ App.StartingGirls.passage = function() {
 	let r = [];
 	let linkArray = [];
 	if (slaveCount() === 0) {
-		r.push(`你对自由城市并不陌生，这意味着你对奴隶制也并不陌生。如果你愿意，你可以把过去生活中的奴隶带到你的生态建筑。你可以在这里把现金储备花在奴隶身上，也可以带着它开始游戏。在这里创建的奴隶会比在市场上购买的便宜得多。`);
+		r.push(`你对自由城市并不陌生，这意味着你对奴隶制也并不陌生。如果你愿意，你可以把过去生活中的奴隶带到你的生态建筑中，让他们继续为你服务。你可以在这里用你所有的现金储备购买奴隶，也可以带着这些钱开始你的游戏。在这里创造的奴隶会比在市场上购买的便宜得多，他们的身体尚未被玷污，他们的皮肉尚未被撕裂，他们的血肉尚未被榨干，他们还只是等待着被你彻底占有、支配、折磨和奴役的鲜活肉体。`);
 		if (V.PC.dick !== 0 && V.PC.vagina !== -1 && (V.seeDicks !== 0 || V.makeDicks === 1)) {
 			r.push(`既然你自己也有阴茎和阴道，显然你接触过先进的外科手术和器官养殖技术。<span class="skill player">在这里，拥有阴茎和阴道以及睾丸和卵巢的奴隶，成本增加幅度较小。</span>`);
 		}
@@ -50,13 +50,13 @@ App.StartingGirls.passage = function() {
 	linkArray.push(
 		App.UI.DOM.makeElement(
 			"span",
-			App.UI.DOM.passageLink("Refresh", "Starting Girls"),
+			App.UI.DOM.passageLink("刷新", "Starting Girls"),
 			["major-link"]
 		)
 	);
 	linkArray.push(
 		App.UI.DOM.link(
-			"Randomize career",
+			"随机化职业",
 			() => {
 				asSlave(V.temp.activeSlave).career = randomCareer(asSlave(V.temp.activeSlave));
 				App.UI.reload();
@@ -66,7 +66,7 @@ App.StartingGirls.passage = function() {
 
 	linkArray.push(
 		App.UI.DOM.link(
-			"Randomize name",
+			"随机化姓名",
 			() => {
 				nationalityToName(asSlave(V.temp.activeSlave));
 				asSlave(V.temp.activeSlave).slaveName = asSlave(V.temp.activeSlave).birthName;
@@ -92,7 +92,7 @@ App.StartingGirls.passage = function() {
 				const el = new DocumentFragment();
 				App.UI.DOM.appendNewElement("div", el, "奴隶属性的便利组合", "note");
 				App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(
-					"Irish Rose",
+					"爱尔兰玫瑰",
 					() => {
 						V.temp.activeSlave = App.StartingGirls.generate({nationality: "Irish", race: "white"});
 						V.temp.activeSlave.eye.origColor = "green";
@@ -106,7 +106,7 @@ App.StartingGirls.passage = function() {
 					.append(App.UI.DOM.makeElement("span", " 来自翡翠岛的一朵美丽花朵", "note"));
 
 				App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(
-					"Cali Girl",
+					"加州女孩",
 					() => {
 						V.temp.activeSlave = App.StartingGirls.generate({nationality: "American", race: "white"});
 						V.temp.activeSlave.eye.origColor = "blue";
@@ -125,7 +125,7 @@ App.StartingGirls.passage = function() {
 					.append(App.UI.DOM.makeElement("span", " 高挑、紧实、古铜色", "note"));
 
 				App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(
-					"Novice",
+					"新手",
 					() => {
 						V.temp.activeSlave = App.StartingGirls.generate({minAge: 18, maxAge: 18});
 						V.temp.activeSlave.skill.anal = 0;
@@ -143,7 +143,7 @@ App.StartingGirls.passage = function() {
 					.append(App.UI.DOM.makeElement("span", " 训练你自己的并保存", "note"));
 
 				App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(
-					"Head Girl Prospect",
+					"女班长候选人",
 					() => {
 						V.temp.activeSlave = App.StartingGirls.generate({minAge: 36, maxAge: 44});
 						V.temp.activeSlave.career = App.Data.Careers.Leader.HG.random();
@@ -156,7 +156,7 @@ App.StartingGirls.passage = function() {
 
 				if (V.seeExtreme !== 0) {
 					App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(
-						"Wellspring",
+						"源泉",
 						() => {
 							V.temp.activeSlave = App.StartingGirls.generate({minAge: 18, maxAge: 18});
 							V.temp.activeSlave.skill.anal = 0;
@@ -187,7 +187,7 @@ App.StartingGirls.passage = function() {
 						.append(App.UI.DOM.makeElement("span", " 能够产生各种有用的液体", "note"));
 
 					App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(
-						"Onahole",
+						"自慰套",
 						() => {
 							V.temp.activeSlave = App.StartingGirls.generate();
 							applyMindbroken(V.temp.activeSlave);
@@ -198,7 +198,7 @@ App.StartingGirls.passage = function() {
 							App.UI.reload();
 						}
 					), "indent")
-						.append(App.UI.DOM.makeElement("span", " A living cocksleeve", "note"));
+						.append(App.UI.DOM.makeElement("span", " 一个活着的鸡巴套子", "note"));
 				}
 
 				App.UI.DOM.appendNewElement("div", el, App.UI.DOM.passageLink("返回", "Starting Girls"), "indent");
@@ -217,7 +217,7 @@ App.StartingGirls.passage = function() {
 				for (const nation of App.Data.misc.baseNationalities) {
 					linkArray.push(
 						App.UI.DOM.link(
-							nation,
+							App.Data.misc.nationalityNames[nation] || nation,
 							() => {
 								V.temp.activeSlave = App.StartingGirls.generate({nationality: nation});
 								App.UI.reload();
@@ -262,7 +262,7 @@ App.StartingGirls.passage = function() {
 				const ageRange = getParentAgeRange(source, false);
 				if (ageRange.min <= ageRange.max) {
 					relatives.push(
-						App.UI.DOM.link("Mother", () => {
+						App.UI.DOM.link("母亲", () => {
 							V.temp.activeSlave = generateRelatedSlave(template, "mother");
 							finish(V.temp.activeSlave);
 							source.mother = V.temp.activeSlave.ID;
@@ -275,7 +275,7 @@ App.StartingGirls.passage = function() {
 				const ageRange = getParentAgeRange(source, true);
 				if (ageRange.min <= ageRange.max) {
 					relatives.push(
-						App.UI.DOM.link("Father", () => {
+						App.UI.DOM.link("父亲", () => {
 							V.temp.activeSlave = generateRelatedSlave(template, "father");
 							finish(V.temp.activeSlave);
 							source.father = V.temp.activeSlave.ID;
@@ -304,7 +304,7 @@ App.StartingGirls.passage = function() {
 			if (source.actualAge > minAgeToParent) {
 				if (V.seeDicks !== 100) {
 					relatives.push(
-						App.UI.DOM.link("Daughter", () => {
+						App.UI.DOM.link("女儿", () => {
 							V.temp.activeSlave = generateRelatedSlave(template, "daughter");
 							finish(V.temp.activeSlave);
 							App.UI.reload();
@@ -313,7 +313,7 @@ App.StartingGirls.passage = function() {
 				}
 				if (V.seeDicks !== 0) {
 					relatives.push(
-						App.UI.DOM.link("Son", () => {
+						App.UI.DOM.link("儿子", () => {
 							V.temp.activeSlave = generateRelatedSlave(template, "son");
 							finish(V.temp.activeSlave);
 							App.UI.reload();
@@ -339,7 +339,7 @@ App.StartingGirls.passage = function() {
 					rel.devotion = 0;
 					rel.origin = "$auto"; // TODO:@franklygeorge custom automatic origins for PC relatives
 				}));
-				App.UI.DOM.appendNewElement("div", el, App.UI.DOM.passageLink("Back", "Starting Girls"));
+				App.UI.DOM.appendNewElement("div", el, App.UI.DOM.passageLink("返回", "Starting Girls"));
 				jQuery(headerLinks).empty().append(el);
 			}
 		)
@@ -367,15 +367,15 @@ App.StartingGirls.passage = function() {
 					App.UI.DOM.appendNewElement("div", el, App.UI.DOM.combineNodes(`Relative of slave: `, select));
 
 					const linkDiv = App.UI.DOM.appendNewElement("div", el, ``);
-					App.UI.DOM.appendNewElement("div", el, "Warning: 有亲属关系的奴隶会互相影响对你的看法，如果没有被适当驯服，可能会变得难以控制。", "note");
-					App.UI.DOM.appendNewElement("div", el, App.UI.DOM.passageLink("Back", "Starting Girls"));
+					App.UI.DOM.appendNewElement("div", el, "警告：有亲属关系的奴隶会互相影响对你的看法，如果没有被适当驯服，可能会变得难以控制。", "note");
+					App.UI.DOM.appendNewElement("div", el, App.UI.DOM.passageLink("返回", "Starting Girls"));
 					jQuery(headerLinks).empty().append(el);
 				}
 			)
 		);
 	}
 
-	linkArray.push(App.UI.DOM.passageLink("Take control of your arcology", "Acquisition"));
+	linkArray.push(App.UI.DOM.passageLink("掌控你的生态建筑", "Acquisition"));
 	headerLinks.append(App.UI.DOM.generateLinksStrip(linkArray));
 	el.append(headerLinks);
 	App.UI.DOM.appendNewElement("hr", el);
@@ -408,19 +408,19 @@ App.StartingGirls.passage = function() {
 	el.append(App.Desc.longSlave(V.temp.activeSlave, {market: "starting"}));
 
 	const tabBar = new App.UI.Tabs.TabBar("StartingGirls");
-	tabBar.addTab("Profile", "profile", App.StartingGirls.profile(V.temp.activeSlave));
-	tabBar.addTab("Physical", "physical", App.StartingGirls.physical(V.temp.activeSlave));
-	tabBar.addTab("Upper", "upper", App.StartingGirls.upper(V.temp.activeSlave));
-	tabBar.addTab("Lower", "lower", App.StartingGirls.lower(V.temp.activeSlave));
-	tabBar.addTab("Genetic Quirks", "genes", App.StartingGirls.genes(V.temp.activeSlave));
-	tabBar.addTab("Mental", "mental", App.StartingGirls.mental(V.temp.activeSlave));
-	tabBar.addTab("Skills", "skills", App.StartingGirls.skills(V.temp.activeSlave));
-	tabBar.addTab("Stats", "stats", App.StartingGirls.stats(V.temp.activeSlave));
-	tabBar.addTab("Family", "family", App.Intro.editFamily(V.temp.activeSlave));
-	tabBar.addTab("Body Mods", "body-mods", App.UI.bodyModification(V.temp.activeSlave, true, true));
-	tabBar.addTab("Salon", "salon", App.UI.salon(V.temp.activeSlave, true, true));
-	tabBar.addTab("Import / Export", "import-export", importExportContent());
-	tabBar.addTab("Finalize", "finalize", App.StartingGirls.finalize(V.temp.activeSlave),
+	tabBar.addTab("档案", "profile", App.StartingGirls.profile(V.temp.activeSlave));
+	tabBar.addTab("体格", "physical", App.StartingGirls.physical(V.temp.activeSlave));
+	tabBar.addTab("上层", "upper", App.StartingGirls.upper(V.temp.activeSlave));
+	tabBar.addTab("更低", "lower", App.StartingGirls.lower(V.temp.activeSlave));
+	tabBar.addTab("基因怪癖", "genes", App.StartingGirls.genes(V.temp.activeSlave));
+	tabBar.addTab("心理", "mental", App.StartingGirls.mental(V.temp.activeSlave));
+	tabBar.addTab("技能", "skills", App.StartingGirls.skills(V.temp.activeSlave));
+	tabBar.addTab("属性", "stats", App.StartingGirls.stats(V.temp.activeSlave));
+	tabBar.addTab("家庭", "family", App.Intro.editFamily(V.temp.activeSlave));
+	tabBar.addTab("身体改造", "body-mods", App.UI.bodyModification(V.temp.activeSlave, true, true));
+	tabBar.addTab("沙龙", "salon", App.UI.salon(V.temp.activeSlave, true, true));
+	tabBar.addTab("导入/导出", "import-export", importExportContent());
+	tabBar.addTab("完成", "finalize", App.StartingGirls.finalize(V.temp.activeSlave),
 		startingSlaveCost(V.temp.activeSlave) > V.cash ? "show-warning" : undefined);
 	el.append(tabBar.render());
 
@@ -437,10 +437,10 @@ App.StartingGirls.passage = function() {
 		const textareaElement = App.UI.DOM.makeElement("textarea");
 
 		const errorDiv = App.UI.DOM.makeElement("div");
-		App.UI.DOM.appendNewElement("h4", errorDiv, "An error occurred!");
+		App.UI.DOM.appendNewElement("h4", errorDiv, "发生错误！");
 
 		App.UI.DOM.appendNewElement("div", el,
-			App.UI.DOM.link("Export this slave", () => {
+			App.UI.DOM.link("导出此奴隶", () => {
 				// @ts-expect-error V.temp.activeSlave is defined at this point
 				textareaElement.value = App.UI.SlaveInteract.exportSlave(V.temp.activeSlave);
 			})
@@ -448,7 +448,7 @@ App.StartingGirls.passage = function() {
 
 		App.UI.DOM.appendNewElement("div", el,
 			App.UI.DOM.link(
-				"Import this slave",
+				"导入此奴隶",
 				() => {
 					App.Verify.Utils.verificationError = false;
 					let slave = App.UI.SlaveInteract.importSlaveFromString(textareaElement.value, errorDiv);

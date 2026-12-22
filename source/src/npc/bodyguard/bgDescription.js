@@ -58,7 +58,7 @@ App.Desc.bodyguard = function(slave) {
 			w.push(`剑绑在${his}背上，`);
 			switch (slave.nationality) {
 				case "American":
-					w.push(`以及一把秉承${his}传统的 US Ordnance Mk43 Mod.1 通用机枪`);
+					w.push(`以及一把秉承${his}传统的美国军械 Mk43 Mod.1 通用机枪`);
 					break;
 				case "Armenian":
 				case "Belarusian":
@@ -86,20 +86,20 @@ App.Desc.bodyguard = function(slave) {
 					break;
 				case "Chilean":
 				case "German":
-					w.push(`并且，秉承${his}的传统，一挺Rheinmetall MG3通用机枪`);
+					w.push(`并且，秉承${his}的传统，一挺莱茵金属MG3通用机枪`);
 					break;
 				case "Chinese":
-					w.push(`并且，秉承${his}的传统，一挺Norinco QJY-88轻机枪`);
+					w.push(`并且，秉承${his}的传统，一挺北方工业QJY-88轻机枪`);
 					break;
 				case "Czech":
 				case "Slovak":
 					w.push(`并且，依照${his}的传统，一挺ZVI Uk vz.59 Rachot通用机枪`);
 					break;
 				case "Filipina":
-					w.push(`以及一把秉承${his}传统的 Government Arsenal M60E4 通用机枪`);
+					w.push(`以及一把秉承${his}传统的政府军械库M60E4通用机枪`);
 					break;
 				case "Finnish":
-					w.push(`并且，秉承${his}的传统，一挺Valmet KvKK 62轻机枪`);
+					w.push(`并且，秉承${his}的传统，一挺瓦尔梅特 KvKK 62轻机枪`);
 					break;
 				case "French":
 					w.push(`并且，秉承${his}的传统，一挺MAS AAT-F1通用机枪`);
@@ -108,7 +108,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，秉承${his}的传统，一挺OFB MG 2A1通用机枪`);
 					break;
 				case "Indonesian":
-					w.push(`并且，秉承${his}的传统，一挺Pindad SM2轻机枪`);
+					w.push(`并且，秉承${his}的传统，一挺轻机枪`);
 					break;
 				case "Iranian":
 					w.push(`并且，与${his}的血统相称，一挺DIO MGA3通用机枪`);
@@ -117,7 +117,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，秉承${his}的传统，一挺IWI Negev NG7通用机枪`);
 					break;
 				case "Japanese":
-					w.push(`并且，秉承${his}的传统，一挺Sumitomo Type 62通用机枪`);
+					w.push(`并且，秉承${his}的传统，一挺三井Type 62通用机枪`);
 					break;
 				case "Korean":
 					w.push(`并且，秉承${his}的传统，一挺S&T K12通用机枪`);
@@ -132,13 +132,13 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，依照${his}的传统，一把FACSA PM md.93轻机枪`);
 					break;
 				case "Russian":
-					w.push(`并且，秉承${his}的传统，一挺PKP Pecheneg通用机枪`);
+					w.push(`并且，秉承${his}的传统，一挺PKP佩切涅格通用机枪`);
 					break;
 				case "Serbian":
-					w.push(`并且，秉承${his}的传统，一把Zastava M09轻机枪`);
+					w.push(`并且，秉承${his}的传统，一把扎斯塔瓦M09轻机枪`);
 					break;
 				case "South African":
-					w.push(`并且，秉承${his}的传统，一挺Vektor SS-77通用机枪`);
+					w.push(`并且，秉承${his}的传统，一挺维克托SS-77通用机枪`);
 					break;
 				case "Spanish":
 					w.push(`并且，依照${his}的传统，一把塞特迈MG 82阿梅利轻机枪`);
@@ -200,10 +200,10 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`以及，秉承${his}的传统，一支Lithgow EF88 Austeyr无托突击步枪`);
 					break;
 				case "Austrian":
-					w.push(`以及，秉承${his}的传统，一支Steyr AUG A3无托突击步枪`);
+					w.push(`以及，秉承${his}的传统，一支斯泰尔AUG A3无托突击步枪`);
 					break;
 				case "Belgian":
-					w.push(`以及一把秉承${his}传统的 FN FNC M2 突击步枪`);
+					w.push(`以及一把秉承${his}传统的FN FNC M2突击步枪`);
 					break;
 				case "Brazilian":
 					w.push(`并且，秉承${his}的传统，一支IMBEL IA2突击步枪`);
@@ -213,7 +213,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，依照${his}的传统，一把L85A3无托突击步枪`);
 					break;
 				case "Canadian":
-					w.push(`以及一把秉承${his}传统的 Colt Canada MRR 突击步枪`);
+					w.push(`以及一把秉承${his}传统的柯尔特加拿大MRR突击步枪`);
 					break;
 				case "Chilean":
 					w.push(`以及一把秉承${his}传统的 FAMAE ACE 22NC 突击步枪`);
@@ -222,7 +222,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`以及一把秉承${his}传统的北方工业 QBZ-95-1 无托突击步枪`);
 					break;
 				case "Colombian":
-					w.push(`并且，秉承${his}的传统，一支Indumil ACE 22突击步枪`);
+					w.push(`并且，秉承${his}的传统，一支印杜米尔ACE 22突击步枪`);
 					break;
 				case "Croatian":
 					w.push(`以及，秉承${his}的传统，一支HS Produkt VHS-2无托突击步枪`);
@@ -235,7 +235,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`以及一把秉承${his}传统的 CZUB CZ-806 BREN-2 突击步枪`);
 					break;
 				case "Filipina":
-					w.push(`并且，秉承${his}的传统，一支Elitool M653P卡宾枪`);
+					w.push(`并且，秉承${his}的传统，一支艾利托尔M653P卡宾枪`);
 					break;
 				case "Finnish":
 					w.push(`以及一把秉承${his}传统的 SAKO Rk 95 TP 突击步枪`);
@@ -253,7 +253,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，秉承${his}的传统，一把OFB MCIWS突击步枪`);
 					break;
 				case "Indonesian":
-					w.push(`并且，秉承${his}的传统，一支Pindad SS2突击步枪`);
+					w.push(`并且，秉承${his}的传统，一支SS2突击步枪`);
 					break;
 				case "Iranian":
 					w.push(`以及，秉承${his}的传统，一支DIO KH-2002 Khaybar无托突击步枪`);
@@ -283,19 +283,19 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`以及一把秉承${his}传统的 ROMARM PA md.86 突击步枪`);
 					break;
 				case "Russian":
-					w.push(`并且，依照${his}的传统，一把Izhmash AN-94 Abakan突击步枪`);
+					w.push(`并且，依照${his}的传统，一把伊日马什 AN-94 阿巴坎突击步枪`);
 					break;
 				case "Serbian":
-					w.push(`并且，依照${his}的传统，一把Zastava M21A突击步枪`);
+					w.push(`并且，依照${his}的传统，一把扎斯塔瓦M21A突击步枪`);
 					break;
 				case "South African":
-					w.push(`并且，秉承${his}的传统，一支Vektor R4突击步枪`);
+					w.push(`并且，秉承${his}的传统，一支维克托R4突击步枪`);
 					break;
 				case "Spanish":
 					w.push(`以及一把秉承${his}传统的 CETME C型战斗步枪`);
 					break;
 				case "Swedish":
-					w.push(`以及一把秉承${his}传统的 Bofors Ak-5C 突击步枪`);
+					w.push(`以及一把秉承${his}传统的博福斯Ak-5C突击步枪`);
 					break;
 				case "Swiss":
 					w.push(`并且，秉承${his}的传统，一支SIG SG 550突击步枪`);
@@ -342,10 +342,10 @@ App.Desc.bodyguard = function(slave) {
 			w.push(`剑绑在${his}背上`);
 			switch (slave.nationality) {
 				case "American":
-					w.push(`并且，秉承${his}的传统，一支KRISS Vector冲锋枪`);
+					w.push(`并且，秉承${his}的传统，一支克里思向量冲锋枪`);
 					break;
 				case "Argentinian":
-					w.push(`并且，秉承${his}的传统，一支Halcon ML-63冲锋枪`);
+					w.push(`并且，秉承${his}的传统，一支哈尔康 ML-63冲锋枪`);
 					break;
 				case "Armenian":
 				case "Belarusian":
@@ -360,7 +360,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，依照${his}的传统，一把FN P90无托个人防卫武器`);
 					break;
 				case "Brazilian":
-					w.push(`并且，秉承${his}的传统，一支Taurus MT40 G2冲锋枪`);
+					w.push(`并且，秉承${his}的传统，一支天蝎 MT40 G2 冲锋枪`);
 					break;
 				case "British":
 				case "Scottish":
@@ -376,7 +376,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，秉承${his}的传统，一支PM Agram 2000冲锋枪`);
 					break;
 				case "Filipina":
-					w.push(`并且，与${his}的血统相称，一支Ferfrans SCW7个人防卫武器`);
+					w.push(`并且，与${his}的血统相称，一支费弗朗斯 SCW7 个人防卫武器`);
 					break;
 				case "German":
 					w.push(`并且，依照${his}的传统，一把H&K MP7A1个人防卫武器`);
@@ -400,7 +400,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，依照${his}的传统，一把大宇K1A个人防卫武器`);
 					break;
 				case "Mexican":
-					w.push(`并且，秉承${his}的传统，一支Mendoza Cobra冲锋枪`);
+					w.push(`并且，秉承${his}的传统，一支门多萨眼镜蛇冲锋枪`);
 					break;
 				case "Polish":
 					w.push(`并且，依照${his}的传统，一把FB PM-06格劳伯瑞特冲锋枪`);
@@ -412,10 +412,10 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，依照${his}的传统，一把KBP PP-90M1冲锋枪`);
 					break;
 				case "Serbian":
-					w.push(`并且，秉承${his}的传统，一支Zastava Master FLG冲锋枪`);
+					w.push(`并且，秉承${his}的传统，一支扎斯塔瓦大师FLG冲锋枪`);
 					break;
 				case "South African":
-					w.push(`并且，秉承${his}的传统，一支Milkor BXP冲锋枪`);
+					w.push(`并且，秉承${his}的传统，一支米尔科BXP冲锋枪`);
 					break;
 				case "Spanish":
 					w.push(`并且，秉承${his}的传统，一支Star Z84冲锋枪`);
@@ -427,7 +427,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，秉承${his}的传统，一支SIG MPX冲锋枪`);
 					break;
 				case "Turkish":
-					w.push(`并且，秉承${his}的传统，一支Sarsilmaz SAR 109冲锋枪`);
+					w.push(`并且，秉承${his}的传统，一支萨尔西马兹 SAR 109冲锋枪`);
 					break;
 				case "Ukrainian":
 					w.push(`并且，秉承${his}的传统，一支Fort-224无托冲锋枪`);
@@ -437,7 +437,7 @@ App.Desc.bodyguard = function(slave) {
 					break;
 				case "Zimbabwean":
 					if (slave.race === "white") {
-						w.push(`并且，秉承${his}的传统，一支Sterling Mk.IV冲锋枪`);
+						w.push(`并且，秉承${his}的传统，一支斯特林 Mk.IV 冲锋枪`);
 					} else {
 						w.push(`and a H&K MP5 SMG`);
 					}
@@ -470,20 +470,20 @@ App.Desc.bodyguard = function(slave) {
 				case "Kazakh":
 				case "Ukrainian":
 				case "Uzbek":
-					w.push(`以及，秉承${his}的传统，一支Molot Ordnance Stechkin APS冲锋手枪`);
+					w.push(`以及，秉承${his}的传统，一支莫洛特兵工厂 斯捷奇金APS冲锋手枪`);
 					break;
 				case "Austrian":
 					w.push(`并且，秉承${his}的传统，一支Steyr TMP冲锋手枪`);
 					break;
 				case "Belgian":
-					w.push(`并且，依照${his}的传统，一把VBR-Belgium PDW冲锋手枪`);
+					w.push(`并且，依照${his}的传统，一把VBR-比利时PDW冲锋手枪`);
 					break;
 				case "Chinese":
 					w.push(`以及一把秉承${his}传统的重庆长风 CF-05 冲锋手枪`);
 					break;
 				case "Czech":
 				case "Slovak":
-					w.push(`以及一把秉承${his}传统的 CZUB CZ 75 Automatic 冲锋手枪`);
+					w.push(`以及一把秉承${his}传统的CZUB CZ 75自动冲锋枪`);
 					break;
 				case "German":
 					w.push(`以及一把秉承${his}传统的 H&K VP70 冲锋手枪`);
@@ -501,7 +501,7 @@ App.Desc.bodyguard = function(slave) {
 					w.push(`并且，秉承${his}的传统，一支Minebea PM-9冲锋手枪`);
 					break;
 				case "Mexican":
-					w.push(`以及一把秉承${his}传统的 Trejo Modelo 2 Especial 冲锋手枪`);
+					w.push(`以及一把秉承${his}传统的特雷霍型号2特别冲锋手枪`);
 					break;
 				case "Peruvian":
 					w.push(`并且，秉承${his}的传统，一支SIMA MGP-87冲锋手枪`);

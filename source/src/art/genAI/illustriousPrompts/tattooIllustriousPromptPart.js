@@ -21,31 +21,31 @@ App.Art.GenAI.Ill.TattooPromptPart = class TattooPromptPart extends App.Art.GenA
 
 		// TODO: add tattoo descriptions back in where/when they work
 		if (loc.arm) {
-			parts.push('arm tattoo');
+			parts.push('手臂纹身');
 		}
 		if (loc.leg) {
-			parts.push('leg tattoo');
+			parts.push('腿部纹身');
 		}
 		if (loc.shoulder) {
-			parts.push('shoulder tattoo');
+			parts.push('肩部纹身');
 		}
 		if (loc.belly) {
 			// have no effect
-			parts.push('belly tattoo');
+			parts.push('腹部纹身');
 		}
 		if (loc.breast) {
-			parts.push('breast tattoo');
+			parts.push('胸部纹身');
 		}
 		if (loc.dick) {
 			// no effect
-			// parts.push('penis tattoo');
+			// parts.push('阴茎纹身');
 		}
 		if (loc.vagina) {
-			parts.push('pubic tattoo');
+			parts.push('阴部纹身');
 		}
 		if (loc.lips) {
 			// no effect
-			parts.push('facial tattoo');
+			parts.push('面部纹身');
 		}
 
 		return parts;

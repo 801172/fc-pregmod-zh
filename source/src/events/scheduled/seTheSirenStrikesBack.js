@@ -13,7 +13,7 @@ App.Events.SETheSirenStrikesBack = class SETheSirenStrikesBack extends App.Event
 		let r = [];
 
 		V.nextButton = "Continue";
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		V.swanSong = 3;
 
 		const swan = getSlave(this.actors[0]); // may be undefined, if the swan was sold/killed since recPaternalistSwanSong
@@ -68,9 +68,9 @@ App.Events.SETheSirenStrikesBack = class SETheSirenStrikesBack extends App.Event
 			const {title: Master} = getEnunciation(swan);
 			r.push(`就在你脚边的小黄鼠狼完事时，${swan.slaveName}`);
 			if (canWalk(swan)) {
-				r.push(`walks in,`);
+				r.push(`走了进来，`);
 			} else {
-				r.push(`is carried in,`);
+				r.push(`被抬进来，`);
 			}
 			r.push(`${his}的脸上迅速浮现出纯粹愤怒与憎恨的怒容。`);
 			if (canTalk(swan)) {
@@ -82,7 +82,7 @@ App.Events.SETheSirenStrikesBack = class SETheSirenStrikesBack extends App.Event
 			App.Events.addParagraph(node, r);
 
 			const choices = [];
-			choices.push(new App.Events.Result(`Enslave ${him2}`, enslave));
+			choices.push(new App.Events.Result(`奴役${him2}`, enslave));
 			if (!isAmputee(swan)) {
 				choices.push(new App.Events.Result(`奴役${him2}并将${him2}扔给${swan.slaveName}`, throwTo));
 			}
@@ -91,7 +91,7 @@ App.Events.SETheSirenStrikesBack = class SETheSirenStrikesBack extends App.Event
 			App.Events.addParagraph(node, [`你告诉脚下那个懦夫，那个奴隶早已不在了，这让${him2}对${his2}严峻的处境更加惊慌。`]);
 
 			App.Events.addResponses(node, [
-				new App.Events.Result(`Enslave ${him2}`, enslaveNoSwan),
+				new App.Events.Result(`奴役${him2}`, enslaveNoSwan),
 				new App.Events.Result(`奴役${him2}并惩罚${him2}他们的行为`, enslaveAndPunish)
 			]);
 		}

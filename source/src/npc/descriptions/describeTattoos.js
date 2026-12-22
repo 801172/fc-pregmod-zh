@@ -2,11 +2,11 @@
 
 /**
  * @param {FC.SlaveState} slave
- * @param {"shoulder" | "lips" | "breast" | "upper arm" | "back" | "lower back" | "buttock" | "vagina" | "dick" | "anus" | "thigh"} surface
+ * @param {"shoulder" | "lips" | "breast" | "上臂" | "back" | "下背部" | "buttock" | "vagina" | "dick" | "anus" | "thigh"} surface
  * @returns {string|undefined} Relevant slave tattoo, if present
  */
 App.Desc.tattoo = function(slave, surface) {
-	"use strict";
+	"使用严格模式";
 	let r = [];
 	const {
 		he, him, his, He, His, hers, himself
@@ -30,16 +30,16 @@ App.Desc.tattoo = function(slave, surface) {
 							break;
 						case "advertisements":
 							if (slave.vagina < 0) {
-								r.push(`'Two Hole Whore'纹在了${his}的每个肩膀上。`);
+								r.push(`“两个洞的妓女”纹在了${his}的每个肩膀上。`);
 							} else {
-								r.push(`'Three Hole Whore'纹在了${his}的每个肩膀上。`);
+								r.push(`“三个洞的妓女”纹在了${his}的每个肩膀上。`);
 							}
 							break;
 						case "rude words":
-							r.push(`'Dickholster'纹在了${his}的左肩上，'Fuckmeat'纹在了${his}的右肩上。`);
+							r.push(`'鸡巴套子'纹在了${his}的左肩上，' 他妈的 '纹在了${his}的右肩上。`);
 							break;
 						case "degradation":
-							r.push(`'Hurt Me'纹在了${his}的左肩上，'Rape Me'纹在了${his}的右肩上。`);
+							r.push(`'伤害我'纹在了${his}的左肩上，'被强奸'纹在了${his}的右肩上。`);
 							break;
 						case "Asian art":
 							r.push(`美丽的、色彩斑斓的纹身覆盖了${his}的上半身：一条被风吹动的海浪线冲击着山脉，横跨在${his}的锁骨上，并环绕着双肩。`);
@@ -95,10 +95,10 @@ App.Desc.tattoo = function(slave, surface) {
 							}
 							break;
 						case "advertisements":
-							r.push(`${His} 的面部纹身包括‘Facefuck Me’横跨 ${his} 的额头，‘Cock’在 ${his} 嘴的左边，‘Sucker’在 ${his} 嘴的右边。`);
+							r.push(`${His}的面部纹身包括‘操我的脸’横跨${his}的额头，‘鸡’在${his}嘴的左边，‘ 吮吸者 ’在${his} 嘴的右边。`);
 							break;
 						case "rude words":
-							r.push(`${His} 的面部纹身包括‘Sex Slave’横跨 ${his} 的额头，‘Face’在 ${his} 嘴的左边，‘Pussy’在 ${his} 嘴的右边。`);
+							r.push(`${His}的面部纹身包括‘性奴隶’横跨${his}的额头，‘面容’在${his}嘴的左边，‘阴毛’在${his} 嘴的右边。`);
 							break;
 						case "degradation":
 							r.push(`‘${SlaveTitle(slave)}’被纹在 ${his} 的额头上。`);
@@ -154,13 +154,13 @@ App.Desc.tattoo = function(slave, surface) {
 							}
 							break;
 						case "advertisements":
-							r.push(`'Fuck Me!'被纹在${his}的胸部上，字体如此之大，以至于从很远的地方都能看到这个词。`);
+							r.push(`'操我！'被纹在${his}的胸部上，字体如此之大，以至于从很远的地方都能看到这个词。`);
 							break;
 						case "rude words":
-							r.push(`'Fuckslave'被纹在${his}的胸部上，用如此大的字母，以至于这个词从很远的地方都能看到。`);
+							r.push(`'性奴'被纹在${his}的胸部上，用如此大的字母，以至于这个词从很远的地方都能看到。`);
 							break;
 						case "degradation":
-							r.push(`'${getWrittenTitle(slave)}'s'纹在了${his}右乳的上方；'Bitch'纹在了${his}左乳的上方。`);
+							r.push(`'${getWrittenTitle(slave)}'s'纹在了${his}右乳的上方；'婊子'纹在了${his}左乳的上方。`);
 							break;
 						case "Asian art":
 							r.push(`在${his}的上胸部纹着一只章鱼；它的触手向下延伸，包裹住${his}的乳房，触手的尖端接近但未能触及每个乳头。`);
@@ -181,7 +181,7 @@ App.Desc.tattoo = function(slave, surface) {
 							r.push(`你的个人符号纹身在${his}左乳上方，'${PlayerName()}'在${his}右乳上方，其余的${his}胸部和乳房裸露在外。`);
 							break;
 						case "paternalist":
-							r.push(`'${getWrittenTitle(slave)}'s'纹在了${his}右乳的上方；'Darling'纹在了${his}左乳的上方。`);
+							r.push(`'${getWrittenTitle(slave)}'s'纹在了${his}右乳的上方；'亲爱的'纹在了${his}左乳的上方。`);
 							break;
 						default:
 							r.push(pronounsForSlaveProp(slave, slave.boobsTat));
@@ -207,9 +207,9 @@ App.Desc.tattoo = function(slave, surface) {
 						case "flowers":
 							r.push(`${His}的花卉纹身沿着${his}的${arms}向下延伸，最终在……背面绽放成一朵美丽的花`);
 							if (hasBothArms(slave)) {
-								r.push(`each hand.`);
+								r.push(`每只手。`);
 							} else {
-								r.push(`${his} hand.`);
+								r.push(`${his}的手。`);
 							}
 							break;
 						case "counting":
@@ -220,7 +220,7 @@ App.Desc.tattoo = function(slave, surface) {
 							} else {
 								r.push(`小小的阴茎、阴道和肛门符号被纹身覆盖全身。`);
 								if (hasBothArms(slave)) {
-									r.push(`both of`);
+									r.push(`两者都`);
 								}
 								r.push(`${his} ${arms}，${he} 每亲手取悦一个器官就记一次。`);
 							}
@@ -246,22 +246,22 @@ App.Desc.tattoo = function(slave, surface) {
 							if (slave.dick > 0) {
 								if (slave.vagina > -1) {
 									if (slave.boobs > 600) {
-										r.push(`'Boobs Pussy Cock Asshole'被纹在${his}的左臂上，而'Suck Fuck Hurt Rape'被纹在${his}的右臂上。`);
+										r.push(`'奶子 阴户 鸡巴 屁眼'被纹在${his}的左臂上，而“吸吮 强奸 伤害 强暴”被纹在${his}的右臂上。`);
 									} else {
-										r.push(`'Half Pussy & Half Cock'纹在了${his}的左臂上，'All Whore'纹在了${his}的右臂上。`);
+										r.push(`'半阴户半阴茎'纹在了${his}的左臂上，'所有妓女'纹在了${his}的右臂上。`);
 									}
 								} else if (slave.boobs > 600) {
 									r.push(`'我以前没有胸部'纹在${his}的左臂上，'我并非一直喜欢被从后面插入'纹在${his}的右臂上。`);
 								} else {
-									r.push(`“我承诺会喷很多精液”纹在 ${his} 的左臂上，而“如果你fuck我的屁股”纹在 ${his} 的右臂上。`);
+									r.push(`“我承诺会喷很多精液”纹在 ${his}的左臂上，而“如果你操我的屁股”纹在${his} 的右臂上。`);
 								}
 							} else {
 								if (slave.boobs > 800 && slave.lactation > 0) {
-									r.push(`“AAA级挤奶者”纹在 ${his} 的左臂上，“AAA级育种者”纹在 ${his} 的右臂上。`);
+									r.push(`“3A级挤奶者”纹在${his}的左臂上，“3A级育种者”纹在${his} 的右臂上。`);
 								} else if (slave.visualAge > 35) {
-									r.push(`${his}左臂上纹着『请让妈妈吸你的鸡巴』，${his}右臂上纹着『请强奸妈妈的 cunt』。`);
+									r.push(`${his}左臂上纹着『请让妈妈吸你的鸡巴』，${his}右臂上纹着『请强奸妈妈的 阴道』。`);
 								} else if (slave.visualAge < 25) {
-									r.push(`'Teach me how to suck cock' 被纹在${his}的左臂上，而 'Teach me how to take dick' 被纹在${his}的右臂上。`);
+									r.push(`'教我怎样吸鸡巴' 被纹在${his}的左臂上，而 '教我如何接受' 被纹在${his}的右臂上。`);
 								} else {
 									r.push(`“像我这样的性奴有很多”纹在${his}的左臂上，而“但这个是${getWrittenTitle(slave)}的”纹在${his}的右臂上。`);
 								}
@@ -278,7 +278,7 @@ App.Desc.tattoo = function(slave, surface) {
 							if (hasBothArms(slave)) {
 								r.push(`${his}的每个肘部。`);
 							} else {
-								r.push(`${his} elbow.`);
+								r.push(`${his} 肘部。`);
 							}
 							break;
 						case "sacrilege":
@@ -294,9 +294,9 @@ App.Desc.tattoo = function(slave, surface) {
 							if (slave.dick > 0) {
 								if (slave.vagina > -1) {
 									if (slave.boobs > 600) {
-										r.push(`'Boobs Pussy Cock Asshole'被纹在${his}的左臂上，而'Caress Pleasure Stroke Stretch'被纹在${his}的右臂上。`);
+										r.push(`'奶子 阴户 鸡巴 屁眼'被纹在${his}的左臂上，而'安抚愉悦轻抚伸展'被纹在${his}的右臂上。`);
 									} else {
-										r.push(`'Half Pussy & Half Cock'纹在了${his}的左臂上，'All Loved'纹在了${his}的右臂上。`);
+										r.push(`'半阴户半阴茎'纹在了${his}的左臂上，'所有皆爱'纹在了${his}的右臂上。`);
 									}
 								} else if (slave.boobs > 600) {
 									r.push(`'我以前没有乳房'被纹在了${his}的左臂上，而'现在我有啦！'被纹在了${his}的右臂上。`);
@@ -352,9 +352,9 @@ App.Desc.tattoo = function(slave, surface) {
 						case "rude words":
 							r.push(`“性奴”纹在${his}的整个背上；纹身利用这片宽阔的空间让每个字母`);
 							if (V.showInches === 2) {
-								r.push(`six inches`);
+								r.push(`六英寸`);
 							} else {
-								r.push(`fifteen centimeters`);
+								r.push(`十五厘米`);
 							}
 							r.push(`高大，以便${his}的身份能从数百`);
 							if (V.showInches === 2) {
@@ -365,7 +365,7 @@ App.Desc.tattoo = function(slave, surface) {
 							r.push(`高潮。`);
 							break;
 						case "degradation":
-							r.push(`${He} has`);
+							r.push(`${He}有`);
 							if (slave.dick > 0) {
 								if (slave.vagina > -1) {
 									if (slave.boobs > 600) {
@@ -376,7 +376,7 @@ App.Desc.tattoo = function(slave, surface) {
 										r.push(`Slave'`);
 									} else {
 										if (slave.visualAge > 35) {
-											r.push(`MILF Hermaphrodite'`);
+											r.push(`MILF人妖'`);
 										} else {
 											r.push(`'Hermaphrodite'`);
 										}
@@ -396,13 +396,13 @@ App.Desc.tattoo = function(slave, surface) {
 								}
 							} else {
 								if (slave.boobs > 800 && slave.lactation > 0) {
-									r.push(`'Slave Cow'`);
+									r.push(`'奴隶牛'`);
 								} else if (slave.visualAge > 35) {
-									r.push(`'MILF Slave'`);
+									r.push(`'MILF奴隶'`);
 								} else if (slave.visualAge < 25) {
-									r.push(`'Slave Girl'`);
+									r.push(`'奴隶女孩'`);
 								} else {
-									r.push(`'Sex Slave'`);
+									r.push(`'性奴隶'`);
 								}
 							}
 							r.push(`以哥特字体纹在${his}的背上。`);
@@ -464,7 +464,7 @@ App.Desc.tattoo = function(slave, surface) {
 							}
 							break;
 						case "advertisements":
-							r.push(`${He} 有一个纹身，上面写着'Fuck my ass!'`);
+							r.push(`${He}有一个纹身，上面写着'操我的屁股！'`);
 							break;
 						case "rude words":
 							r.push(`${He}有一个下背纹身，上面写着“后门入口”，并带有一个向下的箭头。`);
@@ -479,7 +479,7 @@ App.Desc.tattoo = function(slave, surface) {
 							} else {
 								r.push(`lady.`);
 							}
-							r.push(`The slave and the`);
+							r.push(`奴隶和`);
 							if (V.PC.title === 1) {
 								r.push(`gentleman`);
 							} else {
@@ -507,16 +507,16 @@ App.Desc.tattoo = function(slave, surface) {
 							r.push(`${He}在${his}的下背部纹有一个识别条形码。`);
 							break;
 						case "sacrilege":
-							r.push(`${He} 的臀部上有一个纹身，写着‘fuck my ass and be damned.’`);
+							r.push(`${He}的臀部上有一个纹身，写着‘操我的屁股，下地狱吧’`);
 							break;
 						case "sacrament":
-							r.push(`${He} 的臀部上有一个纹身，写着‘fuck my ass and be blessed.’`);
+							r.push(`${He}的臀部上有一个纹身，写着‘操我的屁股，得福吧’`);
 							break;
 						case "possessive":
 							r.push(`${He}有一处浪女纹身，上面写着‘${V.PC.slaveName}的${SlaveTitle(slave)}。’`);
 							break;
 						case "paternalist":
-							r.push(`${He} 的臀部纹身写着‘慢慢 fucking 我’，并有一个箭头向下指着。`);
+							r.push(`${He}的臀部纹身写着‘慢慢操我’，并有一个箭头向下指着。`);
 							break;
 						default:
 							r.push(pronounsForSlaveProp(slave, slave.stampTat));
@@ -554,19 +554,19 @@ App.Desc.tattoo = function(slave, surface) {
 							} else {
 								r.push(`'不行。 1'`);
 							}
-							r.push(`是纹在${his}左臀上的；‘Fuckhole’是纹在${his}右臀上的。`);
+							r.push(`是纹在${his}左臀上的；‘性爱玩偶’是纹在${his}右臀上的。`);
 							break;
 						case "degradation":
-							r.push(`“Treat it”纹在了${his}的左臀；“Like a Pussy”纹在了${his}的右臀。`);
+							r.push(`“对待它”纹在了${his}的左臀；“像只猫”纹在了${his}的右臀。`);
 							break;
 						case "Asian art":
 							r.push(`${his}的每只臀部都纹着一条盘绕的龙，正有意义地朝向${his}的肛门。`);
 							break;
 						case "scenes":
 							if (slave.dick > 0 && slave.balls > 0) {
-								r.push(`${His}的臀部纹着淫秽的场景；每个${his}的臀部都展示着一个微笑的跨性别者奉献出${his}的肛门，而每个${his}的 thighs 展示着一个跨性别者同时被 sodomized 和 sodomizing 的后视图。`);
+								r.push(`${His}的臀部纹着淫秽的场景；每个${his}的臀部都展示着一个微笑的跨性别者奉献出${his}的肛门，而每个${his}的大腿 展示着一个跨性别者同时被 强奸 和 强奸 的后视图。`);
 							} else if (slave.dick > 0) {
-								r.push(`${His} buttocks are tattooed with lewd scenes; each of ${his} 臀部显示一名被阉割者，双腿并拢以遮掩 ${his} cock and display ${his} anus, while each of ${his} 大腿显示一名被阉割者正被双插于 ${his} gaping anus.`);
+								r.push(`${His}臀部纹着淫秽的场景；每个${his} 臀部显示一名被阉割者，双腿并拢以遮掩 ${his} 骑乘并展示 ${his} 阴茎，而每个 ${his} 大腿显示一名被阉割者正被双插于 ${his} 张开的肛门。`);
 							} else {
 								r.push(`${His} 臀部纹有淫秽场景；每个 ${his} 臀部都展示着一名女子被肛交，每个 ${his} 大腿都展示着一名女子被多人同时在所有 ${his} 隐秘处侵犯。`);
 							}
@@ -579,16 +579,16 @@ App.Desc.tattoo = function(slave, surface) {
 							if (slave.vagina > -1) {
 								r.push(`'如果我不享受'`);
 							} else {
-								r.push(`'I'm a girl'`);
+								r.push(`'我是个女孩'`);
 							}
 							r.push(`横跨${his}右侧纹身。`);
 							break;
 						case "sacrament":
 							r.push(`“这是我的赎罪”纹在${his}的左臀上；`);
 							if (slave.vagina > -1) {
-								r.push(`'Make me suffer.'`);
+								r.push(`'让我受苦。'`);
 							} else {
-								r.push(`'As a slave.'`);
+								r.push(`'作为奴隶。'`);
 							}
 							r.push(`横跨${his}右侧纹身。`);
 							break;
@@ -616,7 +616,7 @@ App.Desc.tattoo = function(slave, surface) {
 						if (slave.dick !== 0) {
 							r.push(`肉棒。`);
 						} else if (slave.vagina === -1) {
-							r.push(`featureless crotch.`);
+							r.push(`无特征的裆部。`);
 						} else {
 							r.push(`vagina.`);
 						}
@@ -626,7 +626,7 @@ App.Desc.tattoo = function(slave, surface) {
 						if (slave.dick !== 0) {
 							r.push(`一朵有着大花蕊的百合。`);
 						} else {
-							r.push(`blooming flower.`);
+							r.push(`盛开的花朵。`);
 						}
 						break;
 					case "counting":
@@ -639,7 +639,7 @@ App.Desc.tattoo = function(slave, surface) {
 						}
 						break;
 					case "advertisements":
-						r.push(`${His} abdomen reads`);
+						r.push(`${His} 腹部显示`);
 						if (slave.vagina < 0) {
 							r.push(`“后入口另一侧。”`);
 						} else {
@@ -647,7 +647,7 @@ App.Desc.tattoo = function(slave, surface) {
 						}
 						break;
 					case "rude words":
-						r.push(`${His} abdomen reads`);
+						r.push(`${His} 腹部显示`);
 						if (slave.vagina < 0) {
 							r.push(`'无用，强奸屁股代替'，并有一个箭头指向下方。`);
 						} else {
@@ -675,27 +675,27 @@ App.Desc.tattoo = function(slave, surface) {
 					case "Asian art":
 						r.push(`${He} 的 ${his} 腹部纹着工整的亚洲文字。对不懂这门语言的人来说，它们看起来优雅，但粗略翻译过来，写的是`);
 						if (slave.dick > 0 && canAchieveErection(slave)) {
-							r.push(`'dick girl slut.'`);
+							r.push(`'阴茎女孩妓女。'`);
 						} else if (slave.dick > 0) {
-							r.push(`'limp dick slut.'`);
+							r.push(`'软弱阴茎妓女。'`);
 						} else if (slave.pregKnown === 1 && slave.bellyPreg >= 100) {
-							r.push(`'pregnant cow.'`);
+							r.push(`'怀孕的母牛。'`);
 						} else if (slave.physicalAge > 35) {
 							r.push(`'horny old bitch.'`);
 						} else {
-							r.push(`'sex slave.'`);
+							r.push(`'性奴隶。'`);
 						}
 						break;
 					case "scenes":
 						r.push(`${His}的腹部纹有淫秽场景。它以描绘`);
 						if (slave.dick !== 0) {
 							if (slave.balls !== 0) {
-								r.push(`对 shemale 的肛交。`);
+								r.push(`对跨性别者的肛交。`);
 							} else {
-								r.push(`对 gelding 的肛交。`);
+								r.push(`对 骟马 的肛交。`);
 							}
 						} else if (slave.vagina === -1) {
-							r.push(`sodomy of a null.`);
+							r.push(`对空值的 sodomize。`);
 						} else {
 							r.push(`loving intercourse.`);
 						}
@@ -716,11 +716,11 @@ App.Desc.tattoo = function(slave, surface) {
 						} else if (slave.dick > 0) {
 							r.push(`'Limp dick slave`);
 						} else if (slave.counter.births > 5) {
-							r.push(`'Breeder slave`);
+							r.push(`'繁殖奴隶`);
 						} else if (slave.actualAge > 35) {
 							r.push(`'MILF slave`);
 						} else {
-							r.push(`'Sex slave`);
+							r.push(`'性奴隶`);
 						}
 						r.push(`的${getWrittenTitle(slave)} ${V.PC.slaveName}。'`);
 						break;
@@ -761,7 +761,7 @@ App.Desc.tattoo = function(slave, surface) {
 							r.push(`${His} 鸡鸡上写着「娇小妓女」。`);
 							break;
 						case "rude words":
-							r.push(`${His} 鸡读作 'Bitchstick。'`);
+							r.push(`${His}鸡读作 ' 老母鸡的阴茎 。'`);
 							break;
 						case "degradation":
 							if (slave.anus === 0) {
@@ -787,7 +787,7 @@ App.Desc.tattoo = function(slave, surface) {
 							break;
 						case "paternalist":
 							if (slave.anus === 0) {
-								r.push(`${His}的阴茎上写着'Still an Ass Virgin.'`);
+								r.push(`${His}的阴茎上写着'仍然是处男。'`);
 							} else {
 								r.push(`${His}的鸡巴上写着『被抚摸时会射精』。`);
 							}
@@ -824,9 +824,9 @@ App.Desc.tattoo = function(slave, surface) {
 						break;
 					case "advertisements":
 						if (slave.vagina > -1) {
-							r.push(`${He}在${his}的肛门周围纹有一圈文字，写着‘Second Pussy.’`);
+							r.push(`${He}在${his}的肛门周围纹有一圈文字，写着‘第二只 阴部.’`);
 						} else {
-							r.push(`${He}在${his}的肛门周围纹有一圈文字，写着‘Spit First.’`);
+							r.push(`${He}在${his}的肛门周围纹有一圈文字，写着‘先吐出来。’`);
 						}
 						break;
 					case "rude words":
@@ -894,7 +894,7 @@ App.Desc.tattoo = function(slave, surface) {
 							r.push(`${His}的大腿被用作简单的广告位，宣传${V.arcologies[0].name}以及你的商业事业。`);
 							break;
 						case "rude words":
-							r.push(`${His} 的左大腿写着 '${SlaveTitle(slave)}'，右大腿写着 'slut.'。`);
+							r.push(`${His} 的左大腿写着 '${SlaveTitle(slave)}'，右大腿写着 '妓女。'`);
 							break;
 						case "degradation":
 							if (slave.vagina < 0) {

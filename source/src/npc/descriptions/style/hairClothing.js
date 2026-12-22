@@ -609,7 +609,7 @@ App.Desc.hairClothing = function(slave) {
 								r.push(`侧分。`);
 								break;
 							case "slutty business attire":
-								r.push(`中分。`);
+								r.push(`从中分开。`);
 								break;
 							case "battledress":
 							case "a military uniform":
@@ -1620,7 +1620,7 @@ App.Desc.hairClothing = function(slave) {
 								r.push(`被金线缠成两条短尾。`);
 								break;
 							case "a fallen nuns habit":
-								r.push(`不虔诚地从${his}的surplice中伸出短小、下流的尾巴`);
+								r.push(`不虔诚地从${his}的白法衣中伸出短小、下流的尾巴`);
 								break;
 							case "a chattel habit":
 								r.push(`扎成几个短马尾，被${his}兜帽遮住。`);
@@ -3569,7 +3569,7 @@ App.Desc.hairClothing = function(slave) {
 								r.push(`侧分。`);
 								break;
 							case "slutty business attire":
-								r.push(`中分。`);
+								r.push(`从中分开。`);
 								break;
 							case "battledress":
 							case "a military uniform":
@@ -3652,7 +3652,7 @@ App.Desc.hairClothing = function(slave) {
 										r.push(`leg.`);
 									}
 								} else {
-									r.push(`past ${his} torso.`);
+									r.push(`过去 ${his}躯干。`);
 								}
 								break;
 							case "a huipil":
@@ -7340,7 +7340,7 @@ App.Desc.hairClothing = function(slave) {
 								r.push(`被剃向一侧，华丽地垂落在一侧，并用几个心形发夹挡在${his}脸外。`);
 								break;
 							default:
-								r.push(`一侧被剃成一个长长的 undercut，垂落到 ${his} 的乳房下方。`);
+								r.push(`一侧被剃成一个长长的 铲青，垂落到${his} 的乳房下方。`);
 						}
 					} else if (slave.hLength > 30) {
 						switch (slave.clothes) {
@@ -8491,7 +8491,7 @@ App.Desc.hairClothing = function(slave) {
 							case "a halter top dress":
 							case "a ball gown":
 							case "an evening dress":
-								r.push(`缠绕成大圈， resting atop ${his} 胸部。`);
+								r.push(`缠绕成大圈，搭在……上${his} 胸部。`);
 								break;
 							case "slutty business attire":
 								r.push(`盘成大发卷，饰有俗艳的金色饰球。`);

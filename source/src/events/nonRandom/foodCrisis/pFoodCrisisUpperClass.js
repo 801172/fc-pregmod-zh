@@ -8,10 +8,10 @@ App.Events.pFoodCrisisUpperClass = class pFoodCrisisUpperClass extends App.Event
 	}
 
 	execute(node) {
-		const discount = V.PC.skill.trading >= 50 && ["capitalist", "entrepreneur", "business kid"].includes(V.PC.career) || V.PC.skill.trading >= 100;
+		const discount = V.PC.skill.trading >= 50 && ["capitalist", "entrepreneur", "商业少年"].includes(V.PC.career) || V.PC.skill.trading >= 100;
 		const price = discount ? 7500 : 10000;
 
-		App.Events.addParagraph(node, [`自从你上次就配给问题与公民会面以来，又过去了几个星期，而情况自那以后只会进一步恶化。${V.arcologies[0].name}的富裕公民迟早会在某天下午来找你。虽然到目前为止，买得起食物对他们来说还不算太难，但他们看得出不祥之兆，知道粮食价格早晚会高到连他们也不得不乞求施舍。`]);
+		App.Events.addParagraph(node, [`自从你上次就配给问题与公民会面以来，又过去了几个星期，而情况自那以后只会进一步恶化。 ${V.arcologies[0].name}的富裕公民迟早会在某天下午来找你。虽然到目前为止，买得起食物对他们来说还不算太难，但他们早已看透了那股令人作呕的腐败气息，清楚地知道粮食价格早晚会高到连他们也不得不跪在地上，用沾满体液的双手乞求施舍，甚至被剥光衣服，任由那些饥肠辘辘的穷人用唾沫和污秽覆盖全身，羞辱他们曾经的特权与骄傲。`]);
 		App.Events.addParagraph(node, [`看到你自接管生态建筑以来取得的进展，他们认定最好的办法是向你提出一个提议。他们允许你完全控制 ${V.arcologies[0].name} 的粮食供应，作为回报，你要让他们吃饱。<span class="bold">这是一个独特的机会。</span>如果你拒绝他们的提议，你的生态建筑中的居民会另寻生存之道。`]);
 
 		App.Events.addResponses(node, [

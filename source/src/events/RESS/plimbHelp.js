@@ -24,7 +24,7 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 		} = getPronouns(eventSlave);
 		const {title: Master} = getEnunciation(eventSlave);
 		const belly = bellyAdjective(eventSlave);
-		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		let artDiv = document.createElement("div");
 		if (V.seeImages === 1) {
@@ -59,9 +59,9 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 		}
 		r.push(`${eventSlave.slaveName} 被留下，成为一个无助的，`);
 		if (eventSlave.bellyImplant >= 100000) {
-			r.push(`limbless, ${belly} womb.`);
+			r.push(`无肢的，${belly}的子宫。`);
 		} else if (eventSlave.bellyFluid >= 100000) {
-			r.push(`limbless, ${belly} balloon.`);
+			r.push(`无肢的，${belly}的气球。`);
 		} else if (eventSlave.bellyPreg >= 10000) {
 			r.push(`无肢，严重怀孕的躯干。`);
 		} else if (eventSlave.bellyImplant >= 10000) {
@@ -71,7 +71,7 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 		} else if (eventSlave.weight >= 130) {
 			r.push(`一堆无肢的肥肉。`);
 		} else {
-			r.push(`limbless torso.`);
+			r.push(`无四肢的躯干。`);
 		}
 
 		App.Events.addParagraph(node, r);
@@ -152,9 +152,9 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 			}
 			r.push(`尽管${his}没有肢体，仍在床单上。当附件的闪亮两半`);
 			if (V.showInches === 2) {
-				r.push(`half an inch`);
+				r.push(`半英寸`);
 			} else {
-				r.push(`a few millimeters`);
+				r.push(`几毫米`);
 			}
 			r.push(`分开时，磁力密封接管并将它们拉至完美对齐。出于纯粹的习惯，${he} 逐一启动手臂上所有对应的肌群，测试其功能。`);
 			App.Events.addParagraph(frag, r);
@@ -170,7 +170,7 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 				r.push(`${He}用${his}的一只手快速比划出一个礼貌的请求。${He}请求你也把${his}其余的肢体接上。`);
 			} else {
 				r.push(Spoken(eventSlave, `"${Master}，你能帮我把剩下的那些也装上吗？"`));
-				r.push(`${he} asks politely.`);
+				r.push(`${he} 礼貌地询问。`);
 			}
 			r.push(`当 ${he} 询问时，一丝短暂的紧张掠过 ${his} ${eventSlave.faceShape} 的脸庞，但当你点头并拿起 ${his} 的另一只手臂时，那紧张便化为 <span class="trust inc">信赖的喜悦</span>。${He} 在每条义肢装上时都会测试一番，然后站起身跪好，给了你一个拥抱，以此测试所有义肢。`);
 			eventSlave.trust += 4;
@@ -184,7 +184,7 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 			r = [];
 			r.push(`你决定和这个暂时无助的奴隶找点乐子。你`);
 			if (eventSlave.ID === V.BodyguardID) {
-				r.push(`get out of bed`);
+				r.push(`起床`);
 			} else {
 				r.push(`前往 ${he} 等待帮助的地方`);
 			}
@@ -198,11 +198,11 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 			if (canSee(eventSlave)) {
 				r.push(`sees`);
 			} else {
-				r.push(`figures out`);
+				r.push(`弄清楚`);
 			}
 			r.push(`你正在做什么，${he}转过${his}的头，给了你的`);
 			if (V.PC.boobs >= 300) {
-				r.push(`breast on that side`);
+				r.push(`那一侧的乳房`);
 			} else {
 				r.push(`chest`);
 			}
@@ -228,7 +228,7 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 					r.push(`滑入 ${him} 并开始与 ${him} 交配`);
 					r.push(VCheck.Vaginal(eventSlave, 1));
 				} else {
-					r.push(`向上推 ${his} 臀部并开始 fucking ${him}。`);
+					r.push(`向上推 ${his} 臀部并开始插进去 ${him}。`);
 					r.push(VCheck.Anal(eventSlave, 1));
 				}
 			} else {
@@ -262,7 +262,7 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 			r = [];
 			r.push(`你决定和这个暂时无助的奴隶找点乐子。你`);
 			if (eventSlave.ID === V.BodyguardID) {
-				r.push(`get out of bed`);
+				r.push(`起床`);
 			} else {
 				r.push(`前往 ${he} 等待帮助的地方`);
 			}
@@ -270,7 +270,7 @@ App.Events.RESSPLimbHelp = class RESSPLimbHelp extends App.Events.BaseEvent {
 			if (canSee(eventSlave)) {
 				r.push(`sees`);
 			} else {
-				r.push(`figures out`);
+				r.push(`弄清楚`);
 			}
 			r.push(`你在做什么，${he}`);
 			if (canSee(eventSlave)) {

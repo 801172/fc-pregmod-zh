@@ -37,19 +37,19 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 		let t = [];
 		t.push(`你在忙碌的日程中挤出一点时间，就像你总是努力去做的那样，放松并享受让`);
 		t.push(contextualIntro(V.PC, concubine, true));
-		t.push(`do what ${he} does best.`);
+		t.push(`做${he}最擅长的事。`);
 		const receptacle = concubine.toyHole === "all her holes" || concubine.toyHole === "dick" ? "mouth" : concubine.toyHole;
-		t.push(`Just after you come ${concubine.toyHole === "boobs" ? `on ${his} chest` : `in ${his} ${receptacle}`}, ${V.assistant.name} lets you know that you and ${V.arcologies[0].name} 在老世界社交媒体上成为热门话题。`);
+		t.push(`就在你刚结束时 ${concubine.toyHole === "boobs" ? `on ${his} chest` : `in ${his} ${receptacle}`}, ${V.assistant.name}告诉你你和 ${V.arcologies[0].name} 在老世界社交媒体上成为热门话题。`);
 		const rel = relativeTerm(V.PC, concubine);
-		t.push(`上周有一段视频记录下你与 ${concubine.slaveName} 在你参加的一场重大活动上，如今附近旧世界国家的许多公民对你年轻貌美的妾室大为不满，尤其是在他们得知 ${he} is a ${girl} of just ${num(concubine.actualAge, true)}${rel ? `, and your ${rel} to boot.` : `.`}`);
+		t.push(`上周有一段视频记录下你与 ${concubine.slaveName} 在你参加的一场重大活动上，如今附近旧世界国家的许多公民对你年轻貌美的妾室大为不满，尤其是在他们得知 ${he} 是 ${girl} 的 ${num(concubine.actualAge, true)} ${rel ? `, and your ${rel} to boot.` : `.`}`);
 		App.Events.addParagraph(node, t);
 
 		t = [];
-		t.push(`Given the amount and variety of degeneracy found throughout the Free Cities, you find it odd that this has generated so much controversy, but maybe the average old world citizen just doesn't know as much about Free Cities culture as you thought. Scrolling through the commentary, you find a mix of reactions, ranging from outrage and revulsion to sheer envy.`);
+		t.push(`考虑到整个自由城市随处可见的堕落行为数量之多、种类之繁，你觉得这件事竟会引起如此大的争议颇为奇怪，但也许旧世界的普通公民对自由城市文化的了解并不像你以为的那么多。翻阅评论，你看到各种反应，从愤怒与厌恶到纯粹的嫉妒都有。`);
 		App.Events.addParagraph(node, t);
 
 		t = [];
-		t.push(`而 ${V.assistant.name} 对引起过多关注表示了一些担忧, ${concubine.slaveName} has a different opinion.`);
+		t.push(`而 ${V.assistant.name} 对引起过多关注表示了一些担忧，${concubine.slaveName} 有不同的看法。`);
 		t.push(Spoken(concubine, `"何不借此机会, ${Master}? 也许如果更多人像我们这样看待事情，他们就不会因此憎恨我们了！"`));
 		App.Events.addParagraph(node, t);
 
@@ -57,7 +57,7 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 
 		const haveSmilingMan = V.secExpEnabled && V.SecExp && V.SecExp.smilingMan.progress === 10;
 		App.Events.addResponses(node, [
-			new App.Events.Result("Ignore the controversy... What can they do about it anyway?", ignore),
+			new App.Events.Result("无视争议……他们又能怎样？", ignore),
 			new App.Events.Result("联系旧世界的脱口秀节目并预约采访", interview),
 			V.PC.skill.hacking >= 40 || haveSmilingMan ? new App.Events.Result("入侵社交媒体舆论，使其偏向你的观点", hack) : new App.Events.Result(),
 			V.PC.skill.hacking >= 60 || haveSmilingMan ? new App.Events.Result("撤下视频，让舆论噤声", silence) : new App.Events.Result()
@@ -67,14 +67,14 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 		function ignore() {
 			let frag = document.createDocumentFragment();
 			t = [];
-			t.push(`Your days of caring what the Old World has to say are long over. You tell both ${V.assistant.name} and ${concubine.slaveName} 无视这些纷扰，继续做他们原先在做的事，而你伸手去逗弄 ${concubine.slaveName}'s pretty ${num(concubine.actualAge)}-year-old ${concubine.toyHole === "all her holes" ? "body" : concubine.toyHole}.`);
+			t.push(`你早已不再在意旧世界的人怎么看。你告诉 ${V.assistant.name} 和 ${concubine.slaveName} 忽略这些纷扰，继续做他们原先在做的事，而你伸手去逗弄 ${concubine.slaveName} 的漂亮 ${num(concubine.actualAge)} 岁的 ${concubine.toyHole === "all her holes" ? "body" : concubine.toyHole}。`);
 			App.Events.addParagraph(frag, t);
 
-			// doesn't matter, huh? let's see about that...
+			// doesn'管用， huh？让's see about that...
 			const matureArc = arcologyGoesMature();
 			if (matureArc) {
 				t = [];
-				t.push(`在接下来的一周里，外界的争议风暴最终促使 ${matureArc.name}, your neighbor to the ${matureArc.direction}, to release an interview in which they carefully clarify that they, at least, prefer older slaves. They have <span class="yellow">adopted Maturity Preferentialism.</span>`);
+				t.push(`在接下来的一周里，外界的争议风暴最终促使 ${matureArc.name}, 你的邻居在 ${matureArc.direction}, to release an interview in which they carefully clarify that they, at least, prefer older slaves. They have <span class="yellow">采用成熟优先主义.</span>`);
 				App.Events.addParagraph(frag, t);
 			}
 			return frag;
@@ -83,7 +83,7 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 		/** @returns {FC.ArcologyState} */
 		function arcologyGoesMature() {
 			const vulnerableArcologies = V.arcologies.filter((arc) => arc.direction !== 0 && arc.government !== "your agent" && arc.government !== "your trustees" && arc.rival !== 1);
-			let arcology = vulnerableArcologies.find((arc) => FutureSocieties.isActive('FSYouthPreferentialist', arc)); // if there's a YP arcology, we'll replace it with MP for maximum effect
+			let arcology = vulnerableArcologies.find((arc) => FutureSocieties.isActive('FSYouthPreferentialist', arc)); // if there's 一个 YP 高层建筑，我们'll replace it with MP for maximum effect
 			if (!arcology) {
 				arcology = vulnerableArcologies.find((arc) => FutureSocieties.activeCount(arc) < V.FSCreditCount); // adopt another FS prematurely...hopefully doesn't cause problems
 			}
@@ -106,7 +106,7 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 			App.Events.addParagraph(frag, t);
 
 			t = [];
-			t.push(`采访以远程方式进行，并现场直播; you and ${concubine.slaveName} 舒适地坐在你办公室的沙发上，一只手搂着 ${his} shoulders. The host, a petite blonde woman in a professional feminine-cut suit, begins by introducing you both and playing the video clip that's received so much attention.`);
+			t.push(`采访以远程方式进行，并现场直播; you and ${concubine.slaveName} 舒适地坐在你办公室的沙发上，一只手搂着 ${his}肩膀。主办方是一位穿着剪裁专业的女性西装的娇小金发女性，她首先向你们两人介绍，并播放了这段已经引起广泛关注的视频片段。`);
 			App.Events.addParagraph(frag, t);
 
 			t = [];
@@ -114,34 +114,34 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 			if (concubine.porn.feed) {
 				t.push(`"And that'这只是开始。我'我被告知，我们的制片人在暗网上看到了一些内容更为露骨的、以你们两人为主角的视频。"`);
 				if (concubine.porn.fameType === "underage") {
-					t.push(`You begin to wonder whether ${concubine.slaveName}'在自由之城因未成年色情作品而闻名，这恐怕会让这次采访更加困难。`);
+					t.push(`你开始怀疑 ${concubine.slaveName}'在自由之城因未成年色情作品而闻名，这恐怕会让这次采访更加困难。`);
 				}
 			} else {
-				t.push(`"Now, I can see why some people might be concerned about that. That kiss looks anything but chaste!"`);
+				t.push(`“现在，我明白为什么有些人对此感到担忧了。那个吻看起来一点也不纯洁！”，`);
 			}
 			App.Events.addParagraph(frag, t);
 
 			t = [];
-			t.push(`${capFirstChar(concubine.slaveName)} smiles prettily,`);
+			t.push(`${capFirstChar(concubine.slaveName)} 微笑着，`);
 			if (concubine.face > 40) {
-				t.push(`captivating the audience with ${his}`);
+				t.push(`用 ${his} 迷住了观众`);
 				switch (concubine.faceShape) {
 					case "cute":
-						t.push("extraordinarily cute");
+						t.push("格外可爱");
 						break;
 					case "normal":
-						t.push("cute, young");
+						t.push("可爱，年轻");
 						break;
 					case "masculine":
-						t.push("young, handsome");
+						t.push("年轻，英俊");
 						break;
 					default:
-						t.push(`young, ${concubine.faceShape}`);
+						t.push(`年轻， ${concubine.faceShape}`);
 				}
 				t.push(`face,`);
 				interviewPoints++;
 			}
-			t.push(`giggles briefly, and then pulls ${himself} 坐到你的腿上热烈地吻你，然后回到 ${his} 坐在你旁边的沙发上。`);
+			t.push(`咯咯笑了一下，然后拉住 ${himself} 坐到你的腿上热烈地吻你，然后回到 ${his} 坐在你旁边的沙发上。`);
 			App.Events.addParagraph(frag, t);
 
 			t = [];
@@ -150,7 +150,7 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 
 			const puberty = concubine.genes === "XX" ? !!concubine.pubertyXX : !!concubine.pubertyXY;
 			App.Events.addResponses(frag, [
-				new App.Events.Result(`We have a special relationship`, specialRelationship),
+				new App.Events.Result(`我们关系特殊`, specialRelationship),
 				new App.Events.Result(`奴隶应始终关注其${getWrittenTitle(concubine)}的幸福，无论年龄大小`, slavesDuty),
 				puberty ? new App.Events.Result(`与青少年发生性关系很常见，历史上一直如此`, ephebophile) : new App.Events.Result(),
 				new App.Events.Result(`我们鼓励每个人探索自己的性取向，甚至包括孩子`, pedophile)
@@ -163,16 +163,16 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 				let frag2 = document.createDocumentFragment();
 
 				t = [];
-				t.push(`"We have a special relationship," you reply.`);
+				t.push(`“我们有特殊的关系，”你回答道。`);
 				App.Events.addParagraph(frag2, t);
 
 				// let's see if she backs you up on that...
 				t = [];
 				switch (concubine.relationship) {
 					case -3: { // married
-						t.push(`${concubine.slaveName} shows the camera ${his} wedding ring.`);
-						t.push(Spoken(concubine, `"We're married! 而且相当乐意，谢谢！"`));
-						t.push(`${He} 飞快地在你脸颊上吻了一下，然后你 (and the camera) can see the <span class="trust inc">trust</span> and <span class="devotion inc">devotion</span>`);
+						t.push(`${concubine.slaveName}向镜头展示${his}结婚戒指。`);
+						t.push(Spoken(concubine, `"我们结婚了！而且相当乐意，谢谢！"`));
+						t.push(`${He}飞快地在你脸颊上吻了一下，然后你 (and the camera) can see the <span class="trust inc">信任</span> and <span class="devotion inc">忠诚</span>`);
 						if (canSee(concubine)) {
 							t.push(`in ${his} 目光。`);
 						} else {
@@ -185,20 +185,20 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 					}
 					case -2: { // bonded
 						t.push(`${concubine.slaveName} rests ${his} 轻轻地把头靠在你肩上。`);
-						t.push(Spoken(concubine, `"I love my ${Master} so much!"`));
-						t.push(`${he} ${say}s <span class="trust inc">proudly.</span>`);
+						t.push(Spoken(concubine, `“我非常爱我的 ${Master}！”`));
+						t.push(`${he} ${say}s <span class="trust inc">自豪地.</span>`);
 						interviewPoints++;
 						concubine.trust += 2;
 						break;
 					}
 					default: {
-						t.push(`${concubine.slaveName} looks momentarily confused.`);
+						t.push(`${concubine.slaveName} 看起来一时之间有些困惑。`);
 						if (concubine.intelligence + concubine.intelligenceImplant > 50) {
-							t.push(`${He} 迅速恢复过来，对着镜头微笑并拥抱你，但你和采访者都知道那 <span class="devotion dec">wasn't what ${he} expected,</span> and that ${he}'ll expect <span class="trust dec">repercussions</span> from you later.`);
+							t.push(`${He} 迅速恢复过来，对着镜头微笑并拥抱你，但你和采访者都知道那 <span class="devotion dec">wasn't what ${he}预期，</span>和那${he}'ll expect <span class="trust dec">后果</span> from you later.`);
 							concubine.devotion--;
 							concubine.trust--;
 						} else {
-							t.push(`"We do?", ${he} asks cautiously. You give a noncommittal reply for the camera, but you know it <span class="devotion dec">didn't go over well,</span> either with the audience or with ${concubine.slaveName}.`);
+							t.push(`"We do?", ${he}小心翼翼地问道。你对着镜头给出了一个模棱两可的回答，但你知道它<span class="devotion dec">并不好,</span>无论是对观众还是对${concubine.slaveName}.`);
 							interviewPoints--;
 							concubine.devotion -= 5;
 						}
@@ -216,14 +216,14 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 				let frag2 = document.createDocumentFragment();
 
 				t = [];
-				t.push(`"奴隶应始终以${properMaster()}的幸福为重，不论年龄，" you reply.`);
+				t.push(`"奴隶应始终以${properMaster()}以"的幸福为重，不论年龄，" you reply.`);
 				App.Events.addParagraph(frag2, t);
 
 				// remember your audience...this is NOT the answer the old world wants to hear!
 				interviewPoints--;
 
 				t = [];
-				t.push(`The interviewer looks taken aback momentarily; she didn'没想到对那个问题会得到如此直接的回答。这'不会让你讨得旧世界道德卫道士们的欢心。`);
+				t.push(`The interviewer looks taken aback momentarily; she'没想到对那个问题会得到如此直接的回答。这'不会让你讨得旧世界道德卫道士们的欢心。`);
 				App.Events.addParagraph(frag2, t);
 
 				// let's see if your concubine is fast enough and motivated enough to make up the difference (or make it worse)
@@ -238,11 +238,11 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 						t = [];
 						t.push(`${capFirstChar(concubine.slaveName)} <span class="devotion dec">bristles visibly</span> at your mention of slaves' duty; you've had many conversations with ${him} 关于奴隶制度，而你知道 ${he}'s an idealistic ${girl} who strongly opposes it.`);
 						if (concubine.trust > 50) { // doesn't expect to be punished
-							t.push(`But the audience doesn't, until ${he} speaks up:`);
+							t.push(`但观众并没有，直到 ${he} 开口说话：`);
 							t.push(Spoken(concubine, `"我服侍${Master}是因为我爱他，但不是每个人都这么幸运。这就是自由城邦奴隶制的现实。"`));
 							concubine.devotion--; // even subtle venting helps
 						} else {
-							t.push(`${He}'已被驯服得很好，并让${his}闭着嘴，但观众能感觉到${he}'s <span class="devotion dec">disturbed and angry.</span>`);
+							t.push(`${He}已被驯服得很好，并让${his}闭嘴，但观众能感觉到${he}的<span class="devotion dec">感到不安和愤怒。</span>`);
 							concubine.devotion -= 5;
 						}
 						App.Events.addParagraph(frag2, t);
@@ -263,10 +263,10 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 				t.push(`"与青少年发生性关系很常见，历来如此，" 你回答说，并开始详细解释：现代对与青少年发生性关系的厌恶是一种历史性的反常现象，即使在现代，受过训练的心理学家也并未把对青少年的性吸引视为异常。`);
 				// don't try this line of reasoning with NCS youthening, obviously...
 				if (concubine.visualAge >= 13) {
-					t.push(`你还指出，青少年的身体特征，比如 ${concubine.slaveName} 实际上与成年人的非常相似，并将其 "age of consent" 说成一种武断的社会建构，而自由城市截然不同的社会并未选择保留它。`);
+					t.push(`你还指出，青少年的身体特征，比如${concubine.slaveName}实际上与成年人的非常相似，并将"age of consent"说成一种武断的社会建构，而自由城市截然不同的社会并未选择保留它。`);
 					interviewPoints++;
 				} else {
-					t.push(`然而，你试图说明青少年与成年人在身体上十分相似的努力却落了空，因为 ${concubine.slaveName}'s extremely youthful appearance; there's no way ${he} 甚至根本不可能被当成年轻的成年人。`);
+					t.push(`然而，你试图说明青少年与成年人在身体上十分相似的努力却落了空，因为${concubine.slaveName}的外表极其年轻；没有可能${he}甚至根本不可能被当成年轻的成年人。`);
 					interviewPoints--;
 				}
 				App.Events.addParagraph(frag2, t);
@@ -281,7 +281,7 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 				let frag2 = document.createDocumentFragment();
 
 				t = [];
-				t.push(`"我们鼓励每个人探索自己的性取向，甚至包括孩子," 你回答道，接着解释说，与无性欲截然不同的是，像 ${concubine.slaveName} are naturally curious about their bodies and sex. Although you do your best to explain having sex with the underaged in your arcology as an educational exercise, you can tell that the interviewer remains skeptical. It seems the old world just isn't ready for interactive sex ed.`);
+				t.push(`"我们鼓励每个人探索自己的性取向，甚至包括孩子，" 你回答道，接着解释说，与无性欲截然不同的是，像 ${concubine.slaveName}对身体和性自然充满好奇。虽然你尽你所能地在你的弧形城市中解释与未成年人发生性关系作为一种教育练习，但你可以看出采访者仍然持怀疑态度。看来旧世界似乎还没准备好接受互动式的性教育。`);
 				App.Events.addParagraph(frag2, t);
 
 				// remember your audience...this is NOT the answer the old world wants to hear!
@@ -312,7 +312,7 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 					App.Events.addParagraph(frag2, t);
 					repX(100, "event");
 				} else { // interviewPoints < 0
-					t.push(`Unfortunately, your performance on the old-world talk show has just riled up the moralizers even more, and has put other Free Cities on their back foot as they struggle to explain away your controversy. You find yourself getting fewer invitations to attend events as you <span class="reputation dec">lose the respect</span> of your peers.`);
+					t.push(`不幸的是，你在旧世界脱口秀上的表现只是让那些卫道士更加愤怒，也让其他自由城市陷入被动，它们正竭力为你的争议辩解。你发现自己收到的活动邀请越来越少，因为你<span class="reputation dec">失去了同侪的尊重</span>。`);
 					App.Events.addParagraph(frag2, t);
 					repX(forceNeg(500), "event");
 
@@ -330,15 +330,15 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 		function hack() {
 			t = [];
 			if (V.PC.skill.hacking >= 80) {
-				t.push(`You know the old adage about nothing ever really being gone from the internet, so you decide to take the smarter approach and, through a series of sock puppets and social engineering, push the conversation away from outrage and toward envy. The resulting influx of trade and migration to the Free Cities <span class="green">increases your prosperity.</span>`);
+				t.push(`你知道那句老话：互联网上没有什么东西会真正消失。所以你决定采取更聪明的办法，通过一系列马甲账号和社交工程，把话题从愤怒引向羡慕。随之而来的贸易与移民潮涌入自由城市，<span class="green">提高了你的繁荣度。</span>`);
 				V.eventResults.youngConcubine = 2; // record persuasive success in case we want to use it in the future
 				V.arcologies[0].prosperity += 2;
 			} else if (haveSmilingMan) {
-				t.push(`Although you know your hacking expertise isn't up to the job, you know someone who can accomplish the impossible. The Smiling Man, through a series of sock puppets, selective moderation, and social engineering, guides the conversation towards more envy and less outrage. The resulting influx of trade and migration to the Free Cities <span class="green">increases your prosperity.</span>`);
+				t.push(`虽然你知道自己的黑客技术不足以胜任，但你认识一个能完成不可能之事的人。微笑男通过一系列马甲账号、选择性删帖和社交工程，引导舆论转向更多羡慕、更少愤怒。随之而来的贸易与移民潮涌入自由城市，<span class="green">提高了你的繁荣度。</span>`);
 				V.eventResults.youngConcubine = 2; // record persuasive success in case we want to use it in the future
 				V.arcologies[0].prosperity += 2;
 			} else {
-				t.push(`You know the old adage about nothing ever really being gone from the internet, so you decide to take the smarter and more subtle approach. Alas, your hamfisted attempts to shape the conversation through hacking and sockpuppets result in <span class="reputation dec">significant backlash</span> 来自自由城市内部的，以及来自旧世界的死亡威胁。`);
+				t.push(`你知道那句老话，互联网上从来没有什么东西真的会消失，所以你决定采取更聪明和更微妙的方式。唉，你笨拙地试图通过黑客攻击和傀儡账号来引导对话，结果导致 <span class="reputation dec">significant backlash</span> 来自自由城市内部的，以及来自旧世界的死亡威胁。`);
 				repX(forceNeg(1000), "event");
 			}
 			return t;
@@ -348,11 +348,11 @@ App.Events.PEUnderageConcubine = class PEUnderageConcubine extends App.Events.Ba
 		function silence() {
 			t = [];
 			if (V.PC.skill.hacking >= 100) {
-				t.push(`Although it's commonly considered impossible to take anything off the internet, you have just about enough skill and experience to make it happen. Through a relentless series of AI-assisted attacks and breaches, you ensure that the conversation, and the videos, fade from public consciousness in the old world. You leave some search-and-destroy programs running just in case you want to appear in public with ${concubine.slaveName} again.`);
+				t.push(`尽管人们普遍认为从互联网上删除任何东西都是不可能的，但你恰好拥有足够的技巧和经验让它成真。通过一连串无休止的AI辅助攻击和入侵，你确保这些讨论和视频从旧世界的公众意识中淡去。你还让一些搜索摧毁程序继续运行，以防你想再次与${concubine.slaveName}公开露面。`);
 			} else if (haveSmilingMan) {
-				t.push(`Although you know your hacking expertise isn't up to the job, you know someone who can accomplish the impossible and make things disappear from the internet. The Smiling Man strikes again, and within hours, the video is gone and the conversations are quiet. And with the Smiling Man watching your back, you can continue taking ${concubine.slaveName} anywhere you want.`);
+				t.push(`虽然你知道自己的黑客技术不足以胜任，但你认识一个能完成不可能之事、让东西从互联网上消失的人。微笑男再次出手，几小时之内，视频消失了，讨论也平息了。有微笑男替你撑腰，你可以继续带${concubine.slaveName}去任何地方。`);
 			} else {
-				t.push(`You know the old adage about nothing ever really being gone from the internet, and despite your best attempts, it seems to be true. The video and associated conversations keep resurfacing, and your hamfisted attempts to shut it down <span class="reputation dec">cause backlash</span> 来自自由城市内部的，以及来自旧世界的死亡威胁。`);
+				t.push(`你知道那句老话，互联网上从来没有什么东西真的会消失，尽管你尽了最大努力，似乎确实如此。视频及相关对话不断重新出现，而你笨拙地试图关闭它 <span class="reputation dec">cause backlash</span> 来自自由城市内部的，以及来自旧世界的死亡威胁。`);
 				repX(forceNeg(1000), "event");
 			}
 			return t;

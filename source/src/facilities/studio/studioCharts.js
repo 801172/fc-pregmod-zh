@@ -7,12 +7,12 @@ App.Porn.makeFameProgressChart = function(slave) {
 	const fameVal = slave.porn.prestige > 0 ? slave.porn.fame[genre.fameVar] : slave.porn.viewerCount;
 
 	if (slave.porn.prestige === 3) {
-		container.append("Worldwide fame reached.");
+		container.append("世界范围的名气达到了。");
 	} else {
 		if (slave.porn.prestige === 0) {
-			container.append(App.UI.DOM.makeElement("div", `Fame progress (total viewership):`));
+			container.append(App.UI.DOM.makeElement("div", `名气进度（总观看量）：`));
 		} else {
-			container.append(App.UI.DOM.makeElement("div", `Fame progress (in ${genre.fameName} porn): `));
+			container.append(App.UI.DOM.makeElement("div", `名气进度（${genre.fameName}色情内容）：`));
 		}
 		// ranges
 		let bottomThreshold = 0;
@@ -101,7 +101,7 @@ App.Porn.makeFameProgressChart = function(slave) {
 App.Porn.makeViewershipChart = function(slave) {
 	const container = document.createElement("div");
 
-	const data = {name: "Total viewership", children: [], value:0};
+	const data = {name: "总观众数", children: [], value:0};
 	for (const type of Object.values(App.Porn.GenreType)) {
 		const child = {name: type, children: []};
 		for (const genre of App.Porn.getGenresByType(type)) {

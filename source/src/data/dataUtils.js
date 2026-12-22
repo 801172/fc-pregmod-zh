@@ -81,13 +81,13 @@ App.Utils.setExistentProperties = function(obj, props) {
  */
 App.Utils.overwriteWithDefaults = (obj, ...defaultObjs) => {
 	if (obj === undefined || obj == null) {
-		throw new Error(`overwriteWithDefaults() expects and object`);
+		throw new Error(`overwriteWithDefaults() 期望一个对象`);
 	}
 	/** @type {object[]} */
 	const defaults = [...defaultObjs];
 	for (const index in defaults) {
 		if (defaults[index] === undefined || defaults[index] == null) {
-			throw new Error(`overwriteWithDefaults() expects param in position ${Number(index) +2} to be an object`);
+			throw new Error(`overwriteWithDefaults() 要求位置 ${Number(index) +2} 的参数必须是对象`);
 		}
 	}
 	for (const defaultObj of defaults) {

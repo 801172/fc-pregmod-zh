@@ -66,9 +66,9 @@ App.Arcology.Cell.Manufacturing = class extends App.Arcology.Cell.BaseCell {
 			case "Sweatshops":
 				return App.Arcology.getCellLinkFromPath(path, this.type);
 			case "Barracks":
-				return App.UI.DOM.passageLink("Barracks", "Barracks");
+				return App.UI.DOM.passageLink("兵营", "Barracks");
 			case "Weapon Manufacturing":
-				return App.UI.DOM.passageLink("Weapons Manufacturing", "Weapons Manufacturing");
+				return App.UI.DOM.passageLink("武器制造", "Weapons Manufacturing");
 			default:
 				return App.UI.DOM.makeElement("span", `错误：无效类型：${this.type}`, ["error"]);
 		}
@@ -146,16 +146,16 @@ App.Arcology.Cell.Manufacturing = class extends App.Arcology.Cell.BaseCell {
 				App.UI.DOM.makeElement("div", `你总共能够亲自安置${num(popCap.value)}名低等奴隶。`));
 
 			if (V.menials + V.menialBioreactors + V.fuckdolls > 0) {
-				let r = "You own ";
+				let r = "你拥有 ";
 				let list = [];
 				if (V.menials > 0) {
-					list.push(numberWithPluralOne(V.menials, "menial slave"));
+					list.push(numberWithPluralOne(V.menials, "杂务奴隶"));
 				}
 				if (V.menialBioreactors > 0) {
-					list.push(numberWithPluralOne(V.menialBioreactors, "standard bioreactor"));
+					list.push(numberWithPluralOne(V.menialBioreactors, "标准生物反应堆"));
 				}
 				if (V.fuckdolls > 0) {
-					list.push(numberWithPluralOne(V.fuckdolls, "standard Fuckdoll"));
+					list.push(numberWithPluralOne(V.fuckdolls, "标准 fuckdoll"));
 				}
 
 				r += `${toSentence(list)}, `;
@@ -228,7 +228,7 @@ App.Arcology.Cell.Manufacturing = class extends App.Arcology.Cell.BaseCell {
 					() => {
 						App.Mods.SecExp.weapManu.Init();
 						thisCell.type = "Weapon Manufacturing";
-					}, cost, "Weapons Manufacturing", [`每周将提供收入`]
+					}, cost, "武器制造", [`每周将提供收入`]
 				));
 			}
 
@@ -281,6 +281,6 @@ App.Arcology.Cell.Manufacturing = class extends App.Arcology.Cell.BaseCell {
 	}
 
 	get className() {
-		return "App.Arcology.Cell.制造业";
+		return "App.Arcology.Cell.Manufacturing";
 	}
 };

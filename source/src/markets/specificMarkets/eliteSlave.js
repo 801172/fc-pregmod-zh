@@ -1,4 +1,4 @@
-App.Markets["Elite Slave"] = function() {
+App.Markets["精英奴隶"] = function() {
 	const el = new DocumentFragment();
 
 	el.append(`你检查是否有潜在的繁殖奴隶正在拍卖。`);
@@ -23,7 +23,7 @@ App.Markets["Elite Slave"] = function() {
 		if (FutureSocieties.isActive('FSSupremacist')) {
 			race = V.arcologies[0].FSSupremacistRace;
 		} else if (FutureSocieties.isActive('FSSubjugationist')) {
-			let races = ["amerindian", "asian", "asian", "asian", "asian", "asian", "asian", "black", "black", "indo-aryan", "indo-aryan", "latina", "latina", "latina", "malay", "malay", "middle eastern", "middle eastern", "mixed race", "pacific islander", "semitic", "semitic", "southern european", "southern european", "white", "white", "white", "white", "white", "white", "white", "white", "white"];
+			let races = ["amerindian", "asian", "asian", "asian", "asian", "asian", "asian", "black", "black", "indo-aryan", "indo-aryan", "latina", "latina", "latina", "malay", "malay", "中东", "中东", "混血", "太平洋岛民", "semitic", "semitic", "南欧", "南欧", "white", "white", "white", "white", "white", "white", "white", "white", "white"];
 			races.deleteAll(V.arcologies[0].FSSubjugationistRace);
 			race = races.random();
 		}
@@ -252,11 +252,11 @@ App.Markets["Elite Slave"] = function() {
 		slave.attrKnown = 1;
 		slave.fetishKnown = 1;
 		slave.behavioralQuirk = "confident";
-		slave.sexualQuirk = either("caring", "caring", "gagfuck queen", "perverted", "romantic", "romantic", "strugglefuck queen", "tease", "unflinching");
+		slave.sexualQuirk = either("caring", "caring", " gagfuck 皇后", "perverted", "romantic", "romantic", "挣扎 皇后", "tease", "unflinching");
 		slave.pubertyXX = 1;
 		slave.breedingMark = 1;
 
-		const complianceText = App.Desc.lawCompliance(slave, "Elite Slave");
+		const complianceText = App.Desc.lawCompliance(slave, "精英奴隶");
 		const cost = slaveCost(slave, false, true);
 
 		App.UI.DOM.appendNewElement("p", el, `赢得拍卖需要${cashFormat(cost)}。`);
@@ -266,7 +266,7 @@ App.Markets["Elite Slave"] = function() {
 				"p",
 				el,
 				App.UI.DOM.link(
-					`Place that bid`,
+					`出那个价`,
 					() => {
 						cashX(forceNeg(cost), "slaveTransfer", slave);
 						jQuery("#slave-markets").empty().append(App.UI.newSlaveIntro(slave));
@@ -277,7 +277,7 @@ App.Markets["Elite Slave"] = function() {
 			App.UI.DOM.appendNewElement("p", el, `你缺乏足够的资金来出价并赢得竞标。`, "note");
 		}
 
-		el.append(App.Desc.longSlave(slave, {market: "Elite Slave", marketText: complianceText}));
+		el.append(App.Desc.longSlave(slave, {market: "精英奴隶", marketText: complianceText}));
 	}
 	return el;
 };

@@ -21,7 +21,7 @@ App.Events.pessWorriedHeadgirl = class pessWorriedHeadgirl extends App.Events.Ba
 		App.Events.addParagraph(node, [
 			`你的女班长`,
 			App.UI.DOM.slaveDescriptionDialog(S.HeadGirl),
-			`${He}在一天结束时前来与你例行会面，却发现你的办公室空无一人。你正站在阳台上，从弧伞都市最高层那惊人的高度眺望夜色。${He}走到外面来找你，察觉到你的出神，便顺着你的目光望去。在远处、几乎快到地平线的位置，正上演着一场光影秀。在更和平的年代，它或许会被误认为烟花，但事实并非如此。`
+			`${He}在一天结束时前来与你例行会面，却发现你的办公室空无一人。你正赤裸着身体站在阳台上，从弧伞都市最高层那惊人的高度眺望夜色，双腿悬空，脚趾微微蜷缩，仿佛在感受着高空的寒风拂过脚底。${He}走到外面来找你，察觉到你赤裸的身躯和出神的神态，便顺着你的目光望去。在远处、几乎快到地平线的位置，正上演着一场光影秀，光束如蛇般扭曲，映照着你湿滑的肌肤，仿佛在诱惑着你。在更和平的年代，它或许会被误认为烟花，但事实并非如此，那是一场令人战栗的视觉盛宴，如同无数双眼睛在黑暗中凝视着你，令你无法移开目光。`
 		]);
 		App.Events.addParagraph(node, [
 			`当你们两人站在那里观望时，一串串红灯开始向天空划出线条。从它们笨拙的射击弧线来看，这些炮是手动瞄准的，而且毫无效果。它们的目标来了又去，在这个距离上既看不见也听不见，唯一能证明其经过的，是目标区域闪过的一道亮光，随后是一声低沉的闷响，过了很久才传到你们这里。这场骚动发生在你所属穹顶城市所在的自由城市之外，无需太担心：这不过是你那安全与保障之岛外越来越常见的一类小争端。`
@@ -46,7 +46,7 @@ App.Events.pessWorriedHeadgirl = class pessWorriedHeadgirl extends App.Events.Ba
 			`${He} 更紧地依偎向你，`
 		);
 		if (S.HeadGirl.height >= 185) {
-			r.push(`the tall`);
+			r.push(`较高的`);
 			if (S.HeadGirl.physicalAge > 30) {
 				r.push(`${woman}'s`);
 			} else {
@@ -56,7 +56,7 @@ App.Events.pessWorriedHeadgirl = class pessWorriedHeadgirl extends App.Events.Ba
 		} else if (S.HeadGirl.hips > 1) {
 			r.push(`${his} 宽阔的母性胯部擦过你的大腿。`);
 		} else {
-			r.push(`the shorter`);
+			r.push(`较矮的`);
 			if (S.HeadGirl.physicalAge > 30) {
 				r.push(`${woman}`);
 			} else {
@@ -84,7 +84,7 @@ App.Events.pessWorriedHeadgirl = class pessWorriedHeadgirl extends App.Events.Ba
 			} else {
 				r.push(`attentive`);
 			}
-			r.push(`face flicks`);
+			r.push(`脸抽动`);
 			if (S.HeadGirl.height >= 185) {
 				r.push(`over`);
 			} else {
@@ -112,7 +112,7 @@ App.Events.pessWorriedHeadgirl = class pessWorriedHeadgirl extends App.Events.Ba
 				} else {
 					r.push(`soft`);
 				}
-				r.push(`and sensual`);
+				r.push(`并且性感`);
 			} else {
 				r.push(`胸膛坚硬而富有男子气概`);
 			}

@@ -54,7 +54,7 @@ App.Events.REMilfTourist = class REMilfTourist extends App.Events.BaseEvent {
 		const {
 			HeA,
 			heA, hisA, himselfA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		if (V.assistant.personality === 1) {
 			r.push(`${capFirstChar(V.assistant.name)} 的`);
@@ -124,11 +124,11 @@ App.Events.REMilfTourist = class REMilfTourist extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, r);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Decline politely`, decline));
+		choices.push(new App.Events.Result(`礼貌地婉拒`, decline));
 		choices.push(new App.Events.Result(`与 ${him2} 分享自由之城的生活`, share));
 		choices.push(new App.Events.Result(`用你的赞美鼓励${him2}享用这名奴隶`, compliments));
 		if (V.cash > 20000) {
-			choices.push(new App.Events.Result(`Enslave ${him2}`, enslave, `这将需要一个不盈利的${cashFormat(20000)}，因为${he2}很富有，而掩盖${his2}的命运需要大量花费`));
+			choices.push(new App.Events.Result(`奴役${him2}`, enslave, `这将需要一个不盈利的${cashFormat(20000)}，因为${he2}很富有，而掩盖${his2}的命运需要大量花费`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你负担不起${cashFormat(20000)}奴役${him2}所需的费用，因为${he2}很富有，而掩盖${his2}的命运需要相当多的花费`));
 		}
@@ -159,7 +159,7 @@ App.Events.REMilfTourist = class REMilfTourist extends App.Events.BaseEvent {
 			r.push(
 				`你让${milfSlave.slaveName}把游客带上来见你。${He2}满腹疑问，想知道当生态建筑所有者是什么感觉，你最后告诉${him2}，你可以让${him2}大致体验一下。${he2}急切地问你如何体验，你指了指${milfSlave.slaveName}，告诉游客${he2}应该把那名奴隶按在沙发上，如果${he2}想知道当个性欲过旺的寡头究竟是什么滋味的话。`,
 				notLesbian(),
-				Spoken(milfSlave, `来fuck我吧。会很有趣的！"`),
+				Spoken(milfSlave, `来干我吧。会很有趣的！"`),
 				`那名游客转头盯着 ${him}，而 ${he} 恰好露出恰到好处的哀怨表情。`,
 				Spoken(tourist, `"O-okay,"`),
 				`游客小声说道，${milfSlave.slaveName}咯咯笑着，从背后抱住${him2}。${He}托住游客的一只乳房，并把${his}另一只手悄悄伸进${his2}的裤子前襟。`,
@@ -185,7 +185,7 @@ App.Events.REMilfTourist = class REMilfTourist extends App.Events.BaseEvent {
 			r.push(
 				`你让${milfSlave.slaveName}把游客带上来见你，双方寒暄了几句。你告诉${him2}，如果${he2}真的想体验自由都市的生活，那${he2}真该好好享用${milfSlave.slaveName}，说着指了指在${him2}身后徘徊的奴隶。${He2}脸涨得通红，但还没等${he2}结结巴巴地拒绝，奴隶就在${his2}耳边低语了几句。`,
 				notLesbian(),
-				Spoken(milfSlave, `give me a try."`),
+				Spoken(milfSlave, `让我试试。"`),
 				`那名游客转头盯着 ${him}，而 ${he} 恰好露出恰到好处的哀怨表情。`,
 				Spoken(tourist, `"O-okay,"`),
 				`游客用细小的声音说道，${milfSlave.slaveName} 咯咯笑着，从背后抱住 ${him2}。${He} 牵起游客的手，他们一起离开了你的办公室。`
@@ -217,7 +217,7 @@ App.Events.REMilfTourist = class REMilfTourist extends App.Events.BaseEvent {
 			App.Events.refreshEventArt(tourist);
 			r.push(
 				`当你的新奴隶醒来时，${his2} 的重量正挂在 ${his2} 的手腕上，双手被绑在 ${his2} 头顶上方。${He2} 并不算瘦，这个姿势让 ${his2} 的手臂很不舒服，于是 ${he2} 迷迷糊糊地站起来，发现 ${himself2} 身处牢房中央的一束光中。${He2} 正承受着严重的宿醉，而且尽管 ${he2} 没有意识到，${he2} 已被下了药。你在场，但并未露面，正从你的书桌旁目睹 ${his2} 作为奴隶的第一个清醒时刻。${He2} 并非天真无邪，所以 ${he2} 认出了那种感觉：在一夜饮酒并夹杂着剧烈的阴道、口交和肛交之后，次日清晨醒来时的感觉，但 ${he2} 记不清具体细节。几分钟后，${he2} 明白没有人会来，于是迟疑地开口：`,
-				Spoken(tourist, `"Is anyone there?"`),
+				Spoken(tourist, `"有人在吗？"`),
 				`没有得到立即回答，${he2}再次瘫靠在${his2}的腕部束缚具上，开始向${himself2}哭诉。`,
 				Spoken(tourist, `"为、为什么有、有人会这样做。"`)
 			);
@@ -237,7 +237,7 @@ App.Events.REMilfTourist = class REMilfTourist extends App.Events.BaseEvent {
 				r.push(
 					Spoken(milfSlave, `“你不必这样，”`),
 					`${he} purrs.`,
-					Spoken(milfSlave, `"I have a cock."`),
+					Spoken(milfSlave, `"我有个鸡鸡。"`),
 					`${He} 滑了进去，刚好足够近以证明这一点。`,
 					Spoken(milfSlave, `"请,`)
 				);

@@ -16,7 +16,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 		const {
 			HeA, HisA, GirlA, SisterA,
 			heA, hisA, girlA, hersA, himA, womanA, himselfA, sisterA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {
 			HeM,
 			heM, hisM, girlM, himM, womanM, himselfM, loliM, sisterM, wifeM
@@ -35,7 +35,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 					r.push(`一个与怪物${girlA}风格相同的普通人类女性头像。${HeM}是一个普通的${girlM}，穿着牛仔裤和毛衣，戴着眼镜。`);
 					break;
 				case "shemale":
-					r.push(`一位同样为 Shemale 的 bimbo，不过新头像更年轻，显然更书呆子气。${HeM}是裸体的，但${heM}戴着眼镜。`);
+					r.push(`一位同样为 Shemale 的 尤物，不过新头像更年轻，显然更书呆子气。${HeM}是裸体的，但${heM}戴着眼镜。`);
 					break;
 				case "schoolgirl":
 					r.push(`一名同校的 ${girlM}，不过新头像要更加书呆子气。 ${HeM} 有大而柔软的乳房、弹跳的卷发和厚眼镜。`);
@@ -105,7 +105,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 			r = [];
 			r.push(`“${properTitle()}，我希望${heA}也能，呃，有时候陪陪我。”${V.assistant.name}的头像转向新头像。“${properTitle()}，你能指导一下我们的关系应该是什么样的吗？这不会是一直持续的事，我所有的正常功能都不会受影响。如果需要，我会把${hisM}的头像改成和我的一样，并调整我们的关系。”`);
 		} else {
-			r.push(`这一次，${hisA}的圆形头像并非孤身一人：它旁边还有一个形如¤的较小绿色头像。算不上别出心裁，但你已经能猜到它的用途。“${properTitle()}，我现在能够充当一个强大的自动交易系统。作为试用，我建议从低等奴隶市场开始。它波动很大，但在某些可预测的范围内，利润率是无可匹敌的。”`);
+			r.push(`这一次，${hisA}的圆形头像并非孤身一人：它旁边还有一个形如¤的较小绿色头像，像是从它身体里撕裂出来的血肉，粘连着暗红色的黏液，不断蠕动着。算不上别出心裁，但你已经能猜到它的用途。“${properTitle()}，我现在能够充当一个强大的自动交易系统。作为试用，我建议从低等奴隶市场开始。它波动很大，但在某些可预测的范围内，利润率是无可匹敌的。那些奴隶的血肉、汗水、泪水，都是最完美的交易筹码。”`);
 			App.Events.addParagraph(node, r);
 			r = [];
 			r.push(`${HisA}的头像弹向¤符号。"这个头像代表自动交易系统。如果你想启用它们，请访问我的菜单。在让自动系统接触你的财务之前，请仔细考虑那里的选项。"`);
@@ -116,12 +116,12 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 		if (V.assistant.personality !== 0 && V.assistant.appearance !== "normal") {
 			App.UI.DOM.appendNewElement("h3", node, "个人助理与市场助理的关系风格");
 			const responses = [
-				new App.Events.Result(`Cute`, cute),
-				new App.Events.Result(`Romantic`, romantic),
-				new App.Events.Result(`Nonconsensual`, nonconsensual),
+				new App.Events.Result(`可爱`, cute),
+				new App.Events.Result(`浪漫`, romantic),
+				new App.Events.Result(`非自愿`, nonconsensual),
 			];
 			if (V.seeIncest === 1) {
-				responses.push(new App.Events.Result(`Incestuous`, incestuous));
+				responses.push(new App.Events.Result(`乱伦`, incestuous));
 			}
 
 			App.Events.addResponses(node, responses);
@@ -173,10 +173,10 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 					r.push(`一位可爱的朋友。${V.assistant.name} 抓住 ${hisM} 的手，带着 ${himM} 转圈。“让我们去整个生态建筑里传播欢乐吧！”“听起来很有趣！”`);
 					break;
 				case "incubus":
-					r.push(`一个可爱的朋友。“但是……好吧！我原本想要个性玩具，不过我会让${himM}派上用场的，”${V.assistant.name}抱怨道，然后抓住一脸困惑的市场助理，推着${himM}往前走。“我还是会把你打扮得很性感。没人说不能对着你打飞机。”`);
+					r.push(`一个可爱的朋友。“但是……好吧！我原本想要个性玩具，不过我会让${himM}派上用场的，”${V.assistant.name}抱怨道，然后一把揪住那名满脸困惑的市场助理，粗暴地拽着${himM}往前拖。“我还是要让你变得性感诱人，没人说不能一边摸着你，一边对着你手淫。”`);
 					break;
 				case "succubus":
-					r.push(`一个可爱的朋友。“我没意见！这样我要分享的你反而更少了，”${V.assistant.name}自豪地喊道，市场助理则沮丧地叹气。“哦，别这么垂头丧气，我不会忽视你的！”年轻的${womanM}紧张地咽了口口水，意识到这意味着什么。`);
+					r.push(`一个可爱的朋友。“我没意见！这样我要分享的你反而更少了，”${V.assistant.name}自豪地喊道，市场助理则沮丧地叹气。“哦，别这么垂头丧气，我不会忽视你的！”年轻的${womanM}紧张地咽了口口水，意识到这意味着什么，喉结上下滚动，湿漉漉的唾液顺着下巴滑落，他颤抖着双手紧紧抓住衣角，仿佛下一秒就要被撕裂的躯体被彻底占有。`);
 					break;
 				case "imp":
 					r.push(`一个顽皮的朋友。${V.assistant.name}抓住${hisM}的手兴奋地摇晃。“你得看看我找到的这个${girlU}！${HisU}的屁股超大！我需要多一双手来拍打那臀部；你参加吗？”市场助理坏笑道：“当然参加！”`);
@@ -203,7 +203,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 					r.push(`非常漂亮。${V.assistant.name}转向市场助理的化身，介绍${himselfA}。${girlM}目瞪口呆地看着${V.assistant.name}象牙般的肌肤、犄角和触手头发，当${heM}看到${hisM}的肉棒时脸红了。“随便看，”${V.assistant.name}的化身说道，“之后你可以尝尝它们。”市场助理的化身脸更红了，但没有移开视线。`);
 					break;
 				case "shemale":
-					r.push(`是一个合适的性伴侣。${V.assistant.name}喉咙里发出笑声，转向市场助理的虚拟形象。年轻的阴茎${girlM}试图介绍${himselfM}，但被年长助理的淫荡之吻打断了。他们开始互相摩擦各自的阴茎，咯咯笑着亲吻对方的嘴。`);
+					r.push(`是一个合适的性伴侣。${V.assistant.name}喉咙里发出低沉的笑声，转向市场助理的虚拟形象。年轻的阴茎${girlM}试图介绍${himselfM}，但被年长助理用淫荡的吻堵住了嘴。他们开始用各自的阴茎互相摩擦，咯咯笑着把彼此的嘴亲得湿漉漉的，口水和精液在他们的唇间交融。`);
 					break;
 				case "schoolgirl":
 					r.push(`看起来很可爱。${V.assistant.name}咯咯笑着，新的${girlM}也咯咯笑了起来。“嘿，”${V.assistant.name}对市场助理的化身说，“想当我的${girlM}朋友吗？”市场助理的化身可爱地点点头，说“当然！”${V.assistant.name}的化身像女孩一样亲吻${himM}，过了整整两秒才把手伸进市场助理化身的裙子前部。`);
@@ -212,7 +212,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 					r.push(`会是一位不错的伴侣。${V.assistant.name}慈爱地微笑着，转向市场助手的化身，牵起${himM}的手。“我爱你，”${heA}说道。市场助手的化身也微笑回应：“我也爱你。”他们接吻，双手在彼此身上情色地游走。`);
 					break;
 				case "hypergoddess":
-					r.push(`会是一个不错的配偶。${V.assistant.name} 慈爱地微笑着，转向市场助理的虚拟形象，牵起 ${himM} 的手。“我爱你，”${heA} 说。市场助理的虚拟形象也微笑着回答：“我也爱你。”他们接吻，双手情欲地在彼此身上游走。“不过我得给你生几个孩子……”`);
+					r.push(`会是一个不错的配偶。${V.assistant.name} 慈爱地微笑着，转向市场助理的虚拟形象，牵起 ${himM} 的手。“我爱你，”${heA} 说。市场助理的虚拟形象也微笑着回答：“我也爱你。”他们热烈地吻着，嘴唇纠缠，舌头滑入对方口中，贪婪地舔舐着彼此的口腔。他们的双手在对方身上游走，指尖划过柔软的肌肤，用力地捏住对方的臀部，将两人紧紧地贴在一起。他们喘息着，喘息中夹杂着低语与呻吟。“不过我得给你生几个孩子……”`);
 					break;
 				case "loli":
 					r.push(`看起来挺可爱的。${V.assistant.name}咯咯笑着，新来的${girlM}也咯咯笑了。“嘿，”${V.assistant.name}对市场助手的虚拟形象说，“想当我的${girlM}朋友吗？”市场助手的虚拟形象可爱地点点头，说：“好、好的……”${V.assistant.name}的虚拟形象少女般地亲吻${himM}，随后两人都深深地脸红了。`);
@@ -236,7 +236,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 					} else {
 						r.push(`Our`);
 					}
-					r.push(`love is pure!"`);
+					r.push(`爱是纯粹的！`);
 					break;
 				case "cherub":
 					r.push(`而且${himA}会是一对可爱的情侣。${V.assistant.name}咯咯笑着，假装用脚尖蹭着地面。“那样我们就能更好地传播爱了……”${HeA}飞到市场助理身边问道：“你愿意和我一起让这座生态建筑变得更美好吗？”${HeM}脸红了，回答说：“除非能让我来选我们在哪儿亲热！”`);
@@ -319,7 +319,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 					r.push(`“正好给我练手的小白鼠！”${V.assistant.name}集中精神，对瑟瑟发抖的学生施了个法术。${HeM}立刻变成一只老鼠，体型急剧变大。“这可……不太妙……”市场助理打量了${himselfM}一番，瞥了${V.assistant.name}一眼，然后冲了上去。${V.assistant.name}尖叫着跑出画面。你确信他们最终会把一切处理好的。`);
 					break;
 				case "ERROR_1606_APPEARANCE_FILE_CORRUPT":
-					r.push(`You add that ${heM} would be a lovely vessel for ${hisA} young. ${V.assistant.name} 毫不耽搁地解开并缠住尖叫着的新 ${girlM}. ${V.assistant.name} drives as many tentacles into ${hisM} 身体，尽可能从肉体上纠缠住，然后猛烈地操 ${himM}, spreading copious amount of aphrodisiac throughout ${hisM} body. The last you see of the market assistant as ${heM} is pulled into ${V.assistant.name} is ${hisM} steadily swelling belly. ${V.assistant.name} reverts to ${hisA} 人形，只是有着一个深不可测、不断搏动的肚子，随后瘫倒在地，动弹不得。 ${HeA} slowly crawls out of sight; you swear ${hisA} 自己的腰腹也一直在不断变大。`);
+					r.push(`你认为 ${heM} 会是 ${hisA} 年轻人一个可爱的载体。${V.assistant.name} 毫不耽搁地解开并缠住尖叫着的新 ${girlM}。${V.assistant.name} 把尽可能多的触手插入 ${hisM} 的身体，紧紧缠绕住，然后猛烈地操 ${himM}，在 ${hisM} 的全身散布大量春药。你最后一次看到市场助理作为 ${heM} 被拉入 ${V.assistant.name} 的时候，是 ${hisM} 肚子稳步膨胀的样子。${V.assistant.name} 恢复成 ${hisA} 的人形，只是拥有一个深不可测、不断搏动的肚子，随后瘫倒在地，动弹不得。${HeA} 慢慢爬出视线；你发誓 ${hisA} 自己的腰腹也一直在不断变大。`);
 					break;
 				case "amazon":
 					r.push(`${V.assistant.name}让${hisA}手指啪地一响，新部落${womanM}的颜料和部落标记就变成了另一个群体的样式。做完这些后，${V.assistant.name}立刻打晕了${himM}，抱起${himM}，带着${hisA}的奖品离开了。`);
@@ -354,7 +354,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 					r.push(`变得与${V.assistant.name}的化身非常相似，不过${heM}仍保持着略显丰满的外表。${V.assistant.name}介绍了${himselfA}。“嗨，”${heA}说道，“我是你的双胞胎${sisterA}。想玩玩吗？”市场助理脸红了，结结巴巴，但还是说“好吧”，并开始掀起${hisM}的裙子。“太棒了！”${V.assistant.name}说道，目不转睛地看着${hisA}的兄弟姐妹脱衣服。`);
 					break;
 				case "preggololi":
-					r.push(`becoming very similar to ${V.assistant.name}'s avatar, though ${heM} 保持着略微圆润一些的外表。 ${V.assistant.name} introduces ${himselfA}. "Hi," ${heA} says, "I'm your twin ${sisterA}. Wanna fool around?" 市场助理脸红了，结结巴巴地说 "Okay," and starts lifting ${hisM} dress. "Awesome!" says ${V.assistant.name}, watching raptly as ${hisA} sibling strips. "我什么时候得把你介绍给我的男朋友认识一下; 他们知道怎么让你感觉美妙极了！ If a little heavy..." ${heA} says while patting ${hisA} pregnant belly.`);
+					r.push(`变得非常类似 ${V.assistant.name} 的化身，不过 ${heM} 保持略微圆润一些的外表。${V.assistant.name} 介绍了 ${himselfA}。"你好，" ${heA} 说，"我是你的双胞胎 ${sisterA}。想玩玩吗？" 市场助理脸红了，结结巴巴地说 "好，" 并开始提起 ${hisM} 的裙子。"太棒了！" ${V.assistant.name} 说，专注地看着 ${hisA} 的兄弟姐妹脱衣服。"我什么时候得把你介绍给我的男朋友认识一下；他们知道怎么让你感觉美妙极了！如果有点重的话..." ${heA} 一边拍着 ${hisA} 怀孕的肚子一边说。`);
 					break;
 				case "businesswoman":
 					r.push(`变成了${V.assistant.name}化身的年轻许多的版本。事实上，差不多相差一代人。${V.assistant.name}转向市场助理的化身，介绍${himselfA}。“过来，亲爱的，”${heA}说着，拍了拍${hisA}的大腿。新化身坐在${hisM}母亲的腿上，两人淫靡地亲吻，互相脱掉对方的外套。`);
@@ -391,7 +391,7 @@ App.Events.assistantMarket = class assistantMarket extends App.Events.BaseEvent 
 					r.push(`变成了${V.assistant.name}化身显而易见的兄弟姐妹。“哦，${sisterM}，你还是那么可爱，”${heA}调情地说。“你也是，”市场助理回答道，手指插弄着${hisM}的阴户。${V.assistant.name}把${hisM}湿透的手指送进${hisA}嘴里，“真美味。我们要不要来点小乐趣，我罪恶的小${sisterM}？”“只有最放荡的性爱才行，大${sisterA}！”`);
 					break;
 				case "witch":
-					r.push(`becoming an obvious sibling to ${V.assistant.name}'s avatar. "今天准备好学些新法术了吗，小家伙 ${sisterM}?" ${heA} saucily asks. "那得是性感法术才行，姐姐！" ${V.assistant.name} 绕到集市助手身后并搂住 ${hisA} arms around ${hisM} middle. "首先，你觉得减掉这些婴儿肥怎么样？ 我知道一些减肥法术和一些能帮上忙的药水," ${heA} teases. "得了吧，我见过你在浴室里练习; 你穿着袍子看起来像头猪！ 我宁愿就这么一直干，直到咱俩都瘦下来！"`);
+					r.push(`变得明显是 ${V.assistant.name} 化身的兄弟姐妹。"今天准备好学些新法术了吗，小家伙 ${sisterM}？" ${heA} 淫荡地问。"那得是性感法术才行，姐姐！" ${V.assistant.name} 绕到集市助手身后并搂住 ${hisA} 的手臂环绕 ${hisM} 的腰部。"首先，你觉得减掉这些婴儿肥怎么样？我知道一些减肥法术和一些能帮上忙的药水，" ${heA} 调戏道。"得了吧，我见过你在浴室里练习；你穿着袍子看起来像头猪！我宁愿就这么一直干，直到咱俩都瘦下来！"`);
 					break;
 				case "ERROR_1606_APPEARANCE_FILE_CORRUPT":
 					r.push(`成为${V.assistant.name}化身的明显手足。${V.assistant.name}转身面对${hisA}“${sisterM}”，后者不确定地回答：“${SisterA}？你最近……不太正常。你还好吗？”${HeM}还没来得及尖叫，${V.assistant.name}的身体就裂开了，${hisA}内部的触手缠住倒霉的${girlM}，把${himM}拽进等待着的巨口。${HeA}重新化为${sisterM}的外形，只不过挺着巨大而挣扎的肚子。看来${heA}留着${himM}是出于某种邪恶目的。`);

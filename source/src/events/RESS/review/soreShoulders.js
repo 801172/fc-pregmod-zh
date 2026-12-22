@@ -35,7 +35,7 @@ App.Events.RESSSoreShoulders = class RESSSoreShoulders extends App.Events.BaseEv
 			`来到你面前接受例行检查。那`,
 		);
 		if (eventSlave.muscles > 95) {
-			r.push(`heavily muscled`);
+			r.push(`肌肉发达的`);
 		} else if (eventSlave.muscles > 30) {
 			r.push(`ripped`);
 		} else {
@@ -84,7 +84,7 @@ App.Events.RESSSoreShoulders = class RESSSoreShoulders extends App.Events.BaseEv
 			}
 			r.push(`你从办公桌后站起身，`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on,`);
+				r.push(`穿上 strapon，`);
 			}
 			r.push(`并站在${him}身后。你抓住${him}的脚踝，${he}局促地咯咯笑着，意识到在这个姿势下，${his}`);
 			if (eventSlave.vagina > -1) {
@@ -164,7 +164,7 @@ App.Events.RESSSoreShoulders = class RESSSoreShoulders extends App.Events.BaseEv
 				r.addToLast(`.`);
 			} else {
 				r.push(
-					`and a tiny`,
+					`一个小小的`,
 					Spoken(eventSlave, `"Yes, ${Master}."`)
 				);
 			}
@@ -188,7 +188,7 @@ App.Events.RESSSoreShoulders = class RESSSoreShoulders extends App.Events.BaseEv
 			App.Events.addResponses(frag, [
 				new App.Events.Result(`告诉 ${him} ${he} 可以随意自慰`, masturbate),
 				(eventSlave.anus > 0)
-					? new App.Events.Result(`Fuck ${his} ass`, fuck)
+					? new App.Events.Result(`操${his}的屁股`, fuck)
 					: new App.Events.Result(),
 			]);
 
@@ -206,7 +206,7 @@ App.Events.RESSSoreShoulders = class RESSSoreShoulders extends App.Events.BaseEv
 				if (eventSlave.vagina === -1 && eventSlave.dick === 0) {
 					r.push(`摩擦 ${his} 的会阴和肛门`);
 				} else if (eventSlave.chastityVagina) {
-					r.push(`rubs ${his} perineum`);
+					r.push(`摩擦着${his}的肛门`);
 				} else if (eventSlave.vagina > -1) {
 					r.push(`schlicks ${himself}`);
 				} else if (eventSlave.chastityPenis === 1) {
@@ -214,7 +214,7 @@ App.Events.RESSSoreShoulders = class RESSSoreShoulders extends App.Events.BaseEv
 				} else if (eventSlave.dick > 0 && !canAchieveErection(eventSlave)) {
 					r.push(`摩擦 ${his} 柔软的贱人阴蒂`);
 				} else {
-					r.push(`jacks off`);
+					r.push(`手淫`);
 				}
 				r.push(`在你完成按摩时无耻地呻吟着，满足地呻吟，因为相互竞争的内啡肽来源充满了 ${him}。`);
 				eventSlave.trust += 2;
@@ -226,9 +226,9 @@ App.Events.RESSSoreShoulders = class RESSSoreShoulders extends App.Events.BaseEv
 				const r = new SpacedTextAccumulator();
 				r.push(`你轻轻地把${his}的肩膀向前推。${He}呻吟起来，因为前倾拉伸了${his}的髋屈肌，随后当你把${his}的双腿向后拉出交叉的姿势时，${He}如释重负地深吸了一口气。完成拉伸的畅快感冲击着${him}，${he}彻底放松下来。这一姿势的改变让${him}有了${his}`);
 				if (eventSlave.butt > 6) {
-					r.push(`massive ass`);
+					r.push(`巨大的屁股`);
 				} else if (eventSlave.butt > 3) {
-					r.push(`big butt`);
+					r.push(`丰满的臀部`);
 				} else {
 					r.push(`rear`);
 				}

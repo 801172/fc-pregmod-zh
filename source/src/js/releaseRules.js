@@ -125,7 +125,7 @@ App.Utils.isDevelopmentFacilityLeader = function(employee, leader) {
 		const manager = App.Utils.jobForAssignment(employee?.assignment)?.facility?.manager?.currentEmployee;
 		return (!!manager && leader.ID === manager.ID);
 	} catch {
-		return false; // could mean no job for assignment, or facility does not have a manager assigned...doesn't matter, we're only interested in matches
+		return false; // could mean no job for assignment, or facility does not have a manager assigned...doesn'没关系，我们're only interested in matches
 	}
 };
 
@@ -170,17 +170,17 @@ App.Utils.releaseSummaryLong = function releaseSummaryLong(slave) {
 	if (rel.masturbation === 0 && rel.partner === 0 && rel.facilityLeader === 0 && !includeFamily && rel.slaves === 0 && rel.master === 0) {
 		return "chastity";
 	} else if (rel.masturbation === 1 && rel.partner === 0 && rel.facilityLeader === 0 && !includeFamily && rel.slaves === 0 && rel.master === 0) {
-		return "masturbation only";
+		return "仅限自慰";
 	} else if (rel.masturbation === 0 && rel.partner === 1 && rel.facilityLeader === 0 && !includeFamily && rel.slaves === 0 && rel.master === 0) {
-		return "partner only";
+		return "仅限伴侣";
 	} else if (rel.masturbation === 0 && rel.partner === 0 && rel.facilityLeader === 1 && !includeFamily && rel.slaves === 0 && rel.master === 0) {
-		return "facility leaders only";
+		return "仅限设施负责人";
 	} else if (rel.masturbation === 0 && rel.partner === 0 && rel.facilityLeader === 0 && includeFamily && rel.slaves === 0 && rel.master === 0) {
-		return "family only";
+		return "仅限家庭成员";
 	} else if (rel.masturbation === 0 && rel.partner === 0 && rel.facilityLeader === 0 && !includeFamily && rel.slaves === 1 && rel.master === 0) {
-		return "slaves only";
+		return "仅限奴隶";
 	} else if (rel.masturbation === 0 && rel.partner === 0 && rel.facilityLeader === 0 && !includeFamily && rel.slaves === 0 && rel.master === 1) {
-		return "you only";
+		return "仅限你";
 	} else if (rel.slaves === 1) {
 		let ret = "permissive";
 		let exceptions = [];
@@ -188,7 +188,7 @@ App.Utils.releaseSummaryLong = function releaseSummaryLong(slave) {
 			exceptions.push("partner");
 		}
 		if (rel.facilityLeader === 0) {
-			exceptions.push("facility leaders");
+			exceptions.push("设施负责人");
 		}
 		if (!includeFamily) {
 			exceptions.push("family");
@@ -200,7 +200,7 @@ App.Utils.releaseSummaryLong = function releaseSummaryLong(slave) {
 			ret += " except " + exceptions.reduce(function(res, ch, i, arr) { return res + (i === arr.length - 1 ? ' and ' : ', ') + ch; });
 		}
 		if (rel.masturbation === 0) {
-			ret += ", no masturbation";
+			ret += ", 不得自慰";
 		}
 		return ret;
 	} else {
@@ -212,7 +212,7 @@ App.Utils.releaseSummaryLong = function releaseSummaryLong(slave) {
 			permissions.push("partner");
 		}
 		if (rel.facilityLeader === 1) {
-			permissions.push("facility leaders");
+			permissions.push("设施负责人");
 		}
 		if (includeFamily) {
 			permissions.push("family");
@@ -237,14 +237,14 @@ App.Desc.releaseDesc = function releaseDesc(slave) {
 	const rel = slave.rules.release;
 	const includeFamily = (rel.family === 1) && (V.seeIncest === 1);
 	const {He, he, his, him} = getPronouns(slave);
-	let r = "and ";
+	let r = "并且";
 	let appendFrequency = false;
 	if (rel.masturbation === 0 && rel.partner === 0 && !includeFamily && rel.slaves === 0 && rel.master === 0) {
 		r += `${he}必须保持完全贞洁。`;
 	} else if (rel.masturbation === 1 && rel.partner === 0 && !includeFamily && rel.slaves === 0 && rel.master === 0) {
 		r += `${he}只被允许自慰`;
 		if (slave.energy > 95) {
-			r += `, which ${he} is constantly doing.`;
+			r += `, 正在不断${he}。`;
 		} else {
 			r += `.`;
 		}
@@ -316,7 +316,7 @@ App.Desc.releaseDesc = function releaseDesc(slave) {
 	}
 	if (rel.facilityLeader === 0) {
 		r += `你的奴隶头目已被吩咐不得碰${him}，无论${he}如何哀求。`;
-	} // else case is "default state", no text
+	} // else case is "默认状态", no text
 	return r;
 };
 

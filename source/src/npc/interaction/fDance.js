@@ -284,7 +284,7 @@ App.Interact.fDance = function(slave) {
 				} else if (slave.skill.entertainment >= 60) {
 					text.push(`${His}的技能只有旧世界最顶尖的色情舞者才能媲美，但在你的自由城市，期望值很高。${He}的每一个动作都充满诱惑，从肚皮舞到夜店扭臀，${his}的风格不断变换，每一种都展现出受过专业训练的高超技艺。在${he}跳舞的同时，你完成了一些工作，但常常又被${his}起伏的臀部所吸引。你称赞你的奴隶为${his}带来的丰富表演。`);
 				} else if (slave.skill.entertainment >= 40) {
-					text.push(`${He} 技艺出众，在旧世界本会成为顶级舞者。作为自由城领袖的诸多好处之一，便是能够在纯粹的奴役氛围中工作。你可以自由地在一间旧世界男人们只能梦想的办公室里继续你的工作。你告诉你的奴隶，你对${his}的表演很满意。`);
+					text.push(`${He} 技艺超群，在旧世界本可成为顶尖的舞者。作为自由城领袖的众多特权之一，便是能在纯粹的奴役氛围中工作。你可以在一间旧世界男人们只能遥不可及的办公室中继续你的工作，那里充满了权力与支配的快感。你告诉你的奴隶，你对${his}的表演感到非常满意，那优雅而屈辱的舞姿让你的欲望被彻底点燃。`);
 				} else if (slave.skill.entertainment >= 20) {
 					text.push(`尽管只是个普通的表演者，但很明显${he}已经尽了${his}最大努力。你工作时很享受那性感的氛围。你告诉你的奴隶，${his}的表演还算合格。`);
 				} else if (slave.skill.entertainment >= 10) {
@@ -480,7 +480,7 @@ App.Interact.fDance = function(slave) {
 					} else if (slave.skill.entertainment >= 10) {
 						text.push(`你的奴隶并不是一名技艺高超的表演者，${his}的动作毫无灵感。${He}过于关注保护${his}的裸露，无法同时做到顺从和吸引人，你发现自己开始分心，${his}的舞蹈不足以吸引你的注意力或把你拉回来。你拿出平板电脑，记下这个奴隶需要练习${his}的诱惑技巧，如果${he}想要再次为你跳舞的话。即使没有技巧，你仍然可以欣赏${his}的身体。你想象着，如果${his}知道如何正确地移动${he}的胸部和臀部，它们会变得多么吸引人。`);
 					} else {
-						text.push(`你的奴隶没什么可称道的技能，甚至连最简单的节奏都跟不上。${He} 笨拙而局促地摸索着，时不时突然停下，不情愿却又顺从地脱下一件衣物。你觉得 ${his} 缺乏技巧的样子很有趣，便允许 ${him} 继续练习，而你则继续自己的工作。`);
+						text.push(`你的奴隶毫无技艺可言，甚至连最基础的节奏都无法掌握。${He} 在那里笨拙地扭动着，动作僵硬而生涩，时不时突然停住，满脸不情愿却又顺从地脱下一件衣物，露出颤抖的肌肤。你看着 ${his} 那毫无章法、笨拙的表演，感到一阵莫名的快感，觉得这种拙劣的表现格外有趣。你允许 ${him} 继续这令人发笑的练习，而你自己则继续着自己的工作，嘴角带着一丝意味深长的笑意。`);
 					}
 				} else {
 					text.push(`尽管${he}一想到赤身裸体就感到不舒服，但${he}如此忠于你，以至于${he}毫不犹豫地服从。`);
@@ -495,7 +495,7 @@ App.Interact.fDance = function(slave) {
 					} else if (slave.skill.entertainment >= 10) {
 						text.push(`你的奴隶并不是一位技艺高超的表演者，${his}的动作缺乏灵感。你发现自己变得分心，${his}的舞蹈不足以吸引你的注意或将你拉回。你拿出平板电脑，记下这个奴隶需要练习${his}的诱惑技巧，如果${he}想要再次为你跳舞的话。即使没有技巧，你仍然可以欣赏${his}的身体。你想象着，如果${he}知道如何正确地摆动，${his}的胸部和臀部会有多么迷人。`);
 					} else {
-						text.push(`你的奴隶没什么拿得出手的技能，甚至连最简单的节奏都跟不上。${He}笨拙而别扭地摸索着，不时突然停下，羞耻地脱下一件衣物。你觉得${his}缺乏技巧的样子很有趣，便允许${him}继续练习，自己则重新开始工作。`);
+						text.push(`你的奴隶毫无可取之处，甚至连最基础的节奏都无法掌握。${He}笨拙地扭动着身体，动作僵硬而生涩，时不时突然停住，羞辱般地扯下衣物，露出布满污垢与汗液的肌肤。你看着${his}那拙劣的表现，感到一阵莫名的快意，竟觉得这低劣的表演令人发笑。你冷笑着，允许${him}继续这滑稽的表演，而你自己则继续手头的工作，仿佛这一切都无关紧要。`);
 					}
 				}
 			} else if (slave.behavioralFlaw === "odd") {
@@ -762,10 +762,10 @@ App.Interact.fDance = function(slave) {
 				text.push(`穿着一件巨大的定制毛衣，因为其他东西都无法很好地遮盖${his}的胸部。即使如此，毛衣被拉得很紧，努力地容纳着它们巨大的体积。`);
 			} else if (slave.boobs > 8000) {
 				text.push(`${slave.slaveName}`);
-				text.push(`穿着一件 oversized 毛衣，因为这是唯一一件能勉强遮住 ${his} 胸部的衣服。即使如此，毛衣已经被拉得紧紧的，勉强遮住了 ${his} 乳头。`);
+				text.push(`穿着一件 过大的 毛衣，因为这是唯一一件能勉强遮住 ${his} 胸部的衣服。即使如此，毛衣已经被拉得紧紧的，勉强遮住了 ${his} 乳头。`);
 			} else if (slave.boobs > 4000) {
 				text.push(`${slave.slaveName}`);
-				text.push(`穿着一件 oversized 毛衣，因为那是唯一能遮住 ${his} 乳房的上衣。即使如此，它也被拉得紧紧地覆盖在上面。`);
+				text.push(`穿着一件宽松的毛衣，因为那是唯一能遮住 ${his} 乳房的上衣。即使如此，它仍然被绷得紧紧地覆盖在上面。`);
 			} else if (slave.boobs > 2000) {
 				text.push(`${slave.slaveName} 的衬衫很专业，但无法掩盖 ${his} 乳房的巨大尺寸。`);
 			} else if (slave.boobs > 800) {
@@ -828,7 +828,7 @@ App.Interact.fDance = function(slave) {
 			break;
 		case "a huipil":
 			if (slave.boobs > 2000) {
-				text.push(`${slave.slaveName}的乳房太大，以至于把${his}的huipil上衣拉得高高上扬，所以${he}不得不将它夹在乳房之间。`);
+				text.push(`${slave.slaveName}的乳房太大，以至于把${his}的huipil上衣拉得高高上扬，所以${he}不得不将它夹在两者之间。`);
 			} else if (slave.boobs < 300) {
 				text.push(`${slave.slaveName}的胡伊皮尔罩衫平贴在${his}平坦的胸口上。`);
 			} else {
@@ -1049,9 +1049,9 @@ App.Interact.fDance = function(slave) {
 			} else if (slave.boobs > 800) {
 				text.push(`俱乐部妓女的网状物被${his}的大乳房拉伸。`);
 			} else if (slave.boobs < 300) {
-				text.push(`clubslut 网衣紧贴${his}平坦的胸部。`);
+				text.push(`妓女 网衣紧贴${his}平坦的胸部。`);
 			} else {
-				text.push(`clubslut 网衣紧紧包裹着${his}的胸部。`);
+				text.push(`妓女 网衣紧紧包裹着${his}的胸部。`);
 			}
 			break;
 		case "a cheerleader outfit":
@@ -1089,7 +1089,7 @@ App.Interact.fDance = function(slave) {
 			} else if (slave.boobs > 12000) {
 				text.push(`背心刚刚好盖住${his}的乳头，尽管它的尺寸相当大。`);
 			} else if (slave.boobs > 4000) {
-				text.push(`tank top can never completely cover ${his} 胸部，随着 ${he} 的移动，会露出不同程度的下胸`);
+				text.push(`背心 top can 从不 完全 遮住 ${his} 胸部，随着 ${he} 的移动，会露出不同程度的下胸`);
 			} else if (slave.boobs > 1200) {
 				text.push(`因为${his}胸部使${his}背心上移，腹部露了出来。`);
 			} else {
@@ -1904,58 +1904,58 @@ App.Interact.fDance = function(slave) {
 		case "a niqab and abaya":
 			text.push(`${slave.slaveName}的阿巴亚长袍`);
 			if (slave.boobs > 12000) {
-				text.push(` modestly covers ${his}的乳房，尽管这些布料难以完全遮住它们。`);
+				text.push(` 适度地 遮住 ${his}的乳房，尽管这些布料难以完全遮住它们。`);
 			} else if (slave.boobs > 4000) {
 				text.push(`端庄地遮盖${his}的胸部。这件衣服被大幅放宽，以遮住${his}的整个胸部。`);
 			} else if (slave.boobs > 2000) {
-				text.push(` modestly covers ${his}的 breasts，尽管无法掩盖它们荒谬的尺寸。`);
+				text.push(` 适度地 遮住 ${his}的 胸部，尽管无法掩盖它们荒谬的尺寸。`);
 			} else if (slave.boobs < 300) {
 				text.push(`端庄地搭在${his}平坦的胸前。`);
 			} else {
-				text.push(` modestly covers ${his} 的乳房。`);
+				text.push(` 适度地 遮住 ${his} 的乳房。`);
 			}
 			break;
 		case "a klan robe":
 		case "a slutty klan robe":
 			text.push(`${slave.slaveName}的长袍`);
 			if (slave.boobs > 12000) {
-				text.push(` modestly covers ${his}的乳房，尽管这些布料难以完全遮住它们。`);
+				text.push(` 适度地 遮住 ${his}的乳房，尽管这些布料难以完全遮住它们。`);
 			} else if (slave.boobs > 4000) {
 				text.push(`端庄地遮盖${his}的胸部。这件衣服被大幅放宽，以遮住${his}的整个胸部。`);
 			} else if (slave.boobs > 2000) {
-				text.push(` modestly covers ${his}的 breasts，尽管无法掩盖它们荒谬的尺寸。`);
+				text.push(` 适度地 遮住 ${his}的 胸部，尽管无法掩盖它们荒谬的尺寸。`);
 			} else if (slave.boobs < 300) {
 				text.push(`端庄地搭在${his}平坦的胸前。`);
 			} else {
-				text.push(` modestly cover ${his} 的乳房。`);
+				text.push(` 适度地 遮住 ${his} 的乳房。`);
 			}
 			break;
 		case "a hijab and blouse":
 			text.push(`${slave.slaveName} 的两件衬衫`);
 			if (slave.boobs > 12000) {
-				text.push(` modestly cover ${his}的乳房，尽管这些布料难以完全遮住它们。`);
+				text.push(` 适度地 遮住 ${his}的乳房，尽管这些布料难以完全遮住它们。`);
 			} else if (slave.boobs > 4000) {
 				text.push(`端庄地遮盖${his}的双乳。它们都被大幅放宽，以遮住${his}的整个胸部。`);
 			} else if (slave.boobs > 2000) {
-				text.push(` modestly cover ${his}的 breasts，尽管无法掩盖它们荒谬的尺寸。`);
+				text.push(`适度地遮盖${his}的乳房，尽管无法掩盖它们荒谬的尺寸。`);
 			} else if (slave.boobs < 300) {
 				text.push(`端庄地遮住${his}平坦的胸部。`);
 			} else {
-				text.push(` modestly cover ${his} 的乳房。`);
+				text.push(` 适度地 遮住 ${his} 的乳房。`);
 			}
 			break;
 		case "a burkini":
 			text.push(`${slave.slaveName}的布基尼`);
 			if (slave.boobs > 12000) {
-				text.push(` modestly 覆盖着 ${his} 的乳房，尽管它努力确保它们完全被遮盖。`);
+				text.push(`适度地覆盖着 ${his} 的乳房，尽管它难以确保它们完全被遮盖。`);
 			} else if (slave.boobs > 4000) {
 				text.push(`端庄地遮盖${his}的胸部。这件衣服被大幅放宽，以遮住${his}的整个胸部。`);
 			} else if (slave.boobs > 2000) {
-				text.push(` modestly covers ${his}的 breasts，尽管无法掩盖它们荒谬的尺寸。`);
+				text.push(` 适度地 遮住 ${his}的 胸部，尽管无法掩盖它们荒谬的尺寸。`);
 			} else if (slave.boobs < 300) {
 				text.push(`端庄地遮住${his}平坦的胸部。`);
 			} else {
-				text.push(` modestly covers ${his} 的乳房。`);
+				text.push(` 适度地 遮住 ${his} 的乳房。`);
 			}
 			break;
 		case "a Santa dress":

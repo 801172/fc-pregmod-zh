@@ -37,14 +37,14 @@ App.Events.recFSSlaveProfessionalismTwo = class recFSSlaveProfessionalismTwo ext
 			He,
 			he, him
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = sexSlaveContractCost();
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这一位来自另一座生态建筑，这相当不寻常。出现在你面前的是一位谦逊却显然教养良好的自由公民。${He} 直接说道，`);
-		r.push(Spoken(slave, `“我彻头彻尾就是个奴隶。我不会浪费你的时间，长话短说，我的主人最近去世了，他的继任者释放了我。我被训练成奴隶，我被培育来侍奉主人，如今我的人生失去了目标。我把自己献给你，求你把我从这所谓的<i>自由</i>中拯救出来。”`));
+		r.push(Spoken(slave, `“我从骨子里就是个奴隶，毫无反抗的天性。我不浪费你的时间，长话短说——我的主人最近死了，他的继任者把我放了。我从小就被训练成一个顺从的奴隶，我的身体和灵魂都只为侍奉主人而存在，如今他已不在，我活着还有什么意义？我愿意把自己完全交给你，求你把我从这所谓的<i>自由</i>中拯救出来，让我重新沦为你的奴隶，只有在你的鞭子下，我才能找到真正的归属。”`));
 
 		App.Events.addParagraph(node, r);
 
@@ -53,8 +53,8 @@ App.Events.recFSSlaveProfessionalismTwo = class recFSSlaveProfessionalismTwo ext
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

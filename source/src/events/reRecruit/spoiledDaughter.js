@@ -10,7 +10,7 @@ App.Events.recSpoiledDaughter = class recSpoiledDaughter extends App.Events.Base
 	}
 
 	get eventName() {
-		return "Spoiled Daughter";
+		return "被宠坏的女儿";
 	}
 
 	execute(node) {
@@ -37,12 +37,12 @@ App.Events.recSpoiledDaughter = class recSpoiledDaughter extends App.Events.Base
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Contact ${his} father`, father));
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`联系 ${his} 的父亲`, father));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -106,7 +106,7 @@ App.Events.recSpoiledDaughter = class recSpoiledDaughter extends App.Events.Base
 			slave.muscles = 0;
 			slave.shoulders = random(-2, 0);
 			slave.intelligence = random(-50, -16);
-			slave.career = "出身于上层阶级家庭";
+			slave.career = "from an upper class family";
 			slave.behavioralFlaw = "arrogant";
 			slave.voice = 3;
 			slave.teeth = "normal";

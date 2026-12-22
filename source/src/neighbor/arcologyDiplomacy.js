@@ -134,13 +134,13 @@ App.Neighbor.PassiveFSInfluence = class {
 		if (V.showNeighborDetails && shared.length > 0) {
 			t.push(FutureSocieties.displayName(fs));
 			if (fs === "FSSubjugationist") {
-				t.push(`of ${arcology.FSSubjugationistRace} people`);
+				t.push(`of ${arcology.FSSubjugationistRace} 人`);
 			} else if (fs === "FSSupremacist") {
-				t.push(`for ${arcology.FSSupremacistRace} people`);
+				t.push(`为了 ${arcology.FSSupremacistRace} people`);
 			}
-			t.push(`in ${arcology.name} is influenced by`);
+			t.push(`in ${arcology.name} 受到`);
 			const sharedNames = shared.map((i) => V.arcologies[i].name + "'s");
-			t.push(`${toSentence(sharedNames)} more advanced ${shared.length === 1 ? "society" : "societies"}.`);
+			t.push(`${toSentence(sharedNames)} 更先进的 ${shared.length === 1 ? "society" : "societies"}.`);
 		}
 
 		// passive slowing influence
@@ -149,11 +149,11 @@ App.Neighbor.PassiveFSInfluence = class {
 			/** @type {string} */
 			let actualDisplayName = FutureSocieties.displayName(fs);
 			if (fs === "FSSubjugationist") {
-				actualDisplayName = `${arcology.FSSubjugationistRace} Subjugationism`;
+				actualDisplayName = `${arcology.FSSubjugationistRace} 驯服主义`;
 			} else if (fs === "FSSupremacist") {
-				actualDisplayName = `${arcology.FSSupremacistRace} Supremacy`;
+				actualDisplayName = `${arcology.FSSupremacistRace} 优越性`;
 			}
-			t.push(`Development of ${actualDisplayName} in ${arcology.name} is slowed by contact with`);
+			t.push(`的发展因与${actualDisplayName} in ${arcology.name}的接触而减缓`);
 			let conflictOutput = [];
 			for (const [conflictFS, arcs] of conflicting) {
 				const conflictNames = arcs.map((i) => V.arcologies[i].name + "'s");

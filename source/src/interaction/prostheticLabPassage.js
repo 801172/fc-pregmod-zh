@@ -8,10 +8,10 @@ App.UI.prostheticLab = function() {
 	const staff = V.researchLab.hired + V.researchLab.menials;
 	let linkArray = [];
 
-	App.UI.DOM.appendNewElement("h1", node, "The Prosthetics Lab");
+	App.UI.DOM.appendNewElement("h1", node, "义体实验室");
 
 	if (V.adjustProsthetics.some(p => p.workLeft > 0)) {
-		App.UI.DOM.appendNewElement("h2", node, "External contract workers");
+		App.UI.DOM.appendNewElement("h2", node, "外部合同工");
 		App.UI.DOM.appendNewElement("div", node, `当前正在调整的义体：`);
 		const speed = prostheticsWorkSpeed();
 		for (const p of V.adjustProsthetics) {
@@ -26,10 +26,10 @@ App.UI.prostheticLab = function() {
 	}
 
 	if (V.researchLab.level > 0) {
-		App.UI.DOM.appendNewElement("h2", node, "Research Department");
+		App.UI.DOM.appendNewElement("h2", node, "研究部门");
 		App.UI.DOM.appendNewElement("div", node, "你把办公室的一块屏幕切换到研究设施的实时画面。", "note");
 
-		App.UI.DOM.appendNewElement("h3", node, "Personnel");
+		App.UI.DOM.appendNewElement("h3", node, "人员");
 
 		if (V.researchLab.aiModule === 1) {
 			const div = document.createElement("div");
@@ -49,7 +49,7 @@ App.UI.prostheticLab = function() {
 		} else {
 			r.push(`你有`);
 			if (V.researchLab.hired === 1) {
-				r.push(`one scientist`);
+				r.push(`一名科学家`);
 			} else if (V.researchLab.hired > 1) {
 				r.push(`${V.researchLab.hired} 科学家`);
 			}
@@ -57,14 +57,14 @@ App.UI.prostheticLab = function() {
 				r.push(`and`);
 			}
 			if (V.researchLab.menials === 1) {
-				r.push(`one menial slave`);
+				r.push(`一名杂役奴隶`);
 			} else if (V.researchLab.menials > 1) {
 				r.push(`${V.researchLab.menials} 仆役`);
 			}
 			r.push(`在你的实验室里工作。`);
 			const {
 				heA
-			} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+			} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 			if (V.researchLab.aiModule > 1) {
 				r.push(`偶尔你会听到助手的声音，${heA}在帮忙指导和安排工作。`);
 			}
@@ -79,7 +79,7 @@ App.UI.prostheticLab = function() {
 				const maxSpace = [5, 10, 20, 30, 40, 50];
 				const upgrade = maxSpace[maxSpace.indexOf(V.researchLab.maxSpace) + 1];
 				App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-					"Expand facility",
+					"扩建设施",
 					() => {
 						cashX(forceNeg(Math.trunc(500 * upgrade * V.upgradeMultiplierArcology)), "capEx");
 						V.researchLab.maxSpace = upgrade;
@@ -171,10 +171,10 @@ App.UI.prostheticLab = function() {
 					break;
 				}
 			}
-			App.Events.addNode(node, ["Dismiss", App.UI.DOM.generateLinksStrip(linkArray), "menial slaves."]);
+			App.Events.addNode(node, ["Dismiss", App.UI.DOM.generateLinksStrip(linkArray), "杂役奴隶们。"]);
 		}
 
-		App.UI.DOM.appendNewElement("h3", node, "Tasks");
+		App.UI.DOM.appendNewElement("h3", node, "任务");
 
 		if (V.researchLab.tasks.length > 0) {
 			let j = 0;
@@ -193,29 +193,29 @@ App.UI.prostheticLab = function() {
 					case "research":
 						r.push(`你`);
 						if (i === 0) {
-							r.push(`are researching`);
+							r.push(`正在研究`);
 						} else {
-							r.push(`plan to research`);
+							r.push(`计划研究`);
 						}
 						break;
 					case "craft":
 						r.push(`你`);
 						if (i === 0) {
-							r.push(`are constructing`);
+							r.push(`正在建造`);
 						} else {
-							r.push(`plan to construct`);
+							r.push(`计划建造`);
 						}
 						break;
 					case "craftFit":
 						r.push(`对于 <span class="noteworthy">${SlaveFullName(getSlave(V.researchLab.tasks[i].slaveID))}</span> 你`);
 						if (i === 0) {
-							r.push(`are constructing`);
+							r.push(`正在建造`);
 						} else {
-							r.push(`plan to construct`);
+							r.push(`计划建造`);
 						}
 						break;
 					default:
-						r.push(`<span class="error">Error: Unknown V.researchLab.tasks[_i].type: ${V.researchLab.tasks[i].type}</span > `);
+						r.push(`<span class="error">错误：未知的 V.researchLab.tasks[_i].type： ${V.researchLab.tasks[i].type}</span > `);
 				}
 				j += V.researchLab.tasks[i].workLeft;
 				r.push(`<span class="noteworthy">${capFirstChar(App.Data.prosthetics[V.researchLab.tasks[i].id].name)}.</span>`);
@@ -228,7 +228,7 @@ App.UI.prostheticLab = function() {
 				r = [];
 
 				r.push(App.UI.DOM.link(
-					(V.researchLab.tasks[i].type === "research") ? "取消：将不会返还投资。" : "Cancel",
+					(V.researchLab.tasks[i].type === "research") ? "Cancel: Will not return investments." : "Cancel",
 					() => {
 						if (V.researchLab.tasks[i].type === "research") {
 							V.prosthetics[V.researchLab.tasks[i].id].research = 0;
@@ -245,9 +245,9 @@ App.UI.prostheticLab = function() {
 			App.UI.DOM.appendNewElement("div", node, `目前研究实验室没有任何计划中的任务。`, "note");
 		}
 
-		App.UI.DOM.appendNewElement("h3", node, "Research");
+		App.UI.DOM.appendNewElement("h3", node, "研究");
 
-		App.UI.DOM.appendNewElement("div", node, `Available research projects:`);
+		App.UI.DOM.appendNewElement("div", node, `可用的研究项目：`);
 		const researchDiv = document.createElement("div");
 		researchDiv.classList.add("grid-2columns-auto");
 		for (let p of App.Data.prostheticIDs) {
@@ -274,9 +274,9 @@ App.UI.prostheticLab = function() {
 		}
 		node.append(researchDiv);
 
-		App.UI.DOM.appendNewElement("h3", node, "Manufacture");
+		App.UI.DOM.appendNewElement("h3", node, "制造");
 
-		r.push(`Available building projects:`);
+		r.push(`可用的建筑项目：`);
 		for (let p of App.Data.prostheticIDs) {
 			if (V.prosthetics[p].research === 1) {
 				App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
@@ -289,7 +289,7 @@ App.UI.prostheticLab = function() {
 			}
 		}
 
-		App.UI.DOM.appendNewElement("h3", node, "Prepared prosthetics");
+		App.UI.DOM.appendNewElement("h3", node, "预制假肢");
 		App.Events.addParagraph(node, [getProstheticsStockpile()]);
 	}
 

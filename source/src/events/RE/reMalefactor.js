@@ -103,7 +103,7 @@ App.Events.REMalefactor = class REMalefactor extends App.Events.BaseEvent {
 				r.push(`不过，你的一名租户——一名自由妓女——似乎一直在有计划地偷窃客户的钱财。${He}行事隐秘，一度得以逍遥法外，但如今被当场抓获。发现${him}的嫖客试图阻止${him}，而${he}对他动了手。和许多妓女一样，${he}在${his}手提包里带着武器，那名男子受了重伤。${capFirstChar(V.assistant.name)}以机器般的效率整理出一份惊人的档案，其中有视频记录，也有先前顾客的个人证词——他们如今明白了自己的财物去了哪里——还有今日受害者伤势的骇人影像。你那可鄙的租户与你签下的合同包含禁止此类行为的条款。${He}完全任你处置。`);
 				break;
 			case "rapist":
-				r.push(`然而，似乎你的一位租客决定强奸了一位自由女性。不到十分钟，${V.assistant.name}就以非人般的效率收集了视频录像、物证，甚至受害者的证词，这与前两者非常一致。你那可悲的租客与你签订了一份合同，其中包含了禁止此类行为的条款。${He}完全任你处置。`);
+				r.push(`然而，似乎你的一位租客决定强奸了一位自由女性。不到十分钟，${V.assistant.name}就以非人般的效率收集了视频录像、物证，甚至受害者的证词，这与前两者非常一致。你那可悲的租客与你签订了一份合同，其中包含了禁止此类行为的条款。${He}完全任你处置，你可以随意折磨、羞辱，甚至将她交予最残酷的刑罚。她的身体已被玷污，她的泪水浸湿了地面，她的羞辱将永远铭刻在你的意志之下。`);
 				break;
 			case "mule":
 				r.push(`However some individuals still make attempts to fool them. In this case, the cameras are fixed on a clearly pregnant, and hugely at that, ${woman} as ${he} works ${his} way through the crowded market sectors. You watch as ${he} 不断撞到其他顾客和摊位，停下来道歉后才继续往前走 ${his} way, as if ${he} wasn't familiar with ${his} gravid swell. ${His} 身体也明显发育不足，对于一个随时可能生下四胞胎的人来说; thin, with barely any hips to speak of and a pert bust clearly not swollen with milk. She even walks like a woman not burdened with nine months of gestating a single, let alone multiples. As ${he} stumbles under ${his} own weight, ${his} shirt rides up, giving you a clear view of the deep red stretch marks of a belly that grew far faster than it could handle. You've seen enough and order the drones to corral ${him} until security arrives. ${His} 当它们围拢过来时，她的表情从恐惧转为 ${him} to panic as a groan escapes ${his} 嘴唇上。 ${He} grabs ${his} stomach as a capsule falls to the floor. As another contraction hits ${him}, ${he} 倒在地，开始 "give birth" to ${his} illegal cargo.`);
@@ -352,7 +352,7 @@ App.Events.REMalefactor = class REMalefactor extends App.Events.BaseEvent {
 					}
 					break;
 				case "businesswoman":
-					r.push(`你迅速而谨慎地完成法律程序和生物识别扫描。被定罪者以绝望产生的能量抗拒在 ${V.dairyName} 中的安装。公众 <span class="reputation inc">accepts</span> 将此视为适当的惩罚，尤其是当你放出罪犯的视频时`);
+					r.push(`你迅速而谨慎地完成法律程序和生物识别扫描。被定罪者以绝望产生的能量抗拒在 ${V.dairyName} 中的安装。公众 <span class="reputation inc">接受</span> 这是适当的惩罚，尤其是当你放出罪犯的视频时`);
 					if (V.dairyPregSetting > 1 && slave.vagina > 0) {
 						r.push(`不适感随着 ${his} 阴道适应工业繁殖而产生，同时还有一份文件详细说明了 ${his} 第一个奴隶产品在十八年九个月后计划出售的安排。`);
 					} else if (V.dairyStimulatorsSetting > 1) {
@@ -362,7 +362,7 @@ App.Events.REMalefactor = class REMalefactor extends App.Events.BaseEvent {
 					}
 					break;
 				case "whore":
-					r.push(`你迅速而谨慎地完成法律程序和生物识别扫描。被定罪者以绝望产生的能量抗拒在 ${V.dairyName} 中的安装。公众 <span class="reputation inc">accepts</span> 将此视为适当的惩罚，尤其是当你放出罪犯的视频时`);
+					r.push(`你迅速而谨慎地完成法律程序和生物识别扫描。被定罪者以绝望产生的能量抗拒在 ${V.dairyName} 中的安装。公众 <span class="reputation inc">接受</span> 这是适当的惩罚，尤其是当你放出罪犯的视频时`);
 					if (V.dairyPregSetting > 1 && slave.vagina > 0) {
 						r.push(`当${his}经常使用的阴道适应工业生产时，感到不适。`);
 					} else if (V.dairyStimulatorsSetting > 1) {
@@ -372,7 +372,7 @@ App.Events.REMalefactor = class REMalefactor extends App.Events.BaseEvent {
 					}
 					break;
 				case "rapist":
-					r.push(`你迅速而谨慎地完成法律程序和生物识别扫描。被定罪者以绝望产生的能量抗拒在 ${V.dairyName} 中的安装。公众 <span class="reputation inc">accepts</span> 将此视为适当的惩罚，尤其是当你放出强奸犯的视频时`);
+					r.push(`你迅速而谨慎地完成法律程序和生物识别扫描。被定罪者以绝望产生的能量抗拒在 ${V.dairyName} 中的安装。公众 <span class="reputation inc">接受</span> 这是适当的惩罚，尤其是当你放出强奸犯的视频时`);
 					if (V.dairyStimulatorsSetting > 1) {
 						r.push(`痛苦，当 ${his} 的肛门适应以容纳直肠 dildo 润滑时，`);
 					} else {
@@ -380,7 +380,7 @@ App.Events.REMalefactor = class REMalefactor extends App.Events.BaseEvent {
 					}
 					break;
 				case "liberator":
-					r.push(`你迅速而谨慎地完成法律程序和生物识别扫描。被定罪者以绝望产生的能量抗拒在 ${V.dairyName} 中的安装。公众 <span class="reputation inc">accepts</span> 将此视为适当的惩罚，尤其是当你放出罪犯的视频时`);
+					r.push(`你迅速而谨慎地完成法律程序和生物识别扫描。被定罪者以绝望产生的能量抗拒在 ${V.dairyName} 中的安装。公众 <span class="reputation inc">接受</span> 这是适当的惩罚，尤其是当你放出罪犯的视频时`);
 					if (V.dairyPregSetting > 1 && slave.vagina > 0) {
 						r.push(`不适感随着${his} pussy 适应工业生产而加剧，`);
 					} else if (V.dairyStimulatorsSetting > 1) {
@@ -539,16 +539,16 @@ App.Events.REMalefactor = class REMalefactor extends App.Events.BaseEvent {
 
 			switch (malefactor) {
 				case "addict":
-					r.push(`自然地，这个可怜虫将被逐出摩天大楼：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉的惩罚。那个抽搐着、乞求宽恕的罪犯被剥光衣服，在广场上被鞭打，随后满身流血、仍因戒断而抽搐着被护送出摩天大楼。公众<span class="reputation inc">赞成这种严厉的手段。</span>`);
+					r.push(`自然地，这个可怜虫将被逐出摩天大楼：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉的惩罚。那个抽搐着、乞求宽恕的罪犯被剥光衣服，露出全身青紫的皮肤，被鞭子狠狠抽打，每一下都撕裂他的皮肉，鲜血顺着大腿流下，滴落在广场的石板路上。他的身体因痛苦而扭曲，口中不断发出嘶哑的哀嚎，仿佛在祈求怜悯。最终，他满身流血、仍因戒断而抽搐着，被两个壮汉粗暴地拖出摩天大楼，他的呻吟声在空气中回荡。公众<span class="reputation inc">赞成这种严厉的手段。</span>`);
 					break;
 				case "escapee":
-					r.push(`自然地，这个可怜虫将被扔出摩天大楼：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉惩罚。乞讨的罪犯在摩天大楼的长廊上被鞭打，随后被拖着流血、半死不活地赶出摩天大楼。公众 <span class="reputation inc">赞成这种严厉的惩罚。</span>`);
+					r.push(`自然地，这个可怜虫将被扔出摩天大楼：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉惩罚。乞讨的罪犯被赤裸着绑在摩天大楼的长廊上，皮鞭狠狠抽打在他溃烂的皮肉上，每一次鞭击都撕裂他的皮肤，鲜血顺着大腿流下，混杂着黏液与尿液。他的呻吟声回荡在空旷的走廊中，直到他被拖着流血、半死不活地赶出摩天大楼，双腿拖在地上，发出令人作呕的摩擦声。公众 <span class="reputation inc">狂热地鼓掌，欢呼着这种严厉的惩罚。</span>`);
 					break;
 				case "orphanloli":
-					r.push(`自然地，这个可怜虫将被扔出摩天大楼：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉惩罚。哭泣的 ${girl} 在长廊上被鞭打，随后被拖着流血、破碎地赶出摩天大楼。公众 <span class="reputation inc">赞成这种严厉的惩罚。</span>`);
+					r.push(`自然地，这个可怜虫将被扔出摩天大楼：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉惩罚。哭泣的 ${girl} 被鞭子狠狠抽打，皮开肉绽，血肉模糊地躺在长廊上，随后被拖着拖出摩天大楼，四肢断裂，内脏外露，惨叫声回荡在空气中。公众 <span class="reputation inc"> 欢呼着，兴奋地拍手叫好，对这种严厉的惩罚表示赞同。</span>`);
 					break;
 				case "anchorBaby":
-					r.push(`自然，这个可怜虫将被逐出弧形建筑：但必须先树立一个榜样。自由的人必须明白，那些对自由人犯下暴行的罪犯将受到严厉惩罚。尖叫的繁殖者在长廊上被鞭打，然后被拖着流血和破碎地离开弧形建筑，没有${his}的孩子；他们注定要被送到奴隶孤儿院。公众<span class="reputation inc">批准了这种严厉的惩罚。</span>`);
+					r.push(`自然，这个可怜虫将被逐出弧形建筑：但必须先树立一个榜样。自由的人必须明白，那些对自由人犯下暴行的罪犯将受到严厉惩罚。尖叫的繁殖者在长廊上被鞭打，鞭子狠狠抽打着她赤裸的脊背，皮肉翻卷、血肉模糊，每一次抽打都伴随着她撕心裂肺的惨叫，直到她再也无法发出声音。随后，她被拖着流血和破碎地离开弧形建筑，没有${his}的孩子；他们注定要被送到奴隶孤儿院，那里的铁链和皮鞭将等待着他们。公众<span class="reputation inc">对这种严厉的惩罚报以狂热的欢呼，甚至有人唾沫横飞地高喊着“再打她一百下”。</span>`);
 					break;
 				case "businesswoman":
 					r.push(`自然地，这个可怜虫将被逐出穹顶建筑：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉惩罚。抗议的母狗被剥光衣服，在长廊上被鞭打，然后被带血地从穹顶建筑中护送出去。公众 <span class="reputation inc"> 赞成这种严厉的惩罚。</span>`);
@@ -556,13 +556,13 @@ App.Events.REMalefactor = class REMalefactor extends App.Events.BaseEvent {
 				case "mule":
 				case "rapist":
 				case "whore":
-					r.push(`自然地，这个可怜虫会被扔出摩天大楼：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉惩罚。抗议的罪犯被剥光衣服，在摩天大楼的长廊上被鞭打，然后满身流血地被护送出去。公众<span class="reputation inc">赞成这种严厉的惩罚。</span>`);
+					r.push(`自然地，这个可怜虫会被扔出摩天大楼：但必须先树立一个榜样。自由的人必须明白，那些对他们犯下暴行的罪犯将受到严厉惩罚。抗议的罪犯被剥光衣服，在摩天大楼的长廊上被鞭打，皮开肉绽，鲜血顺着大腿流下，溅湿了地面，然后满身流血、呻吟不止地被护送出去。公众<span class="reputation inc">热烈地赞成这种严厉的惩罚，甚至有人高声叫好，唾沫星子溅到他被鞭打得血肉模糊的背上。</span>`);
 					break;
 				case "passfail":
-					r.push(`自然，这个可怜虫会被赶出生态建筑：但必须先杀鸡儆猴。自由民必须明白，${realRace}渣滓不会偷走他们的生计。抗议的罪犯被剥光衣服，在步道上鞭打，然后流着血被押送出生态建筑。公众<span class="reputation inc">赞成这种严厉做法。</span>`);
+					r.push(`自然，这个可怜虫会被赶出生态建筑：但必须先杀鸡儆猴。自由民必须明白，${realRace}渣滓不会偷走他们的生计。抗议的罪犯被剥光衣服，在步道上被鞭子抽得皮开肉绽，鲜血顺着他的身体滴落在地，然后被拖着满身是血地押送出生态建筑。公众<span class="reputation inc">热烈赞成这种严厉做法，甚至有人兴奋地拍手叫好，唾沫星子溅到他被鞭打的伤口上。</span>`);
 					break;
 				case "liberator":
-					r.push(`必须树立一个榜样。奴隶制是你在弧形城市中构建社会的基石，而这个${woman}试图削弱它。抗议的婊子被剥光衣服，在游廊上鞭打，然后被带出弧形城市，流血不止。公众<span class="reputation inc">批准了这种严厉的措施。</span>`);
+					r.push(`必须树立一个榜样。奴隶制是你在弧形城市中构建社会的基石，而这个${woman}试图削弱它。那个抗议的婊子被扒光了衣服，赤裸的身体在游廊上被鞭子狠狠抽打，皮开肉绽，血肉模糊，最终被拖着流血的身体从弧形城市中带走。公众<span class="reputation inc">对这种严厉的惩罚表示热烈的赞同。</span>`);
 			}
 			repX(500, "event", slave);
 

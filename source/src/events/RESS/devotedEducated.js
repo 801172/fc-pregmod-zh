@@ -36,32 +36,32 @@ App.Events.RESSDevotedEducated = class RESSDevotedEducated extends App.Events.Ba
 		if (canTalk(eventSlave)) {
 			t.push(`"${Master}," ${he} ${say}s. "${Spoken(eventSlave, `I really enjoy my role as your slave, but I just don't feel like my new life stimulates me.`)}" ${He} blushes prettily at ${his} choice of words before continuing, "${Spoken(eventSlave, `Stimulate my mind, I mean.`)}"`);
 		} else {
-			t.push(`${He} 用手势请求你的原谅，并解释说虽然 ${he} enjoys life as your slave, ${he} doesn't feel like ${his} new role in your arcology allows ${him} to stimulate ${his} mind as often as it does ${his} 身体。`);
+			t.push(`${He} 用手势请求你的原谅，并解释说虽然 ${he}享受作为你的奴隶的生活，${he}不觉得${his}在你的弧形城市中的新角色允许${him}去刺激${his} 与它通常所做的那样 ${his} 身体。`);
 		}
 		App.Events.addParagraph(node, t);
 		t = [];
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Have a conversation with ${him}`, conversation),
+			new App.Events.Result(`与${him}交谈`, conversation),
 			canDoAnal(eventSlave) || canDoVaginal(eventSlave)
-				? new App.Events.Result(`Stimulate ${his} mind and body`, stimulate, virginityCheck())
+				? new App.Events.Result(`刺激${his}的身心`, stimulate, virginityCheck())
 				: new App.Events.Result(),
 			FutureSocieties.isActive('FSDegradationist')
-				? new App.Events.Result(`A public blowbang will show ${him} 堕落派的生态建筑对“受过教育的”奴隶的看法`, blowbang)
+				? new App.Events.Result(`公共的blowbang将展示${him}堕落派的生态建筑对“受过教育的”奴隶的看法`, blowbang)
 				: new App.Events.Result(),
 			FutureSocieties.isActive('FSPaternalist')
-				? new App.Events.Result(`Allow ${him} 去旁听父权主义奴隶学校的几门高级课程`, schooling)
+				? new App.Events.Result(`允许${him}去旁听父权主义奴隶学校的几门高级课程`, schooling)
 				: new App.Events.Result()
 		]);
 
 		function conversation() {
 			t = [];
 
-			t.push(`你在走廊里与 ${eventSlave.slaveName} and enjoy a brief but verbose discussion. It's clear ${he} 已经有一阵子没机会进行任何有意义的交谈了，所以 ${he} relishes the opportunity energetically.`);
+			t.push(`你在走廊里与${eventSlave.slaveName}并享受了一段简短但冗长的讨论。很明显${he}已经有一阵子没机会进行任何有意义的交谈了，所以${he}热情地抓住了这个机会。`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
-			t.push(`尽管你们两人只涉及了寥寥几个深奥的话题，但到你离开时 ${him} to tend to other matters, ${eventSlave.slaveName} is beaming happily as ${he} continues on to ${his} duties for the day. ${He} <span class="mediumaquamarine">trusts you more</span> 为抽出时间与 ${him} intellectually.`);
+			t.push(`尽管你们两人只涉及了寥寥几个深奥的话题，但到你离开时${him}去处理其他事情，${eventSlave.slaveName}开心地微笑着，${he}继续去完成${his}当天的职责。${He} <span class="mediumaquamarine">trusts you more</span>为抽出时间与${him}进行智力交流。`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
@@ -72,7 +72,7 @@ App.Events.RESSDevotedEducated = class RESSDevotedEducated extends App.Events.Ba
 		function stimulate() {
 			t = [];
 
-			t.push(`你找到一个舒适的座位坐下 ${PC.dick === 0 ? "and don a strap-on" : ""} as ${he} seats ${his}`);
+			t.push(`你找到一个舒适的座位坐下 ${PC.dick === 0 ? "and don a strap-on" : ""} as ${he} 个座位 ${his}`);
 			if (eventSlave.butt < 2) {
 				t.push(`narrow`);
 			} else if (eventSlave.butt < 5) {
@@ -84,11 +84,11 @@ App.Events.RESSDevotedEducated = class RESSDevotedEducated extends App.Events.Ba
 			} else {
 				t.push(`mind-blowing`);
 			}
-			t.push(`ass on your ${PC.dick === 0 ? "strap-on" : "dick"} and rides you. While your cock plumbs the depths of ${his} ${canDoVaginal(eventSlave) ? "pussy" : "butt"}, 你们两人就若干诡辩话题展开随意辩论。`);
+			t.push(`屁股在你的 ${PC.dick === 0 ? "strap-on" : "dick"} 和你做爱。当你的阴茎深入 ${his} ${canDoVaginal(eventSlave) ? "pussy" : "butt"}, 你们两人就若干诡辩话题展开随意辩论。`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
-			t.push(`At the crux of one of ${his} 结束争论，来自长时间的强烈快感 ${canDoVaginal(eventSlave) ? "fucking" : "buttfucking"} pushes ${him} 冲过边缘进入高潮，使那抽送失去了 ${his} 为其曾经拥有的任何庄重所作的辩护。 ${He} 不过似乎并不介意，反而选择缠上 ${his} remarks by <span class="hotpink">blowing you a kiss.</span>`);
+			t.push(`在其中一个的中心 ${his} 结束争论，来自长时间的强烈快感 ${canDoVaginal(eventSlave) ? "fucking" : "buttfucking"} 推动 ${him} 冲过边缘进入高潮，使那抽送失去了 ${his} 为其曾经拥有的任何庄重所作的辩护。 ${He} 不过似乎并不介意，反而选择缠上 ${his} <span class="hotpink"> 向你飞吻的评论。</span>`);
 			if (canDoVaginal(eventSlave)) {
 				t.push(VCheck.Vaginal(eventSlave, 1));
 			} else {
@@ -104,11 +104,11 @@ App.Events.RESSDevotedEducated = class RESSDevotedEducated extends App.Events.Ba
 		function blowbang() {
 			t = [];
 
-			t.push(`你告诉 ${him} ${he}'会被操嘴直到 ${he} 要么放下因……而自视特殊的念头 ${his} education or until all ${his} learning is fucked out of ${his} head. You drag the protesting ${eventSlave.slaveName} out into a public plaza, restrain ${him} in stocks so that ${his} 嘴巴可供使用，并告知聚集的市民们，这个奴隶自以为 ${himself} 凭着一身花哨的“教育”，就不只是个泄欲的洞'.`);
+			t.push(`你告诉 ${him} ${he}'会被操嘴直到 ${he} 要么放下因……而自视特殊的念头 ${his} 教育或直到全部 ${his} 学习被彻底毁掉 ${his} 头。你拖着抗议的 ${eventSlave.slaveName} 拖到公共广场，将其束缚 ${him} 在 stocks 中，以便 ${his} 嘴巴可供使用，并告知聚集的市民们，这个奴隶自以为 ${himself} 凭着一身花哨的“教育”，就不只是个泄欲的洞'.`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
-			t.push(`当晚些时候你回来时，便再清楚不过地看出你的市民们 ${eventSlave.slaveName} 就奴隶在……中的地位上了一堂严厉的课 ${V.arcologies[0].name}. ${eventSlave.slaveName} has certainly <span class="green">学会了不再对任何自命不凡的想法抱有 ${his} education in ${his} 头部。</span> ${He} did, however, <span class="health dec">have quite a rough time</span> sucking all those dicks${eventSlave.skill.oral <= 30 ? `, though ${he} did learn about sucking dick, so ${he} can't claim enslavement isn't educational. ${slaveSkillIncrease('oral', eventSlave, 10)}` : "."} And last of all, you and ${eventSlave.slaveName} did make <span class="green">quite a good impression</span> 不过今天，尽管原因大相径庭。`);
+			t.push(`当晚些时候你回来时，便再清楚不过地看出你的市民们 ${eventSlave.slaveName} 就奴隶在……中的地位上了一堂严厉的课 ${V.arcologies[0].name}. ${eventSlave.slaveName} 一定 <span class="green">学会了不再对任何自命不凡的想法抱有 ${his} 教育在 ${his} 头部。</span> ${He}不过，<span class="health dec">确实经历了一段非常艰难的时光</span>，不得不去舔那么多屁股${eventSlave.skill.oral <= 30 ? `, though ${he} did learn about sucking dick, so ${he} can't声称被奴役不是't educational. ${slaveSkillIncrease('oral', eventSlave, 10)}` : "."} And last of all, you and ${eventSlave.slaveName} did make <span class="green">quite a good impression</span> 不过今天，尽管原因大相径庭。`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
@@ -121,11 +121,11 @@ App.Events.RESSDevotedEducated = class RESSDevotedEducated extends App.Events.Ba
 		function schooling() {
 			t = [];
 
-			t.push(`你告诉 ${him} 请一天假去旁听课程，地点在 ${V.arcologies[0].name}'最著名的父权主义奴隶学校。 ${eventSlave.slaveName} 被你的话语惊得陷入恍惚，随后跑上前紧紧 ${his} ${hasBothArms(eventSlave) ? "arms" : "arm"} around you in a tight hug. When ${he} eventually untangles ${himself} from you, ${he} races off to get ready for ${his} day of intellectualism while you direct ${V.assistant.name} 做出必要的安排。`);
+			t.push(`你告诉 ${him} 请一天假去旁听课程，地点在 ${V.arcologies[0].name}'最著名的父权主义奴隶学校。 ${eventSlave.slaveName} 被你的话语惊得陷入恍惚，随后跑上前紧紧 ${his} ${hasBothArms(eventSlave) ? "arms" : "arm"} 抱住你，紧紧地。当 ${he} 最终解开 ${himself} from you, ${he} races off to get ready for ${his} 知识日，而你指挥 ${V.assistant.name} 做出必要的安排。`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
-			t.push(`当 ${eventSlave.slaveName} returns, ${he} looks exhausted but happier than you'你见过的最……的 ${him}。看来 ${he} 从 ${V.arcologies[0].name} 中获益匪浅's 的父权主义制度，并且已发展到 <span class="mediumaquamarine">trust you more</span> while also <span class="hotpink">deepening ${his} acceptance of slavery.</span>`);
+			t.push(`当 ${eventSlave.slaveName} 返回， ${he} 看起来筋疲力尽但比你见过的最……的 ${him}。看来 ${he} 从 ${V.arcologies[0].name} 中获益匪浅's 的父权主义制度，并且已发展到 <span class="mediumaquamarine">trust you more</span> while also <span class="hotpink">deepening ${his}接受奴隶制。</span>`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
@@ -136,9 +136,9 @@ App.Events.RESSDevotedEducated = class RESSDevotedEducated extends App.Events.Ba
 
 		function virginityCheck() {
 			if (canDoVaginal(eventSlave) && eventSlave.vagina === 0) {
-				return `This option will take ${his} virginity`;
+				return `此选项会夺走 ${his} 的童贞`;
 			} else if (canDoAnal(eventSlave) && eventSlave.anus === 0) {
-				return `This option will take ${his} anal virginity`;
+				return `此选项会夺走 ${his} 的后庭童贞`;
 			}
 		}
 	}

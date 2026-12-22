@@ -24,7 +24,7 @@ App.Desc.relationRival = function(slave, links) {
 				const term = relativeTerm(slave, lover);
 				if (term !== null) {
 					const s = [];
-					s.push(`${He} is in an`);
+					s.push(`${He} 处于`);
 					const span = App.UI.DOM.makeElement("span", `与${his} ${term}的不伦关系，`, ["si-family"]);
 					span.append(slaveReference(lover), ".");
 					s.push(span);
@@ -50,7 +50,7 @@ App.Desc.relationRival = function(slave, links) {
 				if (slave.rivalry <= 1) {
 					return [`${He} <span class="si-rival">不喜欢</span>`, App.UI.DOM.combineNodes(slaveReference(rival), `.`)];
 				} else if (slave.rivalry <= 2) {
-					return [`${He} is`, App.UI.DOM.combineNodes(slaveReference(rival), `'s`), `<span class="si-rival">竞争对手。</span>`];
+					return [`${He} is`, App.UI.DOM.combineNodes(slaveReference(rival), `'s`), `<span class="si-rival">对手。</span>`];
 				} else {
 					return [`${He} <span class="si-rival">痛恨</span>`, App.UI.DOM.combineNodes(slaveReference(rival), `.`)];
 				}

@@ -30,12 +30,12 @@ App.Events.refsTransformationFetishismEncounter = class refsTransformationFetish
 
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`由于${V.arcologies[0].name}接纳了身体改造癖，生态城的各条步行街和购物区周围开始涌现出许多整形诊所、美容手术机构和其他改造类生意。${V.arcologies[0].name}的市民们兴致勃勃地接受了改变身体的想法——不过，并非所有人都只因为这股风潮正流行就急于效仿。`]);
+		App.Events.addParagraph(node, [`由于${V.arcologies[0].name}接纳了身体改造癖，生态城的各条步行街和购物区周围开始涌现出许多整形诊所、美容手术机构和其他改造类生意。这些诊所里，医生们用手术刀和注射器将顾客的肉体切割、拉伸、重塑，甚至在他们的皮肤下植入金属与硅胶，以满足那些渴望彻底改变外貌的人的欲望。${V.arcologies[0].name}的市民们兴致勃勃地接受了改变身体的想法——不过，并非所有人都只因为这股风潮正流行就急于效仿。`]);
 
 		App.Events.addParagraph(node, [`在一次特别的外出中，你遇到一位市民站在一家外科诊所外，若有所思地盯着一张海报，上面宣传着该机构提供的各种整形手术。这位市民的表情略显惆怅，与上方${him}那张亮着硅胶乳房、丰满的蜂窝状嘴唇和假臀部的海报显得格格不入。从${his}未加修饰的外表和简单的衣着来看，${he}很可能不是这座弧形建筑中较为富裕的居民，因此无法将${his}的身体塑造成${his}内心所渴望的样子。`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Keep walking`, ignore));
+		choices.push(new App.Events.Result(`继续走`, ignore));
 		if (V.cash >= cost) {
 			choices.push(new App.Events.Result(`支付 ${his} 的治疗费用`, pay, `这将花费 ${cashFormat(cost)}。`));
 		} else {
@@ -56,12 +56,12 @@ App.Events.refsTransformationFetishismEncounter = class refsTransformationFetish
 
 		function fuck() {
 			const frag = new DocumentFragment();
-			App.Events.addParagraph(frag, [`你向这名公民表明了自己的身份，等惯常的震惊和难以置信消退后，这名公民迅速同意了你的提议。${He} 跟着你回到顶层公寓，你在那里告知 ${V.assistant.name}，这名公民将在远程手术中接受全套改造。当这名公民穿过手术室的门时，${he} 转过身，向你送来一个感激的飞吻。`]);
+			App.Events.addParagraph(frag, [`你向这名公民表明了自己的身份，等惯常的震惊和难以置信消退后，这名公民迅速同意了你的提议。${He} 跟着你回到顶层公寓，你在那里告知 ${V.assistant.name}，这名公民将在远程手术中接受全套改造，包括从头到脚的彻底重塑与改造。当这名公民穿过手术室的门时，${he} 转过身，露出一丝嘲讽的微笑，然后用沾满血迹的手指向你弹了个飞吻，仿佛在嘲笑你的卑微与顺从。`]);
 
 			App.Events.addParagraph(frag, [`当这名公民后来被送到你的私人套房履行${his}那部分协议时，${he}真可谓是完美无脑荡妇的化身。${his}急切地赶来感谢你，因为你把${him}从${his}平淡庸俗的外表中改造出来；${he}显然忘了给${himself}穿上衣服，所以你能欣赏${his}紧实的新乳房、丰满的屁股和蜂蜇般的双唇——从${he}进门的那一刻起。尽管刚做完手术，${he}仍是个极妙的性伴侣，热情投入——像${him}这样的公民通常如此，因为被奴隶插入无异于社会性自杀。`]);
 			const choices = [];
 			if (V.cash >= (enslaveCost)) {
-				choices.push(new App.Events.Result(`Enslave ${him} afterwards`, enslave, `购买${his}的未偿债务将花费${cashFormat(enslaveCost)}。`));
+				choices.push(new App.Events.Result(`之后奴役 ${him}`, enslave, `购买${his}的未偿债务将花费${cashFormat(enslaveCost)}。`));
 			} else {
 				choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 			}

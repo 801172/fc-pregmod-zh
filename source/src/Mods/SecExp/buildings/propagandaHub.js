@@ -16,7 +16,7 @@ App.Mods.SecExp.propHub = (function() {
 				blackOps: 0,
 				marketInfiltration: 0,
 			},
-			focus: "social engineering",
+			focus: "社会工程",
 		};
 	}
 
@@ -49,7 +49,7 @@ App.Mods.SecExp.propHub = (function() {
 				"campaign"
 			));
 		} else {
-			const focusOptions = ["social engineering", "immigration", "enslavement"];
+			const focusOptions = ["社会工程", "immigration", "enslavement"];
 			App.UI.DOM.appendNewElement("div", node, "你组建了一支由训练有素的奴隶和宣传专家组成的团队，随时准备向民众传播你选定的信息。");
 			if (V.SecExp.edicts.defense.militia >= 1) {
 				focusOptions.push("recruitment");
@@ -68,7 +68,7 @@ App.Mods.SecExp.propHub = (function() {
 					));
 				}
 			}
-			node.append("Focus on: ", App.UI.DOM.generateLinksStrip(r));
+			node.append("专注在: ", App.UI.DOM.generateLinksStrip(r));
 
 			r = ["你正将宣传努力集中于"];
 			switch (V.SecExp.buildings.propHub.focus) {
@@ -138,7 +138,7 @@ App.Mods.SecExp.propHub = (function() {
 				node.append(
 					"你已经安装了一台自动新闻生成器。",
 					App.UI.DOM.link(
-						"Remove news generator",
+						"移除新闻生成器",
 						() => {
 							V.SecExp.buildings.propHub.upgrades.fakeNews = 0;
 							App.UI.reload();

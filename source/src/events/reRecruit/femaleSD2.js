@@ -10,7 +10,7 @@ App.Events.recFemaleSD2 = class recFemaleSD2 extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Female Sold Debt";
+		return "女债务卖身者";
 	}
 
 	execute(node) {
@@ -25,13 +25,13 @@ App.Events.recFemaleSD2 = class recFemaleSD2 extends App.Events.BaseEvent {
 		if (slave.actualAge >= 18) {
 			r.push(`a college`);
 		} else if (slave.actualAge >= 14) {
-			r.push(`a high school`);
+			r.push(`一所高中`);
 		} else if (slave.actualAge >= 11) {
 			r.push(`一所初中`);
 		} else {
-			r.push(`an elementary school`);
+			r.push(`一所小学`);
 		}
-		r.push(`在你的拱顶城市里，他们今天早些时候在距其机构往上数层的金融区领导了一场抗议。似乎是为了反对奴隶制、支持环保主义，或者你略过没读的某些其他废话。真正有趣的是抗议期间发生的事。抗议者与一些反抗议者之间变得有些失控——而且在某个时刻开始飞石头……如果不是一位显赫居民的复古跑车恰好停在同一条街上，这一切几乎不值一提。`);
+		r.push(`在你的拱顶城市里，他们今天早些时候在距其机构往上数层的金融区领导了一场声势浩大的抗议。似乎是为了反对奴隶制、支持环保主义，或者你略过没读的某些其他废话。真正有趣的是抗议期间发生的事。抗议者与一些反抗议者之间变得极端失控——而且在某个时刻，石头开始飞来飞去，砸在脸上、身上，血肉模糊，惨叫此起彼伏……如果不是一位显赫居民的复古跑车恰好停在同一条街上，这一切几乎不值一提。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`一个凹陷的引擎盖和一块被砸碎的挡风玻璃之后，有人摊上大麻烦了。你的生态建筑中无处不在的摄像头监控，很容易就追踪到那块石头是被谁扔出的——一个相当肥胖的年轻 ${woman}，此人立即被捕，目前正在拘留所等待宣判。${him} 被登记收押的视频——还包括一名新兵进行的彻底脱衣搜查（因为所有警员都同意 ${he}“肯定藏了什么东西”）——确实非常有趣。${His} 的反应无价。`);
@@ -41,22 +41,22 @@ App.Events.recFemaleSD2 = class recFemaleSD2 extends App.Events.BaseEvent {
 		if (FutureSocieties.isActive('FSHedonisticDecadence')) {
 			r.push(`所有这些都给了你一个机会……这辆车的车主还没见过${him}，所以你可以设想接近他，从他手里买下这位美人的债务。最好快点，如果他知道牢房里等着他的是什么，你怀疑他根本不会卖掉${him}。`);
 		} else {
-			r.push(`大多数奴隶主不会对这样一个臃肿的奴隶多看一眼，但你的眼睛敏锐；在所有这些脂肪之下，藏着一张相当漂亮的面孔。只要稍加努力，${he} 就可以变成一个相当有价值的资产；而且，把一个傲慢的婊子驯服成一个顺从的妓女总是很有趣的。`);
+			r.push(`大多数奴隶主不会对这样一个臃肿的奴隶多看一眼，但你的眼睛敏锐；在所有这些肥肉之下，藏着一张相当漂亮的面孔。只要稍加努力，${he} 就可以变成一个相当有价值的资产；而且，把一个傲慢的婊子撕开她的矜持，用鞭子抽到她跪地求饶，再将她驯服成一个顺从的妓女，总是让人无比兴奋的。`);
 		}
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(App.UI.DOM.makeElement("span", `${His} debt will cost ${cashFormat(5000)} to pay off, with the usual ${cashFormat(1000)} in registration fees afterward. Alternatively, you could buy ${him} and sell ${him}.`, "note"));
+		r.push(App.UI.DOM.makeElement("span", `偿还 ${His} 的债务需要花费 ${cashFormat(5000)}，之后还要照常支付 ${cashFormat(1000)} 的登记费。或者，你可以买下 ${him} 并卖掉 ${him}。`, "note"));
 
 		App.Events.addParagraph(node, r);
 		const contractCost = 6000;
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 

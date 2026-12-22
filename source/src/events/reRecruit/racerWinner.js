@@ -10,7 +10,7 @@ App.Events.recRacerWinner = class recRacerWinner extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Racer Winner";
+		return "赛车胜利者";
 	}
 
 	execute(node) {
@@ -21,12 +21,12 @@ App.Events.recRacerWinner = class recRacerWinner extends App.Events.BaseEvent {
 		r.push(`早上来到办公桌前，你看到助理标记了一条有趣的新闻，让你查看。看起来，奴隶赛跑联赛的月度决赛是在昨天举行的。你按下键盘上的一个按钮，查看了排名，然后选择播放比赛结束的视频——一个非常漂亮的年轻女子率先冲过终点线，紧接着是另外六个奴隶。这是一场相当精彩的表演，因为当然，他们全都赤裸着身子——或者说几乎如此，因为除了小号的乳房外，运动文胸是必需品。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`无论你的前任有什么过错，当初奴隶竞速联盟刚起步时，他支持它无疑做了一件非常正确的事。如今，你的许多居民经常观看正在进行的比赛——而在组织者日程中的特别赛事期间，生态建筑里明确占多数的人也会把观看比赛算进安排。民众绝对的最爱是“维斯塔利亚追猎”：十二名处女沿着赛道被阳具硕大的扶她追赶。任何落后的人很快就会在众目睽睽之下被夺走童贞，就在赛道上。只有最快的人才能在被扑倒并狠狠干上一顿之前抵达终点线。这相当冒险，因为奴隶珍贵的处女之身就这样被牺牲掉，但当然，成功抵达的人会为他们的主人赢得大笔奖金。你刚切换频道，想看看这场行动的重播，镜头正掠过参赛者那十分惹眼的队列，这时你的通讯器响了，有来电。`);
+		r.push(`无论你的前任有什么过错，当初奴隶竞速联盟刚起步时，他支持它无疑做了一件非常正确的事。如今，你的许多居民经常观看正在进行的比赛——而在组织者日程中的特别赛事期间，生态建筑里明确占多数的人也会把观看比赛算进安排。民众绝对的最爱是“维斯塔利亚追猎”：十二名处女沿着赛道被阳具硕大的扶她追赶。任何落后的人很快就会在众目睽睽之下被夺走童贞，就在赛道上。她们的处女膜被撕裂的瞬间，鲜血沿着大腿流下，伴随着撕心裂肺的尖叫，成为观众们津津乐道的谈资。只有最快的人才能在被扑倒并狠狠干上一顿之前抵达终点线。这相当冒险，因为奴隶珍贵的处女之身就这样被牺牲掉，但当然，成功抵达的人会为他们的主人赢得大笔奖金。你刚切换频道，想看看这场行动的重播，镜头正掠过参赛者那十分惹眼的队列，这时你的通讯器响了，有来电。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`仿佛是命运的安排，打电话来的是当地赛道的主人，他想向你提出一笔交易。原来他想把自己的一名极有名望的处女赛跑选手卖给你。${He}已经连续三年蝉联该赛道的冠军，是奴隶${girl}短跑选手中的处女女王……所以这个男人决定在${his}人气正旺时卖掉${him}，以实现利润最大化，而不是在下一场大赛中冒险蒙受损失。这是一项属于年轻${woman}的运动，随着新秀正在接受训练，他觉得是时候给`);
 		if (slave.actualAge >= 20) {
-			r.push(`young adult`);
+			r.push(`年轻人`);
 		} else if (slave.actualAge >= 13) {
 			r.push(`teenaged`);
 		} else {
@@ -44,7 +44,7 @@ App.Events.recRacerWinner = class recRacerWinner extends App.Events.BaseEvent {
 		const contractCost = 10000;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}

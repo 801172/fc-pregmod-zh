@@ -42,11 +42,11 @@ App.Interact.fPet = function(slave) {
 		if (!hasAnyArms(slave) && !canTalk(slave)) {
 			r.push(`${His}`);
 			if (canSee(slave)) {
-				r.push(`eyes glimmer`);
+				r.push(`眼睛闪烁`);
 			} else {
-				r.push(`expression stares`);
+				r.push(`表情凝视`);
 			}
-			r.push(`at you contentedly.`);
+			r.push(`你满足地。`);
 		} else if (!canTalk(slave)) {
 			r.push(`${He} 为这些抚摸做了个小小的感谢手势。`);
 		} else {
@@ -58,11 +58,11 @@ App.Interact.fPet = function(slave) {
 		if (!hasAnyArms(slave) && !canTalk(slave)) {
 			r.push(`${His}`);
 			if (canSee(slave)) {
-				r.push(`eyes glimmer`);
+				r.push(`眼睛闪烁`);
 			} else {
-				r.push(`expression stares`);
+				r.push(`表情凝视`);
 			}
-			r.push(`at you contentedly.`);
+			r.push(`你满足地。`);
 		} else if (!canTalk(slave)) {
 			r.push(`${He}比划着表示${he}爱你。`);
 		} else {
@@ -75,9 +75,9 @@ App.Interact.fPet = function(slave) {
 		if (!hasAnyArms(slave) && !canTalk(slave)) {
 			r.push(`${His}`);
 			if (canSee(slave)) {
-				r.push(`eyes glint`);
+				r.push(`眼睛闪烁`);
 			} else {
-				r.push(`expression stares`);
+				r.push(`表情凝视`);
 			}
 			r.push(`带着得意洋洋的气场看着你。`);
 		} else if (!canTalk(slave)) {
@@ -91,11 +91,11 @@ App.Interact.fPet = function(slave) {
 		if (!hasAnyArms(slave) && !canTalk(slave)) {
 			r.push(`${His}`);
 			if (canSee(slave)) {
-				r.push(`eyes glower`);
+				r.push(`眼睛怒视`);
 			} else {
-				r.push(`expression glowers`);
+				r.push(`表情怒视`);
 			}
-			r.push(`at you.`);
+			r.push(`在你身上.`);
 		} else if (!canTalk(slave)) {
 			r.push(`${He} 粗鲁地比了个手势。`);
 		} else {
@@ -127,16 +127,16 @@ App.Interact.fPet = function(slave) {
 		if (!hasAnyArms(slave) && !canTalk(slave)) {
 			r.push(`${His}`);
 			if (canSee(slave)) {
-				r.push(`eyes glint`);
+				r.push(`眼睛闪烁`);
 			} else {
-				r.push(`expression stares`);
+				r.push(`表情凝视`);
 			}
-			r.push(`at you uncertainly.`);
+			r.push(`你不确定地。`);
 		} else if (!canTalk(slave)) {
 			r.push(`${He} 气呼呼地发出低吼声。`);
 		} else {
 			r.push(`${He} mrowls,`);
-			r.push(Spoken(slave, `"Thanks, I guess..."`));
+			r.push(Spoken(slave, `"谢谢，我想..."`));
 		}
 	}
 	App.Events.addParagraph(node, r);

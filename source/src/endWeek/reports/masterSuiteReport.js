@@ -17,7 +17,7 @@ App.EndWeek.masterSuiteReport = function() {
 		r.push(App.SlaveAssignment.saSlaveIntro(S.Concubine, `在${V.masterSuiteName}担任你的妾室。`));
 		r.push(`与其他任何奴隶相比，${his} 的性魅力和身体吸引力对你的声誉 <span class="reputation inc">至关重要</span>。`);
 
-		if (S.Concubine.prestigeDesc === "你使 $him 破产并沦为奴隶，以报复 $his 参与自由之女对你生态建筑群的袭击。" && S.Concubine.newGamePlus === 0) {
+		if (S.Concubine.prestigeDesc ==="You bankrupted and enslaved $him in revenge for $his part in the attack on your arcology by the Daughters of Liberty." && S.Concubine.newGamePlus === 0) {
 			r.push(`${He}曾是你的对手，而你们的关系被普遍认为是<span class="reputation inc">完美的现代恋情。</span>`);
 			repX(500, "concubine", S.Concubine);
 		}
@@ -26,7 +26,7 @@ App.EndWeek.masterSuiteReport = function() {
 			if (V.verboseDescriptions === 1 || (V.favSeparateReport === 1 && V.favorites.includes(S.Concubine.ID))) {
 				r.push(`把如此有声望的奴隶留作你的侍妾<span class="reputation inc">会增添你的名望。</span>`);
 				if (S.Concubine.fetish !== Fetish.MINDBROKEN) {
-					if (S.Concubine.prestigeDesc === "$He 是自由之城中著名的妓女，价格昂贵。") {
+					if (S.Concubine.prestigeDesc ==="$He is a famed Free Cities whore, and commands top prices.") {
 						r.push(`当 ${he} 有空闲时，${he} 会磨练 ${his} 的柔韧性，以便 ${he} 做好准备`);
 						if (isPlayerFrigid()) {
 							r.push(`让你在感到一丝冲动的瞬间，享受到一生中最棒的性爱。`);
@@ -34,10 +34,10 @@ App.EndWeek.masterSuiteReport = function() {
 							r.push(`涵盖你能想到的任何性爱姿势，以及${he}专为取悦你而研究出的更多姿势。`);
 						}
 					}
-					if (S.Concubine.prestigeDesc === "$He 是自由之城中著名的妓女，可以取悦任何人。") {
+					if (S.Concubine.prestigeDesc ==="$He is a famed Free Cities slut, and can please anyone.") {
 						r.push(`当${he}有空闲时，${he}会打扮${himself}，让${he}尽可能美丽，从而让你显得更加出色。`);
 					}
-					if (S.Concubine.prestigeDesc === "$He 因在榨精比赛中赢得全场最佳而被人铭记。") {
+					if (S.Concubine.prestigeDesc ==="$He is remembered for winning best in show as a cockmilker.") {
 						if (S.Concubine.balls > 0) {
 							if (S.Concubine.vasectomy !== 1) {
 								if (isVirile(S.Concubine)) {
@@ -70,7 +70,7 @@ App.EndWeek.masterSuiteReport = function() {
 							r.push(`${He}希望${he}能为你喷射大量精液，但没有睾丸，${he}也做不了什么。`);
 						}
 					}
-					if (S.Concubine.prestigeDesc === "$He 因作为奶牛赢得最佳展品而被人铭记。") {
+					if (S.Concubine.prestigeDesc ==="$He is remembered for winning best in show as a dairy cow.") {
 						if (milkLoad(V.PC) > milkLoad(S.Concubine) && S.Concubine.lactation > 0 && V.PC.lactation > 0) {
 							r.push(`当${he}有空闲时间时，${he}被${his}的好胜心驱使，研究增加${his}产奶量的方法，以图与你匹敌。`);
 						} else if (S.Concubine.lactation > 1 || S.Concubine.lactationAdaptation > 90) {
@@ -81,7 +81,7 @@ App.EndWeek.masterSuiteReport = function() {
 							r.push(`${He} 希望 ${he} 能为你泌乳，但 ${he} 已经在 ${his} 的辉煌时期干涸了。`);
 						}
 					}
-					if (S.Concubine.prestigeDesc === "$He 因作为繁育者赢得全场最佳而为人铭记。") {
+					if (S.Concubine.prestigeDesc ==="$He is remembered for winning best in show as a breeder.") {
 						if (S.Concubine.bellyPreg >= 5000) {
 							if (V.PC.bellyPreg >= 5000) {
 								if (V.PC.womb.length > S.Concubine.womb.length) {
@@ -97,14 +97,14 @@ App.EndWeek.masterSuiteReport = function() {
 						} else {
 							r.push(`当 ${he} has a free moment, ${he} researches ways to restore ${his} fertility; ${he} dreams of the day ${he} can carry`);
 							if (V.PC.dick !== 0) {
-								r.push(`your children.`);
+								r.push(`你的孩子。`);
 							} else {
-								r.push(`children for you.`);
+								r.push(`为你提供孩子。`);
 							}
 						}
 					}
 				} else {
-					if (S.Concubine.prestigeDesc === "$He 因在榨精比赛中赢得全场最佳而被人铭记。") {
+					if (S.Concubine.prestigeDesc ==="$He is remembered for winning best in show as a cockmilker.") {
 						if (S.Concubine.geneMods.aggressiveSperm === 1 && isVirile(S.Concubine) && isFertile(V.PC) && V.seePreg) {
 							r.push(`${He} 有一个非常不好的习惯，就是会在房间里到处留下大量具有攻击性的精液，而且这还没算上夜间遗精。你知道 ${he} 根本无法控制自己，`);
 							if (tryKnockMeUp(V.PC, 25, 2, S.Concubine)) {
@@ -126,7 +126,7 @@ App.EndWeek.masterSuiteReport = function() {
 		}
 		if (S.Concubine.counter.oral + S.Concubine.counter.anal + S.Concubine.counter.vaginal + S.Concubine.counter.mammary + S.Concubine.counter.penetrative > 1000) {
 			if (V.verboseDescriptions === 1 || (V.favSeparateReport === 1 && V.favorites.includes(S.Concubine.ID))) {
-				r.push(`Many citizens`);
+				r.push(`许多市民`);
 				if (S.Concubine.counter.publicUse > 10) {
 					r.push(`记得自己也曾有过${him}，并且`);
 				}
@@ -158,7 +158,7 @@ App.EndWeek.masterSuiteReport = function() {
 	 */
 	function nonConcubineText(slave) {
 		const frag = new DocumentFragment();
-		frag.append(App.SlaveAssignment.saSlaveIntro(slave, `sees to your pleasure in ${V.masterSuiteName}.`));
+		frag.append(App.SlaveAssignment.saSlaveIntro(slave, `在${V.masterSuiteName}中照顾你的愉悦。`));
 
 		/* Perform facility based rule changes - FIXME - dev/trust living condition changes probably should be in saRules; there's no text reporting these changes here */
 		if (V.masterSuiteUpgradeLuxury === 1) {
@@ -262,7 +262,7 @@ App.EndWeek.masterSuiteReport = function() {
 				} else if (msAvg.cum > 3 && fetishChange > random(0, 50)) {
 					r.push(`${He}`);
 					if (slave.fetish === Fetish.CUMSLUT) {
-						r.push(`<span class="fetish inc">沉溺于cum成瘾更深了，</span>，因为${he}花着${his}时间在fuckpit里贪婪地吮吸着来自多个来源的精液。`);
+						r.push(`<span class="fetish inc">沉溺于cum成瘾更深了，</span>，因为${he}花着${his}时间在fuckpit里贪婪地吮吸精液，这些精液来自多个来源。`);
 						slave.fetishStrength += 4;
 					} else {
 						r.push(`<span class="fetish gain">在为你的众多fucktoys服务后，对口部产生了执念</span>，他们渴望将精液射入${his}的喉咙中。`);
@@ -276,7 +276,7 @@ App.EndWeek.masterSuiteReport = function() {
 						r.push(`<span class="fetish inc">越来越深陷于怀孕迷恋，</span>因为${he}从来不缺怀孕女孩可以与之做爱。`);
 						slave.fetishStrength += 4;
 					} else {
-						r.push(`<span class="fetish gain">获得对怀孕的癖好，</span>因为 fuckpit 里的许多 ${his} 性伴侣都怀孕了。`);
+						r.push(`<span class="fetish gain">获得对怀孕的癖好，</span>因为 粪坑 里的许多 ${his} 性伴侣都怀孕了。`);
 						slave.fetish = Fetish.PREGNANCY;
 						slave.fetishStrength = 65;
 						slave.fetishKnown = 1;
@@ -284,7 +284,7 @@ App.EndWeek.masterSuiteReport = function() {
 				} else if (msAvg.dom < -25 && fetishChange > random(0, 50)) {
 					r.push(`${He}`);
 					if (slave.fetish === Fetish.DOM) {
-						r.push(`<span class="fetish inc">变得更加主导，</span>因为fuckpit里有很多sub，他们恳求${him}狠狠地fuck他们。`);
+						r.push(`<span class="fetish inc">变得更加主导，</span>因为fuckpit里有很多sub，他们恳求${him}狠狠地虐待他们。`);
 						slave.fetishStrength += 4;
 					} else {
 						r.push(`<span class="fetish gain">在玩弄了fuckpit中许多顺从的玩具后变得性情主导</span>，这些玩具恳求${him}来主导他们。`);
@@ -339,7 +339,7 @@ App.EndWeek.masterSuiteReport = function() {
 						} else {
 							r.push(slave.slaveName);
 						}
-						r.push(`<span class="fetish gain">在经历了fuckpit中虐待狂的精致性虐待并多次达到高潮后，学会了受虐主义。</span>`);
+						r.push(`<span class="fetish gain">在经历了粪坑中虐待狂的精致性虐待并多次达到高潮后，学会了受虐主义。</span>`);
 						slave.fetish = Fetish.MASOCHIST;
 						slave.fetishStrength = 65;
 						slave.fetishKnown = 1;
@@ -380,7 +380,7 @@ App.EndWeek.masterSuiteReport = function() {
 			) {
 				slave.drugs = Drug.NONE;
 			}
-			/* We don't know they're pregnant for a month or so by game logic */
+			/* We don't知道他们're pregnant for a month or so by game logic */
 			if (slave.pregKnown === 1) {
 				/* If they'怀孕了并住在升级套间里，给予他们额外的奉献。如果她们're being given lighter duties. */
 				if (V.verboseDescriptions === 1 || (V.favSeparateReport === 1 && V.favorites.includes(slave.ID))) {
@@ -474,7 +474,7 @@ App.EndWeek.masterSuiteReport = function() {
 
 		if (V.arcologies[0].FSEgyptianRevivalist > 0 && slaves.length >= 5) {
 			r.push(`社会<span class="reputation inc">赞同</span>你养着大量女性。这推进了埃及复兴主义的多妾制理想。`);
-			FutureSocieties.Change("Egyptian Revivalist", 2);
+			FutureSocieties.Change("埃及复兴派", 2);
 		}
 		if (pregnantSlaves >= 1) {
 			r.push(`套房正在为奴隶们的孕期提供支持`);
@@ -483,7 +483,7 @@ App.EndWeek.masterSuiteReport = function() {
 				if (V.masterSuitePregnancyFertilitySupplements === 1) {
 					r.push(`以及促进受孕的补充剂。`);
 				} else {
-					r.push(`to encourage impregnation.`);
+					r.push(`以鼓励受孕。`);
 				}
 			} else {
 				r.push(`within.`);
@@ -497,7 +497,7 @@ App.EndWeek.masterSuiteReport = function() {
 			r.push(`套房里的性奋氛围`);
 			if (V.masterSuiteUpgradeLuxury === 1) {
 				if (msAvg.energy > 90) {
-					r.push(`intense. 当你进入你的奢华避风港时，只需轻轻一触，便可释放积压已久的高潮。`);
+					r.push(`强烈. 当你进入你的奢华避风港时，只需轻轻一触，便可释放积压已久的高潮。`);
 				} else if (msAvg.energy > 60) {
 					r.push(`高涨；每当你进入自己的静居处，就会有人激烈地争抢你的宠幸。`);
 				} else {
@@ -505,11 +505,11 @@ App.EndWeek.masterSuiteReport = function() {
 				}
 			} else if (V.masterSuiteUpgradeLuxury === 2) {
 				if (msAvg.energy > 90) {
-					r.push(`激烈的。你的奴隶几乎所有时间都在fuckpit里，一堆人在一起做爱。`);
+					r.push(`激烈的。你的奴隶几乎所有时间都在粪坑里，一堆人在一起做爱。`);
 				} else if (msAvg.energy > 60) {
-					r.push(`高；你的奴隶大部分时间都在 fuckpit 里，彼此发生性关系。`);
+					r.push(`高；你的奴隶大部分时间都在 粪坑 里，彼此发生性关系。`);
 				} else {
-					r.push(`相对正常；奴隶们在fuckpit里闲逛时，想怎么互相取乐就怎么来。`);
+					r.push(`相对正常；奴隶们在粪坑里闲荡时，想怎么互相取乐就怎么来。`);
 				}
 				if (msAvg.cum > 4) {
 					r.push(`除非是在自动清洁之后，否则粪坑里到处都是精液。`);
@@ -518,7 +518,7 @@ App.EndWeek.masterSuiteReport = function() {
 					r.push(`乳汁分泌如此之多，以至于fuckpit最底层变成了一池乳汁。`);
 				}
 			} else {
-				r.push(`relatively normal.`);
+				r.push(`相对正常。`);
 			}
 		}
 		App.Events.addNode(intro, r);
@@ -558,7 +558,7 @@ App.EndWeek.masterSuiteReport = function() {
 	}
 
 	if (V.masterSuiteDecoration !== "standard") {
-		App.Events.addNode(afterFrag, [`${capFirstChar(V.masterSuiteName)}的${V.masterSuiteDecoration}氛围<span class="devotion inc">对你的玩物有轻微影响。</span>`], "p", ["indent"]);
+		App.Events.addNode(afterFrag, [`${capFirstChar(V.masterSuiteName)}的${fsDecoCn(V.masterSuiteDecoration)}氛围<span class="devotion inc">对你的玩物有轻微影响。</span>`], "p", ["indent"]);
 	}
 
 	return {

@@ -41,14 +41,14 @@
 App.Data.clothes = (new Map())
 	.set("a Fuckdoll suit",
 		{
-			name: "Fuckdoll suit",
+			name: "玩偶装",
 			exposure: 3,
 			fuckdoll: true
 		}
 	)
 	.set("孕妇穿的迷人内衣",
 		{
-			name: "Maternity lingerie",
+			name: "孕妇内衣",
 			fs: {
 				unlocks: "FSRepopulationFocus",
 				loves: new Set(["FSIntellectualDependency", "FSRepopulationFocus"]),
@@ -59,7 +59,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a bunny outfit",
 		{
-			name: "Bunny outfit",
+			name: "兔女郎服装",
 			fs: {
 				unlocks: "FSGenderFundamentalist",
 				loves: new Set(["FSGenderFundamentalist"]),
@@ -71,7 +71,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("一套逆兔女郎装",
 		{
-			name: "Reverse bunny suit",
+			name: "反向兔女郎装",
 			fs: {
 				unlocks: "FSGenderFundamentalist",
 				loves: new Set(["FSGenderFundamentalist"]),
@@ -95,7 +95,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("body oil",
 		{
-			name: "Body oil",
+			name: "身体按摩油",
 			fs: {
 				unlocks: "FSPhysicalIdealist",
 				loves: new Set(["FSPhysicalIdealist"]),
@@ -107,7 +107,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a chattel habit",
 		{
-			name: "Chattel habit",
+			name: "奴隶装",
 			fs: {
 				unlocks: "FSChattelReligionist",
 				loves: new Set(["FSChattelReligionist"]),
@@ -118,7 +118,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("conservative clothing",
 		{
-			name: "Conservative clothing",
+			name: "保守服装",
 			fs: {
 				unlocks: "FSPaternalist",
 				loves: new Set(["FSPaternalist"]),
@@ -130,7 +130,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("harem gauze",
 		{
-			name: "Harem gauze",
+			name: "哈arem纱裙",
 			fs: {
 				unlocks: "FSArabianRevivalist",
 				loves: new Set(["FSArabianRevivalist"]),
@@ -141,7 +141,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a huipil",
 		{
-			name: "Huipil",
+			name: "胡皮尔",
 			fs: {
 				unlocks: "FSAztecRevivalist",
 				loves: new Set(["FSAztecRevivalist"]),
@@ -153,7 +153,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a kimono",
 		{
-			name: "Kimono",
+			name: "和服",
 			fs: {
 				unlocks: "FSEdoRevivalist",
 				loves: new Set(["FSEdoRevivalist"]),
@@ -165,7 +165,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a maternity dress",
 		{
-			name: "Maternity dress",
+			name: "孕妇裙",
 			fs: {
 				unlocks: "FSRepopulationFocus",
 				loves: new Set(["FSRepopulationFocus"]),
@@ -176,7 +176,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a slutty qipao",
 		{
-			name: "Qipao (slutty)",
+			name: "旗袍（性感）",
 			fs: {
 				unlocks: "FSChineseRevivalist",
 				loves: new Set(["FSChineseRevivalist"]),
@@ -188,7 +188,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a long qipao",
 		{
-			name: "Qipao (long)",
+			name: "旗袍（长款）",
 			fs: {
 				unlocks: "FSChineseRevivalist",
 				loves: new Set(["FSChineseRevivalist"]),
@@ -199,7 +199,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("Imperial Plate",
 		{
-			name: "Imperial Plate",
+			name: "帝国板甲",
 			fs: {
 				unlocks: "FSNeoImperialist",
 				loves: new Set(["FSNeoImperialist"]),
@@ -211,7 +211,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("一件紧身的帝国式连体衣",
 		{
-			name: "Imperial Bodysuit",
+			name: "帝国紧身衣",
 			fs: {
 				unlocks: "FSNeoImperialist",
 				loves: new Set(["FSNeoImperialist"]),
@@ -234,7 +234,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a toga",
 		{
-			name: "Toga",
+			name: "托加长袍",
 			fs: {
 				unlocks: "FSRomanRevivalist",
 				loves: new Set(["FSRomanRevivalist"]),
@@ -246,7 +246,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("Western clothing",
 		{
-			name: "Western clothing",
+			name: "西式服装",
 			fs: {
 				unlocks: "FSPastoralist",
 				loves: new Set(["FSPastoralist"]),
@@ -257,7 +257,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a courtesan dress",
 		{
-			name: "Courtesan dress",
+			name: "交际花礼服",
 			fs: {
 				unlocks: "FSSlaveProfessionalism",
 				loves: new Set(["FSSlaveProfessionalism"]),
@@ -268,7 +268,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a bimbo outfit",
 		{
-			name: "Bimbo outfit",
+			name: "萌妹装",
 			fs: {
 				unlocks: "FSIntellectualDependency",
 				loves: new Set(["FSIntellectualDependency"]),
@@ -279,7 +279,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("petite admi outfit",
 		{
-			name: "Petite admi outfit",
+			name: "娇小女仆装",
 			fs: {
 				unlocks: "FSPetiteAdmiration",
 				loves: new Set(["FSPetiteAdmiration"]),
@@ -290,14 +290,14 @@ App.Data.clothes = (new Map())
 	)
 	.set("battlearmor",
 		{
-			name: "Battlearmor",
+			name: "战斗装甲",
 			get requirements() { return V.boughtItem.clothing.military === 1; },
 			exposure: 0
 		}
 	)
 	.set("a military uniform",
 		{
-			name: "Military uniform",
+			name: "军装",
 			fs: {
 				tolerates: new Set(["FSChattelReligionist"]),
 			},
@@ -307,56 +307,56 @@ App.Data.clothes = (new Map())
 	)
 	.set("a red army uniform",
 		{
-			name: "Red Army uniform",
+			name: "红军制服",
 			get requirements() { return V.boughtItem.clothing.military === 1; },
 			exposure: 0
 		}
 	)
 	.set("battledress",
 		{
-			name: "Battledress",
+			name: "战斗服",
 			get requirements() { return V.boughtItem.clothing.military === 1; },
 			exposure: 0
 		}
 	)
 	.set("a biyelgee costume",
 		{
-			name: "Biyelgee costume",
+			name: "比耶尔格服饰",
 			get requirements() { return V.boughtItem.clothing.cultural === 1; },
 			exposure: 0
 		}
 	)
 	.set("a dirndl",
 		{
-			name: "Dirndl",
+			name: "女式传统服装",
 			get requirements() { return V.boughtItem.clothing.cultural === 1; },
 			exposure: 0
 		}
 	)
 	.set("lederhosen",
 		{
-			name: "Lederhosen",
+			name: "男式传统服装",
 			get requirements() { return V.boughtItem.clothing.cultural === 1; },
 			exposure: 0
 		}
 	)
 	.set("a mounty outfit",
 		{
-			name: "Mounty outfit",
+			name: "山地装",
 			get requirements() { return V.boughtItem.clothing.cultural === 1; },
 			exposure: 0
 		}
 	)
 	.set("a hanbok",
 		{
-			name: "Hanbok",
+			name: "韩服",
 			get requirements() { return V.boughtItem.clothing.cultural === 1; },
 			exposure: 0
 		}
 	)
 	.set("a burqa",
 		{
-			name: "Burqa",
+			name: "布卡",
 			fs: {
 				loves: new Set(["FSChattelReligionist"]),
 			},
@@ -366,7 +366,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a niqab and abaya",
 		{
-			name: "Niqab and abaya",
+			name: "尼卡布和阿巴雅",
 			fs: {
 				loves: new Set(["FSChattelReligionist"]),
 			},
@@ -376,7 +376,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a hijab and blouse",
 		{
-			name: "Hijab and blouse",
+			name: "头巾和衬衫",
 			fs: {
 				tolerates: new Set(["FSChattelReligionist"]),
 			},
@@ -386,49 +386,49 @@ App.Data.clothes = (new Map())
 	)
 	.set("a burkini",
 		{
-			name: "Burkini",
+			name: "布基尼",
 			get requirements() { return V.boughtItem.clothing.swimwear === 1 && (V.boughtItem.clothing.swimwear === 1 || V.continent === "the Middle East"); },
 			exposure: 1
 		}
 	)
 	.set("a Santa dress",
 		{
-			name: "Santa dress",
+			name: "圣诞连衣裙",
 			get requirements() { return V.boughtItem.clothing.costume === 1; },
 			exposure: 2
 		}
 	)
 	.set("a klan robe",
 		{
-			name: "Klan robe",
+			name: "三K党长袍",
 			get requirements() { return V.boughtItem.clothing.pol === 1; },
 			exposure: 0
 		}
 	)
 	.set("a slutty klan robe",
 		{
-			name: "Slutty klan robe",
+			name: "性感三K党长袍",
 			get requirements() { return V.boughtItem.clothing.pol === 1; },
 			exposure: 2
 		}
 	)
 	.set("a schutzstaffel uniform",
 		{
-			name: "Schutzstaffel uniform",
+			name: "保护队制服",
 			get requirements() { return V.boughtItem.clothing.pol === 1; },
 			exposure: 0
 		}
 	)
-	.set("一个 slutty 的党卫军制服",
+	.set("一个性感的党卫军制服",
 		{
-			name: "Slutty schutzstaffel uniform",
+			name: "性感保护队制服",
 			get requirements() { return V.boughtItem.clothing.pol === 1; },
 			exposure: 2
 		}
 	)
 	.set("nice business attire",
 		{
-			name: "Nice business attire",
+			name: "得体的商务装",
 			get requirements() { return V.boughtItem.clothing.career === 1; },
 			exposure: 0,
 			fs: {
@@ -439,7 +439,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a nice nurse outfit",
 		{
-			name: "Nurse (nice)",
+			name: "护士（得体）",
 			fs: {
 				tolerates: new Set(["FSChattelReligionist"]),
 			},
@@ -449,14 +449,14 @@ App.Data.clothes = (new Map())
 	)
 	.set("a police uniform",
 		{
-			name: "Police uniform",
+			name: "警察制服",
 			get requirements() { return V.boughtItem.clothing.career === 1; },
 			exposure: 0
 		}
 	)
 	.set("a nice maid outfit",
 		{
-			name: "Maid (nice)",
+			name: "女仆（友善）",
 			get requirements() { return V.boughtItem.clothing.career === 1 || V.PC.career === "servant" || V.PC.career === "handmaiden" || V.PC.career === "child servant"; },
 			exposure: 0,
 			fs: {
@@ -467,7 +467,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a ball gown",
 		{
-			name: "Ballgown",
+			name: "舞会礼服",
 			get requirements() { return V.boughtItem.clothing.dresses === 1; },
 			exposure: 0,
 			fs: {
@@ -477,7 +477,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("一件哥特洛丽塔连衣裙",
 		{
-			name: "Gothic lolita dress",
+			name: "哥特洛丽塔裙",
 			get requirements() { return V.boughtItem.clothing.dresses === 1; },
 			exposure: 0,
 			fs: {
@@ -487,7 +487,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a cybersuit",
 		{
-			name: "Cybersuit",
+			name: "机甲服",
 			fs: {loves: new Set(["FSTransformationFetishist"])},
 			get requirements() { return V.boughtItem.clothing.bodysuits === 1; },
 			exposure: 0
@@ -495,7 +495,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a latex catsuit",
 		{
-			name: "Latex catsuit",
+			name: "乳胶猫耳装",
 			get requirements() { return V.boughtItem.clothing.bodysuits === 1; },
 			exposure: 1
 		}
@@ -509,21 +509,21 @@ App.Data.clothes = (new Map())
 	)
 	.set("a button-up shirt",
 		{
-			name: "Button-up shirt",
+			name: "纽扣衬衫",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 3
 		}
 	)
 	.set("cutoffs",
 		{
-			name: "Cutoffs",
+			name: "短裤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 2
 		}
 	)
 	.set("jeans",
 		{
-			name: "Jeans",
+			name: "牛仔裤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 2,
 			topless: true
@@ -538,7 +538,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("leather pants",
 		{
-			name: "Leather pants",
+			name: "皮裤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 2,
 			topless: true
@@ -546,49 +546,49 @@ App.Data.clothes = (new Map())
 	)
 	.set("一件超大号T恤",
 		{
-			name: "Oversized t-shirt",
+			name: "oversized t恤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 3
 		}
 	)
 	.set("一件毛衣和一条毛边短裤",
 		{
-			name: "Sweater and cutoffs",
+			name: "毛衣和短裤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 0
 		}
 	)
 	.set("一件毛衣和内裤",
 		{
-			name: "Sweater and panties",
+			name: "毛衣和内裤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 2
 		}
 	)
 	.set("a sweater",
 		{
-			name: "Sweater",
+			name: "毛衣",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 3
 		}
 	)
 	.set("a t-shirt and jeans",
 		{
-			name: "T-shirt and jeans",
+			name: "t恤和牛仔裤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 0
 		}
 	)
 	.set("T恤和内裤",
 		{
-			name: "T-shirt and panties",
+			name: "t恤和内裤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 2
 		}
 	)
 	.set("a t-shirt",
 		{
-			name: "T-shirt",
+			name: "t恤",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 3
 		}
@@ -602,21 +602,21 @@ App.Data.clothes = (new Map())
 	)
 	.set("a tank-top",
 		{
-			name: "Tank-top",
+			name: "背心",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 3
 		}
 	)
 	.set("a tube top",
 		{
-			name: "Tube top",
+			name: "吊带背心",
 			get requirements() { return V.boughtItem.clothing.casual === 1; },
 			exposure: 3
 		}
 	)
 	.set("boyshorts",
 		{
-			name: "Boyshorts",
+			name: "男式短裤",
 			get requirements() { return V.boughtItem.clothing.underwear === 1; },
 			exposure: 2,
 			topless: true
@@ -624,28 +624,28 @@ App.Data.clothes = (new Map())
 	)
 	.set("a bra",
 		{
-			name: "Bra",
+			name: "布拉",
 			get requirements() { return V.boughtItem.clothing.underwear === 1; },
 			exposure: 3
 		}
 	)
 	.set("kitty lingerie",
 		{
-			name: "Kitty lingerie",
+			name: "猫咪内衣",
 			get requirements() { return V.boughtItem.clothing.underwear === 1; },
 			exposure: 2
 		}
 	)
 	.set("panties and pasties",
 		{
-			name: "Panties and pasties",
+			name: "内裤和胸贴",
 			get requirements() { return V.boughtItem.clothing.underwear === 1; },
 			exposure: 2
 		}
 	)
 	.set("a skimpy loincloth",
 		{
-			name: "Skimpy loincloth",
+			name: "露骨的短裤",
 			fs: {
 				tolerates: new Set(["FSChattelReligionist"]),
 			},
@@ -655,7 +655,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a thong",
 		{
-			name: "Thong",
+			name: "丁字裤",
 			get requirements() { return V.boughtItem.clothing.underwear === 1; },
 			exposure: 3,
 			topless: true
@@ -663,7 +663,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("pasties",
 		{
-			name: "Pasties",
+			name: "胸贴",
 			get requirements() { return V.boughtItem.clothing.underwear === 1; },
 			exposure: 3
 		}
@@ -677,14 +677,14 @@ App.Data.clothes = (new Map())
 	)
 	.set("a t-shirt and thong",
 		{
-			name: "T-shirt and thong",
+			name: "T恤和丁字裤",
 			get requirements() { return V.boughtItem.clothing.underwear === 1 && V.boughtItem.clothing.casual === 1; },
 			exposure: 3,
 		}
 	)
 	.set("抹胸和丁字裤",
 		{
-			name: "Tube top and thong",
+			name: "吊带背心和丁字裤",
 			get requirements() { return V.boughtItem.clothing.underwear === 1 && V.boughtItem.clothing.casual === 1; },
 			exposure: 3,
 		}
@@ -705,7 +705,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("sport shorts",
 		{
-			name: "Sport shorts",
+			name: "运动短裤",
 			get requirements() { return V.boughtItem.clothing.sports === 1; },
 			exposure: 2,
 			topless: true
@@ -713,7 +713,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a sports bra",
 		{
-			name: "Sports bra",
+			name: "运动文胸",
 			get requirements() { return V.boughtItem.clothing.sports === 1; },
 			exposure: 3
 		}
@@ -727,21 +727,21 @@ App.Data.clothes = (new Map())
 	)
 	.set("a nice pony outfit",
 		{
-			name: "Pony outfit (nice)",
+			name: "小马装（漂亮）",
 			get requirements() { return V.boughtItem.clothing.pony === 1; },
 			exposure: 1
 		}
 	)
-	.set("一个 slutty 的小马装",
+	.set("一个性感的小马装",
 		{
-			name: "Pony outfit (slutty)",
+			name: "小马装（性感）",
 			get requirements() { return V.boughtItem.clothing.pony === 1; },
 			exposure: 2
 		}
 	)
 	.set("a monokini",
 		{
-			name: "Monokini",
+			name: "单件比基尼",
 			get requirements() { return V.boughtItem.clothing.swimwear === 1; },
 			exposure: 3,
 			note: "Boob fetishists enjoy."
@@ -749,21 +749,21 @@ App.Data.clothes = (new Map())
 	)
 	.set("一件连体泳衣",
 		{
-			name: "One-piece swimsuit",
+			name: "连体泳衣",
 			get requirements() { return V.boughtItem.clothing.swimwear === 1; },
 			exposure: 1
 		}
 	)
 	.set("a striped bra",
 		{
-			name: "Striped bra",
+			name: "条纹胸罩",
 			get requirements() { return V.boughtItem.clothing.pantsu === 1 || V.continent === "Japan"; },
 			exposure: 3
 		}
 	)
 	.set("striped panties",
 		{
-			name: "Striped panties",
+			name: "条纹内裤",
 			get requirements() { return V.boughtItem.clothing.pantsu === 1 || V.continent === "Japan"; },
 			exposure: 2,
 			topless: true
@@ -771,14 +771,14 @@ App.Data.clothes = (new Map())
 	)
 	.set("striped underwear",
 		{
-			name: "Striped underwear",
+			name: "条纹内衣",
 			get requirements() { return V.boughtItem.clothing.pantsu === 1 || V.continent === "Japan"; },
 			exposure: 2,
 		}
 	)
 	.set("邦联军制服",
 		{
-			name: "Confederate Army uniform",
+			name: "邦联军队制服",
 			get requirements() { return V.boughtItem.clothing.antebellum === 1; },
 			exposure: 0,
 			fs: {
@@ -788,7 +788,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("an evening dress",
 		{
-			name: "Evening dress",
+			name: "晚礼服",
 			get requirements() { return V.boughtItem.clothing.antebellum === 1; },
 			exposure: 1,
 			fs: {
@@ -796,7 +796,7 @@ App.Data.clothes = (new Map())
 			}
 		}
 	)
-	.set("一套 slutty 魔法少女服装",
+	.set("一套性感的魔法少女服装",
 		{
 			name: "魔法少女服装（色情）",
 			exposure: 2,
@@ -807,28 +807,28 @@ App.Data.clothes = (new Map())
 	// Begin NewMisc Outfits --- All outfits are WIP, missing descriptions and are intended to use with AI-Art Generation
 	.set("a superhero outfit",
 		{
-			name: "Superhero outfit",
+			name: "超级英雄服装",
 			exposure: 1,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a cardigan",
 		{
-			name: "Cardigan",
+			name: "开衫",
 			exposure: 0,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a streetwear outfit",
 		{
-			name: "Streetwear outfit",
+			name: "街头风格服装",
 			exposure: 1,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a country outfit",
 		{
-			name: "Country girl outfit",
+			name: "乡村女孩服装",
 			fs: {loves: new Set(["FSPastoralist"])},
 			exposure: 1,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
@@ -836,63 +836,63 @@ App.Data.clothes = (new Map())
 	)
 	.set("a leather outfit",
 		{
-			name: "Leather outfit",
+			name: "皮革服装",
 			exposure: 2,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("一件高领毛衣和一条迷你裙",
 		{
-			name: "Turtleneck outfit",
+			name: "高领毛衣服装",
 			exposure: 1,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a sundress",
 		{
-			name: "Sundress",
+			name: "连衣裙",
 			exposure: 0,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("一套东欧风格的服装",
 		{
-			name: "Eastern european outfit",
+			name: "东欧服装",
 			exposure: 0,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a samba outfit",
 		{
-			name: "Samba outfit",
+			name: "桑巴服装",
 			exposure: 2,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a tribal outfit",
 		{
-			name: "Tribal outfit",
+			name: "部落服装",
 			exposure: 2,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a tropical outfit",
 		{
-			name: "Tropical outfit",
+			name: "热带服装",
 			exposure: 2,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a valkyrie outfit",
 		{
-			name: "Valkyrie outfit",
+			name: "女武神装束",
 			exposure: 1,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("一套红色女祭司服装",
 		{
-			name: "Red priestess outfit",
+			name: "红女祭司装束",
 			fs: {loves: new Set(["FSChattelReligionist"])},
 			exposure: 0,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
@@ -900,7 +900,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a baroque dress",
 		{
-			name: "Baroque Dress",
+			name: "巴洛克礼服",
 			fs: {loves: new Set(["FSAntebellumRevivalist"])},
 			exposure: 0,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
@@ -908,35 +908,35 @@ App.Data.clothes = (new Map())
 	)
 	.set("a cocktail dress",
 		{
-			name: "Cocktail dress",
+			name: "鸡尾酒礼服",
 			exposure: 1,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("an ice queen outfit",
 		{
-			name: "Ice queen outfit",
+			name: "冰女王装束",
 			exposure: 0,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("一套魔法少女服装",
 		{
-			name: "Magical girl costume",
+			name: "魔法少女服装",
 			exposure: 1,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a wedding dress",
 		{
-			name: "Wedding dress",
+			name: "婚纱",
 			exposure: 1,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("an armored dress",
 		{
-			name: "Armored dress",
+			name: "铠甲礼服",
 			exposure: 0,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
@@ -950,14 +950,14 @@ App.Data.clothes = (new Map())
 	)
 	.set("a coat and corset",
 		{
-			name: "Coat and corset",
+			name: "外套和束胸",
 			exposure: 2,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
 	)
 	.set("a frilly bikini",
 		{
-			name: "Frilly bikini",
+			name: "蕾丝比基尼",
 			exposure: 2,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 		}
@@ -967,21 +967,21 @@ App.Data.clothes = (new Map())
 	// "Normal" things:
 	.set("an apron",
 		{
-			name: "Apron",
+			name: "围裙",
 			exposure: 2,
 			note: "仅对顺从者、羞辱恋物者和明显怀孕的怀孕恋物者增加虔诚度，不论其虔诚度等级如何。"
 		}
 	)
 	.set("slutty jewelry",
 		{
-			name: "Bangles",
+			name: "手镯",
 			exposure: 3,
 			fs: {loves: new Set(["FSEgyptianRevivalist", "FSArabianRevivalist"])}
 		}
 	)
 	.set("clubslut netting",
 		{
-			name: "Clubslut netting",
+			name: "俱乐部 slut 网状物",
 			exposure: 3,
 			fs: {loves: new Set(["FSBodyPurist", "FSIntellectualDependency"])},
 		}
@@ -994,21 +994,21 @@ App.Data.clothes = (new Map())
 	)
 	.set("a comfortable bodysuit",
 		{
-			name: "Bodysuit",
+			name: "连体衣",
 			exposure: 1,
 			fs: {loves: new Set(["FSBodyPurist"])},
 		}
 	)
 	.set("a cheerleader outfit",
 		{
-			name: "Cheerleader",
+			name: "啦啦队",
 			exposure: 2,
 			fs: {loves: new Set(["FSGenderFundamentalist", "FSYouthPreferentialist"])},
 		}
 	)
 	.set("a fallen nuns habit",
 		{
-			name: "Fallen nun",
+			name: "修女服",
 			fs: {
 				loves: new Set(["FSChattelReligionist"]),
 			},
@@ -1017,7 +1017,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a hijab and abaya",
 		{
-			name: "Hijab and abaya",
+			name: "头巾和长袍",
 			fs: {
 				loves: new Set(["FSChattelReligionist"]),
 			},
@@ -1026,46 +1026,46 @@ App.Data.clothes = (new Map())
 	)
 	.set("a leotard",
 		{
-			name: "Leotard",
+			name: "连体泳衣",
 			exposure: 1,
 			fs: {loves: new Set(["FSBodyPurist"])},
 		}
 	)
-	.set("一个 slutty 的女仆装",
+	.set("一个性感的女仆装",
 		{
-			name: "Maid (slutty)",
+			name: "女仆（性感）",
 			exposure: 2,
 			fs: {loves: new Set(["FSSlaveProfessionalism", "FSIntellectualDependency"])},
 		}
 	)
 	.set("a mini dress",
 		{
-			name: "Mini dress",
+			name: "迷你裙",
 			exposure: 2
 		}
 	)
 	.set("attractive lingerie",
 		{
-			name: "Nice lingerie",
+			name: "性感内衣",
 			exposure: 2
 		}
 	)
-	.set("一个 slutty 的护士装",
+	.set("一个性感的护士装",
 		{
-			name: "Nurse (slutty)",
+			name: "护士（性感）",
 			exposure: 2
 		}
 	)
 	.set("overalls",
 		{
-			name: "Overalls",
+			name: "工装裤",
 			fs: {loves: new Set(["FSPastoralist"])},
 			exposure: 1
 		}
 	)
 	.set("overalls and flannel",
 		{
-			name: "Overalls and flannel",
+			name: "工装裤和法兰绒",
 			fs: {
 				unlocks: "FSPastoralist",
 				loves: new Set(["FSPastoralist"]),
@@ -1076,27 +1076,27 @@ App.Data.clothes = (new Map())
 	)
 	.set("panties",
 		{
-			name: "Panties",
+			name: "内裤",
 			exposure: 2,
 			topless: true
 		}
 	)
 	.set("a scalemail bikini",
 		{
-			name: "Scalemail bikini",
+			name: "鳞甲比基尼",
 			exposure: 2
 		}
 	)
 	.set("a schoolgirl outfit",
 		{
-			name: "Schoolgirl",
+			name: "女学生",
 			exposure: 1,
 			fs: {loves: new Set(["FSGenderFundamentalist", "FSYouthPreferentialist"])},
 		}
 	)
 	.set("一套暴露的女学生装",
 		{
-			name: "Schoolgirl (revealing)",
+			name: "学生装（暴露）",
 			exposure: 2,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 			fs: {loves: new Set(["FSGenderFundamentalist", "FSYouthPreferentialist"])},
@@ -1104,7 +1104,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("保守的女学生装",
 		{
-			name: "Schoolgirl (conservative)",
+			name: "学生装（保守）",
 			exposure: 0,
 			get requirements() { return (V.boughtItem.clothing.newmisc === 1); },
 			fs: {loves: new Set(["FSPaternalist"])},
@@ -1112,7 +1112,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("a slutty outfit",
 		{
-			name: "Slutty outfit",
+			name: "性感装扮",
 			exposure: 2,
 			fs: {loves: new Set(["FSIntellectualDependency"])},
 		}
@@ -1125,21 +1125,21 @@ App.Data.clothes = (new Map())
 	)
 	.set("a string bikini",
 		{
-			name: "String bikini",
+			name: "吊带比基尼",
 			exposure: 3,
 			fs: {loves: new Set(["FSBodyPurist", "FSIntellectualDependency"])},
 		}
 	)
 	.set("a nipple bikini",
 		{
-			name: "Nipple bikini",
+			name: "乳头比基尼",
 			exposure: 3,
 			fs: {loves: new Set(["FSBodyPurist", "FSIntellectualDependency", "FSAssetExpansionist"])},
 		}
 	)
 	.set("a succubus outfit",
 		{
-			name: "Succubus costume",
+			name: "恶魔女妖服装",
 			fs: {
 				loves: new Set(["FSChattelReligionist"]),
 			},
@@ -1148,7 +1148,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("slutty business attire",
 		{
-			name: "Suit (slutty)",
+			name: "套装（性感）",
 			exposure: 2,
 			fs: {
 				loves: new Set(["FSMaturityPreferentialist", "FSSlaveProfessionalism"])
@@ -1157,14 +1157,14 @@ App.Data.clothes = (new Map())
 	)
 	.set("a halter top dress",
 		{
-			name: "Haltertop dress",
+			name: "吊带裙",
 			exposure: 0,
 			fs: {loves: new Set(["FSBodyPurist", "FSSlaveProfessionalism"])},
 		}
 	)
 	.set("chains",
 		{
-			name: "Chains",
+			name: "锁链",
 			fs: {
 				unlocks: "FSDegradationist",
 				loves: new Set(["FSDegradationist"]),
@@ -1178,7 +1178,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("no clothing",
 		{
-			name: "Naked",
+			name: "赤裸",
 			exposure: 4,
 			harsh: true,
 			fs: {
@@ -1189,7 +1189,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("一件忏悔修女袍",
 		{
-			name: "Penitent nun",
+			name: "忏悔修女",
 			fs: {
 				loves: new Set(["FSChattelReligionist"]),
 			},
@@ -1200,7 +1200,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("restrictive latex",
 		{
-			name: "Restrictive latex",
+			name: "限制性乳胶",
 			fs: {loves: new Set(["FSBodyPurist"])},
 			exposure: 3,
 			harsh: true,
@@ -1209,7 +1209,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("shibari ropes",
 		{
-			name: "Shibari ropes",
+			name: "绑缚绳",
 			fs: {
 				loves: new Set(["FSDegradationist"]),
 				tolerates: new Set(["FSChattelReligionist"]),
@@ -1221,7 +1221,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("uncomfortable straps",
 		{
-			name: "Uncomfortable straps",
+			name: "不舒服的肩带",
 			exposure: 3,
 			harsh: true,
 			fs: {
@@ -1233,7 +1233,7 @@ App.Data.clothes = (new Map())
 	)
 	.set("slave rags",
 		{
-			name: "Rags",
+			name: "破布",
 			fs: {loves: new Set(["FSDegradationist"])},
 			exposure: 3,
 			note: "对反抗的奴隶增加恐惧，对自我厌恶者增加虔诚。"
@@ -1256,14 +1256,14 @@ App.Data.clothes = (new Map())
 /** @type {{[key: string]: slaveWearCategory}} string should be the slave property being modified.*/
 App.Data.slaveWear = {
 	collar: new Map([
-		["stylish leather", {name: "Stylish leather"}],
-		["satin choker", {name: "Satin choker"}],
-		["silk ribbon", {name: "Silken ribbon"}],
-		["heavy gold", {name: "Heavy gold"}],
-		["pretty jewelry", {name: "Pretty jewelry"}],
+		["stylish leather", {name: "时尚皮革"}],
+		["satin choker", {name: "缎面吊带"}],
+		["silk ribbon", {name: "丝绸丝带"}],
+		["heavy gold", {name: "沉重的黄金"}],
+		["pretty jewelry", {name: "漂亮的首饰"}],
 		["nice retirement counter",
 			{
-				name: "Nice retirement counter",
+				name: "不错的退休柜台",
 				get requirements() {
 					return V.seeAge === 1;
 				}
@@ -1271,7 +1271,7 @@ App.Data.slaveWear = {
 		],
 		["preg biometrics",
 			{
-				name: "Pregnancy biometrics",
+				name: "妊娠生物特征",
 				get requirements() {
 					return V.seePreg === 1;
 				},
@@ -1280,19 +1280,19 @@ App.Data.slaveWear = {
 		],
 		["bell collar",
 			{
-				name: "Bell",
+				name: "钟",
 				note: "对不听话的奴隶会大幅降低恐惧，并略微降低忠诚。"
 			},
 		],
 		["leather with cowbell",
 			{
-				name: "Cowbell",
+				name: "牛铃",
 				note: "对顺从的奴隶，如果她们有胸部的癖好，会增加忠诚度；对不顺从的奴隶，会大幅减少恐惧，稍微减少忠诚度。"
 			}
 		],
 		["bowtie",
 			{
-				name: "Bowtie collar",
+				name: "领结领",
 				fs: {
 					unlocks: "FSGenderFundamentalist",
 					loves: new Set(["FSGenderFundamentalist"]),
@@ -1304,7 +1304,7 @@ App.Data.slaveWear = {
 		],
 		["neck tie",
 			{
-				name: "Neck tie",
+				name: "领带",
 				fs: {
 					unlocks: "FSPaternalist",
 					loves: new Set(["FSPaternalist"]),
@@ -1316,7 +1316,7 @@ App.Data.slaveWear = {
 		],
 		["ancient Egyptian",
 			{
-				name: "Ancient Egyptian",
+				name: "古埃及",
 				fs: {
 					unlocks: "FSEgyptianRevivalist",
 					loves: new Set(["FSEgyptianRevivalist"]),
@@ -1328,7 +1328,7 @@ App.Data.slaveWear = {
 		],
 		["tight steel",
 			{
-				name: "Tight steel",
+				name: "紧钢",
 				fs: {
 					loves: new Set(["FSChattelReligionist"])
 				},
@@ -1337,7 +1337,7 @@ App.Data.slaveWear = {
 		],
 		["cruel retirement counter",
 			{
-				name: "Cruel retirement counter",
+				name: "残酷退休计数器",
 				fs: {
 					loves: new Set(["FSChattelReligionist"])
 				},
@@ -1349,7 +1349,7 @@ App.Data.slaveWear = {
 		],
 		["uncomfortable leather",
 			{
-				name: "Uncomfortable leather",
+				name: "不舒服的皮革",
 				fs: {
 					loves: new Set(["FSChattelReligionist"])
 				},
@@ -1358,20 +1358,20 @@ App.Data.slaveWear = {
 		],
 		["shock punishment",
 			{
-				name: "Shock punishment",
+				name: "震惊惩罚",
 				harsh: true,
 				note: "对不服从的奴隶：大幅增加恐惧并降低忠诚；对反抗的非“古怪”奴隶：一次性更大幅度地影响两者，并赋予“古怪”缺陷。"
 			}
 		],
 		["neck corset",
 			{
-				name: "Neck corset",
+				name: "颈束",
 				harsh: true
 			}
 		],
 		["dog collar",
 			{
-				name: "Dog collar",
+				name: "狗项圈",
 				note: "对顺从的奴隶会提高忠诚，对不服从的奴隶会提高恐惧并略微降低忠诚。顺从的顺从型奴隶喜欢佩戴它。"
 
 			}
@@ -1388,23 +1388,23 @@ App.Data.slaveWear = {
 	faceAccessory: new Map([
 		["porcelain mask",
 			{
-				name: "Porcelain mask",
+				name: "瓷面具",
 				note: "遮住面部，并增加不听话奴隶的恐惧和忠诚。顺从者和色情狂也喜欢佩戴。"
 			}
 		],
 		["cat ears",
 			{
-				name: "Cat ears",
+				name: "猫耳朵",
 				note: "增加不听话奴隶的恐惧和忠诚。顺从者和淫女也喜欢佩戴。"
 			}
 		],
 	]),
 
 	vaginalAttachment: new Map([
-		["none", {name: "None"}],
+		["none", {name: "无"}],
 		["vibrator",
 			{
-				name: "Vibrating attachment",
+				name: "振动附件",
 				get requirements() {
 					return V.boughtItem.toys.vaginalAttachments === 1;
 				},
@@ -1413,7 +1413,7 @@ App.Data.slaveWear = {
 		],
 		["smart vibrator",
 			{
-				name: "Smart vibrating attachment",
+				name: "智能振动附件",
 				get requirements() {
 					return V.boughtItem.toys.smartVaginalAttachments === 1;
 				},
@@ -1423,10 +1423,10 @@ App.Data.slaveWear = {
 	]),
 
 	dickAccessory: new Map([
-		["none", {name: "None"}],
+		["none", {name: "无"}],
 		["bullet vibrator",
 			{
-				name: "Bullet vibrator",
+				name: "子弹振动器",
 				get requirements() {
 					return V.boughtItem.toys.dildos === 1;
 				},
@@ -1435,7 +1435,7 @@ App.Data.slaveWear = {
 		],
 		["smart bullet vibrator",
 			{
-				name: "Smart bullet vibrator",
+				name: "智能子弹振动器",
 				get requirements() {
 					return V.boughtItem.toys.smartVibes === 1;
 				},
@@ -1445,10 +1445,10 @@ App.Data.slaveWear = {
 	]),
 
 	buttplugAttachment: new Map([
-		["none", {name: "None"}],
+		["none", {name: "无"}],
 		["tail",
 			{
-				name: "Tail",
+				name: "尾巴",
 				get requirements() {
 					return V.boughtItem.toys.buttPlugTails === 1;
 				}
@@ -1456,7 +1456,7 @@ App.Data.slaveWear = {
 		],
 		["fox tail",
 			{
-				name: "Fox tail",
+				name: "狐狸尾巴",
 				get requirements() {
 					return V.boughtItem.toys.buttPlugTails === 1;
 				}
@@ -1464,7 +1464,7 @@ App.Data.slaveWear = {
 		],
 		["cat tail",
 			{
-				name: "Cat tail",
+				name: "猫尾巴",
 				get requirements() {
 					return V.boughtItem.toys.buttPlugTails === 1;
 				}
@@ -1472,7 +1472,7 @@ App.Data.slaveWear = {
 		],
 		["cow tail",
 			{
-				name: "Cow tail",
+				name: "牛尾巴",
 				get requirements() {
 					return V.boughtItem.toys.buttPlugTails === 1;
 				}
@@ -1481,29 +1481,29 @@ App.Data.slaveWear = {
 	]),
 
 	armAccessory: new Map([
-		// ["none", {name: "None"}],
-		["hand gloves", {name: "Hand gloves"}],
-		["elbow gloves", {name: "Elbow gloves"}]
+		// ["none", {name: "无"}],
+		["hand gloves", {name: "手部手套"}],
+		["elbow gloves", {name: "肘部手套"}]
 
 	]),
 
 	legAccessory: new Map([
-		// ["none", {name: "None"}],
-		["short stockings", {name: "Short stockings"}],
-		["long stockings", {name: "Long stockings"}],
-		["stirrup thighhighs", {name: "Stirrup thighhighs"}],
-		["stirrup pantyhose", {name: "Stirrup pantyhose"}],
-		["friendship anklets", {name: "Friendship anklets"}],
-		["beaded anklets", {name: "Beaded anklets"}],
-		["leather anklets", {name: "Leather anklets"}],
-		["cuff anklets", {name: "Cuff anklets"}],
-		["gold anklets", {name: "Gold anklets"}],
-		["silver anklets", {name: "Silver anklets"}],
-		["wrap anklets", {name: "Wrap anklets"}],
-		["toe ring anklets", {name: "Toe ring anklets"}],
-		["sea shells anklets", {name: "Sea shells anklets"}],
-		["beaded flower anklets", {name: "Beaded flower anklets"}],
-		["leather spiked anklets", {name: "Leather spiked anklets"}],
+		// ["none", {name: "无"}],
+		["short stockings", {name: "短袜"}],
+		["long stockings", {name: "长筒袜"}],
+		["stirrup thighhighs", {name: "骑马绑腿"}],
+		["stirrup pantyhose", {name: "骑马连裤袜"}],
+		["friendship anklets", {name: "友谊脚踝链"}],
+		["beaded anklets", {name: "珠饰脚踝链"}],
+		["leather anklets", {name: "皮革脚踝链"}],
+		["cuff anklets", {name: "环形脚踝链"}],
+		["gold anklets", {name: "金色脚踝链"}],
+		["silver anklets", {name: "银脚链"}],
+		["wrap anklets", {name: "缠绕脚链"}],
+		["toe ring anklets", {name: "脚趾环脚链"}],
+		["sea shells anklets", {name: "贝壳脚链"}],
+		["beaded flower anklets", {name: "珠花脚链"}],
+		["leather spiked anklets", {name: "皮革尖刺脚链"}],
 	]),
 };
 
@@ -1518,25 +1518,25 @@ App.Data.slaveWear = {
 App.Data.mouthAccessory = new Map([
 	["ball gag",
 		{
-			name: "Ball gag",
+			name: "球形咬具",
 			note: "增加不听话奴隶的恐惧和忠诚，顺从者和淫女也喜欢佩戴。"
 		}
 	],
 	["bit gag",
 		{
-			name: "Bit gag",
+			name: "衔咬器",
 			note: "增加不听话奴隶的恐惧和忠诚，顺从者和淫女也喜欢佩戴。"
 		}
 	],
 	["ring gag",
 		{
-			name: "Ring gag",
+			name: "戒指 gag",
 			note: "增加不听话奴隶的恐惧和忠诚，顺从者和淫女也喜欢佩戴。"
 		}
 	],
 	["massive dildo gag",
 		{
-			name: "Massive dildo gag",
+			name: "巨大 假阴茎 gag",
 			get requirements() {
 				return V.boughtItem.toys.gags === 1;
 			},
@@ -1545,7 +1545,7 @@ App.Data.mouthAccessory = new Map([
 	],
 	["dildo gag",
 		{
-			name: "Dildo gag",
+			name: "假阴茎 gag",
 			note: "将口交技能提升到一定程度，并使不听话的奴隶产生恐惧。"
 		}
 	],
@@ -1567,49 +1567,49 @@ App.Data.mouthAccessory = new Map([
 App.Data.shoes = new Map([ // TODO: add lift property
 	["none",
 		{
-			name: "Barefoot",
+			name: "赤脚",
 			heelHeight: 0,
 			platformHeight: 0
 		}
 	],
 	["flats",
 		{
-			name: "Flats",
+			name: "平底鞋",
 			heelHeight: 0,
 			platformHeight: 0
 		}
 	],
 	["pumps",
 		{
-			name: "Pumps",
+			name: "尖头鞋",
 			heelHeight: 5, // 2 inch heels
 			platformHeight: 0
 		}
 	],
 	["heels",
 		{
-			name: "Heels",
+			name: "高跟鞋",
 			heelHeight: 13, // 5 inch heels
 			platformHeight: 0
 		}
 	],
 	["boots",
 		{
-			name: "Thigh boots",
+			name: "大腿靴",
 			heelHeight: 13, // 5 inch heels
 			platformHeight: 0
 		}
 	],
 	["extreme heels",
 		{
-			name: "Painfully extreme heels",
+			name: "痛苦的高跟鞋",
 			heelHeight: 21, // 8 inch heels
 			platformHeight: 0
 		}
 	],
 	["platform shoes",
 		{
-			name: "Platforms",
+			name: "平台",
 			fs: {
 				unlocks: "FSStatuesqueGlorification",
 				loves: new Set(["FSStatuesqueGlorification"])
@@ -1623,7 +1623,7 @@ App.Data.shoes = new Map([ // TODO: add lift property
 	],
 	["platform heels",
 		{
-			name: "Platform heels",
+			name: "平台高跟鞋",
 			fs: {
 				unlocks: "FSStatuesqueGlorification",
 				loves: new Set(["FSStatuesqueGlorification"])
@@ -1666,21 +1666,21 @@ App.Data.shoes = new Map([ // TODO: add lift property
 App.Data.buttplug = new Map([
 	["none",
 		{
-			name: "None",
+			name: "无",
 			width: 0,
 			length: 0
 		}
 	],
 	["plug",
 		{
-			name: "Standard plug",
+			name: "标准插头",
 			width: 1,
 			length: 1
 		}
 	],
 	["long plug",
 		{
-			name: "Long plug",
+			name: "长插头",
 			get requirements() {
 				return V.boughtItem.toys.buttPlugs === 1;
 			},
@@ -1690,14 +1690,14 @@ App.Data.buttplug = new Map([
 	],
 	["large plug",
 		{
-			name: "Large plug",
+			name: "大插头",
 			width: 2,
 			length: 1
 		}
 	],
 	["long, large plug",
 		{
-			name: "Long, large plug",
+			name: "又长又大的插头",
 			get requirements() {
 				return V.boughtItem.toys.buttPlugs === 1;
 			},
@@ -1707,14 +1707,14 @@ App.Data.buttplug = new Map([
 	],
 	["huge plug",
 		{
-			name: "Huge plug",
+			name: "巨大的插头",
 			width: 3,
 			length: 1
 		}
 	],
 	["long, huge plug",
 		{
-			name: "Long, huge plug",
+			name: "长而粗的插头",
 			get requirements() {
 				return V.boughtItem.toys.buttPlugs === 1;
 			},
@@ -1739,14 +1739,14 @@ App.Data.buttplug = new Map([
 App.Data.vaginalAccessory = new Map([
 	["none",
 		{
-			name: "None",
+			name: "无",
 			width: 0,
 			length: 0
 		}
 	],
 	["bullet vibrator",
 		{
-			name: "Bullet vibrator",
+			name: "子弹振动器",
 			width: 0,
 			length: 1,
 			vibrates: 1
@@ -1754,7 +1754,7 @@ App.Data.vaginalAccessory = new Map([
 	],
 	["smart bullet vibrator",
 		{
-			name: "Smart bullet vibrator",
+			name: "智能子弹振动器",
 			get requirements() {
 				return V.boughtItem.toys.smartVibes === 1;
 			},
@@ -1765,14 +1765,14 @@ App.Data.vaginalAccessory = new Map([
 	],
 	["dildo",
 		{
-			name: "Dildo",
+			name: "丁丁",
 			width: 1,
 			length: 1
 		}
 	],
 	["long dildo",
 		{
-			name: "Long dildo",
+			name: "长丁丁",
 			get requirements() {
 				return V.boughtItem.toys.dildos === 1;
 			},
@@ -1782,14 +1782,14 @@ App.Data.vaginalAccessory = new Map([
 	],
 	["large dildo",
 		{
-			name: "Large dildo",
+			name: "大丁丁",
 			width: 2,
 			length: 1
 		}
 	],
 	["long, large dildo",
 		{
-			name: "Long, large dildo",
+			name: "又长又大的丁丁",
 			get requirements() {
 				return V.boughtItem.toys.dildos === 1;
 			},
@@ -1799,7 +1799,7 @@ App.Data.vaginalAccessory = new Map([
 	],
 	["huge dildo",
 		{
-			name: "Huge dildo",
+			name: "巨大的丁丁",
 			get requirements() {
 				return V.boughtItem.toys.dildos === 1;
 			},
@@ -1809,7 +1809,7 @@ App.Data.vaginalAccessory = new Map([
 	],
 	["long, huge dildo",
 		{
-			name: "Long, huge dildo",
+			name: "又长又巨大的丁丁",
 			get requirements() {
 				return V.boughtItem.toys.dildos === 1;
 			},
@@ -1825,28 +1825,28 @@ App.Data.vaginalAccessory = new Map([
  */
 /** @type {Map<FC.BellyAccessory, bellyAccessory>} */
 App.Data.bellyAccessory = new Map([
-	["none", {name: "None"}],
+	["none", {name: "无"}],
 	["a corset",
 		{
-			name: "Tight corset",
+			name: "紧身束腰",
 			note: "通过女性化缓慢收窄腰部，开始形成蜂腰沙漏身形。"
 		}
 	],
 	["an extreme corset",
 		{
-			name: "Extreme corset",
+			name: "极端束身",
 			note: "将腰围收窄至蜂腰乃至荒谬的程度；如果腰部偏女性化或更宽，过程会非常痛苦（增加反抗奴隶的服从与恐惧），但若孕肚变得过大，则有流产风险。"
 		}
 	],
 	["a support band",
 		{
-			name: "Supportive band",
+			name: "支撑带",
 			note: "减轻怀孕的痛苦并降低流产几率。"
 		}
 	],
 	["一个小型共情孕肚",
 		{
-			name: "1st Trimester belly",
+			name: "第一孕期腹部",
 			fs: {
 				unlocks: "FSRepopulationFocus",
 				loves: new Set(["FSRepopulationFocus"])
@@ -1859,7 +1859,7 @@ App.Data.bellyAccessory = new Map([
 	],
 	["一个中等共情肚",
 		{
-			name: "2nd Trimester belly",
+			name: "第二孕期腹部",
 			fs: {
 				unlocks: "FSRepopulationFocus",
 				loves: new Set(["FSRepopulationFocus"])
@@ -1872,7 +1872,7 @@ App.Data.bellyAccessory = new Map([
 	],
 	["一个大型共情孕肚",
 		{
-			name: "3rd Trimester belly",
+			name: "第三孕期腹部",
 			fs: {
 				unlocks: "FSRepopulationFocus",
 				loves: new Set(["FSRepopulationFocus"])
@@ -1910,7 +1910,7 @@ App.Data.chastity = new Map([
 	// '.value' must be a string, so using update slave so I can update multiple values.
 	["none",
 		{
-			name: "None",
+			name: "无",
 			updateSlave: {
 				choosesOwnChastity: 0,
 				chastityAnus: 0,
@@ -1921,7 +1921,7 @@ App.Data.chastity = new Map([
 	],
 	["anal chastity",
 		{
-			name: "Anal chastity",
+			name: "肛门贞洁",
 			updateSlave: {
 				choosesOwnChastity: 0,
 				chastityAnus: 1,
@@ -1933,7 +1933,7 @@ App.Data.chastity = new Map([
 	],
 	["chastity belt",
 		{
-			name: "Chastity belt",
+			name: "贞洁带",
 			updateSlave: {
 				choosesOwnChastity: 0,
 				chastityAnus: 0,
@@ -1945,7 +1945,7 @@ App.Data.chastity = new Map([
 	],
 	["combined chastity belt",
 		{
-			name: "Combined chastity belt",
+			name: "组合式贞洁带",
 			updateSlave: {
 				choosesOwnChastity: 0,
 				chastityAnus: 1,
@@ -1957,7 +1957,7 @@ App.Data.chastity = new Map([
 	],
 	["chastity cage",
 		{
-			name: "Chastity cage",
+			name: "贞洁笼",
 			updateSlave: {
 				choosesOwnChastity: 0,
 				chastityAnus: 0,
@@ -1969,7 +1969,7 @@ App.Data.chastity = new Map([
 	],
 	["combined chastity cage",
 		{
-			name: "Combined chastity cage",
+			name: "组合贞洁笼",
 			updateSlave: {
 				choosesOwnChastity: 0,
 				chastityAnus: 1,
@@ -1981,7 +1981,7 @@ App.Data.chastity = new Map([
 	],
 	["genital chastity",
 		{
-			name: "Genital chastity",
+			name: "生殖器贞洁",
 			updateSlave: {
 				choosesOwnChastity: 0,
 				chastityAnus: 0,
@@ -1993,7 +1993,7 @@ App.Data.chastity = new Map([
 	],
 	["full chastity",
 		{
-			name: "Full chastity",
+			name: "全身贞洁",
 			updateSlave: {
 				choosesOwnChastity: 0,
 				chastityAnus: 1,
@@ -2005,7 +2005,7 @@ App.Data.chastity = new Map([
 	],
 	["choose own chastity",
 		{
-			name: "Choose own chastity",
+			name: "自选贞洁",
 			fs: {unlocks: "FSRestart"},
 			updateSlave: {
 				choosesOwnChastity: 1

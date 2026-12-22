@@ -27,7 +27,7 @@ globalThis.assistant = (function() {
 		V.assistant = V.assistant || {};
 		Object.assign(V.assistant, {
 			personality: V.assistant.personality || 0,
-			name: V.assistant.name || "your personal assistant",
+			name: V.assistant.name || "你的个人助理",
 			power: V.assistant.power || 0,
 			appearance: V.assistant.appearance || "normal",
 		});

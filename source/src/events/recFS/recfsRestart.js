@@ -12,7 +12,7 @@ App.Events.recFSRestart = class recFSRestart extends App.Events.BaseEvent {
 			minAge: 10, maxAge: 18, disableDisability: 1, race: "nonslave"
 		});
 		slave.origin = "$He认为$he很重要；$he则不重要。";
-		slave.career = "一名私立学校的学生";
+		slave.career = "a student from a private school";
 		slave.intelligence = random(16, 95);
 		slave.intelligenceImplant = 30;
 		setHealth(slave, jsRandom(20, 40), 0, 0, 0, 0);
@@ -27,10 +27,10 @@ App.Events.recFSRestart = class recFSRestart extends App.Events.BaseEvent {
 			He,
 			his, he, him
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = 1000;
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息多到你的私人助理不得不以相当严苛的方式筛选它们。${HeA}只让最重要的信息通过。始终能通过筛选的一类信息，是来自社会精英潜在申请者的。随着新世界逐渐成形，他们变得比从前更加稀少。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息多到你的私人助理不得不以极其残酷和无情的方式进行筛选。${HeA}只让那些真正至关重要的信息通过。始终能突破层层过滤、抵达你手中的信息之一，是那些来自社会精英潜在申请者的消息。随着这个新世界逐渐成形，这些真正有资格成为社会精英的人，变得比以往任何时候都更加稀少而珍贵。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这一个最平常，是个成绩优异、想跻身上流社会的学生。前来接受${his}评估时，${he}开始喋喋不休地讲述${his}那些平平无奇的成绩和毫无意义的成就。你审阅关于${his}家世和人脉的资料，同时假装对${his}的絮叨感兴趣。看来${he}的价值远低于${he}认为${he}应有的价值。`);
@@ -42,8 +42,8 @@ App.Events.recFSRestart = class recFSRestart extends App.Events.BaseEvent {
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

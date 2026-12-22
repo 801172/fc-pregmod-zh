@@ -555,7 +555,7 @@ App.Art.GenAI.UI.Options.aiCheckpointSettings = () => {
 			let cfgComment = "The higher this number, the more the prompt influences the image. Generally between 5 to 12. [for Pony Diffusion, suggest values around 5 to 8]";
 			if (V.aiBaseModel === 7) {
 				cfgComment = V.aiAnimaTurbo
-					? "启用 Anima Turbo LoRA 时，请使用 CFG 缩放 1."
+					? "With Anima Turbo LoRA enabled, use CFG Scale 1."
 					: "For Anima, use CFG Scale 4-5.";
 			}
 			options.addOption("CFG Scale", "aiCfgScale").showTextBox()

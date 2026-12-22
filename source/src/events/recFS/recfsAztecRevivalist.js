@@ -39,10 +39,10 @@ App.Events.recFSAztecRevivalist = class recFSAztecRevivalist extends App.Events.
 			His, He,
 			his, he, him, himself, woman
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = sexSlaveContractCost();
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`电话来自一个旧世界的贸易殖民地。来电者是一名${woman}，${he}谦卑地解释自己厌倦了那些不信神的人以及糟糕的环境，并表示有意加入旧帝国。${He}可能只知道宣传视频中所描绘的惊人建筑和军事成就。尽管献祭奴隶和给奴隶套上项圈并非秘密，但大多数人从未了解你所做之事的真正内情。尽管如此，${he}极其情愿，甚至到了${he}差点不小心把${himself}签给你的地步。${His}的档案显示在你面前，等待你的回应。`);
@@ -54,8 +54,8 @@ App.Events.recFSAztecRevivalist = class recFSAztecRevivalist extends App.Events.
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}
@@ -66,7 +66,7 @@ App.Events.recFSAztecRevivalist = class recFSAztecRevivalist extends App.Events.
 			r = [];
 			r.push(`${He} 到来，惊叹于`);
 			if (canSee(slave)) {
-				r.push(`all the sights`);
+				r.push(`所有景象`);
 			} else {
 				r.push(`everything`);
 			}
@@ -78,7 +78,7 @@ App.Events.recFSAztecRevivalist = class recFSAztecRevivalist extends App.Events.
 
 		function sell() {
 			cashX(cost, "slaveTransfer");
-			return `${He} arrives so terrified, ${he} can't stop shaking and won't acknowledge most of your commands. It seems ${he} realized what really goes on in this arcology. The blood and gruesome mutilation is very far from ${he} envisioned for ${his} future; ${V.arcologies[0].name} 是对伴随阿兹特克人的死亡瘴气的逼真再现。 ${He}'目前过于震惊，尚未意识到等待着他的是什么 ${him}. Whether good or bad, ${he} can't back out. ${He}'s yours.`;
+			return `${He} 到达时如此恐惧，${he} 根本停不下来，也不会接受大部分你的命令。似乎 ${he} 意识到了这座拱廊里真正发生的事情。鲜血和可怕的残害与 ${he} 曾经设想的 ${his} 未来相去甚远；${V.arcologies[0].name} 是对伴随阿兹特克人而来的死亡瘴气的真实再现。${He} 目前过于震惊，尚未意识到等待着他的是什么 ${him}。无论好坏，${he} 都无法退出。${He} 是你的。`;
 		}
 	}
 };

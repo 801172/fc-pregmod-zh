@@ -84,7 +84,7 @@ const args = yargs(hideBin(process.argv))
 	})
 	.options('pmodversion', {
 		type: 'boolean',
-		description: '将当前 pregmod 版本号添加到输出文件名中',
+		description: '将当前 预修改 版本号添加到输出文件名中',
 		default: false,
 	})
 	.option('filename', {
@@ -140,7 +140,7 @@ function tweeCompilerExecutable() {
 	const systemTweego = which.sync("tweego", {nothrow: true});
 
 	if (systemTweego) {
-		log.info("在以下位置找到系统 tweego：", systemTweego);
+		log.info("在以下位置找到系统 推歌：", systemTweego);
 		return systemTweego;
 	}
 
@@ -155,7 +155,7 @@ function tweeCompilerExecutable() {
 	const extension = os.type() === "Windows_NT" ? ".exe" : "";
 	const res = path.join(".", "devTools", "tweeGo", `tweego_${platformSuffix}${archSuffix}${extension}`);
 
-	log.info("正在使用捆绑的 tweego 于 ", res);
+	log.info("正在使用捆绑的 推歌 于 ", res);
 	return res;
 }
 

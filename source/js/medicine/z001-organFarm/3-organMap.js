@@ -45,7 +45,7 @@ App.Medicine.OrganFarm.Organs = new Map([
 					name: "Graft on",
 					surgeryProcedure: App.Medicine.Surgery.Procedures.OFAddScrotum,
 					canImplant: slave => slave.scrotum <= 0 && slave.balls > 0,
-					implantError: slave => slave.scrotum > 0 ? "这个奴隶已经有阴囊了。" : "这名奴隶缺少接受阴囊所需的睾丸。",
+					implantError: slave => slave.scrotum > 0 ? "This slave already has a scrotum." : "这名奴隶缺少接受阴囊所需的睾丸。",
 				})
 			]
 		})],
@@ -93,7 +93,7 @@ App.Medicine.OrganFarm.Organs = new Map([
 						s.ovaryAge < 45
 							? "这个奴隶的卵巢太年轻，无法从回春中获益。"
 							: s.physicalAge >= 70
-								? "这名奴隶的身体太老了，无法承受怀孕。"
+								? "This slave's body is too old to handle pregnancy."
 								: "这个奴隶没有可用的子宫。",
 				})
 			]
@@ -114,7 +114,7 @@ App.Medicine.OrganFarm.Organs = new Map([
 						s.ovaryAge < 0
 							? "这个奴隶已经有不死卵巢。"
 							: s.physicalAge >= 70
-								? "这名奴隶的身体太老了，无法承受怀孕。"
+								? "This slave's body is too old to handle pregnancy."
 								: "这个奴隶没有可用的子宫。",
 				})
 			]
@@ -154,14 +154,14 @@ App.Medicine.OrganFarm.Organs = new Map([
 	["leftEye",
 		new App.Medicine.OrganFarm.Organ({
 			name: "Left Eye", cost: 5000, time: 10,
-			tooltip: s => getLeftEyeVision(s) === 2 ? "不会改善这个奴隶" : "",
+			tooltip: s => getLeftEyeVision(s) === 2 ? "would not improve this slave" : "",
 			actions: [
 				new App.Medicine.OrganFarm.OrganImplantAction({
 					name: "Implant",
 					surgeryProcedure: App.Medicine.Surgery.Procedures.OFNewEyes,
 					surgeryProcedureParams: ["left"],
 					canImplant: s => getLeftEyeVision(s) === 0 && getBestVision(s) !== 0 && getLeftEyeType(s) !== 2,
-					implantError: s => getLeftEyeVision(s) !== 0 ? "该奴隶的左眼还能视物。" : "",
+					implantError: s => getLeftEyeVision(s) !== 0 ? "Slave has a working left eye." : "",
 				}),
 				new App.Medicine.OrganFarm.OrganImplantAction({
 					name: "Implant",
@@ -182,14 +182,14 @@ App.Medicine.OrganFarm.Organs = new Map([
 	["rightEye",
 		new App.Medicine.OrganFarm.Organ({
 			name: "Right Eye", cost: 5000, time: 10,
-			tooltip: s => getRightEyeVision(s) === 2 ? "不会改善这个奴隶" : "",
+			tooltip: s => getRightEyeVision(s) === 2 ? "would not improve this slave" : "",
 			actions: [
 				new App.Medicine.OrganFarm.OrganImplantAction({
 					name: "Implant",
 					surgeryProcedure: App.Medicine.Surgery.Procedures.OFNewEyes,
 					surgeryProcedureParams: ["right"],
 					canImplant: s => getRightEyeVision(s) === 0 && getBestVision(s) !== 0 && getRightEyeType(s) !== 2,
-					implantError: s => getRightEyeVision(s) !== 0 ? "该奴隶的右眼还能视物。" : "",
+					implantError: s => getRightEyeVision(s) !== 0 ? "Slave has a working right eye." : "",
 				}),
 				new App.Medicine.OrganFarm.OrganImplantAction({
 					name: "Implant",

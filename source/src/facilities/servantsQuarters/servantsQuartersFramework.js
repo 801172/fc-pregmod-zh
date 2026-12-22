@@ -1,7 +1,7 @@
 /** @type {FC.FacilityFramework} */
 App.Data.Facilities.servantsQuarters = {
 	baseName: "servantsQuarters",
-	genericName: "Servants' Quarters",
+	genericName: "仆役宿舍",
 	jobs: {
 		servant: {
 			position: "servant",

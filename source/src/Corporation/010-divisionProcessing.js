@@ -53,7 +53,7 @@ App.Corporate.Division.Processing = class extends App.Corporate.Division.Base {
 		} else {
 			retval += ` <span class="positive">${numberWithPlural(newSlaves, 'slave')}.</span>`;
 		}
-		retval += " The division ";
+		retval += " 分裂 ";
 		if (this.activeSlaves) {
 			retval += `仍然是 ${this._const.slaveProcessDescription.present} ${numberWithPlural(this.activeSlaves, "slave")}。`;
 		} else {

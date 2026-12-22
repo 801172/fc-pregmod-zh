@@ -12,7 +12,7 @@ App.Events.recWanderingHomeless = class recWanderingHomeless extends App.Events.
 	}
 
 	get eventName() {
-		return "Wandering Homeless";
+		return "流浪的无家可归者";
 	}
 
 	execute(node) {
@@ -33,7 +33,7 @@ App.Events.recWanderingHomeless = class recWanderingHomeless extends App.Events.
 		const contractCost = 1000;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}

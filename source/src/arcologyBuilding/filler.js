@@ -14,7 +14,7 @@ App.Arcology.Cell.Filler = class extends App.Arcology.Cell.BaseCell {
 		return outerCell;
 	}
 
-	get className() { return "应用.生态建筑.单元.填充"; }
+	get className() { return "App.Arcology.Cell.Filler"; }
 
 	static _cleanupConfigScheme(config) {
 		super._cleanupConfigScheme(config);

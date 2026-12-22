@@ -45,7 +45,7 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 								r.push(`pathetic`);
 							}
 							if (canAchieveErection(slave)) {
-								r.push(`阴茎被Fuckdoll套装的系统痛苦地保持坚硬。它被紧密地包裹在套装保护材料形成的避孕套状延伸部分中，防止其感受到任何真实的快感。`);
+								r.push(`阴茎被 fuckdoll 套装的系统痛苦地保持坚硬。它被紧密地包裹在套装保护材料形成的避孕套状延伸部分中，防止其感受到任何真实的快感。`);
 								if (slave.scrotum > 0) {
 									r.push(`${His} 的阴囊在服装里有一个单独且紧得难受的囊袋。`);
 								}
@@ -56,14 +56,14 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 								} else {
 									r.push(`is`);
 								}
-								r.push(`被困在腹部下方，被 Fuckdoll 服的保护材料所束缚`);
+								r.push(`被困在腹部上方，被 Fuckdoll 服的保护材料所束缚`);
 							}
 						}
 						if (slave.vagina > -1) {
 							if (slave.dick > 0) {
 								r.push(`与此同时，${His} 的前穴完全裸露在外。`);
 							} else {
-								r.push(`前部孔洞完全裸露，因为Fuckdoll套装的保护材料留出了空间。`);
+								r.push(`前部孔洞完全裸露，因为 fuckdoll 套装的保护材料留出了空间。`);
 							}
 						} else if (slave.dick === 0) {
 							r.push(`生殖器区域被无特色的Fuckdoll材料覆盖；那里没什么值得一看的。`);
@@ -177,9 +177,9 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 						if (slave.dick > 3) {
 							r.push(`阴茎足够长，龟头一直垂到${his}短款维皮尔前襟的下方。`);
 						} else if (slave.dick > 0) {
-							r.push(`当 ${he} 移动时，huipil 偶尔会在前方鼓起。`);
+							r.push(`当 ${he} 移动时，裙服 偶尔会在前方鼓起。`);
 						} else if (slave.vagina === -1) {
-							r.push(`huipil 仅仅下垂到足以遮住 ${his} 无特色的阴茎部位。`);
+							r.push(`裙服 仅仅下垂到足以遮住 ${his} 无特色的阴茎部位。`);
 						} else {
 							r.push(`huipil 勉强垂到足以遮住 ${his} 胯部.`);
 						}
@@ -240,7 +240,7 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 						break;
 					case "a slutty qipao":
 						r.push(`${slave.slaveName}'s`);
-						if (slave.bellyPreg >= 5000 || slave.weight > 95 || (slave.bellyAccessory === "一个巨大的共情孕肚") || (slave.bellyAccessory === "一个大型共情孕肚") || (slave.bellyAccessory === "一个中等共情肚")) {
+						if (slave.bellyPreg >= 5000 || slave.weight > 95 || (slave.bellyAccessory === "a huge empathy belly") || (slave.bellyAccessory === "a large empathy belly") || (slave.bellyAccessory === "a medium empathy belly")) {
 							r.push(`旗袍甚至远远遮不到${his}的胯部。`);
 						} else if (slave.dick > 3) {
 							r.push(`肉棒足够长，其头部垂落至${his}短旗袍的前襟下方。`);
@@ -483,7 +483,7 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 						} else if (slave.dick > 0) {
 							r.push(`系带比基尼泳裤的正面更像是香蕉吊床。`);
 						} else if (slave.vagina === -1) {
-							r.push(`string bikini 隐藏了 ${his} 阴部的无特征`);
+							r.push(`字符串 比基尼 隐藏了 ${his} 阴部的无特征`);
 						} else {
 							r.push(`细绳比基尼淫荡地勒在${his}的阴唇之间。`);
 						}
@@ -607,7 +607,7 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 						} else if (slave.dick > 0) {
 							r.push(`阴茎在${his}的网状物上有一个洞。`);
 						} else if (slave.vagina === -1) {
-							r.push(`clubslut 网状物覆盖了 ${his} 无特征的阴部，使得那里什么都没有变得不那么明显。`);
+							r.push(`妓女 网状物覆盖了 ${his} 无特征的阴部，使得那里什么都没有变得不那么明显。`);
 						} else {
 							r.push(`阴道因${his}的网状物上的一个洞而裸露。`);
 						}
@@ -615,7 +615,7 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 					case "a cheerleader outfit":
 						r.push(`${slave.slaveName}'s`);
 						if (slave.dick > 7 && canAchieveErection(slave) && slave.devotion > 20 && slave.belly >= 5000) {
-							r.push(`巨大的 erection 将 ${his}的裙子压向 ${his}`);
+							r.push(`巨大的勃起将 ${his}的裙子压向 ${his}`);
 							if (slave.bellyPreg > 2000) {
 								r.push(`pregnant`);
 							} else if (slave.bellyImplant > 2000) {
@@ -625,7 +625,7 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 							}
 							r.push(`腹部，露出${his}的裸露阴道。`);
 						} else if ((slave.dick > 5) && canAchieveErection(slave) && (slave.devotion > 20) && (slave.belly >= 5000)) {
-							r.push(`巨大的 erection 将 ${his}的裙子压向 ${his}`);
+							r.push(`巨大的勃起将 ${his}的裙子压向 ${his}`);
 							if (slave.bellyPreg > 2000) {
 								r.push(`pregnant`);
 							} else if (slave.bellyImplant > 2000) {
@@ -667,11 +667,11 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 						} else if ((slave.dick > 0) && (slave.vagina > -1)) {
 							r.push(`牛仔裤短裤很短，但还算能遮住${his}的阴茎和阴道。`);
 						} else if (slave.dick > 0) {
-							r.push(`jean cutoffs 短短的，但能 decently 覆盖 ${his} 阴茎。`);
+							r.push(`牛仔裤 短裤 短短的，但能 得体地 覆盖 ${his} 阴茎。`);
 						} else if (slave.vagina === -1) {
-							r.push(`jean cutoffs 简短但能很好地覆盖 ${his} 无特征的腹股沟。`);
+							r.push(`牛仔裤 短裤 简短但能很好地覆盖 ${his} 无特征的腹股沟。`);
 						} else {
-							r.push(`jean cutoffs 短款牛仔裤虽然很短，但仍然能很好地覆盖 ${his} 阴部前面。`);
+							r.push(`牛仔裤 短裤 短款牛仔裤虽然很短，但仍然能很好地覆盖 ${his} 阴部前面。`);
 						}
 						break;
 					case "a halter top dress":
@@ -888,7 +888,7 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 						} else if (slave.vagina === -1) {
 							r.push(`${slave.slaveName}的女式围裙得当地遮住了${his}无特征的下体。`);
 						} else {
-							r.push(`${slave.slaveName}的dirndl含蓄地遮住了${his}的阴部。`);
+							r.push(`${slave.slaveName}的dirndl含蓄地遮住了${his}的私处。`);
 						}
 						break;
 					case "a latex catsuit":
@@ -1630,7 +1630,7 @@ App.Desc.crotch = function(slave, descType = DescType.NORMAL) {
 									r.push(`dick is bare.`);
 									break;
 								default:
-									r.push(` hypertrophied 阴茎裸露悬挂。`);
+									r.push(` 肥大 阴茎裸露悬挂。`);
 									break;
 							}
 						} else {

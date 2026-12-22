@@ -18,7 +18,7 @@ App.Art.GenAI.Ill.WeightPromptPart = class WeightPromptPart extends App.Art.GenA
 		} else if (this.slave.weight < 95) {
 			return ['obese'];
 		} else {
-			return ['absurdly obese'];
+			return ['荒谬肥胖'];
 		}
 	}
 
@@ -29,7 +29,7 @@ App.Art.GenAI.Ill.WeightPromptPart = class WeightPromptPart extends App.Art.GenA
 		if (this.slave.weight < -10 || this.slave.weight >= 10) {
 			return [];
 		} else {
-			return ["瘦削, 骨瘦如柴, 曲线玲珑, 胖, 肥胖"];
+			return ["skinny, emaciated, curvy, fat, obese"];
 		}
 	}
 

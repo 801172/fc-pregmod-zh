@@ -14,16 +14,16 @@ App.Desc.areolaPiercing = function(slave) {
 					r.push(`${He}的边缘有一圈钉状穿孔，增强了对比。`);
 					break;
 				case 2:
-					r.push(`${His}的areolae异常宽大，是围绕每个乳头的${nipColor}皮肤形成的引人注目的圆形。`);
+					r.push(`${His}的乳晕异常宽大，是围绕每个乳头的${nipColor}皮肤形成的引人注目的圆形。`);
 					r.push(`${He}的边缘有一圈钉状穿孔，增强了对比。`);
 					break;
 				case 3:
 					r.push(`${His} ${nipColor}的乳晕异常宽大，几乎覆盖了每只乳房的${slave.boobShape === "saggy" ? 'bottom' : 'front'}部分`);
-					r.push(`${He} 的边缘有许多 studs 穿刺，形成一个金属边框，位于 ${nipColor} 的乳头和乳房之间。`);
+					r.push(`${He}的边缘有许多饰钉穿刺，形成一个金属边框，位于${nipColor} 的乳头和乳房之间。`);
 					break;
 				case 4:
 					r.push(`${His} ${nipColor}的乳晕异常巨大，几乎完全覆盖了每只乳房的${slave.boobShape === "saggy" ? 'bottom' : 'front'}部分`);
-					r.push(`${He} 的边缘有许多 studs 穿刺，形成一个金属边框，位于 ${nipColor} 的乳头和乳房之间。`);
+					r.push(`${He}的边缘有许多饰钉穿刺，形成一个金属边框，位于${nipColor} 的乳头和乳房之间。`);
 					break;
 				default:
 					r.push(`${He}在${his}极小的${nipColor}乳晕边缘周围呈环状戴着钉饰。`);

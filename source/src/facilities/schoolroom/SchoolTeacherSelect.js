@@ -3,7 +3,7 @@ App.Facilities.SchoolTeacherSelect = function() {
 
 	if (S.Schoolteacher) {
 		f.append(`${SlaveFullName(S.Schoolteacher)}正担任你的教师，帮助教导你的奴隶。`);
-		f.append(App.UI.DOM.link("Remove Schoolteacher", () => {
+		f.append(App.UI.DOM.link("移除女教师", () => {
 			removeJob(S.Schoolteacher, Job.TEACHER);
 		},
 		[], "Schoolroom"

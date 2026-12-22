@@ -9,11 +9,11 @@ App.Events.recetsMismatchedPair = class recetsMismatchedPair extends App.Events.
 	}
 
 	get eventName() {
-		return `Mismatched Pair`;
+		return `不匹配对`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		const contractCost = 1500;
 		const bro = GenerateNewSlave("XY", {
 			minAge: V.minimumSlaveAge, maxAge: 21, disableDisability: 1, race: "nonslave"
@@ -116,9 +116,9 @@ App.Events.recetsMismatchedPair = class recetsMismatchedPair extends App.Events.
 
 		if (V.cash >= contractCost) {
 			choices.push(new App.Events.Result(`奴役那个娘娘腔妓女`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 			if (V.cash >= (contractCost * 2)) {
-				choices.push(new App.Events.Result(`Enslave both`, both, `这将花费 ${cashFormat(contractCost * 2)}`));
+				choices.push(new App.Events.Result(`把两人都奴役`, both, `这将花费 ${cashFormat(contractCost * 2)}`));
 			}
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
@@ -137,7 +137,7 @@ App.Events.recetsMismatchedPair = class recetsMismatchedPair extends App.Events.
 
 		function sell() {
 			cashX(cost, "slaveTransfer");
-			return `${bro.slaveName} 毫无怨言地接受再次被转卖。 ${He}'s merely exchanged one unknown owner for another. For all ${he} knows ${his} 新买家不会像你那样虐待人。 ${He} would be less complacent if ${he} knew who ${his} buyers are; ${he}'一小时内就会被关进拱廊里。`;
+			return `${bro.slaveName} 毫无怨言地接受再次被转卖。 ${He} 只不过是把一个未知的主人换成了另一个。对于 ${he} 而言，${his} 新买家可能不会像你那样虐待人。如果 ${He} 知道 ${he} 的买家是谁，${his} 就不会这么安于现状了；${he} 一小时内就会被关进拱廊里。`;
 		}
 
 		function both() {

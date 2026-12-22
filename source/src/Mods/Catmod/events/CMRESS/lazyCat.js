@@ -25,7 +25,7 @@ App.Events.CMRESSLazyCat = class CMRESSLazyCat extends App.Events.BaseEvent {
 		App.Events.drawEventArt(node, eventSlave);
 
 		let t = [];
-		t.push(`当你在忙碌的工作日中穿梭于顶层公寓的各个房间，监督你的奴隶，并处理作为一座显赫生态建筑的所有者和主人需要你时刻关注的无数琐碎事务时，一抹醒目的${eventSlave.skin}毛发吸引了你的目光。虽然你得再看一眼才能确认自己所见，但一旦确认就再清楚不过了——${eventSlave.slaveName}蜷缩成紧紧的一团，待在顶层公寓一个半隐蔽的角落里，不知怎么躲开了${his}的职责，在工作日中途打起了盹。`);
+		t.push(`当你在忙碌的工作日中穿梭于顶层公寓的各个房间，监督着你的奴隶，并处理着作为一座显赫生态建筑的所有者和主人必须时刻关注的无数琐碎事务时，一抹耀眼的 ${eventSlave.skin} 毛发猛然吸引了你的目光。你愣了一下，几乎不敢相信自己的眼睛，但当视线再次落在这片毛发上时，你立刻明白了—— ${eventSlave.slaveName} 正蜷缩成一团，缩在顶层公寓某个半隐秘的角落里，不知怎么地逃避了 ${his} 的职责，竟在工作日的正午时分，懒洋洋地趴在地上打起了盹，那柔软的毛发在她紧绷的肌肤上微微颤动，仿佛在挑衅你的目光。`);
 		App.Events.addParagraph(node, t);
 
 		t = [];
@@ -64,13 +64,13 @@ App.Events.CMRESSLazyCat = class CMRESSLazyCat extends App.Events.BaseEvent {
 			} else if (eventSlave.butt > 5) {
 				t.push("巨大、圆润、毛茸茸的臀瓣。");
 			} else if (eventSlave.butt > 2) {
-				t.push("fat cat ass.");
+				t.push("胖猫的屁股。");
 			} else {
-				t.push("slender kitten rear.");
+				t.push("瘦小猫咪的屁股。");
 			}
 			App.Events.addParagraph(node, t);
 			t = [];
-			t.push(`在震惊的猫还没来得及提出更多抱怨之前，你用力将手臂绕上${his}纤细的脖颈，感受到毛发在你皮肤上竖起，把${him}牢牢锁在勒颈中，对准位置，然后立刻以一次猛烈而沉重的撞击将${PC.dick !== 0 ? "your cock" : "the strapon"}猛地砸进猫${girl}柔软的屄穴里。在接下来的几分钟里，你像打桩机一样猛干这只无助小猫的屄穴，${he}在你的强壮前臂周围窒息般地呛咳着，${his}僵直的眼睛因缺氧和那根粗棒以闪电般的速度在${his}褶皱中进进出出而翻白到${his}脑袋里，你每次无情地将胯部撞向${his}臀部，都让${his} ${eventSlave.skin}毛色的臀瓣泛起波纹并发出响亮的拍打声。尽管${his}丝滑的毛发蹭在你身上感觉美妙极了，而且${his}的屄穴感觉更好，但这只抽搐的猫还是比你先高潮了，喷得你胯间到处都是，同时${his}猫一样的眼睛向上翻白，${his}舌头愚蠢地从${his}嘴里耷拉出来。最后，你自己的下身已经湿透，你${PC.dick !== 0 ? "在猫奴的阴道深处用力射精" : "achieve a powerful, mind-fogging orgasm yourself"}，把自己抽出来，满足地站起身。你低头短暂地看了一眼摊开躺在地上的${eventSlave.slaveName}，${his}尾巴直直竖在空中，${his} <span class="devotion inc">屄穴滴着口水，在地板上漏成一滩水洼</span>，${his}臀瓣被撞得太狠，你能看到它们在毛发间泛着红光，你随口提醒${him}不要在工作时打盹，然后继续你这一天剩下的时间。`);
+			t.push(`在震惊的猫还没来得及提出更多抱怨之前，你用力将手臂绕上${his}纤细的脖颈，感受到毛发在你皮肤上竖起，把${him}牢牢锁在勒颈中，对准位置，然后立刻以一次猛烈而沉重的撞击将${PC.dick !== 0 ? "your cock" : "the strapon"}猛地砸进猫${girl}柔软的屄穴里。在接下来的几分钟里，你像打桩机一样猛干这只无助小猫的屄穴，${he}在你的强壮前臂周围窒息般地呛咳着，${his}僵直的眼睛因缺氧和那根粗棒以闪电般的速度在${his}褶皱中进进出出而翻白到${his}脑袋里，你每次无情地将胯部撞向${his}臀部，都让${his} ${eventSlave.skin}毛色的臀瓣泛起波纹并发出响亮的拍打声。尽管${his}丝滑的毛发蹭在你身上感觉美妙极了，而且${his}的屄穴感觉更好，但这只抽搐的猫还是比你先高潮了，喷得你胯间到处都是，同时${his}猫一样的眼睛向上翻白，${his}舌头愚蠢地从${his}嘴里耷拉出来。最后，你自己的下身已经湿透，你${PC.dick !== 0 ? "cum deep and hard inside the catslut's pussy" : "achieve a powerful, mind-fogging orgasm yourself"}，把自己抽出来，满足地站起身。你低头短暂地看了一眼摊开躺在地上的${eventSlave.slaveName}，${his}尾巴直直竖在空中，${his} <span class="devotion inc">屄穴滴着口水，在地板上漏成一滩水洼</span>，${his}臀瓣被撞得太狠，你能看到它们在毛发间泛着红光，你随口提醒${him}不要在工作时打盹，然后继续你这一天剩下的时间。`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
@@ -90,9 +90,9 @@ App.Events.CMRESSLazyCat = class CMRESSLazyCat extends App.Events.BaseEvent {
 			} else if (eventSlave.butt > 5) {
 				t.push("巨大、圆润、毛茸茸的臀瓣。");
 			} else if (eventSlave.butt > 2) {
-				t.push("fat cat ass.");
+				t.push("胖猫的屁股。");
 			} else {
-				t.push("slender kitten rear.");
+				t.push("瘦小猫咪的屁股。");
 			}
 			App.Events.addParagraph(node, t);
 			t = [];
@@ -102,7 +102,7 @@ App.Events.CMRESSLazyCat = class CMRESSLazyCat extends App.Events.BaseEvent {
 			} else {
 				t.push(`在${his}猫般的眼睛上翻、${his}舌头傻乎乎地从${his}嘴里耷拉出来时，喷得你胯间到处都是。`);
 			}
-			t.push(`最后，你自己的下半身已经湿透，你${PC.dick !== 0 ? "在猫奴毛茸茸的屁股里爆发式地结束" : "achieve a powerful, mind-fogging orgasm yourself"}，抽身而出，心满意足地站起来。你低头匆匆看了一眼${eventSlave.slaveName}，摊在地上，${his}尾巴笔直地竖在空中，${his} <span class="devotion inc">屁股颤抖不已 </span>，${his}臀瓣被撞得如此之狠，隔着皮毛都能看见它们泛红，你随口提醒${him}不要在上班时打盹，然后继续过完这一天。`);
+			t.push(`最后，你自己的下半身已经湿透，你${PC.dick !== 0 ? "finish explosively up the catslut's furry ass" : "achieve a powerful, mind-fogging orgasm yourself"}，抽身而出，心满意足地站起来。你低头匆匆看了一眼${eventSlave.slaveName}，摊在地上，${his}尾巴笔直地竖在空中，${his} <span class="devotion inc">屁股颤抖不已 </span>，${his}臀瓣被撞得如此之狠，隔着皮毛都能看见它们泛红，你随口提醒${him}不要在上班时打盹，然后继续过完这一天。`);
 			App.Events.addParagraph(node, t);
 			t = [];
 
@@ -123,9 +123,9 @@ App.Events.CMRESSLazyCat = class CMRESSLazyCat extends App.Events.BaseEvent {
 			} else if (eventSlave.butt > 5) {
 				t.push("巨大、圆润、毛茸茸的臀瓣");
 			} else if (eventSlave.butt > 2) {
-				t.push("fat cat ass");
+				t.push("肥胖的猫屁股");
 			} else {
-				t.push("slender kitten rear");
+				t.push("纤细的猫尾部");
 			}
 			t.push(`然后立刻一记有力的、张开手掌的巴掌狠狠扇在${his}的右臀瓣上。这一记重拍穿透毛发，疼得${his}的尾巴猛地向上翘起，${his}圆翘的屁股颤动着，耳朵因疼痛而竖起。还没等${he}发出抗议的尖叫或对那尖锐的刺痛作出反应，你又落下第二巴掌，接着是第三巴掌，响亮的拍打声在房间里回荡，你狠狠地打着这只被按住的小猫。在接下来的十分钟里，你把这只好吃懒做的猫${girl}的毛茸茸屁股彻底打肿，打出了有节奏的惩罚，打得这只毛茸茸的婊子抽泣不止，${his}的屁股被打得如此之惨，即使隔着${his} ${eventSlave.skin}的毛发，也能看到它泛着痛苦而诱人的樱桃红。你刚一松开被按住的猫并告诉${him}${he}可以离开了，${he}就立刻从你膝上跳了下来，`);
 			if (eventSlave.fetish === "masochist") {

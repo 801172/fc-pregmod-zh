@@ -1,0 +1,54 @@
+{
+"src/data/backwardsCompatibility/updateSlaveObject.js": [
+617,
+"10973f8e8bf76b54"
+],
+"src/endWeek/saDevotion.js": [
+338,
+"b902fcaa711e2943"
+],
+"src/endWeek/saRelationships.js": [
+242,
+"b1a335dad1d84820"
+],
+"src/events/RE/reRoyalBlood.js": [
+211,
+"434600e0a24029ac"
+],
+"src/events/nonRandom/daughters/pCoupAttempt.js": [
+50,
+"76b2231d9217c282"
+],
+"src/events/scheduled/seRecruiterSuccess.js": [
+29,
+"f520cb64e9b88ad7"
+],
+"src/interaction/siRecords.js": [
+53,
+"3947cf9603470b85"
+],
+"src/js/porn.js": [
+275,
+"d93a5f46093adc7f"
+],
+"src/markets/specificMarkets/prestigiousSlave.js": [
+403,
+"9b8b8a1e7a98a2d0"
+],
+"src/npc/databases/slavesDatabase_XX.js": [
+1226,
+"3bc111b438d96035"
+],
+"src/npc/databases/slavesDatabase_XY.js": [
+528,
+"2c4712dda52fbbb2"
+],
+"src/npc/generate/generateMarketSlave.js": [
+796,
+"dbce177a9a54a9fd"
+],
+"src/npc/startingGirls/startingGirls.js": [
+1417,
+"a5ca11e4d7614e34"
+]
+}

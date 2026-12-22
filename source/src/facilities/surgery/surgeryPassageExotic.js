@@ -21,13 +21,13 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 		const facilityControlledAspects = App.Utils.assignmentControlledAspects(slave);
 
 		if (V.geneticMappingUpgrade > 0) {
-			App.UI.DOM.appendNewElement("h3", frag, "Genetic Testing:");
+			App.UI.DOM.appendNewElement("h3", frag, "基因检测：");
 			frag.append(geneTesting());
 		}
 
 		frag.append(race());
 		if (V.geneticMappingUpgrade > 1) {
-			App.UI.DOM.appendNewElement("h3", frag, `Retro-virus treatments:`);
+			App.UI.DOM.appendNewElement("h3", frag, `逆转录病毒治疗：`);
 			frag.append(geneTherapy());
 			if (slave.milkFlavor !== "none") {
 				frag.append(milkFlavoring());
@@ -42,11 +42,11 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 			const el = new DocumentFragment();
 			const slaveGeneTest = App.UI.DOM.appendNewElement("ul", el);
 
-			App.UI.DOM.appendNewElement("li", slaveGeneTest, `Sex: ${slave.genes}`);
+			App.UI.DOM.appendNewElement("li", slaveGeneTest, `性别：${slave.genes}`);
 			App.UI.DOM.appendNewElement("li", slaveGeneTest, `年龄：${slave.actualAge}岁`);
 			App.UI.DOM.appendNewElement("li", slaveGeneTest, `父亲：${slave.father ? getParent(slave.father) : `father unknown`}; ID: ${slave.father}`);
 			App.UI.DOM.appendNewElement("li", slaveGeneTest, `母亲：${slave.mother ? getParent(slave.mother) : `mother unknown`}; ID: ${slave.mother}`);
-			App.UI.DOM.appendNewElement("li", slaveGeneTest, `Nationality: ${slave.nationality}`);
+			App.UI.DOM.appendNewElement("li", slaveGeneTest, `国籍：${slave.nationality}`);
 			// App.UI.DOM.appendNewElement("li", slaveGeneTest, `种族：${capFirstChar(slave.origRace)}`); this is already present lower down in race()
 			App.UI.DOM.appendNewElement("li", slaveGeneTest, `肤色：${capFirstChar(slave.origSkin)}`);
 			App.UI.DOM.appendNewElement("li", slaveGeneTest, `基因智力指数：${geneRecord.intelligence} / 100`);
@@ -98,7 +98,7 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 							refresh, cheat, facilityControlledAspects
 						));
 					} else {
-						App.UI.DOM.appendNewElement("div", el, `${He} already has Induced NCS`, ["choices", "note"]);
+						App.UI.DOM.appendNewElement("div", el, `${He} 已具有诱导性 NCS`, ["choices", "note"]);
 					}
 				}
 
@@ -192,7 +192,7 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 					}
 
 					if (slave.geneticQuirks[gene] === 2 || (slave.geneticQuirks[gene] === 1 && V.geneticMappingUpgrade > 2)) {
-						const strength = (slave.geneticQuirks[gene] === 1) ? "Carrier for " : "Activated ";
+						const strength = (slave.geneticQuirks[gene] === 1) ? "运输者" : "Activated ";
 						App.UI.DOM.appendNewElement("li", slaveGeneList, strength)
 							.append(App.UI.DOM.makeElement("span", geneData.title, ["orange"]));
 					}
@@ -219,7 +219,7 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 					const linkArray = [];
 					const geneData = App.Data.geneticQuirks.get(selectedGene);
 					App.Events.addNode(el, [
-						`Selected gene is`,
+						`已选基因是`,
 						App.UI.DOM.makeElement("span", `${geneData.title}:`, ["orange"]),
 						`${geneData.description}.`
 					], "div");
@@ -257,7 +257,7 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 		/** @returns {DocumentFragment} */
 		function milkFlavoring() {
 			const el = new DocumentFragment();
-			App.UI.DOM.appendNewElement("h2", el, "Milk Flavor");
+			App.UI.DOM.appendNewElement("h2", el, "乳汁风味");
 			const options = new App.UI.OptionsGroup();
 			let option;
 			let title;
@@ -273,13 +273,13 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 			if (showChoices) {
 				if (slave.milkFlavor !== "natural") {
 					options.addCustomOption("")
-						.addButton("Remove flavoring", () => {
+						.addButton("移除调味剂", () => {
 							slave.milkFlavor = "natural";
 							App.UI.reload();
 						});
 				}
 
-				option = options.addOption("Flavors", "milkFlavor", slave);
+				option = options.addOption("风味", "milkFlavor", slave);
 				for (const flavor of App.Data.milk.Flavors) {
 					option.addValue(capFirstChar(flavor.value), flavor.value, billMod);
 				}
@@ -319,12 +319,12 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 				}
 			} else if (V.cheatMode === 1) {
 				linkArray.push(App.UI.DOM.link(
-					`Force enable bodyswapping`,
+					`强制启用身体交换`,
 					() => {
 						V.bodyswapAnnounced = 1;
 					},
 					[],
-					"Remote Surgery",
+					"远程手术",
 				));
 			}
 			App.Events.addNode(el, r, "div");

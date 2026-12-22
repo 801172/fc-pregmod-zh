@@ -58,9 +58,9 @@ new App.DomPassage("Dressing Room",
 
 new App.DomPassage("Salon",
 	() => {
-		V.nextButton = "Confirm changes";
+		V.nextButton = "确认更改";
 		V.nextLink = "Slave Interact";
-		App.UI.StoryCaption.encyclopedia = "The Auto Salon";
+		App.UI.StoryCaption.encyclopedia = "汽车沙龙";
 
 		return App.UI.salon(getSlave(V.temp.AS));
 	}, ["jump-from-safe"]
@@ -68,9 +68,9 @@ new App.DomPassage("Salon",
 
 new App.DomPassage("Body Modification",
 	() => {
-		V.nextButton = "Confirm changes";
+		V.nextButton = "确认更改";
 		V.nextLink = "Slave Interact";
-		App.UI.StoryCaption.encyclopedia = "The Studio";
+		App.UI.StoryCaption.encyclopedia = "工作室";
 
 		return App.UI.bodyModification(getSlave(V.temp.AS));
 	}, ["jump-from-safe"]
@@ -99,7 +99,7 @@ new App.DomPassage("Attendant Select",
 
 new App.DomPassage("BG Select",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Bodyguard";
 
@@ -125,9 +125,9 @@ new App.DomPassage("DJ Select",
 
 new App.DomPassage("Head Girl Select",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Head Girl";
+		App.UI.StoryCaption.encyclopedia = "女领班";
 
 		return App.Facilities.HGSelect();
 	}, ["jump-to-safe", "jump-hidden", "jump-from-safe"]
@@ -165,7 +165,7 @@ new App.DomPassage("Nurse Select",
 
 new App.DomPassage("Recruiter Select",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Recruiter";
 
@@ -225,7 +225,7 @@ new App.DomPassage("Matron Select",
 
 new App.DomPassage("Rules Assistant",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		V.returnTo = "Main";
 		App.UI.StoryCaption.encyclopedia = "Rules Assistant";
@@ -254,7 +254,7 @@ new App.DomPassage("Toy Shop",
 
 new App.DomPassage("Dispensary",
 	() => {
-		V.nextButton = "Back"; V.nextLink = "Manage Penthouse"; App.UI.StoryCaption.encyclopedia = "The Pharmaceutical Fab";
+		V.nextButton = "Back"; V.nextLink = "Manage Penthouse"; App.UI.StoryCaption.encyclopedia = "制药工厂";
 
 		return App.UI.dispensary();
 	}, ["jump-to-safe", "jump-from-safe"]

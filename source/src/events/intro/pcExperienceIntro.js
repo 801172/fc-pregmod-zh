@@ -10,7 +10,7 @@ App.Intro.PCExperienceIntro = function() {
 		V.disableForcedCareers = V.PC.actualAge >= 22 ? 1 : 0;
 	}
 	App.Events.addParagraph(node, [
-		`你在自由城市中相对籍籍无名，但显然已有所成就。懦弱平庸之辈不可能奢望获得生态建筑。你具备接管一座生态建筑并作为其主人取得成功的所有必要技能，不过你也应当能够利用自己从过去保留下的技能和经验。`,
+		`你在自由城市中不过是个无名小卒，但很明显你已经取得了某些成就。那些懦弱无能、毫无作为的人，根本不可能奢望拥有那座生态建筑。你拥有接管一座生态建筑并成为其主人所需的所有技能，但你也可以利用过去所积累的经验与技巧，来进一步巩固自己的地位。`,
 		App.UI.DOM.makeElement("span", `是什么职业把你带到了自由城市？`, ["intro", "question"])
 	]);
 
@@ -81,7 +81,7 @@ App.Intro.PCExperienceIntro = function() {
 	makeOption(
 		"Incursion Specialist", "BlackHat",
 		App.Events.makeNode([
-			`作为一名前黑客，你懂得如何侵入计算机系统和其他设备。<span class="positive">某些升级会更便宜</span>，你也许能找到解决问题的替代方法。${(V.showSecExp === 1) ? `However, you will <span class="red">find authority quite hard</span> to maintain.` : ""}`,
+			`作为一名前黑客，你懂得如何侵入计算机系统和其他设备。<span class="positive">某些升级会更便宜</span>，你也许能找到解决问题的替代方法。${(V.showSecExp === 1) ?`However, you will <span class="red">find authority quite hard</span> to maintain.` : ""}`,
 			`你的初始奴隶将免费获得一级<span class="cyan">智力。</span>`
 		])
 	);

@@ -99,7 +99,7 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 					}
 				} else {
 					if (slave.eggType === "human") {
-						text.push(`Society is <span class="reputation dec">extremely disgusted</span> by ${his} 怀孕以及你将会 ${him} ${V.seeBestiality ? `have sex` : `put on shows`} 挺着孕肚与动物相处。`);
+						text.push(`社会对<span class="reputation dec">极度厌恶</span>${his} 怀孕以及你将会 ${him} ${V.seeBestiality ? `have sex` : `put on shows`} 挺着孕肚与动物相处。`);
 					} else {
 						text.push(`社会对 ${his} 的怀孕感到厌恶，直到得知 ${his} 子宫里的东西不是人类。`);
 					}
@@ -123,7 +123,7 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 			if (isPreg(slave) || App.Data.misc.fakeBellies.includes(slave.bellyAccessory)) {
 				text.push(`有 ${His} 名观众 <span class="reputation inc">赞同</span> ${he} 挺着孕肚${App.Data.misc.fakeBellies.includes(slave.bellyAccessory) ? `, even though ${hers} isn't real` : ``}.`);
 			} else {
-				text.push(`${His} viewers <span class="reputation dec">are disappointed</span> that ${he} isn't pregnant.`);
+				text.push(`${His}观众<span class="reputation dec">对${he}没有怀孕感到</span>失望。`);
 			}
 		}
 
@@ -132,7 +132,7 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 				if (V.policies.bestialityOpenness) {
 					text.push(`你的市民通常会不赞成你把奴隶当作动物的玩物，但你颁布了鼓励兽交的政策，再加上一些巧妙而含蓄的宣传，使他们觉得这并无不妥。`);
 					if (slave.devotion > 50) {
-						text.push(`That ${slave.slaveName} seems to be enjoying ${him}self so thoroughly also <span class="reputation inc">有助于让他们安心。</span>`);
+						text.push(`那 ${slave.slaveName}似乎正在非常享受 ${him}自我如此彻底也<span class="reputation inc">有助于让他们安心。</span>`);
 					}
 				} else {
 					if (V.farmyardBreeding) {
@@ -172,13 +172,13 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 
 		if (FutureSocieties.isActive('FSBodyPurist', arcology)) {
 			if (SlaveStatsChecker.isModded(slave)) {
-				text.push(`The members of the audience <span class="reputation dec">disapprove</span> 你竟会使用带有 ${heavyMods ? `such heavy` : ``} 改造的奴隶来进行表演。`);
+				text.push(`观众成员<span class="reputation dec">不赞同</span>你竟会使用带有 ${heavyMods ? `such heavy` : ``} 改造的奴隶来进行表演。`);
 			}
 		}
 
 		if (FutureSocieties.isActive('FSTransformationFetishist', arcology)) {
 			if (SlaveStatsChecker.isModded(slave)) {
-				text.push(`The members of the audience <span class="reputation inc">approve</span> 你竟会使用带有 ${heavyMods ? `such heavy` : ``} 改造的奴隶来进行表演。`);
+				text.push(`观众成员 <span class="reputation inc">approve</span> 你竟会使用带有 ${heavyMods ? `such heavy` : ``} 改造的奴隶来进行表演。`);
 			}
 		}
 
@@ -200,7 +200,7 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 
 		if (FutureSocieties.isActive('FSSlimnessEnthusiast', arcology)) {
 			if (isSlim(slave)) {
-				text.push(`${His} slim body <span class="reputation inc">attracts a wider audience.</span>`);
+				text.push(`${His} 苗条的身材 <span class="reputation inc"> 吸引了更广泛的观众。</span>`);
 			} else {
 				text.push(`社会认为你使用身体如此松弛的奴隶 <span class="reputation dec">disgusting.</span>`);
 			}
@@ -214,27 +214,27 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 
 		if (FutureSocieties.isActive('FSPastoralist', arcology)) {
 			if (slave.boobs >= 1000) {
-				text.push(`The fact that ${slave.slaveName} has such large udders <span class="reputation inc">pleases your citizens.</span>`);
+				text.push(`${slave.slaveName} 拥有如此硕大的乳房 <span class="reputation inc"> 让您的公民感到高兴。</span>`);
 			}
 
 			if (slave.lactation > 0) {
-				text.push(`Your citizens ${slave.boobs >= 1000 ? `also ` : ``}<span class="reputation inc">approve</span> of the fact that ${he} is visibly lactating.`);
+				text.push(`您的市民 ${slave.boobs >= 1000 ? `also ` : ``}<span class="reputation inc">approve</span> of the fact that ${he} 显然在泌乳。`);
 			}
 		}
 
 		if (FutureSocieties.isActive('FSPhysicalIdealist', arcology)) {
 			if (genderLawPass(slave)) {
-				text.push(`The fact that ${slave.slaveName} 也拥有公认的理想体形 <span class="reputation inc">helps ${him} attract attention,</span> and so ${he} earns a bit more.`);
+				text.push(`的事实是 ${slave.slaveName} 也拥有公认的理想体形 <span class="reputation inc">helps ${him} 吸引注意,</span> 并因此 ${he} 赚得更多一些。`);
 			} else {
-				text.push(`${His} form isn'…不完全是${arcology.name}'s citizens consider ideal, and so ${he} doesn't <span class="reputation dec">earn as much</span> as ${he} could have otherwise.`);
+				text.push(`${His} 并不完全…${arcology.name}'s 公民认为理想，因此 ${he} 没有 <span class="reputation dec">earn as much</span> 赚得那么多 ${he} 本来可以赚到的。`);
 			}
 		}
 
 		if (FutureSocieties.isActive('FSHedonisticDecadence', arcology)) {
 			if (slave.weight > 10) {
-				text.push(`自从 ${slave.slaveName} is large enough to please ${arcology.name}'s citizens, ${he} earns slightly more.`);
+				text.push(`自从 ${slave.slaveName}足够大，足以取悦 ${arcology.name}的市民，${he}赚得稍多一些。`);
 			} else {
-				text.push(`${He} doesn't earn quite as much ${he} would have if ${he} was a bit larger in size.`);
+				text.push(`${He} 赚得没有 ${he} 原本能赚的那么多，要是 ${he} 的体型再大一点的话。`);
 			}
 		}
 
@@ -260,7 +260,7 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 	function virginity() {
 		if (V.seeBestiality) {
 			if (slave.devotion > 50 && canBeDeflowered(slave)) {
-				return `${slave.slaveName} promised the crowd ${he} 会允许你的一只动物夺去童贞 ${him} onstage <span class="cash inc">if they all donated enough ¤,</span> and ${he} stayed true to ${his} word – <span class="virginity loss">${his} tight little ${slave.vagina === 0 ? `pussy` : `ass`} has been broken in.</span>`;
+				return `${slave.slaveName}向人群承诺${he} 会允许你的一只动物夺去童贞 ${him} onstage <span class="cash inc">if they all donated enough ¤,</span> and ${he}坚守了对${his}的承诺 – <span class="virginity loss">${his}紧缩的小${slave.vagina === 0 ? `pussy` : `ass`} has been broken in.</span>`;
 			}
 		}
 	}
@@ -269,7 +269,7 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 		const text = [];
 
 		if (App.Data.Careers.General.entertainment.includes(slave.career)) {
-			text.push(`${He} 拥有来自……的演出制作经验 ${his} life before ${he} was a slave, making ${him} 演出效果更好。`);
+			text.push(`${He} 拥有来自……的演出制作经验 ${his} 生命之前 ${he}曾是奴隶，使得${him} 演出效果更好。`);
 		}
 
 		if (App.Data.Careers.Leader.farmer.includes(slave.career)) {
@@ -291,11 +291,11 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 		}
 
 		if (slave.porn.prestige === 1) {
-			text.push(`${He} 收入稍高一些，因为你的部分市民已经认识 ${him} from porn.`);
+			text.push(`${He} 收入稍高一些，因为你的部分市民已经认识 ${him}来自色情内容。`);
 		} else if (slave.porn.prestige === 2) {
 			text.push(`${He} 收入要多不少，因为你的许多市民已经认识 ${him} from porn.`);
 		} else if (slave.porn.prestige === 3) {
-			text.push(`${He} earns a lot more because ${he} is so famous from porn.`);
+			text.push(`${He} 赚得多得多，因为 ${he} 因色情作品而声名远扬。`);
 		}
 
 		return text.join(' ');
@@ -303,22 +303,22 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 
 	function health() {
 		if (slave.health.condition > 50) {
-			return `${He} is in such excellent health that ${he} 能够上演更长、更有活力的表演，为你赚得更多。`;
+			return `${He}健康状况如此良好，以至于 ${he} 能够上演更长、更有活力的表演，为你赚得更多。`;
 		} else if (slave.health.condition < -20) {
-			return `${His} poor health negatively affects ${his} 有能力上演精彩的表演，从而分薄了你的利润。`;
+			return `${His}贫困的健康状况会对 产生负面影响${his} 有能力上演精彩的表演，从而分薄了你的利润。`;
 		}
 	}
 
 	// TODO: add checks for family and relationships
 	function face() {
 		if (slave.face > 40) {
-			return `${He} is so ${beautyString} that ${his} 观众愿意花更多钱来观看 ${him} put on shows.`;
+			return `${He} is so ${beautyString} that ${his} 观众愿意花更多钱来观看 ${him}举办演出。`;
 		} else if (slave.face > 10) {
 			return `${He} is so ${prettyString} that ${his} 观众愿意花更多钱来观看 ${him} put on shows.`;
 		} else if (slave.face < -10) {
-			return `${His} 观众不愿支付那么多，因为其吸引力太差 ${his} face is.`;
+			return `${His} 观众不愿支付那么多，因为其吸引力太差 ${his}面容是。`;
 		} else if (slave.face < -40) {
-			return `${His} 观众不愿意付那么多钱，因为这有多辛苦 ${his} face is to look at.`;
+			return `${His} 观众不愿意付那么多钱，因为这有多辛苦 ${his}面容是去看。`;
 		}
 	}
 
@@ -326,15 +326,15 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 	function devotion() {
 		if (slave.devotion > 50) {
 			if (slave.trust > 50) {
-				return `${He} is so devoted that ${he} works ${his} hardest to make ${his} show a good one.`;
+				return `${He} 如此忠诚，${he} 会尽 ${his} 最大努力让 ${his} 好好表现。`;
 			} else if (slave.trust < -50) {
-				return `${He} 既对你忠诚又对你恐惧，所以 ${he} tries ${his} best to make ${his} show a good one.`;
+				return `${He} 既对你忠诚又对你恐惧，所以 ${he}尝试${his}最好做出 ${his}展示一张好的。`;
 			}
 		} else if (slave.devotion < -50) {
 			if (slave.trust > 50) {
-				return `${slave.slaveName} purposefully does the bare minimum ${he} 能侥幸得逞来气你。`;
+				return `${slave.slaveName}故意只做最低限度的 ${he} 能侥幸得逞来气你。`;
 			} else if (slave.trust < -50) {
-				return `${slave.slaveName} 没有惩罚就什么都不肯做，这一点从 ${his} meager earnings.`;
+				return `${slave.slaveName} 没有惩罚就什么都不肯做，这一点从 ${his}微薄的收入。`;
 			}
 		}
 	}
@@ -342,7 +342,7 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 	function weight() {
 		if (slave.weight > 30) {
 			if (!FutureSocieties.isActive('FSHedonisticDecadence', arcology)) {
-				return `你的市民不愿意花那么多钱看这么胖的奴隶表演，所以 ${he} loses some income.`;
+				return `你的市民不愿意花那么多钱看这么胖的奴隶表演，所以 ${he}失去一些收入。`;
 			}
 		} else if (slave.weight < -30) {
 			return `你的市民不喜欢看这种病恹恹的奴隶表演，所以 ${he} loses some income.`;
@@ -351,19 +351,19 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 
 	function muscles() {
 		if (slave.muscles < -30) {
-			return `${slave.slaveName} is so weak that ${he} cannot even properly handle the animals ${he}'s assigned to ${V.seeBestiality ? `fuck` : `work with`}, and isn't able to put on any sort of meaningful show.`;
+			return `${slave.slaveName}是如此虚弱以至于 ${he}无法妥善处理这些动物${he}已被分配到${V.seeBestiality ? `fuck` : `work with`}, and isn't able to put on any sort of meaningful show.`;
 		}
 	}
 
 	function eyesight() {
 		if (!canSeePerfectly(slave)) {
-			return `${His} ${!canSee(slave) ? `失明使其无法` : `近视使其更加困难`} for ${him} to see what ${he}'s doing, affecting ${his} 能够呈现精彩表演的能力。`;
+			return `${His} ${!canSee(slave) ? `失明使其无法` : `近视使其更加困难`} for ${him}去看看${he}在做什么，影响着${his} 能够呈现精彩表演的能力。`;
 		}
 	}
 
 	function hearing() {
 		if (slave.hears < 0) {
-			return `${His} ${slave.hears < -1 ? `lack of` : `poor`} hearing makes it difficult for ${him} to hear what ${his} audience wants from ${him}, which really affects ${his} earnings.`;
+			return `${His} ${slave.hears < -1 ? `lack of` : `poor`} hearing makes it difficult for ${him}去听听${his}观众想从${him}那里得到什么，这真的会影响${his}的收入。`;
 		}
 	}
 
@@ -375,32 +375,32 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 
 	function tiredness() {
 		if (slave.health.tired > 60) {
-			return `${He} 太累了，以至于其中的能量 ${his} shows is basically nonexistent, affecting ${his} profits.`;
+			return `${He} 太累了，以至于其中的能量 ${his} 的展示基本上不存在，影响着 ${his} 的利润。`;
 		}
 	}
 
 	function intelligence() {
 		if (slave.intelligence > 50) {
-			return `Because ${he} is so intelligent, ${he} is able to tailor ${his} shows to ${his} audience, helping ${him} bring in more in profits.`;
+			return `因为 ${he} 非常聪明，${he} 能够为 ${his} 观众量身定制 ${his} 的表演，帮助 ${him} 带来更多利润。`;
 		} else if (slave.intelligence < -50) {
-			return `${He} is so slow that all ${he} can really do is just ${V.seeBestiality ? `lie there and take it` : `只表演最基本的动作`}, 你的观众觉得这很无聊乏味。`;
+			return `${He} 太迟钝了，${he} 真正能做的只有 ${V.seeBestiality ? `lie there and take it` : `只表演最基本的动作`}, 你的观众觉得这很无聊乏味。`;
 		}
 	}
 
 	function energy() {
 		if (V.seeBestiality) {
 			if (slave.energy > 95) {
-				return `The fact that ${he} is a nymphomaniac helps ${him} to go for longer, allowing ${him} 来真正上演一场精彩的表演。`;
+				return `The fact that ${he} 是一个性欲旺盛者帮助 ${him} 延续更久，允许 ${him} 来真正上演一场精彩的表演。`;
 			} else if (slave.energy > 80) {
-				return `The fact that ${his} sex drive is so powerful helps ${him} 来真正上演优秀的表演。`;
+				return `The fact that ${his} 性欲如此强大帮助 ${him} 来真正上演优秀的表演。`;
 			} else if (slave.energy > 60) {
-				return `The fact that ${his} sex drive is so good helps ${him} to put on good shows.`;
+				return `${his} 的性欲如此旺盛，有助于 ${him} 献上精彩的表演。`;
 			} else if (slave.energy > 40) {
-				return `${His} average sex drive allows ${him} to put on a decent show.`;
+				return `${His} 中等的性欲让 ${him} 能够献上像样的表演。`;
 			} else if (slave.energy > 20) {
-				return `The fact that ${his} sex drive is so poor affects ${his} performance.`;
+				return `${his} 的性欲如此低下，影响了 ${his} 的表现。`;
 			} else {
-				return `The fact that ${his} sex drive is nonexistent really hinders ${his} 上演像样表演的能力。`;
+				return `The fact that ${his} 性欲不存在真的阻碍了 ${his} 上演像样表演的能力。`;
 			}
 		}
 	}
@@ -410,21 +410,21 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 			case "submissive":
 				if (V.seeBestiality) {
 					if (slave.fetishKnown) {
-						return `${He} is so submissive that ${he} willingly accepts ${his} position as an animal's fucktoy and <span class="reputation inc">能够献上一场还算像样的表演。</span>`;
+						return `${He} 是如此顺从以至于 ${he} 愿意接受 ${his} 作为动物的泄欲玩物的处境，<span class="reputation inc">能够献上一场还算像样的表演。</span>`;
 					} else {
-						return `${S.HeadGirl ? `${S.HeadGirl.slaveName} 注意到` : `你注意到`} that ${slave.slaveName} seems to really have taken to ${his} 沦为动物泄欲玩物的处境。 <span class="lightcoral">${He}'s a submissive!</span>`;
+						return `${S.HeadGirl ? `${S.HeadGirl.slaveName} 注意到` : `你注意到`} that ${slave.slaveName} 看起来真的已经习惯了 ${his} 沦为动物泄欲玩物的处境。 <span class="lightcoral">${He}'s a submissive!</span>`;
 					}
 				} else {
 					if (slave.fetishKnown) {
-						return `Being a submissive, ${he} <span class="reputation dec">doesn't have the confidence required</span> 真正献上一场精彩的表演。`;
+						return `作为服从者， ${he} <span class="reputation dec">doesn't have the confidence required</span> 真正献上一场精彩的表演。`;
 					} else {
-						return `${slave.slaveName} doesn'似乎不具备表演所需的那种坚韧，经过一番探查，你发现了原因——原来<span class="lightcoral">${he}'s a submissive!</span>`;
+						return `${slave.slaveName} 似乎不具备表演所需的那种坚韧，经过一番探查，你发现了原因——原来<span class="lightcoral">${he}'s a submissive!</span>`;
 					}
 				}
 			case "humiliation":
 				if (V.seeBestiality) {
 					if (slave.fetishKnown) {
-						return `${slave.slaveName} 充分利用这段屈辱的经历，真正献上一场表演，以 <span class="reputation inc">the approval of ${his} audience.</span>`;
+						return `${slave.slaveName} 充分利用这段屈辱的经历，真正献上一场表演，以 <span class="reputation inc">the approval of ${his} 观众.</span>`;
 					}
 				}
 		}
@@ -433,43 +433,43 @@ App.Facilities.Farmyard.putOnShows = function(slave) {
 	function behavioralFlaw() {
 		switch (slave.behavioralFlaw) {
 			case "arrogant":
-				return `${He} tries ${his} hardest to avoid ${V.seeBestiality ? `fucking animals` : `putting on shows`} because of ${his} arrogance, <span class="cash dec">which affects ${his} profits</span> and <span class="reputation dec">your reputation.</span>`;
+				return `${He} tries ${his}最难避免${V.seeBestiality ? `fucking animals` : `putting on shows`} because of ${his}傲慢，<span class="cash dec">会影响${his}利润</span>和<span class="reputation dec">你的声誉。</span>`;
 
 			case "devout":
-				return `${He} often prays ${V.seeBestiality ? `在被动物操的时候` : ` during ${his} shows`}, which your citizens <span class="reputation dec">find off-putting.</span>`;
+				return `${He}经常祈祷${V.seeBestiality ? `在被动物操的时候` : ` during ${his} shows`}, which your citizens <span class="reputation dec">find off-putting.</span>`;
 		}
 	}
 
 	function behavioralQuirk() {
 		switch (slave.behavioralQuirk) {
 			case "sinful":
-				return `${He} relishes in ${his} 能做出如此罪恶堕落之事的能力，并且 <span class="reputation inc">really puts on a show.</span>`;
+				return `${He}乐于享受${his}有能力做出如此罪恶堕落之事，并且 <span class="reputation inc">真的大肆表演。</span>`;
 		}
 	}
 
 	function sexualFlaw() {
 		switch (slave.sexualFlaw) {
 			case "shamefast":
-				return `${His} crippling shamefastness <span class="reputation dec">limits ${his} ability</span> to put on a decent show.`;
+				return `${His}严重的羞怯 <span class="reputation dec">限制了${his}的能力</span>，难以献上像样的表演。`;
 		}
 	}
 
 	function sexualQuirk() {
 		switch (slave.sexualQuirk) {
 			case "perverted":
-				return `${His} shows are a <span class="reputation inc">real spectacle,</span> since ${he} is so perverted that ${he} 愿意远超最低要求地付出。`;
+				return `${His} 是一场 <span class="reputation inc">真实壮观,</span> 因为 ${he} 是如此堕落以至于 ${he} 愿意远超最低要求地付出。`;
 		}
 	}
 
 	function openness() {
 		if (V.policies.bestialityOpenness > 0) {
-			return `社会对兽交的接受度和热情为你赢得 ${him} quite a bit more than ${he} would have made otherwise.`;
+			return `社会对兽交的接受度和热情为你赢得 ${him} 比平时多得多 ${he} 否则就不会发生。`;
 		}
 	}
 
 	function rival() {
 		if (slave.rivalry > 0 && V.seeBestiality && V.farmyardShows !== 0) {
-			return `${getSlave(slave.rivalryTarget).slaveName} hates ${him} and is glad to see that ${he}'被指派整日与动物交配。`;
+			return `${getSlave(slave.rivalryTarget).slaveName} hates ${him} 并且很高兴看到 ${he}'被指派整日与动物交配。`;
 		}
 	}
 };

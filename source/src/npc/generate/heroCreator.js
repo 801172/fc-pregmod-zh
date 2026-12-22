@@ -211,10 +211,7 @@ App.Utils.getHeroSlave = function(heroTemplate) {
 	/* The following exceptions to keep siblings sensible in the Special Slave Market, mostly to make sure one acquired later ages the same
 		amount as one acquired earlier, but also to restore incestuous relationships. During arcology acquisition, this code won't work,
 		because family members are both generated before being added to the gene pool, and the relationship check functions use the gene
-		pool. Thus, we do things differently there (and in any case we don't need to worry about age updates during arcology acquisition).
-
-		For pedo mode, we use a smaller age gap, which should be the gap that results from lolifying both siblings at the same time (under
-		typical pedo setting of minimum slave age at 12 or less), as happens if they're viewed in the Special Market before one of them is
+		pool. Thus, we do things differently there (and in any case we don'不需要担心在获得弧形建筑时的年龄更新).\n\n\t\t对于pedo模式，我们使用较小的年龄差距，这应该是同时将两个兄弟姐妹loli化时产生的差距（在\n\t\t典型的pedo设置中，奴隶的最小年龄为12岁或更小），就像他们're viewed in the Special Market before one of them is
 		bought. This prevents minimizes the chance that a slave from changing age in the market display after her sibling is bought.
 	*/
 	let slave;

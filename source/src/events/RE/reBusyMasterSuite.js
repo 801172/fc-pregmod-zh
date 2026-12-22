@@ -58,9 +58,9 @@ App.Events.REBusyMasterSuite = class REBusyMasterSuite extends App.Events.BaseEv
 		r.push(contextualIntro(V.PC, S.Concubine, true));
 		r.push(`知道这一点。因此，当一场小小的商业紧急事件把你的预定交谈对象叫走，取消了会面，并让你比计划提前几个小时回家时，${He}感到很惊讶。${He}`);
 		if (canTalk(S.Concubine)) {
-			r.push(`giggles helplessly`);
+			r.push(`无助地咯咯笑`);
 		} else {
-			r.push(`signs humorously`);
+			r.push(`幽默地签名`);
 		}
 		r.push(`当你走进套房时，不禁惊讶。显然，${he}决定在你回来之前消磨时间，和你套房里的所有奴隶来了一场真正盛大的群交。`);
 
@@ -78,11 +78,11 @@ App.Events.REBusyMasterSuite = class REBusyMasterSuite extends App.Events.BaseEv
 		function hole(slave, mode) {
 			if (mode === "vaginal") {
 				if (slave.vagina > 2) {
-					return "loose pussy";
+					return "松垮的阴道";
 				} else if (slave.vagina > 1) {
 					return "pussy";
 				} else {
-					return "tight pussy";
+					return "紧致的阴道";
 				}
 			} else if (mode === "anal") {
 				if (slave.anus > 2) {
@@ -90,7 +90,7 @@ App.Events.REBusyMasterSuite = class REBusyMasterSuite extends App.Events.BaseEv
 				} else if (slave.anus > 1) {
 					return "asshole";
 				} else {
-					return "tight butt";
+					return "紧实的臀部";
 				}
 			}
 		}
@@ -105,7 +105,7 @@ App.Events.REBusyMasterSuite = class REBusyMasterSuite extends App.Events.BaseEv
 			if (canPenetrate(nextSlave)) {
 				t += contextualIntro(slave, nextSlave) + "'s ";
 				if (nextSlave.dick > 3) {
-					t += "painfully big";
+					t += "痛苦地巨大";
 				} else {
 					t += "hard";
 				}
@@ -136,7 +136,7 @@ App.Events.REBusyMasterSuite = class REBusyMasterSuite extends App.Events.BaseEv
 				const nextSlave = (i + 1 >= arr.length) ? S.Concubine : arr[i + 1].slave;
 
 				if (i !== arr.length - 1) {
-					r += `${slave.slaveName}'s ${hole(slave, mode)} is filled by ${penetrator(slave, mode, nextSlave)}, `;
+					r += `${slave.slaveName} 的 ${hole(slave, mode)} 被 ${penetrator(slave, mode, nextSlave)} 填满，`;
 					if (nextSlave.belly >= 150000) {
 						r += `其腹部胀大得如此夸张淫秽，以至于${slave.slaveName}正艰难地支撑着它。`;
 					} else if (nextSlave.belly >= 10000 || nextSlave.weight >= 160) {
@@ -180,20 +180,20 @@ App.Events.REBusyMasterSuite = class REBusyMasterSuite extends App.Events.BaseEv
 		if (canDoAnal(S.Concubine) && S.Concubine.anus > 0) {
 			concubineMode = "anal";
 			if (S.Concubine.anus > 2) {
-				concubineHole = "loose anus";
+				concubineHole = "松弛的肛门";
 			} else if (S.Concubine.anus > 1) {
 				concubineHole = "asshole";
 			} else {
-				concubineHole = "tight little asshole";
+				concubineHole = "紧致的小屁股";
 			}
 		} else if (canDoVaginal(S.Concubine) && S.Concubine.vagina > 0) {
 			concubineMode = "vaginal";
 			if (S.Concubine.vagina > 2) {
-				concubineHole = "loose pussy";
+				concubineHole = "松垮的阴道";
 			} else if (S.Concubine.vagina > 1) {
 				concubineHole = "pussy";
 			} else {
-				concubineHole = "tight little pussy";
+				concubineHole = "紧致的小阴道";
 			}
 		}
 
@@ -231,7 +231,7 @@ App.Events.REBusyMasterSuite = class REBusyMasterSuite extends App.Events.BaseEv
 			if (V.PC.dick === 0) {
 				r.push(`你戴上假阳具，将它推进`);
 			} else {
-				r.push(`You push yourself`);
+				r.push(`你推动自己`);
 			}
 			r.push(`回家时带着一些力量，你的妾侍极度兴奋的状态让${his}的屁股非常放松和欢迎；推入的动作将${him}一直推到${himself}的${top.slave.slaveName}里，然后依次继续下去，产生更多的咯咯笑、一些尖叫和大量的抓挠以保持平衡。要找到节奏还需要一段时间，而你在等待不可避免的纠缠被解决时决定挑战自己。你伸手绕到`);
 			if (S.Concubine.boobs > 10000) {
@@ -276,13 +276,13 @@ App.Events.REBusyMasterSuite = class REBusyMasterSuite extends App.Events.BaseEv
 			if (bottomSlave.lips > 95) {
 				r.push(`facepussy`);
 			} else if (bottomSlave.lips > 70) {
-				r.push(`dick-sucking lips`);
+				r.push(`吸吮阴茎的嘴唇`);
 			} else if (bottomSlave.lips > 20) {
-				r.push(`pretty lips`);
+				r.push(`性感的嘴唇`);
 			} else {
 				r.push(`lips`);
 			}
-			r.push(`around your`);
+			r.push(`围绕你的`);
 			if (V.PC.dick === 0) {
 				r.push(`clit`);
 			} else {

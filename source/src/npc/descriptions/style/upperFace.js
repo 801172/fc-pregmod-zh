@@ -238,7 +238,7 @@ App.Desc.upperFace = function(slave) {
 			}
 		}
 	} else {
-		r.push(`${His}的脸被 Fuckdoll 服从顶部的 ${his}头一直遮盖到 ${his}的脸孔，完全看不出任何特征。`);
+		r.push(`${His}的脸被性爱玩偶服从顶部的${his}头一直遮盖到 ${his}的脸孔，完全看不出任何特征。`);
 	}
 
 	return r.join(" ");

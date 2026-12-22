@@ -40,7 +40,7 @@ App.Events.CMRESSAnnoyingCat = class CMRESSAnnoyingCat extends App.Events.BaseEv
 				? new App.Events.Result(`粗暴地 fuck ${his} 的屁股以让 ${him} 安静`, annoyedFuck, analVirginWarning())
 				: new App.Events.Result(),
 			new App.Events.Result(`告诉${him}别再这么烦人`, stopIt),
-			new App.Events.Result(`Ignore ${him}`, ignore),
+			new App.Events.Result(`忽略${him}`, ignore),
 		]);
 
 		function analVirginWarning() {
@@ -51,15 +51,15 @@ App.Events.CMRESSAnnoyingCat = class CMRESSAnnoyingCat extends App.Events.BaseEv
 
 		function annoyedFuck() {
 			t = [];
-			t.push(`当${eventSlave.slaveName}朝你喵喵叫时，你命令这只烦人的猫${girl}转过身去，褪下${his}的下装，抬起${his}的尾巴，掰开${his}的臀瓣。仿佛要让命令的意图更加明显，你${PC.dick !== 0 ? "把你的鸡巴从裤子里掏出来" : "拿起一根假阳具，顺着你的腿往上滑"}，而这只毛球惊讶地看了你一会儿。猫${girl}一声不吭地照做，只是转过身，把${his}的下装拉到${his}的臀肉下面，掀起${his}的尾巴给你看${his}`);
+			t.push(`当${eventSlave.slaveName}朝你喵喵叫时，你命令这只烦人的猫${girl}转过身去，褪下${his}的下装，抬起${his}的尾巴，掰开${his}的臀瓣。仿佛要让命令的意图更加明显，你${PC.dick !== 0 ? "pull your cock free from your pants" : "拿起一根假阳具，顺着你的腿往上滑"}，而这只毛球惊讶地看了你一会儿。猫${girl}一声不吭地照做，只是转过身，把${his}的下装拉到${his}的臀肉下面，掀起${his}的尾巴给你看${his}`);
 			if (eventSlave.butt > 12) {
 				t.push("巨大、占据视野的毛茸茸屁股。");
 			} else if (eventSlave.butt > 5) {
 				t.push("巨大、圆润、毛茸茸的臀瓣。");
 			} else if (eventSlave.butt > 2) {
-				t.push("fat cat ass.");
+				t.push("胖猫的屁股。");
 			} else {
-				t.push("slender kitten rear.");
+				t.push("瘦小猫咪的屁股。");
 			}
 			App.Events.addParagraph(node, t);
 			t = [];

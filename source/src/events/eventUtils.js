@@ -50,7 +50,7 @@ App.Events.drawEventArt = (function() {
 						// no change of outfit, leave them dressed as they were
 					} else {
 						// unrecognized outfit - leave them dressed as they were, but error
-						console.error(`Unrecognized clothes mode for event art: ${clothesMode[i]}`);
+						console.error(`无法识别事件艺术的服装模式：${clothesMode[i]}`);
 					}
 					originalClothes[i] = equipClothing(s, extraClothes[i]);
 				}
@@ -303,45 +303,45 @@ App.Events.eventFetish = function(slave, fetish) {
 	const {his, him, he} = getPronouns(slave);
 	let text = "";
 	if (slave.fetish === fetish) {
-		el.append(`This experience `);
+		el.append(`这次经历 `);
 		if (slave.fetishKnown === 1) {
 			if (slave.fetishStrength <= 95) {
 				switch (slave.fetish) {
 					case "submissive":
-						text = `deepens ${his} sexual need to submit.`;
+						text = `加深了${his}的性需求，渴望服从。`;
 						break;
 					case "cumslut":
-						text = `increases ${his} appetite for oral sex.`;
+						text = `提高${his}对口交的欲望。`;
 						break;
 					case "humiliation":
-						text = `makes ${him} 更加渴望被羞辱。`;
+						text = `使 ${him} 更加渴望被羞辱。`;
 						break;
 					case "buttslut":
-						text = `encourages ${him} to focus on anal sex.`;
+						text = `鼓励${him}专注于肛交。`;
 						break;
 					case "boobs":
-						text = `focuses ${his} sexuality on ${his} breasts and nipples.`;
+						text = `使${his}的性欲集中于${his}的乳房和乳头。`;
 						break;
 					case "sadist":
-						text = `titillates the sadistic part of ${him}.`;
+						text = `挑逗${him}的虐待倾向。`;
 						break;
 					case "masochist":
 						text = `有助于把疼痛与性快感混为一谈，针对 ${him}.`;
 						break;
 					case "dom":
-						text = `strengthens ${his} desire to top other slaves.`;
+						text = `增强${his}支配其他奴隶的欲望。`;
 						break;
 					case "pregnancy":
-						text = `further confuses lust and pregnancy in ${his} 心思。`;
+						text = `进一步混淆了 ${his} 心思中的欲望与怀孕。`;
 						break;
 					default:
-						throw Error(`ERROR: bad fetish "${slave.fetish}"`);
+						throw Error(`错误：不良癖好"${slave.fetish}"`);
 				}
 				App.UI.DOM.appendNewElement("span", el, text, "lightsalmon");
 				slave.fetishStrength += 10;
 			} else {
 				el.append(`is `);
-				App.UI.DOM.appendNewElement("span", el, `especially enjoyable for ${him},`, "hotpink");
+				App.UI.DOM.appendNewElement("span", el, `对${him}来说格外愉快，`, "hotpink");
 				el.append(` since `);
 				switch (slave.fetish) {
 					case "submissive":
@@ -354,28 +354,28 @@ App.Events.eventFetish = function(slave, fetish) {
 						} else {
 							el.append(`frenulum`);
 						}
-						el.append(` might as well be located in ${his} 喉咙。`);
+						el.append(`不妨说就位于 ${his} 喉咙里。`);
 						break;
 					case "humiliation":
 						el.append(`${he} 有着一种无可救药的渴望，想要被羞辱和贬低。`);
 						break;
 					case "buttslut":
-						el.append(`${he}'s completely in love with having ${his} ass fucked.`);
+						el.append(`${he}完全迷上了让${his}的屁股被操。`);
 						break;
 					case "boobs":
 						el.append(`${he} 比起其他任何性爱方式，更喜欢乳房游戏。`);
 						break;
 					case "sadist":
-						el.append(`nothing is as titillating to ${him} 如同其他奴隶的痛苦一样。`);
+						el.append(`没有什么比其他奴隶的痛苦更能刺激${him}了。`);
 						break;
 					case "masochist":
-						el.append(`${he} loves pain more than ${he} likes pleasure.`);
+						el.append(`${he}对疼痛的喜爱胜过${he}对快感的喜爱。`);
 						break;
 					case "dom":
-						el.append(`${he} lives for the times ${he}'s allowed to fuck someone.`);
+						el.append(`${he}活着就是为了${he}被允许操别人的那些时刻。`);
 						break;
 					case "pregnancy":
-						el.append(`all ${his} deepest sexual desires involve `);
+						el.append(`${his}所有最深层的性欲都涉及 `);
 						if (slave.vagina > -1 || slave.mpreg === 1) {
 							el.append(`pregnancy.`);
 						} else {
@@ -383,18 +383,18 @@ App.Events.eventFetish = function(slave, fetish) {
 						}
 						break;
 					default:
-						throw Error(`ERROR: bad fetish "${slave.fetish}"`);
+						throw Error(`错误：不良癖好"${slave.fetish}"`);
 				}
 				slave.devotion += 3;
 			}
 		} else {
-			el.append(`was surprisingly appealing for ${him}, revealing that ${he}'s a `);
+			el.append(`对${him}来说出乎意料地有吸引力，表明${he}是个 `);
 			switch (slave.fetish) {
 				case "submissive":
-					text = `sexual submissive!`;
+					text = `性服从者！`;
 					break;
 				case "humiliation":
-					text = `humiliation slut!`;
+					text = `被羞辱的妓女！`;
 					break;
 				case "boobs":
 					text = `slut for breast play!`;
@@ -454,7 +454,7 @@ App.Events.auctionREFSArtifact = function(basePrice) {
 	if (result < 25) { // lost a little money
 		const loss = Math.trunc(basePrice * 0.1 * (1 / tradeRatio));
 		cashX(-loss, "event");
-		return `不幸的是，你很难找到感兴趣的买家，最终反而亏损了 ${cashFormatColor(loss, true)} on the deal.`;
+		return `不幸的是，你很难找到感兴趣的买家，最终反而亏损了 ${cashFormatColor(loss, true)}在交易中。`;
 	} else if (result < 75) { // small profit
 		const profit = Math.trunc(basePrice * 0.1 * tradeRatio);
 		cashX(profit, "event");
@@ -462,7 +462,7 @@ App.Events.auctionREFSArtifact = function(basePrice) {
 	} else { // windfall profit
 		const windfall = Math.trunc(basePrice * 0.5 * tradeRatio);
 		cashX(windfall, "event");
-		return `幸运的是，你成功让两位潜在买家陷入了竞价战，然后抽身离去 ${cashFormatColor(windfall)} richer.`;
+		return `幸运的是，你成功让两位潜在买家陷入了竞价战，然后抽身离去 ${cashFormatColor(windfall)} 更富裕。`;
 	}
 };
 
@@ -511,7 +511,7 @@ App.Events.runPassageEvent = function(event, node) {
 			addEventName(ex);
 			throw ex;
 		} else {
-			const err = new Error(`Event ${eventName} threw without Error (${字符串(ex)})`);
+			const err = new Error(`事件 ${eventName} 抛出异常，没有错误 (${字符串(ex)})`);
 			addEventName(err);
 			throw err;
 		}

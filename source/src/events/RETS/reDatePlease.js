@@ -50,19 +50,19 @@ App.Events.RETSDatePlease = class RETSDatePlease extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, t);
 		t = [];
 
-		t.push(`"Thank you, ${master}" ${he} ${say}s. ${Spoken(eventSlave, `"我想为……做点什么`)}`);
+		t.push(`"谢谢， ${master}" ${he} ${say}s. ${Spoken(eventSlave, `"我想为……做点什么`)}`);
 		t.push(App.UI.DOM.combineNodes(App.UI.DOM.slaveDescriptionDialog(subSlave, Spoken(eventSlave, subSlave.slaveName)), `."`));
-		t.push(`You ask if ${he}'s worried about ${his} ${partner} for some reason. "Oh no, ${master}", ${he} answers hurriedly.`);
-		t.push(Spoken(eventSlave, `"No, no, that came out wrong. It's just that I love ${him2} 而且我想，你知道的，弄到 ${him2} something or do something special for ${him2}. We don'其实没有我们自己的东西，所以我可以't give ${him2} 一份礼物，而我们在床上已经做了任何一方想做的事，所以我实在想不出什么来。"`));
+		t.push(`你问${he}是否因为某种原因担心${his}的${partner}。"哦不，${master}，"${he}急忙回答。`);
+		t.push(Spoken(eventSlave, `"不，不，我说错了。我只是非常爱 ${him2} 而且我想，你知道的，弄到 ${him2} 某样东西，或者为 ${him2} 做点特别的事。我们其实没有自己的东西，所以我不能给 ${him2} 一份礼物，而我们在床上已经做了任何一方想做的事，所以我实在想不出什么来。"`));
 		t.push(`${He} ${canSee(eventSlave) ? `looks` : `gazes`} at you hopefully.`);
 
 		App.Events.addParagraph(node, t);
 		App.Events.addResponses(node, [
-			new App.Events.Result("Give them a night off together", nightOff, `This will cost ${cashFormat(500)}`),
+			new App.Events.Result("给他们一晚共处的假期", nightOff, `这将花费${cashFormat(500)}`),
 			(V.AttendantID !== 0 && ![eventSlave.ID, subSlave.ID].includes(V.AttendantID))
-				? new App.Events.Result("让他们一起在水疗中心度过一晚", spa, `This will cost ${cashFormat(500)}`)
+				? new App.Events.Result("让他们一起在水疗中心度过一晚", spa, `这将花费${cashFormat(500)}`)
 				: new App.Events.Result(),
-			new App.Events.Result("Trust them with a night out", nightOut, `This will cost ${cashFormat(1000)}`),
+			new App.Events.Result("放心让他们外出过夜", nightOut, `这将花费${cashFormat(1000)}`),
 		]);
 
 
@@ -71,9 +71,9 @@ App.Events.RETSDatePlease = class RETSDatePlease extends App.Events.BaseEvent {
 			App.Events.drawEventArt(artDiv, [eventSlave, subSlave]);
 			t = [];
 
-			t.push(`Rather than answering ${him} directly, you tell ${V.assistant.name} to clear ${eventSlave.slaveName}'s and ${subSlave.slaveName}'s 的晚间日程安排。 ${He} ${canSee(eventSlave) ? `looks` : `smiles`} 充满期待地看向你，但当你没有给出回应时，它感到困惑 ${him} any further orders. "呃，谢谢你，${master}" ${he} asks hesitantly.`);
+			t.push(`与其直接回答 ${him}，你告诉 ${V.assistant.name}去清理 ${eventSlave.slaveName}'s 和 ${subSlave.slaveName}'s 的晚间日程安排。 ${He} ${canSee(eventSlave) ? `looks` : `smiles`} 充满期待地看向你，但当你没有给出回应时，它感到困惑 ${him} any further orders. "呃，谢谢你，${master}" ${he} asks hesitantly.`);
 			t.push(Spoken(eventSlave, `"但是，我不明白。我们打算怎么办？"`));
-			t.push(`Whatever you want, you tell ${him}. ${He} furrows ${his} 眉头紧锁，神情忧虑，仿佛这个概念对它来说有些陌生 ${him}. After some thought, ${he} brightens and asks if ${he} can go tell ${his} ${partner}. ${He} can, you respond, and the slave bounces over to give you a kiss before running out. It costs you a small sum in upkeep and other trifles to cover an unexpected unavailability of both slaves, but they deserve it. Their busy lives mean that their shifts rarely align exactly, and this is more time than they'很久以来我们一起度过的。这不是't particularly exciting, but they enjoy themselves. They eat a meal in the kitchen together, watch the sunset from one of the penthouse balconies, make love out there, share a long shower, and then go to bed, spending the rest of the night cuddling and chatting quietly. The next morning, they come to see you hand in hand, and <span class="devotion inc">thank you in unison.</span> As they leave, ${eventSlave.slaveName} looks back over ${his} shoulder at you, and mouths '那太完美了，${getWrittenTitle(eventSlave)}！'`);
+			t.push(`无论你想做什么，你都告诉${him}。${He}皱起${his}眉头紧锁，神情忧虑，仿佛这个概念对它来说有些陌生${him}。经过一番思考，${he}神情开朗起来，问${he}是否可以去告诉${his}${partner}。${He}可以，你回答，奴隶立刻蹦跳着过来亲吻你，然后跑出去了。你不得不花费一小笔费用用于维持开支和其他琐事，以弥补两名奴隶意外无法同时出现的情况，但这一切都是值得的。他们忙碌的生活意味着他们的工作时间很少完全一致，而这次是他们很久以来一起度过的时光。这并不特别令人兴奋，但他们玩得很开心。他们在厨房里一起吃了一顿饭，从其中一个顶层公寓的阳台上看日落，在那里做爱，一起洗了一个长时间的澡，然后去睡觉，整晚都依偎在一起轻声聊天。第二天早上，他们手牵手来到你面前，<span class="devotion inc">齐声感谢你。</span> 当他们离开时，${eventSlave.slaveName}回头看向${his}肩膀处的你，然后比划出‘那太完美了，${getWrittenTitle(eventSlave)}！’`);
 			cashX(-500, "event", eventSlave);
 			if (canPenetrate(eventSlave)) {
 				SimpleSexAct.Slaves(subSlave, eventSlave);
@@ -94,18 +94,18 @@ App.Events.RETSDatePlease = class RETSDatePlease extends App.Events.BaseEvent {
 			const frag = document.createDocumentFragment();
 			t = [];
 
-			t.push(`Rather than answering ${him} directly, you tell ${V.assistant.name} to clear ${eventSlave.slaveName}'的与${subSlave.slaveName}'晚上的日程安排，然后联系 ${S.Attendant.slaveName}, 你的水疗中心侍从，指示其 ${him3} 期待两名奴隶共度一段优质时光。 ${S.Attendant.slaveName}, of course, is all for it (${Spoken(S.Attendant, `“交给我吧，${getWrittenTitle(S.Attendant)}！”`)}). ${He3} 一小时后，在蒸汽弥漫的水疗中心入口迎接这对奴隶，以慈母般的姿态照管她们，让她们脱衣放松。`);
+			t.push(`你没有直接回答${him}，而是告诉${V.assistant.name}去清理${eventSlave.slaveName}’与${subSlave.slaveName}’晚上的日程安排，然后联系${S.Attendant.slaveName}，你的水疗中心侍从，指示其${him3}期待两名奴隶共度一段优质时光。${S.Attendant.slaveName}，当然，对此非常赞同(${Spoken(S.Attendant, `“交给我吧，${getWrittenTitle(S.Attendant)}！”`)}). ${He3} 一小时后，在蒸汽弥漫的水疗中心入口迎接这对奴隶，以慈母般的姿态照管她们，让她们脱衣放松。`);
 			App.Events.addParagraph(frag, t);
 			t = [];
-			t.push(`It costs you a small sum in upkeep and other trifles to cover an unexpected unavailability of both slaves, but they deserve it, and your Attendant does not disappoint. After the slaves have soaked in the main pool for a while, ${he3} gives them a series of mud packs, hot rock massages, and skin treatments, always setting them up right next to each other. They chat a bit at first, but soon relax into companionable silence, ${hasAnyArms(eventSlave) && hasAnyArms(subSlave) ? "手牵着手，享受着" : "并排享受"} the pampering.`);
+			t.push(`你花费了一小笔费用用于维护和其他琐事，以弥补两名奴隶意外无法到场的情况，但他们是值得的，而你的侍从也没有令你失望。在奴隶们在主池中泡了一段时间后，${he3}给他们一系列的泥浆面膜、热石按摩和皮肤护理，总是把他们安排在彼此旁边。他们一开始聊了一会儿，但很快便放松下来，进入了友好的沉默，${hasAnyArms(eventSlave) && hasAnyArms(subSlave) ? "holding hands and enjoying" : "并排享受"}享受着 pampering。`);
 			if (S.Attendant.lactation > 0) {
-				t.push(`${S.Attendant.slaveName} 命人把她们的晚餐送下来，还额外配上了 ${S.Attendant.milkFlavor === "none" ? `` : `${S.Attendant.milkFlavor}味的 `}milk drunk fresh from ${his3} own nipples.`);
+				t.push(`${S.Attendant.slaveName}命人把她们的晚餐送下来，还额外配上了${S.Attendant.milkFlavor === "none" ? `` : `${S.Attendant.milkFlavor}味的 `}milk drunk fresh from ${his3} 自己的乳头。`);
 			}
-			t.push(`This being your penthouse, ${his3} 服务在深夜变得相当情色，因为侍从施展出浑身解数 ${his3} talents in choosing positions that emphasize ${eventSlave.slaveName} and ${subSlave.slaveName} 彼此亲近，考虑到……这绝非易事`);
+			t.push(`这是你的顶层公寓，${his3} 的服务在深夜变得相当情色，因为侍从使出浑身解数 ${his3} talents in choosing positions that emphasize ${eventSlave.slaveName} and ${subSlave.slaveName} 彼此亲近，考虑到……这绝非易事`);
 			if (S.Attendant.bellyPreg >= 10000 && eventSlave.bellyPreg >= 10000 && subSlave.bellyPreg >= 10000) {
-				t.push(`that they are all heavily pregnant,`);
+				t.push(`她们全都大着肚子，`);
 			} else if (S.Attendant.belly >= 10000 && eventSlave.belly >= 10000 && subSlave.belly >= 10000) {
-				t.push(`how big everyone's bellies are,`);
+				t.push(`每个人的肚子有多大，`);
 			}
 			t.push(`as they share ${S.Attendant.slaveName}'s body. Much later, the Attendant sends you a brief message relaying their <span class="devotion inc">heartfelt thanks,</span> which ${he3}'把它传给你是因为他们're asleep together.`);
 			SimpleSexAct.Slaves(S.Attendant, eventSlave);
@@ -121,10 +121,10 @@ App.Events.RETSDatePlease = class RETSDatePlease extends App.Events.BaseEvent {
 
 		function nightOut() {
 			$(artDiv).empty();
-			App.Events.drawEventArt(artDiv, [eventSlave, subSlave], "conservative clothing");
+			App.Events.drawEventArt(artDiv, [eventSlave, subSlave], "保守服装");
 			const frag = document.createDocumentFragment();
 			t = [];
-			t.push(`Rather than answering ${him} directly, you tell ${V.assistant.name} to clear ${eventSlave.slaveName}'的与${subSlave.slaveName}'s 的晚间日程安排。 ${He} 满怀期待与喜悦地看着你，但这与……相比根本不算什么 ${his} gratitude when you tell ${him} that you'会为他们安排一个约会之夜。值得信任的奴隶经常在你的生态建筑中无人陪同地出现，还有几家场所专门接待希望带奴隶外出、甚至让奴隶独自外出的奴隶主。你告诉 ${him} 你've made a reservation for ${him} and ${his} ${partner} at one of the less formal places, an ethnic restaurant that manages to add spice to liquid slave nutrition without ruining its good qualities. They're to spend the night out, and can wear what they like. ${He} hurries off to collect ${his} ${girl2} 一边穿好衣服，一边还想继续向你道谢， ${his} 往外走时，差点撞上门框， ${he} goes.`);
+			t.push(`Rather than answering ${him} directly, you tell ${V.assistant.name} to clear ${eventSlave.slaveName}'的与${subSlave.slaveName}'s 的晚间日程安排。 ${He} 满怀期待与喜悦地看着你，但这与……相比根本不算什么 ${his} 表达感谢时 ${him} that you'会为他们安排一个约会之夜。值得信任的奴隶经常在你的生态建筑中无人陪同地出现，还有几家场所专门接待希望带奴隶外出、甚至让奴隶独自外出的奴隶主。你告诉 ${him} 你've made a reservation for ${him} and ${his} ${partner}在一些不太正式的地方，比如一家民族风味餐厅，他们设法在液体奴隶营养液中加入香料，而又不破坏其原有的优点。他们将在这里过夜，可以随意穿着。${He} 匆忙离开去收集 ${his} ${girl2} 一边穿好衣服，一边还想继续向你道谢， ${his} 往外走时，差点撞上门框， ${he} goes.`);
 			App.Events.addParagraph(frag, t);
 			t = [];
 

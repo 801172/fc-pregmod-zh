@@ -33,14 +33,14 @@ App.Events.refsMaturityPreferentialistEncounter = class refsMaturityPreferential
 
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`你走出顶层公寓、进入整个生态建筑的出行，常常让你与各社会阶层的公民近距离接触。毕竟，他们自己在${V.arcologies[0].name}的高墙之内也有自己的生活。`]);
+		App.Events.addParagraph(node, [`你频繁地从顶层公寓走出，深入整个生态建筑的内部，这使你经常与来自各个社会阶层的市民近距离接触。毕竟，他们自己在${V.arcologies[0].name}的高墙内也有着属于自己的生活，那生活充满了汗水、欲望与屈辱，每一天都在这密不透风的墙壁中重复上演。`]);
 
 		App.Events.addParagraph(node, [`在这次外出中，你碰巧遇到了一位容貌姣好的市民和${his}的两个成年儿子。从${his}朴素的衣着和明显没有化妆来看，很容易看出${he}并不是这座生态建筑里的富裕居民。${He}很快认出了你，并低下${his}头向你崇高的地位表示敬意，${(V.PC.visualAge < 35) ? `${his} 因一位年轻的生态建筑所有者竟对像这样的老市民感兴趣，尴尬又困惑，双颊泛红 ${him}.` : `${his} 因面前站着一位生态建筑所有者而面露敬畏。 ${him}.`}`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Let them pass`, ignore));
+		choices.push(new App.Events.Result(`让他们通过`, ignore));
 		if (V.cash >= cost) {
-			choices.push(new App.Events.Result(`Fuck ${him} over dinner`, pay, `This will cost ${cashFormat(cost)}.`));
+			choices.push(new App.Events.Result(`晚餐时操 ${him}`, pay, `这将花费${cashFormat(cost)}。`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏晋升所需的资金 ${him}.`));
 		}
@@ -63,12 +63,12 @@ App.Events.refsMaturityPreferentialistEncounter = class refsMaturityPreferential
 			App.Events.refreshEventArt(slave);
 
 			const frag = new DocumentFragment();
-			App.Events.addParagraph(frag, [`It only takes a moment for ${V.assistant.name} 揭开这位市民的财务记录以及其中堆积如山的债务，而你只需再花片刻工夫，就能威逼那些惊恐的年长女人与你同床，威胁要买下全部 ${his} debt and summarily enslaving ${him}. ${His} 儿子们因可能失去亲爱的母亲而吓得乖乖听话，便识趣地在这次会面期间躲得远远的。`]);
+			App.Events.addParagraph(frag, [`只需片刻，${V.assistant.name} 就能揭开这位市民的财务记录以及其中堆积如山的债务，而你只需再花片刻工夫，就能威逼那些惊恐的年长女人与你同床，威胁要买下全部 ${his} 债务并立即奴役 ${him}。${His} 的儿子们因可能失去亲爱的母亲而吓得乖乖听话，便识趣地在这次会面期间躲得远远的。`]);
 
-			App.Events.addParagraph(frag, [`Once you both retire to your private suite, you peel the mature citizen's clothes off as easily as one might shed a gift of its wrapping. In the nude ${his} 身体丰满得恰到好处，臀部宽大，乳房坚挺而富有母性，一抹淡淡的红晕泛在 ${his} shamefaced, plump cheeks. Despite the circumstances of your sexual conquest of ${him}, ${he} 从声音听来，似乎挺享受被操的 ${his} frenzied moans — citizens like ${him} 往往确实如此，因为对奴隶的性顺从对一位显要公民来说会是毁灭性的丑闻，更不用说……中的一员了 ${his} diminished social stature.`]);
+			App.Events.addParagraph(frag, [`一旦你们两人退到私人套房，你便轻易地将这位成熟的市民的衣服脱下，就像人们脱去礼物的包装纸一样。在赤裸的 ${his} 身体丰满得恰到好处，臀部宽大，乳房坚挺而富有母性，一抹淡淡的红晕泛在 ${his} 耻辱的、丰润的脸颊上。尽管 ${him} 被你性征服的处境，从 ${he} 的声音听来，似乎挺享受被操的 ${his} 激烈的呻吟声 — 像 ${him} 这样的市民往往确实如此，因为对奴隶的性顺从对一位显要公民来说会是毁灭性的丑闻，更不用说……中的一员了 ${his} 社会地位的降低。`]);
 			const choices = [];
 			if (V.cash >= (enslaveCost)) {
-				choices.push(new App.Events.Result(`Enslave ${him} afterwards`, enslave, `Purchasing ${his} outstanding debts will cost ${cashFormat(enslaveCost)}.`));
+				choices.push(new App.Events.Result(`之后奴役 ${him}`, enslave, `购买 ${his} 的未偿债务将花费 ${cashFormat(enslaveCost)}。`));
 			} else {
 				choices.push(new App.Events.Result(null, null, `你缺少奴役所需的资金 ${him}.`));
 			}
@@ -80,7 +80,7 @@ App.Events.refsMaturityPreferentialistEncounter = class refsMaturityPreferential
 			function enslave() {
 				cashX(-enslaveCost, "event", slave);
 				return [
-					`After ${he} regains ${his} 从与你共度春宵的迷离中回过神来，那个年长的 ${woman} slips on ${his} 衣着朴素，试图不引人注意地悄悄溜出你的私人套间。 ${He} 勉强走出房门，却被一整排发着光的墙面显示屏挡住去路，每一块屏幕都显示着你购买 ${his} considerable debt and subsequent enslavement of ${him} on the basis of that debt. Tears begin to stream down ${his} weathered cheeks as ${he} sinks to ${hasBothLegs(slave) ? `${his} knees` : "the floor"}, ${his} 希望能穿过那广阔的 ${his} 没有奴役的长寿如今化为泡影。`,
+					`After ${he} regains ${his} 从与你共度春宵的迷离中回过神来，那个年长的 ${woman} slips on ${his} 衣着朴素，试图不引人注意地悄悄溜出你的私人套间。 ${He} 勉强走出房门，却被一整排发着光的墙面显示屏挡住去路，每一块屏幕都显示着你购买 ${his} considerable debt and subsequent enslavement of ${him} on the basis of that debt. Tears begin to stream down ${his} weathered cheeks as ${he} sinks to ${hasBothLegs(slave) ? `${his} knees` : "地板"}, ${his} 希望能穿过那广阔的 ${his} 没有奴役的长寿如今化为泡影。`,
 					App.UI.newSlaveIntro(slave)
 				];
 			}

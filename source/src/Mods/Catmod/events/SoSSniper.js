@@ -12,7 +12,7 @@ App.Events.RESosSniper = class RESosSniper extends App.Events.BaseEvent {
 		let r = new SpacedTextAccumulator(node);
 		let gameover = false;
 
-		App.UI.StoryCaption.encyclopedia = "The Sons of Sekhmet";
+		App.UI.StoryCaption.encyclopedia = "塞赫迈特之子";
 
 		if (S.Bodyguard) {
 			App.Events.drawEventArt(node, S.Bodyguard);
@@ -35,14 +35,14 @@ App.Events.RESosSniper = class RESosSniper extends App.Events.BaseEvent {
 		slave.muscles = random(20, 80);
 		slave.waist = random(10, 80);
 		eyeSurgery(slave, "both", "normal");
-		slave.shouldersTat = either("flowers", "tribal patterns", "asian art");
+		slave.shouldersTat = either("flowers", "部落图案", "亚洲艺术");
 		slave.custom.tattoo = "$He把塞赫麦特之子的橙色太阳纹在$his的脖子上，标志着$him是一名高级特工。";
 
-		r.push(`今天天气格外好，你决定拜访自己生态建筑城中几位较有名望的市民——在自由城，若真诚友谊不是迅速遭人背后捅刀的捷径，你或许会把这类人称作“朋友”。当你正与其中一位名流在他豪华公寓的高台上愉快交谈时，${V.assistant.name} 给你发来一条紧急消息：快趴下。`);
+		r.push(`今天天气格外好，你决定拜访自己生态建筑城中几位较有名望的市民——在自由城，若真诚友谊不是迅速遭人背后捅刀的捷径，你或许会把这类人称作“朋友”。当你正与其中一位名流在他豪华公寓的高台上愉快交谈时，他那布满老茧的手指突然抓住你的手腕，力道大得几乎要捏碎骨头，同时他的呼吸喷在你耳边，带着酒气和血腥味，低声咒骂着：“快趴下。” ${V.assistant.name} 给你发来一条紧急消息：快趴下。`);
 		r.toParagraph();
 
 		if (V.PC.skill.warfare >= 60) {
-			r.push(`你甚至来不及思考。战斗本能瞬间启动，你扑倒在地，某物从你头边呼啸而过，近得削掉了一缕头发，并以足以击碎木头的力量砸在你身旁的地面上。在你意识到发生了什么之前，你的身体已经明白自己正遭到射击，`);
+			r.push(`你甚至没时间去想。战斗本能瞬间接管了你的身体，你猛地扑倒在地，一道东西擦着你的头飞掠而过，近得削下了一缕头发，紧接着以足以将木头砸得粉碎的力道砸在你身旁的地面上。在你意识清醒之前，你的身体已经明白，自己正在被射击，子弹的冲击力让你的皮肤紧绷，血液在耳膜中轰鸣，肾上腺素狂飙，四肢因恐惧与紧张而颤抖。`);
 			if (S.Bodyguard) {
 				r.push(`${S.Bodyguard.slaveName} 扶你起来，并用 ${his} 的身体护住你，同时你和那名市民本人一起被匆匆带进他的公寓。`);
 			} else {
@@ -50,7 +50,7 @@ App.Events.RESosSniper = class RESosSniper extends App.Events.BaseEvent {
 			}
 			r.push(`两发子弹击中了你周围的木头，你们几乎跳进了市民的公寓，又一发子弹在你关上门时击碎了门框。`);
 		} else if (!S.Bodyguard || S.Bodyguard.intelligence + S.Bodyguard.intelligenceImplant <= 60) {
-			r.push(`你对这条奇怪的信息眨了一下眼。然而，这也就是子弹从半座弧形建筑的另一端穿越空气飞来，击中你头部正面并从后脑穿出、将你的脑浆溅得到你刚才说话的市民身上所花的时间。好消息是，你的死亡是瞬间的、出乎意料的，而且完全无痛，因为狙击子弹的力量几乎将你的头颅从身体上撕了下来。`);
+			r.push(`你对这条奇怪的信息眨了一下眼。然而，这也就是子弹从半座弧形建筑的另一端穿越空气飞来，以惊人的速度击中你头部正面，穿透颅骨，从后脑勺喷涌而出，将你的脑浆如灰白色的浓稠液体般喷溅到你刚才说话的市民身上，溅湿了他的衣服和皮肤。好消息是，你的死亡是瞬间的、毫无预兆的，而且完全无痛，因为狙击子弹的力量以恐怖的冲击力将你的头颅从身体上撕裂，颅骨碎裂，脑组织飞溅，仿佛你的头颅被生生扯下，血肉模糊，惨不忍睹。`);
 			gameover = true;
 		} else {
 			r.push(`你对着这条信息困惑地眨了下眼，随即${S.Bodyguard.slaveName}扑倒了你，${his}的肩膀炸开一团血雾，因为${he}替你挡下了一颗显然是冲着你来的子弹。${He}痛呼出声，但看起来这一击并不致命；即便受伤流血，${he}仍护住你，让你和受惊的市民一起匆忙进入那间敞着门的公寓，更多的子弹在你四周击中，你狼狈地窜进掩体。当你把门在身后关上时，最后一颗子弹将木门打得木屑四溅。`);
@@ -60,7 +60,7 @@ App.Events.RESosSniper = class RESosSniper extends App.Events.BaseEvent {
 		r.toParagraph();
 
 		if (gameover) {
-			r.push(`第二天，塞赫麦特之子发布了一段宣传视频，其中有你死亡的露骨画面，并将其称为“对新世界腐朽无政府暴政的胜利”。这一切的另一线希望是，你不在那里，看不到你死后你的生态建筑部队与附近塞赫麦特小组之间立即爆发的暴力和冲突。`);
+			r.push(`第二天，塞赫麦特之子发布了一段宣传视频，其中详细展示了你死亡时的血腥场面——你的内脏被撕裂，血液喷溅而出，身体被撕成碎片，画面被标榜为“对新世界腐朽无政府暴政的胜利”。这一切的另一线希望是，你不在那里，看不到你死后你的生态建筑部队与附近塞赫麦特小组之间立即爆发的血腥冲突与残酷厮杀。`);
 			r.toParagraph();
 			App.Events.LocalGameOver(node);
 		} else {

@@ -10,7 +10,7 @@ App.Events.PEPitFightInvite = class PEPitFightInvite extends App.Events.BaseEven
 		const slave = S.Bodyguard;
 		const {he} = getPronouns(slave);
 
-		r.push(`奴隶之间的角斗尚未达到古罗马时期那种社会接受度，但正越来越受欢迎。目前，大多数比赛都是仅限于特定宾客的隐秘活动。展示一名奴隶保镖是让自己受邀参加的绝佳方式，而 ${V.assistant.name} 刚刚转交了一份下周私人角斗的邀请——如果你愿意拿一名保镖去冒险的话。`);
+		r.push(`奴隶之间的角斗尚未达到古罗马时期那种社会接受度，但正越来越受欢迎。如今，大多数比赛都只是在暗地里进行，仅限于某些特定的宾客参与。若想获得参与的资格，展示一名强壮且顺从的奴隶保镖无疑是最有效的方式。而 ${V.assistant.name} 刚刚递给你一份邀请函，邀请你参加下周的一场私人角斗——只要你愿意冒险，带上一名保镖，亲自到场观战，甚至可能成为其中的一名参与者。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		if (V.pit) {
@@ -20,7 +20,7 @@ App.Events.PEPitFightInvite = class PEPitFightInvite extends App.Events.BaseEven
 
 		App.Events.addResponses(node, [
 			new App.Events.Result(`让你的保镖以女角斗士身份参赛`, enterBG),
-			new App.Events.Result(`Politely decline`, decline),
+			new App.Events.Result(`礼貌拒绝`, decline),
 		]);
 
 		function enterBG() {

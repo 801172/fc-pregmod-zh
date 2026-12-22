@@ -16,7 +16,7 @@ App.Events.recHandsomePC = class recHandsomePC extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Handsome PC";
+		return "英俊的电脑";
 	}
 
 	get weight() { return 2; }
@@ -27,7 +27,7 @@ App.Events.recHandsomePC = class recHandsomePC extends App.Events.BaseEvent {
 			He, His,
 			he, his, him, girl,
 		} = getPronouns(slave);
-		const {HeA, heA, himselfA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA, heA, himselfA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		let r = [];
 		r.push(`${capFirstChar(V.assistant.name)}提醒你，一名恳求者来到了顶层公寓门口。源源不断的满怀希望者出现在你的门前，而${V.assistant.name}通过筛选他们，使${himselfA}变得无比宝贵。少数总是会被接纳的申请者类别之一，是出于某种原因愿意被奴役的人；这正是这样一位${girl}。`);
 		App.Events.addParagraph(node, r);
@@ -42,7 +42,7 @@ App.Events.recHandsomePC = class recHandsomePC extends App.Events.BaseEvent {
 			r.push(`"Sweetheart,`);
 		}
 		r.push(`“${he} 并不住在这里。看看这个。”${HeA} 调出几周前一场公开活动的影像，${girl} 就在人群中，用清澈的眼睛盯着你。你没有直接质问 ${him}，而是试探这个话题；经过一番回避，${he} 承认，没错，${he} 确实是因为迷恋你才来到这里。`);
-		r.push(Spoken(slave, `"Pretty fuckin' stupid,"`));
+		r.push(Spoken(slave, `"漂亮得他妈的愚蠢，"`));
 		r.push(`${he} admits.`);
 		r.push(Spoken(slave, `“但我已经走到这一步了。我真的只想住在这里。大概是和你一起。如果这意味着做你的奴隶，那也行。也许我能做你的家仆？”`));
 		App.Events.addParagraph(node, r);
@@ -53,11 +53,11 @@ App.Events.recHandsomePC = class recHandsomePC extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		App.Events.addResponses(node, responses);
 
 		function enslave() {

@@ -41,8 +41,8 @@ App.Events.RESSProstheticsPlease = class RESSProstheticsPlease extends App.Event
 		const totalCost = interfaces + limbs;
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Grant ${his} request`, grant, `Costs ${cashFormat(totalCost)}`),
-			new App.Events.Result(`Deny ${his} request`, deny),
+			new App.Events.Result(`批准${his}的请求`, grant, `Costs ${cashFormat(totalCost)}`),
+			new App.Events.Result(`拒绝${his}的请求`, deny),
 		]);
 
 		function grant() {
@@ -51,10 +51,10 @@ App.Events.RESSProstheticsPlease = class RESSProstheticsPlease extends App.Event
 			eventSlave.devotion += 5;
 			eventSlave.trust += 15;
 			App.Events.addNode(node, [
-				`你有 ${eventSlave.slaveName} 送到假肢实验室，立即为之进行适配 ${his} new appendages.`,
-				`${He} 在测量和挑选的整个过程中一直面带微笑 ${his} prosthetics, and can barely contain ${himself} once the anchors are implanted in ${him} and ${his} new limbs installed.`,
-				`Tentatively, ${he} 第一次使用它们时，几乎忍不住落泪，当 ${he} <span class="trust inc">realizes the gift</span> you have given ${him} by doing this.`,
-				`${He} is <span class="devotion inc">overwhelmingly happy</span> with you.`
+				`你有 ${eventSlave.slaveName} 送到假肢实验室，立即为之进行适配 ${his}新附肢。`,
+				`${He} 在测量和挑选的整个过程中一直面带微笑 ${his}义肢，并且几乎无法控制${himself}一旦锚点植入${him} and ${his}新肢体安装完成。`,
+				`试探性地，${he} 第一次使用它们时，几乎忍不住落泪，当 ${he}<span class="trust inc">意识到你给予的礼物</span>${him}通过这样做。`,
+				`${He}对你的感情是<span class="devotion inc">overwhelmingly happy</span>。`
 			], "p");
 		}
 
@@ -62,9 +62,9 @@ App.Events.RESSProstheticsPlease = class RESSProstheticsPlease extends App.Event
 			eventSlave.devotion -= 5;
 			eventSlave.trust -= 5;
 			App.Events.addNode(node, [
-				`你告诉 ${eventSlave.slaveName} that <span class="trust dec">no, you will not</span> be fitting ${him} for prosthetics.`,
+				`你告诉 ${eventSlave.slaveName} 你<span class="trust dec">不，你不会</span>合适 ${him} 用于假肢。`,
 				`${he}现在的样子正是你希望${him}成为的样子，除非你想改变${him}，否则${he}将一直保持那样。`,
-				`${He} looks dejected, but ${he}'s <span class="devotion dec">devoted enough</span> 明白你最清楚什么对之最好 ${him}.`
+				`${He}看起来沮丧，但 ${he}'s <span class="devotion dec">足够投入</span> 明白你最清楚什么对之最好${him}.`
 			], "p");
 		}
 	}

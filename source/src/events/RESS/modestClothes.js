@@ -126,16 +126,16 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 					clothesDesc = `bodysuit`;
 					break;
 				case "a nice nurse outfit":
-					clothesDesc = `nurse outfit`;
+					clothesDesc = `护士服装`;
 					break;
 				case "a schoolgirl outfit":
-					clothesDesc = `school clothes`;
+					clothesDesc = `校服`;
 					break;
 				case "a nice maid outfit":
-					clothesDesc = `maid outfit`;
+					clothesDesc = `女仆装`;
 					break;
 				case "a slutty maid outfit":
-					clothesDesc = `skimpy maid outfit`;
+					clothesDesc = `性感女仆装`;
 					break;
 				case "a biyelgee costume":
 				case "a dirndl":
@@ -165,20 +165,20 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 					break;
 				case "a chattel habit":
 				case "a fallen nuns habit":
-					clothesDesc = `slutty habit`;
+					clothesDesc = `轻浮的修女装`;
 					break;
 				case "a succubus outfit":
-					clothesDesc = `succubus getup`;
+					clothesDesc = `恶魔女仆装`;
 					break;
 				case "a hijab and blouse":
 				case "conservative clothing":
-					clothesDesc = `conservative clothes`;
+					clothesDesc = `保守服装`;
 					break;
 				case "a magical girl costume":
-					clothesDesc = `magical girl costume`;
+					clothesDesc = `魔法少女服装`;
 					break;
 				case "an eastern european outfit":
-					clothesDesc = `eastern european getup`;
+					clothesDesc = `东欧风格装扮`;
 					break;
 				case "a red priestess outfit":
 					clothesDesc = `robe`;
@@ -190,19 +190,19 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 			r = [];
 			r.push(`你让${him}像往常一样去穿好衣服。${His}的脸微微一沉，但你的语气里没有责备，于是${he}匆匆离去，`);
 			if (eventSlave.dick > 6) {
-				r.push(`monstrous cock dangling.`);
+				r.push(`巨大的阴茎下垂着。`);
 			} else if (eventSlave.balls > 4) {
-				r.push(`big balls dangling.`);
+				r.push(`硕大的睾丸下垂着。`);
 			} else if (eventSlave.bellyFluid >= 5000 || eventSlave.weight > 95) {
-				r.push(`big belly jiggling.`);
+				r.push(`大肚子摇晃着。`);
 			} else if (eventSlave.belly >= 5000) {
 				r.push(`以${his}肿胀的肚子所允许的最快速度。`);
 			} else if ((eventSlave.boobsImplant / eventSlave.boobs) >= .60) {
-				r.push(`fake tits bouncing.`);
+				r.push(`假乳房晃动着。`);
 			} else if (eventSlave.butt > 4) {
 				r.push(`${his} 硕大的臀部晃动着。`);
 			} else if (eventSlave.boobs > 2000) {
-				r.push(`udders jiggling.`);
+				r.push(`乳房摇晃着。`);
 			} else {
 				r.push(`给你一个很好的视角，看着 ${his} 裸露的臀部。`);
 			}
@@ -220,7 +220,7 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 			r.push(`你补充说，${he}看起来如此诱人，${he}最好把${his}弄得干干净净`);
 			r.push(`${clothesDesc}又脱掉了，因为`);
 			if (canDoVaginal(eventSlave) && eventSlave.vagina !== 0) {
-				r.push(`you're going to`);
+				r.push(`你将`);
 				if (V.PC.dick) {
 					r.push(`fuck`);
 					r.push(VCheck.Vaginal(eventSlave, 1));
@@ -243,7 +243,7 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 				}
 				r.push(VCheck.Anal(eventSlave, 1));
 			} else {
-				r.push(`${he}'s going to`);
+				r.push(`${he}要`);
 				if (V.PC.dick) {
 					r.push(`吮吸你的阴茎直到你将 ${him} 涂满精液。`);
 					seX(eventSlave, "oral", V.PC, "penetrative");
@@ -260,7 +260,7 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 
 		function bikini() {
 			$(artDiv).empty();
-			App.Events.drawEventArt(artDiv, eventSlave, "a string bikini");
+			App.Events.drawEventArt(artDiv, eventSlave, "吊带比基尼");
 			const belly = bellyAdjective(eventSlave);
 
 			r = [];
@@ -287,24 +287,24 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 			} else if (eventSlave.fetishKnown && eventSlave.fetish === "buttslut") {
 				r.push(`再次转过身来，微微弯下腰，翘起${his}臀部，炫耀着${his}两瓣臀肉间的那根细绳完全遮掩不住${his}的模样`);
 				if (eventSlave.anus > 2) {
-					r.push(`huge soft asspussy.`);
+					r.push(`巨大的柔软屁股和阴茎。`);
 				} else if (eventSlave.anus > 1) {
-					r.push(`nice butthole.`);
+					r.push(`不错的肛门。`);
 				} else {
-					r.push(`tight little anus.`);
+					r.push(`紧致的小肛门。`);
 				}
 			} else if (eventSlave.fetishKnown && eventSlave.fetish === "boobs") {
 				r.push(`bounces ${his}`);
 				if (eventSlave.boobsImplant) {
-					r.push(`fake tits.`);
+					r.push(`假乳房。`);
 				} else if (eventSlave.boobs > 8000) {
-					r.push(`earth-shattering tits.`);
+					r.push(`震撼大地的乳房。`);
 				} else if (eventSlave.boobs > 2000) {
-					r.push(`huge boobs.`);
+					r.push(`巨大的胸部。`);
 				} else if (eventSlave.boobs > 400) {
 					r.push(`boobs.`);
 				} else {
-					r.push(`petite chest.`);
+					r.push(`娇小的胸部。`);
 				}
 				r.push(`咯咯笑着，${he} 跳得更欢了，${his} 的乳头从 ${his} 的顶部露了出来，尽管并不明显。`);
 			} else if (eventSlave.fetishKnown && eventSlave.fetish === "pregnancy" && eventSlave.bellyPreg >= 1500) {
@@ -326,14 +326,14 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 				r.push(`微微弹跳着，微笑着。`, Spoken(eventSlave, `"我基本上是赤裸的，"`), `${he} giggles.`);
 				r.push(Spoken(eventSlave, `"今天会很有趣。其他的${girl}s会嫉妒你想让我看起来这么放荡。我爱你，${Master}。"`));
 			}
-			r.push(`${He}'s happy you indulged ${him}, and <span class="trust inc">satisfied that you think ${he}'s cute</span> enough to have around (practically) nude.`);
+			r.push(`${He}很高兴你纵容了${him}，而<span class="trust inc">很满意你认为${he}可爱</span>到足以（几乎）裸体待在身边。`);
 			eventSlave.trust += 5;
 			return r;
 		}
 
 		function straps() {
 			$(artDiv).empty();
-			App.Events.drawEventArt(artDiv, eventSlave, "uncomfortable straps");
+			App.Events.drawEventArt(artDiv, eventSlave, "不舒服的肩带");
 			const belly = bellyAdjective(eventSlave);
 			r = [];
 
@@ -353,7 +353,7 @@ App.Events.RESSModestClothes = class RESSModestClothes extends App.Events.BaseEv
 				r.push(Spoken(eventSlave, `"我知道我，我只是，只是个生育机器，"`), `${he} adds.`);
 			} else if (eventSlave.assignment === Job.WHORE || eventSlave.assignment === Job.PUBLIC) {
 				r.push(`${He} 垂下 ${his} 的头。`);
-				r.push(Spoken(eventSlave, `"我觉得自己只是一个无用的 ${eventSlave.assignment === Job.WHORE ? `whore` : `bitch`},"`), `${he} adds.`, Spoken(eventSlave, `"Guess I am."`));
+				r.push(Spoken(eventSlave, `"我觉得自己只是一个无用的 ${eventSlave.assignment === Job.WHORE ? `whore` : `bitch`},"`), `${he} adds.`, Spoken(eventSlave, `"猜对了。"`));
 			} else {
 				r.push(`${He} 指向箍住${his}孔洞、使其毫无防备的钢环。`);
 				r.push(Spoken(eventSlave, `"我知道我只是一个一堆阴道的妓女，"`), `${he} adds.`);

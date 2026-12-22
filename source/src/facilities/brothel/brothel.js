@@ -15,7 +15,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.UI.StoryCaption.encyclopedia = "Brothel";
 	}
@@ -44,7 +44,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 			"Chattel Religionist": `被装饰成一个肉欲崇拜的场所。空气中弥漫着香料的气息，这里的奴隶即使在公共场合被肛交时，也保持着一种神圣的氛围。`,
 			"Degradationist": `装饰得像地牢一样。装潢用了大量黑色皮革和抛光钢材，提供的奴隶大多被锁链拴在床上和墙上。`,
 			"Repopulationist": `内部干净整洁，摆放着许多柔软的沙发和椅子，供怀孕的妓女们躺卧，展示她们的资产。几个房间已经准备就绪，允许妓女在观众面前分娩。新鲜挤出的母乳在自动出水口供应。`,
-			"Eugenics": `装饰得像一个俱乐部。响亮的音乐正在播放，没有顾客的妓女们在舞台上脱衣舞表演。鼓励安全的性行为。真正的行动发生在几个专门保留的房间中，因为响亮的音乐掩盖了私人谈话。`,
+			"Eugenics": `装饰得像一个俱乐部。震耳欲聋的音乐响彻大厅，那些没有顾客的妓女们赤身裸体地在舞台上扭动，大腿摩擦着金属立柱，汗水顺着她们的脊背滑落，湿漉漉的阴毛在灯光下闪烁。鼓励使用安全套，但真正的刺激发生在几个被特别保留的房间里，在那里，嘈杂的音乐掩盖了私密的低语和呻吟。`,
 			"Asset Expansionist": `装饰得像是一家俱乐部。响亮的音乐正在播放，那些没有和顾客在一起的妓女正在舞台上脱衣舞表演。`,
 			"Transformation Fetishist": `是无菌且干净的。墙壁上的互动屏幕以临床细节列出妓女及其改造。`,
 			"Gender Radicalist": `装饰得像旧世界妓院。华丽的装潢包括情色摄影和色情雕像，描绘人类性交的各种可能组合。`,
@@ -69,7 +69,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 		const res = FS[V.brothelDecoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 V.brothelDecoration 值 '${V.brothelDecoration}'。`);
+			throw new Error(`在 decorations() 中发现未知的 V.brothelDecoration 值 '${fsDecoCn(V.brothelDecoration)}'。`);
 		}
 
 		return res;
@@ -105,7 +105,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 				text.push(`各种大小和形状的乳房和臀部`);
 			}
 
-			text.push(`are on display, and`);
+			text.push(`正在展示，且`);
 
 			if (V.brothelAdsImplanted === 1) {
 				text.push(`其中大部分都通过植入物得到了增强。`);
@@ -257,7 +257,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 							const {him} = getPronouns(S.Madam);
 							return `${S.Madam.slaveName} 将尝试修复在 ${him} 名下服务的妓女的缺陷。`;
 						},
-						link: `Fix flaws`,
+						link: `修复缺陷`,
 						value: 0,
 					},
 					{
@@ -265,7 +265,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 							const {him} = getPronouns(S.Madam);
 							return `${S.Madam.slaveName} 被指示忽略在 ${him} 下服务的妓女的缺点。`;
 						},
-						link: `Ignore flaws`,
+						link: `忽略缺陷`,
 						value: 1,
 					},
 				],
@@ -281,7 +281,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 							const {he, him, himself} = getPronouns(S.Madam);
 							return `${S.Madam.slaveName} 将会把 ${himself} 卖淫，当 ${he} 没有足够的妓女在 ${him} 的手下服务时。`;
 						},
-						link: `Serve clients`,
+						link: `服务客户`,
 						value: 0,
 					},
 					{
@@ -289,7 +289,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 							const {he, himself} = getPronouns(S.Madam);
 							return `${S.Madam.slaveName} 不会把 ${himself} 卖出去，即使 ${he} 有时间。`;
 						},
-						link: `Don't serve clients`,
+						link: `不服务客户`,
 						value: 1,
 					},
 				],
@@ -309,14 +309,14 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 		const profit = V.lastWeeksCashIncome.brothelAds + V.lastWeeksCashExpenses.brothelAds;
 
 		App.Events.addNode(div, [`${capFirstChar(V.brothelName)} ${V.brothelAdsSpending > 0 ? `是一场正在进行的广告宣传的主题。` : `通过口碑进行宣传。`} Last week this ${profit > 0
-			? `made you an extra <span class="cash inc">${cashFormat(profit)},</span>${this.facility.hostedSlaves() > 0
+			? `made you an extra <span class="现金收入">${cashFormat(profit)},</span>${this.facility.hostedSlaves() > 0
 				? `以及增加你妓女的生意。` : ``}`
 			: profit < 0
-				? `cost you <span class="cash dec">${cashFormat(profit)},</span>${this.facility.hostedSlaves() > 0
+				? `cost you <span class="现金减少">${cashFormat(profit)},</span>${this.facility.hostedSlaves() > 0
 					? ` 但仍然为你的妓女带来了更多的生意。` : ``}`
 				: `didn'不会让你多赚任何钱，但没有't lose you any, either.`}`]);
 
-		App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(`Manage brothel advertisements`, 'Brothel Advertisement', () => {
+		App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(`管理妓院广告`, 'Brothel Advertisement', () => {
 			V.nextLink = passage();
 			V.nextButton = "Back";
 		}), ['indent']);
@@ -329,11 +329,11 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 		const div = document.createElement("div");
 		const options = new App.UI.OptionsGroup();
 
-		App.UI.DOM.appendNewElement("h2", div, `Personal Attention`);
-		div.append(`${capFirstChar(V.brothelName)} 如果你开始花些时间在妓院，而不是像平常那样花在公共场所，可能会更加有利可图。你的声誉会受到影响，但付费顾客可能会因为你愿意倾听而找上门来。`);
+		App.UI.DOM.appendNewElement("h2", div, `亲自关注`);
+		div.append(`${capFirstChar(V.brothelName)} 如果你开始把原本花在公共场所的时间用在妓院里，可能会赚得更多。你的声誉会因此受损，但那些愿意付钱的顾客可能会因为你愿意倾听他们的欲望而找上门来。`);
 
 		options.addOption(null, "selected", V.brothelBoost)
-			.addValue(`None`, 0)
+			.addValue(`无`, 0)
 			.addValue(`5%`, 1)
 			.addValue(`10%`, 2)
 			.addValue(`15%`, 3)
@@ -345,7 +345,7 @@ App.Facilities.Brothel.brothel = class Brothel extends App.Facilities.Facility {
 			.addValue(`45%`, 9)
 			.addValue(`50%`, 10);
 
-		options.addComment(`你每尝试提升5%收入，也会使顾客数量增加2%，并额外消耗50声望。至少需要2500声望，每提升一级，所需声望再增加500。你可以随意选择等级；任何时候只会使用你符合条件的最高等级。`);
+		options.addComment(`你每尝试提升5%的收入，顾客数量就会相应增加2%，但同时还会额外消耗50点声望。最低需要2500点声望才能进行这项操作，而每提升一个等级，所需的声望便会再增加500点。你可以随意选择想要提升的等级，但任何时候系统只会使用你当前符合条件的最高等级。`);
 
 		App.UI.DOM.appendNewElement("div", div, options.render(), ['indent']);
 

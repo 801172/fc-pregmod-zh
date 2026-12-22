@@ -67,7 +67,7 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 		}
 		r.push(Spoken(eventSlave, `"${Master}，我能向您请求一件事吗？"`));
 
-		r.push(`At your`);
+		r.push(`在你的`);
 		if (canSee(eventSlave)) {
 			r.push(`nod,`);
 		} else {
@@ -91,9 +91,9 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 					`给你一个湿吻。`,
 					Spoken(eventSlave, `"${Master}，我可以打舌钉吗？这会让我的口交技术更上一层楼。求你了？"`)
 				);
-				r.push(`${He} 把 ${his} 的舌头伸出来，方便你看到 ${his} 最喜欢的fuckhole，以及 ${his} 饥饿的喉咙。`);
+				r.push(`${He}把${his}的舌头伸出来，方便你看到${his}最喜欢的fuckhole，以及${his}饥饿的喉咙。`);
 			} else if (eventSlave.fetish === "humiliation") {
-				r.push(`blushes with humiliation.`,
+				r.push(`因羞辱而脸红。`,
 					Spoken(eventSlave, `"${Master}，我能要个……纹、纹身吗？就、就纹在脸上。要凶狠的那种。求你了？"`)
 				);
 				r.push(`${He} 垂下 ${his} 的头。`);
@@ -104,13 +104,13 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`pregnant`);
 					}
-					r.push(`belly in the way`);
+					r.push(`腹部挡路`);
 				} else {
-					r.push(`farther than usual`);
+					r.push(`比平时更远`);
 				}
 				r.push(`以标示它与……之间的区域`);
 				if (eventSlave.vagina > -1) {
-					r.push(`${his} cunt.`);
+					r.push(`${his} 肛门。`);
 				} else if (eventSlave.balls > 0 && eventSlave.scrotum > 0) {
 					r.push(`${his} ballsack.`);
 				} else if (eventSlave.dick === 0) {
@@ -131,9 +131,9 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 					r.push(Spoken(eventSlave, `“${Master}，我可以打个孔吗？就这里？大一点的？”${He}指了指${his}凸出的肚脐。“我感觉这会让我的肚子更受关注，而且我可不想不利用一下我的新凸肚脐。求你了？`));
 				} else {
 					r.push(Spoken(eventSlave, `"${Master}，我可以纹个身吗？就这里？"`),
-						`${He} indicates ${his}`);
+						`${He} 表示 ${his}`);
 					if (eventSlave.belly > 1500) {
-						r.push(`rounded belly.`);
+						r.push(`圆润的腹部。`);
 					} else {
 						r.push(`abdomen.`);
 					}
@@ -149,11 +149,11 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 				} else {
 					r.push(`gazes`);
 				}
-				r.push(`at you hopefully.`);
+				r.push(`朝你充满希望地看过来。`);
 			} else if (eventSlave.fetish === "dom") {
 				r.push(`甩了甩 ${his} 的头，一`);
 				if (canSee(eventSlave)) {
-					r.push(`gleam in ${his} eye`);
+					r.push(`${his}眼中闪过一丝光芒`);
 				} else {
 					r.push(`${his}脸上露出狡黠的神情`);
 				}
@@ -173,9 +173,9 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 				if (canAchieveErection(eventSlave)) {
 					r.push(Spoken(eventSlave, `“${Master}，我可以做个阴茎穿刺吗？如果我能把它插进另一个女孩体内，我很想`));
 					if (canSee(eventSlave)) {
-						r.push(Spoken(eventSlave, `see her face`));
+						r.push(Spoken(eventSlave, `看到她的脸`));
 					} else {
-						r.push(`feel her shudder`);
+						r.push(`感受到她的颤抖`);
 					}
 					r.push(Spoken(eventSlave, `当那多出来的一点点金属滑入${him}体内时。可以吗？"`));
 				} else if (eventSlave.dick > 0) {
@@ -183,9 +183,9 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 				} else {
 					r.push(Spoken(eventSlave, `"${Master}，我可以做阴唇穿孔吗？如果我能和别的女孩磨豆腐，我会很想`));
 					if (canSee(eventSlave)) {
-						r.push(Spoken(eventSlave, `see her face`));
+						r.push(Spoken(eventSlave, `看到她的脸`));
 					} else {
-						r.push(Spoken(eventSlave, `feel her shudder`));
+						r.push(Spoken(eventSlave, `感受到她的颤抖`));
 					}
 					r.push(Spoken(eventSlave, `当那一小块金属摩擦到她的身体时。求你了？"`));
 				}
@@ -195,7 +195,7 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 				} else {
 					r.push(`gazing`);
 				}
-				r.push(`at you hopefully.`);
+				r.push(`朝你充满希望地看过来。`);
 			} else if (eventSlave.fetish === "masochist") {
 				r.push(`咬住 ${his} 的下唇，看起来很兴奋。`);
 				if (eventSlave.dick > 0) {
@@ -209,7 +209,7 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 				} else {
 					r.push(`gazing`);
 				}
-				r.push(`at you hopefully.`);
+				r.push(`朝你充满希望地看过来。`);
 			}
 		} else {
 			r.push(`用${his}的眼睛看着你，然后转身一半以展示${his}的胸部侧面。`,
@@ -220,12 +220,12 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 			} else {
 				r.push(`gazes`);
 			}
-			r.push(`at you hopefully.`);
+			r.push(`朝你充满希望地看过来。`);
 		}
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Perform it yourself`, perform),
+			new App.Events.Result(`亲自表演`, perform),
 			new App.Events.Result(`${He} 就 ${he} 现在的样子就已经很美了`, beautiful),
 			new App.Events.Result(`不，而且奴隶不应提出此类请求`, no),
 		]);
@@ -256,9 +256,9 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 				} else if (eventSlave.fetish === "cumslut") {
 					r.push(`让${his}张大嘴，然后放上第一个穿孔饰物。${He}在${his}嘴张得那么大的情况下做不出什么面部表情，但有一种淫荡的`);
 					if (canSee(eventSlave)) {
-						r.push(`glint in ${his} eye`);
+						r.push(`${his}眼中闪过一丝光芒`);
 					} else {
-						r.push(`look on ${his} face`);
+						r.push(`看向${his}的脸`);
 					}
 					r.push(`当${he}意识到${he}要承受的不止一次时。当你结束后，${he}已经痛得够呛，${he}感激地向${his}做了个手势，<span class="devotion inc">深情地微笑着，</span>并恳求你等${him}痊愈后再试试${he}。`);
 					eventSlave.piercing.tongue.weight = 2;
@@ -280,22 +280,22 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 					} else {
 						r.push(`使用其执行器将${his}的乳头拉到最远的位置，迫使${him}发出痛苦的喘息。`);
 					}
-					r.push(`${He} 原本只期待一个简单的乳头穿孔，每边乳房各一个; what ${he} 得到的却是每边乳头都穿上一组沉重的环。 ${He}'不是受虐狂，所以快感要稍后才会到来，但 ${he} moans as ${he} 感到重量正逐渐加到 ${his} nipples. ${He} rises very carefully, trying to keep ${his} boobs still, and <span class="devotion inc">smiles devotedly</span> at you. Soon enough, ${he}'就能靠走路达到高潮。`);
+					r.push(`${He} 原本只期待一个简单的乳头穿孔，每边乳房各一个; what ${he} 得到的却是每边乳头都穿上一组沉重的环。 ${He}'不是受虐狂，所以快感要稍后才会到来，但 ${he} moans as ${he} 感到重量正逐渐加到 ${his} nipples. ${He}小心翼翼地起身，试图保持${his}胸部稳定，<span class="devotion inc">虔诚地</span>对你微笑。很快，当${he}'就能靠走路达到高潮。`);
 					eventSlave.piercing.nipple.weight = 2;
 				} else if (eventSlave.fetish === "pregnancy") {
 					if (eventSlave.belly >= 10001) {
 						r.push(`稳住${his} ${belly}的腹部，用现有最大最重的环刺穿${his}的肚脐。有一种淫靡的`);
 						if (canSee(eventSlave)) {
-							r.push(`glint in ${his} eye`);
+							r.push(`${his}眼中闪过一丝光芒`);
 						} else {
-							r.push(`look on ${his} face`);
+							r.push(`看向${his}的脸`);
 						}
-						r.push(`当 ${he} 感到新的重量落在 ${his} 腰腹上时，${He} 非常小心地起身，尽量不让 ${his} 的新穿孔移动，<span class="devotion inc">深情地</span>对你微笑。很快，当 ${he} 摇摇摆摆地走过时，所有的目光都会落在 ${his} 的肚子上。`);
+						r.push(`当 ${he} 感到新的重量落在 ${his} 腰腹上时，${He} 非常小心地起身，尽量不让 ${his}的新穿孔移动，<span class="devotion inc">深情地</span>对你微笑。很快，当${he} 摇摇摆摆地走过时，所有的目光都会落在 ${his} 的肚子上。`);
 						eventSlave.piercing.navel.weight = 2;
 					} else {
 						r.push(`启动纹身枪，它低沉的嗡鸣声引得${eventSlave.slaveName}发出一声期待的呻吟。你在触摸屏上操作，施展你的艺术才华，美化${his}`);
 						if (eventSlave.belly >= 150) {
-							r.push(`${belly} stomach`);
+							r.push(`${belly}腹部`);
 						} else {
 							r.push(`abdomen`);
 						}
@@ -310,8 +310,8 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 						} else {
 							r.push(`你完成${his}的新纹身后，向${him}详细描述了它。${He}停顿了片刻，`);
 						}
-						r.push(`a curiously mixed expression on ${his} face. This is ${his} life now; it's permanently a part of ${him}, and <span class="devotion inc">${he} knows it.</span>`);
-						eventSlave.vaginaTat = "lewd crest";
+						r.push(`脸上露出一种奇特的混合表情${his}脸。这是${his} life now; it's permanently a part of ${him}，而<span class="devotion inc">${he}知道这一点。</span>`);
+						eventSlave.vaginaTat = "露骨纹章";
 					}
 				} else if (eventSlave.fetish === "dom") {
 					r.push(`启动纹身枪，它低沉的嗡鸣引得 ${eventSlave.slaveName} 发出一声期待的低吟。你在触摸屏上操作，施展自己的艺术才华，让 ${his} 的脸侧布满凶悍的部落纹样。在如此薄而敏感的皮肤上纹身极其疼痛，但 ${he} 忍受了下来，只任由一声低沉而持续的低吼逸出。当 ${he} 终于被允许起身时，${He} 显然已被疼痛折磨得筋疲力尽，但 ${he}`);
@@ -323,19 +323,19 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 						r.push(`用${his}的指尖描摹着图案`);
 					}
 					r.push(`带着<span class="devotion inc">明显的赞许。</span>`);
-					eventSlave.lipsTat = "tribal patterns";
+					eventSlave.lipsTat = "部落图案";
 				} else if (eventSlave.fetish === "sadist") {
 					if (canAchieveErection(eventSlave)) {
-						r.push(`抓住 ${his} 最私密的部位，将一组巨大的穿孔钉直接穿过 ${his} 的阴茎。${He} 痛苦地尖叫，叫声持续不断，最后减弱为喘不上气的抽泣。很久以后，当 ${he} 小心翼翼地从椅子上起身时，${he} 看起来并不急着把 ${his} 的阴茎插进任何地方，但 ${he} 还是 <span class="devotion inc">足够感激。</span>`);
+						r.push(`抓住 ${his} 最私密的部位，将一组巨大的穿孔钉直接穿过 ${his} 的阴茎。${He} 痛苦地尖叫，叫声持续不断，最后减弱为喘不上气的抽泣。很久以后，当 ${he} 小心翼翼地从椅子上起身时，${he} 看起来并不急着把 ${his} 的阴茎插进任何地方，但 ${he}还是<span class="devotion inc">足够感激。</span>`);
 						eventSlave.piercing.dick.weight = 2;
 					} else if (eventSlave.dick > 0) {
 						r.push(`让${his}张大嘴，然后放上第一个穿孔饰物。${He}在${his}嘴张得那么大的情况下做不出什么面部表情，但有一种淫荡的`);
 						if (canSee(eventSlave)) {
-							r.push(`glint in ${his} eye`);
+							r.push(`${his}眼中闪过一丝光芒`);
 						} else {
-							r.push(`look on ${his} face`);
+							r.push(`看向${his}的脸`);
 						}
-						r.push(`when ${he} realizes ${he}'s getting more than one. When you're done, ${he}'s sore enough that ${he} gestures ${his} thanks, <span class="devotion inc">smiling devotedly;</span> ${he} looks eager to try out ${his} 在鲜嫩的小穴上新打的穿孔。`);
+						r.push(`when ${he} realizes ${he}正在得到不止一个。当你完成后，${he}已经疼得够多了，${he}做出手势，${his} thanks, <span class="devotion inc">smiling devotedly;</span> ${he}看起来很乐意尝试${his} 在鲜嫩的小穴上新打的穿孔。`);
 						eventSlave.piercing.tongue.weight = 2;
 					} else {
 						r.push(`抓住 ${his} 最私密的部位，将一组巨大的穿孔钉直接穿过 ${his} 的阴唇。${He} 痛苦地尖叫，叫声持续不断，最后减弱为喘不上气的抽泣。很久以后，当 ${he} 小心翼翼地从椅子上起身时，${he} 看起来并不急着去磨蹭任何东西，但 ${he} 还是 <span class="devotion inc">足够感激。</span>`);
@@ -364,7 +364,7 @@ App.Events.RESSModsPlease = class RESSModsPlease extends App.Events.BaseEvent {
 				} else {
 					r.push(`听着你对 ${him} 的描述，`);
 				}
-				r.push(`looking pleased.`);
+				r.push(`看起来很高兴。`);
 				eventSlave.piercing.nipple.weight = 1;
 			}
 			eventSlave.devotion += 5; // TODO: consider surgeryDamage

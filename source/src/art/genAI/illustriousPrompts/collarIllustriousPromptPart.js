@@ -13,16 +13,16 @@ App.Art.GenAI.Ill.CollarPromptPart = class CollarPromptPart extends App.Art.GenA
 			return ["bowtie"];
 		} else if (this.slave.collar === "leather with cowbell") {  // Doesn't work well, better than "leather with cowbell collar"
 			return ["collar, leather collar, cowbell"];
-		} else if (this.slave.collar === "neck corset") { // Doesn't work well, but doesn't add real corsets
+		} else if (this.slave.collar === "Neck corset") { // Doesn'T 工作得很好，但不't add real corsets
 			return ["neck corset, posture collar"];
-		} else if (this.slave.collar === "neck tie") {
+		} else if (this.slave.collar === "Neck tie") {
 			return ["necktie"];
 		} else if (this.slave.collar === "satin choker") {
 			return ["satin choker"];
 		} else if (this.slave.collar.includes("biometrics")) { // Avoid a pregnancy prompt
 			return ["collar"];
 		} else if (this.slave.collar !== "none") {
-			return [`${this.slave.collar} collar`];
+			return [`${this.slave.collar} 项圈`];
 		}
 		return [];
 	}

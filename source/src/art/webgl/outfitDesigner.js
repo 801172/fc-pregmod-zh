@@ -84,7 +84,7 @@ App.UI.outfitDesigner = function(slaveModel = null) {
 		importWrap.hidden = true;
 
 		const importArea = document.createElement("textarea");
-		importArea.placeholder = "Paste your wardrobe here";
+		importArea.placeholder = "将你的衣橱粘贴在这里";
 
 		const importConfirmBtn = document.createElement("button");
 		importConfirmBtn.textContent = "确认";
@@ -97,7 +97,7 @@ App.UI.outfitDesigner = function(slaveModel = null) {
 				Object.assign(V.customOutfits, importedOutfits);
 				refresh();
 			} catch (e) {
-				console.error("Invalid import format", e);
+				console.error("无效的导入格式", e);
 			}
 		});
 
@@ -122,7 +122,7 @@ App.UI.outfitDesigner = function(slaveModel = null) {
 		top.append(importBtn, exportBtn);
 		bottom.append(importWrap, exportArea);
 
-		App.UI.DOM.appendNewElement("span", wrap, "Import or export outfits");
+		App.UI.DOM.appendNewElement("span", wrap, "导入或导出服装");
 		wrap.append(top, bottom);
 
 		return wrap;
@@ -137,13 +137,13 @@ App.UI.outfitDesigner = function(slaveModel = null) {
 		wrap.className = "od-selectors";
 
 		const categoryContainer = document.createElement("div");
-		App.UI.DOM.appendNewElement("span", categoryContainer, "Category:");
+		App.UI.DOM.appendNewElement("span", categoryContainer, "类别：");
 		categoryContainer.append(categorySelector());
 		wrap.append(categoryContainer);
 
 		if (currentClothing) {
 			const outfitContainer = document.createElement("div");
-			App.UI.DOM.appendNewElement("span", outfitContainer, "Outfit:");
+			App.UI.DOM.appendNewElement("span", outfitContainer, "服装：");
 			outfitContainer.append(outfitSelector());
 			wrap.append(outfitContainer);
 		}

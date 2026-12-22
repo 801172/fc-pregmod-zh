@@ -52,9 +52,9 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 		t.push(`某个清晨的安静时分，你查看了看厨房中用于给奴隶喂食的区域，发现那里空无一人，只有`);
 		t.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, eventSlave, true), `. ${He}`));
 		if (canSee(eventSlave)) {
-			t.push(`sees you enter`);
+			t.push(`看到你进来`);
 		} else {
-			t.push(`hears you enter`);
+			t.push(`听到你进来`);
 		}
 		t.push(`and`);
 		if (V.cockFeeder === 1) {
@@ -68,9 +68,9 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 		} else {
 			t.push(`sound,`);
 		}
-		t.push(`and ${he} obediently`);
+		t.push(`和${he}顺从地`);
 		if (V.cockFeeder === 1) {
-			t.push(`resumes sucking down`);
+			t.push(`重新开始吸吮`);
 		} else {
 			t.push(`又喝了起来`);
 		}
@@ -101,7 +101,7 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, t);
 		t = [];
 
-		t.push(`"Oh," ${say2}s ${subSlave.slaveName}. ${Spoken(subSlave, `"Um, can I try some?"`)}`);
+		t.push(`"Oh," ${say2}s ${subSlave.slaveName}. ${Spoken(subSlave, `"呃，我可以尝尝吗？"`)}`);
 		App.Events.addParagraph(node, t);
 		t = [];
 
@@ -113,22 +113,22 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 		}
 		t.push(`${He}的性欲非常旺盛，毫不夸张地说。和所有奴隶一样，${subSlave.slaveName}裸睡，还没穿衣服，而${eventSlave.slaveName}也`);
 		if (canSee(eventSlave)) {
-			t.push(`obviously noticed ${his2}`);
+			t.push(`显然注意到了${his2}`);
 			if (subSlave.dick > 4) {
-				t.push(`enormous cock`);
+				t.push(`巨大的阴茎`);
 			} else if (subSlave.labia > 1) {
-				t.push(`remarkable pussylips`);
+				t.push(`非凡的阴道唇`);
 			} else if (subSlave.boobs > 5000) {
-				t.push(`enormous bare udders`);
+				t.push(`巨大的裸露乳房`);
 			} else if (subSlave.lactation > 1) {
-				t.push(`milky nipples`);
+				t.push(`乳白色的乳头`);
 			} else if (subSlave.face > 40) {
-				t.push(`pretty face, nudity,`);
+				t.push(`漂亮的脸蛋，裸体，`);
 			} else if (subSlave.belly >= 5000) {
 				if (subSlave.bellyPreg >= 5000) {
-					t.push(`pregnancy, nudity,`);
+					t.push(`怀孕、裸露，`);
 				} else if (subSlave.bellyImplant >= 5000) {
-					t.push(`big belly, nudity`);
+					t.push(`大肚子、裸露`);
 				} else {
 					t.push(`${subSlave.inflationType} 腹部充满物品，裸露`);
 				}
@@ -174,7 +174,7 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 		} else if (eventSlave.belly >= 5000 && subSlave.belly >= 5000) {
 			t.push(`（她们的腹部肿得如此厉害`);
 			if ((eventSlave.preg > eventSlave.pregData.normalBirth / 8) && (subSlave.preg > subSlave.pregData.normalBirth / 8)) {
-				t.push(`with life`);
+				t.push(`充满生机`);
 			}
 			t.push(`以至于${he2}必须奋力才能靠近到可以亲吻。)`);
 		} else if (eventSlave.belly >= 300000) {
@@ -223,7 +223,7 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 			new App.Events.Result("这应该出现在直播里", feed),
 			new App.Events.Result("参与品尝测试", involved),
 			((canDoAnal(subSlave) && subSlave.anus !== 0) || (canDoVaginal(subSlave) && subSlave.vagina !== 0)
-				? new App.Events.Result("Look, a bare butt", butt)
+				? new App.Events.Result("看，光屁股", butt)
 				: new App.Events.Result()
 			),
 		]);
@@ -260,7 +260,7 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 
 			t.push(`你靠上前去。${eventSlave.slaveName}`);
 			if (canSee(eventSlave)) {
-				t.push(`catches sight of`);
+				t.push(`注意到`);
 			} else {
 				t.push(`notices`);
 			}
@@ -279,9 +279,9 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 			if (V.PC.dick !== 0 && V.PC.vagina !== -1) {
 				t.push(`吸你的 dick 并吃你的 pussy。`);
 			} else if (V.PC.dick !== 0) {
-				t.push(`suck your dick.`);
+				t.push(`吸你的 dick。`);
 			} else {
-				t.push(`eat your pussy.`);
+				t.push(`吃你的 pussy。`);
 			}
 			t.push(`这让可怜的${eventSlave.slaveName}没人可以亲热，于是你走上前，抓住${him}，把那个咯咯笑的奴隶拉过来，深深地吻上${him}。${His}的嘴确实有点`);
 			let aftertaste = "";
@@ -305,7 +305,7 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 			if (V.PC.boobs >= 300) {
 				t.push(`yours,`);
 			} else {
-				t.push(`your hard chest,`);
+				t.push(`你坚硬的胸部，`);
 			}
 			t.push(`随后当你的舌头侵入${him}时又一次。当你`);
 			if (V.PC.dick !== 0) {
@@ -338,7 +338,7 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 			if (canSee(eventSlave)) {
 				t.push(`看到你走近，然后顺着你的视线看去，`);
 			} else {
-				t.push(`notices your approach,`);
+				t.push(`注意到你的接近，`);
 			}
 			t.push(`很快，${him} 便意识到你大概的意图。你看到 ${his} 的嘴角带着情欲的恶意向上翘起。${He} 向后靠在厨房台面的边缘，用 ${him} 拉着 ${subSlave.slaveName}，然后伸手向下`);
 			if (subSlave.butt > 6) {
@@ -380,21 +380,21 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 				t.push(`掰开${subSlave.slaveName}的臀部，炫耀那`);
 			}
 			if (subSlave.anus > 2) {
-				t.push(`lewd slit`);
+				t.push(`淫荡的裂口`);
 			} else if (subSlave.anus > 1) {
-				t.push(`inviting anus`);
+				t.push(`诱人的肛门`);
 			} else {
-				t.push(`pretty rosebud`);
+				t.push(`漂亮的玫瑰花苞`);
 			}
 			t.push(`在它们之间。${subSlave.slaveName}只有短暂的一刻去纳闷为什么${his2}的臀部会被这样掰开，随后${he2}就感觉到`);
 			if (V.PC.dick !== 0) {
-				t.push(`your cockhead`);
+				t.push(`你的龟头`);
 			} else if (subSlave.anus > 2) {
 				t.push(`你的手，摆成喙状`);
 			} else if (subSlave.anus > 1) {
-				t.push(`three fingers`);
+				t.push(`三根手指`);
 			} else {
-				t.push(`two fingers`);
+				t.push(`两根手指`);
 			}
 			if (sexTarget === "vaginal") {
 				t.push(`描绘${his2}的阴道唇，然后滑入其中。`);
@@ -405,7 +405,7 @@ App.Events.RETSTasteTest = class RETSTasteTest extends App.Events.BaseEvent {
 			if (sexTarget === "vaginal") {
 				t.push(`fucking ${him2}.`);
 			} else {
-				t.push(`fucking ${his2} 臀部。`);
+				t.push(` fucking ${his2} 臀部。`);
 			}
 			t.push(`你本可以更有创意地处理这种情况，但那种……的感觉`);
 			if (V.PC.dick !== 0) {

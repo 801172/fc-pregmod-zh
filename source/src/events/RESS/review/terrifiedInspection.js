@@ -48,27 +48,27 @@ App.Events.RESSTerrifiedInspection = class RESSTerrifiedInspection extends App.E
 		}
 		r.push(`偶尔向内收拢，流露出${his}想要保护${his}的欲望`);
 		if (eventSlave.nipples === "huge") {
-			r.push(`prominent nipples`);
+			r.push(`突出的乳头`);
 		} else if (eventSlave.boobs > 1000) {
-			r.push(`big tits`);
+			r.push(`大乳房`);
 		} else {
 			r.push(`chest`);
 		}
 		r.push(`and`);
 		if (eventSlave.dick >= 10) {
-			r.push(`massive, limp dick`);
+			r.push(`巨大的、软塌的阴茎`);
 		} else if (eventSlave.dick > 7) {
-			r.push(`huge, limp dick`);
+			r.push(`巨大的、软塌的阴茎`);
 		} else if (eventSlave.dick > 3) {
-			r.push(`big, limp dick`);
+			r.push(`较大的、软塌的阴茎`);
 		} else if (eventSlave.dick > 0) {
-			r.push(`limp little prick`);
+			r.push(`软塌的小阴茎`);
 		} else if (eventSlave.clit > 1) {
-			r.push(`absurd clit`);
+			r.push(`荒谬的阴蒂`);
 		} else if (eventSlave.labia > 0) {
-			r.push(`pretty petals`);
+			r.push(`漂亮的花瓣`);
 		} else if (eventSlave.vagina === -1) {
-			r.push(`smooth, featureless groin`);
+			r.push(`光滑、无特征的阴囊`);
 		} else {
 			r.push(`pussy`);
 		}
@@ -91,15 +91,15 @@ App.Events.RESSTerrifiedInspection = class RESSTerrifiedInspection extends App.E
 			if (canSee(eventSlave)) {
 				r.push(`你把一个黑布袋扔给${him}，让${him}把它套在${his}头上。${He}急忙照做，尽管${he}难以完全抑制${his}的泪水顺着${his}${eventSlave.skin}脸颊流下，${he}套上袋子，使${himself}看不见。`);
 			}
-			r.push(`${He} 颤抖着，看不见也惊恐万分，痛苦地熬了好几分钟，才终于挤出一声哽咽的抽泣 ${him}. ${He} immediately cringes, expecting to be punished, but nothing happens. You let ${him} 在那里站了将近一个小时，直到你确信 ${he}'s let ${his} guard down, and then approach ${him} quietly. You consider ${his} body, your personal property, carefully; 经过仔细考虑，你对⟦0⟧狠狠地弹了一下 ${his}`);
+			r.push(`${He} 颤抖着，看不见也惊恐万分，痛苦地熬了好几分钟，才终于挤出一声哽咽的抽泣 ${him}. ${He} immediately cringes, expecting to be punished, but nothing happens. You let ${him} 在那里站了将近一个小时，直到你确信 ${he}'s let ${his} guard down, and then approach ${him} quietly. You consider ${his} body, your personal property, carefully; 经过仔细考虑，你对${He}狠狠地弹了一下 ${his}`);
 			if (eventSlave.balls > 3) {
 				r.push(`nutsack.`);
 			} else if (eventSlave.dick > 0) {
 				r.push(`cockhead.`);
 			} else if (eventSlave.clit > 1) {
-				r.push(`prominent clit.`);
+				r.push(`突出的阴蒂。`);
 			} else if (eventSlave.labia > 0) {
-				r.push(`prominent labia.`);
+				r.push(`突出的阴唇。`);
 			} else if (eventSlave.nipples === "huge") {
 				r.push(`${his} 的一个脆弱乳头`);
 			} else {
@@ -111,7 +111,7 @@ App.Events.RESSTerrifiedInspection = class RESSTerrifiedInspection extends App.E
 			} else if (eventSlave.dick > 0) {
 				r.push(`prick`);
 			} else if (eventSlave.clit > 1) {
-				r.push(`bitch button`);
+				r.push(`贱人按钮`);
 			} else if (eventSlave.labia > 0) {
 				r.push(`pussylips`);
 			} else {
@@ -172,9 +172,9 @@ App.Events.RESSTerrifiedInspection = class RESSTerrifiedInspection extends App.E
 				}
 				r.push(Spoken(eventSlave, `最近有些奇怪，我的乳房非常敏感，`));
 			} else if (eventSlave.health.condition > 20) {
-				r.push(`"I'm, I'm okay,`);
+				r.push(`"我，我没事，`);
 			} else {
-				r.push(`"I, I feel healthy,`);
+				r.push(`"我，我感觉健康，`);
 			}
 			if (eventSlave.preg > eventSlave.pregData.normalBirth-2 && eventSlave.pregControl !== "labor suppressors") {
 				r.push(`而且我觉得可能很快就到时候了，`);
@@ -206,7 +206,7 @@ App.Events.RESSTerrifiedInspection = class RESSTerrifiedInspection extends App.E
 			r.toParagraph();
 			r.push(`最后，检查来到${his}后门，于是你让${him}转过身，弯下腰，并尽${he}所能把${his}的臀瓣掰开。${He}因恐惧而绷紧身体，显然以为会遭到肛交强暴，但犹豫片刻后，${he}还是服从了。${He}转过身，`);
 			if (eventSlave.belly >= 10000) {
-				r.push(`carefully bends,`);
+				r.push(`小心地弯曲，`);
 			} else {
 				r.push(`bends,`);
 			}
@@ -214,7 +214,7 @@ App.Events.RESSTerrifiedInspection = class RESSTerrifiedInspection extends App.E
 			if (eventSlave.butt > 5) {
 				r.push(`一把抓住半边臀肉`);
 				if (hasBothArms(eventSlave)) {
-					r.push(`both hands,`);
+					r.push(`双手，`);
 				} else {
 					r.push(`${his} hand,`);
 				}
@@ -235,17 +235,17 @@ App.Events.RESSTerrifiedInspection = class RESSTerrifiedInspection extends App.E
 			if (eventSlave.anus === 0) {
 				r.push(
 					Spoken(eventSlave, `"好、好可怕，${title}。我怕会、会疼，"`),
-					`${he} gasps out.`
+					`${he}惊呼出声。`
 				);
 			} else if (eventSlave.fetishKnown === 1 && eventSlave.fetish === "buttslut") {
 				r.push(
 					Spoken(eventSlave, `“没、没关系的，${title}。我、我不讨厌。”`),
-					`${he} gasps out.`
+					`${he}惊呼出声。`
 				);
 			} else if (eventSlave.sexualFlaw === "hates anal") {
 				r.push(
 					Spoken(eventSlave, `"我、我讨厌这样，${title}。它又、又脏又疼，"`),
-					`${he} gasps out.`
+					`${he}惊呼出声。`
 				);
 			} else if (eventSlave.anus > 2) {
 				r.push(
@@ -255,12 +255,12 @@ App.Events.RESSTerrifiedInspection = class RESSTerrifiedInspection extends App.E
 			} else {
 				r.push(
 					Spoken(eventSlave, `“我、我讨厌这样，${title}。我、我不习惯，而且很疼，”`),
-					`${he} gasps out.`
+					`${he}惊呼出声。`
 				);
 			}
 			r.push(`你没有再说一句话，告诉${him}，${he}可以走了。${He}环顾四周，茫然地瞪着你片刻，然后松开${his}的臀部，直起身，`);
 			if (eventSlave.belly >= 10000) {
-				r.push(`quickly waddling,`);
+				r.push(`快速摇摆着，`);
 			} else {
 				r.push(`fleeing,`);
 			}

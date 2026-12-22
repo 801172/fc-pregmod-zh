@@ -3,9 +3,9 @@
 App.UI.Player.personalAttention = function() {
 	const frag = new DocumentFragment();
 
-	App.UI.DOM.appendNewElement("h1", frag, `Personal Attention`);
+	App.UI.DOM.appendNewElement("h1", frag, `亲自关注`);
 
-	V.nextButton = "Back to Main";
+	V.nextButton = "返回主界面";
 	V.nextLink = "Main";
 
 	// set up div for refreshing options
@@ -38,10 +38,10 @@ App.UI.Player.personalAttention = function() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 		const text = [];
 		const links = [];
-		App.UI.DOM.appendNewElement("h2", div, `Focus`);
+		App.UI.DOM.appendNewElement("h2", div, `专注`);
 
 		if (!onBedRest(V.PC, true)) {
-			text.push(`This week you are`);
+			text.push(`这周你正在`);
 		} else {
 			text.push(`在完成强制卧床休息后，你`);
 		}
@@ -50,9 +50,9 @@ App.UI.Player.personalAttention = function() {
 			const r = [];
 			for (const slave of V.personalAttention.slaves) {
 				slave.objective = slave.objective || getRegimen(getSlave(slave.ID));
-				r.push(`<span class="slave-name">${SlaveFullName(getSlave(slave.ID))}</span> to <span class="bold">${App.PersonalAttention.getText(slave.objective, getSlave(slave.ID))}</span>`);
+				r.push(`<span class="slave-name">${SlaveFullName(getSlave(slave.ID))}</span> 至 <span class="bold">${App.PersonalAttention.getText(slave.objective, getSlave(slave.ID))}</span>`);
 			}
-			text.push(`training ${toSentence(r)}.`);
+			text.push(`训练 ${toSentence(r)}.`);
 		} else {
 			switch (V.personalAttention.task) {
 				case PersonalAttention.WHORING:
@@ -84,7 +84,7 @@ App.UI.Player.personalAttention = function() {
 					text.push(`外包你的黑客技能来赚点外快。`);
 					break;
 				case PersonalAttention.FIGHT:
-					text.push(`fighting for money.`);
+					text.push(`为金钱而战。`);
 					break;
 				case PersonalAttention.SUPPORT_HG:
 					text.push(`去在${getPronouns(S.HeadGirl).his}的日常起居中照顾${S.HeadGirl.slaveName}。`);
@@ -108,22 +108,22 @@ App.UI.Player.personalAttention = function() {
 					text.push(`证明自己以获得受认可的文凭。`);
 					break;
 				case PersonalAttention.TRADE:
-					text.push(`training in trade.`);
+					text.push(`进行贸易训练。`);
 					break;
 				case PersonalAttention.WAR:
-					text.push(`training in warfare.`);
+					text.push(`进行战争训练。`);
 					break;
 				case PersonalAttention.SLAVING:
-					text.push(`training in slaving.`);
+					text.push(`训练奴隶。`);
 					break;
 				case PersonalAttention.ENGINEERING:
-					text.push(`training in engineering.`);
+					text.push(`训练工程。`);
 					break;
 				case PersonalAttention.MEDICINE:
-					text.push(`training in medicine.`);
+					text.push(`训练医学。`);
 					break;
 				case PersonalAttention.HACKING:
-					text.push(`training in hacking.`);
+					text.push(`训练黑客。`);
 					break;
 				case PersonalAttention.PROCLAMATION:
 					if (V.SecExp.proclamation.type === "security") {
@@ -141,7 +141,7 @@ App.UI.Player.personalAttention = function() {
 
 		addFocusLinks(links,
 			{
-				link: `Focus on "connecting"`,
+				link: `专注于"连接"`,
 				value: PersonalAttention.WHORING,
 				prereqs: [
 					() => isPCCareerInCategory("escort"),
@@ -156,7 +156,7 @@ App.UI.Player.personalAttention = function() {
 				],
 			},
 			{
-				link: `Maintain your home`,
+				link: `维护你的家园`,
 				value: PersonalAttention.MAID,
 				prereqs: [
 					() => isPCCareerInCategory("servant"),
@@ -164,14 +164,14 @@ App.UI.Player.personalAttention = function() {
 			},
 			/*
 			{
-				link: `Get an education`,
+				link: `接受教育`,
 				value: PersonalAttention.STUDY,
 				prereqs: [
 					() => V.PC.intelligenceImplant < 10,
 				],
 			},
 			{
-				link: `Take a GED exam`,
+				link: `参加GED考试`,
 				value: PersonalAttention.GED,
 				prereqs: [
 					() => (V.PC.intelligenceImplant === 10 || V.PC.intelligence >= 50),
@@ -179,7 +179,7 @@ App.UI.Player.personalAttention = function() {
 				],
 			},
 			{
-				link: `Further your education`,
+				link: `继续深造`,
 				value: PersonalAttention.EDUCATION,
 				prereqs: [
 					() => V.PC.intelligenceImplant < 20,
@@ -187,7 +187,7 @@ App.UI.Player.personalAttention = function() {
 				],
 			},
 			{
-				link: `Finish your education`,
+				link: `完成学业`,
 				value: PersonalAttention.TEST,
 				prereqs: [
 					() => V.PC.intelligenceImplant === 20,
@@ -196,7 +196,7 @@ App.UI.Player.personalAttention = function() {
 			},
 			*/
 			{
-				link: `Focus on business`,
+				link: `专注事业`,
 				value: PersonalAttention.BUSINESS,
 				prereqs: [
 					() => ((!isPCCareerInCategory("escort") && !isPCCareerInCategory("servant")) || V.PC.skill.trading > 50),
@@ -243,7 +243,7 @@ App.UI.Player.personalAttention = function() {
 			},
 			/*
 			{
-				link: `Bet on your fists`,
+				link: `孤注一掷`,
 				value: PersonalAttention.FIGHT,
 				prereqs: [
 					() => V.PC.skill.combat > 20,
@@ -253,18 +253,18 @@ App.UI.Player.personalAttention = function() {
 			},
 			*/
 			{
-				link: `Support your Head Girl`,
+				link: `支持你的女学生会长`,
 				value: PersonalAttention.SUPPORT_HG,
 				prereqs: [
 					() => !!S.HeadGirl,
 				],
 			},
 			{
-				link: `Focus on sex`,
+				link: `专注性爱`,
 				value: PersonalAttention.SEX,
 			},
 			{
-				link: `Take a break`,
+				link: `休息一下`,
 				value: PersonalAttention.RELAX,
 			},
 		);
@@ -282,7 +282,7 @@ App.UI.Player.personalAttention = function() {
 				if (!link.prereqs || link.prereqs.every(prereq => prereq())) {
 					if (V.personalAttention.task === link.value) {
 						links.push(App.UI.DOM.disabledLink(link.link, [
-							`Currently selected.`,
+							`当前已选。`,
 						]));
 					} else {
 						links.push(App.UI.DOM.link(link.link, () => {
@@ -303,7 +303,7 @@ App.UI.Player.personalAttention = function() {
 		const links = [];
 
 		if (V.secExpEnabled) {
-			App.UI.DOM.appendNewElement("h2", div, `Proclamations`);
+			App.UI.DOM.appendNewElement("h2", div, `公告`);
 
 			if (V.SecExp.proclamation.cooldown === 0) {
 				const options = new App.UI.OptionsGroup();
@@ -316,14 +316,14 @@ App.UI.Player.personalAttention = function() {
 				]);
 
 				if (V.SecExp.core.authority >= 2000) {
-					option.addValue(`Authority`, 'authority');
+					option.addValue(`权威`, 'authority');
 				}
 
 				if (V.rep >= 4000) {
-					option.addValue(`Reputation`, 'reputation');
+					option.addValue(`声望`, 'reputation');
 				}
 
-				option.addValue(`Cash`, 'cash');
+				option.addValue(`现金`, 'cash');
 
 				App.UI.DOM.appendNewElement("div", div, options.render(), ['margin-left']);
 
@@ -334,7 +334,7 @@ App.UI.Player.personalAttention = function() {
 						if (V.SecExp.proclamation.type === "security") {
 							links.push(
 								App.UI.DOM.disabledLink(`发布关于治安的公告`, [
-									`Currently selected.`
+									`当前已选。`
 								]),
 
 								App.UI.DOM.link(`发布关于犯罪的公告`, () => {
@@ -343,7 +343,7 @@ App.UI.Player.personalAttention = function() {
 
 									refresh();
 								},
-								null, ``, `You will use your ${V.SecExp.proclamation.currency === "authority"
+								null, ``, `你将使用你的 ${V.SecExp.proclamation.currency === "authority"
 									? `control over the arcology`
 									: V.SecExp.proclamation.currency === "reputation"
 										? `great influence`
@@ -366,7 +366,7 @@ App.UI.Player.personalAttention = function() {
 								} 为了生态建筑的利益，强迫公民交出敏感信息。`),
 
 								App.UI.DOM.disabledLink(`发布关于犯罪的公告`, [
-									`Currently selected.`
+									`当前已选。`
 								]),
 							);
 						}
@@ -415,7 +415,7 @@ App.UI.Player.personalAttention = function() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 		const cost = 10000 * V.AgeEffectOnTrainerPricingPC;
 
-		App.UI.DOM.appendNewElement("h2", div, `Skills`);
+		App.UI.DOM.appendNewElement("h2", div, `技能`);
 
 		div.append(addSkills(
 			{
@@ -444,7 +444,7 @@ App.UI.Player.personalAttention = function() {
 			},
 			{
 				skill: "engineering",
-				text: `arcology engineer`,
+				text: `弧形生态工程师`,
 				link: {
 					value: PersonalAttention.ENGINEERING,
 					text: `雇一名工程师教你生态建筑学`,
@@ -528,7 +528,7 @@ App.UI.Player.personalAttention = function() {
 				function addLink(div, skill) {
 					if (V.personalAttention.task === skill.value) {
 						App.UI.DOM.appendNewElement("div", div, App.UI.DOM.disabledLink(skill.link, [
-							`Currently selected.`,
+							`当前已选。`,
 						]), ['margin-left']);
 					} else {
 						App.UI.DOM.appendNewElement("div", div, App.UI.DOM.link(skill.link, () => {
@@ -554,7 +554,7 @@ App.UI.Player.personalAttention = function() {
 		function attentionLink(index, text, target, tooltip) {
 			if (V.personalAttention.slaves[index].objective === target) {
 				return App.UI.DOM.disabledLink(text, [
-					'Currently selected.'
+					'当前已选。'
 				]);
 			} else {
 				return App.UI.DOM.link(text, () => {
@@ -565,7 +565,7 @@ App.UI.Player.personalAttention = function() {
 		}
 
 		const frag = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", frag, `Slaves`);
+		App.UI.DOM.appendNewElement("h2", frag, `奴隶`);
 		if (!V.personalAttention.slaves || V.personalAttention.slaves.length === 0) {
 			frag.append(`你尚未选择一名奴隶供你亲自关注。`);
 		} else {
@@ -573,7 +573,7 @@ App.UI.Player.personalAttention = function() {
 				const div = App.UI.DOM.appendNewElement("div", frag, null, ['margin-bottom', 'card']);
 				const slave = getSlave(V.personalAttention.slaves[i].ID);
 				const regimen = V.personalAttention.slaves[i].objective;
-				div.id = `attention-${slave.ID}`;	// used for scrolling back up after selecting a slave
+				div.id = `注意力-${slave.ID}`;	// used for scrolling back up after selecting a slave
 				if (V.personalAttention.slaves.filter(s => s.ID === slave.ID).length > 1) {
 					V.personalAttention.slaves = [];
 				}
@@ -583,7 +583,7 @@ App.UI.Player.personalAttention = function() {
 				let links = [];
 				V.personalAttention.slaves[i].objective = V.personalAttention.slaves[i].objective || getRegimen(slave);
 				text.push(
-					`You will give`,
+					`你将给予`,
 					App.UI.DOM.referenceSlaveWithPreview(slave, SlaveFullName(slave)),
 					`你本周对${App.PersonalAttention.getText(V.personalAttention.slaves[i].objective, slave)}给予了亲自关注。`,
 					App.UI.DOM.link(`停止`, () => {
@@ -596,7 +596,7 @@ App.UI.Player.personalAttention = function() {
 					}),
 				);
 				App.Events.addNode(div, text);
-				App.UI.DOM.appendNewElement("h3", div, `Change training objective`);
+				App.UI.DOM.appendNewElement("h3", div, `更改训练目标`);
 
 				// HORNY
 				if (isHorny(V.PC) && !isPlayerFrigid()) {
@@ -604,7 +604,7 @@ App.UI.Player.personalAttention = function() {
 						if (canAchieveErection(V.PC) || V.PC.clit >= 3) {
 							links.push(attentionLink(i, `在${him}中满足你的欲望`, "ravish"));
 						} else if (V.PC.vagina >= 0) {
-							links.push(attentionLink(i, `在 ${him} 的肛门中使用双头 dildo 满足你的欲望`, "ravish"));
+							links.push(attentionLink(i, `在 ${him}在肛门中使用双头dildo满足你的欲望`, "ravish"));
 						} else if (V.PC.dick > 0) {
 							links.push(App.UI.DOM.disabledLink(`在${him}中满足你的欲望`, [
 								`你想蹂躏${him}，却硬不起来。真他妈扯淡！`
@@ -624,21 +624,21 @@ App.UI.Player.personalAttention = function() {
 
 				// Devotion
 				App.Events.addNode(div, [
-					`Current devotion: `,
+					`当前奉献: `,
 					devotionText(slave),
 				]);
 				if (slave.devotion <= 20 && slave.trust >= -20) {
 					links.push(
-						attentionLink(i, `Break ${his} will`, "break will"),
-						attentionLink(i, `使用强化调教技巧`, "harshly break will"),
+						attentionLink(i, `打破 ${his} 意志`, "打破意志"),
+						attentionLink(i, `使用强化调教技巧`, "严厉打破意志"),
 					);
 				} else {
-					links.push(attentionLink(i, `Build ${his} devotion`, "build devotion"));
+					links.push(attentionLink(i, `建立 ${his} 奉献`, "建立奉献"));
 				}
 
 				// Sexuality
 				if (!slave.fetishKnown || !slave.attrKnown) {
-					links.push(attentionLink(i, `探索 ${his} 的性取向与癖好`, "explore sexuality"));
+					links.push(attentionLink(i, `探索 ${his} 的性取向与癖好`, "探索性取向"));
 				} else {
 					links.push(App.UI.DOM.disabledLink(`探索 ${his} 的性取向与癖好`, [
 						`你已经了解 ${his} 的性取向。`
@@ -665,34 +665,34 @@ App.UI.Player.personalAttention = function() {
 							`${He}知道你可以教奴隶所有没有阴道的技能。`
 						]));
 					} else {
-						links.push(attentionLink(i, `Teach ${him}`, "learn skills"));
+						links.push(attentionLink(i, `Teach ${him}`, "学习技能"));
 					}
 				} else {
-					links.push(attentionLink(i, `Teach ${him}`, "learn skills"));
+					links.push(attentionLink(i, `Teach ${him}`, "学习技能"));
 				}
 				if (canWalk(V.PC) && hasBothArms(V.PC) && V.PC.skill.combat > 30) {
 					if (slave.assignment === Job.BODYGUARD || (slave.devotion + slave.trust >= 190 && canWalk(slave) && hasBothArms(slave))) {
 						if (slave.skill.combat < V.PC.skill.combat - (130 - (V.PC.intelligence + V.PC.intelligenceImplant))) {
-							links.push(attentionLink(i, `训练 ${him} 战斗`, "combat training"));
+							links.push(attentionLink(i, `训练 ${him} 战斗`, "战斗训练"));
 						} else if (slave.skill.combat > 30) {
-							links.push(attentionLink(i, `Spar with ${him}`, "spar"));
+							links.push(attentionLink(i, `与${him}切磋`, "spar"));
 						}
 					}
 				}
 
 				// Health
 				App.Events.addNode(div, [
-					`Current health: `,
+					`当前健康：`,
 					healthText(slave),
 				]);
-				links.push(attentionLink(i, `Care for ${him}`, "health"));
+				links.push(attentionLink(i, `照顾${him}`, "health"));
 				if (!FutureSocieties.isActive('FSPaternalist')) {
 					if (getPersonalAttention(null, "torture")) {
-						links.push(App.UI.DOM.disabledLink(`Make ${him} suffer`, [
+						links.push(App.UI.DOM.disabledLink(`让${him}受苦`, [
 							`你一次只能折磨一个奴隶`
 						]));
 					} else {
-						links.push(attentionLink(i, `Make ${him} suffer`, "torture"));
+						links.push(attentionLink(i, `让${him}受苦`, "torture"));
 					}
 				}
 				App.UI.DOM.appendNewElement("div", div, App.UI.DOM.generateLinksStrip(links), ['margin-left']);
@@ -708,18 +708,18 @@ App.UI.Player.personalAttention = function() {
 					);
 
 					if (existingQuirk) {
-						r.push("Current behavioral quirk:", App.UI.DOM.makeElement("span", `${capFirstChar(existingQuirk)}.`, ['green']));
+						r.push("当前行为特征：", App.UI.DOM.makeElement("span", `${capFirstChar(existingQuirk)}.`, ['green']));
 					}
-					r.push("Current behavioral flaw:", App.UI.DOM.makeElement("span", `${capFirstChar(slave.behavioralFlaw)}.`, ["red"]));
+					r.push("当前行为缺陷：", App.UI.DOM.makeElement("span", `${capFirstChar(slave.behavioralFlaw)}.`, ["red"]));
 					r.toNode("div");
-					links.push(attentionLink(i, `移除${his}行为缺陷`, "fix behavioral flaw"));
+					links.push(attentionLink(i, `移除${his}行为缺陷`, "修复行为缺陷"));
 
 					if (slave.devotion < -20) {
 						links.push(App.UI.DOM.disabledLink(`减轻 ${his} 的行为缺陷`, [
 							`必须先击垮${He}，才能弱化${his}的缺陷`
 						]));
 					} else {
-						links.push(attentionLink(i, `减轻 ${his} 的行为缺陷`, "soften behavioral flaw", existingQuirk && `将替换现有的癖好。`));
+						links.push(attentionLink(i, `减轻 ${his} 的行为缺陷`, "缓和行为缺陷", existingQuirk && `将替换现有的癖好。`));
 					}
 
 					App.UI.DOM.appendNewElement("div", div, App.UI.DOM.generateLinksStrip(links), ['margin-left']);
@@ -737,55 +737,55 @@ App.UI.Player.personalAttention = function() {
 					{
 						quirk: "confident",
 						flaw: "arrogant",
-						type: "induce arrogance",
+						type: "诱发傲慢",
 						link: `Arrogance`,
 					},
 					{
 						quirk: "cutting",
 						flaw: "bitchy",
-						type: "induce bitchiness",
+						type: "诱发刻薄",
 						link: `Bitchiness`,
 					},
 					{
 						quirk: "funny",
 						flaw: "odd",
-						type: "induce odd behavior",
-						link: `Odd behavior`,
+						type: "诱发怪异行为",
+						link: `怪异行为`,
 					},
 					{
-						quirk: "adores women",
-						flaw: "hates men",
+						quirk: "爱慕女性",
+						flaw: "憎恨男人",
 						type: "诱发对男性的憎恨",
-						link: `Hatred of men`,
+						link: `对男性的憎恨`,
 					},
 					{
-						quirk: "adores men",
-						flaw: "hates women",
+						quirk: "爱慕男性",
+						flaw: "憎恨女人",
 						type: "诱发对女性的憎恨",
-						link: `Hatred of women`,
+						link: `对女性的憎恨`,
 					},
 					{
 						quirk: "fitness",
 						flaw: "gluttonous",
-						type: "induce gluttony",
+						type: "诱发暴食",
 						link: `Gluttony`,
 					},
 					{
 						quirk: "insecure",
 						flaw: "anorexic",
-						type: "induce anorexia",
+						type: "诱发厌食",
 						link: `Anorexia`,
 					},
 					{
 						quirk: "sinful",
 						flaw: "devout",
-						type: "induce religious devotion",
-						link: `Religious devotion`,
+						type: "诱发宗教虔诚",
+						link: `宗教虔诚`,
 					},
 					{
 						quirk: "advocate",
 						flaw: "liberated",
-						type: "induce liberation",
+						type: "诱发解放",
 						link: `Liberation`,
 					},
 				);
@@ -803,11 +803,11 @@ App.UI.Player.personalAttention = function() {
 					);
 
 					if (existingQuirk) {
-						r.push("Current sexual quirk:", App.UI.DOM.makeElement("span", `${capFirstChar(existingQuirk)}.`, ['green']));
+						r.push("当前性癖：", App.UI.DOM.makeElement("span", `${capFirstChar(existingQuirk)}.`, ['green']));
 					}
-					r.push("Current sexual flaw:", App.UI.DOM.makeElement("span", `${capFirstChar(slave.sexualFlaw)}.`, isParaphilia ? ["yellow"] : ["red"]));
+					r.push("当前性缺陷：", App.UI.DOM.makeElement("span", `${capFirstChar(slave.sexualFlaw)}.`, isParaphilia ? ["yellow"] : ["red"]));
 					r.toNode("div");
-					links.push(attentionLink(i, `移除${his} ${isParaphilia ? "paraphilia" : "sexual flaw"}`, "fix sexual flaw"));
+					links.push(attentionLink(i, `移除${his} ${isParaphilia ? "paraphilia" : "sexual flaw"}`, "修复性缺陷"));
 
 					if (slave.devotion < -20) {
 						links.push(App.UI.DOM.disabledLink(`减轻 ${his} 的性缺陷`, [
@@ -818,7 +818,7 @@ App.UI.Player.personalAttention = function() {
 							`性偏好无法软化`
 						]));
 					} else {
-						links.push(attentionLink(i, `减轻 ${his} 的性缺陷`, "soften sexual flaw", existingQuirk && `将替换现有的癖好。`));
+						links.push(attentionLink(i, `减轻 ${his} 的性缺陷`, "缓解性缺陷", existingQuirk && `将替换现有的癖好。`));
 					}
 
 					App.UI.DOM.appendNewElement("div", div, App.UI.DOM.generateLinksStrip(links), ['margin-left']);
@@ -835,57 +835,57 @@ App.UI.Player.personalAttention = function() {
 					links,
 					i,
 					{
-						quirk: "gagfuck queen",
-						flaw: "hates oral",
+						quirk: " gagfuck 皇后",
+						flaw: "厌恶口交",
 						type: "诱发对口交的憎恨",
-						link: `Hatred of oral`,
+						link: `厌恶口交`,
 					},
 					{
-						quirk: "painal queen",
-						flaw: "hates anal",
+						quirk: "疼痛 皇后",
+						flaw: "厌恶肛交",
 						type: "诱发对肛门的厌恶",
-						link: `Hatred of anal`,
+						link: `厌恶肛交`,
 					},
 					{
-						quirk: "strugglefuck queen",
-						flaw: "hates penetration",
+						quirk: "挣扎 皇后",
+						flaw: "厌恶插入",
 						type: "诱发对插入的憎恨",
-						link: `Hatred of penetration`,
+						link: `厌恶插入`,
 					},
 					{
 						quirk: "tease",
 						flaw: "shamefast",
-						type: "induce shame",
+						type: "诱发羞耻",
 						link: `Shame`,
 					},
 					{
 						quirk: "romantic",
 						flaw: "idealistic",
-						type: "induce sexual idealism",
-						link: `Sexual idealism`,
+						type: "诱发性理想主义",
+						link: `性理想主义`,
 					},
 					{
 						quirk: "perverted",
 						flaw: "repressed",
-						type: "induce sexual repression",
-						link: `Sexual repression`,
+						type: "诱导性压抑",
+						link: `性压抑`,
 					},
 					{
 						quirk: "caring",
 						flaw: "apathetic",
-						type: "induce sexual apathy",
-						link: `Sexual apathy`,
+						type: "诱导性冷漠",
+						link: `性冷漠`,
 					},
 					{
 						quirk: "unflinching",
 						flaw: "crude",
-						type: "induce crudity",
+						type: "诱导粗俗",
 						link: `Crudity`,
 					},
 					{
-						quirk: "size queen",
+						quirk: "尺寸 皇后",
 						flaw: "judgemental",
-						type: "induce judgement",
+						type: "诱导判断",
 						link: `Judgment`,
 					},
 				);
@@ -893,7 +893,7 @@ App.UI.Player.personalAttention = function() {
 				links = [];
 
 				// Paraphilias
-				App.UI.DOM.appendNewElement("h3", div, `Induce a paraphilia`);
+				App.UI.DOM.appendNewElement("h3", div, `诱导性癖`);
 				if (slave.fetishStrength >= 95) {
 					addLinks(
 						slave,
@@ -902,57 +902,57 @@ App.UI.Player.personalAttention = function() {
 						i,
 						{
 							fetish: "cumslut",
-							flaw: "cum addict",
-							type: "induce cum addiction",
-							link: `Cum addiction`,
+							flaw: "瘾君子",
+							type: "诱导精液成瘾",
+							link: `精液成瘾`,
 						},
 						{
 							fetish: "buttslut",
-							flaw: "anal addict",
-							type: "induce anal addiction",
-							link: `Anal addiction`,
+							flaw: "肛交成瘾",
+							type: "诱导肛门成瘾",
+							link: `肛门成瘾`,
 						},
 						{
 							fetish: "humiliation",
-							flaw: "attention whore",
-							type: "induce attention whoring",
-							link: `Attention whoring`,
+							flaw: "寻求关注者",
+							type: "诱导注意力寻求",
+							link: `注意力寻求`,
 						},
 						{
 							fetish: "boobs",
-							flaw: "breast growth",
+							flaw: "乳房增长",
 							type: "诱发对乳房增长的痴迷",
-							link: `Breast growth obsession`,
+							link: `乳房增长痴迷`,
 						},
 						{
 							fetish: "dom",
 							flaw: "abusive",
-							type: "induce abusiveness",
+							type: "诱导攻击性",
 							link: `Abusiveness`,
 						},
 						{
 							fetish: "sadist",
 							flaw: "malicious",
-							type: "induce maliciousness",
+							type: "诱导恶意",
 							link: `Maliciousness`,
 						},
 						{
 							fetish: "masochist",
-							flaw: "self hating",
-							type: "induce self hatred",
-							link: `Self hatred`,
+							flaw: "自我憎恨",
+							type: "诱导自我厌恶",
+							link: `自我厌恶`,
 						},
 						{
 							fetish: "submissive",
 							flaw: "neglectful",
 							type: "诱发性方面的自我忽视",
-							link: `Sexual self neglect`,
+							link: `性自我忽视`,
 						},
 						{
 							fetish: "pregnancy",
 							flaw: "breeder",
-							type: "induce breeding obsession",
-							link: `Breeding obsession`,
+							type: "诱导繁殖狂热",
+							link: `繁殖癖`,
 						},
 					);
 					App.UI.DOM.appendNewElement("div", div, App.UI.DOM.generateLinksStrip(links), ['margin-left']);
@@ -992,7 +992,7 @@ App.UI.Player.personalAttention = function() {
 					(!link.fetish || slave.fetish === link.fetish)) {
 					if (regimen === link.type) {
 						links.push(App.UI.DOM.disabledLink(link.link, [
-							`Currently selected.`,
+							`当前已选。`,
 						]));
 					} else {
 						links.push(App.UI.DOM.link(link.link, () => {
@@ -1096,21 +1096,21 @@ App.UI.Player.personalAttention = function() {
 			return `health`;
 		} else if (slave.behavioralFlaw !== "none") {
 			if (slave.devotion < -20) {
-				return `fix behavioral flaw`;
+				return `修复行为缺陷`;
 			} else {
-				return `soften behavioral flaw`;
+				return `缓和行为缺陷`;
 			}
 		} else if (slave.sexualFlaw !== "none") {
 			if (slave.devotion < -20 || App.Data.misc.paraphiliaList.includes(slave.sexualFlaw)) {
-				return `fix sexual flaw`;
+				return `修复性缺陷`;
 			} else {
-				return `soften sexual flaw`;
+				return `缓解性缺陷`;
 			}
 		} else if (!slave.fetishKnown) {
-			return `explore sexuality`;
+			return `探索性取向`;
 		} else if (slave.devotion <= 20 && slave.trust >= -20) {
-			return `break will`;
+			return `打破意志`;
 		}
-		return `build devotion`;
+		return `建立奉献`;
 	}
 };

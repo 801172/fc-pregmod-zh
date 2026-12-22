@@ -15,7 +15,7 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 
 		App.Events.addParagraph(node, [`然而在此后的时期里，你的公民认识到了武器的价值。他们在新闻推送中看到一些自由城市被旧世界的军队和暴民洗劫，后者出于对公民奢侈生活方式的仇恨而行动。他们看到其他城市从内部被推翻，原因或是奴隶阴谋，或是信仰不同的公民群体之间的内斗。他们目睹了狂热废奴组织令人不安的迅速崛起，这些组织最想看到的就是公民被自己的奴隶慢慢榨干。他们是有学问的人，知道失去权力的奴隶主会有什么下场。`]);
 
-		App.Events.addParagraph(node, [`他们也看到了你的政策所带来的结果。你在武装自己和生态建筑方面的行动被证明至关重要，并在旧世界向他们袭来时确保了他们的安全。而你战胜自由之女的胜利创造了机会——公民们知道，自由之女本会处决他们每一个人。如果你坚持为生态建筑建立一支常设的“特别”部队，许多人会支持你，更重要的是，不会有任何重要人物反对。`]);
+		App.Events.addParagraph(node, [`他们也亲眼目睹了你政策带来的后果。你对自身与生态建筑的武装行动被证明是关键性的，当旧世界向他们扑来时，正是这些行动确保了他们的安全。而你击败自由之女的胜利，为他们创造了一个机会——市民们清楚，若让自由之女得逞，他们每一个人将被处决，连一丝活命的机会都不会有。如果你坚持为生态建筑组建一支常设的“特别”部队，许多人会支持你，更重要的是，没有任何有影响力的人会出面反对。`]);
 
 		App.Events.addParagraph(node, [`这样一支部队能解决许多问题。更多士兵意味着更多控制，这对你非常有利。更多士兵意味着生态建筑及其周边通道更安全，这对生意非常有利。更多士兵意味着叛逆的奴隶会看到自己多么无力而更加顺从，这对所有人都非常有利。与旧世界仍然存在的军队相比，这支部队会很渺小，但金钱和技术当然可以克服巨大的数量劣势。既然这里是自由城市，他们除了安保之外还会有其他用途。也许假以时日，你甚至能对旧世界本身施加某种影响。`]);
 
@@ -33,7 +33,7 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 		const choices = [];
 		choices.push(new App.Events.Result(`准备发布公告`, announce,
 			App.Events.makeNode([
-				`Initial costs are`,
+				`初始成本是`,
 				App.UI.DOM.cashFormat(price),
 				`建立后，这支部队在实现自给自足之前将会有可观的支持成本。`
 			])
@@ -62,7 +62,7 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 			} = getNonlocalPronouns(V.seeDicks).appendSuffix("U");
 			App.Events.addParagraph(text, [`你指示 ${V.assistant.name} 向弧城的市民宣布，你将在不久后就安全局势发表一项重要公告。鉴于女儿们袭击造成的破坏仍然存在，所有人都会关注。你还指示你的助手开始悄悄调查这支力量本身可能的领导人物。距离你告诉市民你将与他们谈论安全问题已经过去了一小段时间，从各方面来看，他们都大批出动，通过弧城的内部通信系统观看你的讲话。你早早醒来，在几名被从沉睡中叫醒的奴隶身上发泄了一通，然后坐到办公桌后。你还叫来一名奴隶，把 ${himU} 推到你的桌子下面。未说出口的指示很明确，${heU} 开始热情地 ${(V.PC.dick > 0) ? `吮吸你的鸡巴，把它吞得尽可能深 ${heU} can without gagging.` : `eating you out, pressing ${hisU} face into your pussy and forcing ${hisU} tongue deep inside you.`}`]);
 
-			App.Events.addParagraph(text, [`闪烁的灯光表明频道已经接通。你深吸一口气，开始讲话。你向公民们问好，并解释说，尽管你深信自由城市的基本原则，但最近的事件迫使你修改了一些看法。旧世界从外部的攻击，以及最近自由之女从内部的袭击，已经证明需要某种永久性的、有组织的常备力量来保障公民群体的人身安全。`]);
+			App.Events.addParagraph(text, [`闪烁的灯光表明频道已经接通。你深吸一口气，喉头滚动，仿佛吞咽着某种黏稠的液体，然后开始讲话。你向公民们问好，声音低沉而沙哑，仿佛从喉咙深处挤出来的，你解释说，尽管你深信自由城市的基本原则，但最近的事件迫使你修改了一些看法。旧世界从外部的攻击，以及最近自由之女从内部的袭击，已经证明需要某种永久性的、有组织的常备力量来保障公民群体的人身安全。你的话语中带着一种令人不安的紧迫感，仿佛每一句话都浸透着鲜血与恐惧，令人不寒而栗。`]);
 
 			App.Events.addParagraph(text, [`你告诉他们，旧世界仍在继续恶化。你告诉他们，那些贫穷、患病、挨饿、肮脏的底层大众迟早会再次尝试入侵生态建筑。你告诉他们，这样一支部队对生意有好处，既能保障贸易路线，又能发动规模远超私人奴隶贸易公司的奴隶劫掠。最后，为了平息他们最大的恐惧，你告诉他们，你会亲自为这支部队提供资金支持。`]);
 
@@ -75,22 +75,22 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 				})
 			]);
 
-			App.Events.addParagraph(text, [`你关闭通信系统连接，阅读助理在你演讲最后时刻发来的消息。经与佣兵界的重要人物商议，已经找到了一位适合日常指挥这支新部队的人选。你曾指示他们对你保密，以免你产生先入为主的判断。他们正在你的办公室外等候。`]);
+			App.Events.addParagraph(text, [`你切断通讯系统的连接，阅读助理在你演讲的最后几秒发来的信息。经过与佣兵界几位重要人物的密谈，他们已经找到了一个合适的人选，负责这支新部队的日常指挥。你曾明确指示他们不要让你知道人选，以免你产生偏见。那人正站在你办公室的门外，等待着。`]);
 
 			App.UI.DOM.appendNewElement("div", text, App.UI.DOM.link(
-				"Invite them inside",
+				"邀请他们进来",
 				() => {
 					const text1 = document.createElement("span");
 					let r = [];
-					r.push(`走进来的人物并非你预想中的样子，考虑到你此前与那些为自由城市穹顶业主效力的佣兵团体打交道的经历。你打过交道的大多数佣兵都是饱经风霜的壮实男人，是旧世界军队的老兵，最终受够了而转行做私人佣兵。然而，走进来的却是一个女人。`);
+					r.push(`走进来的人物完全超出了你的预期，毕竟你之前与那些为自由城市穹顶业主效力的佣兵团体打交道时，所见到的都是一些满脸胡渣、身材魁梧的男人。他们大多是旧世界军队的退伍老兵，受够了那些腐朽的体制后转行做了私人佣兵。然而，此刻走进来的却是一个女人——她步伐缓慢却坚定，眼神中透着一股令人不寒而栗的冷意，仿佛早已看穿了你的一切。`);
 					r.push(`她给你的印象是，她很可能：`);
 					App.Events.addParagraph(text1, r);
 					const temperamentMap = new Map([
 						["kind", "Kind"],
-						["cruel", "Cruel and psychopathic"],
-						["brazen", "A brazen warmonger"],
+						["cruel", "残忍且精神病态"],
+						["brazen", "一个大胆的战争贩子"],
 						["jaded", "Jaded"],
-						["shell shocked", "Shell-shocked"],
+						["震惊", "Shell-shocked"],
 					]);
 					for (const [set, title] of temperamentMap) {
 						App.UI.DOM.appendNewElement("div", text1, App.UI.DOM.link(
@@ -104,7 +104,7 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 									heU, himU, hisU, girlU
 								} = getNonlocalPronouns(V.seeDicks).appendSuffix("U");
 								App.Events.addParagraph(text2, [
-									`She is likely to be`,
+									`她很可能`,
 									App.UI.DOM.makeElement("span", `${V.SF.Colonel.Core}.`, ["bold"])
 								]);
 								r.push(`她大步走进来，在你的书桌前停下，`);
@@ -121,11 +121,11 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 									default:
 										r.push(`甚至懒得摆出大多数雇佣兵见新客户时常有的那副半军事做派（连敬礼都有）。`);
 								}
-								r.push(`她非常高，穿着标准女性战斗制服的裤子、靴子、手套和内衣背心。她裸露的手臂和上半身肌肉发达，透过内衣背心薄薄的布料，你可以看到她肌肉发达的腹部轮廓，以及她小巧但挺拔的胸部曲线，还有你从经验中知道的杠铃乳头穿刺。她的眼睛充满智慧，你可以看到她正在扫描你的办公室，显然对它的奢华感到印象深刻。她的头发剃得很短，耳朵和鼻子上都有大量的穿刺。你可以看到她脸上一侧有三条又长又丑的伤疤，覆盖在之前严重烧伤的斑驳组织上，她的裸露手臂上还有许多较小的伤疤和烧伤。在与你见面之前，她已经被解除武装；她腰间的手枪套是空的，她身上至少有三个刀套也是空的。`);
+								r.push(`她非常高，穿着标准女性战斗制服的裤子、靴子、手套和内衣背心。她裸露的手臂和上半身肌肉虬结，透过内衣背心薄如蝉翼的布料，你可以清晰地看到她腹部紧实的肌肉轮廓，以及她那小巧却挺立的乳房曲线，乳头处还镶嵌着你经验中熟悉的杠铃穿刺，金属在皮肤上泛着冷光。她的眼神锐利，充满智慧，正环顾你的办公室，目光掠过每一处奢华的装饰，眼神中流露出明显的赞赏。她的头发剃得极短，几乎贴近头皮，耳朵和鼻梁上布满粗大的穿刺，金属环在皮肤上闪烁着寒光。你可以清楚地看到她脸上一侧有三条又长又丑的伤疤，横跨在之前严重烧伤留下的斑驳组织上，伤疤狰狞可怖，仿佛是某种残酷的烙印；她裸露的手臂上布满了更小但同样触目惊心的伤疤和烧伤痕迹，皮肤粗糙，仿佛经历过无数场血腥的战斗。在见到你之前，她已经被彻底解除武装；腰间的手枪套空空如也，而她身上至少三个刀套也毫无武器，只留下冰冷的金属扣环在空气中静静等待。`);
 								App.Events.addParagraph(text2, r);
 								r = [];
 
-								App.Events.addParagraph(text2, [`你将目光重新投向她的脸，她将双臂交叉在胸前，把胸部向上向前推。你已经看透了她的心思。鉴于佣兵社群普遍的父权性质，以及自由城邦中这种性质与高度性化生活方式的结合，她决定接受自己的处境，而不是与之抗争。`]);
+								App.Events.addParagraph(text2, [`你将目光重新投向她的脸，她双臂交叉在胸前，紧紧压住自己的乳房，将那饱满的胸肉向上、向前推挤，丰满的乳晕在布料下若隐若现，仿佛要从衣物中挣脱出来。你已经看透了她的心思。鉴于佣兵社群普遍的父权性质，以及自由城邦中这种性质与高度性化生活方式的结合，她决定接受自己的处境，甚至主动迎合，以求在这充满支配与屈辱的环境中，换取一丝喘息的机会，而不是与之抗争。`]);
 
 								r.push(`"那么，"她开口道，"你就是老板。"你请她坐下。"不了，谢谢，老板。再说，"她`);
 								switch (V.SF.Colonel.Core) {
@@ -137,9 +137,9 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 								}
 								r.push(`指了指你桌下的奴隶，“你看起来有点忙。”她朝你对面的摄像头点了点头。“看了那场演讲。很不错。我听说你们这些疯子谈生意的时候还会`);
 								if (V.PC.dick > 0) {
-									r.push(`sucked off,`);
+									r.push(`被吸吮,`);
 								} else {
-									r.push(`eaten out,`);
+									r.push(`被吞食,`);
 								}
 								r.push(`但我从没见过谁真的这么做过。见鬼，你们大多数人根本不想和我这样的雇佣兵有太多牵扯。我通常都是远程接收指令。”`);
 								switch (V.SF.Colonel.Core) {
@@ -159,15 +159,15 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 								if (V.SF.Colonel.Core === "cruel") {
 									r.push(`简单，”她微笑着说，“而且`);
 								} else {
-									r.push(`simple, and`);
+									r.push(`简单，且`);
 								}
-								r.push(`你需要那个。我调查了你遭受的那些袭击。很恶劣的事。我会确保那种袭击再也不会发生。自由城市刚兴起时，我在外面当兵，手下管着大约一千人，我知道它们代表未来。最终我当了逃兵，找到我能找到的第一支难民车队，杀了保护它的蠢货，把女孩们卖给了奴隶贩子，买了足够装备，开始为像你这样的人杀人。我经营过自己的佣兵团，干得不错，直到我们试图对付一个更大的佣兵团，结果所有人都死了。`);
+								r.push(`你需要那个。我调查了你遭受的那些袭击。那些袭击简直肮脏透顶，简直令人作呕。我会确保那样的袭击再也不会发生。自由城市刚兴起时，我在外面当兵，手下管着大约一千人，我清楚地知道它们代表着未来。最终我当了逃兵，找到我能找到的第一支难民车队，我杀了那个愚蠢的护卫，把那些女孩拖出来，撕开她们的裙子，用匕首在她们大腿上刻下标记，然后把她们卖给了奴隶贩子。我用从那些女孩身上赚来的钱，买来了足够的装备，开始为像你这样的人杀人。我经营过自己的佣兵团，干得不错，直到有一天，我们试图对付一个更大的佣兵团，结果在那场血腥的战斗中，我的手下一个接一个地被砍倒，被割开喉咙，被剖开胸腔，直到最后，所有人都死了。`);
 								switch (V.SF.Colonel.Core) {
 									case "shell shocked":
 										r.push(`她移开视线，陷入自己的回忆。足足过了一分钟她才重新开口。`);
 										break;
 									case "cruel":
-										r.push(`Her smile grows.`);
+										r.push(`她的笑容逐渐加深。`);
 										break;
 									default:
 										r.push(`她停顿了片刻。`);
@@ -182,7 +182,7 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 								} else {
 									r.push(`紧紧夹住大腿，将 ${hisU} 的脸紧紧贴在你的阴道上，当你高潮时。当你释放 ${himU} 时，${heU} 拉`);
 								}
-								r.push(`away, coughing.`);
+								r.push(`离开，咳嗽着。`);
 
 								App.Events.addParagraph(text2, r);
 								r = [];
@@ -233,9 +233,9 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 
 								App.Events.addParagraph(text2, [`你很快决定她可以胜任。你在办公桌的控制台上敲了几个命令，给她分配了生态建筑高层的私人住所，并把她的第一笔津贴转入她的新账户。你还问她想要什么头衔。`]);
 
-								App.Events.addParagraph(text2, [`"标题？" 又是一声短促的笑声。"我想我确实需要一个，毕竟我现在可是官方人员了。" 她思考了一会儿。"我以前是个少校，现在转行了，我想升个职。上校听起来不错。" 你在她的档案中记下这一点。"你们这些人不通过做爱来签订合同吗？" 你向她保证你们不会这么做，她又笑了起来。"很好。我从不跟老板做爱，这对生意不好。" 她转过身去。"那么，我想我最好开始干活了。你的助手安排我在下层区域为Firebase基地分配了空间。我带了一些以前认识的几个小队的人来开始，但我保证，一旦我开始宣传，我们会迅速扩张。"`]);
+								App.Events.addParagraph(text2, [`标题？" 又是一声短促的笑声，带着几分轻蔑与挑逗。"我想我确实需要一个，毕竟我现在可是正儿八经的官方人员了。" 她低头看着你，眼神里透着一丝得意，似乎在打量你的反应。她思考了一会儿，手指轻轻敲着桌面，"我以前是个少校，现在转为自由职业者了，我想升个职。上校听起来不错。" 你在她的档案中记下这一点，笔尖几乎要戳破纸张。"你们这些人不通过做爱来签订合同吗？" 她嘴角微扬，声音带着几分挑衅，"你向她保证你们不会这么做，她又笑了起来，笑声像是刀刃划过你的神经。"很好。我从不跟老板做爱，这对生意不好。" 她突然转过身，露出背后那具结实而充满力量的躯体，仿佛在展示她的价值。"那么，我想我最好开始干活了。你的助手安排我在下层区域为Firebase基地分配了空间。我带了一些以前认识的几个小队的人来开始，但我保证，一旦我开始宣传，我们会迅速扩张。" 她的声音里透着不容置疑的自信，仿佛已经看到了自己在权力巅峰的模样。`]);
 								App.UI.DOM.appendNewElement("div", text2, App.UI.DOM.link(
-									"Let her leave",
+									"让她离开",
 									() => {
 										const text3 = document.createElement("span");
 										let r = [];
@@ -246,9 +246,9 @@ App.Events.SecurityForceProposal = class SecurityForceProposal extends App.Event
 
 										r.push(`嘿，老板，我还想提另一件事。你在演讲中说你会为${V.SF.Lower}买单。在我看来，这意味着它是你的，不管这里其他人怎么想。你让我做什么，我就做什么。我会确保部队按你的意愿行事。我以前为一些“好人”干过活，如果你想要，我也能干那种活。那很无聊，但可持续，而且我会让${V.SF.Lower}盈利，并使其良好地支撑起生态建筑。但如果你让我`);
 										if (V.SF.Colonel.Core === "cruel") {
-											r.push(`off the leash`);
+											r.push(`脱离控制`);
 										} else {
-											r.push(`do what I do`);
+											r.push(`做我该做的事`);
 										}
 										r.push(`把旧世界的任何抱怨都扔进垃圾桶，我保证会有钱财源源不断地流入你的金库，就算把我和我的弟兄们一路上揣进腰包的可观数目算进去也一样。用不了多久，你就会拥有一个帝国。`);
 										if (V.mercenaries > 1) {

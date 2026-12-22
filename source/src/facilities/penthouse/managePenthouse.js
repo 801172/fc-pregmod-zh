@@ -22,11 +22,11 @@ App.UI.managePenthouse = function() {
 		const el = new DocumentFragment();
 		if (V.cheatMode === 1) {
 			App.UI.DOM.appendNewElement("div", el,
-				App.UI.DOM.passageLink("Cheat Edit Arcology", "MOD_Edit Arcology Cheat"),
+				App.UI.DOM.passageLink("作弊编辑生态建筑", "MOD_Edit Arcology Cheat"),
 				["cheat-menu"]);
 		}
-		App.UI.DOM.appendNewElement("h1", el, "Penthouse");
-		App.UI.DOM.appendNewElement("div", el, App.Desc.officeDescription(V.PC.career === "mercenary" ? "你回头看向那把步枪。它永远无法保持归零，而且如果润滑剂没有加得恰到好处，就会供弹失败。但有时候，你愿意付出一切，只为带着那把破旧的老步枪再执行一次任务。" : ""), "scene-intro");
+		App.UI.DOM.appendNewElement("h1", el, "顶层公寓");
+		App.UI.DOM.appendNewElement("div", el, App.Desc.officeDescription(V.PC.career === "mercenary" ? "You look back at the rifle. It could never hold a zero, and would fail to feed if it wasn't given just the right amount of lubricant. But sometimes, you'd give anything for one more mission with that shitty old rifle." : ""), "scene-intro");
 		if (V.SF.Toggle && V.SF.Active >= 1) {
 			App.UI.DOM.appendNewElement("div", el,
 				App.UI.DOM.passageLink(
@@ -43,7 +43,7 @@ App.UI.managePenthouse = function() {
 	function capacity() {
 		const el = new DocumentFragment();
 		let r = [];
-		App.UI.DOM.appendNewElement("h2", el, "Penthouse Capacity");
+		App.UI.DOM.appendNewElement("h2", el, "顶层公寓容量");
 
 		// Dorms
 		const dormCost = Math.trunc(V.dormitory * 1000 * V.upgradeMultiplierArcology);
@@ -51,7 +51,7 @@ App.UI.managePenthouse = function() {
 		r.push(App.UI.DOM.makeElement("span", JSON.stringify(V.dormitory), ["bold"]));
 		r.push(`奴隶。`);
 		r.push(
-			makePurchase(`Expand the dormitory`, dormCost, "capEx", {
+			makePurchase(`扩建宿舍`, dormCost, "capEx", {
 				handler: () => {
 					V.dormitory += 10;
 					V.PC.skill.engineering += .1;
@@ -68,7 +68,7 @@ App.UI.managePenthouse = function() {
 		r.push(App.UI.DOM.makeElement("span", JSON.stringify(V.rooms), ["bold"]));
 		r.push(`奴隶。`);
 		r.push(
-			makePurchase(`Expand the rooms`, luxuryCost, "capEx", {
+			makePurchase(`扩建房间`, luxuryCost, "capEx", {
 				handler: () => {
 					V.rooms += 5;
 					V.PC.skill.engineering += .1;
@@ -82,7 +82,7 @@ App.UI.managePenthouse = function() {
 
 	function major() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", el, "Major Penthouse Facilities");
+		App.UI.DOM.appendNewElement("h2", el, "主要顶层公寓设施");
 
 		if (V.masterSuite === 0) {
 			App.UI.DOM.appendNewElement("div", el, makeLink("升级你的主卧室，以容纳一群私人玩物", () => { V.masterSuite = 1; }));
@@ -155,7 +155,7 @@ App.UI.managePenthouse = function() {
 	function minor() {
 		const el = new DocumentFragment();
 		let r = [];
-		App.UI.DOM.appendNewElement("h2", el, "Minor Penthouse Facilities");
+		App.UI.DOM.appendNewElement("h2", el, "次要顶层公寓设施");
 
 		if (V.HGSuite !== 1) {
 			r.push(makeLink("为首席女孩建造一套小套房居住", () => { V.HGSuite = 1; }));
@@ -179,8 +179,8 @@ App.UI.managePenthouse = function() {
 		if (!V.toyShop) {
 			r.push(makeLink("设立一间制作定制玩具的工坊", () => { V.toyShop = true; }));
 		} else {
-			r.push(`There is a`);
-			r.push(App.UI.DOM.passageLink("workshop", "Toy Shop"));
+			r.push(`有一个`);
+			r.push(App.UI.DOM.passageLink("工坊", "Toy Shop"));
 			r.push(`用于制作自定义玩具。`);
 		}
 		App.Events.addNode(el, r, "div");
@@ -208,8 +208,8 @@ App.UI.managePenthouse = function() {
 				r.push(App.UI.DOM.makeElement("span", "你的声望不足以获得尖端制药技术。", ["note"]));
 			}
 		} else {
-			r.push(`There is a`);
-			r.push(App.UI.DOM.passageLink("pharmaceutical fabricator", "Dispensary"));
+			r.push(`有一个`);
+			r.push(App.UI.DOM.passageLink("药品制造机", "Dispensary"));
 			r.push(`已接入手术。`);
 		}
 		App.Events.addNode(el, r, "div");
@@ -222,8 +222,8 @@ App.UI.managePenthouse = function() {
 				r.push(App.UI.DOM.makeElement("span", "你缺乏足够的声望来获取尖端植入体制造技术。", ["note"]));
 			}
 		} else {
-			r.push(`There is a`);
-			r.push(App.UI.DOM.passageLink("implant manufactory", "Implant Manufactory"));
+			r.push(`有一个`);
+			r.push(App.UI.DOM.passageLink("植入物制造厂", "Implant Manufactory"));
 			r.push(`已接入手术。`);
 		}
 		App.Events.addNode(el, r, "div");
@@ -236,16 +236,16 @@ App.UI.managePenthouse = function() {
 				r.push(App.UI.DOM.makeElement("span", "你的声望不足以获得一台实验性器官制造机。", ["note"]));
 			}
 		} else {
-			r.push(`There is a`);
-			r.push(App.UI.DOM.passageLink("organ farm", "Organ Farm"));
+			r.push(`有一个`);
+			r.push(App.UI.DOM.passageLink("器官农场", "Organ Farm"));
 			r.push(`已接入手术。`);
 		}
 		App.Events.addNode(el, r, "div");
 
 		r = [];
 		if (V.geneticMappingUpgrade >= 2) {
-			r.push(`There is a`);
-			r.push(App.UI.DOM.passageLink("genetic sequencer", "Gene Lab"));
+			r.push(`有一个`);
+			r.push(App.UI.DOM.passageLink("基因测序仪", "Gene Lab"));
 			r.push(`已接入手术。`);
 		} else if (V.geneticMappingUpgrade >= 0) {
 			if (V.rep > 14000) {
@@ -337,7 +337,7 @@ App.UI.managePenthouse = function() {
 	function upgrades() {
 		const el = new DocumentFragment();
 		let r = [];
-		App.UI.DOM.appendNewElement("h2", el, "Penthouse Upgrades");
+		App.UI.DOM.appendNewElement("h2", el, "顶层公寓升级");
 
 		if (V.servantMilkers !== 1) {
 			r.push("你的公寓配备了基本的乳汁收集器，用于哺乳的奴隶。");
@@ -351,13 +351,13 @@ App.UI.managePenthouse = function() {
 		if (V.boobAccessibility !== 1) {
 			if (V.pregAccessibility === 1 || V.ballsAccessibility || V.buttAccessibility) {
 				r.push(`你的顶层公寓已经为过于宽大的奴隶扩大了空间，但对拥有巨大乳房的奴隶却没有特别的安排。`);
-				r.push(makeLink("Remodel for accessibility", () => { V.boobAccessibility = 1; }, 20000));
+				r.push(makeLink("改建以提高可及性", () => { V.boobAccessibility = 1; }, 20000));
 			} else {
 				r.push(`你的豪宅对拥有巨大乳房的奴隶没有任何特殊的无障碍设施。`);
-				r.push(makeLink("Remodel for accessibility", () => { V.boobAccessibility = 1; }, 50000));
+				r.push(makeLink("改建以提高可及性", () => { V.boobAccessibility = 1; }, 50000));
 			}
 		} else {
-			r.push(`整个顶层公寓都经过了重新装修，以使拥有巨大乳房的生活更加便利。门框被加宽了，桌子、水槽和其他物品现在都有两个层次：一个在肩膀高度，供奴隶使用；另一个在腰部高度，供他们休息乳房时使用。`);
+			r.push(`整个顶层公寓都经过了彻底的改造，只为让那对巨大的乳房生活得更加便利。门框被大大加宽，以便那庞大的身躯能够毫无阻碍地穿行。桌子、水槽以及其他各种家具都被设计成了两个层次：一个位于肩膀高度，供奴隶使用；另一个则设在腰部高度，让那些丰满的乳房可以毫无顾忌地垂落、挤压、摩擦在上面，仿佛那柔软的肉感是专为折磨与享乐而生。`);
 		}
 		App.Events.addNode(el, r, "div");
 
@@ -366,10 +366,10 @@ App.UI.managePenthouse = function() {
 			if (V.pregAccessibility !== 1) {
 				if (V.boobAccessibility === 1 || V.ballsAccessibility || V.buttAccessibility) {
 					r.push(`你的顶层公寓已经扩建，让过宽的奴隶生活更方便，但没有为怀有巨大孕肚的奴隶提供特殊设施。`);
-					r.push(makeLink("Remodel for accessibility", () => { V.pregAccessibility = 1; }, 20000));
+					r.push(makeLink("改建以提高可及性", () => { V.pregAccessibility = 1; }, 20000));
 				} else {
 					r.push(`你的顶层公寓没有为怀孕肚子极大的奴隶设置特殊的无障碍设施。`);
-					r.push(makeLink("Remodel for accessibility", () => { V.pregAccessibility = 1; }, 50000));
+					r.push(makeLink("改建以提高可及性", () => { V.pregAccessibility = 1; }, 50000));
 				}
 			} else {
 				r.push(`整座顶层公寓都经过改造，以便让怀有巨大孕肚的生活更轻松。门道被加宽，桌子、水槽和其他物品如今都设计成能绕开极度膨胀的肚子使用。`);
@@ -381,9 +381,9 @@ App.UI.managePenthouse = function() {
 			r = [];
 			if (V.dickAccessibility !== 1) {
 				r.push(`你的顶层公寓没有为拥有巨大阴茎的奴隶设置特殊的无障碍设施。`);
-				r.push(makeLink("Remodel for accessibility", () => { V.dickAccessibility = 1; }, 20000));
+				r.push(makeLink("改建以提高可及性", () => { V.dickAccessibility = 1; }, 20000));
 			} else {
-				r.push(`整个顶层公寓都经过了翻新，让拥有巨大阴茎的人生活更加方便。这里有手推车、吊带和背带，可以防止物品拖拽，而且现在也有充足的空间让巨大的生殖器在奴隶必须使用器具、桌子和椅子时占据。`);
+				r.push(`整个顶层公寓都经过了彻底翻新，只为让那些拥有巨大阴茎的主人生活得更加方便。这里配备了手推车、吊带和背带，确保各种物品不会被巨大的生殖器拖拽或阻碍。现在，空间也经过精心设计，让那庞大的阴茎在奴隶不得不使用各种器具、桌子和椅子时，能够毫无阻碍地占据每一个角落。`);
 			}
 			App.Events.addNode(el, r, "div");
 
@@ -391,10 +391,10 @@ App.UI.managePenthouse = function() {
 			if (V.ballsAccessibility !== 1) {
 				if (V.boobAccessibility === 1 || V.buttAccessibility || V.pregAccessibility) {
 					r.push(`你的顶层公寓已经扩建，让过宽的奴隶生活更方便，但没有为睾丸巨大的奴隶提供特殊设施。`);
-					r.push(makeLink("Remodel for accessibility", () => { V.ballsAccessibility = 1; }, 20000));
+					r.push(makeLink("改建以提高可及性", () => { V.ballsAccessibility = 1; }, 20000));
 				} else {
 					r.push(`你的顶层公寓没有为拥有巨大睾丸的奴隶设置特殊的无障碍设施。`);
-					r.push(makeLink("Remodel for accessibility", () => { V.ballsAccessibility = 1; }, 50000));
+					r.push(makeLink("改建以提高可及性", () => { V.ballsAccessibility = 1; }, 50000));
 				}
 			} else {
 				r.push(`整个顶层公寓已经过改造，让拥有巨大睾丸的生活更加轻松。门口已加宽，桌子、水槽和其他物品现在都设计成能容纳巨大的睾丸，排水口已加宽以便过多的精液更容易流走，座椅也经过特别改装，为坐着的奴隶留出充足的空间容纳睾丸。`);
@@ -405,13 +405,13 @@ App.UI.managePenthouse = function() {
 			if (V.buttAccessibility !== 1) {
 				if (V.boobAccessibility === 1 || V.dickAccessibility || V.ballsAccessibility) {
 					r.push(`你的顶层公寓已经扩建，让过宽的奴隶生活更方便，但没有为臀部巨大的奴隶提供特殊设施。`);
-					r.push(makeLink("Remodel for accessibility", () => { V.buttAccessibility = 1; }, 20000));
+					r.push(makeLink("改建以提高可及性", () => { V.buttAccessibility = 1; }, 20000));
 				} else {
 					r.push(`你的顶层公寓没有为拥有巨大臀部的奴隶设置特殊的无障碍设施。`);
-					r.push(makeLink("Remodel for accessibility", () => { V.buttAccessibility = 1; }, 50000));
+					r.push(makeLink("改建以提高可及性", () => { V.buttAccessibility = 1; }, 50000));
 				}
 			} else {
-				r.push(`整间顶层公寓都已重新改造，让拥有巨大臀部的生活更方便。门口被加宽了，任何能坐的东西现在都额外、额外宽大并经过加固，好让即使最重、最大的屁股也能舒适地坐在上面。`);
+				r.push(`整间顶层公寓都经过彻底改造，只为让拥有硕大臀部的主人生活得更舒适。门框被大幅拓宽，所有可供坐下的物件都被刻意加宽加厚，甚至强化到足以承受最庞大、最沉重的臀部，让那令人惊叹的巨臀能够毫无阻碍地重重压下，享受极致的支撑与承托。`);
 			}
 			App.Events.addNode(el, r, "div");
 		}
@@ -444,7 +444,7 @@ App.UI.managePenthouse = function() {
 			r.push(makeLink("用假阳具增强喂养系统", () => { V.cockFeeder = 1; }));
 		} else {
 			r.push(`厨房通过阴茎发放食物，奴隶必须吸吮这些阴茎才能进食。`);
-			r.push(makeLink("Remove them", () => { V.cockFeeder = 0; }, 0));
+			r.push(makeLink("移除它们", () => { V.cockFeeder = 0; }, 0));
 		}
 		App.Events.addNode(el, r, "div");
 
@@ -453,7 +453,7 @@ App.UI.managePenthouse = function() {
 			r.push(makeLink("用来回抽动的 dildo 肛门栓替换毒品分配器", () => { V.suppository = 1; }));
 		} else {
 			r.push(`厨房使用了可以通过肛交奴隶的dildo吸收的药物，这些dildo会射出药品。`);
-			r.push(makeLink("Remove them", () => { V.suppository = 0; }, 0));
+			r.push(makeLink("移除它们", () => { V.suppository = 0; }, 0));
 		}
 		App.Events.addNode(el, r, "div");
 
@@ -483,7 +483,7 @@ App.UI.managePenthouse = function() {
 		if (V.studio === 0) {
 			r.push(makeLink("安装媒体中心，将奴隶视频源转化为色情内容", () => { V.studio = 1; }, 10000));
 		} else {
-			r.push(`生态建筑的视频系统连接着一个`, App.UI.DOM.passageLink("media hub", "Media Studio"), `可以将奴隶视频流转换成色情内容。`);
+			r.push(`生态建筑的视频系统连接着一个`, App.UI.DOM.passageLink("媒体中心", "Media Studio"), `可以将奴隶视频流转换成色情内容。`);
 		}
 		App.Events.addNode(el, r, "div");
 
@@ -492,14 +492,14 @@ App.UI.managePenthouse = function() {
 
 	function blackMarket() {
 		const el = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", el, "Black Market");
+		App.UI.DOM.appendNewElement("h2", el, "黑市");
 		const rep = 10000;
 
 		App.UI.DOM.appendNewElement(
 			"div",
 			el,
 			(V.rep >= rep)
-				? App.UI.DOM.passageLink("Visit the market", "The Black Market")
+				? App.UI.DOM.passageLink("前往市场", "The Black Market")
 				: `你缺乏${num(rep)}声望，无法受邀进入地下黑市。`
 		);
 		return el;

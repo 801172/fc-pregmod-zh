@@ -105,7 +105,7 @@ App.Interact.sellSlave = function(slave) {
 						t.push(`"${V.PC.customTitle},`);
 					} else {
 						if (V.arcologies[0].FSRomanRevivalist >= V.FSLockinLevel * 0.9) {
-							t.push(`"First Consul,`);
+							t.push(`"第一执政官，`);
 						} else if (V.arcologies[0].FSRomanRevivalist >= V.FSLockinLevel * 0.6) {
 							t.push(`"Quaestor,`);
 						} else {
@@ -122,9 +122,9 @@ App.Interact.sellSlave = function(slave) {
 						if (V.arcologies[0].FSNeoImperialist >= V.FSLockinLevel * 0.9) {
 							t.push(`“殿下与不朽帝皇，`);
 						} else if (V.arcologies[0].FSNeoImperialist >= V.FSLockinLevel * 0.6) {
-							t.push(`"Your Highness,`);
+							t.push(`"殿下，`);
 						} else {
-							t.push(`"Noble Lord,`);
+							t.push(`"尊贵的领主，`);
 						}
 					}
 					t.push(`我的评估完成了。依照帝国法律的规定，我已将 ${his} 的各项品质、技能，以及若将 ${he} 安置在妓院或其他有用场所时的潜在收入纳入考量。我的评估结果如下。`);
@@ -143,7 +143,7 @@ App.Interact.sellSlave = function(slave) {
 						} else if (V.arcologies[0].FSAztecRevivalist >= V.FSLockinLevel * 0.6) {
 							t.push(`"Sanctity,`);
 						} else {
-							t.push(`"Your Greatness,`);
+							t.push(`“您的伟大，`);
 						}
 					}
 					t.push(`我已评估了你的奴隶。我的评估基于${his}在妓院的潜在收入，并针对${his}的特殊品质进行了修正。结果如下。`);
@@ -158,14 +158,14 @@ App.Interact.sellSlave = function(slave) {
 						t.push(`“我的${V.PC.customTitle}，`);
 					} else {
 						if (V.arcologies[0].FSEgyptianRevivalist >= V.FSLockinLevel * 0.9) {
-							t.push(`"Your worship,`);
+							t.push(`“您的崇拜，`);
 						} else if (V.arcologies[0].FSEgyptianRevivalist >= V.FSLockinLevel * 0.6) {
 							t.push(`"Pharaoh,`);
 						} else {
 							if (V.PC.title === 1) {
-								t.push(`"My prince,`);
+								t.push(`“我的王子，`);
 							} else {
-								t.push(`"My princess,`);
+								t.push(`“我的公主，`);
 							}
 						}
 					}
@@ -178,14 +178,14 @@ App.Interact.sellSlave = function(slave) {
 					} else {
 						if (V.arcologies[0].FSEdoRevivalist >= V.FSLockinLevel * 0.9) {
 							if (V.PC.title === 1) {
-								t.push(`"Honored Emperor,`);
+								t.push(`“尊敬的皇帝，`);
 							} else {
-								t.push(`"Honored Deity,`);
+								t.push(`“尊敬的神明，`);
 							}
 						} else if (V.arcologies[0].FSEdoRevivalist >= V.FSLockinLevel * 0.6) {
-							t.push(`"Honored Shogun,`);
+							t.push(`“尊敬的将军，`);
 						} else {
-							t.push(`"Honored Daimyo,`);
+							t.push(`“尊敬的大名，`);
 						}
 					}
 					t.push(`我已经评估了你的奴隶。我的评估基于${his}在妓院的潜在收入，并针对特殊事项作了修正。我发现如下。`);
@@ -197,13 +197,13 @@ App.Interact.sellSlave = function(slave) {
 					} else {
 						if (V.arcologies[0].FSArabianRevivalist >= V.FSLockinLevel * 0.9) {
 							if (V.PC.title === 1) {
-								t.push(`"Honored Caliph,`);
+								t.push(`"尊敬的哈里发，`);
 							} else {
 								t.push(`"真主的侍女啊，你的仆人心如荒漠，只因有幸瞻仰您的容颜。"`);
 							}
 						} else if (V.arcologies[0].FSArabianRevivalist >= V.FSLockinLevel * 0.6) {
 							if (V.PC.title === 1) {
-								t.push(`"Honored Sultan,`);
+								t.push(`"尊敬的苏丹，`);
 							} else {
 								t.push(`"苏丹娜，您的仆人之心因瞻仰您的尊容而凄然。`);
 							}
@@ -248,11 +248,11 @@ App.Interact.sellSlave = function(slave) {
 						if (V.arcologies[0].FSChattelReligionistLaw === 1) {
 							t.push(`"先知，这是我的荣幸。`);
 						} else if (V.arcologies[0].FSChattelReligionist >= V.FSLockinLevel * 0.9) {
-							t.push(`"Honored Keeper,`);
+							t.push(`"尊敬的守护者，`);
 						} else if (V.arcologies[0].FSChattelReligionist >= V.FSLockinLevel * 0.6) {
-							t.push(`"Honored Champion of the Faith,`);
+							t.push(`"尊敬的信仰冠军，`);
 						} else {
-							t.push(`"Your Holiness,`);
+							t.push(`"您的圣洁，`);
 						}
 					}
 					t.push(`我已按照《圣书》检查了你的奴隶。`);
@@ -338,7 +338,7 @@ App.Interact.sellSlave = function(slave) {
 			} else if (App.Data.Careers.General.entertainment.includes(slave.career)) {
 				t.push(`${His}的背景应该对${his}调情有点帮助。`);
 			} else if (App.Data.Careers.General.whore.includes(slave.career)) {
-				t.push(`${His} 的背景应该有助于 ${his} 的 fucking 一点。`);
+				t.push(`${His} 的背景应该有助于 ${his} 稍微放松一点。`);
 			} else if (App.Data.Careers.General.grateful.includes(slave.career)) {
 				t.push(`${His}的背景应该会让${him}稍微更信任他人一些。`);
 			} else if (App.Data.Careers.General.menial.includes(slave.career)) {
@@ -359,7 +359,7 @@ App.Interact.sellSlave = function(slave) {
 
 			const careers = [];
 			if (slave.skill.headGirl >= Constant.MASTERED_XP && !App.Data.Careers.Leader.HG.includes(slave.career)) {
-				careers.push("Head Girl");
+				careers.push("女领班");
 			}
 			if (slave.skill.recruiter >= Constant.MASTERED_XP && !App.Data.Careers.Leader.recruiter.includes(slave.career)) {
 				careers.push("Recruiter");
@@ -507,7 +507,7 @@ App.Interact.sellSlave = function(slave) {
 				t.push(`这里列出的这个奇怪器官是什么？${He}可以通过肛门怀孕？这肯定会让一些买家感兴趣。`);
 			}
 			if (slave.pregWeek < 0) {
-				t.push(`${He} seems a little uncomfortable with ${his} holes being touched. By the feel of it, ${he} is a new mother, no? 缺乏配合不会受买家欢迎; it may more profitable to let ${him} recover first.`);
+				t.push(`${He} 似乎对 ${his} 被触碰感到有些不舒服。从感觉来看，${he} 是一位新妈妈，对吗？缺乏配合不会受到买家欢迎；让 ${him} 先恢复一下可能更有利可图。`);
 			}
 			const intelligenceScore = (slave.intelligenceImplant < 0 ? slave.intelligence + slave.intelligenceImplant : slave.intelligence); // negative education makes a slave seem slower than they are
 			if (V.arcologies[0].FSIntellectualDependencySMR === 1) {
@@ -799,7 +799,7 @@ App.Interact.sellSlave = function(slave) {
 					t.push(`就这些。谢谢！可爱的 ${girl}。" 她走了，但在门口停下，向你轻轻挥了挥手。`);
 					break;
 				case "Elite":
-					t.push(`That's all. `);
+					t.push(`就这样吧。 `);
 					if (V.PC.dick !== 0) {
 						t.push(`回头见！在我能再找点乐子之前，得先给别的几个家伙生孩子，不过我会记着你的！"`);
 					} else {
@@ -825,7 +825,7 @@ App.Interact.sellSlave = function(slave) {
 					t.push(`就这些。谢谢。"他公事公办地点点头，然后离开了。`);
 			}
 
-			t.push(App.UI.DOM.makeElement("h2", `Financial Records`));
+			t.push(App.UI.DOM.makeElement("h2", `财务记录`));
 			t.push(slaveExpenses(slave));
 		}/* CLOSES APPRAISAL */
 	}/* closes breeding mark */
@@ -849,7 +849,7 @@ App.Interact.sellSlave = function(slave) {
 	let buyers;
 	if (slave.breedingMark === 1 && V.propOutcome === 1 && FutureSocieties.isActive('FSRestart')) {
 		buyers = new Map([[
-			"elite auction",
+			"精英拍卖",
 			{
 				cost: 1.1,
 				offerDesc: `这是目前对${him}的出价。`,
@@ -884,10 +884,10 @@ App.Interact.sellSlave = function(slave) {
 			}
 		]]);
 	} else {
-		(App.UI.DOM.appendNewElement("h2", scene, `Bids Received`));
+		(App.UI.DOM.appendNewElement("h2", scene, `已收到的出价`));
 		buyers = getBuyers();
 		const relist = App.UI.DOM.appendNewElement("div", scene, App.UI.DOM.link(
-			`Re-list ${him}`,
+			`重新上架 ${him}`,
 			() => {
 				cashX(-500, "personalBusiness");
 				App.UI.reload();
@@ -896,7 +896,7 @@ App.Interact.sellSlave = function(slave) {
 		App.UI.DOM.appendNewElement("span", relist, ` 这将花费 ${cashFormat(500)}`);
 	}
 	if (V.debugMode) {
-		App.UI.DOM.appendNewElement("div", scene, `Estimated value: `).append(costObj.report);
+		App.UI.DOM.appendNewElement("div", scene, `估值：`).append(costObj.report);
 	}
 	const buyerKeys = [];
 	for (const [key, obj] of buyers) {
@@ -925,11 +925,11 @@ App.Interact.sellSlave = function(slave) {
 			r.push(App.UI.DOM.makeElement("span", `(${key}, ${buyer.cost})`));
 		}
 		r.push(App.UI.DOM.link(
-			"Accept bid",
+			"接受出价",
 			() => {
-				V.nextButton = "Back to Main";
+				V.nextButton = "返回主界面";
 				V.nextLink = "Main";
-				App.UI.StoryCaption.encyclopedia = "Personal Assistant";
+				App.UI.StoryCaption.encyclopedia = "个人助手";
 				App.Utils.scheduleSidebarRefresh();
 				const resultNode = new DocumentFragment();
 				const allowsBoomerang = !buyer.hasOwnProperty("allowsBoomerang") || buyer.allowsBoomerang;
@@ -1051,7 +1051,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["preg fetishist", {
+			["怀孕癖爱好者", {
 				cost: 1.05,
 				offerDesc: `来自一名男性公民，他想借${him}孕育自己的孩子来延续后代。`,
 				get requirements() { return ((isFertile(slave, true) && V.seePreg !== 0) && cost > 10000); },
@@ -1059,7 +1059,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`${slave.slaveName} settles in to ${his} new role easily enough; ${he}'s one of the most pampered slaves in the arcology. All ${he}'需要做的只是轻松的家务和自我保养，以及与 ${his} new master.`);
+					r.push(`${slave.slaveName} 逐渐适应了 ${his} 新角色，似乎并不困难；${he}'s one of the most pampered slaves in the arcology. All ${he}'需要做的只是轻松的家务和自我保养，以及与 ${his} 新主人。`);
 					for (const s of getSlaves().values()) {
 						if (s.fetish === "pregnancy") {
 							if (s.fetishKnown === 1) {
@@ -1074,7 +1074,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["organ crafter", {
+			["器官工匠", {
 				cost: 1.05,
 				offerDesc: `来自一个对 ${his} 肛门子宫感兴趣的器官修饰者。`,
 				get requirements() { return ((isFertile(slave, true) && V.seePreg !== 0) && slave.mpreg === 1); },
@@ -1082,7 +1082,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`${slave.slaveName} 在九个月后的一份研究报告中出现; ${he} has undergone some interesting changes. As expected by someone interested in ${his} odd womb, ${he} 已明显怀孕，但真正引人注目的是那巨大的 ${his} testicles and ${his} huge round implants. A quick glance at the article reveals that they aren't implants; in fact, ${his} 乳房和睾丸因孕育孩子而变得圆鼓鼓的。`);
+					r.push(`${slave.slaveName} 在九个月后的一份研究报告中出现; ${he} has undergone some interesting changes. As expected by someone interested in ${his} 奇特的子宫， ${he} 已明显怀孕，但真正引人注目的是那巨大的 ${his} 睾丸和 ${his}巨大的圆形植入物。快速浏览文章后发现，它们并不是植入物；事实上，${his} 乳房和睾丸因孕育孩子而变得圆鼓鼓的。`);
 					for (const s of getSlaves().values()) {
 						if (s.mpreg === 1) {
 							s.trust -= 5;
@@ -1096,7 +1096,7 @@ App.Interact.sellSlave = function(slave) {
 				},
 				allowsBoomerang: false
 			}],
-			["womb filler", {
+			["子宫填充者", {
 				cost: 0.85,
 				offerDesc: `来自一家制药公司，正在寻找有生育能力的处女来测试强效生育药物。`,
 				get requirements() { return ((isFertile(slave, true) && V.seePreg !== 0) && V.seeHyperPreg === 1 && V.seeExtreme === 1 && slave.vagina === 0); },
@@ -1119,7 +1119,7 @@ App.Interact.sellSlave = function(slave) {
 						}
 						r.push(`dangling`);
 					} else {
-						r.push(`${his} torso teetering`);
+						r.push(`${his} 躯干摇摇欲坠`);
 					}
 					r.push(`可怜兮兮地趴在那团颤抖的肉体上。标题写着“新药可一次怀上七百多个孩子”。直播中，${his}的身体失去稳定并破裂，液体和孩子淹没了房间。`);
 					for (const s of getSlaves().values()) {
@@ -1137,7 +1137,7 @@ App.Interact.sellSlave = function(slave) {
 				},
 				allowsBoomerang: false
 			}],
-			["eugenics arcology", {
+			["优生学摩天大楼", {
 				cost: 1.1,
 				offerDesc: `来自另一位生态建筑所有者，他想找一个聪明漂亮的奴隶作为生育者，生出更优秀的后代。`,
 				get requirements() { return ((isFertile(slave, true) && V.seePreg !== 0) && slave.intelligence > 50) && slave.face >= 55 && slave.faceShape !== "masculine"; },
@@ -1161,7 +1161,7 @@ App.Interact.sellSlave = function(slave) {
 				},
 				allowsBoomerang: false
 			}],
-			["repopulationist arcology", {
+			["人口复兴摩天大楼", {
 				cost: 1.05,
 				offerDesc: `来自另一位专注于建立基于自身基因的未来社会的生态建筑拥有者：他寻找臀部宽大的可生育处女，认为她们会成为最好的母亲。`,
 				get requirements() { return ((isFertile(slave, true) && V.seePreg !== 0) && slave.hips > 1 && slave.vagina === 0); },
@@ -1192,7 +1192,7 @@ App.Interact.sellSlave = function(slave) {
 				},
 				allowsBoomerang: false
 			}],
-			["virgin trader", {
+			["处女商人", {
 				cost: 1.3,
 				offerDesc: `来自一名以处女受孕癖好臭名昭著的奴隶贩子：他利用工作为自己提供源源不断的处女，让她们怀孕后再转卖。`,
 				get requirements() { return ((isFertile(slave, true) && V.seePreg !== 0) && slave.vagina === 0); },
@@ -1215,7 +1215,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["abortion TV", {
+			["堕胎电视", {
 				cost: 1.05,
 				offerDesc: `来自一个以在电视直播中实施堕胎为乐的团体。`,
 				get requirements() { return (V.seePreg !== 0 && V.seeHyperPreg === 1 && V.seeExtreme === 1 && (slave.preg > slave.pregData.normalBirth / 2) && (slave.bellyPreg >= 300000)); },
@@ -1237,7 +1237,7 @@ App.Interact.sellSlave = function(slave) {
 				},
 				allowsBoomerang: false
 			}],
-			["nipple fetishist", {
+			["乳头癖", {
 				cost: 1.05,
 				offerDesc: `来自一位有特定癖好的市民：她热爱乳房，甚至享受那些乳头足够大，可以有意义地穿透她的奴隶。`,
 				get requirements() { return (slave.nipples === "huge"); },
@@ -1260,7 +1260,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["nipple fucker", {
+			["乳头玩弄者", {
 				cost: 1.1,
 				offerDesc: `来自一位有难以满足的癖好的市民：他喜欢乳头性交，但讨厌乳房无法以这种方式运作。`,
 				get requirements() { return (slave.nipples === "fuckable"); },
@@ -1268,7 +1268,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`${slave.slaveName} 的新主人也是一个露骨者和乳头爱好者，不久后，他在俱乐部里被看到，正在插入 ${slave.slaveName} 膨胀的乳房。由于乳头阴蒂本身并不自然润滑，一些主人发现刺激乳汁分泌是一种合适的替代方法；从 ${his} 被忽视的乳房上积聚的液体和同情的喷涌来看，他就是其中之一。`);
+					r.push(`${slave.slaveName} 的新主人不仅是个露骨狂，还对乳头有着扭曲的痴迷。不久后，人们在俱乐部里看到他疯狂地将阴茎插入 ${slave.slaveName} 那饱满得几乎要爆开的乳房中，每一次抽插都伴随着她乳房上渗出的乳液和呻吟。由于乳头阴蒂本身并不自然润滑，一些主人会刻意刺激乳汁分泌，以此替代正常润滑；从 ${his} 那被忽视的乳房上不断渗出的乳液，以及被主人粗暴刺激后喷涌而出的大量乳汁来看，他显然也是这种人之一。`);
 					for (const s of getSlaves().values()) {
 						if (s.fetish === "boobs") {
 							if (s.fetishKnown === 1) {
@@ -1280,12 +1280,12 @@ App.Interact.sellSlave = function(slave) {
 						}
 					}
 					if (slaveImpact === 1) {
-						r.push(`你那些爱自己可被性交的乳房的奴隶羡慕 ${him}，而 <span class="trust inc"> 相信即使你决定卖掉他们，</span> 他们也会找到一个性满足的生活，即使普通男人一次只能满足一个乳房。`);
+						r.push(`你那些沉迷于自己那对丰满、可被肆意玩弄的乳房的奴隶们嫉妒着 ${him}，而 <span class="trust inc"> 则深信，即使你决定将他们卖掉，</span> 他们也终将落入一个充满性快感的生活——哪怕普通的男人，也只能一次舔舐、吮吸、揉捏、贯穿其中的一只乳房，却无法同时满足那对丰盈、柔软、带着温热液体的完美胸膛。`);
 					}
 					return r;
 				}
 			}],
-			["anal fetishist", {
+			["肛交癖", {
 				cost: 1.05,
 				offerDesc: `来自一位享受用必要设备、意愿和肛交技巧去肛交奴隶的市民，他愿意用自己肮脏、无需用手的高潮来回报他的努力。`,
 				get requirements() { return (slave.balls > 0 && slave.skill.anal > 10 && slave.devotion > 20); },
@@ -1314,7 +1314,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["oral fetishist", {
+			["口交癖", {
 				cost: 1.05,
 				offerDesc: `来自一位阳具异常粗大的公民，他非常偏好与愿意并能成功为他深喉的伴侣口交。`,
 				get requirements() { return (slave.skill.oral > 30 && slave.devotion > 20); },
@@ -1337,7 +1337,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["pain fetishist", {
+			["疼痛癖", {
 				cost: 1.05,
 				offerDesc: `来自一位施虐狂市民，她喜欢伤害自己的奴隶，讨厌享受她虐待的受虐狂，却更青睐不会恨她的奴隶。`,
 				get requirements() { return (slave.fetish !== "masochist" && slave.devotion > 50); },
@@ -1360,7 +1360,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["sadism fetishist", {
+			["施虐癖", {
 				cost: 1.05,
 				offerDesc: `来自一位残忍的市民，她正在寻找一个威严、愚蠢的奴隶，可以训练她按命令强奸她的受害者。`,
 				get requirements() { return (slave.muscles > 30 && slave.height >= 170 && (slave.intelligence + slave.intelligenceImplant < -15)); },
@@ -1383,7 +1383,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["dom fetishist", {
+			["支配癖", {
 				cost: 1.05,
 				offerDesc: `来自一位新近致富的公民，他正在扩充家户，对聪明、受过教育且顺从、适合担任领导角色的奴隶感兴趣。`,
 				get requirements() { return (slave.devotion > 20 && (slave.intelligence + slave.intelligenceImplant > 50) && slave.intelligenceImplant >= 15); },
@@ -1406,7 +1406,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["sub fetishist", {
+			["服从癖", {
 				cost: 1.05,
 				offerDesc: `来自一位工作让她久坐桌前的市民；她百无聊赖，正寻找一名忠诚的口交奴隶来占据桌下的空间，成为她随时可用的舔阴器具。`,
 				get requirements() { return (slave.devotion > 50 && slave.skill.oral >= 100); },
@@ -1450,7 +1450,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["trainer staffing", {
+			["训练人员配置", {
 				cost: 1.1,
 				offerDesc: `来自一位当地的小型奴隶训练师，他想用${him}来帮助训练新奴隶的性技巧。`,
 				get requirements() { return (slave.skill.oral >= 100 && slave.skill.anal >= 100 && (slave.intelligence + slave.intelligenceImplant > 15)); },
@@ -1534,7 +1534,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["vampire clan", {
+			["吸血鬼家族", {
 				cost: 1.35,
 				offerDesc: `来自一个身披斗篷、对长有獠牙的苍白 ${girl} 有异常兴趣的人。`,
 				get requirements() { return (slave.teeth === "fangs" && (skinToneLevel(slave.skin) < 7)); },
@@ -1555,7 +1555,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["D virgin asspussy", {
+			["D 处女肛交", {
 				cost: 1.35,
 				offerDesc: `来自一位欣赏 ${girl} 的显要市民，这些 ${girl} 既是处女也是肛交老手。`,
 				get requirements() { return (slave.vagina === 0 && slave.anus > 1 && slave.skill.anal >= 100 && slave.physicalAge < 25); },
@@ -1587,7 +1587,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["monster movie", { // or "sex double"
+			["怪物电影", { // or "性双胞胎"
 				cost: 1.35,
 				offerDesc: `来自一家有意让${him}担任替身演员的制作工作室`,
 				get requirements() {
@@ -1636,7 +1636,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["D oral servants", {
+			["D 口交仆人", {
 				cost: 1.35,
 				offerDesc: `来自一位显赫公民，他喜欢给自己宠爱且身材丰满的奴隶配给从属的、口技娴熟且臀部漂亮的扶她女孩。`,
 				get requirements() { return (slave.dick > 0 && slave.skill.oral >= 100 && slave.height < 160 && slave.butt > 3); },
@@ -1644,7 +1644,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`${slave.slaveName} 在生态巨构周围偶尔能见到; ${he}'从不在……的陪伴之外出现 ${his} new slave superior. This is one of ${his} 新主人较为宠爱的奴隶之一。 ${He} has a huge cock, and ${slave.slaveName} 通常能看到她蹲下身子，抱着 ${his} superior's legs and keeping ${his} 嘴巴顺从地凑在那根阴茎旁。`);
+					r.push(`${slave.slaveName} 在生态巨构周围偶尔能见到; ${he}'从不在……的陪伴之外出现 ${his} 新的奴隶上级。这是其中之一 ${his} 新主人较为宠爱的奴隶之一。 ${He} has a huge cock, and ${slave.slaveName} 通常能看到她蹲下身子，抱着 ${his} 保持在上级的腿下 ${his} 嘴巴顺从地凑在那根阴茎旁。`);
 					for (const s of getSlaves().values()) {
 						if (s.fetishKnown === 1) {
 							if (s.fetish === "cumslut") {
@@ -1659,7 +1659,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["D trap lover", {
+			["D 陷阱爱好者", {
 				cost: 1.35,
 				offerDesc: `来自一位显赫市民，他更喜欢穿着得体、看起来像温顺的 ${girl} 的奴隶，并愿意将阴茎插入她们漂亮的肛门。`,
 				get requirements() { return (slave.dick > 0 && slave.devotion > 20 && slave.fetish === "buttslut" && slave.visualAge < 25 && slave.boobs < 400 && slave.weight <= 10); },
@@ -1713,7 +1713,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`${slave.slaveName}'的买家到来，似乎对 ${his} lovely feminine appearance; he verifies ${his} lactation and ${his} ability to achieve erection despite ${his} lack of visible balls.`);
+					r.push(`${slave.slaveName}'的买家到来，似乎对 ${his}迷人的女性外表；他验证 ${his}泌乳和 ${his}即使缺乏可见的睾丸也能达到勃起的 ${his}能力。`);
 					for (const s of getSlaves().values()) {
 						if (s.dick > 0) {
 							if (s.boobs > 400) {
@@ -1728,7 +1728,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["D amazon hunter", {
+			["D 亚马逊猎人", {
 				cost: 1.35,
 				offerDesc: `来自一位知名市民，他的朋友们从未停止取笑他那不可救药的浪漫态度，将他的公寓里满是亚马逊女战士的场景视为谈资。`,
 				get requirements() { return (slave.dick === 0 && slave.muscles > 30 && slave.devotion > 20 && slave.height > 180); },
@@ -1742,7 +1742,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["D shorty breeder", {
+			["D短育种者", {
 				cost: 1.35,
 				offerDesc: `来自一位显赫公民，他养着一大群身姿柔韧、肌肉发达的${girl}作为后宫，为他生儿育女。`,
 				get requirements() { return (V.seePreg !== 0 && slave.ovaries === 1 && slave.pubertyXX > 0 && slave.preg > -2 && slave.muscles > 30 && slave.weight <= 10 && slave.height < 165); },
@@ -1765,7 +1765,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["D oral servants", {
+			["D 口交仆人", {
 				cost: 1.35,
 				offerDesc: `来自一位显赫市民，她正在寻找一对新鲜、熟练的嘴唇，渴望缠绕在粗壮的阴茎上。`,
 				get requirements() { return (slave.devotion > 20 && slave.fetish === "cumslut" && slave.lips > 30 && hasAnyArms(slave) && hasAnyLegs(slave) && slave.skill.oral > 50); },
@@ -1773,7 +1773,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`${slave.slaveName} 在生态巨构周围偶尔能见到; ${he}'从不在……的陪伴之外出现 ${his} new slave superior. This is one of ${his} 新主人较为宠爱的奴隶之一。 ${He} has a huge cock, and ${slave.slaveName} 通常能看到她蹲下身子，抱着 ${his} superior's legs and keeping ${his} 嘴巴顺从地凑在那根阴茎旁。`);
+					r.push(`${slave.slaveName} 在生态巨构周围偶尔能见到; ${he}'从不在……的陪伴之外出现 ${his} 新的奴隶上级。这是其中之一 ${his} 新主人较为宠爱的奴隶之一。 ${He} has a huge cock, and ${slave.slaveName} 通常能看到她蹲下身子，抱着 ${his} 保持在上级的腿下 ${his} 嘴巴顺从地凑在那根阴茎旁。`);
 					for (const s of getSlaves().values()) {
 						if (s.fetishKnown === 1) {
 							if (s.fetish === "cumslut") {
@@ -1816,14 +1816,14 @@ App.Interact.sellSlave = function(slave) {
 				percentOdds: 60,
 				get completeSale() {
 					const r = [];
-					r.push(`${slave.slaveName}再也没有人见过。${His}买家倾向于对${him}所发生的事情保持沉默。然而，偶尔会有一些传言泄露出来，说是在凌晨三点有人吃着牛排、羊腿、甜面包和血布丁。自然地，这些低语总会<span class="trust dec">terrify</span>你的其他奴隶。`);
+					r.push(`${slave.slaveName}再也没有人见过。${His}买家倾向于对${him}对所发生的事情保持沉默。然而，偶尔会有一些传言泄露出来，说是在凌晨三点有人吃着牛排、羊腿、甜面包和血布丁。自然地，这些低语总会<span class="trust dec">terrify</span>你的其他奴隶。`);
 					for (const s of getSlaves().values()) {
 						s.trust -= 2;
 					}
 					return r;
 				}
 			}],
-			["obsessed fan", {
+			["痴迷的粉丝", {
 				cost: 2,
 				offerDesc: `来自一名执意要将${him}据为己有的狂热粉丝。`,
 				get requirements() { return (slave.porn.prestige === 1); },
@@ -1846,7 +1846,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["porn studio", {
+			["色情工作室", {
 				cost: 1.3,
 				offerDesc: `来自一家有意继续制作${his}色情作品的制片厂。`,
 				get requirements() { return (slave.porn.prestige === 3); },
@@ -1869,7 +1869,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["teaching trainer", {
+			["教学训练师", {
 				cost: 1.1,
 				offerDesc: `来自一名专门培训奴隶并转卖牟利的奴隶训练师。`,
 				get requirements() { return (!FutureSocieties.isActive('FSDegradationist') && slave.intelligenceImplant < 15); },
@@ -1890,7 +1890,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["implanting trainer", {
+			["植入训练师", {
 				cost: 1.1,
 				offerDesc: `来自一名奴隶训练师，专门在转售前给奴隶植入植入物。`,
 				get requirements() { return (!FutureSocieties.isActive('FSBodyPurist') && slave.boobsImplant === 0); },
@@ -1911,7 +1911,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["purifying trainer", {
+			["净化训练师", {
 				cost: 1.1,
 				offerDesc: `来自一名奴隶训练师，专门修复因过度植入而遭手术毁坏的奴隶。`,
 				get requirements() { return (!FutureSocieties.isActive('FSTransformationFetishist') && slave.boobsImplant > 0); },
@@ -1932,7 +1932,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["slimming trainer", {
+			["瘦身训练师", {
 				cost: 1.1,
 				offerDesc: `来自一位专门为肥胖奴隶减肥的训练师，迎合喜欢苗条${girl}的买家。`,
 				get requirements() { return (!FutureSocieties.isActive('FSAssetExpansionist') && slave.boobs > 600 && slave.butt > 3 && slave.weight > 10); },
@@ -1953,7 +1953,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["broadening trainer", {
+			["增宽训练师", {
 				cost: 1.1,
 				offerDesc: `来自一位专门改善资产令人失望的奴隶的奴隶训练师；他们更倾向于药物手段，但如有必要也不排斥手术干预。`,
 				get requirements() { return (!FutureSocieties.isActive('FSSlimnessEnthusiast') && slave.boobs < 600 && slave.butt < 3 && slave.weight < -10); },
@@ -1974,7 +1974,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["cow trainer", {
+			["养牛训练师", {
 				cost: 1.1,
 				offerDesc: `来自一位专门训练 ${womenU} 以成为奶牛的奴隶训练师，通过使用激进的荷尔蒙和药物治疗来使她们的乳房膨胀。`,
 				get requirements() { return (slave.boobs > 1000 && slave.boobsImplant === 0 && slave.lactation === 0); },
@@ -1990,12 +1990,12 @@ App.Interact.sellSlave = function(slave) {
 						}
 					}
 					if (slaveImpact === 1) {
-						r.push(`即使是你那些通常喜欢乳房扩张的奴隶，也会被<span class="trust dec">感到厌恶和害怕</span>，担心如果被卖给同一家公司，他们会被当作制药混合机来对待。只有你的奶牛对泌乳已经习以为常，几乎不受影响。`);
+						r.push(`即使是你那些通常喜欢乳房扩张的奴隶，也会被<span class="trust dec">彻底恶心和恐惧</span>，害怕一旦被卖给同一家公司，他们的乳房会被撕裂、抽吸、灌入各种药剂，成为制药厂的活体混合机，连骨头都要被碾碎提取成分。只有你的奶牛早已被驯化到极致，它们的乳房被反复抽干、灌满激素，甚至连乳头都被削去，早已麻木到对任何折磨都无动于衷。`);
 					}
 					return r;
 				}
 			}],
-			["clipping trainer", {
+			["修剪训练师", {
 				cost: 1.1,
 				offerDesc: `来自一名专门将不完美的半男性女性化的奴隶训练师；睾丸切除始终是他们的第一步。`,
 				get requirements() { return (!FutureSocieties.isActive('FSGenderFundamentalist') && slave.balls > 0 && slave.boobs < 500); },
@@ -2016,7 +2016,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["reassignment trainer", {
+			["再分配训练师", {
 				cost: 1.1,
 				offerDesc: `来自一名奴隶训练师，专门将达不到该理想标准但仍有潜力的原料培养成合格的奴隶女性。`,
 				get requirements() { return (!FutureSocieties.isActive('FSGenderRadicalist') && slave.dick > 0 && cost > 10000); },
@@ -2037,7 +2037,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["pastoralist arcology", {
+			["牧民生态穹顶", {
 				cost: 1.25,
 				offerDesc: `来自一位致力于自给自足式奴隶畜牧业的生态建筑同行主。他对${his}的产奶量惊叹不已。`,
 				get requirements() { return (slave.boobs - slave.boobsImplant > 2000 && slave.lactation > 1); },
@@ -2060,7 +2060,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["egyptian revivalist arcology", {
+			["埃及复兴主义生态穹顶", {
 				cost: 1.25,
 				offerDesc: `来自另一位正在建造古埃及仿造建筑的生态建筑所有者。他正想购买聪明且有教养、愿意传授技能的奴隶。`,
 				get requirements() { return (slave.devotion > 50 && (slave.intelligence + slave.intelligenceImplant > 50) && slave.intelligenceImplant >= 30); },
@@ -2081,7 +2081,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["aztec revivalist arcology", {
+			["阿兹特克复兴主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自另一位正在复刻大阿兹特克帝国的生态建筑拥有者。他正寻求自愿、强壮且随时能战斗的奴隶，以壮大他的帝国。`,
 				get requirements() { return (slave.skill.combat > 60 && slave.health.condition > 40 && slave.muscles > 25); },
@@ -2102,7 +2102,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["roman revivalist arcology", {
+			["罗马复兴主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位正在建造古典罗马仿制品的生态建筑所有者。他正在市场上寻找具有基本战斗技能的奴隶，以参加现代角斗比赛。`,
 				get requirements() { return (slave.skill.combat > 60 && slave.health.condition > 40 && slave.muscles > 5); },
@@ -2123,7 +2123,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["neoimperialist arcology", {
+			["新帝国主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位自封为新贵族的生态建筑拥有者，他正在寻找健康、聪慧且体格健壮的奴隶，以建立一座配得上真正国王的显赫后宫。`,
 				get requirements() { return (slave.health.condition > 40 && (slave.intelligence + slave.intelligenceImplant > 20) && slave.muscles > 5); },
@@ -2144,7 +2144,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["chattel religionist arcology", {
+			["人畜宗教主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位有着有趣宗教信仰的同僚生态建筑所有者，他的信仰要求必须向公众提供美丽的奴隶。由于${slave.slaveName}漂亮且没有被过度使用，他认为有责任买下${him}，并让${him}成为圣妓。`,
 				get requirements() { return (slave.face > 10 && slave.counter.anal < 100); },
@@ -2165,7 +2165,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["physical idealist arcology", {
+			["身体理想主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位热衷于肌肉女性的生态建筑同行业主。他似乎觉得 ${slave.slaveName} 尚未达到 ${his} 的真正潜力，并想亲自尝试改善 ${his} 的体格。`,
 				get requirements() { return (slave.muscles > 5 && slave.muscles <= 95 && slave.health.condition > 60); },
@@ -2188,7 +2188,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["hedonistic decadence arcology", {
+			["享乐主义奢靡弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位钟爱丰满女士的生态城同行。他似乎觉得${slave.slaveName}还能承受相当多的体重，并想亲自试着把${him}喂胖。`,
 				get requirements() { return (slave.weight > 30 && slave.weight <= 95 && slave.health.condition > 60); },
@@ -2209,7 +2209,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["stuffer chef", {
+			["填充厨师", {
 				cost: 1.1,
 				offerDesc: `来自一位不只喜欢往火鸡里填馅的厨师。`,
 				get requirements() { return (FutureSocieties.isActive('FSSlimnessEnthusiast') && slave.weight < 10 && slave.muscles < 10 && slave.belly === 0 && slave.preg < 1); },
@@ -2217,7 +2217,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`${slave.slaveName}'s new owner is quite fond of his work and typically sends out photos of his progress. This is no exception; 你欣赏到一系列画面，其中有 ${slave.slaveName} being force-fed until ${his} stomach bulges. Day after day, you watch ${him} handle more and more food until ${his} belly is big enough to fill ${his} lap even when empty.`);
+					r.push(`${slave.slaveName}'s new owner is quite fond of his work and typically sends out photos of his progress. This is no exception; 你欣赏到一系列画面，其中有 ${slave.slaveName} 被强行灌入直到 ${his} 肚子鼓胀起来。一天又一天，你看着 ${him}处理越来越多的食物直到${his} 肚子足够大，可以填满 ${his}即使为空也进行一次拉普。`);
 					for (const s of getSlaves().values()) {
 						if (s.weight < 10) {
 							s.trust -= 2;
@@ -2230,7 +2230,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["transformation fetishist arcology", {
+			["转变癖好主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位热爱隆胸的其他弧形城市所有者。由于天然的大乳房可以支撑更大的植入物，他似乎觉得${slave.slaveName}有潜力被植入到真正巨大的尺寸，而不会造成太多的拉伸。`,
 				get requirements() { return (slave.boobs > 1000 && slave.boobsImplant === 0); },
@@ -2251,7 +2251,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["asset expansionist arcology", {
+			["资产扩张主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自另一位从不缺乏远大梦想的生态建筑拥有者。他对${him}感兴趣主要是看中成长潜力，因为${his}的资本在如此年轻时就已经如此可观。`,
 				get requirements() { return (slave.boobs > 800 && slave.boobsImplant === 0 && slave.physicalAge < 25); },
@@ -2273,7 +2273,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["slimness enthusiast arcology", {
+			["苗条爱好者弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位品味简单的生态建筑同行主。他喜欢年轻、苗条、相当单纯的奴隶。`,
 				get requirements() { return (slave.boobs < 500 && slave.butt < 3 && slave.physicalAge < 25 && slave.anus < 2); },
@@ -2294,7 +2294,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["body purist arcology", {
+			["身体纯粹主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自另一位对植入物怀有传教士般狂热的仇恨的生态建筑所有者。他买下满是硅胶的奴隶，移除她们的植入物，重新调教，并在财力允许时转卖。`,
 				get requirements() { return (slave.boobsImplant > 0 && slave.buttImplant > 0 && slave.lipsImplant > 0); },
@@ -2317,7 +2317,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["degradationist arcology", {
+			["退化主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位经营着令人恐惧的羞辱性社会的生态建筑所有者。他偏爱此前被善待过的奴隶；这会让她们的尖叫带有某种特别真实感。`,
 				get requirements() { return (slave.trust > 20); },
@@ -2338,7 +2338,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["paternalist arcology", {
+			["父权主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自另一位生态建筑所有者，他几乎带着救世主般的使命感去教育和改善奴隶，不过有些虚伪的是，他更愿意从相当顺从的 ${girl} 开始，这通常意味着那些已经被别人驯服的奴隶。`,
 				get requirements() { return (slave.intelligenceImplant < 5 && slave.devotion > 20 && slave.fetish !== Fetish.MINDBROKEN); },
@@ -2361,7 +2361,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["gender fundamentalist arcology", {
+			["性别原教旨主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自另一位弧形城市的所有者，他喜欢愿意、简单、胸部丰满、臀部丰满的年轻女士。他是一个简单的人。`,
 				get requirements() { return (slave.dick === 0 && slave.boobs > 800 && slave.butt > 3 && slave.devotion > 20 && (slave.intelligence + slave.intelligenceImplant < -15)); },
@@ -2382,7 +2382,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["gender radicalist arcology", {
+			["性别激进主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自另一位对女性化过程有着臭名昭著的恋物癖的生态建筑拥有者。他偏爱未经雕琢的璞玉，因为打磨过程实在太有趣了。`,
 				get requirements() { return (slave.dick > 0 && slave.face < -10 && slave.boobs < 400); },
@@ -2405,7 +2405,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["supremacist arcology", {
+			["至上主义弧ology", {
 				cost: 1.25,
 				offerDesc: `来自一位同为人造生态城所有者的同行，他坚信${slave.race}人不应该成为奴隶。他竭尽所能投入资源来解放此类${girl}，尤其关注那些受压迫的人。`,
 				get requirements() { return (slave.race !== "mixed race" && slave.devotion <= 20 && slave.trust < 20); },
@@ -2426,7 +2426,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["subjugationist arcology", {
+			["压迫主义摩天大楼", {
 				cost: 1.25,
 				offerDesc: `来自另一位生态建筑所有者，他正致力于一个培育天生无条件服从的${slave.race}人种的项目。他显然认为${him}是这个项目的好苗子。`,
 				get requirements() { return (V.seePreg !== 0 && slave.race !== "mixed race" && (slave.intelligence + slave.intelligenceImplant < -50) && slave.ovaries === 1); },
@@ -2447,7 +2447,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["cheap brothel", {
+			["廉价妓院", {
 				cost: 1.1,
 				offerDesc: `来自一家廉价妓院连锁，在生态建筑较低层经营特许加盟店。`,
 				get requirements() { return (!FutureSocieties.isActive('FSPaternalist') && cost < 10000); },
@@ -2468,7 +2468,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["factory farm", {
+			["工厂农场", {
 				cost: 1.1,
 				offerDesc: `来自一家以榨干奴工身体每一分价值而臭名昭著的工厂化农场。`,
 				get requirements() { return (!FutureSocieties.isActive('FSPaternalist') && cost < 20000 && slave.boobsImplant === 0); },
@@ -2476,7 +2476,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`${slave.slaveName} 再也没有在公众面前出现过，但 ${his} 的结局显而易见：${he} 被锁链绑在某个 cavernous 工厂农场的挤奶架上，牛奶正从 ${his} 的身体中流出`);
+					r.push(`${slave.slaveName} 再也没有在公众面前出现过，但 ${his} 的结局显而易见：${he} 被锁链绑在某个 空洞的 工厂农场的挤奶架上，牛奶正从 ${his} 的身体中流出`);
 					if (slave.balls > 0) {
 						r.push(`胸部和一个电击刺激器放在${his}的臀部，强迫${him}射精`);
 					} else if (slave.ovaries > 0) {
@@ -2517,7 +2517,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["volume breeder", {
+			["批量繁殖者", {
 				cost: 1.1,
 				offerDesc: `来自一个高产的繁殖计划，对 ${him} 主要感兴趣的是 ${his} 健康、功能性的子宫。`,
 				get requirements() { return (V.seePreg !== 0 && FutureSocieties.isActive('FSPaternalist') && cost < 10000 && slave.health.condition > 40 && slave.ovaries === 1 && isFertile(slave, true)); },
@@ -2538,7 +2538,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["nice brothel", {
+			["高档妓院", {
 				cost: 1.1,
 				offerDesc: `来自一群在长廊外经营着一家漂亮妓院的合伙人。`,
 				get requirements() { return (!FutureSocieties.isActive('FSDegradationist') && cost > 20000); },
@@ -2559,7 +2559,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["free range", {
+			["自由放养", {
 				cost: 0.8,
 				offerDesc: `来自一家散养农场，该农场通过大力营销其无残忍产品来支付高品质牲畜护理的高昂成本。`,
 				get requirements() { return (!FutureSocieties.isActive('FSDegradationist') && cost < 50000 && slave.boobsImplant === 0 && slave.health.condition > 40); },
@@ -2580,7 +2580,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["milk aficionado", {
+			["乳制品爱好者", {
 				cost: 1.4,
 				offerDesc: `来自一位富有的牛奶爱好者，他想把 ${him} 加入自己的奶牛场。`,
 				get requirements() { return (slave.milkFlavor !== "none" && slave.boobsImplant === 0 && slave.health.condition > 40); },
@@ -2629,7 +2629,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["tentacle bred", {
+			["触手繁殖", {
 				cost: 1.35, // but cheap slaves only
 				offerDesc: `来自一位色情片导演，他对一个便宜且装有腹部植入物的奴隶感兴趣，想用于拍摄虐杀片。`,
 				get requirements() { return (V.seeExtreme === 1 && cost < 5000 && slave.vagina > -1 && slave.bellyImplant > -1); },
@@ -2637,7 +2637,7 @@ App.Interact.sellSlave = function(slave) {
 				get completeSale() {
 					const r = [];
 					let slaveImpact;
-					r.push(`Sometime later, a snuff film starring ${slave.slaveName} as a heroine captured, raped, and fatally bred by tentacles is released. It receives rave reviews for the scene involving ${slave.slaveName}, depicting ${his} aphrodisiac-filled body being penetrated in all ${his} holes by tentacles. Their thrusting into ${him} 不断增加，直到大团精液的凸起穿过那些填满 ${his} stretched cunt, visibly bloating ${his} 腹部。 ${He} then collapses to the ground, ${his} 肿胀的腹部随着体内孕育的触手幼体迅速膨胀 ${him}. 当它们顶着紧绷的壁面凸起时 ${his} implant-filled middle; ${he} lets out a final moan as ${his} belly ruptures, releasing ${his} "spawn" 去追猎其他女英雄。`);
+					r.push(`稍后，一部以 ${slave.slaveName} 为主角的色情影片上映，影片中她被章鱼捕获、强奸并致命地繁殖。影片因涉及 ${slave.slaveName} 的场景获得一致好评，描绘了 ${his} 被充满春药的躯体通过所有 ${his} 孔洞被章鱼贯穿的场景。章鱼插入 ${him} 不断增加，直到大团精液的凸起穿过那些填满 ${his} 被拉伸的阴道，明显膨胀 ${his} 腹部。 ${He} 然后倒在地上， ${his} 肿胀的腹部随着体内孕育的触手幼体迅速膨胀 ${him}. 当它们顶着紧绷的壁面凸起时 ${his} 植入物填充的中部；${he} 发出最后的呻吟，${his} 腹部破裂，释放出 ${his} "spawn" 去追猎其他女英雄。`);
 					for (const s of getSlaves().values()) {
 						if (canSee(s)) {
 							if (s.intelligence + s.intelligenceImplant < -15) {
@@ -2653,19 +2653,19 @@ App.Interact.sellSlave = function(slave) {
 				},
 				allowsBoomerang: false
 			}],
-			["reputable trader", {
+			["声誉良好的商人", {
 				cost: 0.9,
 				offerDesc: `来自一名信誉良好的奴隶贩子，他很可能会把 ${him} 运出生态建筑。`,
 				get requirements() { return true; }, // yep, no gate for this one!
 				percentOdds: 30,
 			}],
-			["mindbreak trader", {
+			["精神崩溃商人", {
 				cost: 0.9,
 				offerDesc: `来自一名奴隶贩子，他买下大量被摧垮心智的${girl}。其目的不明，而且她们再也没有出现过。`,
 				get requirements() { return (slave.fetish === Fetish.MINDBROKEN); },
 				percentOdds: 20,
 			}],
-			["concert hall", {
+			["音乐会大厅", {
 				cost: 1.3,
 				offerDesc: `来自一个音乐会场馆，他们想要一个性奴隶来让舞台工作人员满意，但又不想担心任何可能的听力受损。`,
 				get requirements() { return (slave.hears === -2); },
@@ -2686,7 +2686,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["etiquette coach", {
+			["礼仪教练", {
 				cost: 1.4,
 				offerDesc: `来自一名奴隶训练师，专门教导低等奴隶适当的举止和礼仪。`,
 				get requirements() { return (slave.sexualFlaw === "crude"); },
@@ -2707,7 +2707,7 @@ App.Interact.sellSlave = function(slave) {
 					return r;
 				}
 			}],
-			["sniper spotter", {
+			["狙击手观察员", {
 				cost: 1.45,
 				offerDesc: `来自一名雇佣兵狙击手，他正在寻找一名小个子奴隶来充当观察员。`,
 				get requirements() { return (hasBothEyes(slave) && canSeePerfectly(slave) && isSlim(slave)); },
@@ -2738,15 +2738,15 @@ App.Interact.sellSlave = function(slave) {
 			/** @type {Record<string, function(App.Entity.SlaveState): number>} */
 			const peacekeepersTasteEval = {
 				"连着女孩们的腹部": s => Math.clamp((s.belly-10000) / 180000, 0, 1.5),
-				"lusty futanari": s => boolToNum(s.balls > 0 && s.scrotum > 0 && s.dick > 0 && s.vagina > -1 && s.devotion > 0) * Math.clamp((s.energy + s.devotion) / 150, 0, 1.2),
-				"cum addicts": s => (boolToNum(s.fetish === "cumslut") * s.fetishStrength / 120) + 0.5 * boolToNum(s.sexualFlaw === "cum addict"),
-				"flesh balloons": s => Math.clamp((s.belly-10000) / 10000, 0, 1.2) * Math.clamp(s.butt / 9, 0, 1.2),
-				"big-breasted cows": s => boolToNum(s.lactation >= 1) * Math.clamp((s.boobs - 1200) / 1000, 0, 1.4),
-				"fertile virgins": s => boolToNum(s.vagina >= 0 && s.vagina <= 1) * ((s.vagina === 0 ? 0.6 : 0) + (isFertile(s, true) ? 0.6 : 0) + (s.anus === 0 ? 0.15 : 0) - 0.2),
-				"baby obsessed breeders": s => (boolToNum(s.fetish === "pregnancy") * s.fetishStrength / 120) + 0.5 * boolToNum(s.sexualFlaw === "breeder"),
-				"lusty preggos": s => boolToNum(s.devotion > 0) * boolToNum(s.preg > s.pregData.normalBirth / 4) * Math.clamp((s.energy + s.devotion) / 150, 0, 1.2),
-				"oppai loli": s => boolToNum(s.physicalAge < 15) * Math.clamp((15-s.visualAge) / 3, 0, 1) * Math.clamp((s.boobs - 1000) / 1000, 0, 1.4),
-				"horny MILFs": s => boolToNum(s.physicalAge > 32 && s.devotion > 0) * Math.clamp((s.visualAge - 32) / 5, 0, 1) * Math.clamp((s.energy + s.devotion) / 150, 0, 1.2),
+				"欲望双性人": s => boolToNum(s.balls > 0 && s.scrotum > 0 && s.dick > 0 && s.vagina > -1 && s.devotion > 0) * Math.clamp((s.energy + s.devotion) / 150, 0, 1.2),
+				"精液成瘾者": s => (boolToNum(s.fetish === "cumslut") * s.fetishStrength / 120) + 0.5 * boolToNum(s.sexualFlaw === "cum addict"),
+				"肉球": s => Math.clamp((s.belly-10000) / 10000, 0, 1.2) * Math.clamp(s.butt / 9, 0, 1.2),
+				"丰满的奶牛": s => boolToNum(s.lactation >= 1) * Math.clamp((s.boobs - 1200) / 1000, 0, 1.4),
+				"多产的处女": s => boolToNum(s.vagina >= 0 && s.vagina <= 1) * ((s.vagina === 0 ? 0.6 : 0) + (isFertile(s, true) ? 0.6 : 0) + (s.anus === 0 ? 0.15 : 0) - 0.2),
+				"痴迷婴儿的繁殖者": s => (boolToNum(s.fetish === "pregnancy") * s.fetishStrength / 120) + 0.5 * boolToNum(s.sexualFlaw === "breeder"),
+				"充满欲望的孕妇": s => boolToNum(s.devotion > 0) * boolToNum(s.preg > s.pregData.normalBirth / 4) * Math.clamp((s.energy + s.devotion) / 150, 0, 1.2),
+				"胸部丰满的萝莉": s => boolToNum(s.physicalAge < 15) * Math.clamp((15-s.visualAge) / 3, 0, 1) * Math.clamp((s.boobs - 1000) / 1000, 0, 1.4),
+				"性感的 MILF": s => boolToNum(s.physicalAge > 32 && s.devotion > 0) * Math.clamp((s.visualAge - 32) / 5, 0, 1) * Math.clamp((s.energy + s.devotion) / 150, 0, 1.2),
 				"美丽的年轻性奴隶": s => boolToNum(s.physicalAge < 28) * Math.clamp((28-s.visualAge) / 5, 0, 1) * Math.clamp(s.face / 80, 0, 1.2) * Math.clamp(Beauty(s) / 150, 0, 1.2),
 			};
 			const costMult = (V.peacekeepers.attitude < 100 ? 0.8 : 1.1) * (V.peacekeepers.tastes === "" ? 0.9 : Math.clamp(0.2 + peacekeepersTasteEval[V.peacekeepers.tastes](slave), 0.9, 1.4));
@@ -2806,51 +2806,51 @@ App.Interact.sellSlave = function(slave) {
 								if (slave.devotion > 20) {
 									r.push(`smiling`);
 								} else if (!hasAnyLimbs(slave)) {
-									r.push(`lying helplessly`);
+									r.push(`无助地躺着`);
 									if (!canSee(slave)) {
-										r.push(`unable to see what's going around ${him}`);
+										r.push(`无法看清 ${him} 周围发生的事`);
 									}
 								} else {
-									r.push(`tied to a table`);
+									r.push(`绑在桌子上`);
 								}
-								r.push(`as ${his} ${bellyAdjective(slave)} belly is used as the center of a large bukkake party. You can just barely make out the figure of someone taking ${him} from behind beyond ${his} immensity.`);
+								r.push(`只见 ${his} ${bellyAdjective(slave)} 的肚子被用作大型颜射派对的中心。你只能勉强辨认出在 ${his} 的庞大身躯之外，有人正从后面享用 ${him} 的身影。`);
 								break;
 							case "lusty futanari":
-								r.push(`with dicks in ${his} mouth, pussy, and ass. ${He}'全身覆满精液，而且有很多是 ${hers}.`);
+								r.push(`带着阴茎在 ${his} 嘴、阴蒂和肛门。 ${He}'全身覆满精液，而且有很多是 ${hers}.`);
 								break;
 							case "cum addicts":
 								r.push(`on`);
 								if (hasBothLegs(slave)) {
-									r.push(`${his} knees,`);
+									r.push(`${his} 膝盖，`);
 								} else {
-									r.push(`the ground,`);
+									r.push(`在地面，`);
 								}
 								r.push(`sucking dick. That's where ${he}'当然是在家，而那个男人一${he}'s blowing cums down ${his} 喉咙，然后退开，另一人立刻接替了他。 ${slave.slaveName} 毫不犹豫地继续大口吞含着阴茎。`);
 								break;
 							case "big-breasted cows":
 								if (!canStand(slave)) {
-									r.push(`lying helplessly`);
+									r.push(`无助地躺着`);
 								} else if (slave.devotion > 20) {
-									r.push(`standing obediently`);
+									r.push(`顺从地站着`);
 								} else {
-									r.push(`restrained on all fours`);
+									r.push(`被束缚着四肢着地`);
 								}
-								r.push(`在他们后方设施的一间慰安站里，一大群肌肉发达的男人和女人轮流直接吮吸 ${his} nipples as a break from using the other whores. Someone's fucking ${him} from behind.`);
+								r.push(`在他们后方设施的一间慰安站里，一大群肌肉发达的男人和女人轮流直接吮吸 ${his} 乳头作为从使用其他妓女中休息一下。有人正在 fucking ${him}从背后。`);
 								break;
 							case "flesh balloons":
 								if (!canStand(slave)) {
-									r.push(`lying helplessly`);
+									r.push(`无助地躺着`);
 								} else if (slave.devotion > 20) {
-									r.push(`standing obediently`);
+									r.push(`顺从地站着`);
 								} else {
-									r.push(`restrained on all fours`);
+									r.push(`被束缚着四肢着地`);
 								}
-								r.push(`在他们后方设施的一间慰安站里，一大群肌肉发达的男人乳交 ${his} 近乎无穷的乳沟，另一小群人则用 ${his} gigantic asscheeks.`);
+								r.push(`在他们后方设施的一间慰安站里，一大群肌肉发达的男人乳交 ${his} 近乎无穷的乳沟，另一小群人则用 ${his}巨大的屁股.`);
 								break;
 							case "horny MILFs":
 								r.push(`在一个年轻男子身上充满活力地上下起伏，同时`);
 								if (random(1, 2) === 1) {
-									r.push(`a muscular young woman standing over ${him} rides ${his} 脸上。`);
+									r.push(`一个肌肉发达的年轻女子站在 ${him} 乘坐 ${his} 脸上。`);
 								} else {
 									r.push(`another one is fucking ${his} 脸上。`);
 								}
@@ -2864,100 +2864,100 @@ App.Interact.sellSlave = function(slave) {
 								break;
 							case "oppai loli":
 								if (hasBothLegs(slave)) {
-									r.push(`kneeling over a soldier, `);
+									r.push(`跪在一个士兵上方， `);
 								} else {
-									r.push(`lying in a soldier's bed, `);
+									r.push(`躺在士兵的床上， `);
 								}
 								if (slave.devotion < 0) {
-									r.push(`tears streaming down ${his} ${(slave.face >= 40)?'cute ':''}face,`);
+									r.push(`泪水顺着 ${his} ${(slave.face >= 40)?'cute ':''} 的脸流下，`);
 								}
-								r.push(`putting ${his} 比例上巨大的乳房可供把玩。`);
+								r.push(`放置 ${his} 比例上巨大的乳房可供把玩。`);
 								break;
 							case "beautiful young sex slaves":
 								if (slave.devotion > 20) {
-									r.push(`striking a come-hither pose for`);
+									r.push(`摆出勾人的姿势，对着`);
 								} else if (!hasAnyLimbs(slave)) {
-									r.push(`lying helplessly, surrounded by`);
+									r.push(`无助地躺着，被`);
 								} else {
-									r.push(`tied to a table, surrounded by`);
+									r.push(`被绑在桌上，被`);
 								}
 								r.push(`一大群欢呼的士兵。`);
 								break;
 							case "fertile virgins":
 								if (slave.devotion > 20) {
-									r.push(`happily taking it vaginally while teasing `);
+									r.push(`一边开心地经阴道接纳，一边挑逗 `);
 								} else if (!hasAnyLimbs(slave)) {
-									r.push(`lying helplessly, surrounded by`);
+									r.push(`无助地躺着，被`);
 								} else {
-									r.push(`tied to a table, surrounded by`);
+									r.push(`被绑在桌上，被`);
 								}
-								r.push(`越来越多渴望内射的人群 ${his} still tight pussy.`);
+								r.push(`越来越多渴望内射的人群 ${his}仍然紧绷的阴道。`);
 								break;
 							case "baby obsessed breeders":
-								r.push(`on ${his} back, getting fucked while teasing ${his} growing baby bump. That's where ${he}'s在家，当然了，那个男人一 ${he}'s taking cums in ${his}`);
+								r.push(`on ${his} 返回，一边调戏一边被fuck ${his} 肚子渐渐隆起。这就是 ${he}'s在家，当然了，那个男人一 ${he}'s taking cums in ${his}`);
 								if (slave.mpreg > 0) {
 									r.push(`asspussy`);
 								} else {
 									r.push(`pussy`);
 								}
-								r.push(`然后走开，另一个立刻取代了他。 ${slave.slaveName} keeps`);
+								r.push(`然后走开，另一个立刻取代了他。 ${slave.slaveName}保留`);
 								if (hasBothLegs(slave)) {
-									r.push(`spreading ${his} legs`);
+									r.push(`张开 ${his} 的双腿`);
 								} else {
-									r.push(`presenting ${himself}`);
+									r.push(`展示 ${himself}`);
 								}
-								r.push(`without hesitation.`);
+								r.push(`毫不犹豫地。`);
 								break;
 							case "lusty preggos":
-								r.push(`热切地在一名年轻男子身上弹动，而一名肌肉发达的年轻女子站在上方 ${him} rides ${his} 脸上。`);
+								r.push(`热切地在一名年轻男子身上弹动，而一名肌肉发达的年轻女子站在上方 ${him} 乘坐 ${his} 脸上。`);
 								if (hasAnyArms(slave)) {
-									r.push(`${He}'s got dicks in`);
+									r.push(`${He} 的阴茎在`);
 									if (!hasBothArms(slave)) {
-										r.push(`${his} hand,`);
+										r.push(`${his}手，`);
 									} else {
-										r.push(`both of ${his} hands,`);
+										r.push(`双手被${his}束缚，`);
 									}
-									r.push(`并热切地抚摸着它们，鼓励它们的主人射在 ${his} rounded middle.`);
+									r.push(`并热切地抚摸着它们，鼓励它们的主人射在 ${his}圆润的中部。`);
 								}
 								break;
 							default: // placeholder if no description for taste
-								r.push(`being fucked by soldiers.`);
+								r.push(`被士兵虐待。`);
 						}
 						// Note
 						if (tastesChanged) { // changed tastes
-							r.push(`There'附着一张便条，多余地写着${he}'s very popular. General ${V.peacekeepers.generalName}'s buyer is going to be <span class="pink">looking for more ${V.peacekeepers.tastes}</span> in the future.`);
+							r.push(`附着一张便条，多余地写着${he}'非常受欢迎。将军 ${V.peacekeepers.generalName}'的买家将会<span class="pink">寻找更多 ${V.peacekeepers.tastes}</span>在未来。`);
 						} else if (tasteRating >= 1) { // really liked for current tastes
 							r.push(`${He}'成了最受瞩目的焦点，因为维和人员偏爱 ${V.peacekeepers.tastes}.`);
 						} else { // is sufficient for current tastes
-							r.push(`将军 ${V.peacekeepers.generalName}'s men prefer ${V.peacekeepers.tastes}. ${slave.slaveName} 也行，但他们似乎找不到 ${him} particularly impressive.`);
+							r.push(`将军 ${V.peacekeepers.generalName}'的士兵更喜欢 ${V.peacekeepers.tastes}. ${slave.slaveName} 也行，但他们似乎找不到 ${him}尤其令人印象深刻。`);
 						}
 					} else { // Generic raped by soldiers photo
 						if (slave.devotion < -20 && V.peacekeepers.attitude > 70) { // abused if resistant and peacekeepers sufficiently indoctrinated into slaveowning
 							if (!hasAnyLimbs(slave)) {
-								r.push(`lying helplessly`);
+								r.push(`无助地躺着`);
 							} else {
-								r.push(`lying bound and gagged`);
+								r.push(`被绑住并堵住嘴`);
 							}
-							r.push(`在营房床上，浑身是鞭痕和烧伤 ${his} body. They clearly had a great time breaking ${him} down.`);
+							r.push(`在营房床上，浑身是鞭痕和烧伤 ${his} body. They clearly had a great time breaking ${him}向下。`);
 						} else { // just used
 							if (!canWalk(slave)) {
-								r.push(`lying helplessly inside`);
+								r.push(`无助地躺在里面`);
 							} else if (slave.devotion > 20) {
 								if (slave.energy > 80) {
 									r.push(`eagerly`);
 								} else {
 									r.push(`willingly`);
 								}
-								r.push(`offering ${himself} outside`);
+								r.push(`在外部提供${himself}`);
 							} else {
-								r.push(`restrained for use inside`);
+								r.push(`为内部使用而被束缚`);
 							}
-							r.push(`他们一处后方设施里的慰安所，以及一张写着如下内容的便条： ${he}'s satisfactory. ${He}'s 足够但不够出色，难以产生重大影响。`);
+							r.push(`他们一处后方设施里的慰安所，以及一张写着如下内容的便条： ${he}'的满意。 ${He}'s 足够但不够出色，难以产生重大影响。`);
 						}
 					}
 					const attitudeChange = Math.clamp(tasteRating * Math.ceil(cost / 15000), 2, 15) + (tastesChanged ? 5 : 0);
 					if (V.debugMode) {
-						r.push(`<br>Attitude: ${V.peacekeepers.attitude} + ${attitudeChange}<br>`);
+						r.push(`<br>态度: ${V.peacekeepers.attitude} + ${attitudeChange}<br>`);
 					}
 					if (V.peacekeepers.attitude < 100) {
 						V.peacekeepers.attitude += attitudeChange;
@@ -2965,18 +2965,18 @@ App.Interact.sellSlave = function(slave) {
 						if (V.peacekeepers.attitude < 100) {
 							r.push(`${His} presence will influence General ${V.peacekeepers.generalName}'的军队赞成与自由城建立更紧密的关系; 身处一个由生态建筑培养的性奴隶体内，旧世界的道德习俗难以维持。`);
 						} else {
-							r.push(`随着 ${slave.slaveName} 被收进了他们的性奴圈里，将军 ${V.peacekeepers.generalName}'他的部队将完全接受与蓄奴的自由城市结盟的想法，而将军也不必再维持哪怕表面上的推诿。<span class="yellow">将军 ${V.peacekeepers.generalName}'的小帝国现在实际上已是附庸国，臣属于 ${V.arcologies[0].name}.</span>`);
+							r.push(`随着 ${slave.slaveName} 被收进了他们的性奴圈里，将军 ${V.peacekeepers.generalName}他的部队将完全接受与蓄奴的自由城市结盟的想法，而将军也不必再维持哪怕表面上的推诿。<span class="yellow">将军${V.peacekeepers.generalName}'的小帝国现在实际上已是附庸国，臣属于 ${V.arcologies[0].name} 喝。</span>`);
 						}
 					} else { // maxed out attitude
 						r.push(`将军 ${V.peacekeepers.generalName}'的小帝国继续是……的可靠附庸国 ${V.arcologies[0].name}.`);
 						if (tasteRating >= 1 && attitudeChange >= 10 && !tastesChanged) {
 							let peacekeepersRepWeek = V.lastWeeksRepIncome.peacekeepers;
 							if (peacekeepersRepWeek < 1000) {
-								r.push(`提供能如此完美迎合他们口味的昂贵奴隶 <span class="reputation inc">slightly increases your reputation</span> as a slaver.`);
+								r.push(`提供能如此完美迎合他们口味的昂贵奴隶 <span class="reputation inc">略微提升你的声誉</span> 作为奴隶贩子。`);
 								repX(Math.min(attitudeChange*20, 1000-peacekeepersRepWeek), "peacekeepers"); // + 200-300 rep. max 1000 per week
 							}
 							if (V.lastWeeksRepIncome.peacekeepers >= 1000) {
-								r.push(`The peacekeepers are extremely satisfied with the slaves you sold them, you can't gain any more reputation from selling more this week.`);
+								r.push(`维和人员对你卖给他们的奴隶极为满意，本周你再出售更多奴隶也无法获得更多声望。`);
 							}
 						}
 					}
@@ -3001,25 +3001,25 @@ App.Interact.sellSlave = function(slave) {
 		} else if ((slave.dick > 0) && (slave.balls > 0) && (slave.boobs > 600) && (random(1, 100) > 80)) {
 			desc = ` 来自一位喜欢淫荡人妖的市民。`;
 		} else if ((slave.piercing.anus.weight > 1) && (slave.piercing.nipple.weight > 1) && (random(1, 100) > 80)) {
-			desc = ` 来自一位显然对……着迷的市民 ${his} lewd piercings.`;
+			desc = ` 来自一位显然对……着迷的市民 ${his}露骨的穿刺。`;
 		} else if (![0, "bleached"].includes(slave.anusTat) && (slave.buttTat !== 0) && (random(1, 100) > 80)) {
-			desc = ` 来自一位显然被……激起性欲的市民 ${his} slutty tattoos.`;
+			desc = ` 来自一位显然被……激起性欲的市民 ${his} 肉感的纹身。`;
 		} else if ((slave.boobs > 800) && (slave.areolaeShape !== "circle") && (random(1, 100) > 80)) {
-			desc = ` 来自一位目不转睛盯着看的市民 ${his} unique areolae.`;
+			desc = ` 来自一位目不转睛盯着看的市民 ${his} 独特的乳晕。`;
 		} else if ((slave.clit > 2) && (random(1, 100) > 80)) {
 			desc = ` 来自一位一边盯着奴隶巨大的阴蒂，一边不停用舌头舔嘴唇的市民。`;
 		} else if ((slave.labia > 1) && (random(1, 100) > 80)) {
-			desc = ` 来自一位明显对……着迷的市民 ${his} dangling labia.`;
+			desc = ` 来自一位明显对……着迷的市民 ${his} 下垂的阴唇。`;
 		} else if ((slave.boobs > 2000) && (random(1, 100) > 80)) {
 			desc = ` 来自一位明显有乳房膨胀癖好的市民。`;
 		} else if ((slave.preg > slave.pregData.normalBirth / 2) && (slave.lactation === 1) && (random(1, 100) > 80)) {
 			desc = ` 来自一位对……过分关注的市民 ${his} 怀孕的腹部和自然泌乳的乳房。`;
 		} else if ((slave.ovaries === 1) && (slave.physicalAge < 25) && (random(1, 100) > 80)) {
-			desc = ` 来自一位对医疗报告中以下部分格外关注的公民： ${his} fertility.`;
+			desc = ` 来自一位对医疗报告中以下部分格外关注的公民： ${his} 生育能力。`;
 		} else if ((slave.butt > 6) && (random(1, 100) > 80)) {
 			desc = ` 来自一位明显有臀部膨胀癖好的公民。`;
 		} else if ((slave.face > 10) && (random(1, 100) > 80)) {
-			desc = ` 来自一位目不转睛盯着 ${his} pretty face.`;
+			desc = ` 来自一位目不转睛盯着 ${his} 漂亮的脸蛋。`;
 		} else if ((slave.skill.anal >= 100) && (random(1, 100) > 80)) {
 			desc = ` 来自一位有意获得一名熟练的肛门母狗的公民。`;
 		} else if ((slave.skill.vaginal >= 100) && (random(1, 100) > 80)) {

@@ -1,0 +1,22 @@
+{
+  "id": "zh-inspection",
+  "name": "例行检视",
+  "version": "1.0.0",
+  "description": "为符合条件的奴隶每周增加两个随机事件：办公室例行检视、晨间报数。",
+  "author": "本地生成",
+  "requires": {
+    "game": "FC pregmod 4.0.0-alpha.40 及以上",
+    "language": "zh-CN 汉化版"
+  },
+  "entry": "index.js",
+  "files": [
+    "index.js",
+    "events/inspection.js",
+    "events/morningRoll.js"
+  ],
+  "notes": [
+    "文本直接写中文；人物代词由 getPronouns() 判定，不写死他/她。",
+    "不比较任何状态字段文本值（career/flaw/clothes 等），因此不受汉化影响。",
+    "每个脚本结尾都有 App.Modding.scriptDone()，不会卡住加载队列。"
+  ]
+}

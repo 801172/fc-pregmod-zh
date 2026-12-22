@@ -26,13 +26,13 @@ App.UI.surgeryPassageStructural = function(slave, refresh, cheat = false) {
 		} else if (hasAnyNaturalArms(slave)) {
 			frag.append(limbLength());
 		}
-		App.UI.DOM.appendNewElement("h3", frag, `Amputation`);
+		App.UI.DOM.appendNewElement("h3", frag, `截肢`);
 		if (slave.indenture < 0) {
 			frag.append(amputate());
 		} else {
 			App.UI.DOM.appendNewElement("div", frag, `${His} 的契约禁止毁容性手术。`);
 		}
-		App.UI.DOM.appendNewElement("h3", frag, `Prosthetics`);
+		App.UI.DOM.appendNewElement("h3", frag, `假肢`);
 		frag.append(prostheticInterface(), tail(), back(), App.Medicine.OrganFarm.fullMenu(slave, refresh, cheat));
 
 		return frag;
@@ -342,13 +342,13 @@ App.UI.surgeryPassageStructural = function(slave, refresh, cheat = false) {
 			 * @type {Map<string, string>}
 			 */
 			const idToName = new Map([
-				["left-arm", "Left arm"],
-				["right-arm", "Right arm"],
-				["left-leg", "Left leg"],
-				["right-leg", "Right leg"]
+				["left-arm", "左臂"],
+				["right-arm", "右臂"],
+				["left-leg", "左腿"],
+				["right-leg", "右腿"]
 			]);
 
-			appendCheckBox(outerDiv, allLimbs, "All limbs");
+			appendCheckBox(outerDiv, allLimbs, "所有四肢");
 			const div = document.createElement("div");
 			div.classList.add("choices");
 			limbs.forEach(l => appendCheckBox(div, l, idToName.get(l.id)));

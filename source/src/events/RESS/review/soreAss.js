@@ -25,16 +25,16 @@ App.Events.RESSSoreAss = class RESSSoreAss extends App.Events.BaseEvent {
 
 		let r = [];
 		r.push(
-			`One night, you see`,
+			`一夜，你看到`,
 			contextualIntro(V.PC, eventSlave, true)
 		);
 
 		if (!hasAnyLegs(eventSlave)) {
 			r.push(`不适地左右挪动着${himself}，`);
 		} else if (eventSlave.heels === 1 && shoeHeelCategory(eventSlave) === 0) {
-			r.push(`crawling gingerly,`);
+			r.push(`小心翼翼地爬行，`);
 		} else if (shoeHeelCategory(eventSlave) > 1) {
-			r.push(`tottering along painfully,`);
+			r.push(`痛苦地蹒跚而行，`);
 		} else {
 			r.push(`走路有点别扭，`);
 		}
@@ -51,7 +51,7 @@ App.Events.RESSSoreAss = class RESSSoreAss extends App.Events.BaseEvent {
 			r.push(`${he} 拼命打着手势，告诉你${his}屁股疼，求你不要肛交${him}。`);
 		} else {
 			r.push(
-				`${he} bursts out,`,
+				`${he}突然冲了出来，`,
 				Spoken(eventSlave, `"${Master}，我的屁股好痛！求你别用我的后面，${Master}。求你了。"`)
 			);
 		}

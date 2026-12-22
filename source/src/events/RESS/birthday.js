@@ -37,10 +37,10 @@ App.Events.RESSBirthday = class RESSBirthday extends App.Events.BaseEvent {
 
 		let r = [];
 		r.push(
-			`You come across`,
+			`你遇到了`,
 			contextualIntro(V.PC, eventSlave, true),
-			`in the kitchen. ${He} 面前放着一盘普通的奴隶餐 ${him}, but also has a pack of hot wax candles from your sex gear. Oddly, ${he} has a candle upright in the food and is trying to light it. You ask what ${he}'s doing, and ${he} explains meekly,`,
-			Spoken(eventSlave, `"I don't know, ${Master}. I've been a slave so long. I just`)
+			`在厨房里。${He}面前放着一盘普通的奴隶餐 ${him}，但同时也有一包来自你的性爱装备的热蜡烛。奇怪的是，${he}把一支蜡烛竖在食物里，并试图点燃它。你问${he}在干什么，${he}怯生生地解释道，`,
+			Spoken(eventSlave, `“我不知道，${Master}。我当奴隶太久了。我只是`)
 		);
 		if (canSee(eventSlave)) {
 			r.push(Spoken(eventSlave, `saw`));
@@ -50,63 +50,63 @@ App.Events.RESSBirthday = class RESSBirthday extends App.Events.BaseEvent {
 			r.push(Spoken(eventSlave, `realized`));
 		}
 		r.push(
-			Spoken(eventSlave, `the date today and this seemed like the right thing to do. I'm sorry."`),
-			`它'大概是${his}的生日。显然${he}'s losing ${his} grasp on the concept.`
+			Spoken(eventSlave, `今天日期，这似乎是我该做的事。对不起。"`),
+			`它'大概是${his}的生日。显然${he}正在失去对${his}概念的把握。`
 		);
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Bake ${him} a cake`, cake, virginityWarning()),
-			new App.Events.Result(`Teach ${him} a new meaning of birthdays`, meaning),
-			new App.Events.Result(`Punish ${him} for making a mess`, punish),
+			new App.Events.Result(`给${him}烤个蛋糕`, cake, virginityWarning()),
+			new App.Events.Result(`教${him}生日的全新意义`, meaning),
+			new App.Events.Result(`因弄出乱子而惩罚${him}`, punish),
 
 		]);
 
 		/** @returns {string[]} */
 		function cake() {
 			r = [];
-			r.push(`你烤了一个简单的蛋糕，同时耐心地讲解生日的意义。 ${He} slowly remembers, and`);
+			r.push(`你烤了一个简单的蛋糕，同时耐心地讲解生日的意义。${He}慢慢地记起来了，并`);
 			if (canSee(eventSlave)) {
-				r.push(`looks repeatedly at the date display`);
+				r.push(`反复看着日期显示`);
 			} else {
-				r.push(`focuses intently on the date as ${he} repeats it to ${himself}`);
+				r.push(`专注地盯着日期，${he} 正把它重复给 ${himself} 听`);
 			}
-			r.push(`to ingrain ${his} birthday back in ${his} mind. When the cake is done, you quickly dust it with confectionary sugar, stand a hot wax candle in the middle of it, and invite ${him} 许个愿，再把蜡烛吹灭。 ${He} sits on your lap and the two of you take turns feeding each other warm cake. When the cake is gone ${he} gets up to do the dishes and you turn to go. As you go, ${he} asks`);
+			r.push(`为了将${his}的生日重新植入${his}的脑海。当蛋糕做好后，你迅速在上面撒上糖粉，将一支热蜡烛插在蛋糕中央，然后邀请${him}许个愿，再把蜡烛吹灭。${He}坐在你的腿上，你们两人轮流喂对方吃热乎乎的蛋糕。当蛋糕吃完后，${he}起身去洗碗，而你则转身准备离开。当你离开时，${he}问`);
 			if (eventSlave.lips > 70) {
-				r.push(`through ${his} massive dick-sucking lips,`);
+				r.push(`穿过${his}巨大的舔舐嘴唇，`);
 			} else if ((eventSlave.piercing.lips.weight+eventSlave.piercing.tongue.weight > 2)) {
-				r.push(`through ${his} inconvenient oral piercings,`);
+				r.push(`穿过${his}不方便的口腔穿刺，`);
 			}
 			r.push(Spoken(eventSlave, `"${Master}，我可以告诉你我的愿望是什么吗？"`));
 			if (isPlayerReceptive(eventSlave) && canPenetrate(eventSlave)) {
 				r.push(
-					`You nod, and ${he} slowly turns around with ${his} eyes closed and dick erect,`,
+					`你点点头，${he} 闭着 ${his} 的眼睛，阴茎勃起，慢慢转过身来，`,
 					Spoken(eventSlave, `"感受你的温暖拥抱我，${Master}。"`)
 				);
 				if (V.PC.vagina > 0 && getPCPreferredHole() === "vagina") {
-					r.push(`You push ${him} back on the couch, straddle ${him}, and spear yourself on ${his} cock, gently riding ${him} to orgasm.`);
+					r.push(`你把 ${him} 推倒在沙发上，跨坐在 ${him} 身上，让 ${his} 的阴茎贯穿自己，轻柔地骑乘 ${him} 直至高潮。`);
 					seX(eventSlave, "penetrative", V.PC, "vaginal");
 					tryKnockMeUp(V.PC, 20, 0, eventSlave);
 				} else if (V.PC.anus > 0) {
-					r.push(`You push ${him} back on the couch, straddle ${him}, and gently push ${his} hard cock into your ass, riding ${him} to orgasm.`);
+					r.push(`你把 ${him} 推倒在沙发上，跨坐在 ${him} 身上，轻轻将 ${his} 硬挺的阴茎推入自己的后庭，骑乘 ${him} 直至高潮。`);
 					seX(eventSlave, "penetrative", V.PC, "anal");
 					tryKnockMeUp(V.PC, 20, 1, eventSlave);
 				} else {
-					r.push(`You push ${him} back on the couch, kneel over ${his} face, and take ${his} hard cock in your mouth, sucking ${him} to completion as ${he} gets you off with ${his} mouth in turn.`);
+					r.push(`你把 ${him} 推倒在沙发上，跪跨在 ${his} 的脸前，将 ${his} 硬挺的阴茎含入口中，吮吸 ${him} 直至射精，同时 ${he} 用 ${his} 的嘴让你达到高潮。`);
 					seX(eventSlave, "penetrative", V.PC, "oral");
 				}
 			} else {
-				r.push(`You nod, and ${he} kneels on the kitchen chair with ${his} eyes closed,`);
+				r.push(`你点点头，${he} 跪在厨房椅子上，${his} 眼睛闭着，`);
 				if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
-					r.push(`${his} ${hands} spreading ${his} buttocks; ${his} pussy moist and inviting and ${his} anus begging for penetration. "Take me, ${Master}."`);
+					r.push(`${his} ${hands}传播${his} buttocks; ${his}阴户湿润且诱人，${his}肛门渴望被插入。"带我，${Master}."`);
 					r.push(VCheck.Both(eventSlave, 1));
 				} else if (canDoVaginal(eventSlave)) {
-					r.push(`${his} ${hands} spreading ${his} buttocks; ${his} pussy moist and inviting. "Take me, ${Master}."`);
+					r.push(`${his} ${hands} spreading ${his} buttocks; ${his}阴户湿润且诱人。"带我，${Master}."`);
 					r.push(VCheck.Vaginal(eventSlave, 1));
 				} else if (canDoAnal(eventSlave)) {
 					r.push(
-						`${his} ${hands} spreading ${his} buttocks, and ${his} mouth open.`,
-						Spoken(eventSlave, `"Buttsex, ${Master}."`)
+						`${his} ${hands} 分开 ${his} 的臀瓣，${his} 张着嘴。`,
+						Spoken(eventSlave, `"肛交，${Master}."`)
 					);
 					r.push(VCheck.Anal(eventSlave, 1));
 				} else {
@@ -117,7 +117,7 @@ App.Events.RESSBirthday = class RESSBirthday extends App.Events.BaseEvent {
 					seX(eventSlave, "oral", V.PC, "penetrative");
 				}
 			}
-			r.push(`${He} feels so much <span class="devotion inc">closer to you</span> than before.`);
+			r.push(`${He}感觉比之前 <span class="devotion inc">更贴近你</span>得多。`);
 			eventSlave.devotion += 4;
 			return r;
 		}
@@ -125,20 +125,20 @@ App.Events.RESSBirthday = class RESSBirthday extends App.Events.BaseEvent {
 		/** @returns {string|undefined} */
 		function virginityWarning() {
 			if (isPlayerReceptive(eventSlave) && canPenetrate(eventSlave)) {
-				return `This option will penetrate you`;
+				return `此选项会插入你`;
 			} else if (canDoVaginal(eventSlave) && canDoAnal(eventSlave) && (eventSlave.vagina === 0 && eventSlave.anus === 0)) {
-				return `This option will take ${his} virginities`;
+				return `此选项会夺走 ${his} 个童贞`;
 			} else if (canDoVaginal(eventSlave) && eventSlave.vagina === 0) {
-				return `This option will take ${his} virginity`;
+				return `此选项会夺走 ${his} 的童贞`;
 			} else if (canDoAnal(eventSlave) && eventSlave.anus === 0) {
-				return `This option will take ${his} anal virginity`;
+				return `此选项会夺走 ${his} 的后庭童贞`;
 			}
 		}
 
 		/** @returns {string} */
 		function meaning() {
 			eventSlave.devotion += 4;
-			return `You explain at length that ${he} will feel this way once a year, and that this day is special. On the day that makes ${him} feel this way, ${he} is to cover ${his} 在乳头上挤上打发奶油，用巧克力糖浆画出花纹，各点缀一颗樱桃，然后端上 ${himself} to ${his} ${getWrittenTitle(eventSlave)}. ${He} nods in understanding and gets to work. When ${he}'完成后，你帮助${him}拿到${his}左胸上的甜点${himself}，而你吃掉${his}右胸上的那个。当你're done, ${he} <span class="devotion inc">kisses you impulsively.</span> ${He} 尝起来像打发奶油和巧克力。`;
+			return `你详细地解释说，${he}每年都会感到这样，而今天是特别的一天。在让${him}感到这样的一天，${he}要给${his}在乳头上挤上打发奶油，用巧克力糖浆画出花纹，各点缀一颗樱桃，然后端上${himself}到${his}${getWrittenTitle(eventSlave)}。${He}点头表示理解，开始工作。当${he}完成后，你帮助${him}拿到${his}左胸上的甜点${himself}，而你吃掉${his}右胸上的那个。当你完成时，${he}<span class="devotion inc">冲动地吻了你。</span>${He}尝起来像打发奶油和巧克力。`;
 		}
 
 		/** @returns {string} */

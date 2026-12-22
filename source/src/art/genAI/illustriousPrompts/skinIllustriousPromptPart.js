@@ -74,7 +74,7 @@ App.Art.GenAI.Ill.SkinPromptPart = class SkinPromptPart extends App.Art.GenAI.Pr
 			} else if (marking === "heavily freckled") {
 				skinDesc.push("heavily freckles");
 			} else {
-				skinDesc.push(`body markings, ${marking}`);
+				skinDesc.push(`身体纹路，${marking}`);
 			}
 		}
 

@@ -1,11 +1,11 @@
 App.Neighbor.Interact = function() {
 	const node = new DocumentFragment();
 
-	App.UI.DOM.appendNewElement("h1", node, `Diplomacy`);
+	App.UI.DOM.appendNewElement("h1", node, `外交`);
 
 	if (V.cheatMode === 1) {
 		App.UI.DOM.appendNewElement("div", node,
-			App.UI.DOM.passageLink("Cheat Edit Neighboring Arcologies", "Neighbor Arcology Cheat"),
+			App.UI.DOM.passageLink("作弊编辑邻近生态建筑", "Neighbor Arcology Cheat"),
 			["cheat-menu"]);
 	}
 	App.UI.DOM.appendNewElement("p", node, `你有 ${V.arcologies.length - 1} 个邻居。`);
@@ -15,11 +15,11 @@ App.Neighbor.Interact = function() {
 	 */
 	function affect(option) {
 		if (V.arcologies[0][option] === 3) {
-			return App.UI.DOM.makeElement("span", "widespread", "bold");
+			return App.UI.DOM.makeElement("span", "广泛", "bold");
 		} else if (V.arcologies[0][option] === 2) {
-			return App.UI.DOM.makeElement("span", "limited", "bold");
+			return App.UI.DOM.makeElement("span", "有限", "bold");
 		} else {
-			return App.UI.DOM.makeElement("span", "nominal", "bold");
+			return App.UI.DOM.makeElement("span", "正常", "bold");
 		}
 	}
 
@@ -30,7 +30,7 @@ App.Neighbor.Interact = function() {
 		let linkArray = [];
 		if (V.arcologies[0][option] < 3) {
 			linkArray.push(App.UI.DOM.link(
-				"Intensify",
+				"强化",
 				() => {
 					V.arcologies[0][option]++;
 					App.UI.reload();
@@ -39,7 +39,7 @@ App.Neighbor.Interact = function() {
 		}
 		if (V.arcologies[0][option] > 1) {
 			linkArray.push(App.UI.DOM.link(
-				"Moderate",
+				"温和",
 				() => {
 					V.arcologies[0][option]--;
 					App.UI.reload();
@@ -309,13 +309,13 @@ App.Neighbor.Interact = function() {
 			const him = agent ? getPronouns(agent).him : "them";
 			container.append(document.createElement("br"));
 			if (V.arcologies[arcID].government === "your trustees") {
-				container.append(App.UI.DOM.passageLink("Appoint an agent", "Agent Select"));
+				container.append(App.UI.DOM.passageLink("任命代理人", "Agent Select"));
 			} else {
 				let linkText = `Recall and reenslave ${him}`;
 				const residentList = [agent.ID];
 				const agentPartner = getSlaves().find((s) => s.assignment === Job.AGENTPARTNER && s.relationshipTarget === agent.ID)?.value;
 				if (agentPartner) {
-					linkText = `Recall them and reenslave your agent`;
+					linkText = `召回他们并重新奴役你的代理人`;
 					residentList.push(agentPartner.ID);
 				}
 				container.append(App.UI.SlaveList.render(residentList, [], App.UI.SlaveList.SlaveInteract.stdInteract));
@@ -327,11 +327,11 @@ App.Neighbor.Interact = function() {
 			container.append(" | ");
 			const rename = App.UI.DOM.appendNewElement("span", container, '');
 			rename.id = "rename";
-			rename.append(App.UI.DOM.link(`Instruct ${him} to rename the arcology`, () => $("#rename").replaceWith([
+			rename.append(App.UI.DOM.link(`指示 ${him} 重命名生态建筑`, () => $("#rename").replaceWith([
 				App.UI.DOM.makeTextBox(V.arcologies[arcID].name, (s) => {
 					V.arcologies[arcID].name = s;
 				}, false),
-				App.UI.DOM.link("Confirm name", arcChanged, [arcID])
+				App.UI.DOM.link("确认名称", arcChanged, [arcID])
 			])));
 
 			if (V.arcologies[arcID].government === "your agent") {
@@ -339,20 +339,20 @@ App.Neighbor.Interact = function() {
 				let r = [];
 				r.push(`${His} ${agent.intelligence > 95 ? `brilliance` : `intelligence`} 和教育是以下方面最重要的品质： ${him}.`);
 				if (agent.actualAge > 35) {
-					r.push(`As with the Head Girl position, ${his} age and experience lend ${him} leadership weight.`);
+					r.push(`与首席女奴职位一样，${his}的年龄和经验为${him}的领导地位增添分量。`);
 				}
 				if (agent.career === "an arcology owner") {
-					r.push(`${His} career as an arcology owner ${himself} is, obviously, useful to ${him}.`);
+					r.push(`${His}作为生态城主人的职业经历${himself}显然对${him}有用。`);
 				} else if (App.Data.Careers.Leader.HG.includes(agent.career)) {
 					r.push(`${His} career in leadership helps ${him}.`);
 				}
 				if (agent.fetishStrength > 95) {
 					if ((agent.fetish === "dom") || (agent.fetish === "sadist")) {
-						r.push(`${His} sexually dominant fetish helps ${him} fill a leadership role.`);
+						r.push(`${His}的性支配癖好有助于${him}担任领导角色。`);
 					} else if ((agent.fetish === Fetish.SUBMISSIVE) || (agent.fetish === "masochist")) {
 						r.push(`Unfortunately, ${he} 对领导者有着不恰当的恋物癖。`);
 					} else {
-						r.push(`${His} sexual fetishes will influence how ${he} leads the arcology.`);
+						r.push(`${His}的性癖好会影响${he}领导生态城的方式。`);
 					}
 				}
 				if (agent.energy > 95) {
@@ -367,7 +367,7 @@ App.Neighbor.Interact = function() {
 				arcChanged(arcID);
 			};
 			for (const fs of FutureSocieties.activeFSes(V.arcologies[arcID])) {
-				App.UI.DOM.appendNewElement("div", container, App.UI.DOM.link(`Force abandonment of ${FutureSocieties.displayName(fs)}`, forceAbandonment, [fs]));
+				App.UI.DOM.appendNewElement("div", container, App.UI.DOM.link(`强制放弃 ${FutureSocieties.displayName(fs)}`, forceAbandonment, [fs]));
 			}
 
 			return container;

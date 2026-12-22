@@ -4,7 +4,7 @@ App.UI.analyzePCPregnancy = function() {
 	if (lastPassage() === "Incubator") {
 		V.storedLink = "Incubator";
 	} else if (lastPassage() === "Manage Personal Affairs") {
-		V.storedLink = "Manage Personal Affairs";
+		V.storedLink = "管理个人事务";
 	}
 	V.nextButton = "Continue";
 	V.nextLink = V.storedLink;
@@ -25,7 +25,7 @@ App.UI.analyzePCPregnancy = function() {
 
 		App.Events.addParagraph(node, [App.Desc.Player.analyzePreg()]);
 
-		App.UI.DOM.appendNewElement("h2", node, "Furthest developed pregnancy");
+		App.UI.DOM.appendNewElement("h2", node, "最成熟的妊娠");
 		App.UI.DOM.appendNewElement("p", node, `胎儿发育周数：${V.PC.preg}`);
 
 		let p = App.UI.DOM.appendNewElement("p", node);
@@ -39,7 +39,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "incubator", "");
 						},
 						[],
-						"Analyze PC Pregnancy"
+						"分析PC怀孕"
 					));
 				}
 				if (incubatorReservations < WL && (reservedChildren + WL - incubatorReservations <= freeTanks)) {
@@ -50,7 +50,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "", "incubator");
 						},
 						[],
-						"Analyze PC Pregnancy"
+						"分析PC怀孕"
 					));
 				} else if (incubatorReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.incubator.name}里没有足够的空余空间容纳你其余的孩子。`);
@@ -68,7 +68,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "nursery", "");
 						},
 						[],
-						"Analyze Pregnancy"
+						"分析怀孕"
 					));
 				}
 				if (nurseryReservations < WL && (reservedChildrenNursery + WL - nurseryReservations <= freeCribs)) {
@@ -79,7 +79,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "", "nursery");
 						},
 						[],
-						"Analyze Pregnancy"
+						"分析怀孕"
 					));
 				} else if (nurseryReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.nurseryName}里没有足够的空间容纳你其余的孩子们。`);
@@ -87,13 +87,13 @@ App.UI.analyzePCPregnancy = function() {
 				div.append(App.UI.DOM.generateLinksStrip(linkArray));
 			}
 		}
-		App.UI.DOM.appendNewElement("h2", node, "Deep scan");
+		App.UI.DOM.appendNewElement("h2", node, "深度扫描");
 		App.UI.DOM.appendNewElement("p", node, analyzePregnancies(V.PC, false));
 		transplantAndTerminateButtons(V.PC, node, {
 			terminateAllText: "终止你所有的胎儿",
-			terminateText: "终止 #terminatable 个你的胎儿",
+			terminateText: "终止 #可终止的 个你的胎儿",
 			transplantAllText: "移植你所有的胎儿",
-			transplantText: "移植 #transplantable 个你的胎儿",
+			transplantText: "移植 #可移植 个你的胎儿",
 		});
 	}
 	return node;

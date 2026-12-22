@@ -23,7 +23,7 @@ App.Events.REDrunkenTourist = class REDrunkenTourist extends App.Events.BaseEven
 		tourist.behavioralQuirk = "none";
 		tourist.sexualQuirk = "none";
 		tourist.canRecruit = 0;
-		App.Events.drawEventArt(node, tourist, "nice business attire");
+		App.Events.drawEventArt(node, tourist, "得体的职业装");
 		App.Events.addParagraph(node, [
 			"在午夜漫步于生态建筑群时，你注意到一名年轻女子沿着一条小路踉跄前行，看起来迷失了方向。",
 			"从她的衣着到举止，你都能看出她是个游客，而且是个醉得极厉害的游客。",
@@ -36,11 +36,11 @@ App.Events.REDrunkenTourist = class REDrunkenTourist extends App.Events.BaseEven
 		const choices = [];
 		choices.push(new App.Events.Result(`护送她回酒店`, escort));
 		if (V.cash > 20000) {
-			choices.push(new App.Events.Result(`Enslave her`, enslave, `这将需要一个不盈利的${cashFormat(20000)}，因为她很富有，而掩盖她的命运需要大量花费`));
+			choices.push(new App.Events.Result(`奴役她`, enslave, `这将需要一个不盈利的${cashFormat(20000)}，因为她很富有，而掩盖她的命运需要大量花费`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你无法承担${cashFormat(20000)}将她奴役所需的费用，因为她很富有，而掩盖她的命运需要相当多的花费`));
 		}
-		choices.push(new App.Events.Result(`Ignore her`, ignore));
+		choices.push(new App.Events.Result(`无视她`, ignore));
 		App.Events.addResponses(node, choices);
 
 		function escort() {

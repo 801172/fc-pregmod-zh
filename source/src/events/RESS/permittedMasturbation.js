@@ -42,7 +42,7 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 		} else {
 			r.push(`穿过空旷的奴隶宿舍`);
 		}
-		r.push(`and see`);
+		r.push(`并看到`);
 		r.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, eventSlave, true), ","));
 		r.push(`今晚独自一人躺在床上。${He} 当然赤裸着身子，而且没有把被子拉到 ${himself} 上。${He} 正面朝下躺着，`);
 		if (eventSlave.belly >= 10000) {
@@ -52,7 +52,7 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 		} else if (eventSlave.boobs > 1600) {
 			r.push(`与${his}巨大的乳房挤压在${his}${eventSlave.skin}的躯干两侧，`);
 		}
-		r.push(`humping the sheets`);
+		r.push(`在床单上摩擦`);
 		if (eventSlave.vagina === -1 && eventSlave.dick === 0) {
 			r.push(`并用手摩擦${his}的会阴和后穴。`);
 		} else if (eventSlave.belly >= 10000) {
@@ -79,9 +79,9 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			if (eventSlave.vagina > 2) {
 				r.push(`用一个大阴茎振动器猛插${himself}，并`);
 			} else if (eventSlave.vagina > 0) {
-				r.push(`用 dildo 贯穿${himself}的肛门，`);
+				r.push(`用 dildo贯穿${himself}的肛门，`);
 			} else {
-				r.push(`finger ${himself}, and`);
+				r.push(`用手指${himself}，并`);
 			}
 		} else {
 			if (eventSlave.anus > 2) {
@@ -89,7 +89,7 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			} else if (eventSlave.anus > 1) {
 				r.push(`用一个 dildo fuck ${his}自己的屁股，并`);
 			} else if (eventSlave.anus > 0) {
-				r.push(`用两个手指fuck ${his}自己的肛门，并`);
+				r.push(`用两个手指 fuck ${his}自己的肛门，并`);
 			} else {
 				r.push(`撩拨 ${his} 处女的肛门，和`);
 			}
@@ -103,7 +103,7 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			} else {
 				r.push(`finger`);
 			}
-			r.push(`${his} own nipples.`);
+			r.push(`${his}自己的乳头。`);
 		} else if (eventSlave.fetish === "pregnancy" && eventSlave.fetishKnown && eventSlave.bellyPreg >= 1500) {
 			r.push(`正用${his}的左手按摩${his} ${belly}怀孕的肚子。`);
 		} else if (eventSlave.fetish === "buttslut" && eventSlave.fetishKnown) {
@@ -123,8 +123,8 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Sleep with ${him}`, sleep),
-			new App.Events.Result(`Exhaust ${him}`, exhaust, virginityWarning()),
+			new App.Events.Result(`和${him}睡觉`, sleep),
+			new App.Events.Result(`使${him}精疲力尽`, exhaust, virginityWarning()),
 			(eventSlave.fetishKnown === 1 && eventSlave.fetish !== Fetish.NONE)
 				? new App.Events.Result(`睡前迎合 ${his} 的癖好`, bedtime, virginityWarning())
 				: new App.Events.Result(),
@@ -149,9 +149,9 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			}
 			r.push(`背对着，但已习惯了你的触碰，也知道你是谁。${He}没有停下${his}的自慰，知道如果你想${him}这么做，你会告诉${him}。你按摩${his}温暖的皮肤，享受着摆在你面前的这场自慰表演所散发的动物般的活力。${He}逐渐接近高潮，转过${his}的头`);
 			if (canSee(eventSlave)) {
-				r.push(`to glance at`);
+				r.push(`瞥一眼`);
 			} else {
-				r.push(`to listen to`);
+				r.push(`聆听`);
 			}
 			r.push(`你曾经一两次尝试过，但最终意识到你只是在这里观看。${He} 急忙翻过身来迎接 ${his} 的高潮，效率极高。`);
 			if (eventSlave.dick > 0 && !canAchieveErection(eventSlave)) {
@@ -173,7 +173,7 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 				}
 				r.push(`belly`);
 				if (eventSlave.belly < 10000) {
-					r.push(`and chest`);
+					r.push(`和胸部`);
 				}
 			} else if (eventSlave.balls > 0) {
 				r.push(`将精液吹到 ${his} 自己身上`);
@@ -197,11 +197,11 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			}
 			r.push(`这让${him}震惊地僵在原地：你正躺在${his}床上，睡得正熟。你度过了漫长的一天，那张被${his}美丽身体捂暖的柔软床铺感觉非常舒服。经过一番思量，${he}爬到你身旁，依偎过来，想直接给你更多${his}体温。${He}几乎感动得落泪，因为你在${him}面前展现出了<span class="trust inc">信任</span>；而当你在无意识中仍以主导者的姿态环住${his}时，${He}彻底放松了下来`);
 			if (eventSlave.preg > 20) {
-				r.push(`pregnant belly`);
+				r.push(`怀孕的肚子`);
 			} else if (eventSlave.belly >= 100000) {
-				r.push(`${belly} middle`);
+				r.push(`${belly}中等`);
 			} else if (eventSlave.boobs > 2000) {
-				r.push(`massive mammaries`);
+				r.push(`巨大的乳房`);
 			} else {
 				r.push(`shoulders`);
 			}
@@ -230,14 +230,14 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			}
 			r.push(`回来了，但已经习惯了你的触碰，也知道你是谁。${He}没有停下${his}自慰，知道如果你想让${him}停下，你会告诉${him}。你花了一点时间享受这个正在干活的奴隶身体的温暖，然后轻轻握住${he}正用来做那件事的手`);
 			if (canDoVaginal(eventSlave) || eventSlave.anus === 0) {
-				r.push(`pleasure ${himself},`);
+				r.push(`愉悦 ${himself},`);
 				if (eventSlave.vagina > 0 || !canDoAnal(eventSlave) || eventSlave.anus === 0) {
 					didVaginal = true;
 				} else {
 					didAnal = true;
 				}
 			} else {
-				r.push(`buttfuck ${himself},`);
+				r.push(`肛交 ${himself},`);
 				didAnal = true;
 			}
 			if (didAnal) {
@@ -277,7 +277,7 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 				}
 				r.push(`and`);
 			} else if (eventSlave.balls !== 0) {
-				r.push(`orgasming messily onto`);
+				r.push(`肮脏地高潮喷射在`);
 			} else {
 				r.push(`变得软绵绵，瘫倒在`);
 			}
@@ -305,9 +305,9 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			}
 			r.push(`重新开始在${him}体内抽插。${He}把手伸到${himself}下面`);
 			if (eventSlave.vagina === -1) {
-				r.push(`jerk off`);
+				r.push(`手淫`);
 			} else {
-				r.push(`rub ${himself}`);
+				r.push(`摩擦 ${himself}`);
 			}
 			r.push(`这一次。当你终于在很久之后结束时，精疲力竭的奴隶躺在被润滑液浸湿的床上，`);
 			if (V.PC.dick !== 0 || eventSlave.dick > 0) {
@@ -318,13 +318,13 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			}
 			r.push(`口水与汗水。${He}并不在意，你让${him}蜷缩在${his}浸透情欲的窝里。你离开时，以为${he}已经睡着了，但`);
 			if (!canSee(eventSlave)) {
-				r.push(`as you go`);
+				r.push(`随着你进行`);
 			} else {
 				r.push(`${his} ${App.Desc.eyesColor(eventSlave)} 一边进行一边张开一道缝隙，并且`);
 			}
 			if (canTalk(eventSlave)) {
 				const Thanks = Spoken(eventSlave, "Thanks");
-				r.push(`${he} murmurs, <span class="devotion inc">"${Thanks},</span> ${Master}."`);
+				r.push(`${he}低语，<span class="devotion inc">"${Thanks},</span> ${Master}."`);
 			} else {
 				r.push(`${he} 在昏过去之前挣扎着用手语比出 <span class="devotion inc">"谢谢"</span>。`);
 			}
@@ -359,14 +359,14 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 					r.push(`整根没入${him}`);
 					didVaginal = true;
 				} else {
-					r.push(`using ${his} butt`);
+					r.push(`使用${his}的屁股`);
 					didAnal = true;
 				}
 				r.push(`不顾 ${his} 的愉悦。${He} 没有高潮，但当你将 ${his} 不抵抗的身体翻转过来给予 ${his}`);
 				if (eventSlave.belly >= 1500) {
 					r.push(`嘴，肿胀的腹部和乳房`);
 				} else {
-					r.push(`mouth and breasts`);
+					r.push(`嘴巴和乳房`);
 				}
 				r.push(`得到些关注，${he}显然很享受${himself}。`);
 
@@ -375,13 +375,13 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 			} else if (eventSlave.fetish === "cumslut") {
 				r.push(`但${he}已经满怀期待地舔着${his}的嘴唇，当你把${him}翻过身并跨坐在${his}的胸口上，好让${he}能`);
 				if (V.PC.dick !== 0) {
-					r.push(`suck you off`);
+					r.push(`吸你`);
 					if (V.PC.vagina !== -1) {
 						r.push(`and`);
 					}
 				}
 				if (V.PC.vagina !== -1) {
-					r.push(`eat you out`);
+					r.push(`请你吃饭`);
 				}
 				r.push(r.pop() + ".");
 				r.push(`这个对口腔极度迷恋的荡妇过于专注于口腔，因此你抓住${his}的手臂，跨坐在她身上，让${he}能够触及${himself}，重新开始自慰。${He}愉快地哼着歌，感觉非常好`);
@@ -402,7 +402,7 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 					r.push(`把你自己滑入${him}里面。`);
 					didVaginal = true;
 				} else {
-					r.push(`take an assfuck.`);
+					r.push(`接受一次肛交。`);
 					didAnal = true;
 				}
 				r.push(`你让${him}慢慢适应，然后一言不发地转过${his}的头，好让${he}能`);
@@ -413,7 +413,7 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 					} else {
 						r.push(`strap-on`);
 					}
-					r.push(`penetrating ${didVaginal ? `${him}` : `${his} anus`}. ${He} recognizes ${himself} immediately,`);
+					r.push(`穿透 ${didVaginal ? `${him}` : `${his} anus`}. ${He}认出 ${himself} 立即，`);
 				} else {
 					r.push(`听听房间里的屏幕：它现在开着，正在播放你的公开实时直播画面`);
 					if (V.PC.dick !== 0) {
@@ -461,9 +461,9 @@ App.Events.RESSPermittedMasturbation = class RESSPermittedMasturbation extends A
 				} else {
 					r.push(`把手指伸进${his}`);
 				}
-				r.push(`乳头并向上拉扯以牵引 ${him} into a half-sitting position. You hold ${his} boobs for ${him} 来完成一场凌乱的口交乳交，并让 ${him} masturbate at the same time. With ${his} 乳头提供第二和第三个快感点, ${he} climaxes quickly; you flip ${him} over and do ${him} doggy style, holding ${his} 肩膀向下，让粗暴的抽插拖过 ${his} sensitive nipples`);
+				r.push(`乳头并向上拉扯以牵引 ${him} 半坐姿。你抱着 ${his} 胸部 ${him} 来完成一场凌乱的口交乳交，并让 ${him} 同时自慰。用 ${his} 乳头提供第二和第三个快感点, ${he} climaxes quickly; you flip ${him} 覆盖并做 ${him} 狗仔式，抱着 ${his} 肩膀向下，让粗暴的抽插拖过 ${his} 敏感的乳头`);
 				if (eventSlave.belly >= 100000) {
-					r.push(`and ${belly} belly`);
+					r.push(`并且${belly}腹部`);
 				}
 				r.push(`每一次抽送都掠过床单。`);
 				if (canDoVaginal(eventSlave) && (eventSlave.vagina > 0 || !canDoAnal(eventSlave) || eventSlave.anus === 0)) {

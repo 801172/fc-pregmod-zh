@@ -21,7 +21,7 @@ App.Events.RESSWhoreRebellious = class RESSWhoreRebellious extends App.Events.Ba
 			He, he, His, his, him, himself, girl
 		} = getPronouns(eventSlave);
 
-		App.Events.drawEventArt(node, eventSlave, "restrictive latex"); // TODO: Add mouth-plug?
+		App.Events.drawEventArt(node, eventSlave, "限制性乳胶"); // TODO: Add mouth-plug?
 
 
 		let r = [];
@@ -33,7 +33,7 @@ App.Events.RESSWhoreRebellious = class RESSWhoreRebellious extends App.Events.Ba
 
 		r.push(`这套服装非常特别。它由厚实耐用的乳胶制成，具有温度调节功能和用于束缚的固定点。它特别设计成能够适应穿戴者 ${eventSlave.boobs > 250 ? "tits" : "breast"}、腹部，`);
 		if (V.seeDicks !== 0) {
-			r.push(`dick, balls,`);
+			r.push(`阴茎，睾丸，`);
 		}
 		r.push(`以及臀部，无论多大。它在${his}嘴部有一个洞，能将${his}的下颌大大撑开，不使用时有一个塞子将其完全堵住。${He}通过${his}鼻子上的一处端口呼吸，该端口会减弱所有进出声音。`);
 		if (eventSlave.dick > 0) {

@@ -37,7 +37,7 @@ App.Desc.Player.crotch = function(PC = V.PC) {
 					r.push(`你的那条${PC.pubicHColor}阴毛`);
 				} else if (PC.pubicHStyle === "neat") {
 					r.push(`你修剪过的${PC.pubicHColor}阴毛`);
-				} else if (PC.pubicHStyle === "bushy" || PC.pubicHStyle === "前面浓密，后面修剪整齐") {
+				} else if (PC.pubicHStyle === "bushy" || PC.pubicHStyle === "bushy in the front and neat in the rear") {
 					r.push(`你的${PC.pubicHColor}阴毛`);
 				} else if (PC.pubicHStyle === "very bushy") {
 					r.push(`你的腹毛线以及旁边那片${PC.pubicHColor}阴毛丛林`);
@@ -89,7 +89,7 @@ App.Desc.Player.crotch = function(PC = V.PC) {
 			}
 		} else if (PC.dick === 9) {
 			if (isAroused && canAchieveErection(PC)) {
-				r.push(`真正 monstrous 的勃起`);
+				r.push(`真正 怪异 的勃起`);
 				if (V.showDickCMs === 1) {
 					r.push(r.pop() + `,</span> ${dickToEitherUnit(PC.dick)} long,`);
 				} else {
@@ -1425,7 +1425,7 @@ App.Desc.Player.crotch = function(PC = V.PC) {
 			if (canGetPregnant(PC)) {
 				r.push(`你的身体此时只是在浪费卵子；除非你让子宫发挥作用，否则更年期会在你意识到之前降临。`);
 			} else if (PC.preg > 0 && PC.pregKnown && V.dangerousPregnancy === 1) {
-				r.push(`根据数据，你不可能早产。`);
+				r.push(`根据数据，你不可能提前分娩。`);
 			}
 		}
 		if ((V.PC.ovaries > 0 || V.PC.mpreg > 0) && V.PC.ovaryAge < 0) { // impossible for now

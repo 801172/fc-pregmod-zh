@@ -45,7 +45,7 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 			r.push(`mutters,`);
 		}
 		r.push(
-			`biting ${his} lip.`,
+			`咬着${his}的嘴唇。`,
 			Spoken(slave, `"It's`),
 			App.UI.DOM.combineNodes(
 				App.UI.DOM.slaveDescriptionDialog(relSlave, Spoken(slave, relSlave.slaveName)),
@@ -56,7 +56,7 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 		if (slave.relationship === 2) {
 			r.push(`friend.`);
 		} else if (slave.relationship === 3) {
-			r.push(`friend with benefits.`);
+			r.push(`有好处的朋友。`);
 		} else if (slave.relationship === 4) {
 			r.push(`lover.`);
 		}
@@ -84,8 +84,8 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 		App.Events.addParagraph(node, r);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Break them up`, breakUp));
-		choices.push(new App.Events.Result(`Build ${his} confidence`, confidence));
+		choices.push(new App.Events.Result(`把他们分开`, breakUp));
+		choices.push(new App.Events.Result(`建立 ${his} 的信心`, confidence));
 		choices.push(new App.Events.Result(`把另一个${girl2}带进来`, bringIn));
 		App.Events.addResponses(node, choices);
 
@@ -109,11 +109,11 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 			let r = [];
 			r.push(`你用温和的语气告诉${him}，你赞许${his}与${relSlave.slaveName}的关系。${He}抬起${his}下巴，带着<span class="devotion inc">愈发崇拜</span>的神情看着你，你指出${relSlave.slaveName}能有${him}是多么幸运。你告诉${him}，你不打算亲自干预，但你认为${he}确实应该追求这段关系，他们很适合彼此，而且你相信${relSlave.slaveName}也有同样的感觉。${He}甜甜地向你道谢，然后撒腿跑开，急着去告诉${his}`);
 			if (slave.relationship === 2) {
-				r.push(`sexy friend`);
+				r.push(`性感的朋友`);
 			} else if (slave.relationship === 3) {
-				r.push(`friend with benefits`);
+				r.push(`有好处的朋友`);
 			} else if (slave.relationship === 4) {
-				r.push(`dear lover`);
+				r.push(`亲爱的爱人`);
 			}
 			r.push(`${he}对${him2}的感受。`);
 			if (slave.relationship === 2) {
@@ -145,7 +145,7 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 			if (slave.relationship === 2) {
 				r.push(`friend`);
 			} else if (slave.relationship === 3) {
-				r.push(`friend with benefits`);
+				r.push(`有好处的朋友`);
 			} else if (slave.relationship === 4) {
 				r.push(`lover`);
 			}
@@ -157,26 +157,26 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 			if (slave.relationship === 2) {
 				if (slave.fetish === "buttslut") {
 					r.push(
-						Spoken(slave, `to fuck your butt."`),
+						Spoken(slave, `为了操你的屁股。"`),
 						`${relSlave.slaveName} 看起来松了口气，原来不过如此，而 ${agrees()}`,
 					);
 					r.push(`${He2}亲吻${slave.slaveName}，随后把${his2}的臀部贴着${slave.slaveName}的胯部磨蹭。`);
 				} else if (slave.fetish === "cumslut") {
 					if (relSlave.dick === 0) {
-						r.push(`to eat you out."`);
+						r.push(`为了吃你豆腐。"`);
 					} else {
-						r.push(`to blow you."`);
+						r.push(`为了吹你。"`);
 					}
 					r.push(`${relSlave.slaveName} 看起来松了口气，原来只是这样，并且 ${agrees()} ${He2}`);
 					if (relSlave.dick === 0) {
-						r.push(`offers ${his2} pussy`);
+						r.push(`提供${his2}的pussy`);
 					} else {
 						r.push(`把${his2}的鸡巴甩向${slave.slaveName}`);
 					}
 					r.push(`comically.`);
 				} else if (slave.fetish === "humiliation") {
 					r.push(
-						Spoken(slave, `在公共场合 fucking 你。"`),
+						Spoken(slave, `在公共场合操你。`),
 						` ${relSlave.slaveName}似乎松了口气，原来不过如此，而${agrees()}`
 					);
 				} else if (slave.fetish === "masochist") {
@@ -186,7 +186,7 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 					);
 				} else if (slave.fetish === "sadist") {
 					r.push(
-						Spoken(slave, `to hold you down."`),
+						Spoken(slave, `为了把你按住。"`),
 						` ${relSlave.slaveName}见只是这样，松了口气，${agrees()} ${He2} ${canWalk(relSlave) ? "steps in close" : "wiggles closer"}对${slave.slaveName}，`
 					);
 					if (hasAnyArms(relSlave)) {
@@ -196,18 +196,18 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 					}
 				} else if (slave.fetish === "dom") {
 					r.push(
-						Spoken(slave, `to be your top."`),
+						Spoken(slave, `为了成为你的top。"`),
 						` ${relSlave.slaveName}见只是这样，松了口气，${agrees()} ${He2}悄悄凑到${slave.slaveName}身边，顺从地仰望着${him}。`
 					);
 				} else if (slave.fetish === Fetish.SUBMISSIVE) {
 					r.push(
-						Spoken(slave, `to be your bottom."`),
+						Spoken(slave, `为了成为你的下位。"`),
 						` ${relSlave.slaveName}看起来松了口气，原来不过如此，说道：${agrees()} `
 					);
 					if (hasAnyArms(relSlave)) {
 						r.push(`${He2}用${his2}${hasBothArms(relSlave) ? "hands" : "hand"}捧住${slave.slaveName}的脸`);
 					} else {
-						r.push(`${He2} leans in`);
+						r.push(`${He2}靠过来`);
 					}
 					r.push(`并且强势地亲吻${him}。`);
 				} else if (slave.fetish === "boobs") {
@@ -220,7 +220,7 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 						if (hasBothArms(slave)) {
 							r.push(`双手，把它们放在`);
 						} else {
-							r.push(`hand and places it`);
+							r.push(`手和放置它`);
 						}
 						r.push(`正好在 ${his2} 的乳房上。`);
 					} else {
@@ -228,7 +228,7 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 					}
 				} else {
 					r.push(
-						Spoken(slave, `to fuck you."`),
+						Spoken(slave, `为了fuck你。"`),
 						` ${relSlave.slaveName}似乎松了口气，原来不过如此，而${agrees()}`
 					);
 					if (hasAnyArms(relSlave)) {
@@ -236,7 +236,7 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 						if (hasBothArms(slave)) {
 							r.push(`双手，把它们放在`);
 						} else {
-							r.push(`hand and places it`);
+							r.push(`手和放置它`);
 						}
 						r.push(`正好在 ${his2} 的乳房上。`);
 					} else {
@@ -248,28 +248,28 @@ App.Events.RERelationshipAdvice = class RERelationshipAdvice extends App.Events.
 				r.push(
 					Spoken(slave, `不-不想成为你的${girl}朋友。"`),
 					`${He} 深吸一口气。`,
-					Spoken(slave, `"It's fun, just`)
+					Spoken(slave, `"这是有趣的，只是`)
 				);
 				if (slave.fetish === "buttslut") {
-					r.push(`fucking your butt.`);
+					r.push(`去你的屁股。`);
 				} else if (slave.fetish === "cumslut") {
 					if (relSlave.dick === 0) {
-						r.push(`eating you out.`);
+						r.push(`吃你。`);
 					} else {
-						r.push(`blowing you.`);
+						r.push(`吹你。`);
 					}
 				} else if (slave.fetish === "humiliation") {
-					r.push(`在公共场合 fucking 你。`);
+					r.push(`在公共场合羞辱你。`);
 				} else if (slave.fetish === "masochist") {
-					r.push(`having you hurt me.`);
+					r.push(`让你伤害我。`);
 				} else if (slave.fetish === "sadist") {
-					r.push(`holding you down.`);
+					r.push(`把你按住。`);
 				} else if (slave.fetish === "dom") {
-					r.push(`topping you.`);
+					r.push(`骑在你上面。`);
 				} else if (slave.fetish === Fetish.SUBMISSIVE) {
-					r.push(`being your bottom.`);
+					r.push(`做你的下位。`);
 				} else if (slave.fetish === "boobs") {
-					r.push(`fucking your boobs.`);
+					r.push(`fuck 你的胸部。`);
 				} else {
 					r.push(`与你发生性关系。`);
 				}

@@ -70,7 +70,7 @@ App.Desc.name = function(slave) {
 						r.push(`${SlaveFullBirthName(slave)}.`);
 					} else if (slave.slaveName !== slave.birthName && slave.birthName !== "") {
 						if (slave.slaveName.endsWith(slave.birthName)) {
-							r.push(`just plain`);
+							r.push(`普通款`);
 						}
 						r.push(`${slave.birthName}.`);
 					} else if (slave.slaveSurname !== slave.birthSurname) {
@@ -85,7 +85,7 @@ App.Desc.name = function(slave) {
 				} else if (slave.devotion > 50) {
 					r.push(`likes.`);
 				} else if (slave.birthSurname === "") {
-					r.push(`is indifferent to.`);
+					r.push(`漠不关心。`);
 				} else if (slave.devotion > 20) {
 					r.push(`accepts.`);
 				} else if (slave.devotion >= -20) {

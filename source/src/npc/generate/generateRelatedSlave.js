@@ -8,11 +8,7 @@ globalThis.generateRelatedSlave = (function() {
 	 * @param {FC.SlaveState} slave - the source relative. Note: this slave is NOT changed, calling code is responsible for setting up the source end of the relationship!
 	 * @param {string} relationship - the relationship that the new relative has with the source. Currently supports "parent", "child", "older sibling", "younger sibling", "twin", and applicable gender-specific variants of those (i.e. mother/father, daughter/son, older/younger brother/sister).
 	 * @param {boolean} oppositeSex - set to true if the new relative should be the opposite sex of the old one (otherwise it will be the same sex). Will be ignored if gender is implied by relationship.
-	 * @param {number} ageOverridesPedoMode - set to 1 to allow generation of slaves over 18 in pedo mode. Regardless of this value, pedo mode will be ignored if a slave 18 or under isn't possible (e.g., generating the parent of an 18-year-old), but pedo mode may still produce extreme results (e.g., siblings aged 44 and 16).
-	 * @param {number} minAgeDifference - (integer) minimum age difference between existing slave and new relative; if undefined, min difference depends on the type of relationship. Does not override V.minimumSlaveAge, V.retirementAge, the pedo mode limit (if applicable), or the biological limits of fertility, but improper values can produce absurd results.
-	 * @param {number} maxAgeDifference - (integer) maximum age difference between existing slave and new relative; if undefined, max difference depends on the type of relationship. Does not override V.minimumSlaveAge, V.retirementAge, the pedo mode limit (if applicable), or the biological limits of fertility.
-	 * In pedo mode, the age cap is "soft" for younger siblings, that is, a random value from 16 to 18, to avoid all younger siblings of older slaves ending up exactly 18.
-	 * Pedo mode parents are possible for very young slaves, but in cases where they're not possible, the function reverts to normal behavior, meaning it could produce dramatic parent age differences with small differences in child age; use this option with caution.
+	 * @param {number} ageOverridesPedoMode - set to 1 to allow generation of slaves over 18 in pedo mode. Regardless of this value, pedo mode will be ignored if a slave 18 or under isn'生成可能（例如，生成一个18岁角色的父母），但开启儿童模式仍可能产生极端结果（例如，44岁和16岁的兄弟姐妹）。\n\t * @param {number} minAgeDifference -（整数）现有奴隶与新亲属之间的最小年龄差；如果未定义，最小年龄差取决于关系类型。不会覆盖 V.minimumSlaveAge、V.retirementAge、儿童模式限制（如果适用）或生育的生物学限制，但不适当的值可能导致荒谬的结果。\n\t * @param {number} maxAgeDifference -（整数）现有奴隶与新亲属之间的最大年龄差；如果未定义，最大年龄差取决于关系类型。不会覆盖 V.minimumSlaveAge、V.retirementAge、儿童模式限制（如果适用）或生育的生物学限制。\n\t * 在儿童模式下，对年幼的兄弟姐妹的年龄上限是“软性”的，即从16到18之间的随机值，以避免所有年长奴隶的年幼兄弟姐妹都恰好是18岁。\n\t * 在儿童模式下，非常年幼的奴隶可能有父母，但在某些情况下，'re not possible, the function reverts to normal behavior, meaning it could produce dramatic parent age differences with small differences in child age; use this option with caution.
 	 * @returns {FC.SlaveState} - new relative
 	 */
 	function generateRelative(slave, relationship, oppositeSex=false, ageOverridesPedoMode=0, minAgeDifference=undefined, maxAgeDifference=undefined) {
@@ -184,7 +180,7 @@ globalThis.generateRelatedSlave = (function() {
 	 * @param {FC.SlaveState} slave - the new sibling
 	 * @param {number} minAgeDifference - integer or undefined
 	 * @param {number} maxAgeDifference - integer or undefined
-	 * @param {boolean} usePedoMode - caps older sibling's age at 18, and therefore used only if the younger sibling's age <= 18. Can compress the desired age difference, making it especially likely for the siblings to be twins.
+	 * @param {boolean} usePedoMode - caps older sibling'的年龄为18岁，因此仅在较年幼的兄弟姐妹情况下使用's age <= 18. Can compress the desired age difference, making it especially likely for the siblings to be twins.
 	 */
 	function makeOlderSibling(slave, minAgeDifference=2, maxAgeDifference=6, usePedoMode) {
 		// increase age
@@ -231,7 +227,7 @@ globalThis.generateRelatedSlave = (function() {
 		// Add an extra year for gestation.
 		let absoluteMaxAge = parentAge - ((parentSex === "XX" ? slave.pubertyAgeXX : slave.pubertyAgeXY) + 1);
 		if (absoluteMaxAge < V.minimumSlaveAge) {
-			throw Error("Cannot generate child (parent not old enough).");
+			throw Error("无法生成孩子（父母年龄不够）。");
 		}
 		if (usePedoMode) {
 			absoluteMaxAge = Math.min(absoluteMaxAge, 18);

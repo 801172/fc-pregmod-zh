@@ -1,7 +1,7 @@
 App.UI.personalAssistantOptions = function() {
 	const node = new DocumentFragment();
 
-	// App.UI.DOM.appendNewElement("h1", node, `Personal Assistant`);
+	// App.UI.DOM.appendNewElement("h1", node, `个人助手`);
 
 	assistant.object();
 
@@ -26,7 +26,7 @@ App.UI.personalAssistantOptions = function() {
 		r.push(App.UI.DOM.makeElement("div", App.UI.DOM.link(
 			`停止使用自定义名字`,
 			() => {
-				V.assistant.name = "your personal assistant";
+				V.assistant.name = "你的个人助理";
 				App.UI.reload();
 			}
 		), ['indent']));
@@ -43,12 +43,12 @@ App.UI.personalAssistantOptions = function() {
 	}
 
 	const tabBar = new App.UI.Tabs.TabBar("Personalassistantoptions");
-	tabBar.addTab("Computer Core Upgrades", "upgrades", upgrades());
+	tabBar.addTab("计算机核心升级", "upgrades", upgrades());
 	if (V.week >= 11) {
-		tabBar.addTab("Settings", "settings", settings());
+		tabBar.addTab("设置", "settings", settings());
 	}
 	if (V.assistant.personality !== 0 && V.assistant.options) {
-		tabBar.addTab("Appearance", "appearance", appearance());
+		tabBar.addTab("外貌", "appearance", appearance());
 	}
 	node.append(tabBar.render());
 
@@ -64,7 +64,7 @@ App.UI.personalAssistantOptions = function() {
 			const memoryCost = Math.trunc(20000 * V.upgradeMultiplierArcology * V.HackingSkillMultiplier);
 			App.Events.addParagraph(frag, [
 				`所需的第一项升级是改用全息存储核心，以存储海量数据 ${V.assistant.name} gathers.`,
-				makePurchase(`Install holographic memory core`, memoryCost, "capEx", {
+				makePurchase(`安装全息记忆核心`, memoryCost, "capEx", {
 					handler: () => {
 						V.assistant.power++;
 						V.PC.skill.engineering += 1;
@@ -77,7 +77,7 @@ App.UI.personalAssistantOptions = function() {
 			const coolingCost = Math.trunc(35000 * V.upgradeMultiplierArcology * V.HackingSkillMultiplier);
 			App.Events.addParagraph(frag, [
 				`下一个需要进行的升级是液氮冷却系统，以支持大幅超频。`,
-				makePurchase(`Install upgraded cooling system`, coolingCost, "capEx", {
+				makePurchase(`安装升级冷却系统`, coolingCost, "capEx", {
 					notes: [`将允许你升级智能穿刺装置，位于 ${V.arcologies[0].name}`],
 					handler: () => {
 						V.assistant.power++;
@@ -91,7 +91,7 @@ App.UI.personalAssistantOptions = function() {
 			const opticalCost = Math.trunc(50000 * V.upgradeMultiplierArcology * V.HackingSkillMultiplier);
 			App.Events.addParagraph(frag, [
 				`最后一个需要进行的升级是过渡到光学内存。`,
-				makePurchase(`Install optical RAM`, opticalCost, "capEx", {
+				makePurchase(`安装光学RAM`, opticalCost, "capEx", {
 					handler: () => {
 						V.assistant.power++;
 						V.PC.skill.engineering += 1;
@@ -112,12 +112,12 @@ App.UI.personalAssistantOptions = function() {
 	function settings() {
 		const frag = new DocumentFragment();
 
-		App.UI.DOM.appendNewElement("h3", frag, "Behavior:");
+		App.UI.DOM.appendNewElement("h3", frag, "行为：");
 		if (V.assistant.personality <= 0) {
 			App.Events.addParagraph(frag, [
 				`Your assistant is using ${hisA} 默认设置，且表现得不像是 ${heA} has a libido.`,
 				App.UI.DOM.makeElement("div", App.UI.DOM.link(
-					`Instruct ${himA} to simulate a sex drive`,
+					`指示${himA}模拟性欲`,
 					() => {
 						V.assistant.personality = 1;
 						App.UI.reload();
@@ -128,7 +128,7 @@ App.UI.personalAssistantOptions = function() {
 			App.Events.addParagraph(frag, [
 				`你的助手正在模拟偏好和性欲。`,
 				App.UI.DOM.makeElement("div", App.UI.DOM.link(
-					`Revert ${himA} to normal settings`,
+					`将 ${himA} 恢复为正常设置`,
 					() => {
 						V.assistant.personality = 0;
 						V.assistant.appearance = "normal";
@@ -140,19 +140,19 @@ App.UI.personalAssistantOptions = function() {
 
 		if (V.assistant.market) {
 			const options = new App.UI.OptionsGroup();
-			App.UI.DOM.appendNewElement("h3", frag, "Business Assistant:");
+			App.UI.DOM.appendNewElement("h3", frag, "商业助理：");
 			const textStart = `生态建筑的升级计算机支持高级商业分析。`;
 			if (V.assistant.appearance !== "normal") {
 				App.Events.addParagraph(frag, [
 					textStart,
 					`这些能力由一个风格仿照以下形象的化身来体现 ${V.assistant.name}'s.`,
 				]);
-				options.addOption(`Simulate a relationship with ${V.assistant.name} that is`, "relationship", V.assistant.market)
+				options.addOption(`模拟与 ${V.assistant.name} 的关系，其状态为`, "relationship", V.assistant.market)
 					.addValueList([
-						["Cute", "cute"],
-						["Romantic", "romantic"],
-						["Nonconsensual", "nonconsensual"],
-						["Incestuous", "incestuous"],
+						["可爱", "cute"],
+						["浪漫", "romantic"],
+						["非自愿", "nonconsensual"],
+						["乱伦", "incestuous"],
 					]);
 			} else {
 				App.UI.DOM.appendNewElement("p", frag, `${textStart} 尽管从技术上讲，它是同一应用内扩展的子程序, ${V.assistant.name} 使用独特的图标来标识这些提醒并改善你的工作流程。`);
@@ -160,14 +160,14 @@ App.UI.personalAssistantOptions = function() {
 			V.assistant.market.limit = Math.clamp(V.assistant.market.limit, 0, 10000000);
 			options.addOption("使用多余的流动资产来参与低等奴隶市场。", "limit", V.assistant.market)
 				.addValueList([
-					["Disallow", 0],
-					["Allow", 10000],
+					["禁止", 0],
+					["允许", 10000],
 				]).showTextBox();
 			if (V.assistant.market.limit) {
-				options.addOption(`${HisA} investing strategy will be`, "aggressiveness", V.assistant.market)
+				options.addOption(`${HisA} 的投资策略将是`, "aggressiveness", V.assistant.market)
 					.addValueList([
-						["Conservative", 0],
-						["Aggressive", 100],
+						["保守", 0],
+						["好斗", 100],
 					]);
 			}
 			frag.append(options.render());
@@ -188,12 +188,12 @@ App.UI.personalAssistantOptions = function() {
 			App.UI.DOM.appendNewElement("span", frag, `${HeA} 目前是你公众形象的一部分，因此你可能希望选择一种与你的未来社会相辅相成的外观:`, ["note"]);
 			frag.append(assistantFS());
 		}
-		App.UI.DOM.appendNewElement("h3", frag, "Downloadable Content (DLC):");
+		App.UI.DOM.appendNewElement("h3", frag, "可下载内容（DLC）：");
 		/*
 		if (!V.assistant.Extra1) {
 			const monsterCost = Math.trunc(10000 * V.upgradeMultiplier);
 			App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.link(
-				"Purchase a set of monstergirl appearances",
+				"购买一套怪物娘外观",
 				() => {
 					V.event = "";
 					cashX(forceNeg(monsterCost), "capEx");
@@ -205,7 +205,7 @@ App.UI.personalAssistantOptions = function() {
 				`Costs${cashFormat(monsterCost)}`
 			));
 		} else {
-			App.UI.DOM.appendNewElement("div", frag, `You have downloaded a set of monstergirl appearances for your avatar.`);
+			App.UI.DOM.appendNewElement("div", frag, `你已为你的化身下载了一套怪物娘外观。`);
 		}
 		*/
 		if (!V.assistant.Extra2) {
@@ -218,7 +218,7 @@ App.UI.personalAssistantOptions = function() {
 					cashX(-price, "capEx");
 				},
 				[],
-				"Assistant Appearance Pack Two",
+				"助手外观包二",
 			));
 			App.Events.addNode(div, [price ? ` Costs ${cashFormatColor(price)}` : ` 未加密的文件，唾手可得`], "span", "note");
 			frag.append(div);
@@ -227,13 +227,13 @@ App.UI.personalAssistantOptions = function() {
 		}
 
 		if (V.seeImages && V.seeAvatar && !!V.assistant.options) {
-			App.UI.DOM.appendNewElement("h3", node, "Custom Image");
+			App.UI.DOM.appendNewElement("h3", node, "自定义图像");
 			node.append(customAssistantImage());
 		}
 
 		/* Choose his FS appearance */
 		if (V.assistant.fsOptions && V.assistant.appearance !== "normal") {
-			App.UI.DOM.appendNewElement("h3", frag, "Society-specific setting:");
+			App.UI.DOM.appendNewElement("h3", frag, "社会特定设置：");
 			let r = [];
 			r.push(`${HeA} 可以进一步优化 ${hisA} 的形象，使其符合弧域的社会`);
 			if (V.assistant.fsAppearance !== "default") {
@@ -249,36 +249,36 @@ App.UI.personalAssistantOptions = function() {
 
 			/** @type {Map<fsAssistantAppearance, string>} */
 			const appearanceWithFS = new Map([
-				["gender radicalist", "FSGenderRadicalistDecoration"],
-				["gender fundamentalist", "FSGenderFundamentalistDecoration"],
+				["性别激进分子", "FSGenderRadicalistDecoration"],
+				["性别原教旨主义者", "FSGenderFundamentalistDecoration"],
 				["paternalist", "FSPaternalistDecoration"],
 				["degradationist", "FSDegradationistDecoration"],
-				["repopulation focus", "FSRepopulationFocusDecoration"],
+				["人口增长重点", "FSRepopulationFocusDecoration"],
 				["eugenics", "FSRestartDecoration"],
-				["intellectual dependency", "FSIntellectualDependencyDecoration"],
-				["slave professionalism", "FSSlaveProfessionalismDecoration"],
-				["body purist", "FSBodyPuristDecoration"],
-				["transformation fetishist", "FSTransformationFetishistDecoration"],
-				["youth preferentialist", "FSYouthPreferentialistDecoration"],
-				["maturity preferentialist", "FSMaturityPreferentialistDecoration"],
-				["slimness enthusiast", "FSSlimnessEnthusiastDecoration"],
-				["petite admiration", "FSPetiteAdmirationDecoration"],
-				["statuesque glorification", "FSStatuesqueGlorificationDecoration"],
-				["asset expansionist", "FSAssetExpansionistDecoration"],
+				["智识依赖者", "FSIntellectualDependencyDecoration"],
+				["奴隶专业性", "FSSlaveProfessionalismDecoration"],
+				["身体纯粹主义者", "FSBodyPuristDecoration"],
+				["变形癖好者", "FSTransformationFetishistDecoration"],
+				["青年优先主义者", "FSYouthPreferentialistDecoration"],
+				["成熟优先主义者", "FSMaturityPreferentialistDecoration"],
+				["苗条爱好者", "FSSlimnessEnthusiastDecoration"],
+				["小人物崇拜者", "FSPetiteAdmirationDecoration"],
+				["雕像式崇拜者", "FSStatuesqueGlorificationDecoration"],
+				["资产扩张主义者", "FSAssetExpansionistDecoration"],
 				["pastoralist", "FSPastoralistDecoration"],
-				["physical idealist", "FSPhysicalIdealistDecoration"],
-				["hedonistic decadence", "FSHedonisticDecadenceDecoration"],
+				["身体理想主义者", "FSPhysicalIdealistDecoration"],
+				["享乐主义的堕落", "FSHedonisticDecadenceDecoration"],
 				["supremacist", "FSSupremacistDecoration"],
 				["subjugationist", "FSSubjugationistDecoration"],
-				["chattel religionist", "FSChattelReligionistDecoration"],
-				["roman revivalist", "FSRomanRevivalistDecoration"],
+				["财产宗教信徒", "FSChattelReligionistDecoration"],
+				["罗马复兴者", "FSRomanRevivalistDecoration"],
 				["neoimperialist", "FSNeoImperialistDecoration"],
-				["aztec revivalist", "FSAztecRevivalistDecoration"],
-				["egyptian revivalist", "FSEgyptianRevivalistDecoration"],
-				["edo revivalist", "FSEdoRevivalistDecoration"],
-				["arabian revivalist", "FSArabianRevivalistDecoration"],
-				["chinese revivalist", "FSChineseRevivalistDecoration"],
-				["antebellum revivalist", "FSAntebellumRevivalistDecoration"],
+				["阿兹特克复兴者", "FSAztecRevivalistDecoration"],
+				["埃及复兴者", "FSEgyptianRevivalistDecoration"],
+				["江户复兴派", "FSEdoRevivalistDecoration"],
+				["阿拉伯复兴者", "FSArabianRevivalistDecoration"],
+				["中国复兴派", "FSChineseRevivalistDecoration"],
+				["战前复兴派", "FSAntebellumRevivalistDecoration"],
 			]);
 
 			makeFSlink("default");

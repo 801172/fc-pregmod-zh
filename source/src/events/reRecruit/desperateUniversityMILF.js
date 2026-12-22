@@ -10,7 +10,7 @@ App.Events.recDesperateUniversityMILF = class recDesperateUniversityMILF extends
 	}
 
 	get eventName() {
-		return "Desperate University MILF";
+		return "绝望的大学 MILF";
 	}
 
 	execute(node) {
@@ -38,11 +38,11 @@ App.Events.recDesperateUniversityMILF = class recDesperateUniversityMILF extends
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 

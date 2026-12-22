@@ -34,7 +34,7 @@ App.Events.RESSBondedLove = class RESSBondedLove extends App.Events.BaseEvent {
 			`冲了进来。${He}赤裸着身体，${his} ${eventSlave.skin}的皮肤因刚洗完澡而泛着清新的光泽。${He}`,
 		);
 		if (canSee(eventSlave)) {
-			r.push(`glances at you`);
+			r.push(`瞥了你一眼`);
 		} else if (canHear(eventSlave)) {
 			r.push(`listens`);
 		} else {
@@ -96,7 +96,7 @@ App.Events.RESSBondedLove = class RESSBondedLove extends App.Events.BaseEvent {
 		} else if (eventSlave.weight >= 95) {
 			r.push(`${his} 又大又肥的肚子，以及它每走一步时如何摇晃颤动。`);
 		} else if (eventSlave.bellyPreg >= 1500) {
-			r.push(`${his} pregnant belly,`);
+			r.push(`${his} 怀孕的肚子，`);
 			if (eventSlave.pregSource === SID.PC) {
 				r.push(`因你的${children}而肿胀，`);
 			} else {
@@ -124,7 +124,7 @@ App.Events.RESSBondedLove = class RESSBondedLove extends App.Events.BaseEvent {
 		} else {
 			r.push(`${his} 平坦的腹部，再往下看。`);
 		}
-		r.push(`Below that,`);
+		r.push(`在那下面，`);
 		if (eventSlave.dick > 0) {
 			if (canAchieveErection(eventSlave)) {
 				r.push(`${his} 的阴茎这次变软了，可能是洗澡的缘故；它`);
@@ -132,19 +132,19 @@ App.Events.RESSBondedLove = class RESSBondedLove extends App.Events.BaseEvent {
 				if (V.maxErectionSizeOption === 0) {
 					r.push(`${his} 软绵绵的像蟒蛇一样的阴茎`);
 				} else {
-					r.push(`${his} 软绵绵的、 oversized 阴茎`);
+					r.push(`${his} 软绵绵的、硕大的阴茎`);
 				}
 			} else {
-				r.push(`${his} soft bitchclit`);
+				r.push(`${his} 柔软的阴蒂`);
 			}
 			if (eventSlave.dick > 4) {
-				r.push(`flops around lewdly`);
+				r.push(`淫荡地摆动着`);
 			} else if (eventSlave.dick > 2) {
-				r.push(`bounces around`);
+				r.push(`来回晃动`);
 			} else {
-				r.push(`wiggles pathetically`);
+				r.push(`无助地扭动`);
 			}
-			r.push(`as ${he} moves.`);
+			r.push(`随着 ${he} 的移动。`);
 		} else if (eventSlave.labia > 0) {
 			r.push(`${his} 丰润的花瓣，因淋浴的温暖而泛红并微微饱满，柔柔地、健康地展示着 ${his} 的女性特征。`);
 		} else if (eventSlave.clit > 0) {
@@ -168,9 +168,9 @@ App.Events.RESSBondedLove = class RESSBondedLove extends App.Events.BaseEvent {
 		} else if (eventSlave.height < 155) {
 			r.push(`${he}需要弯下那短得好笑的腰，才能凑近`);
 		} else {
-			r.push(`bends down`);
+			r.push(`弯下腰`);
 		}
-		r.push(`to bring ${his}`);
+		r.push(`为了带来 ${his}`);
 		if (eventSlave.lips > 40) {
 			r.push(`pillowy`);
 		} else if (eventSlave.piercing.lips.weight > 0) {
@@ -213,7 +213,7 @@ App.Events.RESSBondedLove = class RESSBondedLove extends App.Events.BaseEvent {
 			} else if (eventSlave.butt < 6) {
 				r.push(`${His}健康的臀部随${he}行走而弹动。${His}硕大的臀部大多遮住了`);
 				if (!canDoAnal(eventSlave)) {
-					r.push(`${his} 阴道贞洁，但偶尔也会有诱人的 glimpse。`);
+					r.push(`${his} 阴道贞洁，但偶尔也会有诱人的景象。`);
 				} else if (eventSlave.analArea > 3) {
 					r.push(`${his}肛门周围那一大片起皱的皮肤，但${his}的屁眼被使用得如此频繁，从背后就能明显看出${he}经常被人操屁股。而且是很多次。`);
 				} else if (eventSlave.anus > 1) {

@@ -123,7 +123,7 @@ App.Art.SlaveArtBatch = class {
 			const slaveData = this._slaveArtBatch.get(artSlave.ID);
 
 			if (slaveData) {
-				// perform "one of batch" rendering for supported formats
+				// perform "批次之一" rendering for supported formats
 				const renderImageChoice = App.Art.effectiveImageChoice();
 				if (renderImageChoice === 1) { /* VECTOR ART BY NOX/DEEPMURK */
 					if (slaveData.displayClass) {
@@ -143,7 +143,7 @@ App.Art.SlaveArtBatch = class {
 				return App.Art.SlaveArtElement(artSlave, this._artSize, this._UIDisplay);
 			}
 			// definitely an error, but we can handle this...just redirect to the standard single-slave renderer
-			console.error(`Requested batch render of slave ID ${artSlave.ID} which was not present in the initialization vector. Falling back to single-slave renderer.`);
+			console.error(`请求批量渲染奴隶 ID ${artSlave.ID}，但该 ID 不在初始化向量中。回退到单奴隶渲染器。`);
 			return App.Art.SlaveArtElement(artSlave, this._artSize, this._UIDisplay);
 		}
 
@@ -191,7 +191,7 @@ App.Art.SlaveArtElement = function(slave, artSize, UIDisplay, isEventImage = nul
 	} else if (imageChoice === 6) { /* AI GENERATED IMAGES */
 		return App.Art.aiArtElement(artSlave, artSize, isEventImage);
 	}
-	throw new Error(`imageChoice ${imageChoice} 超出范围`);
+	throw new Error(`图像选择 ${imageChoice} 超出范围`);
 };
 
 /**
@@ -237,7 +237,7 @@ App.Art.errorHandler = function(event, message) {
 			App.Art.webglErrorMessage = "启动 WebGL 引擎失败。";
 			break;
 		case 2:
-			App.Art.webglErrorMessage = "Could not find art assets.";
+			App.Art.webglErrorMessage = "找不到美术资源。";
 			break;
 		case 3:
 			App.Art.webglErrorMessage = "Version mismatch.\n使用游戏选项中的链接更新资源。";
@@ -343,7 +343,7 @@ App.Art.webglArtElement = function(inSlave, artSize) {
 	container.style.height = sz[1] + "px";
 	// container.innerText = "Loading...";
 
-	// we're being asked to render this slave at this snapshot in time, but we're doing so asynchronously, so clone her first
+	// we'遇到请求在此时间点渲染该奴隶，但我们're doing so asynchronously, so clone her first
 	// it's common for e.g. events to make alterations to a slave just before rendering and revert them afterwards
 	const slave = clone(inSlave);
 	container.addEventListener("engineLoaded", function() {
@@ -415,31 +415,31 @@ App.Art.renderedArtElement = function(slave, artSize) {
 		}
 	}
 	if (slave.boobs < 400) {
-		fileName = `${fileName} small`;
+		fileName = `${fileName} 小`;
 	} else if (slave.boobs < 800) {
-		fileName = `${fileName} big`;
+		fileName = `${fileName} 大`;
 	} else if (slave.boobs < 6000) {
-		fileName = `${fileName} huge`;
+		fileName = `${fileName} 巨大`;
 	} else {
-		fileName = `${fileName} hyper`;
+		fileName = `${fileName} 超越`;
 	}
 	if (slave.muscles > 30) {
-		fileName = `${fileName} muscle`;
+		fileName = `${fileName} 肌肉`;
 	} else {
-		fileName = `${fileName} soft`;
+		fileName = `${fileName} 柔软`;
 	}
 	if (slave.fuckdoll > 0) {
-		fileName = `${fileName} rebellious`;
+		fileName = `${fileName} 反叛`;
 	} else if (slave.devotion <= 20) {
 		if (slave.trust < -20) {
-			fileName = `${fileName} reluctant`;
+			fileName = `${fileName} 不情愿`;
 		} else {
 			fileName = `${fileName} rebellious`;
 		}
 	} else if (slave.fetish === Fetish.MINDBROKEN) {
 		fileName = `${fileName} reluctant`;
 	} else if (slave.devotion <= 50 || slave.fetishKnown !== 1 || (V.seeMainFetishes === 0 && artSize < 2)) {
-		fileName = `${fileName} obedient`;
+		fileName = `${fileName} 服从`;
 	} else {
 		if (slave.fetish === Fetish.NONE) {
 			fileName = `${fileName} obedient`;
@@ -802,7 +802,7 @@ globalThis.extractColor = (function() {
 		["amber", "#ffbf00"],
 		["auburn", "#a53f2a"],
 		["black", "#171717"],
-		["blazing red", "#E00E2B"],
+		["炽烈的红色", "#E00E2B"],
 		["blonde", "#F4F1A3"],
 		["blue", "#4685C5"],
 		["blue-violet", "#8790B7"],
@@ -811,27 +811,27 @@ globalThis.extractColor = (function() {
 		["chestnut", "#663622"],
 		["chocolate", "#402215"],
 		["copper", "#e29c58"],
-		["dark blue", "#000034"],
-		["dark brown", "#4b3225"],
-		["dark orchid", "#9932CC"],
-		["deep red", "#6D1318"],
+		["深蓝色", "#000034"],
+		["深棕色", "#4b3225"],
+		["暗紫色", "#9932CC"],
+		["深红色", "#6D1318"],
 		["ginger", "#da822d"],
 		["golden", "#ffd700"],
 		["green", "#5FBA46"],
 		["green-yellow", "#ADFF2F"],
 		["grey", "#8d8d8d"],
 		["hazel", "#8d6f1f"],
-		["jet black", "#060606"],
-		["light olive", "#806b00"],
-		["neon blue", "#0e85fd"],
-		["neon green", "#25d12b"],
-		["neon pink", "#fc61cd"],
+		["纯黑", "#060606"],
+		["浅橄榄色", "#806b00"],
+		["霓虹蓝", "#0e85fd"],
+		["霓虹绿色", "#25d12b"],
+		["霓虹粉", "#fc61cd"],
 		["pale-grey", "#b3b3b3"],
 		["pink", "#D18CBC"],
-		["platinum blonde", "#fcf3c1"],
+		["铂金色头发", "#fcf3c1"],
 		["purple", "#800080"],
 		["red", "#BB2027"],
-		["sea green", "#2E8B57"],
+		["海绿色", "#2E8B57"],
 		["silver", "#d9d9d9"],
 		["strawberry-blonde", "#e5a88c"],
 		["amaranth", "#E52B50"],
@@ -1042,9 +1042,9 @@ globalThis.extractColor = (function() {
 })();
 
 globalThis.clothing2artSuffix = function(v) {
-	if (v === "restrictive latex") {
+	if (v === "Restrictive latex") {
 		v = "latex";
-	} /* universal "special case": latex art is actually "restrictive latex" TODO: align name in vector source */
+	} /* universal "特殊情况": latex art is actually "限制性乳胶" TODO: align name in vector source */
 	return v.replace(/^a[n]? /, "") /* remove "a" and "an" from the beginning*/
 		.replace(/ ?(outfit|clothing) ?/, "") /* remove "outfit" and "clothing" (redundant) */
 		.replace("-", "") /* remove minus character */
@@ -2849,5 +2849,5 @@ App.Art.generateDisplayClass = function() {
 	} else {
 		T.artDisplayID = 1;
 	}
-	return `art${T.artDisplayID}`;
+	return `艺术${T.artDisplayID}`;
 };

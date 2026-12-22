@@ -15,7 +15,7 @@ App.Events.recRogueCyborg = class recRogueCyborg extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Rogue Cyborg";
+		return "叛逆型赛博格";
 	}
 
 	execute(node) {
@@ -23,7 +23,7 @@ App.Events.recRogueCyborg = class recRogueCyborg extends App.Events.BaseEvent {
 		const {him, loli} = getPronouns(slave);
 		let r = [];
 
-		r.push(`当你在一座强大的旧政府最高安全与权限级别的数据库中翻找任何有价值的东西时，你发现了一个绝密项目的存在——该项目旨在开发有史以来最强大、最有效的儿童半机械人。整个构想荒谬至极，但他们似乎确实成功造出了某种东西。在实地测试中，人们发现它保留了过多的人性，导致其操控者死亡。由于不知道该拿这个项目怎么办，它已被冷冻封存在一处秘密基地的深处。只需几个简单的指令，你就能将它释放，并命令它前往你的生态建筑。`);
+		r.push(`当你在一座强大旧政府最高安全与权限级别的数据库中翻找任何有价值的东西时，你发现了一个绝密项目的存在——该项目旨在开发有史以来最强大、最有效的儿童半机械人。整个构想荒谬至极，但他们似乎确实成功造出了某种东西。在实地测试中，人们发现它保留了过多的人性，导致其操控者被它撕碎了喉咙，惨叫着被拖入地下实验室的废墟中，尸体被丢弃在一堆生锈的金属零件之间。由于不知道该拿这个项目怎么办，它已被冷冻封存在一处秘密基地的深处，冰层中它的身体仍然保持着那种令人作呕的半人半机械状态，仿佛随时都会从冰中苏醒，舔舐着冰面上的血迹。只需几个简单的指令，你就能将它释放，并命令它前往你的生态建筑，那里将是它新的实验场，你的身体将成为它最完美的测试对象。`);
 
 		App.Events.addParagraph(node, r);
 
@@ -33,11 +33,11 @@ App.Events.recRogueCyborg = class recRogueCyborg extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost + 300000; // Cyborg very expensive!
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		App.Events.addResponses(node, responses);
 
 		function enslave() {
@@ -84,7 +84,7 @@ App.Events.recRogueCyborg = class recRogueCyborg extends App.Events.BaseEvent {
 			slave.energy = 0;
 			slave.attrXX = 0;
 			slave.attrXY = 0;
-			// slave.custom.label = "Z-23series"; // this is not an appropriate use of custom.label
+			// slave.custom.label = "Z-23系列"; // this is not an appropriate use of custom.label
 			slave.behavioralFlaw = "none";
 			slave.behavioralQuirk = "none";
 			slave.sexualFlaw = "none";

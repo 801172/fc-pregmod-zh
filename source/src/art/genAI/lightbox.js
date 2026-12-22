@@ -57,7 +57,7 @@ App.Art.GenAI.UI.Lightbox = class {
 	static open(slave, initialStaticIndex, initialSrc, isEventImage) {
 		// close previous
 		if (this.isOpen()) {
-			console.warn("lightbox opened twice, closing previous");
+			console.warn("灯箱被打开两次，正在关闭前一个");
 			this.close();
 		}
 
@@ -313,14 +313,14 @@ App.Art.GenAI.UI.Lightbox = class {
 		overlay.querySelector('#lightbox-btn-copy-pos')?.addEventListener('click', () => {
 			const prompt = buildPrompt(slave);
 			navigator.clipboard.writeText(prompt.positive()).then(() => {
-				console.log('Copied positive prompt.');
+				console.log('已复制正面提示');
 			});
 		});
 
 		overlay.querySelector('#lightbox-btn-copy-neg')?.addEventListener('click', () => {
 			const prompt = buildPrompt(slave);
 			navigator.clipboard.writeText(prompt.negative()).then(() => {
-				console.log('Copied negative prompt.');
+				console.log('已复制负面提示');
 			});
 		});
 

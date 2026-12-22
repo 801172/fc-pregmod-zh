@@ -35,10 +35,10 @@ App.Mods.SecExp.transportHub = (function() {
 			}
 
 			App.Events.addNode(div, text, "div", ['scene-intro']);
-			App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(`Decommission the Transport Hub`, "Main", () => {
+			App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(`退役运输枢纽`, "Main", () => {
 				delete V.SecExp.buildings.transportHub;
 
-				App.Arcology.cellUpgrade(V.building, App.Arcology.Cell.Market, "Transport Hub", "Markets");
+				App.Arcology.cellUpgrade(V.building, App.Arcology.Cell.Market, "交通枢纽", "Markets");
 			}), ['indent']);
 			return div;
 		}
@@ -47,7 +47,7 @@ App.Mods.SecExp.transportHub = (function() {
 			const div = document.createElement("div");
 			const text = [];
 
-			App.UI.DOM.appendNewElement("h2", div, `Trade`);
+			App.UI.DOM.appendNewElement("h2", div, `贸易`);
 			if (V.SecExp.core.trade <= 20) {
 				text.push(`贸易<span class="red">几乎不存在。</span>除了供生态建筑内部消费的物资外，几乎没有其他东西穿越自由之城的领地。`);
 			} else if (V.SecExp.core.trade <= 40) {
@@ -66,7 +66,7 @@ App.Mods.SecExp.transportHub = (function() {
 		function upgrades() {
 			const div = document.createElement("div");
 			const price = cost => Math.trunc(cost * V.upgradeMultiplierArcology);
-			App.UI.DOM.appendNewElement("h2", div, `Upgrades`);
+			App.UI.DOM.appendNewElement("h2", div, `升级`);
 			div.append(
 				airport(),
 				V.terrain !== "oceanic" && V.terrain !== "marine"
@@ -83,7 +83,7 @@ App.Mods.SecExp.transportHub = (function() {
 
 				if (V.SecExp.buildings.transportHub.airport === 1) {
 					text.push(`生态建筑的机场相对较小，设备简陋。可以处理一些客流，但不值一提。`);
-					links.push(App.UI.DOM.link(`Modernize the airport`, () => {
+					links.push(App.UI.DOM.link(`现代化改造机场`, () => {
 						V.SecExp.buildings.transportHub.airport = 2;
 						cashX(forceNeg(price(5000)), "capEx");
 
@@ -91,7 +91,7 @@ App.Mods.SecExp.transportHub = (function() {
 					}, [], '', `花费${cashFormat(price(5000))}，将增加贸易，但会影响安全。`));
 				} else if (V.SecExp.buildings.transportHub.airport === 2) {
 					text.push(`这座生态建筑的机场相对较小，但设备相当齐全。它能处理一些交通量，但应付不了太繁忙的运输。`);
-					links.push(App.UI.DOM.link(`Enlarge the airport`, () => {
+					links.push(App.UI.DOM.link(`扩建机场`, () => {
 						V.SecExp.buildings.transportHub.airport = 3;
 						cashX(forceNeg(price(15000)), "capEx");
 
@@ -129,7 +129,7 @@ App.Mods.SecExp.transportHub = (function() {
 
 				if (V.SecExp.buildings.transportHub.surfaceTransport === 1) {
 					text.push(`铁路网络陈旧且有限。它能处理一些运输，但无法支撑商业活动。`);
-					links.push(App.UI.DOM.link(`Modernize the railway`, () => {
+					links.push(App.UI.DOM.link(`现代化改造铁路`, () => {
 						V.SecExp.buildings.transportHub.surfaceTransport = 2;
 						cashX(forceNeg(price(10000)), "capEx");
 
@@ -137,7 +137,7 @@ App.Mods.SecExp.transportHub = (function() {
 					}, [], '', `花费${cashFormat(price(10000))}，将增加贸易，但会影响安全。`));
 				} else if (V.SecExp.buildings.transportHub.surfaceTransport === 2) {
 					text.push(`铁路网络现代而高效，但覆盖范围有限。它能承担一些运输量，但无法支撑任何规模的商业活动。`);
-					links.push(App.UI.DOM.link(`Enlarge the railway`, () => {
+					links.push(App.UI.DOM.link(`扩建铁路`, () => {
 						V.SecExp.buildings.transportHub.surfaceTransport = 3;
 						cashX(forceNeg(price(25000)), "capEx");
 
@@ -167,7 +167,7 @@ App.Mods.SecExp.transportHub = (function() {
 
 				if (V.SecExp.buildings.transportHub.surfaceTransport === 1) {
 					text.push(`码头又旧又小。它们能应付一些往来，但不足以支撑商业活动。`);
-					links.push(App.UI.DOM.link(`Modernize the docks`, () => {
+					links.push(App.UI.DOM.link(`现代化改造码头`, () => {
 						V.SecExp.buildings.transportHub.surfaceTransport = 2;
 						cashX(forceNeg(price(10000)), "capEx");
 
@@ -175,7 +175,7 @@ App.Mods.SecExp.transportHub = (function() {
 					}, [], '', `花费${cashFormat(price(10000))}，将增加贸易，但会影响安全。`));
 				} else if (V.SecExp.buildings.transportHub.surfaceTransport === 2) {
 					text.push(`码头现代化且高效，但规模有限。它们能应付一定的运输量，却无法支撑大规模的商业活动。`);
-					links.push(App.UI.DOM.link(`Enlarge the docks`, () => {
+					links.push(App.UI.DOM.link(`扩建码头`, () => {
 						V.SecExp.buildings.transportHub.surfaceTransport = 3;
 						cashX(forceNeg(price(25000)), "capEx");
 

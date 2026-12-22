@@ -98,7 +98,7 @@ App.Events.RELegendaryFormerAbolitionist = class RELegendaryFormerAbolitionist e
 				slave.prestige = 1;
 				slave.prestigeDesc = "$He曾是一名废奴主义者，后来沦为忠实的奴隶，因而臭名昭著。";
 			} else {
-				r.push(`You buy media coverage of ${him}, 投入资金开展一场广告宣传，甚至安排 ${him} to give a speech denouncing the abolitionist movement and praising your efforts in fighting against them. Unfortunately, popularity remains an art, not a science; though you do your best, the public mind's fancy eludes your grasp. As ${his} owner, your reputation has <span class="reputation inc">increased,</span> but in a week ${he}'ll be forgotten.`);
+				r.push(`你购买了 ${him} 的媒体曝光，投入资金开展了一场广告宣传，甚至安排 ${him} 发表演讲，谴责废奴运动并赞扬你对抗它们的努力。不幸的是，流行度仍是一门艺术，而非科学；尽管你尽了最大努力，公众的喜好仍难以捉摸。作为 ${his} 的主人，你的声誉已经 <span class="reputation inc">增加</span>，但一周后 ${he} 就会被遗忘。`);
 			}
 			cashX(-smallCash, "event", slave);
 			repX(1000, "event", slave);
@@ -115,7 +115,7 @@ App.Events.RELegendaryFormerAbolitionist = class RELegendaryFormerAbolitionist e
 				slave.prestige = 1;
 				slave.prestigeDesc = "$He曾是一名废奴主义者，后来沦为忠实的奴隶，因而臭名昭著。";
 			} else {
-				r.push(`You buy prime media coverage of ${him}, 投资一场奢华的广告宣传活动，甚至安排 ${him} to give a speech denouncing the abolitionist movement and praising your efforts in fighting against them that is broadcast around the world. Unfortunately, popularity remains an art, not a science; though you do your best, the public mind's fancy eludes your grasp. As ${his} owner, your reputation has <span class="reputation inc">increased,</span> but in a week ${he}'ll be forgotten.`);
+				r.push(`你购买了 ${him} 的顶级媒体曝光，投资了一场奢华的广告宣传活动，甚至安排 ${him} 发表演讲，谴责废奴运动并赞扬你对抗它们的努力，该演讲在全球范围内播出。不幸的是，流行度仍是一门艺术，而非科学；尽管你尽了最大努力，公众的喜好仍难以捉摸。作为 ${his} 的主人，你的声誉已经 <span class="reputation inc">增加</span>，但一周后 ${he} 就会被遗忘。`);
 			}
 			cashX(-mediumCash, "event", slave);
 			repX(2000, "event", slave);

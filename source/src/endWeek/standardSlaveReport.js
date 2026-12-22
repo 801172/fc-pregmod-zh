@@ -37,6 +37,7 @@ App.SlaveAssignment.individualSlaveReport = function(slave) {
 		App.SlaveAssignment.drugs(slave),
 		App.SlaveAssignment.relationships(slave),
 		App.SlaveAssignment.rivalries(slave),
+		App.SlaveAssignment.piety(slave),
 	];
 };
 

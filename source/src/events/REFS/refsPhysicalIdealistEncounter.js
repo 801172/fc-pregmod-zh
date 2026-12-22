@@ -20,12 +20,12 @@ App.Events.refsPhysicalIdealistEncounter = class refsPhysicalIdealistEncounter e
 
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`体格理想的风潮席卷了 ${V.arcologies[0].name}，许多有进取心的市民迅速响应，推出新的服务与生意。其中一项创新是露天健身房，如今在 ${V.arcologies[0].name} 的许多街道上已司空见惯。许多市民利用这类设施，在每日通勤途中挤出额外锻炼时间，或以此替代家中的私人健身设施。`]);
+		App.Events.addParagraph(node, [`体格理想的风潮席卷了 ${V.arcologies[0].name}，许多有进取心的市民迅速响应，推出新的服务与生意。其中一项创新是露天健身房，如今在 ${V.arcologies[0].name} 的许多街道上已司空见惯。许多市民利用这类设施，在每日通勤途中挤出额外锻炼时间，或以此替代家中的私人健身设施，汗水和喘息声在阳光下交织，肌肉在汗水的浸润下紧绷，每一次深蹲和俯卧撑都伴随着沉重的喘息与身体的震颤，仿佛在用身体的每一寸肌理向世界展示自己的力量与征服欲望。`]);
 
-		App.Events.addParagraph(node, [`在一次外出时，你穿行于自己的生态建筑中，偶然来到其中最好的露天健身房之一，这里显然是面向奔波忙碌的富裕市民营销的。镀金的健身器材固然令人印象深刻，但在深蹲架、双杠和卧推台之间，还有着整座生态建筑中最引人注目的运动体格之一。这位女性市民显然全面拥抱了 ${V.arcologies[0].name} 的身体理想主义所代表的一切，将 ${himself} 塑造成宽肩、强健肌肉与线条分明的腹肌交织起伏的身形，连旧世界体格最健壮的运动员都要自愧不如。`]);
+		App.Events.addParagraph(node, [`在一次外出时，你穿行于自己的生态建筑中，偶然来到其中最好的露天健身房之一，这里显然是面向奔波忙碌的富裕市民营销的。镀金的健身器材固然令人印象深刻，但在深蹲架、双杠和卧推台之间，还有着整座生态建筑中最引人注目的运动体格之一。这位女性市民显然全面拥抱了 ${V.arcologies[0].name} 的身体理想主义所代表的一切，将 ${himself} 塑造成宽肩、强健肌肉与线条分明的腹肌交织起伏的身形，那肌肉在阳光下泛着油光，仿佛每一寸肌肤都在诉说着她对力量的渴望。她的身体曲线分明，胸肌饱满，臀部紧实，连旧世界体格最健壮的运动员都要自愧不如。她的每一寸肌肉都充满了力量与张力，仿佛随时准备着将你压倒在地。`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Keep walking`, ignore));
+		choices.push(new App.Events.Result(`继续走`, ignore));
 		if (V.cash >= cost) {
 			choices.push(new App.Events.Result(`提出赞助 ${him} 拍摄宣传视频`, sponsor, `这将花费 ${cashFormat(cost)}。`));
 		} else {

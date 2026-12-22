@@ -7,11 +7,11 @@ App.Events.recetsIdenticalPair = class recetsIdenticalPair extends App.Events.Ba
 	}
 
 	get eventName() {
-		return `Identical Pair`;
+		return `相同的组合`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		const thing1 = GenerateNewSlave("XX", {minAge: V.minimumSlaveAge, maxAge: 21, disableDisability: 1});
 		thing1.origin = "$He 在一所激进的奴隶学校长大，以匹配 $his 的双胞胎。";
 		thing1.career = "a slave";
@@ -88,7 +88,7 @@ App.Events.recetsIdenticalPair = class recetsIdenticalPair extends App.Events.Ba
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Buy them both`, both, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`把两个都买下`, both, `这将花费${cashFormat(contractCost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役他们所需的资金。`));
 		}

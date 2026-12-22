@@ -44,7 +44,7 @@ App.Events.RECIUgly = class RECIUgly extends App.Events.BaseEvent {
 		if (freeMovement) {
 			t.push(`comes`);
 		} else {
-			t.push(`is walked`);
+			t.push(`被牵着走`);
 		}
 		t.push(`进行一番检查。你今天的安排很轻松，所以你有时间做得格外彻底。一时兴起，你调出 ${his} 的完整档案，把虚拟页面摊开在桌上。入职时的照片格外引人注目。${He} 现在可不太像那样了，而这是件好事。你得到 ${him} 的时候，${He} 并不是个漂亮的 ${girl}，不过 ${he} 现在够漂亮了。你用桌面的控制手势，把 ${him} 在 ${his} 被奴役那天的正面全裸照调到了墙屏上。`);
 		App.Events.addParagraph(node, t);
@@ -73,7 +73,7 @@ App.Events.RECIUgly = class RECIUgly extends App.Events.BaseEvent {
 
 		t = [];
 		t.push(`${He}若有所思，两次欲言又止，随后${he}清了清${his}嗓子，把${his}的目光从${his}的照片上强行移开，并${say}s，语气若有所思，`);
-		t.push(Spoken(eventSlave, `“${Master}，真奇怪。我们——我们在被奴役之前没有自己的照片。我以前真的没意识到自己变了这么多。有些日子做奴隶很难熬。但看到那张照片，我感觉好多了。你——你真的很 ${V.PC.title === 1 ? "handsome" : "pretty"}，${Master}。我敢打赌你一直都是。”`));
+		t.push(Spoken(eventSlave, `“${Master}，真奇怪。我们——在被奴役之前，我们连一张自己的照片都没有。我以前真的没意识到自己已经变得这么不一样了。有些日子当奴隶真的很难受，身体被鞭打、被虐待，连呼吸都是一种折磨。但看到那张照片，我突然觉得，也许这一切也没那么糟。你——你真的很 ${V.PC.title === 1 ? "handsome" : "pretty"}，${Master}。我敢打赌，你一直都是，从你第一次被绑上锁链的那一刻起，你就已经这样了。”`));
 		t.push(`${He} 将 ${his} 的头倾向屏幕上那位相貌平平的 ${girl}。`);
 		t.push(Spoken(eventSlave, `"长得丑很难，${Master}。真的很难。我为那个${girl}感到难过，也很高兴自己不再像${him}那样了。"`));
 		t.push(`${He} 突然笑了，有点不自然。`);
@@ -96,7 +96,7 @@ App.Events.RECIUgly = class RECIUgly extends App.Events.BaseEvent {
 		function nightOut() {
 			// replace slave art
 			$(artDiv).empty();
-			App.Events.drawEventArt(artDiv, eventSlave, "a mini dress");
+			App.Events.drawEventArt(artDiv, eventSlave, "一条迷你裙");
 
 			let frag = document.createDocumentFragment();
 
@@ -118,9 +118,9 @@ App.Events.RECIUgly = class RECIUgly extends App.Events.BaseEvent {
 			t.push(Spoken(eventSlave, `"对不起，先生，那是我的${Master}。"`));
 			t.push(`他没有走过来，只是无声地表示歉意，你挥手接受了：在自由城上流社会，这种误会太常见了，大家都会一笑置之，不会见怪。当晚稍后又发生了一次：一名微醺的自由女性坐到${eventSlave.slaveName}旁边的吧台凳上，不断想靠到${him}身上放松，直到受宠若惊的奴隶再次解释${himself}。夜深时你带${him}回家，${his}`);
 			if (hasBothEyes(eventSlave)) {
-				t.push(`eyes are`);
+				t.push(`眼睛是`);
 			} else {
-				t.push(`eye is`);
+				t.push(`眼是`);
 			}
 			t.push(`闪耀着<span class="trust inc">私下的笃定，</span>而${he}比以往任何时候都更紧地把${himself}贴在你身上。`);
 			App.Events.addParagraph(frag, t);
@@ -135,7 +135,7 @@ App.Events.RECIUgly = class RECIUgly extends App.Events.BaseEvent {
 			t = [];
 			t.push(`你告诉${him}，${he}已经成了非常漂亮的性奴，为了证明这点，你`);
 			if (eventSlave.porn.feed > 0) {
-				t.push(`let ${him} believe you've`);
+				t.push(`让${him}相信你已`);
 			}
 			t.push(`为${him}设置一条在旧世界可免费观看的直播。`);
 			if (eventSlave.porn.feed === 0) {
@@ -145,7 +145,7 @@ App.Events.RECIUgly = class RECIUgly extends App.Events.BaseEvent {
 			}
 			t.push(`${he} 有成千上万只眼睛注视着 ${him}，而 ${he}`);
 			if (eventSlave.assignment === Job.WHORE) {
-				t.push(`sells ${his} body`);
+				t.push(`出卖${his}的身体`);
 			} else {
 				t.push(`与随机市民发生性关系`);
 			}

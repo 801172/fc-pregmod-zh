@@ -75,7 +75,7 @@ App.UI.SlaveInteract.useSlave = function(slave) {
 
 			intro.append(options());
 			mainSpan.append(App.UI.DOM.linkReplace(
-				`Fuck ${him}`,
+				`操${him}`,
 				intro
 			));
 
@@ -85,7 +85,7 @@ App.UI.SlaveInteract.useSlave = function(slave) {
 
 			intro.append(options());
 			mainSpan.append(App.UI.DOM.linkReplace(
-				`Rape ${him}`,
+				`强暴${him}`,
 				intro
 			));
 
@@ -169,13 +169,13 @@ App.UI.SlaveInteract.useSlave = function(slave) {
 			slaveState.clothing.bra = false;
 		}
 		// Adjust slave clothing state based on their outfit.
-		const nakedOutfits = ["no clothing", "body oil"];
-		const pantyOutfits = ["a skimpy loincloth", "a thong", "panties", "striped panties"];
-		const braOutfits = ["a bra", "a sports bra", "a striped bra"];
-		const pantyBraOutfits = ["a slutty outfit", "attractive lingerie", "孕妇穿的迷人内衣", "kitty lingerie", "panties and pasties", "striped underwear"];
-		const noUnderwearOutfits = ["a burkini", "a comfortable bodysuit", "一件紧身的帝国式连体衣", "a cybersuit", "a fallen nuns habit", "a leotard", "a latex catsuit", "a monokini", "一件连体泳衣", "a scalemail bikini", "a slutty klan robe", "一个 slutty 的女仆装", "一个 slutty 的护士装", "一个 slutty 的小马装", "a slutty qipao", "一个 slutty 的党卫军制服", "a string bikini", "a succubus outfit", "a toga", "an apron", "chains", "clubslut netting", "harem gauze", "overalls", "overalls and flannel", "restrictive latex", "shibari ropes", "slutty business attire", "slutty jewelry", "uncomfortable straps"]; // ex. swimsuits, slutty jewelry, bodysuits
-		const noBottomOutfits = ["a button-up shirt", "a sweater", "a t-shirt", "a tank-top", "a tube top", "一件超大号T恤"];
-		const noTopOutfits = ["boyshorts", "cutoffs", "jeans", "leather pants", "sport shorts"];
+		const nakedOutfits = ["no clothing", "身体油"];
+		const pantyOutfits = ["一条暴露的缠腰布", "a thong", "panties", "条纹内裤"];
+		const braOutfits = ["a bra", "一件运动内衣", "一条条纹内衣"];
+		const pantyBraOutfits = ["一套性感的服装", "有吸引力的内衣", "孕妇穿的迷人内衣", "猫咪主题内衣", "内裤和乳贴", "条纹内衣"];
+		const noUnderwearOutfits = ["a burkini", "舒适的连体睡衣", "一件紧身的帝国式连体衣", "a cybersuit", "一件掉落的修女长袍", "a leotard", "乳胶猫装", "a monokini", "一件连体泳衣", "鳞片铠甲比基尼", "一件下流的三K党长袍", "一个性感的女仆装", "一个性感的护士装", "一个性感的小马装", "一件性感的旗袍", "一个性感的党卫军制服", "吊带比基尼", "魅魔装", "a toga", "一条围裙", "chains", "俱乐部 slut 网状物", "哈莱姆纱裙", "overalls", "工装裤和法兰绒衬衫", "限制性乳胶", "绑缚绳", "性感的职业装", "性感珠宝", "不舒服的肩带"]; // ex. swimsuits, slutty jewelry, bodysuits
+		const noBottomOutfits = ["一件扣上衣", "a sweater", "a t-shirt", "a tank-top", "一件筒式上衣", "一件超大号T恤"];
+		const noTopOutfits = ["boyshorts", "cutoffs", "jeans", "皮革长裤", "运动短裤"];
 
 		if (nakedOutfits.includes(slave.clothes)) {
 			slaveState.clothing.top.isOff = true;

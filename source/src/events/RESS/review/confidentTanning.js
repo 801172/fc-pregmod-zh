@@ -54,7 +54,7 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 			r.push(`${His}的皮肤因${him}旁边瓶子里的防晒乳而泛着光泽。${him}若让太阳毁掉${his}的${eventSlave.skin}皮肤，那就太愚蠢了。`);
 		}
 		r.toParagraph();
-		r.push(`${He}'s lying on ${his} back with ${his} ${arms} outstretched, ${his}`);
+		r.push(`${He}正趴在${his}的背上，${his}的${arms}伸展着，${his}`);
 		if (eventSlave.boobs > 5000) {
 			r.push(`巨大的乳房在两侧安放着。它们如此庞大，以至于在 ${him} 两侧触碰到地面。`);
 		} else if (eventSlave.boobs > 800 && eventSlave.boobsImplant === 0) {
@@ -121,9 +121,9 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 					`${He}翻过身静静躺着，顺从地放松下来叹了口气，当你`
 				);
 				if (eventSlave.belly >= 5000) {
-					r.push(`climb atop`);
+					r.push(`攀上`);
 				} else {
-					r.push(`settle against`);
+					r.push(`倚靠在`);
 				}
 				r.push(`${his} 温暖的后背并接受 ${him}。`);
 				if (canDoVaginal(eventSlave)) {
@@ -136,13 +136,13 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 					Spoken(eventSlave, `“我的背快晒伤了！求你了，${Master}，帮帮我！我需要找个地方把它藏起来！”`),
 					`${He} 饥渴地扑向你的胯下，蹭着你，舔着你，并且`);
 				if (V.PC.dick !== 0) {
-					r.push(`sucking your dick`);
+					r.push(`吸你的 dick`);
 					if (V.PC.vagina !== -1) {
 						r.push(`and`);
 					}
 				}
 				if (V.PC.vagina !== -1) {
-					r.push(`eating you out`);
+					r.push(`吃你`);
 				}
 				r.addToLast(`.`);
 				seX(eventSlave, "oral", V.PC, "penetrative");
@@ -162,7 +162,7 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 					`${He}转过身，把${his}臀部朝向太阳，撅起来将${his}屁眼暴露在阳光下，然后开始淫荡地一张一合，求你帮${his}肛门免于晒伤。${He}开心地咯咯笑着，${he}感到`
 				);
 				if (V.PC.dick !== 0) {
-					r.push(`your cockhead`);
+					r.push(`你的龟头`);
 				} else {
 					r.push(`a strap-on`);
 				}
@@ -181,13 +181,13 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 							r.addToLast(`, 偶尔骑上来把${his}硬挺的乳头滑进你的阴唇之间`);
 						}
 					} else {
-						r.addToLast(`一路进入一个可fuck的乳房，并用手指照顾另一个。`);
+						r.addToLast(`一路进入一个可操的乳房，并用手指照顾另一个。`);
 					}
 					r.addToLast(`.`);
 				} else {
-					r.push(`begin to`);
+					r.push(`开始`);
 					if (eventSlave.nipples !== "fuckable") {
-						r.push(`play with`);
+						r.push(`玩耍`);
 					} else {
 						r.push(`finger`);
 					}
@@ -228,7 +228,7 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 					`${He}翻身张开${his}臀瓣，恳求你用${him}盖住。${He}呻吟着，${he}感到`
 				);
 				if (V.PC.dick !== 0) {
-					r.push(`your cockhead`);
+					r.push(`你的龟头`);
 				} else {
 					r.push(`a strap-on`);
 				}
@@ -240,7 +240,7 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 					`${He}诱人地张开${his}双腿，一只手滑过${his}阴蒂，再往下拨开${his}阴唇迎向阳光。${He}呻吟着，${he}感到`
 				);
 				if (V.PC.dick !== 0) {
-					r.push(`your cockhead`);
+					r.push(`你的龟头`);
 				} else {
 					r.push(`a strap-on`);
 				}
@@ -272,7 +272,7 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 			} else {
 				r.push(`关于如何处理 ${his} 的休息时段。`);
 			}
-			r.push(`The sun is warm and gentle, and the interminable demands of leadership and your harem suddenly seem very far away. You drop off for a short while, only waking when your apologetic personal assistant breaks in with notice of an upcoming meeting. As you get your senses back, you notice that ${eventSlave.slaveName}'的手就紧挨着你的手，平贴在甲板上。 ${His} eyes remain closed, and ${his} breath is steady; ${he}'s fast asleep. It seems ${he} 不想吵醒你，但 <span class="hotpink">非常想离你更近一些。</span> 你考虑取消会议，叫醒被阳光晒得暖洋洋的`);
+			r.push(`太阳温暖而柔和，领导和你的后宫那无尽的职责似乎突然变得遥远。你小睡片刻，直到歉意的私人助理打断你，通知你即将召开会议。当你恢复意识时，你注意到 ${eventSlave.slaveName} 的手紧挨着你的手，平贴在甲板上。${His} 的眼睛仍然闭着，${his} 的呼吸平稳；${he} 快睡着了。看起来 ${he} 不想吵醒你，但 <span class="hotpink"> 非常想离你更近一些。</span> 你考虑取消会议，叫醒被阳光晒得暖洋洋的`);
 			if (eventSlave.physicalAge > 30) {
 				r.push(`${woman},`);
 			} else if (eventSlave.physicalAge > 17) {
@@ -303,7 +303,7 @@ App.Events.RESSConfidentTanning = class RESSConfidentTanning extends App.Events.
 			} else if (canSee(eventSlave)) {
 				r.push(`witnesses.`);
 			} else {
-				r.push(`soon discovers.`);
+				r.push(`很快发现。`);
 			}
 			r.push(`${He}娇羞地红了脸，<span class="trust inc">很高兴</span>能`);
 			if (canHear(eventSlave)) {

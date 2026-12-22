@@ -46,9 +46,9 @@ App.Events.RESSRestrictedSmart = class RESSRestrictedSmart extends App.Events.Ba
 		}
 		r.push(`there, ${his}`);
 		if (canSee(eventSlave)) {
-			r.push(`eyes almost scream`);
+			r.push(`眼睛几乎在尖叫`);
 		} else {
-			r.push(`face almost screams`);
+			r.push(`面部几乎在尖叫`);
 		}
 		r.push(`向你寻求某种刺激。${His}的生活并非没有精神上的趣味，但说话是人类最典型的行为之一，而对像${him}这样聪明的人来说，被剥夺说话能力是非常难受的。哑巴奴隶也许还好受些，因为${he}同样被剥夺了通过手语进行表达的能力，而限制较少的哑奴通常可以享有这种能力。`);
 
@@ -66,17 +66,17 @@ App.Events.RESSRestrictedSmart = class RESSRestrictedSmart extends App.Events.Ba
 		function discuss() {
 			r = [];
 			r.push(`你若无其事地宣布，${he}获准暂时开口说话，并且你将讨论${he}现在的处境，以及${he}认为${himself}在不久的将来会怎样。${He}对这个话题感到不安，但${he}实在太渴望交谈了，所以还是欣喜若狂。`);
-			r.push(Spoken(eventSlave, `“我明白你在做什么，${Master}，”`), `${he} ${say}s 直率地。`, Spoken(eventSlave, `我将被调教成一个忠实的奴隶。`), `${He} looks thoughtful.`, Spoken(eventSlave, `"这个我来帮你处理。有我帮忙会更容易，对吧？"`), `${He} 抬起头，而你`);
+			r.push(Spoken(eventSlave, `“我明白你在做什么，${Master}，”`), `${he} ${say}s 直率地。`, Spoken(eventSlave, `我将被调教成一个忠实的奴隶。`), `${He}看起来若有所思。`, Spoken(eventSlave, `"这个我来帮你处理。有我帮忙会更容易，对吧？"`), `${He} 抬起头，而你`);
 			if (canSee(eventSlave)) {
-				r.push(`nod in affirmation.`);
+				r.push(`点头表示肯定。`);
 			} else {
 				r.push(`acknowledge ${him}.`);
 			}
 			r.push(`${He}朝你露出一个懊恼的微笑，`, Spoken(eventSlave, `"一个好妓女现在就会主动给你口交，我想。所以，${Master}，请允许我${V.PC.dick === 0 ? "lick your pussy" : "suck your cock"}吧？"`));
 			if (canSee(eventSlave)) {
-				r.push(`You nod,`);
+				r.push(`你点头，`);
 			} else {
-				r.push(`You acknowledge,`);
+				r.push(`你承认，`);
 			}
 			r.push(`并告诉${him}规则重新生效了。`);
 			if (isAmputee(eventSlave)) {
@@ -92,18 +92,18 @@ App.Events.RESSRestrictedSmart = class RESSRestrictedSmart extends App.Events.Ba
 				} else {
 					r.push(`bloated`);
 				}
-				r.push(`form to`);
+				r.push(`形成`);
 				if (hasBothLegs(eventSlave)) {
-					r.push(`its knees,`);
+					r.push(`它的膝盖，`);
 				} else {
-					r.push(`the ground,`);
+					r.push(`在地面，`);
 				}
 			} else {
 				r.push(`当 ${he} 趴伏在`);
 				if (hasBothLegs(eventSlave)) {
 					r.push(`${his} knees,`);
 				} else {
-					r.push(`the ground,`);
+					r.push(`在地面，`);
 				}
 			}
 			r.push(`${he} <span class="devotion inc">全神贯注于眼前的任务</span>，在${him}面前拿出${his}全部出众才智，显然已决定为${himself}减轻负担而顺从${his}新生活。`);
@@ -119,13 +119,13 @@ App.Events.RESSRestrictedSmart = class RESSRestrictedSmart extends App.Events.Ba
 			} else if (!canStand(eventSlave)) {
 				r.push(`你帮 ${him} 躺下，靠在`);
 			} else if (eventSlave.belly >= 5000) {
-				r.push(`You tip ${his}`);
+				r.push(`你轻推${his}`);
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`motherly`);
 				} else {
 					r.push(`swollen`);
 				}
-				r.push(`body backwards onto`);
+				r.push(`身体向后倒在`);
 			} else {
 				r.push(`你把${him}向后推倒在`);
 			}
@@ -150,21 +150,21 @@ App.Events.RESSRestrictedSmart = class RESSRestrictedSmart extends App.Events.Ba
 				r.push(`将你的阴茎对准`);
 			}
 			if (eventSlave.anus > 2) {
-				r.push(`${his} gaping asshole.`);
+				r.push(`${his}张开的屁股上。`);
 			} else if (eventSlave.anus > 1) {
-				r.push(`${his} sizable asshole.`);
+				r.push(`${his}硕大的屁股。`);
 			} else {
-				r.push(`${his} tight asshole.`);
+				r.push(`${his}紧绷的屁股。`);
 			}
 			r.push(`当你进入${him}时，你告诉${him}现在是谈话的时候了。`);
 			if (eventSlave.anus > 2) {
 				r.push(`为了让性爱足够不舒服，你`);
 				if (V.PC.dick === 0) {
-					r.push(`finger fuck`);
+					r.push(`手指插入`);
 				} else {
 					r.push(`dick`);
 				}
-				r.push(`${him} without mercy.`);
+				r.push(`${him}时毫不留情。`);
 			} else if (eventSlave.anus > 1) {
 				r.push(`为了让性行为足够不舒服，你每次抽插时都会把自己拔出来，让 ${him} 一遍又一遍地经历最初的肛门穿透。`);
 			} else {
@@ -184,13 +184,13 @@ App.Events.RESSRestrictedSmart = class RESSRestrictedSmart extends App.Events.Ba
 			} else if (!canStand(eventSlave)) {
 				r.push(`你帮 ${him} 躺下，靠在`);
 			} else if (eventSlave.belly >= 5000) {
-				r.push(`You tip ${his}`);
+				r.push(`你轻推${his}`);
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`motherly`);
 				} else {
 					r.push(`swollen`);
 				}
-				r.push(`body backwards onto`);
+				r.push(`身体向后倒在`);
 			} else {
 				r.push(`你把${him}向后推倒在`);
 			}
@@ -210,7 +210,7 @@ App.Events.RESSRestrictedSmart = class RESSRestrictedSmart extends App.Events.Ba
 			}
 			r.push(`屁股。你指示${him}，如果${he}想说话，${he}可以被允许开口，但现在还不行，因为你`);
 			if (V.PC.dick === 0) {
-				r.push(`push a dildo into`);
+				r.push(`将一个 dildo 插入`);
 			} else {
 				r.push(`将你的阴茎对准`);
 			}
@@ -230,7 +230,7 @@ App.Events.RESSRestrictedSmart = class RESSRestrictedSmart extends App.Events.Ba
 				} else {
 					r.push(`dick`);
 				}
-				r.push(`${him} without mercy.`);
+				r.push(`${him}时毫不留情。`);
 			} else if (eventSlave.vagina > 1) {
 				r.push(`为了让性爱足够令人难以承受，你每次抽动都完全抽出，让${him}一遍又一遍地经历最初的插入。`);
 			} else {

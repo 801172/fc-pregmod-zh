@@ -62,27 +62,27 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 				if (hasAnyProstheticLimbs(S.Bodyguard)) {
 					r.push(`${his}的机械义体正在被锁定。`);
 				} else {
-					r.push(`the overwhelming odds.`);
+					r.push(`压倒性的劣势。`);
 				}
 				r.push(`当${he}和他们的首领挣扎着靠近你的书桌时，他的左轮手枪和一支注射器被撞落到你的桌上。看来给你下药并不是他们最初的想法。随着${S.Bodyguard.slaveName}的冒险一搏，你的命运又回到了自己手中。`);
 			} else {
-				r.push(`你余生都将作为社会精英的繁育者度过；双目失明，无法发声。比奴隶高一级，却仍低于你的主人。考虑到各种可能，生活还不算太糟，你最忠心的两名奴隶被一同带来让你开心，你也受到相当不错的待遇。不过一旦你的卵子耗尽，你所剩无几的用处很可能就到头了。最好别想太多。`);
+				r.push(`你余生都将作为社会精英的繁育者度过；双眼被挖去，舌头被割下，彻底沦为瞎子与哑巴。你比奴隶高一级，却仍远远低于你的主人。考虑到各种可能，你的生活还不算太糟——你最忠心的两名奴隶被一同带来，他们将日夜服侍你，让你感到愉悦，你也会受到相当不错的待遇。不过一旦你的卵子干涸，你所剩无几的用处很可能就到头了。最好别想太多。`);
 				pregSurrender = 1;
 				V.ui = "start";
 				App.Events.addParagraph(container, r);
 				r = [];
-				App.UI.DOM.appendNewElement("p", container, "GAME OVER", "bold");
+				App.UI.DOM.appendNewElement("p", container, "游戏结束", "bold");
 			}
 		} else {
 			r.push(`领头人把手伸进外套，取出一支注射器——你认出那是用于脑叶切除术的强效药物——放在你的左边。他又从腰间拔出一把六膛左轮手枪，装上五颗子弹，转动弹巢，放在你的右边。`);
 			App.Events.addNode(container, r, "div");
 			r = [];
-			r.push(`“你不再有资格成为我们社会的一员。你知道，不能允许你传播任何信息。但我们并非无情；我们的一名成员有兴趣把你收作她的宠物。你可以选择失去理智，服侍她直到她厌倦你，或者拿性命赌一把，无论如何都服侍她。现在做决定吧。”`);
+			r.push(`“你已经不配再作为我们社会的一员存在。你清楚，绝不能允许你传播任何信息。但我们并非毫无怜悯；我们其中一名成员对你产生了浓厚的兴趣，想要你成为她的宠物。你可以选择彻底丧失理智，卑微地服侍她，直到她对你感到厌倦，甚至丢掉性命；或者，你也可以冒生命危险，依然乖乖地做她的奴仆。现在，立刻做出你的选择。”`);
 		}
 		App.Events.addParagraph(container, r);
 
 		if (pregSurrender === 0) {
-			App.UI.DOM.appendNewElement("div", container, "You decide to");
+			App.UI.DOM.appendNewElement("div", container, "你决定");
 
 			const choices = [];
 			if (S.Bodyguard) {
@@ -101,8 +101,8 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 			if (V.PC.pregSource !== SID.PC && V.PC.pregSource !== SID.ELITE) {
 				choices.push(new App.Events.Result(`试着激怒他们。`, enrage));
 			}
-			choices.push(new App.Events.Result(`Make a final stand`, finalStand));
-			choices.push(new App.Events.Result(`Give in`, giveIn));
+			choices.push(new App.Events.Result(`做最后的抵抗`, finalStand));
+			choices.push(new App.Events.Result(`屈服`, giveIn));
 			App.Events.addResponses(container, choices);
 		}
 		function BG() {
@@ -122,11 +122,11 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 			return [];
 		}
 		function finalStand() {
-			$(container).empty().append(eliteTakeOverFight("final stand"));
+			$(container).empty().append(eliteTakeOverFight("最后的抵抗"));
 			return [];
 		}
 		function giveIn() {
-			$(container).empty().append(eliteTakeOverFight("give in"));
+			$(container).empty().append(eliteTakeOverFight("屈服"));
 			return [];
 		}
 		function eliteTakeOverFight(finalChoice) {
@@ -176,7 +176,7 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 					specialForcesMessageSent = 1;
 					break;
 				case "enrage":
-					if (["arcology owner", "BlackHat", "capitalist", "celebrity", "child prostitute", "escort", "gang", "hacker", "hoodlum", "medical assistant", "medicine", "prostitute", "rich kid", "rising star", "trust fund", "wealth"].includes(V.PC.career)) {
+					if (["摩天生态城主", "BlackHat", "capitalist", "celebrity", "儿童妓女", "escort", "gang", "hacker", "hoodlum", "医疗助手", "medicine", "prostitute", "富家子弟", "新星", "信托基金", "wealth"].includes(V.PC.career)) {
 						r.push(`你很清楚该说什么来激怒他们。`);
 						eliteEnraged = 1;
 					} else if (random(0, 100) > 50) {
@@ -205,7 +205,7 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 				r.push(`随着一声“砰！”，你倒地身亡。`);
 				V.ui = "start";
 				App.Events.addParagraph(node, r);
-				App.UI.DOM.appendNewElement("p", node, "GAME OVER", "bold");
+				App.UI.DOM.appendNewElement("p", node, "游戏结束", "bold");
 			} else {
 				/* PC shooting */
 				/* higher skill means a higher chance to hit due to lower requirements and if the elites are enraged they very slightly become easier targets. */
@@ -236,7 +236,7 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 				}
 
 				/* shooting */
-				/* in the end I removed the messages from the cycle. I don't think having 6 lines of "you shot" is pretty looking. Feel free to re add them in however */
+				/* in the end I removed the messages from the cycle. I don't think having 6 lines of "你开枪" is pretty looking. Feel free to re add them in however */
 				for (let i = revolverChambers; i > 0; i--) {
 					if (random(0, 100) <= toHit && revolverBullets > 0) {
 						eliteDead += 1;
@@ -267,7 +267,7 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 					r.push(`用左轮手枪没能杀死他们，你孤注一掷，从桌上拿起注射器，对准其中一名精英的额头。`);
 				}
 				if (V.PC.pregSource === SID.PC || V.PC.pregSource === SID.ELITE) {
-					r.push(`But there's two of them... Shaking your head, you realize it's the drugs messing with you. You just need to focus.`);
+					r.push(`但有两个人……你摇头，意识到是毒品在影响你。你只需要集中注意力。`);
 				}
 				const hitRoll = (random(0, 100) - druggedThrow);
 				let syringeHeadShot;
@@ -359,7 +359,7 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 			let eliteLeft = eliteTotal - eliteDead - eliteVegetable;
 
 			/* if the player has managed to make enough damage to the Elite and the rep is high enough the citizens will come to save the PC */
-			/* this is to give reason to exist for the "enrage" and "last stand" option */
+			/* this is to give reason to exist for the "enrage" and "最后的抵抗" option */
 			/* result							*/
 			/* fate:							*/
 			/*		killed = 0					*/
@@ -368,45 +368,45 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 
 			if (bgSignaled === 1) {
 				const {title: Master} = getEnunciation(S.Bodyguard);
-				r.push(`${S.Bodyguard.slaveName} asks, "${Master}, what should I do with the`);
+				r.push(`${S.Bodyguard.slaveName}问道，"${Master}，我应该怎么办`);
 				if (eliteLeft < eliteTotal) {
 					r.push(`remaining`);
 				}
-				r.push(`'Elite' left?"`);
+				r.push(`'精英'离开了？"`);
 				App.Events.addNode(node, r, "div");
 				node.append(resultLinks());
 			} else if (mercenariesMessageSent === 1) {
-				r.push(`It is now that a squad of ${V.mercenariesTitle} 他们登场，用枪指着……`);
+				r.push(`现在，一队${V.mercenariesTitle}登场，用枪指着……`);
 				if (eliteLeft < eliteTotal) {
 					r.push(`remaining`);
 				}
-				r.push(`Elite. The officer asks, "Your orders, ${properTitle()}?"`);
+				r.push(`精英。军官问，"${properTitle()}，你的命令是什么？"`);
 
 				App.Events.addNode(node, r, "div");
 				node.append(resultLinks());
 			} else if (specialForcesMessageSent) {
-				r.push(`It is now that a squad of ${V.SF.Lower} 他们登场，用枪指着……`);
+				r.push(`现在，一队${V.SF.Lower}登场，用枪指着……`);
 				if (eliteLeft < eliteTotal) {
 					r.push(`remaining`);
 				}
-				r.push(`Elite. The officer asks, "Your orders, ${properTitle()}?"`);
+				r.push(`精英。军官问，"${properTitle()}，你的命令是什么？"`);
 
 				node.append(resultLinks());
 			} else if (V.BodyguardID !== 0) {
 				const {title: Master} = getEnunciation(S.Bodyguard);
-				r.push(`It is now that ${S.Bodyguard.slaveName} makes ${his} entrance, pointing ${his} guns at the`);
+				r.push(`就在这时，${S.Bodyguard.slaveName} ${his}登场，将 ${his} 支枪指向`);
 				if (eliteLeft < eliteTotal) {
 					r.push(`remaining`);
 				}
-				r.push(`Elite. ${He} then asks "${Master}, what should I do with the`);
+				r.push(`精英。${He}然后问"${Master}，我应该怎么做`);
 				if (eliteLeft < eliteTotal) {
 					r.push(`remaining`);
 				}
-				r.push(`'Elite' left?"`);
+				r.push(`'精英'离开了？"`);
 				node.append(resultLinks());
 			} else if (eliteLeft <= 9 && V.rep >= 10000) {
-				r.push(`Some of the citizens waiting outside your penthouse to see you hear the ruckus and rush inside, worried. Time seems to freeze for a few seconds, while the remaining Elite recover from their terror and the citizens digest the gory scene in front of them.`);
-				r.push(`The newcomers are quick to take your side. In little time the Elites, outgunned and outnumbered, are neutralized.`);
+				r.push(`一些在顶层公寓外等着见你的公民听到骚动，忧心忡忡地冲了进来。时间仿佛凝固了几秒钟，剩下的精英从恐惧中回过神来，公民们则消化着眼前血腥的一幕。`);
+				r.push(`新来者迅速站到了你这边。没过多久，寡不敌众的精英们就被制服了。`);
 				App.Events.addNode(node, r, "div");
 				r = [];
 				r.push(`一名较为勇敢的市民走近你，问道 "${properTitle()}，我们该怎么处理他们？"`);
@@ -417,29 +417,29 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 				if (eliteLeft < eliteTotal) {
 					r.push(`remaining`);
 				}
-				r.push(`Elite, who quickly capture and enslave you. Your personal story may continue, but the part of it worthy of retelling has now ended.`);
+				r.push(`精英，他们迅速将你抓获并奴役。你个人的故事或许还会继续，但其中值得讲述的部分已经结束了。`);
 				V.ui = "start";
 				App.Events.addParagraph(node, r);
-				App.UI.DOM.appendNewElement("p", node, "GAME OVER", "bold");
+				App.UI.DOM.appendNewElement("p", node, "游戏结束", "bold");
 			}
 			return node;
 
 			function resultLinks() {
 				const div = document.createElement("div");
 				App.UI.DOM.appendNewElement("div", div, App.UI.DOM.link(
-					"Open fire",
+					"开火",
 					() => {
 						$(container).empty().append(eliteTakeOverResult(0));
 					}
 				));
 				App.UI.DOM.appendNewElement("div", div, App.UI.DOM.link(
-					"Enslave them",
+					"奴役他们",
 					() => {
 						$(container).empty().append(eliteTakeOverResult(1));
 					}
 				));
 				App.UI.DOM.appendNewElement("div", div, App.UI.DOM.link(
-					"Have fun with them",
+					"与他们寻欢作乐",
 					() => {
 						$(container).empty().append(eliteTakeOverResult(2));
 					}
@@ -467,23 +467,23 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 				switch (fate) {
 					case 0:
 						if (mercenariesMessageSent === 1) {
-							r.push(`The mercenaries open fire as ordered. Shortly after, the conspiring Elite are dead.`);
+							r.push(`雇佣兵奉命开火。不久之后，密谋的精英们就死了。`);
 						} else if (specialForcesMessageSent === 1) {
-							r.push(`The soldiers open fire as ordered. Shortly after, the conspiring Elite are dead.`);
+							r.push(`士兵们奉命开火。不久之后，密谋的精英们就死了。`);
 						} else if (eliteLeft <= 9 && V.rep >= 10000) {
-							r.push(`Your citizens freeze for a second, then obey your orders. Shortly after, the conspiring Elite are dead.`);
+							r.push(`你的公民愣了一秒，随后服从了你的命令。不久之后，密谋的精英们就死了。`);
 						} else {
-							r.push(`Your bodyguard opens fire as ordered. Shortly after, the conspiring Elite are dead.`);
+							r.push(`你的保镖奉命开火。不久之后，密谋的精英们就死了。`);
 						}
 						break;
 					case 1:
 						if (random(0, 100) > 50) {
 							r.push(`一名精英分子咬下藏在假牙里的氰化物药丸，`);
 							if (random(0, 100) > 75) {
-								r.push(`takes the coward's way out (how predictable), frothing at the mouth.`);
+								r.push(`选择了懦夫的道路（真不出所料），口吐白沫。`);
 								eliteDead += 1;
 							} else {
-								r.push(`experiences great pain but unfortunately (for them at least) survives.`);
+								r.push(`经历了极大的痛苦，但不幸的是（至少对他们自己而言）活了下来。`);
 							}
 						}
 						App.Events.addNode(node, r, "div");
@@ -518,10 +518,10 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 						if (random(0, 100) > 50) {
 							r.push(`一名精英分子咬下藏在假牙里的氰化物药丸，`);
 							if (random(0, 100) > 75) {
-								r.push(`takes the coward's way out (how predictable), frothing at the mouth.`);
+								r.push(`选择了懦夫的道路（真不出所料），口吐白沫。`);
 								eliteDead += 1;
 							} else {
-								r.push(`experiences great pain but unfortunately (for them at least) survives.`);
+								r.push(`经历了极大的痛苦，但不幸的是（至少对他们自己而言）活了下来。`);
 							}
 						}
 						App.Events.addNode(node, r, "div");
@@ -531,21 +531,21 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 							if (eliteLeft < eliteTotal) {
 								r.push(`remaining`);
 							}
-							r.push(`Elite are quickly captured, abused and enslaved. The officer is thankful for giving the troops a chance to let off some stream. Two soldiers decide to double team an Elite; one ass fucks while the other facefucks. Another soldier takes a particular interest in an Elite and politely asks you "${properTitle()}，我能留下${himU}吗？"`);
+							r.push(`精英们很快被俘虏、虐待并沦为奴隶。军官感激地给了士兵们一次发泄的机会。两名士兵决定联手对付一名精英；一个从后面攻击，另一个则正面攻击。另一名士兵对一名精英产生了特别的兴趣，并礼貌地问你："${properTitle()}，我能留下${himU}吗？"`);
 							App.Events.addNode(node, r, "div");
 
 							const no = () => {
-								return `Your rejection upsets some of them, but their professionalism ensures it isn't visible.`;
+								return `你的拒绝让他们中的一些人感到不快，但他们的职业素养确保了这一点不会表露出来。`;
 							};
 							const yes = () => {
 								eliteLeft -= 1;
 								repX(2500, "event");
-								return `For a second your acceptance shocks them. Once they recover they are very grateful. "Thank you ${properTitle()}, I'll make sure to look after ${himU}." 很快，关于这位仁慈的拱顶城市主人的故事传开了，提升了你的声誉。`;
+								return `你的接受让他们震惊了一秒钟。一旦他们恢复过来，他们非常感激。"谢谢您，${properTitle()}，我会好好照顾${himU}。" 很快，这位仁慈的拱顶城市主人的故事传开了，提升了你的声誉。`;
 							};
 
 							App.Events.addResponses(node, [
 								new App.Events.Result(`不`, no),
-								new App.Events.Result(`Yes`, yes)
+								new App.Events.Result(`是`, yes)
 							]);
 						} else if (specialForcesMessageSent) {
 							r.push(`这`);
@@ -554,7 +554,7 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 							}
 							r.push(`精英很快就被抓获、虐待并沦为奴隶。`);
 							if (V.SF.Depravity <= 0.3) {
-								r.push(`两名士兵决定一起对付一名精英; one gropes ${hisU} ass while the other gropes ${hisU} tits.`);
+								r.push(`两名士兵决定一起对付一名精英；一名抚摸${hisU}的屁股，另一名抚摸${hisU}的胸部。`);
 							} else if (V.SF.Depravity <= 1.2) {
 								r.push(`两名士兵决定一起对付一名精英; 一个操她的屁股，另一个操她的嘴。`);
 							} else {
@@ -566,18 +566,18 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 
 							const no = () => {
 								sfHappyEverAfter = 0;
-								return `Your rejection upsets some of them, but their professionalism ensures it isn't visible.`;
+								return `你的拒绝让他们中的一些人感到不快，但他们的职业素养确保了这一点不会表露出来。`;
 							};
 							const yes = () => {
 								eliteLeft -= 1;
 								sfHappyEverAfter = 1;
 								repX(2500, "event");
-								return `For a second your acceptance shocks them. Once they recover they are very grateful. "Thank you ${properTitle()}, I'll make sure to look after ${himU}." 很快，关于这位仁慈的拱顶城市主人的故事传开了，提升了你的声誉。`;
+								return `你的接受让他们震惊了一秒钟。一旦他们恢复过来，他们非常感激。"谢谢您，${properTitle()}，我会好好照顾${himU}。" 很快，这位仁慈的拱顶城市主人的故事传开了，提升了你的声誉。`;
 							};
 
 							App.Events.addResponses(node, [
 								new App.Events.Result(`不`, no),
-								new App.Events.Result(`Yes`, yes)
+								new App.Events.Result(`是`, yes)
 							]);
 
 							if (V.SF.MercCon.CanAttend === -2) {
@@ -633,7 +633,7 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 								minAge: 25, maxAge: V.retirementAge - 2, disableDisability: 1, race: "nonslave"
 							});
 						slave.origin = "$He 曾是社会精英阶层的一员，在他们一次表达不满的失败行动中被俘。";
-						slave.career = "人脉广泛的人";
+						slave.career = "a well connected individual";
 						slave.prestige = either(2, 2, 3); /* 33% chance of getting level 3 prestige */
 						slave.prestigeDesc = "$He 曾经一度在社会上很有影响力，但现在 $he 却是那个被操的人。";
 						slave.face = random(70, 100);
@@ -653,7 +653,7 @@ App.Events.eliteTakeOver = class eliteTakeOver extends App.Events.BaseEvent {
 						const gender = (V.seeDicks === 100 || (random(1, 100) > 50)) ? "XY" : "XX"; /* 50% chance of getting girl or boy */
 						const slave = GenerateNewSlave(gender, {minAge: 25, maxAge: V.retirementAge - 2, race: "nonslave"});
 						slave.origin = "$He 曾是社会精英阶层的一员，在他们一次表达不满的失败行动中被俘。";
-						slave.career = "人脉广泛的人";
+						slave.career = "a well connected individual";
 						slave.prestige = either(2, 2, 3);
 						slave.prestigeDesc = "$He 曾经一度在社会上很有影响力，但现在 $he 却是那个被操的人。";
 						slave.face = random(70, 100);

@@ -8,7 +8,7 @@ App.Facilities.Club.ads = function() {
 			r.push(`${clubNameCaps}装饰得像罗马别墅的娱乐室。有大量白石、灰泥和陶土。`);
 			break;
 		case "Neo-Imperialist":
-			r.push(`${clubNameCaps}是真正的帝国颓废殿堂。明亮的霓虹灯光在一群汗湿的身体上闪烁频闪，流线型音箱震响着合成音乐，带有你家族纹章的旗帜在无意识舞蹈的宁静上方飘扬。入口处守望的帝国骑士冷峻石像，与舞者酒神般的激情形成鲜明对比。`);
+			r.push(`${clubNameCaps}是真正的帝国颓废殿堂。刺眼的霓虹灯疯狂地在一大群湿透、汗流浃背的身体上闪烁，音箱发出震耳欲聋的合成音乐，而上面高高飘扬着你们家族纹章的旗帜，仿佛在嘲弄着舞者们那狂乱、毫无理智的舞蹈。入口处，冷峻的帝国骑士石像静静矗立，他们那毫无表情的面容与舞者们狂放不羁、几乎癫狂的激情形成刺眼的对比，仿佛在冷眼旁观这令人作呕的场面。`);
 			break;
 		case "Aztec Revivalist":
 			r.push(`${clubNameCaps} 装饰着嵌在石灰墙中的黑曜石人像和巨大的橡木柱，给这座原本冰冷的建筑带来一种家的感觉。`);
@@ -121,7 +121,7 @@ App.Facilities.Club.ads = function() {
 		} else {
 			r.push(`各种大小和形状的乳房和臀部`);
 		}
-		r.push(`are on display, and`);
+		r.push(`正在展示，且`);
 		if (V.clubAdsImplanted === 1) {
 			r.push(`其中大部分都通过植入物得到了增强。`);
 		} else if (V.clubAdsImplanted === -1) {
@@ -149,9 +149,9 @@ App.Facilities.Club.ads = function() {
 		if (V.clubAdsXX === 1) {
 			r.push(`她们的阴蒂和肛门。`);
 		} else if (V.clubAdsXX === -1) {
-			r.push(`their assholes.`);
+			r.push(`他们的屁股。`);
 		} else {
-			r.push(`their holes.`);
+			r.push(`他们的洞。`);
 		}
 	}
 
@@ -174,26 +174,26 @@ App.Facilities.Club.ads = function() {
 
 	const linkArray = [];
 	if (V.clubAdsSpending >= 1000) {
-		linkArray.push(App.UI.DOM.link(`Decrease`, () => {
+		linkArray.push(App.UI.DOM.link(`减少`, () => {
 			V.clubAdsSpending -= 1000;
 			App.UI.reload();
 		}));
 	} else {
-		linkArray.push(App.UI.DOM.disabledLink(`Decrease`, [`Minimum reached`]));
+		linkArray.push(App.UI.DOM.disabledLink(`Decrease`, [`最低要求已达到`]));
 	}
 	if (V.clubAdsSpending < 5000) {
-		linkArray.push(App.UI.DOM.link(`Increase`, () => {
+		linkArray.push(App.UI.DOM.link(`增加`, () => {
 			V.clubAdsSpending += 1000;
 			App.UI.reload();
 		}));
 	} else {
-		linkArray.push(App.UI.DOM.disabledLink(`Increase`, [`Maximum reached`]));
+		linkArray.push(App.UI.DOM.disabledLink(`Increase`, [`已达上限`]));
 	}
 
 
 	App.UI.DOM.appendNewElement("div", node, App.UI.DOM.generateLinksStrip(linkArray), ['indent']);
 
-	App.UI.DOM.appendNewElement("h2", node, `Design ${clubNameCaps} Ad Campaign`);
+	App.UI.DOM.appendNewElement("h2", node, `设计${clubNameCaps}广告活动`);
 
 	App.UI.DOM.appendNewElement("div", node, `将替换相关的多样性加成`, "note");
 	node.append(App.Ads.report("club", true));

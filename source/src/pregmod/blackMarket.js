@@ -6,7 +6,7 @@
 App.UI.blackMarket = function() {
 	const node = new DocumentFragment();
 
-	// App.UI.DOM.appendNewElement("h1", node, `The Black Market`);
+	// App.UI.DOM.appendNewElement("h1", node, `黑市`);
 
 	const {
 		He,
@@ -19,7 +19,7 @@ App.UI.blackMarket = function() {
 
 	let r = [];
 
-	r.push(`你登上你的垂直起降飞行器，前往那个极其排他且相当有利可图的黑市的当前位置，心里很清楚这趟旅程可能比预期长得多；这个市场经常迁移，以摆脱它不可避免地招来的不必要关注。这比贿赂当局要容易得多，尤其是随着旧世界的衰落，他们的要求已变得多么离谱。一个粗声粗气的保镖迎接你，他已经完全清楚你是谁，以及你获准进入。“检查你的武器——里面不允许携带枪械。`);
+	r.push(`你登上你的垂直起降飞行器，前往那个极其排他且相当有利可图的黑市的当前位置，心中清楚地知道这趟旅程可能远比预期的要漫长；黑市频繁搬迁，只为甩掉那些不可避免地被吸引来的目光。相比贿赂那些腐败的当局，这显然要容易得多，尤其是在旧世界崩塌之后，他们的胃口变得越来越贪婪，勒索的金额也愈发离谱。一名满脸横肉的保镖迎接你，他早已认出你的身份，并清楚你拥有进入这里的许可。“检查你的武器——这里严禁携带任何火器。”他的声音低沉沙哑，带着令人不寒而栗的威胁。`);
 	if (S.Bodyguard) {
 		r.push(`${He}可以留着${his}的刀刃，"他朝${S.Bodyguard.slaveName}示意，"但记住：如果你给我们惹麻烦，你就别想完整地回家`);
 		if (getLimbCount(S.Bodyguard, 105) > 0) {
@@ -48,7 +48,7 @@ App.UI.blackMarket = function() {
 			r.push(
 				`尤其是一些注射剂引起了你的注意，它们声称是阿片类药物的精炼提取物，经过基因改造，既能规避海洛因使用的不良反应，又不牺牲其娱乐价值。它们被称为`,
 				App.UI.DOM.link(
-					"Fertility Booster",
+					"生育增强剂",
 					() => {
 						V.PC.refreshmentType = 4;
 						V.PC.refreshment = "fertility booster";
@@ -64,7 +64,7 @@ App.UI.blackMarket = function() {
 			r.push(
 				`你注意到一种高度数饮料，据标签所称，它是在特定条件下将具有精神活性的植物浸泡在酒精中制成。`,
 				App.UI.DOM.link(
-					"Fertility Syrup",
+					"生育糖浆",
 					() => {
 						V.PC.refreshmentType = 1;
 						V.PC.refreshment = "fertility syrup";
@@ -119,7 +119,7 @@ App.UI.blackMarket = function() {
 
 	App.Events.addParagraph(node, [`然而，主要吸引力是建筑后方显眼的舞台，那里拍卖最令人垂涎且不太合法的奴隶。被奴役的名人、被绑架的王室成员、军阀的女儿，以及各种在大多数城邦被禁止出售的奴隶，经常出现在如饥似渴的人群面前。不过，亲自买下这些女孩通常不值得额外风险和价格。`]); // TODO: This could use a variety of scenes for who is currently at auction, possibly even with slave purchase
 
-	App.Events.addParagraph(node, [`在所有奇观之中，最吸引你目光的是一个看起来不太可靠的摊位，以及一位看起来更不可靠的商人——他正招手示意你过去。“像您这样显赫的生态建筑所有者在这里闲逛，只可能是在找一样东西：能给 ${hisP} 奴隶增添情趣的新奇刺激法子！我这儿有直接从实验室来的最火辣的研究和技术，等着您来细细挑选，还有一些直接出自研究实验室的‘最火辣’技术，如果您明白我的意思的话。”他在柜台后面挪动着身子，抽出一叠文件。`]);
+	App.Events.addParagraph(node, [`在所有奇观之中，最吸引你目光的是一个阴暗可疑的摊位，以及一个比摊位还要可疑的商人——他正用沾满体液的手指勾引你过去。“像您这样显赫的生态建筑所有者在这里闲逛，只可能是在找一样东西：能给 ${hisP} 奴隶增添情趣的新奇刺激法子！我这儿有直接从实验室来的最火辣的研究和技术，等着您来细细挑选，还有一些直接出自研究实验室的‘最火辣’技术，如果您明白我的意思的话。”他在柜台后面挪动着身子，抽出一叠文件，纸张上还沾着某种黏稠的液体，散发出令人作呕的气味。他的手指在文件上滑动，仿佛在抚摸某种柔软的肉体，令人不寒而栗。`]);
 
 	App.UI.DOM.appendNewElement("div", node, `"现在说到合法、相对无聊的部分，我有以下这些可提供："`);
 
@@ -174,7 +174,7 @@ App.UI.blackMarket = function() {
 									`${(cashFormat(intCash))}.`
 								));
 							} else {
-								r.push(`你付不起这种经证实能提升智力的化合物的要价 <span class="cash dec">${(cashFormat(intCash))}</span>。“用这种化合物泡出的茶能让人更聪明。可惜我不发免费样品，好让像你这样的人记住自己的钱落在哪里了。”`);
+								r.push(`你根本无力支付这种已被证实能提升智力的化合物的标价 <span class="cash dec">${(cashFormat(intCash))}</span>。“用这种化合物泡出的茶，能让一个人变得更聪明。可惜我不会免费送样品，否则像你这样的人，就只能记住自己把钱丢在哪儿了。”`);
 							}
 						} else {
 							r.push(`你缺乏生产这种复杂药物所需的设施，因此目前无法获得一种已验证可提升智力的化合物的配方。`);
@@ -227,7 +227,7 @@ App.UI.blackMarket = function() {
 									},
 									[],
 									"",
-									`Costs ${cashFormat(growthCash)}`
+									`费用 ${cashFormat(growthCash)}`
 								));
 							} else {
 								r.push(`你买不起<span class="cash dec">${(cashFormat(growthCash))}</span>的要价，那是效果极强的生长药物配方。“如果你连买东西的信用点都没有，还来这里干什么？”`);
@@ -264,7 +264,7 @@ App.UI.blackMarket = function() {
 									if (V.PC.title === 0) {
 										r.push(`头重脚轻的小姐。"`);
 									} else {
-										r.push(`Mr. Busty."`);
+										r.push(`先生，丰满的身材。"`);
 									}
 								} else {
 									r.push(`看来你不介意腰酸背痛。据我所知，这样膝盖就不那么容易酸了。"`);
@@ -299,7 +299,7 @@ App.UI.blackMarket = function() {
 								r.push(`你买不起极其有效的抗衰老美容霜，要价<span class="cash dec">${cashFormat(beautyCreamCash)}</span>。 "${(V.PC.visualAge > 40) ? `Those wrinkles don'在你身上看起来没那么糟，所以别'不必担心负担不起这个` : `Just tell them they look young, and, well, don't give them any mirrors. Probably should keep your money troubles from them, too`}."`);
 							}
 						} else {
-							r.push(`You lack the facilities needed to produce drugs of this complexity, so extremely effective anti-aging beauty creams formulas are currently unobtainable.`);
+							r.push(`你缺乏生产如此复杂药物所需的设施，因此极其有效的抗衰老美容霜配方目前无法获得。`);
 						}
 					} else {
 						r.push(`你已经拥有极其有效的抗衰老美容霜的配方。`);
@@ -327,7 +327,7 @@ App.UI.blackMarket = function() {
 								r.push(`你付不起以下物品的要价： <span class="cash dec">${cashFormat(foodCash)}</span> 用于高度成瘾的固体奴隶食物配方。 "我保证你在家里绝对复刻不出来，所以如果你想给你那哀求不止的奴隶应得的奖赏，现在就买吧！ 或者，你知道的，带钱回来。"`);
 							}
 						} else {
-							r.push(`You lack the facilities needed to produce drugs of this complexity, so highly addictive solid slave food recipes are currently unobtainable.`);
+							r.push(`你缺乏生产如此复杂药物所需的设施，因此极易成瘾的固体奴隶食物配方目前无法获得。`);
 						}
 					} else {
 						r.push(`你已经拥有高度成瘾性固体奴隶食物的配方。`);
@@ -342,7 +342,7 @@ App.UI.blackMarket = function() {
 	}
 	if (V.cheatMode === 1) {
 		App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-			"Refresh societal wares list",
+			"刷新社会商品列表",
 			() => {
 				V.thisWeeksFSWares = ["GenderRadicalistResearch", "SlaveProfessionalismResearch", "TransformationFetishistResearch", "AssetExpansionistResearch", "SlimnessEnthusiastResearch", "YouthPreferentialistResearch", "HedonisticDecadenceResearch"];
 				App.UI.reload();
@@ -353,9 +353,9 @@ App.UI.blackMarket = function() {
 	r.push(`他指了指摊位后面的一扇门。 "The good shit's back there`);
 	if (V.thisWeeksIllegalWares !== 0) {
 		if (V.thisWeeksIllegalWares.length > 1) {
-			r.push(`— here's a list:`);
+			r.push(`— 这里有一份清单：`);
 		} else if (V.thisWeeksIllegalWares.length === 1) {
-			r.push(`— only one this week:`);
+			r.push(`— 本周只有一样：`);
 		}
 	} else {
 		r.push(r.pop() + `.`);
@@ -371,7 +371,7 @@ App.UI.blackMarket = function() {
 					if (V.minimumSlaveAge <= 15) {
 						r.push(App.UI.DOM.makeElement("div", `Childhood Fertility Induced NCS (诱导性幼态持续复合症，或称经生育力改造的X综合征).`, ["cyan"]));
 						if (V.minimumSlaveAge > 8) {
-							r.push(`Illegal information for the Childhood Fertility <span class="orange">Induced NCS</span> (genetic engineering and hormonal blend) research recipe.`);
+							r.push(`关于童年生育<span class="orange">诱导型NCS</span>（基因工程与激素混合）研究配方的非法信息。`);
 							App.Events.addNode(node, r, "div");
 							r = [];
 							r.push(`"抱歉，即使我想，我也不能把这件产品卖给你," he says. "I have this technology, which if applied, would make slaves appear younger than the legal age of majority. I picked it up from an exotics dealer, who picked it up from some old world government research center. And yes, I know, this is a black market, and I would be happy to sell it to you, except, you see, too many of the wrong people know I have it, and while the knowledge isn'不违法，贩卖或使用它才是违法的。看我卖不卖这个给你，你'就会开始得到外表更年轻的奴隶，那些人会设法把我们俩都拉下水，而既然我'我不是生态建筑的主人，我很可能会沦落为奴隶，而我'm not interested in that. If only the laws were more open about who could have sex with who, I could sell this to anyone interested."`);
@@ -385,24 +385,24 @@ App.UI.blackMarket = function() {
 								r.push(`你缺少生产复杂基因改造治疗所需的设施。`);
 							} else {
 								if (V.arcologies[0].childhoodFertilityInducedNCSResearch === 0) {
-									const match = (V.arcologies[0].FSYouthPreferentialist > 0) ? "以我对你这座生态建筑的了解，我想你会对结果感到满意的！" : "我'我不确定这对你的生态建筑是否合适'当下社会在此时此刻，但我相信你能从中找到乐趣。";
+									const match = (V.arcologies[0].FSYouthPreferentialist > 0) ? "Knowing your arcology, I think you could be happy with the results!" : "我'我不确定这对你的生态建筑是否合适'当下社会在此时此刻，但我相信你能从中找到乐趣。";
 									if (V.pedoMode) {
 										r.push(
 											`"如果你喜欢性感的小玩偶，我是说生物体的`,
-											App.UI.DOM.makeElement("span", "lolis", ["coral", "bold"]),
+											App.UI.DOM.makeElement("span", "萝莉", ["coral", "bold"]),
 											`or`,
-											App.UI.DOM.makeElement("span", "shotas", ["coral", "bold"]),
-											`for life, then this is the one for you. I picked it up from an exotics dealer, who picked it up from some old world government research center.`,
+											App.UI.DOM.makeElement("span", "正太", ["coral", "bold"]),
+											`如果效果是终身的，那么这就是你的不二之选。我从一名奇珍商人那里弄到的，他又从某个旧世界政府研究中心弄来的。`,
 											match,
-											`Remember, though, no money back on this. Technology like this doesn't exist anywhere else, your younger slaves will stay that way forever, and your older ones will slowly begin to regress towards that nice mid-childhood state. If you want to build yourself a cadre of`,
-											App.UI.DOM.makeElement("span", "preteen", ["coral", "bold"]),
+											`不过请记住，此物概不退款。这样的技术在其他任何地方都不存在，你较年轻的奴隶将永远保持现状，而较年长的则会慢慢倒退到那种美好的童年中期状态。如果你想为自己打造一支`,
+											App.UI.DOM.makeElement("span", "青春期前", ["coral", "bold"]),
 											`供你自己或你的顾客享乐的尤物，那就现在购买吧！"`
 										);
 									} else {
 										r.push(
 											`"This might be a little too shady or perverted for you. But, if you want your slaves to last longer, you know, look younger for longer, well this treatment can help. However it comes at a price, this treatment will eventually turn your slave girls younger and younger looking, until the point you might not want to use them as sex slaves because they'会看起来像青少年甚至更年幼。我'我是认真的，接受这种治疗的奴隶最终会看起来像孩子！ They won'说实话，但这并不是永葆青春的源泉，而且说实话，也许这些都不太适合你。如果这样's the case, I guess you could just sell them once they get too young looking, and possibly for a higher price than if they looked older. It's, at best, for possibly more discerning or eclectic tastes then you might have. I picked it up from an exotics dealer, who picked it up from some old world government research center.`,
 											match,
-											`Remember, though, no money back on this. Technology like this doesn't exist anywhere else, your treated slaves will stay and become younger looking forever, and your older ones will slowly begin to regress towards a disturbingly young mid-childhood state. All those caveats aside, if this sounds like something you'd want, then buy now!"`
+											`不过，请记住，一旦购买，概不退款。这种技术在其他地方并不存在，您的被奴役者将永远保持年轻，而年长的那些则会逐渐退化到令人不安的童年中期状态。尽管有这些注意事项，如果您觉得这正是您想要的东西，那就现在购买吧！"`
 										);
 									}
 									if (V.cash >= NCSCash) {
@@ -425,10 +425,10 @@ App.UI.blackMarket = function() {
 										r.push(`或者，你知道的，带钱回来。"`);
 										App.Events.addNode(node, r, "div");
 										r = [];
-										r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(NCSCash))}</span> for the Childhood Fertility <span class="orange">Induced NCS</span> (genetic engineering and hormonal blend) research recipe.`);
+										r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(NCSCash))}</span> 用于儿童生育 <span class="orange">诱导的NCS</span>（基因工程和荷尔蒙混合）研究配方。`);
 									}
 								} else {
-									r.push(`You already possess the Childhood Fertility <span class="orange">Induced NCS</span> (genetic engineering and hormonal blend) research recipe.`);
+									r.push(`你已经拥有童年生育<span class="orange">诱导型NCS</span>（基因工程与激素混合）研究配方。`);
 									V.merchantIllegalWares.deleteAll("childhoodFertilityInducedNCS");
 								}
 							}
@@ -436,7 +436,7 @@ App.UI.blackMarket = function() {
 						if ((V.minimumSlaveAge <= 15 && V.minimumSlaveAge > 8) || (V.cash < NCSCash)) {
 							r.push(
 								`他注意到了你的兴趣，并让你查看这些信息`,
-								App.UI.DOM.combineNodes(App.Encyclopedia.link("Childhood Fertility Induced NCS"), ".")
+								App.UI.DOM.combineNodes(App.Encyclopedia.link("童年生育诱导型 NCS"), ".")
 							);
 							App.Events.addNode(node, r, "div");
 							r = [];
@@ -476,10 +476,10 @@ App.UI.blackMarket = function() {
 									r = [];
 									r.push(`"This is an interesting one... It's designed to prevent any sort of rupturing of the uterus, but, while that idea is great and all, it does jack shit to prevent leaks from elsewhere in the organ. The guy funding the research company was pissed when his slave bloated up like a cum-filled balloon and dropped dead, destroyed most of the development lab. Fortunately, he failed to ruin the best part of it — these blueprints. Now, you'大概在想这种东西有什么用，但我'我和不少工业化奴隶农场做过生意，他们发誓说它能迫使女孩怀上远超生理极限数量的孩子; well, up until their wombs crushed their organs, that is. I supposed it'd work with anything solid, really, if you enjoy sticking things up into slave girls."`);
 								} else {
-									r.push(App.UI.DOM.makeElement("span", "The autosurgery lacks the finesse needed to implant something of this complexity, so designs for a supportive uterine mesh are unusable until it is upgraded.", ["note"]));
+									r.push(App.UI.DOM.makeElement("span", "自动手术缺乏植入如此复杂物体所需的精细度，因此在升级之前，支撑性子宫网的设计无法使用。", ["note"]));
 								}
 							} else {
-								r.push(`You lack the facilities needed to produce implants of this complexity, so designs for a supportive uterine mesh are currently unobtainable.`);
+								r.push(`你缺乏生产如此复杂植入物所需的设施，因此支撑性子宫网的设计目前无法获得。`);
 							}
 						} else {
 							r.push(`你对支持怀孕的研究没有兴趣。`);
@@ -552,9 +552,9 @@ App.UI.blackMarket = function() {
 							}
 							App.Events.addNode(node, r, "div");
 							r = [];
-							r.push(`"I'm not sure about this one, but you might still be interested. Let me just begin with a story... some time ago, there was a man with a very pregnant girl in tow. Not so unusual in these days, but what made it really stand out was the girl's age — 她那时不可能超过六岁！ And looked ready to birth full sized triplets, no less. To top it all off, she did not look stressed by it at all, which was just amazing, given her size. The man said that he invented some sort of subsystem for those modern incubators to prep the occupant's body in a special way, and that this girl was a test subject. I do not understand much about this technical stuff, but the documentation seems legit enough. If you like, I can sell it to you; 不过，无论是建造还是结果，都没有任何保证。"`);
+							r.push(`"I'm not sure about this one, but you might still be interested. Let me just begin with a story... some time ago, there was a man with a very pregnant girl in tow. Not so unusual in these days, but what made it really stand out was the girl'她那时不可能超过六岁！但看起来随时都能生下三个成年婴儿。更令人难以置信的是，她脸上完全没有一丝压力，这简直令人震惊，毕竟她的体型如此娇小。那个男人说他曾经nted some sort of subsystem for those modern incubators to prep the occupant's body in a special way, and that this girl was a test subject. I do not understand much about this technical stuff, but the documentation seems legit enough. If you like, I can sell it to you; 不过，无论是建造还是结果，都没有任何保证。"`);
 							if (V.arcologies[0].FSRepopulationFocus >= 60) {
-								App.Events.addParagraph(node, [`As a repopulationist society, you already have similar documentation in your possession. Buying this would be a waste of money.`]);
+								App.Events.addParagraph(node, [`作为一个主张人口繁衍的社会，你已持有类似的文件资料。购买这个只会浪费钱。`]);
 							} else if (V.incubator.capacity === 0 || V.dispensaryUpgrade < 1 || V.bellyImplants < 1) {
 								App.Events.addParagraph(node, [`你缺乏制造如此复杂事物所需的设施，因此虽然你可以购买其文件，但目前还无法实际生产和安装该模块。`]);
 							}
@@ -594,7 +594,7 @@ App.UI.blackMarket = function() {
 									`Costs ${(cashFormat(slushFund))}`
 								));
 							} else {
-								r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(slushFund))}</span> for elasticity increasing injections.`);
+								r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(slushFund))}</span> 用于弹性增强注射。`);
 							}
 							App.Events.addNode(node, r, "div");
 							r = [];
@@ -627,15 +627,15 @@ App.UI.blackMarket = function() {
 									`Costs ${(cashFormat(spermCash))}`
 								));
 							} else {
-								r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(spermCash))}</span> for sperm optimizing injections.`);
+								r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(spermCash))}</span> 用于精子优化注射。`);
 							}
 							App.Events.addNode(node, r, "div");
 							r = [];
-							r.push(`"Managed to get these from a pissed off employee just before their employer got sued out of existence. Makes sperm super resilient and vigorous, and from what I've heard, able to survive outside the body for an extended period of time. Apparently`);
+							r.push(`"成功从一位愤怒的员工那里搞到这些，就在他们的雇主被起诉到破产之前。这能让精子变得极其坚韧和充满活力，而且据我所知，还能在体外存活相当长的时间。显然`);
 							if (!V.seePreg) {
 								r.push(`看到一滩滩精液在地板上爬来爬去、似乎还在“猎捕”有生育能力的女人，就足以把人吓个半死。`);
 							} else {
-								r.push(`被一滩四处游荡的精液追猎并在不知不觉中被授精，而 ${V.seeIncest ? "kid" : "roommate"} left in your bed is enough to really piss people off. Ooh! 还有那个双性人，把一炮喷在自己胸口上，没及时擦干净，结果就怀上了！ 更不用说他们游泳有多厉害了 — 那场闹剧真是个大新闻！`);
+								r.push(`被一滩四处游荡的精液追猎并在不知不觉中被授精，而 ${V.seeIncest ? "kid" : "roommate"}留在你床上的东西就足以真的让人非常恼火。哦！还有那个双性人，把自己胸口喷了一炮，没及时擦干净，结果就怀上了！更不用说他们游泳有多厉害了——那场闹剧真是个大新闻！`);
 							}
 							r.push(`事情顺利得过头了，也挺好笑的，对吧？"`);
 						} else {
@@ -669,7 +669,7 @@ App.UI.blackMarket = function() {
 									`Costs ${(cashFormat(breederCash))}`
 								));
 							} else {
-								r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(breederCash))}</span> for optimized breeder injections.`);
+								r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(breederCash))}</span> 用于优化繁殖者注射。`);
 							}
 							App.Events.addNode(node, r, "div");
 							r = [];
@@ -705,7 +705,7 @@ App.UI.blackMarket = function() {
 								r = [];
 								r.push(`"这对植入物直接附着在女孩身上'的卵巢，并通过信号彼此交流。当一个排出卵子时，另一个也会被促使这样做——换句话说，总是保证怀上双胞胎。现在，你'大概在想我为什么卖这个，而不是那些大牌货; 那你觉得，把促生育药物——或者干脆说，一个本来就容易怀双胞胎的女孩——跟某种能把卵子数量直接翻倍的东西混在一起，会发生什么？ That's right: she gets really, really pregnant, like, dangerously so. Kind of boring compared to some of the other stuff I get in, to be honest. Though I sometimes wonder what would happen if you got multiple slaves with these implanted and kept them close to each other... Would one ovulating trigger every other implant to do the same?"`);
 							} else {
-								r.push(`You lack the facilities needed to produce implants of this complexity, so schematics for implants that synchronize ova release are currently unobtainable.`);
+								r.push(`你缺乏生产这种复杂植入体所需的设施，因此目前无法获得用于同步卵子释放的植入体图纸。`);
 							}
 						} else {
 							r.push(`你对支持怀孕的研究没有兴趣。`);
@@ -735,13 +735,13 @@ App.UI.blackMarket = function() {
 										`${(cashFormat(asexualCash))}.`
 									));
 								} else {
-									r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(asexualCash))}</span> for asexually reproducing ovaries.`);
+									r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(asexualCash))}</span> 用于无性繁殖卵巢。`);
 								}
 								App.Events.addNode(node, r, "div");
 								r = [];
 								r.push(`"曾想要孩子，却懒得连试都不愿意试？ 那么这就是适合你的改造方案！ 只需用这些坏东西替换你奴隶现有的卵巢，她就会'她再也不会没有孩子了！当然，考虑到她……可能会有一些近亲繁殖'她既当妈又当爸之类的，而且她说不定会因为想给自己的卵子受精而失控高潮到昏过去，但想想你能省下多少时间 保存下来，不与她发生性关系！现在，为什么它被这样设计，我'跟你说不清楚，但据我所闻，看一个女孩在高潮中不断扭动、把自己弄到怀孕，那可是相当精彩的一幕。"`);
 							} else {
-								r.push(`You lack the facilities needed to grow organs, so methods of asexual reproduction are currently unobtainable.`);
+								r.push(`你缺乏培育器官所需的设施，因此目前无法获得无性生殖的方法。`);
 							}
 						} else {
 							r.push(`你对支持怀孕的研究没有兴趣。`);
@@ -775,7 +775,7 @@ App.UI.blackMarket = function() {
 											r.push(`你已经拥有了植入动物卵巢的图纸。`);
 										}
 									} else {
-										r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(animalGonadsCash))}</span> for animal ovaries.`);
+										r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(animalGonadsCash))}</span> 用于动物卵巢。`);
 									}
 									if (V.cash >= animalGonadsCash) {
 										if (V.animalTesticles === 0) {
@@ -794,7 +794,7 @@ App.UI.blackMarket = function() {
 											r.push(`你已经拥有植入动物睾丸的图纸。`);
 										}
 									} else {
-										r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(animalGonadsCash))}</span> for animal testicles.`);
+										r.push(`你付不起以下物品的要价： <span class="cash dec">${(cashFormat(animalGonadsCash))}</span> 用于动物睾丸。`);
 									}
 									if (V.cash >= animalGonadsCash) {
 										if (V.animalMpreg === 0) {
@@ -818,7 +818,7 @@ App.UI.blackMarket = function() {
 									/* TODO: flesh this out some more */
 									App.Events.addNode(node, r, "div");
 									r = [];
-									r.push(`"Got something real special this week. These are schematics for implanting non-human organs into humans. My supplier told me they came from some military experiments or something — maybe they were trying to make some kind of super soldier. Not my business, though."`);
+									r.push(`"这周我搞到了一些特别的东西。这些是将非人类器官植入人体的图纸。我的供应商告诉我，这些图纸来自一些军事实验——也许他们试图制造某种超级士兵。不过，这不关我的事。"`);
 								} else {
 									r.push(`你缺乏培育器官所需的设施。`);
 								}
@@ -837,9 +837,18 @@ App.UI.blackMarket = function() {
 	} else {
 		App.UI.DOM.appendNewElement("div", node, `你似乎已经拥有了他所能提供的所有黑市图纸。`);
 	}
+	/* 宗教 mod：地狱走私者摊位（附魔囚具等，只在这里出现） */
+	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.blackMarketStall === "function") {
+		const stall = App.Religion.blackMarketStall();
+		if (stall) {
+			App.UI.DOM.appendNewElement("h2", node, "走私者摊位");
+			node.append(stall);
+		}
+	}
+
 	if (V.cheatMode === 1) {
 		App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-			"Refresh illicit wares list",
+			"刷新非法商品列表",
 			() => {
 				V.thisWeeksIllegalWares = ["childhoodFertilityInducedNCS", "UterineRestraintMesh", "PGHack", "BlackmarketPregAdaptation", "RapidCellGrowthFormula", "optimizedSpermFormula", "optimizedBreedingFormula", "sympatheticOvaries", "asexualReproduction"];
 				App.UI.reload();

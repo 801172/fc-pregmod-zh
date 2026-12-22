@@ -24,7 +24,7 @@
  * @returns {Element}
  */
 globalThis.renderFamilyTree = function(slaves, filterID) {
-	'use strict';
+	'使用严格模式';
 
 	const svgContainer = document.createElement("div");
 	const svgNode = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -106,7 +106,7 @@ globalThis.renderFamilyTree = function(slaves, filterID) {
 	 */
 	function runFtreeDot(data) {
 		let dot = "digraph {\n";
-		dot += '图表 [bgcolor=transparent]\n';
+		dot += '图表 [背景色=透明]\n';
 		dot += 'node [shape=circle,style=filled,fixedsize=shape,fontsize=11,width=0.4,labelangle=30,fillcolor="#000000",color="#5a5a5a"];\n';
 		data.nodes.forEach((n, i) => {
 			dot += `${i} [label="${text(n)}",fontcolor="${fontcolor(n)}"${n.ID === filterID ? ',color="#ffff20"' : ''}];\n`;
@@ -180,7 +180,7 @@ globalThis.renderFamilyTree = function(slaves, filterID) {
 				.attr('y2', function(d) { return d.target.y; });
 
 			node
-				.attr("transform", function(d) { return `翻译(${d.x}, ${d.y})`; });
+				.attr("transform", function(d) { return `translate(${d.x}, ${d.y})`; });
 		};
 
 		simulation.nodes(data.nodes)
@@ -218,13 +218,13 @@ globalThis.buildFamilyTree = function(slaves, filterID) {
 	/** @type {Map<FC.SpecialID|number, string>} */
 	let presetLookup = new Map([
 		[SID.CITIZEN, "A citizen"],
-		[SID.FORMERMASTER, "Former Master"],
-		[SID.ARCOWNER, "An arcology owner"],
+		[SID.FORMERMASTER, "前主人"],
+		[SID.ARCOWNER, "一个弧形生态穹顶的所有者"],
 		[SID.CLIENT, 'Client'],
-		[SID.ELITE, "Social Elite"],
-		[SID.LAB, "Gene lab"],
-		[SID.FUTA, "A Futanari Sister"],
-		[SID.RAPIST, "An unknown rapist"],
+		[SID.ELITE, "社会精英"],
+		[SID.LAB, "基因实验室"],
+		[SID.FUTA, "一个跨性别姐妹"],
+		[SID.RAPIST, "未知的强奸者"],
 	]);
 	/** @type {Record<string, Array<string>>} */
 	let outdads = {};

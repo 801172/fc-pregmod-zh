@@ -8,11 +8,11 @@ App.Events.recetsIncestFatherSon = class recetsIncestFatherSon extends App.Event
 	}
 
 	get eventName() {
-		return `Father Son Incest`;
+		return `父子乱伦`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		const contractCost = 10000 * 2;
 		const father = GenerateNewSlave("XY", {
 			minAge: Math.max(V.potencyAge + 20, V.minimumSlaveAge + 20), maxAge: 40, ageOverridesPedoMode: 1, disableDisability: 1
@@ -57,9 +57,9 @@ App.Events.recetsIncestFatherSon = class recetsIncestFatherSon extends App.Event
 		} = getPronouns(son).appendSuffix("2");
 		const {
 			HeA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
-		App.Events.addParagraph(node, [`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`]);
+		App.Events.addParagraph(node, [`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`]);
 
 		App.Events.addParagraph(node, [`这通电话来自一个公共电话亭，这通常意味着电话那头是个决定宁可当奴隶也不愿无家可归的流浪者。然而这次的情况更为不同寻常——来电者听起来很紧张，但除此之外很正常。他们吞吞吐吐、低声解释说，他们是一位父亲和${daughter2}，在${his}妻子发现${he}与他们的${daughter2}发生性关系后，不得不逃离家园。他们觉得一起在生态建筑里生活，哪怕是当奴隶，也比现在流落街头要好。`]);
 
@@ -73,7 +73,7 @@ App.Events.recetsIncestFatherSon = class recetsIncestFatherSon extends App.Event
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Buy them both`, both, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`把两个都买下`, both, `这将花费${cashFormat(contractCost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役他们所需的资金。`));
 		}

@@ -112,29 +112,29 @@ App.EndWeek.Player.inflation = function(PC = V.PC) {
 
 	function fillUp() { // weaning food is not handled here!
 		if (PC.inflation === 3) {
-			distensionTerm = `leaving you looking ready to burst`;
-			quantityTerm = `two gallons`;
+			distensionTerm = `让你看起来快要胀破了`;
+			quantityTerm = `两加仑`;
 			stateTerm = `<span class="health dec">It's painful,</span> 却又令人满足，能如此饱胀。`;
 		} else if (PC.inflation === 2) {
-			distensionTerm = `leaving you looking pregnant`;
-			quantityTerm = `four liters`;
+			distensionTerm = `让你看起来怀孕了`;
+			quantityTerm = `四升`;
 			stateTerm = `你吃得实在太饱了，胀鼓鼓的肚子里装着的东西随着你的每一个动作沉重地晃荡。`;
 		} else {
-			distensionTerm = `leaving your belly noticeably distended`;
-			quantityTerm = `two liters`;
+			distensionTerm = `让你的腹部明显鼓胀`;
+			quantityTerm = `两升`;
 			stateTerm = `你感到身体胀满沉重，但旁人不太看得出来。`;
 		}
 
 		switch (PC.inflationType) {
 			case InflationLiquid.WATER:
 			case InflationLiquid.URINE:
-				r.push(`You fill your rear with nearly ${quantityTerm} of ${PC.inflationType} to sate your predilections, ${distensionTerm}, 只要有机会。 ${stateTerm}`);
+				r.push(`You fill your rear with nearly ${quantityTerm} of ${PC.inflationType} 以满足你的癖好， ${distensionTerm}, 只要有机会。 ${stateTerm}`);
 				if (PC.inflation === 3) {
 					healthDamage(PC, 10);
 				}
 				break;
 			case InflationLiquid.APHRO:
-				r.push(`You fill your rear with nearly ${quantityTerm} of an aphrodisiac solution, ${distensionTerm},`);
+				r.push(`你往自己的后庭灌入将近${quantityTerm}的春药溶液，${distensionTerm}，`);
 				if (PC.addict > 0) {
 					r.push(`暂时满足了你那成瘾的渴望。`);
 				} else {
@@ -158,7 +158,7 @@ App.EndWeek.Player.inflation = function(PC = V.PC) {
 					r.push(`让你欲火焚身、难以自持，除了性什么都想不了。`);
 				}
 				if (V.arcologies[0].FSBodyPuristLaw === 0 && V.healthyDrugsUpgrade === 0) {
-					r.push(`Maintaining such a high dosage <span class="health dec">isn't healthy for you.</span>`);
+					r.push(`维持这么高的剂量<span class="health dec">对你的健康不利。</span>`);
 					healthDamage(PC, 5);
 				}
 				PC.chem += 2 * PC.inflation;
@@ -174,29 +174,29 @@ App.EndWeek.Player.inflation = function(PC = V.PC) {
 				break;
 			case InflationLiquid.MILK:
 				if (PC.inflationMethod === 1) {
-					r.push(`You chug nearly`);
+					r.push(`你几乎一口气喝完`);
 				} else if (PC.inflationMethod === 2) {
-					r.push(`You fill your rear with nearly`);
+					r.push(`你往自己的后庭灌入将近`);
 				} else if (PC.inflationMethod === 3) {
-					r.push(`You suckle from ${cow.slaveName} until you've drunk nearly`);
+					r.push(`你从${cow.slaveName}吮吸，直到喝下将近`);
 					cow.lactationDuration = 2;
 					cow.boobs -= cow.boobsMilk;
 					cow.boobsMilk = 0;
 				}
-				r.push(`${quantityTerm} of ${PC.inflationType} to sate your predilections, ${distensionTerm}, 一有机会就这样做。 ${stateTerm}`);
+				r.push(`${quantityTerm} of ${PC.inflationType} 以满足你的癖好， ${distensionTerm}, 一有机会就这样做。 ${stateTerm}`);
 				if (PC.inflation === 3) {
 					healthDamage(PC, 10);
 				}
 				break;
 			case InflationLiquid.CUM:
 				if (PC.inflationMethod === 1) {
-					r.push(`You guzzle nearly`);
+					r.push(`你几乎一口气灌下`);
 				} else if (PC.inflationMethod === 2) {
 					r.push(`你把后穴灌满了将近`);
 				} else if (PC.inflationMethod === 3) {
-					r.push(`You suck ${cow.slaveName} off until you've guzzled nearly`);
+					r.push(`你吮吸${cow.slaveName}，直到狂饮下将近`);
 				}
-				r.push(`${quantityTerm} of ${PC.inflationType} to sate your predilections, ${distensionTerm}, 一有机会就这样做。 ${stateTerm}`);
+				r.push(`${quantityTerm} of ${PC.inflationType} 以满足你的癖好， ${distensionTerm}, 一有机会就这样做。 ${stateTerm}`);
 				if (PC.inflation === 3) {
 					healthDamage(PC, 10);
 				}
@@ -207,7 +207,7 @@ App.EndWeek.Player.inflation = function(PC = V.PC) {
 					r.push(`没有被足以满足你偏好的食物撑到快要炸开时，你就会大吃特吃。 ${stateTerm}`);
 					healthDamage(PC, 10);
 				} else if (PC.inflation === 2) {
-					r.push(`isn't stuffed with enough food`);
+					r.push(`没有被足够的食物填满`);
 					// gender overhaul stuff
 					if (PC.vagina >= 0) { // female appearance
 						r.push(`让你挺出一个显眼的食物肚，以满足你的偏好。`);
@@ -241,7 +241,7 @@ App.EndWeek.Player.inflation = function(PC = V.PC) {
 			}
 		} else if (PC.inflationType === InflationLiquid.FOOD) {
 			if (PC.weight < 200) {
-				r.push(`It should surprise nobody that you <span class="lime">rapidly gain weight</span> with all the binge eating.`);
+				r.push(`鉴于你暴饮暴食，你<span class="lime">体重迅速增加</span>，这不足为奇。`);
 				PC.weight += 4;
 				if (PC.weightDirection === 1) {
 					PC.weight += 2;

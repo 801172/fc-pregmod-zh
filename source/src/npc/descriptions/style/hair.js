@@ -244,7 +244,7 @@ App.Desc.hair = function(slave) {
 			} else {
 				r.push(`short`);
 			}
-			r.push(`尾巴，可用于使用 Fuckdoll 的时候作为把手`);
+			r.push(`尾巴，可用于使用 Fuckdoll 时作为把手`);
 			if (slave.vagina > -1) {
 				r.push(`lower holes.`);
 			} else {

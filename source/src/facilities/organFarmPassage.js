@@ -2,7 +2,7 @@ App.UI.organFarm = function() {
 	const node = new DocumentFragment();
 	const PCSkillCheck = Math.min(V.upgradeMultiplierMedicine, V.HackingSkillMultiplier);
 
-	App.UI.DOM.appendNewElement("h1", node, "The Organ Farm");
+	App.UI.DOM.appendNewElement("h1", node, "器官农场");
 
 	const status = {
 		1: "器官农场运转顺利。它可以培育定制器官，供植入奴隶体内。如果你获得制造它们所需的数据，它就能轻松生产出改造变体。",
@@ -122,10 +122,10 @@ App.UI.organFarm = function() {
 		}
 	}
 
-	App.UI.DOM.appendNewElement("h2", node, "Organ Production");
+	App.UI.DOM.appendNewElement("h2", node, "器官生产");
 	App.UI.DOM.appendNewElement("p", node, App.Medicine.OrganFarm.currentlyGrowing());
 
-	App.UI.DOM.appendNewElement("h2", node, "Future Societies Research");
+	App.UI.DOM.appendNewElement("h2", node, "未来社会研究");
 
 	if (V.seePreg !== 0) {
 		if (V.arcologies[0].FSGenderRadicalistDecoration === 100) {

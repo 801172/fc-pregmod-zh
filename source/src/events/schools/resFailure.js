@@ -28,7 +28,7 @@ App.Events.RESFailure = class RESFailure extends App.Events.BaseEvent {
 			for (let i = 0; i < slavesToAdd; i++) {
 				const {slave} = generateMarketSlave("TSS");
 				if (V.TSS.schoolUpgrade === 1) {
-					slave.origin = "$He是由奴隶女孩学校一个失败的分校交给你的，此前$he被重新训练成了奴隶$女孩。。";
+					slave.origin = "$He是由奴隶女孩学校一个失败的分校交给你的，此前$he被重新训练成了奴隶$girl。。";
 				} else {
 					slave.origin = "$He 是在 $his 刚成年后不久，由奴隶女孩学校一个失败的分校交给你的。";
 				}
@@ -45,7 +45,7 @@ App.Events.RESFailure = class RESFailure extends App.Events.BaseEvent {
 				const {slave} = generateMarketSlave("TCR");
 				if (slave.career === "a breeding bull") {
 					slave.geneticQuirks.wellHung = 2;
-					slave.origin = "$He 是 The Cattle Ranch 一家失败的地方牧场赠送给你的珍贵 breeding bull。";
+					slave.origin = "$He 是 The Cattle Ranch 一家失败的地方牧场赠送给你的珍贵种公牛。";
 				} else {
 					slave.geneticQuirks.hyperFertility = 2;
 					slave.counter.birthsTotal *= 2;
@@ -55,16 +55,16 @@ App.Events.RESFailure = class RESFailure extends App.Events.BaseEvent {
 					slave.vaginaLube = 2;
 					slave.origin = "$He 是当地一个经营失败的养牛场赠予你的一头珍贵奶牛。";
 				}
-				slave.boobsTat = "bovine patterns";
-				slave.buttTat = "bovine patterns";
-				slave.vaginaTat = "bovine patterns";
-				slave.lipsTat = "bovine patterns";
+				slave.boobsTat = "牛的图案";
+				slave.buttTat = "牛的图案";
+				slave.vaginaTat = "牛的图案";
+				slave.lipsTat = "牛的图案";
 				slave.anusTat = "bovine patterns";
-				slave.shouldersTat = "bovine patterns";
-				slave.backTat = "bovine patterns";
-				slave.armsTat = "bovine patterns";
-				slave.legsTat = "bovine patterns";
-				slave.stampTat = "bovine patterns";
+				slave.shouldersTat = "牛的图案";
+				slave.backTat = "牛的图案";
+				slave.armsTat = "牛的图案";
+				slave.legsTat = "牛的图案";
+				slave.stampTat = "牛的图案";
 				slaveArray.push(slave);
 			}
 		} else if (failedSchool === "GRI") {
@@ -82,7 +82,7 @@ App.Events.RESFailure = class RESFailure extends App.Events.BaseEvent {
 		} else if (failedSchool === "LDE") {
 			for (let i = 0; i < slavesToAdd; i++) {
 				const {slave} = generateMarketSlave("LDE");
-				slave.origin = "$He是在$his毕业后，由富有创新精神的École des Enculées的一所失败分校交给你的。";
+				slave.origin = "$He是在$his毕业后，由富有创新精神的埃科勒·德斯·安库勒斯的一所失败分校交给你的。";
 				if (random(1, 100) > 75) {
 					slave.geneticQuirks.rearLipedema = 2;
 					slave.butt = random(6, 16);
@@ -203,7 +203,7 @@ App.Events.RESFailure = class RESFailure extends App.Events.BaseEvent {
 		const {title: Master} = getEnunciation(slaveArray[0]);
 
 		if (failedSchool === "TFS") {
-			r.push(`The senior Sister of the community of Futanari Sisters in your arcology appears at your penthouse, as you've been expecting since their second missed rent payment. This is quite the occasion, since they never leave their little nest. ${He}'她愉悦地赤身裸体，你忽然意识到这些姐妹可能根本没有衣服。 ${He} has obviously been crying; 红肿的双眼和抽着鼻子的鼻子破坏了 ${his} gorgeous face. ${He} 一定引起了不小的轰动，当 ${he} made ${his} way here, in tears, gigantic tits and huge cock bouncing around. To your surprise, ${he} flings ${himself} at your feet, ${his} 鸡巴啪的一声拍在地板上，听起来就很疼，而 ${his} 乳房被挤压得向两侧摊开，贴在 ${him}.`);
+			r.push(`The senior Sister of the community of Futanari Sisters in your arcology appears at your penthouse, as you've been expecting since their second missed rent payment. This is quite the occasion, since they never leave their little nest. ${He}她愉悦地赤身裸体，你忽然意识到这些姐妹可能根本没有衣服。 ${He} has obviously been crying; 红肿的双眼和抽着鼻子的鼻子破坏了 ${his} gorgeous face. ${He} 一定引起了不小的轰动，当 ${he} made ${his} way here, in tears, gigantic tits and huge cock bouncing around. To your surprise, ${he} flings ${himself} at your feet, ${his} 鸡巴啪的一声拍在地板上，听起来就很疼，而 ${his} 乳房被挤压得向两侧摊开，贴在 ${him}.`);
 			App.Events.addParagraph(node, r);
 			r = [];
 			r.push(`“求求你们，”${he} 哭倒在你的脚边，“求你们把我们收作奴隶吧。我们欠了债，我们全都会被奴役的。你是我们的朋友，你会比任何人都待我们好。”随后 ${he} 低声说：“求求你，`);
@@ -221,13 +221,13 @@ App.Events.RESFailure = class RESFailure extends App.Events.BaseEvent {
 			App.Events.addParagraph(node, r);
 			r = [];
 			App.Events.addResponses(node, [
-				new App.Events.Result(`Rape ${him}`, TFSRape)
+				new App.Events.Result(`强暴${him}`, TFSRape)
 			]);
 		} else {
-			r.push(`你接到了${SCH.title}高级代表的私人电话，自从他们第二次拖欠租金以来你一直在等这个电话。“我很抱歉，”${he2}有些尴尬地说，“但看来我们向你的生态建筑扩张是个错误。很奇怪——商业环境看起来很好，其他公司也经营得不错。”`);
+			r.push(`你接到了来自${SCH.title}高级代表的私人电话，这正是你自第二次拖欠租金以来一直在等待的时刻。“我很抱歉，”${he2}带着一丝羞辱和尴尬的语气说道，声音中透着明显的压迫感，“但看来我们对你这座生态建筑的扩张是个错误。真是奇怪——当时商业环境看起来那么好，其他公司都经营得风生水起，唯独你这里……真是令人失望。”`);
 			r.push(`${He2}叹了口气：“不过，事情似乎从来没有按计划进行过。我们会立即关闭我们的${SCH.branchName}。事实上，它应该会在一小时内关闭。”`);
 			if (failedSchool === "TCR") {
-				r.push(`不过，我们缺少资金来撤走我们最优秀的一些${SCH.slaveNoun}，而且既然我们还欠你一点……我们想把他们交给你；我们甚至会用最后一点信用点把他们送到你的顶层公寓。"`);
+				r.push(`不过，我们缺少资金来撤走我们最优秀的一些${SCH.slaveNoun}，而且既然我们还欠你一点……我们想把他们交给你；我们甚至会用最后一点信用点把他们送到你的顶层公寓，让他们赤裸裸地爬进你的房间，浑身沾满汗水和泪水，任你摆布。"`);
 			} else {
 				r.push(`"我很遗憾地补充一句，"${he2}紧张地说，"我们一直难以找到足够的流动资金来偿还欠你的钱。`);
 				if (failedSchool === "GRI") {
@@ -264,7 +264,7 @@ App.Events.RESFailure = class RESFailure extends App.Events.BaseEvent {
 		/** @returns {string} */
 		function sell() {
 			slaveArray.forEach(s => cashX(slaveCost(s), "slaveTransfer"));
-			return `Prizes sold.`;
+			return `奖品已售出。`;
 		}
 
 		/** @returns {DocumentFragment} */
@@ -272,22 +272,22 @@ App.Events.RESFailure = class RESFailure extends App.Events.BaseEvent {
 			const frag = new DocumentFragment();
 			let r = [];
 			const isMatron = (s) => (s.origin === "$He曾是你生态建筑中“扶她姐妹会”的领袖，直到你策划让$his的社群失败并被奴役。") && (s.newGamePlus !== 1);
-			// player can choose "Rape her" before or after the other choices...if she's not been enslaved yet, alter her template instead
+			// player can choose "强奸她" before or after the other choices...if she's not been enslaved yet, alter her template instead
 			const matron = getSlaves().find(isMatron)?.value || slaveArray.find(isMatron);
 			matron.devotion += 10;
 			seX(matron, "anal", V.PC, "penetrative");
 			seX(matron, "vaginal", V.PC, "penetrative");
 			r.push(`你`);
 			if (V.PC.dick !== 0) {
-				r.push(`whip out your dick`);
+				r.push(`掏出你的阴茎`);
 			} else {
 				r.push(`戴上假阳具，就是你用来对付不听话奴隶的那根,`);
 			}
-			r.push(`and kneel down behind the sobbing futa matron. When ${he} feels it touching ${his} pussylips, ${he} whispers "Thank you, ${Master}," through ${his} tears. ${He}'非常有、非常有性经验，所以这'要让${him}体会到这种感觉，比对一个孔穴更紧的${girl}来说要难得多。但你're an expert. You calibrate your pounding to pull just barely too far out, so that ${he} feels you ramming mercilessly into ${him} 每一次抽送都如此，而且以至于稍有差池便会 ${him} sends`);
+			r.push(`并跪在哭泣的双性人老妇人身后。当${he}感觉到它触碰到${his}的阴唇时，${he}透过${his}的泪水低声说："谢谢你，${Master}。" ${He}非常、非常有性经验，所以这要让${him}体会到这种感觉，比对一个孔穴更紧的${girl}来说要难得多。但你是个专家。你调整自己的节奏，让每一次抽送都刚刚好地深入，以至于${he}感受到你无情地撞击${him}，每一次抽送都如此，而且以至于稍有差池便会${him}发送`);
 			if (V.PC.dick !== 0) {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			} else {
-				r.push(`the phallus`);
+				r.push(`阴茎`);
 			}
 			r.push(`right up the other hole. Despite ${his} 痛苦与粗暴的抽插，又或许正是因为这些, ${he} 慢慢勉强硬了起来，而当你这样做时，他痛苦地高潮了。 ${He} <span class="hotpink">can't seem to stop thanking you,</span> but is quiet when you tell ${him} to be.`);
 			App.Events.addParagraph(frag, r);

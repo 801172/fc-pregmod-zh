@@ -2,7 +2,7 @@
  * @returns {DocumentFragment}
  */
 App.UI.View.mainLinks = function() {
-	"use strict";
+	"使用严格模式";
 	const PA = V.personalAttention.task === PersonalAttention.TRAINING ? V.personalAttention.slaves.map(x => getSlave(x.ID)) : [];
 	let fragment = document.createDocumentFragment();
 
@@ -97,26 +97,26 @@ App.UI.View.mainLinks = function() {
 				break;
 			default:
 				if (PA.length > 0) {
-					fragment.append(`You plan to train `);
+					fragment.append(`你计划训练 `);
 
 					const trainees = [];
 					PA.forEach((trainee, i) => {
 						trainees.push(
 							App.UI.DOM.combineNodes(
 								App.UI.DOM.makeElement("span", App.UI.DOM.referenceSlaveWithPreview(trainee, SlaveFullName(trainee)), "slave-name"),
-								` 达到${App.PersonalAttention.getText(V.personalAttention.slaves[i].objective, trainee)}`,
+								`达到${App.PersonalAttention.getText(V.personalAttention.slaves[i].objective, trainee)}`,
 							),
 						);
 					});
 					fragment.append(App.UI.DOM.toSentence(trainees));
 
-					fragment.append(` this week.`);
+					fragment.append(` 这周。`);
 				}
 				break;
 		}
-		const link = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Change plans", "Personal Attention Select"), "major-link");
+		const link = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("更改计划", "Personal Attention Select"), "major-link");
 		link.id = "managePA";
-		fragment.append(" ", link, " ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Personal Attention Select"), "hotkey"));
+		fragment.append(" ", link, " ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("个人关注选择"), "hotkey"));
 	}
 
 	if (V.useSlaveSummaryOverviewTab === 0) {
@@ -124,20 +124,20 @@ App.UI.View.mainLinks = function() {
 		if (S.HeadGirl) {
 			div.append(App.UI.DOM.makeElement("span", SlaveFullName(S.HeadGirl), "slave-name"), "正担任你的女班长");
 			if (V.arcologies[0].FSEgyptianRevivalistLaw === 1) {
-				div.append(` and Consort`);
+				div.append(` 和 Consort`);
 			}
 			div.append(". ",
-				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Manage Head Girl", "Head Girl Select"), "major-link"),
-				" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Head Girl Select"), "hotkey"));
+				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("管理首席女奴", "Head Girl Select"), "major-link"),
+				" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("班长选择"), "hotkey"));
 			div.id = "manageHG";
 		} else if (slaveCount() > 1) {
 			div.append(`你尚未选择首席女奴`);
 			if (V.arcologies[0].FSEgyptianRevivalistLaw === 1) {
-				div.append(` and Consort`);
+				div.append(` 和 Consort`);
 			}
 			div.append(". ",
-				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Select One", "Head Girl Select"), "major-link"),
-				" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Head Girl Select"), "hotkey"));
+				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("选择一位", "Head Girl Select"), "major-link"),
+				" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("班长选择"), "hotkey"));
 			div.id = "manageHG";
 		} else {
 			div.append(App.UI.DOM.makeElement("span", "你的奴隶不够多，无法保有一名女总管", "note"));
@@ -147,12 +147,12 @@ App.UI.View.mainLinks = function() {
 		div = document.createElement("div");
 		if (V.RecruiterID) {
 			div.append(App.UI.DOM.makeElement("span", SlaveFullName(S.Recruiter), "slave-name"), " 正在努力招募女孩。",
-				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Manage Recruiter", "Recruiter Select"), "major-link"));
+				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("管理招募员", "Recruiter Select"), "major-link"));
 		} else {
 			div.append("你尚未选择招募者。 ",
-				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Select one", "Recruiter Select"), "major-link"));
+				App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("选择一位", "Recruiter Select"), "major-link"));
 		}
-		div.append(" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Recruiter Select"), "hotkey"));
+		div.append(" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("招募者选择"), "hotkey"));
 		div.id = "manageRecruiter";
 		fragment.append(div);
 
@@ -160,12 +160,12 @@ App.UI.View.mainLinks = function() {
 			div = document.createElement("div");
 			if (V.BodyguardID !== 0) {
 				div.append(App.UI.DOM.makeElement("span", SlaveFullName(S.Bodyguard), "slave-name"), " 正担任你的保镖。 ",
-					App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Manage Bodyguard", "BG Select"), "major-link"));
+					App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("管理保镖", "BG Select"), "major-link"));
 			} else {
 				div.append("你尚未选择保镖。 ",
-					App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Select one", "BG Select"), "major-link"));
+					App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("选择一位", "BG Select"), "major-link"));
 			}
-			div.append(" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("BG Select"), "hotkey"));
+			div.append(" ", App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("背景选择"), "hotkey"));
 			div.id = "manageBG";
 			fragment.append(div);
 		}
@@ -187,7 +187,7 @@ App.UI.View.mainLinks = function() {
 				if (slaveOrgans > 1) {
 					div.append(`${slaveOrgans} organs`);
 				} else {
-					div.append('an organ');
+					div.append('一个器官');
 				}
 				div.append(" for ",
 					App.UI.DOM.makeElement(
@@ -199,7 +199,7 @@ App.UI.View.mainLinks = function() {
 								V.tabChoice.RemoteSurgery = "Structural";
 							},
 							[],
-							"Remote Surgery")
+							"远程手术")
 						, "clear-formatting"
 					),
 					" which ");
@@ -235,17 +235,17 @@ App.UI.View.mainLinks = function() {
 
 	if (V.completedOrgans.length > 0 && prostheticsReady > 0) {
 		const div = document.createElement("div");
-		div.append(App.UI.DOM.passageLink("Implant and Attach", "Multiple Organ Implant"),
+		div.append(App.UI.DOM.passageLink("植入并安装", "Multiple Organ Implant"),
 			App.UI.DOM.makeElement("span", " 所有已就绪的器官和假体。", "yellow"));
 		fragment.append(div);
 	} else if (V.completedOrgans.length > 1) {
 		const div = document.createElement("div");
-		div.append(App.UI.DOM.passageLink("Implant", "Multiple Organ Implant"),
+		div.append(App.UI.DOM.passageLink("植入物", "Multiple Organ Implant"),
 			App.UI.DOM.makeElement("span", " 所有可供植入的器官。", "yellow"));
 		fragment.append(div);
 	} else if (prostheticsReady > 1) {
 		const div = document.createElement("div");
-		div.append(App.UI.DOM.passageLink("Attach", "Multiple Organ Implant"),
+		div.append(App.UI.DOM.passageLink("安装", "Multiple Organ Implant"),
 			App.UI.DOM.makeElement("span", " 所有可以安装的义体。", "yellow"));
 		fragment.append(div);
 	}
@@ -271,7 +271,7 @@ App.UI.View.mainLinks = function() {
 		div.append(App.UI.DOM.makeElement("span", r, "yellow"));
 	}
 
-	const buySlaves = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Buy Slaves", "Buy Slaves"), "major-link");
+	const buySlaves = App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("购买奴隶", "Buy Slaves"), "major-link");
 	buySlaves.id = "buySlaves";
 	div.append(" ", buySlaves, " ", App.UI.DOM.makeElement("span", "[S]", "hotkey"));
 
@@ -288,7 +288,7 @@ App.UI.View.mainLinks = function() {
 				"Market",
 				() => {
 					V.market = new App.Markets.Global(SCH);
-					V.nextButton = "Back to Main";
+					V.nextButton = "返回主界面";
 					V.nextLink = "Main";
 					V.returnTo = "Main";
 				}),

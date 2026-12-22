@@ -8,7 +8,7 @@ App.UI.manageArcology = function() {
 
 	V.nextButton = "Back";
 	V.nextLink = "Main";
-	App.UI.StoryCaption.encyclopedia = "The X-Series Arcology";
+	App.UI.StoryCaption.encyclopedia = "X系列生态穹顶";
 
 	const arcologyName = V.arcologies[0].name;
 
@@ -54,7 +54,7 @@ App.UI.manageArcology = function() {
 
 		if (V.cheatMode === 1) {
 			App.UI.DOM.appendNewElement("div", div,
-				App.UI.DOM.passageLink(`Cheat Edit Arcology`, "MOD_Edit Arcology Cheat"),
+				App.UI.DOM.passageLink(`作弊编辑生态建筑`, "MOD_Edit Arcology Cheat"),
 				["cheat-menu"]);
 		}
 
@@ -78,7 +78,7 @@ App.UI.manageArcology = function() {
 
 		if (V.seeArcology === 1) {
 			div.append(App.Desc.playerArcology(
-				App.UI.DOM.link(`Hide`, () => {
+				App.UI.DOM.link(`隐藏`, () => {
 					V.seeArcology = 0;
 					App.UI.reload();
 				})
@@ -98,7 +98,7 @@ App.UI.manageArcology = function() {
 
 		App.Arcology.updateOwnership();
 
-		App.UI.DOM.appendNewElement("h2", div, "Arcology Ownership");
+		App.UI.DOM.appendNewElement("h2", div, "生态建筑所有权");
 		div.append(ownershipReport(false));
 
 		if (FutureSocieties.availCredits() > 0) {
@@ -116,12 +116,12 @@ App.UI.manageArcology = function() {
 	function construction() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 
-		App.UI.DOM.appendNewElement("h2", div, "Construction");
+		App.UI.DOM.appendNewElement("h2", div, "建造");
 
 		if (V.arcologyUpgrade.drones !== 1) {
 			App.UI.DOM.appendNewElement("div", div, `所需的第一项重大升级是安装无人机安保系统，这样高等公民若选择移民，就会感到安全并受到保护。`);
 			div.append(makePurchase(`安装无人机安保系统`, 5000 * V.upgradeMultiplierArcology, "capEx", {
-				notes: [`increases upkeep`],
+				notes: [`增加维护费用`],
 				handler: () => {
 					V.arcologyUpgrade.drones = 1;
 					V.PC.skill.engineering++;
@@ -133,7 +133,7 @@ App.UI.manageArcology = function() {
 			if (V.arcologyUpgrade.hydro !== 1) {
 				App.UI.DOM.appendNewElement("div", div, `下一项所需重大升级是安装更好的水回收系统，让居民能够获得更便宜的水和水培食物。`);
 				div.append(makePurchase(`升级水回收系统`, 10000 * V.upgradeMultiplierArcology, "capEx", {
-					notes: [`increases upkeep`],
+					notes: [`增加维护费用`],
 					handler: () => {
 						V.arcologyUpgrade.hydro = 1;
 						V.PC.skill.engineering++;
@@ -144,8 +144,8 @@ App.UI.manageArcology = function() {
 
 				if (V.arcologyUpgrade.apron !== 1) {
 					App.UI.DOM.appendNewElement("div", div, `下一项需要进行的重大升级是在穹顶城底部安装更宽阔的平台，以增加其表面积并收集更多太阳能。目前，耗电量大的租户不得不从外部输入电力。`);
-					div.append(makePurchase(`Install solar apron`, 20000 * V.upgradeMultiplierArcology, "capEx", {
-						notes: [`increases upkeep`],
+					div.append(makePurchase(`安装太阳能裙边`, 20000 * V.upgradeMultiplierArcology, "capEx", {
+						notes: [`增加维护费用`],
 						handler: () => {
 							V.arcologyUpgrade.apron = 1;
 							V.PC.skill.engineering++;
@@ -156,8 +156,8 @@ App.UI.manageArcology = function() {
 
 					if (V.arcologyUpgrade.grid !== 1) {
 						App.UI.DOM.appendNewElement("div", div, `下一项所需重大升级是改进生态建筑的输电线路，以高效利用太阳能裙板产生的额外电力。`);
-						div.append(makePurchase(`Upgrade transmission lines`, 50000 * V.upgradeMultiplierArcology, "capEx", {
-							notes: [`increases upkeep`],
+						div.append(makePurchase(`升级传输线路`, 50000 * V.upgradeMultiplierArcology, "capEx", {
+							notes: [`增加维护费用`],
 							handler: () => {
 								V.arcologyUpgrade.grid = 1;
 								V.PC.skill.engineering++;
@@ -184,7 +184,7 @@ App.UI.manageArcology = function() {
 
 			App.Events.addNode(div, text, "div");
 
-			div.append(makePurchase(`Apply weather cladding`, 50000 * V.upgradeMultiplierArcology, "capEx", {
+			div.append(makePurchase(`应用天气包层`, 50000 * V.upgradeMultiplierArcology, "capEx", {
 				handler: () => {
 					V.weatherCladding++;
 					V.PC.skill.engineering++;
@@ -198,7 +198,7 @@ App.UI.manageArcology = function() {
 			if (V.weatherCladding === 1 && V.building.sections.length > 0) {
 				div.append(
 					`你的生态建筑如此繁荣，以至于将外立面改造成美观样子已有可能。这个庞大的工程无疑会让你的生态建筑成为世界奇迹之一。`,
-					makePurchase(`Remodel weather cladding`, 3_500_000 * V.upgradeMultiplierArcology, "capEx", {
+					makePurchase(`改造天气包层`, 3_500_000 * V.upgradeMultiplierArcology, "capEx", {
 						handler: () => {
 							V.weatherCladding++;
 							V.PC.skill.engineering++;
@@ -213,7 +213,7 @@ App.UI.manageArcology = function() {
 
 			div.append(
 				`你可以购买一个接收器并自行承担费用。`,
-				makePurchase(`No subsidy`, 25000 * V.upgradeMultiplierArcology, "capEx", {
+				makePurchase(`无补贴`, 25000 * V.upgradeMultiplierArcology, "capEx", {
 					handler: () => {
 						V.FCTV.receiver = 1;
 						V.FCTV.weekEnabled = V.week;
@@ -223,7 +223,7 @@ App.UI.manageArcology = function() {
 					},
 				}),
 				`你也可以改为让市民承担部分费用。`,
-				makePurchase(`Minor subsidy`, 20000 * V.upgradeMultiplierArcology, "capEx", {
+				makePurchase(`小额补贴`, 20000 * V.upgradeMultiplierArcology, "capEx", {
 					handler: () => {
 						V.FCTV.receiver = 1;
 						V.FCTV.weekEnabled = V.week;
@@ -231,7 +231,7 @@ App.UI.manageArcology = function() {
 					},
 				}),
 				`你也可以选择让你的市民承担大部分费用。`,
-				makePurchase(`Major subsidy`, 15000 * V.upgradeMultiplierArcology, "capEx", {
+				makePurchase(`重大补贴`, 15000 * V.upgradeMultiplierArcology, "capEx", {
 					notes: [`将令你的市民不满`],
 					handler: () => {
 						V.FCTV.receiver = 1;
@@ -261,7 +261,7 @@ App.UI.manageArcology = function() {
 		if (V.PC.skill.engineering >= 100 || V.PC.career === "arcology owner") {
 			const innerDiv = App.UI.DOM.appendNewElement("div", div, "由于你的 ，生态建筑升级费用更低");
 
-			App.UI.DOM.appendNewElement("span", innerDiv, V.PC.career === "arcology owner" ? `在自由城市中的经历。` : `arcology engineering training.`, ["player", "skill"]);
+			App.UI.DOM.appendNewElement("span", innerDiv, V.PC.career === "arcology owner" ? `在自由城市中的经历。` : `弧形生态工程培训。`, ["player", "skill"]);
 		}
 
 		return div;
@@ -275,7 +275,7 @@ App.UI.manageArcology = function() {
 	function weather() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 
-		App.UI.DOM.appendNewElement("h2", div, "Weather");
+		App.UI.DOM.appendNewElement("h2", div, "天气");
 
 		if (V.difficultySwitch === 1) {
 			if (V.econWeatherDamage > 0) {
@@ -288,7 +288,7 @@ App.UI.manageArcology = function() {
 					div.append(
 						`当地人会尽力自行修复损坏，但建立灾难响应单位将改善关键基础设施的恢复，这些设施对保持货物、人员和信息顺畅进出你的生态建筑至关重要。`,
 						makePurchase(`创建一支灾难响应部队`, 50000 * V.upgradeMultiplierArcology, "capEx", {
-							notes: [`increases upkeep`],
+							notes: [`增加维护费用`],
 							handler: () => {
 								V.disasterResponse++;
 								V.PC.skill.engineering++;
@@ -299,7 +299,7 @@ App.UI.manageArcology = function() {
 					div.append(
 						` 你正派遣灾难应对小组修复关键基础设施。他们正在竭尽所能。`,
 						makePurchase(`为反应部队购买专用全天候装备`, 100_000 * V.upgradeMultiplierArcology, "capEx", {
-							notes: [`increases upkeep`],
+							notes: [`增加维护费用`],
 							handler: () => {
 								V.disasterResponse++;
 								V.PC.skill.engineering++;
@@ -319,7 +319,7 @@ App.UI.manageArcology = function() {
 				div.append(
 					`极端天气会损害你的弧形城市的功能。加强你的乘客终端可以提高它们在恶劣天气下运行的范围。`,
 					makePurchase(`加固客运航站楼`, 50000 * V.upgradeMultiplierArcology, "capEx", {
-						notes: [`increases upkeep`],
+						notes: [`增加维护费用`],
 						handler: () => {
 							V.antiWeatherFreeze++;
 							V.PC.skill.engineering++;
@@ -330,7 +330,7 @@ App.UI.manageArcology = function() {
 				div.append("你已加强你的乘客终端，使其即使在恶劣天气下也能正常运行。你可以投资建设一种全天候的交通系统，无论天气如何都能保持运行。");
 				div.append(
 					makePurchase(`投资建设重装甲运输系统`, 100_000 * V.upgradeMultiplierArcology, "capEx", {
-						notes: [`increases upkeep`],
+						notes: [`增加维护费用`],
 						handler: () => {
 							V.antiWeatherFreeze++;
 							V.PC.skill.engineering++;
@@ -357,12 +357,12 @@ App.UI.manageArcology = function() {
 
 		const societyClasses = ["lower", "middle", "upper", "top"];
 
-		App.UI.DOM.appendNewElement("h2", div, "Sexual Service Policies");
+		App.UI.DOM.appendNewElement("h2", div, "性服务政策");
 		App.UI.DOM.appendNewElement("div", div, "如有需要，你的助手可以帮助你操控你的生态建筑内的商业环境。");
 		App.UI.DOM.appendNewElement("div", div, "按社会阶层划分的外部方提供的性服务明细。");
 
 		for (const s of societyClasses) {
-			const classType = s === "top" ? `millionaires` : `${s} class`;
+			const classType = s === "top" ? `millionaires` : `${s} 类`;
 			App.UI.DOM.appendNewElement("div", div, `${capFirstChar(classType)}: ${V.NPCMarketShare[s + "Class"]/10}%`);
 		}
 		App.UI.DOM.appendNewElement("div", div);
@@ -385,7 +385,7 @@ App.UI.manageArcology = function() {
 
 			const asPercentage = (v) => Math.trunc((v / (V.ACitizens + V.ASlaves)) * 1000) / 10;
 
-			App.UI.DOM.appendNewElement("h2", div, "Population and Rent");
+			App.UI.DOM.appendNewElement("h2", div, "人口与租金");
 			App.UI.DOM.appendNewElement("div", div, `${arcologyName}是以下内容的所在地：`);
 
 			for (const s of societyClasses) {
@@ -407,7 +407,7 @@ App.UI.manageArcology = function() {
 		function societalView(s, type) {
 			const frag = new DocumentFragment();
 
-			const classType = s === "top" ? "Millionaires" : `${capFirstChar(s)} Class`;
+			const classType = s === "top" ? "Millionaires" : `${capFirstChar(s)} 类`;
 			const calRent = (v) => Math.trunc(V.rent[v] * (1 + (5 - V.baseDifficulty) / 20) / 0.25) / 100;
 			const classStr = s + "Class";
 			/**
@@ -450,22 +450,22 @@ App.UI.manageArcology = function() {
 			if (type === "policies") {
 				if (V.sexSubsidies[classStr] === 0) {
 					frag.append(`你可以为那些向${classType}提供性服务的人提供少量补贴。`);
-					choices.push(link(`Minor Subsidy`, "sexSubsidies", 1));
+					choices.push(link(`小额补贴`, "sexSubsidies", 1));
 				} else if (V.sexSubsidies[classStr] === 1) {
 					frag.append(`你正在为向${classType}提供性服务的人提供少量补贴。`);
-					choices.push(link(`Cancel Subsidy`, "sexSubsidies", 0));
-					choices.push(link(`Moderate Subsidy`, "sexSubsidies", 2));
+					choices.push(link(`取消补贴`, "sexSubsidies", 0));
+					choices.push(link(`中等补贴`, "sexSubsidies", 2));
 				} else if (V.sexSubsidies[classStr] === 2) {
 					frag.append(`你正在为向${classType}提供性服务的人提供适度补贴。`);
-					choices.push(link(`Minor Subsidy`, "sexSubsidies", 1));
-					choices.push(link(`Substantial Subsidy`, "sexSubsidies", 3));
+					choices.push(link(`小额补贴`, "sexSubsidies", 1));
+					choices.push(link(`大量补贴`, "sexSubsidies", 3));
 				} else if (V.sexSubsidies[classStr] === 3) {
 					frag.append(`你正在为那些向${classType}提供性服务的人提供可观的补贴。`);
-					choices.push(link(`Moderate Subsidy`, "sexSubsidies", 2));
-					choices.push(link(`Gratuitous Subsidy`, "sexSubsidies", 4));
+					choices.push(link(`中等补贴`, "sexSubsidies", 2));
+					choices.push(link(`无偿补贴`, "sexSubsidies", 4));
 				} else {
 					frag.append(`你正在为向${classType}提供性服务的人提供无偿补贴。`);
-					choices.push(link(`Substantial Subsidy`, "sexSubsidies", 3));
+					choices.push(link(`大量补贴`, "sexSubsidies", 3));
 				}
 
 				App.UI.DOM.appendNewElement("span", frag, "维护费用取决于其他各方提供的数量。", ['note']);
@@ -478,7 +478,7 @@ App.UI.manageArcology = function() {
 						`另外，如果你愿意花费${num(1000)}声望并支付固定维护费，行政上的“意外”也可能发生，费用为`,	// TODO: the actual effects of this aren't clear to the player
 						App.UI.DOM.makeElement("span", ` ${cashFormat(1000)}. `, ['cash'])
 					);
-					choices.push(link(`Create Bureaucracy`, "sexSupplyBarriers", 1));
+					choices.push(link(`创建官僚机构`, "sexSupplyBarriers", 1));
 				} else if (V.sexSupplyBarriers[classStr] === 1) {
 					frag.append(
 						`你强加了一些不必要的官僚程序，让事情变得更麻烦了一些。
@@ -486,8 +486,8 @@ App.UI.manageArcology = function() {
 						进一步增加官僚机构将产生固定维护费用`,
 						App.UI.DOM.makeElement("span", ` ${cashFormat(5000)}. `, ['cash'])
 					);
-					choices.push(link(`Abolish Bureaucracy`, "sexSupplyBarriers", 0));
-					choices.push(link(`Increase Bureaucracy`, "sexSupplyBarriers", 2));
+					choices.push(link(`废除官僚机构`, "sexSupplyBarriers", 0));
+					choices.push(link(`增加官僚主义`, "sexSupplyBarriers", 2));
 				} else if (V.sexSupplyBarriers[classStr] === 2) {
 					frag.append(
 						`你强制推行了相当庞大的官僚机构，使事情变得更困难了一些。
@@ -495,8 +495,8 @@ App.UI.manageArcology = function() {
 						进一步增加官僚机构将产生固定维护费用`,
 						App.UI.DOM.makeElement("span", ` ${cashFormat(20000)}. `, ['cash'])
 					);
-					choices.push(link(`Reduce Bureaucracy`, "sexSupplyBarriers", 1));
-					choices.push(link(`Increase Bureaucracy`, "sexSupplyBarriers", 3));
+					choices.push(link(`减少官僚主义`, "sexSupplyBarriers", 1));
+					choices.push(link(`增加官僚主义`, "sexSupplyBarriers", 3));
 				} else if (V.sexSupplyBarriers[classStr] === 3) {
 					frag.append(
 						`你强制推行了令人窒息的官僚机构，使事情变得更困难了一些。
@@ -504,25 +504,25 @@ App.UI.manageArcology = function() {
 						进一步增加官僚机构将产生固定维护费用`,
 						App.UI.DOM.makeElement("span", ` ${cashFormat(60000)}. `, ['cash'])
 					);
-					choices.push(link(`Reduce Bureaucracy`, "sexSupplyBarriers", 2));
-					choices.push(link(`Increase Bureaucracy`, "sexSupplyBarriers", 4));
+					choices.push(link(`减少官僚主义`, "sexSupplyBarriers", 2));
+					choices.push(link(`增加官僚主义`, "sexSupplyBarriers", 4));
 				} else {
 					frag.append(
 						`你强制推行了令人窒息的官僚机构，使事情变得更困难了一些。
 						If you are willing to spend ${num(1000)} 声誉，你可以更改此政策。`
 					);
-					choices.push(link(`Reduce Bureaucracy`, "sexSupplyBarriers", 3));
+					choices.push(link(`减少官僚主义`, "sexSupplyBarriers", 3));
 				}
 			} else if (type === "rent") {
 				const asPercentage = (v) => Math.trunc((v / (V.ACitizens + V.ASlaves)) * 1000) / 10;
 
 				frag.append(
-					`${classType} | ${num(V[classStr])} | ${asPercentage(V[classStr])}% | Rent: `,
+					`${classType} | ${num(V[classStr])} | ${asPercentage(V[classStr])}% | 租金： `,
 					App.UI.DOM.makeElement("span", `${cashFormat(calRent(classStr))} `, ['cash'])
 				);
 
 				if (V.rent[classStr] > V.rentDefaults[classStr] * 1.5) {
-					frag.append(`Very High. `);
+					frag.append(`非常高。 `);
 					choices.push(link(`Decrease`, "rent", 1.5, 0.94, 9 / 8));
 				} else if (V.rent[classStr] > V.rentDefaults[classStr]) {
 					frag.append(`High. `);
@@ -535,7 +535,7 @@ App.UI.manageArcology = function() {
 				} else if (V.rent[classStr] > 0) {
 					frag.append(`Low. `);
 					choices.push(link(`Increase`, "rent", 1, 1, 10 / 11));
-					choices.push(link(`Free Rent`, "rent", 0, 1.1, 12 / 11));
+					choices.push(link(`免租金`, "rent", 0, 1.1, 12 / 11));
 				} else {
 					frag.append(`Free. `);
 					choices.push(link(`Increase`, "rent", 0.5, 1.04, 11 / 12));
@@ -560,13 +560,13 @@ App.UI.manageArcology = function() {
 	function language() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 
-		App.UI.DOM.appendNewElement("h2", div, "Language");
+		App.UI.DOM.appendNewElement("h2", div, "语言");
 		div.append(
 			`这座生态建筑的通用语是 `,
 			App.UI.DOM.makeElement("span", `${V.language}.`, ["strong"]),
-			App.UI.DOM.makeElement("div", App.UI.DOM.link(`Language options`, () => {
+			App.UI.DOM.makeElement("div", App.UI.DOM.link(`语言选项`, () => {
 				V.temp.customLanguage = V.language;
-			}, [], "Change Language"), ['indent']),
+			}, [], "更改语言"), ['indent']),
 		);
 
 		return div;
@@ -580,10 +580,10 @@ App.UI.manageArcology = function() {
 	function upgrades() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 
-		App.UI.DOM.appendNewElement("h2", div, "Special Arcology Upgrades");
+		App.UI.DOM.appendNewElement("h2", div, "特殊生态建筑升级");
 
 		if (V.personalArms === 0 && V.mercenaries === 0 && V.assistant.personality <= 0) {
-			div.append(`${arcologyName} has no special upgrades.`);
+			div.append(`${arcologyName} 没有特殊升级。`);
 		} else {
 			if (V.personalArms > 0) {
 				const text = [];
@@ -602,10 +602,10 @@ App.UI.manageArcology = function() {
 				if (V.mercenaries.isBetween(1, 5)) {
 					text.push(`一个 ${V.mercenaries === 1 ? `squad` : `full platoon`} of mercenaries is permanently quartered in ${arcologyName}.`);
 				} else if (V.mercenaries >= 5) {
-					text.push(`你已将一整连雇佣兵永久安置在 ${arcologyName} as your ${V.mercenariesTitle}.`);
+					text.push(`你已将一整连雇佣兵永久安置在 ${arcologyName} 作为你的 ${V.mercenariesTitle}.`);
 				}
 
-				text.push(`They are grim men and women${V.mercenaries < 5 ? `, heavily armed and armored` : ` 他们很欣赏这里的奢华生活，并刻苦训练以保持使用其原型装甲的娴熟技能`}.`);
+				text.push(`他们是冷酷的男女${V.mercenaries < 5 ? `, heavily armed and armored` : ` 他们很欣赏这里的奢华生活，并刻苦训练以保持使用其原型装甲的娴熟技能`}.`);
 
 				App.UI.DOM.appendNewElement("div", div, text.join(' '));
 			}
@@ -614,7 +614,7 @@ App.UI.manageArcology = function() {
 		if (V.assistant.personality > 0) {
 			const text = [];
 
-			const {hisA, heA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+			const {hisA, heA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 			text.push(`${capFirstChar(V.assistant.name)} 正在使用另一个人格设定，以撩人、性感的声音说话，并且说话的口吻仿佛顶层公寓的性玩具是 ${hisA} 身体。`);
 
@@ -636,27 +636,27 @@ App.UI.manageArcology = function() {
 	function records() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 
-		App.UI.DOM.appendNewElement("h2", div, "Records");
+		App.UI.DOM.appendNewElement("h2", div, "记录");
 
 		const total = V.oralTotal + V.vaginalTotal + V.analTotal;
 		const text = [];
 
 		if (total > 0) {
-			text.push(`Your slaves have participated in approximately ${num(total)} sexual encounters: ${num(V.oralTotal)} primarily oral, ${num(V.vaginalTotal)} vanilla, ${num(V.mammaryTotal)} mammary, ${num(V.analTotal)} anal, and ${num(V.penetrativeTotal)} 由奴隶插入另一人。`);
+			text.push(`你的奴隶参与了大约 ${num(total)} 次性经历： ${num(V.oralTotal)}主要通过口头方式，${num(V.vaginalTotal)}普通，${num(V.mammaryTotal)}哺乳方式，${num(V.analTotal)}肛交方式，以及${num(V.penetrativeTotal)} 由奴隶插入另一人。`);
 		} else {
 			text.push(`你的奴隶尚未有过任何性接触。`);
 		}
 
 		if (V.milkTotal > 0 || V.birthsTotal > 0 || (V.cumTotal > 0 && V.seeDicks !== 0)) {
-			text.push(`They have produced about ${num(V.milkTotal)} liters of marketable milk, ${V.seeDicks !== 0 ? `about ${num(V.cumTotal)} deciliters of marketable cum,` : ``} and have given birth ${num(V.birthsTotal)} times.`);
+			text.push(`他们已经生产了约 ${num(V.milkTotal)} 升可销售的乳汁，${V.seeDicks !== 0 ? `about ${num(V.cumTotal)} deciliters of marketable cum,` : ``} and have given birth ${num(V.birthsTotal)}次。`);
 		}
 
 		if (V.abortionsTotal > 0 && V.miscarriagesTotal > 0) {
-			text.push(`They have had a total of ${num(V.abortionsTotal)} abortions and ${num(V.miscarriagesTotal)} miscarriages.`);
+			text.push(`他们总共经历了 ${num(V.abortionsTotal)} 次堕胎和 ${num(V.miscarriagesTotal)} 次流产。`);
 		} else if (V.abortionsTotal > 0) {
-			text.push(`They have had a total of ${num(V.abortionsTotal)} abortions.`);
+			text.push(`他们总共经历了 ${num(V.abortionsTotal)} 次堕胎。`);
 		} else if (V.miscarriagesTotal > 0) {
-			text.push(`They have had a total of ${num(V.miscarriagesTotal)} miscarriages.`);
+			text.push(`他们总共经历了 ${num(V.miscarriagesTotal)} 次流产。`);
 		}
 		if (V.fuckdollsSold > 0) {
 			text.push(`${V.fuckdollsSold} 精神崩溃的街机奴隶已被改造成性爱玩偶。`);
@@ -665,9 +665,9 @@ App.UI.manageArcology = function() {
 		App.UI.DOM.appendNewElement("div", div, text.join(' '));
 
 		if (V.pitFightsTotal > 0 && V.pitKillsTotal > 0) {
-			App.UI.DOM.appendNewElement("div", div, `${arcologyName} has hosted ${numberWithPluralOne(V.pitFightsTotal, "pit fight")}, and ${numberWithPluralOne(V.pitKillsTotal, "slave")} slaves ${V.pitKillsTotal === 1 ? `has` : `have`} died in your pit.`);
+			App.UI.DOM.appendNewElement("div", div, `${arcologyName}曾举办过${numberWithPluralOne(V.pitFightsTotal, "pit fight")}, and ${numberWithPluralOne(V.pitKillsTotal, "slave")}奴隶${V.pitKillsTotal === 1 ? `has` : `have`} died in your pit.`);
 		} else if (V.pitFightsTotal > 0) {
-			App.UI.DOM.appendNewElement("div", div, `${arcologyName} has hosted ${numberWithPluralOne(V.pitFightsTotal, "pit fight")}.`);
+			App.UI.DOM.appendNewElement("div", div, `${arcologyName} 已接待过 ${numberWithPluralOne(V.pitFightsTotal, "pit fight")}。`);
 		}
 
 		return div;
@@ -682,14 +682,14 @@ App.UI.manageArcology = function() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 
 		if (V.mods.food.enabled && V.mods.food.market) {
-			App.UI.DOM.appendNewElement("h2", div, "Food Management");
+			App.UI.DOM.appendNewElement("h2", div, "食物管理");
 			div.append(App.UI.foodMarket.main());
 		} else if (V.eventResults.foodCrisis && !V.mods.food.rations) {
-			const price = V.PC.skill.trading >= 50 && ["capitalist", "entrepreneur", "business kid"].includes(V.PC.career) || V.PC.skill.trading >= 100 ? 112_500 : 150_000;
+			const price = V.PC.skill.trading >= 50 && ["capitalist", "entrepreneur", "商业少年"].includes(V.PC.career) || V.PC.skill.trading >= 100 ? 112_500 : 150_000;
 
 			div.append(
 				`如果你愿意，可以再次为你的居民设立食品市场。`,
-				makePurchase(`Set it up`, price, "capEx", {
+				makePurchase(`设置它`, price, "capEx", {
 					handler: () => {
 						V.mods.food.market = true;
 						repX(6500, "food");
@@ -710,20 +710,20 @@ App.UI.manageArcology = function() {
 	function security() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 
-		App.UI.DOM.appendNewElement("h2", div, "Security");
+		App.UI.DOM.appendNewElement("h2", div, "安保");
 
 		const cost = 5000 * V.upgradeMultiplierArcology * V.HackingSkillMultiplier;
 
 		if (V.SecExp.buildings.propHub) {
 			const innerDiv = document.createElement("div");
 
-			innerDiv.append(`这 `, App.UI.DOM.passageLink(`Propaganda Hub`, "propagandaHub"), ` 已准备好听从你的命令操纵现实。`);
+			innerDiv.append(`这 `, App.UI.DOM.passageLink(`宣传中心`, "propagandaHub"), ` 已准备好听从你的命令操纵现实。`);
 
 			div.append(innerDiv);
 		} else {
 			App.UI.DOM.appendNewElement("div", div, `专门用于管理权威的建筑。`, ["detail"]);
-			div.append(makePurchase(`Set up the propaganda hub`, cost, "capEx", {
-				notes: [`increases upkeep`],
+			div.append(makePurchase(`设置宣传中心`, cost, "capEx", {
+				notes: [`增加维护费用`],
 				handler: App.Mods.SecExp.propHub.init,
 			}));
 		}
@@ -731,13 +731,13 @@ App.UI.manageArcology = function() {
 		if (V.SecExp.buildings.secHub) {
 			const innerDiv = document.createElement("div");
 
-			innerDiv.append(`这 `, App.UI.DOM.passageLink(`security HQ`, "securityHQ"), ` 一直致力于保护你的生态建筑。`);
+			innerDiv.append(`这 `, App.UI.DOM.passageLink(`安保总部`, "securityHQ"), ` 一直致力于保护你的生态建筑。`);
 
 			div.append(innerDiv);
 		} else {
 			App.UI.DOM.appendNewElement("div", div, `专精于治安与犯罪管理的建筑。`, ["detail"]);
-			div.append(makePurchase(`Set up the security headquarters`, cost, "capEx", {
-				notes: [`increases upkeep`],
+			div.append(makePurchase(`建立安全总部`, cost, "capEx", {
+				notes: [`增加维护费用`],
 				handler: App.Mods.SecExp.secHub.init,
 			}));
 		}
@@ -745,13 +745,13 @@ App.UI.manageArcology = function() {
 		if (V.SecExp.buildings.barracks) {
 			const innerDiv = document.createElement("div");
 
-			innerDiv.append(`这 `, App.UI.DOM.passageLink(`barracks`, "secBarracks"), ` patiently await your orders.`);
+			innerDiv.append(`这 `, App.UI.DOM.passageLink(`兵营`, "secBarracks"), `耐心等待你的命令。`);
 
 			div.append(innerDiv);
 		} else {
 			App.UI.DOM.appendNewElement("div", div, `专精于武装部队管理的建筑。`, ["detail"]);
-			div.append(makePurchase(`Set up the barracks`, cost, "capEx", {
-				notes: [`increases upkeep`],
+			div.append(makePurchase(`建立兵营`, cost, "capEx", {
+				notes: [`增加维护费用`],
 				handler: App.Mods.SecExp.barracks.init,
 			}));
 		}
@@ -759,13 +759,13 @@ App.UI.manageArcology = function() {
 		if (V.SecExp.buildings.riotCenter && V.SecExp.settings.rebellion.enabled === 1) {
 			const innerDiv = document.createElement("div");
 
-			innerDiv.append(`这 `, App.UI.DOM.passageLink(`Riot Control Center`, "riotControlCenter"), ` stands ready for action.`);
+			innerDiv.append(`这 `, App.UI.DOM.passageLink(`防暴控制中心`, "riotControlCenter"), `随时准备行动。`);
 
 			div.append(innerDiv);
 		} else if (V.SecExp.settings.rebellion.enabled === 1) {
 			App.UI.DOM.appendNewElement("div", div, `专精于叛乱管理与镇压的建筑。`, ["detail"]);
-			div.append(makePurchase(`Set up the control center`, cost, "capEx", {
-				notes: [`increases upkeep`],
+			div.append(makePurchase(`建立控制中心`, cost, "capEx", {
+				notes: [`增加维护费用`],
 				handler: App.Mods.SecExp.riotCenter.init,
 			}));
 		}
@@ -787,28 +787,28 @@ App.UI.manageArcology = function() {
 		const SF = V.SF.Toggle && V.SF.Active >= 1 ? V.SF.ArmySize : 0;
 		const unitsLost = Array.from(App.Mods.SecExp.unit.list().keys()).slice(1).reduce((acc, cur) => acc + V.SecExp.units[cur].dead, 0);
 
-		App.UI.DOM.appendNewElement("h2", div, "Military");
+		App.UI.DOM.appendNewElement("h2", div, "军事");
 
 		const text = [];
 
-		text.push(`Your army counts ${num(App.Mods.SecExp.unit.squads("human").reduce((acc, s) => acc + s.troops, 0) + SF)} total soldiers${(V.SF.Toggle && V.SF.Active >= 1) ? `，其中 ${num(V.SF.ArmySize)} 隶属于特种部队指挥链，其余由你直接控制` : ``}.`);
+		text.push(`你的军队共有 ${num(App.Mods.SecExp.unit.squads("human").reduce((acc, s) => acc + s.troops, 0) + SF)} 名士兵${(V.SF.Toggle && V.SF.Active >= 1) ? `，其中 ${num(V.SF.ArmySize)} 隶属于特种部队指挥链，其余由你直接控制` : ``}.`);
 
 		if (V.SecExp.settings.battle.enabled === 1 && count('battles') > 0) {
-			text.push(`Your troops were involved in ${num(count('battles'))} battles, of which ${num(V.SecExp.battles.major)} were major engagements. You won`);
+			text.push(`你的部队参与了 ${num(count('battles'))} 场战斗，其中 ${num(V.SecExp.battles.major)} 场是重大交战。你赢了`);
 
 			if (count('battles') === victories('battles')) {
-				text.push(`all of them.`);
+				text.push(`全部选择。`);
 			} else if (count('battles') === losses('battles')) {
-				text.push(`none of them.`);
+				text.push(`全部不选。`);
 			} else {
 				text.push(`${num(victories('battles'))} 其中，而敌人在另一场中占了上风 ${num(losses('battles'))}.`);
 			}
 
-			text.push(`You lost a total of ${num(unitsLost)} men, while scoring a total of ${num(V.SecExp.core.totalKills)} kills.`);
+			text.push(`你总共损失了 ${num(unitsLost)} 人，同时总共击杀了 ${num(V.SecExp.core.totalKills)} 人。`);
 		}
 
 		if (V.SecExp.settings.rebellion.enabled === 1 && count('rebellions') > 0) {
-			text.push(`Your arcology was involved in ${numberWithPluralOne(count('rebellions'), "rebellion")}${count('rebellions') > 1
+			text.push(`你的摩天大楼曾参与${numberWithPluralOne(count('rebellions'), "rebellion")}${count('rebellions') > 1
 				? `。你赢得了其中${num(victories('rebellions'))}场，而叛军在${num(losses('rebellions'))}击败了你的部队`
 				: `, which you ${victories('rebellions') === 1 ? `won` : `lost`}`
 			}.`);
@@ -827,7 +827,7 @@ App.UI.manageArcology = function() {
 	function events() {
 		const div = App.UI.DOM.makeElement("div", null, ['margin-bottom']);
 
-		App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(`Host Dinner Party`, "Dinner Party Preparations"), ['indent']);
+		App.UI.DOM.appendNewElement("div", div, App.UI.DOM.passageLink(`举办晚宴`, "Dinner Party Preparations"), ['indent']);
 
 		return div;
 	}

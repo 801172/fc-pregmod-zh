@@ -21,7 +21,7 @@ App.Events.RESSNiceGuys = class RESSNiceGuys extends App.Events.BaseEvent {
 		const {
 			His, He, he, his, him, girl
 		} = getPronouns(eventSlave);
-		const {HisA, HeA, heA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HisA, HeA, heA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const belly = bellyAdjective(eventSlave);
 
 		App.Events.drawEventArt(node, eventSlave);
@@ -53,7 +53,7 @@ App.Events.RESSNiceGuys = class RESSNiceGuys extends App.Events.BaseEvent {
 		} else {
 			r.push(`reluctantly`);
 		}
-		r.push(`showing off ${his}`);
+		r.push(`炫耀${his}`);
 		if (eventSlave.bellyPreg >= 1500) {
 			r.push(`pregnant`);
 		} else if (eventSlave.bellyImplant >= 1500) {
@@ -62,7 +62,7 @@ App.Events.RESSNiceGuys = class RESSNiceGuys extends App.Events.BaseEvent {
 			r.push(`bloated`);
 		}
 		if (App.Data.clothes.get(eventSlave.clothes).exposure >= 4) {
-			r.push(`nude body`);
+			r.push(`裸体`);
 		} else {
 			r.push(`身体处于 ${his} ${App.Data.clothes.get(eventSlave.clothes).name.toLowerCase()}`);
 		}
@@ -129,7 +129,7 @@ App.Events.RESSNiceGuys = class RESSNiceGuys extends App.Events.BaseEvent {
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Let the boys be`, leave),
+			new App.Events.Result(`别管男孩们`, leave),
 			new App.Events.Result(`教育他们担任公职人员的角色`, educate),
 			(canDoVaginal(eventSlave) && eventSlave.vagina !== 0) || (canDoAnal(eventSlave) && eventSlave.anus !== 0)
 				? new App.Events.Result(`指示奴隶向出价最高者提供性服务`, instruct)

@@ -33,7 +33,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 		r.push(
 			`看上去极度不快，偶尔瑟瑟发抖，`,
 			contextualIntro(PC, eventSlave, true),
-			`comes to see you.`
+			`过来见你。`
 		);
 		if (eventSlave.rules.speech === "restrictive") {
 			r.push(`由于 ${he} 不被允许说话，${he} 只是走进你的办公室站在那里，不知所措。`);
@@ -52,7 +52,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					he
 				);
 				if (SlaveStatsChecker.checkForLisp(eventSlave)) {
-					r.push(`lisps frantically.`);
+					r.push(`急促地吐出字句。`);
 				} else {
 					r.push(`babbles.`);
 				}
@@ -63,13 +63,13 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 		if (eventSlave.chastityPenis === 1) {
 			r.push(`${his}的贞操笼大部分是实心的，但在${his}阴茎头被固定住的位置下方有一个小孔，正滴着前列腺液。${He}在性方面毫无办法，而且性兴奋过度到${he}滴出的前列腺液比普通扶她正常射出的还要多。`);
 		} else if (eventSlave.dick > 0 && eventSlave.hormoneBalance >= 100 && !canAchieveErection(eventSlave)) {
-			r.push(`不过激素让它保持柔软, ${his} 阳具正滴下一股前液; droplets of the stuff spatter ${his} legs. One of ${his} spasms brings ${his} dickhead brushing against ${his} thigh, and the stimulation almost brings ${him} to orgasm.`);
+			r.push(`不过激素让它保持柔软, ${his} 阳具正滴下一股前液; 这些液体溅到了${his}的腿上。${his}的一次抽搐让${his}的阴茎头擦过${his}的腿，这种刺激几乎让${him}达到高潮。`);
 		} else if (eventSlave.dick > 0 && eventSlave.balls > 0 && eventSlave.ballType === "sterile" && !canAchieveErection(eventSlave)) {
-			r.push(`though ${he}'s chemically castrated, ${his} 柔软的阳具正滴下一股稀薄的前液; droplets of the stuff spatter ${his} legs. One of ${his} spasms brings ${his} dickhead brushing against ${his} thigh, and the stimulation almost brings ${him} to orgasm.`);
+			r.push(`尽管${he}被化学阉割了，${his}柔软的阳具正滴下一股稀薄的前液；这种液体的滴落溅到了${his}的腿上。${his}的一次痉挛使${his}的阴茎头擦过${his}的 thigh，这种刺激几乎让${him}达到高潮。`);
 		} else if (eventSlave.dick > 0 && eventSlave.balls === 0 && !canAchieveErection(eventSlave)) {
-			r.push(`though ${he}'s gelded, ${his} 柔软的阳具正滴下一股稀薄的前液; droplets of the stuff spatter ${his} legs. One of ${his} spasms brings ${his} dickhead brushing against ${his} thigh, and the stimulation almost brings ${him} to orgasm.`);
+			r.push(`尽管${he}被阉割了，${his}柔软的阳具正滴下一股稀薄的前液；这种液体的滴落溅到了${his}的腿上。${his}的一次痉挛使${his}的阴茎头擦过${his}的 thigh，这种刺激几乎让${him}达到高潮。`);
 		} else if (eventSlave.dick > 0 && !canAchieveErection(eventSlave)) {
-			r.push(`though ${he}'s far too large to get hard, ${his} 充血的阳具正滴下一股稀薄的前液; droplets of the stuff spatter the floor. One of ${his} spasms brushes the length of ${his} cock against ${his} thigh, and the stimulation almost brings ${him} to orgasm.`);
+			r.push(`尽管${he}太大了无法变硬，${his}充血的阳具正滴下一股稀薄的前液；这种液体的滴落溅到了地板上。${his}的一次痉挛使${his}的阴茎擦过${his}的 thigh，这种刺激几乎让${him}达到高潮。`);
 		} else if (eventSlave.dick > 0) {
 			if (eventSlave.dick > 4) {
 				r.push(`${his}巨大的阴茎痛苦地挺立着，每当${he}动一下，就会散落出前列腺液滴。${his}的一次痉挛使${his}龟头擦过${his}`);
@@ -109,36 +109,36 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 		if (eventSlave.fetishKnown === 1 && eventSlave.fetish !== Fetish.NONE) {
 			choices.push(new App.Events.Result(`奖励 ${him} 前来找你`, reward, virginityWarning()));
 		}
-		choices.push(new App.Events.Result(null, null, `Let ${him} get off:`));
+		choices.push(new App.Events.Result(null, null, `让 ${him} 离开：`));
 		const unknownWeakFetish = (eventSlave.fetishKnown !== 1 || eventSlave.fetishStrength <= 95);
 		if (eventSlave.fetish !== "cumslut" || unknownWeakFetish) {
-			choices.push(new App.Events.Result(`while ${he} sucks`, sucks));
+			choices.push(new App.Events.Result(`当${he}吸吮时`, sucks));
 		}
 		if (eventSlave.fetish !== "boobs" || unknownWeakFetish) {
-			choices.push(new App.Events.Result(`during nipple play`, nipple));
+			choices.push(new App.Events.Result(`玩弄乳头时`, nipple));
 		}
 		if ((eventSlave.fetish !== "pregnancy" || unknownWeakFetish) && canDoVaginal(eventSlave)) {
-			choices.push(new App.Events.Result(`during insemination play`, insemination, eventSlave.vagina === 0 ? `此选项将夺走${his}的童贞` : null));
+			choices.push(new App.Events.Result(`在授精过程中玩弄`, insemination, eventSlave.vagina === 0 ? `此选项将夺走${his}的童贞` : null));
 		}
 		if ((eventSlave.fetish !== "buttslut" || unknownWeakFetish) && canDoAnal(eventSlave)) {
 			choices.push(new App.Events.Result(`而 ${he} 被插进后庭`, ass, eventSlave.anus === 0 ? `此选项将剥夺 ${his} 的肛门处女膜` : null));
 		}
 		if (eventSlave.fetish !== "humiliation" || unknownWeakFetish) {
-			choices.push(new App.Events.Result(`in public`, inPublic));
+			choices.push(new App.Events.Result(`当众`, inPublic));
 		}
 		if (eventSlave.fetish !== "submissive" || unknownWeakFetish) {
 			choices.push(new App.Events.Result(`在臣服于您之后`, submitting, virginityWarning()));
 		}
 		if (eventSlave.fetish !== "masochist" || unknownWeakFetish) {
-			choices.push(new App.Events.Result(`while in pain`, pain, virginityWarning()));
+			choices.push(new App.Events.Result(`疼痛时`, pain, virginityWarning()));
 		}
 		App.Events.addResponses(node, choices);
 
 		function touch() {
 			r = [];
-			r.push(`你告诉 ${him} that ${he} lai 主动来找你，值得奖励。 ${He} almost bursts into tears and nods jerkily, unable to do anything else. You brush a finger across ${his} cheek, ${his} ear, ${his} lips; at each touch ${he}`);
+			r.push(`你告诉 ${him} that ${he} 来主动来找你，值得奖励。 ${He} 几乎哭了出来，点头颤抖，无法做其他事情。你用手指轻抚 ${his} 的脸颊，${his} 的耳朵，${his} 的嘴唇；每次触碰 ${he}`);
 			if (!canTalk(eventSlave)) {
-				r.push(`breathes in sharply.`);
+				r.push(`深吸一口气。`);
 			} else {
 				r.push(`gasps.`);
 			}
@@ -166,9 +166,9 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 			if (eventSlave.belly >= 300000) {
 				r.push(`到${his}淫靡的肚子上。`);
 			} else {
-				r.push(`and almost falling.`);
+				r.push(`并几乎要跌倒。`);
 			}
-			r.push(`${He} hurries to clean up after ${himself}, sobbing with relief and thanking you; ${his} submissiveness to you <span class="devotion inc">has increased.</span>`);
+			r.push(`${He}匆忙地清理${himself}, sobbing with relief and thanking you; ${his}对你的顺从<span class="devotion inc">增加了。</span>`);
 			eventSlave.devotion += 4;
 			eventSlave.lusty = 0;
 			return r;
@@ -187,7 +187,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 						if (eventSlave.bellyPreg >= 3000) {
 							r.push(`pregnancy`);
 						}
-						r.push(`in the way`);
+						r.push(`挡路`);
 					}
 					r.push(r.pop() + `，在光滑的表面上把 ${himself} 转了一圈，让 ${his} 的臀部正对着你。你站起身把 ${him} 拉过来，${his} ${eventSlave.skin} 的肌肤滑过冰凉的玻璃桌面，直到 ${his}`);
 					if (canDoAnal(eventSlave) && canDoVaginal(eventSlave)) {
@@ -203,14 +203,14 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 						r.push(VCheck.Vaginal(eventSlave, 3));
 						r.push(`你好好地 fuck 了它，然后`);
 					} else {
-						r.push(`嘴巴就在桌子边缘。你狠狠地fuck它，然后`);
+						r.push(`嘴巴就在桌子边缘。你狠狠地 fuck 它，然后`);
 						seX(eventSlave, "oral", PC, "penetrative", 3);
 					}
 					r.push(`粗鲁地命令${him}清理干净后立刻回来。你把${him}当作一个不错的小桌面`);
 					if (PC.dick !== 0) {
 						r.push(`cockholster`);
 					} else {
-						r.push(`sex toy`);
+						r.push(`性玩具`);
 					}
 					r.push(`在当天余下的时间里。`);
 					break;
@@ -224,7 +224,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					} else {
 						r.push(`eat pussy`);
 					}
-					r.push(`while you work.`);
+					r.push(`工作时。`);
 					if (eventSlave.belly >= 120000) {
 						r.push(`当${his}的${belly}肚子撞到你时，你叹了口气，把椅子转到一边；${he}以${his}胀大的状态根本塞不进那下面。`);
 					}
@@ -236,9 +236,9 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					}
 					r.push(`在 ${he} 自行高潮之前，颤抖着发出美妙的呻吟。你将 ${him} 保持在那儿一段时间，做一些轻柔的工作，偶尔高潮，而 ${he} 温柔地`);
 					if (PC.dick !== 0) {
-						r.push(`blows you`);
+						r.push(`击打你`);
 						if (PC.vagina !== -1) {
-							r.push(`and eats you out`);
+							r.push(`并带着愉悦`);
 						}
 					} else {
 						r.push(`温柔地抚摸你湿润的阴道`);
@@ -257,7 +257,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 						}
 						r.push(`与此同时，${his} 的贞操笼不断渗出前液，溅在 ${his} 的腿上，使 ${his} 的绝望对任何看向 ${him} 的人来说都显而易见`);
 						if (eventSlave.belly >= 150000) {
-							r.push(`from behind`);
+							r.push(`从背后`);
 						}
 						r.push(r.pop() + `.`);
 					} else if (canAchieveErection(eventSlave)) {
@@ -331,7 +331,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					r.push(`路人指指点点并大笑，令 ${him} 兴奋不已。`);
 					break;
 				case "buttslut":
-					r.push(`sit on your lap.`);
+					r.push(`坐在你腿上。`);
 					if (canDoAnal(eventSlave)) {
 						r.push(`${He} 在你的`);
 						if (PC.dick !== 0) {
@@ -339,9 +339,9 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 						} else {
 							r.push(`strap-on`);
 						}
-						r.push(`touches ${his}`);
+						r.push(`触摸${his}`);
 						if (eventSlave.anus > 2) {
-							r.push(`anal gape,`);
+							r.push(`肛门张开，`);
 						} else {
 							r.push(`pucker,`);
 						}
@@ -349,13 +349,13 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 						if (eventSlave.anus > 2) {
 							r.push(`淫荡的括约肌松松地收缩`);
 						} else {
-							r.push(`sphincter tightens against`);
+							r.push(`括约肌紧贴着`);
 						}
-						r.push(`the base of`);
+						r.push(`的基部`);
 						if (PC.dick !== 0) {
 							r.push(`你的阴茎。`);
 						} else {
-							r.push(`the strap-on.`);
+							r.push(`套具。`);
 						}
 						r.push(`你`);
 						if (eventSlave.belly >= 5000) {
@@ -391,23 +391,23 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 						} else {
 							r.push(`strap-on`);
 						}
-						r.push(`squeezes between ${his}`);
+						r.push(`在${his}之间挤压`);
 						if (eventSlave.butt < 2) {
-							r.push(`flat, tight cheeks,`);
+							r.push(`平坦紧实的臀部,`);
 						} else if (eventSlave.butt <= 2) {
-							r.push(`cute cheeks,`);
+							r.push(`可爱的脸颊,`);
 						} else if (eventSlave.butt <= 3) {
-							r.push(`round, firm cheeks,`);
+							r.push(`圆润紧实的臀部,`);
 						} else if (eventSlave.butt <= 4) {
-							r.push(`curvy, enticing buttcheeks,`);
+							r.push(`曲线迷人的臀部,`);
 						} else if (eventSlave.butt <= 5) {
-							r.push(`huge cheeks,`);
+							r.push(`巨大的臀部,`);
 						} else if (eventSlave.butt <= 6) {
-							r.push(`massive, alluring cheeks,`);
+							r.push(`巨大的、诱人的脸颊，`);
 						} else if (eventSlave.butt <= 7) {
-							r.push(`enormous cheeks,`);
+							r.push(`巨大的脸颊，`);
 						} else if (eventSlave.butt <= 10) {
-							r.push(`gigantic, jiggly cheeks,`);
+							r.push(`巨大而颤动的脸颊，`);
 						} else if (eventSlave.butt <= 14) {
 							r.push(`非人的、柔软厚实的臀瓣，`);
 						} else if (eventSlave.butt <= 20) {
@@ -417,7 +417,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 						if (PC.dick !== 0) {
 							r.push(`你的阴茎。`);
 						} else {
-							r.push(`the strap-on.`);
+							r.push(`套具。`);
 						}
 						r.push(`你`);
 						if (eventSlave.belly >= 5000) {
@@ -450,7 +450,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					} else {
 						r.push(`finger`);
 					}
-					r.push(`the nearest`);
+					r.push(`最近的`);
 					if (eventSlave.lactation > 0) {
 						r.push(`milky`);
 					}
@@ -580,7 +580,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					if (canPenetrate(eventSlave)) {
 						r.push(`搞砸了 ${hisU} 去你的。`);
 					} else {
-						r.push(`fingers assfucking ${himU}.`);
+						r.push(`用手指肛交${himU}。`);
 					}
 					r.push(`主导者 ${eventSlave.slaveName} 立刻达到高潮，以 ${his} 的方式使用贫穷的奴隶，摩擦`);
 					if (eventSlave.belly >= 5000) {
@@ -610,9 +610,9 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					if (eventSlave.belly >= 300000) {
 						r.push(`侧躺在${his} ${belly}的肚子上。`);
 					} else if (eventSlave.belly < 1500) {
-						r.push(`lie on ${his} 身旁。`);
+						r.push(`躺在 ${his} 身旁。`);
 					} else {
-						r.push(`lie face-down.`);
+						r.push(`趴伏着。`);
 					}
 					r.push(`${He}`);
 					if (eventSlave.belly >= 10000) {
@@ -624,7 +624,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					} else {
 						r.push(`clambers`);
 					}
-					r.push(`up, and you let ${his} 躺在那里好一会儿，被期待和情欲折磨着，然后给了 ${his} nearest buttock a harsh open-handed slap. The shock and pain send ${him} over the edge immediately, and ${he} grinds forward into the desk involuntarily; 冰凉的桌面贴着 ${his}`);
+					r.push(`up, and you let ${his} 躺在那里好一会儿，被期待和情欲折磨着，然后给了 ${his} 最近的臀部一个严厉的掌掴。震惊和疼痛立刻让 ${him} 失控，${he} 不由自主地向前冲向桌子；冰凉的桌面贴着 ${his}`);
 					if (eventSlave.dick > 0) {
 						r.push(`dickhead`);
 					} else if (eventSlave.vagina === -1) {
@@ -652,19 +652,19 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 			if (PC.dick === 0) {
 				r.push(`为你进行口交`);
 			} else {
-				r.push(`blow you`);
+				r.push(`吹你`);
 				if (PC.vagina !== -1) {
-					r.push(`and eat you out`);
+					r.push(`并舔舐你`);
 				}
 			}
 			r.push(r.pop() + `，并且自慰，同时${he}也这样做。${He}含着${his}的泪水点头，匆忙跪到${his}的膝前，在${his}笨拙的急切中干呕，当${he}猛烈自慰时，因宽慰而哭了一点`);
 			if (PC.vagina !== -1 && PC.dick !== 0) {
 				r.push(`并尽${his}所能同时用一张嘴取悦一个阴茎和一个阴道`);
 			}
-			r.push(r.pop() + `. ${He} doesn't even pause after ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
+			r.push(r.pop() + `. ${He}即使在${his} first orgasm; ${his}对性奴役的接受度<span class="devotion inc">增加了。</span>`);
 			eventSlave.devotion += 4;
 			seX(eventSlave, "oral", PC, "penetrative", 5);
-			const givingHead = PC.dick === 0 ? `giving head` : `sucking cock`;
+			const givingHead = PC.dick === 0 ? `正在提供头部` : `sucking cock`;
 			if (eventSlave.fetish === "cumslut" && eventSlave.fetishKnown === 1) {
 				eventSlave.fetishStrength += 4;
 				r.push(`<span class="fetish inc">${His}对${givingHead}的享受增加了。</span>`);
@@ -680,7 +680,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 
 		function nipple() {
 			r = [];
-			r.push(`你告诉 ${him} that ${he} deserves a way to get off for coming to tell you rather than breaking the rules. From now on, ${he} 可以来找你并向你提供 ${his} breasts; ${he} 在你这样做的时候，会被允许自慰。 ${He} nods through ${his} tears and hurriedly presents ${his} 胸口，因如释重负而微微哭了起来，当 ${he} feels`);
+			r.push(`你告诉 ${him}，${he} 应该有一个方式来释放自己，而不是来告诉你而不是打破规则。从现在起，${he} 可以来找你并向你提供 ${his} 的乳房；${he} 在你这样做的时候，会被允许自慰。${He} 通过 ${his} 的眼泪点头，并匆忙地展示了 ${his} 的胸口，因如释重负而微微哭了起来，当 ${he} 感觉到`);
 			if (eventSlave.nipples !== "fuckable") {
 				r.push(`你用牙齿轻咬了一下乳头。`);
 			} else if (PC.dick !== 0) {
@@ -688,7 +688,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 			} else {
 				r.push(`你的舌头插入 ${his} 的乳头。`);
 			}
-			r.push(`${He} masturbates furiously, not even pausing after ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
+			r.push(`${He} 激烈地自慰，甚至没有停顿 ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
 			eventSlave.devotion += 4;
 			seX(eventSlave, "mammary", PC, "penetrative", 5);
 			if (eventSlave.fetish === "boobs" && eventSlave.fetishKnown === 1) {
@@ -698,7 +698,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 				eventSlave.fetishStrength = 65;
 				eventSlave.fetish = "boobs";
 				eventSlave.fetishKnown = 1;
-				r.push(`Before ${he} realizes what's happening, <span class="fetish gain">${he}'每次被擦碰都会兴奋起来 ${his} 乳房。</span>`);
+				r.push(`在 ${he} 意识到发生什么之前，<span class="fetish gain">${he} 每次被触碰都会兴奋起来 ${his} 乳房。</span>`);
 			}
 			eventSlave.lusty = 0;
 			return r;
@@ -718,17 +718,17 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 			}
 			r.push(`${he}将被允许在你往${him}体内射精时自慰。${He}在${his}的泪水间点头，`);
 			if (eventSlave.belly >= 10000) {
-				r.push(`struggles to get`);
+				r.push(`努力获取`);
 			} else {
-				r.push(`hurriedly gets`);
+				r.push(`匆忙地得到`);
 			}
 			r.push(`在你的书桌上，侧躺在${his}一侧，一只手分开${his}的臀部，另一只手则准备触碰${himself}。${He}因释然而微微哭了起来，${he}感觉到你缓缓插入`);
 			if (PC.dick === 0) {
-				r.push(`a spurting strap-on`);
+				r.push(`喷射的 strapon`);
 			} else {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			}
-			r.push(`into ${his} spasming cunt. ${He} masturbates furiously, not even pausing after ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
+			r.push(`into ${his} 挣扎的蠢货。 ${He} masturbates furiously, not even pausing after ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
 			r.push(VCheck.Vaginal(eventSlave, 5));
 			eventSlave.devotion += 4;
 			if (eventSlave.fetish === "pregnancy" && eventSlave.fetishKnown === 1) {
@@ -758,22 +758,22 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 			}
 			r.push(`${he} 将被允许在你肛交 ${him} 的时候自慰。${He} 带着 ${his} 的泪水点头通过，`);
 			if (eventSlave.belly >= 10000) {
-				r.push(`struggles to get`);
+				r.push(`努力获取`);
 			} else {
-				r.push(`hurriedly gets`);
+				r.push(`匆忙地得到`);
 			}
 			r.push(`在你的书桌上，侧躺在${his}一侧，一只手分开${his}的臀部，另一只手则准备触碰${himself}。${He}因释然而微微哭了起来，${he}感觉到你缓缓插入`);
 			if (PC.dick === 0) {
 				r.push(`a strap-on`);
 			} else {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			}
-			r.push(`into ${his} spasming rectum. ${He} masturbates furiously, not even pausing after ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
+			r.push(`into ${his} 肛门痉挛。${He} masturbates furiously, not even pausing after ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
 			r.push(VCheck.Anal(eventSlave, 5));
 			eventSlave.devotion += 4;
 			if (eventSlave.fetish === "buttslut" && eventSlave.fetishKnown === 1) {
 				eventSlave.fetishStrength += 4;
-				r.push(`<span class="fetish inc">${His}对肛门的享受增加了。</span>`);
+				r.push(`<span class="fetish inc">${His} 对肛门的享受增加了。</span>`);
 			} else if (random(1, 100) > 50) {
 				eventSlave.fetishStrength = 65;
 				eventSlave.fetish = "buttslut";
@@ -786,7 +786,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 
 		function inPublic() {
 			r = [];
-			r.push(`你告诉 ${him} that ${he} deserves a way to get off for coming to tell you rather than breaking the rules. For the rest of the week, ${he} can masturbate in public, sitting with ${his} ，双腿张开，尽可能多地暴露出来。 ${He} nods through ${his} 泪流满面地冲出你的办公室，一路滴着 ${he} goes. ${He} throws ${himself} 滴到外面的地上，令路人看得津津有味， ${his} legs painfully wide. ${He} masturbates furiously, not even pausing after ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
+			r.push(`你告诉 ${him} that ${he} 因为选择告诉你而不是打破规则，值得有一个发泄的方式。在接下来的一周里，${he} 可以在公共场所自慰，坐在 ${his} ，双腿张开，尽可能多地暴露出来。 ${He} 点头通过 ${his} 泪流满面地冲出你的办公室，一路滴着 ${he}走了。 ${He}扔出${himself} 滴到外面的地上，令路人看得津津有味， ${his}双腿痛苦地张开。 ${He} masturbates furiously, not even pausing after ${his} first orgasm; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
 			eventSlave.devotion += 4;
 			if (eventSlave.fetish === "humiliation" && eventSlave.fetishKnown === 1) {
 				eventSlave.fetishStrength += 4;
@@ -795,7 +795,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 				eventSlave.fetishStrength = 65;
 				eventSlave.fetish = "humiliation";
 				eventSlave.fetishKnown = 1;
-				r.push(`在${he}意识到发生了什么之前，<span class="fetish gain">${he}已经开始渴望受辱。</span>`);
+				r.push(`在${he}在意识到发生了什么之前，<span class="fetish gain">${he}已经开始渴望受辱。</span>`);
 			}
 			eventSlave.lusty = 0;
 			return r;
@@ -817,15 +817,15 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 				}
 				r.push(`${he}将在你完成${him}之后才能进行自慰。${He}含着${his}的泪水点头`);
 				if (eventSlave.belly >= 10000) {
-					r.push(`struggles to get`);
+					r.push(`努力获取`);
 				} else {
-					r.push(`hurriedly gets`);
+					r.push(`匆忙地得到`);
 				}
 				r.push(`在你的书桌上，侧躺在${his}一侧，一只手分开${his}的阴唇，另一只手则准备触碰${himself}。${He}因释然而微微哭了起来，${he}感觉到你缓缓插入`);
 				if (PC.dick === 0) {
 					r.push(`a strap-on`);
 				} else {
-					r.push(`your cock`);
+					r.push(`你的阴茎`);
 				}
 				r.push(`进入 ${his} 抽搐的阴道。你并不温柔，尽管刺激着 ${he} 却在你`);
 				if (PC.dick === 0) {
@@ -848,7 +848,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 				} else {
 					r.push(`你的精液从${his}使用过的阴道漏出，流到${his}工作的手上；`);
 				}
-				r.push(`${his} 对性奴役的接受度 <span class="devotion inc">已经提高了。</span>`);
+				r.push(`${his}对性奴役的接受度 <span class="devotion inc">已经提高了。</span>`);
 				r.push(VCheck.Vaginal(eventSlave, 5));
 			} else if (canDoAnal(eventSlave)) {
 				r.push(`在本周剩余时间里，${he}可以来找你并提供${his}`);
@@ -863,15 +863,15 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 				}
 				r.push(`${he}将在你完成${him}之后才能进行自慰。${He}含着${his}的泪水点头`);
 				if (eventSlave.belly >= 10000) {
-					r.push(`struggles to get`);
+					r.push(`努力获取`);
 				} else {
-					r.push(`hurriedly gets`);
+					r.push(`匆忙地得到`);
 				}
 				r.push(`在你的书桌上，侧躺在${his}一侧，一只手分开${his}的臀部，另一只手则准备触碰${himself}。${He}因释然而微微哭了起来，${he}感觉到你缓缓插入`);
 				if (PC.dick === 0) {
 					r.push(`a strap-on`);
 				} else {
-					r.push(`your cock`);
+					r.push(`你的阴茎`);
 				}
 				r.push(`进入 ${his} 抽搐的肛门。你并不温柔，尽管有肛交刺激，但 ${he} 在你完成之前仍未达到高潮。`);
 				if (PC.dick === 0) {
@@ -910,15 +910,15 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 					if (eventSlave.belly >= 10000) {
 						r.push(`struggles`);
 					} else {
-						r.push(`hurriedly gets`);
+						r.push(`匆忙地得到`);
 					}
-					r.push(`to ${his} knees,`);
+					r.push(`跪下${his},`);
 				}
 				r.push(`在那里 ${he} 把 ${his} 的脸凑到你的`);
 				if (PC.dick !== 0) {
-					r.push(`erect cock`);
+					r.push(`勃起的阴茎`);
 				} else {
-					r.push(`moist pussy`);
+					r.push(`湿润的阴道`);
 				}
 				r.push(`而${his}的手放到${his}的胯部。${He}感到如释重负，开始微微哭泣，因为${he}感觉到你慢慢`);
 				if (PC.dick === 0) {
@@ -928,7 +928,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 				}
 				r.push(`${his}的嘴。你并不温柔，等到你`);
 				if (PC.dick !== 0) {
-					r.push(`把你的精液射${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`},`);
+					r.push(`把你的精液射到${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`},`);
 				} else {
 					r.push(`把淫水溅到${his}脸上，`);
 				}
@@ -936,7 +936,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 				if (eventSlave.belly >= 300000) {
 					r.push(`${his} 腹部。`);
 				} else {
-					r.push(`your leg.`);
+					r.push(`你的腿。`);
 				}
 				if (PC.dick === 0) {
 					r.push(`在你高潮的短暂暂停之后，你`);
@@ -968,15 +968,15 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 			r = [];
 			r.push(`你告诉${him}，${he}主动来报告而不是违反规矩，理应得到一次发泄的机会。在这周剩下的时间里，${he}可以来找你自慰：但${him}做的时候你会虐待${he}。${He}吓得哭了起来，但`);
 			if (eventSlave.belly >= 10000) {
-				r.push(`struggles to get`);
+				r.push(`努力获取`);
 			} else {
-				r.push(`hurriedly gets`);
+				r.push(`匆忙地得到`);
 			}
 			r.push(`还是爬上了你的桌子。你把${his}的大腿拍开，好让${he}能把一只手伸下去。${He}绝望地犹豫着，才去碰${himself}，因为${he}知道一旦碰下去疼痛就会开始，但${his}的欲火占了上风。你瞄准${his}狠狠弹了一下`);
 			if (eventSlave.nipples === "huge") {
-				r.push(`absurd nipples`);
+				r.push(`荒谬的乳头`);
 			} else if (eventSlave.nipples !== "tiny") {
-				r.push(`big nipples`);
+				r.push(`大乳头`);
 			} else {
 				r.push(`nipples`);
 			}
@@ -988,7 +988,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 			} else {
 				r.push(`firm`);
 			}
-			r.push(`breasts without mercy. ${He} finally orgasms and flees, falling over ${his} own feet in ${his} desperation; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
+			r.push(`毫无怜悯的乳房。${He}终于达到高潮并逃跑，跌倒在${his}自己的脚里${his} desperation; ${his} acceptance of sexual slavery <span class="devotion inc">has increased.</span>`);
 			eventSlave.devotion += 4;
 			if (eventSlave.fetish === "masochist" && eventSlave.fetishKnown === 1) {
 				eventSlave.fetishStrength += 4;
@@ -997,7 +997,7 @@ App.Events.RESSDesperatelyHorny = class RESSDesperatelyHorny extends App.Events.
 				eventSlave.fetishStrength = 65;
 				eventSlave.fetish = "masochist";
 				eventSlave.fetishKnown = 1;
-				r.push(`Before ${he} realizes what's happening, <span class="fetish gain">${he}'一想到就兴奋起来 ${his} ${getWrittenTitle(eventSlave)} beating ${him}.</span>`);
+				r.push(`在 ${he}在意识到发生了什么之前，<span class="fetish gain">${he} 就兴奋地激动起来 ${his} ${getWrittenTitle(eventSlave)}殴打${him}.</span>`);
 			}
 			eventSlave.lusty = 0;
 			return r;

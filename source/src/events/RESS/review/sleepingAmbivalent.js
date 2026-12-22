@@ -54,12 +54,12 @@ App.Events.RESSSleepingAmbivalent = class RESSSleepingAmbivalent extends App.Eve
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Grope ${his} boob`, grope),
+			new App.Events.Result(`揉捏 ${his} 的乳房`, grope),
 			(eventSlave.belly >= 5000 || eventSlave.weight > 30)
-				? new App.Events.Result(`Rub ${his} belly`, rub)
+				? new App.Events.Result(`揉 ${his} 的肚子`, rub)
 				: new App.Events.Result(),
 			(V.PC.dick !== 0)
-				? new App.Events.Result(`Cum on ${his} face`, cum)
+				? new App.Events.Result(`射在${his}脸上`, cum)
 				: new App.Events.Result(`喷在 ${his} 脸上`, squirt),
 			new App.Events.Result(`只需观察${him}一会儿`, watch),
 		]);
@@ -78,11 +78,11 @@ App.Events.RESSSleepingAmbivalent = class RESSSleepingAmbivalent extends App.Eve
 			} else if (eventSlave.lactation > 0) {
 				r.push(`你揉捏并按摩着${his}的乳房，乳汁开始`);
 				if (eventSlave.nipples !== "fuckable") {
-					r.push(`bead at`);
+					r.push(`在...上滴落`);
 				} else {
-					r.push(`leak from`);
+					r.push(`从...中渗出`);
 				}
-				r.push(`the cow's nipple.`);
+				r.push(`奶牛的乳头。`);
 			} else if (eventSlave.boobs > 300) {
 				r.push(`你手里握着 ${his} 整个乳房，摇晃并挤压着它。`);
 			} else {
@@ -90,7 +90,7 @@ App.Events.RESSSleepingAmbivalent = class RESSSleepingAmbivalent extends App.Eve
 			}
 			r.push(`${His} 脸上先因惊讶而扭曲，继而变为愤怒，但随后 ${he}`);
 			if (!canSee(eventSlave)) {
-				r.push(`recognizes your familiar`);
+				r.push(`认出你的熟人`);
 				if (canSmell(eventSlave)) {
 					r.push(`smell`);
 				} else {
@@ -146,7 +146,7 @@ App.Events.RESSSleepingAmbivalent = class RESSSleepingAmbivalent extends App.Eve
 				}
 				r.push(`${His} 脸上先因惊讶而扭曲，继而变为愤怒，但随后 ${he}`);
 				if (!canSee(eventSlave)) {
-					r.push(`recognizes your familiar`);
+					r.push(`认出你的熟人`);
 					if (canSmell(eventSlave)) {
 						r.push(`smell`);
 					} else {
@@ -191,7 +191,7 @@ App.Events.RESSSleepingAmbivalent = class RESSSleepingAmbivalent extends App.Eve
 				}
 				r.push(`${His} 脸上先因惊讶而扭曲，继而变为愤怒，但随后 ${he}`);
 				if (!canSee(eventSlave)) {
-					r.push(`recognizes your familiar`);
+					r.push(`认出你的熟人`);
 					if (canSmell(eventSlave)) {
 						r.push(`smell`);
 					} else {
@@ -232,7 +232,7 @@ App.Events.RESSSleepingAmbivalent = class RESSSleepingAmbivalent extends App.Eve
 				}
 				r.push(`${His} 脸上先因惊讶而扭曲，继而变为愤怒，但随后 ${he}`);
 				if (!canSee(eventSlave)) {
-					r.push(`recognizes your familiar`);
+					r.push(`认出你的熟人`);
 					if (canSmell(eventSlave)) {
 						r.push(`smell`);
 					} else {
@@ -270,7 +270,7 @@ App.Events.RESSSleepingAmbivalent = class RESSSleepingAmbivalent extends App.Eve
 				}
 				r.push(`${His} 脸上先因惊讶而扭曲，继而变为愤怒，但随后 ${he}`);
 				if (!canSee(eventSlave)) {
-					r.push(`recognizes your familiar`);
+					r.push(`认出你的熟人`);
 					if (canSmell(eventSlave)) {
 						r.push(`smell`);
 					} else {
@@ -343,7 +343,7 @@ App.Events.RESSSleepingAmbivalent = class RESSSleepingAmbivalent extends App.Eve
 			if (canSee(eventSlave)) {
 				r.push(`意识到是谁的阴户 ${he} 正直勾勾地盯着`);
 			} else {
-				r.push(`recognizes your`);
+				r.push(`认出你的`);
 				if (canTaste(eventSlave)) {
 					r.push(`flavor`);
 				} else {

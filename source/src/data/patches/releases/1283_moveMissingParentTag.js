@@ -1,8 +1,8 @@
 App.Patch.register({
 	releaseID: 1283,
-	descriptionOfChanges: "将 missingParentTag 从已分离奴隶的 actors 移至其 stats",
+	descriptionOfChanges: "将缺失父级标签从已分离奴隶的演员移至其统计数据",
 	pre: (div) => {
-		App.Patch.log("正在将 missingParentTag 从已分离奴隶的 actors 移至其 stats");
+		App.Patch.log("正在将缺失父级标签从已分离奴隶的演员移至其统计数据");
 		const traitor = getTraitor();
 		const boomerang = getBoomerang();
 		if (typeof boomerang.stats === "number") {

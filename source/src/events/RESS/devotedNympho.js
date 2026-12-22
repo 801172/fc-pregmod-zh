@@ -65,7 +65,7 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 		} else if (eventSlave.dick > 4 && canAchieveErection(eventSlave)) {
 			r.push(`${His} 巨大的勃起物在 ${him} 面前随着 ${he} 的移动来回摆动，每次迈步时，它的头部都在空中划出一道长长的弧线。`);
 		} else if (eventSlave.dick > 2 && canAchieveErection(eventSlave)) {
-			r.push(`${His} 的 erection 在 ${him} 面前摇晃，随着 ${he} 的移动，它的头随着每一步淫荡地上下摆动。`);
+			r.push(`${His} 的阴茎在 ${him} 面前摇晃，随着 ${he} 的移动，它的头随着每一步淫荡地上下摆动。`);
 		} else if (canAchieveErection(eventSlave)) {
 			r.push(`${His}的勃起如此微小，以至于在${he}移动时，它直直地挺立着，显得格外无助。`);
 		} else if (eventSlave.dick > maxErectionSize(eventSlave)) {
@@ -95,7 +95,7 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 		} else if (canAchieveErection(eventSlave)) {
 			r.push(`${his}细小的阴茎一时被困在${his}双腿之间，这`);
 		} else if (eventSlave.dick > 6) {
-			r.push(`${his} 运动 ${his} 巨大的阴茎 against ${his} 身体。`);
+			r.push(`${his} 运动 ${his} 巨大的阴茎 对抗 ${his} 身体。`);
 		} else if (eventSlave.dick > 0) {
 			r.push(`${his} 松软的阴茎击打 ${his} 的大腿，这`);
 		} else if (eventSlave.chastityVagina) {
@@ -126,7 +126,7 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 		} else if ((eventSlave.balls > 3 && eventSlave.hormoneBalance < -20) || eventSlave.balls >= 10) {
 			r.push(`一股荒谬的、压抑已久的精液喷涌而出`);
 			if (eventSlave.dick > 0) {
-				r.push(`and onto the floor.`);
+				r.push(`并掉到地上。`);
 			} else {
 				r.push(`位于${his}毫无特征的裆部上的小孔。`);
 			}
@@ -138,9 +138,9 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 			r.push(`${his} 软蛋向上抽动并射出大量精液。`);
 		} else if (eventSlave.dick > 0) {
 			if (eventSlave.prostate > 1) {
-				r.push(`a large spurt of`);
+				r.push(`大量喷出的`);
 			} else {
-				r.push(`a few drops`);
+				r.push(`几滴`);
 			}
 			r.push(`稀薄的精液从${his}的龟头处溅散。`);
 		} else if (eventSlave.vagina > 1) {
@@ -172,17 +172,17 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 				if (eventSlave.vagina > -1) {
 					r.push(`squirting a`);
 					if (eventSlave.prostate > 0) {
-						r.push(`a large spurt of`);
+						r.push(`大量喷出的`);
 					} else {
-						r.push(`little jet`);
+						r.push(`小股喷射`);
 					}
-					r.push(`of girlcum`);
+					r.push(`女孩的体液`);
 					if (eventSlave.inflationMethod === 2) {
 						r.push(`来自${his}的阴道和一点${eventSlave.inflationType}来自${his}的肛门`);
 					} else {
 						r.push(`顺着${his}的双腿向下，并`);
 					}
-					r.push(`onto the floor.`);
+					r.push(`掉到地上。`);
 				} else {
 					if (eventSlave.inflationMethod === 2) {
 						r.push(`随着 ${his} 下半身的肌肉因这股力道明显收缩，从 ${his} 的屁股里喷出一小股 ${eventSlave.inflationType}。`);
@@ -199,9 +199,9 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 				if (eventSlave.vagina > -1) {
 					r.push(`squirting a`);
 					if (eventSlave.prostate > 0) {
-						r.push(`a large spurt of`);
+						r.push(`大量喷出的`);
 					} else {
-						r.push(`little jet`);
+						r.push(`小股喷射`);
 					}
 					r.push(`将阴精弄到${his}的腿上和地板上。`);
 				} else {
@@ -213,9 +213,9 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 		} else {
 			r.push(`squirting a`);
 			if (eventSlave.prostate > 0) {
-				r.push(`a large spurt of`);
+				r.push(`大量喷出的`);
 			} else {
-				r.push(`little jet`);
+				r.push(`小股喷射`);
 			}
 			r.push(`将阴精弄到${his}的腿上和地板上。`);
 		}
@@ -245,9 +245,9 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 				if (eventSlave.anus > 2) {
 					r.push(`振动的肛门塞如此巨大，甚至能填满 ${his} 张开的肛门,`);
 				} else if (eventSlave.anus > 1) {
-					r.push(`sizable vibrating buttplug,`);
+					r.push(`尺寸较大的震动臀 plug，`);
 				} else {
-					r.push(`vibrating buttplug,`);
+					r.push(`震动臀 plug，`);
 				}
 				r.push(`让${him}把它吸湿，再让它夹在${his}的臀瓣之间，然后叫${him}站到你的书桌旁。${He}照做了，有点困惑，但${he}很喜欢站着，让东西塞在${his}屁眼里`);
 			} else if (eventSlave.fetish === "humiliation" && eventSlave.fetishKnown === 1) {
@@ -256,18 +256,18 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 					if (eventSlave.vagina > 2) {
 						r.push(`振动的阴茎塞如此巨大，甚至能填满 ${his} 张开的阴道,`);
 					} else if (eventSlave.vagina > 1) {
-						r.push(`sizable vibrating dildo,`);
+						r.push(`尺寸较大的震动 dildo，`);
 					} else {
-						r.push(`vibrating dildo,`);
+						r.push(`震动 dildo，`);
 					}
 					r.push(`让${him}把它吮湿，再让它嵌进${himself}里面，然后叫${him}站到你书桌旁。${He}照做了，有点困惑，但${he}喜欢光着身子站着，任由羞辱性的东西塞在${his}身体里`);
 				} else {
 					if (eventSlave.anus > 2) {
 						r.push(`振动的肛门塞如此巨大，甚至能填满 ${his} 张开的肛门,`);
 					} else if (eventSlave.anus > 1) {
-						r.push(`sizable vibrating buttplug,`);
+						r.push(`尺寸较大的震动臀 plug，`);
 					} else {
-						r.push(`vibrating buttplug,`);
+						r.push(`震动臀 plug，`);
 					}
 					r.push(`让${him}把它吮湿，再让它夹在${his}的臀瓣之间，然后叫${him}站到你书桌旁。${He}照做了，有点困惑，但${he}喜欢光着身子站着，任由羞辱性的东西塞进${his}的屁眼`);
 				}
@@ -277,18 +277,18 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 					if (eventSlave.vagina > 2) {
 						r.push(`振动的阴茎塞如此巨大，甚至能填满 ${his} 张开的阴道,`);
 					} else if (eventSlave.vagina > 1) {
-						r.push(`sizable vibrating dildo,`);
+						r.push(`尺寸较大的震动 dildo，`);
 					} else {
-						r.push(`vibrating dildo,`);
+						r.push(`震动 dildo，`);
 					}
 					r.push(`让${him}把它吮湿，再让它嵌进${himself}里面，然后叫${him}站到你书桌旁。${He}照做了，有点困惑，但${he}喜欢光着身子站着，任由大得令人疼痛的东西塞进${his}的洞里`);
 				} else {
 					if (eventSlave.anus > 2) {
 						r.push(`振动的肛门塞如此巨大，甚至能填满 ${his} 张开的肛门,`);
 					} else if (eventSlave.anus > 1) {
-						r.push(`sizable vibrating buttplug,`);
+						r.push(`尺寸较大的震动臀 plug，`);
 					} else {
-						r.push(`vibrating buttplug,`);
+						r.push(`震动臀 plug，`);
 					}
 					r.push(`让${him}把它吮湿，再让它夹在${his}的臀瓣之间，然后叫${him}站到你书桌旁。${He}照做了，有点困惑，但${he}喜欢光着身子站着，任由大得令人疼痛的东西塞进${his}的屁眼`);
 				}
@@ -305,18 +305,18 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 					if (eventSlave.vagina > 2) {
 						r.push(`振动的阴茎塞如此巨大，甚至能填满 ${his} 张开的阴道,`);
 					} else if (eventSlave.vagina > 1) {
-						r.push(`sizable vibrating dildo,`);
+						r.push(`尺寸较大的震动 dildo，`);
 					} else {
-						r.push(`vibrating dildo,`);
+						r.push(`震动 dildo，`);
 					}
 					r.push(`让 ${him} 把它吮湿，再塞进 ${himself} 里，`);
 				} else {
 					if (eventSlave.anus > 2) {
 						r.push(`振动的肛门塞如此巨大，甚至能填满 ${his} 张开的肛门,`);
 					} else if (eventSlave.anus > 1) {
-						r.push(`sizable vibrating buttplug,`);
+						r.push(`尺寸较大的震动臀 plug，`);
 					} else {
-						r.push(`vibrating buttplug,`);
+						r.push(`震动臀 plug，`);
 					}
 					r.push(`让 ${him} 把它吮湿，再夹进 ${his} 的臀缝间，`);
 				}
@@ -344,7 +344,7 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 			} else if (eventSlave.lactation > 0) {
 				r.push(`milk-squirting`);
 			} else if (eventSlave.vagina === -1) {
-				r.push(`weakly dribbling`);
+				r.push(`微弱地滴落`);
 			} else {
 				r.push(`femcum-dripping`);
 			}
@@ -368,23 +368,23 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 			}
 			r.push(`你从办公桌后滑出，走向${him}。${His}过剩的性欲让${him}完全没有不应期，而那股饥渴`);
 			if (!canSee(eventSlave)) {
-				r.push(`on ${his} face`);
+				r.push(`在 ${his} 的脸上`);
 			} else {
-				r.push(`in ${his} eyes`);
+				r.push(`在 ${his} 的眼睛里`);
 			}
 			r.push(`丝毫未减。你停下来考虑 ${him}，${his} 的脸色微微一沉，因为 ${he} 在想你打算做什么。${He} 怀疑你是不对的；`);
 			if (eventSlave.fetish === Fetish.SUBMISSIVE && eventSlave.fetishKnown === 1) {
 				r.push(`你将${him}拉进来并紧紧拥抱${him}，使这个顺从的妓女融化在你的怀里。`);
 				if (V.PC.boobs >= 300) {
 					if (V.PC.boobsImplant !== 0) {
-						r.push(`firm chest.`);
+						r.push(`结实的胸部。`);
 					} else {
-						r.push(`soft chest.`);
+						r.push(`柔软的胸部。`);
 					}
 				} else if (V.PC.title === 0) {
-					r.push(`toned arms.`);
+					r.push(`线条分明的手臂。`);
 				} else {
-					r.push(`muscular arms.`);
+					r.push(`肌肉发达的手臂。`);
 				}
 				r.push(`你亲吻 ${him} aggressively, ${his} 嘴张开，接纳你强势的舌头滑入 ${him}. Soon ${he}'s 满足地叹息着，另一样东西滑入 ${him} on the couch; ${he} 近乎绝望地紧紧依偎着你。`);
 				if (canDoVaginal(eventSlave)) {
@@ -410,9 +410,9 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 			} else if (eventSlave.fetish === "humiliation" && eventSlave.fetishKnown === 1) {
 				r.push(`你在弧ology的屏幕上设置了一个实时画面，从你办公桌上方的天花板向下拍摄，让${him}躺到办公桌上，然后fuck ${him}。${He}`);
 				if (canSee(eventSlave)) {
-					r.push(`stares into`);
+					r.push(`盯着`);
 				} else {
-					r.push(`gazes towards`);
+					r.push(`凝视着`);
 				}
 				r.push(`带着羞耻与快意交织的神情望向摄像机镜头，而在整个生态建筑面前被使用的全部羞辱正沉重地压在${his}起伏的胸膛上。`);
 				if (canDoVaginal(eventSlave)) {
@@ -423,9 +423,9 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 			} else if (eventSlave.fetish === "buttslut" && eventSlave.fetishKnown === 1 && canDoAnal(eventSlave)) {
 				r.push(`you`);
 				if (canSee(eventSlave)) {
-					r.push(`point at the couch`);
+					r.push(`指向沙发`);
 				} else {
-					r.push(`state "couch"`);
+					r.push(`说出"沙发"`);
 				}
 				r.push(`并且${he}急忙跑过来跪下，向你献上${his}的肛门。由于这个肛交奴显然今天不需要任何前戏，你们之间的第一次接触是`);
 				if (V.PC.dick !== 0) {
@@ -457,7 +457,7 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 					} else {
 						r.push(`trib ${his}`);
 					}
-					r.push(`nipples in turn.`);
+					r.push(`轮到乳头了。`);
 				}
 				seX(eventSlave, "mammary", V.PC, "penetrative");
 			} else if (eventSlave.fetish === "pregnancy" && eventSlave.fetishKnown === 1) {
@@ -519,11 +519,11 @@ App.Events.RESSDevotedNympho = class RESSDevotedNympho extends App.Events.BaseEv
 			}
 			r.push(`${He} 极其满意`);
 			if (canSee(eventSlave)) {
-				r.push(`to see ${himself}`);
+				r.push(`看看${himself}`);
 			} else if (canHear(eventSlave)) {
-				r.push(`to hear ${he}'s`);
+				r.push(`听听${he}的`);
 			} else {
-				r.push(`to learn ${he}'s`);
+				r.push(`了解${he}的`);
 			}
 			r.push(`被安排在明天同一时间的检查日程上，第二天早上几乎急切得蹦蹦跳跳。`);
 			if (eventSlave.fetishStrength === 100 || eventSlave.fetishKnown === 0 || eventSlave.fetish === Fetish.NONE) {

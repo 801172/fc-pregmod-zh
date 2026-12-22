@@ -13,13 +13,13 @@ App.UI.summaryOptions = function() {
 	options = new App.UI.OptionsGroup();
 
 	options.addOption("规则助手可见性", "rulesAssistantMain")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("侧边栏中的设施为", "abbreviateSidebar")
-		.addValueList([["Summarized", 2], ["Abbreviated", 1]]);
+		.addValueList([["摘要", 2], ["缩写", 1]]);
 
 	options.addOption("排序主菜单选项为", "sortSlavesMain")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	if (V.sortSlavesMain > 0) {
 		options.addOption("排序方向", "sortSlavesOrder")
@@ -39,22 +39,22 @@ App.UI.summaryOptions = function() {
 
 	options.addOption("面板样式是", "slavePanelStyle")
 		.addValueList([
-			["None", 0],
+			["无", 0],
 			["线条分隔符", 1],
-			["Card", 2]
+			["卡片", 2]
 		]);
 
 	App.UI.SlaveSummary.addOptions(options);
 
 	options.addOption("奴隶属性的精细数值为", "summaryStats")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	options.addOption("主菜单分配快捷键为", "displayAssignments")
-		.addValue("Shown", 1).on().addValue("Hidden", 0).off();
+		.addValue("已显示", 1).on().addValue("隐藏", 0).off();
 
 	if (V.showMissingSlaves) {
 		options.addOption("缺失的奴隶父母", "showMissingSlavesSD")
-			.addValue("Shown", true).on().addValue("Hidden", false).off();
+			.addValue("已显示", true).on().addValue("隐藏", false).off();
 	}
 
 	options.addCustomOption("FC 开发者的偏好选项")

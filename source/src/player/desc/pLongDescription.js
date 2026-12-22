@@ -8,7 +8,7 @@ App.Desc.Player.longDescription = function(PC = V.PC) {
 	} else if (PC.nationality === "Zimbabwean" && PC.race === "white") {
 		r.push(`一个<span class="nationality">罗得西亚</span>`);
 	} else if (PC.nationality === "Vatican") {
-		r.push(`${raceA} <span class="race">${PC.race}</span> <span class="nationality">Vatican</span>`);
+		r.push(`${raceA} <span class="race">${PC.race}</span> <span class="nationality">梵蒂冈</span>`);
 	} else {
 		r.push(`${raceA} <span class="race">${PC.race}</span> <span class="nationality">${PC.nationality}</span> `);
 	}
@@ -25,7 +25,7 @@ App.Desc.Player.longDescription = function(PC = V.PC) {
 	} else if (PC.markings === "heavily freckled") {
 		r.push(`heavily freckled`);
 	}
-	r.push(`${PC.skin} skin,`);
+	r.push(`${PC.skin}皮肤，`);
 
 	r.push(App.Desc.Player.face(PC));
 	r.toParagraph();

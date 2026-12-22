@@ -26,7 +26,7 @@ App.Events.conflictHandler = function() {
 			App.UI.DOM.appendNewElement(
 				'div',
 				node,
-				App.UI.DOM.passageLink('Proceed', passage),
+				App.UI.DOM.passageLink('继续', passage),
 			);
 		} else {
 			setTimeout(() => Engine.play(passage), Engine.minDomActionDelay);
@@ -108,7 +108,7 @@ App.Events.conflictHandler = function() {
 		showProgress(`${V.SecExp.war.result === 1 ? 'Bribery' : 'Surrender'} 已选择`);
 		if (inBattle && V.SecExp.war.result === 1) {
 			if (V.cash >= App.Mods.SecExp.battle.bribeCost()) {
-				// if there's enough cash there's a 10% chance bribery fails. If there isn't there's instead a 50% chance it fails
+				// if there'那里有足够的现金's a 10% chance bribery fails. If there isn't there's instead a 50% chance it fails
 				if (
 					(
 						V.SecExp.war.attacker.type === 'freedom fighters' &&
@@ -597,7 +597,7 @@ App.Events.conflictHandler = function() {
 
 		let difficultyText;
 		if (V.SecExp.settings.difficulty === 0.5) {
-			difficultyText = 'Very easy';
+			difficultyText = '非常容易';
 		} else if (V.SecExp.settings.difficulty === 0.75) {
 			difficultyText = 'Easy';
 		} else if (V.SecExp.settings.difficulty === 1) {
@@ -605,9 +605,9 @@ App.Events.conflictHandler = function() {
 		} else if (V.SecExp.settings.difficulty === 1.25) {
 			difficultyText = 'Hard';
 		} else if (V.SecExp.settings.difficulty === 1.5) {
-			difficultyText = 'Very hard';
+			difficultyText = '非常困难';
 		} else {
-			difficultyText = 'Extremely hard';
+			difficultyText = '极其困难';
 		}
 		App.UI.DOM.appendNewElement(
 			'div',
@@ -615,11 +615,11 @@ App.Events.conflictHandler = function() {
 			`难度：${difficultyText}。修正系数：x${V.SecExp.settings.difficulty}`,
 		);
 
-		App.UI.DOM.appendNewElement('div', node, 'Army', ['underline']);
+		App.UI.DOM.appendNewElement('div', node, '军队', ['underline']);
 		App.UI.DOM.appendNewElement('div', node, `已部署部队：${num(App.Mods.SecExp.battle.troopCount())}`);
 		App.UI.DOM.appendNewElement('div', node, `攻击：${num(attack.total)}。`);
 		if (attack.SF) {
-			App.UI.DOM.appendNewElement('div', node, `Base: ${attack.base}`, ['indent']);
+			App.UI.DOM.appendNewElement('div', node, `基地：${attack.base}`, ['indent']);
 			App.UI.DOM.appendNewElement('div', node, `SF奖励：${attack.SF}`, ['indent']);
 		}
 		App.UI.DOM.appendNewElement(
@@ -628,7 +628,7 @@ App.Events.conflictHandler = function() {
 			`防御：${num(Math.round(defense.total))}。`,
 		);
 		if (defense.SF) {
-			App.UI.DOM.appendNewElement('div', node, `Base: ${defense.base}`, ['indent']);
+			App.UI.DOM.appendNewElement('div', node, `基地：${defense.base}`, ['indent']);
 			App.UI.DOM.appendNewElement('div', node, `SF奖励：${defense.SF}`, ['indent']);
 		}
 		if (inRebellion) {
@@ -644,8 +644,8 @@ App.Events.conflictHandler = function() {
 			`生命值：${num(Math.round(hp.total))}。`,
 		);
 		if (hp.SF) {
-			App.UI.DOM.appendNewElement('div', node, `Base: ${hp.base}`, ['indent']);
-			App.UI.DOM.appendNewElement('div', node, `SF Bonus: ${hp.SF}`, ['indent']);
+			App.UI.DOM.appendNewElement('div', node, `基地：${hp.base}`, ['indent']);
+			App.UI.DOM.appendNewElement('div', node, `特种部队加成：${hp.SF}`, ['indent']);
 		}
 		App.UI.DOM.appendNewElement(
 			'div',
@@ -692,7 +692,7 @@ App.Events.conflictHandler = function() {
 			}
 		}
 		if (inBattle) {
-			App.UI.DOM.appendNewElement('div', node, 'Tactics', ['underline']);
+			App.UI.DOM.appendNewElement('div', node, '战术', ['underline']);
 			App.UI.DOM.appendNewElement(
 				'div',
 				node,

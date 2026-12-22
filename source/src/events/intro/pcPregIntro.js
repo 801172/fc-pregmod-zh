@@ -13,7 +13,7 @@ App.Intro.PCPregIntro = function() {
 	if (V.PC.contraceptives === 1) {
 		r.push(`对当母亲不感兴趣。`);
 		linkArray.push(App.UI.DOM.passageLink(
-			"Risky",
+			"有风险",
 			"PC Preg Intro",
 			() => {
 				V.PC.contraceptives = 0;
@@ -23,7 +23,7 @@ App.Intro.PCPregIntro = function() {
 	} else if (V.PC.preg === 0) {
 		r.push(`有生育能力，而且你知道风险。`);
 		linkArray.push(App.UI.DOM.passageLink(
-			"Safe",
+			"安全",
 			"PC Preg Intro",
 			() => {
 				V.PC.contraceptives = 1;
@@ -31,7 +31,7 @@ App.Intro.PCPregIntro = function() {
 			}
 		));
 		linkArray.push(App.UI.DOM.passageLink(
-			"About that...",
+			"关于那件事……",
 			"PC Preg Intro",
 			() => {
 				V.PC.preg = 10;
@@ -41,7 +41,7 @@ App.Intro.PCPregIntro = function() {
 	} else if (V.PC.preg > 42) {
 		r.push(`正骄傲地怀着八胞胎，他们现在就要出生了。`);
 		linkArray.push(App.UI.DOM.passageLink(
-			"Not pregnant",
+			"未怀孕",
 			"PC Preg Intro",
 			() => {
 				V.PC.preg = 0;
@@ -53,7 +53,7 @@ App.Intro.PCPregIntro = function() {
 	} else if (V.PC.preg > 37) {
 		r.push(`${V.PC.preg} 周孕期，马上就要临盆了。`);
 		linkArray.push(App.UI.DOM.passageLink(
-			"Not pregnant",
+			"未怀孕",
 			"PC Preg Intro",
 			() => {
 				V.PC.preg = 0;
@@ -72,9 +72,9 @@ App.Intro.PCPregIntro = function() {
 			}
 		));
 	} else {
-		r.push(`already pregnant.`);
+		r.push(`已经怀孕了。`);
 		linkArray.push(App.UI.DOM.passageLink(
-			"Fertile",
+			"易孕",
 			"PC Preg Intro",
 			() => {
 				V.PC.preg = 0;

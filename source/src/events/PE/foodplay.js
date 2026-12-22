@@ -25,7 +25,7 @@ App.Events.PEFoodplay = class PEFoodplay extends App.Events.BaseEvent {
 			(V.BodyguardID !== 0)
 				? new App.Events.Result(`接受这份礼物，并让你的保镖加入`, () => scene(S.Bodyguard, artDiv))
 				: new App.Events.Result(),
-			new App.Events.Result(`Decline the gift`, decline)
+			new App.Events.Result(`谢绝礼物`, decline)
 		]);
 
 		/**
@@ -122,7 +122,7 @@ App.Events.PEFoodplay = class PEFoodplay extends App.Events.BaseEvent {
 			}
 
 			if (eventSlave.areolae > 2) {
-				r.addToLast(`, barely covering ${his} huge areolas`);
+				r.addToLast(`, 几乎遮住了${his}巨大的乳晕`);
 			}
 
 			r.push(`以及${eventSlave.nipples}个乳头。`);
@@ -135,45 +135,45 @@ App.Events.PEFoodplay = class PEFoodplay extends App.Events.BaseEvent {
 
 			if (eventSlave.belly >= 750000) {
 				if (eventSlave.bellyPreg > 0) {
-					r.push(`grotesquely pregnant`);
+					r.push(`畸形怀孕`);
 				} else {
-					r.push(`grotesquely inflated`);
+					r.push(`畸形膨胀`);
 				}
 			} else if (eventSlave.belly >= 600000) {
 				if (eventSlave.bellyPreg > 0) {
-					r.push(`dangerously pregnant`);
+					r.push(`危险怀孕`);
 				} else {
-					r.push(`dangerously distended`);
+					r.push(`危险膨胀`);
 				}
 			} else if (eventSlave.belly >= 450000) {
 				if (eventSlave.bellyPreg > 0) {
-					r.push(`immensely pregnant`);
+					r.push(`极度怀孕`);
 				} else {
-					r.push(`immensely distended`);
+					r.push(`极度膨胀`);
 				}
 			} else if (eventSlave.belly >= 150000) {
 				if (eventSlave.bellyPreg > 0) {
-					r.push(`massively pregnant`);
+					r.push(`巨大怀孕`);
 				} else {
-					r.push(`massively distended`);
+					r.push(`巨大膨胀`);
 				}
 			} else if (eventSlave.belly >= 120000) {
 				if (eventSlave.bellyPreg > 0) {
-					r.push(`enormously pregnant`);
+					r.push(`极其怀孕`);
 				} else {
-					r.push(`greatly gravid`);
+					r.push(`非常怀孕`);
 				}
 			} else if (eventSlave.belly >= 10000) {
 				if (eventSlave.bellyPreg > 3000) {
-					r.push(`heavily pregnant`);
+					r.push(`严重怀孕`);
 				} else if (eventSlave.bellyImplant > 3000) {
-					r.push(`very gravid`);
+					r.push(`非常怀孕`);
 				} else {
 					r.push(`taut`);
 				}
 			} else if (eventSlave.belly >= 5000) {
 				if (eventSlave.bellyPreg > 3000) {
-					r.push(`very pregnant`);
+					r.push(`非常怀孕的`);
 				} else if (eventSlave.bellyImplant > 3000) {
 					r.push(`gravid`);
 				} else {
@@ -181,9 +181,9 @@ App.Events.PEFoodplay = class PEFoodplay extends App.Events.BaseEvent {
 				}
 			} else if (eventSlave.belly >= 1500) {
 				if (eventSlave.bellyPreg > 0) {
-					r.push(`slightly pregnant`);
+					r.push(`略微怀孕`);
 				} else if (eventSlave.bellyImplant > 0) {
-					r.push(`slightly distended`);
+					r.push(`略微膨胀`);
 				} else {
 					r.push(`bloated`);
 				}
@@ -197,7 +197,7 @@ App.Events.PEFoodplay = class PEFoodplay extends App.Events.BaseEvent {
 			} else if (eventSlave.muscles > 6){
 				r.push(`${his}紧实线条的`);
 			} else {
-				r.push(`line of ${his} flat`);
+				r.push(`${his}平坦的一条线`);
 			}
 
 			r.push(`腹部，向下朝${his}`);
@@ -221,7 +221,7 @@ App.Events.PEFoodplay = class PEFoodplay extends App.Events.BaseEvent {
 			} else if (eventSlave.boobs > 25000) {
 				r.push(`torso-covering`);
 			} else if (eventSlave.boobs > 10000) {
-				r.push(`obscenely massive`);
+				r.push(`淫荡地巨大`);
 			} else if (eventSlave.boobs > 5000) {
 				r.push(`beachball-sized`);
 			} else if (eventSlave.boobs > 3200) {
@@ -250,9 +250,9 @@ App.Events.PEFoodplay = class PEFoodplay extends App.Events.BaseEvent {
 			r.push(`你一路向下，沿着${his}的腹部，来到${his}上方最后一件衣物处`);
 
 			if (eventSlave.vagina !== -1){
-				r.push(`wet pussy.`);
+				r.push(`湿漉漉的阴道。`);
 			} else if (eventSlave.dick !== 0){
-				r.push('throbbing cock.');
+				r.push('跳动的阴茎。');
 			} else {
 				r.push(`groin.`);
 			}
@@ -267,11 +267,11 @@ App.Events.PEFoodplay = class PEFoodplay extends App.Events.BaseEvent {
 				r.push(`你用筷子粗暴地夹住${his}的阴茎，让${eventSlave.slaveName}惊讶地倒吸一口气。用这些餐具挑逗并抚弄${his}`);
 
 				if (eventSlave.dick > 4) {
-					r.push(`gigantic cock,`);
+					r.push(`巨大的阴茎，`);
 				} else if (eventSlave.dick > 2) {
-					r.push(`impressive erection,`);
+					r.push(`令人印象深刻的勃起，`);
 				} else if (eventSlave.dick > 0) {
-					r.push(`little penis,`);
+					r.push(`小阴茎，`);
 				}
 
 				r.push(`你熟练地将${him}推向高潮，他射出${his}的精液，像绳子一样遍布全身。`);

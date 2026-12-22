@@ -22,7 +22,7 @@ globalThis.pRivalryCapture = function(condition) {
 	if (hasBothLegs(slave)) {
 		r.push(`${his} knees`);
 	} else {
-		r.push(`the ground`);
+		r.push(`地面`);
 	}
 	r.push(`在你面前，${his}头上套着黑色袋子，${his}双手被铐在${him}身后。${He}现在已是你的奴隶之一，与其他奴隶本质上并无不同。打量${him}一番，${his}垮台的原因是`);
 	switch (rivalType) {
@@ -39,7 +39,7 @@ globalThis.pRivalryCapture = function(condition) {
 			r.push(`并不一眼可见：${he}身材很好，虽然相当男性化。`);
 			break;
 		case "micropenis":
-			r.push(`显而易见：${he} 有一个奴隶女孩的阴茎和睾丸，而不是一个 arcology 拥有者的。`);
+			r.push(`显而易见：${he} 有一个奴隶女孩的阴茎和睾丸，而不是一个弧形建筑拥有者的。`);
 			break;
 		case "bull dyke":
 			r.push(`这一点并不一眼就能看出：尽管是女性，${he} 显然对扮演主导的性角色并不陌生，说得委婉些。`);
@@ -78,15 +78,15 @@ globalThis.pRivalryCapture = function(condition) {
 		let maxAge;
 		let pedo;
 		if (V.rival.gender === 2) {
-			rivalTypeArray.push("expansionist shemale");
+			rivalTypeArray.push("扩张主义跨性别者");
 			rivalTypeArray.push("masculine");
 			rivalTypeArray.push("micropenis");
-			rivalTypeArray.push("cum addict");
+			rivalTypeArray.push("瘾君子");
 			if (V.pedoMode === 1) {
-				rivalTypeArray.push("hung shota");
+				rivalTypeArray.push("阳痿少年");
 			}
 		} else {
-			rivalTypeArray.push("bull dyke");
+			rivalTypeArray.push("公牛般的女同性恋者");
 			rivalTypeArray.push("cow");
 			rivalTypeArray.push("bimbo");
 			rivalTypeArray.push("addict");
@@ -94,7 +94,7 @@ globalThis.pRivalryCapture = function(condition) {
 				rivalTypeArray.push("breeder");
 			}
 			if (V.pedoMode === 1) {
-				rivalTypeArray.push("oppai loli");
+				rivalTypeArray.push("胸部丰满的萝莉");
 			}
 		}
 		rivalType = rivalTypeArray.random();

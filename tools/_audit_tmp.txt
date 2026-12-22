@@ -1,0 +1,14 @@
+字段总数 631
+英文域里的中文赋值：10 个字段
+   nextButton             中文赋值  51 / 英文赋值  231
+   name                   中文赋值   8 / 英文赋值   41
+   clothes                中文赋值   8 / 英文赋值  178
+   birthSurname           中文赋值   7 / 英文赋值   24
+   storedLink             中文赋值   2 / 英文赋值    5
+   title                  中文赋值   2 / 英文赋值   30
+   bellyAccessory         中文赋值   1 / 英文赋值   16
+   id                     中文赋值   1 / 英文赋值   94
+   label                  中文赋值   1 / 英文赋值    3
+   Core                   中文赋值   1 / 英文赋值    4
+中文域里的英文比较：0 个字段
+写入 C:\Users\疾驰往泰拉还有9小时\Desktop\FC_汉化工作副本\tools\field_lang_audit.md

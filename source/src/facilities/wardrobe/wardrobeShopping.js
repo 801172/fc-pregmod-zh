@@ -3,10 +3,10 @@ App.UI.WardrobeShopping = function() {
 	let p;
 	el.id = "wardrobe-shopping";
 
-	App.UI.DOM.appendNewElement("h1", el, `Slave Wardrobe`);
+	App.UI.DOM.appendNewElement("h1", el, `奴隶衣柜`);
 
 	let r = [];
-	r.push(`这个房间存放着你所有可用来给奴隶穿衣的衣物和配饰，以及裁缝为使其更合奴隶身而修改尺寸所需的用品和工具。房间里立着几面镜子，如果允许奴隶自己穿衣，她们可以试穿服装。可选物品包括`);
+	r.push(`这个房间堆满了你所有可供奴隶穿上的衣物和配饰，以及裁缝用来调整尺寸、让奴隶更加贴身的工具和材料。几面镜子立在房间各处，若你允许奴隶自己挑选衣物，她们便可以对着镜子试穿。可选的物品包括`);
 	const ownItAll = Array.from(App.Data.clothes.keys()).every((key) => isItemAccessible.entry(key, "clothes"));
 
 	if (ownItAll) {
@@ -36,19 +36,19 @@ App.UI.WardrobeShopping = function() {
 	}
 	App.UI.DOM.appendNewElement("p", el, r.join(" "), "scene-intro");
 
-	App.UI.DOM.appendNewElement("h2", el, `Future Society styles`);
+	App.UI.DOM.appendNewElement("h2", el, `未来社会风格`);
 
 	el.append(categoryBlock("FS"));
 
-	App.UI.DOM.appendNewElement("h2", el, `Future Society Revivalist styles`);
+	App.UI.DOM.appendNewElement("h2", el, `未来社会复兴主义风格`);
 
 	el.append(categoryBlock("FSrevivalist"));
 
-	App.UI.DOM.appendNewElement("h2", el, `Other`);
+	App.UI.DOM.appendNewElement("h2", el, `其他`);
 
 	el.append(categoryBlock("other"));
 
-	App.UI.DOM.appendNewElement("h2", el, `Accessories`);
+	App.UI.DOM.appendNewElement("h2", el, `配件`);
 
 	p = document.createElement("p");
 	p.id = "accessory-block";
@@ -168,14 +168,14 @@ App.UI.WardrobeShopping = function() {
 				}
 			}
 			if (clothing !== "egypt" && !isItemAccessible.entry(model.clothes, "clothes") ||
-				(clothing === "egypt" && !isItemAccessible.entry("ancient Egyptian", "collar")) // Fuck Egypt
+				(clothing === "egypt" && !isItemAccessible.entry("古埃及风格", "collar")) // Fuck Egypt
 			) {
 				if (cost < V.cash) {
 					App.UI.DOM.appendNewElement(
 						"div",
 						el,
 						App.UI.DOM.link(
-							`Order ${clothingObj.title}`,
+							`订购 ${clothingObj.title}`,
 							() => {
 								if (cost < V.cash) { // Check again on click in case the link has become stale
 									cashX(forceNeg(cost), "capEx");
@@ -184,7 +184,7 @@ App.UI.WardrobeShopping = function() {
 							}
 						)
 					);
-					App.UI.DOM.appendNewElement("div", el, ` Costs ${cashFormat(cost)}`, ["detail"]);
+					App.UI.DOM.appendNewElement("div", el, ` 花费 ${cashFormat(cost)}`, ["detail"]);
 				} else {
 					div = App.UI.DOM.disabledLink(
 						`Order ${clothingObj.title}`,
@@ -192,7 +192,7 @@ App.UI.WardrobeShopping = function() {
 					);
 					div.style.display = "inline"; // Fixes disabledLink
 					el.append(div);
-					App.UI.DOM.appendNewElement("div", el, `Costs ${cashFormat(cost)}`, ["red", "detail"]);
+					App.UI.DOM.appendNewElement("div", el, `花费 ${cashFormat(cost)}`, ["red", "detail"]);
 				}
 			} else {
 				App.UI.DOM.appendNewElement("div", el, clothingObj.owned);
@@ -229,7 +229,7 @@ App.UI.WardrobeShopping = function() {
 				if (cost < V.cash) {
 					div.append(
 						App.UI.DOM.link(
-							`Order ${obj.title}`,
+							`订购 ${obj.title}`,
 							() => {
 								if (cost < V.cash) { // Check again on click in case the link has become stale
 									cashX(forceNeg(cost), "capEx");
@@ -240,7 +240,7 @@ App.UI.WardrobeShopping = function() {
 						)
 					);
 					if (cost > 0) {
-						App.UI.DOM.appendNewElement("span", div, ` Costs ${cashFormat(cost)}`, ["detail"]);
+						App.UI.DOM.appendNewElement("span", div, ` 花费 ${cashFormat(cost)}`, ["detail"]);
 					}
 				} else {
 					div.append(
@@ -249,7 +249,7 @@ App.UI.WardrobeShopping = function() {
 							[`负担不起 ${cashFormat(cost)}`]
 						)
 					);
-					App.UI.DOM.appendNewElement("span", div, ` Costs ${cashFormat(cost)}`, ["red", "detail"]);
+					App.UI.DOM.appendNewElement("span", div, ` 花费 ${cashFormat(cost)}`, ["red", "detail"]);
 				}
 				if (obj.hasOwnProperty("note")) {
 					App.UI.DOM.appendNewElement("span", div, ` ${obj.note}`, "note");

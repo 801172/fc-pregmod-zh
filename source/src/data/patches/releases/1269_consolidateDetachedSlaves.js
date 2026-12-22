@@ -1,6 +1,6 @@
 App.Patch.register({
 	releaseID: 1269,
-	descriptionOfChanges: "将已分离的奴隶移入 V.detached",
+	descriptionOfChanges: "将已分离的奴隶移入 V.分离状态",
 	pre: (div) => {
 		App.Patch.log("Moving detached slaves");
 		V.detached = {

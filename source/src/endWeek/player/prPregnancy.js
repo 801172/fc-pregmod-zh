@@ -388,7 +388,7 @@ App.EndWeek.Player.pregnancy = function(PC = V.PC) {
 		if (PC.preg > PC.pregData.normalBirth / 1.42 && PC.vagina >= 0 && PC.vaginaLube < 1 && PC.energy > 20 && random(1, 100) > 80) {
 			r.push(`你听说过怀孕期间做爱总会有点湿，现在你知道原因了；`);
 			if (random(1, 100) > 75) {
-				r.push(`你的<span class="change positive">pussy变得非常湿润。</span>`);
+				r.push(`你的<span class="change positive">阴道变得非常湿润。</span>`);
 				PC.vaginaLube += 1;
 			} else {
 				r.push(`你的阴道 <span class="change positive"> 淋漓地浸透了你、你的伴侣以及你周围的环境 </span> 在任何亲密行为中。`);
@@ -430,9 +430,9 @@ App.EndWeek.Player.pregnancy = function(PC = V.PC) {
 		} else if (PC.boobs >= 1400) {
 			r.push(`不出所料，你的牛乳头 <span class="change positive">已经因为怀孕而肿胀得更大了</span>。`);
 		} else if (PC.boobs >= 1200) {
-			r.push(`你原本就很大的乳房因为怀孕而 <span class="change positive">grown even heavier</span>。`);
+			r.push(`你原本就很大的乳房因为怀孕而 <span class="change positive">变得更加沉重</span>。`);
 		} else if (PC.boobs >= 1000) {
-			r.push(`你原本就很大的乳房因为怀孕而 <span class="change positive">grown even larger</span>。`);
+			r.push(`你原本就很大的乳房因为怀孕而 <span class="change positive">变得更大了</span>。`);
 		} else if (PC.boobs >= 800) {
 			r.push(`你的乳房已经<span class="change positive">稍微变大了一些</span>，以满足即将到来的${child}的需要。`);
 		} else if (PC.boobs >= 650) {

@@ -4,7 +4,7 @@
  * @returns {string|undefined} Relevant slave piercing, if present
  */
 App.Desc.piercing = function(slave, surface) {
-	"use strict";
+	"使用严格模式";
 	let r = [];
 	const {
 		he, him, his, himself, girl, He, His
@@ -191,15 +191,15 @@ App.Desc.piercing = function(slave, surface) {
 						case "slutty jewelry":
 							r.push(`${He}戴着金耳环，形状是一对`);
 							if (slave.dick > 0 && slave.balls === 0) {
-								r.push(`limp dicks.`);
+								r.push(`软弱的阴茎。`);
 							} else if (slave.dick > 0) {
-								r.push(`erect cocks.`);
+								r.push(`竖起阴茎。`);
 							} else if (slave.skill.oral >= 100) {
 								r.push(`tongues.`);
 							} else if (slave.boobs > 1000) {
-								r.push(`heavy breasts.`);
+								r.push(`丰满的乳房。`);
 							} else {
-								r.push(`female bottoms.`);
+								r.push(`女性臀部。`);
 							}
 							break;
 					}
@@ -397,7 +397,7 @@ App.Desc.piercing = function(slave, surface) {
 				} else if (slave.piercing.genitals.weight === 2) {
 					r.push(`${He} 在 ${his} 的龟头上穿了一个大环。`);
 					if (slave.clothes === "slutty jewelry") {
-						r.push(`自从 ${he}'s wearing slutty bangles ${he} 有一段短轻链从……垂下 ${his} dickhead piercing; as ${he} moves it tugs lightly at ${his} 肉棒。`);
+						r.push(`自从 ${he}戴着性感手链 ${he} 有一段短轻链从……垂下 ${his}的傻瓜耳环；作为 ${he} 移动它轻轻拉 ${his} 肉棒。`);
 					}
 				}
 			} else if (slave.vagina === -1) { // God help us, nulls.
@@ -431,13 +431,13 @@ App.Desc.piercing = function(slave, surface) {
 		}
 		case "vagina": {
 			if (slave.piercing.vagina.weight > 0) {
-				r.push(`${He} has a`);
+				r.push(`${He}有`);
 				if (slave.piercing.vagina.weight === 1) {
-					r.push(`simple row of studs`);
+					r.push(`简单的一排铆钉`);
 				} else {
-					r.push(`row of big rings`);
+					r.push(`一排大环`);
 				}
-				r.push(`down ${his}`);
+				r.push(`下 ${his}`);
 				if (slave.fuckdoll > 0) {
 					r.push(`阴唇，它们被编织到服装材料的边缘，以环绕 ${his}的阴道。`);
 				} else {
@@ -479,7 +479,7 @@ App.Desc.piercing = function(slave, surface) {
 					if (slave.fuckdoll > 0) {
 						r.push(`肛门，有助于固定那条布料`);
 						if (slave.vagina > -1) {
-							r.push(`between ${his} holes`);
+							r.push(`在${his}的孔之间`);
 						} else {
 							r.push(`在${his}后穴下方`);
 						}
@@ -492,11 +492,11 @@ App.Desc.piercing = function(slave, surface) {
 					if (slave.fuckdoll > 0) {
 						r.push(`有助于固定那条材料`);
 						if (slave.vagina > -1) {
-							r.push(`between ${his} holes`);
+							r.push(`在${his}的孔之间`);
 						} else {
 							r.push(`在${his}后穴下方`);
 						}
-						r.push(`in place,`);
+						r.push(`就位，`);
 					}
 					r.push(`并在 ${his} 的肛门周围钉上钉子。`);
 				}
@@ -506,7 +506,7 @@ App.Desc.piercing = function(slave, surface) {
 					if (slave.fuckdoll > 0) {
 						r.push(`屁眼，有助于固定那条材料`);
 						if (slave.vagina > -1) {
-							r.push(`between ${his} holes`);
+							r.push(`在${his}的孔之间`);
 						} else {
 							r.push(`在${his}后穴下方`);
 						}

@@ -143,7 +143,7 @@ globalThis.generateGenetics = (function() {
 		}
 		// global average: men are 7% taller than women. natural heights contain this bias.
 		const genderScalingFactor = 1.07;
-		// heritance ratio for height in humans is currently estimated at 79% (Yengo, L., Vedantam, S., Marouli, E., et al. "A saturated map of common genetic variants associated with human height." Nature 610, 704–712 (2022))
+		// heritance ratio for height in humans is currently estimated at 79% (Yengo, L., Vedantam, S., Marouli, E., et al. "与人类身高相关的常见遗传变异饱和图谱。" Nature 610, 704–712 (2022))
 		const heritanceRatio = 0.79;
 		// assemble!
 		const motherPart = mother.natural.height * (gender === "XX" ? 1.0 : genderScalingFactor);
@@ -1391,13 +1391,13 @@ globalThis.generateChild = function(mother, ovum, incubator = false) {
 		child.hStyle = "messy";
 		child.hLength = 300;
 		if (incubatorSetting.imprint === "terror") {
-			child.origin = "$从出生起，他就在一台老旧的培养槽中被条件化，陷入无意识的恐惧。";
+			child.origin = "$He，他就在一台老旧的培养槽中被条件化，陷入无意识的恐惧。";
 			child.tankBaby = 2;
 		} else if (incubatorSetting.imprint === "trust") {
-			child.origin = "$从出生起，他就在一台老旧的培养槽中被条件化，形成信任的顺从。";
+			child.origin = "$He，他就在一台老旧的培养槽中被条件化，形成信任的顺从。";
 			child.tankBaby = 1;
 		} else {
-			child.origin = "$除了最基本的机能之外，他的大脑一片空白。";
+			child.origin = "$His，他的大脑一片空白。";
 			applyMindbroken(child, child.intelligence);
 			child.tankBaby = 3;
 		}
@@ -1616,20 +1616,20 @@ function setSlaveName(child, genes) {
 			if (genes.cloneID === SID.PC) {
 				child.slaveName = `Your clone`;
 			} else {
-				child.slaveName = `${genes.clone}'s clone`;
+				child.slaveName = `${genes.clone}'的克隆体`;
 			}
 		} else if (genes.mother === SID.PC) {
 			if (genes.father <= 0) {
 				child.slaveName = `你的 ${relString}`;
 			} else {
-				child.slaveName = `Your and ${genes.fatherName}'s ${relString}`;
+				child.slaveName = `你和${genes.fatherName}'s ${relString}`;
 			}
 		} else if (genes.father === SID.PC) {
-			child.slaveName = `${genes.motherName}'s and your ${relString}`;
+			child.slaveName = `${genes.motherName}'的以及你的${relString}`;
 		} else if (genes.father > 0) {
 			child.slaveName = `${genes.motherName} and ${genes.fatherName}'s ${relString}`;
 		} else {
-			child.slaveName = `${genes.motherName}'s bastard ${relString}`;
+			child.slaveName = `${genes.motherName}'的私生子 ${relString}`;
 		}
 	} else {
 		child.slaveName = genes.name;

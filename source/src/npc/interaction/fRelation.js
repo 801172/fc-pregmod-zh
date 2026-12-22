@@ -11,7 +11,7 @@ App.Interact.fRelationChoosePartner = class extends App.Interact.BaseChoosePartn
 
 	renderDetail(candidate, container) {
 		if (canImpreg(this.slave, candidate) || canImpreg(candidate, this.slave)) {
-			App.UI.DOM.appendNewElement("span", container, ` Pregnancy risk`, ["green"]);
+			App.UI.DOM.appendNewElement("span", container, `怀孕风险`, ["green"]);
 		}
 	}
 };

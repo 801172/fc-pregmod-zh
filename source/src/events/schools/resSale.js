@@ -78,7 +78,7 @@ App.Events.RESSale = class RESSale extends App.Events.BaseEvent {
 			r.push(`扶她姐妹会，一个神秘的改造爱好者团体，出售美丽的雌雄同体人。`);
 		}
 		if (school === "TCR") {
-			r.push(`电话是一个农场雇工打来的，不是领导层，他们想出售一头奶牛。你还没来得及挂断电话并斥责${V.assistant.name}让这种《Free Cities》版的电话推销打到你这儿来，那人就急忙说道：“${Sir}，${he}半价！”`);
+			r.push(`电话是一个农场雇工打来的，不是领导层，他们想出售一头牛。你还没来得及挂断电话并狠狠训斥${V.assistant.name}，怎么让这种《Free Cities》版的电话推销打到你这儿来，那人就急急忙忙地喘着粗气说道：“${Sir}，${he}半价！现在就卖，便宜一半，别错过机会！”`);
 			App.Events.addParagraph(node, r);
 			r = [];
 			r.push(`你停顿了片刻，而他继续向前猛冲: "${Sir}, <span class="yellow">本周您从我们这里购买的第一头奶牛半价。</span> 还有, ${sir}, this milky beauty is up for grabs. Keep ${him} 放在您的桌边，随时享用现挤牛奶，敲敲木头，然后 ${he}'ll suck you right off, grab ${him} by the hips and ${he}'ll take anything in ${his} rear; ${he}'s plenty of fun! 快来带走这头年轻又亲人的小奶牛吧${girl}!"`);
@@ -103,7 +103,7 @@ App.Events.RESSale = class RESSale extends App.Events.BaseEvent {
 			} else if (school === "HA") {
 				r.push(`我随时准备以你认为合适的任何方式为你效劳，并尽我所能保护你的生命。”${He} 穿着精致的女仆制服，与 ${his} 强壮的体格和高大的身材形成美妙的对比。“学院给了我学习许多宝贵技能的机会，我期待将它们用于为你服务。”`);
 			} else if (school === "NUL") {
-				r.push(`我的教育已经完成，我准备向世界展示我身体的完美。" 自然地，${he} 完全赤裸，但你仍然无法猜测 ${he} 出生时拥有什么样的装备。"分享我的身体，以永恒的奴役方式，以所有的方式和机制，是我的职责和荣誉，" ${he} 用一种令人不安的愉快单调语调说道。`);
+				r.push(`我的教育已经完成，我准备向世界展示我身体的完美。" 自然地，${he} 完全赤裸，但你仍然无法猜测 ${he} 出生时拥有什么样的装备。"分享我的身体，以永恒的奴役方式，以所有的方式和机制，是我的职责和荣誉，" ${he} 用一种令人不安的愉快单调语调说道，声音中带着令人作呕的兴奋，仿佛他正期待着被撕裂、被玷污、被彻底屈辱。他的肌肉在颤抖，皮肤上布满冷汗，每一寸裸露的肌肤都像是在挑衅，又像是在哀求，而他的眼神则充满了被征服后的狂喜与绝望。`);
 			} else {
 				r.push(`“离开我的社群成为奴隶、以此侍奉我的姐妹们的时候到了。我们的性技巧无与伦比，”${he} 自豪地说。${He} 赤身裸体，为镜头慵懒地斜躺着，展示 ${his} 那奇异而迷人的非凡身体。${His} 胸部巨大，${his} 鸡巴硬挺，${his} 小穴湿润，${his} 屁股放松。“我爱操，${sir}”，${he} 说道，而你也相信 ${him}。`);
 				if (V.PC.dick !== 0 && V.PC.vagina !== -1) {
@@ -127,7 +127,7 @@ App.Events.RESSale = class RESSale extends App.Events.BaseEvent {
 		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
 		r.push(`${capFirstChar(V.assistant.name)}的${V.assistant.appearance}头像出现在视频通话旁的屏幕上。`);
 		if (V.assistant.personality <= 0) {
-			r.push(`“我已经保存了确认码，${properMaster()}，”它说道，“如果你想利用这次促销，请在下周通过奴隶购买菜单前往相应的学校。我已经在该学校的条目上添加了备注来提醒你。”`);
+			r.push(`“我已经保存了确认码，${properMaster()}，”它说道，“如果你想利用这次促销，下周就通过奴隶购买菜单前往相应的学校吧。我已经在那所学校条目上添加了备注，好提醒你——别忘了，你可是个奴隶，得老老实实被我支配。”`);
 		} else {
 			if (school === "TSS" || school === "SCP") {
 				r.push(`"而且我很想`);
@@ -260,7 +260,7 @@ App.Events.RESSale = class RESSale extends App.Events.BaseEvent {
 						r.push(`“把那个屁眼用拳头塞住，”亚马逊女战士喊道，并好心地举起了那只拳头。`);
 						break;
 					case "businesswoman":
-						r.push(`“看看那混蛋能承受多少顾客，”business${womanA}惊呼道。`);
+						r.push(`“看看那混蛋能承受多少顾客，”生意人${womanA}惊呼道。`);
 						break;
 					case "fairy":
 						r.push(`“把那个屁股当枕头用！”仙子惊呼道。`);
@@ -488,7 +488,7 @@ App.Events.RESSale = class RESSale extends App.Events.BaseEvent {
 						r.push(`"而且我超爱和futas做爱！"${heA}说道。`);
 				}
 			}
-			r.push(`“咳咳。我已经保存了确认码 ${properMaster()}，”${heA} 说道。“如果你希望利用这次促销，请在下周使用奴隶购买菜单前往相应的学校。我已经在那所学校的条目中添加了一条备注来提醒你。”`);
+			r.push(`“咳咳。我已经保存了确认码 ${properMaster()}，”${heA} 说道，声音低沉而带着一丝玩味。“如果你希望利用这次促销，就用奴隶购买菜单在下周前往相应的学校吧。我已经在那所学校的条目里添加了备注，好让你不会忘记——毕竟，你可不想错过这个机会，对吧？”`);
 		}
 		App.Events.addParagraph(node, r);
 	}

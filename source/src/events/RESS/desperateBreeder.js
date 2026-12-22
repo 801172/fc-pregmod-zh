@@ -45,8 +45,8 @@ App.Events.RESSDesperateBreeder = class RESSDesperateBreeder extends App.Events.
 		t.push(`你很容易猜到${girl}想要什么。`);
 		if (canTalk(eventSlave)) {
 			t.push(`"${Master}," ${he} whispers. "${Spoken(eventSlave, `我再也受不了了，我需要怀上孩子。`)}"`);
-			t.push(`${His} 声音开始提高，因为想到有可能拥有 ${his} addiction sated comes closer.`);
-			t.push(`"${Spoken(eventSlave, `我能感觉到体内的卵, ${Master}, and I want, no, NEED you to fertilize it for me. You'll do that, right? You've done it before...`)}"`);
+			t.push(`${His} 的声音开始提高，因为想到有可能拥有 ${his} 成瘾的满足感越来越近。`);
+			t.push(`"${Spoken(eventSlave, `我能感觉到体内的卵, ${Master}, and I want, no, NEED you to fertilize it for me. You'会做到的，对吧？你've done it before...`)}"`);
 			t.push(`${He}开始把${his} ${eventSlave.mpreg === 1 ? "rear" : "pussy"}贴着你的胯部磨蹭，希望引诱你勃起。你的身体很快有了反应，${he}调整${himself}的位置以便被插入。`);
 			t.push(`"${Spoken(eventSlave, `参见 ${Master}? He wants it too!`)}"`);
 			t.push(`${He} 在顶端上扭动着，闪烁着贪婪的光芒 ${his} eye${hasBothEyes(eventSlave) ? "s" : ""}.`);
@@ -63,7 +63,7 @@ App.Events.RESSDesperateBreeder = class RESSDesperateBreeder extends App.Events.
 		App.Events.addResponses(node, [
 			new App.Events.Result(`给${him}${he}想要的东西`, matingPress),
 			new App.Events.Result(`让 ${him} 随 ${his} 的意`, cowgirl),
-			new App.Events.Result(`Push ${him} off`, reverseRape),
+			new App.Events.Result(`把${him}推开`, reverseRape),
 		]);
 
 		function matingPress() {
@@ -80,7 +80,7 @@ App.Events.RESSDesperateBreeder = class RESSDesperateBreeder extends App.Events.
 			if (V.PC.dick > 2) {
 				t.push(`deep `);
 			} else {
-				t.push(`as deep as you can`);
+				t.push(`深到你所能到达的地方`);
 			}
 			t.push(`射进${him}体内，引发${his}的高潮，让${him}扭动着，而你懒洋洋地让最后几股滑进${him}。心满意足后，你滚回床上继续睡，${he}则依偎在你身旁。除了沉重的呼吸声，至少${he}现在安静多了。`);
 			App.Events.addParagraph(frag, t);
@@ -138,42 +138,42 @@ App.Events.RESSDesperateBreeder = class RESSDesperateBreeder extends App.Events.
 						t.push(`"${Spoken(eventSlave, `你知道我等不及想有个那么大的孕肚了。`)}"`);
 					}
 				} else {
-					t.push(`You can tell ${he} 羡慕你圆润的肚子，渴望拥有 ${his} own expanding to match.`);
+					t.push(`你可以看出 ${he} 羡慕你圆润的肚子，渴望拥有 ${his} 自己膨胀的肚子来与你相匹配。`);
 				}
 				if (eventSlave.dick > 0 && eventSlave.chastityPenis === 0 && canAchieveErection(eventSlave)) {
-					t.push(`随着 ${he} 在你茎身上下起伏时，你注意到有坚硬的东西摩擦着你小腹的下侧; ${his} 自己的勃起不受控制地磨蹭着你，并且 ${he} 如此沉浸其中，以至于你怀疑 ${he}'ll have the respect to direct ${his} ejaculation away from you. Before long, ${he} 在高潮中绷紧身体，你感觉到正如你所预料的，喷洒在你的小腹上。`);
+					t.push(`随着 ${he} 在你茎身上下起伏时，你注意到有坚硬的东西摩擦着你小腹的下侧；${his} 自己的勃起不受控制地磨蹭着你，并且 ${he} 如此沉浸其中，以至于你怀疑 ${he} 会尊重地将 ${his} 的射精转向远离你。不久之后，${he} 在高潮中绷紧身体，你感觉到正如你所预料的，喷洒在你的小腹上。`);
 					facialDiverted = false;
 				}
 			} else {
 				t.push(`你很享受看着 ${his}`);
 				if (eventSlave.boobs >= 300) {
 					if (eventSlave.boobs < 400) {
-						t.push(`small breasts`);
+						t.push(`小胸部`);
 					} else if ((eventSlave.boobsImplant / eventSlave.boobs) >= .75) {
-						t.push(`fake tits`);
+						t.push(`假乳房`);
 					} else if (eventSlave.boobs < 1000) {
-						t.push(`large breasts`);
+						t.push(`大胸部`);
 					} else if (eventSlave.boobs < 2500) {
-						t.push(`heavy boobs`);
+						t.push(`丰满的胸部`);
 					} else {
-						t.push(`enormous udders`);
+						t.push(`巨大的乳房`);
 					}
 					t.push(`and`);
 				}
 				if (eventSlave.bellySagPreg > 0) {
 					t.push(`身体，仍因之前的怀孕而松弛下垂,`);
 				} else if (eventSlave.weight >= 95) {
-					t.push(`wobbly body`);
+					t.push(`摇晃的身体`);
 				} else if (eventSlave.weight > 30) {
-					t.push(`chubby body`);
+					t.push(`丰满的身体`);
 				} else if (eventSlave.weight > 10) {
-					t.push(`soft body`);
+					t.push(`柔软的身体`);
 				} else if (eventSlave.muscles > 50) {
-					t.push(`ripped body`);
+					t.push(`撕裂的身体`);
 				} else if (eventSlave.muscles > 10) {
-					t.push(`toned body`);
+					t.push(`线条分明的身体`);
 				} else {
-					t.push(`lithe body`);
+					t.push(`柔韧的身体`);
 				}
 				t.push(`bouncing`);
 				if (V.PC.belly >= 5000) {
@@ -197,7 +197,7 @@ App.Events.RESSDesperateBreeder = class RESSDesperateBreeder extends App.Events.
 					if (eventSlave.dick > 10) {
 						t.push(`You're very aware of ${his} massive dick slapping against you and the precum from its tip getting dangerously close to dripping on you. You order ${him} 把它指向别处，可对方充耳不闻，你只好亲自动手把它推到一边，好让 ${he} 明天能射在更容易清理的地方。`);
 					} else if (canAchieveErection(eventSlave)) {
-						t.push(`You can't help but notice ${his} erection and the precum beading at its tip. You order ${him} to point it somewhere else, but ${he} is too lost in ${his} growing pleasure to listen. Worse still, you're pinned under ${his} weight and have no chance of avoiding the coming ejaculation, nor any that follow it.`);
+						t.push(`你不由得注意到${his}的勃起，以及顶端渗出的前列腺液。你命令${him}把它指向别处，但${he}已沉溺于${his}愈发高涨的快感中，根本听不进去。更糟的是，你被${his}的重量压住，根本无法躲开即将到来的射精，也躲不开之后的任何一次。`);
 						if (cumShot >= 1) {
 							t.push(`从……流出的精液量 ${him} when ${he} cums is unreal, and there is no blocking it from washing across you.`);
 						} else if (cumShot >= .1) {
@@ -207,13 +207,13 @@ App.Events.RESSDesperateBreeder = class RESSDesperateBreeder extends App.Events.
 						}
 						facialDiverted = false;
 					} else {
-						t.push(`You can't help but notice ${his} limp dick flopping about and the precum being flung from its tip. You order ${him} to get it under control, but ${he} is too lost in ${his} growing pleasure to listen. Worse still, you're pinned under ${his} weight and have no chance of avoiding the coming ejaculation, nor any that follow it.`);
+						t.push(`你不由得注意到${his}软垂的阴茎晃来晃去，顶端甩出前列腺液。你命令${him}控制住它，但${he}已沉溺于${his}愈发高涨的快感中，根本听不进去。更糟的是，你被${his}的重量压住，根本无法躲开即将到来的射精，也躲不开之后的任何一次。`);
 						if (cumShot >= 1) {
-							t.push(`Like a loose firehose, ${he} 胡乱地朝你喷射出一股精液, ${himself} and ${his} 周围，把范围内的一切都彻底浸透。`);
+							t.push(`像一条松开的消防水带，${he} 胡乱地朝你喷射出一股精液，${himself} 和 ${his} 周围，把范围内的一切都彻底浸透。`);
 						} else if (cumShot >= .1) {
-							t.push(`You block most of ${his} 精液溅到你的脸上，但最后还是弄得到处都是。`);
+							t.push(`你挡住了大部分 ${his} 精液溅到你的脸上，但最后还是弄得到处都是。`);
 						} else {
-							t.push(`至少，仿佛这算是什么安慰似的 ${his} loads are small even though ${he} still shakes them everywhere.`);
+							t.push(`至少，仿佛这算是什么安慰似的 ${his} 的射精量很小，即使 ${he} 仍然把它们溅得到处都是。`);
 						}
 						facialDiverted = false;
 					}
@@ -221,36 +221,36 @@ App.Events.RESSDesperateBreeder = class RESSDesperateBreeder extends App.Events.
 			}
 			App.Events.addParagraph(frag, t);
 			t = [];
-			t.push(`${He} 骑在你身上，感觉过了好几个小时，几乎不顾你的感受; ${his} 唯一的目标就是尽可能多地把你的精液灌进 ${his} fertile womb as possible. With one last blast of ${eventSlave.balls > 0 ? "your " : ""}cum, ${he} 终于结束，醉醺醺地滑到你身旁，一只手搭在`);
+			t.push(`${He} 骑在你身上，感觉过了好几个小时，几乎不顾你的感受; ${his} 唯一的目标就是尽可能多地把你的精液灌进 ${his} 肥沃的子宫。With one last blast of ${eventSlave.balls > 0 ? "your " : ""} 精液，${he} 终于结束，醉醺醺地滑到你身旁，一只手搭在`);
 			if (cumLoad(V.PC) >= 1) {
-				t.push(`on the swell ${his} semen-filled`);
+				t.push(`在波浪上${his}充满精液的`);
 			} else {
-				t.push(`over ${his} lower `);
+				t.push(`在${his}下方`);
 			}
 			t.push(`belly, <span class="trust inc">completely satisfied.</span>`);
 			if (!facialDiverted) {
 				if (V.PC.balls >= 50) {
 					t.push(`而你则浑身沾满了 ${his} 精液，以及一对酸痛不已的睾丸，来自 ${he} was bouncing against them.`);
 				} else {
-					t.push(`另一方面，你只剩下一根酸痛的阴茎、隐隐作痛的骨盆，还有一层 ${his} ${eventSlave.geneMods.aggressiveSperm === 1 ? "lively" : "rapidly drying"} sperm.`);
+					t.push(`另一方面，你只剩下一根酸痛的阴茎、隐隐作痛的骨盆，还有一层 ${his} ${eventSlave.geneMods.aggressiveSperm === 1 ? "lively" : "rapidly drying"} 精液。`);
 				}
 				if (canMove(V.PC)) {
 					t.push(`你从床上滑下来去清理自己，并稍微 ${V.PC.refreshment} to calm yourself down.`);
 				} else if (haremLength() + servantsLength() > 0) {
-					t.push(`You call for ${servantsLength() > 0 ? "one of your servants" : "a member of your harem"} 来给你清理干净，并带来一点 ${V.PC.refreshment} to calm your nerves.`);
+					t.push(`你叫 ${servantsLength() > 0 ? "one of your servants" : "a member of your harem"} 来给你清理干净，并带来一点 ${V.PC.refreshment} 来安抚你的情绪。`);
 				} else if (S.Bodyguard) {
-					t.push(`由于没有别人能做这件事，你可怜的保镖 ${S.Bodyguard.slaveName} is left to clean you up.`);
+					t.push(`由于没有别人能做这件事，你可怜的保镖 ${S.Bodyguard.slaveName} 只好给你清理。`);
 				} else {
 					if (eventSlave.geneMods.aggressiveSperm === 1 && isVirile(eventSlave)) {
-						t.push(`由于你自己动弹不得，你会就这样被困住，直到早晨的清洁时间，这意味着你什么都做不了，只能看着 ${his} energetic loads steadily make their way down to your crotch. By the time the sun rises,`);
+						t.push(`由于你自己动弹不得，你会就这样被困住，直到早晨的清洁时间，这意味着你什么都做不了，只能看着 ${his} 精力充沛地一点点地往你的下体移动。等到太阳升起时，`);
 						if (canImpreg(V.PC, eventSlave)) {
 							if (tryKnockMeUp(V.PC, 100, 2, eventSlave)) {
 								t.push(`<span class="pregnant">you've been thoroughly impregnated.</span>`);
 							} else {
-								t.push(`you've probably been impregnated.`);
+								t.push(`你可能已经被受孕了。`);
 							}
 						} else {
-							t.push(`most of ${his} 精液已经渗入你的体内; it's a good thing ${he} can't get you pregnant.`);
+							t.push(`大部分的 ${his} 精液已经渗入你的体内；幸好 ${he} 无法让你怀孕。`);
 						}
 					} else {
 						t.push(`而既然你自己动不了，你就只能将就 ${his} loads all over you until your morning cleaning. Just great.`);
@@ -276,17 +276,17 @@ App.Events.RESSDesperateBreeder = class RESSDesperateBreeder extends App.Events.
 		function reverseRape() {
 			t = [];
 
-			t.push(`When you try to reach for ${him}, ${he} grabs your ${hasBothArms(V.PC) ? "wrists" : "wrist"} and pins you down; ${he}'占了你的上风，并且打算加以利用。`);
+			t.push(`When you try to reach for ${him}, ${he} grabs your ${hasBothArms(V.PC) ? "wrists" : "wrist"} and pins you down; ${he}占了你的上风，并且打算加以利用。`);
 			if (canTalk(eventSlave)) {
 				t.push(`"${Spoken(eventSlave, `No! I need this! You WILL get me pregnant!`)}"`);
 			} else {
 				t.push(`${He} 恶狠狠地瞪着你，显然打算把 ${he} 自己来这里想要的东西强行夺走，必要时不惜动武。`);
 			}
-			t.push(`随着 ${he} 猛地坐到你的勃起阴茎上，很明显已经深入到了 ${he} planned this out; ${he} 一直让你处于临界边缘，因此只需几下快速的上下起伏就能让你达到高潮。`);
+			t.push(`随着 ${he}猛地坐到你的勃起阴茎上，很明显已经深入到了 ${he} planned this out; ${he}一直让你处于临界边缘，因此只需几下快速的上下起伏就能让你达到高潮。`);
 			if (canTalk(eventSlave)) {
-				t.push(`${He} leans in close and whispers,`);
+				t.push(`${He}靠近并低声说，`);
 				t.push(`"${Spoken(eventSlave, `Thank you, ${Master}, you're the best,`)}"`);
-				t.push(`before snapping back to ${his} senses and releasing you.`);
+				t.push(`随后${his}猛然回过神来，松开了你。`);
 			} else {
 				t.push(`随着 ${he} feels your warm ejaculate fill ${his} depths, ${he} 连连做着道歉的手势，徒劳地希望你能手下留情，然后才从你身上爬下来。`);
 			}

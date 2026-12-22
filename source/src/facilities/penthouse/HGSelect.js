@@ -4,7 +4,7 @@ App.Facilities.HGSelect = function() {
 	let r = [];
 	let links = [];
 
-	App.UI.DOM.appendNewElement("h1", f, "Head Girl Management");
+	App.UI.DOM.appendNewElement("h1", f, "女班长管理");
 
 	if (S.HeadGirl) {
 		const HGName = SlaveFullName(S.HeadGirl);
@@ -13,21 +13,21 @@ App.Facilities.HGSelect = function() {
 			his, him, himself
 		} = getPronouns(S.HeadGirl);
 
-		f.append(`${SlaveFullName(S.HeadGirl)}正在担任你的HeadGirl`);
+		f.append(`${SlaveFullName(S.HeadGirl)}正在担任你的女主人`);
 		if (V.arcologies[0].FSEgyptianRevivalistLaw === 1) {
-			f.append(`/Consort; 在履行正常首席女奴职责之外，还负责侍奉和提供慰藉`);
+			f.append(`Consort; 在履行正常首席女奴职责之外，还负责侍奉和提供慰藉`);
 		}
 		f.append(`. `);
 		if (V.HGSuite) {
 			f.append(`目前住在 ${capFirstChar(V.HGSuiteName)}。`);
 		}
-		f.append(App.UI.DOM.link("Remove HeadGirl", () => {
+		f.append(App.UI.DOM.link("移除女班长", () => {
 			removeJob(S.HeadGirl, Job.HEADGIRL);
 		},
 		[], "Main"
 		));
 
-		App.UI.DOM.appendNewElement("h2", f, `Slave training`);
+		App.UI.DOM.appendNewElement("h2", f, `奴隶训练`);
 		App.UI.DOM.appendNewElement("div", f, `${HGName}将按以下顺序优先处理已启用的项目`, "note");
 
 		div.append(App.UI.DOM.makeCheckbox("headGirlTrainsHealth"), " Health");
@@ -47,26 +47,26 @@ App.Facilities.HGSelect = function() {
 			r.push(`${HGName} 将忽略缺陷。`);
 		}
 
-		links.push(App.UI.DOM.link("Override quirks", () => {
+		links.push(App.UI.DOM.link("覆盖癖性", () => {
 			V.headGirlTrainsFlaws = 0;
 			V.headGirlSoftensFlaws = 0;
 			V.headGirlOverridesQuirks = 1;
 			App.UI.reload();
 		}));
-		links.push(App.UI.DOM.link("Soften flaws", () => {
+		links.push(App.UI.DOM.link("缓和缺陷", () => {
 			V.headGirlTrainsFlaws = 0;
 			V.headGirlSoftensFlaws = 1;
 			V.headGirlOverridesQuirks = 0;
 			App.UI.reload();
 		}));
-		links.push(App.UI.DOM.link("Remove flaws", () => {
+		links.push(App.UI.DOM.link("移除缺陷", () => {
 			V.headGirlTrainsFlaws = 1;
 			V.headGirlSoftensFlaws = 0;
 			V.headGirlOverridesQuirks = 0;
 			App.UI.reload();
 		}));
 
-		links.push(App.UI.DOM.link("Ignore flaws", () => {
+		links.push(App.UI.DOM.link("忽略缺陷", () => {
 			V.headGirlTrainsFlaws = 0;
 			V.headGirlSoftensFlaws = 0;
 			V.headGirlOverridesQuirks = 0;
@@ -84,30 +84,30 @@ App.Facilities.HGSelect = function() {
 		div.append(App.UI.DOM.makeCheckbox("headGirlTrainsSkills"), " Skills");
 		App.UI.DOM.appendNewElement("div", f, div, "indent");
 
-		App.UI.DOM.appendNewElement("h2", f, "Training methods");
+		App.UI.DOM.appendNewElement("h2", f, "训练方式");
 
 		r = [];
 		if (V.HGSeverity === 1) {
 			r.push(`${HGName}在惩罚时会表现得<span class="bold">激进</span>，强烈鼓励强奸。`);
-			r.push(App.UI.DOM.link("Moderate", () => {
+			r.push(App.UI.DOM.link("温和", () => {
 				V.HGSeverity = 0;
 				App.UI.reload();
 			}));
 		} else if (V.HGSeverity === 0) {
 			links = [];
 			r.push(`${HGName}在惩罚时会表现得<span class="bold">温和</span>，会仔细选择适当的惩罚措施。`);
-			links.push(App.UI.DOM.link("Be aggressive", () => {
+			links.push(App.UI.DOM.link("激进", () => {
 				V.HGSeverity = 1;
 				App.UI.reload();
 			}));
-			links.push(App.UI.DOM.link(`Apply restrictions`, () => {
+			links.push(App.UI.DOM.link(`施加限制`, () => {
 				V.HGSeverity = -1;
 				App.UI.reload();
 			}));
 			r.push(App.UI.DOM.generateLinksStrip(links));
 		} else if (V.HGSeverity === -1) {
 			r.push(`${HGName} 在惩罚时会表现得 <span class="bold"> 尊敬 </span>，并善待奴隶。`);
-			r.push(App.UI.DOM.link("Be stricter", () => {
+			r.push(App.UI.DOM.link("更严格", () => {
 				V.HGSeverity = 0;
 				App.UI.reload();
 			}));
@@ -117,13 +117,13 @@ App.Facilities.HGSelect = function() {
 		r = [];
 		if (V.HGPiercings === 1) {
 			r.push(`${HGName} <span class="bold">被允许</span>使用穿孔作为改善奴隶态度的工具。`);
-			r.push(App.UI.DOM.link("Disallow", () => {
+			r.push(App.UI.DOM.link("禁止", () => {
 				V.HGPiercings = 0;
 				App.UI.reload();
 			}));
 		} else {
 			r.push(`${HGName} <span class="bold">不被允许</span>将穿孔用作改善奴隶态度的工具。`);
-			r.push(App.UI.DOM.link("Allow", () => {
+			r.push(App.UI.DOM.link("允许", () => {
 				V.HGPiercings = 1;
 				App.UI.reload();
 			}));
@@ -131,16 +131,16 @@ App.Facilities.HGSelect = function() {
 		App.Events.addNode(f, r, "div", "indent");
 
 		r = [];
-		App.UI.DOM.appendNewElement("h2", f, "Behavior");
+		App.UI.DOM.appendNewElement("h2", f, "行为");
 		if (V.HGFormality === 1) {
 			r.push(`${HGName}将<span class="bold">在正式场合：</span>始终被称作${getWrittenTitle(S.HeadGirl)}，就像任何其他奴隶一样。`);
-			r.push(App.UI.DOM.link("Allow private informality", () => {
+			r.push(App.UI.DOM.link("允许私下随意", () => {
 				V.HGFormality = 0;
 				App.UI.reload();
 			}));
 		} else {
 			r.push(`${HGName} 在私下里可以 <span class="bold">不拘礼节：</span>，你可以被称作 ${properTitle()}。`);
-			r.push(App.UI.DOM.link("Maintain complete formality", () => {
+			r.push(App.UI.DOM.link("保持完全正式", () => {
 				V.HGFormality = 1;
 				App.UI.reload();
 			}));
@@ -188,7 +188,7 @@ App.Facilities.HGSelect = function() {
 					V.universalRulesImpregnation = "none";
 					App.UI.reload();
 				}));
-				r.push(App.UI.DOM.link(`See to it yourself`, () => {
+				r.push(App.UI.DOM.link(`亲自处理`, () => {
 					V.universalRulesImpregnation = "PC";
 					App.UI.reload();
 				}));

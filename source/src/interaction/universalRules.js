@@ -5,61 +5,61 @@ App.UI.universalRules = function() {
 	const node = new DocumentFragment();
 	let option;
 	const tabBar = new App.UI.Tabs.TabBar("CheatArcology");
-	tabBar.addTab("Permissions", "permissions", permissions());
-	tabBar.addTab("Slave mods", "mods", mods());
-	tabBar.addTab("Names", "names", names());
+	tabBar.addTab("权限", "permissions", permissions());
+	tabBar.addTab("奴隶模组", "mods", mods());
+	tabBar.addTab("姓名", "names", names());
 	if (V.seePreg) {
-		tabBar.addTab("Babies", "babies", babies());
+		tabBar.addTab("婴儿", "babies", babies());
 	}
 	node.append(
-		// App.UI.DOM.makeElement("h1", `Universal Rules`),
+		// App.UI.DOM.makeElement("h1", `通用规则`),
 		tabBar.render()
 	);
 	return node;
 
 	function permissions() {
 		const frag = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", frag, `Permissions for slaves`);
+		App.UI.DOM.appendNewElement("h2", frag, `奴隶权限`);
 
 		let options = new App.UI.OptionsGroup();
 
 		options.addOption("在操其他奴隶之前要获得同意", "universalRulesConsent")
-			.addValue("Yes", 1).on()
+			.addValue("是", 1).on()
 			.addValue(`不`, 0).off();
 
 		options.addOption("奴隶的身体改造请求为", "modRequestsAllowed")
-			.addValue("Allowed", 1).on()
-			.addValue(`Forbidden`, 0).off();
+			.addValue("允许", 1).on()
+			.addValue(`禁止`, 0).off();
 
 		options.addOption("奴隶的生长激素请求为", "expansionRequestsAllowed")
-			.addValue("Allowed", 1).on()
-			.addValue(`Forbidden`, 0).off();
+			.addValue("允许", 1).on()
+			.addValue(`禁止`, 0).off();
 
 		if (V.brothel + V.club + V.dairy + V.farmyard + App.Entity.facilities.servantsQuarters.capacity + V.arcade + V.schoolroom + V.spa + V.nursery + V.clinic + V.masterSuite + fcs.cellblock.capacity > 0) {
 			options.addOption("奴隶与有人员的设施合作以提高其表现", "universalRulesFacilityWork")
-				.addValue("Allow", 1).on()
-				.addValue(`Stop`, 0).off();
+				.addValue("允许", 1).on()
+				.addValue(`停止`, 0).off();
 
 			options.addOption("奴隶在选择分配时是否应有权将自己分配到设施", "universalRulesAssignsSelfFacility")
-				.addValue("Allow", 1).on()
-				.addValue(`Stop`, 0).off();
+				.addValue("允许", 1).on()
+				.addValue(`停止`, 0).off();
 			if (V.universalRulesAssignsSelfFacility === 1 && V.farmyard !== 0) {
 				options.addOption("是否应允许奴隶自行分配到农场", "farmyardSlavesAssignThemselves")
-					.addValue("Allow", 1).on()
-					.addValue("Stop", 0).off();
+					.addValue("允许", 1).on()
+					.addValue("停止", 0).off();
 			}
 		}
 
 		options.addOption("无法行动的奴隶会保持肌肉，而不是任由自己变得松弛", "universalRulesImmobileSlavesMaintainMuscles")
-			.addValue("Mandatory workouts", 1).on()
-			.addValue(`Stop`, 0).off();
+			.addValue("强制锻炼", 1).on()
+			.addValue(`停止`, 0).off();
 
 		frag.append(options.render());
 
-		App.UI.DOM.appendNewElement("h2", frag, `New slaves`);
+		App.UI.DOM.appendNewElement("h2", frag, `新奴隶`);
 		options = new App.UI.OptionsGroup();
 		options.addOption(`将规则助手应用于新获得的奴隶`, "universalRulesNewSlavesRA")
-			.addValue("Yes", 1).on()
+			.addValue("是", 1).on()
 			.addValue("不", 0).off();
 		frag.append(options.render());
 		return frag;
@@ -67,10 +67,10 @@ App.UI.universalRules = function() {
 
 	function mods() {
 		const frag = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", frag, `Branding for slaves`);
+		App.UI.DOM.appendNewElement("h2", frag, `奴隶烙印`);
 		frag.append(App.UI.brandSelect("official"));
 
-		App.UI.DOM.appendNewElement("h2", frag, `Scarring for slaves`);
+		App.UI.DOM.appendNewElement("h2", frag, `奴隶留疤`);
 		frag.append(App.UI.scarSelect("official"));
 
 		return frag;
@@ -78,13 +78,13 @@ App.UI.universalRules = function() {
 
 	function names() {
 		const frag = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", frag, `Names for slaves`);
+		App.UI.DOM.appendNewElement("h2", frag, `奴隶姓名`);
 
 		const options = new App.UI.OptionsGroup();
 
-		options.addOption("Slaves keep surnames", "surnamesForbidden")
-			.addValue("Yes", 0).on()
-			.addValue(`No going forward`, 1).off()
+		options.addOption("奴隶保留姓氏", "surnamesForbidden")
+			.addValue("是", 0).on()
+			.addValue(`不向后代传承`, 1).off()
 			.customButton(`否，并剥去所有现有姓氏`, () => {
 				for (const slave of getSlaves().values()) {
 					slave.slaveSurname = 0;
@@ -93,16 +93,16 @@ App.UI.universalRules = function() {
 			}, passage());
 
 		if (V.surnamesForbidden === 0) {
-			options.addOption("Surname convention", "surnameScheme")
-				.addValue("Family (Patrilineal)", 0)
-				.addValue("Family (Matrilineal)", 1)
-				.addValue("Norse (Patronymic)", 2)
-				.addValue("Norse (Matronymic)", 3)
-				.addValue("Hadesha (Patronymic)", 4)
-				.addValue("Hadesha (Matronymic)", 5)
-				.addValue("Double-barreled", 6)
-				.addValue("Hispanic", 7)
-				.addValue("Lusitanic", 8)
+			options.addOption("姓氏惯例", "surnameScheme")
+				.addValue("家族（父系）", 0)
+				.addValue("家族（母系）", 1)
+				.addValue("诺尔斯（父名）", 2)
+				.addValue("诺尔斯（母名）", 3)
+				.addValue("哈德沙（父名）", 4)
+				.addValue("哈德莎（母名）", 5)
+				.addValue("双姓", 6)
+				.addValue("西班牙裔", 7)
+				.addValue("卢西塔尼亚式", 8)
 				.addComment((() => {
 					const start = "如果亚当·斯密和贝蒂·琼斯有一个女儿叫夏洛特，和一个儿子叫丹尼尔，他们的名字将是 ";
 					switch (V.surnameScheme) {
@@ -113,7 +113,7 @@ App.UI.universalRules = function() {
 						case 2:
 							return start + "夏洛特·阿达姆斯多蒂尔和丹尼尔·阿达姆松";
 						case 3:
-							return start + "Charlotte Bettysdóttir 和 Daniel Bettysson";
+							return start + "Charlotte 贝蒂斯多蒂尔 和 Daniel 贝蒂森森";
 						case 4:
 							return start + "夏洛特·亚当和丹尼尔·亚当";
 						case 5:
@@ -123,7 +123,7 @@ App.UI.universalRules = function() {
 						case 7:
 							return start + "Charlotte Smith Jones 和 Daniel Smith Jones";
 						case 8:
-							return start + "Charlotte Jones Smith 和 Daniel Jones Smith";
+							return start + "夏洛特·琼斯·史密斯 和 丹尼·琼斯·史密斯";
 					}
 				})());
 			if ([0, 1, 6, 7, 8].includes(V.surnameScheme)) {
@@ -131,52 +131,52 @@ App.UI.universalRules = function() {
 			}
 			if ([0, 1, 2, 3, 4, 5].includes(V.surnameScheme)) {
 				options.addOption("覆盖您自己孩子的性别偏好", "surnamePCOverride")
-					.addValue("Follow conventions", 0).on().addValue("更愿意使用你的名字", 1).addValue("避免使用你的名字", 2);
+					.addValue("遵循惯例", 0).on().addValue("更愿意使用你的名字", 1).addValue("避免使用你的名字", 2);
 			}
 		}
 
-		options.addOption("Slave nicknames", "nicknamesAllowed")
-			.addValue("Allowed", 1).on()
-			.addValue(`Forbidden`, 0).off();
+		options.addOption("奴隶昵称", "nicknamesAllowed")
+			.addValue("允许", 1).on()
+			.addValue(`禁止`, 0).off();
 
 		if (V.FSAnnounced > 0) {
 			options.addOption("未来社会新奴隶的命名", "useFSNames")
-				.addValue("Applied", 1).on()
-				.addValue(`Not applied`, 0).off();
+				.addValue("已应用", 1).on()
+				.addValue(`不适用`, 0).off();
 
 			if (V.useFSNames !== 0) {
 				option = options.addOption("未来社会新奴隶的命名", "FSNamePref")
-					.addValue(`No direction`, 0);
+					.addValue(`无方向`, 0);
 
 				if (V.arcologies[0].FSChattelReligionist >= 20) {
-					option.addValue(`Devotional`, 1);
+					option.addValue(`虔诚式`, 1);
 				}
 				if (V.arcologies[0].FSRomanRevivalist > 20) {
-					option.addValue(`Roman`, 2);
+					option.addValue(`罗马式`, 2);
 				}
 				if (V.arcologies[0].FSAztecRevivalist > 20) {
-					option.addValue(`Aztec`, 3);
+					option.addValue(`阿兹特克式`, 3);
 				}
 				if (V.arcologies[0].FSEgyptianRevivalist > 20) {
-					option.addValue(`Egyptian`, 4);
+					option.addValue(`埃及式`, 4);
 				}
 				if (V.arcologies[0].FSEdoRevivalist > 20) {
-					option.addValue(`Japanese`, 5);
+					option.addValue(`日本人`, 5);
 				}
 				if (FutureSocieties.isActive('FSDegradationist')) {
-					option.addValue(`Degrading`, 6);
+					option.addValue(`贬低式`, 6);
 				}
 				if (V.arcologies[0].FSPaternalist >= 20) {
-					option.addValue(`Paternalist`, 7);
+					option.addValue(`家长式`, 7);
 				}
 				if (V.arcologies[0].FSIntellectualDependency >= 20) {
-					option.addValue(`Simple Bimbo`, 8);
+					option.addValue(`单纯婊子`, 8);
 				}
 				if (V.arcologies[0].FSPastoralist >= 20) {
-					option.addValue(`Pastoralist`, 9);
+					option.addValue(`田园式`, 9);
 				}
 				if (V.arcologies[0].FSAntebellumRevivalist > 20) {
-					option.addValue('Antebellum', 10);
+					option.addValue('南北战争前式', 10);
 				}
 			}
 		}
@@ -187,7 +187,7 @@ App.UI.universalRules = function() {
 	function babies() {
 		const frag = new DocumentFragment();
 		const r = [];
-		App.UI.DOM.appendNewElement("h2", frag, `Pregnant slaves`);
+		App.UI.DOM.appendNewElement("h2", frag, `怀孕奴隶`);
 		let options = new App.UI.OptionsGroup();
 
 		if (V.universalRulesImpregnation === "HG") {
@@ -216,30 +216,30 @@ App.UI.universalRules = function() {
 			r.push(`有生育能力的奴隶不会被系统性地安排怀孕。`);
 		}
 		option = options.addOption(r.join(" "), "universalRulesImpregnation");
-		option.addValue(`No regimen`, "none", () => V.universalHGImpregnateMasterSuiteToggle = 0);
+		option.addValue(`无调理方案`, "none", () => V.universalHGImpregnateMasterSuiteToggle = 0);
 		if (isVirile(V.PC)) {
-			option.addValue(`Inseminate them yourself`, "PC", () => V.universalHGImpregnateMasterSuiteToggle = 0);
+			option.addValue(`亲自授精`, "PC", () => V.universalHGImpregnateMasterSuiteToggle = 0);
 		}
 		if (V.seeDicks !== 0) {
-			option.addValue(`Head Girl`, "HG");
+			option.addValue(`女领班`, "HG");
 		}
 		option.addValue(`Stud`, "Stud");
 		if (["HG", "Stud"].includes(V.universalRulesImpregnation)) {
 			options.addOption(`如果能够，${V.universalRulesImpregnation}会让主套房里的奴隶怀孕`, "universalHGImpregnateMasterSuiteToggle")
-				.addValue("Yes", 1).on()
+				.addValue("是", 1).on()
 				.addValue("不", 0).off();
 		}
 		option.addValue(`Slaves`, "Slaves", () => { V.universalRulesSuperfetationImpregnation = 0; V.universalHGImpregnateMasterSuiteToggle = 0; });
 		option.addValue(`Citizens`, "Citizens", () => { V.universalRulesSuperfetationImpregnation = 0; V.universalHGImpregnateMasterSuiteToggle = 0; });
 		if (["Slaves", "Citizens"].includes(V.universalRulesImpregnation)) {
 			options.addOption(`允许${V.universalRulesImpregnation}让你的后宫成员受孕`, "universalHGImpregnateMasterSuiteToggle")
-				.addValue("Yes", 1).on()
+				.addValue("是", 1).on()
 				.addValue("不", 0).off();
 		}
 
 		if (["HG", "PC", "Stud"].includes(V.universalRulesImpregnation)) {
 			options.addOption(`使已怀孕的奴隶进一步受孕，具备超胎特质。`, `universalRulesSuperfetationImpregnation`)
-				.addValue("Yes", 1).on()
+				.addValue("是", 1).on()
 				.addValue("不", 0).off();
 			if (V.universalRulesSuperfetationImpregnation === 1) {
 				option.addComment(`具有异期复孕特质的已怀孕奴隶将被纳入系统性受孕。`);
@@ -249,7 +249,7 @@ App.UI.universalRules = function() {
 		}
 
 		option = options.addOption(`每日检查重度怀孕的奴隶`, "universalRulesBirthing")
-			.addValue("Yes", 1).on()
+			.addValue("是", 1).on()
 			.addValue("不", 0).off();
 		if (V.universalRulesBirthing === 1) {
 			option.addComment(`重孕奴隶将每天接受检查以发现临产迹象，一旦发现会立即转移到分娩区。`);
@@ -257,8 +257,8 @@ App.UI.universalRules = function() {
 			option.addComment(`重孕奴隶将被要求一直工作到感觉到宫缩为止。这会增加这些奴隶的维持成本`);
 		}
 
-		option = options.addOption(`Slave birth`, "universalRulesCSec")
-			.addValue("C-sections", 1)
+		option = options.addOption(`奴隶生育`, "universalRulesCSec")
+			.addValue("剖腹产", 1)
 			.addValue("自然", 0);
 
 		if (V.universalRulesCSec === 1) {
@@ -268,34 +268,34 @@ App.UI.universalRules = function() {
 		}
 		frag.append(options.render());
 
-		App.UI.DOM.appendNewElement("h2", frag, `Babies`);
+		App.UI.DOM.appendNewElement("h2", frag, `婴儿`);
 		options = new App.UI.OptionsGroup();
 
 		option = options.addOption(`婴儿将被送往`, "DefaultBirthDestination")
-			.addValue("Decide individually", "individually decided fates", () => V.universalRulesChildrenBecomeBreeders = 0)
-			.addValue("Slave orphanage", "an orphanage", () => V.universalRulesChildrenBecomeBreeders = 0)
-			.addValue("Citizen school", "a citizen school", () => V.universalRulesChildrenBecomeBreeders = 0)
-			.addValue("Private school", "a private school", () => V.universalRulesChildrenBecomeBreeders = 0);
+			.addValue("逐一决定", "individually decided fates", () => V.universalRulesChildrenBecomeBreeders = 0)
+			.addValue("奴隶孤儿院", "an orphanage", () => V.universalRulesChildrenBecomeBreeders = 0)
+			.addValue("公民学校", "a citizen school", () => V.universalRulesChildrenBecomeBreeders = 0)
+			.addValue("私立学校", "a private school", () => V.universalRulesChildrenBecomeBreeders = 0);
 		if (V.incubator.capacity > 0) {
 			if (App.Entity.facilities.incubator.capacity - (tankSlaveCount() + FetusGlobalReserveCount("incubator")) > 0) {
-				option.addValue(`${capFirstChar(V.incubator.name)}`, "the incubator", () => V.universalRulesChildrenBecomeBreeders = 0);
+				option.addValue(`${capFirstChar(V.incubator.name)}`, "孵化器", () => V.universalRulesChildrenBecomeBreeders = 0);
 			} else {
 				frag.append(`${capFirstChar(V.incubator.name)} 没有空罐了。要么多建一些，要么减少预留。`);
 			}
 		}
 		if (V.nursery > 0) {
 			if (V.nurseryCribs - (V.nurseryChildren + FetusGlobalReserveCount("nursery")) > 0) {
-				option.addValue(`${capFirstChar(V.nurseryName)}`, "the nursery", () => V.universalRulesChildrenBecomeBreeders = 0);
+				option.addValue(`${capFirstChar(V.nurseryName)}`, "育婴室", () => V.universalRulesChildrenBecomeBreeders = 0);
 			} else {
 				frag.append(`${capFirstChar(V.nurseryName)} 满了。`);
 			}
 		}
 
 		if (V.policies.cash4Babies > 0) {
-			option.addValue("Market", "the market");
+			option.addValue("市场", "the market");
 		}
 		if (V.arcologies[0].FSRepopulationFocus > 40) {
-			option.addValue("Breeder schools", "breeder schools", () => V.universalRulesChildrenBecomeBreeders = 1)
+			option.addValue("育种学校", "breeder schools", () => V.universalRulesChildrenBecomeBreeders = 1)
 				.addComment(`一旦开始注册，每周将需要 ${cashFormat(50)} 的捐赠`);
 		}
 		option.addComment(`保留给孵化器或托儿所的儿童不会受到影响`);

@@ -92,7 +92,7 @@ App.Events.REFIMasochist = class REFIMasochist extends App.Events.BaseEvent {
 			} else if (subSlave.butt <= 14) {
 				t.push(`inhuman`);
 			} else if (subSlave.butt <= 20) {
-				t.push(`absurdly massive`);
+				t.push(`荒谬地巨大`);
 			}
 			t.push(`不久之后，${he2}所承受的痛苦便超出了人体所能支撑而不产生不自主抽动的极限，于是你告诉${him2}，每当${he2}这样不自主地动一次，就把计数往回退一下。终于，${he2}完成了规定的击打次数，颤抖着、啜泣着躺倒，一遍又一遍地向你道谢，直到${he2}再次绷紧，在`);
 			if (canDoAnal(subSlave) && subSlave.anus > 0) {
@@ -129,11 +129,11 @@ App.Events.REFIMasochist = class REFIMasochist extends App.Events.BaseEvent {
 		if (canMove(subSlave)) {
 			t.push(`leaves`,);
 		} else {
-			t.push(`is taken away,`);
+			t.push(`被带走，`);
 		}
-		t.push(`wincing in agony`);
+		t.push(`痛苦地呻吟`);
 		if (subSlave.belly >= 1500) {
-			t.push(`and short of breath`);
+			t.push(`并且气喘吁吁`);
 		}
 		t.push(`但带着一种遥不可及的释放神情，你注意到`);
 		t.push(contextualIntro(V.PC, eventSlave, true));
@@ -182,7 +182,7 @@ App.Events.REFIMasochist = class REFIMasochist extends App.Events.BaseEvent {
 		}
 		t.push(`看来在你殴打……的时候，${he}从旁经过`);
 		t.push(contextualIntro(eventSlave, subSlave));
-		t.push(`and found the`);
+		t.push(`并发现`);
 		if (canSee(eventSlave)) {
 			t.push(`sight`);
 		} else {
@@ -251,7 +251,7 @@ App.Events.REFIMasochist = class REFIMasochist extends App.Events.BaseEvent {
 			} else {
 				t.push(Spoken(eventSlave, `“请打我，${master}！”`));
 			}
-			t.push(`You shove ${him}`);
+			t.push(`你把${him}推到桌子那边，`);
 			if (eventSlave.belly >= 300000) {
 				t.push(`over ${his} ${domBelly}`);
 				if (eventSlave.bellyPreg >= 2000) {
@@ -261,23 +261,23 @@ App.Events.REFIMasochist = class REFIMasochist extends App.Events.BaseEvent {
 			} else if (eventSlave.belly >= 1500) {
 				t.push(`到${his} ${hasBothLegs(eventSlave) ? "knees" : "knee"}上，`);
 			} else {
-				t.push(`over the desk,`);
+				t.push(`压在桌面上，`);
 			}
 			t.push(`你的手抚过${his}的屁股，那屁股因期待和恐惧而颤抖，你问${he}是否想让你打${him}。${He}几乎要控制不住${himself}了，因这种挑逗而颤抖，但还没等${he}回答，你就用另一只手打向${his}`);
 			if (eventSlave.chastityPenis === 1) {
-				t.push(`caged dick.`);
+				t.push(`被关在笼子里的阴茎。`);
 			} else if (eventSlave.dick > 0) {
 				t.push(`cockhead.`);
 			} else if (eventSlave.vagina > -1 && canDoVaginal(eventSlave)) {
 				t.push(`pussylips.`);
 			} else if (eventSlave.belly >= 1500) {
-				t.push(`distended middle.`);
+				t.push(`鼓胀的腹部。`);
 			} else if (eventSlave.vagina > -1) {
 				t.push(`贞操带嵌入${his}阴唇。`);
 			} else if (eventSlave.scrotum > 1) {
 				t.push(`testicles.`);
 			} else {
-				t.push(`smooth crotch.`);
+				t.push(`光滑的阴囊。`);
 			}
 			t.push(`当${he}在痛苦中扭动时，你告诉${him}要习惯它。${He}现在是一个爱痛的 slut，无论有没有后悔。`);
 			if (canDoAnal(eventSlave)) {
@@ -307,9 +307,9 @@ App.Events.REFIMasochist = class REFIMasochist extends App.Events.BaseEvent {
 				} else {
 					t.push(`${He} 尚未恢复，${he} 便感到更急迫的疼痛，来自`);
 					if (V.PC.dick !== 0) {
-						t.push(`your dick`);
+						t.push(`你的阴茎`);
 					} else {
-						t.push(`an enormous dildo`);
+						t.push(`一个巨大的假阴茎`);
 					}
 					t.push(`撞击着${his}的子宫颈，`);
 				}
@@ -337,19 +337,19 @@ App.Events.REFIMasochist = class REFIMasochist extends App.Events.BaseEvent {
 			}
 			t.push(`然后叠加了粗暴的打屁股、夹乳头和`);
 			if (eventSlave.chastityPenis === 1) {
-				t.push(`cock torment.`);
+				t.push(`阴茎折磨。`);
 			} else if (eventSlave.dick > 0) {
-				t.push(`dick abuse.`);
+				t.push(`阴茎虐待。`);
 			} else if (eventSlave.vagina > -1 && canDoVaginal(eventSlave)) {
-				t.push(`clit torture.`);
+				t.push(`阴蒂折磨。`);
 			} else if (eventSlave.belly >= 1500) {
-				t.push(`stomach abuse.`);
+				t.push(`腹部虐待。`);
 			} else if (eventSlave.vagina > -1) {
-				t.push(`chastity assault.`);
+				t.push(`贞洁侵犯。`);
 			} else if (eventSlave.scrotum > 1) {
-				t.push(`ball crushing.`);
+				t.push(`睾丸挤压。`);
 			} else {
-				t.push(`urethral torment.`);
+				t.push(`尿道折磨。`);
 			}
 			t.push(`<span class="devotion inc">${He}对你更加忠诚了，</span><span class="fetish gain">${he}开始从疼痛中获得快感。</span>`);
 			eventSlave.devotion += 4;
@@ -363,12 +363,12 @@ App.Events.REFIMasochist = class REFIMasochist extends App.Events.BaseEvent {
 			t = [];
 			t.push(`好的奴隶会根据主人的意愿而兴奋，而不是他们自己的愚蠢倾向。你在 ${he}能表达 ${his}对疼痛游戏的兴趣之前叫来 ${eventSlave.slaveName}，和`);
 			if (canDoVaginal(eventSlave) || (eventSlave.dick > 0 && !(eventSlave.chastityPenis))) {
-				t.push(`and let ${him} masturbate while`);
+				t.push(`并让 ${him} 在`);
 				if (V.PC.dick === 0) {
-					t.push(`eating you out,`);
+					t.push(`吃你阴茎,`);
 					seX(eventSlave, "oral", V.PC, "vaginal");
 				} else {
-					t.push(`sucking you off,`);
+					t.push(`吸你阴茎时，`);
 					seX(eventSlave, "oral", V.PC, "penetrative");
 				}
 			} else {

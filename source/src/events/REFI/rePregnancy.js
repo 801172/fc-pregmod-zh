@@ -39,7 +39,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 			t.push(`${subSlave.slaveName} 一直是个乖巧的 ${girl2}，`);
 			if ((subSlave.mpreg === 1 && canDoAnal(subSlave) && subSlave.anus > 0) || (subSlave.mpreg === 0 && canDoVaginal(subSlave) && subSlave.vagina > 0)) {
 				if (V.PC.belly >= 5000) {
-					t.push(`so you take ${him2}`);
+					t.push(`所以你接受${him2}`);
 					if (subSlave.belly >= 300000) {
 						t.push(`越过${his2}自己的${subBelly}肚子。这种不适并不会困扰${him2}，因为这意味着${he2}能享受你自己隆起的腹部摩擦${his2}后腰的感觉`);
 					} else {
@@ -78,7 +78,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 			t.push(`非常渴望一次好的性交，而没有比${his2} ${getWrittenTitle(subSlave)}更好的阴茎了。${subSlave.slaveName}一直是个好 ${girl2}，`);
 			if ((subSlave.mpreg === 1 && canDoAnal(subSlave) && subSlave.anus > 0) || (subSlave.mpreg === 0 && canDoVaginal(subSlave) && subSlave.vagina > 0)) {
 				if (V.PC.belly >= 5000) {
-					t.push(`so you take ${him2}`);
+					t.push(`所以你接受${him2}`);
 					if (subSlave.belly >= 300000) {
 						t.push(`越过${his2}自己的${subBelly}肚子。这种不适并不会困扰${him2}，因为这意味着${he2}能享受你自己隆起的腹部摩擦${his2}后腰的感觉`);
 					} else {
@@ -248,7 +248,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 					}
 					t.push(`你让${him}感受到你刚刚让${subSlave.slaveName}感受到的。`);
 				} else {
-					t.push(`${He} can't form`);
+					t.push(`${He} 无法形成`);
 					if (!hasAnyArms(eventSlave)) {
 						t.push(`话语，而且没有手，所以${him}要花很长、令人沮丧的时间来传达${he}想要`);
 					} else {
@@ -292,19 +292,19 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 			}
 			t.push(`你把 ${him} 按倒在桌上，揉`);
 			if (V.PC.dick !== 0) {
-				t.push(`your hard dick`);
+				t.push(`你的坚硬阴茎`);
 			} else {
-				t.push(`a squirt dildo`);
+				t.push(`一个喷射型 dildo`);
 			}
 			if (eventSlave.mpreg === 1) {
 				if (canDoAnal(eventSlave)) {
-					t.push(`around ${his} asspussy,`);
+					t.push(`围绕着${his}的屁股,`);
 				} else {
-					t.push(`between ${his} buttocks,`);
+					t.push(`在${his}的臀部之间,`);
 				}
 			} else {
 				if (canDoVaginal(eventSlave)) {
-					t.push(`along ${his} pussylips,`);
+					t.push(`沿着${his}的阴唇,`);
 				} else {
 					t.push(`贴着${his}大腿内侧，`);
 				}
@@ -312,11 +312,11 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 			t.push(`并问 ${he} 是否想让你让 ${him} 怀孕。${He} 几乎贴在 ${himself} 身边，因这种挑逗而颤抖，但还没等 ${he} 回答，`);
 			if (eventSlave.mpreg === 1) {
 				if (canDoAnal(eventSlave) && eventSlave.anus > 0) {
-					t.push(`you slide`);
+					t.push(`你滑动`);
 					if (V.PC.dick === 0) {
 						t.push(`a strap-on`);
 					} else {
-						t.push(`your cock`);
+						t.push(`你的阴茎`);
 					}
 					t.push(`插进 ${his} 的后庭，猛干 ${him}，让 ${him} 乞求接下来的欢愉。`);
 					if (V.PC.dick !== 0) {
@@ -326,7 +326,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 					}
 					t.push(`你告诉 ${him}，怀孕是对非常优秀的奴隶的非常特别的奖赏，你也许有一天会给 ${him}——但 ${he} 还不配得到它。说完，你从 ${his} 的屁股里滑出来，并往 ${his} 的背上涂抹着`);
 					if (V.PC.dick !== 0) {
-						t.push(`your cum.`);
+						t.push(`你的精液。`);
 					} else {
 						t.push(`从 dildo 喷出几滴液体。`);
 					}
@@ -336,11 +336,11 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 				}
 			} else {
 				if (canDoVaginal(eventSlave) && eventSlave.vagina > 0) {
-					t.push(`you slide`);
+					t.push(`你滑动`);
 					if (V.PC.dick === 0) {
 						t.push(`a strap-on`);
 					} else {
-						t.push(`your cock`);
+						t.push(`你的阴茎`);
 					}
 					t.push(`进入 ${his} 的阴道，给 ${him} 一次让 ${him} 为接下来的事情苦苦哀求的猛烈冲击。`);
 					if (V.PC.dick !== 0) {
@@ -350,7 +350,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 					}
 					t.push(`你告诉${him}，怀孕是对非常优秀的奴隶的一种非常特殊的奖励，也许有一天你会把它给予${him}——但那${he}还配不上。说完，你滑出${his}的阴道，用颜料在颤抖的奴隶腹部涂抹`);
 					if (V.PC.dick !== 0) {
-						t.push(`your cum.`);
+						t.push(`你的精液。`);
 					} else {
 						t.push(`从 dildo 喷出几滴液体。`);
 					}
@@ -399,13 +399,13 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 				if (eventSlave.belly >= 300000) {
 					t.push(`${his} belly`);
 				} else {
-					t.push(`your pregnancy`);
+					t.push(`你的怀孕`);
 				}
 				t.push(`and`);
 			}
 			if (eventSlave.mpreg === 1) {
 				if (canDoAnal(eventSlave) && eventSlave.anus > 0) {
-					t.push(`slide your`);
+					t.push(`滑动你的`);
 					if (V.PC.dick === 0) {
 						t.push(`strap-on`);
 					} else {
@@ -429,7 +429,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 				}
 			} else {
 				if (canDoVaginal(eventSlave) && eventSlave.vagina > 0) {
-					t.push(`slide your`);
+					t.push(`滑动你的`);
 					if (V.PC.dick === 0) {
 						t.push(`strap-on`);
 					} else {
@@ -477,7 +477,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 						t.push(`${He}是哑巴，所以${he}用手势向怀孕的${kink2}传达${his}的爱慕之情。`);
 					}
 				} else {
-					t.push(`${He} can't form`);
+					t.push(`${He} 无法形成`);
 					if (!hasAnyArms(eventSlave)) {
 						t.push(`无法言语且没有手，因此 ${him} 要花上漫长而令人沮丧的时间才能表达出 ${he} 对怀孕着迷。`);
 					} else {
@@ -505,21 +505,21 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 			if (V.PC.belly >= 120000) {
 				t.push(`用双手捧着巨大的孕肚`);
 			} else if (V.PC.belly >= 100000) {
-				t.push(`massive baby bump`);
+				t.push(`巨大的孕肚`);
 			} else if (V.PC.belly >= 60000) {
-				t.push(`giant baby bump`);
+				t.push(`巨大的孕肚`);
 			} else if (V.PC.belly >= 15000) {
-				t.push(`huge baby bump`);
+				t.push(`非常大的孕肚`);
 			} else if (V.PC.belly >= 10000) {
-				t.push(`big baby bump`);
+				t.push(`较大的孕肚`);
 			} else if (V.PC.belly >= 5000) {
-				t.push(`baby bump`);
+				t.push(`孕肚`);
 			}
 			t.push(`在告知${him}之前`);
 			if (V.PC.pregType > 1) {
 				t.push(`they've`);
 			} else {
-				t.push(`your child's`);
+				t.push(`你孩子的`);
 			}
 			t.push(`最近一直这么活跃。你继续抚摸自己的孕肚，看着 ${his} 的脸越来越红，直到 ${he} 组织出回应：`);
 			if (!hasAnyArms(eventSlave) && !canTalk(eventSlave)) {
@@ -558,7 +558,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 				if (V.PC.vagina === 0) {
 					t.push(`你把${him}拉到沙发上，开始给${him}打飞机，并问${he}是否想让一个女孩怀孕。${He}几乎无法控制${himself}自己了，因这挑逗而颤抖，但在${he}能回答之前，你告诉${him}你的小穴还没被用过，而且你打算暂时保持这样。第一次插入你是对唯一最优秀奴隶的非常特别的奖励，而${he}还不配得到……但你挑逗地吊着未来可能的希望。说完，你加快速度，直到${he}把精液喷到${his}自己的肚子上。`);
 				} else {
-					t.push(`You push ${him} 到沙发上，将自己与 ${his} throbbing erection, and ask if ${he} wants to impregnate a girl. ${He}'s almost beside ${himself}, shuddering at the titillation, but before ${he} can answer, you tell ${him} that getting to use ${his} 鸡巴是对非常优秀的奴隶的特别奖励，你可能会把它给 ${him} one day — but that ${he} doesn't deserve it yet. With that, you tease the tip of ${his} penis with your pussy; a clear mistake, as this sets ${him} over the edge. ${He} 只能无言地喘息，因为刚刚不小心射在了 ${his} ${getWrittenTitle(eventSlave)}, something you take full advantage of. You clearly inform ${him} that you were fertile. <span style="italic">Were.</span> 你继续挑逗这位正处于萌芽期的怀孕癖好者，描述你身怀六甲会多么辛苦，以及如何 ${he} 最好打算承担责任。 ${He} 忍受不住，又喷出一股精液，这次喷到了 ${himself};`);
+					t.push(`你将 ${him} 推到沙发上，将自己与 ${his} 淫荡勃起的阴茎靠在一起，并问 ${he} 是否想让一个女孩怀孕。${He} 几乎就在 ${himself} 身边，因刺激而颤抖，但就在 ${he} 回答之前，你告诉 ${him} ，使用 ${his} 的阴茎是对非常优秀的奴隶的特别奖励，你可能会把它给 ${him} 有一天 — 但 ${he} 还不配。说完，你用你的阴道挑逗 ${his} 阴茎的尖端；这是一个明显的错误，因为这使 ${him} 达到了高潮。${He} 只能无言地喘息，因为刚刚不小心射在了 ${his} ${getWrittenTitle(eventSlave)}，这是你充分利用的机会。你清楚地告诉 ${him} 你当时是处于受孕期的。<span style="italic">Were.</span> 你继续挑逗这位正处于萌芽期的怀孕癖好者，描述你身怀六甲会多么辛苦，以及如何 ${he} 最好打算承担责任。${He} 忍受不了，又喷出一股精液，这次喷到了 ${himself};`);
 					if (canGetPregnant(V.PC)) {
 						tryKnockMeUp(V.PC, 20, 0, eventSlave);
 						t.push(`你不会再拿${him}冒险了。`);
@@ -612,11 +612,11 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 				}
 				t.push(`沉甸甸的孕腹之下，${his}的阴茎深深插在你饥渴的蜜穴里。你抛开所有铺垫，又长又狠地骑乘${him}，直到${he}精疲力竭、你的性欲也稍稍减退。等你终于把${him}从你的欲望中放开时，${he}几乎站不起来`);
 				if (hasBothLegs(eventSlave)) {
-					t.push(`to ${his} feet`);
+					t.push(`到${his}脚边`);
 				} else {
 					t.push(`up`);
 				}
-				t.push(`you may have ridden ${him} <span class="health dec">a little too hard.</span> 你提醒 ${him} that ${he} was saying something; in response,`);
+				t.push(`你可能骑 ${him} <span class="health dec"> 太猛了。</span> 你提醒 ${him} 那 ${he} 在说什么；作为回应，`);
 				if (!canTalk(eventSlave)) {
 					t.push(`${he}用手势比划出一个怀孕的肚子，你的孕肚，并用动作表示${he}在${him}上面时有多么享受。`);
 				} else {
@@ -650,7 +650,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 				eventSlave.trust += 4;
 				seX(eventSlave, "penetrative", V.PC, "vaginal");
 			} else {
-				t.push(`你命令 ${him} 躺到沙发上，这是一道命令 ${he} follows dutifully. You correct ${him}; ${he} should be on ${his} back for what's to come. ${He}'s almost beside ${himself}, 一想到怀孕时的性爱便浑身颤抖，但首先，你问 ${him} 被这样一个身怀六甲的女人骑乘的念头是否让 ${him} on. ${He} turns red, but before ${he} 还没来得及想好怎么回答，你已经 ${his} telltale erection lined up with your needy pussy. You force ${him} to frame a response:`);
+				t.push(`你命令 ${him} 躺到沙发上，这是一道 ${he} 必须服从的命令。你纠正 ${him}；${he} 应该在 ${his} 背上，因为接下来会发生的事。${He} 几乎就在 ${himself} 身边，一想到怀孕时的性爱便浑身颤抖，但首先，你问 ${him} 被这样一个身怀六甲的女人骑乘的念头是否让 ${him} 感到兴奋。${He} 脸红了，但还没等 ${he} 想好怎么回答，你就 ${his} 把那明显的勃起对准了你渴望的阴道。你强迫 ${him} 组织出一个回应：`);
 				if (!canTalk(eventSlave)) {
 					t.push(`${he}只得点了点头，然后你便贯穿在${his}的阴茎上。这事无论如何都会发生。`);
 				} else {
@@ -660,7 +660,7 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 				if (hasAnyArms(eventSlave)) {
 					t.push(`手${hasBothArms(eventSlave) ? "s" : ""}抚摸着你的`);
 				} else {
-					t.push(`face nuzzling your`);
+					t.push(`脸蹭着你的`);
 				}
 				if (V.PC.belly >= 100000) {
 					t.push(`massive`);
@@ -687,9 +687,9 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 			let blueballs = false;
 			t.push(`好的奴隶会根据主人的意愿而兴奋，而不是他们自己的愚蠢倾向。你在 ${he}能表达 ${his}对怀孕的兴趣之前叫来 ${eventSlave.slaveName}，和`);
 			if (canDoVaginal(eventSlave) && eventSlave.vagina > 0) {
-				t.push(`gently fuck ${him}`);
+				t.push(`温柔地fuck ${him}`);
 				if (V.PC.dick === 0) {
-					t.push(`with a strap-on`);
+					t.push(`使用 strapon`);
 				}
 				if (eventSlave.mpreg === 1) {
 					t.push(`明确地把性与生育分离开来。`);
@@ -701,9 +701,9 @@ App.Events.REFIPregnancy = class REFIPregnancy extends App.Events.BaseEvent {
 			} else if (canDoAnal(eventSlave) && eventSlave.anus > 0) {
 				t.push(`温柔地 fucking ${his} 的屁股`);
 				if (V.PC.dick === 0) {
-					t.push(`with a strap-on`);
+					t.push(`使用 strapon`);
 				}
-				t.push(`until ${he} orgasms,`);
+				t.push(`直到 ${he} 达到高潮，`);
 				if (eventSlave.mpreg === 1) {
 					t.push(`直到${he}次高潮，明确表明对于${him}来说，繁殖的想法完全不是感到愉悦的必要条件。`);
 					blueballs = (V.PC.dick && canGetPregnant(eventSlave, !fertKnown(eventSlave)));

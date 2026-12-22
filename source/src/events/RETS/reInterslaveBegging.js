@@ -77,26 +77,26 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			if (hasAnyLegs(eventSlave)) {
 				t.push(`（倒不是说${he}不会在${his}真正的`);
 				if (hasBothLegs(eventSlave)) {
-					t.push(`knees, too.)`);
+					t.push(`膝盖，也一样。)`);
 				} else {
-					t.push("knee, too.)");
+					t.push("膝盖，也一样。)");
 				}
 			}
 		} else {
 			t.push(`对${him}而言罕见的乞求语气。`);
 		}
-		t.push(Spoken(eventSlave, `"Pleeease let me fuck ${vaginal ? "you," : "your butt,"}"`));
-		t.push(`${he} whines.`);
+		t.push(Spoken(eventSlave, `"求求你让我 fuck ${vaginal ? "you," : "your butt,"}"`));
+		t.push(`${he} 哭诉。`);
 
 		App.Events.addParagraph(node, t);
 		t = [];
 
-		t.push(Spoken(subSlave, `"I'm tired,"`));
+		t.push(Spoken(subSlave, `"我累了，"`));
 		t.push(`says`);
 		if (eventSlave.voice > subSlave.voice) {
-			t.push(`another, lower,`);
+			t.push(`另一个，更低的，`);
 		} else if (eventSlave.voice < subSlave.voice) {
-			t.push(`another, higher,`);
+			t.push(`另一个，更高的，`);
 		} else {
 			if (subSlave.voice > 2) {
 				t.push(`a high-pitched`);
@@ -106,7 +106,7 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 				t.push(`a harsh`);
 			}
 		}
-		t.push(`voice. It's`);
+		t.push(`声音。是`);
 		t.push(App.UI.DOM.combineNodes(contextualIntro(eventSlave, subSlave, true), `.`));
 		if (subSlave.belly >= 120000 && eventSlave.dick > 3) {
 			if (subSlave.bellyPreg >= 2000) {
@@ -137,7 +137,7 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			if (eventSlave.face > 95) {
 				t.push(`perfect`);
 			} else {
-				t.push(`really very pretty`);
+				t.push(`真的很漂亮`);
 			}
 			t.push(`${SlaveTitle(eventSlave)}向${him2}乞求性爱。`);
 		} else {
@@ -159,7 +159,7 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 		let lewd = false;
 		if (vaginal && subSlave.labia > 0) {
 			t.push(Spoken(eventSlave, `"你虽然有这么漂亮的阴道，不过，"`));
-			t.push(`${he} wheedles.`);
+			t.push(`${he} 乞求。`);
 			t.push(Spoken(eventSlave, `真漂亮。那对嘴唇看起来又软又诱人！`));
 			t.push(`确实如此；${subSlave.slaveName}丰满的花瓣有点充血。`);
 			lewd = true;
@@ -210,9 +210,9 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			}
 			t.push(Spoken(eventSlave, `"我非常想要${!vaginal ? "your ass" : "you"}！"`));
 		} else if (subSlave.muscles > 30) {
-			t.push(Spoken(eventSlave, `"You're so jacked,"`));
+			t.push(Spoken(eventSlave, `"你真是壮得像头牛，"`));
 			t.push(`${he} wheedles.`);
-			t.push(Spoken(eventSlave, `"I just want to`));
+			t.push(Spoken(eventSlave, `"我只想`));
 			if (vaginal) {
 				t.push(Spoken(eventSlave, `感受那些巨大的大腿缠绕住我，当我操弄你时！"`));
 			} else {
@@ -233,25 +233,25 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 
 		t.push(subSlave.slaveName);
 		if (lewd) {
-			t.push(`blushes at the lewd`);
+			t.push(`因露骨而脸红`);
 		} else {
-			t.push(`smiles at the`);
+			t.push(`对……`);
 		}
 		t.push(`奉承，但犹豫片刻后${he2}仍保持${his2}的不情愿。`);
 		if (eventSlave.rules.release.masturbation === 1) {
 			t.push(Spoken(subSlave, `"你为什么不干脆自己撸一管，"`));
-			t.push(`${he2} asks dismissively.`);
+			t.push(`${he2}漠不关心地问道。`);
 			t.push(Spoken(subSlave, `"说真的，你是被允许的。"`));
 		} else {
 			t.push(Spoken(subSlave, `"去找别人吧，"`));
-			t.push(`${he2} asks dismissively.`);
+			t.push(`${he2}漠不关心地问道。`);
 			if (vaginal) {
 				t.push(Spoken(subSlave, `"周围还有很多其他阴道可以让你玩。"`));
 			} else {
 				t.push(Spoken(subSlave, `"我相信你一定能找到其他${girl2}，她不会介意深夜的肛交。"`));
 			}
 		}
-		t.push(`${He2} turns away.`);
+		t.push(`${He2}转过身去。`);
 		App.Events.addParagraph(node, t);
 		t = [];
 		const holeSize = vaginal ? subSlave.vagina : subSlave.anus;
@@ -266,11 +266,11 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 				t.push(Spoken(eventSlave, `"这不一样。我太需要把我的鸡巴插进什么东西里了。求你了。"`));
 			}
 		} else {
-			t.push(Spoken(eventSlave, `"But I want you,"`));
+			t.push(Spoken(eventSlave, `“但我想你，”`));
 			t.push(`${he} 呻吟着，欲火难耐。`);
 			if (eventSlave.dick > 4) {
 				if (holeSize > 2) {
-					t.push(Spoken(eventSlave, `"I'm t-too big,"`));
+					t.push(Spoken(eventSlave, `“我太……太大了，”`));
 					t.push(`${he} 悲伤地补充道，指着 ${his} 巨大的勃起。`);
 					t.push(Spoken(eventSlave, `“其他几个女孩受不了我，我得温柔些。求你了，让我用用你吧。我太想操了。”`));
 				} else {
@@ -288,8 +288,8 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 
 		App.Events.addResponses(node, [
 			new App.Events.Result(`满足可怜奴隶${he}的要求`, giveAsked),
-			new App.Events.Result("Effect a trade", effectTrade),
-			new App.Events.Result("Assert your dominance", assertDominance),
+			new App.Events.Result("进行交易", effectTrade),
+			new App.Events.Result("宣示你的支配地位", assertDominance),
 			new App.Events.Result("废除禁止强奸的规定", rescindRapeRule, "此选项将废除禁止奴隶之间强奸的普遍规则。"),
 		]);
 
@@ -313,9 +313,9 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 				if (subSlave.belly >= 5000) {
 					t.push(`向${his2}两侧分开`);
 					if (subSlave.bellyPreg >= 3000) {
-						t.push(`${subBelly} pregnancy,`);
+						t.push(`${subBelly} 怀孕，`);
 					} else {
-						t.push(`${subBelly} rounded belly,`);
+						t.push(`${subBelly}圆润的肚子，`);
 					}
 				} else {
 					t.push(`spread,`);
@@ -328,7 +328,7 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			App.Events.addParagraph(frag, t);
 			t = [];
 
-			t.push(Spoken(eventSlave, `"Thank you, ${master},"`));
+			t.push(Spoken(eventSlave, `"谢谢，${master}，"`));
 			t.push(`${say}的${eventSlave.slaveName} <span class="hotpink">虔诚地。</span>`);
 			if (!vaginal || subSlave.vaginaLube > 1) {
 				t.push(`${He} 让一团 ${his} 唾液滴落到 ${his} 的龟头上，`);
@@ -346,7 +346,7 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 				t.push(`无言地鼓励 ${him}，而兴奋的 ${SlaveTitle(eventSlave)} 开始更用力地与 ${him2} 交配，发出满足的呻吟。`);
 			} else {
 				t.push(`转向 ${subSlave.slaveName}，把 ${his} 的肉棒顶进 ${SlaveTitle(subSlave)} 的臀部。${subSlave.slaveName} 倒吸一口气，扭动 ${himself2} 调整到更舒服的姿势，然后稍微绷紧 ${his2} 的屁股，让那`);
-				t.push(`${SlaveTitle(subSlave)}的阴茎在 ${his2}的肛门内的人知道 ${he}可以接受。 ${eventSlave.slaveName}这样做，愉快地 thrusting。`);
+				t.push(`${SlaveTitle(subSlave)}的阴茎在 ${his2}的肛门内的人知道 ${he}可以接受。 ${eventSlave.slaveName}这样做，愉快地插入。`);
 			}
 			eventSlave.devotion += 5;
 			if (vaginal) {
@@ -368,7 +368,7 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			const frag = document.createDocumentFragment();
 			t = [];
 
-			t.push(`${subSlave.slaveName} has a perfectly healthy libido; there has to be something ${he2}'d like getting from ${eventSlave.slaveName} in turn. You clear your throat, getting the slaves' attention, and ask ${subSlave.slaveName} if there's anything ${he2}'d like ${eventSlave.slaveName} to do for ${him2} in return for sex. ${eventSlave.slaveName} is so desperate that ${he} makes a suggestion before ${subSlave.slaveName} can open ${his2} mouth. Everyone knows ${subSlave.slaveName}`);
+			t.push(`${subSlave.slaveName} has a perfectly healthy libido; there has to be something ${he2}'d like getting from ${eventSlave.slaveName} in turn. 你清了清嗓子，引起奴隶们的注意，并问 ${subSlave.slaveName} if there's anything ${he2}'d like ${eventSlave.slaveName} 为你做些什么，${him2} in return for sex. ${eventSlave.slaveName} 的绝望程度让 ${he} 在 ${subSlave.slaveName} 能开口之前就提出了一个建议${his2}嘴。每个人都清楚${subSlave.slaveName}`);
 			switch (subSlave.fetish) {
 				case "submissive":
 					t.push(`是一个毫无羞耻的顺从者，喜欢被性交。${eventSlave.slaveName} 必须知道 ${he} 正在被操弄，至少有一点。"${subSlave.slaveName}，" ${he} 喃喃道，`);
@@ -377,7 +377,7 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 				case "cumslut":
 					t.push(`喜欢 ${canTaste(subSlave) ? "the taste of" : "swallowing"} 的精液。`);
 					t.push(Spoken(eventSlave, `“我保证会拔出来，让你直接从我的肉棒里喝我的精液，”`));
-					t.push(`${he} purrs.`);
+					t.push(`${he}轻声细语道。`);
 					seX(subSlave, "oral", eventSlave, "penetrative");
 					break;
 				case "humiliation":
@@ -385,24 +385,24 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 					t.push(Spoken(eventSlave, `"我们下去到宿舍，我会把你的${vaginal ? "pussy" : "butthole"}滑到我阴茎上，就在门口中间，这样每个人都要踩着你跨过，你骑在我 dick 上。"`));
 					break;
 				case "buttslut":
-					t.push(`loves anal.`);
+					t.push(`喜欢肛交。`);
 					if (canDoAnal(subSlave)) {
 						t.push(`${eventSlave.slaveName}`);
 						if (eventSlave.dick > 3) {
 							t.push(`抚摸${himself}几下，展示${his}`);
 							if (eventSlave.dick > 5) {
-								t.push(`monstrous penis.`);
+								t.push(`巨大的阴茎。`);
 							} else {
-								t.push(`big dick.`);
+								t.push(`大阴茎。`);
 							}
 							t.push(Spoken(eventSlave, `"来吧，你不想让这东西插进你屁股里吗？"`));
-							t.push(`${he} asks.`);
+							t.push(`${he}问道。`);
 						} else {
-							t.push(`gestures to ${his} `);
+							t.push(`指向${his}`);
 							if (eventSlave.dick > 1) {
-								t.push(`modest penis.`);
+								t.push(`普通的阴茎。`);
 							} else {
-								t.push(`pathetic penis.`);
+								t.push(`可怜的阴茎。`);
 							}
 							t.push(Spoken(eventSlave, `“我知道它真的很小，”`));
 							t.push(`${he} ${say}s.`);
@@ -417,15 +417,15 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 					break;
 				case "boobs":
 					if (subSlave.lactation) {
-						t.push(`最喜欢 ${his2} 的乳房被深情地吸干。“我会把你榨干的，”${eventSlave.slaveName} 说着，伸出 ${his} 的舌头，下流地表明 ${his} 的意思。${Spoken(eventSlave, `"我会一直吸吮你，直到你高潮。"`)}`);
+						t.push(`最喜欢 ${his2} 的乳房被深情地吸干。"我会把你榨干的，"${eventSlave.slaveName} 说着，伸出 ${his} 的舌头，下流地表明 ${his} 的意思。${Spoken(eventSlave, `"我会一直吸吮你，直到你高潮。"`)}`);
 					} else {
-						t.push(`忍不住想要 pamper ${his2}的乳房。${Spoken(eventSlave, `"我会给你做个乳房按摩，"`)} ${say}s ${eventSlave.slaveName}, and puts up ${his} ${hasBothArms(eventSlave) ? "arms" : "arm"}, flexing ${his} fingers lewdly. "A really good one. I'll be thorough!"`);
+						t.push(`忍不住想要宠爱${his2}的乳房。${Spoken(eventSlave, `"我会给你做个乳房按摩，"`)} ${say}s ${eventSlave.slaveName}, 并举起 ${his} ${hasBothArms(eventSlave) ? "arms" : "arm"}, 淫秽地摆弄着 ${his}手指。"一个非常好的。我会很彻底的！"`);
 					}
 					break;
 				case "pregnancy":
 					t.push(`喜欢被授精，`);
 					if (subSlave.pregKnown === 1) {
-						t.push(`even though ${he2}'s already pregnant. ${Spoken(eventSlave, `"来吧，你明知道你想要我的精液，"`)} ${say}s ${eventSlave.slaveName}, 漫不经心地摆弄着积聚在 ${his} tip.`);
+						t.push(`尽管 ${he2}'已经怀孕了。 ${Spoken(eventSlave, `"来吧，你明知道你想要我的精液，"`)} ${say}s ${eventSlave.slaveName}, 漫不经心地摆弄着积聚在 ${his}小贴士。`);
 						if (vaginal) {
 							t.push(Spoken(eventSlave, `"我会尽我所能把精液射进你的子宫里。我甚至可能会让你怀上两次孩子，我会如此猛烈地射精。"`));
 						} else {
@@ -437,15 +437,15 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 					} else {
 						t.push(`无论${he2}是否真的能怀孕`);
 						if (vaginal) {
-							t.push(`right this second.`);
+							t.push(`马上。`);
 						} else {
 							t.push(`in ${his2} 肛门。`);
 						}
-						t.push(`${Spoken(eventSlave, `"来吧，你明知道你想要我的精液，"`)} ${say}s ${eventSlave.slaveName}, 漫不经心地摆弄着积聚在 ${his} tip. "I'll fill you up."`);
+						t.push(`${Spoken(eventSlave, `"来吧，你明知道你想要我的精液，"`)} ${say}s ${eventSlave.slaveName}, 漫不经心地摆弄着积聚在 ${his}小贴士。"我会让你充满。"`);
 					}
 					break;
 				case "dom":
-					t.push(`prefers to be on top. ${Spoken(eventSlave, `"当然，你也可以和我发生关系，"`)} ${eventSlave.slaveName} hurries to add.`);
+					t.push(`更喜欢在上边。 ${Spoken(eventSlave, `"当然，你也可以和我发生关系，"`)} ${eventSlave.slaveName}急忙补充道。`);
 					if (canDoVaginal(eventSlave)) {
 						t.push(`${He} 伸手向下分开 ${his}`);
 						if (subSlave.labia > 0) {
@@ -457,13 +457,13 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 					} else {
 						t.push(`${He} 直接跪倒在 ${his} 膝前，用 ${his} 双手把 ${his} 的嘴唇尽量往两边扒开。“你……可以……操……我的嘴，”${he} 艰难地挤出声音。`);
 					}
-					t.push(Spoken(eventSlave, `"You can go first! ${canAchieveErection(subSlave) ? "Get your cock out" : "Grab a strap-on"}, let's trade holes!"`));
+					t.push(Spoken(eventSlave, `"你可以先来！${canAchieveErection(subSlave) ? "Get your cock out" : "Grab a strap-on"}，让我们交换洞穴！"`));
 					break;
 				case "sadist":
-					t.push(`是个性虐狂。${eventSlave.slaveName} 紧张地咽了口唾沫，明显在权衡 ${he} 是否愿意献上 ${he} 需要献上的东西，随后便狠下了心。${Spoken(eventSlave, `"You can hurt me,"`)} ${he} says in a small voice.`);
+					t.push(`是个性虐狂。${eventSlave.slaveName} 紧张地咽了口唾沫，明显在权衡 ${he} 是否愿意献上 ${he} 需要献上的东西，随后便狠下了心。${Spoken(eventSlave, `"你可以伤害我，"`)} ${he}小声说道。`);
 					break;
 				case "masochist":
-					t.push(`是个喜欢疼痛的贱人。"我会伤害你，" ${eventSlave.slaveName} 不确定地说。看到这被很好地接受，${he} 继续深入。${Spoken(eventSlave, `"我会强奸你。来吧，我会狠狠地把你压得动都动不了，直到你分不清是乳房还是你的${vaginal ? "cunt" : "butthole"}."`)}`);
+					t.push(`是个喜欢疼痛的贱人。"我会伤害你，" ${eventSlave.slaveName} 不确定地说。看到这被很好地接受，${he} 继续深入。${Spoken(eventSlave,`"我会强奸你。来吧，我会狠狠地把你压得动都动不了，直到你分不清是乳房还是你的${vaginal ? "cunt" : "butthole"}."`)}`);
 					break;
 				default:
 					t.push(`在床上挺中规中矩的。“来吧，”${eventSlave.slaveName} 安慰道。${Spoken(eventSlave, `"你会比我射得更多，我保证。首先我会${subSlave.dick > 0 ? "blow you" : "eat you out"}. Then we'll make love.`)}`);
@@ -477,57 +477,57 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			App.Events.addParagraph(frag, t);
 			t = [];
 
-			t.push(`${subSlave.slaveName} is a seasoned sex slave but that doesn't stop ${him2} 因如此直白的提议而有点脸红。 "Okay," ${he2} says, biting ${his2}`);
+			t.push(`${subSlave.slaveName}虽然是一名经验丰富的性奴，但这并没有阻止 ${him2} 因如此直白的提议而有点脸红。 "Okay," ${he2} says, biting ${his2}`);
 			if (eventSlave.lips > 40) {
-				t.push(`absurdly generous`);
+				t.push(`荒谬地慷慨`);
 			} else if (eventSlave.lips > 10) {
 				t.push(`full`);
 			} else {
 				t.push(`thin`);
 			}
-			t.push(`lower lip cutely.`);
+			t.push(`可爱地撅起下唇。`);
 			t.push(Spoken(subSlave, `"其实我本来就打算答应的，但它'能有像你这样的人这样向我索求，感觉真好。我'm sorry I made you beg."`));
-			t.push(Spoken(eventSlave, `"Don't care!"`));
-			t.push(`says ${eventSlave.slaveName} exultantly, and grabs ${his} conquest, planting a lusty kiss on ${subSlave.slaveName}'s giggling mouth and`);
+			t.push(Spoken(eventSlave, `"不关心！"`));
+			t.push(`${eventSlave.slaveName}得意洋洋地说，抓住${his}这个战利品，在${subSlave.slaveName}咯咯笑着的嘴上印下一个充满欲火的吻，并`);
 			if (vaginal) {
-				t.push(`rubbing ${his} erection against ${subSlave.slaveName}'s`);
+				t.push(`用 ${his} 的 erection 摩擦 ${subSlave.slaveName} 的`);
 				if (subSlave.labia > 0) {
 					t.push(`puffy`);
 				}
 				t.push(`pussylips.`);
 			} else {
-				t.push(`reaching around ${subSlave.slaveName} to start teasing ${his2} 混蛋。`);
+				t.push(`绕到背后 ${subSlave.slaveName}开始调情${his2} 混蛋。`);
 			}
 			t.push(Spoken(eventSlave, `"无所谓，只要我能操你的 ${vaginal ? "hot cunt" : "beautiful ass"}!"`));
-			t.push(`你在这里的工作已经完成了，一旦 ${he}'s done blowing ${his} load inside ${subSlave.slaveName}${!vaginal ? "'s anus" : ""},`);
+			t.push(`你在这里的工作已经完成了，一旦 ${he}'s done blowing ${his} 加载到内部 ${subSlave.slaveName}${!vaginal ? "'s anus" : ""},`);
 			t.push(`${eventSlave.slaveName} should remember to be <span class="mediumaquamarine">grateful</span> 感谢你提醒我如何勾引`);
 			switch (subSlave.fetish) {
 				case "submissive":
-					t.push(`coquettish subs.`);
+					t.push(`娇羞的 subs。`);
 					break;
 				case "cumslut":
-					t.push(`tired cumsluts.`);
+					t.push(`疲惫的 cumsluts。`);
 					break;
 				case "humiliation":
-					t.push(`reluctant exhibitionists.`);
+					t.push(`不情愿的 exhibitionists。`);
 					break;
 				case "buttslut":
-					t.push(`tired anal whores.`);
+					t.push(`疲惫的 anal whores。`);
 					break;
 				case "boobs":
-					t.push(`coquettish mammary sluts.`);
+					t.push(`娇羞的 mammary sluts。`);
 					break;
 				case "pregnancy":
-					t.push(`reluctant pregsluts.`);
+					t.push(`不情愿的 pregsluts。`);
 					break;
 				case "dom":
-					t.push(`tired doms.`);
+					t.push(`疲惫的 doms。`);
 					break;
 				case "sadist":
-					t.push(`tired sadists.`);
+					t.push(`疲惫的施虐者。`);
 					break;
 				case "masochist":
-					t.push(`silly masochists.`);
+					t.push(`愚蠢的受虐者。`);
 					break;
 				default:
 					t.push(`vanilla`);
@@ -554,82 +554,82 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			t = [];
 
 			const domBelly = bellyAdjective(eventSlave);
-			t.push(`You brush past ${eventSlave.slaveName} without a word. ${Spoken(eventSlave, `"Um, ${master},"`)} ${he} 开始向你打招呼，随即忘了自己在打招呼，因为 ${he} sees what you're doing. You stride forward, grab ${subSlave.slaveName} by ${his2}`);
+			t.push(`你一言不发地从${eventSlave.slaveName}身边擦过。${Spoken(eventSlave, `"Um, ${master},"`)} ${he} 开始向你打招呼，随即忘了自己在打招呼，因为 ${he} 看到了你在做什么。你大步向前，抓住 ${subSlave.slaveName} 的 ${his2}`);
 			if (subSlave.hips > 2) {
-				t.push(`door-jamming hips`);
+				t.push(`卡门的臀部`);
 			} else if (subSlave.belly >= 100000) {
-				t.push(`expansive middle`);
+				t.push(`宽广的腰部`);
 			} else if (subSlave.butt > 12) {
-				t.push(`gloriously immense ass`);
+				t.push(`荣耀无比的巨臀`);
 			} else if (subSlave.hips > 1) {
-				t.push(`gloriously broad hips`);
+				t.push(`荣耀无比的宽臀`);
 			} else if (subSlave.butt > 8) {
-				t.push(`monstrous ass`);
+				t.push(`怪物般的臀部`);
 			} else if (subSlave.hips > 0) {
-				t.push(`womanly hips`);
+				t.push(`女性般的臀部`);
 			} else if (subSlave.bellyPreg >= 5000) {
-				t.push(`gravid middle`);
+				t.push(`怀孕的中段`);
 			} else if (subSlave.belly >= 5000) {
-				t.push(`rounded middle`);
+				t.push(`圆润的腹部`);
 			} else if (subSlave.weight > 95) {
-				t.push(`fat middle`);
+				t.push(`肥胖的中段`);
 			} else if (subSlave.butt > 5) {
-				t.push(`huge ass`);
+				t.push(`巨大的屁股`);
 			} else if (subSlave.weight > 30) {
-				t.push(`chubby middle`);
+				t.push(`微胖的中段`);
 			} else if (subSlave.weight > 10) {
-				t.push(`plush middle`);
+				t.push(`丰满的中段`);
 			} else {
 				t.push(`hips`);
 			}
-			t.push(`and set ${him2} on the nearest convenient waist-high object. Then you`);
+			t.push(`并把${him2}放到附近最方便的齐腰高物体上。然后你`);
 			if (vaginal) {
-				t.push(`pound ${his2} 小穴。`);
+				t.push(`磅 ${his2} 小穴。`);
 			} else {
 				t.push(`fuck ${his2} 臀部。`);
 			}
 			App.Events.addParagraph(frag, t);
 			t = [];
 
-			t.push(`可怜的 ${eventSlave.slaveName} can do nothing but stand there and watch. You haven'…没有打发${him}走，所以${he}'被迫无奈地旁观，而你正做的正是 ${he} so desperately wants to do. You can'看不到${his}的脸，但你不't have to. ${subSlave.slaveName}`);
+			t.push(`可怜的 ${eventSlave.slaveName} 除了站在那里看着什么都做不了。你没有打发${him}走，所以${he}'被迫无奈地旁观，而你正做的正是 ${he} 非常想做的事情。你无法看到${his}的脸，但你不需要。 ${subSlave.slaveName}`);
 			if (vaginal) {
 				if (subSlave.vagina === 1) {
-					t.push(`has a tight pussy, and`);
+					t.push(`有紧致的阴道，且`);
 				} else if (subSlave.vagina === 2) {
-					t.push(`isn't tight, but`);
+					t.push(`不紧致，但`);
 				} else {
-					t.push(`has a loose pussy, but`);
+					t.push(`有松弛的阴道，但`);
 				}
 			} else {
 				if (subSlave.anus === 1) {
-					t.push(`has a tight little ass, and`);
+					t.push(`有一个紧致的小屁股，而且`);
 				} else if (subSlave.anus === 2) {
-					t.push(`is no anal virgin, but`);
+					t.push(`不是处女，但`);
 				} else {
-					t.push(`has a very experienced asshole, but`);
+					t.push(`有一个经验非常丰富的屁眼，但`);
 				}
 			}
 			if (V.PC.dick) {
-				t.push(`you have a big dick`);
+				t.push(`你有大阴茎`);
 			} else {
-				t.push(`you use a formidable strap-on`);
+				t.push(`你使用一个强大的假阴茎`);
 			}
-			t.push(`and are ramming it into ${subSlave.slaveName}'s fuckhole industriously. ${He2} 呻吟扭动着，乖巧地当个性奴隶，用你的`);
+			t.push(`并用力地往 ${subSlave.slaveName}'的肛门里插。 ${He2} 呻吟扭动着，乖巧地当个性奴隶，用你的`);
 			if (V.PC.dick) {
-				t.push(`hard shaft`);
+				t.push(`坚硬的阴茎`);
 			} else {
 				t.push(`instrument`);
 			}
-			t.push(`sliding in and out of ${him2}, in and out of ${him2}. You plunder ${him2} 毫无节制地弯下身，强势地亲吻 ${him2} panting mouth while you fuck ${him2}, 然后再次直起身，抓揉捏弄 ${his2}`);
+			t.push(`滑进滑出 ${him2}，进进出出 ${him2}. 你掠夺 ${him2} 毫无节制地弯下身，强势地亲吻 ${him2}喘息的嘴，同时你 fucks ${him2}, 然后再次直起身，抓揉捏弄 ${his2}`);
 			if (subSlave.boobsImplant / subSlave.boobs >= 0.60) {
-				t.push(`fake tits`);
+				t.push(`假乳房`);
 			} else {
 				if (subSlave.boobShape !== "normal") {
 					t.push(`${subSlave.boobShape}`);
 				}
 				t.push(`boobs`);
 			}
-			t.push(`with both hands.`);
+			t.push(`用双手。`);
 			if (V.PC.dick) {
 				t.push(`完事后，你深深地挺入，猛烈地 ${his2}`);
 				if (vaginal) {
@@ -637,41 +637,41 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 				} else {
 					t.push(`bowels`);
 				}
-				t.push(`with a hot torrent of your`);
+				t.push(`用你炽热的洪流`);
 				if (V.PC.balls >= 30) {
-					t.push(`semen until ${his2} 小腹开始因你的射入而明显鼓起。`);
+					t.push(`精液直到 ${his2} 小腹开始因你的射入而明显鼓起。`);
 				} else if (V.PC.balls >= 14) {
-					t.push(`semen, thoroughly filling ${him2} with your massive load.`);
+					t.push(`精液，用你巨大的量将${him2}彻底灌满。`);
 				} else {
 					t.push(`semen.`);
 				}
 			} else {
 				t.push(`终于你高潮了，用力将自己顶向假阳具束带，把它尽可能深地顶进你的玩物体内，并在高潮的颤栗中将它保持在那里。`);
 			}
-			t.push(`然后你抽出来，把 <span class="hotpink">dominated,</span> sweaty, fucked-out${V.PC.dick ? ", cum-dripping" : ""} ${subSlave.slaveName} towards the showers, giving ${him2} a swat on the butt when ${he2}'s slow to get moving. Then you turn to ${eventSlave.slaveName}.`);
+			t.push(`然后你抽出来，把 <span class="hotpink">dominated,</span> 湿透的，被fuck到不行的${V.PC.dick ? ", cum-dripping" : ""} ${subSlave.slaveName}朝淋浴间走去，给予 ${him2}当...动作缓慢时，给个屁股拍${he2}'s动作缓慢。然后你转身面对 ${eventSlave.slaveName}.`);
 			App.Events.addParagraph(frag, t);
 			t = [];
 
-			t.push(`${He}'s 痛苦地兴奋起来，当然。 ${He} just got to watch a`);
+			t.push(`${He}'s 痛苦地兴奋起来，当然。 ${He}刚刚就得看着`);
 			if (V.PC.title) {
-				t.push(`handsome guy fuck a`);
+				t.push(`英俊的家伙fuck一个`);
 			} else {
-				t.push(`hot ${girlP} fuck another`);
+				t.push(`炽热的${girlP}fuck另一个`);
 			}
 			if (!vaginal) {
-				t.push(`hot ${girl2}'s ass,`);
+				t.push(`炽热的${girl2}的屁股，`);
 			} else {
-				t.push(`hot ${girl2},`);
+				t.push(`热 ${girl2},`);
 			}
-			t.push(`right in front of ${him}. 而这还是在已经严重憋得难受的情况下。 ${Spoken(eventSlave, `"${capFirstChar(master)},"`)} ${he} ${say}s unspecifically. ${He} 知道你当着这些人的面做了那件事： ${him} for ${his} benefit, at least partly, and ${he} 即使是这样，也不知道该如何理解或回应： ${he} were in possession of ${his} faculties. Which ${he} isn't. All ${his} blood is very obviously located in`);
+			t.push(`就在${him}面前。而这还是在已经严重憋得难受的情况下。 ${Spoken(eventSlave, `"${capFirstChar(master)},"`)} ${he} ${say}s 不具体地。 ${He} 知道你当着这些人的面做了那件事： ${him} for ${his} 受益，至少部分地，和 ${he} 即使是这样，也不知道该如何理解或回应： ${he} 拥有 ${his} 专业。哪个 ${he} isn't. All ${his} blood is very obviously located in`);
 			if (eventSlave.vagina > -1) {
-				t.push(`${his} lovely futanari hard-on.`);
+				t.push(`${his} 可爱的跨性别者坚硬的阴茎。`);
 			} else {
-				t.push(`${his} desperately erect penis.`);
+				t.push(`${his} 焦急地勃起的阴茎。`);
 			}
-			t.push(`You point to where ${subSlave.slaveName} just got fucked, and announce that ${eventSlave.slaveName} can get off if ${he} wants, but not by fucking ${subSlave.slaveName}. ${He} gets to come with`);
+			t.push(`你指着${subSlave.slaveName}刚被操过的地方，宣布${eventSlave.slaveName}可以在${he}想要的时候高潮，但不能靠操${subSlave.slaveName}。${He}可以一起高潮`);
 			if (V.PC.dick) {
-				t.push(`your cock`);
+				t.push(`你的阴茎`);
 			} else {
 				t.push(`a strap-on`);
 			}
@@ -683,22 +683,22 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			App.Events.addParagraph(frag, t);
 			t = [];
 
-			t.push(`${eventSlave.slaveName} 对你的性欲很熟悉，但即便如此, ${he}'s impressed. ${He}'也迫切需要缓解，而到了这个地步，${he}'欲火中烧到任何性爱都显得诱人，即便那不是那种性爱 ${he} was originally planning. So ${he} hops up eagerly enough and opens ${hasBothLegs(eventSlave) ? `${his} legs` : `${himself}`} for you, ${his} erect member`);
+			t.push(`${eventSlave.slaveName} 对你的性欲很熟悉，但即便如此，${he} 也感到印象深刻。${He} 也迫切需要缓解，而到了这个地步，${he} 欲火中烧到任何性爱都显得诱人，即便那不是那种性爱 ${he} 最初计划的。因此，${he} 兴奋地跳起来，打开了 ${hasBothLegs(eventSlave) ? `${his} legs` : `${himself}`} for you, ${his}建立成员`);
 			if (eventSlave.belly >= 10000) {
-				t.push(`uncomfortably trapped by ${his}`);
+				t.push(`被 ${his} 不舒服地困住`);
 				if (eventSlave.bellyPreg >= 8000) {
 					t.push(`${domBelly} pregnancy`);
 				} else {
 					t.push(`${domBelly} belly`);
 				}
 			} else {
-				t.push(`sticking out forgotten`);
+				t.push(`伸出来被遗忘的`);
 			}
 			t.push(`as ${he}`);
 			if (canDoVaginal(eventSlave) && eventSlave.vagina > 0) {
-				t.push(`spreads ${his} 小穴。`);
+				t.push(`张开 ${his} 的小穴。`);
 			} else {
-				t.push(`offers you ${his} 混蛋。`);
+				t.push(`向你提供 ${his} 的混蛋。`);
 			}
 			t.push(`你操它，比操得还要粗暴 ${subSlave.slaveName}'s`);
 			if (vaginal) {
@@ -706,8 +706,8 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			} else {
 				t.push(`anus,`);
 			}
-			t.push(`and since you've 刚刚高潮过不久，它'过一会儿你才会再次高潮。 ${eventSlave.slaveName} cums long before you, spattering ${himself} messily, moaning ${Spoken(eventSlave, `"Oh, ${master}, yes, oh fuck yes, my ${canDoVaginal(eventSlave) ? "pussy, my fucking pussy" : "ass, my fucking asshole"}"`)}`);
-			t.push(`so <span class="hotpink">whorishly</span> that there's no indication ${he} 甚至从未考虑过要操任何人。`);
+			t.push(`而且因为你刚刚高潮过不久，它会让你过一会儿才会再次高潮。${eventSlave.slaveName} 在你之前很久就射了，肮脏地溅满 ${himself}，发出 ${Spoken(eventSlave,  的呻吟`"Oh, ${master}, yes, oh fuck yes, my ${canDoVaginal(eventSlave) ? "pussy, my fucking pussy" : "ass, my fucking asshole"}"`)}`);
+			t.push(`所以 <span class="hotpink">whorishly</span>，以至于没有任何迹象${he} 甚至从未考虑过要操任何人。`);
 			eventSlave.devotion += 3;
 			if (canDoVaginal(eventSlave) && eventSlave.vagina > 0) {
 				seX(eventSlave, "vaginal", V.PC, "penetrative");
@@ -743,90 +743,90 @@ App.Events.RETSInterslaveBegging = class RETSInterslaveBegging extends App.Event
 			t = [];
 
 			V.universalRulesConsent = 0;
-			const {HisA, heA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+			const {HisA, heA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
-			t.push(`你清了清嗓子以引起奴隶们的注意，并口头命令 ${V.assistant.name} 撤销顶层公寓禁止奴隶之间强奸的规定。 ${HisA} avatar 出现在附近，确认了规则变更。`);
+			t.push(`你清了清嗓子以引起奴隶们的注意，并口头命令 ${V.assistant.name} 撤销顶层公寓禁止奴隶之间强奸的规定。 ${HisA}avatar 出现在附近，确认了规则变更。`);
 			if (V.assistant.personality > 0) {
-				t.push(`"Done," ${heA} says. "我批准了。像 ${eventSlave.slaveName} 这样的可怜 ${girl} 应该能得到自己需要的东西。"`);
+				t.push(`"完成了，" ${heA}说。"我批准了。像 ${eventSlave.slaveName} 这样的可怜 ${girl} 应该能得到自己需要的东西。"`);
 			} else {
-				t.push(`"Done," ${heA} says.`);
+				t.push(`“完成了，”${heA} 说。`);
 			}
 			App.Events.addParagraph(frag, t);
 			t = [];
 
 			t.push(`你没有对你面前的两名奴隶下达明确的命令，但她们完全明白了你的意思。 ${subSlave.slaveName} pales;`);
 			if (subSlave.fetishKnown && subSlave.fetish === Fetish.SUBMISSIVE) {
-				t.push(`${he2} 喜欢被操，但有人被命令去强奸 ${him2} is a bit much.`);
+				t.push(`${he2} 喜欢被操，但有人被命令去强奸 ${him2} 是有点过分了。`);
 			} else if (subSlave.fetishKnown && subSlave.fetish === "masochist") {
-				t.push(`${he2} 喜欢被伤害，但把调情的互动瞬间转变成一种情境，其中 ${he2} has no control at all kills ${his2} mood.`);
+				t.push(`${he2} 喜欢被伤害，但把调情的互动瞬间转变成一种情境，其中 ${he2} 完全没有控制权，这会毁掉 ${his2} 的心情。`);
 			} else {
-				t.push(`${he2} wasn'对性行为非常抗拒，但被强迫打开时，无法避免被强奸't ${his2} idea of a good time.`);
+				t.push(`${he2} 并不是对性行为非常抗拒，但被强迫打开时，无法避免被强奸，这并不是 ${his2} 对美好时光的想法。`);
 			}
-			t.push(`${eventSlave.slaveName}, meanwhile, looks`);
+			t.push(`${eventSlave.slaveName} 同时，看起来`);
 			if (subSlave.fetishKnown && subSlave.fetish === "dom") {
-				t.push(`rather pleased. ${He} likes being on top enough that ${he}'愿意在必要时使用武力。`);
+				t.push(`相当高兴。${He} 喜欢占据上位，因此 ${he} 愿意在必要时使用武力。`);
 			} else if (subSlave.fetishKnown && subSlave.fetish === "sadist") {
-				t.push(`positively predatory. The sadistic bitch actually prefers it this way.`);
+				t.push(`简直就是掠食者。这个施虐的婊子其实更喜欢这样。`);
 			} else {
-				t.push(`rather conflicted. ${He}'s obviously relieved ${he}'会得到纾解，但显然对用武力来得到自己想要的东西有些矛盾的心情 ${he} 欲望。`);
+				t.push(`有些矛盾。${He}'s 显然松了一口气${he}'会得到纾解，但显然对用武力来得到自己想要的东西有些矛盾的心情 ${he} 欲望。`);
 			}
 			App.Events.addParagraph(frag, t);
 			t = [];
 
 			if (eventSlave.fetishKnown && (eventSlave.fetish === "dom" || eventSlave.fetish === "sadist")) {
-				t.push(`${subSlave.slaveName} tries to get down on`);
+				t.push(`${subSlave.slaveName} 尝试跪下`);
 				if (vaginal) {
-					t.push(`the floor and offer ${his2} pussy`);
+					t.push(`伏在地上，献上${his2}的骚逼`);
 				} else {
-					t.push(`${his2} knees and offer ${his2} asspussy`);
+					t.push(`${his2} 膝盖并提供 ${his2} 的肛门`);
 				}
-				t.push(`without resistance, but ${eventSlave.slaveName} 另有打算，狠狠地把那可怜的奴隶推倒在地。 ${subSlave.slaveName}'s`);
+				t.push(`没有抵抗，但${eventSlave.slaveName} 另有打算，狠狠地把那可怜的奴隶推倒在地。 ${subSlave.slaveName}'s`);
 				if (vaginal) {
 					t.push(`屁股啪的一声撞在地板上`);
 				} else {
-					t.push(`knees hit the floor painfully`);
+					t.push(`膝盖重重砸在地上，疼得很`);
 				}
-				t.push(`and ${he2} moans unhappily as ${eventSlave.slaveName} penetrates ${him2}.`);
+				t.push(`并且 ${he2} 不开心地呻吟着，因为 ${eventSlave.slaveName} 正在穿透 ${him2}。`);
 			} else {
-				t.push(`${eventSlave.slaveName} clears ${his} 喉咙里很不舒服，不太确定该怎么办，而且显然不愿意去抓 ${subSlave.slaveName} and rape ${him}. ${subSlave.slaveName} resolves ${his} dilemma for ${him}, and`);
+				t.push(`${eventSlave.slaveName} 清了清 ${his} 喉咙里很不舒服，不太确定该怎么办，而且显然不愿意去抓 ${subSlave.slaveName} 和强奸 ${him}. ${subSlave.slaveName} 解决了 ${his} 的困境，为 ${him}，和`);
 				if (vaginal) {
-					t.push(`gets down on the ground, spreading ${his2} legs`);
+					t.push(`趴到地上，分开${his2}双腿`);
 					if (subSlave.belly >= 5000) {
-						t.push(`to either side of ${his2} ${subBelly}`);
+						t.push(`在 ${his2} 的两侧是 ${subBelly}`);
 						if (subSlave.bellyPreg >= 3000) {
 							t.push("pregnancy");
 						} else {
-							t.push("rounded belly");
+							t.push("圆润的肚子");
 						}
 					}
-					t.push(`and offering ${his2} pussy`);
+					t.push(`并提供 ${his2} 的阴道`);
 				} else {
-					t.push(`gets down on ${his2} knees, arching ${his2} back and presenting ${his2} asspussy`);
+					t.push(`跪在${his2}膝上，弓起${his2}背，献上${his2}的屁股和骚逼`);
 				}
-				t.push(`without resistance. Relieved, ${eventSlave.slaveName} gets`);
+				t.push(`没有抵抗。松了一口气，${eventSlave.slaveName} 得到`);
 				if (vaginal) {
-					t.push(`on top of ${him2}`);
+					t.push(`在 ${him2} 的上方`);
 				} else {
-					t.push(`behind ${him2}`);
+					t.push(`在...后面 ${him2}`);
 				}
-				t.push(`and starts to fuck.`);
+				t.push(`并开始进行性交。`);
 			}
-			t.push(Spoken(eventSlave, `"Thanks, ${master},"`));
-			t.push(`pants ${eventSlave.slaveName} as ${he} humps away.`);
+			t.push(Spoken(eventSlave, `"谢谢， ${master},"`));
+			t.push(`裤子 ${eventSlave.slaveName}，因为 ${he} 正在来回摩擦。`);
 			t.push(Spoken(eventSlave, `"I'm <span class="mediumaquamarine">期待</span>能够随时这样做。"`));
-			t.push(`${subSlave.slaveName} gasps, from`);
+			t.push(`${subSlave.slaveName} 惊呼，来自`);
 			if (vaginal) {
-				t.push(`down under ${eventSlave.slaveName}.`);
+				t.push(`下方的 ${eventSlave.slaveName}。`);
 			} else {
-				t.push(`where ${eventSlave.slaveName} has ${his2} 脸贴着地面摩擦。`);
+				t.push(`在...哪里 ${eventSlave.slaveName} 有 ${his2} 脸贴着地面摩擦。`);
 			}
-			t.push(`显然, ${he2} hadn'意识到这并非't a one-time thing, and is <span class="gold">none too pleased</span> by having to give ${eventSlave.slaveName} ${his2}`);
+			t.push(`显然, ${he2} 没有意识到这并非一次性的事情，而且对不得不给 ${eventSlave.slaveName} ${his2} 感到 <span class="gold">none too pleased</span>`);
 			if (vaginal) {
 				t.push(`pussy`);
 			} else {
 				t.push(`ass`);
 			}
-			t.push(`whenever ${he} wants it.`);
+			t.push(`每当 ${he} 想要时。`);
 			eventSlave.trust += 3;
 			if (vaginal) {
 				subSlave.trust -= 3;

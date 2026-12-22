@@ -37,7 +37,7 @@ App.Mods.SecExp.propagandaEffects = function(focus) {
 		const recruiterActive = V.SecExp.buildings.propHub.recruiterOffice && V.RecruiterID > 0;
 		switch (focus) {
 			case "social engineering":
-				campaign = 'societal engineering';
+				campaign = '社会工程学';
 				modifier = forcedViewing ? V.SecExp.buildings.propHub.upgrades.campaign : 1;
 				if (noRecruiter) {
 					increase += (forcedViewing ? 2 : 1) * modifier;
@@ -46,7 +46,7 @@ App.Mods.SecExp.propagandaEffects = function(focus) {
 				}
 				break;
 			case "recruitment":
-				campaign = 'militia recruitment';
+				campaign = '民兵招募';
 				modifier = forcedViewing ? 0.2 : 0.15;
 				if (noRecruiter) {
 					increase += modifier + (forcedViewing ? 0.1 : 0.05);
@@ -140,7 +140,7 @@ App.Mods.SecExp.commanderEffectiveness = function(passage) {
 	const {
 		HisA,
 		himA,
-	} = getPronouns(V.assistant.personality > 0 ? assistant.pronouns().main : {pronoun: App.Data.Pronouns.Kind.ai}).appendSuffix("一个");
+	} = getPronouns(V.assistant.personality > 0 ? assistant.pronouns().main : {pronoun: App.Data.Pronouns.Kind.ai}).appendSuffix("A");
 	const {hisP} = getPronouns(V.PC).appendSuffix("P");
 
 	let woundChance = 5; // leader has a base chance of 5% to get wounded
@@ -171,7 +171,7 @@ App.Mods.SecExp.commanderEffectiveness = function(passage) {
 					slaveMod += 0.10;
 				} else if (V.PC.career === "child prostitute" && V.PC.visualAge >= V.minimumSlaveAge) {
 					slaveMod += 0.05;
-				} else if (["slaver", "slave overseer", "slave tender"].includes(V.PC.career)) {
+				} else if (["slaver", "奴隶监工", "奴隶照料者"].includes(V.PC.career)) {
 					slaveMod -= 0.10;
 				}
 				if (V.rep <= 2500 && V.rep > 1000) {
@@ -422,7 +422,7 @@ App.Mods.SecExp.commanderEffectiveness = function(passage) {
 					if (oldRep < 10000 && oldAuth < 10000) {
 						r.push(`任何算法都无法替代经验，`);
 						if (V.assistant.power === 0) {
-							r.push(`and as expected,`);
+							r.push(`正如预期的那样，`);
 						} else {
 							r.push(`however,`);
 						}
@@ -435,7 +435,7 @@ App.Mods.SecExp.commanderEffectiveness = function(passage) {
 						}
 					}
 				} else {
-					r.push(`You find`);
+					r.push(`你发现`);
 				}
 				if (V.assistant.power === 0) {
 					r.push(`你的助手在外勤中表现相当糟糕，因为${himA}可用的计算能力有限。`);
@@ -577,7 +577,7 @@ App.Mods.SecExp.commanderEffectiveness = function(passage) {
 				}
 				if (oldRep < 10000 && oldAuth < 10000 || slave.prestige < 1) {
 					if (App.Mods.SecExp.battle.deployedUnits('militia') >= 1) {
-						r.push(`Your volunteers`);
+						r.push(`你的志愿者`);
 						if (App.Mods.SecExp.battle.deployedUnits('slaves') >= 1) {
 							r.push(`however`);
 						}
@@ -598,13 +598,13 @@ App.Mods.SecExp.commanderEffectiveness = function(passage) {
 						}
 						r.push(`对让奴隶担任指挥官并不热心。`);
 					} else if (App.Mods.SecExp.battle.deployedUnits('mercs') >= 1) {
-						r.push(`Your mercenaries`);
+						r.push(`你的雇佣兵`);
 						if (App.Mods.SecExp.battle.deployedUnits('slaves') >= 1) {
 							r.push(`however`);
 						}
 						r.push(`对让奴隶担任指挥官并不热心。`);
 					} else if (V.SF.Toggle && V.SF.Active >= 1 && V.SecExp.war.deploySF) {
-						r.push(`Your soldiers`);
+						r.push(`你的士兵`);
 						if (App.Mods.SecExp.battle.deployedUnits('slaves') >= 1) {
 							r.push(`however`);
 						}
@@ -631,7 +631,7 @@ App.Mods.SecExp.commanderEffectiveness = function(passage) {
 					}
 				} else {
 					if (App.Mods.SecExp.battle.deployedUnits('militia') >= 1) {
-						r.push(`Your volunteers`);
+						r.push(`你的志愿者`);
 						if (App.Mods.SecExp.battle.deployedUnits('slaves') >= 1) {
 							r.push(`however`);
 						}
@@ -652,13 +652,13 @@ App.Mods.SecExp.commanderEffectiveness = function(passage) {
 						}
 						r.push(`对让一个奴隶当指挥官并不热情，但足够信任你，不会质疑你的决定。`);
 					} else if (App.Mods.SecExp.battle.deployedUnits('mercs') >= 1) {
-						r.push(`Your mercenaries`);
+						r.push(`你的雇佣兵`);
 						if (App.Mods.SecExp.battle.deployedUnits('slaves') >= 1) {
 							r.push(`however,`);
 						}
 						r.push(`对让一个奴隶当指挥官并不热情，但足够信任你，不会质疑你的决定。`);
 					} else if (V.SF.Toggle && V.SF.Active >= 1 && V.SecExp.war.deploySF) {
-						r.push(`Your soldiers`);
+						r.push(`你的士兵`);
 						if (App.Mods.SecExp.battle.deployedUnits('slaves') >= 1) {
 							r.push(`however,`);
 						}
@@ -1057,29 +1057,29 @@ App.Mods.SecExp.humanLoyaltyChanges = function(input) {
 	}
 	if (V.SecExp.edicts.defense.soldierWages === 2) {
 		if (type === 'slaves') {
-			el.append("The slaves greatly appreciate the generous wage given to them for their service as soldiers. Occasions to earn money for a slave are scarce after all. ");
+			el.append("奴隶们非常感激作为士兵服役所获得的丰厚报酬。毕竟奴隶赚钱的机会很少。");
 		} else if (type === 'militia') {
-			el.append("The soldiers greatly appreciate the generous wage given to them for their service. They are proud to defend their homes while making a small fortune out of it. ");
+			el.append("士兵们非常感激服役所获得的丰厚报酬。他们为保卫家园而自豪，同时还能赚上一小笔。");
 		} else if (type === 'mercs') {
-			el.append("The mercenaries greatly appreciate the generous wage given to them for their service. After all coin is the fastest way to reach their hearts. ");
+			el.append("雇佣兵们非常感激服役所获得的丰厚报酬。毕竟金钱是打动他们内心最快的方式。");
 		}
 		loyaltyChange += random(5, 10);
 	} else if (V.SecExp.edicts.defense.soldierWages === 1) {
 		if (type === 'slaves') {
-			el.append("The slaves appreciate the wage given to them for their service as soldiers, despite it being just adequate. Occasions to earn money for a slave are scarce after all. ");
+			el.append("奴隶们感激作为士兵服役所获得的报酬，尽管只是勉强够用。毕竟奴隶赚钱的机会很少。");
 		} else if (type === 'militia') {
-			el.append("The soldiers appreciate the wage given to them for their service, despite it being just adequate. They are proud to defend their homes, though at the cost of possible financial gains. ");
+			el.append("士兵们感激服役所获得的报酬，尽管只是勉强够用。他们为保卫家园而自豪，尽管可能牺牲了经济利益。");
 		} else if (type === 'mercs') {
-			el.append("The mercenaries do not appreciate the barely adequate wage given to them for their service. Still their professionalism keeps them determined to finish their contract. ");
+			el.append("雇佣兵们不满于服役所获得的仅够糊口的报酬。不过他们的职业精神仍使他们决心完成合同。");
 		}
 		loyaltyChange += random(-5, 5);
 	} else {
 		if (type === 'slaves') {
 			el.append("奴隶们对作为士兵服役所获得的低薪并不满意，但奴隶赚钱的机会本就稀少，所以他们对此并不太在意。 ");
 		} else if (type === 'militia') {
-			el.append("The soldiers do not appreciate the low wage given to them for their service. Their sense of duty keeps them proud of their role as defenders of the arcology, but many do feel its financial weight. ");
+			el.append("士兵们不满于服役所获得的低报酬。他们的责任感使他们仍为自己作为拱顶都市保卫者的角色感到自豪，但许多人确实感受到了经济上的压力。");
 		} else if (type === 'mercs') {
-			el.append("The mercenaries do not appreciate the low wage given to them for their service. Their skill would be better served by a better contract and this world does not lack demand for guns for hire. ");
+			el.append("雇佣兵们不满于服役所获得的低报酬。更好的合同才能更好地发挥他们的技能，而这个世界对雇佣兵的需求从不匮乏。");
 		}
 		loyaltyChange -= random(5, 10);
 	}
@@ -1098,11 +1098,11 @@ App.Mods.SecExp.humanLoyaltyChanges = function(input) {
 
 	el.append("本周，该部队的忠诚度 ");
 	if (loyaltyChange > 0) {
-		App.UI.DOM.appendNewElement("span", el, "increased.", "green");
+		App.UI.DOM.appendNewElement("span", el, "增加了。", "green");
 	} else if (loyaltyChange === 0) {
-		App.UI.DOM.appendNewElement("span", el, "did not change.", "yellow");
+		App.UI.DOM.appendNewElement("span", el, "没有变化。", "yellow");
 	} else {
-		App.UI.DOM.appendNewElement("span", el, "decreased.", "red");
+		App.UI.DOM.appendNewElement("span", el, "减少了。", "red");
 	}
 	input.loyalty = Math.clamp(input.loyalty + loyaltyChange, 0, 100);
 	if (input.training < 100 && V.SecExp.buildings && V.SecExp.buildings.barracks.training >= 1) {

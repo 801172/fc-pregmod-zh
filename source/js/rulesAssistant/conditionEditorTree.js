@@ -141,7 +141,7 @@ App.RA.Activation.TreeEditor = (function() {
 		 * @returns {HTMLElement}
 		 */
 		render() {
-			throw new Error("方法 'render()' 必须被实现。");
+			throw new Error("方法 '呈现()' 必须被实现。");
 		}
 
 		/**
@@ -151,7 +151,7 @@ App.RA.Activation.TreeEditor = (function() {
 		 * @returns {"number"|"string"|"error"}
 		 */
 		validate(errorList) {
-			throw new Error("方法 'validate()' 必须被实现。");
+			throw new Error("方法 '验证()' 必须被实现。");
 		}
 
 		/**
@@ -1306,7 +1306,7 @@ App.RA.Activation.TreeEditor = (function() {
 		}
 		const rulePart = deserializeRule(rule);
 		if (!(rulePart instanceof RuleGroup)) {
-			console.log("validation error", rule, rulePart, "最外层不是 RuleGroup！");
+			console.log("validation error", rule, rulePart, "最外层不是规则组！");
 		}
 		if (rulePart.mode !== "and" && rulePart.mode !== "or") {
 			console.log("validation error", rule, rulePart, "最外层必须是 \" 和 \" 或 \" 或 \" 模式的 RuleGroup！");

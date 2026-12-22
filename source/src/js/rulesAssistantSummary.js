@@ -1,6 +1,6 @@
 App.RA.summary = function() {
 	const frag = new DocumentFragment();
-	// App.UI.DOM.appendNewElement("h1", frag, `Rules Assistant Summary`);
+	// App.UI.DOM.appendNewElement("h1", frag, `规则助手摘要`);
 	App.UI.DOM.appendNewElement("div", frag, `在这里，你可以同时查看所有规则的概览。`, "scene-intro");
 	App.UI.DOM.appendNewElement("div", frag, `越靠右的规则始终优先，但某些规则可能不适用于所有奴隶。`, "scene-intro");
 	frag.append(makeTable());
@@ -24,7 +24,7 @@ App.RA.summary = function() {
 		const thead = App.UI.DOM.appendNewElement("thead", table, null, '');
 		const theadTr = App.UI.DOM.appendNewElement("tr", thead, null, '');
 
-		App.UI.DOM.appendNewElement("th", theadTr, "Rules", '');
+		App.UI.DOM.appendNewElement("th", theadTr, "规则", '');
 		/* make rest of row title */
 		for (const rule of rules) {
 			App.UI.DOM.appendNewElement("th", theadTr, App.UI.DOM.link(
@@ -33,7 +33,7 @@ App.RA.summary = function() {
 					V.currentRule = rule.ID;
 				},
 				[],
-				"Rules Assistant"
+				"规则助手"
 			), "");
 		}
 

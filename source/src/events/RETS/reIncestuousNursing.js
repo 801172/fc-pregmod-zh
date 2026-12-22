@@ -49,11 +49,11 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 		let t = [];
 
 		if (meal === "breakfast") {
-			t.push(`At the beginning of`);
+			t.push(`在...开始时`);
 		} else if (meal === "lunch") {
-			t.push(`At the midpoint of`);
+			t.push(`在...中点时`);
 		} else {
-			t.push(`Near the end of`);
+			t.push(`在……的尽头`);
 		}
 		t.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, subSlave, true), `的预定日，你偶然发现${him2}蜷缩在${his2} ${mother}`));
 		t.push(App.UI.DOM.combineNodes(App.UI.DOM.slaveDescriptionDialog(eventSlave), `的膝上，脸埋在${his}的胸前。${eventSlave.slaveName}正用温柔的手抚弄着`));
@@ -87,7 +87,7 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 		}
 		let hands = "anus";
 		if (eventSlave.dick > 0 && eventSlave.chastityPenis === 0) {
-			t.push(Spoken(eventSlave, `harder, sweetie."`), `${subSlave.slaveName}的${hasBothArms(subSlave) ? "hands aren't" : "hand isn't"}清晰可见，但${his}淫荡的动作明显表明${he2}的`);
+			t.push(Spoken(eventSlave, `再用力点，亲爱的。"`), `${subSlave.slaveName}的${hasBothArms(subSlave) ? "hands aren't" : "hand isn't"}清晰可见，但${his}淫荡的动作明显表明${he2}的`);
 			if (canAchieveErection(eventSlave)) {
 				t.push(`给 ${his2} ${mother} 手淫`);
 			} else {
@@ -96,7 +96,7 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 			actX(eventSlave, "penetrative");
 			hands = "dick";
 		} else if (canDoVaginal(eventSlave)) {
-			t.push(Spoken(eventSlave, `deeper, sweetie."`), `${subSlave.slaveName}的${hasBothArms(subSlave) ? "hands aren't" : "hand isn't"}可见，但${he}显然正在使用`);
+			t.push(Spoken(eventSlave, `再深入点，亲爱的。"`), `${subSlave.slaveName}的${hasBothArms(subSlave) ? "hands aren't" : "hand isn't"}可见，但${he}显然正在使用`);
 			if (eventSlave.vagina > 2) {
 				t.push(`用一只手去 fuck ${his} ${mother} 松弛的阴道`);
 			} else if (eventSlave.vagina > 1) {
@@ -107,7 +107,7 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 			seX(subSlave, "penetrative", eventSlave, "vaginal");
 			hands = "vagina";
 		} else if (canDoAnal(eventSlave)) {
-			t.push(Spoken(eventSlave, `deeper, sweetie."`), `${subSlave.slaveName}的${hasBothArms(subSlave) ? "hands aren't" : "hand isn't"}清晰可见，但${he}显然有`);
+			t.push(Spoken(eventSlave, `再深入点，亲爱的。"`), `${subSlave.slaveName}的${hasBothArms(subSlave) ? "hands aren't" : "hand isn't"}清晰可见，但${he}显然有`);
 			if (eventSlave.anus > 2) {
 				t.push(`一只拳头塞进${his} ${mother}巨大的后穴里`);
 			} else if (eventSlave.anus > 1) {
@@ -127,11 +127,11 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 		}
 		t.push(`当${he2}哺乳时。${eventSlave.slaveName}当然先注意到了你，并`);
 		if (canSee(eventSlave)) {
-			t.push(`looks up at`);
+			t.push(`抬头看向`);
 		} else {
-			t.push(`turns to`);
+			t.push(`转向`);
 		}
-		t.push(`you complacently.`, Spoken(eventSlave, `"Hi, ${master},"`), `${he}轻声地${say}，${his}`);
+		t.push(`你 complacently.`, Spoken(eventSlave, `"Hi, ${master},"`), `${he}轻声地${say}，${his}`);
 		if (eventSlave.voice > 2) {
 			t.push(`bimbo's`);
 		} else if (eventSlave.voice > 1) {
@@ -151,19 +151,19 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 		} else {
 			t.push(Spoken(eventSlave, `“我知道奶水在我${daughter2}的饮食中占比不大，但这主要是为了好玩，”`));
 		}
-		t.push(`${he} adds impishly.`);
+		t.push(`${he}调皮地添加了。`);
 		if (canHear(subSlave)) {
-			t.push(`Hearing this,`);
+			t.push(`听到这个,`);
 		} else {
-			t.push(`Realizing your presence,`);
+			t.push(`察觉到你的存在，`);
 		}
 		t.push(`${subSlave.slaveName} 让胸部从 ${his2} 中解放出来`);
 		if (subSlave.lips > 95) {
 			t.push(`facepussy`);
 		} else if (subSlave.lipsImplant > 0) {
-			t.push(`fake lips`);
+			t.push(`假嘴唇`);
 		} else if (subSlave.lips > 20) {
-			t.push(`big lips`);
+			t.push(`大嘴唇`);
 		} else {
 			t.push(`mouth`);
 		}
@@ -176,11 +176,11 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 
 		App.Events.addParagraph(node, t);
 		App.Events.addResponses(node, [
-			new App.Events.Result("That looks delicious", delicious),
+			new App.Events.Result("看起来真美味", delicious),
 			((eventSlave.relationship <= 3 && eventSlave.relationship >= 0) && (subSlave.relationship <= 4 && subSlave.relationship >= 0) && (canTalk(subSlave)))
 				? new App.Events.Result("这显然是建立关系的基础", relationship)
 				: new App.Events.Result(),
-			new App.Events.Result("Shame them", shame),
+			new App.Events.Result("羞辱他们", shame),
 		]);
 
 		function delicious() {
@@ -202,7 +202,7 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 				if (V.PC.balls) {
 					t.push(`你和 ${subSlave.slaveName} 都把精液射满了 ${eventSlave.slaveName} 的`);
 					if (eventSlave.belly >= 5000) {
-						t.push(`lap and underbelly,`);
+						t.push(`大腿和腹部，`);
 					} else {
 						t.push("lap,");
 					}
@@ -217,7 +217,7 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 						t.push(`softening`);
 						seX(subSlave, "oral", eventSlave, "penetrative");
 					} else if (eventSlave.dick > 0) {
-						t.push(`soft cock`);
+						t.push(`柔软的阴茎`);
 						seX(subSlave, "oral", eventSlave, "penetrative");
 					} else {
 						t.push(`pussy`);
@@ -233,7 +233,7 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 					}
 					t.push(`${his2} 在 ${mother} 的腿上`);
 					if (eventSlave.belly >= 5000) {
-						t.push(`and underbelly`);
+						t.push(`和腹部`);
 					}
 					t.push(t.pop() + ";");
 					t.push(`当${he}去淋浴时，${eventSlave.slaveName}把它从${himself}上舀起来`);
@@ -267,7 +267,7 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 		function relationship() {
 			const frag = document.createDocumentFragment();
 			t = [];
-			t.push(`你觉得这值得鼓励，于是称赞${eventSlave.slaveName}，因为${his}与${his} ${daughter2}关系亲密。`, Spoken(eventSlave, `"Thank you, ${master},"`), `${he} ${say}s.`);
+			t.push(`你觉得这值得鼓励，于是称赞${eventSlave.slaveName}，因为${his}与${his} ${daughter2}关系亲密。`, Spoken(eventSlave, `"谢谢，${master}，"`), `${he} ${say}s.`);
 			t.push(Spoken(eventSlave, `"我努力成为最好的`));
 			if (subSlave.mother === eventSlave.ID) {
 				t.push(`mom`);
@@ -304,12 +304,12 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 			} else if (eventSlave.sexualQuirk === "perverted") {
 				t.push(Spoken(eventSlave, `“我、我控制不、不住，”`), `${he} gasps.`, Spoken(eventSlave, `"你……你太火辣了，甜心。我……我梦到你了。"`));
 			} else {
-				t.push(Spoken(eventSlave, `"W-we是你的fuckslaves，甜心，"`), `${he} gasps.`, Spoken(eventSlave, `"I h-have to."`));
+				t.push(Spoken(eventSlave, `"W-we是你的fuckslaves，甜心，"`), `${he} gasps.`, Spoken(eventSlave, `"我得…"`));
 			}
 			t.push(`${He} 把 ${himself} 拉到一起，继续着。`, Spoken(eventSlave, `"而且我觉得我们会成——成为两——两个。既是 ${mother} 又是 ${daughter2}，还是恋人。"`));
 			t.push(`${He}把${subSlave.slaveName}拉进怀里，饥渴地亲吻${him2}。“我漂亮的小${mother}情人。” ${subSlave.slaveName} <span class="devotion inc">咯咯笑着，回吻</span> ${eventSlave.slaveName}。年长的奴隶满心欲火，${his}脑中任何残存的厌恶尖叫都被<span class="devotion inc">淹没</span>，被`);
 			if (eventSlave.sexualQuirk === "perverted") {
-				t.push(`sexual perversion.`);
+				t.push(`性变态。`);
 			} else {
 				t.push(`满足 ${his} 需求的冲动。`);
 			}
@@ -323,13 +323,13 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 					case "cumslut":
 						t.push(Spoken(eventSlave, `"let ${mommy}`));
 						if (canDoVaginal(subSlave)) {
-							t.push(`eat you out."`);
+							t.push(`吃掉你。"`);
 							seX(subSlave, "vaginal", eventSlave, "oral");
 						} else if (subSlave.dick > 0 && subSlave.chastityPenis === 0) {
-							t.push(Spoken(eventSlave, `suck your dick."`));
+							t.push(Spoken(eventSlave, `吸你 dick。"`));
 							seX(subSlave, "penetrative", eventSlave, "oral");
 						} else {
-							t.push(Spoken(eventSlave, `kiss you."`));
+							t.push(Spoken(eventSlave, `吻你。"`));
 						}
 						break;
 					case "humiliation":
@@ -352,7 +352,7 @@ App.Events.RETSIncestuousNursing = class RETSIncestuousNursing extends App.Event
 						seX(subSlave, "oral", eventSlave, "mammary");
 						break;
 					case "sadist":
-						t.push(Spoken(eventSlave, `"let ${mommy} rape you. Come on, struggle for me."`));
+						t.push(Spoken(eventSlave, `"让 ${mommy} 强奸你。来吧，为了我挣扎一下。"`));
 						SimpleSexAct.Slaves(subSlave, eventSlave, 1);
 						break;
 					case "masochist":

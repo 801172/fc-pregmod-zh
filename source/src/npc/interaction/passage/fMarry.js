@@ -23,7 +23,7 @@ App.Interact.fMarry = function(slave) {
 	const {
 		HeA, HisA,
 		heA, hisA, himA, girlA, himselfA, womanA, loliA
-	} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+	} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 	let reactionType;
 	r.push(`你告诉${slave.slaveName}，你将与${him}结婚。（当然，即便在你那如此开明的拱顶城市里，求婚也是不合适的。）`);
 	if (slave.fetish === Fetish.MINDBROKEN) {
@@ -64,7 +64,7 @@ App.Interact.fMarry = function(slave) {
 				if (slave.fetish === Fetish.SUBMISSIVE) {
 					r.push(Spoken(slave, `对你来说，${wife}是个完美的顺从者，`));
 				} else if (slave.fetish === "cumslut") {
-					r.push(Spoken(slave, `perfect oral ${wife},`));
+					r.push(Spoken(slave, `完美的口腔 ${wife},`));
 				} else if (slave.fetish === "humiliation") {
 					r.push(Spoken(slave, `为你发烫的${wife}，`));
 				} else if (slave.fetish === "buttslut") {
@@ -83,9 +83,9 @@ App.Interact.fMarry = function(slave) {
 				} else if (slave.fetish === "sadist") {
 					r.push(Spoken(slave, `用来对付其他奴隶的完美${wife}，`));
 				} else if (slave.fetish === "masochist") {
-					r.push(Spoken(slave, `good, beaten ${wife},`));
+					r.push(Spoken(slave, `不错，被打败了 ${wife},`));
 				} else {
-					r.push(Spoken(slave, `good ${wife},`));
+					r.push(Spoken(slave, `不错 ${wife},`));
 				}
 			} else {
 				r.push(Spoken(slave, `good ${wife},`));
@@ -252,7 +252,7 @@ App.Interact.fMarry = function(slave) {
 					r.push(`stick things in.`);
 				}
 			} else if (slave.fetish === "boobs") {
-				r.push(`${he}'ll make the`);
+				r.push(`${he}会制造的`);
 				if (slave.boobs > 800) {
 					r.push(`perfect big-boobed`);
 				} else {
@@ -348,7 +348,7 @@ App.Interact.fMarry = function(slave) {
 	if (V.assistant.personality <= 0) {
 		r.push(`instructions.`);
 	} else {
-		r.push(`instructions, ${hisA}`);
+		r.push(`说明， ${hisA}`);
 		if (V.assistant.appearance === "monstergirl") {
 			r.push(`怪物${girlA}化身穿着出人意料传统的白法衣，得体地遮住了${himA}。只是${hisA}的角从头饰下探了出来。`);
 		} else if (V.assistant.appearance === "shemale") {
@@ -356,7 +356,7 @@ App.Interact.fMarry = function(slave) {
 		} else if (V.assistant.appearance === "amazon") {
 			r.push(`亚马逊人化身，身披部落萨满斗篷，手持一根缀满各式小护符和饰物的药杖。`);
 		} else if (V.assistant.appearance === "businesswoman") {
-			r.push(`business${womanA}头像穿着牧师领，看起来相当严厉。`);
+			r.push(`商业${womanA}头像穿着牧师领，看起来相当严厉。`);
 		} else if (V.assistant.appearance === "fairy") {
 			r.push(`仙子化身看起来滑稽极了，穿着一件过大而凌乱的神父长袍，还显得相当得意。`);
 		} else if (V.assistant.appearance === "pregnant fairy") {
@@ -370,7 +370,7 @@ App.Interact.fMarry = function(slave) {
 		} else if (V.assistant.appearance === "preggololi") {
 			r.push(`${loliA} 的头像穿着牧师领，看起来出奇地成熟。不过，${heA} 更愿意成为这场婚礼中的花 ${girlA}。`);
 		} else if (V.assistant.appearance === "schoolgirl") {
-			r.push(`school${girlA} 的形象，穿着牧师领和 ${hisA} 平常的短格子裙，看起来故意显得荒诞。`);
+			r.push(`学校${girlA} 的形象，穿着牧师领和 ${hisA} 平常的短格子裙，看起来故意显得荒诞。`);
 		} else if (V.assistant.appearance === "angel") {
 			r.push(`天使般的化身身着${hisA}平时的装束，再加上一个牧师领，看起来嘛，很有天使范儿。`);
 		} else if (V.assistant.appearance === "cherub") {
@@ -390,6 +390,7 @@ App.Interact.fMarry = function(slave) {
 		}
 	}
 	App.Events.addParagraph(el, r);
+	if (typeof App.Marriage !== "undefined") { App.Marriage.appendNote(el, slave); }
 	const planned = () => {
 		if (V.weddingPlanned === 1) {
 			return `a straightforward ceremony`;
@@ -407,20 +408,20 @@ App.Interact.fMarry = function(slave) {
 	events.push(new App.Events.Result(null, null, `邀请显要市民参加婚礼：`));
 	if (V.cash > 10000) {
 		if (V.weddingPlanned === 0 || V.weddingPlanned === 1) {
-			events.push(new App.Events.Result(`Straightforward ceremony`, straightforward, `这将花费 ${cashFormat(10000)}`));
+			events.push(new App.Events.Result(`简约仪式`, straightforward, `这将花费 ${cashFormat(10000)}`));
 		} else {
 			events.push(new App.Events.Result(null, null, `你已经在招待 ${planned()}，无法举办一场普通的仪式`));
 		}
 		if (slave.vagina !== 0 && slave.anus !== 0) {
 			if (V.weddingPlanned === 0 || V.weddingPlanned === 2) {
-				events.push(new App.Events.Result(`Orgiastic ceremony`, orgiastic, `这将让该奴隶与极大量市民发生性关系，并花费${cashFormat(10000)}`));
+				events.push(new App.Events.Result(`纵欲仪式`, orgiastic, `这将让该奴隶与极大量市民发生性关系，并花费${cashFormat(10000)}`));
 			} else {
 				events.push(new App.Events.Result(null, null, `你已经在招待 ${planned()}，无法举办狂欢仪式`));
 			}
 		}
 		if (isFertile(slave, !fertKnown(slave)) && !isMenstruating(slave) && V.PC.dick !== 0) {
 			if (V.weddingPlanned === 0 || V.weddingPlanned === 3) {
-				events.push(new App.Events.Result(`Impregnation ceremony`, impregnation, `这将涉及你让奴隶受孕，并花费 ${cashFormat(10000)}`));
+				events.push(new App.Events.Result(`受孕仪式`, impregnation, `这将涉及你让奴隶受孕，并花费 ${cashFormat(10000)}`));
 			} else {
 				events.push(new App.Events.Result(null, null, `你已经在招待 ${planned()}，无法举办受孕仪式`));
 			}
@@ -439,7 +440,7 @@ App.Interact.fMarry = function(slave) {
 			r.push(`"奴隶已重新指定，"它立即回应。事情就这样办妥了。`);
 		} else {
 			if (V.assistant.appearance === "monstergirl") {
-				r.push(`${HisA} 的化身捏了捏 ${hisA} 的手指，甩开 ${hisA} 的 surplice，露出 ${hisA} 的触手头发、苍白的皮肤和阴茎。`);
+				r.push(`${HisA} 的化身捏了捏 ${hisA} 的手指，甩开 ${hisA}的 surplice，露出 ${hisA} 的触手头发、苍白的皮肤和阴茎。`);
 			} else if (V.assistant.appearance === "shemale") {
 				r.push(`${HisA} 的虚拟形象捏了捏 ${hisA} 的手指，并开始更加用力地自慰。`);
 			} else if (V.assistant.appearance === "amazon") {
@@ -465,11 +466,11 @@ App.Interact.fMarry = function(slave) {
 			} else if (V.assistant.appearance === "imp") {
 				r.push(`${HisA} 的化身把 ${hisA} 的双手合在一起，释放出一阵黑暗。`);
 			} else if (V.assistant.appearance === "witch") {
-				r.push(`${HisA} avatar pulls out ${hisA} 法术书，并试图施放一个将你们两人束缚在一起的法术; ${heA} 设法在周围召唤出一个大圆环 ${himselfA}, pinning ${hisA} arms to ${hisA} sides.`);
+				r.push(`${HisA}角色拿出 ${hisA} 法术书，并试图施放一个将你们两人束缚在一起的法术; ${heA} 设法在周围召唤出一个大圆环 ${himselfA}, 将 ${hisA}手臂固定到 ${hisA} 两侧。`);
 			} else if (V.assistant.appearance === "ERROR_1606_APPEARANCE_FILE_CORRUPT") {
 				r.push(`${HisA}的头像裂开，露出许多触手，并将它们彼此缠绕。`);
 			} else {
-				r.push(`${HisA} symbol flashes.`);
+				r.push(`${HisA}符号闪烁。`);
 			}
 			r.push(`"Done," ${heA} says.`);
 		}
@@ -498,7 +499,7 @@ App.Interact.fMarry = function(slave) {
 				slave.devotion -= 40;
 				slave.trust -= 40;
 			} else if (slave.relationship === 4) {
-				r.push(`${him}和${his}的前任都<span class="devotion dec">resent</span>他们的关系必须结束，并<span class="trust dec">恐惧</span>彼此的未来。`);
+				r.push(`${him}和${his}的前任都<span class="devotion dec"> resent </span>他们的关系必须结束，并<span class="trust dec">恐惧</span>彼此的未来。`);
 				relSlave.devotion -= 40;
 				relSlave.trust -= 40;
 				slave.devotion -= 40;
@@ -522,7 +523,7 @@ App.Interact.fMarry = function(slave) {
 				slave.devotion -= 10;
 				slave.trust -= 10;
 			} else if (slave.relationship === 4) {
-				r.push(`${him}和${his}的前任都<span class="devotion dec">resent</span>他们的关系必须结束，并<span class="trust dec">担心</span>彼此的未来。`);
+				r.push(`${him}和${his}的前任都<span class="devotion dec"> resent </span>他们的关系必须结束，并<span class="trust dec">担心</span>彼此的未来。`);
 				relSlave.devotion -= 20;
 				relSlave.trust -= 20;
 				slave.devotion -= 20;
@@ -560,7 +561,7 @@ App.Interact.fMarry = function(slave) {
 					r.push(`新任的 Mrs. ${slave.slaveSurname} ${hears} 当然对此表示不满，并大声嗤笑。<span class="devotion dec">${He} 会记住 ${his} 的名字，即使你试图将它夺走。</span> ${He} 无法掩饰 <span class="devotion dec">${his} 的恼怒</span>，你竟然连一场盛大的婚礼都负担不起。`);
 					slave.devotion -= 10;
 				} else if (slave.devotion < -20) {
-					r.push(`The new Mrs. ${slave.slaveSurname} ${hears} this, of course, and breaks down again. Not only have you taken ${his} hand, but now also ${his} name; <span class="devotion inc">${he}'s yours now,</span> nothing ${he} thinks can change that.`);
+					r.push(`The new Mrs. ${slave.slaveSurname} ${hears} 这个，当然，然后再次分解。你不仅已经拿走了 ${his} 手，但现在也 ${his} name; <span class="devotion inc">${he}'s yours now,</span> nothing ${he} thinks can change that.`);
 					slave.devotion += 5;
 				} else {
 					r.push(`新任的 Mrs. ${slave.slaveSurname} ${hears} 这当然表示接受，并点头认可。将你的姓氏托付给她，<span class="trust inc">reassures ${him}</span>，这说明 ${he} 对你来说一定意义非凡，尽管 ${he} 有点 <span class="devotion dec">little disappointed</span>，因为没有婚礼。`);
@@ -862,17 +863,17 @@ App.Interact.fMarry = function(slave) {
 			r.push(`"完成了，"${heA}在你高潮时说道。"享受你的`);
 			if (slave.fetishKnown === 1 && slave.fetishStrength > 60) {
 				if (slave.fetish === Fetish.SUBMISSIVE) {
-					r.push(`submissive slave ${wife}!"`);
+					r.push(`顺从的奴隶 ${wife}!"`);
 				} else if (slave.fetish === "cumslut") {
 					r.push(`奴隶${wife}的嘴！"`);
 				} else if (slave.fetish === "humiliation") {
-					r.push(`exhibitionist slave ${wife}!"`);
+					r.push(`爱炫耀的奴隶 ${wife}!"`);
 				} else if (slave.fetish === "buttslut") {
 					r.push(`奴隶${wife}的屁眼！"`);
 				} else if (slave.fetish === "boobs") {
 					r.push(`奴隶 ${wife} 的乳房!"`);
 				} else if (slave.fetish === "pregnancy") {
-					r.push(`breeder ${wife}!"`);
+					r.push(`繁殖者 ${wife}!"`);
 				} else if (slave.fetish === "dom") {
 					r.push(`奴隶${wife}的攻击性！"`);
 				} else if (slave.fetish === "sadist") {
@@ -880,7 +881,7 @@ App.Interact.fMarry = function(slave) {
 				} else if (slave.fetish === "masochist") {
 					r.push(`奴隶${wife}的疼痛！"`);
 				} else {
-					r.push(`slave ${wife}!"`);
+					r.push(`奴隶 ${wife}!"`);
 				}
 			} else {
 				r.push(`slave ${wife}!"`);
@@ -984,7 +985,7 @@ App.Interact.fMarry = function(slave) {
 					}
 					slave.devotion -= 10;
 				} else if (slave.devotion < -20) {
-					r.push(`在你分心之前，你告诉你那颤抖的新 ${wife} that ${he}'s now to be known as ${slave.slaveName} ${slave.slaveSurname}. ${He} nods in terror. Not only have you taken ${his} hand, but now also ${his} name; <span class="hotpink">${he}'s yours now,</span> nothing ${he} thinks can change that.`);
+					r.push(`在你分心之前，你告诉你那颤抖的新 ${wife} that ${he}'s now to be known as ${slave.slaveName} ${slave.slaveSurname}. ${He} 恐惧地点头。你不仅夺走了 ${his} hand, but now also ${his} name; <span class="hotpink">${he}'s yours now,</span> nothing ${he} thinks can change that.`);
 					if (canTalk(slave)) {
 						r.push(
 							Spoken(slave, `"${slave.slaveName} ${V.PC.slaveSurname},"`),

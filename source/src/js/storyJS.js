@@ -219,6 +219,11 @@ globalThis.milkAmount = function(slave) {
 	milk *= healthPenalty(slave);
 	milk = Math.trunc(milk);
 	milk = Math.clamp(milk, 1, 1000000000000000000);
+	/* 宗教 mod：三族的奶产量不同 */
+	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.milkMult === "function") {
+		milk *= App.Religion.milkMult(slave);
+	}
+
 	return milk;
 };
 
@@ -467,7 +472,7 @@ globalThis.nippleColor = function(slave) {
 		}
 	} else if (skinToneLevel(slave.skin) < 14) {
 		if (slave.preg > slave.pregData.normalBirth / 4 || (slave.counter.birthsTotal > 0 && slave.lactation > 0)) {
-			return "dark brown";
+			return "深棕色";
 		} else {
 			return "pink";
 		}
@@ -475,11 +480,11 @@ globalThis.nippleColor = function(slave) {
 		if (slave.preg > slave.pregData.normalBirth / 4 || (slave.counter.birthsTotal > 0 && slave.lactation > 0)) {
 			return "black";
 		} else {
-			return "dark brown";
+			return "深棕色";
 		}
 	} else {
 		if (slave.preg > slave.pregData.normalBirth / 4 || (slave.counter.birthsTotal > 0 && slave.lactation > 0)) {
-			return "dark brown";
+			return "深棕色";
 		} else {
 			return "brown";
 		}
@@ -551,7 +556,7 @@ globalThis.intimidationDegree = function(intimidatee, intimidater) {
 	if (intimidater.horn !== "none") {
 		if (intimidatee.behavioralFlaw === "devout") {
 			degree += 2;
-		} else if (["curved succubus horns", "backswept horns", "two long oni horns"].includes(intimidater.horn)) {
+		} else if (["弯曲的恶魔角", "向后弯曲的角", "两只长长的鬼怪角"].includes(intimidater.horn)) {
 			degree++;
 		} else if (intimidater.horn === "cow horns" && intimidater.boobs < 800) {
 			degree++;
@@ -886,8 +891,8 @@ globalThis.penetrationTool = function(slave, includeClit = true) {
 		return clitDesc(slave);
 	}
 	let adj = ["big", "fat", "huge", "large", "long", "realistic"];
-	let use = (slave.vagina === 0) ? ["strap-on", "", ""] : ["double-sided", "strap-on double", "double-headed", "double-ended", "strapless double"];
-	let noun = ["dildo", "dildo", "dildo", "dildo", "fake cock", "vibrator", "vibrator"];
+	let use = (slave.vagina === 0) ? ["strap-on", "", ""] : ["double-sided", "带绑带的双人", "double-headed", "double-ended", "无绑带的双人"];
+	let noun = ["dildo", "dildo", "dildo", "dildo", "假阴茎", "vibrator", "vibrator"];
 	return `${jsEither(adj)} ${jsEither(use)} ${jsEither(noun)}`;
 };
 

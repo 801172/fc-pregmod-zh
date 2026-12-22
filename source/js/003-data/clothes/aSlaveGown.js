@@ -1,6 +1,6 @@
 App.Data.clothes.set("a slave gown",
 	{
-		name: "Slave gown",
+		name: "奴隶长裙",
 		exposure: 0,
 		fs: {loves: new Set(["FSBodyPurist"])},
 		desc: {
@@ -219,7 +219,7 @@ App.Data.clothes.set("a slave gown",
 							break;
 						case "undercut":
 							if (slave.hLength > 100) {
-								r.push(`一侧被剃成一个长长的 undercut，垂落到 ${his} 的乳房下方。`);
+								r.push(`一侧被剃成一个长长的 削发，垂落到 ${his} 的乳房下方。`);
 							} else if (slave.hLength > 30) {
 								r.push(`被剃向一侧，另一半垂到${his}脖颈。`);
 							} else if (slave.hLength > 10) {
@@ -254,7 +254,7 @@ App.Data.clothes.set("a slave gown",
 							if (slave.hLength > 100) {
 								r.push(`被盘成巨大而精致的发卷，垂落在${his}胸前。`);
 							} else if (slave.hLength > 30) {
-								r.push(`缠绕成大圈， resting atop ${his} 胸部。`);
+								r.push(`缠绕成大圈，置于 ${his} 胸部之上。`);
 							} else if (slave.hLength > 10) {
 								r.push(`扎着一对短卷发髻。`);
 							} else {

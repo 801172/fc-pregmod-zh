@@ -8,8 +8,8 @@ App.Events.JobFulfillmentCenterDelivery = class JobFulfillmentCenterDelivery ext
 
 	execute(node) {
 		V.JFC.order = 0;
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
-		const slave = generateLeadershipSlave(V.JFC.role, 'Job Fulfillment Center');
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
+		const slave = generateLeadershipSlave(V.JFC.role, '工作完成中心');
 		const {
 			He,
 			he, him

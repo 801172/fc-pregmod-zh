@@ -8,7 +8,7 @@ new App.DomPassage("Intro Summary", () => { return App.Intro.summary(); });
 
 new App.DomPassage("Acquisition",
 	() => {
-		App.UI.StoryCaption.encyclopedia = "How to Play";
+		App.UI.StoryCaption.encyclopedia = "如何游玩";
 		return App.Intro.acquisition();
 	}
 );

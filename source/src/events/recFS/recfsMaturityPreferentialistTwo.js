@@ -33,10 +33,10 @@ App.Events.recFSMaturityPreferentialistTwo = class recFSMaturityPreferentialistT
 			His, He,
 			his, he, him, himself, woman, girl
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = 3000;
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`电话来自一个中产阶级地区。打来电话的年轻男子似乎生意失败，正通过把气质端庄的母亲卖为奴隶来利用自己最后一项资产。奴役${him}会比平常更贵，但看起来很可能值得。从${his}儿子转发给你的档案来看，${he}既受过良好教育又聪明，这两点都彰显了${his}显赫的家世。更妙的是，${he}像美酒一样越陈越香，是一位身材娇小、曲线丰满的迷人美人，那张脸和胸部必定会让${girl}中比${his}年轻一半的人羡慕不已。${He}清楚眼前的处境，从屏幕角落探出头来说：`);
@@ -49,8 +49,8 @@ App.Events.recFSMaturityPreferentialistTwo = class recFSMaturityPreferentialistT
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}
@@ -60,8 +60,8 @@ App.Events.recFSMaturityPreferentialistTwo = class recFSMaturityPreferentialistT
 			const frag = new DocumentFragment();
 			r = [];
 			r.push(`${He} 到来时为自己穿着${his}精美衣物而道歉。`);
-			r.push(Spoken(slave, `"I'm sorry,"`));
-			r.push(`${he} apologizes sadly,`);
+			r.push(Spoken(slave, `"对不起，"`));
+			r.push(`${he} 悲伤地道歉，`);
 			r.push(Spoken(slave, `"但我想最后一次穿上我最好的那件。"`));
 			r.push(`${He} 叹了口气，挺直 ${his} 的肩膀，明显让 ${himself} 坚定起来。`);
 			r.push(Spoken(slave, `“我儿子把我卖给你真是个混蛋，就为了保住他那家没用的店。”`));
@@ -77,8 +77,8 @@ App.Events.recFSMaturityPreferentialistTwo = class recFSMaturityPreferentialistT
 			const frag = new DocumentFragment();
 			r = [];
 			r.push(`${He} 到来时为自己穿着${his}精美衣物而道歉。`);
-			r.push(Spoken(slave, `"I'm sorry,"`));
-			r.push(`${he} apologizes sadly,`);
+			r.push(Spoken(slave, `"对不起，"`));
+			r.push(`${he} 悲伤地道歉，`);
 			r.push(Spoken(slave, `"但我想最后一次穿上我最好的那件。"`));
 			r.push(`${He} 叹了口气，挺直 ${his} 的肩膀，明显让 ${himself} 坚定起来。`);
 			r.push(Spoken(slave, `“我儿子把我卖给你真是个混蛋，就为了保住他那家没用的店。”`));

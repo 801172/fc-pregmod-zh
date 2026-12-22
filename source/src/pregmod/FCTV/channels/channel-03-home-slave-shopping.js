@@ -25,12 +25,12 @@ App.Data.FCTV.channels.set(3, {		// NOTE: These slaves are meant to be high qual
 			cost *= 0.7;
 		}
 		cost = 500 * Math.trunc(cost / 500);
-		p.append(`The offered price is ${cashFormat(cost)}. `);
+		p.append(`提供的价格是 ${cashFormat(cost)}. `);
 
 		if (V.cash >= cost) {
 			p.append(
 				App.UI.DOM.link(
-					"Buy this contract.",
+					"购买此合同。",
 					() => {
 						cashX(forceNeg(cost), "slaveTransfer", slave);
 						jQuery("#fctv-watch").empty().append(App.UI.newSlaveIntro(slave));
@@ -68,13 +68,13 @@ App.Data.FCTV.channels.set(3, {		// NOTE: These slaves are meant to be high qual
 			text: function(slave) {
 				const r = [];
 				const {his, he, him} = getPronouns(slave);
-				r.push(`<p>"Next up, we have ${addA(slave.race)} 生育者，年轻健康，拥有先进的`);
+				r.push(`<p>"接下来是 ${addA(slave.race)} 生育者，年轻健康，拥有先进的`);
 				if (V.seeHyperPreg === 0) {
 					r.push(`<i><span class="pink">super pregnancy.</span></i>`);
 				} else {
 					r.push(`<span class="pink">hyper pregnancy.</span>`);
 				}
-				r.push(`${slave.slaveName} 非常热衷于生儿育女，甚至已经 ${his} hips surgically widened to help ${him} carry a large brood. Our tests here at HSS show that ${he}'s pregnant with ${slave.pregType} babies!"</p>`);
+				r.push(`${slave.slaveName} 非常热衷于生儿育女，甚至已经 ${his} hips surgically widened to help ${him} 携带大量后代。我们在HSS的测试显示 ${he}'s pregnant with ${slave.pregType}宝宝们！</p>`);
 				return r.join(" ");
 			}
 		},
@@ -89,7 +89,7 @@ App.Data.FCTV.channels.set(3, {		// NOTE: These slaves are meant to be high qual
 			text: function(slave) {
 				const r = [];
 				const {girl, his, He, he, him} = getPronouns(slave);
-				r.push(`<p>"接下来，我们有一位名叫${slave.slaveName}的特殊奴隶，她颇有天赋，<span class="pink">superfetation!</span> ${He} 可以在怀孕期间再次怀孕！ Isn't that amazing? ${He} may have a few miles on ${him}, 刚刚结束双重妊娠，但拥有那样的特质, ${he}'s more than worth ${his} price if you like your ${girl}总是怀着孕。"</p>`);
+				r.push(`<p>"接下来，我们有一位名叫${slave.slaveName}的特殊奴隶，她颇有天赋，<span class="pink">superfetation!</span> ${He} 可以在怀孕期间再次怀孕！ Isn't that amazing? ${He}可能已经行驶了数英里${him}, 刚刚结束双重妊娠，但拥有那样的特质, ${he}'s more than worth ${his} price if you like your ${girl}总是怀着孕。"</p>`);
 				return r.join(" ");
 			}
 		},
@@ -104,7 +104,7 @@ App.Data.FCTV.channels.set(3, {		// NOTE: These slaves are meant to be high qual
 			text: function(slave) {
 				const r = [];
 				const {He, he} = getPronouns(slave);
-				r.push(`<p>"接下来是 ${addA(slave.race)} <span class="pink">MILF.</span> ${He}'已不再年轻，但依然相当迷人。 ${He} 如今已经做了多年奴隶，并且受过良好的训练。 ${He} 还掌握着一系列不错的技能，可以为你所用。 ${He} 有着巨大的乳房和硕大的屁股可供玩弄，但 ${he}'d also make good`);
+				r.push(`<p>"接下来是 ${addA(slave.race)} <span class="pink">妙龄熟女.</span> ${He}'已不再年轻，但依然相当迷人。 ${He} 如今已经做了多年奴隶，并且受过良好的训练。 ${He} 还掌握着一系列不错的技能，可以为你所用。 ${He} 有着巨大的乳房和硕大的屁股可供玩弄，但 ${he}'d also make good`);
 				if (V.seePreg === 0) {
 					r.push(`<i>sandwiches</i>."</p>`);
 				} else {
@@ -124,9 +124,9 @@ App.Data.FCTV.channels.set(3, {		// NOTE: These slaves are meant to be high qual
 			text: function(slave) {
 				const r = [];
 				const {girl, his, he, him} = getPronouns(slave);
-				r.push(`<p>"接下来，我们有一项针对一位年轻……的特价折扣优惠 ${slave.race} ${girl}. Unlike our usual stock ${he}'是某个 <span class="red">不听话</span> 的奴隶，但这对你来说意味着省钱，还有驯服新奴隶的全部乐趣。我们得承认 ${his} 的前任主人很难训练 ${him}，但我'm sure you can tell that ${his} body has`);
+				r.push(`<p>"接下来，我们有一项针对一位年轻……的特价折扣优惠 ${slave.race} ${girl}. 与我们通常的库存不同 ${he}'是某个 <span class="red">不听话</span> 的奴隶，但这对你来说意味着省钱，还有驯服新奴隶的全部乐趣。我们得承认 ${his} 的前任主人很难训练 ${him}，但我'm sure you can tell that ${his}身体有`);
 				if (slave.clit > 4) {
-					r.push(`potential, just look at the <span class="pink">clit</span> on ${him}!"</p>`);
+					r.push(`潜力，只要看看<span class="pink">阴蒂</span>就行${him}!"</p>`);
 				} else {
 					r.push(`potential!"</p>`);
 				}
@@ -160,7 +160,7 @@ App.Data.FCTV.channels.set(3, {		// NOTE: These slaves are meant to be high qual
 			 */
 			text: function(slave) {
 				const {girl, his, he, him} = getPronouns(slave);
-				return `<p>"接下来，我们有一位强壮的年轻…… ${slave.race} ${girl} that retains ${his} cock and balls. ${slave.slaveName} has something that makes ${him} special: thanks to medical science ${he}'s got a <span class="pink">functional ass womb.</span> 没错各位，这个奴隶有生育能力，只要授精就能怀上 ${his} asshole. That's pretty amazing, to be honest, and exceptionally rare. Don't let this opportunity slip by!"</p>`;
+				return `<p>"接下来，我们有一位强壮的年轻…… ${slave.race} ${girl} 保留 ${his} 阴茎和睾丸。 ${slave.slaveName} 有某种东西让 ${him} 变得特别：得益于医学科学 ${he}'s got a <span class="pink">functional ass womb.</span> 没错各位，这个奴隶有生育能力，只要授精就能怀上 ${his} asshole. That's pretty amazing, to be honest, and exceptionally rare. Don't let this opportunity slip by!"</p>`;
 			}
 		},
 	]

@@ -158,7 +158,7 @@ App.EndWeek.spaReport = function() {
 				improveCondition(slave, 1);
 			}
 			switch (slave.prestigeDesc) {
-				case "$他是自由城邦中著名的男妓，能要到最高价。":
+				case "$He is a famed Free Cities whore, and commands top prices.":
 					r.push(`${He}尽${his}所能放松著名的妓女，${slave.slaveName}，确保`);
 					if (slave.vagina > 2 || slave.anus > 2) {
 						r.push(`特别注意${his2}磨损的孔洞。`);
@@ -168,12 +168,12 @@ App.EndWeek.spaReport = function() {
 					slave.devotion += 3;
 					slave.trust += 3;
 					break;
-				case "$他是自由城邦中著名的骚货，能取悦任何人。":
+				case "$He is a famed Free Cities slut, and can please anyone.":
 					r.push(`${He} 尽 ${his} 所能安抚著名艺人 ${slave.slaveName}，让 ${him2} 在幸福的宁静中放松。`);
 					slave.devotion += 3;
 					slave.trust += 3;
 					break;
-				case "$他因作为榨精者赢得最佳展示奖而被铭记。":
+				case "$He is remembered for winning best in show as a cockmilker.":
 					if (slave.balls > 6 && slave.dick !== 0) {
 						if (S.Attendant.fetish === Fetish.CUMSLUT) {
 							r.push(`${He} 无法保持${his} ${hasBothArms(S.Attendant) ? `hands` : `hand`} 从 ${slave.slaveName} 的鸡巴和蛋蛋上弄下来，但 ${he2} 不介意被不停地榨取。不久之后，整个浴池里都能看到漂浮着的精液丝。`);
@@ -189,7 +189,7 @@ App.EndWeek.spaReport = function() {
 					slave.devotion += 3;
 					slave.trust += 3;
 					break;
-				case "$她因作为奶牛赢得最佳展示奖而被铭记。":
+				case "$He is remembered for winning best in show as a dairy cow.":
 					if (slave.lactation > 0 && (slave.boobs - slave.boobsImplant) > 6000) {
 						if (S.Attendant.fetish === Fetish.BOOBS) {
 							r.push(`${He} 无法保持${his} ${hasBothArms(S.Attendant) ? `hands` : `hand`} 从${slave.slaveName}硕大的乳房挤出奶水，但${he2}并不介意一直被挤奶。没过多久，洗澡水就染上了一层白色。`);
@@ -209,7 +209,7 @@ App.EndWeek.spaReport = function() {
 						slave.boobsMilk = 0;
 					}
 					break;
-				case "$他作为繁育者，因赢得最佳展品奖而被人铭记。":
+				case "$He is remembered for winning best in show as a breeder.":
 					if (slave.bellyPreg >= 5000) {
 						if (S.Attendant.fetish === Fetish.PREGNANCY) {
 							r.push(`${He} 无法保持${his} ${hasBothArms(S.Attendant) ? `hands` : `hand`} 停止 ${slave.slaveName} 的怀孕，但 ${he2} 不介意 ${his2} 肥满的肚子被抚摸。`);
@@ -291,7 +291,7 @@ App.EndWeek.spaReport = function() {
 		if (slaves.length > 1) {
 			r.push(`有 ${slaves.length} 名奴隶`);
 		} else {
-			r.push(`There is one slave`);
+			r.push(`有一个奴隶`);
 		}
 		r.push(`在水疗中心休息调养。`);
 		App.Events.addNode(beforeFrag, r, "p", ["indent", "bold"]);
@@ -390,7 +390,7 @@ App.EndWeek.spaReport = function() {
 				slaveFixed,
 				[
 					App.UI.DOM.makeElement("span", slave.slaveName, "slave-name"),
-					`is feeling well enough to leave ${V.spaName}, `
+					`感觉好到足以离开 ${V.spaName}, `
 				]
 			);
 			r = [];
@@ -403,10 +403,10 @@ App.EndWeek.spaReport = function() {
 					if (oldJob !== Job.REST) {
 						r.push(`and since ${he} was unable to return to ${his} old task to ${oldJob}, ${his} 该任务已默认设为休息。`);
 					} else {
-						r.push(`so ${he} has returned to rest.`);
+						r.push(`因此${he}已返回休息。`);
 					}
 				} else {
-					r.push(`so ${he} goes back to ${slave.assignment}.`);
+					r.push(`所以 ${he} 返回了 ${slave.assignment}。`);
 				}
 			} else {
 				r.push(`so ${his} 该任务已默认设为休息。`);
@@ -422,7 +422,7 @@ App.EndWeek.spaReport = function() {
 		if (V.showEWD !== 0 || (V.favSeparateReport === 1 && V.favorites.includes(slave.ID))) {
 			const slaveEntry = App.UI.DOM.makeElement("div", null, ["slave-report"]);
 			const artSpan = App.UI.DOM.appendNewElement("span", slaveEntry);
-			slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `is resting in ${V.spaName}.`));
+			slaveEntry.append(App.SlaveAssignment.saSlaveIntro(slave, `正在 ${V.spaName} 休息。`));
 
 			r = [];
 			r.push(He);
@@ -431,12 +431,12 @@ App.EndWeek.spaReport = function() {
 			if (slave.fetish === Fetish.MINDBROKEN) {
 				r.push(`${He} 留在水疗中心，精神已彻底崩溃。`);
 			} else if (slave.sexualFlaw !== SexualFlaw.NONE || slave.behavioralFlaw !== BehavioralFlaw.NONE) {
-				r.push(`${He} remains in the Spa, stubborn in ${his} flaw.`);
+				r.push(`${He}仍留在水疗馆，固守着${his}的缺陷。`);
 			} else if (slave.trust < 60 || slave.devotion < 60) {
 				r.push(`${He} remains in the Spa, as ${he} 仍在学习接受作为奴隶的生活。`);
 				if (slave.geneMods.aggressiveSperm === 1 && isVirile(slave) && S.Attendant && V.spaAggroSpermBan === 1) {
 					if (slave.devotion < 40 || slave.trust < 40) {
-						r.push(`${He} wishes ${S.Attendant.slaveName} would allow ${him} to enjoy the main pool.`);
+						r.push(`${He}希望${S.Attendant.slaveName}能允许${him}享用主池。`);
 					}
 				}
 			} else if (slave.health.condition < 20) {
@@ -471,8 +471,8 @@ App.EndWeek.spaReport = function() {
 		}
 		App.Events.addNode(afterFrag, r, "p", "indent");
 		if (V.spaDecoration !== "standard") {
-			const subjectText = restedSlaves === 1 ? `${him} while ${he} was` : `them while they were`;
-			App.Events.addNode(afterFrag, [`${capFirstChar(V.spaName)}'s ${V.spaDecoration} atmosphere <span class="hotpink">had an impact on ${subjectText}</span> resting.`], "p", ["indent"]);
+			const subjectText = restedSlaves === 1 ? `${him} 而 ${he} 正在` : `他们而他们正在`;
+			App.Events.addNode(afterFrag, [`${capFirstChar(V.spaName)}'s ${fsDecoCn(V.spaDecoration)} atmosphere <span class="hotpink">had an impact on ${subjectText}</span> resting.`], "p", ["indent"]);
 		}
 	}
 

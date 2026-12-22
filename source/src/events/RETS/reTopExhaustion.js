@@ -85,7 +85,7 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 		} else {
 			t.push(`体力不太好，${he2}正疲惫地喘着气`);
 		}
-		t.push(`as ${he2} pistons`);
+		t.push(`像${he2}活塞一样`);
 		if (canPenetrate(domSlave)) {
 			t.push(`${his2} penis`);
 		} else {
@@ -109,7 +109,7 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 					if (domSlave.dick > 4) {
 						t.push(`${His}的爱人阴茎足够大，以至于有时甚至会困扰到${his}经验丰富的肛门，但${he}显然之前已经被很好地放松并张开，形成了一个舒适的洞穴。`);
 					} else if (domSlave.dick > 1) {
-						t.push(`${He}可以轻松地接受${his}情人的 modest 阴茎。`);
+						t.push(`${He}可以轻松地接受${his}情人的谦逊阴茎。`);
 					} else {
 						t.push(`${He} 几乎感觉不到 ${his} 爱人的小阴茎插入 ${his} 松弛的洞穴。`);
 					}
@@ -142,7 +142,7 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 					if (domSlave.dick > 4) {
 						t.push(`${His} 的爱人阴茎足够大，以至于即使是 ${his} 这位经验丰富的阴道也会感到困扰，但 ${he} 却很放松，轻松地接受着。`);
 					} else if (domSlave.dick > 1) {
-						t.push(`${He}可以轻松地接受${his}情人的 modest 阴茎。`);
+						t.push(`${He}可以轻松地接受${his}情人的谦逊阴茎。`);
 					} else {
 						t.push(`${He} 几乎感觉不到 ${his} 爱人的小阴茎插入 ${his} 松弛的洞穴。`);
 					}
@@ -175,9 +175,9 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 			if (subSlave.butt > 11) {
 				t.push(`非人的臀部淫靡地晃动着`);
 			} else if (subSlave.butt > 7) {
-				t.push(`enormous ass ripples`);
+				t.push(`巨大的臀部波浪`);
 			} else if (subSlave.butt > 4) {
-				t.push(`heavy ass jiggles`);
+				t.push(`沉重的臀部摇晃`);
 			} else {
 				t.push(`可爱的小屁股微微颤了颤`);
 			}
@@ -190,7 +190,7 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 		if (canPenetrate(domSlave)) {
 			t.push(`${his2} cock`);
 		} else {
-			t.push(`the strap-on`);
+			t.push(`套具`);
 		}
 		t.push(`完全进入${subSlave.slaveName}的${usingAss ? "ass" : "womanhood"}，并颤抖着，`);
 		if (canPenetrate(domSlave)) {
@@ -214,9 +214,9 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 				t.push(`${His2} ${bellyAdjective(domSlave)} ${domSlave.bellyPreg >= 3000 ? "pregnancy" : "belly"} 顶入 ${his} 的后腰。`);
 			}
 		} else {
-			t.push(`slumps against`);
+			t.push(`塌陷在`);
 			if (domSlave.belly >= 5000) {
-				t.push(`${him}, ${his2} ${bellyAdjective(domSlave)} ${domSlave.bellyPreg >= 3000 ? "pregnancy" : "belly"} keeping ${him2} upright.`);
+				t.push(`${him}, ${his2} ${bellyAdjective(domSlave)} ${domSlave.bellyPreg >= 3000 ? "pregnancy" : "belly"} 保持 ${him2} 竖直。`);
 			} else {
 				t.push(`${him}.`);
 			}
@@ -225,7 +225,7 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 		if (canPenetrate(domSlave)) {
 			t.push(`抵着${domSlave.slaveName}逐渐变软、过度受刺激的阴茎`);
 		} else {
-			t.push(`通过阴茎和其 harness 传递到 ${domSlave.slaveName} 过度刺激的阴蒂，而这个`);
+			t.push(`通过阴茎和其束带传递到 ${domSlave.slaveName} 过度刺激的阴蒂，而这个`);
 		}
 		t.push(`让上面疲惫的奴隶颤抖起来，引得${him2}身下的奴隶咯咯发笑。`);
 		t.push(Spoken(subSlave, `"我爱你，${domSlave.slaveName}，"`));
@@ -240,7 +240,7 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 
 		App.Events.addResponses(node, [
 			new App.Events.Result("他们还没完事", alongside),
-			new App.Events.Result("Rinse off with them", showertime)
+			new App.Events.Result("和他们一起冲洗", showertime)
 		]);
 
 		function alongside() {
@@ -248,7 +248,7 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 
 			t.push(`${domSlave.slaveName}神志不清，没有意识到你在那里。${he2}察觉到你在场的第一迹象是`);
 			if (PC.dick !== 0) {
-				t.push(`head of your penis`);
+				t.push(`阴茎的头部`);
 			} else {
 				t.push(`你的穿戴式假阳具的顶端`);
 			}
@@ -346,7 +346,7 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 		function showertime() {
 			t = [];
 
-			t.push(`You announce that they definitely need to rinse off before bed. They both start with surprise and then greet you as best they can, though ${domSlave.slaveName} 因刚耗尽体力就得马上起身而轻声抱怨 ${himself2} and then climaxing. Giggling, ${subSlave.slaveName} heaves ${him2} to ${his2} 脚，而在你们两人的合力之下，你把 ${him2} to the showers. ${He2}'s really spent; ${his2} legs are wobbly, and ${he2} 一……就滑下去蹲在温水下 ${he2} can. Uncoordinated, ${he2} fumbles for the soap and washes ${his2} 身体酸痛，只是朦胧地注意到近在咫尺的性爱 ${V.showInches === 2 ? "inches" : "centimeters"} over ${his2} head. Since ${subSlave.slaveName} was being such a good ${girl} and looking after ${his} ${subSlave.relationship > 4 ? `${wife2}` : "lover"}的需求，你按照${he}最喜欢的方式接纳${him}，`);
+			t.push(`你宣布他们 definitely 需要洗澡才能上床睡觉。他们都开始感到惊讶，然后尽可能地向你打招呼，尽管 ${domSlave.slaveName} 因刚耗尽体力就得马上起身而轻声抱怨 ${himself2}，然后 climaxing。咯咯笑着，${subSlave.slaveName} 把 ${him2} 抛到 ${his2} 脚边，而在你们两人的合力之下，你把 ${him2} 送到淋浴间。${He2} 真的已经精疲力尽了；${his2} 的腿摇摇晃晃，而 ${he2} 一……就滑下去蹲在温水下 ${he2} 可以。不协调的，${he2} 摸索着肥皂，洗着 ${his2} 身体酸痛，只是朦胧地注意到近在咫尺的性爱 ${V.showInches === 2 ? "inches" : "centimeters"} 在 ${his2} 头上。由于 ${subSlave.slaveName} 正在如此 good 地扮演 ${girl} 并照顾 ${his} ${subSlave.relationship > 4 ? `${wife2}` : "lover"}的需求，你按照${he}最喜欢的方式接纳${him}，`);
 			switch (subSlave.fetish) {
 				case "submissive":
 					t.push(`把顺从的${desc}按在淋浴墙上，又狠狠地操了${him}一遍。`);
@@ -354,21 +354,21 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 				case "cumslut":
 					t.push(`以${he}的身份给这个精液荡妇做肥皂按摩`);
 					if (PC.dick !== 0) {
-						t.push(`sucks your`);
+						t.push(`吸吮你的`);
 						if (PC.vagina !== -1) {
-							t.push(`cock and`);
+							t.push(`阴茎和`);
 						} else {
 							t.push(`肉棒。`);
 						}
 						seX(subSlave, "oral", PC, "penetrative");
 					}
 					if (PC.vagina !== -1) {
-						t.push(`eats you out.`);
+						t.push(`舔弄你。`);
 						seX(subSlave, "oral", PC, "vaginal");
 					}
 					break;
 				case "humiliation":
-					t.push(`将那个受辱的妓女抵在淋浴间墙上，让路过的奴隶们看到${him}被 fucking。`);
+					t.push(`将那个受辱的妓女抵在淋浴间墙上，让路过的奴隶们看到 ${him} 被 fucking。`);
 					break;
 				case "buttslut":
 					t.push(`将顺从的臀部奴隶举到淋浴墙前，再次给 ${him} 一个肛交。`);
@@ -397,10 +397,10 @@ App.Events.RETSTopExhaustion = class RETSTopExhaustion extends App.Events.BaseEv
 			}
 			t.push(`当${subSlave.slaveName}在你的臂弯中达到高潮时，你感觉到${domSlave.slaveName}轻轻环抱你的大腿，然后开始`);
 			if (PC.dick !== 0) {
-				t.push(`blow you`);
+				t.push(`吹你`);
 				seX(subSlave, "oral", PC, "penetrative");
 			} else {
-				t.push(`lick your pussy`);
+				t.push(`舔你的阴蒂`);
 				seX(subSlave, "oral", PC, "vaginal");
 			}
 			t.push(`${himself2}。事后，你把疲惫的两人带回床上，替他们掖好被子。他们<span class="trust inc">觉得这个举动很暖心，</span>转眼就睡着了。`);

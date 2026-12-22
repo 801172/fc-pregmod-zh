@@ -31,7 +31,7 @@ App.Events.RESSBadDream = class RESSBadDream extends App.Events.BaseEvent {
 
 		let r = [];
 		r.push(
-			`深夜经过奴隶宿舍附近时，你听到里面传来一声细微的哭泣。这很奇怪；住在那里的大多数奴隶要么没兴趣，要么不被允许在半夜发生性行为，而且无论如何，那声音听起来不像欢愉。你往里看，看到门附近有个抽搐般的动作。那是`,
+			`深夜经过奴隶宿舍附近时，你听到里面传来一声细微的哭泣，仿佛被撕裂的喉咙在哀嚎。这很奇怪；住在那里的大多数奴隶要么没兴趣，要么不被允许在半夜发生性行为，而且无论如何，那声音听起来不像欢愉，而像某种令人作呕的痛苦。你往里看，看到门附近有个抽搐般的动作，仿佛全身的肌肉正在被某种无形的力量撕扯。那是`,
 			App.UI.DOM.combineNodes(contextualIntro(V.PC, eventSlave, true), ","),
 			`而且 ${he} 显然在做噩梦。${He} 抬起`
 		);
@@ -44,11 +44,11 @@ App.Events.RESSBadDream = class RESSBadDream extends App.Events.BaseEvent {
 		if (eventSlave.boobs > 2000) {
 			r.push(`udders`);
 		} else if (eventSlave.boobs > 1000) {
-			r.push(`heavy breasts`);
+			r.push(`丰满的胸部`);
 		} else if (eventSlave.boobs > 400) {
 			r.push(`boobs`);
 		} else {
-			r.push(`little tits`);
+			r.push(`小乳房`);
 		}
 		if (eventSlave.belly >= 5000) {
 			r.push(`and ${belly}`);
@@ -87,7 +87,7 @@ App.Events.RESSBadDream = class RESSBadDream extends App.Events.BaseEvent {
 				r.push(`可被插入的孔洞逐渐闭合并开始向外突出。`);
 				break;
 			default:
-				r.push(`becoming attractively erect.`);
+				r.push(`变得迷人地挺起`);
 		}
 		r.push(`仍在梦中，${he}紧握着${his}`);
 		if (hasBothArms(eventSlave)) {
@@ -95,7 +95,7 @@ App.Events.RESSBadDream = class RESSBadDream extends App.Events.BaseEvent {
 		} else {
 			r.push(`arm`);
 		}
-		r.push(`protectively over ${his}`);
+		r.push(`保护性地覆盖在${his}上`);
 		if (eventSlave.pregKnown === 1) {
 			r.push(`unborn`);
 			if (eventSlave.pregType > 1) {
@@ -104,7 +104,7 @@ App.Events.RESSBadDream = class RESSBadDream extends App.Events.BaseEvent {
 				r.push(`child,`);
 			}
 		} else {
-			r.push(`vulnerable chest,`);
+			r.push(`脆弱的胸部`);
 		}
 		r.push(`然后滚向一侧。${he}半蜷成胎儿姿势，把${his}的头转向${his}的枕头，喃喃着`);
 		if (eventSlave.accent <= 2) {
@@ -116,10 +116,10 @@ App.Events.RESSBadDream = class RESSBadDream extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
 		/* TODO: add a positive variant */
-			new App.Events.Result(`Let ${him} be`, leave),
-			new App.Events.Result(`Hug ${him}`, hug),
+			new App.Events.Result(`放过${him}`, leave),
+			new App.Events.Result(`拥抱${him}`, hug),
 			(canDoAnal(eventSlave) || canDoVaginal(eventSlave))
-				? new App.Events.Result(`Rape ${him}`, rape, ((eventSlave.vagina === 0 && canDoVaginal(eventSlave)) || (eventSlave.anus === 0) && canDoAnal(eventSlave)) ? `此选项将夺走${his}的童贞` : null)
+				? new App.Events.Result(`强暴${him}`, rape, ((eventSlave.vagina === 0 && canDoVaginal(eventSlave)) || (eventSlave.anus === 0) && canDoAnal(eventSlave)) ? `此选项将夺走${his}的童贞` : null)
 				: new App.Events.Result(),
 		]);
 
@@ -142,7 +142,7 @@ App.Events.RESSBadDream = class RESSBadDream extends App.Events.BaseEvent {
 			}
 			r.push(`${He}僵在原地，你慢慢向${him}走近，轻轻拥抱了${him}。${His}的泪水渐渐止住，但${he}仍未放松，`);
 			if (canSee(eventSlave)) {
-				r.push(`remaining dumbly stiff`);
+				r.push(`仍然呆滞地僵硬`);
 			} else {
 				r.push(`继续恐惧地颤抖`);
 			}
@@ -163,30 +163,30 @@ App.Events.RESSBadDream = class RESSBadDream extends App.Events.BaseEvent {
 			r.push(`你一把扯下${him}身上的床单，把${his}靠上的肩膀向下按，让${his}的脸埋进枕头里，然后双膝压到${his}两腿之间，将它们分开以强行撑开${hers}。你用没有控制${his}躯干的那只手去摸索${his}`); // TODO: add support for one-handed PC?
 			if (canDoVaginal(eventSlave)) {
 				if (eventSlave.vagina > 2) {
-					r.push(`amusingly loose cunt`);
+					r.push(`有趣地松弛的阴道`);
 				} else if (eventSlave.vagina > 1) {
-					r.push(`large womanhood`);
+					r.push(`丰满的女性生殖器`);
 				} else if (eventSlave.vagina > 0) {
-					r.push(`tight pussy`);
+					r.push(`紧致的阴道`);
 				} else {
-					r.push(`poor virgin pussy`);
+					r.push(`贫穷的处女阴蒂`);
 				}
 			} else {
 				if (eventSlave.anus > 2) {
-					r.push(`amusingly broad asshole`);
+					r.push(`有趣地宽阔的肛门`);
 				} else if (eventSlave.anus > 1) {
-					r.push(`big butthole`);
+					r.push(`大屁股`);
 				} else if (eventSlave.anus > 0) {
-					r.push(`tight rosebud`);
+					r.push(`紧致的处女膜`);
 				} else {
-					r.push(`poor virgin anus`);
+					r.push(`贫穷的处女肛门`);
 				}
 			}
 			r.push(`在黑暗中，${he}开始<span class="trust dec">挣扎并尖叫</span>。当${he}感觉到你粗糙的手指在摸索，然后找到${his}时，${He}彻底清醒过来`);
 			if (eventSlave.vagina >= 0 && canDoVaginal(eventSlave)) {
 				r.push(`vagina,`);
 			} else {
-				r.push(`crinkled hole,`);
+				r.push(`褶皱的洞，`);
 			}
 			r.push(`而${his}的声音越来越大，大到令人烦躁。你把${his}的脸塞进枕头里，毫不留情地干${him}，每当${he}挣扎得太厉害时就用枕头阻断${his}的呼吸，直到逼近的窒息迫使${him}安静下来，像听话的小婊子一样承受。`);
 			App.Events.addParagraph(frag, r);

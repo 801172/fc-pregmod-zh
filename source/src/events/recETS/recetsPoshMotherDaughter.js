@@ -7,11 +7,11 @@ App.Events.recetsPoshMotherDaughter = class recetsPoshMotherDaughter extends App
 	}
 
 	get eventName() {
-		return `Posh Mother Daughter`;
+		return `上流社会母女`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		let r = [];
 
 		let pram = new GenerateNewSlavePram();
@@ -49,7 +49,7 @@ App.Events.recetsPoshMotherDaughter = class recetsPoshMotherDaughter extends App
 
 		const daughter = generateRelatedSlave(mother, "daughter");
 		daughter.origin = "家族生意失败时，你连同$his的母亲一起获得了$him。";
-		daughter.career = daughter.actualAge < 16 ? "一名私立学校的学生" : "an intern";
+		daughter.career = daughter.actualAge < 16 ? "a student from a private school" : "实习生";
 		daughter.devotion -= 25;
 		daughter.trust -= 10;
 		daughter.oldDevotion = daughter.devotion;
@@ -89,8 +89,8 @@ App.Events.recetsPoshMotherDaughter = class recetsPoshMotherDaughter extends App
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave the mother`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来 ${cashFormat(cost - contractCost)}`));
+			choices.push(new App.Events.Result(`奴役母亲`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来 ${cashFormat(cost - contractCost)}`));
 			if (V.cash >= (contractCost * 2)) {
 				choices.push(new App.Events.Result(`操纵${him}把母亲和${daughter2}都变成奴隶`, both, `这将花费 ${cashFormat(contractCost * 2)}`));
 			}
@@ -107,7 +107,7 @@ App.Events.recetsPoshMotherDaughter = class recetsPoshMotherDaughter extends App
 
 		function sell() {
 			cashX((cost - contractCost), "slaveTransfer", mother);
-			return `${mother.slaveName} 毫无怨言地接受再次被转卖。 ${He}'s merely exchanged one unknown owner for another. For all ${he} knows ${his} 新买家不会像你那样虐待人。 ${He} would be less complacent if ${he} knew who ${his} buyers are; ${he}'一小时内就会被关进拱廊里。`;
+			return `${mother.slaveName} 毫无怨言地接受再次被转卖。 ${He} 只不过是把一个未知的主人换成了另一个。对于 ${he} 来说，${his} 新买家可能不会像你那样虐待人。如果 ${He} 知道 ${he} 的买家是谁，${his} 就不会这么安于现状了；${he} 一小时内就会被关进拱廊里。`;
 		}
 
 		function both() {
@@ -123,7 +123,7 @@ App.Events.recetsPoshMotherDaughter = class recetsPoshMotherDaughter extends App
 			if (hasBothLegs(mother)) {
 				r.push(`${his} knees`);
 			} else {
-				r.push(`the floor`);
+				r.push(`地板`);
 			}
 			r.push(`并开始为${his} ${daughter2}的自由求情。${He}对自由城市了解得足够多，对于你完全无视${him}并不感到意外。${He}站起身，难过地脱掉${his}的衬衫和长裤。按照命令，${he}缓慢地为你转身。然后，${he}背对着你弯下腰，掰开${his}的臀部展示${his}的孔洞。不出所料，${he}的小穴已经用得不少，但显然从未被操过屁眼。这会改变的。`);
 			App.Events.addParagraph(frag, r);

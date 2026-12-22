@@ -89,7 +89,7 @@ App.Data.WardrobeShopping.Clothing = {
 			cost: 7500,
 			contains: ["no clothing"],
 			owned: "你储备了大量古埃及项链。",
-			modelUpdate: {collar: "ancient Egyptian"}
+			modelUpdate: {collar: "古埃及风格"}
 		},
 		"toga": {
 			title: "一批托加袍和斯托拉袍",
@@ -166,7 +166,7 @@ App.Data.WardrobeShopping.Clothing = {
 			owned: "你的休闲服装库存充足。",
 		},
 		"career": {
-			title: "一批职业装",
+			title: "一批专业服装",
 			cost: 2500,
 			contains: ["a nice nurse outfit", "a police uniform", "nice business attire"],
 			owned: "你备有各种职业套装。",
@@ -247,7 +247,7 @@ App.Data.WardrobeShopping.Accessories = {
 		owned: "你有专门用来摆放你收藏的厚底鞋的架子。",
 	},
 	"clothing.belly": {
-		title: "一批假孕肚",
+		title: "一批假怀孕的肚子",
 		cost: 15000,
 		contains: ["a small empathy belly"],
 		owned: "你备有按不同体型女性仿制的硅胶孕肚，库存充足。",
@@ -312,13 +312,13 @@ App.Data.WardrobeShopping.Accessories = {
 		owned: "你在一个地方拥有强行喂食奴隶所需的一切。你还调整了喂食器，以低成本生产填充食物来省钱。然而，这种食物只是空热量，而且可能对奴隶的腰围不利。",
 	},
 	"toys.enema": {
-		title: "enema supplies",
+		title: "灌肠用品",
 		cost: 5000,
 		contains: [],
 		owned: "你储备了充足的特制液体，可安全用于长期灌肠，还有让奴隶长时间保持腹胀所需的工具。",
 	},
 	"toys.medicalEnema": {
-		title: `medical enema supplies`,
+		title: `医疗灌肠用品`,
 		cost: 5000,
 		contains: [],
 		get requirements() { return (V.boughtItem.toys.enema !== 0); },

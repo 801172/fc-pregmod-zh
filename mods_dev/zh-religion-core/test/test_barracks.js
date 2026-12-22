@@ -1,0 +1,51 @@
+/* test_barracks.js —— 特殊兵营：奴隶兵 / 无人机 / 特色兵种 + 三条升级 */
+﻿const fs=require("fs"),path=require("path"),vm=require("vm");
+const dir=path.join(__dirname,"..","plugin");
+const sb={console,V:{week:100,cash:1000000,arcologyUpgrade:{drones:1},arcologies:[{prosperity:20}],slaves:[{assignment:"soldier"},{assignment:"soldier"},{assignment:"whore"}]},App:{}};
+sb.App.UI={DOM:{appendNewElement:()=>{},link:(l,f)=>({l,f})},reload:()=>{}};
+sb.DocumentFragment=function(){this.append=()=>{};this.childNodes=[]};
+sb.document={createElement:()=>({append(){}})};
+sb.getPronouns=()=>({He:"她"});
+sb.ReligionText=(id)=>"["+id+"]";
+sb.Job={SOLDIER:"soldier"};
+vm.createContext(sb);
+for(const f of ["slavePiety.js","canonization.js","raceProfile.js","realmWorks.js","barracksUpgrades.js"])
+  vm.runInContext(fs.readFileSync(path.join(dir,f),"utf8"),sb,{filename:f});
+const R=sb.App.Religion;
+function ok(l,c,e){console.log((c?"✓ ":"✗ ")+l+(e?"  "+e:""));if(!c)process.exitCode=1;}
+console.log("\n=== 兵营：三层兵源 ===");
+const rs=R.barracksRoster("barracksHell");
+console.log("  奴隶兵 "+rs.soldiers+" 战力 "+rs.soldierPower+"｜无人机 "+rs.drones+"/"+rs.droneCap+" 可买 "+rs.droneAvail);
+ok("奴隶兵数到了",rs.soldiers===2,String(rs.soldiers));
+ok("无人机可买（城市已解锁）",rs.droneAvail===true);
+ok("停机位 2",rs.droneCap===2,String(rs.droneCap));
+const b1=R.buyDrone("barracksHell");
+ok("买一架成功",b1.ok===true,b1.msg);
+ok("钱少了 25000",sb.V.cash===975000,String(sb.V.cash));
+ok("入库 1",R.barracksRoster("barracksHell").drones===1);
+R.buyDrone("barracksHell");
+const b2=R.buyDrone("barracksHell");
+ok("停机位满了就买不了",b2.ok===false,b2.msg);
+console.log("\n=== 升级：三条、前置、叠加 ===");
+const av=R.barracksUpgradesAvailable("barracksHell");
+ok("首批只有一条可买",av.length===1,av.map(x=>x.cn).join(","));
+ok("第一条是铁牙",av[0].id==="ironFang");
+const u1=R.buyBarracksUpgrade("barracksHell","ironFang");
+ok("买了铁牙",u1.ok===true,u1.msg);
+ok("钱扣 9 万（前面买了两架无人机）",sb.V.cash===860000,String(sb.V.cash));
+ok("下一批开放血槽",R.barracksUpgradesAvailable("barracksHell")[0].id==="bloodTrough");
+ok("不能跳级买扩建",R.buyBarracksUpgrade("barracksHell","expansion").ok===false);
+R.buyBarracksUpgrade("barracksHell","bloodTrough");
+R.buyBarracksUpgrade("barracksHell","expansion");
+const bonus=R.barracksBonus("barracksHell");
+console.log("  累计 combat "+Math.round(bonus.combat*100)+"%  soldiers +"+bonus.soldiers+"  droneCap +"+bonus.droneCap);
+ok("三条全买完",R.barracksUpgradesOwned("barracksHell").length===3);
+ok("combat 叠到 9%",Math.abs(bonus.combat-0.09)<0.001,String(bonus.combat));
+ok("扩建后停机位 3",R.barracksRoster("barracksHell").droneCap===3);
+ok("扩建后奴隶兵战力涨",R.barracksRoster("barracksHell").soldierPower===2*(25+4*5),String(R.barracksRoster("barracksHell").soldierPower));
+console.log("\n=== 守备加成 ===");
+ok("兵营守备为正",R.barracksDefenseBonus("barracksHell")>0,String(R.barracksDefenseBonus("barracksHell")));
+ok("三座各自独立",R.barracksUpgradesOwned("barracksHeaven").length===0);
+let okP=true;try{R.barracksPage("barracksHell");}catch(e){okP=false;console.log("  "+e.message);}
+ok("页面能渲染",okP);
+console.log("\n完成。");

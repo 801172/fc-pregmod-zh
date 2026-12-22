@@ -61,7 +61,7 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 		if (hasAnyArms(eventSlave)) {
 			r.push(`小心翼翼地，托着${his}的乳房，用`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`both hands`);
+				r.push(`双手`);
 			} else {
 				r.push(`${his} hand`);
 			}
@@ -100,13 +100,13 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 			if (eventSlave.belly >= 1500) {
 				r.push(`不过上面有一个供${his}用的洞`);
 				if (eventSlave.bellyPreg >= 3000) {
-					r.push(`pregnant belly`);
+					r.push(`怀孕的肚子`);
 				} else if (eventSlave.bellyImplant >= 3000) {
-					r.push(`implant-filled belly`);
+					r.push(`植入物填充的腹部`);
 				} else {
 					r.push(`装满${eventSlave.inflationType}的肚子`);
 				}
-				r.push(`to fit into,`);
+				r.push(`以适应，`);
 			}
 			r.push(`${his} 的乳房垂下来，好让挤奶器在 ${his} 乳头上不停工作。因此，${his} 的背部和臀部暴露在外，${he} 如释重负地哼唧呻吟。${He} 因你放在 ${his} 背上的手而一惊，但`);
 			if (eventSlave.devotion > 20) {
@@ -120,11 +120,11 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 				if (canDoAnal(eventSlave)) {
 					r.push(`你很容易切换`);
 					if (V.PC.dick === 0) {
-						r.push(`your strap-on`);
+						r.push(`你的 strapon`);
 					} else {
-						r.push(`your dick`);
+						r.push(`你的阴茎`);
 					}
-					r.push(`to the cow's butt.`);
+					r.push(`到牛的屁股上。`);
 					r.push(VCheck.Both(eventSlave, 1));
 				} else {
 					r.push(`显然${he}需要第二轮。`);
@@ -133,14 +133,14 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 			} else if (eventSlave.chastityVagina) {
 				r.push(`这头奶牛的阴道被贞洁带保护着，但 ${his} 的屁股洞没有。你去操它`);
 				if (V.PC.dick === 0) {
-					r.push(`with a strap-on`);
+					r.push(`使用 strapon`);
 				}
 				r.push(`而是${he}在椅子上顶撞、磨蹭。`);
 				r.push(VCheck.Anal(eventSlave, 1));
 			} else {
-				r.push(`荒谬的是，这头奶牛没有阴道，所以你朝${his}的屁股吐唾沫并 sodomize ${him}`);
+				r.push(`荒谬的是，这头奶牛没有阴道，所以你朝${his}的屁股吐唾沫并强暴${him}`);
 				if (V.PC.dick === 0) {
-					r.push(`with a strap-on`);
+					r.push(`使用 strapon`);
 				}
 				r.push(`而是${he}在椅子上顶撞、磨蹭。`);
 				r.push(VCheck.Anal(eventSlave, 1));
@@ -155,15 +155,15 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 			r = [];
 			r.push(`${eventSlave.slaveName} obeys`);
 			if (eventSlave.devotion > 20) {
-				r.push(`without hesitation`);
+				r.push(`毫不犹豫地`);
 			} else {
 				r.push(`hesitantly`);
 			}
 			r.push(`下一次 ${he} 想去挤奶器那里时，你命令 ${him} 跪在你的书桌旁。接下来的几个小时里，你无视 ${him}，${His} 的镇定受到了严峻考验。偶尔瞥一眼 ${him}，会发现 ${him} 越来越焦躁，因为 ${his} 的乳房越来越沉重，${his} 的乳头`);
 			if (eventSlave.nipples !== "fuckable") {
-				r.push(`get prouder.`);
+				r.push(`开始变得骄傲。`);
 			} else {
-				r.push(`begin to prolapse.`);
+				r.push(`开始脱垂。`);
 			}
 			if (eventSlave.preg > eventSlave.pregData.normalBirth / 1.33) {
 				r.push(`Soon, ${his}`);
@@ -176,7 +176,7 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 			}
 			r.push(`最终，随着${he}吸气和呼气，${his}肋骨的轻微起伏使${his}胀满的乳房产生足够晃动，以至于每次呼吸时${milkFlavor(eventSlave)}乳汁都会从${him}喷出。确信${he}已经准备好后，你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			r.push(`领着抽泣着、滴着奶的奴隶走到公共街道上。在这里，你扶直${him}，以便站着操${him}。当${he}终于从${his}胀满的乳房带来的疼痛中高潮时，你伸手挤压它们。让${him} ${!canTalk(eventSlave) ? "silently" : ""}在痛苦与解脱中尖叫，同时${he}喷出一股股${milkFlavor(eventSlave)}乳汁。随着你继续猛干，${He}不断经历余波高潮。你把${his}的乳房献给越聚越多的人群，其中许多人走上前来品尝${his}奶油。`);
 			if (!canDoVaginal(eventSlave)) {
@@ -201,7 +201,7 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 			r = [];
 			r.push(`${eventSlave.slaveName} obeys`);
 			if (eventSlave.devotion > 20) {
-				r.push(`without hesitation`);
+				r.push(`毫不犹豫地`);
 			} else {
 				r.push(`hesitantly`);
 			}
@@ -213,11 +213,11 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 			}
 			r.push(`变得更加温柔。最终，${he}彻底失去镇定，开始卑微地乞求你给${his}解脱。`);
 			if (canSee(eventSlave)) {
-				r.push(`Your cruel smile`);
+				r.push(`你残酷的微笑`);
 			} else if (canHear(eventSlave)) {
-				r.push(`Your cruel snickers`);
+				r.push(`你残酷的笑声`);
 			} else {
-				r.push(`Your cruel prodding`);
+				r.push(`你残酷的催促`);
 			}
 			r.push(`看着跪在那里的${girl}，泪水顺着${his} ${eventSlave.skin}脸颊流下，令${him}心中充满<span class="trust dec">预料中的恐惧。</span>你叫${him}趴到${hasAnyArms(eventSlave) ? "all fours" : "the floor"}上，就像那`);
 			if (eventSlave.pregKnown === 1) {
@@ -231,7 +231,7 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 				} else {
 					r.push(`bloated`);
 				}
-				r.push(`以至于光是挪到上面都颇费力气 ${his} ${belly} stomach in the hope that ${he} 甚至用尽全身也能碰到地板 ${hasAnyArms(eventSlave) ? "four" : `${his}`} limbs. Even worse, ${his} efforts are absolutely agonizing to ${his} engorged breasts; when ${he} 最终确实爬上了那具躯体，也就是 ${his} middle, the sudden shift of ${his} breasts causes ${him} to shriek with pain.`);
+				r.push(`以至于光是挪到上面都颇费力气 ${his} ${belly} stomach in the hope that ${he} 甚至用尽全身也能碰到地板 ${hasAnyArms(eventSlave) ? "four" : `${his}`} 四肢。更糟糕的是，${his} 的努力对 ${his} 膨胀的乳房来说简直是痛苦不堪；当 ${he} 最终确实爬上了那具躯体，也就是 ${his} 中间，${his} 乳房的突然移动让 ${him} 痛得尖叫起来。`);
 			} else if (eventSlave.belly >= 300000) {
 				r.push(`${He} 必须爬到 ${his} ${belly} 的肚子上，才能把所有 ${hasAnyArms(eventSlave) ? "four" : `${his}`}四肢着地。${his}胸部剧烈的移动令人痛苦不堪，${he}尽管${himself}，仍发出尖叫声。`);
 			} else if (eventSlave.belly >= 100000) {
@@ -241,17 +241,17 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 			} else {
 				r.push(`${He} 照做了，但单单这个动作就痛苦难忍，${he} 不顾 ${himself} 尖叫起来。`);
 			}
-			r.push(`You slide`);
+			r.push(`你滑动`);
 			if (V.PC.dick !== 0) {
-				r.push(`your turgid cock`);
+				r.push(`你肿胀的阴茎`);
 			} else {
-				r.push(`a big strap-on`);
+				r.push(`一个大尺寸的假阴茎`);
 			}
 			r.push(`进入${him}并抓住${him}的${his}`);
 			if (eventSlave.weight > 160) {
-				r.push(`extremely well padded`);
+				r.push(`极度厚实的填充`);
 			} else if (eventSlave.weight > 95) {
-				r.push(`well padded`);
+				r.push(`厚实的填充`);
 			} else if (eventSlave.weight > 30) {
 				r.push(`chubby`);
 			} else if (eventSlave.muscles > 30) {
@@ -269,7 +269,7 @@ App.Events.RESSMilkgasm = class RESSMilkgasm extends App.Events.BaseEvent {
 			}
 			r.push(`事实上，疼痛如此剧烈，以至于${he}似乎没有注意到你对${his}下半身所做的一切，只察觉到由此在${his}上半身引起的晃动。意识到这一点，你感到有趣，`);
 			if (canDoVaginal(eventSlave) && canDoAnal(eventSlave)) {
-				r.push(`you pull your`);
+				r.push(`你拉出你的`);
 				if (V.PC.dick !== 0) {
 					r.push(`dick`);
 				} else {

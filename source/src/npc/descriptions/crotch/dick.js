@@ -15,27 +15,27 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				if (V.showDickCMs === 1) {
 					r.push(`${His}`);
 					if (V.seeCircumcision === 1) {
-						r.push(`awe-inspiring,`);
+						r.push(`令人敬畏，`);
 						if (slave.foreskin > 0) {
 							r.push(`uncut`);
 						} else {
 							r.push(`circumcised`);
 						}
 					} else {
-						r.push(`awe-inspiring`);
+						r.push(`令人敬畏`);
 					}
 					r.push(`阴茎大约有${dickToEitherUnit(slave.dick)}长,`);
 				} else {
-					r.push(`${He} has an`);
+					r.push(`${He} 有`);
 					if (V.seeCircumcision === 1) {
-						r.push(`awe-inspiring,`);
+						r.push(`令人敬畏，`);
 						if (slave.foreskin > 0) {
 							r.push(`uncut`);
 						} else {
 							r.push(`circumcised`);
 						}
 					} else {
-						r.push(`awe-inspiring`);
+						r.push(`令人敬畏`);
 					}
 					r.push(`penis,`);
 				}
@@ -60,7 +60,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 						r.push(`阴茎大约有${dickToEitherUnit(slave.dick)}长,`);
 					}
 				} else {
-					r.push(`${He} has a`);
+					r.push(`${He}有`);
 					if (V.seeCircumcision === 1) {
 						r.push(`monstrous,`);
 						if (slave.foreskin > 0) {
@@ -77,7 +77,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				break;
 			case 8:
 				if (V.showDickCMs === 1) {
-					r.push(`${His} truly`);
+					r.push(`${His} 真正`);
 					if (V.seeCircumcision === 1) {
 						r.push(`imposing,`);
 						if (slave.foreskin > 0) {
@@ -94,7 +94,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 						r.push(`阴茎长度大约为${dickToEitherUnit(slave.dick)}，当它完全勃起时，`);
 					}
 				} else {
-					r.push(`${He} has a truly`);
+					r.push(`${He} 有真正`);
 					if (V.seeCircumcision === 1) {
 						r.push(`imposing,`);
 						if (slave.foreskin > 0) {
@@ -128,7 +128,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 						r.push(`阴茎长度大约为${dickToEitherUnit(slave.dick)}，当它完全勃起时，`);
 					}
 				} else {
-					r.push(`${He} has a`);
+					r.push(`${He}有`);
 					if (V.seeCircumcision === 1) {
 						r.push(`massive,`);
 						if (slave.foreskin > 0) {
@@ -162,9 +162,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else {
 						r.push(`若真能变成，大约会有${dickToEitherUnit(slave.dick)}长。`);
 					}
-					r.push(`erect,`);
+					r.push(`勃起，`);
 				} else {
-					r.push(`${He} has an`);
+					r.push(`${He} 有`);
 					if (V.seeCircumcision === 1) {
 						r.push(`enormous,`);
 						if (slave.foreskin > 0) {
@@ -198,9 +198,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else {
 						r.push(`若真能变成，大约会有${dickToEitherUnit(slave.dick)}长。`);
 					}
-					r.push(`erect,`);
+					r.push(`勃起，`);
 				} else {
-					r.push(`${He} has a`);
+					r.push(`${He}有`);
 					if (V.seeCircumcision === 1) {
 						r.push(`huge,`);
 						if (slave.foreskin > 0) {
@@ -234,9 +234,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else {
 						r.push(`若真能变成，大约会有${dickToEitherUnit(slave.dick)}长。`);
 					}
-					r.push(`erect,`);
+					r.push(`勃起，`);
 				} else {
-					r.push(`${He} has a`);
+					r.push(`${He}有`);
 					if (V.seeCircumcision === 1) {
 						r.push(`large,`);
 						if (slave.foreskin > 0) {
@@ -270,9 +270,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else {
 						r.push(`若真能变成，大约会有${dickToEitherUnit(slave.dick)}长。`);
 					}
-					r.push(`erect,`);
+					r.push(`勃起，`);
 				} else {
-					r.push(`${He} has an`);
+					r.push(`${He} 有`);
 					if (V.seeCircumcision === 1) {
 						r.push(`average-sized,`);
 						if (slave.foreskin > 0) {
@@ -305,9 +305,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else {
 						r.push(`若真能变成，大约会有${dickToEitherUnit(slave.dick)}长。`);
 					}
-					r.push(`erect,`);
+					r.push(`勃起，`);
 				} else {
-					r.push(`${He} has a`);
+					r.push(`${He}有`);
 					if (V.seeCircumcision === 1) {
 						r.push(`small,`);
 						if (slave.foreskin > 0) {
@@ -338,9 +338,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else {
 						r.push(`若能变成，长度将不到${dickToEitherUnit(slave.dick)}`);
 					}
-					r.push(`erect,`);
+					r.push(`勃起，`);
 				} else {
-					r.push(`${He} has`);
+					r.push(`${He}有`);
 					if (V.seeCircumcision === 1) {
 						if (slave.foreskin > 0) {
 							r.push(`an uncut`);
@@ -357,27 +357,27 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				if (V.showDickCMs === 1) {
 					r.push(`${His}`);
 					if (V.seeCircumcision === 1) {
-						r.push(`mind-shattering,`);
+						r.push(`震撼心灵，`);
 						if (slave.foreskin > 0) {
 							r.push(`uncut`);
 						} else {
 							r.push(`circumcised`);
 						}
 					} else {
-						r.push(`mind-shattering`);
+						r.push(`震撼心灵`);
 					}
 					r.push(`阴茎大约有${dickToEitherUnit(slave.dick)}长,`);
 				} else {
-					r.push(`${He} has a`);
+					r.push(`${He}有`);
 					if (V.seeCircumcision === 1) {
-						r.push(`mind-shattering,`);
+						r.push(`震撼心灵，`);
 						if (slave.foreskin > 0) {
 							r.push(`uncut`);
 						} else {
 							r.push(`circumcised`);
 						}
 					} else {
-						r.push(`mind-shattering`);
+						r.push(`震撼心灵`);
 					}
 					r.push(`penis,`);
 				}
@@ -512,7 +512,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				r.push(`${His}巨大的怀孕始终压迫着${his}的前列腺，使${him}始终保持勃起并不断流出精液`);
 			} else if ((slave.assignment === Job.DAIRY) && (V.dairyStimulatorsSetting > 1) && canAchieveErection(slave)) {
 				if (slave.dick > maxErectionSize(slave) + 2) {
-					r.push(`${He} 的身体尽管有 dildo 从 ${his} 的肛门喷出的药物，但因为 ${his} 的阴茎太大，所以依旧柔软。`);
+					r.push(`${He}的身体尽管有 丁丁 从${his} 的肛门喷出的药物，但因为 ${his} 的阴茎太大，所以依旧柔软。`);
 					if (V.maxErectionSizeOption === 0) {
 						r.push(`才能硬起来。那柔软的怪物`);
 					} else {
@@ -520,9 +520,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					}
 					r.push(`怪物的存在只是为了将精液注入收集槽中。`);
 				} else if (slave.dick > maxErectionSize(slave)) {
-					r.push(`${He}的硬度只有一半，尽管有 dildo 向 ${his} 的肛门喷射药物，而 ${he} 一定感觉非常虚弱，因为即使这样也需要消耗 ${his} 很多血液量。`);
+					r.push(`${He}的硬度只有一半，尽管有 丁丁 向${his} 的肛门喷射药物，而 ${he} 一定感觉非常虚弱，因为即使这样也需要消耗 ${his} 很多血液量。`);
 				} else {
-					r.push(`由 dildo 射出的药物进入 ${his} 的肛门，使 ${his} 几乎一直处于坚硬状态，只有在射精后 ${him} 才会变软。`);
+					r.push(`由假阳具射出的药物进入${his} 的肛门，使 ${his} 几乎一直处于坚硬状态，只有在射精后 ${him} 才会变软。`);
 				}
 				r.push(`当你观看时，机器检测到${his}的睾丸已准备好排空。它一直摩擦${his}的屁股，直到精液使从接收器头部延伸出来的透明管道变白，该接收器覆盖着${his}的阴茎。`);
 			} else if (slave.chastityPenis === 1) {
@@ -567,7 +567,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 								r.push(`knee.`);
 							}
 						} else {
-							r.push(`far below ${his}`);
+							r.push(`远在下方 ${his}`);
 							if (isAmputee(slave)) {
 								r.push(`limb`);
 							} else {
@@ -578,14 +578,14 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					}
 				}
 				if (slave.prostate > 2) {
-					r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum drips from the tip of ${his} cock; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+					r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从尖端@${his} 阴茎; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 				} else if (slave.prostate > 1) {
 					r.push(`${He}的精液在${his}的阴茎尖端形成了一串液体；${his}的人工过度活跃的前列腺让${him}一直处于这种状态。`);
 				}
 			} else if (slave.gingering && slave.gingering.type === "vasodilator") {
 				r.push(`${He}的阴茎痛苦地勃起。`);
 				if (slave.prostate > 2) {
-					r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum drips from the tip of ${his} cock; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+					r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从尖端@${his} 阴茎; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 				} else if (slave.prostate > 1) {
 					r.push(`${He}的精液在${his}的阴茎尖端形成了一串液体；${his}的人工过度活跃的前列腺让${him}一直处于这种状态。`);
 				}
@@ -597,7 +597,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					r.push(`硬。`);
 				}
 				if (slave.prostate > 2) {
-					r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum drips from the tip of ${his} cock; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+					r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从尖端@${his} 阴茎; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 				} else if (slave.prostate > 1) {
 					r.push(`${He}的精液在${his}的阴茎尖端形成了一串液体；${his}的人工过度活跃的前列腺让${him}一直处于这种状态。`);
 				}
@@ -631,7 +631,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					r.push(`${His} 的阴茎正在试探 ${his} 心血管系统能维持勃起的极限：${he} 最多只能达到半硬状态，这种硬度不足以真正进行性交。即使 ${he} 某种方式完全勃起，血压的下降也会限制 ${his} 的性能力，无论如何。`);
 				}
 				if (slave.prostate > 2) {
-					r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum drips from the tip of ${his} cock; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+					r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从尖端@${his} 阴茎; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 				} else if (slave.prostate > 1) {
 					r.push(`${He}的精液在${his}的阴茎尖端形成了一串液体；${his}的人工过度活跃的前列腺让${him}一直处于这种状态。`);
 				}
@@ -644,14 +644,14 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 						r.push(`硬。`);
 					}
 					if (slave.prostate > 2) {
-						r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum drips from the tip of ${his} cock; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+						r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从尖端@${his} 阴茎; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 					} else if (slave.prostate > 1) {
 						r.push(`${He}的精液在${his}的阴茎尖端形成了一串液体；${his}的人工过度活跃的前列腺让${him}一直处于这种状态。`);
 					}
 				} else if (slave.energy > 95) {
 					r.push(`身为花痴，${he} 几乎一直硬着。`);
 					if (slave.prostate > 2) {
-						r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum drips from the tip of ${his} cock; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+						r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从尖端@${his} 阴茎; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 					} else if (slave.prostate > 1) {
 						r.push(`${He}的精液在${his}的阴茎尖端形成了一串液体；${his}的人工过度活跃的前列腺让${him}一直处于这种状态。`);
 					}
@@ -760,14 +760,14 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				} else if (slave.devotion > 50) {
 					r.push(`作为忠实的性奴隶，${he}毫不费力地让${himself}为${his} ${getWrittenTitle(slave)}保持勃起。`);
 					if (slave.prostate > 2) {
-						r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum drips from the tip of ${his} cock; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+						r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从尖端@${his} 阴茎; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 					} else if (slave.prostate > 1) {
 						r.push(`${He}的精液在${his}的阴茎尖端形成了一串液体；${his}的人工过度活跃的前列腺让${him}一直处于这种状态。`);
 					}
 				} else if (slave.devotion > 20) {
 					r.push(`作为一只顺从的性奴，${he} 会尽 ${his} 所能保持 ${himself} 的坚硬，以满足 ${his} 的 ${getWrittenTitle(slave)}。`);
 					if (slave.prostate > 2) {
-						r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum drips from the tip of ${his} cock; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+						r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从尖端@${his} 阴茎; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 					} else if (slave.prostate > 1) {
 						r.push(`${He}的精液在${his}的阴茎尖端形成了一串液体；${his}的人工过度活跃的前列腺让${him}一直处于这种状态。`);
 					}
@@ -798,14 +798,14 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			if (slave.physicalAge <= 3) {
 				if (slave.dick >= 15) {
 					if (slave.fuckdoll > 0) {
-						r.push(`对于 Fuckdoll 来说，拥有巨大阴茎的困难大大减少，因为 ${he} 几乎总是被束缚、静止不动，或者两者都有。`);
+						r.push(`对于性爱玩偶来说，拥有巨大阴茎的困难大大减少，因为${he} 几乎总是被束缚、静止不动，或者两者都有。`);
 					} else {
 						if (canWalk(slave)) {
 							r.push(`${His} 的阴茎非常巨大，以至于 ${him} 难以移动。`);
 							if (slave.muscles > 95) {
 								r.push(`不过，${he}体格如此强壮，${he}费点力气还是能应付，用${his}手臂支撑着它。`);
 							} else if (slave.muscles > 30) {
-								r.push(`${He} 几乎无法移动 ${his} 的 penis，通常以 ${he} 能想到的任何方式携带它行走。`);
+								r.push(`${He} 几乎无法移动 ${his}的阴茎，通常以${he} 能想到的任何方式携带它行走。`);
 							} else if (slave.muscles > 5) {
 								r.push(`${He} 需要帮助才能移动 ${his} 的阴茎，并且每当 ${he} 能够时，都会试图将它放在地上休息。`);
 							} else {
@@ -819,9 +819,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 								r.push(`幸好对${him}来说，这间顶层公寓已经适应了日常生活的需要，还配有鸡`);
 							} else {
 								if (descType === DescType.MARKET) {
-									r.push(`${He}'ll have`);
+									r.push(`${He}'将会有`);
 								} else {
-									r.push(`${He} has`);
+									r.push(`${He}有`);
 								}
 								r.push(`住在你的顶层公寓里有些不便，因为这里并不是为有阴茎的${girl}设计的`);
 							}
@@ -832,14 +832,14 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else { // Below is planned to be split like this: if (slave.physicalAge <= 12) else if (slave.physicalAge > 12)
 				if (slave.dick >= 30) {
 					if (slave.fuckdoll > 0) {
-						r.push(`对于 Fuckdoll 来说，拥有巨大阴茎的困难大大减少，因为 ${he} 几乎总是被束缚、静止不动，或者两者都有。`);
+						r.push(`对于性爱玩偶来说，拥有巨大阴茎的困难大大减少，因为${he} 几乎总是被束缚、静止不动，或者两者都有。`);
 					} else {
 						if (canWalk(slave)) {
 							r.push(`${His} 的阴茎非常巨大，以至于 ${him} 难以移动。`);
 							if (slave.muscles > 95) {
 								r.push(`不过，${he}体格如此强壮，${he}费点力气还是能应付，用${his}手臂支撑着它。`);
 							} else if (slave.muscles > 30) {
-								r.push(`${He} 几乎无法移动 ${his} 的 penis，通常以 ${he} 能想到的任何方式携带它行走。`);
+								r.push(`${He} 几乎无法移动 ${his}的阴茎，通常以${he} 能想到的任何方式携带它行走。`);
 							} else if (slave.muscles > 5) {
 								r.push(`${He} 需要帮助才能移动 ${his} 的阴茎，并且每当 ${he} 能够时，都会试图将它放在地上休息。`);
 							} else {
@@ -853,9 +853,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 								r.push(`幸好对${him}来说，这间顶层公寓已经适应了日常生活的需要，还配有鸡`);
 							} else {
 								if (descType === DescType.MARKET) {
-									r.push(`${He}'ll have`);
+									r.push(`${He}'将会有`);
 								} else {
-									r.push(`${He} has`);
+									r.push(`${He}有`);
 								}
 								r.push(`在你的顶层公寓里生活很麻烦，因为这里并不是为长着阴茎的${girl}设计的`);
 							}
@@ -928,7 +928,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else if (slave.physicalAge <= 12) {
 				if (slave.balls >= 50) {
 					if (slave.fuckdoll > 0) {
-						r.push(`对于 Fuckdoll 来说，拥有巨大的睾丸所带来的困难大大减少，因为 ${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
+						r.push(`对于性爱玩偶来说，拥有巨大的睾丸所带来的困难大大减少，因为${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
 					} else {
 						if (canWalk(slave)) {
 							r.push(`${His} 的睾丸过于巨大，${him} 移动起来都很困难。`);
@@ -962,9 +962,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 								r.push(`对${him}来说幸运的是，顶层公寓已适应日常生活，配有球`);
 							} else {
 								if (descType === DescType.MARKET) {
-									r.push(`${He}'ll have`);
+									r.push(`${He}'将会有`);
 								} else {
-									r.push(`${He} has`);
+									r.push(`${He}有`);
 								}
 								r.push(`在你的顶层公寓里生活很麻烦，因为这里并不是为长着睾丸的${girl}设计的`);
 							}
@@ -998,7 +998,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				} else if (slave.foreskin - slave.dick === 1) {
 					r.push(`${His}的包皮似乎太大了，不适合${his}的阴茎，这可能是由于最近的阴茎萎缩所致。`);
 					if (canAchieveErection(slave) && ((slave.devotion > 20) || (slave.aphrodisiacs > 0) || (slave.gingering && slave.gingering.type === "vasodilator") || (slave.inflationType === "aphrodisiac") || (slave.drugs === "priapism agents"))) {
-						r.push(`${His} 的 erection 无法完全收回，不过它足够松弛，以至于看起来并不难受。`);
+						r.push(`${His} 的勃起无法完全收回，不过它足够松弛，以至于看起来并不难受。`);
 					} else if (canAchieveErection(slave)) {
 						r.push(`${He}目前没有竖起，使得${his}的阴茎看起来萎缩了。`);
 					} else {
@@ -1033,18 +1033,18 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 		// NULL
 
 		if (slave.scrotum === 0) {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (V.seeDicks > 0) {
 				r.push(`no penis and`);
 			}
 			r.push(`没有阴道，只有光滑的${slave.skin}皮肤上一个小小的洞`);
 			if (hasAnyLegs(slave)) {
-				r.push(`between ${his} 双腿。`);
+				r.push(`之间 ${his} 双腿。`);
 			} else {
 				r.push(`在${his}髋部下方。`);
 			}
 		} else {
-			r.push(`${He} has`);
+			r.push(`${He}有`);
 			if (V.seeDicks > 0) {
 				r.push(`no penis and`);
 			}
@@ -1060,9 +1060,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else if (scrotalFullness === 0) {
 						r.push(`${His}舒适的阴囊让它们能巨大地下垂。`);
 						if (hasBothLegs(slave)) {
-							r.push(`between ${his} 双腿。`);
+							r.push(`之间 ${his} 双腿。`);
 						} else {
-							r.push(`from ${his}`);
+							r.push(`从 ${his}`);
 							if (isAmputee(slave)) {
 								r.push(`limbless`);
 							}
@@ -1088,9 +1088,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else if (scrotalFullness === 0) {
 						r.push(`${His}舒适的阴囊让它们能巨大地下垂。`);
 						if (hasBothLegs(slave)) {
-							r.push(`between ${his} 双腿。`);
+							r.push(`之间 ${his} 双腿。`);
 						} else {
-							r.push(`from ${his}`);
+							r.push(`从 ${his}`);
 							if (isAmputee(slave)) {
 								r.push(`limbless`);
 							}
@@ -1121,9 +1121,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else if (scrotalFullness === 0) {
 						r.push(`${His}舒适的阴囊让它们能巨大地下垂。`);
 						if (hasBothLegs(slave)) {
-							r.push(`between ${his} 双腿。`);
+							r.push(`之间 ${his} 双腿。`);
 						} else {
-							r.push(`from ${his}`);
+							r.push(`从 ${his}`);
 							if (isAmputee(slave)) {
 								r.push(`limbless`);
 							}
@@ -1132,7 +1132,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else {
 						r.push(`他们的体重将 ${his} 的阴囊向下拉长了，使其垂荡`);
 						if (hasAnyLegs(slave)) {
-							r.push(`halfway to ${his}`);
+							r.push(`一半路程到 ${his}`);
 							if (hasBothLegs(slave)) {
 								r.push(`knees.`);
 							} else {
@@ -1154,14 +1154,14 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else if (scrotalFullness === 0) {
 						r.push(`${His}柔软的阴囊让它们舒适地垂放。`);
 						if (hasAnyLegs(slave)) {
-							r.push(`between ${his}`);
+							r.push(`之间 ${his}`);
 							if (hasBothLegs(slave)) {
 								r.push(`双腿。`);
 							} else {
 								r.push(`leg and stump.`);
 							}
 						} else {
-							r.push(`beneath ${his}`);
+							r.push(`在...下方 ${his}`);
 							if (isAmputee(slave)) {
 								r.push(`limbless`);
 							}
@@ -1170,9 +1170,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 					} else {
 						r.push(`${He} 有一个松弛下垂的阴囊，使他们可以晃动`);
 						if (hasBothLegs(slave)) {
-							r.push(`between ${his} 双腿。`);
+							r.push(`之间 ${his} 双腿。`);
 						} else {
-							r.push(`from ${his}`);
+							r.push(`从 ${his}`);
 							if (isAmputee(slave)) {
 								r.push(`limbless`);
 							}
@@ -1200,7 +1200,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else if (slave.physicalAge <= 12) {
 				if (slave.balls >= 50) {
 					if (slave.fuckdoll > 0) {
-						r.push(`对于 Fuckdoll 来说，拥有巨大的睾丸所带来的困难大大减少，因为 ${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
+						r.push(`对于性爱玩偶来说，拥有巨大的睾丸所带来的困难大大减少，因为${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
 					} else {
 						if (canWalk(slave)) {
 							r.push(`${His} 的睾丸过于巨大，${him} 移动起来都很困难。`);
@@ -1234,9 +1234,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 								r.push(`对${him}来说幸运的是，顶层公寓已适应日常生活，配有球`);
 							} else {
 								if (descType === DescType.MARKET) {
-									r.push(`${He}'ll have`);
+									r.push(`${He}'将会有`);
 								} else {
-									r.push(`${He} has`);
+									r.push(`${He}有`);
 								}
 								r.push(`住在你的顶层公寓里有些不便，因为这里并不是为有睾丸的${girl}设计的`);
 							}
@@ -1346,7 +1346,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				r.push(`这个洞，${he}大概在幻想胸部。`);
 			}
 			if (slave.prostate > 2) {
-				r.push(`这个洞通常几乎看不见，当${he}达到高潮并从这里射出大量 cumshot 时，这令人完全震惊。`);
+				r.push(`这个洞通常几乎看不见，当${he}达到高潮并从这里射出大量精液时，这令人完全震惊。`);
 			} else if (slave.balls !== 0) {
 				r.push(`这个洞通常几乎看不见，当${he}高潮并从这里射精时，会让人感到非常惊讶。`);
 			} else if (slave.prostate !== 0) {
@@ -1418,7 +1418,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else if (slave.physicalAge <= 12) {
 				if (slave.balls >= 50) {
 					if (slave.fuckdoll > 0) {
-						r.push(`对于 Fuckdoll 来说，拥有巨大的睾丸所带来的困难大大减少，因为 ${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
+						r.push(`对于性爱玩偶来说，拥有巨大的睾丸所带来的困难大大减少，因为${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
 					} else {
 						if (canWalk(slave)) {
 							r.push(`${His} 的睾丸过于巨大，${him} 移动起来都很困难。`);
@@ -1452,9 +1452,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 								r.push(`对${him}来说幸运的是，顶层公寓已适应日常生活，配有球`);
 							} else {
 								if (descType === DescType.MARKET) {
-									r.push(`${He}'ll have`);
+									r.push(`${He}'将会有`);
 								} else {
-									r.push(`${He} has`);
+									r.push(`${He}有`);
 								}
 								r.push(`在你的顶层公寓里生活很麻烦，因为这里并不是为长着睾丸的${girl}设计的`);
 							}
@@ -1466,7 +1466,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				massiveTesticles2();
 			}
 			if (slave.prostate > 2) {
-				r.push(`The area above ${his} 胯部微微隆起，源于 ${his} prostate implant. A constant dribble of precum streams from the hole and down ${his} testicles; ${his} artificially hyperactive prostate keeps ${him} that way.`);
+				r.push(`上方区域 ${his} 胯部微微隆起，源于 ${his}前列腺植入物。持续不断的前列腺液从孔中流出并向下@${his} 睾丸; ${his}人工过度活跃的前列腺持续@${him} 那边。`);
 			} else if (slave.prostate > 1) {
 				r.push(`${He}的洞口垂下一串前液，淌到${his}的睾丸上；${his}人为过度活跃的前列腺让${him}一直如此。`);
 			}
@@ -1564,7 +1564,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				r.push(`这个洞，${he}大概在幻想胸部。`);
 			}
 			if (slave.prostate > 2) {
-				r.push(`这个洞通常几乎看不见，当${he}达到高潮并从这里射出大量 cumshot 时，这令人完全震惊。`);
+				r.push(`这个洞通常几乎看不见，当${he}达到高潮并从这里射出大量精液时，这令人完全震惊。`);
 			} else if (slave.balls !== 0) {
 				r.push(`这个洞通常几乎看不见，当${he}高潮并从这里射精时，会让人感到非常惊讶。`);
 			} else if (slave.prostate !== 0) {
@@ -1652,9 +1652,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else if (scrotalFullness === 0) {
 				r.push(`${His}舒适的阴囊让它们能巨大地下垂。`);
 				if (hasBothLegs(slave)) {
-					r.push(`between ${his} 双腿。`);
+					r.push(`之间 ${his} 双腿。`);
 				} else {
-					r.push(`from ${his}`);
+					r.push(`从 ${his}`);
 					if (isAmputee(slave)) {
 						r.push(`limbless`);
 					}
@@ -1680,9 +1680,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else if (scrotalFullness === 0) {
 				r.push(`${His}舒适的阴囊让它们能巨大地下垂。`);
 				if (hasBothLegs(slave)) {
-					r.push(`between ${his} 双腿。`);
+					r.push(`之间 ${his} 双腿。`);
 				} else {
-					r.push(`from ${his}`);
+					r.push(`从 ${his}`);
 					if (isAmputee(slave)) {
 						r.push(`limbless`);
 					}
@@ -1713,9 +1713,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else if (scrotalFullness === 0) {
 				r.push(`${His}舒适的阴囊让它们能巨大地下垂。`);
 				if (hasBothLegs(slave)) {
-					r.push(`between ${his} 双腿。`);
+					r.push(`之间 ${his} 双腿。`);
 				} else {
-					r.push(`from ${his}`);
+					r.push(`从 ${his}`);
 					if (isAmputee(slave)) {
 						r.push(`limbless`);
 					}
@@ -1724,7 +1724,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else {
 				r.push(`他们的体重将 ${his} 的阴囊向下拉长了，使其垂荡`);
 				if (hasAnyLegs(slave)) {
-					r.push(`halfway to ${his}`);
+					r.push(`一半路程到 ${his}`);
 					if (hasBothLegs(slave)) {
 						r.push(`knees.`);
 					} else {
@@ -1746,9 +1746,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else if (scrotalFullness === 0) {
 				r.push(`${His}柔软的阴囊让它们舒适地垂放。`);
 				if (hasBothLegs(slave)) {
-					r.push(`between ${his} 双腿。`);
+					r.push(`之间 ${his} 双腿。`);
 				} else {
-					r.push(`beneath ${his}`);
+					r.push(`在...下方 ${his}`);
 					if (isAmputee(slave)) {
 						r.push(`limbless`);
 					}
@@ -1757,9 +1757,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			} else {
 				r.push(`${He} 有一个松弛下垂的阴囊，使他们可以晃动`);
 				if (hasBothLegs(slave)) {
-					r.push(`between ${his} 双腿。`);
+					r.push(`之间 ${his} 双腿。`);
 				} else {
-					r.push(`from ${his}`);
+					r.push(`从 ${his}`);
 					if (isAmputee(slave)) {
 						r.push(`limbless`);
 					}
@@ -1786,7 +1786,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 	function massiveTesticles1() {
 		if (slave.balls >= 25) {
 			if (slave.fuckdoll > 0) {
-				r.push(`对于 Fuckdoll 来说，拥有巨大的睾丸所带来的困难大大减少，因为 ${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
+				r.push(`对于性爱玩偶来说，拥有巨大的睾丸所带来的困难大大减少，因为${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
 			} else {
 				if (canWalk(slave)) {
 					r.push(`${His} 的睾丸过于巨大，${him} 移动起来都很困难。`);
@@ -1820,9 +1820,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 						r.push(`对${him}来说幸运的是，顶层公寓已适应日常生活，配有球`);
 					} else {
 						if (descType === DescType.MARKET) {
-							r.push(`${He}'ll have`);
+							r.push(`${He}'将会有`);
 						} else {
-							r.push(`${He} has`);
+							r.push(`${He}有`);
 						}
 						r.push(`在你的顶层公寓里生活很麻烦，因为这里并不是为长着睾丸的${girl}设计的`);
 					}
@@ -1835,7 +1835,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 	function massiveTesticles2() {
 		if (slave.balls > 70) {
 			if (slave.fuckdoll > 0) {
-				r.push(`对于 Fuckdoll 来说，拥有巨大的睾丸所带来的困难大大减少，因为 ${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
+				r.push(`对于性爱玩偶来说，拥有巨大的睾丸所带来的困难大大减少，因为${he} 几乎总是被束缚、静止不动，或者两者兼有。`);
 			} else {
 				if (canWalk(slave)) {
 					r.push(`${His} 的睾丸过于巨大，${him} 移动起来都很困难。`);
@@ -1869,9 +1869,9 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 						r.push(`对${him}来说幸运的是，顶层公寓已适应日常生活，配有球`);
 					} else {
 						if (descType === DescType.MARKET) {
-							r.push(`${He}'ll have`);
+							r.push(`${He}'将会有`);
 						} else {
-							r.push(`${He} has`);
+							r.push(`${He}有`);
 						}
 						r.push(`在你的顶层公寓里生活很麻烦，因为这里并不是为长着睾丸的${girl}设计的`);
 					}
@@ -1947,7 +1947,7 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 				} else {
 					r.push(`Playing with`);
 				}
-				r.push(`${his} dick`);
+				r.push(`${his} 阴茎`);
 				if (slave.fuckdoll <= 65) { // 55?
 					r.push(`大多结果是你做了所有的工作，前提是${he}还能保持勃起。`);
 				} else {
@@ -1956,14 +1956,14 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			}
 		} else if (slave.dick > 0 && canPenetrate(slave)) { // penetrative skill description for clit is in vagina.js
 			if (slave.skill.penetrative >= 100) {
-				r.push(`${He} <span class="skill">是插入性爱大师。</span>`);
+				r.push(`${He}<span class="skill">是插入性爱大师。</span>`);
 			} else if (slave.skill.penetrative > 60) {
-				r.push(`${He} 是<span class="skill">插入式性行为方面的高手。</span>`);
+				r.push(`${He}是<span class="skill">插入式性行为方面的高手。</span>`);
 			} else if (slave.skill.penetrative > 30) {
-				r.push(`${He} <span class="skill">擅长插入他人。</span>`);
+				r.push(`${He}<span class="skill">擅长插入他人。</span>`);
 			} else if (slave.skill.penetrative > 10) {
 				if (canPenetrate(slave) || slave.clit >= 3 || penetrativeSocialUse(slave) >= 40) {
-					r.push(`${He} <span class="skill">能够进行基本的插入式性行为。</span>`);
+					r.push(`${He}<span class="skill">能够进行基本的插入式性行为。</span>`);
 				}
 			} else {
 				if (canPenetrate(slave)) {
@@ -1974,13 +1974,13 @@ App.Desc.dick = function(slave, descType = DescType.NORMAL, skills = true) {
 			}
 		} else if ((slave.vagina === -1 && penetrativeSocialUse(slave) >= 40) || slave.dick > 0) {
 			if (slave.skill.penetrative >= 100) {
-				r.push(`${He} <span class="skill">是插入性爱大师</span>`);
+				r.push(`${He}<span class="skill">是插入性爱大师</span>`);
 			} else if (slave.skill.penetrative > 60) {
-				r.push(`${He} 是<span class="skill">插入式性行为方面的高手</span>`);
+				r.push(`${He}是<span class="skill">插入式性行为方面的高手</span>`);
 			} else if (slave.skill.penetrative > 30) {
-				r.push(`${He} <span class="skill">擅长插入他人</span>`);
+				r.push(`${He}<span class="skill">擅长插入他人</span>`);
 			} else if (slave.skill.penetrative > 10) {
-				r.push(`${He} <span class="skill">能够进行基本的插入式性行为</span>`);
+				r.push(`${He}<span class="skill">能够进行基本的插入式性行为</span>`);
 			} else {
 				r.push(`${He}完全不懂如何插入他人`);
 			}

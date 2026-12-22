@@ -127,7 +127,7 @@ globalThis.num = function(x, printText = false) {
 		if (x > 0) {
 			return numberAsString;
 		} else {
-			return `negative ${numberAsString}`;
+			return `负面 ${numberAsString}`;
 		}
 	}
 };
@@ -176,7 +176,7 @@ globalThis.numberWithPlural = function(number, single, plural) {
 	} else if (number === 1) {
 		return addA(asSingular(single));
 	} else if (number.isBetween(0, 1)) {
-		return "less than one " + asSingular(single);
+		return "小于一" + asSingular(single);
 	} else {
 		return num(number) + " " + asPlural(single, plural);
 	}
@@ -289,7 +289,7 @@ globalThis.years = function(weeks) {
 	if (weeks && weeks / 4 >= 1) { // Is there at least 1 month
 		months = Math.trunc(weeks / 4); // How many months?
 		if (months === 3) { // Almost a quarter of a year
-			months--; // Quarters have 13 weeks though, so let's be sure the extra is in weeks. Otherwise 51 will return "12 months" instead of "11 months and 4 weeks."
+			months--; // Quarters have 13 weeks though, so let's be sure the extra is in weeks. Otherwise 51 will return "12 months" instead of "11个月零4周"
 		}
 		weeks = weeks - (months * 4); // A month contains 4 weeks, how many extra weeks do we have?
 	}
@@ -426,7 +426,7 @@ globalThis.repFormat = function(s, fuzzy = true) {
 /**
  * Converts the given number in kg to a string in tons or kg.
  * @param {number} s The number to format. Returns "tons" if greater than 1000, otherwise returns "kg".
- * @returns {string} Returns "_ tons", "1 ton" (or "one ton"), or "_ kg".
+ * @returns {string} Returns "_ tons", "1 ton" (or "一吨"), or "_ kg".
  */
 globalThis.massFormat = function(s = 0) {
 	if (Math.abs(s) >= 1000) {
@@ -440,24 +440,24 @@ globalThis.massFormat = function(s = 0) {
 /**
  * Converts the given number in cm to a string in inches.
  * @param {number} cm The number to format, in cm.
- * @returns {string} Returns "less than an inch", "1 inch" (or "one inch"), or "_ inches".
+ * @returns {string} Returns "小于一英寸", "1 inch" (or "一英寸"), or "_ inches".
  */
 globalThis.cmToInchString = function(cm) {
 	let inches = cm / 2.54;
 	if (inches.isBetween(0, 1)) {
-		return "less than an inch";
+		return "小于一英寸";
 	}
 	inches = Math.round(inches);
 	if (inches === 1) {
-		return `${num(1)} inch`;
+		return `${num(1)} 英寸`;
 	}
-	return `${inches} inches`;
+	return `${inches} 英寸`;
 };
 
 /**
  * Converts the given number in cm to a string in feet and inches.
  * @param {number} cm The value to convert.
- * @returns {string} Returns "less than an inch", "1 inch" (or "one inch"), "_ inches", or "_'_"".
+ * @returns {string} Returns "小于一英寸", "1 inch" (or "一英寸"), "_ inches", or "_'_"".
  */
 globalThis.cmToFootInchString = function(cm) {
 	if (Math.round(cm / 2.54) < 12) {
@@ -469,7 +469,7 @@ globalThis.cmToFootInchString = function(cm) {
 /**
  * Converts the given `.dick` value to a string in inches.
  * @param {number} dick The value to convert.
- * @returns {string} Returns "less than an inch", "1 inch" (or "one inch"), or "_ inches".
+ * @returns {string} Returns "小于一英寸", "1 inch" (or "一英寸"), or "_ inches".
  */
 globalThis.dickToInchString = function(dick) {
 	return cmToInchString(dickToCM(dick));
@@ -492,7 +492,7 @@ globalThis.dickToCM = function(dick) {
 /**
  * Converts the given `.balls` value to a string in inches.
  * @param {number} balls The value to convert.
- * @returns {string} Returns "less than an inch", "1 inch" (or "one inch"), or "_ inches".
+ * @returns {string} Returns "小于一英寸", "1 inch" (or "一英寸"), or "_ inches".
  */
 globalThis.ballsToInchString = function(balls) {
 	return cmToInchString(ballsToCM(balls));

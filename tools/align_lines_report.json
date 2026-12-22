@@ -1,0 +1,33 @@
+{
+ "hits": 201,
+ "files": [
+  "src/art/genAI/illustriousPrompts/locationIllustriousPromptPart.js",
+  "src/art/genAI/illustriousPrompts/skinIllustriousPromptPart.js",
+  "src/art/genAI/prompts/locationPromptPart.js",
+  "src/art/genAI/prompts/skinPromptPart.js",
+  "src/art/vector/VectorArtJS.js",
+  "src/art/webgl/art.js",
+  "src/endWeek/economics/persBusiness.js",
+  "src/endWeek/events/retire.js",
+  "src/endWeek/player/prMobility.js",
+  "src/events/JE/jeSlaveDisputeBreedingDeal.js",
+  "src/events/JE/jeSlaveDisputeIndentureDeal.js",
+  "src/events/JE/jeSlaveDisputeMajorityDeal.js",
+  "src/events/JE/jeSlaveDisputeSlaveDeal.js",
+  "src/events/JE/jeSlaveDisputeSlaveTraining.js",
+  "src/events/JE/jeSlaveDisputeVirginityDeal.js",
+  "src/events/nonRandom/pBadBreasts.js",
+  "src/events/PE/concubineInterview.js",
+  "src/events/RE/reReputedDaughter.js",
+  "src/events/RESS/review/servantMaid.js",
+  "src/gui/options/options.js",
+  "src/interaction/main/walkPast.js",
+  "src/js/assignJS.js",
+  "src/js/utilsAssessSlave.js",
+  "src/js/utilsMisc.js",
+  "src/npc/children/longChildDescription.js",
+  "src/npc/generate/newSlaveIntro.js"
+ ],
+ "reverted": [],
+ "pairs": 1319
+}

@@ -25,7 +25,7 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 		const {
 			His, He, he, his, him, himself, girl
 		} = getPronouns(eventSlave);
-		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {heA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {title: Master, say} = getEnunciation(eventSlave);
 		const belly = bellyAdjective(eventSlave);
 
@@ -50,7 +50,7 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 		App.Events.addParagraph(node, [`步入式冷藏室专为你和客人的食物冷藏而设计，因为奴隶们喝的是不需要冷藏的营养液。只有仆人才有理由进去，但${he}确实被吩咐去取一些你计划中的娱乐活动所需的饮料。里面很凉，但不会结冰，所以${he}没有立即危险。`]);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Just direct ${V.assistant.name} to let ${him} out`, direct),
+			new App.Events.Result(`直接指示${V.assistant.name}放${him}出去`, direct),
 			new App.Events.Result(`由你亲自放${him}出去`, yourself),
 			new App.Events.Result(`因${his}的健忘惩罚${him}`, punish, virginityWarning()),
 		]);
@@ -68,7 +68,7 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 
 		function yourself() {
 			r = [];
-			r.push(`You're not close to the penthouse kitchen area, so it takes you some time to make your way there. By the time you get there, the poor ${girl} 正无力地拍打着冰箱门，试图引起某人的注意。 ${capFirstChar(V.assistant.name)} was right, ${he} 一定是太冷了，脑子都转不过弯来; if ${he} weren't ${he} 可能会注意到紧挨着那里的醒目释放按钮 ${he}'s striking the door. ${His} desperate ${eventSlave.skin} face is visible in the window. You hit the exterior release and the door swings open quickly, dumping ${him} into your arms.`);
+			r.push(`你离顶层公寓的厨房区域还很远，所以花了些时间才能走到那里。等你到了那里，可怜的 ${girl} 正无力地拍打着冰箱门，试图引起某人的注意。${capFirstChar(V.assistant.name)} 是对的，${he} 一定是太冷了，脑子都转不过弯来；如果 ${he} 不是 ${he}，可能会注意到紧挨着那里的醒目释放按钮。${he} 正在敲门。${His} 绝望的 ${eventSlave.skin} 脸出现在窗户里。你按下外部释放按钮，门迅速打开，把 ${him} 抱入怀中。`);
 			if (eventSlave.devotion < -50) {
 				r.push(`尽管恨你，<span class="devotion inc">${he}仍像久别重逢的恋人般依恋着你，</span> ${his}`);
 				eventSlave.devotion += 6;
@@ -79,11 +79,11 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 				r.push(`${He} 紧紧依附于救星 ${his}，${his}`);
 			}
 			if (eventSlave.height >= 185) {
-				r.push(`big cold`);
+				r.push(`巨大的寒冷`);
 			} else if (eventSlave.height >= 160) {
 				r.push(`cold`);
 			} else {
-				r.push(`cold little`);
+				r.push(`寒冷的小`);
 			}
 			if (eventSlave.belly >= 1500) {
 				r.push(belly);
@@ -95,7 +95,7 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 			if (V.PC.boobs >= 650) {
 				r.push(`更深地夹在你的乳房之间，`);
 			} else {
-				r.push(`closer to you,`);
+				r.push(`靠近你，`);
 			}
 			r.push(`吸收着你的温暖。`);
 			if (!canTalk(eventSlave)) {
@@ -122,11 +122,11 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 			}
 			r.push(`后背，帮 ${him} 暖和起来。你指出了释放把手，${he} 急忙道歉说忘了。等 ${he} 暖和过来，你轻声叫 ${him} 回去继续干活，并轻轻推了 ${him} 一把，让 ${his}`);
 			if (eventSlave.butt > 5) {
-				r.push(`massive ass.`);
+				r.push(`巨大的屁股。`);
 			} else if (eventSlave.butt > 2) {
-				r.push(`big butt.`);
+				r.push(`大屁股。`);
 			} else {
-				r.push(`nice little butt.`);
+				r.push(`可爱的小屁股。`);
 			}
 			r.push(`${He} <span class="trust inc">感激地对你微笑</span>，然后回去拿那些饮料。`);
 			eventSlave.trust += 4;
@@ -137,9 +137,9 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 			r = [];
 			r.push(`你离顶层公寓的厨房区域不近，所以花了一些时间才赶到那里。等你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
-			r.push(`get there, the poor`);
+			r.push(`到达那里，可怜的`);
 			if (eventSlave.pregKnown === 1) {
 				r.push(`pregnant`);
 			}
@@ -149,39 +149,39 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 			} else {
 				r.push(`手。你把它紧紧绑住，套过释放装置，然后把 ${his} 的双腿抬离地面，让 ${his} 的背贴着冰冷的金属门，所有 ${his} 的重量都通过 ${his} 的手臂挂在释放装置上。`);
 			}
-			r.push(`${He} doesn't struggle until you tell ${him} ${he} can leave — if ${he} 这样就能把释放装置打开了。 ${He} tries, but ${he} can't get enough leverage;`);
+			r.push(`${He} 直到你告诉 ${him} ${he} 可以离开——如果 ${he} 这样就能打开释放装置了。${He} 尝试了一下，但 ${he} 无法获得足够的杠杆力；`);
 			if (canDoVaginal(eventSlave) || canDoAnal(eventSlave)) {
 				r.push(`${his}痉挛般的挣扎随着你拉扯${his}而逐渐变弱`);
 				if (eventSlave.butt > 5) {
-					r.push(`massive ass`);
+					r.push(`巨大的屁股`);
 				} else if (eventSlave.butt > 2) {
-					r.push(`big butt`);
+					r.push(`丰满的臀部`);
 				} else {
-					r.push(`nice little butt`);
+					r.push(`可爱的小屁股`);
 				}
 				r.push(`远离门和队列`);
 				if (V.PC.dick === 0) {
-					r.push(`the strap-on`);
+					r.push(`套具`);
 				} else {
-					r.push(`your cock`);
+					r.push(`你的阴茎`);
 				}
-				r.push(`up with ${his}`);
+				r.push(`和${his}一起`);
 				if (canDoVaginal(eventSlave)) {
 					if (eventSlave.vagina > 2) {
-						r.push(`loose pussy.`);
+						r.push(`松弛的阴道。`);
 					} else if (eventSlave.vagina > 1) {
 						r.push(`小穴。`);
 					} else {
-						r.push(`tight pussy.`);
+						r.push(`紧缩的阴道。`);
 					}
 					VCheck.Vaginal(eventSlave, 1);
 				} else {
 					if (eventSlave.anus > 2) {
-						r.push(`loose asspussy.`);
+						r.push(`松弛的屁股和阴道。`);
 					} else if (eventSlave.anus > 1) {
 						r.push(`混蛋。`);
 					} else {
-						r.push(`tight little asshole.`);
+						r.push(`紧致的小屁股。`);
 					}
 					VCheck.Anal(eventSlave, 1);
 				}
@@ -197,7 +197,7 @@ App.Events.RESSCoolerLockin = class RESSCoolerLockin extends App.Events.BaseEven
 			} else {
 				r.push(`${eventSlave.skin} shoulders`);
 			}
-			r.push(`to warm ${himself}`);
+			r.push(`去温暖${himself}`);
 			if (V.PC.dick > 0) {
 				r.push(`向上，忽略精液`);
 				if (canDoVaginal(eventSlave)) {

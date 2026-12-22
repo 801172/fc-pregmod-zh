@@ -4,7 +4,7 @@ App.Art.GenAI.EarsPromptPart = class EarsPromptPart extends App.Art.GenAI.Prompt
 	 */
 	positive() {
 		if (this.slave.faceAccessory === "cat ears") {
-			return [`cat ears`]; // TODO: this probably needs a lora as it is a cat face mask with cat ears, not actual cat ears
+			return [`猫耳`]; // TODO: this probably needs a lora as it is a cat face mask with cat ears, not actual cat ears
 		}
 		const parts = [];
 		if (this.slave.earT !== "none" && this.slave.earT !== "normal") {

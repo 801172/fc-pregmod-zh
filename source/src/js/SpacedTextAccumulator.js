@@ -82,7 +82,7 @@ globalThis.SpacedTextAccumulator = class SpacedTextAccumulator {
 			// fast case - concatenate two strings
 			this._accumulator.push(lastEl + text);
 		} else if (lastEl instanceof DocumentFragment) {
-			// fast case - if it's already a fragment, just append to it - can't do this for ParentNode in general because of styles, etc
+			// fast case - if it'已是片段，直接追加到其后即可——可以't do this for ParentNode in general because of styles, etc
 			$(lastEl).append(text);
 			this._accumulator.push(lastEl);
 		} else {

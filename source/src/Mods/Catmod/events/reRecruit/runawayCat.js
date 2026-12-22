@@ -12,7 +12,7 @@ App.Events.recRunawayCat = class recRunawayCat extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Runaway Cat";
+		return "逃跑的猫";
 	}
 
 	execute(node) {
@@ -33,7 +33,7 @@ App.Events.recRunawayCat = class recRunawayCat extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
@@ -47,7 +47,7 @@ App.Events.recRunawayCat = class recRunawayCat extends App.Events.BaseEvent {
 			const el = new DocumentFragment();
 			let r = [];
 			cashX(forceNeg(contractCost), "slaveTransfer", slave);
-			r.push(`你同意另一个寡头的提议，在你们私人线路之间快速转账后，他随意地祝贺你有了新奴隶，开了个关于“二手货”的玩笑，然后挂断电话。你叫外面的一名守卫把那只容易受惊的新猫咪${girl}带到你的办公室，好让你把这只新奴隶更好地引入你的后宫。`);
+			r.push(`你同意另一个寡头的提议，在你们私人线路之间快速转账后，他随意地祝贺你有了新奴隶，还开着关于“二手货”的玩笑，语气中带着轻蔑与嘲弄，仿佛你只是一个捡到便宜货的下等人，随后挂断了电话。你立刻叫外面的守卫带那只胆小、战战兢兢的新猫咪${girl}上来，亲自带到你的办公室。你迫不及待地想要好好“介绍”这位新奴隶，让她在你的后宫中明白自己的位置——她将跪着，颤抖着，被你支配，被你玩弄，直到她彻底沦为你的所有物。`);
 			App.Events.addNode(el, r);
 			el.appendChild(App.UI.newSlaveIntro(slave));
 			return el;

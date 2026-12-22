@@ -165,7 +165,7 @@ App.Art.getArtParams = function(slave) {
 	p.age = Math.max(slave.visualAge, 18);
 
 	p.outfitElements = App.Art.getSlaveOutfitElements(slave);
-	p.hasExtremeHeels = (p.outfitElements.includes("extreme heels") || p.outfitElements.includes("extreme platform heels"));
+	p.hasExtremeHeels = (p.outfitElements.includes("extreme heel") || p.outfitElements.includes("extreme heels"));
 
 	return p;
 };
@@ -259,13 +259,13 @@ App.Art.applyFigures = function(slave, scene, p) {
 
 	if (p.underage) {
 		if (p.applyPanty) {
-			figures.push("Simple Panty");
+			figures.push("简单内裤");
 		}
 		p.hideDick = true;
 	}
 
 	if (slave.chastityAnus || slave.chastityVagina || slave.chastityPenis) {
-		figures.push("Chastity Belt Base");
+		figures.push("贞洁带基础款");
 		if (slave.chastityAnus) {
 			figures.push("带孔贞操带肛门帽");
 		}
@@ -275,33 +275,33 @@ App.Art.applyFigures = function(slave, scene, p) {
 		}
 	}
 
-	if (slave.piercing.ear.weight === 1) { figures.push("Light Piercing Left Ear", "Light Piercing Left Ear"); }
-	if (slave.piercing.nose.weight === 1) { figures.push("Light Piercing Left Nose"); }
-	if (slave.piercing.nose.weight === 2) { figures.push("Heavy Piercing Nose"); }
-	if (slave.piercing.eyebrow.weight === 1) { figures.push("Light Piercing Left Eyebrow"); }
-	if (slave.piercing.lips.weight === 1) { figures.push("Light Piercing Right Lips"); }
-	if (slave.piercing.navel.weight === 1) { figures.push("Light Piercing Belly"); }
-	if (slave.piercing.areola.weight === 1) { figures.push("Light Piercing Left Areola"); }
-	if (slave.piercing.nipple.weight === 1) { figures.push("Light Piercing Left Nipple", "Light Piercing Right Nipple"); }
-	if (slave.piercing.nipple.weight === 2) { figures.push("Heavy Piercing Left Nipple", "Heavy Piercing Right Nipple"); }
-	if (slave.piercing.corset.weight === 2) { figures.push("Heavy Piercing Corset"); }
-	if (slave.piercing.dick.weight === 2 && slave.dick > 0 && !p.hideDick) { figures.push("Heavy Piercing Dick"); }
+	if (slave.piercing.ear.weight === 1) { figures.push("轻度左耳穿刺", "轻度左耳穿刺"); }
+	if (slave.piercing.nose.weight === 1) { figures.push("轻度左鼻穿刺"); }
+	if (slave.piercing.nose.weight === 2) { figures.push("重度鼻穿刺"); }
+	if (slave.piercing.eyebrow.weight === 1) { figures.push("轻度左眉穿刺"); }
+	if (slave.piercing.lips.weight === 1) { figures.push("轻刺右唇"); }
+	if (slave.piercing.navel.weight === 1) { figures.push("轻刺腹部"); }
+	if (slave.piercing.areola.weight === 1) { figures.push("轻刺左乳晕"); }
+	if (slave.piercing.nipple.weight === 1) { figures.push("轻刺左乳头", "轻刺右乳头"); }
+	if (slave.piercing.nipple.weight === 2) { figures.push("重刺左乳头", "重刺右乳头"); }
+	if (slave.piercing.corset.weight === 2) { figures.push("重刺束身衣"); }
+	if (slave.piercing.dick.weight === 2 && slave.dick > 0 && !p.hideDick) { figures.push("重型穿刺阴茎"); }
 
 	if (!slave.arm.left && slave.PLimb > 0) {
-		figures.push("Amputee Cap Arm Left");
+		figures.push("截肢者帽子左臂");
 	}
 	if (!slave.arm.right && slave.PLimb > 0) {
-		figures.push("Amputee Cap Arm Right");
+		figures.push("截肢者帽子右臂");
 	}
 
-	if (!slave.arm.left && slave.PLimb > 0) { figures.push("Amputee Cap Arm Left" ); }
-	if (!slave.arm.right && slave.PLimb > 0) { figures.push("Amputee Cap Arm Right" ); }
+	if (!slave.arm.left && slave.PLimb > 0) { figures.push("截肢者帽子左臂" ); }
+	if (!slave.arm.right && slave.PLimb > 0) { figures.push("截肢者帽子右臂" ); }
 
-	figures.push("Genesis 8 Female");
-	figures.push("Genesis 8 Female Eyelashes");
+	figures.push("Genesis 8 女性");
+	figures.push("Genesis 8 女性睫毛");
 
 	if (!p.hideVagina) { figures.push("Victoria 8 新增生殖器 - 颜色图层" ); }
-	if (!p.hideDick) { figures.push("Futalicious Shell"); }
+	if (!p.hideDick) { figures.push("Futalicious 壳"); }
 
 	if (!p.hideHair) {
 		const hairLengthKey = slave.hLength < 50 ? "short#" : "long#";
@@ -689,7 +689,7 @@ App.Art.applySurfaces = function(slave, scene, p) {
 		let text = brands[location];
 
 		switch (text) {
-			case "your initials":
+			case "right buttock":
 				text = V.PC.birthName.charAt(0).toLowerCase() + (V.PC.birthSurname + " ").charAt(0).toLowerCase(); break;
 			case "the number of children $he has birthed":
 				text = "" + slave.counter.birthsTotal; break;
@@ -714,7 +714,7 @@ App.Art.applySurfaces = function(slave, scene, p) {
 	}
 
 	if (slave.birthsTat > 0 && slave.birthsTat >= 100) {
-		let location = "left abdomen";
+		let location = "左腹部";
 		let [, center, layer] = getDecalArea(location);
 		if (layer !== null) {
 			generateText(String(slave.birthsTat), location, center, layer);
@@ -722,7 +722,7 @@ App.Art.applySurfaces = function(slave, scene, p) {
 	}
 
 	if (slave.birthsTat > 0 && slave.birthsTat < 100) { // let's make sure we don't generate too many materials
-		let location = "left thigh";
+		let location = "左大腿";
 		let [, center, layer] = getDecalArea(location);
 		if (layer !== null) {
 			for (let i = 0; i < slave.birthsTat; i++) {
@@ -751,8 +751,8 @@ App.Art.applySurfaces = function(slave, scene, p) {
 	}
 
 	if (slave.abortionTat > 0) {
-		let location = "right abdomen";
-		let [, center, layer] = getDecalArea("right abdomen");
+		let location = "右腹部";
+		let [, center, layer] = getDecalArea("右腹部");
 		if (layer !== null) {
 			generateText(String(slave.abortionTat), location, center, layer);
 		}
@@ -2107,7 +2107,7 @@ App.Art.applyMorphs = function(slave, scene, p, isAnimating) {
 				morphs.push(["nipplesPuffy", (slave.boobs**(1/3)/10 + fNip*0.4) * (175/p.height)]); break;
 			case "inverted":
 				break;
-			case "partially inverted":
+			case "inverted":
 				morphs.push(["nipplesPuffy", (slave.boobs**(1/3)/20 + fNip*0.25) * (175/p.height)]); break;
 			case "fuckable":
 				morphs.push(["nipplesHuge", (slave.boobs**(1/3)/5 + fNip*0.45) * (175/p.height)]); break;

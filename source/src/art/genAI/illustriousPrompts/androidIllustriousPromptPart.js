@@ -36,10 +36,10 @@ App.Art.GenAI.Ill.AndroidPromptPart = class AndroidPromptPart extends App.Art.Ge
 
 		const parts = [];
 		if (!hasBothProstheticArms(this.slave)) {
-			parts.push(`mechanical arms`);
+			parts.push(`机械手臂`);
 		}
 		if (!hasBothProstheticLegs(this.slave)) {
-			parts.push(`mechanical legs`);
+			parts.push(`机械腿`);
 		}
 
 		return parts;

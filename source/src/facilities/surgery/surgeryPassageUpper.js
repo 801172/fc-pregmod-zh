@@ -21,7 +21,7 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 		const facilityControlledAspects = App.Utils.assignmentControlledAspects(slave);
 		/** @type {HTMLAnchorElement[]} */
 
-		App.UI.DOM.appendNewElement("h3", frag, `Chest:`);
+		App.UI.DOM.appendNewElement("h3", frag, `胸部：`);
 		frag.append(
 			boobDesc(),
 			boobImplants(),
@@ -30,7 +30,7 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 			lactation()
 		);
 
-		App.UI.DOM.appendNewElement("h3", frag, `Midriff:`);
+		App.UI.DOM.appendNewElement("h3", frag, `腰腹部：`);
 
 		frag.append(
 			fat(),
@@ -47,9 +47,9 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 			const r = [];
 			r.push(`${His}`);
 			if (slave.boobs < 300) {
-				r.push(`${either("androgynous", "flat")} chest is barely there.`);
+				r.push(`${either("androgynous", "flat")} 的胸部几乎看不见。`);
 			} else if (slave.boobs < 400) {
-				r.push(`${either("pointy", "tiny")}, ${slave.boobs}cc chest only fill A-cups.`);
+				r.push(`${either("pointy", "tiny")}，${slave.boobs}cc 的胸部只能填满 A 级杯。`);
 			} else if (slave.boobs < 8500) {
 				if (V.showBoobCCs === 1) {
 					r.push(App.Desc.boobBits.format("%ADJ %NOUN，%VOLUME CCs，会填满 %ACUP。", slave.boobs));
@@ -68,7 +68,7 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 			const el = new DocumentFragment();
 			let r = [];
 			r.push(`${He} has`);
-			if (["fillable", "advanced fillable", "hyper fillable"].includes(slave.boobsImplantType)) {
+			if (["fillable", "高级可填充", "超可填充"].includes(slave.boobsImplantType)) {
 				if (slave.boobsImplantType === "hyper fillable") {
 					if (slave.boobsImplant < 20000) {
 						r.push(`underfilled,`);
@@ -81,7 +81,7 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 					} else if (slave.boobsImplant < 2200) {
 						r.push(`underfilled,`);
 					} else if (slave.boobsImplant > 10000) {
-						r.push(`massively overfilled,`);
+						r.push(`严重超载，`);
 					} else {
 						r.push(`massive,`);
 					}
@@ -91,7 +91,7 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 					} else if (slave.boobsImplant < 800) {
 						r.push(`underfilled,`);
 					} else if (slave.boobsImplant > 1800) {
-						r.push(`massively overfilled,`);
+						r.push(`严重超载，`);
 					} else if (slave.boobsImplant > 1000) {
 						r.push(`massive,`);
 					} else if (slave.boobsImplant >= 800) {
@@ -116,12 +116,12 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 				if (slave.boobsImplantType !== "normal") {
 					r.push(`${slave.boobsImplantType}`);
 				}
-				r.push(`breast implants.`);
+				r.push(`乳房植入物。`);
 				if (slave.boobsImplant > 8000 && slave.boobsImplantType === "string") {
 					r.push(`<span class="yellow">大型串珠植入物会危害奴隶的健康。</span>`);
 				}
 			} else {
-				r.push(`no implants.`);
+				r.push(`没有植入物。`);
 			}
 			App.Events.addNode(el, r, "div");
 			const surgeries = App.Medicine.Surgery.sizingProcedures.boobs(slave, App.Medicine.Surgery.allSizingOptions(facilityControlledAspects));
@@ -241,7 +241,7 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 				if (slave.areolaeShape !== "circle") {
 					r.push(`并已通过手术改造为${slave.areolaeShape}形状。`);
 				} else {
-					r.push(`and fairly normal.`);
+					r.push(`而且相当正常。`);
 				}
 			} else if (slave.areolae === 1) {
 				r.push(`${His} 的乳晕很大`);
@@ -354,16 +354,16 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 				if (slave.weight > 190) {
 					r.push(`${He} 极度肥胖。`);
 				} else if (slave.weight > 130) {
-					r.push(`${He} is fat.`);
+					r.push(`${He}是胖的。`);
 				} else if (slave.weight > 30) {
-					r.push(`${He} is overweight.`);
+					r.push(`${He}是超重的。`);
 				}
 				linkArray.push(App.Medicine.Surgery.makeLink(
 					new App.Medicine.Surgery.Procedures.Liposuction(slave),
 					refresh, cheat, facilityControlledAspects
 				));
 				if (V.surgeryUpgrade === 1) {
-					linkArray.push(App.UI.DOM.link("Fat grafting",
+					linkArray.push(App.UI.DOM.link("脂肪移植",
 						() => App.UI.SlaveInteract.fatGraft(slave, refresh)));
 				}
 			}
@@ -380,17 +380,17 @@ App.UI.surgeryPassageUpper = function(slave, refresh, cheat = false) {
 			if (slave.waist > 95) {
 				r.push(`a masculine`);
 			} else if (slave.waist > 40) {
-				r.push(`an ugly`);
+				r.push(`一个丑陋的`);
 			} else if (slave.waist > 10) {
-				r.push(`an unattractive`);
+				r.push(`一个不吸引人的`);
 			} else if (slave.waist >= -10) {
-				r.push(`an average`);
+				r.push(`一般`);
 			} else if (slave.waist >= -40) {
 				r.push(`a feminine`);
 			} else if (slave.waist >= -95) {
-				r.push(`an hourglass`);
+				r.push(`一个沙漏般的`);
 			} else {
-				r.push(`an absurd`);
+				r.push(`一个荒谬的`);
 			}
 			r.push(`waist.`);
 			App.Events.addNode(el, r, "div");

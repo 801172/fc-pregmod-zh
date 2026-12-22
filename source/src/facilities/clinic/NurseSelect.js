@@ -3,7 +3,7 @@ App.Facilities.NurseSelect = function() {
 
 	if (S.Nurse) {
 		f.append(`${SlaveFullName(S.Nurse)}正担任你的护士，帮助治疗你的奴隶。`);
-		f.append(App.UI.DOM.link("Remove Nurse", () => {
+		f.append(App.UI.DOM.link("移除护士", () => {
 			removeJob(S.Nurse, Job.NURSE);
 		},
 		[], "Clinic"

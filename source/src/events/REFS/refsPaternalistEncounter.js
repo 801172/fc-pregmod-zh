@@ -16,14 +16,14 @@ App.Events.refsPaternalistEncounter = class refsPaternalistEncounter extends App
 		slave.butt = random(0, 2);
 		setHealth(slave, jsRandom(-30, -10), normalRandInt(10, 3), normalRandInt(10, 3));
 		slave.clothes = "uncomfortable straps";
-		slave.collar = "uncomfortable leather";
+		slave.collar = "不舒服的皮革";
 		const {
 			he, his, him, girl
 		} = getPronouns(slave);
 
 		App.Events.drawEventArt(node, slave);
 
-		App.Events.addParagraph(node, [`由于${V.arcologies[0].name}采纳了家长主义，奴隶与主人之间的关系产生了显著影响，双方之间蓬勃发展的相互尊重构成了生态建筑社会生活的基础。然而，并非所有公民都热衷于将家长主义的原则内化，无论是出于偏见、旧习惯，还是坚持更残酷的蓄奴方式。`]);
+		App.Events.addParagraph(node, [`由于${V.arcologies[0].name}采纳了家长主义，奴隶与主人之间的关系发生了显著变化，双方之间相互尊重的情绪愈发高涨，甚至在生态建筑中形成了以这种关系为基础的社会生活。然而，并非所有公民都愿意接受这种家长主义的教义，有些人出于偏见、旧习惯，或者坚持使用更加残暴的奴隶管理方式，对这种理念嗤之以鼻。`]);
 
 		App.Events.addParagraph(node, [`在一次外出中，你看到一位年长男性市民在某个显眼公寓楼外的街道上狠狠鞭打他年轻的奴隶。从可怜的${girl}擦破皮的膝盖和${his}脖子上残忍的带刺项圈来看，很明显${his}主人一直拖着${him}在生态建筑里四处走动，仿佛${he}是一条狗。且不说这种有辱人格的待遇，在公共场合殴打奴隶本身就是可罚款的违法行为。`]);
 
@@ -46,7 +46,7 @@ App.Events.refsPaternalistEncounter = class refsPaternalistEncounter extends App
 			App.Events.refreshEventArt(slave);
 			cashX(-cost, "slaveTransfer", slave);
 			return [
-				`当面质问这位市民简直轻而易举; he would not dare defy you under threat of arrest by your security drones and is unlikely to garner any sympathy from the public for his degradationist behaviors. As such, you are able to take civil ownership over the poor slave ${girl} and take ${him} into your care with only minimal compensation to the citizen. As you stride away from ${his} former owner with the ${girl} in your arms, ${he} 俯身在你脸颊上印下一个纯洁的感谢之吻。`,
+				`当面质问这位市民简直轻而易举; 他不会在你的安保无人机威胁下敢于违抗你，也不太可能从公众那里获得任何同情，因为他的退化主义行为。因此，你能够对这个可怜的奴隶 ${girl} 取得民事所有权，并以最少的补偿将 ${him} 接入你的照顾。当你带着 ${girl} 走开，离开 ${his} 前任主人时，${he} 俯身在你脸颊上印下一个纯洁的感谢之吻。`,
 				App.UI.newSlaveIntro(slave)
 			];
 		}

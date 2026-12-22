@@ -9,7 +9,7 @@ globalThis.profileEvents = (function() {
 	 * @param {HTMLElement} container
 	 */
 	function render(container) {
-		App.UI.DOM.appendNewElement("h2", container, "Passage Events Profiler");
+		App.UI.DOM.appendNewElement("h2", container, "篇章 事件分析器");
 		const p = document.createElement("p");
 		p.classList.add("profile-events");
 		row(p, ":passageinit", ":passagestart", "Copy State", passagestart - passageinit);
@@ -20,10 +20,10 @@ globalThis.profileEvents = (function() {
 	}
 
 	function row(container, start, stop, desc, value) {
-		App.UI.DOM.appendNewElement("div", container, `From ${start}`);
+		App.UI.DOM.appendNewElement("div", container, `来自 ${start}`);
 		App.UI.DOM.appendNewElement("div", container, `为了 ${stop}`);
 		App.UI.DOM.appendNewElement("div", container, `(${desc})`);
-		App.UI.DOM.appendNewElement("div", container, `${value}ms`);
+		App.UI.DOM.appendNewElement("div", container, `${value}毫秒`);
 	}
 
 	return {

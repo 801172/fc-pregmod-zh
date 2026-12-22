@@ -17,11 +17,11 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 
 		if (this.isFeminine) {
 			if ((slave?.visualAge < 16) && !V.aiAgeFilter) {
-				parts.push(height + 'young girl', 'loli');
+				parts.push(height + '年轻女孩', 'loli');
 			} else if (slave?.visualAge < 18 && !V.aiAgeFilter) {
-				parts.push(height + 'young woman', 'teenager');
+				parts.push(height + '年轻女性', 'teenager');
 			} else if (slave?.visualAge <= 20) {
-				parts.push(height + 'young woman');
+				parts.push(height + '年轻女性');
 			} else if (slave?.visualAge <= 40) {
 				parts.push(height + 'woman');
 			} else if (slave?.visualAge >= 40) {
@@ -37,15 +37,15 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 			}
 		} else if (this.isMasculine) {
 			if ((slave?.visualAge < 16) && !V.aiAgeFilter) {
-				parts.push(height + 'young boy', 'shota');
+				parts.push(height + '年轻男孩', 'shota');
 			} else if (slave?.visualAge < 18 && !V.aiAgeFilter) {
-				parts.push(height + 'young man', 'teenager');
+				parts.push(height + '年轻男子', 'teenager');
 			} else if (slave?.visualAge <= 20) {
-				parts.push(height + 'young man');
+				parts.push(height + '年轻男子');
 			} else if (slave?.visualAge <= 40) {
 				parts.push(height + 'man');
 			} else if (slave?.visualAge >= 40) {
-				parts.push(height + 'older man');
+				parts.push(height + '中年男子');
 			}
 
 			if (perceivedGender(this.slave) > 1) {
@@ -62,7 +62,7 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 		}
 
 		if ((slave?.visualAge < 10) && !V.aiAgeFilter) {
-			parts.push(height + 'young child');
+			parts.push(height + '年轻孩童');
 		}
 
 		if (slave?.visualAge >= 60) {
@@ -92,7 +92,7 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 		}
 
 		if (slave?.boobs < 300) {
-			breastShape += this.helper.isPony() ? 'flat chested' : 'flat chest'; // Pony uses a slightly different tag
+			breastShape += this.helper.isPony() ? '胸部平坦' : '平坦的胸部'; // Pony uses a slightly different tag
 		} else if (slave?.boobs < 400) {
 			breastShape += 'tiny ';
 		} else if (slave?.boobs < 500 || this.censored) {
@@ -104,7 +104,7 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 		} else if (slave?.boobs < 1000 || this.slave.visualAge < 18) {
 			breastShape += 'huge ';
 		} else {//if (slave?.boobs < 1400) {
-			breastShape += 'giant breasts, huge ';
+			breastShape += '巨乳，巨大 ';
 		}
 
 		// breast/nipple exposure for clothing
@@ -127,7 +127,7 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 			if (slave?.boobsImplant === 0 && slave?.boobs > 300) {
 				clothingBreastParts.push('breasts');
 			} else if (slave?.boobsImplant !== 0) {
-				clothingBreastParts.push('fake tits');
+				clothingBreastParts.push('假乳房');
 			}
 		}
 		if (clothingCleavage.includes(slave?.clothes)) {
@@ -143,7 +143,7 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 			if (slave?.boobsImplant === 0 && slave?.boobs > 300) {
 				clothingBreastParts.push('breasts');
 			} else if (slave?.boobsImplant !== 0) {
-				clothingBreastParts.push('fake tits');
+				clothingBreastParts.push('假乳房');
 			}
 		}
 
@@ -154,15 +154,15 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 		if (this.helper.exposesNipples(this.slave.clothes)) {
 			switch (slave?.nipples) {
 				case "huge":
-					parts.push('big nipples');
+					parts.push('大乳头');
 					break;
 				case "puffy":
-					parts.push('puffy nipples');
+					parts.push('乳头肿胀');
 					break;
 				case "fuckable":
 				case "inverted":
 				case "partially inverted":
-					parts.push('inverted nipples');
+					parts.push('内陷的乳头');
 					break;
 				default:
 					parts.push('nipples');
@@ -170,32 +170,32 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 			}
 
 			if ((slave?.piercing.areola.weight > 0 || slave?.piercing.nipple.weight > 0) && (slave?.visualAge < 18 && V.aiAgeFilter)) {
-				parts.push('nipple piercings'); // the models can only handle this in a very basic way
+				parts.push('乳头穿刺'); // the models can only handle this in a very basic way
 			}
 		} else {
 			switch (slave?.nipples) {
 				case "huge":
 				case "puffy":
-					parts.push(this.helper.isPony() ? 'nipple outline' : 'covered nipples'); // Using covered nipples on Pony is detrimental when clothed
+					parts.push(this.helper.isPony() ? '乳头轮廓' : '遮盖的乳头'); // Using covered nipples on Pony is detrimental when clothed
 					break;
 				default:
 					if (slave?.visualAge < 18 && V.aiAgeFilter) {
 						// TODO: this prompting makes the clothes transparent on Illustrious (and maybe other models). If the goal is to censor the nipples why are we even prompting for them at all?
-						parts.push('covered nipples');
+						parts.push('遮盖的乳头');
 					}
 			}
 		}
 
 		// waist and hips
 		if (slave?.waist < -40) {
-			parts.push('narrow waist');
+			parts.push('细腰');
 		}
 
 		if (slave?.hips > 1) {
-			parts.push('wide hips');
+			parts.push('宽胯');
 		}
 		if (slave?.hips > 2) {
-			parts.push('wide hips, thick thighs');
+			parts.push('宽臀，粗腿');
 		}
 
 		return parts;
@@ -226,14 +226,14 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 		}
 
 		if (slave?.waist > 10) {
-			parts.push('narrow waist');
+			parts.push('细腰');
 		}
 
 		if (slave?.hips < -1) {
-			parts.push('wide hips');
+			parts.push('宽胯');
 		}
 		if (slave?.hips < -2) {
-			parts.push('huge hips');
+			parts.push('巨臀');
 		}
 
 		return parts;
@@ -248,13 +248,13 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 			if ((slave?.visualAge < 18) && !V.aiAgeFilter) {
 				switch (V.aiBaseModel) {
 					case 1: case 2: // SDXL and Pony
-						parts.push('young, loli');
+						parts.push('年轻，萝莉');
 						break;
 					default:
-						parts.push('young girl');
+						parts.push('年轻女孩');
 				}
 			} else if (slave?.visualAge <= 20) {
-				parts.push('young woman');
+				parts.push('年轻女性');
 			} else if (slave?.visualAge <= 40) {
 				parts.push('woman');
 			} else if (slave?.visualAge >= 40) {
@@ -274,23 +274,23 @@ App.Art.GenAI.DemographicsPromptPart = class DemographicsPromptPart extends App.
 			if ((slave?.visualAge < 18) && !V.aiAgeFilter) {
 				switch (V.aiBaseModel) {
 					case 1: case 2: // SDXL and Pony
-						parts.push('young, shota');
+						parts.push('年轻，正太');
 						break;
 					default:
-						parts.push('young boy');
+						parts.push('年轻男孩');
 				}
 			} else if (slave?.visualAge <= 20) {
-				parts.push('young man');
+				parts.push('年轻男子');
 			} else if (slave?.visualAge <= 40) {
 				parts.push('man');
 			} else if (slave?.visualAge >= 40) {
-				parts.push('older man');
+				parts.push('中年男子');
 			}
 
 			if (perceivedGender(this.slave) > 1) {
 				switch (V.aiBaseModel) {
 					case 1: case 2: case 6:
-						parts.push('girly, femboy');
+						parts.push('娇柔，伪娘');
 						break;
 					default:
 						parts.push('feminine');

@@ -460,21 +460,21 @@ App.Mods.SF.AAR = function() {
 					let r = [];
 					r.push("你问上校是否愿意到地表活动活动腿脚。没费多少口舌，她就同意了。");
 					if (V.PC.skill.warfare >= 100 && V.PC.career === "mercenary") {
-						r.push(`你对暗杀行动的精通以及在PMC的过往经验让上校满意，在你们${S.Bodyguard ? `, ${S.Bodyguard.slaveName},` : ``} 和她一起，绕着弧形建筑走一圈应该不会有太大的威胁。`);
+						r.push(`你对暗杀行动的精通以及在PMC的过往经验让上校确信，你们${S.Bodyguard ?`, ${S.Bodyguard.slaveName},` : ``} 和她一起，绕着弧形建筑走一圈应该不会有太大的威胁。`);
 						r.push(`能够直接见到生态城所有者并与之互动，既维持了“你与他们并无不同”的错误认知，也让他们更有机会试图博取你的青睐。`);
 						repX(10, "specialForces");
 						cashX(Env.cash2, "specialForces");
 					} else if (V.PC.skill.warfare >= 100) {
-						r.push(`你对暗杀行动的精通令上校确信，你只需要两名士兵 ${S.Bodyguard ? `plus ${S.Bodyguard.slaveName}` : ``} 以便在生态建筑周围安全行走。`);
+						r.push(`你对暗杀行动的精通令上校确信，你只需要两名士兵 ${S.Bodyguard ?`plus ${S.Bodyguard.slaveName}` : ``} 以便在生态建筑周围安全行走。`);
 						r.push(`能够直接见到生态城所有者并与之互动，既维持了“你与他们并无不同”的错误认知，也让他们更有机会试图博取你的青睐。`);
 						repX(5, "specialForces");
 						cashX(Env.cash3, "specialForces");
 					} else if (V.PC.skill.warfare >= 60) {
 						r.push(`凭借一些战争专长，上校认为 ${S.Bodyguard ? `with ${S.Bodyguard.slaveName}` : ``} 你只需要一队武装士兵，就可以在弧形建筑里散步。`);
 					} else if (V.PC.skill.warfare >= 30) {
-						r.push(`由于你在战事方面有些技能，上校相信${S.Bodyguard ? `in addition to ${S.Bodyguard.slaveName}` : ``} 你只需要两队完整的武装士兵，就可以绕着弧形建筑走一圈。`);
+						r.push(`由于你在战事方面有些技能，上校相信${S.Bodyguard ?`in addition to ${S.Bodyguard.slaveName}` : ``} 你只需要两队完整的武装士兵，就可以绕着弧形建筑走一圈。`);
 					} else if (V.PC.skill.warfare >= 10) {
-						r.push(`你在战争方面微不足道的技能让上校相信 ${S.Bodyguard ? `in addition to ${S.Bodyguard.slaveName},` : ``} 你只需要两个满编武装士兵小队和一辆装甲车护送，就能在摩天大楼中简单地散步。`);
+						r.push(`你在战争方面微不足道的技能让上校相信 ${S.Bodyguard ?`in addition to ${S.Bodyguard.slaveName},` : ``} 你只需要两个满编武装士兵小队和一辆装甲车护送，就能在摩天大楼中简单地散步。`);
 					} else {
 						r.push(`你完全缺乏战斗技巧，这让上校确信${S.Bodyguard ? `in addition to ${S.Bodyguard.slaveName},` : ``} 你只需要两个满编武装士兵小队、一辆装甲车护送和一名狙击手监视，就能在摩天大楼中简单地散步。`);
 					}
@@ -506,7 +506,7 @@ App.Mods.SF.AAR = function() {
 					} else if (V.PC.skill.slaving >= 10) {
 						r.push(`你的奴隶制基础技能水平根本无法让你帮上上校任何忙。`);
 					} else if (V.PC.skill.slaving < 10) {
-						r.push(`你对奴隶经营完全一窍不通（这对拱顶城所有者来说非常不寻常，也非常令人担忧），这意味着你几乎帮不上忙，甚至还会碍事。店主注意到了你的彻底无能，而你刚一离开，流言蜚语就开始传播。`);
+						r.push(`你对奴隶经营完全一窍不通（这对拱顶城所有者来说非常不寻常，也非常令人担忧），这意味着你几乎帮不上忙，甚至还会碍事。店主注意到了你的彻底无能，而你刚一离开，流言蜚语就开始传播，甚至有人开始议论你是否根本就不是个合格的主人，甚至有人怀疑你是否根本就不是个真正的男人。`);
 						repX(-20, "PCactions");
 					}
 					App.UI.DOM.appendNewElement("div", text, r.join(" "));

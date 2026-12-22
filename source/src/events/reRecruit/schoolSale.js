@@ -11,7 +11,7 @@ App.Events.recSchoolSale = class recSchoolSale extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "School Sale";
+		return "学校促销";
 	}
 
 	execute(node) {
@@ -19,20 +19,20 @@ App.Events.recSchoolSale = class recSchoolSale extends App.Events.BaseEvent {
 		const {He, he, his, him, himself, girl} = getPronouns(slave);
 		const title = (V.PC.title !== 0) ? `Sir` : `Ma'am`;
 		let r = [];
-		App.UI.StoryCaption.encyclopedia = "Slave Schools";
+		App.UI.StoryCaption.encyclopedia = "奴隶学校";
 		r.push(`一名年轻奴隶正代表${his}主人挨家挨户地兜售${himself}。很少有奴隶顺从到能被托付处理${his}自己的出售事宜，而${he}挺有意思，于是你让${him}上来。${He}站在你的书桌前等待指示。${He}穿着一条极其暴露的学生裙和一件白色衬衫，衬衫又紧又短，连${his}乳晕的上缘都露了出来。${his}衬衫上的徽章表明${him}出自自由城邦的一家合法奴隶孤儿院。你吩咐${him}讲讲${himself}的情况。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(Spoken(slave, `"我是在一家奴隶孤儿院长大并接受训练的，${title.toLowerCase()}。拥有未成年的${girl}并不合法，但当${he}年满${V.minimumSlaveAge}时，向孤儿收取抚养${him}的费用是合法的，而这些债务总是高得足以让${him}沦为奴隶。昨天是我${ordinalSuffix(slave.actualAge)}岁的生日，${(slave.actualAge === V.minimumSlaveAge) ? `所以我现在是奴隶，而且要被卖掉了` : `so I'm too old to stay at the orphanage any longer`}."`));
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(Spoken(slave, `"I have been trained for obedience since I came to the orphanage. At ${Math.min(14, slave.actualAge - 4)} 他们给我用了药，以确保我能发育出漂亮的T&A. On my ${ordinalSuffix(Math.min(16, slave.actualAge - 2))} birthday I got my first set of implants. Every time my boobs got used to the implants, I got sent in for a bigger set. I'm on my second set."`));
-		r.push(`${He} unbuttons ${his} 衬衫，露出一对巨大的假奶子。`);
-		r.push(Spoken(slave, `"I've also had my lips done."`));
-		r.push(`${He} blows you a wet kiss.`);
+		r.push(Spoken(slave, `"我从进入孤儿院起就一直被训练服从。在${Math.min(14, slave.actualAge - 4)} 他们给我用药，以确保我能发育出漂亮的T&A。在我${ordinalSuffix(Math.min(16, slave.actualAge - 2))}岁生日那天，我得到了第一套植入物。每当我乳房适应了植入物，他们就会给我换更大的一套。我现在用的是第二套。"`));
+		r.push(`${He}解开${his}的衬衫，露出一对巨大的假乳房。`);
+		r.push(Spoken(slave, `"我还在嘴唇上做了些处理。"`));
+		r.push(`${He} 向你吐出一个湿吻。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`${He} hikes up ${his} 裙子，慢慢转了一圈。`);
+		r.push(`${He}掀起${his}的裙子，慢慢转了一圈。`);
 		r.push(Spoken(slave, `"药物也让我的屁股变大了，而且我还做过丰臀手术。 ${(slave.actualAge === V.minimumSlaveAge) ? `因为在我满……岁之前，和我做爱是不被允许的 ${V.minimumSlaveAge} and been made a slave` : `Since my owner thought it would make me more desirable`}，我是处女，我的肛门里从未进过任何东西，${title.toLowerCase()}。`));
 		r.push(`${He}掰开${his}臀瓣以证明这一点。`);
 		App.Events.addParagraph(node, r);
@@ -44,7 +44,7 @@ App.Events.recSchoolSale = class recSchoolSale extends App.Events.BaseEvent {
 		const contractCost = 2500;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}

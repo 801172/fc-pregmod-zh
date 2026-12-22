@@ -1,4 +1,4 @@
-App.Encyclopedia.addArticle("Slave Modification", function() {
+App.Encyclopedia.addArticle("奴隶修改", function() {
 	const t = new DocumentFragment();
 	const r = new SpacedTextAccumulator(t);
 	r.push("如果奴隶主不能定制奴隶的身体，那还算什么奴隶主？");
@@ -8,11 +8,11 @@ App.Encyclopedia.addArticle("Slave Modification", function() {
 	return t;
 }, "slaveModification");
 
-App.Encyclopedia.addArticle("Corrective Diet", function() {
+App.Encyclopedia.addArticle("矫正饮食", function() {
 	return App.UI.DOM.makeElement("div", "通过升级后的厨房监控奴隶的热量摄入，可以定制饮食，让他们在不知不觉中缓慢增重或减重。");
 }, "slaveModification");
 
-App.Encyclopedia.addArticle("Nipple Conversion — Penetratable", function() {
+App.Encyclopedia.addArticle("乳头转换 — 可穿透", function() {
 	const t = new DocumentFragment();
 	const r = new SpacedTextAccumulator(t);
 	r.push("通过将非常大的乳头倒置并植入适当大小的乳房中，可以使用先进的手术室创建一个适合穿透的腔体。");
@@ -26,7 +26,7 @@ App.Encyclopedia.addArticle("Nipple Conversion — Penetratable", function() {
 	return t;
 }, "slaveModification");
 
-App.Encyclopedia.addArticle("Ejaculation Boosting Prostate Implant", function() {
+App.Encyclopedia.addArticle("射精增强前列腺植入物", function() {
 	const t = new DocumentFragment();
 	const r = new SpacedTextAccumulator(t);
 	r.push("一种额外的前列腺植入物，旨在过度刺激前列腺，并将产生的液体储存在专用储存器中，以便在射精时释放。");
@@ -40,10 +40,10 @@ App.Encyclopedia.addArticle("Ejaculation Boosting Prostate Implant", function() 
 App.Encyclopedia.addCategory("slaveModification", function(currentArticle) {
 	const links = [];
 	if (currentArticle !== "Slave Modification") {
-		links.push(App.Encyclopedia.link("Slave Modification"));
+		links.push(App.Encyclopedia.link("奴隶修改"));
 	}
-	links.push(App.Encyclopedia.link("Corrective Diet"));
-	links.push(App.Encyclopedia.link("Nipple Conversion — Penetratable"));
-	links.push(App.Encyclopedia.link("Ejaculation Boosting Prostate Implant"));
+	links.push(App.Encyclopedia.link("矫正饮食"));
+	links.push(App.Encyclopedia.link("乳头转换 — 可穿透"));
+	links.push(App.Encyclopedia.link("射精增强前列腺植入物"));
 	return App.UI.DOM.generateLinksStrip(links);
 });

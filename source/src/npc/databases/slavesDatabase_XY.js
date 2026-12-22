@@ -12,7 +12,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Marylynne",
 		birthName: "Tyson",
 		genes: "XY",
-		origin: "$他是一名终身的家奴，始终努力做一个完美的女人，尽管 $his dick.",
+		origin: "$He 是一名终身的家奴，始终努力做一个完美的女人，尽管 $his dick.",
 		actualAge: 34,
 		physicalAge: 34,
 		visualAge: 34,
@@ -152,7 +152,7 @@ App.Data.HeroSlaves.XY = [
 		slaveSurname: "Cordoba",
 		birthSurname: "Cordoba",
 		genes: "XY",
-		origin: "$他被当作女孩抚养长大，尽管 $他那硕大无比的阴茎使他成为一个真正独特的奴隶。",
+		origin: "$He，尽管 $his。",
 		actualAge: 17,
 		physicalAge: 17,
 		visualAge: 17,
@@ -183,7 +183,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "'Mrs.' Maria",
 		birthName: "Apollo",
 		genes: "XY",
-		origin: "$他曾是一名成功的毒枭，但在树敌过多之后被变成了 $如今这副模样。",
+		origin: "$He，但在树敌过多之后被变成了 $his。",
 		actualAge: 28,
 		physicalAge: 28,
 		visualAge: 28,
@@ -220,7 +220,7 @@ App.Data.HeroSlaves.XY = [
 		clitSetting: "anal",
 		brand: {"left testicle": "a brand of a former master"},
 		// @ts-ignore while stampTat does take custom strings we have intentionally omitted that from its type to allow for correct auto completes, causing this to throw a TSC error - franklygeorge
-		stampTat: "$他有一个相当普通的后腰纹身。",
+		stampTat: "$He。",
 		career: "a gang leader"
 	},
 	{
@@ -265,7 +265,7 @@ App.Data.HeroSlaves.XY = [
 		attrXY: 40,
 		fetish: "cumslut",
 		fetishKnown: 1,
-		custom: {desc: "$他蠢得像一袋锤子。"}
+		custom: {desc: "$He。"}
 	},
 	{
 		/* Added career to match origin. Deleted female birth name, then added male one to prevent possible random generation of a female one. -DerangedLoner */
@@ -273,7 +273,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Bella",
 		birthName: "Roberto",
 		genes: "XY",
-		origin: "$他在一个富有而离经叛道的家庭中长大，身边充斥着怪异而不同寻常的性行为，但他从未参与其中。",
+		origin: "$He，身边充斥着怪异而不同寻常的性行为，但他从未参与其中。",
 		actualAge: 19,
 		physicalAge: 19,
 		visualAge: 19,
@@ -307,7 +307,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Julia",
 		birthName: "James",
 		genes: "XY",
-		origin: "$他曾无家可归，为了食物愿意做任何事，最终这导致了 $him becoming a slave.",
+		origin: "$He 曾无家可归，为了食物愿意做任何事，最终这导致了 $him 成为一名 $slave。",
 		actualAge: 18,
 		physicalAge: 18,
 		visualAge: 18,
@@ -332,7 +332,7 @@ App.Data.HeroSlaves.XY = [
 		attrXX: 40,
 		attrXY: 40,
 		fetishKnown: 1,
-		custom: {desc: "$他有一双美丽的眼睛，还有一些伤疤。"},
+		custom: {desc: "$He，还有一些伤疤。"},
 		scar: {
 			"right breast": {
 				burn: 0,
@@ -581,7 +581,7 @@ App.Data.HeroSlaves.XY = [
 		fetish: "submissive",
 		fetishKnown: 1,
 		piercing: {nipple: {weight: 1}},
-		custom: {desc: "$他有着纤细且完全女性化的身材，除了 $his big feet and ears. $他非常聪明，学识渊博。"}
+		custom: {desc: "他有着纤细且完全女性化的身材，除了他那双大脚和大耳朵。他非常聪明，学识渊博。"}
 	},
 	{
 		/* Deleted female birth name, then added male one to prevent possible random generation of a female one. Added career to match origin. -DerangedLoner */
@@ -589,7 +589,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Rachel",
 		birthName: "Raymond",
 		genes: "XY",
-		origin: "$他自愿成为奴隶，当时 $he turned 18.",
+		origin: "$He自愿成为奴隶，当时$he年满18岁。",
 		health: {condition: 20},
 		devotion: 100,
 		height: 155,
@@ -653,7 +653,7 @@ App.Data.HeroSlaves.XY = [
 		attrXX: 40,
 		attrXY: 40,
 		fetishKnown: 1,
-		custom: {tattoo: "$他身上有一处黑寡妇沙漏图案的纹身，位于 $his ballsack."}
+		custom: {tattoo: "他身上有一处黑寡妇沙漏图案的纹身，位于他的睾丸上。"}
 	},
 	{
 		ID: 800017,
@@ -690,7 +690,7 @@ App.Data.HeroSlaves.XY = [
 		fetishKnown: 1,
 		sexualFlaw: "shamefast",
 		career: "a businessman",
-		custom: {tattoo: "$他的后颈上有一处凸起的电路图案，位于 $his neck."}
+		custom: {tattoo: "他的后颈上有一处凸起的电路图案，位于他的脖子上。"}
 	},
 	{
 		/* Moved custom desc to origin. Added career to match origin. Added explicit birth surname to make sure his matches Elisa's,
@@ -699,7 +699,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Martin",
 		birthName: "Martin",
 		birthSurname: "Kennedy",
-		origin: "一位意志如铁、新近被俘的著名反自由城市游击队人物, $他仍坚定地坚守关于人性本善、经济限制与一夫一妻制的传统信念。",
+		origin: "一位意志如铁、新近被俘的著名反自由城市游击队人物, $he、经济限制与一夫一妻制的传统信念。",
 		genes: "XY",
 		actualAge: 19,
 		physicalAge: 19,
@@ -738,7 +738,7 @@ App.Data.HeroSlaves.XY = [
 		fetish: "submissive",
 		behavioralFlaw: "arrogant",
 		career: "a soldier",
-		custom: {desc: "Good-hearted but much more gruff than $his natural sister, Elisa, $他拥有她美妙的歌喉。 $若被允许，他会经常祈祷。"},
+		custom: {desc: "善良但比他天然的妹妹伊丽莎更粗犷，他拥有她美妙的歌喉。若被允许，他会经常祈祷。"},
 		mother: -9997,
 		father: -9996,
 		sexualFlaw: "hates penetration"
@@ -749,7 +749,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Steven",
 		birthName: "Steven",
 		genes: "XY",
-		origin: "$他因巨额债务被迫为奴。",
+		origin: "$He。",
 		actualAge: 31,
 		physicalAge: 31,
 		visualAge: 31,
@@ -786,7 +786,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Selene",
 		birthName: "Saylor",
 		genes: "XY",
-		origin: "一旦 $他曾是一名生态建筑保安官，被诱入催情剂成瘾并被女性化 $his boss (and former wife), to whom $他被卖为奴隶，以支付她离婚后的配偶赡养费。",
+		origin: "一旦他是一名弧形生态建筑的安全官员，被诱惑沉迷于春药，被他的老板（也是前妻）女性化，他被卖为奴隶以满足离婚后的配偶赡养费。",
 		actualAge: 32,
 		physicalAge: 32,
 		visualAge: 32,
@@ -825,9 +825,9 @@ App.Data.HeroSlaves.XY = [
 		fetishKnown: 1,
 		behavioralFlaw: "odd",
 		piercing: {
-			dick: {weight: 1}, ear: {weight: 1}, navel: {weight: 1}, areola: {weight: 2, desc: "$他有一枚抛光银质的大警徽，用几根杠铃钉直接固定在皮肤上，就在其正上方 $his left nipple."}
+			dick: {weight: 1}, ear: {weight: 1}, navel: {weight: 1}, areola: {weight: 2, desc: "他有一枚抛光银质的大警徽，用几根杠铃钉直接固定在皮肤上，就在其左乳头正上方。"}
 		},
-		custom: {desc: "$他把两副手铐当作手镯戴着 (one pair on each wrist); the handcuff keyholes are welded, so they cannot be unlocked and removed in any normal way."},
+		custom: {desc: "$He (one pair on each wrist); the handcuff keyholes are welded, so they cannot be unlocked and removed in any normal way."},
 		career: "a security guard"
 	},
 	{
@@ -841,7 +841,7 @@ App.Data.HeroSlaves.XY = [
 		race: "asian",
 		overrideHColor: 1,
 		origHColor: "black",
-		hColor: "dark brown with bleached highlights",
+		hColor: "深棕色带漂白挑染",
 		overrideSkin: 1,
 		origSkin: "spray tanned",
 		hLength: 60,
@@ -874,7 +874,7 @@ App.Data.HeroSlaves.XY = [
 		fetish: "buttslut",
 		fetishKnown: 1,
 		piercing: {ear: {weight: 1}},
-		custom: {desc: "一枚手掌大小的环饰点缀在 $他的辫子末端，非常适合在任何场合抓握拉扯。"}
+		custom: {desc: "一枚手掌大小的环饰点缀在 $his，非常适合在任何场合抓握拉扯。"}
 	},
 	{
 		/* Deleted female birth name, then added male one to prevent possible random generation of a female one. -DerangedLoner */
@@ -886,7 +886,7 @@ App.Data.HeroSlaves.XY = [
 		devotion: 100,
 		race: "white",
 		eye: {origColor: "black"},
-		origHColor: "sparkling and shiny golden red",
+		origHColor: "闪耀亮泽的金红色",
 		pubicHColor: "blonde",
 		overrideSkin: 1,
 		origSkin: "sun tanned",
@@ -946,8 +946,8 @@ App.Data.HeroSlaves.XY = [
 		},
 		clitSetting: "boobs",
 		custom: {
-			tattoo: "$他身上纹着挑逗诱人的话语纹身，乞求他人前来品尝 $his addictive milk.",
-			desc: "$他那麝香般的奶味气息让周围的男男女女 $在他身边笑得花枝乱颤、被欲望冲昏头脑。"
+			tattoo: "他身上纹着诱惑、挑逗的信息，恳求别人来品尝他那令人上瘾的乳汁。",
+			desc: "$His $him、被欲望冲昏头脑。"
 		},
 		horn: "cow horns"
 	},
@@ -999,8 +999,8 @@ App.Data.HeroSlaves.XY = [
 		},
 		clitSetting: "off",
 		custom: {
-			tattoo: "$他身上有一处血红色的仿烙印纹身，位于 $his left ass cheek.",
-			desc: "$他上方的皮肤上有一处几乎消退的痘痕 $他的左眉，那是最后的印记，来自 $his awkward past."
+			tattoo: "他身上有一处血红色的仿烙印纹身，位于左臀 cheek。",
+			desc: "他上方的皮肤上有一处几乎消退的痘痕，位于左眉上方，那是最后的印记，来自他尴尬的过去。"
 		}
 	},
 	{
@@ -1009,7 +1009,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Aisha",
 		birthName: "Ahmed",
 		genes: "XY",
-		origin: "$He sold $将自己卖身为奴，以逃离无聊的生活。",
+		origin: "他将$himself卖身为奴，以逃离无聊的生活。",
 		health: {condition: -20},
 		devotion: 45,
 		height: 155,
@@ -1056,8 +1056,8 @@ App.Data.HeroSlaves.XY = [
 		piercing: {anus: {weight: 1}, ear: {weight: 1}, genitals: {weight: 2, smart: true}},
 		clitSetting: "off",
 		custom: {
-			tattoo: "$他的后颈有花瓣纹身延伸而下 $his neck down $his back, ending between $his butt cheeks.",
-			desc: "$他的红色阴毛被蜡塑成心形。 $He has bright blue eyeshadow on $his bottom lids."
+			tattoo: "$He有纹身的花瓣从$his后颈沿着$his背部延伸，最终停在$his臀部之间。",
+			desc: "$他的红色阴毛被蜡成心形。$他用明亮的蓝色眼影涂在$下眼睑。"
 		},
 		pubicHStyle: "waxed",
 		career: "unemployed"
@@ -1068,7 +1068,7 @@ App.Data.HeroSlaves.XY = [
 		birthName: "Rolan",
 		genes: "XY",
 		prestige: 1,
-		prestigeDesc: "$他是一名高级间谍，在试图获取一座自由城邦的防御机密时被捕。",
+		prestigeDesc: "$He，在试图获取一座自由城邦的防御机密时被捕。",
 		health: {condition: -10},
 		devotion: 5,
 		height: 155,
@@ -1110,9 +1110,9 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "'Dragon Goddess' Chae-won",
 		genes: "XY",
 		birthName: "Chae-won",
-		origin: "$他曾是 Kkangpae 黑帮成员，被卖为奴隶， $是他的前老大对他的惩罚。",
+		origin: "$He Kkangpae 黑帮成员，被卖为奴隶， $his。",
 		prestige: 1,
-		prestigeDesc: "$他是自由城邦中著名的男妓，能要到最高价。",
+		prestigeDesc: "$He，能要到最高价。",
 		actualAge: 26,
 		physicalAge: 26,
 		visualAge: 26,
@@ -1168,8 +1168,8 @@ App.Data.HeroSlaves.XY = [
 		behavioralFlaw: "arrogant",
 		piercing: {tongue: {weight: 1}, ear: {weight: 1}},
 		custom: {
-			tattoo: "$他纹着两只霓虹蓝色的蝴蝶，位于 $他的右侧太阳穴，还有一只就在正上方 $his right eyebrow; 一条明亮的蓝色发光东方龙纹身与花卉纹身交织在 $his right leg.",
-			desc: "$He is almost never seen without $他细长、装饰华丽的烟斗，或握在手中，或别在 $his chignon."
+			tattoo: "他纹着两只霓虹蓝色的蝴蝶，位于右侧太阳穴，还有一只就在正上方的右眉骨；一条明亮的蓝色发光东方龙纹身与花卉纹身交织在右腿上。",
+			desc: "他几乎从不离开 $他的那根长长的、纤细的、装饰华丽的烟斗，无论是手持着，还是将其藏在 $他的发髻中携带。"
 		},
 		career: "a gang member"
 	},
@@ -1180,7 +1180,7 @@ App.Data.HeroSlaves.XY = [
 		slaveName: "Bailey",
 		birthName: "Bryan",
 		genes: "XY",
-		origin: "$He was sold to $his previous owner by $他的丈夫来偿还他的巨额债务。",
+		origin: "他被他的丈夫卖给他的前主人以偿还他的巨额债务。",
 		actualAge: 22,
 		physicalAge: 22,
 		visualAge: 22,

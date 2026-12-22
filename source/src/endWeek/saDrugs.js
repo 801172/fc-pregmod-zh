@@ -66,7 +66,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 			if (growth > 1) {
 				r += `将多余的脂肪转化为性欲能量。`;
 			} else {
-				r += `but has no effect.`;
+				r += `但没有效果。`;
 			}
 			slave.energy += growth;
 		}
@@ -96,7 +96,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					r += `紧致的笼子套在被迫勃起的阴茎上是个糟糕的组合，因此 <span class="yellow">${his} 的药物方案已被终止。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if (slave.health.condition <= -50) {
-					r += `${He} 身体太差，不能再冒阴茎异常勃起引发进一步健康并发症的风险。<span class="yellow">${His} 的药物治疗方案已经结束。</span>`;
+					r += `${He}身体太差，不能再冒阴茎异常勃起引发进一步健康并发症的风险。<span class="yellow">${His}的药物治疗方案已经结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if (slave.dick > 10) {
 					r += `${His}的阴茎太过巨大，试图强行勃起会要了${him}的命。<span class="yellow">${His}的药物疗程已被仁慈地终止了。</span>`;
@@ -105,7 +105,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					r += `${His}的药物制度让${his}的阴茎<span class="health dec">痛苦地保持勃起。</span>`;
 					healthDamage(slave, 5);
 					if (slave.dick >= 7) {
-						r += ` 为了维持 ${his} 那巨大的阴茎坚硬，所需的血液量对 ${his} 的健康造成了 <span class="health dec"> 严重的影响！</span>`;
+						r += ` 为了维持 ${his} 那巨大的阴茎坚硬，所需的血液量对 ${his}的健康造成了 <span class="health dec"> 严重的影响！</span>`;
 						healthDamage(slave, slave.dick * 5);
 					}
 				}
@@ -321,7 +321,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					r += ` massive`;
 					growth *= 2;
 				}
-				r += ` injections of`;
+				r += `注射`;
 				if (V.injectionUpgrade !== 0) {
 					r += ` advanced`;
 				}
@@ -493,7 +493,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				let nippleThreshold = ((60 - (V.injectionUpgrade * 15)) / (1 + slave.geneMods.NCS));
 				r += ` ${He} 接受到 <span class="lime"> 次直接注入增强剂到 ${his} 的乳头，</span> 导致它们肿胀并扩张`;
 				if (slave.geneMods.NCS === 1) {
-					r += `; ${his} <span class="orange">NCS</span> reduces their effectiveness`;
+					r += `; ${his} <span class="orange">NCS</span> 降低其效果`;
 				}
 				r += `.`;
 				switch (slave.nipples) {
@@ -538,7 +538,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 						slave.drugs = Drug.NONE;
 						break;
 					default:
-						r += ` The injections fail to affect ${his} ${slave.nipples} nipples; <span class="yellow">${his} 药物疗程已结束。</span>`;
+						r += ` 注射无法对 ${his} ${slave.nipples} 乳头产生影响；<span class="yellow">${his} 药物疗程已结束。</span>`;
 						slave.drugs = Drug.NONE;
 						break;
 				}
@@ -552,7 +552,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					r += ` massive`;
 					growth *= 2;
 				}
-				r += ` injections of`;
+				r += `注射`;
 				if (V.injectionUpgrade !== 0) {
 					r += ` advanced`;
 				}
@@ -741,7 +741,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					if (V.injectionUpgrade !== 0) {
 						r += ` advanced `;
 					}
-					r += ` growth agents`;
+					r += `生长促进剂`;
 					if (slave.lips > 90) {
 						r += `，变成了除了口交之外毫无用处的面部阴户。</span>`;
 					} else if (slave.lips > 70 && slave.lips <= 75) {
@@ -992,15 +992,15 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					slave.height += growth;
 				} else {
 					// if growth is zero or negative
-					r += ` Despite the treatment, ${his} 本周身高没有增加。`;
+					r += `尽管接受了治疗，${his} 本周身高没有增加。`;
 				}
 				break;
 			case Drug.HORMONEMALE:
 				if (slave.pubertyXY === 1) {
-					r += ` ${He} has potent sperm. <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${He}仍拥有强大的精子。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else {
-					r += ` The intense hormonal injections leave ${him} <span class="health dec">sickened and weak</span> as ${his} 身体艰难地适应着涌入的大量化学药剂 ${his} system.`;
+					r += `强烈的荷尔蒙注射使${him} <span class="health dec">病弱不堪</span>，如同${his} 身体艰难地适应着涌入的大量化学药剂 ${his}系统。`;
 					slave.chem += 20;
 					healthDamage(slave, 10);
 					if (slave.energy > 5) {
@@ -1010,10 +1010,10 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				break;
 			case Drug.HORMONEFEMALE:
 				if (slave.pubertyXX === 1) {
-					r += ` ${He} has begun ovulating. <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${He}已经开始排卵。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else {
-					r += ` The intense hormonal injections leave ${him} <span class="health dec">sickened and weak</span> as ${his} 身体艰难地适应着涌入的大量化学药剂 ${his} system.`;
+					r += `强烈的荷尔蒙注射使${him} <span class="health dec">病弱不堪</span>，如同${his} 身体艰难地适应着涌入的大量化学药剂 ${his}系统。`;
 					slave.chem += 20;
 					healthDamage(slave, 10);
 					if (slave.energy > 5) {
@@ -1036,11 +1036,11 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 						r += ` <span class="lime">${His} cock grows painfully,</span> 变得更长、更粗。`;
 						slave.dick++;
 					} else {
-						r += ` 尽管被施以多种强效生长促进剂, ${his} dick does not grow.`;
+						r += ` 尽管被施以多种强效生长促进剂, ${his} 阴茎不会增长。`;
 					}
 					if (slave.balls === 1) {
 						if (slave.scrotum > 0) {
-							r += ` 作为阴茎增大药物的副作用, <span class="lime">${his} balls drop.</span>`;
+							r += ` 作为阴茎增大药物的副作用, <span class="lime">${his} 球掉落。</span>`;
 							slave.balls += 1;
 						}
 					}
@@ -1050,7 +1050,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 						}
 					}
 					if (slave.dick === 7) {
-						r += ` <span class="yellow">${His} 阴茎的长度和周长已经让大多数孔洞难以容纳。</span> Continued growth will leave ${him} unable to safely penetrate ${his} partners.`;
+						r += ` <span class="yellow">${His} 阴茎的长度和周长已经让大多数孔洞难以容纳。</span> Continued growth will leave ${him} 无法安全穿透 ${his} 伴侣。`;
 					}
 				}
 				break;
@@ -1068,10 +1068,10 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 						r += `${His} 阴蒂如今已大到进一步用药也不会再增大其尺寸。 <span class="yellow">${His} 药物疗程已结束。</span> `;
 						slave.drugs = Drug.NONE;
 					} else if (jsRandom(1, 100) > growth - (slave.clit * 10)) {
-						r += ` <span class="lime">${His} clit grows painfully,</span> 变得更长、更粗。`;
+						r += ` <span class="lime">${His} 阴蒂痛苦地生长，</span> 变得更长、更粗。`;
 						slave.clit++;
 					} else {
-						r += ` 尽管被施以多种强效生长促进剂, ${his} clit does not grow.`;
+						r += ` 尽管被施以多种强效生长促进剂, ${his} 阴蒂没有生长。`;
 					}
 				} else {
 					slave.drugs = Drug.NONE;
@@ -1079,20 +1079,20 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				break;
 			case Drug.HYPERPENIS:
 				if (slave.dick > 0) {
-					r += `${He} receives <span class="lime">将超强生长激素直接注射进 ${his} 鸡巴。</span> `;
+					r += `${He} 接收 <span class="lime">将超强生长激素直接注射进 ${his} 鸡巴。</span> `;
 					slave.chem += 2;
 					if (slave.dick >= 30) {
 						r += `${His} 阴茎如今已大到进一步用药也不会再增大其尺寸。 <span class="yellow">${His} 药物疗程已结束。</span> `;
 						slave.drugs = Drug.NONE;
 					} else {
 						if (slave.geneMods.NCS === 0) {
-							r += `<span class="lime">${His} cock grows painfully,</span> 变得更长、更粗。 `;
+							r += `<span class="lime">${His} 阴茎痛苦地生长，</span> 变得更长、更粗。 `;
 							slave.dick += 1;
 						} else if (jsRandom(1, (20 - slave.dick)) > 12) {
-							r += `<span class="lime">${His} cock grows painfully,</span> becoming both longer and girthier, despite ${his} <span class="orange">NCS.</span> `;
+							r += `<span class="lime">${His}的阴茎痛苦地生长，</span>变得更长更粗，尽管${his} <span class="orange">NCS。</span> `;
 							slave.dick += 1;
 						} else {
-							r += `The treatment fails to overcome ${his} <span class="orange">NCS</span> and ${his} cock fails to grow. `;
+							r += `治疗未能克服${his} <span class="orange">NCS</span>，且${his}的阴茎未能生长。 `;
 						}
 					}
 					if (slave.dick === maxErectionSize(slave)) {
@@ -1101,23 +1101,23 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 						}
 					}
 					if (slave.dick === 7) {
-						r += ` <span class="yellow">${His} 阴茎的长度和周长已经让大多数孔洞难以容纳。</span> Continued growth will leave ${him} unable to safely penetrate ${his} partners.`;
+						r += ` <span class="yellow">${His} 阴茎的长度和周长已经让大多数孔洞难以容纳。</span> Continued growth will leave ${him} 无法安全穿透 ${his} 伴侣。`;
 					}
 				} else {
-					r += ` ${He} receives <span class="lime">将超强生长激素直接注射进 ${his} clit.</span>`;
+					r += ` ${He} 接收 <span class="lime">将超强生长激素直接注射进 ${his} 阴蒂.</span>`;
 					slave.chem += 2;
 					if (slave.clit === 5) {
 						r += ` ${His} 阴蒂如今已大到进一步用药也不会再增大其尺寸。 <span class="yellow">${His} 药物疗程已结束。</span>`;
 						slave.drugs = Drug.NONE;
 					} else {
 						if (slave.geneMods.NCS === 0 && slave.vagina >= 0) {
-							r += ` <span class="lime">${His} clit grows painfully,</span> 变得更长、更粗。`;
+							r += ` <span class="lime">${His} 阴蒂痛苦地生长，</span> 变得更长、更粗。`;
 							slave.clit += 1;
 						} else if (jsRandom(1, (16 - slave.clit)) > 10) {
-							r += ` <span class="lime">${His} clit grows painfully,</span> becoming both longer and girthier, despite ${his} <span class="orange">NCS.</span>`;
+							r += ` <span class="lime">${His}的阴蒂痛苦地生长，</span>变得更长更粗，尽管${his} <span class="orange">NCS。</span>`;
 							slave.clit += 1;
 						} else {
-							r += ` The treatment does not overcome ${his} <span class="orange">NCS</span> and ${his} clit fails to grow.`;
+							r += ` 治疗未能克服${his} <span class="orange">NCS</span>，且${his}的阴蒂未能生长。`;
 						}
 					}
 				}
@@ -1133,79 +1133,79 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 						growth += 30;
 					}
 					if (jsRandom(1, 100) > growth + (slave.balls * 5)) {
-						r += ` <span class="lime">${His} balls swell painfully.</span>`;
+						r += ` <span class="lime">${His} 睾丸痛苦地肿胀。</span>`;
 						slave.balls++;
 					} else {
-						r += ` 尽管体内充满了睾丸增强药物，并因随之而来的精液过量分泌而痛苦地肿胀, ${his} balls do not grow.`;
+						r += ` 尽管体内充满了睾丸增强药物，并因随之而来的精液过量分泌而痛苦地肿胀, ${his} 睾丸没有增大。`;
 					}
 					if (slave.dick === 1 && slave.geneMods.NCS === 0) {
 						if (slave.scrotum > 0) {
-							r += ` 作为睾丸增强药物的副作用, <span class="lime">${his} micropenis grows,</span> becoming merely tiny.`;
+							r += ` 作为睾丸增强药物的副作用，<span class="lime">${his} 小阴茎增大，</span> 变得仅仅只是微小。`;
 							slave.dick++;
 						}
 					}
 				}
 				break;
 			case Drug.HYPERTESTICLE:
-				r += ` ${He} receives <span class="lime">将超强生长激素直接注射进 ${his} testicles</span> 迫使它们因精液过量分泌而肿胀。`;
+				r += ` ${He} 接收 <span class="lime">将超强生长激素直接注射进 ${his} 睾丸</span> 迫使它们因精液过量分泌而肿胀。`;
 				slave.chem += 2;
 				if (slave.balls >= 125) {
-					r += ` ${His} balls are now so immense that further drug enhancement will not increase their size. However, leaving ${him} 它们仍会刺激精液的生成。`;
+					r += ` ${His} 睾丸现在如此巨大，进一步的药物增强不会再增加它们的尺寸。然而，离开 ${him} 它们仍会刺激精液的生成。`;
 				} else if (slave.balls < 125) {
 					if (slave.geneMods.NCS === 0) {
-						r += ` <span class="lime">${His} balls swell painfully.</span>`;
+						r += ` <span class="lime">${His} 睾丸痛苦地肿胀。</span>`;
 						slave.balls += 2;
 					} else if (jsRandom(1, 400 - slave.balls) > 200) {
-						r += ` <span class="lime">${His} balls swell painfully,</span> despite ${his} <span class="orange">NCS.</span>`;
+						r += ` <span class="lime">${His}的睾丸痛苦地肿胀，</span>尽管${his} <span class="orange">NCS。</span>`;
 						slave.balls += 1;
 					} else {
-						r += ` The treatment fails to overcome ${his} <span class="orange">NCS</span> and ${his} balls fail to grow.`;
+						r += ` 治疗未能克服${his} <span class="orange">NCS</span>，且${his}的睾丸未能生长。`;
 					}
 				}
 				break;
 			case Drug.STEROID:
 				if (slave.geneMods.NCS === 0 || jsRandom(1, 100) > 50) {
 					if (slave.dick === 0 && jsRandom(1, 100) > 40 + (slave.clit * 10) && slave.vagina >= 0) {
-						r += ` The gear ${he}'s on <span class="lime">increases the size of ${his} clit.</span>`;
+						r += ` ${he}装备佩戴在<span class="lime">身上，使${his}的阴蒂尺寸增大。</span>`;
 						slave.clit += 1;
 					} else if (slave.dick !== 0 && slave.dick.isBetween(0, 3) && jsRandom(1, 100) > 95) {
-						r += ` The gear ${he}'s on <span class="lime">increases the size of ${his} penis.</span>`;
+						r += ` ${he}装备佩戴在<span class="lime">身上，使${his}的阴茎尺寸增大。</span>`;
 						slave.dick += 1;
 					} else if (slave.faceShape !== FaceShape.MASC && slave.faceShape !== FaceShape.ANDRO && jsRandom(1, 100) > 95) {
-						r += ` The gear ${he}'s on <span class="orange">hardens ${his} face into androgyny.</span>`;
+						r += ` ${he}装备佩戴在<span class="orange">身上，使${his}的面容变得硬朗而中性。</span>`;
 						slave.faceShape = FaceShape.ANDRO;
 					} else if (slave.balls !== 0 && slave.scrotum !== 0 && slave.balls < 3 && jsRandom(1, 100) > 95) {
-						r += ` The gear ${he}'s on <span class="lime">increases the size of ${his} 睾丸。</span>`;
+						r += ` 机械装置 ${he}'s on <span class="lime">增加 ${his}睾丸。</span>`;
 						slave.balls += 1;
 					} else if (jsRandom(1, 100) > 110 - (slave.anus * 10) && slave.geneMods.rapidCellGrowth !== 1) {
-						r += ` The steroids ${he}'s on have an effect on ${his} stretched anal muscles, giving ${him} a <span class="lime">tighter butthole.</span>`;
+						r += ` ${he}正在服用的类固醇对${his}被拉伸的肛门肌肉产生了效果，使${him}的肛门变得<span class="lime">更紧。</span>`;
 						slave.anus -= 1;
 					} else if (jsRandom(1, 100) > 110 - (slave.vagina * 10) && slave.geneMods.rapidCellGrowth !== 1) {
-						r += ` The steroids ${he}'s on have an effect on ${his} vaginal muscles, giving ${him} a <span class="lime">tighter pussy.</span>`;
+						r += ` ${he}正在服用的类固醇对${his}的阴道肌肉产生了影响，使${him}拥有<span class="lime">更紧致的阴道。</span>`;
 						slave.vagina -= 1;
 					} else if (slave.face - slave.faceImplant > 10 && jsRandom(1, 100) > 95) {
-						r += ` The gear ${he}'s on <span class="orange">hardens ${his} pretty face a little.</span>`;
+						r += ` ${he}正在服用的药物<span class="orange">让${his}漂亮的脸蛋稍微硬朗了些。</span>`;
 						slave.face -= 5;
 					}
 				}
 				break;
 			case Drug.ANTIAGE:
 				if (slave.visualAge <= 18) {
-					r += ` ${His} outward age has regressed to the point that the creams will have little effect. Since there is no gain for further treatment, <span class="yellow">${his} 药物疗程已结束。</span>`;
+					r += ` ${His}外在年龄已退化到乳霜几乎无效的程度。由于进一步治疗没有收益，<span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else {
-					r += ` The skin creams <span class="lime">soothe ${his} aging skin</span> leaving ${him} 看起来更年轻，但效果只停留在表面。`;
+					r += `乳霜<span class="lime">舒缓${his}衰老的皮肤</span>，留下${him} 看起来更年轻，但效果只停留在表面。`;
 					slave.visualAge -= 1;
 				}
 				if (FutureSocieties.isActive('FSYouthPreferentialist')) {
 					if (slave.visualAge > 30) {
-						r += ` ${He} <span class="mediumaquamarine">trusts you more</span> for allowing ${him} 为了更好地融入社会，不因 ${his} looks.`;
+						r += ` ${He}<span class="mediumaquamarine">更加信任你</span>，因为允许${him} 为了更好地融入社会，不因 ${his}看起来。`;
 						slave.trust += 2;
 					}
 				}
 				if (FutureSocieties.isActive('FSMaturityPreferentialist')) {
 					if (slave.visualAge > 30) {
-						r += ` ${He} is <span class="gold">terrified</span> that ${his} fading age will single ${him} 在你的社会中成为虐待对象。`;
+						r += ` ${He}对<span class="gold">感到恐惧</span>，${his}衰落的时代将单独${him} 在你的社会中成为虐待对象。`;
 						slave.trust -= 2;
 					}
 				}
@@ -1213,81 +1213,81 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 			case Drug.SUPERFERTILITY:
 				if (slave.pregKnown === 1) {
 					if (slave.geneticQuirks.superfetation === 2 && V.geneticMappingUpgrade !== 0) {
-						r += ` ${He}'s already pregnant, but combined with ${his} superfetation the fertility drugs will cause ${him} multiple pregnancies.`;
+						r += ` ${He}已经怀孕，但结合${his}异期复孕，这些促生育药物会导致${him}多次妊娠。`;
 					} else {
-						r += ` <span class="yellow">${He}'已经怀孕了，所以生育药物 ${he}'s on do ${him} no good.</span>`;
+						r += ` <span class="yellow">${He}'已经怀孕了，所以生育药物 ${he}'s on do ${him}没有好处。</span>`;
 					}
 				} else if (slave.pregWeek < 0) {
-					r += ` ${He}'刚怀孕不久，身体仍在恢复，因此促生育药物 ${he}'s on do ${him} little good.`;
+					r += ` ${He}'刚怀孕不久，身体仍在恢复，因此促生育药物 ${he}'s on do ${him}好处很少。`;
 				} else if (slave.preg > 1) {
-					r += ` Despite being on intense fertility drugs, ${he} shows no signs of increased fertility. Cursory tests reveal that <span class="lime">${he} 已经怀上孩子了。</span>`;
+					r += `尽管正在使用强效的促孕药物，${he}没有显示出生育能力增强的迹象。初步检查显示<span class="lime">${he}已经怀孕了。</span>`;
 					discoverPregnancy(slave, true);
 				} else if (slave.vagina === -1 && slave.mpreg !== 1) {
 					if (slave.lactation === 0) {
-						r += ` Unfortunately, it's impossible to fuck ${his} 肛门怀孕，限制了促生育药物的潜在效果 ${he}'s on to ${his} boobs.`;
+						r += ` Unfortunately, it's impossible to fuck ${his} 肛门怀孕，限制了促生育药物的潜在效果 ${he}'s on to ${his} 胸部。`;
 					} else {
-						r += ` The fertility drugs ${he}'s on are pointless, since ${he}'已经泌乳了，而且它's impossible to impregnate ${his} butthole. That's no reason not to try, of course.`;
+						r += ` 催产药物 ${he}'的使用是无效的，因为 ${he}'已经泌乳了，而且它's impossible to impregnate ${his} butthole. That's no reason not to try, of course.`;
 					}
 				} else if (slave.preg < -1) {
-					r += ` ${He}'s sterile, so the fertility drugs ${he}'s on do ${him} no good.`;
+					r += ` ${He}不育，所以${he}正在服用的促生育药物对${him}没有效果。`;
 				} else if (slave.ovaries === 0 && slave.mpreg !== 1) {
-					r += ` ${He}'s barren, so the fertility drugs ${he}'s on do ${him} no good.`;
+					r += ` ${He}不孕，所以${he}正在服用的促生育药物对${him}没有效果。`;
 				} else if (slave.pubertyXX === 0 && (slave.ovaries === 1 || slave.mpreg === 1)) {
-					r += ` ${He}'s prepubescent, so the fertility drugs ${he}'s on do ${him} no good.`;
+					r += ` ${He}尚未进入青春期，所以${he}正在服用的促生育药物对${him}没有效果。`;
 				} else if (slave.contraceptives === 1) {
-					r += ` ${He}'正在服用避孕药，因此生育药物 ${he}'s on do ${him} no good.`;
+					r += ` ${He}'正在服用避孕药，因此生育药物 ${he}'s on do ${him} 没用。`;
 				} else {
-					r += ` ${He}'s on super fertility drugs, so ${he} 更有可能受孕，并且会怀上多胎。`;
+					r += ` ${He}'正在使用超级催产药物，所以 ${he} 更有可能受孕，并且会怀上多胎。`;
 				}
 				if (slave.geneMods.NCS === 0) {
 					if (slave.lactation === 0 && jsRandom(0, 50) < slave.health.condition) {
-						r += ` 生育药物引起的激素变化会产生以下副作用： <span class="lime">inducing lactation,</span> indistinguishable from natural lactation.`;
+						r += ` 生育药物引起的激素变化会产生以下副作用： <span class="lime">诱导泌乳,</span> 与自然泌乳无法区分。`;
 						slave.lactation = 1;
 						slave.lactationDuration = 1;
 					}
 				}
 				r += galactorrheaTriggerCheck(slave);
 				if (slave.attrXY < 100 && jsRandom(0, 10) < slave.health.condition) {
-					r += ` 生育药物引起的激素变化会导致 ${him} to begin <span class="improvement">finding men more attractive.</span>`;
+					r += ` 生育药物引起的激素变化会导致 ${him} 以开始 <span class="improvement">发现男人更有吸引力.</span>`;
 					slave.attrXY += jsRandom(5, 10);
 				}
 				if (slave.energy < 85 && jsRandom(0, 10) < slave.health.condition) {
-					r += ` 生育药物引起的激素变化会导致 ${him} to <span class="libido inc">begin craving sex more.</span>`;
+					r += ` 生育药物引起的激素变化会导致 ${him} 以 <span class="libido inc">开始更渴望性.</span>`;
 					slave.energy += 2;
 				}
 				break;
 			case Drug.FERTILITY:
 				if (slave.pregKnown === 1) {
 					if (slave.geneticQuirks.superfetation === 2 && V.geneticMappingUpgrade !== 0) {
-						r += ` ${He}'s already pregnant, but combined with ${his} 生育药物可能导致异期复孕 ${him} multiple pregnancies.`;
+						r += ` ${He}'s 已经怀孕，但结合了 ${his} 生育药物可能导致异期复孕 ${him} 多次怀孕。`;
 					} else {
-						r += ` <span class="yellow">${He}'已经怀孕了，所以生育药物 ${he}'s on do ${him} no good.</span>`;
+						r += ` <span class="yellow">${He}'已经怀孕了，所以生育药物 ${he}'s on do ${him}没有好处。</span>`;
 					}
 				} else if (slave.pregWeek < 0) {
-					r += ` ${He}'刚怀孕不久，身体仍在恢复，因此促生育药物 ${he}'s on do ${him} little good.`;
+					r += ` ${He}'刚怀孕不久，身体仍在恢复，因此促生育药物 ${he}'s on do ${him}好处很少。`;
 				} else if (slave.preg > 1) {
-					r += ` Despite being on intense fertility drugs, ${he} shows no signs of increased fertility. Cursory tests reveal that <span class="lime">${he} 已经怀上孩子了。</span>`;
+					r += `尽管正在使用强效的促孕药物，${he}没有显示出生育能力增强的迹象。初步检查显示<span class="lime">${he}已经怀孕了。</span>`;
 					discoverPregnancy(slave, true);
 				} else if (slave.vagina === -1 && slave.mpreg !== 1) {
 					if (slave.lactation === 0) {
-						r += ` Unfortunately, it's impossible to fuck ${his} 肛门怀孕，限制了促生育药物的潜在效果 ${he}'s on to ${his} boobs.`;
+						r += ` Unfortunately, it's impossible to fuck ${his} 肛门怀孕，限制了促生育药物的潜在效果 ${he}'s on to ${his} 胸部。`;
 					} else {
-						r += ` The fertility drugs ${he}'s on are pointless, since ${he}'已经泌乳了，而且它's impossible to impregnate ${his} butthole. That's no reason not to try, of course.`;
+						r += ` 催产药物 ${he}'的使用是无效的，因为 ${he}'已经泌乳了，而且它's impossible to impregnate ${his} butthole. That's no reason not to try, of course.`;
 					}
 				} else if (slave.preg < -1) {
-					r += `${He}'s sterile, so the fertility drugs ${he}'s on do ${him} no good.`;
+					r += `${He}不育，所以${he}正在服用的促生育药物对${him}没有效果。`;
 				} else if (slave.ovaries === 0 && slave.mpreg !== 1) {
-					r += ` ${He}'s barren, so the fertility drugs ${he}'s on do ${him} no good.`;
+					r += ` ${He}不孕，所以${he}正在服用的促生育药物对${him}没有效果。`;
 				} else if (slave.pubertyXX === 0 && (slave.ovaries === 1 || slave.mpreg === 1)) {
-					r += ` ${He}'s prepubescent, so the fertility drugs ${he}'s on do ${him} no good.`;
+					r += ` ${He}尚未进入青春期，所以${he}正在服用的促生育药物对${him}没有效果。`;
 				} else if (slave.contraceptives === 1) {
-					r += ` ${He}'正在服用避孕药，因此生育药物 ${he}'s on do ${him} no good.`;
+					r += ` ${He}'正在服用避孕药，因此生育药物 ${he}'s on do ${him} 没用。`;
 				} else {
-					r += ` ${He}'s on fertility drugs, so ${he} 更容易受孕，并可能怀上多胞胎。`;
+					r += ` ${He}'s 正在服用生育药物，所以 ${he} 更容易受孕，并可能怀上多胞胎。`;
 				}
 				if (slave.geneMods.NCS === 0) {
 					if (slave.lactation === 0 && jsRandom(0, 100) < slave.health.condition) {
-						r += ` 生育药物引起的激素变化会产生以下副作用： <span class="lime">inducing lactation,</span> indistinguishable from natural lactation.`;
+						r += ` 生育药物引起的激素变化会产生以下副作用： <span class="lime">诱导泌乳,</span> 与自然泌乳无法区分。`;
 						slave.lactation = 1;
 						slave.lactationDuration = 1;
 					}
@@ -1302,38 +1302,38 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					switch (slave.diet) {
 						case Diet.SLIM:
 						case Diet.RESTRICTED:
-							r += ` 自从 ${he} 已经采用有利于减重的饮食, ${his} reduced appetite allows ${his} body <span class="lime">to shed pounds</span> even more effectively.`;
+							r += ` 自从 ${he} 已经采用有利于减重的饮食, ${his} 食欲减少让 ${his} 身体 <span class="lime">更有效地减重</span>。`;
 							slave.weight -= 5;
 							break;
 						case Diet.FATTEN:
-							r += ` 自从 ${he} 正在采用有利于增重的饮食, ${his} reduced appetite is counter productive; <span class="yellow">${his} 药物疗程已结束。</span>`;
+							r += ` 自从 ${he} 正在采用有利于增重的饮食, ${his}食欲减退适得其反；<span class="yellow">${his} 药物疗程已结束。</span>`;
 							slave.drugs = Drug.NONE;
 							break;
 						default:
-							r += ` The appetite suppressors encourage ${him} 在用餐时少吃一些，逐渐导致 ${him} to <span class="lime">lose weight.</span>`;
+							r += `食欲抑制剂鼓励${him} 在用餐时少吃一些，逐渐导致 ${him} <span class="lime">减重.</span>`;
 							slave.weight -= 2;
 							break;
 					}
 				}
 				break;
 			case Drug.ATROPHYPENIS:
-				r += ` ${He} receives <span class="lime">direct injections of atrophiers right into ${his} penis,</span> causing ${his} 开始从中提取资源的机构`;
+				r += ` ${He}接受<span class="lime">直接注射萎缩剂到${his}阴茎，</span> 导致${his} 开始从中提取资源的机构`;
 				if (slave.geneMods.NCS === 1) {
-					r += `; ${his} <span class="orange">NCS</span> amplifies their effectiveness`;
+					r += `; ${his} <span class="orange">NCS</span>增强其效果`;
 				}
 				r += `.`;
 				shrinkage = 0;
 				if (slave.dick === 1) {
-					r += ` ${His} penis is now so minuscule that further drug use will fail to shrink it further; <span class="yellow">${his} 药物疗程已结束。</span>`;
+					r += ` ${His}阴茎现在小到无法进一步缩小；<span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if (slave.dick >= 20) {
-					r += ` <span class="lime">${His} cock shrinks painfully,</span> 变得明显更短、更细。`;
+					r += ` <span class="lime">${His}阴茎痛苦地缩小，</span>变得明显更短、更细。`;
 					shrinkage = 3;
 				} else if (slave.dick >= 10) {
-					r += ` <span class="lime">${His} cock shrinks painfully,</span> becoming shorter and thinner.`;
+					r += ` <span class="lime">${His}的阴茎痛苦地缩小了，</span>变得更短更细。`;
 					shrinkage = 2;
 				} else if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > 40 - (V.injectionUpgrade * 10) - (slave.dick * 5) && slave.dick > 1)) {
-					r += ` <span class="lime">${His} cock shrinks painfully,</span> becoming shorter and thinner.`;
+					r += ` <span class="lime">${His}的阴茎痛苦地缩小了，</span>变得更短更细。`;
 					shrinkage = 1;
 				}
 				if (slave.geneMods.NCS === 1 && slave.dick > 2) {
@@ -1342,32 +1342,32 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				slave.dick -= shrinkage;
 				break;
 			case Drug.ATROPHYTESTICLE:
-				r += ` ${He} receives <span class="lime">direct injections of atrophiers right into ${his} testicles,</span> causing ${his} 开始从他们那里抽调资源的机构`;
+				r += ` ${He}接受<span class="lime">直接注射萎缩剂到${his} 睾丸，</span> 导致 ${his} 开始从他们那里抽调资源的机构`;
 				if (slave.geneMods.NCS === 1) {
-					r += `; ${his} <span class="orange">NCS</span> amplifies their effectiveness`;
+					r += `; ${his} <span class="orange">NCS</span>增强其效果`;
 				}
 				r += `.`;
 				shrinkage = 0;
 				if (slave.balls === 1) {
-					r += ` ${His} balls are now so minuscule that further drug use will fail to shrink them further; <span class="yellow">${his} 药物疗程已结束。</span>`;
+					r += ` ${His} 睾丸现在小到无法再通过进一步的药物使用来缩小；<span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if (slave.balls >= 100) {
-					r += ` <span class="lime">${His} balls shrink painfully,</span> becoming massively smaller and leaving ${his} scrotum looser.`;
+					r += ` <span class="lime">${His}的睾丸痛苦地缩小，</span>大幅变小，使${his}的阴囊更加松弛。`;
 					shrinkage = 5;
 				} else if (slave.balls >= 80) {
-					r += ` <span class="lime">${His} balls shrink painfully,</span> becoming massively smaller and leaving ${his} scrotum looser.`;
+					r += ` <span class="lime">${His}的睾丸痛苦地缩小，</span>大幅变小，使${his}的阴囊更加松弛。`;
 					shrinkage = 4;
 				} else if (slave.balls >= 60) {
-					r += ` <span class="lime">${His} balls shrink painfully,</span> becoming massively smaller and leaving ${his} scrotum looser.`;
+					r += ` <span class="lime">${His}的睾丸痛苦地缩小，</span>大幅变小，使${his}的阴囊更加松弛。`;
 					shrinkage = 3;
 				} else if (slave.balls >= 40) {
-					r += ` <span class="lime">${His} balls shrink painfully,</span> becoming much smaller and leaving ${his} scrotum looser.`;
+					r += ` <span class="lime">${His}的睾丸痛苦地缩小，</span>变小了许多，使${his}的阴囊更加松弛。`;
 					shrinkage = 2;
 				} else if (slave.balls >= 20) {
-					r += ` <span class="lime">${His} balls shrink painfully,</span> becoming smaller and leaving ${his} scrotum looser.`;
+					r += ` <span class="lime">${His}的睾丸痛苦地缩小，</span>变小了，使${his}的阴囊更加松弛。`;
 					shrinkage = 1;
 				} else if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > 40 - (V.injectionUpgrade * 10) - (slave.balls * 2) && slave.balls > 1)) {
-					r += ` <span class="lime">${His} balls shrink painfully,</span> becoming smaller and leaving ${his} scrotum looser.`;
+					r += ` <span class="lime">${His}的睾丸痛苦地缩小，</span>变小了，使${his}的阴囊更加松弛。`;
 					shrinkage = 1;
 				}
 				if (slave.geneMods.NCS === 1 && slave.balls > 2) {
@@ -1376,16 +1376,16 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				slave.balls -= shrinkage;
 				break;
 			case Drug.ATROPHYCLIT:
-				r += ` ${He} receives <span class="lime">direct injections of atrophiers right into ${his} clitoris,</span> causing ${his} 开始从中提取资源的机构`;
+				r += ` ${He}接受<span class="lime">直接注射萎缩剂到${his} 阴蒂，</span> 导致 ${his} 开始从中提取资源的机构`;
 				if (slave.geneMods.NCS === 1) {
-					r += `; ${his} <span class="orange">NCS</span> amplifies their effectiveness`;
+					r += `; ${his} <span class="orange">NCS</span>增强其效果`;
 				}
 				r += `.`;
 				if (slave.clit === 0) {
-					r += ` ${His} clit is now so minuscule that further drug use will fail to shrink it further; <span class="yellow">${his} 药物疗程已结束。</span>`;
+					r += ` ${His} 阴茎现在小到无法再通过进一步使用药物来缩小；<span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > 60 - (V.injectionUpgrade * 10) - (slave.clit * 5) && slave.clit > 0)) {
-					r += ` <span class="lime">${His} clit shrinks painfully,</span> becoming smaller.`;
+					r += ` <span class="lime">${His}的阴蒂痛苦地缩小，</span>变得更小。`;
 					slave.clit -= 1;
 				}
 				if (slave.geneMods.NCS === 1 && slave.clit > 2) {
@@ -1393,16 +1393,16 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				}
 				break;
 			case Drug.ATROPHYLABIA:
-				r += ` ${He} receives <span class="lime">direct injections of atrophiers right into ${his} labia majora,</span> causing ${his} 开始从他们那里抽调资源的机构`;
+				r += ` ${He}接受<span class="lime">直接注射萎缩剂到${his} 大阴唇，</span> causing ${his} 开始从他们那里抽调资源的机构`;
 				if (slave.geneMods.NCS === 1) {
-					r += `; ${his} <span class="orange">NCS</span> amplifies their effectiveness`;
+					r += `; ${his} <span class="orange">NCS</span>增强其效果`;
 				}
 				r += `.`;
 				if (slave.labia === 0) {
-					r += ` ${His} labia are now so minuscule that further drug use will fail to shrink them further; <span class="yellow">${his} 药物疗程已结束。</span>`;
+					r += ` ${His} 阴唇现在小到进一步使用药物将无法使它们进一步缩小；<span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > 60 - (V.injectionUpgrade * 10) - (slave.labia * 5) && slave.labia > 0)) {
-					r += ` <span class="lime">${His} labia shrink painfully,</span> becoming smaller. `;
+					r += ` <span class="lime">${His}的阴唇痛苦地缩小，</span>变得更小。`;
 					slave.labia -= 1;
 				}
 				if (slave.geneMods.NCS === 1 && slave.labia > 2) {
@@ -1410,57 +1410,57 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				}
 				break;
 			case Drug.ATROPHYNIPPLE:
-				r += ` ${He} receives <span class="lime">direct injections of atrophiers right into ${his} nipples,</span> causing ${his} 开始从中提取资源的机构`;
+				r += ` ${He}接受<span class="lime">直接注射萎缩剂到${his} 乳头，</span> causing ${his} 开始从中提取资源的机构`;
 				if (slave.geneMods.NCS === 1) {
-					r += `; ${his} <span class="orange">NCS</span> amplifies their effectiveness`;
+					r += `; ${his} <span class="orange">NCS</span>增强其效果`;
 				}
 				r += `.`;
 				switch (slave.nipples) {
 					case NippleShape.HUGE:
 						if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > 60 - (V.injectionUpgrade * 15))) {
-							r += ` <span class="lime">${His} nipples shrink painfully,</span> becoming smaller and puffy.`;
+							r += ` <span class="lime">${His}的乳头痛苦地缩小，</span>变得更小且浮肿。`;
 							slave.nipples = NippleShape.PUFFY;
 						}
 						break;
 					case NippleShape.PUFFY:
 						if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > 60 - (V.injectionUpgrade * 15))) {
-							r += ` <span class="lime">${His} nipples shrink painfully,</span> becoming smaller and cuter.`;
+							r += ` <span class="lime">${His}的乳头痛苦地缩小，</span>变得更小更可爱。`;
 							slave.nipples = NippleShape.CUTE;
 						}
 						break;
 					case NippleShape.CUTE:
 						if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > 60 - (V.injectionUpgrade * 15))) {
-							r += ` <span class="lime">${His} nipples shrink painfully,</span> becoming tiny.`;
+							r += ` <span class="lime">${His}的乳头痛苦地缩小，</span>变得极小。`;
 							slave.nipples = NippleShape.TINY;
 						}
 						break;
 					default:
-						r += ` ${His} nipples are now so small that further drug use will fail to shrink them further; <span class="yellow">${his} 药物疗程已结束。</span>`;
+						r += ` ${His}乳头现在小到无法通过进一步使用药物使其进一步缩小；<span class="yellow">${his} 药物疗程已结束。</span>`;
 						slave.drugs = Drug.NONE;
 						break;
 				}
 				break;
 			case Drug.ATROPHYLIP:
-				r += ` ${He} receives <span class="lime">direct injections of atrophiers right into ${his} lips,</span> causing ${his} 开始从他们那里抽调资源的机构`;
+				r += ` ${He}接受<span class="lime">直接注射萎缩剂到${his}嘴唇，</span>导致 ${his} 开始从他们那里抽调资源的机构`;
 				if (slave.geneMods.NCS === 1) {
-					r += `; ${his} <span class="orange">NCS</span> amplifies the effectiveness`;
+					r += `; ${his} <span class="orange">NCS</span>增强效果`;
 				}
 				r += `.`;
 				shrinkage = 0;
 				if ((slave.lips - slave.lipsImplant) === 0) {
-					r += ` ${His} natural lips are now so thin that further drug use will fail to shrink them further; <span class="yellow">${his} 药物疗程已结束。</span>`;
+					r += ` ${His}天然嘴唇现在薄到无法通过进一步使用药物使其进一步缩小；<span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if ((slave.lips - slave.lipsImplant) >= 70) {
-					r += ` <span class="lime">${His} natural lips shrink painfully,</span> 变得极其渺小、纤细。`;
+					r += ` <span class="lime">${His}天然嘴唇痛苦地收缩，</span>变得极其渺小、纤细。`;
 					shrinkage = 5;
 				} else if ((slave.lips - slave.lipsImplant) >= 50) {
-					r += ` <span class="lime">${His} natural lips shrink painfully,</span> becoming smaller and thinner.`;
+					r += ` <span class="lime">${His}的天然嘴唇痛苦地萎缩，</span>变得更小、更薄。`;
 					shrinkage = 3;
 				} else if ((slave.lips - slave.lipsImplant) >= 20) {
-					r += ` <span class="lime">${His} natural lips shrink painfully,</span> becoming smaller and thinner.`;
+					r += ` <span class="lime">${His}的天然嘴唇痛苦地萎缩，</span>变得更小、更薄。`;
 					shrinkage = 1;
 				} else if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > (40 - (V.injectionUpgrade * 10) - (slave.lips - slave.lipsImplant)) && (slave.lips - slave.lipsImplant) > 0)) {
-					r += ` <span class="lime">${His} natural lips shrink painfully,</span> becoming smaller and thinner.`;
+					r += ` <span class="lime">${His}的天然嘴唇痛苦地萎缩，</span>变得更小、更薄。`;
 					shrinkage = 1;
 				}
 				if (slave.geneMods.NCS === 1 && slave.lipsImplant > 1) {
@@ -1469,34 +1469,34 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				slave.lips -= shrinkage;
 				break;
 			case Drug.REDISTBREAST:
-				r += ` ${He} receives <span class="lime">直接注射脂肪再分配剂到 ${his}`;
+				r += ` ${He}接收<span class="lime">直接注射脂肪再分配剂到 ${his}`;
 				if (gigantomastiaMod < 3) {
-					r += ` breasts,</span> causing ${his} 身体开始将脂肪组织从这些部位转移到 ${his} core`;
+					r += `乳房，</span>导致 ${his} 身体开始将脂肪组织从这些部位转移到 ${his} 核心`;
 					if (slave.geneMods.NCS === 1) {
-						r += `; ${his} <span class="orange">NCS</span> amplifies the effectiveness`;
+						r += `; ${his} <span class="orange">NCS</span>增强效果`;
 					}
 					r += `.`;
 					let factor = 0;
 					if (boobSize <= 100) {
-						r += ` ${His} natural breast tissue is now so thin that further drug use will fail to shrink it further; <span class="yellow">${his} 药物疗程已结束。</span>`;
+						r += ` ${His} 自然乳房组织现在如此之薄，进一步使用药物将无法使其进一步缩小；<span class="yellow">${his} 药物疗程已结束。</span>`;
 						slave.drugs = Drug.NONE;
 					} else if (slave.weight >= 200) {
-						r += ` ${He} is now so immensely obese ${his} health is greatly at risk; <span class="yellow">${his} 药物疗程已结束。</span>`;
+						r += ` ${He} 现在肥胖得极其严重 ${his} 健康面临极大风险；<span class="yellow">${his} 药物疗程已结束。</span>`;
 						slave.drugs = Drug.NONE;
 					} else if (boobSize >= 20000) {
-						r += ` <span class="lime">${His} breasts shrink painfully,</span> becoming massively smaller while ${his} <span class="orange">waistline swells tremendously.</span>`;
+						r += ` <span class="lime">${His}的乳房痛苦地萎缩，</span>大幅变小，同时${his} <span class="orange">腰围剧烈膨胀。</span>`;
 						factor = 20;
 					} else if (boobSize >= 10000) {
-						r += ` <span class="lime">${His} breasts shrink painfully,</span> becoming greatly smaller while ${his} <span class="orange">waistline swells.</span>`;
+						r += ` <span class="lime">${His}的乳房痛苦地萎缩，</span>大大变小，同时${his} <span class="orange">腰围膨胀。</span>`;
 						factor = 10;
 					} else if (boobSize >= 5000) {
-						r += ` <span class="lime">${His} breasts shrink painfully,</span> becoming smaller while ${his} <span class="orange">waistline swells.</span>`;
+						r += ` <span class="lime">${His}的乳房痛苦地萎缩，</span>变小，同时${his} <span class="orange">腰围膨胀。</span>`;
 						factor = 5;
 					} else if (boobSize >= 1000) {
-						r += ` <span class="lime">${His} breasts shrink painfully,</span> becoming smaller while ${his} <span class="orange">waistline grows.</span>`;
+						r += ` <span class="lime">${His}的乳房痛苦地萎缩，</span>变小，同时${his} <span class="orange">腰围增大。</span>`;
 						factor = 3;
 					} else if (boobSize > 100) {
-						r += ` <span class="lime">${His} breasts shrink painfully,</span> becoming smaller while ${his} <span class="orange">waistline grows slightly.</span>`;
+						r += ` <span class="lime">${His}的乳房痛苦地萎缩，</span>变小，同时${his} <span class="orange">腰围略微增大。</span>`;
 						factor = 1;
 					}
 					slave.weight += factor;
@@ -1506,14 +1506,14 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					if (gigantomastiaMod >= 2) {
 						factor = 1;
 						if (V.geneticMappingUpgrade > 0) {
-							r += ` 然而, <span class="orange">${his} gigantomastia inhibits ${his} breast loss.</span>`;
+							r += ` 然而, <span class="orange">${his} 巨乳症抑制了 ${his} 乳房的丧失.</span>`;
 						} else {
-							r += ` 然而, <span class="orange">${his} breasts do not shrink proportionately to ${his} stomach's growth.</span>`;
+							r += ` 然而, <span class="orange">${his} 乳房不会与 ${his} 腹部的增长成比例地缩小.</span>`;
 						}
 					}
 					slave.boobs -= 100 * factor;
 				} else if (V.geneticMappingUpgrade > 0) {
-					r += ` breasts to no avail; ${his} body refuses to allow ${his} breasts to shrink, and as such, <span class="yellow">${his} 药物疗程已结束。</span>`;
+					r += ` breasts to no avail; ${his} 身体拒绝允许 ${his} 乳房缩小，因此，<span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else {
 					r += ` breasts to no avail; <span class="yellow">${his} 药物疗程已结束。</span>`;
@@ -1521,36 +1521,36 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				}
 				break;
 			case Drug.REDISTBUTT:
-				r += ` ${He} receives <span class="lime">直接注射脂肪再分配剂到 ${his} buttocks,</span> causing ${his} 身体开始将脂肪组织从中转移到 ${his} core`;
+				r += ` ${He}接收<span class="lime">直接注射脂肪再分配剂到 ${his} 臀部,</span> 导致 ${his} 身体开始将脂肪组织从中转移到 ${his} 核心`;
 				if (slave.geneMods.NCS === 1 && rearLipedemaMod === 0) {
-					r += `; ${his} <span class="orange">NCS</span> amplifies the effectiveness`;
+					r += `; ${his} <span class="orange">NCS</span>增强效果`;
 				}
 				r += `.`;
 				if (buttSize <= 0) {
 					r += ` ${His} natural ass flesh is now so thin that further drug use will fail to shrink it further; <span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if (slave.weight >= 200) {
-					r += ` ${He} is now so immensely obese ${his} health is greatly at risk; <span class="yellow">${his} 药物疗程已结束。</span>`;
+					r += ` ${He} 现在肥胖得极其严重 ${his} 健康面临极大风险；<span class="yellow">${his} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				} else if (rearLipedemaMod === 1) {
-					r += ` ${His} <span class="orange">waistline swells slightly,</span> but <span class="lime">${his} butt barely loses any mass</span>`;
+					r += ` ${His}<span class="orange">腰围略微膨胀，</span>但<span class="lime">${his}臀部几乎没有损失任何体积</span>`;
 					if (V.geneticMappingUpgrade > 0) {
 						r += ` due to ${his} 后部的脂肪水肿又把它原样放了回去。`;
 					} else {
-						r += ` for an unknown reason.`;
+						r += `原因不明。`;
 					}
 					slave.butt -= 0.2;
 					slave.weight += 5;
 				} else if (buttSize >= 15) {
-					r += ` <span class="lime">${His} butt shrinks painfully,</span> becoming massively smaller while ${his} <span class="orange">waistline swells tremendously.</span>`;
+					r += ` <span class="lime">${His}的臀部痛苦地萎缩，</span>大幅变小，同时${his} <span class="orange">腰围剧烈膨胀。</span>`;
 					slave.butt -= 2;
 					slave.weight += 25;
 				} else if (buttSize >= 10) {
-					r += ` <span class="lime">${His} butt shrinks painfully,</span> becoming smaller while ${his} <span class="orange">waistline swells tremendously.</span>`;
+					r += ` <span class="lime">${His}的臀部痛苦地萎缩，</span>变小，同时${his} <span class="orange">腰围剧烈膨胀。</span>`;
 					slave.butt -= 1;
 					slave.weight += 20;
 				} else if ((slave.geneMods.NCS === 1) || (jsRandom(1, 100) > (50 - (V.injectionUpgrade * 10) - buttSize))) {
-					r += ` <span class="lime">${His} butt shrinks painfully,</span> becoming smaller while ${his} <span class="orange">waistline swells greatly.</span>`;
+					r += ` <span class="lime">${His}的臀部痛苦地萎缩，</span>变小，同时${his} <span class="orange">腰围大幅膨胀。</span>`;
 					slave.butt -= 1;
 					slave.weight += 10;
 				}
@@ -1564,9 +1564,9 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				if (slave.assignment === Job.CONCUBINE) {
 					r += ` 睡前和醒来时，你都会花些时间，充满情欲地 <span class="coral">massage sag-B-gone into ${his} breasts,</span> 这对你们俩来说虽然很享受，但似乎没什么实际效果。`;
 				} else if (slave.assignment === Job.FUCKTOY) {
-					r += ` 每当你有空闲时间，你就会利用那段时间来 <span class="coral">massage sag-B-gone into ${his} breasts,</span> 这虽然令人愉悦，但似乎没什么效果。`;
+					r += ` 每当你有空闲时间，你就会利用那段时间来 <span class="coral">massage sag-B-gone into ${his}乳房，</span> 这虽然令人愉悦，但似乎没什么效果。`;
 				} else {
-					r += ` ${He} is required to frequently <span class="coral">massage sag-B-gone into ${his} breasts,</span> 虽然看着令人愉悦，但似乎没什么效果。`;
+					r += ` ${He}需要频繁地 <span class="coral">按摩 sag-B-gone 进入 ${his}乳房，</span> 虽然看着令人愉悦，但似乎没什么效果。`;
 				}
 				break;
 
@@ -1576,7 +1576,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				if (drug) {
 					r += drug.effect(slave);
 				} else {
-					console.error(`Drug effect of ${slave.drugs} not found!`);
+					console.error(`未找到 ${slave.drugs} 的药物效果！`);
 					slave.drugs = Drug.NONE;
 				}
 			}
@@ -1592,7 +1592,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 			}
 		}
 		if (intensive) {
-			r += ` Such reckless doping is dangerous and <span class="health dec">unhealthy.</span>`;
+			r += ` 如此鲁莽地使用药物十分危险，而且<span class="health dec">有损健康。</span>`;
 			healthDamage(slave, jsRandom(3, 5));
 		}
 	}
@@ -1609,30 +1609,30 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					r += ` ${He} is full term; gestation restriction agents <span class="health dec">can't suppress labor</span> and ${his} 为避免损害健康，该疗程已结束。`;
 					slave.pregControl = "none";
 				} else if ((slave.preg >= slave.pregData.normalBirth / 2.5) || (slave.bellyPreg >= 1500 && slave.weight <= 130)) {
-					r += ` ${His} belly feels very docile, ${his} gestation rate is <span class="coral">greatly reduced.</span>`;
+					r += ` ${His}的腹部感觉十分安稳，${his}妊娠进度<span class="coral">大幅减缓。</span>`;
 				} else if (slave.preg > 0) {
-					r += ` ${His} gestation rate is <span class="coral">greatly reduced,</span> 延长等待时间，直至 ${his} pregnancy is visible.`;
+					r += ` ${His}妊娠率是 <span class="coral">大幅降低，</span> 延长等待时间，直至 ${his}妊娠变得可见。`;
 				}
 				break;
 			case GestationDrug.FAST:
 				slave.chem += 2;
 				if (slave.preg >= slave.pregData.normalBirth) {
-					r += ` ${His} 孩子准备从……出来 ${his} womb; <span class="yellow">${his} 快速催孕疗程已结束。</span>`;
+					r += ` ${His} 孩子准备从……出来 ${his} womb; <span class="yellow">${his}快速催孕疗程已结束。</span>`;
 					slave.pregControl = "none";
 				} else if ((slave.assignment !== Job.CLINIC || !S.Nurse) && slave.geneMods.rapidCellGrowth !== 1) {
 					r += ` ${His} `;
 					if (slave.pregType > 1) {
-						r += `children are`;
+						r += `孩子们是`;
 					} else {
-						r += `child is`;
+						r += `孩子是`;
 					}
-					r += ` growing rapidly within ${his} womb, far faster than ${his} <span class="health dec">poor body can handle.</span>`;
+					r += ` 在${his}的子宫内迅速成长，远超${his}<span class="health dec">可怜的身体所能承受的程度。</span>`;
 					if (slave.pregType >= 10 && slave.bellyPreg >= 100000) {
-						r += ` ${His} rate of growth is straining ${his} womb; ${he} is <span class="health dec">at risk of bursting!</span>`;
+						r += ` ${His}增长率正在造成压力 ${his} womb; ${he}正<span class="health dec">面临破裂的风险！</span>`;
 					}
 					healthDamage(slave, (slave.preg + slave.pregType - slave.bellySag));
 					if (slave.health.condition < -90) {
-						r += ` ${His} critically poor health <span class="orange">caused ${him} to miscarry.</span>`;
+						r += ` ${His}极度糟糕的健康状况<span class="orange">导致${him}流产。</span>`;
 						slave.preg = 0;
 						if (rulesDemandContraceptives(slave, V.defaultRules)) {
 							slave.contraceptives = 1;
@@ -1642,21 +1642,21 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 						if (slave.fetish !== Fetish.MINDBROKEN && slave.fuckdoll === 0) {
 							r += ` ${He} is`;
 							if (slave.devotion < -50) {
-								r += ` <span class="mediumorchid">filled with violent, consuming hatred</span> and <span class="gold">fear.</span> 尽管 ${he} knew ${his} 看来这个婴儿注定要进奴隶孤儿院了 ${he} 曾经照料过它，却将你视为它的杀手。`;
+								r += ` <span class="mediumorchid">充满暴力的、吞噬一切的仇恨</span>和<span class="gold">恐惧。</span> 尽管 ${he} knew ${his} 看来这个婴儿注定要进奴隶孤儿院了 ${he} 曾经照料过它，却将你视为它的杀手。`;
 								slave.devotion -= 25;
 								slave.trust -= 25;
 							} else if (slave.devotion < -20) {
-								r += ` <span class="mediumorchid">afflicted by desperate, inconsolable grief</span> and <span class="gold">horror.</span> 尽管 ${he} knew ${his} 看来这个婴儿注定要进奴隶孤儿院了 ${he} cared for it.`;
+								r += ` <span class="mediumorchid">遭受绝望的、无法平息的悲痛</span>和<span class="gold">恐惧。</span> 尽管 ${he} knew ${his} 看来这个婴儿注定要进奴隶孤儿院了 ${he}照顾了它。`;
 								slave.devotion -= 10;
 								slave.trust -= 20;
 							} else if (slave.devotion <= 20) {
-								r += ` <span class="mediumorchid">consumed by enduring sorrow</span> and <span class="gold">horror.</span> 尽管 ${he} knew ${his} 看来这个婴儿注定要进奴隶孤儿院了 ${he} cared for it.`;
+								r += ` <span class="mediumorchid">被持久的悲伤</span>和<span class="gold">恐怖</span>所吞噬。尽管 ${he} knew ${his} 看来这个婴儿注定要进奴隶孤儿院了 ${he} cared for it.`;
 								slave.devotion -= 5;
 								slave.trust -= 5;
 							} else if (slave.devotion <= 50) {
-								r += ` dully obedient. ${He} 已被奴隶生活彻底磨垮，以至于连这也既不令人惊讶，也不令人动容。`;
+								r += ` 沉默顺从。 ${He} 已被奴隶生活彻底磨垮，以至于连这也既不令人惊讶，也不令人动容。`;
 							} else {
-								r += ` <span class="hotpink">pleased by this stark development,</span> since ${he} 如此体贴地顺从你的意愿。 ${He} also expects ${he} 一旦……现在就能干得更爽了 ${his} health recovers.`;
+								r += ` <span class="hotpink">对这一严峻的发展感到满意,</span> since ${he} 如此体贴地顺从你的意愿。 ${He} 也期待 ${he} 一旦……现在就能干得更爽了 ${his} 健康恢复。`;
 								slave.devotion += 4;
 							}
 						}
@@ -1673,13 +1673,13 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				if (WombBirthReady(slave, slave.pregData.normalBirth * 1.5) > 0) {
 					healthDamage(slave, 20);
 					induce(slave);
-					r += ` ${He} has been ready to give birth for some time now. Suppressing birth for so long <span class="health dec">greatly affects ${his} health.</span> ${He} may <span class="health dec">have trouble</span> giving birth to ${his} oversized ${(slave.pregType === 1) ? `child` : `children`}. ${He} seems to be in distress, ${his} body is <span class="health dec">forcing ${his} ${(slave.pregType === 1) ? `child` : `children`} out!</span>`;
+					r += ` ${He}具备分娩条件已经有一段时间了。抑制分娩这么久<span class="health dec">严重损害了${his}的健康。</span> ${He}可能<span class="health dec">难以</span>分娩出${his}过大的${(slave.pregType === 1) ? `child` : `children`}. ${He} 看起来很痛苦， ${his}身体是<span class="health dec">强迫${his} ${(slave.pregType === 1) ? `child` : `children`} out!</span>`;
 				} else if (WombBirthReady(slave, slave.pregData.normalBirth * 1.25) > 0) {
 					healthDamage(slave, 20);
-					r += ` ${He} has been ready to give birth for some time now. Suppressing birth for so long <span class="health dec">greatly affects ${his} health.</span> ${He} may <span class="health dec">have trouble</span> giving birth to ${his} oversized ${(slave.pregType === 1) ? `child` : `children`}. `;
+					r += ` ${He}具备分娩条件已经有一段时间了。抑制分娩这么久<span class="health dec">严重损害了${his}的健康。</span> ${He}可能<span class="health dec">难以</span>分娩出${his}过大的${(slave.pregType === 1) ? `child` : `children`}. `;
 				} else if (WombBirthReady(slave, slave.pregData.normalBirth) > 0) {
 					healthDamage(slave, 10);
-					r += ` Labor suppressing agents <span class="health dec">negatively affect ${his} health.</span> `;
+					r += ` 抑制分娩的药物<span class="health dec">对${his}的健康产生负面影响。</span> `;
 				}
 				break;
 		}
@@ -1691,23 +1691,23 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 	 */
 	function curativeEffects(slave) {
 		if (slave.health.condition > 90 && slave.health.illness < 1) {
-			r += ` ${His} health is already outstanding and cannot be improved with further drug treatment. <span class="yellow">${His} 药物方案已默认改为预防性用药。</span>`;
+			r += ` ${His}健康状况已经非常出色，无法通过进一步的药物治疗来改善。<span class="yellow">${His} 药物方案已默认改为预防性用药。</span>`;
 			slave.curatives = 1;
 		} else if ((slave.assignment === Job.REST || slave.assignment === Job.SPA) && (slave.fetish !== Fetish.MINDBROKEN)) {
 			if (slave.inflationType !== InflationLiquid.CURATIVE || slave.inflation === 0) {
-				r += ` The curatives ${he}'s taking synergize with rest, keeping ${him} asleep most of the time. This is an <span class="health inc">extremely effective health treatment.</span>`;
+				r += ` ${he}服用的药物与休息相辅相成，使${him}大部分时间都处于睡眠状态。这是一种<span class="health inc">极其有效的健康治疗。</span>`;
 			} else {
-				r += ` 自从 ${he} 通常睡得正沉，这些治疗手段能够 <span class="health inc">work more efficiently.</span>`;
+				r += ` 自从 ${he} 通常睡得正沉，这些治疗手段能够 <span class="health inc">更高效地工作。</span>`;
 			}
 			improveCondition(slave, 4);
 		} else if (slave.health.condition < -20) {
-			r += ` <span class="health inc">${His} poor health rapidly improves</span> under drug treatment.`;
+			r += ` <span class="health inc">${His}糟糕的健康状况在药物治疗下迅速改善</span>。`;
 			improveCondition(slave, 2);
 		} else {
-			r += ` <span class="health inc">${His} health improves</span> under curative treatment.`;
+			r += ` <span class="health inc">${His}的健康状况在治疗下有所改善</span>。`;
 		}
 		if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
-			r += ` ${He} <span class="mediumaquamarine">trusts you more</span> for giving ${him} 获得昂贵的现代医疗服务。`;
+			r += ` ${He} <span class="mediumaquamarine">更信任你</span> for giving ${him} 获得昂贵的现代医疗服务。`;
 			slave.trust += 1;
 		}
 		if (slave.curatives === 2) {
@@ -1725,29 +1725,29 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 	 */
 	function aphrodisiacEffects(slave) {
 		if (slave.aphrodisiacs > 1) {
-			r += ` The aphrodisiacs ${he}'s on `;
+			r += `催情剂${he}的`;
 			if (slave.energy <= 95) {
-				r += `<span class="libido inc">rapidly boost ${his} 性欲。</span>`;
+				r += `<span class="libido inc">迅速提升 ${his} 性欲。</span>`;
 				slave.energy += 5;
 			} else {
-				r += `can't improve ${his} absurd sex drive.`;
+				r += `无法改善${his}那荒谬的性欲。`;
 			}
 			if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
-				r += ` 他们 <span class="hotpink">increase ${his} acceptance</span> of sexual slavery.`;
+				r += ` 他们 <span class="hotpink">增加 ${his} 对性奴役的</span>接受度。`;
 				slave.devotion += 5;
 			}
 			if (V.arcologies[0].FSBodyPuristLaw === 0 && V.healthyDrugsUpgrade === 0) {
-				r += ` Such a high dosage <span class="health dec">isn't healthy.</span>`;
+				r += `如此高的剂量<span class="health dec">并不健康。</span>`;
 				healthDamage(slave, 5);
 			}
 			slave.chem += 1;
 		} else {
-			r += ` The aphrodisiacs ${he}'s on `;
+			r += `催情剂${he}的`;
 			if (slave.energy <= 95) {
-				r += `<span class="libido inc">boost ${his} 性欲。</span>`;
+				r += `<span class="libido inc">提升 ${his} 性欲。</span>`;
 				slave.energy += 3;
 			} else {
-				r += `can't improve ${his} absurd sex drive.`;
+				r += `无法改善${his}那荒谬的性欲。`;
 			}
 			if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 				r += ` 他们 <span class="hotpink">increase ${his} acceptance</span> of sexual slavery.`;
@@ -1780,30 +1780,30 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 					} else if (slave.health.illness < 2) {
 						r += ` 生了病，但还不至于抱怨。`;
 					} else if (slave.devotion < 20) {
-						r += ` ill and <span class="mediumorchid">hates</span> having ${his} health issues <span class="gold">ignored.</span>`;
+						r += `生病了，而且<span class="mediumorchid">讨厌</span>${his}健康问题<span class="gold">被忽视。</span>`;
 						slave.devotion -= slave.health.illness * 2;
 						slave.trust -= slave.health.illness;
 					} else if (slave.devotion < 50) {
-						r += ` ill and <span class="mediumorchid">resents</span> being <span class="gold">denied</span> proper treatment.`;
+						r += `生病了，而且<span class="mediumorchid">对</span>被<span class="gold">拒绝</span>适当治疗感到愤恨。`;
 						slave.devotion -= slave.health.illness * 3;
 						slave.trust -= slave.health.illness * 2;
 					} else if (slave.health.illness > 3) {
-						r += ` ill and <span class="gold">struggles with</span> being withheld treatment.`;
+						r += `生病了，而且<span class="gold">对</span>被拒绝治疗感到苦恼。`;
 						slave.trust -= slave.health.illness * 3;
 					} else {
 						r += ` ill and does ${his} best to continue with ${his} 出于对你的忠诚而履行职责。`;
 					}
 				} else {
-					r += ` ill, triggering ${his} suit's preventative measures.`;
+					r += `生病了，触发了${his}套装的预防措施。`;
 				}
 			}
 			if (slave.fuckdoll === 0) {
 				if (slave.fetish !== Fetish.MINDBROKEN) {
 					if (slave.health.condition < -50) {
-						r += ` 身体状况如此糟糕很难受，而且 ${he} <span class="mediumorchid">resents you</span> for ignoring ${his} plight.`;
+						r += ` 身体状况如此糟糕很难受，而且 ${he} <span class="mediumorchid">憎恨你</span>因忽视 ${his}悲惨遭遇。`;
 						slave.devotion -= 2;
 					} else if (slave.health.condition > 50) {
-						r += ` ${He} understands that ${he} owes ${his} near-perfect health to you and <span class="trust inc">believes</span> 和你在一起的生活在某些方面比自由更好。`;
+						r += ` ${He}明白这一点${he}欠${his}近乎完美的健康要归功于你，<span class="trust inc">believes</span> 和你在一起的生活在某些方面比自由更好。`;
 						slave.trust += 1;
 					}
 				}
@@ -1815,25 +1815,25 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 			if (slave.drugs !== Drug.STIM && slave.inflationType !== InflationLiquid.STIM) {
 				if (slave.assignment !== Job.SPA && slave.assignment !== Job.REST && slave.assignment !== Job.CLINIC) {
 					if (slave.health.tired > 90) {
-						r += ` ${He} has been worked to the bone`;
+						r += ` ${He}已被累得精疲力竭`;
 						if (slave.devotion < 20) {
-							r += ` and <span class="hotpink">更加顺从你的意愿,</span> while <span class="gold">fearing ${he}'ll never earn a reprieve</span> from toiling.`;
+							r += `和<span class="hotpink">更加顺从你的意愿，</span> while <span class="gold">fearing ${he}永远无法获得</span>从劳作中解脱的机会。`;
 							slave.devotion += 1;
 							slave.trust -= 2;
 						} else if (slave.devotion < 50) {
-							r += ` and can't help but <span class="gold">worry a little about ${his} well-being.</span>`;
+							r += `并且忍不住<span class="gold">有点担心${his}的安康。</span>`;
 							slave.trust -= 1;
 						} else {
-							r += ` but ${he} carries on without complaint, keeping ${his} <span class="mediumorchid">growing doubts</span> to ${himself}.`;
+							r += ` 但${he}毫无怨言地继续着，把${his}<span class="mediumorchid">日益增长的疑虑</span>藏在${himself}。`;
 							slave.devotion -= 2;
 						}
 					} else if (slave.health.tired > 60) {
-						r += ` ${He} is suffering from exhaustion`;
+						r += `${He}正在遭受疲劳`;
 						if (slave.devotion < 20) {
-							r += ` and it is <span class="hotpink">wearing away at ${his} resistance.</span>`;
+							r += ` 并且它正在 <span class="hotpink">侵蚀着 ${his} 抵抗力.</span>`;
 							slave.devotion += 1;
 						} else {
-							r += ` but ${he} tries not to let it show.`;
+							r += ` 但${he}尽量不表现出来。`;
 						}
 					}
 				}
@@ -1844,15 +1844,15 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 			if (slave.aphrodisiacs > 0) {
 				slave.addict += slave.aphrodisiacs;
 			} else if (slave.inflationType === InflationLiquid.APHRO) {
-				r += ` ${He} gets ${his} fix from ${his} aphrodisiac-filled belly.`;
+				r += ` ${He}从${his}装满催情药的肚子里得到了${his}满足。`;
 			} else if (slave.addict < 2) {
-				r += ` ${He} has finally been <span class="cyan">weaned off aphrodisiacs.</span>`;
+				r += ` ${He}终于<span class="cyan">戒掉了催情药。</span>`;
 				slave.addict = 0;
 			} else if (V.aphrodisiacUpgrade === 1) {
-				r += ` 由你的高级药品制造机生产的替代品可保护 ${him} 因催情剂戒断的负面效果，甚至加速排出 ${his} system.`;
+				r += ` 由你的高级药品制造机生产的替代品可保护 ${him} 因催情剂戒断的负面效果，甚至加速排出 ${his}系统。`;
 				slave.addict -= 2;
 			} else {
-				r += ` ${He} 强烈感受到催情剂戒断的影响，并且 ${he} is <span class="mediumorchid">bitterly resentful.</span>`;
+				r += ` ${He} 强烈感受到催情剂戒断的影响，并且 ${he} 对 <span class="mediumorchid">充满强烈的怨恨.</span>`;
 				slave.addict -= 2;
 				slave.devotion -= 10;
 			}
@@ -1870,53 +1870,53 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 				if ((slave.aphrodisiacs > 0) || (slave.curatives > 0) || (slave.drugs === Drug.PSYCHOSUPP) || (slave.drugs === Drug.HORMONEENHANCE) || (slave.drugs === Drug.HORMONEBLOCK) || (slave.hormones !== 0)) {
 					if (slave.anus === 0) {
 						if (slave.fetish === Fetish.MINDBROKEN) {
-							r += ` ${His} <span class="lime">virgin anus is broken in</span> by a callous machine, but ${he} didn't notice.`;
+							r += ` ${His}<span class="lime">处女的肛门被一台冷酷的机器</span>破处，但${he}没有注意到。`;
 						} else if (slave.devotion <= 20) {
-							r += ` ${His} <span class="lime">anal virginity is taken</span> 被一台唯一用途就是把药物操入体内的机器 ${him}; <span class="mediumorchid">an indignity ${he} does not take well.</span>`;
+							r += ` ${His} <span class="lime">处女的肛门被一台唯一用途就是把药物操入体内的机器</span>破处 ${him}; <span class="mediumorchid">an indignity ${he} 不太能接受.</span>`;
 							slave.devotion -= 10;
 						} else {
-							r += ` ${His} <span class="lime">virgin anus is broken in</span> by a callous machine, but ${he} 将此类屈辱视为生活的一部分。`;
+							r += ` ${His} <span class="lime">处女肛门被冷酷的机器在</span>弄破，但 ${he} 将此类屈辱视为生活的一部分。`;
 						}
 						slave.anus = 1;
 					} else {
 						if (slave.fetish === Fetish.MINDBROKEN) {
-							r += ` A reciprocating dildo pumps ${his} drug regime into ${him} each morning and night.`;
+							r += ` 一个往复式假阳具每天早晚将${his}药物注入${him}。`;
 						} else if (slave.sexualFlaw === SexualFlaw.HATESANAL) {
 							if (jsRandom(1, 100) > 80) {
-								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} drug regime forces ${him} to <span class="green">accept anal sex</span> as a fact of life.`;
+								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} 药物制度迫使 ${him} <span class="green">接受肛交</span>作为生活的一部分。`;
 								slave.sexualFlaw = SexualFlaw.NONE;
 							} else {
-								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} drug regime <span class="mediumorchid">infuriates ${him},</span> since ${he} hates getting assraped.`;
+								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} 药物制度<span class="mediumorchid">激怒了 ${him},</span>，因为 ${he}讨厌被肛交。`;
 								slave.devotion -= 4;
 							}
 						} else if (slave.fetish === Fetish.BUTTSLUT) {
 							if (slave.fetishKnown === 0) {
-								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} drug regime has revealed something: <span class="lightcoral">${he} likes it up the ass!</span>`;
+								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} 药物制度揭示了一些事情：<span class="lightcoral">${he} 喜欢被塞进屁股里！</span>`;
 								slave.fetishKnown = 1;
 							} else if (slave.fetishStrength <= 95 && slave.devotion > 20) {
-								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} drug regime has <span class="lightcoral">deepened ${his} anal fixation.</span>`;
+								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} 药物制度已经<span class="lightcoral">加深 ${his} 肛门情结。</span>`;
 								slave.fetishStrength += 5;
 							}
 						} else {
 							if (slave.devotion < -20) {
-								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} drug regime <span class="mediumorchid">disgusts ${him}.</span>`;
+								r += ` 早晚被能射精的往复式假阳具操屁股 ${his} 药物制度<span class="mediumorchid">令人作呕 ${him}.</span>`;
 								slave.devotion -= 2;
 							} else if (fetishChangeChance(slave) > jsRandom(0, 100)) {
-								r += ` ${He} 开始期待早晚被能射精的往复式假阳具操屁股 ${his} drug regime; ${he}'s <span class="lightcoral">become anally fixated.</span>`;
+								r += ` ${He} 开始期待早晚被能射精的往复式假阳具操屁股 ${his} drug regime; ${he}'s <span class="lightcoral">变得有肛门情结了。</span>`;
 								slave.fetish = Fetish.BUTTSLUT;
 								slave.fetishKnown = 1;
 								slave.fetishStrength = 10;
 							} else {
-								r += ` A reciprocating dildo pumps ${his} drug regime into ${him} each morning and night.`;
+								r += ` 一个往复式假阳具每天早晚将${his}药物注入${him}。`;
 							}
 						}
 						if (slave.sexualQuirk === SexualQuirk.PAINAL) {
-							r += ` ${He} <span class="hotpink">secretly enjoys</span> 每天被机器强奸屁股两次。`;
+							r += ` ${He} <span class="hotpink">秘密享受</span> 每天被机器强奸屁股两次。`;
 							slave.devotion += 1;
 						}
 						if (V.seeStretching === 1 && slave.anus === 1) {
 							if (jsRandom(1, 100) > 70) {
-								r += ` The regular machine anal <span class="lime">stretches out ${his} tight asshole.</span>`;
+								r += ` 定期的机器肛交<span class="lime">撑开${his}紧致的肛门。</span>`;
 								slave.anus += 1;
 							}
 						}
@@ -1934,7 +1934,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 		switch (slave.drugs) {
 			case Drug.GROWTHSTIM:
 				if (!canImproveHeight(slave)) {
-					r += ` ${His} body has already grown far past ${his} natural limits; 进一步的兴奋剂注射将不会产生效果。 <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${His}身体已经远远超过了${his} natural limits; 进一步的兴奋剂注射将不会产生效果。 <span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.height = Math.clamp(slave.height, 0, Math.min(maxHeight(slave) + slave.heightImplant * 10, 274));
 					slave.drugs = Drug.NONE;
 				}
@@ -1942,7 +1942,7 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 			case Drug.GROWBREAST:
 			case Drug.INTENSIVEBREAST:
 				if (slave.boobs >= 50000) {
-					r += ` ${His} 乳房现在大得进一步使用 A-HGH 治疗也不会增加其尺寸。 <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${His}乳房现在大得进一步使用 A-HGH 治疗也不会增加其尺寸。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.boobs = Math.clamp(slave.boobs, 0, 50000);
 					slave.drugs = Drug.NONE;
 				}
@@ -1950,28 +1950,28 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 			case Drug.GROWBUTT:
 			case Drug.INTENSIVEBUTT:
 				if (slave.butt >= 10) {
-					r += ` ${His} 屁股现在大得惊人，进一步的 A-HGH 治疗不会再增加其尺寸。 <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${His}屁股现在大得惊人，进一步的 A-HGH 治疗不会再增加其尺寸。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.butt = Math.clamp(slave.butt, 0, 20);
 					slave.drugs = Drug.NONE;
 				}
 				break;
 			case Drug.HYPERBUTT:
 				if (slave.butt >= 20) {
-					r += ` ${His} 屁股现在大得异常可怖，进一步的 HA-HGH 治疗不会再增加其尺寸。 <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${His}屁股现在大得异常可怖，进一步的 HA-HGH 治疗不会再增加其尺寸。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.butt = Math.clamp(slave.butt, 0, 20);
 					slave.drugs = Drug.NONE;
 				}
 				break;
 			case Drug.HYPERBREAST:
 				if (slave.boobs >= 50000) {
-					r += ` ${His} 乳房现在大得惊人，进一步的 HA-HGH 治疗不会再增加其尺寸。 <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${His}乳房现在大得惊人，进一步的 HA-HGH 治疗不会再增加其尺寸。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.boobs = Math.clamp(slave.boobs, 0, 50000);
 					slave.drugs = Drug.NONE;
 				}
 				break;
 			case Drug.GROWLIP:
 				if ((slave.lips > 95) || (slave.lips > 85 && V.seeExtreme !== 1)) {
-					r += ` ${His} 嘴唇现在大得惊人，进一步的 A-HGH 治疗不会再增加其尺寸。 <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${His}嘴唇现在大得惊人，进一步的 A-HGH 治疗不会再增加其尺寸。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				}
 				break;
@@ -1990,16 +1990,16 @@ App.SlaveAssignment.drugs = function saDrugs(slave) {
 			case Drug.GROWTESTICLE:
 			case Drug.INTENSIVETESTICLE:
 				if (slave.balls >= 10) {
-					r += ` ${His} balls are now so huge that further drug enhancement will not increase their size. However, leaving ${him} 它们仍会刺激精液的生成。`;
+					r += ` ${His}睾丸现在大得如此之大，进一步的药物增强不会再增加其尺寸。然而，离开${him} 它们仍会刺激精液的生成。`;
 				} else if (slave.balls >= 2 && slave.scrotum === 0) {
-					r += ` ${His} balls are now functionally sized, and cannot sustainably grow larger hidden within ${his} abdomen. <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${His} balls are now functionally sized, and cannot sustainably grow larger hidden within ${his} 腹部。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.balls = Math.clamp(slave.balls, 0, 2);
 					slave.drugs = Drug.NONE;
 				}
 				break;
 			case Drug.PSYCHOSUPP:
 				if (slave.intelligence < -95) {
-					r += ` ${He} is so moronic that drug treatment can't really make ${him} more willing to obey others than ${he} already is. <span class="yellow">${His} 药物疗程已结束。</span>`;
+					r += ` ${He} is so moronic that drug treatment can't really make ${him} 比 更愿意服从他人 ${he} 已经是了。<span class="yellow">${His} 药物疗程已结束。</span>`;
 					slave.drugs = Drug.NONE;
 				}
 				break;

@@ -18,22 +18,22 @@ App.UI.DressingRoom.render = function() {
 	const el = document.createElement("p");
 	el.id = "dressing-room";
 
-	App.UI.DOM.appendNewElement("h1", el, `Slave Dressing room`);
+	App.UI.DOM.appendNewElement("h1", el, `奴隶更衣室`);
 
-	App.UI.DOM.appendNewElement('h2', el, "Select your slave");
+	App.UI.DOM.appendNewElement('h2', el, "选择你的奴隶");
 
 	if (!App.UI.DressingRoom.modelId) {
-		App.UI.DOM.appendNewElement('h2', el, "No slaves to model");
+		App.UI.DOM.appendNewElement('h2', el, "没有可供展示的奴隶");
 		return el;
 	}
 
 	const model = structuredClone(getSlave(App.UI.DressingRoom.modelId));
-	App.UI.DOM.appendNewElement('p', el, `${SlaveFullName(model)} is the model.`);
+	App.UI.DOM.appendNewElement('p', el, `${SlaveFullName(model)}是模特。`);
 
 	for (const slave of getSlaves().values()) {
 		const div = App.UI.DOM.appendNewElement("div", el, App.UI.DOM.referenceSlaveWithPreview(slave, SlaveFullName(slave)));
 		div.append(" ", App.UI.DOM.link(
-			"Select",
+			"选择",
 			() => {
 				App.UI.DressingRoom.modelId = slave.ID;
 				App.UI.reload();
@@ -41,22 +41,22 @@ App.UI.DressingRoom.render = function() {
 		));
 	}
 
-	// App.UI.DOM.appendNewElement('h2', el, "Set Slave Accessories");
-	// App.UI.DOM.appendNewElement('p', el, "[todo put ui here]");
+	// App.UI.DOM.appendNewElement('h2', el, "设置奴隶配饰");
+	// App.UI.DOM.appendNewElement('p', el, "[待办：在此放置界面]");
 
-	App.UI.DOM.appendNewElement('h2', el, "Set Slave Temperament");
+	App.UI.DOM.appendNewElement('h2', el, "设置奴隶性情");
 	App.UI.DOM.appendNewElement('p', el, "设置奉献度、信任度等数值");
 	let options = new App.UI.OptionsGroup();
-	options.addOption("Devotion", "modelDevotion", App.UI.DressingRoom).showTextBox()
-		.addComment("The model's devotion");
-	options.addOption("Trust", "modelTrust", App.UI.DressingRoom).showTextBox()
-		.addComment("The model's trust");
+	options.addOption("忠诚", "modelDevotion", App.UI.DressingRoom).showTextBox()
+		.addComment("模特的虔诚");
+	options.addOption("信任", "modelTrust", App.UI.DressingRoom).showTextBox()
+		.addComment("模特的信任");
 	model.devotion = App.UI.DressingRoom.modelDevotion;
 	model.trust = App.UI.DressingRoom.modelTrust;
 
 	el.append(options.render());
 
-	App.UI.DOM.appendNewElement("h2", el, `Outfits`);
+	App.UI.DOM.appendNewElement("h2", el, `服装`);
 
 	el.append(clothesSearch());
 
@@ -151,7 +151,7 @@ App.UI.DressingRoom.render = function() {
 
 						const links = [
 							App.UI.DOM.link(
-								` Advanced`,
+								` 高级`,
 								() => {
 									if (hidden) {
 										if (!customClothesPrompts[clothingName]) {
@@ -167,7 +167,7 @@ App.UI.DressingRoom.render = function() {
 								}
 							),
 							App.UI.DOM.link(
-								` Reset`,
+								` 重置`,
 								() => {
 									if (customClothesPrompts[clothingName]) {
 										delete customClothesPrompts[clothingName];
@@ -198,12 +198,12 @@ App.UI.DressingRoom.render = function() {
 					});
 
 					optGroup.addOption(
-						"Pos Prompt", 'positive',
+						"正面提示词", 'positive',
 						promptPart()).showTextBox()
 						.addComment(createComment('positive'));
 
 					optGroup.addOption(
-						"Neg Prompt", 'negative',
+						"负面提示词", 'negative',
 						promptPart()).showTextBox()
 						.addComment(createComment('negative'));
 
@@ -231,7 +231,7 @@ App.UI.DressingRoom.render = function() {
 				 * @returns {string} prompts
 				 */
 				function createComment(type) {
-					let comment = 'no prompts';
+					let comment = '没有提示';
 					if (customClothesPrompts[clothingName] && customClothesPrompts[clothingName][type] !== '') {
 						comment = customClothesPrompts[clothingName][type];
 					} else if (customClothesPrompts[clothingName]) {
@@ -249,7 +249,7 @@ App.UI.DressingRoom.render = function() {
 	 */
 	function clothesSearch() {
 		const el = document.createElement("div");
-		App.UI.DOM.appendNewElement("h4", el, "Search clothes: ");
+		App.UI.DOM.appendNewElement("h4", el, "搜索服装： ");
 
 		const searchBar = document.createElement("input");
 		searchBar.type = "text";
@@ -288,13 +288,13 @@ App.UI.DressingRoom.render = function() {
 					case 'names':
 						match = !!elem.id.toLowerCase().match(query);
 						break;
-					case 'positive prompts':
+					case '正向提示':
 						match = !!customClothesPrompts[elem.id]?.positive.toLowerCase().match(query) || !!customClothesPrompts[elem.id]?.positive.toLowerCase().match(query);
 						break;
-					case 'negative prompts':
+					case '负向提示':
 						match = !!customClothesPrompts[elem.id]?.negative.toLowerCase().match(query) || !!customClothesPrompts[elem.id]?.negative.toLowerCase().match(query);
 						break;
-					case 'fs loves':
+					case 'fs 喜欢':
 						App.Data.clothes.get(elem.id)?.fs?.loves?.forEach((fs) => {
 							match = FutureSocieties.activeFSes(V.arcologies[0]).some((afs) => {
 								return fs === afs;
@@ -304,7 +304,7 @@ App.UI.DressingRoom.render = function() {
 							}
 						});
 						break;
-					case 'fs tolerates':
+					case 'fs 容忍':
 						App.Data.clothes.get(elem.id)?.fs?.tolerates?.forEach((fs) => {
 							match = FutureSocieties.activeFSes(V.arcologies[0]).some((afs) => {
 								return fs === afs;
@@ -314,7 +314,7 @@ App.UI.DressingRoom.render = function() {
 							}
 						});
 						break;
-					/* case 'fs search': old fs loves/tolerates
+					/* case 'fs 搜索': old fs loves/tolerates
 						App.Data.clothes.get(elem.id)?.fs?.loves?.forEach((fs) => {
 							return match = !!fs.toLowerCase().match(query);
 						});
@@ -351,11 +351,11 @@ App.UI.DressingRoom.render = function() {
 			}
 
 			if (V.imageChoice === 6 || (V.seeCustomImagesOnly && V.aiCustomImagePrompts)) {
-				searchModes.push('positive prompts', 'negative prompts', 'customized');
+				searchModes.push('正向提示', '负向提示', 'customized');
 			}
 
 			if (FutureSocieties.activeCount(V.arcologies[0]) > 0) {
-				searchModes.push('fs loves', 'fs tolerates');
+				searchModes.push('fs 喜欢', 'fs 容忍');
 			}
 
 			return createLinks();
@@ -367,7 +367,7 @@ App.UI.DressingRoom.render = function() {
 				const links = [
 					App.UI.DOM.disabledLink(
 						searchMode.toUpperFirst(),
-						['Already selected']
+						['已选中']
 					)
 				];
 
@@ -399,7 +399,7 @@ App.UI.DressingRoom.render = function() {
 		const cont = document.createElement('div');
 		let links = [
 			App.UI.DOM.link(
-				'Export Prompts',
+				'导出提示词',
 				() => {
 					let element = document.getElementById("exportfield");
 					if (element === null) {
@@ -412,7 +412,7 @@ App.UI.DressingRoom.render = function() {
 				}
 			),
 			App.UI.DOM.link(
-				'Import Prompts',
+				'导入提示词',
 				() => {
 					let element = document.getElementById("importfield");
 					if (element === null) {
@@ -431,7 +431,7 @@ App.UI.DressingRoom.render = function() {
 								V.customClothesPrompts = Serial.parse(element.value);
 								options.refresh();
 							} catch (e) {
-								alert(`Couldn't import prompts:\n${e.message}`);
+								alert(`无法导入提示：\\n${e.message}`);
 							}
 						};
 
@@ -446,13 +446,13 @@ App.UI.DressingRoom.render = function() {
 		if (V.aiCachingStrategy === 'reactive') {
 			links.push(
 				App.UI.DOM.link(
-					'Interrupt image queue',
+					'中断图像队列',
 					() => {
 						App.Art.GenAI.sdQueue.interrupt();
 					}
 				),
 				App.UI.DOM.link(
-					'Retrieve shown clothing',
+					'取回显示的服装',
 					() => {
 						jQuery('#id-dressing-room').children(':visible').each((i, elem) => {
 							let cellModel = structuredClone(model);
@@ -471,7 +471,7 @@ App.UI.DressingRoom.render = function() {
 		App.UI.DOM.appendNewElement(
 			'span',
 			cont,
-			`Clothing prompts are also responsible for prompting genitalia and nipples, if the clothing does not cover them. Genitalia should always be prompted as "pussy", 因为系统会根据奴隶实际的生殖器配置，自动将该特定关键词替换为合适的阴茎或扶她 LoRA。`
+			`服装提示词也负责提示生殖器和乳头，如果服装没有遮盖它们。生殖器应该始终提示为“阴户”，因为系统会根据奴隶实际的生殖器配置，自动将该特定关键词替换为合适的阴茎或扶她 LoRA。`
 		);
 
 		App.UI.DOM.appendNewElement('br', cont);

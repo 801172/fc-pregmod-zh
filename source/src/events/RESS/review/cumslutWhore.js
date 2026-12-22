@@ -30,7 +30,7 @@ App.Events.RESSCumslutWhore = class RESSCumslutWhore extends App.Events.BaseEven
 
 		let r = [];
 		r.push(
-			`Late at night,`,
+			`深夜时，`,
 			contextualIntro(V.PC, eventSlave, true),
 			`回到顶层公寓的起居区。作为接客女郎的${his}一天到了尾声，尽管明显很疲惫，${he}仍带着明显的性满足微笑着。${he}时不时会露出迷醉的神情，舔舔${his}的嘴唇。${He}对精液痴迷到只要能吃上一口`
 		);
@@ -131,7 +131,7 @@ App.Events.RESSCumslutWhore = class RESSCumslutWhore extends App.Events.BaseEven
 			if (!canTalk(eventSlave)) {
 				r.push(`${He}`);
 				if (!canTaste(eventSlave)) {
-					r.push(`(rather ironically)`);
+					r.push(`(颇具讽刺意味地)`);
 				}
 				r.push(`表明你味道很好。`);
 			} else {
@@ -140,7 +140,7 @@ App.Events.RESSCumslutWhore = class RESSCumslutWhore extends App.Events.BaseEven
 					`${he}`
 				);
 				if (!canTaste(eventSlave)) {
-					r.push(`(rather ironically)`);
+					r.push(`(颇具讽刺意味地)`);
 				}
 				r.push(`purrs.`);
 			}
@@ -152,11 +152,11 @@ App.Events.RESSCumslutWhore = class RESSCumslutWhore extends App.Events.BaseEven
 
 		function night() {
 			r = [];
-			r.push(`你今天很忙，因此在性交奴隶方面特别疏忽。自然地，这意味着你今晚将花时间在家中四处走动，使用你的活体性器具。你命令${eventSlave.slaveName}跟随你并协助你。${He}很累，所以`);
+			r.push(`你今天很忙，因此在操弄奴隶这件事上特别疏忽。自然地，这意味着你今晚将花时间在家中四处走动，用你的活体性器具来发泄欲望。你命令${eventSlave.slaveName}紧跟在你身后，随时准备为你服务。${He}已经累得不行，所以`);
 			if (!hasAnyArms(eventSlave)) {
-				r.push(`you bring`);
+				r.push(`你带来`);
 				if (isAmputee(eventSlave)) {
-					r.push(`${his} limbless torso`);
+					r.push(`${his} 没有四肢的躯干`);
 				} else {
 					r.push(`${him}`);
 				}

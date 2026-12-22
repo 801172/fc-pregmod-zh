@@ -35,7 +35,7 @@ App.Events.REFICumslut = class REFICumslut extends App.Events.BaseEvent {
 			t.push(`在你卧室门口。你把 ${him} 叫了进来。`);
 			seX(subSlave, "oral", V.PC, "penetrative");
 		} else {
-			t.push(`你遇到${subSlave.slaveName}时，她正处在一场似乎即将结束的即兴 blowjob 中。一个接一个，市民们从${his2}张开的嘴里抽出阴茎，将精液射入其中。站在你这里，就能明显看到${his2}脸上洋溢着幸福，而当你看着眼前这一幕时，你注意到`);
+			t.push(`你遇到${subSlave.slaveName}时，她正处在一场似乎即将结束的即兴blowjob中。一个接一个，市民们从${his2}张开的嘴里抽出阴茎，将精液射入其中。从你所在的位置，就能明显看到${his2}脸上洋溢着幸福，而当你看着眼前这一幕时，你注意到`);
 			t.push(contextualIntro(subSlave, eventSlave, true));
 			t.push(`在房间门口。你把 ${him} 叫了进来。`);
 			actX(subSlave, "oral", 4);

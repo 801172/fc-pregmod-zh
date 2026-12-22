@@ -66,7 +66,7 @@ App.Events.pRivalryHostage = function() {
 				if (V.PC.title === 1) {
 					r.push(`maid`);
 				} else {
-					r.push(`fellow maid`);
+					r.push(`女仆同伴`);
 				}
 				r.push(`在你已故的主人手下。`);
 				if (V.PC.title === 0 && V.seePreg) {
@@ -99,7 +99,7 @@ App.Events.pRivalryHostage = function() {
 				} else {
 					r.push(`和你年龄相仿。你花了很多时间玩耍和做家务`);
 					if (V.seePreg && (hostageActor.counter.birthsTotal > 0 || V.PC.counter.birthMaster >= 1)) {
-						r.push(`together, and later,`);
+						r.push(`一起，之后，`);
 						if (hostageActor.counter.birthsTotal > 0) {
 							if (V.PC.counter.birthMaster >= 8) {
 								r.push(`只是彼此依偎着休息，因为${he}从未因怀孩子而肿胀到${he}再也无法动弹的地步。`);
@@ -113,9 +113,9 @@ App.Events.pRivalryHostage = function() {
 						} else if (V.PC.counter.birthMaster >= 1) {
 							r.push(`享受着${his}好奇的双手抚摸着你的曲线。`);
 							if (V.PC.counter.birthMaster >= 2) {
-								r.push(`twins-swollen middle.`);
+								r.push(`双胞胎膨胀的腹部。`);
 							} else if (V.PC.counter.birthMaster >= 1) {
-								r.push(`pregnant belly.`);
+								r.push(`怀孕的腹部。`);
 							}
 						}
 					} else {
@@ -164,7 +164,7 @@ App.Events.pRivalryHostage = function() {
 			} else if (V.PC.career === "entrepreneur" || V.PC.actualAge > 16) {
 				r.push(`商界生涯。${He}曾是一名实习生，年轻、迷人又聪明。你从未太注意过${him}，`);
 			} else if (V.PC.career === "business kid") {
-				r.push(`career in business.`);
+				r.push(`商业领域的职业。`);
 				if (hostageActor.actualAge >= V.PC.actualAge + 6) {
 					r.push(`${He}曾是个漂亮的高年级学生，辅导过你商业课程。`);
 				} else {
@@ -200,7 +200,7 @@ App.Events.pRivalryHostage = function() {
 				closer = 1;
 			}
 		} else if (isPCCareerInCategory("medicine")) {
-			r.push(`career in medicine.`);
+			r.push(`医学领域的职业。`);
 			if (V.PC.career === "medicine" || V.PC.career === "medical assistant" || V.PC.actualAge > 16) {
 				r.push(`${He}曾是一名外科护士，是最优秀的那种。${He}聪明、漂亮，而且${he}手很稳。你们从未那么亲近，`);
 			} else if (V.PC.career === "nurse") {
@@ -238,7 +238,7 @@ App.Events.pRivalryHostage = function() {
 				r.push(`你不能说你们一直保持着联系，`);
 				closer = 1;
 			}
-		} else if (isPCCareerInCategory("arcology owner")) {
+		} else if (isPCCareerInCategory("摩天生态城主")) {
 			r.push(`曾拥有另一座生态建筑。${He}是一位支持你政府的杰出公民。你们从未特别亲近，`);
 		}
 		if (closer !== 1) {
@@ -322,10 +322,10 @@ App.Events.pRivalryHostage = function() {
 				r.push(`你擦武士刀，或者你空闲时间做的其他什么事，`);
 				break;
 			case "Arabian Revivalism":
-				r.push(`your hookah sucking,`);
+				r.push(`你吸着水烟，`);
 				break;
 			case "Chinese Revivalism":
-				r.push(`your footbinding,`);
+				r.push(`你的缠足，`);
 				break;
 			case "Intellectual Dependency":
 				r.push(`照看低能儿，或者你空闲时干的随便什么破事，`);
@@ -367,9 +367,9 @@ App.Events.pRivalryHostage = function() {
 				break;
 			case "Eugenics":
 				if (V.seeHyperPreg === 1) {
-					r.push(`I'm going to have ${him} knocked up; not with my seed, of course, but the seed of the lowest of the low. I'm also going to fill ${him} 用最强大的实验性生育药物。 ${He}'将会有那么多孩子被塞进 ${his} poor womb ${he}'ll be bursting at the seams. But ${he}'ll enjoy that, won't you ${SlaveFullName(hostageActor)}?" 奴隶犹豫地点点头，但明显带着性兴奋。`);
+					r.push(`我要让你 ${him} knocked up; not with my seed, of course, but the seed of the lowest of the low. I'm also going to fill ${him} 用最强大的实验性生育药物。 ${He}'将会有那么多孩子被塞进 ${his}可怜的子宫 ${he}将会爆开。但 ${he}会喜欢这样，不是吗 ${SlaveFullName(hostageActor)}?" 奴隶犹豫地点点头，但明显带着性兴奋。`);
 				} else {
-					r.push(`I'm going to have ${him} knocked up; not with my seed, of course, but the seed of the lowest of the low. I'm also going to fill ${him} 用我能弄到的最强效的生育药物。 ${His} poor little womb will be stretched to the limit with society's worst. But ${he}'ll enjoy that, won't you ${SlaveFullName(hostageActor)}?" 奴隶犹豫地点点头，但明显带着性兴奋。`);
+					r.push(`我打算让${him}怀孕；当然不是用我的种子，而是用最底层的人的种子。我还会给${him}用我能搞到的最强效的生育药物。${His}那可怜的小子宫将被社会最恶劣的东西撑到极限。但${he}会享受这个，对吧${SlaveFullName(hostageActor)}？" 奴隶犹豫地点了点头，但明显带着性兴奋。`);
 				}
 				break;
 			case "Body Purism":
@@ -416,23 +416,23 @@ App.Events.pRivalryHostage = function() {
 				r.push(`“对吧，${SlaveFullName(hostageActor)}？”那名奴隶不情愿地点了点头。`);
 				break;
 			case "Slave Professionalism":
-				r.push(`${he} 会变成一个白痴${(hostageActor.intelligence < 0) ? `, though ${he} isn't exactly smart to begin with`:``}. 没有余裕进行高深的思考，当全部 ${his} 脑力都耗费在如何满足 ${his} raging libido. Isn't that right, ${SlaveFullName(hostageActor)}?" The slave begins to sob.`);
+				r.push(`${he}会变成一个白痴${(hostageActor.intelligence < 0) ? `, though ${he} isn't exactly smart to begin with`:``}. 没有余裕进行高深的思考，当全部 ${his} 脑力都耗费在如何满足 ${his}狂暴的性欲。不是这样吗， ${SlaveFullName(hostageActor)}？" 奴隶开始抽泣。`);
 				break;
 			case "Petite Admiration":
-				r.push(`I've set ${him} up with a particularly lovely giant. I believe they'll be a perfect match, even though ${he}'s half ${his2} size. Isn't that right, ${SlaveFullName(hostageActor)}?" The slave nods uncertainly.`);
+				r.push(`我已为 ${him} 安排了一位特别可爱的巨人。我认为他们会是完美的匹配，尽管 ${he} 的体型只有 ${his2} 大小。不是吗， ${SlaveFullName(hostageActor)}?" 奴隶不确定地点头。`);
 				break;
 			case "Statuesque Glorification":
 				r.push(`我'我已经给${him}安排了一位可爱的小矮人。我相信他们'会是绝配，尽管 ${he2}'是${his}一半的大小。这不't that right, ${SlaveFullName(hostageActor)}?" The slave nods uncertainly.`);
 				break;
 			default:
-				r.push(`${he}'s shaping up to be a good slave. I'm keeping ${him} informed of your`);
+				r.push(`${he}'正在成为一个不错的奴隶。我'm keeping ${him}得知你的`);
 				if (V.rival.FS.name !== "") {
 					r.push(`revisionist`);
 				}
-				r.push(`nonsense, and what your slaves suffer because of it. Isn't that right, ${SlaveFullName(hostageActor)}?" The slave nods uncertainly.`);
+				r.push(`胡言乱语，以及你的奴隶因为这些所承受的苦难。不是吗，${SlaveFullName(hostageActor)}?" The slave nods uncertainly.`);
 		}
 
-		r.push(`Your rival smiles icily. "我会随时向你通报${his}的进展。我可不想让你错过任何一个瞬间。"`);
+		r.push(`你的对手冰冷地微笑着。"我会随时向你通报${his}的进展。我可不想让你错过任何一个瞬间。"`);
 		App.Events.addParagraph(node, r);
 
 		App.UI.DOM.appendNewElement("p", node, `You're forging a new frontier in warfare here. This, then, is the new frontier in psychological warfare.`);
@@ -464,7 +464,7 @@ App.Events.pRivalryHostage = function() {
 
 			/** @param {FC.SlaveState} slave */
 			function setCommonProperties(slave) {
-				slave.origin = "You were acquainted with $在你成为生态建筑所有者之前的他; your rival tried to use $他试图操纵你，但你救出了 $him.";
+				slave.origin = "You were acquainted with 在你成为生态建筑所有者之前的他; your rival tried to use 他试图操纵你，但你救出了 $him.";
 				slave.boobs = 400;
 				slave.natural.boobs = slave.boobs;
 				if (slave.butt > 3) {
@@ -527,7 +527,7 @@ App.Events.pRivalryHostage = function() {
 						slave.career = "a prostitute";
 					} else {
 						slave.career = "child prostitute";
-						slave.custom.tattoo = "$他 $his ID number tattooed on $his left breast.";
+						slave.custom.tattoo = "$He $his ID number tattooed on $his left breast.";
 					}
 					slave.face = 100;
 					slave.intelligence = random(-15, 15);
@@ -575,15 +575,15 @@ App.Events.pRivalryHostage = function() {
 					const slave = GenerateNewSlave("XX", params);
 					setCommonProperties(slave);
 					if (V.PC.career === "gang" || V.PC.actualAge > 24) {
-						slave.custom.tattoo = "$他身上纹着你从前帮派的标记，纹在 $his neck.";
+						slave.custom.tattoo = "他身上纹着你从前帮派的标记，纹在 $his neck.";
 						slave.career = "a gang member";
 						slave.skill.combat = 40;
 					} else if (V.PC.career === "hoodlum" || V.PC.actualAge > 16) {
-						slave.custom.tattoo = "$他身上纹着你曾混过的帮派的标志 $his neck.";
+						slave.custom.tattoo = "他身上纹着你曾混过的帮派的标志 $his neck.";
 						slave.career = "a gang member";
 						slave.skill.combat = 40;
 					} else {
-						slave.custom.tattoo = "$他身上纹着你曾交往过的帮派的标志 $his neck.";
+						slave.custom.tattoo = "他身上纹着你曾交往过的帮派的标志 $his neck.";
 						slave.career = "street urchin";
 						slave.weight = -80;
 					}
@@ -731,7 +731,7 @@ App.Events.pRivalryHostage = function() {
 					return slave;
 				},
 				default() {
-					App.UI.DOM.appendNewElement("p", node, `PC career category "${careerCategory}" not recognized; using default hostage. Report this error.`, ["red"]);
+					App.UI.DOM.appendNewElement("p", node, `PC职业类别"${careerCategory}" not recognized; using default hostage. Report this error.`, ["red"]);
 					setHostageAge(18, 24);
 					const slave = GenerateNewSlave("XX", params);
 					setCommonProperties(slave);

@@ -11,7 +11,7 @@ App.UI.Cheat.neighbors = function() {
 
 	if (V.arcologies.length <= 8) {
 		r.push(App.UI.DOM.link(
-			"Add neighbor",
+			"添加邻居",
 			() => {
 				/** @type {FC.ArcologyDirection[]} */
 				const compass = ["east", "north", "northeast", "northwest", "south", "southeast", "southwest", "west"];
@@ -23,7 +23,7 @@ App.UI.Cheat.neighbors = function() {
 				];
 				/** @type {FC.ArcologyState} */
 				const activeArcology = {
-					name: "Arcology X-", direction: compass.random(), government: govTypes.random(), honeymoon: 0, prosperity: 50, ownership: 50, minority: 20, PCminority: 0, demandFactor: 0, FSSupremacist:null, FSSupremacistRace: 0, FSSubjugationist:null, FSSubjugationistRace: 0, FSGenderRadicalist:null, FSGenderFundamentalist:null, FSPaternalist:null, FSDegradationist:null, FSIntellectualDependency:null, FSSlaveProfessionalism:null, FSBodyPurist:null, FSTransformationFetishist:null, FSYouthPreferentialist:null, FSMaturityPreferentialist:null, FSStatuesqueGlorification:null, FSPetiteAdmiration:null, FSSlimnessEnthusiast:null, FSAssetExpansionist:null, FSPastoralist:null, FSPhysicalIdealist:null, FSChattelReligionist:null, FSRomanRevivalist:null, FSAztecRevivalist:null, FSEgyptianRevivalist:null, FSEdoRevivalist:null, FSArabianRevivalist:null, FSChineseRevivalist:null, FSAntebellumRevivalist:null, FSNull:null, FSRepopulationFocus:null, FSHedonisticDecadence:null, FSCummunism:null, FSIncestFetishist:null, FSRestart:null, embargo: 1, embargoTarget: -1, influenceTarget: -1, influenceBonus: 0, rival: 0
+					name: "生态穹顶 X-", direction: compass.random(), government: govTypes.random(), honeymoon: 0, prosperity: 50, ownership: 50, minority: 20, PCminority: 0, demandFactor: 0, FSSupremacist:null, FSSupremacistRace: 0, FSSubjugationist:null, FSSubjugationistRace: 0, FSGenderRadicalist:null, FSGenderFundamentalist:null, FSPaternalist:null, FSDegradationist:null, FSIntellectualDependency:null, FSSlaveProfessionalism:null, FSBodyPurist:null, FSTransformationFetishist:null, FSYouthPreferentialist:null, FSMaturityPreferentialist:null, FSStatuesqueGlorification:null, FSPetiteAdmiration:null, FSSlimnessEnthusiast:null, FSAssetExpansionist:null, FSPastoralist:null, FSPhysicalIdealist:null, FSChattelReligionist:null, FSRomanRevivalist:null, FSAztecRevivalist:null, FSEgyptianRevivalist:null, FSEdoRevivalist:null, FSArabianRevivalist:null, FSChineseRevivalist:null, FSAntebellumRevivalist:null, FSNull:null, FSRepopulationFocus:null, FSHedonisticDecadence:null, FSCummunism:null, FSIncestFetishist:null, FSRestart:null, embargo: 1, embargoTarget: -1, influenceTarget: -1, influenceBonus: 0, rival: 0
 				};
 
 				if (V.arcologies.length < 4) {
@@ -60,7 +60,7 @@ App.UI.Cheat.neighbors = function() {
 
 		if (i !== 0) {
 			linkArray.push(App.UI.DOM.link(
-				`Remove neighbor`,
+				`移除邻居`,
 				() => {
 					V.arcologies.deleteAt(i);
 					passage();

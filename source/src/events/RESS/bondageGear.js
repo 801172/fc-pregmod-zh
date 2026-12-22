@@ -9,7 +9,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 				s => s.fetish !== Fetish.MINDBROKEN,
 				s => s.devotion < -20,
 				s => s.trust >= -20,
-				s => s.clothes === "uncomfortable straps",
+				s => s.clothes === "Uncomfortable straps",
 				canMove,
 			]
 		];
@@ -61,7 +61,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 
 		App.Events.addParagraph(node, t);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Let ${him} go naked`, naked),
+			new App.Events.Result(`让${him}光着身子`, naked),
 			new App.Events.Result(`迫使 ${him} 在 ${his} 带子和公开裸露之间做出选择`, publicNude),
 			(eventSlave.buttplug === "none" && (eventSlave.vagina < 0 || (eventSlave.vaginalAccessory === "none" && eventSlave.vaginalAttachment === "none")))
 				? new App.Events.Result(`向 ${his} 的装备中添加性玩具`, dildos, (eventSlave.anus === 0 && canDoAnal(eventSlave)) || (eventSlave.vagina === 0 && canDoVaginal(eventSlave)) ? `此选项将夺走${his}的童贞` : null)
@@ -79,7 +79,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 			} else {
 				t.push(`${He} 高兴地蹦跳着离开，`);
 			}
-			t.push(`为摆脱你订购的衣服而欣喜若狂 ${him} to wear. ${His} obedience to you <span class="devotion dec">has decreased,</span> as has <span class="trust inc">${his} fear</span> 对你。`);
+			t.push(`为摆脱你订购的衣服而欣喜若狂 ${him} to wear. ${His} 对你的服从 <span class="devotion dec"> 已经减少，</span> 同样 <span class="trust inc">${his} 对你的恐惧 </span> 也减少了。`);
 			eventSlave.devotion -= 5;
 			eventSlave.trust += 4;
 			return t;
@@ -91,11 +91,11 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 			if (eventSlave.fetish === "humiliation") {
 				t.push(`${He} <span class="devotion inc">欣然接受了替代方案，</span>`);
 				if (canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
-					t.push(`${his} dick hardening`);
+					t.push(`${his}阴茎变硬`);
 				} else if (eventSlave.dick > 0) {
 					t.push(`${his} 阴茎渗着前液`);
 				} else if (eventSlave.vagina > 0) {
-					t.push(`${his} pussy moistening`);
+					t.push(`${his}阴道湿润`);
 				} else {
 					t.push(`${his} nipples`);
 					if (eventSlave.nipples !== "fuckable") {
@@ -104,7 +104,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 						t.push(`swelling`);
 					}
 				}
-				t.push(`with anticipation.`);
+				t.push(`充满期待。`);
 				eventSlave.devotion += 4;
 				eventSlave.clothes = "no clothing";
 				if (eventSlave.fetishKnown === 0) {
@@ -122,7 +122,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 			t = [];
 			t.push(`你告诉${him}你理解了，并且会给${him}弄些新衣服。${He}兴奋不已，但当${he}${canSee(eventSlave) ? "sees" : "finds"}发现新衣服其实是同一款奴隶束缚装备的变体，只是多了朝内的假阳具供${his}使用时，${his}的喜悦变成了恐惧`);
 			if (eventSlave.vagina > -1) {
-				t.push(`pussy and`);
+				t.push(`阴道和`);
 			}
 			t.push(`混蛋。`);
 			if (eventSlave.anus === 0 && eventSlave.vagina === 0 && canDoAnal(eventSlave) && canDoVaginal(eventSlave)) {
@@ -130,7 +130,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 				if (V.PC.dick !== 0) {
 					t.push(`自己抚摸以达到勃起`);
 				} else {
-					t.push(`don a strap-on`);
+					t.push(`穿戴 strapon`);
 				}
 				t.push(`并让 ${him} 弯下腰，选择从 ${his} 紧密的阴道开始。`);
 				t.push(VCheck.Both(eventSlave, 1));
@@ -139,7 +139,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 				if (V.PC.dick !== 0) {
 					t.push(`自己抚摸以达到勃起`);
 				} else {
-					t.push(`don a strap-on`);
+					t.push(`穿戴 strapon`);
 				}
 				t.push(`并让 ${him}弯下腰，然后进入 ${his}紧缩的肛门。`);
 				t.push(VCheck.Anal(eventSlave, 1));
@@ -148,7 +148,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 				if (V.PC.dick !== 0) {
 					t.push(`自己抚摸以达到勃起`);
 				} else {
-					t.push(`don a strap-on`);
+					t.push(`穿戴 strapon`);
 				}
 				t.push(` 和让 ${him} 弯下腰，然后慢慢进入 ${his} 紧紧的阴道。`);
 				t.push(VCheck.Vaginal(eventSlave, 1));
@@ -202,7 +202,7 @@ App.Events.RESSBondageGear = class RESSBondageGear extends App.Events.BaseEvent 
 				t.push(`${His} 瘦弱的身形让把 ${him} 关进街机厅变得轻而易举。`);
 			}
 			t.push(`${he}被妥善禁锢后，${his}不适的唯一迹象就是${his} ${eventSlave.skin}的臀部微微一动，因为${he}正拼命地在${his}束缚中扭动。`);
-			assignJob(eventSlave, "被关在拱廊里");
+			assignJob(eventSlave, "be confined in the arcade");
 			eventSlave.sentence = 4;
 			return t;
 		}

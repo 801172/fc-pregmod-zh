@@ -41,13 +41,13 @@ App.Events.recFSEdoRevivalist = class recFSEdoRevivalist extends App.Events.Base
 			He,
 			his, he, him, himself, woman
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = sexSlaveContractCost();
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`The caller is a young ${woman} who struggles to stop ${himself} from peppering ${his} socially awkward babble with poorly pronounced Japanese colloquialisms. Insofar as you can parse ${his} nonsense, ${he} seems to have gotten a hilariously romanticized version of feudal Japan from somewhere, and is willing to submit to enslavement in order to join your revivalist arcology. Whoever's out there spreading this rubbish, you owe them one; 这个农奴即将迎来一场极其难堪的醒悟。`);
+		r.push(`来电者是一位年轻的${woman}，他努力阻止${himself}将生硬的日本俚语夹杂在${his}那令人尴尬的社交絮语中。就你能理解的${his}胡言乱语而言，${he}似乎从某处得到了一个滑稽的、浪漫化的封建日本版本，并且愿意为了加入你的复兴主义摩天大楼而接受奴役。无论谁在传播这些废话，你欠他一个人情；这个农奴即将迎来一场极其难堪的醒悟。`);
 
 		App.Events.addParagraph(node, r);
 
@@ -56,8 +56,8 @@ App.Events.recFSEdoRevivalist = class recFSEdoRevivalist extends App.Events.Base
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

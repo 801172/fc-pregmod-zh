@@ -15,7 +15,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 		if (V.eventResults.aidTarget === "volleyballTeam") {
 			r.push(`beside`);
 		} else {
-			r.push(`onto the roof of`);
+			r.push(`到...的屋顶上`);
 		}
 		r.push(`the`);
 		if (V.eventResults.aidTarget === "convent") {
@@ -29,9 +29,9 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 		} else if (V.eventResults.aidTarget === "conversion") {
 			r.push(`宗教性性取向矫治营，其收容者与所有者`);
 		} else if (V.eventResults.aidTarget === "gradeSchool") {
-			r.push(`school whose students`);
+			r.push(`学生所在的学校`);
 		} else if (V.eventResults.aidTarget === "volleyballTeam") {
-			r.push(`bus whose athletes`);
+			r.push(`运动员所在的公交车`);
 		} else if (V.eventResults.aidTarget === "seizedMission") {
 			r.push(`建造被强奸的传教士`);
 		}
@@ -119,7 +119,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 			slave.skill.entertainment = 15;
 			slave.pubicHStyle = "waxed";
 			slave.fetish = "dom";
-			slave.behavioralFlaw = either("arrogant", "bitchy", "hates men", "hates men", "liberated");
+			slave.behavioralFlaw = either("arrogant", "bitchy", "憎恨男人", "憎恨男人", "liberated");
 			slave.sexualFlaw = "shamefast";
 			newSlaves.push(slave);
 			const {his} = getPronouns(slave);
@@ -146,7 +146,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 				slave.skill.entertainment = 0;
 				slave.fetish = "buttslut";
 				slave.behavioralFlaw = either("anorexic", "arrogant", "bitchy");
-				slave.sexualFlaw = either("hates oral", "idealistic", "shamefast");
+				slave.sexualFlaw = either("厌恶口交", "idealistic", "shamefast");
 				newSlaves.push(slave);
 			}
 		} else if (V.eventResults.aidTarget === "maternity") {
@@ -173,7 +173,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 				slave.boobs += 100 * random(0, 2);
 				slave.lactation = 1;
 				slave.lactationDuration = 2;
-				slave.nipples = either("cute", "inverted", "partially inverted", "puffy");
+				slave.nipples = either("cute", "inverted", "部分内陷", "puffy");
 				newSlaves.push(slave);
 			}
 			r.push(`无论如何，你奴役了一群不错的家伙。孕妇们各不相同，唯一共同点是她们隆起的大肚子。她们中也没有人情况真正严重，尽管怀着孕，她们应该能较好地适应奴隶生活。`);
@@ -224,7 +224,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 			slave.pubicHStyle = "waxed";
 			slave.fetish = either("submissive", "cumslut", "buttslut");
 			slave.fetishStrength = random(60, 90);
-			slave.behavioralFlaw = either("arrogant", "bitchy", "hates women", "odd", "liberated");
+			slave.behavioralFlaw = either("arrogant", "bitchy", "憎恨女人", "odd", "liberated");
 			slave.sexualFlaw = either("repressed", "shamefast");
 			newSlaves.push(slave);
 			for (let i = 0; i < 3; i++) {
@@ -250,7 +250,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 				newSlaves.push(slave);
 			}
 		} else if (V.eventResults.aidTarget === "volleyballTeam") {
-			r.push(`无论如何，你奴役了一群不错的姑娘。她们身体健康、体格结实，而且刚过成年不久，这很可能就是任何走下大巴的人都会被迅速掳走的原因。她们的青春与活力应该会让她们相当受欢迎，而她们处理球类的经验同样如此。`);
+			r.push(`无论如何，你成功奴役了一群绝妙的姑娘。她们身体健壮，肌肤紧实，刚刚过了成年，这大概就是为什么任何从大巴车上下来的人都会被立刻绑架的原因。她们青春洋溢，充满活力，这无疑会令她们在某些场合极受欢迎，而她们在处理那些圆润物体时的经验，更会让她们在某些人眼中成为不可多得的珍品。`);
 			for (let i = 0; i < 4; i++) {
 				slave = GenerateNewSlave("XX", {
 					disableDisability: 1, ageOverridesPedoMode: 1, minAge: 18, maxAge: 18
@@ -472,7 +472,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 				r.push(`${his2} 的肚子已经下沉，${he2} 显然没有怀孕经验。首领担心${his2} 的安危是对的；${his2} 的身体不适合分娩。`);
 			}
 		} else {
-			r.push(`无论如何，你奴役了一群不错的女人。她们似乎是在郊区社区里被迫自谋生路时抱团在一起的。她们比许多奴隶年长，但似乎曾有过富有的丈夫；她们长相符合传统审美，生活优渥，因此身体很健康。`);
+			r.push(`无论如何，你成功奴役了一群非常出色的女性。她们似乎是在被遗弃于郊区社区、被迫自谋生路时紧紧抱团在一起的。她们比许多奴隶年长，但似乎曾经拥有富有的丈夫；她们的容貌符合传统的漂亮标准，生活奢侈而柔软，这让她们的身体保持得非常健康，肌肤白皙，腰肢柔软，充满诱人的曲线。`);
 			for (let i = 0; i < 4; i++) {
 				slave = GenerateNewSlave("XX", {disableDisability: 1, minAge: 26, maxAge: 42});
 				slave.origin = "$He 曾是一位富有的家庭主妇，你在 $he 逃离社会崩溃时奴役了 $He。";
@@ -494,7 +494,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 				slave.skill.whoring = 0;
 				slave.skill.entertainment = 15;
 				slave.behavioralFlaw = either("anorexic", "arrogant", "bitchy", "liberated");
-				slave.sexualFlaw = either("apathetic", "hates anal", "hates oral", "idealistic", "shamefast");
+				slave.sexualFlaw = either("apathetic", "厌恶肛交", "厌恶口交", "idealistic", "shamefast");
 				newSlaves.push(slave);
 			}
 		}
@@ -502,7 +502,7 @@ App.Events.pAidResult = class pAidResult extends App.Events.BaseEvent {
 
 		App.Events.addResponses(node, [
 			new App.Events.Result(`立即出售你的俘虏`, sell),
-			new App.Events.Result(`Enslave them all`, enslave),
+			new App.Events.Result(`把他们全部奴役`, enslave),
 		]);
 		return node;
 

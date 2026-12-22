@@ -1,7 +1,7 @@
 /* ### Central Slave Interact ### */
 new App.DomPassage("Slave Interact",
 	() => {
-		V.nextButton = "Confirm changes";
+		V.nextButton = "确认更改";
 		V.nextLink = "Main";
 
 		return App.UI.SlaveInteract.mainPage(V.temp?.AS);
@@ -23,7 +23,7 @@ new App.DomPassage("KillSlave", () => App.UI.SlaveInteract.killSlave(getSlave(V.
 new App.DomPassage(
 	"Slave Slave Swap Workaround",
 	() => {
-		V.nextButton = "Abort Operation";
+		V.nextButton = "中止操作";
 		V.nextLink = "Main";
 		return bodySwapSelection(getSlave(V.temp.AS));
 	}
@@ -32,7 +32,7 @@ new App.DomPassage(
 new App.DomPassage(
 	"Husk Slave Swap Workaround",
 	() => {
-		V.nextButton = "Abort Operation";
+		V.nextButton = "中止操作";
 		if (!V.temp.husk) {
 			throw new Error(`V.temp.husk 未设置`);
 		}
@@ -88,7 +88,7 @@ new App.DomPassage(
 new App.DomPassage(
 	"Remote Surgery",
 	() => {
-		V.nextButton = "Confirm changes";
+		V.nextButton = "确认更改";
 		V.nextLink = "Slave Interact";
 		return App.UI.SlaveInteract.remoteSurgery(getSlave(V.temp.AS));
 	}, ["jump-from-safe"]
@@ -163,7 +163,7 @@ new App.DomPassage("MpregSelf",
 
 new App.DomPassage("BreedingTest",
 	() => {
-		V.nextButton = "Confirm changes";
+		V.nextButton = "确认更改";
 		V.nextLink = "Slave Interact";
 		return App.UI.DOM.makeElement("div", App.Interact.eliteBreedingExam(getSlave(V.temp.AS)));
 	}
@@ -171,18 +171,18 @@ new App.DomPassage("BreedingTest",
 
 new App.DomPassage("Aztec Slave Sacrifice Penance",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Aztec Revivalism";
+		App.UI.StoryCaption.encyclopedia = "阿兹特克复兴主义";
 		return App.UI.SlaveInteract.aztecSlaveSacrificePenance(getSlave(V.temp.AS));
 	}
 );
 
 new App.DomPassage("Aztec Slave Sacrifice Life",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Aztec Revivalism";
+		App.UI.StoryCaption.encyclopedia = "阿兹特克复兴主义";
 		return App.UI.SlaveInteract.aztecSlaveSacrificeLife(getSlave(V.temp.AS));
 	}
 );
@@ -261,7 +261,7 @@ new App.DomPassage("Industrial Dairy Assignment Scene",
 	}
 );
 
-new App.DomPassage("自由放牧奶牛场分配场景",
+new App.DomPassage("Free Range Dairy Assignment Scene",
 	() => {
 		App.UI.StoryCaption.encyclopedia = "Dairy";
 		return App.Facilities.Dairy.freeRangeAssignmentScene(getSlave(V.temp.AS));
@@ -342,14 +342,14 @@ new App.DomPassage("Surgery Death",
 
 new App.DomPassage("Walk Past List",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		return App.UI.walkPastAll();
 	}
 );
 new App.DomPassage("Find Slave",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		return App.UI.findSlave();
 	}, ["jump-to-safe", "jump-from-safe"]
@@ -402,7 +402,7 @@ new App.DomPassage("Subordinate Targeting",
 
 new App.DomPassage("Dinner Party Preparations",
 	() => {
-		V.nextButton = "Cancel The Event";
+		V.nextButton = "取消活动";
 		V.nextLink = "Main";
 		return App.Mods.DinnerParty.Prep();
 	}
@@ -410,9 +410,9 @@ new App.DomPassage("Dinner Party Preparations",
 
 new App.DomPassage("Dinner Party Execution",
 	() => {
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Personal Assistant";
+		App.UI.StoryCaption.encyclopedia = "个人助手";
 		return App.Mods.DinnerParty.Execution();
 	}
 );

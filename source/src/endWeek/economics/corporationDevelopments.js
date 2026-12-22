@@ -6,8 +6,8 @@ App.EndWeek.corporationDevelopments = function() {
 	if (App.Corporate.getStored("Cash") < 0) {
 		App.Corporate.setStored("Cash", Math.trunc(Math.trunc(App.Corporate.getStored("Cash") * 1.02))); /* 2% weekly interest rate on negative cash*/
 	}
-	App.UI.DOM.appendNewElement("h1", el, "Corporation Management");
-	App.UI.DOM.appendNewElement("h2", el, "Operational Results");
+	App.UI.DOM.appendNewElement("h1", el, "企业管理");
+	App.UI.DOM.appendNewElement("h2", el, "运营结果");
 	/* Divisions doing their thing*/
 	const weekLedger = App.Corporate.endWeek();
 	for (const i in weekLedger.divisionLedgers) {
@@ -73,7 +73,7 @@ App.EndWeek.corporationDevelopments = function() {
 	}
 
 	/* Calculating cash set aside for dividend*/
-	App.UI.DOM.appendNewElement("h2", el, "Dividend");
+	App.UI.DOM.appendNewElement("h2", el, "股息");
 	r = [];
 	if (V.dividendRatio > 0) {
 		r.push(`公司目前预留${Math.floor(V.dividendRatio * 100)}%的利润用于支付股息。`);

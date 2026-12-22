@@ -23,7 +23,7 @@ App.Events.PEPitFight = class PEPitFight extends App.Events.BaseEvent {
 		App.Events.drawEventArt(node, slave, "no clothing");
 
 		r.push(
-			`该是你为你的保镖报名的私人格斗开场的时候了。比赛将在一家颇受尊重的俱乐部的后室举行。地面上嵌着一个擂台，能容纳少数观众，但布置相当简陋。这项运动才刚刚起步。`,
+			`该是你为你的保镖报名的私人格斗开场的时候了。比赛将在一家颇受尊重的俱乐部的后室举行。地面上嵌着一个擂台，周围只留出些许空间供少数观众围观，但整个场地布置得极为简陋，几乎只够容纳那具即将被撕裂的身躯。这项运动才刚刚起步，血腥与残酷的序幕即将拉开。`,
 			App.UI.DOM.slaveDescriptionDialog(slave),
 			`率先走进环形场地的是${He}。${He}赤身裸体，手持一把简单的单刃直剑，与${his}对手将使用的武器一模一样。这场战斗将是公平的。`
 		);
@@ -220,7 +220,7 @@ App.Events.PEPitFight = class PEPitFight extends App.Events.BaseEvent {
 
 		let damage;
 		if (deadlinessValue > (opponent + 1)) {
-			r.push(`${slave.slaveName} senses that ${he} 明显强得多，决定在……之前迅速结束 ${his} 对手可能做出什么愚蠢的举动之前。 ${He} feints high and stabs low; ${his} 敌人勉强格挡住这记低刺，但实力弱得多，以至于 ${slave.slaveName} simply overpowers ${himU}, so that ${heU} falls onto ${hisU} 被交锋的力道震得向后退。 ${slave.slaveName} takes one step forward and runs ${his} sword through the prostrate slave's heart. This victory has <span class="reputation inc">won you some renown</span> and <span class="cash inc">a sum of money</span> 来自每一位观众。`);
+			r.push(`${slave.slaveName} 感觉到 ${he} 明显强得多，决定在……之前迅速结束 ${his} 对手可能做出什么愚蠢的举动之前。 ${He} feints high and stabs low; ${his} 敌人勉强格挡住这记低刺，但实力弱得多，以至于 ${slave.slaveName} simply overpowers ${himU}, so that ${heU} falls onto ${hisU} 被交锋的力道震得向后退。 ${slave.slaveName} takes one step forward and runs ${his} sword through the prostrate slave's heart. This victory has <span class="reputation inc">won you some renown</span> and <span class="cash inc">a sum of money</span> 来自每一位观众。`);
 			repX(500, "pit", slave);
 			cashX(5000, "pit", slave);
 			damage = 0;

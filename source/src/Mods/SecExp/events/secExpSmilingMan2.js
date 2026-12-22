@@ -10,22 +10,22 @@ App.Events.secExpSmilingMan2 = class secExpSmilingMan2 extends App.Events.BaseEv
 		V.fcnn.push("……用老派的方式保管我的钱：我把所有的钱都藏在床垫下面……");
 		V.SecExp.smilingMan.progress++;
 		let r = [];
-		const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
-		r.push(`当 ${V.assistant.name} 粗暴地把你叫醒时，${hisA} 担忧的表情只可能意味着一件事：微笑男又回来了。“有人匿名给我们发了一个新网站的链接：网站非常简单，没有图像，没有文字，只有一个不断跳动的倒计时。它会在今晚归零。”你的助手说道。`);
+		r.push(`当 ${V.assistant.name} 用粗暴的手掌掐住你的脖子把你从床上拖起来时，${hisA} 眼中那抹担忧的神色只可能意味着一件事——那个总是带着诡异微笑的男人又出现了。“我们收到了一个匿名发送的新网站链接，”你的助手的声音颤抖着，仿佛连空气都充满了紧张，“那是个极其简单的网站，没有图像，没有文字，只有一个倒计时，正在一分一秒地跳动着。它会在今晚的某个时刻归零。”`);
 		r.push(`这令人不安，却又有些刺激。微笑男从未失手造成破坏，但这次他的自负害了他——在袭击前有时间准备，会让你有机会找到他们。当天剩下的时间里，你尽力规划、准备并集中精神。`);
 		App.Events.addParagraph(node, r);
 		App.Events.addParagraph(node, [`夜晚来得比你预想的更快。你的安保团队已经全面戒备，等待着地平线上的任何信号。木已成舟。`]);
-		App.Events.addParagraph(node, [`突然，房间里的所有电脑都开始出现异常，然后事情发生了。生态建筑内所有屏幕上出现了微笑男的图标，接着每个扬声器都开始广播同一个声音，一个你以前已经听过一次的声音：`]);
-		App.Events.addParagraph(node, [`“${V.arcologies[0].name}的市民们，你们好！我在这个特殊的日子来到这里，向你们传达一个非常重要的信息：我们正处在一个非常奇特的时代，一个充满冲突与苦难的时代！但这也是变革与再生的时代！的确，我要说人类本身正在重生，正在变成一种旧世界理想已不再具有意义的新存在。这是一张全新的空白书页，人类可以从中再次走向繁荣。`]);
+		App.Events.addParagraph(node, [`突然，房间里的所有电脑都开始出现异常，紧接着，整个生态建筑内的所有屏幕同时亮起，那张标志性的笑脸图标——微笑男的面孔，如同毒蛇般爬满每一个角落。就在这时，所有扬声器同时响起，一个声音低沉而阴冷地回荡在空气中，那是你曾经听过一次、却永远无法忘怀的声音：`]);
+		App.Events.addParagraph(node, [`“${V.arcologies[0].name}的市民们，你们好！我在这个特殊的日子来到这里，向你们传达一个非常重要的信息：我们正处在一个非常奇特的时代，一个充满冲突与苦难的时代！但这也是变革与再生的时代！的确，我要说人类本身正在重生，正在变成一种旧世界理想已不再具有意义的新存在。这是一张全新的空白书页，人类可以从中再次走向繁荣，甚至于在血与肉的撕裂中重塑自己。你们的肉体将被撕裂，你们的灵魂将被重塑，而你们的痛苦将成为新生的养料。”`]);
 		r = [];
-		r.push(`唉，我的朋友们，并非一切都好，因为在这场重生中，一桩巨大的不公正在被施行。如果我们真的想升华为这种新的人类形态，旧事物就必须让位于新事物。如果我们必须清除头脑中的旧观念，我们的世界也必须同样清除它们。`);
-		r.push(`我之所以一直如此努力，就是为了纠正这种不公！为了让世界摆脱旧有的一切，我们必须舍弃我们珍贵无比的数据。在这条信息的末尾，每一台数字设备的记忆都将被抹除，每一个档案都将被清空，每一块硬盘都将被删除。`);
+		r.push(`唉，我的朋友们，并非一切都好，因为在这场重生中，一桩巨大的不公正在被施行。如果我们真的想升华为这种新的人类形态，旧事物就必须彻底被撕裂、被碾碎，让位于新事物。如果我们必须清除头脑中的旧观念，我们的世界也必须用鲜血和痛苦来清洗它们，每一个角落都不得留有残余。`);
+		r.push(`我之所以一直如此努力，就是为了纠正这种不公！为了让世界摆脱旧有的一切，我们必须舍弃我们珍贵无比的数据。在这条信息的末尾，每一台数字设备的记忆都将被彻底抹除，每一个档案都将被彻底清空，每一块硬盘都将被彻底删除，不留一丝痕迹。`);
 		App.Events.addParagraph(node, r);
 		App.Events.addParagraph(node, [`这将是一次真正的重生！一个真正的新开端！过去的锁链再也无法束缚人类了！"`]);
 		App.Events.addParagraph(node, [`那声音停顿了一秒。`]);
 		App.Events.addParagraph(node, [`“祝你有美好的一天，”它只是这样总结道。`]);
-		App.Events.addParagraph(node, [`Then it happened.`]);
+		App.Events.addParagraph(node, [`然后发生了。`]);
 		r = [];
 		r.push(`短短几秒内，过去多年收集的所有数据都消失了。这是一场灾难。`);
 		r.push(`绝大多数货币都是数字化的，因此“微笑者”的行为对货币供应造成了毁灭性影响。`);
@@ -48,7 +48,7 @@ App.Events.secExpSmilingMan2 = class secExpSmilingMan2 extends App.Events.BaseEv
 				jsEither(cells).owner = 0;
 				r.push(`大量与生态建筑所有权相关的数据丢失了。你失去了对其中一个区域的所有合法主张。`);
 			} else {
-				r.push(`与生态建筑所有权相关的大量数据丢失了。你本可能面临失去其中一个分区所有权的风险，但幸运的是你的权威如此之高，即使缺乏有效的法律依据，你的公民也不敢质疑你的主张。`);
+				r.push(`与生态建筑所有权相关的大量数据丢失了。你本可能面临失去其中一个分区所有权的风险，但幸运的是你的权威如此之高，即使缺乏有效的法律依据，你的公民也不敢质疑你的主张，甚至在你赤裸裸地威胁他们时，他们仍会卑微地匍匐在你脚下，口中喃喃着你的名字，仿佛那是他们唯一的救赎。`);
 			}
 		}
 		if (V.SecExp.buildings.secHub) {
@@ -67,7 +67,7 @@ App.Events.secExpSmilingMan2 = class secExpSmilingMan2 extends App.Events.BaseEv
 
 		App.Events.addResponses(node, [
 			new App.Events.Result(`一劳永逸地消除威胁。`, kill),
-			new App.Events.Result(`Bring him to me.`, find),
+			new App.Events.Result(`把他带到我面前。`, find),
 			new App.Events.Result(`我这边有这样的技能将是大有帮助。找到他。`, findFast),
 			new App.Events.Result(`他终于得到了他一直想要的东西。让他享受他的胜利吧，我们有更好的事情要做。`, peace),
 		]);

@@ -14,8 +14,8 @@ App.SlaveAssignment.nanny = function(slave) {
 
 	let t = `works as a nanny. ${He} ${V.nurseryChildren
 		? `looks after the ${child} in ${V.nurseryName}, 确保他们的需求得到满足，并且他们被培养成 ${V.nurseryChildren === 1
-			? `a good future slave`
-			: `good future slaves`}`
+			? `一个前途光明的奴隶`
+			: `前途光明的奴隶们`}`
 		: `keeps ${V.nurseryName} 整洁有序，以备有朝一日为孩子们提供支撑`}. `;
 
 	t += nannyEffort(slave);
@@ -241,12 +241,12 @@ App.SlaveAssignment.nanny = function(slave) {
 		if (V.MatronID) {
 			t += `在那里，${he}受益于${S.Matron.slaveName}的`;
 			if (S.Matron.physicalAge < 21) {
-				t += `youthful energy`;
+				t += `青春活力`;
 			} else {
 				t += `care`;
 			}
 			if (S.Matron.skill.oral) { // TODO: keep this? replace with something else?
-				t += ` and talented tongue`;
+				t += `和能言善辩的舌头`;
 			}
 			t += `. `;
 		}

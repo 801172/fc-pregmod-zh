@@ -1,11 +1,11 @@
-App.Encyclopedia.addArticle("Being in Charge", function() {
+App.Encyclopedia.addArticle("负责", function() {
 	const f = new DocumentFragment();
 	App.UI.DOM.appendNewElement("p", f, "预留给背景文本的后续空间", ["scene-intro"]);
 	App.UI.DOM.appendNewElement("p", f, "在下方选择更具体的条目：");
 	return f;
 }, "beingInCharge");
 
-App.Encyclopedia.addArticle("Arcologies and Reputation", function() {
+App.Encyclopedia.addArticle("生态穹顶与声望", function() {
 	const f = new DocumentFragment();
 	let r;
 
@@ -14,7 +14,7 @@ App.Encyclopedia.addArticle("Arcologies and Reputation", function() {
 
 	App.UI.DOM.appendNewElement("p", intro, "你的生态建筑呈上窄下宽的喇叭状，顶部细如针尖，你住在顶层的顶层公寓，底部则很宽阔。地下基座包含仓储和机械设施。地上最低的几层是商业区；再往上是住宅区。整座建筑外层包裹着茂密的花园和太阳能阵列，结构巧妙，营造出自然采光的走廊和美丽的公园式阳台。");
 
-	App.Encyclopedia.addArticleSource(intro, "Owner's Report");
+	App.Encyclopedia.addArticleSource(intro, "业主报告");
 
 	App.UI.DOM.appendNewElement("p", f, "你可能希望改善你的生态建筑，但如果愿意，也可以忽略它的发展。");
 
@@ -30,7 +30,7 @@ App.Encyclopedia.addArticle("Arcologies and Reputation", function() {
 
 	r = [];
 	r.push("由于社会发展与声望相辅相成，天生在声望上处于劣势的生态建筑所有者（例如年轻女性）可能会发现，最好发展一种未来社会模式，使她们能在生态建筑发展的早期轻松获得广泛支持。选择在事业起步时专注于尤其具有挑战性道路的生态建筑所有者，例如");
-	r.push(App.Encyclopedia.link("Repopulation", "Repopulationism"), "or", App.Encyclopedia.link("Eugenics,", "Eugenics Focus"));
+	r.push(App.Encyclopedia.link("Repopulation", "Repopulationism"), "or", App.Encyclopedia.link("Eugenics,", "优生学重点"));
 	r.push("可能会发现难以积累并维持足够的<span class='reputation inc'>声望</span>来推动更多的社会发展。");
 	App.Events.addParagraph(f, r);
 
@@ -45,18 +45,18 @@ App.Encyclopedia.addArticle("Arcologies and Reputation", function() {
 	return f;
 }, "beingInCharge");
 
-App.Encyclopedia.addArticle("Random Events", function() {
+App.Encyclopedia.addArticle("随机事件", function() {
 	const f = new DocumentFragment();
 	let r;
 
 	r = [];
 	r.push("每回合结束时，可能会发生随机事件。几乎所有随机事件都与必要的先决条件挂钩。例如，涉及");
-	r.push(App.Encyclopedia.link("rebellious", "From Rebellious to Devoted", "devotion resistant"));
+	r.push(App.Encyclopedia.link("rebellious", "从叛逆到忠诚", "虔诚 抗性"));
 	r.push("如果玩家的所有奴隶都变得顺从，奴隶事件将不再发生。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push("通常会出现一种情况，玩家可以从两到三种解决方案中选择一种。请注意，玩家也可以使用侧边栏中的<span class='encyclopedia interaction'>继续</span>按钮选择不采用其中任何一种；实际上，这通常意味着玩家角色只是拒绝卷入其中。");
+	r.push("通常会出现某种情境，玩家可以从两到三种解决方式中做出选择。请注意，玩家也可以通过侧边栏中的<span class='encyclopedia interaction'>继续</span>按钮，选择不采用任何一种方案；实际上，这通常意味着玩家角色只是冷眼旁观，拒绝插手其中。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
@@ -65,14 +65,14 @@ App.Encyclopedia.addArticle("Random Events", function() {
 
 	r = [];
 	r.push("最后，还有一些事件会让玩家有机会获得新奴隶，其中一些可能是独特或有价值的。通常，这些事件会以极低折扣价提供这类牲畜。玩家的……越高，这些事件出现得越频繁");
-	r.push(App.Encyclopedia.link("reputation", "Arcologies and Reputation", "reputation inc"));
+	r.push(App.Encyclopedia.link("reputation", "生态穹顶与声望", "声誉增加"));
 	r.push("becomes.");
 	App.Events.addParagraph(f, r);
 
 	return f;
 }, "beingInCharge");
 
-App.Encyclopedia.addArticle("Costs Summary", function() {
+App.Encyclopedia.addArticle("费用摘要", function() {
 	const f = new DocumentFragment();
 	let r;
 
@@ -80,9 +80,9 @@ App.Encyclopedia.addArticle("Costs Summary", function() {
 	const basicRulesCost = V.rulesCost ? V.rulesCost : 100;
 
 	r = [];
-	r.push("Aphrodisiacs are");
+	r.push("媚药是");
 	r.push(App.Encyclopedia.link("cheap", "Money", "cash"));
-	r.push(`and cost <span class='cash'>${cashFormat(basicDrugCost)}</span> weekly; curatives are expensive and cost <span class='cash'>${cashFormat(basicDrugCost * 3)}</span> weekly; while all other drug regimes cost <span class='cash'>${cashFormat(basicDrugCost * 2)}.</span> Standard hormone regimens cost <span class='cash'>${Math.trunc(basicDrugCost * 0.5)}</span> while intensive hormone treatment costs <span class='cash'>${Math.trunc(basicDrugCost * 2 * 0.5)}.</span> Contraceptives cost <span class='cash'>${Math.trunc(basicDrugCost * 0.5)}.</span>`);
+	r.push(`并花费 <span class='cash'>${cashFormat(basicDrugCost)}</span> weekly; curatives are expensive and cost <span class='cash'>${cashFormat(basicDrugCost * 3)}</span> weekly; while all other drug regimes cost <span class='cash'>${cashFormat(basicDrugCost * 2)}.</span> 标准激素方案花费 <span class='cash'>${Math.trunc(basicDrugCost * 0.5)}</span> 而强化激素治疗花费 <span class='cash'>${Math.trunc(basicDrugCost * 2 * 0.5)}.</span> 避孕药花费 <span class='cash'>${Math.trunc(basicDrugCost * 0.5)}.</span>`);
 	App.Events.addParagraph(f, r);
 
 	r = [];
@@ -112,184 +112,184 @@ App.Encyclopedia.addArticle("Rules Assistant", function() {
 	let r;
 
 	r = [];
-	r.push(App.Encyclopedia.topic("The Rules Assistant"));
-	r.push("is a system to apply multiple rule sets to multiple slaves at once. You can apply rules to slaves based on slave");
-	r.push(App.UI.DOM.makeElement("span", App.UI.DOM.combineNodes(App.Encyclopedia.link("devotion", "From Rebellious to Devoted"), ","), ["devotion", "accept"]));
+	r.push(App.Encyclopedia.topic("规则助手"));
+	r.push("是一种同时将多套规则应用于多名奴隶的系统。你可以根据奴隶来向奴隶应用规则");
+	r.push(App.UI.DOM.makeElement("span", App.UI.DOM.combineNodes(App.Encyclopedia.link("devotion", "从叛逆到忠诚"), ","), ["devotion", "accept"]));
 	r.push(App.UI.DOM.makeElement("span", App.UI.DOM.combineNodes(App.Encyclopedia.link("trust", "Trust"), ","), ["trust", "careful"]));
-	r.push("sex drive, health,");
+	r.push("性欲、健康,");
 	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("weight", "Weight"), ","));
 	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("muscles", "Musculature"), ","));
 	r.push("泌乳、怀孕、胎儿数量、腹部植入物和年龄。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Rule settings"));
-	r.push("Rules can be used to control certain aspects of slaves everyday lives, for example to automatically give slaves a certain clothing option, collar, footwear or allow slaves to choose their own outfit. They can be used to give unhealthy slaves curatives to improve their health or to put slaves on a diet so that their");
+	r.push(App.Encyclopedia.topic("规则设置"));
+	r.push("规则可用于控制奴隶日常生活的某些方面，例如自动为奴隶指定某种衣着选项、项圈、鞋履，或允许奴隶自行选择服装。它们可用于给不健康的奴隶使用治疗药物以改善其健康，或让奴隶节食，以便其");
 	r.push(App.Encyclopedia.link("weight"));
-	r.push("can be closer to the ideal weight. Rules set to <span class='encyclopedia interaction'>No default setting</span> will not apply that particular condition to slaves. Rules can also be renamed to be more indicative of their intended purpose.");
+	r.push("体重更接近理想值。设置为<span class='encyclopedia interaction'>无默认设置</span>的规则不会将该项条件应用于奴隶。规则也可以重命名，以更直观地表明其预期用途。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Rule activation"));
-	r.push("In order to apply a rule to slaves, the activation will need to be set. Choose an activation type");
+	r.push(App.Encyclopedia.topic("规则激活"));
+	r.push("要将规则应用于奴隶，需要设置激活方式。请选择一种激活类型");
 	r.push(App.UI.DOM.combineNodes("(",
-		App.UI.DOM.makeElement("span", App.UI.DOM.combineNodes(App.Encyclopedia.link("devotion", "From Rebellious to Devoted"), ","), ["devotion", "accept"])));
+		App.UI.DOM.makeElement("span", App.UI.DOM.combineNodes(App.Encyclopedia.link("devotion", "从叛逆到忠诚"), ","), ["devotion", "accept"])));
 	r.push(App.UI.DOM.makeElement("span", App.UI.DOM.combineNodes(App.Encyclopedia.link("trust", "Trust"), ","), ["trust", "careful"]));
-	r.push("sex drive,");
+	r.push("性欲，");
 	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("health", "Health"), ","));
 	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("weight", "Weight"), ","));
 	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("muscles", "Musculature"), ","));
-	r.push("哺乳、怀孕、胎儿、植入物大小或年龄) and then choose the level at which to apply. For example to apply a rule to obedient slaves, choose");
-	r.push(App.Encyclopedia.link("devotion", "From Rebellious to Devoted", "devotion accept"));
+	r.push("哺乳、怀孕、胎儿、植入物大小或年龄) 并然后选择要应用的层级。例如要对顺从的奴隶应用一条规则，选择");
+	r.push(App.Encyclopedia.link("devotion", "从叛逆到忠诚", "虔诚 接受"));
 	r.push("for the activation and 4 或更高作为下限，通过选择 <span class='encyclopedia interaction'>&gt;=.</span>");
 	r.push(`你也可以使用奴隶的任意属性创建自定义条件，这些属性可以在文档中找到说明 <a target='_blank' class='link-external' href='https://gitgud.io/pregmodfan/fc-pregmod/-/raw/pregmod-master/devNotes/legacy files/slave%20variables%20documentation.md'>here.</a>`);
 	App.Events.addParagraph(f, r);
 
 	r = [];
 	r.push(App.Encyclopedia.topic("从规则中选择或排除奴隶"));
-	r.push("Slaves can be selected for a rule by selecting slaves from the list so that a rule can apply only to them. Slaves can similarly be excluded from a rule.");
+	r.push("可以从列表中选择奴隶来为某条规则指定奴隶，使该规则仅适用于他们。同样也可以将奴隶从某条规则中排除。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Applying a rule to specific assignments"));
+	r.push(App.Encyclopedia.topic("将规则应用于特定任务"));
 	r.push("你只能在下方选择处于单独分配的奴隶来应用规则 <span class='encyclopedia interaction'>应用于指派任务。</span> 例如，规则可以在奴隶执行卖淫任务时给予催情药。<span class='note'>这与自动为奴隶分配任务互斥。</span>");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Automatically giving an assignment"));
-	r.push("A rule can be set to automatically set a slave to an assignment when activated. For example a");
-	r.push(App.Encyclopedia.link("devoted", "From Rebellious to Devoted", "devotion accept"));
+	r.push(App.Encyclopedia.topic("自动分配任务"));
+	r.push("规则可以设置为在激活时自动将奴隶分配到某个岗位。例如，");
+	r.push(App.Encyclopedia.link("devoted", "从叛逆到忠诚", "虔诚 接受"));
 	r.push("奴隶可以被设置为自动进入卖淫分配。 <span class='note'>这与将规则应用于分配互斥。</span>");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Applying a rule to facilities"));
-	r.push("You can apply a rule to slaves in any or all facilities as long as that facility has been constructed. The rule will only apply to slaves within the selected facilities. <span class='note'>这与自动将奴隶送入设施互斥。</span>");
+	r.push(App.Encyclopedia.topic("将规则应用于设施"));
+	r.push("你可以将规则应用于任何或所有已建造的设施中的奴隶，规则仅适用于所选设施内的奴隶。 <span class='note'>这与自动将奴隶送入设施互斥。</span>");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Automatically assigning slaves to a facility"));
+	r.push(App.Encyclopedia.topic("自动将奴隶分配到设施"));
 	r.push("A rule can be set to automatically put a slave into a facility when activated. For example disobedient slaves can be set to automatically be confined in the arcade if it has been constructed. <span class='note'>这与将规则应用于设施互斥。</span>");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Saving a rule"));
+	r.push(App.Encyclopedia.topic("保存规则"));
 	r.push("如果你已完成规则设置 <em>make sure to save it</em> by clicking <span class='encyclopedia interaction'>Save rule</span> 在点击其他链接之前，请先滚动到底部，否则你的设置将会丢失。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Applying a rule"));
+	r.push(App.Encyclopedia.topic("应用规则"));
 	r.push("Clicking on <span class='encyclopedia interaction'>Apply rules</span> 将自动保存当前规则，并一次性将全部规则应用到所有奴隶身上。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
-	r.push(App.Encyclopedia.topic("Adding or removing a rule"));
+	r.push(App.Encyclopedia.topic("添加或删除规则"));
 	r.push("The game starts with 3 基础默认规则设置，但可以根据需要添加更多规则，/or removed as needed. To add a new rule, click <span class='encyclopedia interaction'>在底部添加一条新规则</span>，移除规则也一样，只需点击 <span class='encyclopedia interaction'>Remove rule.</span>");
 	App.Events.addParagraph(f, r);
 
 	return f;
 }, "beingInCharge");
 
-App.Encyclopedia.addArticle("The Corporation", function() {
+App.Encyclopedia.addArticle("公司", function() {
 	const f = new DocumentFragment();
 	let r;
 
 	r = [];
-	r.push("Once you are fairly reputable and have a large sum of cash in the bank, you will receive a brief end of turn event that unlocks the ability to found a corporation dedicated to slaving. Once this happens, you can incorporate from the <span class='encyclopedia interaction'>侧边栏上的管理公司</span>链接，一旦你'做完这些后，你就可以每周在同一处管理你的公司了。");
+	r.push("一旦你变得相当有声誉并且银行里有大量现金，你将收到一个简短的回合结束事件，解锁成立一家专门从事奴隶贸易的公司的能力。一旦这发生ns, you can incorporate from the <span class='encyclopedia interaction'>侧边栏上的管理公司</span>链接，一旦你'做完这些后，你就可以每周在同一处管理你的公司了。");
 	App.Events.addParagraph(f, r);
 
-	App.UI.DOM.appendNewElement("h3", f, "Shares");
+	App.UI.DOM.appendNewElement("h3", f, "股份");
 	r = [];
 	r.push("Buying shares from the corporation or issuing new shares will create new shares in the corporation. If you buy them yourself, cash will be transferred from you to the corporation in return for the shares; 如果你指示公司发行新的公开股份,");
 	r.push(App.Encyclopedia.link("money", "Money", "cash"));
-	r.push("will come into the corporation from the market. If you direct the corporation to buy back shares from the public, cash will be transferred from the corporation to reduce the number of public shares, which will increase your ownership percentage. You are not permitted to give up majority ownership of the corporation. Selling your shares or buying publicly held shares are both transactions between you and your shares and shareholders and their shares. All transactions impact the stock price.");
+	r.push("将从市场进入公司。如果你指示公司从公众手中回购股份，资金将从公司转出以减少公众股份数量，这会提高你的持股比例。不允许你放弃对公司的多数所有权。出售你的股份或购买公众持有的股份，都是你与你的股份、股东及其股份之间的交易。所有交易都会影响股价。");
 	App.Events.addParagraph(f, r);
 
-	App.UI.DOM.appendNewElement("h3", f, "Divisions");
-	App.UI.DOM.appendNewElement("p", f, "The corporation consists of divisions. Starting up your corporation requires you to choose a single division as starting point and you will be able to expand into linked divisions once you have grown sufficiently in size. There are 3 general categories of divisions; acquisition, modification and exploitation. The first consists of legal and extralegal enslavement and they feed fresh slaves into either your corporation or the market at large. Investing in one of these is a good starting point when slave prices are high. Do note that each slave acquired and sold reduces the demand for slaves on the market. This means little at first, but when large enough will impact the market significantly.");
-	App.UI.DOM.appendNewElement("p", f, "The second category consists of slave breaking, physical slave modifications and slave training. These divisions either take improvable slaves from your acquisition divisions or the slave market and improve them. Slaves can go from breaking to physical modifications to training and become highly valuable slaves by the end of it. If the slave market is balanced or you are looking for a safe initial investment these divisions are a good choice. Their market impact is neutral, buying slaves reduces supply but selling them back onto the market reduces demand by the same amount.");
-	App.UI.DOM.appendNewElement("p", f, "The final category consists of an arcade, menial services, dairy and escort division. These divisions require a particular quality of slave and then put them to work in their respective fields. As these divisions operate they will have to write off some of their slaves and replace them with fresh ones, you can provide these slaves through your acquisition or modification divisions or the market. Whenever prices are low these divisions operate at a higher margin, making them a great first division when slave prices are low. Do note that each slave bought from the market reduces the supply of slaves. As these divisions grow and write off more and more slaves each week, replenishing them from the market will begin to impact the market significantly.");
+	App.UI.DOM.appendNewElement("h3", f, "部门");
+	App.UI.DOM.appendNewElement("p", f, "公司由多个部门组成。创办公司时，你需要选择一个部门作为起点；当规模足够大后，你就能扩展到有链接的部门。部门共有三大类：获取、改造和利用。第一类包括合法与非法的奴役，它们会将新奴隶输入你的公司或整个市场。当奴隶价格高时，投资这类部门是不错的起点。请注意，每获取并售出一名奴隶，都会减少市场上对奴隶的需求。起初影响不大，但当规模足够大时，就会对市场产生显著影响。");
+	App.UI.DOM.appendNewElement("p", f, "第二类包括奴隶驯服、奴隶身体改造和奴隶训练。这些部门会从你的获取部门或奴隶市场接收可提升的奴隶并加以改善。奴隶可以经历驯服、身体改造再到训练，最终成为极具价值的奴隶。如果奴隶市场供需平衡，或者你在寻找安全的初始投资，这些部门是不错的选择。它们对市场的影响是中性的：购买奴隶会减少供给，但将其卖回市场会等量减少需求。");
+	App.UI.DOM.appendNewElement("p", f, "最后一类包括娱乐厅、杂役服务、泌乳和陪侍部门。这些部门需要特定素质的奴隶，然后让她们在各自领域工作。这些部门运营时会淘汰一些奴隶，并用新奴隶替换；你可以通过获取或改造部门，或从市场提供这些奴隶。每当奴隶价格较低时，这些部门的利润率更高，因此当奴隶价格低时，它们是很好的首个部门。请注意，每从市场购买一名奴隶，都会减少奴隶供给。随着这些部门成长，每周淘汰的奴隶越来越多，从市场补充奴隶将开始对市场产生显著影响。");
 
-	App.UI.DOM.appendNewElement("h3", f, "Management");
+	App.UI.DOM.appendNewElement("h3", f, "管理");
 	App.UI.DOM.appendNewElement("p", f, "你的第一个部门将自动买入并/or sell slaves in order to do business and make money. It is up to you to decide when to expand the division's capacity, but investing aggressively early will pay off in the long run. Once your corporation has gotten a little time to grow its value (奴隶价值、分部价值、手头现金和预留分红的总和) the end of week report will prompt you that a new division can be added. This requires a significant cash investment so you may have to save up a little. Adding divisions comes with efficiency benefits, but also adds overhead costs. Adding a second division will hardly slow you down, but as you grow these costs grow ever larger; 取决于分部的数量，也取决于它们的规模。");
-	App.UI.DOM.appendNewElement("p", f, "Any new division will have at least one direct link to your current divisions, meaning it can either use slaves from a division or provide them to another division. New divisions are not automatically set to buy and/or sell slaves from the market. It is expected you either manually move slaves between divisions or sets up automatic links between them using several rules.");
-	App.UI.DOM.appendNewElement("p", f, "You have the ability to reduce the size of your divisions or dissolve them entirely. While this only recoups 80% of the investment it may sometimes be prudent to do so, i.e. in case market conditions have become unfavorable for the division and/or overhead costs are becoming oppressively high. Also note that divisions become less efficient the larger they get (even without considering overhead), eventually growing it further will hurt your profit, not improve it. You will want to cut your losses early or otherwise suffer the consequences.");
-	App.UI.DOM.appendNewElement("p", f, "In order to personally benefit monetarily from your corporation you will have to decide how much of its profit will be set aside to be paid out as dividends. Setting low or no dividends allows for rapid development, while siphoning a lot of profits away from the corporation will slow it down significantly. Please note that the corporation does not pay out every week but only every quarter (13 weeks).");
+	App.UI.DOM.appendNewElement("p", f, "任何新部门都会与现有部门至少有一条直接链接，这意味着它可以使用某个部门的奴隶，或向另一个部门提供奴隶。新部门不会自动设置为从市场购买和/或出售奴隶。你需要手动在部门之间转移奴隶，或使用若干规则在部门间建立自动链接。");
+	App.UI.DOM.appendNewElement("p", f, "你可以缩小部门规模或将其完全解散。虽然这只能收回80%的投资，但有时这样做是明智的，例如当市场状况对该部门不利，和/或管理费用变得过高时。还要注意，部门越大效率越低（即使不考虑管理费用），最终继续扩大规模会损害利润，而不是提高利润。你最好及早止损，否则将承受后果。");
+	App.UI.DOM.appendNewElement("p", f, "为了从公司中个人获得金钱利益，你必须决定将多少利润留作股息发放。设置低股息或不设股息可以快速发展，而抽走大量利润会显著拖慢公司发展。请注意，公司不是每周发放股息，而是每季度（13周）发放一次。");
 
-	App.UI.DOM.appendNewElement("h3", f, "Slave Sales");
+	App.UI.DOM.appendNewElement("h3", f, "奴隶销售");
 	App.UI.DOM.appendNewElement("p", f, "Once a corporation is created, it will get its own establishment in the slave market. As the corporation's value increase, it can be given direction about what kind of slaves it should train and how it should train them, which will affect the slaves seen in the corporate catalog. As with divisions; the higher your corporation'的价值越高，允许你选择的专精就越多。你的公司's divisions determine which specialization options are available. Each division has a unique specialization associated with it while many others are slightly more general and linked to either acquisition or modification. All kinds of restrictions may apply depending on Future Society choices and the size of your divisions. Several specializations can be enhanced beyond the first choice, but again you may need to satisfy certain conditions first.");
 	r = [];
 	r.push("If the corporation'的奴隶具有使其对生态建筑特别有吸引力的特质's 市民，公司将获得更高的利润，并且");
-	r.push(App.Encyclopedia.link("future society", "Future Societies"));
-	r.push("creating the demand will progress more rapidly due to the supply of appealing slaves. All arcologies present in the Free City will interact with the corporation this way, making shares in a corporation which supplies girls that appeal to the whole city extremely lucrative.");
+	r.push(App.Encyclopedia.link("未来社会", "未来社会"));
+	r.push("创造需求的进程会因有吸引力的奴隶供应而更加迅速。自由城中的所有生态建筑都会以这种方式与公司互动，这使得为全城提供受青睐女孩的公司股份极其有利可图。");
 	App.Events.addParagraph(f, r);
 
 	return f;
 }, "beingInCharge");
 
-App.Encyclopedia.addArticle("Sexual Energy", function() {
+App.Encyclopedia.addArticle("性能量", function() {
 	const f = new DocumentFragment();
 	let r;
 
-	App.UI.DOM.appendNewElement("p", f, `Though you're (naturally) a virile, oversexed oligarch, even your reserves of sexual energy are not infinite. They're impressive, but not infinite. Since one turn represents one week, the game does not allow you direct control over every sexual interaction between you character and your slaves. Put another way, the game assumes there's an impressive amount of off-screen sex going on between the you and your chattel.`);
+	App.UI.DOM.appendNewElement("p", f, `尽管你（自然地）是一位精力旺盛、性欲过剩的寡头，但你的性能力储备也不是无限的。它们很可观，但并非无限。由于一回合代表一周，游戏不允许你直接控制你角色与奴隶之间的每一次性互动。换句话说，游戏假定你与你的奴隶之间发生了大量画面外的性行为。`);
 
 	r = [];
-	r.push(`Your sexual energy can have gameplay effects. Though of course all slaves are at the owner's sexual beck and call, some assignments and training methods involve close sexual attention by yourself. If a large number of slaves are subject to this, your attention will be somewhat diluted, and the effects on each slave will be reduced. Slaves assigned to be <em>fucktoys</em> and serve in the <em>master suite</em> count towards a hidden estimation of your sexual foci. With two or fewer such slaves, the your sexual attention on these slaves will be intense and have intense effects. With five or more, the you may have some difficulty in using every slave every day, diluting the mental effects of being one's personal sex toy.`);
+	r.push(`你的性精力会产生游戏效果。当然，所有奴隶都随时听候主人的性要求，但某些岗位和训练方法需要你本人的密切性关注。如果有大量奴隶受此影响，你的注意力会被一定程度地分散，对每名奴隶的效果都会减弱。被分配为<em>性玩具</em>并在<em>主卧套房</em>中服务的奴隶，会计入对你性关注焦点的隐藏估算。此类奴隶为两名或更少时，你对这些奴隶的性关注会非常强烈，效果也很强烈。达到五名或更多时，你可能难以每天都使用每一名奴隶，从而削弱了作为某人专属性玩具的心理效果。`);
 	App.Events.addParagraph(f, r);
 
-	App.UI.DOM.appendNewElement("p", f, `It is possible to raise these limits by focusing on sexual decadence for the week. By paying less attention to business and not using sexual training on specific slaves, you will have more energy to spare and can offer intense sexual attention to three slaves or give sexual attention to up to seven slaves without dilution.`);
+	App.UI.DOM.appendNewElement("p", f, `你可以通过本周专注于性享乐来提高这些限制。减少对生意的关注，并且不对特定奴隶进行性训练，你就能腾出更多精力，可以向三名奴隶提供强烈的性关注，或向最多七名奴隶提供性关注而不被稀释。`);
 
 	App.UI.DOM.appendNewElement("p", f, `还有其他几种提升你性精力的方法。`);
 
 	return f;
 }, "beingInCharge");
 
-App.Encyclopedia.addArticle("PC Skills", function() {
+App.Encyclopedia.addArticle("电脑技能", function() {
 	const f = new DocumentFragment();
 	let r;
 
 	r = [];
 	r.push(App.Encyclopedia.topic("Trading"));
-	r.push("signifies how efficient you are at making exchanges. Provides more passive income the higher it is. Can be increased through acquiring slaves.");
+	r.push("表示你进行交换的效率。数值越高，提供的被动收入越多。可通过获取奴隶来提升。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
 	r.push(App.Encyclopedia.topic("Warfare"));
-	r.push("is an indication your combat prowess. Cuts cost of housing mercs in half. Can be increased through use in relevant situations.");
+	r.push("表示你的战斗能力。使雇佣兵的安置成本减半。可在相关情境中使用来提升。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
 	r.push(App.Encyclopedia.topic("Hacking"));
-	r.push("is an indication of your effectiveness at manipulating computer systems. Higher levels make technological upgrades");
+	r.push("表示你操控计算机系统的效率。等级越高，使技术升级");
 	r.push(App.Encyclopedia.link("cheaper", "Money", "cash"));
 	r.push("or free, provides a boost situations where fame is measured digitally. Can be increased through choosing to <span class='encyclopedia interaction'>将你的入侵服务卖给出价最高者</span> 一旦在具备以下条件后该选项可用 <em>some</em> 技能并购买技术升级。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
 	r.push(App.Encyclopedia.topic("Slaving"));
-	r.push("improves your effectiveness as a slave driver. At max level it allows you to more easily spot");
+	r.push("提升你作为奴隶监工的能力。满级时，它能让你更容易发现");
 	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("gingering", "Gingering"), "."));
 	r.push("可以通过履行奴隶监工的职责来提升。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
 	r.push(App.Encyclopedia.topic("Engineering"));
-	r.push("is a sign of how effective you are building and maintenance. Mastering the skill reduces the cost of <span class='cash'>arcology upgrades and expansions.</span> Can be increased through purchasing arcology upgrades or expanding facility capacity. If the");
-	r.push(App.Encyclopedia.link("Security Expansion"));
+	r.push("体现你在建造与维护方面的效率。掌握该技能可降低<span class='cash'>生态建筑升级与扩建的成本。</span> 可通过购买生态建筑升级或扩大设施容量来提升。如果");
+	r.push(App.Encyclopedia.link("安全扩展"));
 	r.push("模组已启用，修复你的生态建筑也会提升该技能。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
 	r.push(App.Encyclopedia.topic("Medicine"));
-	r.push("shows how effective you are treating wounds. Max level reduces a slave's health and");
-	r.push(App.Encyclopedia.link("trust", "Trust", "trust careful"));
-	r.push("loss during surgery.");
+	r.push("体现你处理伤口的效率。满级会降低奴隶的健康和");
+	r.push(App.Encyclopedia.link("trust", "Trust", "信任 谨慎"));
+	r.push("手术中的损失。");
 	App.Events.addParagraph(f, r);
 
 	r = [];
 	r.push("除了上述提升技能的方法之外 (if any), 它们都可以通过留用一名训练师来学习");
 	if (V.SF.Toggle && V.SF.Active >= 1) {
-		r.push("or by talking to/learning from The Colonel");
+		r.push("或通过与上校交谈/向其学习");
 	}
 	r.push(r.pop() + ".");
 	App.Events.addParagraph(f, r);
@@ -297,25 +297,25 @@ App.Encyclopedia.addArticle("PC Skills", function() {
 	return f;
 }, "beingInCharge");
 
-App.Encyclopedia.addArticle("Drug grades and you", function() {
+App.Encyclopedia.addArticle("毒品等级与你", function() {
 	const f = new DocumentFragment();
 	App.Events.addNode(f, ["为公民生产的消费级药物与专供奴隶使用的奴隶级药物之间存在三项重要区别:"], "div");
-	App.Events.addNode(f, [App.UI.DOM.makeElement("span", "Health:", ["strong"]), `Consumer drugs generally lack the side-effects associated with long term slave-grade drug use. It is also far more difficult to accidentally ruin your body with their use.`], "div");
-	App.Events.addNode(f, [App.UI.DOM.makeElement("span", "Strength:", ["strong"]), `Overall, consumer drugs are weaker by comparison as a trade off for the improved health benefits. This does not mean they are necessarily worse, however; 它们见效更慢，但更稳定，并且能在奴隶级注射剂已不再合理的时候继续发挥其益处。`], "div");
-	App.Events.addNode(f, [App.UI.DOM.makeElement("span", "Price:", ["strong"]), `由于大部分生产集中在廉价的奴隶级药物上，消费级药物价格高昂，通常需要医生开具处方。`], "div");
+	App.Events.addNode(f, [App.UI.DOM.makeElement("span", "健康：", ["strong"]), `消费级药物通常没有长期使用奴隶级药物所带来的副作用。使用它们也更难意外毁掉你的身体。`], "div");
+	App.Events.addNode(f, [App.UI.DOM.makeElement("span", "力量：", ["strong"]), `总体而言，消费类药物在与改善健康益处的权衡下显得较弱。这并不意味着它们必然更差；它们见效更慢，但更稳定，并且能在奴隶级注射剂已不再合理的时候继续发挥其益处。`], "div");
+	App.Events.addNode(f, [App.UI.DOM.makeElement("span", "价格：", ["strong"]), `由于大部分生产集中在廉价的奴隶级药物上，消费级药物价格高昂，通常需要医生开具处方。`], "div");
 	return f;
 }, "beingInCharge");
 
 App.Encyclopedia.addCategory("beingInCharge", function() {
 	const links = [];
-	links.push(App.Encyclopedia.link("Arcologies and Reputation"));
-	links.push(App.Encyclopedia.link("Random Events"));
-	links.push(App.Encyclopedia.link("Costs Summary"));
-	links.push(App.Encyclopedia.link("Rules Assistant"));
-	links.push(App.Encyclopedia.link("RA Condition Editor"));
-	links.push(App.Encyclopedia.link("The Corporation"));
-	links.push(App.Encyclopedia.link("Sexual Energy"));
-	links.push(App.Encyclopedia.link("PC Skills"));
-	links.push(App.Encyclopedia.link("Drug grades and you"));
+	links.push(App.Encyclopedia.link("生态穹顶与声望"));
+	links.push(App.Encyclopedia.link("随机事件"));
+	links.push(App.Encyclopedia.link("费用摘要"));
+	links.push(App.Encyclopedia.link("规则助手"));
+	links.push(App.Encyclopedia.link("RA状况编辑器"));
+	links.push(App.Encyclopedia.link("公司"));
+	links.push(App.Encyclopedia.link("性能量"));
+	links.push(App.Encyclopedia.link("电脑技能"));
+	links.push(App.Encyclopedia.link("毒品等级与你"));
 	return App.UI.DOM.generateLinksStrip(links);
 });

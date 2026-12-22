@@ -26,7 +26,7 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 		// make sure the slave has a genepool entry (everyone should)
 		const gp = getGenePoolRecord(slave);
 		if (!gp) {
-			console.error(`Slave with ID ${slave.ID} 缺少其基因库条目。`);
+			console.error(`ID 为 ${slave.ID} 的奴隶缺少其基因库条目。`);
 			slave.canRecruit = 0;
 			return false;
 		}
@@ -113,16 +113,16 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 	_getBackgroundDescription(slave, background) {
 		const {His, he, his} = getPronouns(slave);
 		const backgroundDescriptions = {
-			"prostitute": `${he} was used as a prostitute by ${his} previous owner`,
-			"shemale prostitute": `${he} 曾被……用作人妖妓女 ${his} previous owner`,
-			"bed MILF": `${he} was used as a bed slave by ${his} MILF-loving owner`,
-			"gelded servant": `${he} 被阉割并用作家仆`,
-			"sex toy": `${he} 曾被……当作私人性玩具豢养 ${his} previous owner`,
-			"flat toy": `${he} 被一个喜欢平胸的主人当作床奴养着`,
-			"bimbo toy": `${he} 被……当作私人玩物养着 ${his} bimbo-loving owner`,
+			"prostitute": `${he}曾被${his}的前任主人当作妓女使用`,
+			"跨性别妓女": `${he} 曾被……用作人妖妓女 ${his} 前任主人`,
+			"床边 MILF": `${he}曾被${his}的熟女控主人当作床奴使用`,
+			"被阉割的仆人": `${he} 被阉割并用作家仆`,
+			"性玩具": `${he} 曾被……当作私人性玩具豢养 ${his} previous owner`,
+			"平胸玩具": `${he} 被一个喜欢平胸的主人当作床奴养着`,
+			"傻瓜玩具": `${he} 被……当作私人玩物养着 ${his} bimbo-loving owner`,
 		};
 		if (backgroundDescriptions[background]) {
-			return `${His} listing states that ${backgroundDescriptions[background]}.`;
+			return `${His} 的列表指出 ${backgroundDescriptions[background]}。`;
 		}
 		return ``; // twin, for example, has no specific background
 	}
@@ -139,17 +139,17 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 		if (relative === "daughter") {
 			pushWeight("prostitute");
 		} else if (relative === "son") {
-			pushWeight("shemale prostitute");
+			pushWeight("跨性别妓女");
 		} else if (relative === "mother") {
-			pushWeight("bed MILF");
+			pushWeight("床边 MILF");
 		} else if (relative === "father") {
-			pushWeight("gelded servant");
-		} else if (relative === "older sister" || relative === "older brother") {
-			pushWeight("sex toy");
+			pushWeight("被阉割的仆人");
+		} else if (relative === "Big Sis" || relative === "older brother") {
+			pushWeight("性玩具");
 		} else if (relative === "younger sister") {
-			pushWeight("flat toy");
-		} else if (relative === "younger brother") {
-			pushWeight("bimbo toy");
+			pushWeight("平胸玩具");
+		} else if (relative === "younger sibling") {
+			pushWeight("傻瓜玩具");
 		} else if (relative === "twin") {
 			pushWeight("twin");
 		}
@@ -195,7 +195,7 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 			t.push(App.UI.DOM.slaveDescriptionDialog(eventSlave));
 			t.push(`请求与你面谈。${He} 是个忠诚的奴隶，你同意了，看到 ${his} 脸上困扰的表情时你很庆幸自己答应了。${He} 解释道`);
 			if (!canTalk(eventSlave)) {
-				t.push("with desperate gestures");
+				t.push("用绝望的手势");
 			}
 			t.push(`that`);
 			switch (that.params.relative) {
@@ -240,19 +240,19 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 			} else if (eventSlave.fetish === "sadist") {
 				t.push(Spoken(eventSlave, `伤害你的其他奴隶`));
 			} else if (eventSlave.fetish === "pregnancy" && newSlave.genes !== "XY") {
-				t.push(Spoken(eventSlave, `being pregnant`));
+				t.push(Spoken(eventSlave, `怀孕`));
 			} else if (eventSlave.fetish === "masochist") {
-				t.push(Spoken(eventSlave, `being beaten`));
+				t.push(Spoken(eventSlave, `被殴打`));
 			} else if (eventSlave.fetish === "dom") {
-				t.push(Spoken(eventSlave, `fucking 你的其他奴隶`));
+				t.push(Spoken(eventSlave, ` fucking 你的其他奴隶`));
 			} else if (eventSlave.energy > 95) {
-				t.push(Spoken(eventSlave, `做一个好 nympho 小荡妇`));
+				t.push(Spoken(eventSlave, `做一个好小荡妇`));
 			} else if (eventSlave.addict > 2) {
 				t.push(Spoken(eventSlave, `成为一名吸毒妓女`));
 			} else if (eventSlave.counter.birthsTotal > 3 && newSlave.genes !== "XY") {
-				t.push(Spoken(eventSlave, `bearing children`));
+				t.push(Spoken(eventSlave, `生育子女`));
 			} else if (eventSlave.bellyPreg >= 50 && eventSlave.pregKnown === 1 && newSlave.genes !== "XY") {
-				t.push(Spoken(eventSlave, `swelling with life`));
+				t.push(Spoken(eventSlave, `充满生命`));
 			} else if (eventSlave.anus > 2) {
 				t.push(Spoken(eventSlave, `让${his2}的屁股被撑开`));
 			} else if (eventSlave.boobsImplant > 500) {
@@ -262,7 +262,7 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 			} else {
 				t.push(Spoken(eventSlave, `你阴道的味道`));
 			}
-			t.push(Spoken(eventSlave, `as much as I do.`));
+			t.push(Spoken(eventSlave, `和我一样。`));
 
 			if (eventSlave.fetish === "cumslut") {
 				t.push(Spoken(eventSlave, `我们可以在同一时间吹你，${Master}！然后一起分享精液！"`));
@@ -303,7 +303,7 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 			App.Events.addParagraph(frag, t);
 
 			App.Events.addResponses(frag, [
-				new App.Events.Result(`Buy ${him2}`, buySlave),
+				new App.Events.Result(`购买 ${him2}`, buySlave),
 			]);
 			return frag;
 		}
@@ -364,7 +364,7 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 				slave.stampTat = 0;
 				slave.vaginaTat = 0;
 				if (slave.nipples === "fuckable") {
-					slave.nipples = either("cute", "inverted", "partially inverted", "puffy");
+					slave.nipples = either("cute", "inverted", "部分内陷", "puffy");
 				}
 			}
 
@@ -557,12 +557,12 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 
 				const backgroundDispatch = {
 					"prostitute": applyProstitute,
-					"shemale prostitute": applyShemaleWhore,
-					"bed MILF": applyBedMILF,
-					"gelded servant": applyGeldedServant,
-					"sex toy": applySexToy,
-					"flat toy": applyFlatToy,
-					"bimbo toy": applyBimboToy,
+					"跨性别妓女": applyShemaleWhore,
+					"床边 MILF": applyBedMILF,
+					"被阉割的仆人": applyGeldedServant,
+					"性玩具": applySexToy,
+					"平胸玩具": applyFlatToy,
+					"傻瓜玩具": applyBimboToy,
 					"twin": applyTwin
 				};
 				backgroundDispatch[that.params.background]();
@@ -593,7 +593,7 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 					ageSlave(slave);
 				}
 
-				// copy updated birthweek (really "weeks until birthday") too, so birthdays and twins work right
+				// copy updated birthweek (really "距离生日还有几周") too, so birthdays and twins work right
 				slave.birthWeek = eventSlave.birthWeek;
 			}
 
@@ -661,10 +661,10 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 					}
 					break;
 				}
-				case "older sister":
-				case "younger sister":
-				case "older brother":
-				case "younger brother":
+				case "sister":
+				case "sister":
+				case "brother":
+				case "brother":
 				case "twin": { // siblings
 					if (eventSlave.father === SID.GENERIC && eventSlave.mother === SID.GENERIC) {
 						setMissingParents(eventSlave);
@@ -705,7 +705,7 @@ App.Events.RERelativeRecruiter = class RERelativeRecruiter extends App.Events.Ba
 			const {he: he2} = getPronouns(newSlave);
 
 			let elements = [];
-			elements.push(`你迅速利落地办完了法律手续和生物特征扫描。 ${newSlave.slaveName} arrives shortly. The two slaves remember each other only dimly — they parted a long time ago — but they embrace. The devoted ${SlaveTitle(eventSlave)} explains the situation and encourages ${his} ${that.params.relative} to be a good slave to you. ${newSlave.slaveName} 看起来有些害怕，但显然意识到 ${he2}'s lucky to be here.`);
+			elements.push(`你迅速利落地办完了法律手续和生物特征扫描。 ${newSlave.slaveName} 不久后到达。这两个奴隶只模糊地记得彼此——他们分开已经很久了——但他们拥抱了。忠诚的 ${SlaveTitle(eventSlave)} 解释了情况，并鼓励 ${his} ${that.params.relative} 做一个好奴隶。${newSlave.slaveName} 看起来有些害怕，但显然意识到 ${he2} 很幸运能在这里。`);
 
 			elements.push(App.UI.newSlaveIntro(newSlave, eventSlave));
 

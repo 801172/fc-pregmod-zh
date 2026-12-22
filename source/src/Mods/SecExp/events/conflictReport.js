@@ -38,15 +38,15 @@ App.Events.conflictReport = function() {
 		}
 		App.UI.DOM.appendNewElement("h1", node, `${result === 2 || result === -2 ? 'Partial ' : ''}${result > 0 ? 'Victory' : 'Defeat'}!`, ["strong"]);
 	} else if (result === -1) {
-		App.UI.DOM.appendNewElement("h1", node, `We surrendered`, ["strong"]);
+		App.UI.DOM.appendNewElement("h1", node, `我们投降了`, ["strong"]);
 	} else if (result === 0 || result === 1) { // Battles only
 		App.UI.DOM.makeElement("h1", `${result > 0 ? 'Successful' : 'Failed'} 贿赂！`, ["strong"]);
 	}
 	App.UI.DOM.appendNewElement("hr", node);
 
-	r.push(`Today, ${asDateString(V.week, random(0, 7))}, our arcology was`);
+	r.push(`今天，${asDateString(V.week, random(0, 7))}，我们的弧形建筑群被`);
 	if (inBattle) {
-		r.push(`attacked by`);
+		r.push(`攻击`);
 		if (V.SecExp.war.attacker.type === "raiders") {
 			r.push(`一群野蛮的掠夺者，`);
 		} else if (V.SecExp.war.attacker.type === "free city") {
@@ -69,7 +69,7 @@ App.Events.conflictReport = function() {
 	if (![-1, 0, 1].includes(result)) {
 		r.push(`我们的防御部队，共有${num(App.Mods.SecExp.battle.troopCount())}人，`);
 		if (inBattle) {
-			r.push(`clashed with them`);
+			r.push(`与他们交战`);
 			if (V.SecExp.war.terrain === "urban") {
 				r.push(`在生态建筑周围旧世界城市的街道上，`);
 			} else if (V.SecExp.war.terrain === "rural") {
@@ -86,7 +86,7 @@ App.Events.conflictReport = function() {
 				r.push(`在自由城领地外的荒原上，`);
 			} else if (V.SecExp.war.terrain === "international waters") {
 				r.push(`在自由城周围的水域中，`);
-			} else if (["a sunken ship", "an underwater cave"].includes(V.SecExp.war.terrain)) {
+			} else if (["一艘沉船", "一个水下洞穴"].includes(V.SecExp.war.terrain)) {
 				r.push(`在自由城附近的<strong>${V.SecExp.war.terrain}</strong>`);
 			}
 		} else {
@@ -132,7 +132,7 @@ App.Events.conflictReport = function() {
 					} else if (V.SecExp.war.attacker.type === "free city") {
 						r.push(`奴隶贩子试图削弱你的生态建筑${end}`);
 					} else if (V.SecExp.war.attacker.type === "freedom fighters") {
-						r.push(`fighters attack${end}`);
+						r.push(`战斗机攻击${end}`);
 					} else if (V.SecExp.war.attacker.type === "old world") {
 						r.push(`旧世界的士兵${end}`);
 					}
@@ -147,7 +147,7 @@ App.Events.conflictReport = function() {
 					} else if (V.SecExp.war.attacker.type === "free city") {
 						r.push(`自由城市雇佣兵${end}`);
 					} else if (V.SecExp.war.attacker.type === "freedom fighters") {
-						r.push(`freedom fighters${end}`);
+						r.push(`自由战士${end}`);
 					} else if (V.SecExp.war.attacker.type === "old world") {
 						r.push(`旧世界士兵${end}`);
 					}
@@ -219,22 +219,22 @@ App.Events.conflictReport = function() {
 			} else if (V.SecExp.war.attacker.type === "free city") {
 				r.push(`mercenaries`);
 			} else if (V.SecExp.war.attacker.type === "freedom fighters") {
-				r.push(`freedom fighters`);
+				r.push(`自由斗士`);
 			} else if (V.SecExp.war.attacker.type === "old world") {
-				r.push(`old world soldiers`);
+				r.push(`旧世界士兵`);
 			}
-			r.addToLast(`, though not without difficulty.`);
+			r.addToLast(`，尽管并非没有困难。`);
 		} else if (result === -2) {
 			r.push(`战斗漫长而艰难。我们的士兵最终不得不屈服于`);
 			if (inBattle) {
 				if (V.SecExp.war.attacker.type === "raiders") {
-					r.push(`horde of raiders`);
+					r.push(`掠夺者群`);
 				} else if (V.SecExp.war.attacker.type === "free city") {
 					r.push(`slavers`);
 				} else if (V.SecExp.war.attacker.type === "freedom fighters") {
-					r.push(`freedom fighters`);
+					r.push(`自由斗士`);
 				} else if (V.SecExp.war.attacker.type === "old world") {
-					r.push(`old world soldiers`);
+					r.push(`旧世界士兵`);
 				}
 			} else {
 				r.push(`rebels`);
@@ -249,7 +249,7 @@ App.Events.conflictReport = function() {
 
 		// Effects
 		if (result === 3 || result === 2) {
-			r.push(` 多亏你的胜利，你的 `, App.UI.DOM.makeElement("span", `reputation`, ["green"]), ` and `, App.UI.DOM.makeElement("span", `authority`, ["darkviolet"]), `${result === 2 ? 'slightly' : ''} increased.`);
+			r.push(` 多亏你的胜利，你的 `, App.UI.DOM.makeElement("span", `声望`, ["green"]), ` and `, App.UI.DOM.makeElement("span", `权威`, ["darkviolet"]), `${result === 2 ? 'slightly' : ''} increased.`);
 			if (inRebellion) {
 				App.UI.DOM.appendNewElement("div", node, `许多反抗的 ${slaveRebellion ? 'slaves' : 'citizens'} 被 ${slaveRebellion ? 're' : ''}捕获并受到惩罚${slaveRebellion ? '' : ', many others enslaved'}。`);
 				App.UI.DOM.appendNewElement("div", node, `煽动者在持续近三天的公开审判中被逐一处决。`);
@@ -261,15 +261,15 @@ App.Events.conflictReport = function() {
 					captives = (V.SecExp.war.attacker.troops - V.SecExp.war.attacker.losses) * 0.1 * random(1, 3);
 					r.push("你还成功俘获了");
 					if (V.SecExp.war.attacker.troops - V.SecExp.war.attacker.losses <= 50) {
-						r.push(`a small amount`);
+						r.push(`少量`);
 					} else if (V.SecExp.war.attacker.troops - V.SecExp.war.attacker.losses <= 100) {
-						r.push(`an healthy group`);
+						r.push(`健康的群体`);
 					} else if (V.SecExp.war.attacker.troops - V.SecExp.war.attacker.losses <= 150) {
-						r.push(`a big group`);
+						r.push(`一大群`);
 					} else if (V.SecExp.war.attacker.troops - V.SecExp.war.attacker.losses <= 200) {
-						r.push(`a huge group`);
+						r.push(`巨大的群体`);
 					} else if (V.SecExp.war.attacker.troops - V.SecExp.war.attacker.losses > 200) {
-						r.push(`a great amount`);
+						r.push(`大量`);
 					}
 					r.push(`袭击者的，以及他们的一些装备，`);
 				} else {
@@ -336,7 +336,7 @@ App.Events.conflictReport = function() {
 				V.maximumRep += (result === 3 ? 1000 : 500);
 			}
 		} else if (result === -3 || result === -2) {
-			r.push(`由于你的失败，你的`, App.UI.DOM.makeElement("span", `reputation`, ["red"]), `and`, App.UI.DOM.makeElement("span", `authority`, ["red"]), `decreased.`);
+			r.push(`由于你的失败，你的`, App.UI.DOM.makeElement("span", `声望`, ["red"]), `and`, App.UI.DOM.makeElement("span", `权威`, ["red"]), `decreased.`);
 			if (inRebellion) {
 				if (slaveRebellion) {
 					r.push(`战斗结束后，大多数造反的奴隶成功逃脱，而另一些则在生态建筑里逗留数日，洗劫并追猎他们从前的主人。这座生态建筑将在很长时间里留下这一天的伤疤。`);
@@ -954,7 +954,7 @@ App.Events.conflictReport = function() {
 								V.SecExp.units[type].dead += Math.trunc(loss - med);
 							}
 							if (unit.training < 100 && random(1, 100) > 60) {
-								r.push(`Experience has increased.`);
+								r.push(`经验已增加。`);
 								unit.training += random(5, 15) + (isMajorBattle ? 1 : 0) * random(5, 15);
 							}
 						} else if (type === "bots" && loss > 0) {
@@ -1047,8 +1047,8 @@ App.Events.conflictReport = function() {
 
 				App.Events.addResponses(node, [
 					new App.Events.Result(`立即全部出售`, sell, `它们价值 ${cashFormat(totalPrice)}`),
-					new App.Events.Result(`Keep them as slaves`, keep, `${capFirstChar(numberWithPluralOne(captives - candidates.length, "menial"))}和${numberWithPluralOne(candidates.length, "sex slave")}`),
-					new App.Events.Result(`当场处决他们`, execute, `Improves your authority`),
+					new App.Events.Result(`把他们留作奴隶`, keep, `${capFirstChar(numberWithPluralOne(captives - candidates.length, "menial"))}和${numberWithPluralOne(candidates.length, "sex slave")}`),
+					new App.Events.Result(`当场处决他们`, execute, `提升你的权威`),
 				]);
 			}
 		}
@@ -1217,7 +1217,7 @@ const casualtiesReport = function(type, loss, squad=null) {
 	} else {
 		r.push(`Catastrophic`);
 	}
-	r.push(`casualties suffered.`);
+	r.push(`遭受的伤亡。`);
 	if (Array.from(App.Mods.SecExp.unit.list().keys()).includes(type)) {
 		if (squad.troops <= 0) {
 			squad.active = 0;
@@ -1372,7 +1372,7 @@ const rebellingUnitsFate = function(unit, averageLosses) {
 		for (const u of V.SecExp.units[unit].squads.filter(s => s.active === 1)) {
 			u.loyalty = Math.clamp(u.loyalty - random(10, 40), 0, 100);
 		}
-		return `Units dissolved.`;
+		return `单位解散。`;
 	};
 	const Purge = function() {
 		App.Mods.SecExp.unit.unitFree(unit).add(manpower * 0.5);
@@ -1410,7 +1410,7 @@ const rebellingUnitsFate = function(unit, averageLosses) {
 		} else { // rebellion win
 			App.Events.addResponses(node, [
 				new App.Events.Result(
-					`Dissolve the units`,
+					`解散这些单位`,
 					Dissolve,
 					`人力将被退还，但会对其他单位的忠诚度产生负面影响`
 				),
@@ -1420,7 +1420,7 @@ const rebellingUnitsFate = function(unit, averageLosses) {
 					`不会影响其他单位的忠诚度，但会返还一半的人力。`
 				),
 				new App.Events.Result(
-					`Execute them all`,
+					`把他们全部处决`,
 					Execute,
 					`会积极影响其他单位的忠诚度，但人力不会退还。`
 				),

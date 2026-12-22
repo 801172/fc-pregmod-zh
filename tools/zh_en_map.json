@@ -1,0 +1,7198 @@
+{
+"二者": [
+"hr_option"
+],
+"调整大小并填充": [
+"resize_mode"
+],
+"跪姿, 乳胶紧身衣, bdsm, 捆绑, 束缚, 全身, 被缚, 双臂被缚, 双腿被缚, 遮眼, 面具, 肛门开口, 阴部开口, 张嘴": [
+"positive"
+],
+"眼睛，乳房": [
+"negative"
+],
+"黑色裤子，白色衬衫": [
+"positive"
+],
+"被锁链束缚, 被锁链束缚的手腕, 脚踝镣铐, 手腕镣铐, 手铐, 双手并拢, 裸体,": [
+"positive"
+],
+"被锁链束缚, 被锁链束缚的手腕, 脚踝镣铐, 手腕镣铐, 手铐, 双手并拢, 裸体": [
+"positive"
+],
+"悬挂的手铐, 衣服, 牛仔裤, 内衣, 长裤, 短裤, 裙子, 内裤": [
+"negative"
+],
+"牛仔帽，白衬衫，系衬衫，牛仔裤": [
+"positive"
+],
+"赤裸，涂油，光泽肌肤": [
+"positive"
+],
+"托加袍，亚麻服装，金腰带，皮革凉鞋": [
+"positive"
+],
+"编织裹身上衣，彩色短斗篷，装饰腰带，流苏迷你裙，层叠手链，图案织物": [
+"positive"
+],
+"中国旗袍，胸部开叉，短裙": [
+"positive"
+],
+"白色和服，长袖，长裙，凉鞋，白袜": [
+"positive"
+],
+"胸部，肩膀": [
+"negative"
+],
+"赤裸，皮革，背心，束缚": [
+"positive"
+],
+"赤裸，绳艺，束缚，背心，大腿带": [
+"positive"
+],
+"乳胶紧身衣，长袖，手套，露乳，胸部镂空，亮面衣物": [
+"positive"
+],
+"连体衣，乳胶": [
+"positive"
+],
+"胸部开叉，胸部": [
+"negative"
+],
+"衣服，牛仔裤，裤子": [
+"negative"
+],
+"棉质丁字裤、棉质胸罩、棉质长袜、无罩杯胸罩": [
+"positive"
+],
+"猫咪内衣，猫内衣，可爱内衣": [
+"positive"
+],
+"孕妇裙，（短裙）": [
+"positive"
+],
+"胸部，胸部镂空，腹部镂空，长裙": [
+"negative"
+],
+"短上衣，打底裤": [
+"positive"
+],
+"魅魔服装、红色皮革束胸、红色皮革迷你裙、黑色恶魔角、黑色蕾丝长筒袜": [
+"positive"
+],
+"乳胶迷你连衣裙，乳胶修女头纱，长款乳胶手套，十字护符，乳胶长袜，光泽表面，光泽乳胶质感，反光材质": [
+"positive"
+],
+"长款粗麻连衣裙，长款粗麻袖，长款粗麻裙，米色修女头纱，绳腰带": [
+"positive"
+],
+"牛仔裤，裸露": [
+"negative"
+],
+"白色乳胶迷你连衣裙，白色乳胶修女头纱，长款乳胶手套，十字护符，金色腰带，乳胶长袜，透明衣物，光泽表面，光泽乳胶质感，反光材质": [
+"positive"
+],
+"比基尼盔甲，鳞片盔甲": [
+"positive"
+],
+"蓝色条纹内裤，裸露胸部，无上衣": [
+"positive"
+],
+"$彩色衣物，啦啦队服，短裙，露脐上衣，校徽": [
+"positive"
+],
+"(砰砰)": [
+"negative"
+],
+"see-through clothes, see-through cleavage, $彩色连体衣，渔网连体衣，开裆，渔网手套，渔网袜": [
+"positive"
+],
+"T恤、白衬衫、短热裤、短牛仔裤": [
+"positive"
+],
+"白色西装外套、白色半身裙、铅笔裙、超短裙、内裤、黑色内裤、深V领口": [
+"positive"
+],
+"黑色西装外套、黑色半身裙、中长裙、铅笔裙": [
+"positive"
+],
+"$color dress, $布料连衣裙、礼服长裙、长手套、长裙、抹胸": [
+"positive"
+],
+"透明蕾丝连衣裙、透明衣物、脚链、长裙、抹胸": [
+"positive"
+],
+"$color $布料连衣裙、挂脖连衣裙、奢华连衣裙、露背连衣裙、长裙": [
+"positive"
+],
+"$colorLatex 乳胶紧身衣、露肩、长袖": [
+"positive"
+],
+"裸露的围裙，白色的围裙，侧边露出乳房": [
+"positive"
+],
+"裸露的工装裤": [
+"positive"
+],
+"裸露的工装裤，法兰绒夹克": [
+"positive"
+],
+"赛博朋克、紧身连体衣、多功能腰带、护腕、装甲紧身衣、肩甲": [
+"positive"
+],
+"裸露双腿、裸露手臂、裸露肩膀、裸体": [
+"negative"
+],
+"护甲、胸甲、腿甲、臂甲、臀甲、肩甲、装甲手套、装甲靴、高领、多功能腰带": [
+"positive"
+],
+"罗马盔甲, 盔甲, 胸甲, 腿甲, 臂甲, 胯甲, 肩甲, 盔甲手套, 盔甲靴, 高领, 多功能腰带": [
+"positive"
+],
+"花花公子兔女郎，兔耳朵，发带，渔网袜": [
+"positive"
+],
+"花花公子兔女郎, 兔耳, 发带, 反穿兔女郎装, 露胸, 裆部敞开": [
+"positive"
+],
+"花花公子兔女郎、兔耳、发箍、反向兔女郎装、乳贴、高开叉髋部": [
+"positive"
+],
+"女仆围裙、女仆头饰、女仆、超短女仆装、白色内裤、胸口镂空": [
+"positive"
+],
+"女仆围裙、女仆头饰、女仆、方领、长裙、掀裙": [
+"positive"
+],
+"护士、护士帽、超短裙、白色乳胶连衣裙、内裤、胸口镂空": [
+"positive"
+],
+"护士，护士帽，医疗服，裤子": [
+"positive"
+],
+"德式女裙，蕾丝连衣裙，花卉图案，束腰": [
+"positive"
+],
+"中式连衣裙，长裙": [
+"positive"
+],
+"棕色麂皮皮短裤, 刺绣, 背带, 泡泡袖, 白色袖子, 方领": [
+"positive"
+],
+"biyelgee服饰，高领，中长裙，丝绸上绣满繁复花纹，宽装饰腰带，长袖配华丽袖口，精巧纹样，带珠饰与布料点缀的传统头饰": [
+"positive"
+],
+"hanbok, jeogori \\\\(clothes\\\\), 白色袖口，花卉刺绣，宽缎带，在前方整齐系好，白色布袜": [
+"positive"
+],
+"黑色罩袍，罩袍泳衣": [
+"positive"
+],
+"头巾，衬衫，短袖，长裙": [
+"positive"
+],
+"头巾，阿拜亚": [
+"positive"
+],
+"尼卡布，遮面，阿巴亚长袍，长裙，黑色连衣裙": [
+"positive"
+],
+"罩袍, 穆斯林服饰, 嘴部面罩, 长裙, 黑色连衣裙": [
+"positive"
+],
+"警服, 女警, 警帽, 夹克, 长裤, 多功能腰带, 枪套": [
+"positive"
+],
+"洛丽塔时尚, 中长裙, 黑色连衣裙, 荷叶边连衣裙, 荷叶边袖, 方领": [
+"positive"
+],
+"连体泳衣，高领": [
+"positive"
+],
+"BDSM，连体衣，马面具，面罩": [
+"positive"
+],
+"BDSM，连体衣，马面具，露出胸部": [
+"positive"
+],
+"有领衬衫、宽松的衣服、过大的衣服、内裤、不穿裤子": [
+"positive"
+],
+"有领衬衫、宽松的衣服、过大的衣服、不穿内裤、不穿裤子、下身赤裸、阴部": [
+"positive"
+],
+"牛仔裤，裤子，裙子，短裤": [
+"negative"
+],
+"毛衣、过大的衣服、下身赤裸、不穿内裤、不穿裤子": [
+"positive"
+],
+"T恤、过大的衣服、下身赤裸、不穿内裤、不穿裤子": [
+"positive"
+],
+"背心，无下装，无内裤，无裤子": [
+"positive"
+],
+"吊带背心，无下装，无内裤，无裤子": [
+"positive"
+],
+"牛仔裤、长裤、裙子、短裤、裸体": [
+"negative"
+],
+"T恤、（超大号衣服）、下半身赤裸、不穿内裤、不穿裤子": [
+"positive"
+],
+"文胸，无下装，(无内裤)，无裤子": [
+"positive"
+],
+"运动文胸，无下装，(无内裤)，无裤子": [
+"positive"
+],
+"条纹文胸，无下装，(无内裤)，无裤子": [
+"positive"
+],
+"胸贴，无下装，(无内裤)，无裤子": [
+"positive"
+],
+"吊带背心，丁字裤": [
+"positive"
+],
+"毛衣，oversized衣服，内裤": [
+"positive"
+],
+"背心，丁字裤": [
+"positive"
+],
+"t恤，丁字裤": [
+"positive"
+],
+"t恤，oversized衣服，男孩短裤": [
+"positive"
+],
+"牛仔裤，裤子，裙子": [
+"negative"
+],
+"t恤，运动内裤": [
+"positive"
+],
+"运动背心，运动内裤": [
+"positive"
+],
+"t恤，内裤": [
+"positive"
+],
+"条纹内裤，条纹背心": [
+"positive"
+],
+"丁字裤，无上衣": [
+"positive"
+],
+"缠腰布，无上衣": [
+"positive"
+],
+"男孩短裤，无上衣": [
+"positive"
+],
+"内裤，无上衣": [
+"positive"
+],
+"内裤，乳贴": [
+"positive"
+],
+"牛仔短裤，无上衣": [
+"positive"
+],
+"运动短裤，无上衣": [
+"positive"
+],
+"毛衣，牛仔短裤": [
+"positive"
+],
+"皮裤，吊带背心，露肩": [
+"positive"
+],
+"t恤，牛仔裤": [
+"positive"
+],
+"皮裤，乳贴，露脐": [
+"positive"
+],
+"皮裤，露脐": [
+"positive"
+],
+"牛仔裤，露脐": [
+"positive"
+],
+"军装，衬衫，领带，迷你裙": [
+"positive"
+],
+"苏联军装，军服，衬衫，领带，超短裙": [
+"positive"
+],
+"军装夹克，迷彩夹克，迷彩裤，背心": [
+"positive"
+],
+"山地人，红色军装夹克，黑色裤子": [
+"positive"
+],
+"牛仔裤，短裤": [
+"negative"
+],
+"面纱、腹链、后宫装、宽松衣物、透视衣物": [
+"positive"
+],
+"裸体、华丽戒指、宝石、腹链、胸间链、臂环、金色头带": [
+"positive"
+],
+"圣诞老人服装，圣诞老人连衣裙，中号连衣裙，毛皮镶边": [
+"positive"
+],
+"粉色管状上衣，粉色短裙，乳胶，（迷你短裙）": [
+"positive"
+],
+"(pink:1.1) 露脐上衣，粉色超短裙，内裤，紧身衣，露腰，肚脐": [
+"positive"
+],
+"长裙、分层布料、束身衣、露肩、长袖、分离式袖子": [
+"positive"
+],
+"校服，短裙，百褶裙，白色衬衫": [
+"positive"
+],
+"校服、超短裙、白色内裤、百褶裙、白色衬衫、系结衬衫": [
+"positive"
+],
+"校服，长百褶裙，长袖白色衬衫": [
+"positive"
+],
+"铅笔裙，迷你短裙，衬衫，衬衫塞进裤子里": [
+"positive"
+],
+"红蓝超人紧身衣，超人标志，红色披风，红色靴子，站立，双手叉腰": [
+"positive"
+],
+"露脐上衣，宽松开衫，皮质裤子": [
+"positive"
+],
+"渔网连裤袜，破损连裤袜，短款牛仔裙，露脐上衣，皮夹克": [
+"positive"
+],
+"刺绣束腰上衣，泡泡袖，花卉刺绣，喇叭状民族风短裙": [
+"positive"
+],
+"黑色皮质束腰，无袖，紧身皮质裤子，皮质护腕": [
+"positive"
+],
+"贴身高领毛衣，皮质迷你短裙": [
+"positive"
+],
+"深红色长袍，分离式袖子，长裙，骨质头饰，束腰，红宝石项链，蕾丝，祈祷": [
+"positive"
+],
+"刺绣上衣，束身衣，长花裙，花冠": [
+"positive"
+],
+"狂欢节服装，华丽羽毛头饰，镶宝石比基尼，闪耀胸衣，串珠丁字裤，羽毛背部装饰，亮片，装饰臂环，闪烁质感": [
+"positive"
+],
+"部落风服饰，珠饰挂脖上衣，装饰羽毛，羽毛头饰，皮革臂环，流苏迷你裙，皮革绑带，装饰图案，编织配饰，性感部落时尚": [
+"positive"
+],
+"编织草裙，编织草罩衫，花花环，装饰性臂环": [
+"positive"
+],
+"毛边皮革束身衣，金属点缀，金属护腕，迷你裙，毛皮大衣，编织发饰，战士的优雅，女武神": [
+"positive"
+],
+"$彩色衬裙巴洛克长裙，长裙，方领": [
+"positive"
+],
+"$彩色荷叶边鸡尾酒裙，中长连衣裙，露肩设计，收腰": [
+"positive"
+],
+"长裙，长裙摆，白色连衣裙，蕾丝花边，毛皮大衣，白色王冠": [
+"positive"
+],
+"裸露双腿，高腿，低腿": [
+"negative"
+],
+"魔法少女，水手服上衣，水手领，无袖，蝴蝶结，褶边裙，迷你裙": [
+"positive"
+],
+"短花连衣裙，宽檐太阳帽，凉鞋": [
+"positive"
+],
+"白色婚纱，长裙，荷叶边裙，头纱，手持玫瑰花束": [
+"positive"
+],
+"long skirt, (armored dress), 装甲束腰，金线刺绣，皇家斗篷，金属配饰，护肩，护腕": [
+"positive"
+],
+"黑色风衣，束腰，蕾丝长袜，蕾丝裙，超短裙": [
+"positive"
+],
+"$彩色荷叶边比基尼套装，荷叶边比基尼，荷叶边比基尼下装，荷叶边细节": [
+"positive"
+],
+"白色长袍，兜帽，长袖，长裙": [
+"positive"
+],
+"牛仔裤，裸露，私处，乳头": [
+"negative"
+],
+"军装，纳粹，党卫军，灰色": [
+"positive"
+],
+"裸露，私处，乳头": [
+"negative"
+],
+"白色长袍，三K党，兜帽，露腹，胸部，乳沟，私处镂空": [
+"positive"
+],
+"淫荡军装，纳粹，党卫军，灰色，乳头，乳沟，露腹，私处镂空，施虐女王": [
+"positive"
+],
+"破旧麻布袋上衣，脏衣服，破烂衣服，肮脏，破布，露出下体": [
+"positive"
+],
+"军装，邦联，灰色，白裤子，白衬衫，白帽子，白靴子": [
+"positive"
+],
+"魔法少女，水手服，水手领，无袖，蝴蝶结，荷叶边裙，迷你裙，胸口镂空，下体镂空": [
+"positive"
+],
+"无肩带管状上衣，露出肩膀": [
+"positive"
+],
+"金属链项圈，锁子甲抹胸，露肩，链式腰带，锁子甲裙": [
+"positive"
+],
+"(光泽肌肤，闪闪发光肌肤，身体精油:1.1)，无肩带泳装，露出肩膀": [
+"positive"
+],
+"旗袍，中式服装，开衩设计": [
+"positive"
+],
+"骑行短裤，背心上衣": [
+"positive"
+],
+"自行车、牛仔裤、裸体、阴部、乳头": [
+"negative"
+],
+"皮革肩带上衣，露出肩膀，皮革腰带，皮革肩带短裙": [
+"positive"
+],
+"牛仔裤，裤子，短裤": [
+"negative"
+],
+"编织管状上衣，绳子，绳子腰带，编织短裙": [
+"positive"
+],
+"无肩带泳装，露出肩膀": [
+"positive"
+],
+"牛仔裤，裤子": [
+"negative"
+],
+"无肩带Hello Kitty泳装，可见肩膀": [
+"positive"
+],
+"猫耳朵，牛仔裤": [
+"negative"
+],
+"宽大连衣裙，宽松连衣裙": [
+"positive"
+],
+"恶魔服装，红色皮革上衣，红色皮革迷你裙，黑色恶魔角": [
+"positive"
+],
+"(乳胶修女袍:1.1)，绳子，中等长度连衣裙": [
+"positive"
+],
+"(白色乳胶修女袍:1.1)，金色腰带，无袖，露肩，可见肩膀": [
+"positive"
+],
+"无肩带泳装": [
+"positive"
+],
+"链甲泳装": [
+"positive"
+],
+"无肩带蓝条纹泳装": [
+"positive"
+],
+"牛仔裤、裤子、束身衣": [
+"negative"
+],
+"礼服, 长裙, 奢华礼服, 乳沟, 奴隶绑带": [
+"positive"
+],
+"吊带、长裙、奢华长裙、露背长裙": [
+"positive"
+],
+"泳装、比基尼、露出胸部": [
+"positive"
+],
+"T恤、衬衫、裤子、短裤": [
+"negative"
+],
+"工装裤，可见肩膀，无袖": [
+"positive"
+],
+"T恤, 衬衫, 长裤, 短裤, 赤裸上身": [
+"negative"
+],
+"工装裤，法兰绒夹克": [
+"positive"
+],
+"杂志兔女郎服装，无背连体衣": [
+"positive"
+],
+"牛仔裤，裸露，兔耳": [
+"negative"
+],
+"反向兔装，兔女郎服装": [
+"positive"
+],
+"反向兔装，胸贴，兔女郎服装": [
+"positive"
+],
+"哥特式连衣裙，短裙，大腿袜": [
+"positive"
+],
+"有领衬衫，oversized服装，泳装": [
+"positive"
+],
+"仅毛衣、宽松衣物、泳装": [
+"positive"
+],
+"仅T恤、泳装": [
+"positive"
+],
+"仅背心、露出肩膀": [
+"positive"
+],
+"仅吊带背心、露出肩膀": [
+"positive"
+],
+"仅T恤、宽松衣物、泳装": [
+"positive"
+],
+"白色泳装上衣": [
+"positive"
+],
+"运动泳装上衣": [
+"positive"
+],
+"条纹泳装上衣": [
+"positive"
+],
+"吊带背心，露出肩膀": [
+"positive"
+],
+"毛衣，oversized衣服，泳装": [
+"positive"
+],
+"背心，露出肩膀": [
+"positive"
+],
+"T恤，泳装": [
+"positive"
+],
+"T恤，oversized衣服，泳装": [
+"positive"
+],
+"条纹泳装": [
+"positive"
+],
+"皮质无肩带泳装": [
+"positive"
+],
+"泳装上衣": [
+"positive"
+],
+"短裤, 无肩带连体泳衣, 肩膀外露": [
+"positive"
+],
+"运动泳衣上衣, 运动短裤": [
+"positive"
+],
+"皮裤, 连体泳衣上衣, 肩膀外露": [
+"positive"
+],
+"牛仔裤, 裙子, 短裤": [
+"negative"
+],
+"皮裤, 泳衣上衣": [
+"positive"
+],
+"牛仔裤, 泳衣上衣": [
+"positive"
+],
+"哈伦裤装, 宽松连衣裙": [
+"positive"
+],
+"珠宝, 宝石, 金链, 臂环, 露肩": [
+"positive"
+],
+"(粉红色连体泳衣上衣:1.1), 露肩": [
+"positive"
+],
+"(粉色上衣:1.1)，露出胸部": [
+"positive"
+],
+"(奢华长裙:1.1)，露出肩膀，长袖，分开的袖子": [
+"positive"
+],
+"白色长袍，kkk，兜帽，可见肩膀": [
+"positive"
+],
+"军装, 纳粹, 党卫军, 灰色, 露肩": [
+"positive"
+],
+"破烂的麻袋上衣, 脏衣服, 破损衣服, 肮脏, 破布": [
+"positive"
+],
+"乳头比基尼，露出肩膀": [
+"positive"
+],
+"他们": [
+"He"
+],
+"完全赤裸，正面拍摄": [
+"positive"
+],
+"黑色乳胶连体衣，长袖": [
+"positive"
+],
+"裸露肩膀、裸露皮肤、裸露腿、裸露手臂、短袖、裸体、阴户、乳头": [
+"negative"
+],
+"黑色裤子，白色丝绸衬衫": [
+"positive"
+],
+"金属链束带，带短链的腕铐，腰链，大腿链，站立": [
+"positive"
+],
+"衣物，牛仔裤，内衣，长裤，短裤，裙子，内裤": [
+"negative"
+],
+"牛仔帽，白色系结上衣，牛仔热裤，站立，双手叉腰": [
+"positive"
+],
+"身体油，完全裸体，湿润的皮肤，闪亮的皮肤，下半身": [
+"positive"
+],
+"衣服，牛仔裤，内衣，裤子，短裤，裙子，内裤": [
+"negative"
+],
+"短白托加长袍，结实的白色亚麻布料，金色腰带，缠绕的皮革凉鞋": [
+"positive"
+],
+"红色短款丝绸旗袍，金色刺绣，高立领，侧开衩至大腿，无袖，胸部镂空，传统盘扣，面料织有隐约的花卉图案": [
+"positive"
+],
+"传统和服，仙鹤与樱花图案，宽腰带，长而飘逸的袖子": [
+"positive"
+],
+"自行车，牛仔裤，赤裸，阴部，乳头": [
+"negative"
+],
+"皮革束带，环形束带，大腿绑带，臂环，皮带": [
+"positive"
+],
+"绑缚绳，束缚，绳索腰带，大腿绳": [
+"positive"
+],
+"乳胶紧身衣，长袖，长手套，胸部镂空，亮面处理，光泽乳胶质感，反光材质，挺直站姿，双臂垂于身侧": [
+"positive"
+],
+"裸露肩膀，暴露皮肤，裸露双腿，裸露手臂，短袖，裸体，阴部，腹部": [
+"negative"
+],
+"乳胶紧身衣，长袖，长手套，光泽表面，光泽乳胶质感，反光材质": [
+"positive"
+],
+"露肩，裸露皮肤，露腿，露臂，短袖，裸体，外阴": [
+"negative"
+],
+"$颜色蕾丝丁字裤、蕾丝胸罩、蕾丝长筒袜": [
+"positive"
+],
+"棉质丁字裤，棉质文胸，棉质长袜": [
+"positive"
+],
+"猫耳，牛仔裤，裸体，阴部，乳头": [
+"negative"
+],
+"孕妇裙，宽松连衣裙": [
+"positive"
+],
+"铆钉皮革比基尼、锁子甲覆盖、比基尼下装、皮革护腕": [
+"positive"
+],
+"$颜色啦啦队服、短裙、露脐上衣、校徽": [
+"positive"
+],
+"毛线球": [
+"negative"
+],
+"transparent clothing, $颜色开裆渔网连体衣、渔网手套、渔网长筒袜": [
+"positive"
+],
+"白色T恤，牛仔短裤": [
+"positive"
+],
+"白色修身西装外套、白色铅笔裙、黑色内衣、黑色长筒袜": [
+"positive"
+],
+"白色西装外套，有领衬衫，黑色短裙，黑色连裤袜": [
+"positive"
+],
+"$color luxurious $材质连衣裙，长手套，长裙，抹胸": [
+"positive"
+],
+"透明蕾丝连衣裙，透明衣物，脚链，长裙，抹胸": [
+"positive"
+],
+"$color $材质挂脖连衣裙，奢华连衣裙，露背，长裙": [
+"positive"
+],
+"$colorLatex乳胶紧身连体衣，露肩，长袖": [
+"positive"
+],
+"白色短款厨房围裙，里面不穿衣服，两侧敞开，露出大腿，裸露臀部，侧胸外露，裸露双腿，赤脚": [
+"positive"
+],
+"工装裤，裸体工装裤": [
+"positive"
+],
+"工装裤，裸体工装裤，法兰绒夹克": [
+"positive"
+],
+"futuristic $color 乳胶紧身连体衣，霓虹点缀，发光线条，光泽材质": [
+"positive"
+],
+"未来感紧身连体衣，长裤，霓虹点缀，发光线条，光泽材质，赛博朋克，多功能腰带，护腕，装甲束腰，装甲护肩": [
+"positive"
+],
+"裸露肩膀，暴露皮肤，暴露腿部，暴露手臂，短袖，裸体，阴部，乳头": [
+"negative"
+],
+"骑士盔甲，高领，长款装甲裤，大肩甲，长款骑士手套，装甲束腰，尖刺，反光材质": [
+"positive"
+],
+"黑色罗马式盔甲，高领，长裙罩在长裤外，长裤，装甲裙，超大肩甲，及膝长靴，层叠盔甲，长骑士手套，装甲束腰，反光材质，飘逸长披风": [
+"positive"
+],
+"黑色缎面紧身衣，无肩带，连裤袜，长袜，头带，兔耳": [
+"positive"
+],
+"反穿兔女郎装，躯干完全赤裸，上身赤裸，裸露乳房，乳头，裸露下体，仅佩戴兔耳头带，黑色领结项圈，白色腕套，黑色短款小披肩，黑色过膝长袜，毛绒兔尾，高跟鞋": [
+"positive"
+],
+"紧身衣，连体衣，胸罩，内裤，泳衣，遮住乳房，遮住下体，连衣裙，衬衫": [
+"negative"
+],
+"反穿兔女郎装，躯干赤裸，上身赤裸，乳贴遮住乳头，裸露下体，仅佩戴兔耳头带，黑色领结项圈，白色腕套，黑色短款小披肩，黑色过膝长袜，毛绒兔尾，高跟鞋": [
+"positive"
+],
+"紧身连体衣、连身衣、胸罩、内裤、泳衣、遮住乳房、遮住裆部、连衣裙、衬衫、乳头": [
+"negative"
+],
+"淫荡女仆装、女仆裙、长筒袜、束腰、荷叶边发带、围裙": [
+"positive"
+],
+"女仆装、长衬裙、高领、长袖、束腰、荷叶边发带、围裙": [
+"positive"
+],
+"护士、白色乳胶短款连衣裙、乳胶长筒袜、护士帽": [
+"positive"
+],
+"护士，白色医疗制服，裤子": [
+"positive"
+],
+"阿尔卑斯传统连衣裙、带花卉图案的荷叶边白色衬衫、束腰、荷叶边棉裙": [
+"positive"
+],
+"金色刺绣长款红色丝绸旗袍，高立领，侧开衩至大腿，长袖，传统盘扣，面料织有细腻花卉纹样": [
+"positive"
+],
+"传统棕色麂皮皮短裤，精致刺绣，背带，白色泡泡袖方领上衣，及膝羊毛袜": [
+"positive"
+],
+"传统比耶尔格舞服饰，长裙，精美刺绣丝绸，宽装饰腰带，带华丽袖口的长袖，繁复图案，带珠饰和织物点缀的传统头饰": [
+"positive"
+],
+"传统韩服，淡粉色赤古里短上衣配白色袖口，饰有精致的花卉刺绣，下搭飘逸的天蓝色长裙，裙摆褶裥柔和，宽丝带在身前整齐系好，配白色布袜": [
+"positive"
+],
+"niqab, 面部遮盖, abaya": [
+"positive"
+],
+"burqa, 伊斯兰教服饰": [
+"positive"
+],
+"警察制服, 女警察, 警帽, 外套, 裤子, 实用腰带, 枪套": [
+"positive"
+],
+"黑色长款蕾丝连衣裙，长衬裙，蕾丝花边，长袖，长手套": [
+"positive"
+],
+"运动泳装, 高领, 闪亮材质": [
+"positive"
+],
+"有领衬衫, 宽松服装, 内裤, (无下装:1.1), 大腿": [
+"positive"
+],
+"有领衬衫, 宽松服装, 裸体, (无下装:1.1), 大腿": [
+"positive"
+],
+"牛仔裤，裤子，裙子，短裤，乳头": [
+"negative"
+],
+"毛衣，oversized衣服，裸露，(无下装:1.1)，大腿": [
+"positive"
+],
+"T恤，(裸露:1.1)，(无下装:1.1)，大腿": [
+"positive"
+],
+"背心，裸露肩膀，(裸露:1.1)，(无下装:1.1)，大腿": [
+"positive"
+],
+"吊带背心，裸露肩膀，(裸露:1.1)，(无下装:1.1)，大腿": [
+"positive"
+],
+"牛仔裤，裤子，裙子，短裤，裸露，乳头": [
+"negative"
+],
+"T恤，oversized衣服，(裸露:1.1)，(无下装:1.1)，大腿": [
+"positive"
+],
+"内衣，(裸露:1.1)，(无下装:1.1)，大腿": [
+"positive"
+],
+"运动文胸，(nude:1.1)，(bottomless:1.1)，大腿": [
+"positive"
+],
+"条纹文胸，(nude:1.1)，(bottomless:1.1)，大腿": [
+"positive"
+],
+"胸贴，裸露，(bottomless:1.1)，大腿": [
+"positive"
+],
+"牛仔裤，长裤，裙子，短裤，乳头": [
+"negative"
+],
+"吊带背心，裸露肩膀，(nude:1.1)，(bottomless:1.1)，丁字裤，大腿": [
+"positive"
+],
+"牛仔裤，长裤，裙子，短裤，乳头，阴部": [
+"negative"
+],
+"毛衣，oversized衣服，内裤，大腿": [
+"positive"
+],
+"背心，裸露肩膀，内裤，大腿": [
+"positive"
+],
+"T恤，丁字裤，大腿": [
+"positive"
+],
+"T恤，oversized衣服，男孩短裤内裤，大腿": [
+"positive"
+],
+"牛仔裤，裤子，短裙，乳头，阴部": [
+"negative"
+],
+"T恤，运动短裤": [
+"positive"
+],
+"运动内衣，运动短裤": [
+"positive"
+],
+"T恤，内裤，大腿": [
+"positive"
+],
+"牛仔裤，裤子，短裙，短裤，乳头，阴部": [
+"negative"
+],
+"牛仔裤，裤子，短裙，短裤，阴部": [
+"negative"
+],
+"牛仔裤、长裤、裙子、短裤、阴部": [
+"negative"
+],
+"牛仔裤，裤子，短裙，阴部": [
+"negative"
+],
+"内裤，胸贴，无上衣": [
+"positive"
+],
+"牛仔裤，长裤，裙子，短裤，阴部，乳头": [
+"negative"
+],
+"军装，衬衫，领带，裙子": [
+"positive"
+],
+"苏联制服，军装，衬衫，领带，裙子": [
+"positive"
+],
+"军用迷彩服，迷彩裤，背心": [
+"positive"
+],
+"mounty, 红色军装夹克": [
+"positive"
+],
+"牛仔裤，短裤，私处，乳头": [
+"negative"
+],
+"面纱，腹链，肚皮舞服装，宽松连衣裙，透视，透明衣物": [
+"positive"
+],
+"完全赤裸，宝石护符，腹链，金链胸罩，金链，臂镯，金色头饰": [
+"positive"
+],
+"圣诞老人服装，圣诞连衣裙，长袜，毛皮镶边": [
+"positive"
+],
+"粉色管状上衣，粉色乳胶迷你裙": [
+"positive"
+],
+"(pink:1.1) 露脐上衣，粉色低腰超短裙，髋骨，腹股沟，紧身衣物，腹部，肚脐, (thighs:1.1)": [
+"positive"
+],
+"牛仔裤，裸露，乳头": [
+"negative"
+],
+"长连衣裙，层叠布料，束腰，露肩，长袖，分离式袖子，长袜": [
+"positive"
+],
+"白色紧身上衣于肚脐上方系结，格纹超短裙，长袜": [
+"positive"
+],
+"暴露的白色紧身上衣于肚脐上方系结，裸露肌肤，露出阴部，暴露的格纹超短裙，长袜": [
+"positive"
+],
+"白色衬衫、校服西装外套、长格纹裙、长袜": [
+"positive"
+],
+"暴露的皮肤": [
+"negative"
+],
+"红蓝超人紧身衣，超人标志，红斗篷，红靴子，站立，双手叉腰": [
+"positive"
+],
+"露脐上衣、宽松开衫、皮裤、及膝靴": [
+"positive"
+],
+"破洞渔网袜、短牛仔裙、露脐上衣、皮夹克": [
+"positive"
+],
+"紧身刺绣束腰上衣、泡泡袖、花卉刺绣、喇叭民族风裙、过膝靴": [
+"positive"
+],
+"黑色皮革束腰、无袖、紧身皮裤、皮革护腕、及膝靴": [
+"positive"
+],
+"贴身高领毛衣，皮质迷你裙，过膝长靴": [
+"positive"
+],
+"深红长袍，分离式袖子，长裙，骨质头饰，束身衣，仪式红宝石项链，蕾丝长袜，高跟鞋，站立，祈祷": [
+"positive"
+],
+"刺绣衬衫，束身衣，长款碎花裙，花冠，高跟鞋": [
+"positive"
+],
+"狂欢节服饰，精致羽毛头饰，珠宝比基尼，闪烁胸衣，串珠丁字裤，高跟鞋，羽毛背饰，亮片，装饰臂环，闪亮质感": [
+"positive"
+],
+"部落风服饰，串珠挂脖上衣，装饰羽毛，羽毛头饰，皮革臂环，流苏迷你裙，皮革绑带，装饰图案，编织配饰，高筒靴，性感部落时尚": [
+"positive"
+],
+"毛边皮革束腰，金属配饰，金属护腕，迷你裙，皮草大衣，编织发饰，战士风优雅，及膝长靴，女武神": [
+"positive"
+],
+"$彩色衬裙巴洛克礼服，及地长裙，高跟鞋，站姿": [
+"positive"
+],
+"$彩色荷叶边鸡尾酒礼服，露肩设计，收腰，高跟鞋，丝袜，及膝长度，站姿": [
+"positive"
+],
+"白色长蕾丝连衣裙，皮草大衣，高跟鞋，白色丝袜，白色王冠": [
+"positive"
+],
+"魔法少女服装，荷叶边短裙，柔和色彩，高跟鞋，丝袜": [
+"positive"
+],
+"白色婚纱，头纱，高跟鞋，手持玫瑰花束": [
+"positive"
+],
+"奇幻盔甲，长裙，金属束腰，金色刺绣，皇室斗篷，金属配饰，护肩，护腕，高筒靴": [
+"positive"
+],
+"$彩色娃娃睡裙，透明面料，蝴蝶结，过膝袜": [
+"positive"
+],
+"黑色风衣，束腰，蕾丝长袜，蕾丝裙": [
+"positive"
+],
+"白色长袍，三K党，兜帽，露脐，胸部，乳沟，阴部开叉": [
+"positive"
+],
+"轻浮的军装，纳粹，党卫军，灰色，乳头，乳沟，露脐，阴部开叉，女支配者": [
+"positive"
+],
+"破旧的亚麻布上衣，脏衣服，撕破的衣服，肮脏，破布，暴露的阴部": [
+"positive"
+],
+"军装，联盟军，灰色，白色裤子，白色衬衫，白色帽子，白色靴子": [
+"positive"
+],
+"魔法少女，水手衬衫，水手领，无袖，蝴蝶结，蕾丝裙，迷你裙，乳沟开叉，阴部开叉": [
+"positive"
+],
+"金属锁链项圈，锁子甲上衣，露出肩膀，锁链腰带，锁子甲短裙": [
+"positive"
+],
+"旗袍，中国服装": [
+"positive"
+],
+"(乳胶修女袍:1.1)，绳子": [
+"positive"
+],
+"舞会礼服，长裙，奢华礼服，低胸，奴隶束带": [
+"positive"
+],
+"(吊带装:1.1)，长裙，奢华长裙，露背长裙": [
+"positive"
+],
+"围裙式泳装": [
+"positive"
+],
+"T恤，衬衫，裤子，短裤，露上身": [
+"negative"
+],
+"兔女郎服装、兔耳发箍、黑色领结项圈、白色护腕、黑色短款披肩、黑色无肩带泳装、黑色过膝袜": [
+"positive"
+],
+"珠宝，宝石，金链，手镯，露出肩膀": [
+"positive"
+],
+"军装，纳粹，党卫军，灰色，露出肩膀": [
+"positive"
+],
+"破旧的麻布袋顶部，脏衣服，破衣服，脏兮兮的，破布": [
+"positive"
+],
+"魔法少女，水手服上衣，水手领，无袖，蝴蝶结，蕾丝裙，迷你裙": [
+"positive"
+],
+"每隔一段时间": [
+"Far more than you'd like",
+"More often than you'd like,"
+],
+"设法巩固你的地位": [
+"a way to prove yourself"
+],
+"拦住洪水使其不致溃决的堤坝。": [
+"your strained belly from bursting open"
+],
+"拦住洪水使其不致溃决的堤坝": [
+"your strained belly from bursting open"
+],
+"怀孕通知选项": [
+"Options"
+],
+"如此瘦削又毫无曲线，真是可惜": [
+"Just skin and bones, how dreadful"
+],
+"社会精英成员": [
+"Baron",
+"Barons"
+],
+"可怜的小勃起": [
+"erection"
+],
+"你的乐器": [
+"yourself"
+],
+"完全覆盖住顶端的柔软包皮": [
+"its smooth tip"
+],
+"在你的允许下帮你解开束具，还为你口交": [
+"swallows your load hungrily"
+],
+"肛门。": [
+"cunt."
+],
+"肛门": [
+"cunt."
+],
+"乳房。": [
+"udders."
+],
+"乳房": [
+"udders."
+],
+"你自己的假阴茎": [
+"yourself"
+],
+"你使用了一根大号假阳具": [
+"You're quite large"
+],
+"代理人工作场景": [
+"Agent Assignment Scene"
+],
+"选择代理人": [
+"Agent Select"
+],
+"街机厅": [
+"Arcade"
+],
+"人工授精": [
+"Artificial Insemination"
+],
+"助手外观包 2": [
+"Assistant Appearance Pack Two"
+],
+"选择侍从": [
+"Attendant Select"
+],
+"军械库": [
+"BG Select"
+],
+"兵营": [
+"Barracks"
+],
+"身体改造": [
+"Body Modification"
+],
+"育种提案": [
+"Breeder Proposal"
+],
+"妓院": [
+"Brothel",
+"brothel"
+],
+"妓院广告": [
+"Brothel Advertisement"
+],
+"妓院工作场景": [
+"Brothel Assignment Scene"
+],
+"批量奴隶介绍": [
+"Bulk Slave Intro"
+],
+"购买奴隶": [
+"Buy Slaves"
+],
+"牢房": [
+"Cellblock"
+],
+"更改语言": [
+"Change Language"
+],
+"诊所": [
+"Clinic",
+"clinic"
+],
+"俱乐部": [
+"Club",
+"club"
+],
+"俱乐部广告": [
+"Club Advertisement"
+],
+"选择妾室": [
+"Concubine Select"
+],
+"费用预算": [
+"Costs Budget"
+],
+"赛狗协会": [
+"Coursing Association"
+],
+"选择DJ": [
+"DJ Select"
+],
+"奶牛场": [
+"Dairy",
+"dairy"
+],
+"描述选项": [
+"Description Options"
+],
+"药房": [
+"Dispensary"
+],
+"医生问诊": [
+"Doctor Consultation"
+],
+"更衣室": [
+"Dressing Room"
+],
+"择期手术": [
+"Elective Surgery"
+],
+"选择农夫": [
+"Farmer Select"
+],
+"农场": [
+"Farmyard",
+"farmyard"
+],
+"农场动物": [
+"Farmyard Animals"
+],
+"查找奴隶": [
+"Find Slave"
+],
+"火力基地": [
+"Firebase"
+],
+"火力基地参观": [
+"FirebaseTour"
+],
+"散养奶牛场工作场景": [
+"Free Range Dairy Assignment Scene"
+],
+"未来社会": [
+"Future Society"
+],
+"基因实验室": [
+"Gene Lab"
+],
+"选择首席女奴": [
+"Head Girl Select"
+],
+"首席女奴套房": [
+"Head Girl Suite"
+],
+"热键设置": [
+"Hotkey Settings"
+],
+"植入物工厂": [
+"Implant Manufactory"
+],
+"培育箱": [
+"Incubator"
+],
+"工业奶牛场工作场景": [
+"Industrial Dairy Assignment Scene"
+],
+"选择老鸨": [
+"Madam Select"
+],
+"主菜单": [
+"Main"
+],
+"管理生态建筑": [
+"Manage Arcology"
+],
+"管理公司": [
+"Manage Corporation"
+],
+"管理顶层公寓": [
+"Manage Penthouse"
+],
+"管理个人事务": [
+"Manage Personal Affairs"
+],
+"市场": [
+"Market"
+],
+"主卧套房": [
+"Master Suite",
+"master suite"
+],
+"选择保姆": [
+"Matron Select"
+],
+"媒体工作室": [
+"Media Studio"
+],
+"选择挤奶女工": [
+"Milkmaid Select"
+],
+"多器官植入": [
+"Multiple Organ Implant"
+],
+"邻居生态建筑作弊": [
+"Neighbor Arcology Cheat"
+],
+"外交": [
+"Neighbor Interact"
+],
+"选择护士": [
+"Nurse Select"
+],
+"育儿室": [
+"Nursery"
+],
+"游戏选项": [
+"Options"
+],
+"器官农场": [
+"Organ Farm"
+],
+"服装设计器": [
+"Outfit Designer"
+],
+"个人外观": [
+"Personal Appearance"
+],
+"个人关注选择": [
+"Personal Attention Select"
+],
+"个人衣橱": [
+"Personal Wardrobe"
+],
+"个人助手选项": [
+"Personal assistant options"
+],
+"斗技场": [
+"Pit",
+"@Pit"
+],
+"政策": [
+"Policies"
+],
+"假肢实验室": [
+"Prosthetic Lab"
+],
+"选择招募者": [
+"Recruiter Select"
+],
+"声望预算": [
+"Rep Budget"
+],
+"退休公民": [
+"Retired Citizens"
+],
+"规则助手": [
+"Rules Assistant"
+],
+"规则助手摘要": [
+"Rules Assistant Summary"
+],
+"教室": [
+"Schoolroom",
+"schoolroom"
+],
+"选择教师": [
+"Schoolteacher Select"
+],
+"仆从": [
+"Servants"
+],
+"奴隶未来社会顺从度": [
+"Slave FS Conformance"
+],
+"水疗馆": [
+"Spa",
+"spa"
+],
+"选择管家": [
+"Stewardess Select"
+],
+"摘要选项": [
+"Summary Options"
+],
+"手术死亡": [
+"Surgery Death"
+],
+"黑市": [
+"The Black Market"
+],
+"玩具店": [
+"Toy Shop"
+],
+"运输枢纽": [
+"Transport Hub"
+],
+"表现不佳的奴隶": [
+"Underperforming Slaves"
+],
+"通用规则": [
+"Universal Rules"
+],
+"路过列表": [
+"Walk Past List"
+],
+"选择典狱长": [
+"Wardeness Select"
+],
+"衣橱": [
+"Wardrobe"
+],
+"武器制造": [
+"Weapons Manufacturing"
+],
+"法令": [
+"edicts"
+],
+"编辑 SF": [
+"editSF"
+],
+"管理公关": [
+"propagandaHub"
+],
+"退休": [
+"retire",
+"retired"
+],
+"管理叛乱者": [
+"riotControlCenter"
+],
+"管理军队": [
+"secBarracks"
+],
+"管理安保": [
+"securityHQ"
+],
+"管理": [
+"Manage"
+],
+"社交": [
+"Social"
+],
+"设施": [
+"Facilities"
+],
+"地点": [
+"Locations"
+],
+"工具": [
+"Tools"
+],
+"选项": [
+"Options"
+],
+"其他": [
+"Other"
+],
+"隐藏": [
+"Hidden"
+],
+"继续": [
+"Continue",
+"Carry on"
+],
+"返回": [
+"Back"
+],
+"应用": [
+"Apply"
+],
+"刷新": [
+"Refresh"
+],
+"取消": [
+"Cancel"
+],
+"拒绝": [
+"Decline"
+],
+"确认更改": [
+"Confirm changes"
+],
+"在后颈上纹着一个著名的企业标志": [
+"has a famous corporate logo tattooed on nape"
+],
+"一手赢牌纸牌的小纹身": [
+"a small tattoo of a winning hand of cards"
+],
+"一手烂牌的小纹身": [
+"a small tattoo of a poor hand of cards"
+],
+"安装技师": [
+"an installation technician"
+],
+"专业调酒师": [
+"a professional bartender"
+],
+"自由城有名的荡妇": [
+"a famed free cities slut"
+],
+"一名接线员": [
+"a switchboard operator"
+],
+"交响乐指挥": [
+"an orchestra conductor"
+],
+"巨大而无可否认的": [
+"massive and undeniable"
+],
+"一名建筑工人": [
+"a construction worker"
+],
+"一名企业高管": [
+"a corporate executive"
+],
+"少年犯": [
+"a juvenile delinquent"
+],
+"忏悔修女袍": [
+"a penitent nuns habit"
+],
+"限制性契约": [
+"restrictive indenture"
+],
+"一名古典音乐家": [
+"a classical musician"
+],
+"医院志愿者": [
+"a hospital volunteer"
+],
+"征兵官": [
+"a military recruiter"
+],
+"私人助理": [
+"a personal assistant"
+],
+"政治活动家": [
+"a political activist"
+],
+"私人教练": [
+"a private instructor",
+"a personal trainer"
+],
+"助教": [
+"a teaching assistant"
+],
+"得体的职业装": [
+"nice business attire"
+],
+"精美细腻的": [
+"beautifully detailed"
+],
+"旧世界兄弟会": [
+"old world fraternity"
+],
+"右肩胛骨": [
+"right shoulder blade"
+],
+"烛台制造商": [
+"a candlestick maker"
+],
+"一名鸡尾酒女侍应生": [
+"a cocktail waitress"
+],
+"一位农妇的女儿": [
+"a farmer's daughter"
+],
+"地方新闻主播": [
+"a local news anchor"
+],
+"警察谈判专家": [
+"a police negotiator"
+],
+"私人侦探": [
+"a private detective"
+],
+"真人秀明星": [
+"a reality show star"
+],
+"游戏厅服务员": [
+"an arcade attendant"
+],
+"左肩胛骨": [
+"left shoulder blade"
+],
+"你主人的烙印": [
+"your master's brand"
+],
+"儿童卖淫者": [
+"a child prostitute"
+],
+"一名古典舞者": [
+"a classical dancer"
+],
+"一位调度员": [
+"a dispatch officer"
+],
+"邮购新娘": [
+"a mail-order bride"
+],
+"吉祥物表演者": [
+"a mascot performer"
+],
+"军官": [
+"a military officer"
+],
+"警察侦探": [
+"a police detective"
+],
+"一名街头表演者": [
+"a street performer"
+],
+"一名血汗工厂工人": [
+"a sweatshop worker"
+],
+"所罗门群岛人": [
+"a solomon islander",
+"a Solomon Islander"
+],
+"曲线诱人": [
+"curvy and enticing"
+],
+"仆役宿舍": [
+"servants' quarters"
+],
+"漂亮的侍女服": [
+"a nice maid outfit"
+],
+"旧世界姐妹会": [
+"old world sorority"
+],
+"法属波利尼西亚人": [
+"french polynesian",
+"French Polynesian"
+],
+"巴布亚新几内亚人": [
+"papua new guinean",
+"Papua New Guinean"
+],
+"南欧人": [
+"southern european",
+"Southern European",
+"south european"
+],
+"警察局长": [
+"a chief of police"
+],
+"医学生": [
+"a medical student"
+],
+"电台主持人": [
+"a radio show host"
+],
+"一名屡次离婚者": [
+"a serial divorcee"
+],
+"一名街头魔术师": [
+"a street magician"
+],
+"一名学生运动员": [
+"a student athlete"
+],
+"火车司机": [
+"a train conductor"
+],
+"婚礼策划师": [
+"a wedding planner"
+],
+"瑜伽教练": [
+"a yoga instructor"
+],
+"扶她姐妹": [
+"a futanari sister"
+],
+"列支敦士登人": [
+"a liechtensteiner",
+"a Liechtensteiner"
+],
+"草莓金": [
+"strawberry-blonde"
+],
+"Hippolyta学院": [
+"hippolyta academy"
+],
+"能取悦任何人": [
+"can please anyone"
+],
+"太平洋岛民": [
+"pacific islander",
+"Pacific Islander"
+],
+"企业主": [
+"a business owner"
+],
+"夏令营辅导员": [
+"a camp counselor"
+],
+"慈善工作者": [
+"a charity worker"
+],
+"一名俱乐部招募员": [
+"a club recruiter"
+],
+"一名俱乐部财务主管": [
+"a club treasurer"
+],
+"一名网吧女服务员": [
+"a cybercafé girl"
+],
+"一位送货员": [
+"a delivery woman"
+],
+"一位工厂工人": [
+"a factory worker"
+],
+"一位占卜师": [
+"a fortune teller"
+],
+"警察": [
+"a police officer"
+],
+"乘车服务员": [
+"a ride attendant"
+],
+"一名保安": [
+"a security guard"
+],
+"一名服务行业工作者": [
+"a service worker"
+],
+"一名舞台魔术师": [
+"a stage magician"
+],
+"考古学家": [
+"an archaeologist"
+],
+"异国舞者": [
+"an exotic dancer"
+],
+"办公室职员": [
+"an office worker"
+],
+"低贱口音": [
+"demeaning accent"
+],
+"中非人": [
+"central african",
+"Central African"
+],
+"通缉犯猎人": [
+"a bounty hunter"
+],
+"儿童女演员": [
+"a child actress"
+],
+"神童": [
+"a child prodigy"
+],
+"童兵": [
+"a child soldier"
+],
+"一名大学招生员": [
+"a college scout"
+],
+"一名美容师": [
+"a cosmetologist"
+],
+"酒店经理": [
+"a hotel manager"
+],
+"军属": [
+"a military brat"
+],
+"模联明星": [
+"a model-un star"
+],
+"监狱长": [
+"a prison warden"
+],
+"赛车手": [
+"a racing driver"
+],
+"革命者": [
+"a revolutionary"
+],
+"一名下水道清洁工": [
+"a sewer cleaner"
+],
+"一名神社巫女": [
+"a shrine maiden"
+],
+"一名街头流浪儿": [
+"a street urchin"
+],
+"一名街头小贩": [
+"a street vendor"
+],
+"老师的小宠": [
+"a teacher's pet"
+],
+"房产中介": [
+"an estate agent"
+],
+"灭虫员": [
+"an exterminator"
+],
+"库克群岛人": [
+"a cook islander",
+"a Cook Islander"
+],
+"新西兰人": [
+"a new zealander",
+"a New Zealander"
+],
+"已被去势": [
+"has been gelded"
+],
+"白金色": [
+"platinum blonde",
+"platinum"
+],
+"巧克力棕": [
+"chocolate brown"
+],
+"高生育力": [
+"hyper-fertility"
+],
+"高瘦素血症": [
+"hyperleptinemia"
+],
+"一件巴洛克式礼服": [
+"a baroque dress"
+],
+"几内亚比绍人": [
+"bissau-guinean",
+"Bissau-Guinean"
+],
+"法属圭亚那人": [
+"french guianan",
+"French Guianan"
+],
+"中东人": [
+"middle eastern",
+"Middle Eastern"
+],
+"新喀里多尼亚人": [
+"new caledonian",
+"New Caledonian"
+],
+"塞拉利昂人": [
+"sierra leonean",
+"Sierra Leonean"
+],
+"南苏丹人": [
+"south sudanese",
+"South Sudanese"
+],
+"恶霸猎人": [
+"a bully hunter"
+],
+"一名脊椎矫正师": [
+"a chiropractor"
+],
+"一名俱乐部经理": [
+"a club manager"
+],
+"一名乳制品工人": [
+"a dairy worker"
+],
+"一位农场劳工": [
+"a farm laborer"
+],
+"一位纪律委员": [
+"a hall monitor"
+],
+"钥匙儿童": [
+"a latchkey kid"
+],
+"邮递员": [
+"a mail carrier"
+],
+"选美明星": [
+"a pageant star"
+],
+"摄影师": [
+"a photographer"
+],
+"从业者": [
+"a practitioner"
+],
+"监狱看守": [
+"a prison guard"
+],
+"心理学家": [
+"a psychologist"
+],
+"接待员": [
+"a receptionist"
+],
+"校医": [
+"a school nurse"
+],
+"废品分类员": [
+"a scrap sorter"
+],
+"一名人才经纪人": [
+"a talent scout"
+],
+"卡车司机": [
+"a truck driver"
+],
+"兽医": [
+"a veterinarian"
+],
+"空姐": [
+"an air hostess"
+],
+"电工": [
+"an electrician"
+],
+"放荡首饰": [
+"slutty jewelry"
+],
+"右肩": [
+"right shoulder"
+],
+"花体字": [
+"flowing script"
+],
+"羊水过多": [
+"polyhydramnios"
+],
+"低瘦素血症": [
+"hypoleptinemia"
+],
+"鸡尾酒裙": [
+"cocktail dress"
+],
+"肩胛骨": [
+"shoulder blade"
+],
+"扎着长辫子": [
+"in long braids"
+],
+"主人的烙印": [
+"master's brand"
+],
+"东帝汶人": [
+"east timorese",
+"East Timorese"
+],
+"赤道几内亚人": [
+"equatoguinean",
+"Equatoguinean"
+],
+"卢森堡人": [
+"luxembourgian",
+"Luxembourgian"
+],
+"南非人": [
+"south african",
+"South African"
+],
+"斗牛士": [
+"a bullfighter"
+],
+"商人": [
+"a businessman"
+],
+"拉拉队队员": [
+"a cheerleader"
+],
+"一名邪教领袖": [
+"a cult leader"
+],
+"一位消防员": [
+"a firefighter"
+],
+"一位女渔民": [
+"a fisherwoman"
+],
+"一位帮派头目": [
+"a gang leader"
+],
+"一位帮派成员": [
+"a gang member"
+],
+"一位掘墓人": [
+"a gravedigger"
+],
+"家务人员": [
+"a housekeeper"
+],
+"看房人": [
+"a housesitter"
+],
+"肉用厕所（直译，可能需根据语境调整）": [
+"a meat toilet"
+],
+"公园管理员": [
+"a park ranger"
+],
+"扒手": [
+"a pick-pocket"
+],
+"斗兽场战士": [
+"a pit fighter"
+],
+"一名证券经纪人": [
+"a stockbroker"
+],
+"一名街头混混": [
+"a street thug"
+],
+"一名生存主义者": [
+"a survivalist"
+],
+"一名出租车司机": [
+"a taxi driver"
+],
+"运输工": [
+"a transporter"
+],
+"花瓶妻子": [
+"a trophy wife"
+],
+"天气女郎": [
+"a weathergirl"
+],
+"学徒": [
+"an apprentice"
+],
+"网红": [
+"an influencer"
+],
+"中等尺寸": [
+"average-sized"
+],
+"左肩": [
+"left shoulder"
+],
+"你的姓名缩写": [
+"your initials"
+],
+"巨乳症": [
+"gigantomastia",
+"macromastia"
+],
+"异色瞳": [
+"heterochromia"
+],
+"异期复孕": [
+"superfetation"
+],
+"巴洛克式礼服": [
+"baroque dress"
+],
+"佛得角人": [
+"cape verdean",
+"Cape Verdean"
+],
+"波多黎各人": [
+"puerto rican",
+"Puerto Rican"
+],
+"圣卢西亚人": [
+"saint lucian",
+"Saint Lucian"
+],
+"官僚": [
+"a bureaucrat"
+],
+"公交车司机": [
+"a bus driver"
+],
+"一名骗子": [
+"a con artist"
+],
+"一位女支配者": [
+"a dominatrix"
+],
+"一位女童军": [
+"a girl scout"
+],
+"一位侍女": [
+"a handmaiden"
+],
+"记者": [
+"a journalist"
+],
+"伐木工人": [
+"a lumberjack"
+],
+"传教士": [
+"a missionary"
+],
+"贵族女性": [
+"a noblewoman"
+],
+"送报员": [
+"a paper girl"
+],
+"派对女孩": [
+"a party girl"
+],
+"药剂师": [
+"a pharmacist"
+],
+"政治家": [
+"a politician"
+],
+"程序员": [
+"a programmer"
+],
+"妓女": [
+"a prostitute",
+"prostitute",
+"right buttock",
+"a whore"
+],
+"牛仔明星": [
+"a rodeo star"
+],
+"女销售员": [
+"a saleswoman"
+],
+"女裁缝": [
+"a seamstress"
+],
+"一名性学家": [
+"a sexologist"
+],
+"一名女特技演员": [
+"a stuntwoman"
+],
+"导游": [
+"a tour guide"
+],
+"建筑师": [
+"an architect"
+],
+"宇航员": [
+"an astronaut"
+],
+"经济学家": [
+"an economist"
+],
+"旅馆老板": [
+"an innkeeper"
+],
+"在民兵组织中": [
+"in a militia"
+],
+"保姆": [
+"a babysitter",
+"a nanny"
+],
+"铁匠": [
+"a blacksmith"
+],
+"学校护士": [
+"school nurse"
+],
+"蜂蜜金": [
+"honey blonde",
+"honey golden"
+],
+"稻草金": [
+"straw blonde",
+"straw golden"
+],
+"喷雾晒黑": [
+"spray tanned"
+],
+"一个大字母": [
+"a big letter"
+],
+"溢乳": [
+"galactorrhea"
+],
+"晚礼服": [
+"an evening dress",
+"evening gown"
+],
+"家徽": [
+"family crest"
+],
+"王室家族": [
+"royal family"
+],
+"一片奶渍": [
+"a milky mess"
+],
+"阿根廷人": [
+"argentinian",
+"Argentinian"
+],
+"阿塞拜疆人": [
+"azerbaijani",
+"Azerbaijani"
+],
+"孟加拉人": [
+"bangladeshi"
+],
+"喀麦隆人": [
+"cameroonian",
+"Cameroonian"
+],
+"哥斯达黎加人": [
+"costa rican",
+"Costa Rican"
+],
+"多米尼克人": [
+"dominiquais",
+"Dominiquais"
+],
+"格陵兰人": [
+"greenlandic",
+"Greenlandic"
+],
+"马绍尔人": [
+"marshallese",
+"Marshallese"
+],
+"毛里塔尼亚人": [
+"mauritanian",
+"Mauritanian"
+],
+"密克罗尼西亚人": [
+"micronesian",
+"Micronesian"
+],
+"黑山人": [
+"montenegrin",
+"Montenegrin"
+],
+"巴勒斯坦人": [
+"palestinian",
+"Palestinian"
+],
+"圣马力诺人": [
+"sammarinese",
+"Sammarinese"
+],
+"塞舌尔人": [
+"seychellois",
+"Seychellois"
+],
+"新加坡人": [
+"singaporean",
+"Singaporean"
+],
+"特立尼达和多巴哥人": [
+"trinidadian"
+],
+"护理人员": [
+"a caregiver"
+],
+"木匠": [
+"a carpenter"
+],
+"司机": [
+"a chauffeur"
+],
+"一名礼宾员": [
+"a concierge"
+],
+"一名顾问": [
+"a counselor"
+],
+"一位运毒者": [
+"a drug mule"
+],
+"一位历史学家": [
+"a historian"
+],
+"家庭主妇": [
+"a housewife"
+],
+"洗衣工": [
+"a launderer"
+],
+"图书管理员": [
+"a librarian"
+],
+"救生员": [
+"a lifeguard"
+],
+"雇佣兵": [
+"a mercenary",
+"mercenary"
+],
+"信使": [
+"a messenger"
+],
+"殡仪员": [
+"a mortician"
+],
+"急救员": [
+"a paramedic"
+],
+"医生": [
+"a physician",
+"medicine",
+"a doctor"
+],
+"色情明星": [
+"a porn star"
+],
+"校长": [
+"a principal"
+],
+"卖淫中介": [
+"a procuress"
+],
+"教授": [
+"a professor"
+],
+"修理工": [
+"a repairman"
+],
+"拾荒者": [
+"a scavenger"
+],
+"科学家": [
+"a scientist"
+],
+"秘书": [
+"a secretary"
+],
+"恐怖分子": [
+"a terrorist"
+],
+"治疗师": [
+"a therapist"
+],
+"乳母": [
+"a wet nurse"
+],
+"动物园管理员": [
+"a zookeeper"
+],
+"机动战士飞行员": [
+"an ms pilot"
+],
+"动画师": [
+"an animator"
+],
+"刺客": [
+"an assassin"
+],
+"执行者": [
+"an enforcer"
+],
+"工程师": [
+"an engineer",
+"engineer"
+],
+"投资者": [
+"an investor"
+],
+"芭蕾舞者": [
+"a ballerina"
+],
+"酒保": [
+"a bartender"
+],
+"养蜂人": [
+"a beekeeper"
+],
+"保镖": [
+"a bodyguard",
+"an escort",
+"a Bodyguard"
+],
+"小突起": [
+"little nubs"
+],
+"蓝紫色": [
+"blue-violet"
+],
+"深兰花紫": [
+"dark orchid"
+],
+"炽红": [
+"blazing red"
+],
+"天使翅膀": [
+"angel wings"
+],
+"催情剂": [
+"aphrodisiac"
+],
+"一件舞会礼服": [
+"a ball gown"
+],
+"富人腔": [
+"rich accent"
+],
+"美洲原住民": [
+"amerindian",
+"Amerindian"
+],
+"澳大利亚人": [
+"australian",
+"Australian"
+],
+"白俄罗斯人": [
+"belarusian",
+"Belarusian"
+],
+"吉布提人": [
+"djiboutian",
+"Djiboutian"
+],
+"厄瓜多利人": [
+"ecuadorian"
+],
+"危地马拉人": [
+"guatemalan",
+"Guatemalan"
+],
+"基里巴斯人": [
+"i-kiribati",
+"I-Kiribati"
+],
+"印度-雅利安人": [
+"indo-aryan",
+"Indo-Aryan"
+],
+"印度尼西亚人": [
+"indonesian",
+"Indonesian"
+],
+"立陶宛人": [
+"lithuanian",
+"Lithuanian"
+],
+"马其顿人": [
+"macedonian",
+"Macedonian"
+],
+"混血": [
+"mixed race",
+"Mixed Race",
+"mixed",
+"malay"
+],
+"摩纳哥人": [
+"monégasque",
+"Monégasque"
+],
+"莫桑比克人": [
+"mozambican",
+"mosotho",
+"Mozambican"
+],
+"瓦努阿图人": [
+"ni-vanuatu",
+"Ni-Vanuatu"
+],
+"尼加拉瓜人": [
+"nicaraguan",
+"Nicaraguan"
+],
+"巴拿马人": [
+"panamanian",
+"Panamanian"
+],
+"巴拉圭人": [
+"paraguayan",
+"Paraguayan"
+],
+"葡萄牙语": [
+"Portuguese",
+"portuguese"
+],
+"萨尔瓦多人": [
+"salvadoran",
+"Salvadoran"
+],
+"塞内加尔人": [
+"senegalese",
+"Senegalese"
+],
+"斯里兰卡人": [
+"sri lankan",
+"Sri Lankan"
+],
+"苏里南人": [
+"surinamese",
+"Surinamese"
+],
+"圣多美和普林西比人": [
+"são toméan"
+],
+"网络主播（男）": [
+"a camwhore"
+],
+"一名喜剧演员": [
+"a comedian"
+],
+"一名罪犯": [
+"a criminal"
+],
+"一名赌场发牌员": [
+"a croupier"
+],
+"一名泄精对象": [
+"a cum dump"
+],
+"一位导演": [
+"a director"
+],
+"一位农场帮工": [
+"a farmhand"
+],
+"一位园丁": [
+"a gardener"
+],
+"夜店唱片骑师": [
+"a house dj"
+],
+"女忍者": [
+"a kunoichi"
+],
+"女房东": [
+"a landlady"
+],
+"游说者": [
+"a lobbyist"
+],
+"按摩师": [
+"a masseuse"
+],
+"机械师": [
+"a mechanic"
+],
+"调解员": [
+"a mediator"
+],
+"挤奶女工": [
+"a milkmaid"
+],
+"情妇": [
+"a mistress"
+],
+"音乐家": [
+"a musician"
+],
+"公主": [
+"a princess"
+],
+"囚犯": [
+"a prisoner"
+],
+"制片人": [
+"a producer"
+],
+"逃亡者": [
+"a run-away"
+],
+"雕塑家": [
+"a sculptor"
+],
+"一名牧羊人": [
+"a shepherd"
+],
+"一名脱衣舞者": [
+"a stripper"
+],
+"服务员": [
+"a waitress"
+],
+"摔跤手": [
+"a wrestler"
+],
+"杂技演员": [
+"an acrobat"
+],
+"女演员": [
+"an actress"
+],
+"运动员": [
+"an athlete"
+],
+"家庭教师": [
+"an au pair"
+],
+"护理员": [
+"an orderly"
+],
+"失业": [
+"unemployed"
+],
+"委内瑞拉的": [
+"venezuelan"
+],
+"越南": [
+"vietnamese",
+"Vietnamese"
+],
+"圣文森特": [
+"vincentian"
+],
+"津巴布韦的": [
+"zimbabwean"
+],
+"霓虹绿": [
+"neon green"
+],
+"无可否认的": [
+"undeniable"
+],
+"丰腴的": [
+"voluptuous",
+"buxom"
+],
+"极大的": [
+"tremendous"
+],
+"右手": [
+"right hand"
+],
+"日晒色": [
+"sun tanned"
+],
+"锁骨": [
+"collarbone"
+],
+"矢车菊": [
+"cornflower"
+],
+"产量": [
+"production"
+],
+"后裔": [
+"descendant"
+],
+"被推翻": [
+"overthrown"
+],
+"巴巴多斯人": [
+"barbadian",
+"Barbadian"
+],
+"百慕大人": [
+"bermudian",
+"Bermudian"
+],
+"不丹人": [
+"bhutanese",
+"Bhutanese"
+],
+"巴西人": [
+"brazilian",
+"Brazilian"
+],
+"保加利亚人": [
+"bulgarian",
+"Bulgarian"
+],
+"布基纳法索人": [
+"burkinabé",
+"Burkinabé"
+],
+"布隆迪人": [
+"burundian",
+"Burundian"
+],
+"柬埔寨人": [
+"cambodian",
+"Cambodian"
+],
+"哥伦比亚人": [
+"colombian",
+"Colombian"
+],
+"刚果人": [
+"congolese",
+"Congolese"
+],
+"库拉索人": [
+"curaçaoan",
+"Curaçaoan"
+],
+"多米尼加人": [
+"dominican",
+"Dominican"
+],
+"埃塞俄比亚人": [
+"ethiopian",
+"Ethiopian"
+],
+"格林纳达人": [
+"grenadian",
+"Grenadian"
+],
+"关岛人": [
+"guamanian",
+"Guamanian"
+],
+"匈牙利人": [
+"hungarian",
+"Hungarian"
+],
+"冰岛人": [
+"icelandic",
+"Icelandic"
+],
+"约旦人": [
+"jordanian",
+"Jordanian"
+],
+"基蒂人": [
+"kittitian"
+],
+"马来西亚人": [
+"malaysian",
+"Malaysian"
+],
+"马尔代夫人": [
+"maldivian",
+"Maldivian"
+],
+"毛里求斯人": [
+"mauritian",
+"Mauritian"
+],
+"蒙古人": [
+"mongolian",
+"Mongolian"
+],
+"挪威人": [
+"norwegian",
+"Norwegian"
+],
+"巴基斯坦人": [
+"pakistani",
+"Pakistani"
+],
+"台湾人": [
+"taiwanese",
+"Taiwanese"
+],
+"坦桑尼亚人": [
+"tanzanian",
+"Tanzanian"
+],
+"乌克兰人": [
+"ukrainian",
+"Ukrainian"
+],
+"乌拉圭人": [
+"uruguayan",
+"Uruguayan"
+],
+"一个保镖": [
+"a bouncer"
+],
+"屠夫": [
+"a butcher"
+],
+"网络主播（女）": [
+"a camgirl"
+],
+"船长": [
+"a captain"
+],
+"收银员": [
+"a cashier"
+],
+"化学家": [
+"a chemist"
+],
+"一名鞋匠": [
+"a cobbler"
+],
+"一名验尸官": [
+"a coroner"
+],
+"一名快递员": [
+"a courier"
+],
+"一名牛仔女郎": [
+"a cowgirl"
+],
+"一位牙医": [
+"a dentist"
+],
+"一位钻井工": [
+"a driller"
+],
+"一位退学者": [
+"a dropout"
+],
+"一位花商": [
+"a florist"
+],
+"一位美容师": [
+"a groomer"
+],
+"一位体操运动员": [
+"a gymnast"
+],
+"清洁工": [
+"a janitor"
+],
+"经理": [
+"a manager"
+],
+"助产士": [
+"a midwife"
+],
+"画家": [
+"a painter"
+],
+"一个商贩": [
+"a peddler"
+],
+"水管工": [
+"a plumber"
+],
+"私人（如私人保镖）": [
+"a private"
+],
+"牧场主": [
+"a rancher"
+],
+"裁判": [
+"a referee"
+],
+"难民": [
+"a refugee"
+],
+"学者": [
+"a scholar"
+],
+"一名闭门不出者": [
+"a shut-in"
+],
+"一名士兵": [
+"a soldier"
+],
+"一名学生": [
+"a student"
+],
+"一名外科医生": [
+"a surgeon"
+],
+"一名教师": [
+"a teacher"
+],
+"艺术家": [
+"an artist",
+"a artist"
+],
+"编辑": [
+"an editor"
+],
+"实习生": [
+"an intern"
+],
+"孤儿": [
+"an orphan"
+],
+"咖啡师": [
+"a barista"
+],
+"门童": [
+"a bellhop"
+],
+"博主": [
+"a blogger"
+],
+"监牢": [
+"cellblock"
+],
+"霓虹蓝": [
+"neon blue"
+],
+"霓虹粉": [
+"neon pink"
+],
+"海绿色": [
+"sea green"
+],
+"深蓝": [
+"dark blue"
+],
+"变性熟女": [
+"sissymilf",
+"shemilf"
+],
+"极其": [
+"massively"
+],
+"企业": [
+"corporate"
+],
+"左手": [
+"left hand"
+],
+"契约": [
+"indenture"
+],
+"双性化": [
+"androgyny"
+],
+"生育力": [
+"fertility"
+],
+"巨人症": [
+"gigantism"
+],
+"幼态的": [
+"neotenous"
+],
+"旧南方": [
+"old south"
+],
+"阿尔巴尼亚人": [
+"albanian",
+"Albanian"
+],
+"阿尔及利亚人": [
+"algerian",
+"Algerian"
+],
+"美国人": [
+"american",
+"American"
+],
+"安道尔人": [
+"andorran",
+"Andorran"
+],
+"安提瓜和巴布达人": [
+"antiguan"
+],
+"亚美尼亚人": [
+"armenian",
+"Armenian"
+],
+"奥地利人": [
+"austrian",
+"Austrian"
+],
+"巴哈马人": [
+"bahamian",
+"Bahamian"
+],
+"巴林人": [
+"bahraini",
+"Bahraini"
+],
+"伯利兹人": [
+"belizean",
+"Belizean"
+],
+"贝宁人": [
+"beninese",
+"Beninese"
+],
+"玻利维亚人": [
+"bolivian",
+"Bolivian"
+],
+"文莱人": [
+"bruneian",
+"Bruneian"
+],
+"加拿大人": [
+"canadian",
+"Canadian"
+],
+"科摩罗人": [
+"comorian",
+"Comorian"
+],
+"克罗地亚人": [
+"croatian",
+"Croatian"
+],
+"埃及人": [
+"egyptian",
+"Egyptian"
+],
+"厄立特里亚人": [
+"eritrean",
+"Eritrean"
+],
+"爱沙尼亚人": [
+"estonian",
+"Estonian"
+],
+"菲律宾人": [
+"filipina",
+"Filipina"
+],
+"加蓬人": [
+"gabonese",
+"Gabonese"
+],
+"格鲁吉亚人": [
+"georgian",
+"Georgian"
+],
+"圭亚那人": [
+"guyanese",
+"Guyanese"
+],
+"洪都拉斯人": [
+"honduran",
+"Honduran"
+],
+"牙买加人": [
+"jamaican",
+"Jamaican"
+],
+"日语": [
+"Japanese",
+"japanese"
+],
+"黎巴嫩人": [
+"lebanese",
+"Lebanese"
+],
+"利比里亚人": [
+"liberian",
+"Liberian"
+],
+"马达加斯加人": [
+"malagasy",
+"Malagasy"
+],
+"马拉维人": [
+"malawian",
+"Malawian"
+],
+"摩尔多瓦人": [
+"moldovan",
+"Moldovan"
+],
+"摩洛哥人": [
+"moroccan",
+"Moroccan"
+],
+"博茨瓦纳人": [
+"motswana",
+"Motswana"
+],
+"纳米比亚人": [
+"namibian",
+"Namibian"
+],
+"尼泊尔人": [
+"nepalese",
+"Nepalese"
+],
+"尼日利亚人": [
+"nigerian",
+"Nigerian"
+],
+"尼日尔人": [
+"nigerien",
+"Nigerien"
+],
+"秘鲁人": [
+"peruvian",
+"Peruvian"
+],
+"罗马尼亚人": [
+"romanian",
+"Romanian"
+],
+"苏格兰人": [
+"scottish",
+"Scottish"
+],
+"苏丹人": [
+"sudanese",
+"Sudanese"
+],
+"多哥人": [
+"togolese",
+"Togolese"
+],
+"突尼斯人": [
+"tunisian",
+"Tunisian"
+],
+"图瓦卢人": [
+"tuvaluan",
+"Tuvaluan"
+],
+"酿酒师": [
+"a brewer"
+],
+"管家": [
+"a butler"
+],
+"一名评论家": [
+"a critic"
+],
+"一名舞者": [
+"a dancer"
+],
+"一位医生": [
+"a doctor"
+],
+"一位农民": [
+"a farmer"
+],
+"一位杀手": [
+"a hitman"
+],
+"猎人": [
+"a hunter"
+],
+"律师": [
+"a lawyer"
+],
+"通灵者": [
+"a medium"
+],
+"海盗": [
+"a pirate"
+],
+"王子": [
+"a prince"
+],
+"乘务长": [
+"a purser"
+],
+"随行人员": [
+"a roadie"
+],
+"水手": [
+"a sailor"
+],
+"一名奴隶贩子": [
+"a slaver"
+],
+"一名狙击手": [
+"a sniper"
+],
+"一名裁缝": [
+"a tailor"
+],
+"焊工": [
+"a welder"
+],
+"捕鲸人": [
+"a whaler"
+],
+"作家": [
+"a writer"
+],
+"无家可归": [
+"homeless"
+],
+"特种作战": [
+"spec ops"
+],
+"银行家": [
+"a banker"
+],
+"理发师": [
+"a barber"
+],
+"乞丐": [
+"a beggar"
+],
+"诱人": [
+"enticing"
+],
+"受过教育的": [
+"educated"
+],
+"伪娘": [
+"trapgirl",
+"sissy"
+],
+"栗色": [
+"chestnut"
+],
+"内陷": [
+"inverted"
+],
+"酒红色": [
+"burgundy"
+],
+"深红": [
+"deep red"
+],
+"巨大的": [
+"enormous",
+"gigantic",
+"colossal",
+"immense"
+],
+"肌肉发达": [
+"muscular"
+],
+"纹身": [
+"tattooed",
+"tattoo"
+],
+"肩膀": [
+"shoulder"
+],
+"姓名缩写": [
+"initials"
+],
+"双腿是": [
+"legs are"
+],
+"白化病": [
+"albinism",
+"albino"
+],
+"侏儒症": [
+"dwarfism"
+],
+"脂肪水肿": [
+"lipedema"
+],
+"幼态": [
+"neotenic"
+],
+"早衰症": [
+"progeria"
+],
+"臀部": [
+"buttocks",
+"hips",
+"ass"
+],
+"安哥拉人": [
+"angolan",
+"Angolan"
+],
+"比利时人": [
+"belgian",
+"Belgian"
+],
+"波斯尼亚人": [
+"bosnian",
+"Bosnian"
+],
+"英国人": [
+"british",
+"British"
+],
+"缅甸人": [
+"burmese",
+"Burmese"
+],
+"加泰罗尼亚人": [
+"catalan",
+"Catalan"
+],
+"乍得人": [
+"chadian",
+"Chadian"
+],
+"智利人": [
+"chilean",
+"Chilean"
+],
+"中文": [
+"Chinese",
+"chinese"
+],
+"塞浦路斯人": [
+"cypriot",
+"Cypriot"
+],
+"阿联酋人": [
+"emirati",
+"Emirati"
+],
+"芬兰人": [
+"finnish",
+"Finnish"
+],
+"冈比亚人": [
+"gambian",
+"Gambian"
+],
+"几内亚人": [
+"guinean",
+"Guinean"
+],
+"海地人": [
+"haitian",
+"Haitian"
+],
+"伊朗人": [
+"iranian",
+"Iranian"
+],
+"以色列人": [
+"israeli",
+"Israeli"
+],
+"意大利语": [
+"Italian",
+"italian"
+],
+"科特迪瓦人": [
+"ivorian",
+"Ivorian"
+],
+"科索沃人": [
+"kosovan",
+"Kosovan"
+],
+"库尔德人": [
+"kurdish",
+"Kurdish"
+],
+"科威特人": [
+"kuwaiti",
+"Kuwaiti"
+],
+"老挝人": [
+"laotian",
+"Laotian"
+],
+"拉脱维亚人": [
+"latvian",
+"Latvian"
+],
+"马耳他人": [
+"maltese",
+"Maltese"
+],
+"墨西哥人": [
+"mexican",
+"Mexican"
+],
+"瑙鲁人": [
+"nauruan",
+"Nauruan"
+],
+"帕劳人": [
+"palauan",
+"Palauan"
+],
+"俄语": [
+"Russian",
+"russian"
+],
+"卢旺达人": [
+"rwandan",
+"Rwandan"
+],
+"西撒哈拉人": [
+"sahrawi"
+],
+"闪米特人": [
+"semitic",
+"Semitic"
+],
+"塞尔维亚人": [
+"serbian",
+"Serbian"
+],
+"斯洛文尼亚人": [
+"slovene",
+"Slovene"
+],
+"西班牙语": [
+"Spanish",
+"spanish"
+],
+"瑞典语": [
+"swedish",
+"Swedish"
+],
+"藏族人": [
+"tibetan",
+"Tibetan"
+],
+"土耳其语": [
+"turkish",
+"Turkish"
+],
+"土库曼人": [
+"turkmen",
+"Turkmen"
+],
+"乌干达人": [
+"ugandan",
+"Ugandan"
+],
+"拳击手": [
+"a boxer"
+],
+"恶霸": [
+"a bully"
+],
+"一名小丑": [
+"a clown"
+],
+"一名教练": [
+"a coach"
+],
+"法官": [
+"a judge"
+],
+"鸨母": [
+"a madam"
+],
+"医护人员": [
+"a medic"
+],
+"矿工": [
+"a miner"
+],
+"模特": [
+"a model"
+],
+"忍者": [
+"a ninja"
+],
+"护士": [
+"a nurse",
+"nurse"
+],
+"飞行员": [
+"a pilot"
+],
+"小偷": [
+"a thief"
+],
+"偶像": [
+"an idol"
+],
+"梵蒂冈": [
+"vatican",
+"Vatican"
+],
+"扎伊尔人": [
+"zairian",
+"Zairian"
+],
+"赞比亚的": [
+"zambian"
+],
+"女王": [
+"a queen"
+],
+"面包师": [
+"a baker"
+],
+"傻妞": [
+"a bimbo"
+],
+"英语": [
+"English",
+"english"
+],
+"育婴室": [
+"nursery"
+],
+"圆润": [
+"rounded",
+"bubble"
+],
+"手指": [
+"fingers"
+],
+"人妖": [
+"shemale"
+],
+"彩虹色": [
+"rainbow"
+],
+"带着": [
+"carries"
+],
+"巨大": [
+"massive",
+"huge"
+],
+"相当大的": [
+"sizable"
+],
+"苗条": [
+"slender",
+"slim"
+],
+"平均": [
+"average"
+],
+"赢牌的": [
+"winning"
+],
+"条形码": [
+"barcode"
+],
+"烙印": [
+"branded"
+],
+"肿胀的": [
+"swollen"
+],
+"极端": [
+"extreme"
+],
+"易孕": [
+"fertile"
+],
+"性能力": [
+"potency"
+],
+"阿富汗人": [
+"afghan",
+"Afghan"
+],
+"阿鲁巴人": [
+"aruban",
+"Aruban"
+],
+"丹麦人": [
+"danish",
+"Danish"
+],
+"斐济人": [
+"fijian",
+"Fijian"
+],
+"法语": [
+"french",
+"French"
+],
+"德语": [
+"German",
+"german"
+],
+"加纳人": [
+"ghanan",
+"Ghanan"
+],
+"哈萨克人": [
+"kazakh",
+"Kazakh"
+],
+"肯尼亚人": [
+"kenyan",
+"Kenyan"
+],
+"韩语": [
+"korean",
+"Korean"
+],
+"吉尔吉斯人": [
+"kyrgyz",
+"Kyrgyz"
+],
+"拉丁人": [
+"latina"
+],
+"利比亚人": [
+"libyan",
+"Libyan"
+],
+"马里人": [
+"malian",
+"Malian"
+],
+"纽埃人": [
+"niuean",
+"Niuean"
+],
+"波兰语": [
+"polish",
+"Polish"
+],
+"卡塔尔人": [
+"qatari",
+"Qatari"
+],
+"萨摩亚人": [
+"samoan",
+"Samoan"
+],
+"斯洛伐克人": [
+"slovak",
+"Slovak"
+],
+"索马里人": [
+"somali",
+"Somali"
+],
+"叙利亚人": [
+"syrian",
+"Syrian"
+],
+"汤加人": [
+"tongan",
+"Tongan"
+],
+"一名厨师": [
+"a cook"
+],
+"一位院长": [
+"a dean"
+],
+"女仆": [
+"a maid"
+],
+"默剧演员": [
+"a mime"
+],
+"皮条客": [
+"a pimp"
+],
+"诗人": [
+"a poet"
+],
+"也门的": [
+"yemeni"
+],
+"阿拉伯语": [
+"Arabic",
+"arabic"
+],
+"学校": [
+"school"
+],
+"小": [
+"little",
+"small"
+],
+"去势": [
+"gelded"
+],
+"瘦削": [
+"skinny"
+],
+"铜色": [
+"copper"
+],
+"金色": [
+"golden",
+"blonde",
+"gold"
+],
+"红褐色": [
+"auburn"
+],
+"姜黄色": [
+"ginger"
+],
+"银色": [
+"silver"
+],
+"紫色": [
+"purple"
+],
+"量": [
+"amount"
+],
+"古铜色": [
+"bronze"
+],
+"娇小的": [
+"petite"
+],
+"微胖": [
+"chubby"
+],
+"圆胖": [
+"rotund"
+],
+"中等": [
+"medium",
+"Average"
+],
+"松弛": [
+"flabby"
+],
+"窄": [
+"narrow"
+],
+"著名的": [
+"famous"
+],
+"口音": [
+"accent"
+],
+"主人": [
+"master"
+],
+"标志": [
+"symbol",
+"logo"
+],
+"脸颊": [
+"cheeks"
+],
+"瘦素": [
+"leptin"
+],
+"强效": [
+"potent"
+],
+"辫子": [
+"braids"
+],
+"古巴人": [
+"cuban",
+"Cuban"
+],
+"捷克人": [
+"czech",
+"Czech"
+],
+"荷兰语": [
+"dutch",
+"Dutch"
+],
+"希腊人": [
+"greek",
+"Greek"
+],
+"伊拉克人": [
+"iraqi",
+"Iraqi"
+],
+"爱尔兰人": [
+"irish",
+"Irish"
+],
+"马来人": [
+"malay",
+"Malay"
+],
+"阿曼人": [
+"omani",
+"Omani"
+],
+"沙特阿拉伯人": [
+"saudi"
+],
+"斯威士人": [
+"swazi"
+],
+"瑞士人": [
+"swiss",
+"Swiss"
+],
+"塔吉克人": [
+"tajik",
+"Tajik"
+],
+"修女": [
+"a nun"
+],
+"一名间谍": [
+"a spy"
+],
+"乌兹别克": [
+"uzbek"
+],
+"白色": [
+"white"
+],
+"蓬松": [
+"puffy"
+],
+"丰满": [
+"juicy",
+"plump"
+],
+"曲线": [
+"curvy"
+],
+"黑色": [
+"black"
+],
+"饰钉": [
+"studs",
+"stud"
+],
+"阴部": [
+"pussy"
+],
+"浅色": [
+"light"
+],
+"牙齿": [
+"teeth"
+],
+"绿色": [
+"green"
+],
+"橄榄色": [
+"olive"
+],
+"婊子": [
+"bitch"
+],
+"乌黑": [
+"ebony",
+"jet black"
+],
+"琥珀色": [
+"amber"
+],
+"淡褐色": [
+"hazel"
+],
+"褶皱": [
+"folds"
+],
+"膝盖": [
+"knees"
+],
+"丰满的": [
+"ample",
+"busty"
+],
+"粗": [
+"thick"
+],
+"沉重": [
+"hefty"
+],
+"下垂": [
+"saggy"
+],
+"健美": [
+"toned",
+"fitness"
+],
+"真正": [
+"truly"
+],
+"赘肉": [
+"rolls"
+],
+"纸牌": [
+"cards"
+],
+"剑": [
+"sword"
+],
+"鹰": [
+"eagle"
+],
+"大腿": [
+"thigh"
+],
+"胸口": [
+"chest"
+],
+"紫丁香": [
+"lilac"
+],
+"上": [
+"upper"
+],
+"精液": [
+"semen"
+],
+"泰国人": [
+"thai",
+"Thai"
+],
+"突起": [
+"nubs"
+],
+"紧实": [
+"taut",
+"firm"
+],
+"苍白": [
+"pale"
+],
+"深色": [
+"dark"
+],
+"和": [
+"with",
+"and"
+],
+"粉色": [
+"pink"
+],
+"白皙": [
+"fair",
+"light"
+],
+"灰色": [
+"grey",
+"gray"
+],
+"鸡巴": [
+"cock"
+],
+"纯": [
+"pure"
+],
+"背阔肌": [
+"lats"
+],
+"良好地": [
+"well"
+],
+"瘦": [
+"thin"
+],
+"平坦": [
+"flat"
+],
+"柔软": [
+"soft"
+],
+"宽": [
+"wide"
+],
+"后颈": [
+"nape"
+],
+"脖子": [
+"neck"
+],
+"无": [
+"none",
+"slave",
+"Stateless"
+],
+"长袍": [
+"gown"
+],
+"后背": [
+"back"
+],
+"食物": [
+"food"
+],
+"疼痛": [
+"pain",
+"masochist"
+],
+"双腿": [
+"legs"
+],
+"皮肤": [
+"skin"
+],
+"先生": [
+"sir"
+],
+"红色": [
+"red"
+],
+"小麦色": [
+"tan"
+],
+"大": [
+"big"
+],
+"有": [
+"has"
+],
+"或": [
+"or"
+],
+"唱片骑师": [
+"dj"
+],
+"在": [
+"on"
+],
+"休息": [
+"rest"
+],
+"取悦你": [
+"please you"
+],
+"上课": [
+"take classes"
+],
+"当仆人": [
+"be a servant",
+"work as a servant"
+],
+"卖淫": [
+"whore"
+],
+"为公众服务": [
+"serve the public"
+],
+"当从属奴隶": [
+"be a subordinate slave"
+],
+"挤奶": [
+"get milked"
+],
+"在 glory hole 工作": [
+"work a glory hole"
+],
+"被禁闭": [
+"stay confined"
+],
+"保护你": [
+"guard you"
+],
+"当你的女班长": [
+"be your Head Girl"
+],
+"和女班长同住": [
+"live with your Head Girl"
+],
+"招募女孩": [
+"recruit girls"
+],
+"当你的代理人": [
+"be your agent"
+],
+"和代理人同住": [
+"live with your agent"
+],
+"被关在拱廊里": [
+"be confined in the arcade"
+],
+"当老鸨": [
+"be the Madam"
+],
+"在妓院工作": [
+"work in the brothel"
+],
+"当典狱长": [
+"be the Wardeness"
+],
+"被关在牢区里": [
+"be confined in the cellblock"
+],
+"当DJ": [
+"be the DJ"
+],
+"在俱乐部服务": [
+"serve in the club"
+],
+"当护士": [
+"be the Nurse"
+],
+"在诊所接受治疗": [
+"get treatment in the clinic"
+],
+"当挤奶女工": [
+"be the Milkmaid"
+],
+"在奶牛场工作": [
+"work in the dairy"
+],
+"当农夫": [
+"be the Farmer"
+],
+"当农场工人": [
+"work as a farmhand"
+],
+"当你的妾室": [
+"be your Concubine"
+],
+"在主套房中服务": [
+"serve in the master suite"
+],
+"当保姆": [
+"be the Matron",
+"work as a nanny"
+],
+"当教师": [
+"be the Schoolteacher"
+],
+"在教室里学习": [
+"learn in the schoolroom"
+],
+"当管家": [
+"be the Stewardess"
+],
+"当侍从": [
+"be the Attendant"
+],
+"在水疗馆休息": [
+"rest in the spa"
+],
+"在生产线上做工": [
+"labor in the production line"
+],
+"自己选择工作": [
+"choose her own job"
+],
+"猎犬": [
+"@Lurcher"
+],
+"竞技场": [
+"@Arena"
+],
+"被导入": [
+"@be imported"
+],
+"躺在培养槽": [
+"@lay in tank"
+],
+"罗马复兴主义者": [
+"Roman Revivalist"
+],
+"新帝国主义者": [
+"Neo-Imperialist"
+],
+"阿兹特克复兴者": [
+"Aztec Revivalist"
+],
+"埃及复兴派": [
+"Egyptian Revivalist"
+],
+"江户复兴主义者": [
+"Edo Revivalist"
+],
+"阿拉伯复兴主义者": [
+"Arabian Revivalist"
+],
+"中国复兴者": [
+"Chinese Revivalist"
+],
+"内战前复兴派": [
+"Antebellum Revivalist"
+],
+"物化宗教主义者": [
+"Chattel Religionist"
+],
+"退化主义者": [
+"Degradationist"
+],
+"资产扩张主义者": [
+"Asset Expansionist"
+],
+"变形癖好者": [
+"Transformation Fetishist"
+],
+"复制主义者": [
+"Repopulationist"
+],
+"优生主义者": [
+"Eugenics"
+],
+"性别激进主义者": [
+"Gender Radicalist"
+],
+"性别原教旨主义者": [
+"Gender Fundamentalist"
+],
+"身体理想主义者": [
+"Physical Idealist"
+],
+"至上主义者": [
+"Supremacist"
+],
+"征服主义者": [
+"Subjugationist"
+],
+"家长主义者": [
+"Paternalist"
+],
+"田园主义者": [
+"Pastoralist"
+],
+"成熟优先主义者": [
+"Maturity Preferentialist"
+],
+"青年优先主义者": [
+"Youth Preferentialist"
+],
+"身体纯粹主义者": [
+"Body Purist"
+],
+"苗条爱好者": [
+"Slimness Enthusiast"
+],
+"享乐主义者": [
+"Hedonistic"
+],
+"智力依赖": [
+"Intellectual Dependency"
+],
+"奴隶职业化": [
+"Slave Professionalism"
+],
+"娇小崇拜": [
+"Petite Admiration"
+],
+"高挑健美颂扬": [
+"Statuesque Glorification"
+],
+"标准": [
+"standard"
+],
+"$his家徽纹在$his的脸颊上。": [
+"$His family crest is tattooed on $his cheek."
+],
+"$his家徽纹在$his的脸颊上": [
+"$His family crest is tattooed on $his cheek."
+],
+"你是在拍卖会上买下她的。": [
+"You bought her at auction."
+],
+"你是在拍卖会上买下她的": [
+"You bought her at auction."
+],
+"你是在拍卖会上买下$him的。": [
+"You bought $him at auction."
+],
+"你是在拍卖会上买下$him的": [
+"You bought $him at auction."
+],
+"你是在拍卖会上买下他的。": [
+"You bought him at auction."
+],
+"你是在拍卖会上买下他的": [
+"You bought him at auction."
+],
+"亚洲人": [
+"Asian",
+"asian"
+],
+"黑人": [
+"black",
+"Black"
+],
+"拉丁裔": [
+"Latina",
+"latina"
+],
+"白人": [
+"white",
+"White"
+],
+"猫娘": [
+"catgirl"
+],
+"猫少年": [
+"catboy"
+],
+"娇小": [
+"Petite"
+],
+"矮小": [
+"Short"
+],
+"高挑": [
+"Tall"
+],
+"非常矮": [
+"Very short"
+],
+"非常高": [
+"Very tall"
+],
+"极为高大": [
+"Towering"
+],
+"纯白": [
+"pure white"
+],
+"象牙白": [
+"ivory"
+],
+"极苍白": [
+"extremely pale"
+],
+"很苍白": [
+"very pale"
+],
+"极白皙": [
+"extremely fair"
+],
+"很白皙": [
+"very fair"
+],
+"浅": [
+"light"
+],
+"浅橄榄色": [
+"light olive"
+],
+"深橄榄色": [
+"dark olive"
+],
+"深": [
+"dark"
+],
+"浅米色": [
+"light beige"
+],
+"米色": [
+"beige"
+],
+"深米色": [
+"dark beige"
+],
+"浅棕色": [
+"light brown"
+],
+"棕色": [
+"brown"
+],
+"深棕色": [
+"dark brown"
+],
+"乌木黑": [
+"ebony"
+],
+"纯黑": [
+"pure black"
+],
+"苋红色": [
+"amaranth"
+],
+"紫水晶色": [
+"amethyst"
+],
+"蓝绿色": [
+"aquamarine"
+],
+"天蓝色": [
+"azure",
+"sky-blue"
+],
+"蓝色": [
+"blue"
+],
+"黄水晶色": [
+"citrine"
+],
+"深红色": [
+"crimson",
+"deep red"
+],
+"翠绿色": [
+"emerald"
+],
+"玉色": [
+"jade"
+],
+"橙色": [
+"orange"
+],
+"淡灰色": [
+"pale-grey"
+],
+"缟玛瑙黑": [
+"onyx"
+],
+"炽红色": [
+"blazing red"
+],
+"深蓝色": [
+"dark blue"
+],
+"黄绿色": [
+"green-yellow"
+],
+"宝石红": [
+"ruby"
+],
+"蓝宝石色": [
+"sapphire"
+],
+"绿松石色": [
+"turquoise"
+],
+"黄色": [
+"yellow"
+],
+"黑发": [
+"black hair"
+],
+"吸食": [
+"Smoked"
+],
+"饮用": [
+"Drunk"
+],
+"食用": [
+"Eaten"
+],
+"鼻吸": [
+"Snorted"
+],
+"注射": [
+"Injected"
+],
+"口服": [
+"Popped",
+"oral"
+],
+"舌下溶解": [
+"Dissolved orally"
+],
+"雪茄": [
+"cigar"
+],
+"香烟": [
+"cigarette"
+],
+"大麻烟卷": [
+"blunt"
+],
+"威士忌": [
+"whiskey"
+],
+"朗姆酒": [
+"rum"
+],
+"葡萄酒": [
+"wine"
+],
+"清酒": [
+"sake"
+],
+"伏特加": [
+"vodka"
+],
+"啤酒": [
+"beer"
+],
+"波本威士忌": [
+"bourbon"
+],
+"苏格兰威士忌": [
+"scotch"
+],
+"牛排": [
+"steak"
+],
+"食品大麻": [
+"edibles"
+],
+"兴奋剂": [
+"stimulants"
+],
+"可卡因": [
+"cocaine"
+],
+"海洛因": [
+"heroin"
+],
+"安非他命": [
+"amphetamines"
+],
+"摇头丸": [
+"ecstasy"
+],
+"迷幻剂": [
+"LSD"
+],
+"富有": [
+"wealth"
+],
+"信托基金": [
+"trust fund"
+],
+"富家子弟": [
+"rich kid"
+],
+"资本家": [
+"capitalist"
+],
+"创业者": [
+"entrepreneur"
+],
+"商业家庭孩子": [
+"business kid"
+],
+"新兵": [
+"recruit"
+],
+"娃娃兵": [
+"child soldier"
+],
+"奴隶贩子": [
+"slaver"
+],
+"奴隶监工": [
+"slave overseer"
+],
+"奴隶照管人": [
+"slave tender"
+],
+"建筑工": [
+"construction"
+],
+"工地帮工": [
+"worksite helper"
+],
+"医疗助理": [
+"medical assistant"
+],
+"名人": [
+"celebrity"
+],
+"新星": [
+"rising star"
+],
+"童星": [
+"child star"
+],
+"陪侍": [
+"escort"
+],
+"童妓": [
+"child prostitute"
+],
+"仆役": [
+"servant"
+],
+"侍女": [
+"handmaiden"
+],
+"童仆": [
+"child servant"
+],
+"帮派分子": [
+"gang"
+],
+"混混": [
+"hoodlum"
+],
+"街头流浪儿": [
+"street urchin"
+],
+"黑客": [
+"BlackHat"
+],
+"骇客": [
+"hacker"
+],
+"脚本小子": [
+"script kiddy"
+],
+"生态建筑主人": [
+"arcology owner"
+],
+"你从著名的Hippolyta学院购买了$him。": [
+"You bought $him from the prestigious Hippolyta Academy."
+],
+"你从著名的Hippolyta学院购买了$him": [
+"You bought $him from the prestigious Hippolyta Academy."
+],
+"你通过特别订单购买了$him。": [
+"You purchased $him by special order."
+],
+"你通过特别订单购买了$him": [
+"You purchased $him by special order."
+],
+"你从未成年掠夺者的奴隶市场买了$him。": [
+"You bought $him from the underage raiders' slave market."
+],
+"你从未成年掠夺者的奴隶市场买了$him": [
+"You bought $him from the underage raiders' slave market."
+],
+"你从牧场买了$him。": [
+"You bought $him from The Cattle Ranch."
+],
+"你从牧场买了$him": [
+"You bought $him from The Cattle Ranch."
+],
+"$He 被你的公司奴役并训练。": [
+"$He was enslaved and trained by your corporation."
+],
+"$He 被你的公司奴役并训练": [
+"$He was enslaved and trained by your corporation."
+],
+"你催收了他的商业债务后，$He被奴役了。": [
+"$He was enslaved after you called in $his business debts."
+],
+"你催收了他的商业债务后，$He被奴役了": [
+"$He was enslaved after you called in $his business debts."
+],
+"讨厌肛交": [
+"hates anal"
+],
+"讨厌口交": [
+"hates oral"
+],
+"讨厌插入": [
+"hates penetration"
+],
+"社会精英": [
+"Barons"
+],
+"准备好你随身携带的假阳具，正是为了应对这种情况": [
+"gripping your dick with one hand"
+],
+"帮助上校挑选一些奢华且放松的奴隶待遇": [
+"earning a sneer from The Colonel"
+],
+"你的姓名首字母": [
+"right buttock"
+],
+"英国": [
+"British"
+],
+"美国": [
+"American"
+],
+"中国": [
+"Chinese"
+],
+"日本": [
+"Japanese",
+"Japan"
+],
+"法国": [
+"French"
+],
+"德国": [
+"German"
+],
+"西班牙": [
+"Spanish"
+],
+"俄罗斯": [
+"Russian"
+],
+"意大利": [
+"Italian"
+],
+"韩国": [
+"Korean"
+],
+"爱尔兰": [
+"Irish"
+],
+"苏格兰": [
+"Scottish"
+],
+"加拿大": [
+"Canadian"
+],
+"澳大利亚": [
+"Australian",
+"Australia"
+],
+"印度": [
+"Indian"
+],
+"墨西哥": [
+"Mexican"
+],
+"巴西": [
+"Brazilian",
+"Brazil"
+],
+"瑞典": [
+"Swedish"
+],
+"荷兰": [
+"Dutch"
+],
+"波兰": [
+"Polish"
+],
+"土耳其": [
+"Turkish"
+],
+"无国籍": [
+"Stateless"
+],
+"贵族女士": [
+"a noblewoman"
+],
+"奴隶": [
+"a slave",
+"slave"
+],
+"学生": [
+"a student"
+],
+"教师": [
+"a teacher"
+],
+"舞者": [
+"a dancer"
+],
+"士兵": [
+"a soldier"
+],
+"厨师": [
+"a chef"
+],
+"歌手": [
+"a singer"
+],
+"演员": [
+"a actress"
+],
+"瓷白": [
+"porcelain"
+],
+"晒黑": [
+"tanned"
+],
+"泛红": [
+"red"
+],
+"晒成古铜色的": [
+"sun-tanned"
+],
+"喷雾晒黑的": [
+"spray-tanned"
+],
+"西班牙裔": [
+"hispanic"
+],
+"印度人": [
+"indian",
+"Indian"
+],
+"猫耳女": [
+"catgirl"
+],
+"可填充的胸部": [
+"breast"
+],
+"孕妇性感内衣": [
+"attractive lingerie for a pregnant woman"
+],
+"细带比基尼": [
+"a string bikini"
+],
+"束缚乳胶衣": [
+"restrictive latex"
+],
+"舒适的紧身衣": [
+"a comfortable bodysuit"
+],
+"紧身帝国连体衣": [
+"a tight Imperial bodysuit"
+],
+"不太舒适的紧身衣": [
+"a less comfortable bodysuit"
+],
+"牛仔裤": [
+"jeans",
+"a pair of jeans"
+],
+"T恤": [
+"a T-shirt",
+"a t-shirt"
+],
+"衬衫": [
+"a blouse"
+],
+"裙子": [
+"a skirt"
+],
+"连衣裙": [
+"a sundress",
+"a dress"
+],
+"商务套装": [
+"a business suit"
+],
+"女仆装": [
+"a maid outfit"
+],
+"女学生装": [
+"a schoolgirl outfit"
+],
+"护士装": [
+"a nurse outfit"
+],
+"兔女郎装": [
+"a bunny suit",
+"a bunny outfit"
+],
+"婚纱": [
+"a wedding dress"
+],
+"红裙": [
+"a red dress"
+],
+"金发": [
+"blonde"
+],
+"光头": [
+"bald"
+],
+"剃光": [
+"shaved"
+],
+"寸头": [
+"buzzcut"
+],
+"修剪短发": [
+"trimmed"
+],
+"精灵短发": [
+"pixie cut"
+],
+"波波头": [
+"bob cut"
+],
+"爆炸头": [
+"afro"
+],
+"玉米辫": [
+"cornrows"
+],
+"丸子头": [
+"bun"
+],
+"凌乱丸子头": [
+"messy bun"
+],
+"双丸子头": [
+"double buns"
+],
+"发髻": [
+"chignon"
+],
+"法式盘发": [
+"french twist"
+],
+"皇冠辫": [
+"crown braid"
+],
+"荷兰辫": [
+"dutch braid"
+],
+"双荷兰辫": [
+"double dutch braid"
+],
+"刘海": [
+"bangs"
+],
+"编辫": [
+"braided"
+],
+"卷发": [
+"curled"
+],
+"脏辫": [
+"dreadlocks"
+],
+"螺旋卷": [
+"drills"
+],
+"姬发式": [
+"hime"
+],
+"华贵长发": [
+"luxurious"
+],
+"整洁": [
+"neat"
+],
+"烫发": [
+"permed"
+],
+"马尾": [
+"ponytail"
+],
+"条状": [
+"strip"
+],
+"铲青": [
+"undercut"
+],
+"双马尾": [
+"tails"
+],
+"盘发": [
+"up"
+],
+"独特发型": [
+"unique"
+],
+"绷紧身体，紧张起来，拼命想为你高潮": [
+"remains impassible"
+],
+"用手指尖拨弄着外阴前庭": [
+"fingering your new pussy"
+],
+"圣多美人": [
+"154",
+"São Toméan"
+],
+"北美洲": [
+"North America"
+],
+"南美洲": [
+"South America"
+],
+"西欧": [
+"Western Europe"
+],
+"中欧": [
+"Central Europe"
+],
+"东欧": [
+"Eastern Europe"
+],
+"南欧": [
+"Southern Europe"
+],
+"斯堪的纳维亚": [
+"Scandinavia"
+],
+"中东": [
+"the Middle East",
+"middle eastern"
+],
+"非洲": [
+"Africa"
+],
+"亚洲": [
+"Asia",
+"asian"
+],
+"挪威语": [
+"Norwegian"
+],
+"拉丁语": [
+"Latin"
+],
+"古埃及语": [
+"Ancient Egyptian"
+],
+"纳瓦特尔语": [
+"Nahuatl"
+],
+"安提瓜人": [
+"Antiguan"
+],
+"孟加拉国人": [
+"Bangladeshi"
+],
+"中国人": [
+"Chinese"
+],
+"荷兰人": [
+"Dutch"
+],
+"厄瓜多尔人": [
+"Ecuadorian"
+],
+"法国人": [
+"French"
+],
+"德国人": [
+"German"
+],
+"意大利人": [
+"Italian"
+],
+"日本人": [
+"Japanese"
+],
+"圣基茨人": [
+"Kittitian"
+],
+"韩国人": [
+"Korean"
+],
+"莱索托人": [
+"Mosotho"
+],
+"波兰人": [
+"Polish"
+],
+"葡萄牙人": [
+"Portuguese"
+],
+"俄罗斯人": [
+"Russian"
+],
+"撒哈拉威人": [
+"Sahrawi"
+],
+"沙特人": [
+"Saudi"
+],
+"西班牙人": [
+"Spanish"
+],
+"斯威士兰人": [
+"Swazi"
+],
+"瑞典人": [
+"Swedish"
+],
+"特立尼达人": [
+"Trinidadian"
+],
+"土耳其人": [
+"Turkish"
+],
+"乌兹别克斯坦人": [
+"Uzbek"
+],
+"梵蒂冈人": [
+"Vatican"
+],
+"委内瑞拉人": [
+"Venezuelan"
+],
+"越南人": [
+"Vietnamese"
+],
+"圣文森特人": [
+"Vincentian"
+],
+"也门人": [
+"Yemeni"
+],
+"赞比亚人": [
+"Zambian"
+],
+"津巴布韦人": [
+"Zimbabwean"
+],
+"傲慢。": [
+"arrogant"
+],
+"傲慢": [
+"arrogant"
+],
+"刻薄。": [
+"bitchy"
+],
+"刻薄": [
+"bitchy"
+],
+"古怪。": [
+"odd"
+],
+"古怪": [
+"odd"
+],
+"厌恶男性。": [
+"hates men"
+],
+"厌恶男性": [
+"hates men"
+],
+"厌恶女性。": [
+"hates women"
+],
+"厌恶女性": [
+"hates women"
+],
+"压力暴食。": [
+"gluttonous"
+],
+"压力暴食": [
+"gluttonous"
+],
+"厌食症。": [
+"anorexic"
+],
+"厌食症": [
+"anorexic"
+],
+"虔诚信仰。": [
+"devout"
+],
+"虔诚信仰": [
+"devout"
+],
+"思想解放。": [
+"liberated"
+],
+"思想解放": [
+"liberated"
+],
+"性方面保守": [
+"none"
+],
+"皮套裤。": [
+"Western clothing"
+],
+"皮套裤": [
+"Western clothing"
+],
+"圣诞裙。": [
+"a Santa dress"
+],
+"圣诞裙": [
+"a Santa dress"
+],
+"舞会礼服。": [
+"a ball gown"
+],
+"舞会礼服": [
+"a ball gown"
+],
+"艳女装。": [
+"a bimbo outfit"
+],
+"艳女装": [
+"a bimbo outfit"
+],
+"比耶尔格舞服。": [
+"a biyelgee costume"
+],
+"比耶尔格舞服": [
+"a biyelgee costume"
+],
+"精致胸罩。": [
+"a bra"
+],
+"精致胸罩": [
+"a bra"
+],
+"兔女郎装。": [
+"a bunny outfit"
+],
+"布基尼。": [
+"a burkini"
+],
+"布基尼": [
+"a burkini"
+],
+"布尔卡。": [
+"a burqa"
+],
+"布尔卡": [
+"a burqa"
+],
+"不错的系扣衬衫。": [
+"a button-up shirt"
+],
+"不错的系扣衬衫": [
+"a button-up shirt"
+],
+"奴隶修女服。": [
+"a chattel habit"
+],
+"奴隶修女服": [
+"a chattel habit"
+],
+"啦啦队服。": [
+"a cheerleader outfit"
+],
+"啦啦队服": [
+"a cheerleader outfit"
+],
+"连体衣。": [
+"a comfortable bodysuit"
+],
+"连体衣": [
+"a comfortable bodysuit"
+],
+"名妓礼服。": [
+"a courtesan dress"
+],
+"名妓礼服": [
+"a courtesan dress"
+],
+"赛博服。": [
+"a cybersuit"
+],
+"赛博服": [
+"a cybersuit"
+],
+"迪恩德尔裙。": [
+"a dirndl"
+],
+"迪恩德尔裙": [
+"a dirndl"
+],
+"荡妇修女服。": [
+"a fallen nuns habit"
+],
+"荡妇修女服": [
+"a fallen nuns habit"
+],
+"挂脖连衣裙。": [
+"a halter top dress"
+],
+"挂脖连衣裙": [
+"a halter top dress"
+],
+"韩服。": [
+"a hanbok"
+],
+"韩服": [
+"a hanbok"
+],
+"头巾与阿巴亚长袍。": [
+"a hijab and abaya"
+],
+"头巾与阿巴亚长袍": [
+"a hijab and abaya"
+],
+"头巾与衬衫。": [
+"a hijab and blouse"
+],
+"头巾与衬衫": [
+"a hijab and blouse"
+],
+"惠皮尔上衣。": [
+"a huipil"
+],
+"惠皮尔上衣": [
+"a huipil"
+],
+"和服。": [
+"a kimono"
+],
+"和服": [
+"a kimono"
+],
+"三K党长袍。": [
+"a klan robe"
+],
+"三K党长袍": [
+"a klan robe"
+],
+"精致乳胶衣。": [
+"a latex catsuit"
+],
+"精致乳胶衣": [
+"a latex catsuit"
+],
+"紧身连体衣。": [
+"a leotard"
+],
+"紧身连体衣": [
+"a leotard"
+],
+"长款旗袍。": [
+"a long qipao"
+],
+"长款旗袍": [
+"a long qipao"
+],
+"帝国板甲。": [
+"Imperial Plate"
+],
+"帝国板甲": [
+"Imperial Plate"
+],
+"孕妇裙。": [
+"a maternity dress"
+],
+"孕妇裙": [
+"a maternity dress"
+],
+"军装。": [
+"a military uniform"
+],
+"军装": [
+"a military uniform"
+],
+"迷你连衣裙。": [
+"a mini dress"
+],
+"迷你连衣裙": [
+"a mini dress"
+],
+"单件比基尼。": [
+"a monokini"
+],
+"单件比基尼": [
+"a monokini"
+],
+"骑警制服。": [
+"a mounty outfit"
+],
+"骑警制服": [
+"a mounty outfit"
+],
+"漂亮女仆装。": [
+"a nice maid outfit"
+],
+"漂亮女仆装": [
+"a nice maid outfit"
+],
+"漂亮护士服。": [
+"a nice nurse outfit"
+],
+"漂亮护士服": [
+"a nice nurse outfit"
+],
+"漂亮小马装。": [
+"a nice pony outfit"
+],
+"漂亮小马装": [
+"a nice pony outfit"
+],
+"尼卡布与阿巴亚长袍。": [
+"a niqab and abaya"
+],
+"尼卡布与阿巴亚长袍": [
+"a niqab and abaya"
+],
+"警察制服。": [
+"a police uniform"
+],
+"警察制服": [
+"a police uniform"
+],
+"红军军装。": [
+"a red army uniform"
+],
+"红军军装": [
+"a red army uniform"
+],
+"鳞甲比基尼。": [
+"a scalemail bikini"
+],
+"鳞甲比基尼": [
+"a scalemail bikini"
+],
+"女学生制服。": [
+"a schoolgirl outfit"
+],
+"女学生制服": [
+"a schoolgirl outfit"
+],
+"党卫军制服。": [
+"a schutzstaffel uniform"
+],
+"党卫军制服": [
+"a schutzstaffel uniform"
+],
+"暴露缠腰布。": [
+"a skimpy loincloth"
+],
+"暴露缠腰布": [
+"a skimpy loincloth"
+],
+"奴隶长裙。": [
+"a slave gown"
+],
+"奴隶长裙": [
+"a slave gown"
+],
+"淫荡的三K党长袍。": [
+"a slutty klan robe"
+],
+"淫荡的三K党长袍": [
+"a slutty klan robe"
+],
+"淫荡装束。": [
+"a slutty outfit"
+],
+"淫荡装束": [
+"a slutty outfit"
+],
+"淫荡旗袍。": [
+"a slutty qipao"
+],
+"淫荡旗袍": [
+"a slutty qipao"
+],
+"运动胸罩。": [
+"a sports bra"
+],
+"运动胸罩": [
+"a sports bra"
+],
+"系带比基尼。": [
+"a string bikini"
+],
+"系带比基尼": [
+"a string bikini"
+],
+"露乳头比基尼。": [
+"a nipple bikini"
+],
+"露乳头比基尼": [
+"a nipple bikini"
+],
+"条纹胸罩。": [
+"a striped bra"
+],
+"条纹胸罩": [
+"a striped bra"
+],
+"魅魔装束。": [
+"a succubus outfit"
+],
+"魅魔装束": [
+"a succubus outfit"
+],
+"漂亮毛衣。": [
+"a sweater"
+],
+"漂亮毛衣": [
+"a sweater"
+],
+"蓝色牛仔裤，T恤。": [
+"a t-shirt and jeans"
+],
+"蓝色牛仔裤，T恤": [
+"a t-shirt and jeans"
+],
+"丁字裤、T恤。": [
+"a t-shirt and thong"
+],
+"丁字裤、T恤": [
+"a t-shirt and thong"
+],
+"T恤。": [
+"a t-shirt"
+],
+"漂亮背心。": [
+"a tank-top"
+],
+"漂亮背心": [
+"a tank-top"
+],
+"漂亮丁字裤。": [
+"a thong"
+],
+"漂亮丁字裤": [
+"a thong"
+],
+"托加袍。": [
+"a toga"
+],
+"托加袍": [
+"a toga"
+],
+"漂亮抹胸。": [
+"a tube top"
+],
+"漂亮抹胸": [
+"a tube top"
+],
+"围裙。": [
+"an apron"
+],
+"围裙": [
+"an apron"
+],
+"晚礼服。": [
+"an evening dress"
+],
+"精美内衣。": [
+"attractive lingerie"
+],
+"精美内衣": [
+"attractive lingerie"
+],
+"战斗铠甲。": [
+"battlearmor"
+],
+"战斗铠甲": [
+"battlearmor"
+],
+"战斗服。": [
+"battledress"
+],
+"战斗服": [
+"battledress"
+],
+"身体精油。": [
+"body oil"
+],
+"身体精油": [
+"body oil"
+],
+"平角内裤。": [
+"boyshorts"
+],
+"平角内裤": [
+"boyshorts"
+],
+"锁链。": [
+"chains"
+],
+"锁链": [
+"chains"
+],
+"网衣。": [
+"clubslut netting"
+],
+"网衣": [
+"clubslut netting"
+],
+"保守服装。": [
+"conservative clothing"
+],
+"保守服装": [
+"conservative clothing"
+],
+"牛仔短裤。": [
+"cutoffs"
+],
+"牛仔短裤": [
+"cutoffs"
+],
+"后宫装束。": [
+"harem gauze"
+],
+"后宫装束": [
+"harem gauze"
+],
+"紧身蓝色牛仔裤。": [
+"jeans"
+],
+"紧身蓝色牛仔裤": [
+"jeans"
+],
+"猫咪内衣。": [
+"kitty lingerie"
+],
+"猫咪内衣": [
+"kitty lingerie"
+],
+"优质皮裤。": [
+"leather pants"
+],
+"优质皮裤": [
+"leather pants"
+],
+"皮短裤。": [
+"lederhosen"
+],
+"皮短裤": [
+"lederhosen"
+],
+"优质西装。": [
+"nice business attire"
+],
+"优质西装": [
+"nice business attire"
+],
+"背带裤。": [
+"overalls"
+],
+"背带裤": [
+"overalls"
+],
+"背带裤，法兰绒衬衫。": [
+"overalls and flannel"
+],
+"背带裤，法兰绒衬衫": [
+"overalls and flannel"
+],
+"乳贴，内裤。": [
+"panties and pasties"
+],
+"乳贴，内裤": [
+"panties and pasties"
+],
+"优质内裤。": [
+"panties"
+],
+"优质内裤": [
+"panties"
+],
+"乳贴。": [
+"pasties"
+],
+"乳贴": [
+"pasties"
+],
+"束缚乳胶衣。": [
+"restrictive latex"
+],
+"绳缚。": [
+"shibari ropes"
+],
+"绳缚": [
+"shibari ropes"
+],
+"破烂衣服。": [
+"slave rags"
+],
+"破烂衣服": [
+"slave rags"
+],
+"风骚西装。": [
+"slutty business attire"
+],
+"风骚西装": [
+"slutty business attire"
+],
+"手镯。": [
+"slutty jewelry"
+],
+"手镯": [
+"slutty jewelry"
+],
+"短裤。": [
+"sport shorts"
+],
+"短裤": [
+"cutoffs",
+"sport shorts"
+],
+"条纹内裤。": [
+"striped panties"
+],
+"条纹内裤": [
+"striped panties"
+],
+"条纹内衣。": [
+"striped underwear"
+],
+"条纹内衣": [
+"striped underwear"
+],
+"皮革绑带。": [
+"uncomfortable straps"
+],
+"皮革绑带": [
+"uncomfortable straps"
+],
+"超级英雄服装。": [
+"a superhero outfit"
+],
+"超级英雄服装": [
+"a superhero outfit"
+],
+"开衫。": [
+"a cardigan"
+],
+"开衫": [
+"a cardigan"
+],
+"街头服饰。": [
+"a streetwear outfit"
+],
+"街头服饰": [
+"a streetwear outfit"
+],
+"乡村女孩装。": [
+"a country outfit"
+],
+"乡村女孩装": [
+"a country outfit"
+],
+"皮革套装。": [
+"a leather outfit"
+],
+"皮革套装": [
+"a leather outfit"
+],
+"桑巴舞装。": [
+"a samba outfit"
+],
+"桑巴舞装": [
+"a samba outfit"
+],
+"部落服饰。": [
+"a tribal outfit"
+],
+"部落服饰": [
+"a tribal outfit"
+],
+"热带服饰。": [
+"a tropical outfit"
+],
+"热带服饰": [
+"a tropical outfit"
+],
+"女武神装。": [
+"a valkyrie outfit"
+],
+"女武神装": [
+"a valkyrie outfit"
+],
+"巴洛克礼服。": [
+"a baroque dress"
+],
+"巴洛克礼服": [
+"a baroque dress"
+],
+"鸡尾酒礼服。": [
+"a cocktail dress"
+],
+"鸡尾酒礼服": [
+"a cocktail dress"
+],
+"冰雪女王。": [
+"an ice queen outfit"
+],
+"冰雪女王": [
+"an ice queen outfit"
+],
+"太阳裙。": [
+"a sundress"
+],
+"太阳裙": [
+"a sundress"
+],
+"婚纱。": [
+"a wedding dress"
+],
+"装甲礼服。": [
+"an armored dress"
+],
+"装甲礼服": [
+"an armored dress"
+],
+"娃娃装。": [
+"a babydoll"
+],
+"娃娃装": [
+"a babydoll"
+],
+"外套与内衣。": [
+"a coat and corset"
+],
+"外套与内衣": [
+"a coat and corset"
+],
+"荷叶边比基尼。": [
+"a frilly bikini"
+],
+"荷叶边比基尼": [
+"a frilly bikini"
+],
+"韦塞赫项圈。": [
+"ancient Egyptian"
+],
+"韦塞赫项圈": [
+"ancient Egyptian"
+],
+"铃铛项圈。": [
+"bell collar"
+],
+"铃铛项圈": [
+"bell collar"
+],
+"领结项圈。": [
+"bowtie"
+],
+"领结项圈": [
+"bowtie"
+],
+"领带。": [
+"neck tie"
+],
+"领带": [
+"neck tie"
+],
+"残酷反制项圈。": [
+"cruel retirement counter"
+],
+"残酷反制项圈": [
+"cruel retirement counter"
+],
+"金项圈。": [
+"heavy gold"
+],
+"金项圈": [
+"heavy gold"
+],
+"牛铃项圈。": [
+"leather with cowbell"
+],
+"牛铃项圈": [
+"leather with cowbell"
+],
+"颈部束身衣。": [
+"neck corset"
+],
+"颈部束身衣": [
+"neck corset"
+],
+"漂亮的计数项圈": [
+"nice retirement counter"
+],
+"妊娠生物识别项圈": [
+"preg biometrics"
+],
+"漂亮项圈": [
+"pretty jewelry"
+],
+"缎面颈链": [
+"satin choker"
+],
+"电击项圈": [
+"shock punishment"
+],
+"丝带": [
+"silk ribbon"
+],
+"时尚皮项圈": [
+"stylish leather"
+],
+"钢项圈": [
+"tight steel"
+],
+"皮项圈": [
+"uncomfortable leather"
+],
+"狗项圈": [
+"dog collar"
+],
+"瓷面具": [
+"porcelain mask"
+],
+"猫耳": [
+"cat ears"
+],
+"口衔": [
+"bit gag"
+],
+"假阳具口塞": [
+"dildo gag"
+],
+"环形口塞": [
+"ring gag"
+],
+"喉咙膨胀的 dildo 塞子。": [
+"massive dildo gag"
+],
+"喉咙膨胀的 dildo 塞子": [
+"massive dildo gag"
+],
+"球型口塞": [
+"ball gag"
+],
+"束腰": [
+"a corset"
+],
+"支撑带": [
+"a support band"
+],
+"极限束腰": [
+"an extreme corset"
+],
+"塑身衣": [
+"shapewear"
+],
+"附带式子弹振动器": [
+"bullet vibrator"
+],
+"附带式智能子弹振动器": [
+"smart bullet vibrator"
+],
+"阴道假阳具": [
+"dildo"
+],
+"大型阴道假阳具": [
+"large dildo"
+],
+"巨大阴道假阳具": [
+"huge dildo"
+],
+"长型阴道假阳具": [
+"long dildo"
+],
+"长而大的阴道 dildo。": [
+"long, large dildo"
+],
+"长而大的阴道 dildo": [
+"long, large dildo"
+],
+"长而宽的阴道 dildo。": [
+"long, huge dildo"
+],
+"长而宽的阴道 dildo": [
+"long, huge dildo"
+],
+"肛塞": [
+"plug"
+],
+"大型肛塞": [
+"large plug"
+],
+"巨大肛塞": [
+"huge plug"
+],
+"长型肛塞": [
+"long plug"
+],
+"大型长款肛塞": [
+"long, large plug"
+],
+"超大肛塞": [
+"long, huge plug"
+],
+"附带尾巴": [
+"tail"
+],
+"附带猫尾": [
+"cat tail"
+],
+"附带狐尾": [
+"fox tail"
+],
+"附带牛尾": [
+"cow tail"
+],
+"节食": [
+"restricted"
+],
+"增重": [
+"fattening"
+],
+"矫正": [
+"corrective"
+],
+"富含雌激素": [
+"XX"
+],
+"富含睾酮": [
+"XY"
+],
+"扶她混合": [
+"XXY"
+],
+"举铁": [
+"muscle building"
+],
+"瘦身": [
+"slimming"
+],
+"产精": [
+"cum production"
+],
+"净化": [
+"cleansing"
+],
+" 关闭。": [
+"off"
+],
+" 关闭": [
+"off"
+],
+" 顺从。": [
+"submissive"
+],
+" 顺从": [
+"submissive"
+],
+" 女同性恋。": [
+"lesbian"
+],
+" 女同性恋": [
+"lesbian"
+],
+" 口交。": [
+"oral"
+],
+" 口交": [
+"oral"
+],
+" 羞辱。": [
+"humiliation"
+],
+" 羞辱": [
+"humiliation"
+],
+" 肛交。": [
+"anal"
+],
+" 肛交": [
+"anal"
+],
+" 胸部。": [
+"boobs"
+],
+" 胸部": [
+"boobs"
+],
+" 施虐。": [
+"sadist"
+],
+" 施虐": [
+"sadist"
+],
+" 受虐。": [
+"masochist"
+],
+" 受虐": [
+"masochist"
+],
+" 支配。": [
+"dom"
+],
+" 支配": [
+"dom"
+],
+" 怀孕。": [
+"pregnancy"
+],
+" 怀孕": [
+"pregnancy"
+],
+" 普通。": [
+"vanilla"
+],
+" 普通": [
+"vanilla"
+],
+" 全部。": [
+"all"
+],
+" 全部": [
+"all"
+],
+" 无。": [
+"none"
+],
+" 无": [
+"none"
+],
+" 监视。": [
+"monitoring"
+],
+" 监视": [
+"monitoring"
+],
+" 男性。": [
+"men"
+],
+" 男性": [
+"men"
+],
+" 女性。": [
+"women"
+],
+" 女性": [
+"women"
+],
+" 厌男。": [
+"anti-men"
+],
+" 厌男": [
+"anti-men"
+],
+" 厌女。": [
+"anti-women"
+],
+" 厌女": [
+"anti-women"
+],
+" 兽交。": [
+"bestiality"
+],
+" 兽交": [
+"bestiality"
+],
+"男性-": [
+"hates men"
+],
+"女性-": [
+"hates women"
+],
+"暴食": [
+"gluttonous"
+],
+"厌食": [
+"anorexic"
+],
+"虔诚": [
+"devout"
+],
+"性欲": [
+"liberated",
+"Liberian"
+],
+"自信": [
+"confident"
+],
+"尖刻的": [
+"cutting"
+],
+"风趣的": [
+"funny"
+],
+"女性+": [
+"adores women"
+],
+"男性+": [
+"adores men"
+],
+"不安": [
+"insecure"
+],
+"罪孽": [
+"sinful"
+],
+"拥护": [
+"advocate"
+],
+"塞口性交": [
+"gagfuck queen"
+],
+"疼痛肛交": [
+"painal queen"
+],
+"挣扎": [
+"strugglefuck queen"
+],
+"挑逗": [
+"tease"
+],
+"浪漫": [
+"romantic"
+],
+"变态": [
+"perverted"
+],
+"体贴": [
+"caring"
+],
+"不退缩": [
+"unflinching"
+],
+"尺寸控": [
+"size queen"
+],
+"香草": [
+"none"
+],
+"迪:XXY+": [
+"XXY"
+],
+"胸部+": [
+"breast injections"
+],
+"胸部++": [
+"intensive breast injections"
+],
+"胸部+++": [
+"hyper breast injections"
+],
+"乳头+": [
+"nipple enhancers"
+],
+"屁股+": [
+"butt injections"
+],
+"屁股++": [
+"intensive butt injections"
+],
+"屁股+++": [
+"hyper butt injections"
+],
+"阴蒂+": [
+"clitoris enhancement"
+],
+"阴蒂++": [
+"intensive clitoris enhancement"
+],
+"嘴唇+": [
+"lip injections"
+],
+"肥+": [
+"fertility drugs"
+],
+"阴茎+": [
+"penis enhancement"
+],
+"阴茎++": [
+"intensive penis enhancement"
+],
+"阴茎+++": [
+"hyper penis enhancement"
+],
+"睾丸+": [
+"testicle enhancement"
+],
+"睾丸++": [
+"intensive testicle enhancement"
+],
+"睾丸+++": [
+"hyper testicle enhancement"
+],
+"心理-": [
+"psychosuppressants"
+],
+"心理+": [
+"psychostimulants"
+],
+"斯特": [
+"steroids"
+],
+"荷尔姆+": [
+"hormone enhancers"
+],
+"荷尔蒙-": [
+"hormone blockers"
+],
+"年龄-": [
+"anti-aging cream"
+],
+"附睾-": [
+"appetite suppressors"
+],
+"阴茎-": [
+"penis atrophiers"
+],
+"睾丸-": [
+"testicle atrophiers"
+],
+"阴蒂-": [
+"clitoris atrophiers"
+],
+"小阴唇-": [
+"labia atrophiers"
+],
+"乳头-": [
+"nipple atrophiers"
+],
+"唇-": [
+"lip atrophiers"
+],
+"胸甲-": [
+"breast redistributors"
+],
+"但-": [
+"butt redistributors"
+],
+"建造": [
+"priapism agents"
+],
+"阿夫格": [
+"Afghan"
+],
+"阿尔布": [
+"Albanian"
+],
+"阿尔及利亚": [
+"Algerian"
+],
+"安道尔": [
+"Andorran"
+],
+"安哥拉": [
+"Angolan"
+],
+"阿尔巴尼亚": [
+"Antiguan"
+],
+"阿根廷": [
+"Argentinian"
+],
+"亚美尼亚": [
+"Armenian"
+],
+"阿鲁巴": [
+"Aruban"
+],
+"奥地利": [
+"Australian",
+"Austrian"
+],
+"阿塞拜疆": [
+"Azerbaijani"
+],
+"巴哈马": [
+"Bahamian",
+"Bahraini"
+],
+"孟加拉国": [
+"Bangladeshi"
+],
+"巴拿马": [
+"Barbadian",
+"Panamanian"
+],
+"柏林": [
+"Belarusian"
+],
+"比利时": [
+"Belgian"
+],
+"本": [
+"Beninese"
+],
+"博尔": [
+"Bolivian"
+],
+"博斯": [
+"Bosnian"
+],
+"布拉": [
+"a bra",
+"Brazilian"
+],
+"布鲁": [
+"Bruneian"
+],
+"布": [
+"Bulgarian",
+"Burmese"
+],
+"卡姆": [
+"Cambodian",
+"Cameroonian"
+],
+"可以": [
+"Canadian"
+],
+"猫": [
+"Catalan"
+],
+"车辆": [
+"Central African"
+],
+"查": [
+"Chadian"
+],
+"奇": [
+"Chinese"
+],
+"科": [
+"Colombian"
+],
+"克罗": [
+"Croatian"
+],
+"库布": [
+"Cuban"
+],
+"塞普": [
+"Cypriot"
+],
+"捷": [
+"Czech"
+],
+"丹麦": [
+"Danish"
+],
+"吉布提": [
+"Djiboutian"
+],
+"支配": [
+"Dominiquais"
+],
+"埃塞俄比亚": [
+"East Timorese",
+"Ethiopian"
+],
+"厄瓜多尔": [
+"Ecuadorian"
+],
+"埃及": [
+"Egyptian"
+],
+"阿联酋": [
+"Emirati"
+],
+"厄立特里亚": [
+"Eritrean"
+],
+"爱沙尼亚": [
+"Estonian"
+],
+"斐济": [
+"Fijian"
+],
+"菲律宾": [
+"Filipina"
+],
+"芬兰": [
+"Finnish"
+],
+"法属圭亚那": [
+"French Guianan"
+],
+"法属波利尼西亚": [
+"French Polynesian"
+],
+"加蓬": [
+"Gabonese"
+],
+"冈比亚": [
+"Gambian"
+],
+"格鲁吉亚": [
+"Georgian"
+],
+"加纳": [
+"Ghanan"
+],
+"希腊": [
+"Greek"
+],
+"格陵兰": [
+"Greenlandic"
+],
+"格林纳达": [
+"Grenadian"
+],
+"瓜德罗普": [
+"Guamanian"
+],
+"危地马拉": [
+"Guatemalan"
+],
+"几内亚": [
+"Guinean"
+],
+"圭亚那": [
+"Guyanese"
+],
+"海地": [
+"Haitian"
+],
+"洪都拉斯": [
+"Honduran"
+],
+"匈牙利": [
+"Hungarian"
+],
+"基里巴斯": [
+"I-Kiribati"
+],
+"冰岛": [
+"Icelandic"
+],
+"印度尼西亚": [
+"Indonesian"
+],
+"伊朗": [
+"Iranian"
+],
+"伊拉克": [
+"Iraqi"
+],
+"以色列": [
+"Israeli"
+],
+"科特迪瓦": [
+"Ivorian"
+],
+"牙买加": [
+"Jamaican"
+],
+"约旦": [
+"Jordanian"
+],
+"哈萨克斯坦": [
+"Kazakh"
+],
+"肯尼亚": [
+"Kenyan"
+],
+"圣基茨和尼维斯": [
+"Kittitian"
+],
+"科索沃": [
+"Kosovan"
+],
+"库尔德斯坦": [
+"Kurdish"
+],
+"科威特": [
+"Kuwaiti"
+],
+"吉尔吉斯斯坦": [
+"Kyrgyz"
+],
+"老挝": [
+"Laotian"
+],
+"拉脱维亚": [
+"Latvian"
+],
+"黎巴嫩": [
+"Lebanese"
+],
+"利比亚": [
+"Libyan"
+],
+"列支敦士登": [
+"a Liechtensteiner"
+],
+"立陶宛": [
+"Lithuanian"
+],
+"卢森堡": [
+"Luxembourgian"
+],
+"澳门": [
+"Macedonian"
+],
+"马达加斯加": [
+"Malagasy"
+],
+"马拉维": [
+"Malawian"
+],
+"马来西亚": [
+"Malaysian"
+],
+"马尔代夫": [
+"Maldivian"
+],
+"马里": [
+"Malian"
+],
+"马耳他": [
+"Maltese",
+"Mauritanian"
+],
+"马绍尔群岛": [
+"Marshallese"
+],
+"蒙特塞拉特": [
+"Mauritian"
+],
+"密克罗尼西亚联邦": [
+"Micronesian"
+],
+"摩尔多瓦": [
+"Moldovan"
+],
+"摩纳哥": [
+"Monégasque"
+],
+"蒙古": [
+"Mongolian"
+],
+"黑山": [
+"Montenegrin"
+],
+"摩洛哥": [
+"Moroccan"
+],
+"莱索托": [
+"Mosotho"
+],
+"博茨瓦纳": [
+"Motswana"
+],
+"莫桑比克": [
+"Mozambican"
+],
+"纳米比亚": [
+"Namibian"
+],
+"瑙鲁": [
+"Nauruan"
+],
+"尼泊尔": [
+"Nepalese"
+],
+"新喀里多尼亚": [
+"New Caledonian"
+],
+"新西兰": [
+"a New Zealander"
+],
+"瓦努阿图": [
+"Ni-Vanuatu"
+],
+"尼加拉瓜": [
+"Nicaraguan"
+],
+"尼日利亚": [
+"Nigerian"
+],
+"尼日尔": [
+"Nigerien"
+],
+"纽埃": [
+"Niuean"
+],
+"挪威": [
+"Norwegian"
+],
+"阿曼": [
+"Omani"
+],
+"巴基斯坦": [
+"Pakistani"
+],
+"帕劳": [
+"Palauan"
+],
+"巴勒斯坦": [
+"Palestinian"
+],
+"巴布亚新几内亚": [
+"Papua New Guinean"
+],
+"巴拉圭": [
+"Paraguayan"
+],
+"秘鲁": [
+"Peruvian"
+],
+"葡萄牙": [
+"Portuguese"
+],
+"波多黎各": [
+"Puerto Rican"
+],
+"卡塔尔": [
+"Qatari"
+],
+"罗马尼亚": [
+"Romanian"
+],
+"卢旺达": [
+"Rwandan"
+],
+"西撒哈拉": [
+"Sahrawi"
+],
+"圣卢西亚": [
+"Saint Lucian"
+],
+"萨尔瓦多": [
+"Salvadoran"
+],
+"圣马力诺": [
+"Sammarinese"
+],
+"萨摩亚": [
+"Samoan"
+],
+"圣多美和普林西比": [
+"São Toméan"
+],
+"沙特阿拉伯": [
+"Saudi"
+],
+"塞内加尔": [
+"Senegalese"
+],
+"塞尔维亚": [
+"Serbian"
+],
+"塞舌尔": [
+"Seychellois"
+],
+"塞拉利昂": [
+"Sierra Leonean"
+],
+"新加坡": [
+"Singaporean"
+],
+"斯洛伐克": [
+"Slovak"
+],
+"斯洛文尼亚": [
+"Slovene"
+],
+"所罗门群岛": [
+"a Solomon Islander"
+],
+"索马里": [
+"Somali"
+],
+"南非": [
+"South African"
+],
+"南苏丹": [
+"South Sudanese"
+],
+"水疗中心": [
+"Spanish"
+],
+"斯里兰卡": [
+"Sri Lankan"
+],
+"苏丹": [
+"Sudanese"
+],
+"苏里南": [
+"Surinamese"
+],
+"斯瓦希里": [
+"Swazi"
+],
+"瑞士": [
+"Swiss"
+],
+"叙利亚": [
+"Syrian"
+],
+"台湾": [
+"Taiwanese"
+],
+"塔吉克斯坦": [
+"Tajik"
+],
+"坦桑尼亚": [
+"Tanzanian"
+],
+"泰国": [
+"Thai"
+],
+"西藏": [
+"Tibetan"
+],
+"多哥": [
+"Togolese"
+],
+"汤加": [
+"Tongan"
+],
+"特立尼达和多巴哥": [
+"Trinidadian"
+],
+"突尼斯": [
+"Tunisian"
+],
+"土库曼斯坦": [
+"Turkmen"
+],
+"图瓦卢": [
+"Tuvaluan"
+],
+"乌干达": [
+"Ugandan"
+],
+"乌克兰": [
+"Ukrainian"
+],
+"乌拉圭": [
+"Uruguayan"
+],
+"乌兹别克斯坦": [
+"Uzbek"
+],
+"委内瑞拉": [
+"Venezuelan"
+],
+"圣文森特和格林纳丁斯": [
+"Vincentian"
+],
+"也门": [
+"Yemeni"
+],
+"刚果民主共和国": [
+"Zairian"
+],
+"赞比亚": [
+"Zambian"
+],
+"中国革命": [
+"Ancient Chinese Revivalist"
+],
+"埃及革命": [
+"Ancient Egyptian Revivalist"
+],
+"阿拉伯革命": [
+"Arabian Revivalist"
+],
+"阿兹特克革命": [
+"Aztec Revivalist"
+],
+"江户革命": [
+"Edo Revivalist"
+],
+"罗马革命": [
+"Roman Revivalist"
+],
+"我": [
+"indo-aryan"
+],
+"拉丁": [
+"latina"
+],
+"中亚": [
+"catgirl"
+],
+"美洲印第安": [
+"amerindian"
+],
+"南亚": [
+"semitic"
+],
+"东南亚": [
+"southern european"
+],
+"混血种族": [
+"mixed race"
+],
+"浅白": [
+"pure white"
+],
+"浅棕": [
+"light brown"
+],
+"深棕": [
+"dark brown"
+],
+"浅橄榄": [
+"light olive"
+],
+"深橄榄": [
+"dark olive"
+],
+"棕褐": [
+"tan"
+],
+"古铜": [
+"bronze"
+],
+"暗": [
+"dark"
+],
+"公平": [
+"fair"
+],
+"子": [
+"submissive"
+],
+"肛交": [
+"anal"
+],
+"怀孕": [
+"pregnancy"
+],
+"原版": [
+"vanilla"
+],
+"全部": [
+"all"
+],
+"监控": [
+"monitoring"
+],
+"男性": [
+"men"
+],
+"女性": [
+"women"
+],
+"反男性": [
+"anti-men"
+],
+"反女性": [
+"anti-women"
+],
+"高级可填充（特殊订单）": [
+"advanced fillable"
+],
+"玩偶装": [
+"a Fuckdoll suit"
+],
+"孕妇内衣": [
+"孕妇穿的迷人内衣"
+],
+"兔女郎服装": [
+"a bunny outfit"
+],
+"反向兔女郎装": [
+"一套逆兔女郎装"
+],
+"配乳贴的反向兔女郎装": [
+"带有乳贴的反向兔女郎装"
+],
+"身体按摩油": [
+"body oil"
+],
+"奴隶装": [
+"a chattel habit"
+],
+"哈arem纱裙": [
+"harem gauze"
+],
+"胡皮尔": [
+"a huipil"
+],
+"旗袍（性感）": [
+"a slutty qipao"
+],
+"旗袍（长款）": [
+"a long qipao"
+],
+"帝国紧身衣": [
+"一件紧身的帝国式连体衣"
+],
+"紧身长裤和短上衣": [
+"紧身长裤和短款上衣"
+],
+"托加长袍": [
+"a toga"
+],
+"西式服装": [
+"Western clothing"
+],
+"交际花礼服": [
+"a courtesan dress"
+],
+"萌妹装": [
+"a bimbo outfit"
+],
+"娇小女仆装": [
+"petite admi outfit"
+],
+"战斗装甲": [
+"battlearmor"
+],
+"红军制服": [
+"a red army uniform"
+],
+"比耶尔格服饰": [
+"a biyelgee costume"
+],
+"女式传统服装": [
+"a dirndl"
+],
+"男式传统服装": [
+"lederhosen"
+],
+"山地装": [
+"a mounty outfit"
+],
+"布卡": [
+"a burqa"
+],
+"尼卡布和阿巴雅": [
+"a niqab and abaya"
+],
+"头巾和衬衫": [
+"a hijab and blouse"
+],
+"圣诞连衣裙": [
+"a Santa dress"
+],
+"性感三K党长袍": [
+"a slutty klan robe"
+],
+"保护队制服": [
+"a schutzstaffel uniform"
+],
+"性感保护队制服": [
+"一个 slutty 的党卫军制服"
+],
+"得体的商务装": [
+"nice business attire"
+],
+"护士（得体）": [
+"a nice nurse outfit"
+],
+"女仆（友善）": [
+"a nice maid outfit"
+],
+"哥特洛丽塔裙": [
+"一件哥特洛丽塔连衣裙"
+],
+"机甲服": [
+"a cybersuit"
+],
+"乳胶猫耳装": [
+"a latex catsuit"
+],
+"系扣衬衫和内裤": [
+"一件系扣衬衫和内裤"
+],
+"纽扣衬衫": [
+"a button-up shirt"
+],
+"皮裤和抹胸": [
+"皮裤和抹胸"
+],
+"皮裤": [
+"leather pants"
+],
+"oversized t恤": [
+"一件超大号T恤"
+],
+"毛衣和短裤": [
+"一件毛衣和一条毛边短裤"
+],
+"毛衣和内裤": [
+"一件毛衣和内裤"
+],
+"毛衣": [
+"a sweater"
+],
+"t恤和牛仔裤": [
+"a t-shirt and jeans"
+],
+"t恤和内裤": [
+"T恤和内裤"
+],
+"t恤": [
+"a t-shirt"
+],
+"背心和内裤": [
+"背心和内裤"
+],
+"背心": [
+"a tank-top"
+],
+"吊带背心": [
+"a tube top"
+],
+"男式短裤": [
+"boyshorts"
+],
+"内裤和胸贴": [
+"panties and pasties"
+],
+"露骨的短裤": [
+"a skimpy loincloth"
+],
+"丁字裤": [
+"a thong"
+],
+"胸贴": [
+"pasties"
+],
+"皮裤和乳贴": [
+"皮裤和乳贴"
+],
+"T恤和丁字裤": [
+"a t-shirt and thong"
+],
+"吊带背心和丁字裤": [
+"抹胸和丁字裤"
+],
+"超大号T恤和平角短裤": [
+"一件超大号T恤和平角短裤"
+],
+"运动短裤和运动胸罩": [
+"穿着短裤和运动内衣"
+],
+"运动短裤": [
+"sport shorts"
+],
+"运动文胸": [
+"a sports bra"
+],
+"运动短裤和T恤": [
+"穿着短裤和T恤"
+],
+"小马装（漂亮）": [
+"a nice pony outfit"
+],
+"小马装（性感）": [
+"一个 slutty 的小马装"
+],
+"连体泳衣": [
+"一件连体泳衣",
+"a leotard"
+],
+"邦联军队制服": [
+"邦联军制服"
+],
+"魔法少女服装（色情）": [
+"一套 slutty 魔法少女服装"
+],
+"街头风格服装": [
+"a streetwear outfit"
+],
+"乡村女孩服装": [
+"a country outfit"
+],
+"皮革服装": [
+"a leather outfit"
+],
+"高领毛衣服装": [
+"一件高领毛衣和一条迷你裙"
+],
+"东欧服装": [
+"一套东欧风格的服装"
+],
+"桑巴服装": [
+"a samba outfit"
+],
+"部落服装": [
+"a tribal outfit"
+],
+"热带服装": [
+"a tropical outfit"
+],
+"女武神装束": [
+"a valkyrie outfit"
+],
+"红女祭司装束": [
+"一套红色女祭司服装"
+],
+"冰女王装束": [
+"an ice queen outfit"
+],
+"魔法少女服装": [
+"一套魔法少女服装"
+],
+"铠甲礼服": [
+"an armored dress"
+],
+"外套和束胸": [
+"a coat and corset"
+],
+"蕾丝比基尼": [
+"a frilly bikini"
+],
+"俱乐部 slut 网状物": [
+"clubslut netting"
+],
+"剪短的短裤和一件T恤": [
+"毛边短裤和T恤"
+],
+"啦啦队": [
+"a cheerleader outfit"
+],
+"修女服": [
+"a fallen nuns habit"
+],
+"头巾和长袍": [
+"a hijab and abaya"
+],
+"女仆（性感）": [
+"一个 slutty 的女仆装"
+],
+"迷你裙": [
+"a mini dress"
+],
+"性感内衣": [
+"attractive lingerie"
+],
+"护士（性感）": [
+"一个 slutty 的护士装"
+],
+"工装裤": [
+"overalls"
+],
+"工装裤和法兰绒": [
+"overalls and flannel"
+],
+"内裤": [
+"panties"
+],
+"女学生": [
+"a schoolgirl outfit"
+],
+"学生装（暴露）": [
+"一套暴露的女学生装"
+],
+"学生装（保守）": [
+"保守的女学生装"
+],
+"性感装扮": [
+"a slutty outfit"
+],
+"紧身短裤和背心": [
+"腿套和背心"
+],
+"吊带比基尼": [
+"a string bikini"
+],
+"乳头比基尼": [
+"a nipple bikini"
+],
+"恶魔女妖服装": [
+"a succubus outfit"
+],
+"套装（性感）": [
+"slutty business attire"
+],
+"吊带裙": [
+"a halter top dress"
+],
+"赤裸": [
+"no clothing"
+],
+"忏悔修女": [
+"一件忏悔修女袍"
+],
+"限制性乳胶": [
+"restrictive latex"
+],
+"绑缚绳": [
+"shibari ropes"
+],
+"不舒服的肩带": [
+"uncomfortable straps"
+],
+"破布": [
+"slave rags"
+]
+}

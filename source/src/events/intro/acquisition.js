@@ -33,8 +33,8 @@ App.Intro.acquisition = function() {
 
 	delete V.temp.limitedCheatStart;
 
-	App.UI.DOM.appendNewElement("p", el, "You've done it.");
-	App.UI.DOM.appendNewElement("p", el, `你抵达了你的新生态建筑${V.arcologies[0].name}，径直前往顶层公寓输入访问代码，让${V.arcologies[0].name}系统将你识别为所有者。顶层办公室已准备好接收代码，代码验证通过。你的耳机里响起一个声音。`);
+	App.UI.DOM.appendNewElement("p", el, "你做到了。");
+	App.UI.DOM.appendNewElement("p", el, `你抵达了你的新生态建筑${V.arcologies[0].name}，径直走向顶层公寓，准备输入访问代码，让${V.arcologies[0].name}系统将你识别为真正的主人。顶层办公室已就绪，准备接收代码，代码验证通过的瞬间，你的耳机里传来一个低沉而冰冷的声音。`);
 	App.UI.DOM.appendNewElement("p", el, `恭喜。我是个人助理程序，很高兴为您服务，${PlayerName()}，${V.arcologies[0].name}的新主人。我会尽可能以斜体提供有用的信息。您的新生态建筑有一些不寻常的设备。前任主人养着一小群性奴隶。因此顶层公寓设有一间身体改造工作室，可进行纹身、漂白和穿孔，还有一间自动化美容沙龙，处理头发护理之类更日常的事务。它还拥有一间远程手术室，这是一个小型手术剧场，只要您能支付费用，就可由合格外科医生远程操作。最后，它还有一套与生态建筑水培舱相连的奴隶营养系统。该系统可产出一种美味且富含蛋白质的饮品，为身体活跃的女性提供所需全部营养，同时让下消化道保持极为清洁。它甚至还能轻度提升性欲。`, ["note"]);
 
 	r.push(`前任主人似乎是匆匆离开的。`);
@@ -67,7 +67,7 @@ App.Intro.acquisition = function() {
 				r.push(`他们特别设定了一个目标，就是尽可能多地奴役和贩卖${V.arcologies[0].FSSubjugationistRace}人。其中一些人现在还在这里。`);
 				break;
 			case "FSGenderRadicalist":
-				r.push(`他们正在建造一个漂亮的年轻 Shemale 女仆的马厩。其中几个还在这里。他们都对男性非常有吸引力，并且擅长取悦他们。`);
+				r.push(`他们正在建造一个漂亮年轻 Shemale 妓女的马厩。其中几个还在这里。她们都对男性非常有吸引力，并且擅长取悦他们。`);
 				break;
 			case "FSGenderFundamentalist":
 				r.push(`他们保留了一群专门用于繁殖的私人奴隶。其中几个仍然在这里。她们一直被保持怀孕状态，不进行繁殖时则作为仆人工作。`);
@@ -76,7 +76,7 @@ App.Intro.acquisition = function() {
 				r.push(`他们的奴隶都得到了很好的对待。其中几个还在这里。她们被允许做女仆，甚至没有被强迫发生性关系。`);
 				break;
 			case "FSDegradationist":
-				r.push(`他们的私人奴隶都是Fuckdolls，一些被永久地包裹在先进乳胶服中的奴隶，被改造成活生生的性玩具。其中几个还在这里。`);
+				r.push(`他们的私人奴隶都是fuckdoll，一些被永久地包裹在先进乳胶服中的奴隶，被改造成活生生的性玩具。其中几个还在这里。`);
 				break;
 			case "FSAssetExpansionist":
 				r.push(`他们收藏了一些镶满珠宝的乳房作为陪伴，但他们的重点完全放在乳房扩张上，忽略了对奴隶的情感训练。其中几个仍然在这里。`);
@@ -136,7 +136,7 @@ App.Intro.acquisition = function() {
 				r.push(`他们保留了一群专用于繁殖的奴隶。其中一些人仍然在这里。他们一直被保持在高度怀孕的状态，并且在怀孕期间被使用。`);
 				break;
 			case "FSHedonisticDecadence":
-				r.push(`他们的奴隶被极大地宠爱着；可以随意躺下、性交和吃东西。其中一些人仍然在这里，懒惰和娇惯得不愿离开。他们一看到你到来，就迫不及待地向你扑来，恳求填饱他们的肚子，并接受一次彻底的性交。`);
+				r.push(`他们的奴隶被极其纵容着；可以随意躺倒、交配和大吃大喝。其中一些人仍然留在这里，懒惰且被宠坏到不愿离开。你一出现，他们就迫不及待地扑向你，饥渴地乞求着填饱他们的肚子，渴望接受一次粗暴而彻底的性交，让他们在欢愉中彻底沉沦。`);
 				break;
 			case "FSIntellectualDependency":
 				r.push(`他们养了几名无聊的妓女，现在正拼命向你乞求性爱。看来她们已经耗尽了所有留在身后玩具的生命力，完全不知道如何重新充电。`);
@@ -305,7 +305,7 @@ App.Intro.acquisition = function() {
 					if (V.PC.belly >= 5000) {
 						r.push(`渴望与你相识。`);
 					} else {
-						r.push(`happy to meet you.`);
+						r.push(`很高兴见到你。`);
 					}
 				}
 			} else if (slave.belly >= 5000) { // had to be placed after pregnancy or it would intercept
@@ -387,7 +387,7 @@ App.Intro.acquisition = function() {
 					V.menialSupplyFactor = -30000;
 				}
 				// @ts-ignore
-				Save.browser.auto.save("Week Start Autosave");
+				Save.browser.auto.save("周开始自动保存");
 			}
 			, [], "Main"
 		)
@@ -648,9 +648,9 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "uncomfortable leather";
+				slave.collar = "不舒服的皮革";
 				slave.shoes = "flats";
-				slave.assignment = "please you";
+				slave.assignment = "令您满意";
 				break;
 			case "FSSubjugationist":
 				slave = GenerateNewSlave("XX", {race: V.arcologies[0].FSSubjugationistRace, disableDisability: 1});
@@ -668,7 +668,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.whoring = random(15, 35);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "uncomfortable leather";
+				slave.collar = "不舒服的皮革";
 				slave.shoes = "flats";
 				slave.assignment = "whore";
 				break;
@@ -688,7 +688,7 @@ App.Intro.acquisition = function() {
 				slave.skill.whoring = random(35, 65);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "stylish leather";
+				slave.collar = "时尚皮革";
 				slave.shoes = "heels";
 				slave.assignment = "whore";
 				break;
@@ -709,9 +709,9 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "tight steel";
+				slave.collar = "紧身钢制";
 				slave.shoes = "flats";
-				slave.assignment = "be a servant";
+				slave.assignment = "成为仆人";
 				break;
 			case "FSPaternalist":
 				slave = GenerateNewSlave("XX", {disableDisability: 1});
@@ -725,7 +725,7 @@ App.Intro.acquisition = function() {
 				slave.clothes = "conservative clothing";
 				slave.collar = "none";
 				slave.shoes = "flats";
-				slave.assignment = "be a servant";
+				slave.assignment = "成为仆人";
 				break;
 			case "FSDegradationist":
 				slave = GenerateNewSlave("XX");
@@ -738,7 +738,7 @@ App.Intro.acquisition = function() {
 				slave.lips = random(2, 4);
 				slave.weight = random(-15, 15);
 				slave.clothes = "a Fuckdoll suit";
-				slave.assignment = "please you";
+				slave.assignment = "令您满意";
 				break;
 			case "FSAssetExpansionist":
 				slave = GenerateNewSlave("XX", {disableDisability: 1});
@@ -768,9 +768,9 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "slutty jewelry";
-				slave.collar = "pretty jewelry";
+				slave.collar = "漂亮的珠宝";
 				slave.shoes = "heels";
-				slave.assignment = "please you";
+				slave.assignment = "令您满意";
 				break;
 			case "FSSlimnessEnthusiast":
 				slave = GenerateNewSlave("XX", {disableDisability: 1});
@@ -792,9 +792,9 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "a leotard";
-				slave.collar = "pretty jewelry";
+				slave.collar = "漂亮的珠宝";
 				slave.shoes = "flats";
-				slave.assignment = "please you";
+				slave.assignment = "令您满意";
 				break;
 			case "FSTransformationFetishist":
 				slave = GenerateNewSlave("XX", {disableDisability: 1});
@@ -821,7 +821,7 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a string bikini";
-				slave.collar = "shock punishment";
+				slave.collar = "休克惩罚";
 				slave.shoes = "extreme heels";
 				slave.assignment = "whore";
 				break;
@@ -842,9 +842,9 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "pretty jewelry";
+				slave.collar = "漂亮的珠宝";
 				slave.shoes = "heels";
-				slave.assignment = "be a servant";
+				slave.assignment = "成为仆人";
 				break;
 			case "FSMaturityPreferentialist":
 				slave = GenerateNewSlave("XX", {
@@ -867,9 +867,9 @@ App.Intro.acquisition = function() {
 				}
 				SoftenBehavioralFlaw(slave);
 				slave.clothes = "a slutty maid outfit";
-				slave.collar = "pretty jewelry";
+				slave.collar = "漂亮的珠宝";
 				slave.shoes = "heels";
-				slave.assignment = "be a servant";
+				slave.assignment = "成为仆人";
 				break;
 			case "FSYouthPreferentialist":
 				slave = GenerateNewSlave("XX", {maxAge: 19, disableDisability: 1});
@@ -890,9 +890,9 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "a schoolgirl outfit";
-				slave.collar = "pretty jewelry";
+				slave.collar = "漂亮的珠宝";
 				slave.shoes = "heels";
-				slave.assignment = "be a servant";
+				slave.assignment = "成为仆人";
 				break;
 			case "FSPastoralist":
 				slave = GenerateNewSlave("XX", {disableDisability: 1});
@@ -906,9 +906,9 @@ App.Intro.acquisition = function() {
 				slave.lactation = 2;
 				slave.lactationDuration = 2;
 				slave.clothes = "Western clothing";
-				slave.collar = "leather with cowbell";
+				slave.collar = "带有牛铃的皮革";
 				slave.shoes = "flats";
-				slave.assignment = "get milked";
+				slave.assignment = "被挤奶";
 				break;
 			case "FSPhysicalIdealist":
 				slave = GenerateNewSlave("XX", {disableDisability: 1});
@@ -942,7 +942,7 @@ App.Intro.acquisition = function() {
 				slave.behavioralFlaw = "none";
 				slave.behavioralQuirk = "sinful";
 				slave.clothes = "a chattel habit";
-				slave.collar = "heavy gold";
+				slave.collar = "沉重的黄金";
 				slave.shoes = "flats";
 				slave.assignment = "whore";
 				break;
@@ -957,9 +957,9 @@ App.Intro.acquisition = function() {
 				slave.behavioralFlaw = "none";
 				slave.behavioralQuirk = "fitness";
 				slave.clothes = "a toga";
-				slave.collar = "pretty jewelry";
+				slave.collar = "漂亮的珠宝";
 				slave.shoes = "flats";
-				slave.assignment = "guard you";
+				slave.assignment = "保护你";
 				V.BodyguardID = slave.ID;
 				break;
 			case "FSNeoImperialist":
@@ -977,7 +977,7 @@ App.Intro.acquisition = function() {
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "a tight Imperial bodysuit";
 				slave.shoes = "flats";
-				slave.assignment = "guard you";
+				slave.assignment = "保护你";
 				V.BodyguardID = slave.ID;
 				break;
 			case "FSAztecRevivalist":
@@ -991,9 +991,9 @@ App.Intro.acquisition = function() {
 				slave.sexualFlaw = "malicious";
 				slave.behavioralQuirk = "none";
 				slave.clothes = "a huipil";
-				slave.collar = "pretty jewelry";
+				slave.collar = "漂亮的珠宝";
 				slave.shoes = "none";
-				slave.assignment = "be your Head Girl";
+				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
 				break;
 			case "FSEgyptianRevivalist":
@@ -1013,9 +1013,9 @@ App.Intro.acquisition = function() {
 				slave.skill.entertainment = random(15, 35);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "slutty jewelry";
-				slave.collar = "ancient Egyptian";
+				slave.collar = "古埃及风格";
 				slave.shoes = "flats";
-				slave.assignment = "please you";
+				slave.assignment = "令您满意";
 				break;
 			case "FSEdoRevivalist":
 				slave = GenerateNewSlave(null, {race: "asian", nationality: "Japanese", disableDisability: 1});
@@ -1028,9 +1028,9 @@ App.Intro.acquisition = function() {
 				slave.intelligenceImplant = 30;
 				slave.skill.entertainment = 100;
 				slave.clothes = "a kimono";
-				slave.collar = "satin choker";
+				slave.collar = "缎面颈圈";
 				slave.shoes = "heels";
-				slave.assignment = "serve the public";
+				slave.assignment = "服务公众";
 				break;
 			case "FSArabianRevivalist":
 				slave = GenerateNewSlave("XX", {disableDisability: 1});
@@ -1041,9 +1041,9 @@ App.Intro.acquisition = function() {
 				slave.intelligence = random(-15, 80);
 				slave.intelligenceImplant = 0;
 				slave.clothes = "harem gauze";
-				slave.collar = "uncomfortable leather";
+				slave.collar = "不舒服的皮革";
 				slave.shoes = "flats";
-				slave.assignment = "take classes";
+				slave.assignment = "上课";
 				break;
 			case "FSChineseRevivalist":
 				slave = GenerateNewSlave(null, {
@@ -1072,9 +1072,9 @@ App.Intro.acquisition = function() {
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "a slutty qipao";
-				slave.collar = "pretty jewelry";
+				slave.collar = "漂亮的珠宝";
 				slave.shoes = "heels";
-				slave.assignment = "be your Head Girl";
+				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
 				break;
 			case "FSAntebellumRevivalist":
@@ -1100,12 +1100,12 @@ App.Intro.acquisition = function() {
 				slave.skill.whoring = 15;
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
-				slave.collar = "uncomfortable leather";
+				slave.collar = "不舒服的皮革";
 				slave.clothes = "a slutty maid outfit";
 				slave.armAccessory = "elbow gloves";
 				slave.legAccessory = "long stockings";
 				slave.shoes = "heels";
-				slave.assignment = "be a servant";
+				slave.assignment = "成为仆人";
 				slave.custom.desc = "$He说话带着旧南方奴隶那种低贱的口音。";
 				slave.slaveName = App.Data.misc.antebellumSlaveNames.random();
 				slave.slaveSurname = App.Data.misc.antebellumSlaveSurnames.random();
@@ -1156,7 +1156,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.clothes = "a nice maid outfit";
 				slave.shoes = "flats";
-				slave.assignment = "please you";
+				slave.assignment = "令您满意";
 				break;
 			case "FSHedonisticDecadence":
 				slave = GenerateNewSlave("XX", {maxAge: 25, disableDisability: 1});
@@ -1226,8 +1226,8 @@ App.Intro.acquisition = function() {
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "pretty jewelry";
-				slave.assignment = "be your Head Girl";
+				slave.collar = "漂亮的珠宝";
+				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
 				break;
 			case "FSPetiteAdmiration":
@@ -1257,7 +1257,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.clothes = "a succubus outfit";
 				slave.legAccessory = "long stockings";
-				slave.assignment = "please you";
+				slave.assignment = "令您满意";
 				break;
 			case "FSStatuesqueGlorification":
 				slave = GenerateNewSlave("XX", {
@@ -1290,7 +1290,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.clothes = "slutty business attire";
 				slave.shoes = "heels";
-				slave.assignment = "please you";
+				slave.assignment = "令您满意";
 				break;
 			default:
 				r.push(`错误：无效的弧光城类型`);

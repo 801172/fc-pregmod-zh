@@ -197,13 +197,13 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 		} else {
 			if (slave.assignment === Job.NURSE) { /* Chooses clothes according to assignment (no exceptions)*/
 				if (slave.energy > 95 || slave.need > 100) {
-					wardrobeAssignment.push({text: `并穿上了 slutty 的护士装，以明确表明这位护士每天多么需要 ${his} 的性生活。`, clothes: "a slutty nurse outfit"});
+					wardrobeAssignment.push({text: `并穿上了性感的护士装，以明确表明这位护士每天多么需要 ${his} 的性生活。`, clothes: "a slutty nurse outfit"});
 				} else if (slave.energy > 80) {
-					wardrobeAssignment.push({text: `并穿着一套 slutty 的护士装，以展示 ${his} 的身体并激起 ${his} 的病患。`, clothes: "a slutty nurse outfit"});
+					wardrobeAssignment.push({text: `并穿着一套性感的护士装，以展示 ${his} 的身体并激起 ${his} 的病患。`, clothes: "a slutty nurse outfit"});
 					if (isItemAccessible.entry("a nice nurse outfit") === true) {
 						wardrobeAssignment.push({text: `并穿着漂亮的护士服，在${his}病人面前显得专业。`, clothes: "a nice nurse outfit"});
 					}
-					wardrobeAssignment.push({text: `并穿着 slutty 护士服装，以展示一些皮肤，因为${he}在照顾${his}的病人。`, clothes: "a slutty nurse outfit"});
+					wardrobeAssignment.push({text: `并穿着性感护士服装，以展示一些皮肤，因为${he}在照顾${his}的病人。`, clothes: "a slutty nurse outfit"});
 				} else {
 					if (isItemAccessible.entry("a nice nurse outfit") === true) {
 						wardrobeAssignment.push({text: `并穿着漂亮的护士服，在${his}病人面前显得专业。`, clothes: "a nice nurse outfit"});
@@ -212,18 +212,18 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 				}
 			} else if (slave.assignment === Job.MADAM) {
 				if (slave.energy > 95 || slave.need > 100) {
-					wardrobeAssignment.push({text: `并穿着 slutty 服装，以确保没有什么会阻挡${him}获得${he}需要的性爱。`, clothes: "slutty business attire"});
+					wardrobeAssignment.push({text: `并穿着性感的服装，以确保没有什么会阻挡${him}获得${he}需要的性爱。`, clothes: "slutty business attire"});
 				} else if (slave.energy > 80) {
 					if (isItemAccessible.entry("nice business attire") === true) {
 						wardrobeAssignment.push({text: `并穿着体面的西装以示${he}是认真的。`, clothes: "nice business attire"});
 					}
-					wardrobeAssignment.push({text: `并且穿着一件 slutty 的西装，以诱惑和挑逗，同时仍显得像个经理。`, clothes: "slutty business attire"});
-					wardrobeAssignment.push({text: `并且穿着一件 slutty 的西装，以诱惑和挑逗，同时仍显得像个经理。`, clothes: "slutty business attire"});
+					wardrobeAssignment.push({text: `并且穿着一件性感的西装，以诱惑和挑逗，同时仍显得像个经理。`, clothes: "slutty business attire"});
+					wardrobeAssignment.push({text: `并且穿着一件性感的西装，以诱惑和挑逗，同时仍显得像个经理。`, clothes: "slutty business attire"});
 				} else {
 					if (isItemAccessible.entry("nice business attire") === true) {
 						wardrobeAssignment.push({text: `并穿着体面的西装以示${he}是认真的。`, clothes: "nice business attire"});
 					}
-					wardrobeAssignment.push({text: `并且穿着一件 slutty 的西装，以诱惑和挑逗，同时仍显得像个经理。`, clothes: "slutty business attire"});
+					wardrobeAssignment.push({text: `并且穿着一件性感的西装，以诱惑和挑逗，同时仍显得像个经理。`, clothes: "slutty business attire"});
 				}
 			} else if (slave.assignment === Job.MILKMAID) {
 				if (slave.energy > 95 || slave.need > 100) {
@@ -284,7 +284,7 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 				if (isItemAccessible.entry("nice business attire") === true) {
 					wardrobeAssignment.push({text: `并穿着一身帅气的西装，给${him}增添那种教师的威严。`, clothes: "nice business attire"});
 				}
-				wardrobeAssignment.push({text: `并穿上了 slutty 的西装，以给 ${him} 一种权威感，同时让所有人的注意力集中在 ${him} 上。`, clothes: "slutty business attire"});
+				wardrobeAssignment.push({text: `并穿上了性感的西装，以给 ${him} 一种权威感，同时让所有人的注意力集中在 ${him} 上。`, clothes: "slutty business attire"});
 				wardrobeAssignment.push({text: `并穿着女学生制服，以帮助让${his}监管的对象把注意力集中在${him}身上。`, clothes: "a schoolgirl outfit"});
 				wardrobeAssignment.push({text: `并装扮成魅魔，给${his}的性爱课程增添额外刺激。`, clothes: "a succubus outfit"});
 				if (slave.race === "middle eastern" && isItemAccessible.entry("a burqa") === true) {
@@ -303,13 +303,13 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 					wardrobeAssignment.push({text: `并穿上战斗服，以便更好地威慑囚犯。`, clothes: "battledress"});
 				}
 				wardrobeAssignment.push({text: `并换上鳞甲比基尼，更好地威慑囚犯。`, clothes: "a scalemail bikini"});
-				wardrobeAssignment.push({text: `并穿上了一件 scandalous 的习惯，以明确表示跨越这个修女将导致性惩罚。`, clothes: "a fallen nuns habit"});
+				wardrobeAssignment.push({text: `并穿上了一件令人震惊的服饰，以明确表示冒犯这个修女将导致性惩罚。`, clothes: "a fallen nuns habit"});
 				if (isItemAccessible.entry("a military uniform") === true) {
 					wardrobeAssignment.push({text: `并穿着军装，显得更加残暴和威严。`, clothes: "a military uniform"});
 				}
 				if (isItemAccessible.entry("a schutzstaffel uniform") === true) {
 					wardrobeAssignment.push({text: `并穿着党卫军制服，显得更加残暴和威严。`, clothes: "a schutzstaffel uniform"});
-					wardrobeAssignment.push({text: `并且穿着一件 slutty 的党卫军制服，看起来更加残暴和权威。`, clothes: "a slutty schutzstaffel uniform"});
+					wardrobeAssignment.push({text: `并且穿着一件性感的党卫军制服，看起来更加残暴和权威。`, clothes: "a slutty schutzstaffel uniform"});
 				}
 				if (isItemAccessible.entry("a red army uniform") === true) {
 					wardrobeAssignment.push({text: `并穿着红军制服，显得更加残暴威严。`, clothes: "a red army uniform"});
@@ -423,8 +423,8 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 				} else if (slave.assignment === Job.DJ) {
 					wardrobeAssignment.push({text: `并穿着夜店荡妇网眼装，看起来像完美的随便俱乐部女孩。`, clothes: "clubslut netting"});
 					wardrobeAssignment.push({text: `身穿破洞短裤和T恤，看起来就像完美的随性夜店女孩。`, clothes: "cutoffs and a t-shirt"});
-					wardrobeAssignment.push({text: `并穿着 ${he} 能找到的 slutty 服装，看起来就像一个完美的容易接近的俱乐部女孩。`, clothes: "a slutty outfit"});
-					wardrobeAssignment.push({text: `并只穿着 slutty 的珠宝，因为 ${he} 喜欢它随着 ${his} 的动作发出的叮当声。`, clothes: "slutty jewelry"});
+					wardrobeAssignment.push({text: `并穿着 ${he} 能找到的性感服装，看起来就像一个完美的、容易接近的俱乐部女孩。`, clothes: "a slutty outfit"});
+					wardrobeAssignment.push({text: `并只穿着性感的珠宝，因为 ${he} 喜欢它随着 ${his} 的动作发出的叮当声。`, clothes: "slutty jewelry"});
 					wardrobeAssignment.push({text: `身穿一件紧身连体衣，这样就不会妨碍${his}的行动。`, clothes: "a comfortable bodysuit"});
 					if (slave.boobs > 1000) {
 						wardrobeAssignment.push({text: `但决定赤身裸体，让${his}的双乳随着${he}起舞自由晃动。`, clothes: "no clothing"});
@@ -455,7 +455,7 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 					if (slave.fetish === Fetish.SUBMISSIVE) {
 						wardrobeAssignment.push({text: `于是选择套上一双鞋罩和一件背心，希望${he}能成为被侵犯的女学生。`, clothes: "spats and a tank top"});
 						wardrobeAssignment.push({text: `并选择穿上女学生装，希望 ${he} 被压制并被强奸。`, clothes: "a schoolgirl outfit"});
-						wardrobeAssignment.push({text: `并选择穿上最 slutty 的服装，以明确 ${he} 想要对 ${him} 做什么。`, clothes: "a slutty outfit"});
+						wardrobeAssignment.push({text: `并选择穿上最露骨的服装，以明确 ${he} 想要对 ${him} 做什么。`, clothes: "a slutty outfit"});
 					}
 				} else if (slave.assignment === Job.GLORYHOLE) {
 					wardrobeAssignment.push({text: `但懒得穿任何衣服，因为当${he}被关在 Glory Hole 里时，没人能看到${his}的衣服。`, clothes: "no clothing"});
@@ -482,15 +482,15 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 					if (isItemAccessible.entry("a slave gown") === true) {
 						wardrobeAssignment.push({text: `并为 ${himself} 穿上精致的礼服，以展示 ${he} 是多么高级的妓女。`, clothes: "a slave gown"});
 					}
-					wardrobeAssignment.push({text: `并给 ${himself} 穿上一套 slutty 的西装，以展示 ${he} 是为了 ¤。`, clothes: "slutty business attire"});
+					wardrobeAssignment.push({text: `并给 ${himself} 穿上一套性感的西装，以展示 ${he} 是为了 ¤。`, clothes: "slutty business attire"});
 					if (isItemAccessible.entry("a mini dress") === true) {
 						wardrobeAssignment.push({text: `并穿着讨喜的迷你裙来尽情展示${his}的身材。`, clothes: "a mini dress"});
 					}
 				} else if (slave.assignment === Job.PUBLIC || slave.assignment === Job.CLUB) {
 					wardrobeAssignment.push({text: `并穿着丝质内衣，看起来既有趣又容易接近。`, clothes: "a string bikini"});
 					wardrobeAssignment.push({text: `并匆忙拼凑出最荡妇的装扮，因为如果你要荡妇，那就干脆彻底地荡妇。`, clothes: "a slutty outfit"});
-					wardrobeAssignment.push({text: `并穿上一套 slutty 服装，上面写着${he}在漫长的一天后需要一次好的性爱。`, clothes: "slutty business attire"});
-					wardrobeAssignment.push({text: `并打扮成一个 slutty 护士；${he} 刚好有治疗阴茎肿胀的技术。`, clothes: "a slutty nurse outfit"});
+					wardrobeAssignment.push({text: `并穿上一套性感的西装，上面写着${he}在漫长的一天后需要一次好的性爱。`, clothes: "slutty business attire"});
+					wardrobeAssignment.push({text: `并打扮成一个浪荡护士；${he}刚好有治疗阴茎肿胀的技术。`, clothes: "a slutty nurse outfit"});
 					wardrobeAssignment.push({text: `并穿着啦啦队服装，看起来充满活力且容易被性侵。`, clothes: "a cheerleader outfit"});
 					if (isItemAccessible.entry("a bunny outfit") === true) {
 						wardrobeAssignment.push({text: `并穿上连体内衣，为${his}的岗位增添几分格调。`, clothes: "a bunny outfit"});
@@ -570,7 +570,7 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 				} else if (V.arcologies[0].FSIntellectualDependency > 0) {
 					wardrobeFS.push({text: `并挑出${he}能找到的最小件衣服，穿在${his}的内衣外面。`, clothes: "a bimbo outfit"});
 					wardrobeFS.push({text: `并随手拼凑出最下流的服装 ${he} 能找到的。`, clothes: "a slutty outfit"});
-					wardrobeFS.push({text: `并且挤进一件渔网连体衣，以给 ${his} 的裸体增添一丝 slutty 的风情。`, clothes: "clubslut netting"});
+					wardrobeFS.push({text: `并且挤进一件渔网连体衣，以给 ${his} 的裸体增添一丝性感风情。`, clothes: "clubslut netting"});
 					wardrobeFS.push({text: `然后系上${he}能找到的最暴露的比基尼。`, clothes: "a string bikini"});
 					wardrobeFS.push({text: `然后系上${he}能找到的最暴露的比基尼。`, clothes: "a nipple bikini"});
 					if (slave.bellyPreg >= 5000 && isItemAccessible.entry("attractive lingerie for a pregnant woman") === true) {
@@ -598,7 +598,7 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 						if (isItemAccessible.entry("nice business attire") === true) {
 							wardrobeFS.push({text: `并穿着正式套装，看起来像理想中的年长女性。`, clothes: "nice business attire"});
 						}
-						wardrobeFS.push({text: `并且穿着一件 slutty 的西装，看起来像一个理想的性感老妇人。`, clothes: "slutty business attire"});
+						wardrobeFS.push({text: `并且穿着一件性感的西装，看起来像一个理想的性感老妇人。`, clothes: "slutty business attire"});
 						if (isItemAccessible.entry("an evening dress") === true) {
 							wardrobeFS.push({text: `并穿上性感而成熟的晚礼服，看起来像理想中的风骚熟女。`, clothes: "an evening dress"});
 						}
@@ -791,8 +791,8 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 				/* need */
 				if (slave.need > 90) {
 					wardrobeTastes.push({text: `但选择赤裸着身子。${He} 现在需要性，而衣服只会碍事。`, clothes: "no clothing"});
-					wardrobeTastes.push({text: `并穿上了一件 slutty 的西装。${He} 希望它能传达出 ${he} 现在需要性。`, clothes: "slutty business attire"});
-					wardrobeTastes.push({text: `并穿上一个 slutty 的护士装。${He} 已经被感染，唯一的解药就是强烈的插阴。`, clothes: "a slutty nurse outfit"});
+					wardrobeTastes.push({text: `并穿上了一件性感的西装。${He}希望它能传达出${he}现在需要性。`, clothes: "slutty business attire"});
+					wardrobeTastes.push({text: `并穿上一套性感的护士装。${He}已经感染，唯一的解药就是强烈的插阴。`, clothes: "a slutty nurse outfit"});
 					wardrobeTastes.push({text: `并打扮成一个邋遢的女仆。也许如果 ${he} 做 ${his} 的工作做得足够糟糕，有人会把 ${him} 弯下来，把一些常识灌输进 ${him} 的体内。`, clothes: "a slutty maid outfit"});
 					wardrobeTastes.push({text: `并打扮成魅魔，希望这能大声表明${he}现在就需要性爱。`, clothes: "a succubus outfit"});
 				}
@@ -829,7 +829,7 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.ATTENTION) {
 					if (isItemAccessible.entry("a slutty magical girl costume") === true) {
-						wardrobeTastes.push({text: `并穿上了一件 slutty 的魔法少女服装，希望被“击败”并被利用。`, clothes: "a slutty magical girl costume"});
+						wardrobeTastes.push({text: `并穿上了一件性感的魔法少女服装，希望被“击败”并遭到利用。`, clothes: "a slutty magical girl costume"});
 					}
 				} else if (slave.sexualFlaw === SexualFlaw.SELFHATING) {
 					wardrobeTastes.push({text: `但选择穿上一些丢弃的破布；衣物不该浪费在${him}这样的垃圾身上。`, clothes: "slave rags"});
@@ -951,7 +951,7 @@ App.SlaveAssignment.choosesOwnClothes = function saChoosesOwnClothes(slave) {
 					} else if (slave.fetish === Fetish.HUMILIATION) {
 						wardrobeTastes.push({text: `并奇怪地选择在${his}私处套上带环的皮带。`, clothes: "uncomfortable straps"});
 					} else if (slave.fetish === Fetish.BUTTSLUT) {
-						wardrobeTastes.push({text: `并只穿着一些 slutty 的手镯，一个奇怪的选择；${his} 的臀部完全暴露。`, clothes: "slutty jewelry"});
+						wardrobeTastes.push({text: `并只穿着一些露骨的手镯，一个奇怪的选择；${his}的臀部完全暴露。`, clothes: "slutty jewelry"});
 						wardrobeTastes.push({text: `除了围裙什么都没穿，奇怪的选择；${his}的屁股完全暴露在外。`, clothes: "an apron"});
 					} else if (slave.fetish === Fetish.PREGNANCY) {
 						wardrobeTastes.push({text: `并穿着短款女仆装；你经常注意到${him}在观察${his}的肚子。`, clothes: "a slutty maid outfit"});

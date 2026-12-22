@@ -84,7 +84,7 @@ App.Events.CMRESSCatPresent = class CMRESSCatPresent extends App.Events.BaseEven
 			}
 			presentType = "junk";
 		} else if (catPresent === 6) {
-			t.push(`你坐在书桌前工作时，${eventSlave.slaveName}小跑进来，一只手拿着什么亮闪闪的东西。${He}径直走到桌前，把一小团色彩鲜艳的线球丢在你面前，笑得露出${his}珍珠般洁白的獠牙。`);
+			t.push(`你坐在书桌前埋头工作时，${eventSlave.slaveName}小跑着冲进来，手里拿着一样闪亮的东西。${He}径直走到你面前，将一团五颜六色的线球丢在你桌上，咧开嘴笑得露出${his}那对洁白如珍珠的獠牙，嘴角几乎咧到耳根，露出令人作呕的恶心表情。`);
 			if (canTalk(eventSlave)) {
 				t.push(Spoken(eventSlave, `"看看这个，${title}！你可以把它拍来拍去什么的！我拿给你是因为我觉得你会玩得很开心！"`));
 			} else {
@@ -108,7 +108,7 @@ App.Events.CMRESSCatPresent = class CMRESSCatPresent extends App.Events.BaseEven
 			}
 			presentType = "nice";
 		} else {
-			t.push(`当你坐在桌前工作时，${eventSlave.slaveName}小跑进来，一只手拿着某个闪亮的东西。${He}径直走到桌前，把一块闪闪发光的金属丢在你面前，笑得露出${his}珍珠般洁白的獠牙，那些獠牙几乎和金属一样闪亮。`);
+			t.push(`当你坐在桌前埋头工作时，${eventSlave.slaveName}小跑着闯了进来，手里举着某个闪亮的物件，那光芒在昏暗的房间里格外刺眼。${He}径直走到你的桌前，猛地将一块闪闪发光的金属砸在你面前，咧开嘴笑得露出${his}那对珍珠般洁白的獠牙，牙齿在金属的反光下泛着冷冽的光，仿佛是从嘴里咬出来的利刃，带着血腥与狂喜的意味。`);
 			if (canTalk(eventSlave)) {
 				t.push(Spoken(eventSlave, `"看看我找到了什么，${title}！你可以把它挂在墙上什么的。是不是很漂亮？"`));
 			} else {
@@ -120,8 +120,8 @@ App.Events.CMRESSCatPresent = class CMRESSCatPresent extends App.Events.BaseEven
 
 		App.Events.addResponses(node, [
 			new App.Events.Result(`告诉${him}，在桌子底下口交会是更好的礼物`, blowjob),
-			new App.Events.Result(`Accept the present`, yes),
-			new App.Events.Result(`Reject ${his} 'gift'`, no),
+			new App.Events.Result(`接受礼物`, yes),
+			new App.Events.Result(`拒绝${his}的“礼物”`, no),
 			(catPresent === 7)
 				? new App.Events.Result(`把兔子煮了，和${him}一起吃`, rabbit,)
 				: new App.Events.Result(),
@@ -145,7 +145,7 @@ App.Events.CMRESSCatPresent = class CMRESSCatPresent extends App.Events.BaseEven
 
 			t = [];
 			if (eventSlave.sexualFlaw !== "hates oral") {
-				t.push(`当你重新开始工作时，猫${girl}挑逗般地蹭着你、竖起毛，足足持续了一分钟，最后才把你的下装拨开，尽${his}最大努力让你无法专注于面前的生意，同时${he}`);
+				t.push(`当你重新开始工作时，猫${girl}用粗糙的爪子勾着你的皮肤，带着恶意地蹭着你、竖起毛，足足持续了一分钟，最后才把你那紧贴着肌肤的下装一把扒开，露出潮湿的私处，尽${his}最大努力用那双充满敌意的绿眼睛盯着你，让你无法专注于面前的生意，同时${he}`);
 				if (eventSlave.skill.oral >= 60) {
 					if (PC.dick !== 0) {
 						t.push(`不停地向你吹气，同时巧妙地避开用${his}的獠牙刺伤你，在工作日里从你的阴茎上榨出大约五六次的射精。你的阴茎基本上`);
@@ -186,8 +186,8 @@ App.Events.CMRESSCatPresent = class CMRESSCatPresent extends App.Events.BaseEven
 				t.push(`${eventSlave.slaveName}冲你笑着，你接过这<span class="green">一沓现金</span>，感谢${him}把它带来。对像你这样富有的人来说，这笔钱微不足道，但对丢了它的某个倒霉蛋而言大概是笔不小的数目；不过当你把钱塞进口袋时，${eventSlave.slaveName}兴奋地左右甩动着${his}尾巴。`);
 				if (canTalk(eventSlave)) {
 					t.push(
-						Spoken(eventSlave, `"Of course, ${title}!"`),
-						`${He} meows out,`
+						Spoken(eventSlave, `"当然，${title}!"`),
+						`${He} 喵了一声，`
 					);
 				} else {
 					t.push(`${He} 发出满意的呼噜声，`);
@@ -253,11 +253,11 @@ App.Events.CMRESSCatPresent = class CMRESSCatPresent extends App.Events.BaseEven
 				t.push(`${he}离开时，${His}的眼睛看起来有些湿润。`);
 				eventSlave.devotion -= 4;
 			} else {
-				t.push(`你用一只手捡起那只恶心的死动物，把尸体扔进桌子旁的垃圾桶。它一离开你的工作区，你就严厉地告诉${eventSlave.slaveName}，${he}刚才做的事既恶心又不卫生，还极其幼稚，${he}把一具肮脏的尸体扔在你进行跨国商业交易的地方，可能会毁掉重要的东西。`);
+				t.push(`你用一只手拎起那只腐烂发臭的死动物，肮脏的内脏在你指尖蠕动，你恶心得皱起眉头，将那具臭气冲天的尸体狠狠扔进桌子旁边的垃圾桶里。等到那具腐烂的尸体彻底离开你的工作区域，你冷冷地盯着${eventSlave.slaveName}，语气严厉地训斥道：${he}刚才的行为简直令人作呕，不仅肮脏至极，还无比幼稚。你简直无法想象，${he}竟然敢把一具满身脓血、黏液四溢的尸体扔在你进行跨国商业谈判的地方，这简直是在毁掉你最重要的事业。`);
 				if (canTalk(eventSlave)) {
 					t.push(
 						Spoken(eventSlave, `"对——对不起，${title}……我只是……真的很为此自豪，我想……我是为了你才杀了它的……"`),
-						`${He} weakly meows.`
+						`${He} 弱弱地喵叫。`
 					);
 				} else {
 					t.push(`${He}发出一声悲伤的呜咽，这已是${he}在${his}失声的情况下能做到的全部。`);
@@ -273,7 +273,7 @@ App.Events.CMRESSCatPresent = class CMRESSCatPresent extends App.Events.BaseEven
 			t.push(`你仔细看了看桌上的死兔子。这一次，这东西看起来居然还不错。它脖子下方有两个小小的刺孔，但尸体几乎完好无损，而且相当肥。如今，绝望的偷猎者违反旧世界政府那些无力执行的自然资源限制，兔子正成为越来越稀有的美味，你下定决心要把这份罕见的猎物烹煮吃掉。你把手放在桌上，抬头看向 ${eventSlave.slaveName}，告诉 ${him} ${he} 干得非常出色，你要把 ${his} 杀了烤来吃掉。${eventSlave.slaveName} 因这番夸奖几乎上下颤抖，显然很兴奋你能在 ${his} 在场时真正做点有用的事——也因为这顿真正美餐的前景而兴奋。听 ${him} 滔滔不绝地夸了你几分钟后，你打发 ${him} 回去工作。当天晚上，你们俩一起享用了美味的烤兔肉，烤得表皮金黄酥脆，内里柔嫩，汁水顺着你们俩的脸颊流下来。`);
 			if (canTalk(eventSlave)) {
 				t.push(
-					Spoken(eventSlave, `"You're the`),
+					Spoken(eventSlave, `你就是`),
 					App.UI.DOM.makeElement("span", Spoken(eventSlave, "best,"), ["devotion", "inc"]),
 					Spoken(eventSlave, `${title}."`),
 					`${He} mrows,`
@@ -292,7 +292,7 @@ App.Events.CMRESSCatPresent = class CMRESSCatPresent extends App.Events.BaseEven
 			if (canTalk(eventSlave)) {
 				t.push(
 					Spoken(eventSlave, `"我——我不知道你这么讨厌我打猎，${title}，"`),
-					`${He} weakly meows.`,
+					`${He} 弱弱地喵叫。`,
 					Spoken(eventSlave, `"我只是想让你骄傲——呃、呃，我保证我会停下来的……"`),
 					`你告诉${him}，${he}最好识相点，否则你会把${his}的屁股打得通红，让${he}一个月都走不了路。`
 				);

@@ -10,7 +10,7 @@ App.UI.findSlave = function() {
 	function structure() {
 		const node = new DocumentFragment();
 
-		// App.UI.DOM.appendNewElement("h1", node, `Find slave`);
+		// App.UI.DOM.appendNewElement("h1", node, `寻找奴隶`);
 
 		App.UI.DOM.appendNewElement("p", node, `在花了一分钟努力回忆你某名奴隶的一些细节后，你在书桌后坐下，告诉${V.assistant.name}你需要找到某名特定奴隶的记录。`);
 
@@ -43,7 +43,7 @@ App.UI.findSlave = function() {
 				array.push(textBox);
 				array.push(
 					App.UI.DOM.link(
-						"Locate",
+						"定位",
 						// () => $(slaveList).empty().append(vFunc(vArray[i]))
 						() => {
 							App.UI.findSlave.searchName = search;
@@ -56,19 +56,19 @@ App.UI.findSlave = function() {
 			return array;
 		}
 		App.Events.addParagraph(node, [
-			`"They're called something like:`,
+			`“它们被称作某种类似：`,
 			..._findData(V.findName, "searchByName"),
 			App.UI.DOM.makeElement("div", `(输入其昵称、名字、姓氏、本名或出生姓氏的片段)`, "note")
 		]);
 
 		App.Events.addParagraph(node, [
-			`"In the past, they were:`,
+			`“在过去，它们被称作：`,
 			..._findData(V.findBackground, "searchByBackground"),
-			App.UI.DOM.makeElement("div", `(输入其出身或过去职业的片段，例如, "shelter" or "lawyer")`, "note")
+			App.UI.DOM.makeElement("div", `(输入其出身或过去职业的片段，例如, "收容所" or "律师")`, "note")
 		]);
 
 		App.Events.addParagraph(node, [
-			`"Their data should meet this condition:`,
+			`“它们的数据应该满足这个条件：`,
 			..._findData(V.findData, "searchByExpression"),
 			App.UI.DOM.makeElement("div", `(输入一个条件表达式，对要查找的奴隶求值为真，例如 "slave.physicalAge >= 18 && slave.physicalAge < 21")`, "note")
 		]);

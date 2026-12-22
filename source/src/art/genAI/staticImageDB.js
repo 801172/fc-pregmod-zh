@@ -34,13 +34,13 @@ App.Art.GenAI.staticImageDB = (function() {
 			const request = indexedDB.open('AIImages', 1);
 
 			request.onerror = function() {
-				console.log('Database failed to open');
-				reject('Database failed to open');
+				console.log('无法打开数据库');
+				reject('无法打开数据库');
 				initialized = true; // stop waiting and just fail any pending operations
 			};
 
 			request.onsuccess = function() {
-				console.log('Database opened successfully');
+				console.log('数据库已成功打开');
 				db = request.result;
 				initialized = true; // stop waiting and process pending operations
 				resolve(db);
@@ -77,12 +77,12 @@ App.Art.GenAI.staticImageDB = (function() {
 			};
 
 			transaction.oncomplete = function() {
-				console.log('Transaction completed: database modification finished.');
+				console.log('事务完成：数据库修改已完成。');
 			};
 
 			transaction.onerror = function() {
-				console.log('Transaction not opened due to error');
-				reject('Transaction not opened due to error');
+				console.log('由于错误，交易未开启');
+				reject('由于错误，交易未开启');
 			};
 		});
 	}
@@ -101,14 +101,14 @@ App.Art.GenAI.staticImageDB = (function() {
 
 			request.onsuccess = function() {
 				if (request.result === undefined) {
-					reject(new Error(`Image with ID ${id} not found in the database.`));
+					reject(new Error(`数据库中未找到 ID 为 ${id} 的图片。`));
 				} else {
 					resolve(request.result);
 				}
 			};
 
 			request.onerror = function() {
-				reject(new Error(`Error fetching image with ID ${id}`));
+				reject(new Error(`无法获取ID为${id}的图片`));
 			};
 		});
 	}
@@ -139,7 +139,7 @@ App.Art.GenAI.staticImageDB = (function() {
 				title: `${index + 1}/${slave.custom.aiImageIds.length}${imageData.week ? " Week " + imageData.week: ""}`
 			};
 		} catch (e) {
-			console.error("error rendering AI art: " + e);
+			console.error("渲染AI艺术时出错： " + e);
 			return null;
 		}
 	}
@@ -205,7 +205,7 @@ App.Art.GenAI.staticImageDB = (function() {
 			console.error(e);
 		}
 
-		return `${count} images ${sizeEstimate ? ` (${sizeEstimate})` : ''}`;
+		return `${count} 图片 ${sizeEstimate ? ` (${sizeEstimate})` : ''}`;
 	}
 
 	/**
@@ -221,14 +221,14 @@ App.Art.GenAI.staticImageDB = (function() {
 
 			request.onsuccess = function() {
 				if (request.result === undefined) {
-					reject(new Error(`Error while retrieving index list.`));
+					reject(new Error(`检索索引列表时出错。`));
 				} else {
 					resolve(request.result);
 				}
 			};
 
 			request.onerror = function() {
-				reject(new Error(`Error fetching index list`));
+				reject(new Error(`无法获取索引列表`));
 			};
 		});
 	}

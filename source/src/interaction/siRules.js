@@ -22,13 +22,13 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 		if (V.universalRulesImpregnation === "PC") {
 			updateBreederLink("you", "PCExclude");
 		} else if (V.universalRulesImpregnation === "HG") {
-			updateBreederLink("the Head Girl", "HGExclude");
+			updateBreederLink("头女孩", "HGExclude");
 		} else if (V.universalRulesImpregnation === "Stud") {
-			updateBreederLink("your Stud", "StudExclude");
+			updateBreederLink("你的 studs", "StudExclude");
 		} else if (V.universalRulesImpregnation === "Slaves") {
-			updateBreederLink("your chattel", "inseminationExclude");
+			updateBreederLink("你的财产", "inseminationExclude");
 		} else if (V.universalRulesImpregnation === "Citizens") {
-			updateBreederLink("the public", "inseminationExclude");
+			updateBreederLink("公众", "inseminationExclude");
 		}
 	}
 
@@ -54,11 +54,11 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 
 	array = [];
 	if (slave.useRulesAssistant === 0) {
-		App.UI.DOM.appendNewElement("span", p, `Not subject `, ["bold", "gray"]);
+		App.UI.DOM.appendNewElement("span", p, `非适用对象 `, ["bold", "gray"]);
 		App.UI.DOM.appendNewElement("span", p, `到规则助手。 `, "gray");
 		array.push(
 			App.UI.DOM.link(
-				`Include ${him}`,
+				`包含${him}`,
 				() => {
 					slave.useRulesAssistant = 1;
 					refresh();
@@ -66,7 +66,7 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 			)
 		);
 	} else {
-		App.UI.DOM.appendNewElement("h3", p, `Rules Assistant`);
+		App.UI.DOM.appendNewElement("h3", p, `规则助手`);
 
 		if (slave.hasOwnProperty("currentRules") && slave.currentRules.length > 0) {
 			const ul = document.createElement("UL");
@@ -83,7 +83,7 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 
 			// set up rules display
 			if ($("ul").has("li").length) {
-				App.UI.DOM.appendNewElement("div", p, `Rules applied: `);
+				App.UI.DOM.appendNewElement("div", p, `已应用规则：`);
 				p.append(ul);
 			} else {
 				App.UI.DOM.appendNewElement("div", p, `没有适用于${him}的规则。`, "gray");
@@ -91,7 +91,7 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 		}
 		array.push(
 			App.UI.DOM.link(
-				`Apply rules`,
+				`应用规则`,
 				() => {
 					DefaultRules(slave);
 					refresh();
@@ -100,7 +100,7 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 		);
 		array.push(
 			App.UI.DOM.link(
-				`Exempt ${him}`,
+				`豁免${him}`,
 				() => {
 					slave.useRulesAssistant = 0;
 					refresh();
@@ -117,20 +117,20 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 				}
 			)
 		);
-		array.push(App.UI.DOM.passageLink("Rules Assistant Options", "Rules Assistant"));
+		array.push(App.UI.DOM.passageLink("规则助手选项", "Rules Assistant"));
 	}
 	p.append(App.UI.DOM.generateLinksStrip(array));
 	frag.append(p);
 
 	p = document.createElement('p');
-	App.UI.DOM.appendNewElement("h3", p, `Other Rules`);
+	App.UI.DOM.appendNewElement("h3", p, `其他规则`);
 
 	if (slave.fuckdoll > 0) {
 		App.UI.DOM.appendNewElement("span", p, "规则对活体性玩具来说没什么意义", "note");
 	} else {
 		// Living
 		penthouseCensus();
-		p.append("Living standard: ");
+		p.append("生活水平： ");
 
 		if (facilityControlledAspects.has(FacilityControlledAspect.LIVING_RULES)) {
 			if (slave.assignment === Job.HEADGIRL) {
@@ -159,16 +159,16 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 
 		// Rest
 		div = document.createElement("div");
-		div.append("Sleep rules: ");
+		div.append("睡眠规则： ");
 		if (facilityControlledAspects.has(FacilityControlledAspect.REST)) {
 			App.UI.DOM.appendNewElement("span", div, ` ${His}的睡眠时间表由${his}分配管理。`, "note");
 		} else {
 			choices = [
-				{value: "none", tooltip: "Never"},
-				{value: "cruel", tooltip: "When Exhausted"},
-				{value: "restrictive", tooltip: "When Fatigued"},
-				{value: "permissive", tooltip: "When Tired"},
-				{value: "mandatory", tooltip: "Every Week"},
+				{value: "none", tooltip: "从不"},
+				{value: "cruel", tooltip: "当疲惫时"},
+				{value: "restrictive", tooltip: "当疲劳时"},
+				{value: "permissive", tooltip: "当疲惫时"},
+				{value: "mandatory", tooltip: "每周"},
 			];
 			div.append(listChoices(choices, "rest"));
 		}
@@ -188,24 +188,24 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 
 		// Punishment
 		div = document.createElement("div");
-		div.append("Typical punishment: ");
+		div.append("典型惩罚： ");
 		choices = [
-			{value: "confinement", tooltip: App.UI.DOM.combineNodes(`Increases `, App.UI.DOM.makeElement("span", `fear`, ["trust", "dec"]), `当奴隶被惩罚时。`)},
-			{value: "whipping", tooltip: App.UI.DOM.combineNodes(`Significantly increases `, App.UI.DOM.makeElement("span", `fear`, ["trust", "dec"]), ` at the cost of `, App.UI.DOM.makeElement("span", `health`, ["health", "dec"]), `当奴隶被惩罚时。`)},
-			{value: "chastity", tooltip: App.UI.DOM.combineNodes(`Increases both `, App.UI.DOM.makeElement("span", `fear`, ["trust", "dec"]), ` and `, App.UI.DOM.makeElement("span", `devotion`, ["devotion", "inc"]), ` at the cost of `, App.UI.DOM.makeElement("span", `libido`, ["libido", "dec"]), `当奴隶被惩罚时。`)},
-			{value: "situational", tooltip: App.UI.DOM.combineNodes(`Increases `, App.UI.DOM.makeElement("span", `fear`, ["trust", "dec"]), `当奴隶被惩罚时。`)},
+			{value: "confinement", tooltip: App.UI.DOM.combineNodes(`Increases `, App.UI.DOM.makeElement("span", `恐惧`, ["trust", "dec"]), `当奴隶被惩罚时。`)},
+			{value: "whipping", tooltip: App.UI.DOM.combineNodes(`显著增加@`, App.UI.DOM.makeElement("span", `恐惧`, ["trust", "dec"]), `的代价是@`, App.UI.DOM.makeElement("span", `健康`, ["health", "dec"]), `当奴隶被惩罚时。`)},
+			{value: "chastity", tooltip: App.UI.DOM.combineNodes(`同时增加@`, App.UI.DOM.makeElement("span", `恐惧`, ["trust", "dec"]), ` and `, App.UI.DOM.makeElement("span", `忠诚`, ["devotion", "inc"]), `的代价是@`, App.UI.DOM.makeElement("span", `性欲`, ["libido", "dec"]), `当奴隶被惩罚时。`)},
+			{value: "situational", tooltip: App.UI.DOM.combineNodes(`Increases `, App.UI.DOM.makeElement("span", `恐惧`, ["trust", "dec"]), `当奴隶被惩罚时。`)},
 		];
 		div.append(listChoices(choices, "punishment"));
 		p.append(div);
 
 		// Reward
 		div = document.createElement("div");
-		div.append("Typical reward: ");
+		div.append("典型奖励： ");
 		choices = [
-			{value: "relaxation", tooltip: App.UI.DOM.combineNodes(`Improves `, App.UI.DOM.makeElement("span", `health`, ["health", "inc"]), ` 当获得奖励时。`)},
-			{value: "drugs", tooltip: App.UI.DOM.combineNodes(`Significantly improves `, App.UI.DOM.makeElement("span", `devotion`, ["devotion", "inc"]), ` at the cost of `, App.UI.DOM.makeElement("span", `health`, ["health", "dec"]), ` 当获得奖励时。`)},
-			{value: "orgasm", tooltip: App.UI.DOM.combineNodes(`Improves `, App.UI.DOM.makeElement("span", `devotion`, ["devotion", "inc"]), ` and raises `, App.UI.DOM.makeElement("span", `libido`, ["libido", "inc"]), ` 当获得奖励时。`)},
-			{value: "situational", tooltip: App.UI.DOM.combineNodes(`Improves `, App.UI.DOM.makeElement("span", `devotion`, ["devotion", "inc"]), ` 当获得奖励时。`)},
+			{value: "relaxation", tooltip: App.UI.DOM.combineNodes(`Improves `, App.UI.DOM.makeElement("span", `健康`, ["health", "inc"]), ` 当获得奖励时。`)},
+			{value: "drugs", tooltip: App.UI.DOM.combineNodes(`显著改善@`, App.UI.DOM.makeElement("span", `忠诚`, ["devotion", "inc"]), `的代价是@`, App.UI.DOM.makeElement("span", `健康`, ["health", "dec"]), ` 当获得奖励时。`)},
+			{value: "orgasm", tooltip: App.UI.DOM.combineNodes(`Improves `, App.UI.DOM.makeElement("span", `忠诚`, ["devotion", "inc"]), `并提高@`, App.UI.DOM.makeElement("span", `性欲`, ["libido", "inc"]), ` 当获得奖励时。`)},
+			{value: "situational", tooltip: App.UI.DOM.combineNodes(`Improves `, App.UI.DOM.makeElement("span", `忠诚`, ["devotion", "inc"]), ` 当获得奖励时。`)},
 		];
 		div.append(listChoices(choices, "reward"));
 		p.append(div);
@@ -213,14 +213,14 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 		// Lactation
 		if (slave.lactation !== 2) {
 			div = document.createElement("div");
-			div.append("Lactation maintenance: ");
+			div.append("泌乳维持： ");
 
 			if (facilityControlledAspects.has(FacilityControlledAspect.LACTATION)) {
 				App.UI.DOM.appendNewElement("span", div, ` ${His} 的泌乳由 ${his} 的分配管理。`, "note")
 			} else {
 				choices = [
 					{
-						title: "Left alone",
+						title: "任其发展",
 						value: "none",
 					},
 				];
@@ -228,14 +228,14 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 				if (slave.lactation === 0) {
 					choices.push(
 						{
-							title: "Induce lactation",
+							title: "催乳",
 							value: "induce",
 						}
 					);
 				} else {
 					choices.push(
 						{
-							title: "Maintain lactation",
+							title: "维持泌乳",
 							value: "maintain",
 						}
 					);
@@ -249,25 +249,25 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 
 		if (slave.voice !== 0) {
 			div = document.createElement("div");
-			div.append("Speech rules: ");
+			div.append("言语规则： ");
 			choices = [
 				{value: "restrictive"},
 				{value: "permissive"},
 			];
 			if (slave.accent > 3) {
-				choices.push({value: "language lessons"});
+				choices.push({value: "语言课程"});
 			} else if (slave.accent > 0) {
-				choices.push({value: "accent elimination"});
+				choices.push({value: "口音消除"});
 			}
 			div.append(listChoices(choices, "speech"));
 			p.append(div);
 		}
 
 		div = document.createElement("div");
-		div.append("Relationship rules: ");
+		div.append("关系规则： ");
 		choices = [
 			{value: "restrictive"},
-			{value: "just friends"},
+			{value: "只是朋友"},
 			{value: "permissive"},
 		];
 		div.append(listChoices(choices, "relationship"));
@@ -311,7 +311,7 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 				links.push(
 					App.UI.DOM.disabledLink(
 						title,
-						c.tooltip ? ["Current Setting", c.tooltip] : ["Current Setting"]
+						c.tooltip ? ["当前设置", c.tooltip] : ["当前设置"]
 					)
 				);
 			} else {
@@ -348,40 +348,40 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 		/** @type {orgasmChoices[]} */
 		const choices = [
 			{
-				title: "Masturbation",
+				title: "自慰",
 				value: "masturbation",
 				enabled: `将被允许取悦${himself}`,
 				disabled: `将不允许取悦 ${himself}`,
 			},
 			{
-				title: "Partner",
+				title: "伴侣",
 				value: "partner",
 				enabled: `将被允许与${his}的浪漫伴侣发生性接触`,
 				disabled: `将不允许与 ${his} 恋爱对象发生性接触`,
 			},
 			{
-				title: "Facility leaders",
+				title: "设施领导者",
 				value: "facilityLeader",
 				enabled: `开发设施负责人被允许在${he}被分配到其设施时满足${his}的性需求。`,
 				disabled: `不允许发展设施负责人满足${his}的性需求，而${he}被分配到其设施中`,
 			},
 			{
-				title: "Family",
+				title: "家庭",
 				value: "family",
 				enabled: `将被允许与近亲发生性接触`,
 				disabled: `将不允许与近亲家庭成员发生性接触`,
 			},
 			{
-				title: "Other slaves",
+				title: "其他奴隶",
 				value: "slaves",
 				enabled: `将允许与其他奴隶发生性接触`,
 				disabled: `将不允许与其他奴隶发生性接触`,
 			},
 			{
-				title: "Master",
+				title: "主人",
 				value: "master",
-				enabled: `你会在 ${he} 需要的时候去 fuck ${him}`,
-				disabled: `你不会在 ${him} 需要的时候fuck ${he}`,
+				enabled: `你会在 ${he} 需要的时候去 操 ${him}`,
+				disabled: `你不会在 ${him} 需要的时候操 ${he}`,
 				master: true
 			},
 		];
@@ -407,8 +407,8 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 			return App.UI.DOM.generateLinksStrip(linkArray);
 
 			function makeLinks() {
-				const allow = orgasmObj.master ? `Grant` : `Allow`;
-				const forbid = orgasmObj.master ? `Deny` : `Forbid`;
+				const allow = orgasmObj.master ? `准许` : `允许`;
+				const forbid = orgasmObj.master ? `拒绝` : `禁止`;
 				if (!slave.rules.release[orgasmObj.value]) {
 					linkArray.push(App.UI.DOM.link(allow, () => {
 						slave.rules.release[orgasmObj.value] = 1;
@@ -432,7 +432,7 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 	 */
 	function smartSettings(slave) {
 		let el = document.createElement('div');
-		const smartBulletVibe = dildoVibeLevel(slave) > 1 || slave.dickAccessory === "smart bullet vibrator";
+		const smartBulletVibe = dildoVibeLevel(slave) > 1 || slave.dickAccessory === "Smart bullet vibrator";
 		const smartDildoVibe = slave.vaginalAttachment === "smart vibrator";
 
 		if (slave.piercing.genitals.smart || smartBulletVibe || smartDildoVibe) {
@@ -448,42 +448,42 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 			const others = new Map();
 
 			// Level
-			level.set(`No sex`, `none`);
-			level.set(`All sex`, `all`);
-			level.set(`Disabled`, `off`);
+			level.set(`无性行为`, `none`);
+			level.set(`全部性行为`, `all`);
+			level.set(`禁用`, `off`);
 
 			// Body part
-			bodyPart.set(`Vanilla`, `vanilla`);
-			bodyPart.set(`Oral`, `oral`);
-			bodyPart.set(`Anal`, `anal`);
-			bodyPart.set(`Boobs`, `boobs`);
+			bodyPart.set(`普通`, `vanilla`);
+			bodyPart.set(`口交`, `oral`);
+			bodyPart.set(`肛交`, `anal`);
+			bodyPart.set(`乳房`, `boobs`);
 			if (V.seePreg !== 0) {
-				bodyPart.set(`Preg`, `pregnancy`);
+				bodyPart.set(`怀孕`, `pregnancy`);
 			}
 			// BDSM
-			BDSM.set(`Sub`, `submissive`);
-			BDSM.set(`Dom`, `dom`);
-			BDSM.set(`Masochism`, `masochist`);
-			BDSM.set(`Sadism`, `sadist`);
-			BDSM.set(`Humiliation`, `humiliation`);
+			BDSM.set(`顺从`, `submissive`);
+			BDSM.set(`支配`, `dom`);
+			BDSM.set(`受虐`, `masochist`);
+			BDSM.set(`施虐`, `sadist`);
+			BDSM.set(`羞辱`, `humiliation`);
 
 			// Gender
-			gender.set(`Men`, `men`);
-			gender.set(`Women`, `women`);
-			gender.set(`Anti-men`, `anti-men`);
-			gender.set(`Anti-women`, `anti-women`);
+			gender.set(`男性`, `men`);
+			gender.set(`女性`, `women`);
+			gender.set(`厌男`, `anti-men`);
+			gender.set(`厌女`, `anti-women`);
 
 			// Others
 			if (V.seeBestiality) {
-				others.set("Bestiality", "bestiality");
+				others.set("兽交", "bestiality");
 			}
 
 			let label = null;
 			if (slave.piercing.genitals.smart) {
-				label = `智能的${slave.dick < 1 ? "clit" : "frenulum"}穿刺`;
-				label += (smartBulletVibe || smartDildoVibe) ? `以及智能震动器设置：` : `setting: `;
+				label = `智能的${slave.dick < 1 ? "clit" : "阴蒂系带"}穿刺`;
+				label += (smartBulletVibe || smartDildoVibe) ? `以及智能震动器设置：` : `设置：`;
 			} else if (smartBulletVibe) {
-				label = `Smart bullet vibrator setting: `;
+				label = `智能子弹震动器设置： `;
 			} else if (smartDildoVibe) {
 				label = `智能震动阴茎附件设置： `;
 			}
@@ -491,12 +491,12 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 			let selected = App.UI.DOM.appendNewElement('span', title, `${slave.clitSetting}. `);
 			selected.style.fontWeight = "bold";
 
-			choices("Level", level);
-			choices("Body part", bodyPart);
+			choices("等级", level);
+			choices("身体部位", bodyPart);
 			choices("BDSM", BDSM);
-			choices("Gender", gender);
+			choices("性别", gender);
 			if (others.size > 0) {
-				choices("Others", others);
+				choices("其他", others);
 			}
 		}
 
@@ -517,7 +517,7 @@ App.UI.SlaveInteract.rules = function(slave, refresh) {
 					linkArray.push(
 						App.UI.DOM.disabledLink(
 							text,
-							["Currently selected"]
+							["当前选中"]
 						)
 					);
 				} else {

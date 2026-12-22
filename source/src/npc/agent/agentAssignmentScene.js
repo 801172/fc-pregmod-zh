@@ -22,7 +22,7 @@ App.UI.SlaveInteract.agentAssignmentScene = function() {
 			relation.relationship = 0;
 			relation.relationshipTarget = 0;
 		} else {
-			r.push(`<span class="red">错误，未找到 relationshipTarget。</span>`);
+			r.push(`<span class="red">错误，未找到关系目标。</span>`);
 		}
 		slave.relationship = 0;
 		slave.relationshipTarget = 0;

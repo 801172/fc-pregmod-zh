@@ -894,7 +894,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 					} else {
 						r.push(`hungry`);
 					}
-					r.push(`肛门变得可见，然后${he}将${his}的 thighs 抱在一起，一边叹息，一边让${he}稍微 flex 一下，以对${his}的 womanhood 施加轻微的压力。`);
+					r.push(`肛门变得可见，然后${he}将${his}的腿抱在一起，一边叹息，一边让${he}稍微活动一下，以对${his}的女性部位施加轻微的压力。`);
 				} else if (canDoVaginal(s)) {
 					r.push(`${his} 泛红的阴户短暂地显露出来，泛着湿润的光泽，随后 ${he} hugs ${his} thighs together, sighing as ${he} 轻轻弯曲它们，施加轻柔的压力 ${his} womanhood.`);
 				} else {
@@ -919,7 +919,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 				} else {
 					r.push(`hungry`);
 				}
-				r.push(`肛门变得可见，然后${he}将${his}的 thighs 抱在一起，一边叹息，一边让${he}稍微 flex 一下，以对${his}的 womanhood 施加轻微的压力。`);
+				r.push(`肛门变得可见，然后${he}将${his}的腿抱在一起，一边叹息，一边让${he}稍微活动一下，以对${his}的女性部位施加轻微的压力。`);
 			} else if (canDoVaginal(s)) {
 				r.push(`${his} 泛红的阴户短暂地显露出来，泛着湿润的光泽，随后 ${he} hugs ${his} thighs together, sighing as ${he} 轻轻弯曲它们，施加轻柔的压力 ${his} womanhood.`);
 			} else {
@@ -988,7 +988,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 					t.push(Spoken(s, "把、把我的小、小东西锁在贞、贞操带里"));
 					break;
 				default:
-					t.push(Spoken(s, "n-never知道会受到什么th-the p-punishment"));
+					t.push(Spoken(s, "n-从未知道会受到什么惩罚"));
 			}
 			t.push(`${Spoken(s, `wh-when I'我坏，一——一切，${s.rudeTitle === 1 ? PoliteRudeTitle(s) : Master}。哦，哦，我'对不起，请、请原谅，对不起我、我这样，我'我在哭，求、求你了${s.rudeTitle === 1 ? PoliteRudeTitle(s) : Master}，请别't...`)}" ${He} 声音渐渐低下去，用恳求的目光看着你。`);
 			return t.join(" ");
@@ -1439,7 +1439,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 			t.push(`\n\n`);
 			t.push(Spoken(s, `"Hi ${Master},"`));
 			t.push(`${he} ${say}s cheerfully.`);
-			t.push(Spoken(s, `"I was just noticing how much my butt has changed. I check it every day, but I hadn't really looked at it in a while, you know? 以前是那么紧，而现在`));
+			t.push(Spoken(s, `我刚刚注意到我的屁股发生了多大的变化。我每天都检查它，但有一段时间没真正好好看过它了，你知道吗？以前是那么紧，而现在`));
 			if (s.anus > 2) {
 				t.push(Spoken(s, `I've got a rear pussy."`));
 			} else {
@@ -1877,7 +1877,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 			const PC = V.PC;
 			// SRC hatesOral
 			let r = [];
-			r.push(`${s.slaveName}在你的服务中已经足够长的时间，知道对大多数奴隶来说，口交是日常生活的一部分，而且大多数奴隶不仅被要求忍受精液，还必须喜欢它——或者至少能令人信服地假装享受。${He}的`);
+			r.push(`${s.slaveName}在你的服务中已经足够长的时间，知道对大多数奴隶来说，口交是日常生活的一部分，而且大多数奴隶不仅被要求忍受精液，还必须吞咽每一滴、舔舐每一寸、用嘴唇和舌头去亲吻那些喷射而出的黏稠液体——或者至少能令人信服地假装享受那种被灌入喉咙、被强迫吞咽的羞辱与快感。${He}的`);
 			if (canSee(s)) {
 				r.push(`见过精液溅在其他奴隶脸上，积聚在他们的嘴里，从他们的肛门滴落，然后被其他奴隶舔掉。`);
 			} else if (canHear(s)) {
@@ -1885,7 +1885,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 			} else {
 				r.push(`曾在${his}的皮肤和${his}的嘴唇上感觉到精液，总是出于强迫或意外。`);
 			}
-			r.push(`从${s.slaveName}对这些行为的近期反应来看，${he}对口交整体感到非常厌恶，尤其是精液。从你的角度来看，这可能是${him}需要克服的缺陷，也可能是你可以利用的弱点。`);
+			r.push(`从${s.slaveName}对这些行为的近期反应来看，${he}对口交整体感到极度恶心，尤其是精液的味道和触感令其反胃至极。从你的角度来看，这可能是${him}需要克服的缺陷，也可能是你可以利用的弱点——比如强迫其吞咽大量精液，或在其口中塞入沾满精液的物品，以彻底摧毁其最后的尊严与抵抗意志。`);
 			return r.join(" ");
 		},
 		prereqs: [
@@ -1902,7 +1902,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 			const {title: Master} = getEnunciation(s);
 			// SRC REBusyArcade
 			let r = [];
-			r.push(`你拱廊中的奴隶并不会被永久禁闭在该设施内，因为始终让他们保持一个姿势会对他们的健康产生负面影响。他们会被放出来锻炼、吃饭、洗澡和睡觉，但除此之外没有别的。你偶尔会在他们这样做时检查他们，以确保他们严酷的生活对他们来说没有不适当的艰难。有一天你正这样做时，${s.slaveName}在${he}看到你的瞬间把${himself}扔到了你面前的地上。`);
+			r.push(`你拱廊中的奴隶并不会被永久禁闭在该设施内，因为始终让他们保持一个姿势会对他们的健康产生负面影响。他们会被放出来锻炼、吃饭、洗澡和睡觉，但除此之外没有别的。你偶尔会在他们这样做时检查他们，以确保他们严酷的生活对他们来说没有不适当的艰难。有一天你正这样做时，${s.slaveName}在${he}看到你的瞬间把${himself}狠狠地扔到了你面前的地上，那具身体重重砸在冰冷的地面上，发出一声沉闷的撞击声，双腿扭曲着，尿液从紧绷的双腿之间渗出，顺着地面流淌，散发出刺鼻的气味。你冷冷地注视着那具被丢弃的躯体，等待着它颤抖着爬起来，继续承受你施加的屈辱与支配。`);
 			r.push(`面朝地面，${he}`);
 			if (!canTalk(s)) {
 				r.push(`gestures`);
@@ -2017,7 +2017,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 			} else {
 				r.push(`${He}没有被安排做全职人牛，因为${his}的主要精力放在${s.assignment}上，但${he}仍然必须定期去挤奶器那里。`);
 			}
-			r.push(`无论如何，${he}显然急需一次milking。${He}正匆忙地和${his}一起行动。`);
+			r.push(`无论如何，${he}显然急需一次挤奶。${He}正匆忙地和${his}一起行动。`);
 			if (s.boobs > 4000) {
 				r.push(`absurd`);
 			} else {
@@ -2097,7 +2097,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 			} else if (s.dick > 4 && canAchieveErection(s)) {
 				r.push(`${His} 巨大的勃起物在 ${him} 面前随着 ${he} 的移动来回摆动，每次迈步时，它的头部都在空中划出一道长长的弧线。`);
 			} else if (s.dick > 2 && canAchieveErection(s)) {
-				r.push(`${His} 的 erection 在 ${him} 面前摇晃，随着 ${he} 的移动，它的头随着每一步淫荡地上下摆动。`);
+				r.push(`${His} 的阴茎在 ${him} 面前摇晃，随着 ${he} 的移动，它的头随着每一步淫荡地上下摆动。`);
 			} else if (canAchieveErection(s)) {
 				r.push(`${His}的勃起如此微小，以至于在${he}移动时，它直直地挺立着，显得格外无助。`);
 			} else if (s.dick > maxErectionSize(s)) {
@@ -2127,7 +2127,7 @@ App.UI.SlaveInteract.SlaveBotGreetings = [
 			} else if (canAchieveErection(s)) {
 				r.push(`${his}细小的阴茎一时被困在${his}双腿之间，这`);
 			} else if (s.dick > 6) {
-				r.push(`${his} 运动 ${his} 巨大的阴茎 against ${his} 身体。`);
+				r.push(`${his} 运动 ${his} 巨大的阴茎 对抗 ${his} 身体。`);
 			} else if (s.dick > 0) {
 				r.push(`${his} 松软的阴茎击打 ${his} 的大腿，这`);
 			} else if (s.chastityVagina) {

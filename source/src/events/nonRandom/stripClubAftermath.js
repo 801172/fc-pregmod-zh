@@ -4,7 +4,7 @@ App.Events.PStripClubAftermath = class PStripClubAftermath extends App.Events.Ba
 	}
 
 	get eventName() {
-		return "Strip Club Aftermath";
+		return "脱衣舞俱乐部的后果";
 	}
 
 	execute(node) {
@@ -93,38 +93,38 @@ App.Events.PStripClubAftermath = class PStripClubAftermath extends App.Events.Ba
 			if (V.seeDicks !== 100) {
 				r.push(`pussies,`);
 			}
-			r.push(`and anuses.`);
+			r.push(`以及肛交。`);
 			App.Events.addParagraph(node, r);
 			r = [];
 			r.push(`你路过时，一个穿着迷人俱乐部${girl}服装的漂亮站街女悄悄凑到你身边。${He}正说到${his}第一句调情搭讪的一半，${he}才认出你。${He}倒吸一口气，${say}说道，`);
 			r.push(Spoken(slave, `"你拥有这座生态建筑！${(V.PC.title !== 0) ? `Sir` : `Ma'am`}, I was a stripper here! Thank you so much for helping us. That money set most of us up pretty well."`));
-			r.push(`${He} hefts ${his} 胸口。`);
-			r.push(Spoken(slave, `"It bought me new boobs, that's for sure. So, um,"`));
-			r.push(`${he} bites ${his} lip in indecision,`);
+			r.push(`${He} 抱起 ${his}。`);
+			r.push(Spoken(slave, `"它给我买了新的胸部，这毫无疑问。所以，嗯，"`));
+			r.push(`${he}咬住${his}的嘴唇，犹豫不决，`);
 			r.push(Spoken(slave, `"I hear —"`));
 			r.push(`${he} 犹豫了一下，然后话一下子涌了出来。`);
-			r.push(Spoken(slave, `"I hear your ${girl}s do really well. I've seen them, they look good. Can I come?"`));
-			r.push(`你挑起一边眉毛，正要问是否 ${he} knows what that means.`);
+			r.push(Spoken(slave, `"我听说你的${girl}表现得非常好。我见过，看起来不错。我能来吗？"`));
+			r.push(`你挑起一边眉毛，正要问是否 ${he} 知道那是什么意思。`);
 			r.push(Spoken(slave, `"Yep,"`));
-			r.push(`${he} interrupts.`);
-			r.push(Spoken(slave, `"I'll be your sex slave."`));
+			r.push(`${he} 打断了。`);
+			r.push(Spoken(slave, `"我将成为你的性奴隶。"`));
 			App.Events.addParagraph(node, r);
 			r = [];
-			r.push(App.UI.DOM.makeElement("span", `Enslaving ${him} will cost ${cashFormat(contractCost)}.${((cost - contractCost) > 0) ? ` Alternatively, you could sell ${him}, bringing in ${cashFormat(cost - contractCost)}.` : ``}`, "note"));
+			r.push(App.UI.DOM.makeElement("span", `奴役 ${him} 将花费 ${cashFormat(contractCost)}.${((cost - contractCost) > 0) ? ` Alternatively, you could sell ${him}, bringing in ${cashFormat(cost - contractCost)}.` : ``}`, "note"));
 			App.Events.addParagraph(node, r);
 			r = [];
 			r.push(App.Desc.longSlave(slave));
 		} else {
-			r.push(`One day, you walk by the commercial space where the strip club that closed was located. The ${girlU}s you set up in cheap housing tried to run the place as a worker-owned strip bar for a while, but as you suspected, they were obliged to start whoring in short order. With the price of sex driven so low by slave competition, there's hardly any profit in bodies patrons can't even touch. The ${girlU}些人如今或许已经成了妓女，但她们仍然是自由人，而且活了下来。`);
+			r.push(`有一天，你经过那家关闭的脱衣舞俱乐部所在的地方。你在廉价住房区安置的${girlU}s曾试图将这个地方经营成一家工人拥有的脱衣舞酒吧，但正如你所预料的那样，他们很快就被迫开始从事卖淫活动。由于奴隶竞争将性交易的价格压得如此之低，顾客甚至无法触碰的肉体几乎没有任何利润。如今那些${girlU}或许已经成了妓女，但她们仍然是自由人，而且活了下来。`);
 			App.Events.addParagraph(node, r);
 			r = [];
-			r.push(`你经过时，一个漂亮的染金发女郎跑了出来。 "Hey," ${heU} calls, "you'你是主人！是你给我们安排了这个地方！”你问${himU}他们如何're doing. "Well," ${heU} says, smiling ruefully, "turning tricks ain't easy, you know. But we get by. Those rooms you set up for us are nice and cheap, even if we're packed in there like`);
+			r.push(`你经过时，一个漂亮的染金发女郎跑了出来。"Hey," ${heU} 喊道，"你'是主人！是你给我们安排了这个地方！"你问${himU}他们如何're doing. "Well," ${heU} says, smiling ruefully, "turning tricks ain't easy, you know. But we get by. Those rooms you set up for us are nice and cheap, even if we're packed in there like`);
 			if (heU === "he") {
-				r.push(`fraternity boys."`);
+				r.push(`兄弟会的男孩们。"`);
 			} else {
-				r.push(`sorority girls."`);
+				r.push(`姐妹会的女孩们。"`);
 			}
-			r.push(`${HeU} winks. "嘿，我想你还没操过一个自由的 ${womanU} lately? 我请你做一次生态建筑导览，免费，算我的一点心意。"`);
+			r.push(`${HeU} 眨了眨眼。"嘿，我想你还没操过一个自由的 ${womanU} lately? 我请你做一次生态建筑导览，免费，算我的一点心意。"`);
 		}
 
 		App.Events.addParagraph(node, r);
@@ -132,16 +132,16 @@ App.Events.PStripClubAftermath = class PStripClubAftermath extends App.Events.Ba
 		const responses = [];
 		if (V.eventResults.strip !== 3) {
 			if (V.cash >= contractCost) {
-				responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+				responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 			} else {
 				responses.push(new App.Events.Result(null, null, `你缺少奴役所需的资金 ${him}.`));
 			}
 			if ((cost - contractCost) > 0) {
-				responses.push(new App.Events.Result(`Sell ${him}`, sell));
+				responses.push(new App.Events.Result(`出售 ${him}`, sell));
 			}
 		} else {
-			responses.push(new App.Events.Result(`Take an Arcology Tour`, tour));
-			responses.push(new App.Events.Result(`Politely decline`, decline));
+			responses.push(new App.Events.Result(`参观生态建筑`, tour));
+			responses.push(new App.Events.Result(`礼貌拒绝`, decline));
 		}
 
 		App.Events.addResponses(node, responses);
@@ -152,7 +152,7 @@ App.Events.PStripClubAftermath = class PStripClubAftermath extends App.Events.Ba
 			const r = [];
 			cashX(forceNeg(contractCost), "slaveTransfer", slave);
 			if (V.eventResults.strip === 1) {
-				r.push(`${He} 感激地抽泣着，生物识别扫描仪一丝不苟地记录着 ${his} every particular as belonging not to a person but to a piece of human property. The medical scan discloses that ${his} aphrodisiac addiction is very new: ${he} 如果你决定停止继续给药，大概很快就能戒掉这个瘾。`);
+				r.push(`${He} 感激地抽泣着，生物识别扫描仪一丝不苟地记录着 ${his} 每一个细节都属于一件人类财产而非某个人。医疗扫描显示 ${his} 媚药成瘾是非常新的现象： ${he} 如果你决定停止继续给药，大概很快就能戒掉这个瘾。`);
 			} else {
 				r.push(`${He} 面带感激地微笑，同时生物识别扫描仪一丝不苟地记录 ${his} 每一处细节都不属于一个人，而属于一件人类财产。 ${He}'已经见识过自由之城的生活，并且 ${he} 似乎得出了结论：在顶层公寓当奴隶比在下层当自由妓女更好。`);
 			}
@@ -168,11 +168,11 @@ App.Events.PStripClubAftermath = class PStripClubAftermath extends App.Events.Ba
 			cashX((cost - contractCost), "slaveTransfer", slave);
 			if (V.eventResults.strip === 1) {
 				// wants to get out of poverty and starvation
-				r.push(`${He} sobs with gratitude as you lead ${him} to your penthouse. ${He} 当买家的代理人前来完成交易时，露出担忧的神色，但 ${he} 保持沉默，交易和平完成。`);
+				r.push(`${He} 感激地抽泣着，随着你带领 ${him}前往你的公寓。${He} 当买家的代理人前来完成交易时，露出担忧的神色，但 ${he} 保持沉默，交易和平完成。`);
 				// TODO: suggested variation: violent/uncooperative transaction
 			} else {
 				// expects to become your sex slave
-				r.push(`${He} smiles with gratitude as you lead ${him} to your penthouse. Before ${he} 知道正在发生什么，买家的代理人已经 ${him} 被制服了，交易很快完成。`);
+				r.push(`${He} 满怀感激地微笑，带你将 ${him} 带到你的公寓。在 ${he} 知道发生了什么之前，买家的代理人已经被 ${him} 制服了，交易很快完成。`);
 			}
 			App.Events.addParagraph(el, r);
 			return el;
@@ -182,19 +182,19 @@ App.Events.PStripClubAftermath = class PStripClubAftermath extends App.Events.Ba
 		function tour() {
 			const el = new DocumentFragment();
 			const r = [];
-			r.push(`The cubicle ${heU} 带你回到一间虽小但干净整洁的屋子。 ${HeU} 在你脸颊上亲了一下。 "那不是生态建筑参观的一部分。抱歉。真正的参观现在开始。"`);
+			r.push(`隔间 ${heU} 带你回到一间虽小但干净整洁的屋子。 ${HeU} 在你脸颊上亲了一下。 "那不是生态建筑参观的一部分。抱歉。真正的参观现在开始。"`);
 			if (V.PC.dick !== 0) {
-				r.push(`${HeU} 一边脱着衣服，一边把你吸得完全勃起 ${hisU} skimpy clothing${(V.PC.vagina !== -1) ? `，对你的小穴发出赞赏的咯咯笑声，并用${hisU}的双手百般抚弄它` : ``}. 然后 ${heU} turns around and slides you into ${hisU}`);
+				r.push(`${HeU} 一边脱着衣服，一边把你吸得完全勃起 ${hisU} 单薄的衣物${(V.PC.vagina !== -1) ? `，对你的小穴发出赞赏的咯咯笑声，并用${hisU}的双手百般抚弄它` : ``}. 然后 ${heU} 转身并把你滑入 ${hisU}`);
 				if (heU === "he") {
 					r.push(`ass`);
 				} else {
 					r.push(`pussy`);
 				}
-				r.push(`with the ease of long practice. After a good long standing fuck, ${heU} begs you to "finish the tour" in ${hisU} ass and then "pay the tour guide" by coming in ${hisU} 嘴。`);
+				r.push(`with the ease of long practice. After a good long standing fuck, ${heU}恳求你"完成导览"在 ${hisU}的屁股，然后"支付导游费用"通过进来 ${hisU} 嘴。`);
 			} else {
-				r.push(`${HeU} giggles. "像您这样的女士，参观会有些不同，夫人。这里，" ${heU} 说道，随后开始与你热吻，把你按回长椅上。 ${HeU} 以一系列巧妙的体位，用娴熟的口交侍奉你的小穴，将每一处 ${hisU} 身体部位依次呈现在你面前，供你抚摸、揉捏，并用手指插入。`);
+				r.push(`${HeU}咯咯笑。"像您这样的女士，参观会有些不同，夫人。这里，" ${heU} 说道，随后开始与你热吻，把你按回长椅上。 ${HeU} 以一系列巧妙的体位，用娴熟的口交侍奉你的小穴，将每一处 ${hisU} 身体部位依次呈现在你面前，供你抚摸、揉捏，并用手指插入。`);
 			}
-			r.push(`Afterward, as ${heU}'急忙穿回${hisU}的衣服，${heU}说：“我们'已经拿到你付钱布置那些房间的钱, <span class="yellowgreen">here it is.</span> And we'得相当不错，所以我们可以多用一点工作空间。我们'd like the vacant space next door. We'如果你……，我就会为它配备家具'll let us have it?" <span class="green">${V.arcologies[0].name}'s prosperity has increased.</span>`);
+			r.push(`之后，作为 ${heU}'急忙穿回${hisU}的衣服，${heU}说：“我们'已经拿到你付钱布置那些房间的钱, <span class="yellowgreen">here it is.</span> And we'得相当不错，所以我们可以多用一点工作空间。我们'd like the vacant space next door. We'如果你……，我就会为它配备家具'll let us have it?" <span class="green">${V.arcologies[0].name}的繁荣已经增加。</span>`);
 			App.Events.addParagraph(el, r);
 			V.arcologies[0].prosperity += 2;
 			cashX(500, "event");

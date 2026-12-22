@@ -12,7 +12,7 @@
  *
  * Each data structure type defined in `App.Verify.instructions` has its own file in `/src/data/verification/`.
  * Most likely the thing you want to verify already has a verification function defined in `App.Verify.instructions`.
- * These verification functions are defined in the data structure type's file below the line with `Put your verification functions below this line`.
+ * These verification functions are defined in the data structure type's file below the line with `将你的验证函数放在此行下方`.
  * @see App.Verify.instructions
  * If so then just make your changes to the existing verification function.
  * If not then continue below.

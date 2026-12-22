@@ -333,7 +333,7 @@ App.Facilities.Nursery.ChildDatatypeCleanup = function(child) {
 		if (typeof child.brand !== "object") {
 			let brand = {};
 			if (child.brand !== 0) {
-				brand["left buttock"] = child.brand;
+				brand["左臀部"] = child.brand;
 			}
 			child.brand = brand;
 		} else if (typeof child.brand === "object") { // Make sure key and value are strings
@@ -554,7 +554,7 @@ App.Facilities.Nursery.ChildDatatypeCleanup = function(child) {
  * @param {any} child
  */
 App.Facilities.Nursery.InfantDatatypeCleanup = function(child) {
-	"use strict";
+	"使用严格模式";
 
 	ageDatatypeCleanup(child);
 	physicalDatatypeCleanup(child);

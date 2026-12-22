@@ -65,7 +65,7 @@ App.Events.refsWarhound = class refsWarhound extends App.Events.BaseEvent {
 		slave.face = random(-25, 50);
 		slave.preg = 0;
 		slave.contraceptives = 1;
-		slave.collar = "tight steel";
+		slave.collar = "紧身钢制";
 		slave.canRecruit = 0;
 		slave.custom.tattoo = `$He 的 $his 脖子上有一个条形码，其上方纹着你的生态建筑的帝国徽记。`;
 		setHealth(slave, jsRandom(30, 60), 0, 0, 0, 0);
@@ -79,14 +79,14 @@ App.Events.refsWarhound = class refsWarhound extends App.Events.BaseEvent {
 
 		App.Events.addParagraph(node, [`帝国集市无论白天黑夜都喧闹而充满活力，即便在深夜也弥漫着面对面交易的不绝噪声。今天你走在集市中，十几种不同的奇物同时吸引着你的眼、鼻、耳，烤肉的香味和某家拥挤角落里商店陈列的闪亮旧世界新款时装让你分心。但一位格外不寻常的商人和他的货物立刻抓住了你的注意，在常年出售的琐碎小玩意中脱颖而出——一个胖乎乎、面带笑容的男人守着一个色彩缤纷的露天摊位，一只手攥着系在紧绷钢项圈上的牵绳，把一只明显经过赛博格强化的四足兽${girl}留在身旁。`]);
 
-		App.Events.addParagraph(node, [`当你走近时，那个肥胖的商人深深鞠躬，仍然握着那条绳子。"啊，您的殿下！" 商人用高亢、丝绸般的声音说道，他肥胖的脸凑近你的目光。"我没想到会有如此高贵的访客光临我的小摊位，但你仍然会从我的商品中获得巨大的利润。" 你指向 ${girl}被拴着的那个人，仔细一看，似乎是一种某种类型的机械野兽-${girl}，并询问 ${he}是什么。`]);
+		App.Events.addParagraph(node, [`当你走近时，那个肥胖的商人深深鞠躬，仍然紧握着那条粗重的皮绳，手指因用力而泛白。“啊，您的殿下！”商人用尖锐、沙哑的声音低语，他臃肿的脸几乎贴到你的脸上，鼻尖几乎蹭到你的下巴。“我没想到会有如此尊贵的访客光临我的破旧摊位，但您一定会从我的货物中获得丰厚的回报。”你指着被拴在绳子另一端的 ${girl}，那家伙被锁链束缚着，浑身布满金属部件与机械关节，看起来像是某种被改造过的野兽——${girl}。你眯起眼睛，用脚尖踢了踢他僵硬的膝盖，低声问道：“这是什么玩意儿？你打算怎么处置 ${he}？”`]);
 
 		App.Events.addParagraph(node, [`"${He}是一只战争兽，陛下。一个普通的罪犯，一个来自旧世界的肮脏废物，如今因我们新技术的奇迹而获得了新的生命意义。现在，曾经的街头老鼠，生活中唯一的乐趣就是服从${his}主人——你和我——的意志，这得益于植入${his}脑中的装置，它抑制了所有功能，只留下服从的愉悦感，当${he}服从时，${him}体内就会充满血清素和其他类似化学物质。" 胖胖的商人粗暴地拽了拽绳子，"战争兽"发出一声呜咽，然后翻过${his}的背，谦卑地展示出${his}干净、裸露的生殖器。"不要被${his}对你表现出的顺从所迷惑，我的陛下。只需对敌人做个手势，低声下达命令，${he}就会用牙齿和利爪撕碎千军万马来保护你。而且，${he}只需区区两万信用点，就可归你所有，专为${V.arcologies[0].name}无可争议的主人量身定做！"`]);
 
 		const enormousCash = 20000;
 		const choices = [];
 		if (V.cash >= enormousCash) {
-			choices.push(new App.Events.Result(`Buy the Warbeast`, buy, `Costs ${cashFormat(enormousCash)}`));
+			choices.push(new App.Events.Result(`买下战兽`, buy, `Costs ${cashFormat(enormousCash)}`));
 		}
 
 		choices.push(new App.Events.Result(`拒绝商人的提议`, refuse));
@@ -96,7 +96,7 @@ App.Events.refsWarhound = class refsWarhound extends App.Events.BaseEvent {
 		function buy() {
 			cashX(forceNeg(enormousCash), "slaveTransfer", slave);
 			return [
-				`你向商人点头，毫不犹豫地将钱电子转账给他。那个肥胖的男子高兴地双手合十，然后将项圈递给你，像蛇一样微笑着。“哦，而且我们还没给${him}取名字，我的殿下——请随意叫${him}你想叫的任何名字。享受你的新宠物吧！”，`,
+				`你向商人点头，毫不犹豫地将钱电子转账给他。那个肥胖的男子高兴得双手合十，然后将那条冰冷的项圈递给你，嘴角挂着蛇般阴险的笑容。“哦，而且我们还没给${him}取名字，我的殿下——请随意叫${him}你想叫的任何名字。好好享受你的新宠物吧！”，`,
 				App.UI.newSlaveIntro(slave)
 			];
 		}

@@ -71,7 +71,7 @@ App.Events.RELegendaryWomb = class RELegendaryWomb extends App.Events.BaseEvent 
 					id: slave.ID
 				});
 			} else {
-				r.push(`${slave.slaveName} is shown in public, closely inspected by the judging committee, and then asked to demonstrate how to pleasure a man while so heavily pregnant. It's likely there was some bribery behind the scenes, and it is fatal to ${his} chances of winning. Though ${his} pregnant body is the most impressive on display, another slaveowner who was more open-handed with the judges took best in show. The public is impressed with ${slave.slaveName}'s reproductive capability anyway; as you are ${his} owner, your reputation has <span class="reputation inc">increased</span> a little.`);
+				r.push(`${slave.slaveName}被公开展示，由评审委员会近距离检查，然后被要求演示在如此重的身孕下如何取悦男人。很可能幕后有贿赂行为，而这对她来说是致命的${his} chances of winning. Though ${his}怀孕的躯体是展示中最引人注目的，另一位对评委更为慷慨的奴隶主获得了最佳展示奖。公众对${slave.slaveName}'s reproductive capability anyway; as you are ${his} owner, your reputation has <span class="reputation inc">increased</span> a little.`);
 				repX(500, "event", slave);
 			}
 			App.Events.addParagraph(frag, r);
@@ -93,7 +93,7 @@ App.Events.RELegendaryWomb = class RELegendaryWomb extends App.Events.BaseEvent 
 					id: slave.ID
 				});
 			} else {
-				r.push(`${slave.slaveName} is shown in public, closely inspected by the judging committee, and then asked to demonstrate how to pleasure a man while so heavily pregnant. Several of the judges cannot resist giving you a wink as they look ${him} 时忍不住朝你眨了眨眼，但其他人则对他们投以不赞成的目光; it seems some of your competitors also forwarded money to the committee. After furious wrangling, ${slave.slaveName} loses to another mother. The public is impressed with ${slave.slaveName}'s reproductive capability anyway; as you are ${his} owner, your reputation has <span class="reputation inc">increased</span> a little.`);
+				r.push(`${slave.slaveName}在公众面前被展示，由评审委员会仔细检查，然后被要求在怀孕如此严重的情况下，演示如何取悦一个男人。几位评委在看你${him}时忍不住朝你眨了眨眼，但其他人则对他们投以不赞成的目光；看来你的部分竞争对手也向委员会行贿了。经过激烈的争论，${slave.slaveName}输给了另一位母亲。无论如何，公众对${slave.slaveName}的生育能力印象深刻；作为${his}的拥有者，你的声誉<span class="reputation inc">增加了</span>一点。`);
 			}
 			App.Events.addParagraph(frag, r);
 			return frag;

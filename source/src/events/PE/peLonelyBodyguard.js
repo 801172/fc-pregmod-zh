@@ -55,8 +55,8 @@ App.Events.PELonelyBodyguard = class PELonelyBodyguard extends App.Events.BaseEv
 
 		const choices = [];
 		choices.push(new App.Events.Result(`不要提及此事`, no));
-		choices.push(new App.Events.Result(`Set them up`, setUp));
-		choices.push(new App.Events.Result(`Marry them`, marry));
+		choices.push(new App.Events.Result(`帮他们安顿下来`, setUp));
+		choices.push(new App.Events.Result(`娶她们`, marry));
 		App.Events.addResponses(node, choices);
 
 		/** @returns {string} */

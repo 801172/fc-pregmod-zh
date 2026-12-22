@@ -6,15 +6,15 @@ App.Events.PInvasion = class PInvasion extends App.Events.BaseEvent {
 		const {
 			HeA, HisA,
 			heA, hisA, womanA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const newSlaves = [];
 		const ravineArc = V.terrain === "ravine";
 
-		r.push(`本不该到来的一天还是来了。隔壁那个多事的小国正在分崩离析。上个月，它的股市崩盘了。上周，它的政府倒台了。昨天，它的城市里发生了公开抢劫。而今天，一个由心怀不满的公民组成的派系——他们指责自由城市吸走商业并导致崩溃——从无人看守的军队仓库夺取了武器${(V.terrain === "marine" || V.terrain === "oceanic") ? ", 武装商船和私人船只，正从水路接近自由城。" : " 并向你的住所推进。"}`);
+		r.push(`本不该到来的一天还是来了。隔壁那个多事的小国正在分崩离析。上个月，它的股市崩盘了。上周，它的政府倒台了。昨天，它的城市里发生了公开抢劫。而今天，一个由心怀不满的公民组成的派系——他们指责自由城市吸走商业并导致崩溃——从无人看守的军队仓库夺取了武器${(V.terrain === "marine" || V.terrain === "oceanic") ? ", armed merchant ships and private vessels, and are approaching the Free City over the water." : " 并向你的住所推进。"}`);
 		App.Events.addParagraph(node, r);
 
 		r = [];
-		r.push(`警报声刺耳地响着；远处上方传来一声闷响，${V.arcologies[0].name}的防御系统击落了射入自由城的首批迫击炮弹之一。攻击一经确认，你办公室的灯光立刻切换成刺眼的紧急照明模式。`);
+		r.push(`警报声尖锐刺耳地撕裂空气；远处高空传来一声沉闷的爆炸，${V.arcologies[0].name}的防御系统精准击落了射入自由城的首批迫击炮弹之一。攻击确认的瞬间，你办公室的灯光骤然切换成冰冷刺眼的紧急照明模式，仿佛整个空间都在为即将到来的混乱而颤抖。`);
 		if (V.assistant.personality <= 0) {
 			r.push(`你的私人助理就点防御火力的效率作简短汇报。`);
 		} else {
@@ -24,7 +24,7 @@ App.Events.PInvasion = class PInvasion extends App.Events.BaseEvent {
 					r.push(`${HisA}的触手头发向前散开，在${hisA}的脸周围形成凹形，${heA}正从${hisA}的眼睛里射出光束`);
 					break;
 				case "shemale":
-					r.push(`${HeA}正用双手瞄准${hisA}巨大的阴茎，并正在发射 cumshot`);
+					r.push(`${HeA}正用双手瞄准${hisA}巨大的阴茎，并正在发射精液`);
 					break;
 				case "amazon":
 					r.push(`${HeA} 拿着皮盾和棍棒，${heA} 正用它们拍打`);
@@ -104,7 +104,7 @@ App.Events.PInvasion = class PInvasion extends App.Events.BaseEvent {
 		} else if (V.mercenaries >= 1) {
 			r.push(`你的雇佣兵负责${V.arcologies[0].name}的防御，确保任何漏网之敌都无法造成真正严重的破坏。`);
 			if (V.mercenaries > 1) {
-				r.push(`他们人数足够多，甚至能抽出一个小队来陪同反击。他们大多是经历过许多残酷小规模战争的老兵，处理这场血腥事务时带着一种早在头发花白之前就已初上战场的男女的神态。`);
+				r.push(`他们人数众多，甚至能抽调出一支小队随同反击。这些人大多是经历过无数次血腥小规模冲突的老兵，他们处理这场血腥事务时，神情冷酷，仿佛在头发尚未染上银白之前，就早已在战场上流过无数的血，撕裂过无数的皮肉。`);
 			}
 		}
 		App.Events.addParagraph(node, r);
@@ -155,7 +155,7 @@ App.Events.PInvasion = class PInvasion extends App.Events.BaseEvent {
 		}
 		function sell() {
 			newSlaves.forEach(s => cashX(slaveCost(s), "slaveTransfer"));
-			return `Prisoners sold.`;
+			return `囚犯被出售。`;
 		}
 
 		function give() {

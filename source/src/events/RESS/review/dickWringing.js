@@ -33,18 +33,18 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 
 		let r = [];
 		r.push(
-			`You run into`,
+			`你撞上了`,
 			contextualIntro(PC, eventSlave, true),
 			`在你办公室外的走廊里。${he}走近时，忠诚的${SlaveTitle(eventSlave)}朝你微笑。你几乎没注意到${his}的步态有多别扭，因为${he}平时走路就有点奇怪。${His}第三条腿往往会有这种效果。但仔细想想，${he}现在确实显得格外不舒服。可怜的${girl}的`
 		);
 		if (eventSlave.scrotum === 0) {
-			r.push(`internal balls`);
+			r.push(`内部的睾丸`);
 		} else if (eventSlave.balls < 3) {
-			r.push(`girly balls`);
+			r.push(`娇嫩的睾丸`);
 		} else if (eventSlave.scrotum < 4) {
 			r.push(`睾丸，被 ${his} 紧绷的阴囊紧紧贴在 ${his} 身上，`);
 		} else {
-			r.push(`swinging balls`);
+			r.push(`摆动的睾丸`);
 		}
 		r.push(`一定是急需发泄了。`);
 		App.Events.addParagraph(node, r);
@@ -55,7 +55,7 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 		} else {
 			r.push(
 				Spoken(eventSlave, `"${Master}，请帮帮我射精好吗？"`),
-				`${he} begs submissively.`,
+				`${he} 婉言乞求。`,
 				Spoken(eventSlave, `“要是我能双手一起弄它，嗯，来处理事情，那就好了。”`)
 			);
 		}
@@ -96,7 +96,7 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 			} else if (eventSlave.muscles > 30) {
 				r.push(`strong`);
 			} else if (eventSlave.shoulders < 0) {
-				r.push(`pretty little`);
+				r.push(`漂亮的小`);
 			} else if (eventSlave.shoulders > 1) {
 				r.push(`broad`);
 			} else {
@@ -113,13 +113,13 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 			r = [];
 			r.push(`当 ${his}`);
 			if (eventSlave.butt > 12) {
-				r.push(`monumental ass`);
+				r.push(`巨大的屁股`);
 			} else if (eventSlave.butt > 7) {
-				r.push(`titanic ass`);
+				r.push(`庞大的屁股`);
 			} else if (eventSlave.butt > 4) {
-				r.push(`big butt`);
+				r.push(`丰满的臀部`);
 			} else {
-				r.push(`cute rear`);
+				r.push(`可爱的臀部`);
 			}
 			r.push(`触碰到你桌子的边缘，那`);
 			if (eventSlave.height > 180) {
@@ -137,7 +137,7 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 				}
 				r.push(`腹部。`);
 			} else if (eventSlave.weight > 160) {
-				r.push(`across ${his} gut.`);
+				r.push(`横跨 ${his} 的腹部。`);
 			} else if (eventSlave.boobs > 5000) {
 				r.push(`在由 ${his} 不可思议的大胸部形成的温暖峡谷中。`);
 			} else if (eventSlave.weight > 95) {
@@ -165,13 +165,13 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 			}
 			r.push(`${He}`);
 			if (eventSlave.voice === 0) {
-				r.push(`tries to groan`);
+				r.push(`试图呻吟`);
 			} else {
 				r.push(`groans`);
 			}
 			r.push(`随着你滑入，满怀对即将到来的解脱的期待`);
 			if (PC.dick !== 0) {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			} else {
 				r.push(`a strap-on`);
 			}
@@ -189,13 +189,13 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 			if (eventSlave.scrotum === 0) {
 				r.push(`看不见却胀满的睾丸`);
 			} else {
-				r.push(`balls tighten and`);
+				r.push(`睾丸紧缩并`);
 			}
 			r.push(`把精液射进${his}那条柔软如蟒蛇的阴茎里，但龟头上一滴也没流出来。${he}又释然又难受地喘着气，放开${his}的屁股，扭动身体，用双手握住${his}阴茎的根部。${He}从根部往顶端挤压，想把里面的东西挤出来。${He}实在太大了，${he}能低下头用${his}嘴唇把${his}的龟头含进${his}嘴里，肉棒把嘴完全塞满。${He}卖力地吮吸，吞下${his}自己的精液。${He}本来只是想缓解压力，但额外的刺激让${him}再次达到高潮。被${his}自己的龟头堵住了嘴，${he}愉悦地颤抖着，又重新开始，把更多精液挤进${his}自己的嘴里。你变换角度，把坚硬的龟头`);
 			if (PC.dick !== 0) {
-				r.push(`your own penis`);
+				r.push(`你自己的阴茎`);
 			} else {
-				r.push(`your phallus`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`抵着 ${his} 的前列腺并强迫其经历痛苦的第三次高潮。`); // FIXME: actually check that slave has a prostate
 			App.Events.addParagraph(frag, r);
@@ -252,14 +252,14 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 			} else {
 				r.push(`双手抚过${his}的臀部，`);
 			}
-			r.push(`and then shove`);
+			r.push(`然后把`);
 			if (PC.dick !== 0) {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			} else {
 				r.push(`a strap-on`);
 			}
 			if (canDoVaginal(eventSlave)) {
-				r.push(`inside ${his} cunt.`);
+				r.push(`塞进${his}的 cunt。`);
 				r.push(VCheck.Vaginal(eventSlave, 1));
 			} else {
 				r.push(`up ${his} 臀部。`);
@@ -279,7 +279,7 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 			r = [];
 			r.push(`${He}憋得太久了，所以${he}很快就达到了${his}的第一次高潮，精液灌满了被套住的${his}的阴茎。${He}`);
 			if (eventSlave.voice === 0) {
-				r.push(`tries to moan`);
+				r.push(`试图呻吟`);
 			} else {
 				r.push(`moans`);
 			}
@@ -287,16 +287,16 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 			if (PC.dick !== 0) {
 				r.push(`penis`);
 			} else {
-				r.push(`hard phallus`);
+				r.push(`坚硬的阴茎`);
 			}
 			r.push(`在 ${him} 体内疯狂地 fuck ${him}，强迫 ${him} 进入第二次高潮。在那之后，第三次。然后是第四次。`);
 			App.Events.addParagraph(frag, r);
 			r = [];
 			r.push(`当你终于自己达到高潮时，你站起身来，留下${him}在你脚下扭动，${his}那根巨大的软茎简直被加压得鼓胀。考虑到眼下的情况，你在${his}身旁跪下，决定该怎么办。你以嘲弄般的安抚抚摸着${him}，然后抓住${his}痛苦不堪的阴茎，发出了一`);
 			if (eventSlave.voice === 0) {
-				r.push(`gaping, silent scream.`);
+				r.push(`张开的、无声的尖叫。`);
 			} else {
-				r.push(`little shriek.`);
+				r.push(`小小的尖叫。`);
 			}
 			if (eventSlave.toyHole === "dick" && (PC.preg === 0 || PC.vagina === 0)) {
 				r.push(`你把这硕大的东西挪进自己的`);
@@ -307,7 +307,7 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 				}
 				r.push(`在 ${he} 的同时，将一根手指顺着那庞然大物滑入`);
 				if (eventSlave.voice === 0) {
-					r.push(`moans with expectation,`);
+					r.push(`充满期待地呻吟，`);
 				} else {
 					r.push(`卑躬屈膝地乞求释放${his}，`);
 				}
@@ -333,7 +333,7 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 				}
 				r.push(`然后随着${he}将手指与那庞然大物一起滑入`);
 				if (eventSlave.voice === 0) {
-					r.push(`cries desperately.`);
+					r.push(`绝望地哭喊着。`);
 				} else {
 					r.push(`卑微地乞求怜悯。`);
 				}
@@ -343,7 +343,7 @@ App.Events.RESSDickWringing = class RESSDickWringing extends App.Events.BaseEven
 				} else {
 					r.push(`bowels`);
 				}
-				r.push(`with cum.`);
+				r.push(`沾满精液。`);
 				if (canDoVaginal(eventSlave)) {
 					seX(eventSlave, "vaginal", PC, "penetrative");
 					tryKnockMeUp(eventSlave, 20, 0, eventSlave);

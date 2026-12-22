@@ -21,20 +21,20 @@ App.Mods.SecExp.unit = (function() {
 			["bots", {
 				baseID: 0,
 				maxID: 99,
-				defaultName: "drone squad",
+				defaultName: "无人机小队",
 				previousVars: {
 					count: (V.SecExp.units.bots && V.SecExp.units.bots.ID || V.secBots ? 1 : undefined),
 					squads: (V.SecExp.units.bots && V.SecExp.units.bots.ID || V.secBots) ? [V.SecExp.units.bots || V.secBots] : undefined
 				},
 				unlock: V.arcologyUpgrade.drones > 0,
 				lockedText: "由于你尚未在你的生态建筑中安装无人机安保系统，你将无法组建无人机单位。",
-				name: "Security Drones",
+				name: "安保无人机",
 				squadSizeCap: V.SF.Toggle && V.SF.Active >= 1 && V.SecExp.edicts.SFSupportLevel >= 1 ? 100 : 80
 			}],
 			["slaves", {
 				baseID: 100,
 				maxID: 199,
-				defaultName: "slave platoon",
+				defaultName: "奴隶小队",
 				costMod: 0.5,
 				previousVars: {
 					count: V.createdSlavesUnits,
@@ -47,7 +47,7 @@ App.Mods.SecExp.unit = (function() {
 			["militia", {
 				baseID: 200,
 				maxID: 299,
-				defaultName: "citizens' platoon",
+				defaultName: "市民小队",
 				costMod: 1,
 				previousVars: {
 					count: V.createdMilitiaUnits,
@@ -62,7 +62,7 @@ App.Mods.SecExp.unit = (function() {
 			["mercs", {
 				baseID: 300,
 				maxID: 399,
-				defaultName: "mercenary platoon",
+				defaultName: "雇佣兵小队",
 				costMod: 1.5,
 				previousVars: {
 					count: V.createdMercUnits,
@@ -72,7 +72,7 @@ App.Mods.SecExp.unit = (function() {
 				},
 				unlock: V.mercenaries > 0,
 				lockedText: "由于不允许雇佣兵进入生态建筑，你将无法招募雇佣兵单位。",
-				name: "Mercenaries",
+				name: "雇佣兵",
 				squadSizeCap: 50
 			}],
 		]);
@@ -154,9 +154,9 @@ App.Mods.SecExp.unit = (function() {
 		const unitDetail = new DocumentFragment();
 		let linkArray = [];
 
-		linkArray.push("Default unit name:", App.UI.DOM.makeTextBox(V.SecExp.units[type].defaultName, str => { V.SecExp.units[type].defaultName = str; App.UI.reload(); }));
+		linkArray.push("默认单位名称：", App.UI.DOM.makeTextBox(V.SecExp.units[type].defaultName, str => { V.SecExp.units[type].defaultName = str; App.UI.reload(); }));
 		if (unitFree(type).canUpgrade() && App.Mods.SecExp.battle.activeUnits() < App.Mods.SecExp.battle.maxUnits()) {
-			linkArray.push(App.UI.DOM.link(`Form a new unit`, () => {
+			linkArray.push(App.UI.DOM.link(`组建新单位`, () => {
 				generate(type, true);
 				if (type === "bots") {
 					cashX(forceNeg(secBotsCost * V.SecExp.units.bots.squads.length + 1), "securityExpansion");
@@ -165,7 +165,7 @@ App.Mods.SecExp.unit = (function() {
 			}
 			));
 		}
-		if (bulkUpgrade(V.SecExp.units[type].squads) !== "N/一个") {
+		if (bulkUpgrade(V.SecExp.units[type].squads) !=="N/A") {
 			linkArray.push(bulkUpgrade(V.SecExp.units[type].squads));
 		}
 		App.UI.DOM.appendNewElement("div", list, App.UI.DOM.generateLinksStrip(linkArray));
@@ -177,7 +177,7 @@ App.Mods.SecExp.unit = (function() {
 			linkArray = [];
 			App.UI.DOM.appendNewElement("div", unitDetail, describe(unit, false));
 			linkArray.push(App.UI.DOM.makeTextBox(unit.platoonName, str => { unit.platoonName = str; App.UI.reload(); }));
-			linkArray.push(App.UI.DOM.link(`Disband the unit`, () => {
+			linkArray.push(App.UI.DOM.link(`解散单位`, () => {
 				unitFree(type).add(unit.troops);
 				V.SecExp.units[type].squads.delete(unit);
 				V.SecExp.battles.lastSelection.deleteAll(unit);
@@ -187,7 +187,7 @@ App.Mods.SecExp.unit = (function() {
 
 			if (unit.active === 1) {
 				if (unit.troops < unit.maxTroops && unitFree(unit).canUpgrade()) {
-					linkArray.push(App.UI.DOM.link(`Replenish unit`, () => {
+					linkArray.push(App.UI.DOM.link(`补充单位`, () => {
 						replenish(unit);
 						App.UI.reload();
 					}
@@ -196,7 +196,7 @@ App.Mods.SecExp.unit = (function() {
 			} else {
 				if (type !== "bots") {
 					if (unitFree(unit).canUpgrade()) {
-						linkArray.push(App.UI.DOM.link(`Reform unit`, () => {
+						linkArray.push(App.UI.DOM.link(`整编单位`, () => {
 							if (unitFree(type).print() >= unit.maxTroops) {
 								unitFree(type).remove(unit.maxTroops);
 								unit.troops = unit.maxTroops;
@@ -211,7 +211,7 @@ App.Mods.SecExp.unit = (function() {
 						));
 					}
 				} else {
-					linkArray.push(App.UI.DOM.link(`Rebuild the unit`, () => {
+					linkArray.push(App.UI.DOM.link(`重建该单位`, () => {
 						cashX(-((unit.maxTroops - unit.troops) * secBotsCost), "securityExpansion");
 						unit.troops = unit.maxTroops;
 						unit.active = 1;
@@ -220,7 +220,7 @@ App.Mods.SecExp.unit = (function() {
 					));
 				}
 			}
-			if (bulkUpgrade(unit) !== "N/一个") {
+			if (bulkUpgrade(unit) !=="N/A") {
 				linkArray.push(bulkUpgrade(unit));
 			}
 			if (V.peacekeepers.state === 3 && type !== "bots") {
@@ -287,7 +287,7 @@ App.Mods.SecExp.unit = (function() {
 			if (type !== "bots") {
 				if (unit.equip < 3) {
 					options.append(`为${cashFormat(upgradeCost("equipment", unit))}投资于 `);
-					options.append(App.UI.DOM.link("better equipment", () => {
+					options.append(App.UI.DOM.link("更好的装备", () => {
 						cashX(upgradeCost("equipment", unit), "securityExpansion");
 						unit.equip++;
 						App.UI.reload();
@@ -317,7 +317,7 @@ App.Mods.SecExp.unit = (function() {
 				options = new DocumentFragment();
 				if (unit.commissars < 2) {
 					options.append(`为 ${cashFormat(upgradeCost("commissars", unit))} 安装 `);
-					options.append(App.UI.DOM.link("commissars", () => {
+					options.append(App.UI.DOM.link("政委", () => {
 						cashX(upgradeCost("commissars", unit), "securityExpansion");
 						unit.commissars++;
 						App.UI.reload();
@@ -504,7 +504,7 @@ App.Mods.SecExp.unit = (function() {
 			}
 		}
 		if (woundedUnit.size > 0) {
-			el.append(App.UI.DOM.link("Replenish all units", () => {
+			el.append(App.UI.DOM.link("补充所有单位", () => {
 				for (const [u] of woundedUnit) {
 					V.SecExp.units[u].squads.forEach(s => replenish(s));
 				}
@@ -608,7 +608,7 @@ App.Mods.SecExp.unit = (function() {
 				}
 			}
 		} else {
-			el.append(`Equipment quality: `);
+			el.append(`装备品质： `);
 			if (input.equip === 0) {
 				el.append(`basic. `);
 			} else if (input.equip === 1) {
@@ -632,9 +632,9 @@ App.Mods.SecExp.unit = (function() {
 						el.append(`他们训练有素，足以成为一支有效的部队。 `);
 					}
 				} else if (input.training <= 66) {
-					el.append(`They have trained `);
+					el.append(`他们已经受训 `);
 					if (input.battlesFought > 0) {
-						el.append(`and fought `);
+						el.append(`并战斗 `);
 					}
 					el.append(`足以被视为纪律严明、专业的士兵，准备好面对战场。`);
 				} else {
@@ -674,7 +674,7 @@ App.Mods.SecExp.unit = (function() {
 
 				el.append(`Loyalty: `);
 				if (input.loyalty < 10) {
-					el.append(`extremely disloyal. `);
+					el.append(`极其不忠。`);
 				} else if (input.loyalty < 33) {
 					el.append(`low. `);
 				} else if (input.loyalty < 66) {
@@ -687,10 +687,10 @@ App.Mods.SecExp.unit = (function() {
 				App.UI.DOM.appendNewElement("div", el);
 
 				if (jsDef(input.cyber) && input.cyber > 0) {
-					el.append(`Cyber-augmentations applied. `);
+					el.append(`已应用赛博增强。`);
 				}
 				if (jsDef(input.medics) && input.medics > 0) {
-					el.append(`Medical squad attached. `);
+					el.append(`已附带医疗小队。`);
 				}
 				if (V.SF.Toggle && V.SF.Active >= 1 && jsDef(input.SF) && input.SF > 0) {
 					el.append(`${capFirstChar(V.SF.Lower || "the Special Force")} 随附的“顾问”。 `);
@@ -871,12 +871,12 @@ App.Mods.SecExp.getUnit = function(type, unit=null) {
 		case "mercs":
 			return new App.Mods.SecExp.HumanUnit(unit, App.Mods.SecExp.BaseMercUnit);
 		default:
-			throw Error(`Unknown unit type: ${type}`);
+			throw Error(`未知单位类型：${type}`);
 	}
 };
 
 /** Enemy unit factory - get a unit based on its type and basic data
- * @param {FC.SecExp.EnemyUnitType} type - "raiders", "free city", "old world", or "freedom fighters"
+ * @param {FC.SecExp.EnemyUnitType} type - "raiders", "自由城市", "旧世界", or "自由斗士"
  * @param {number} troops
  * @param {number} equipment
  * @returns {App.Mods.SecExp.Unit}
@@ -884,9 +884,9 @@ App.Mods.SecExp.getUnit = function(type, unit=null) {
 App.Mods.SecExp.getEnemyUnit = function(type, troops, equipment) {
 	const baseUnitMap = new Map([
 		["raiders", App.Mods.SecExp.BaseRaiderUnit],
-		["free city", App.Mods.SecExp.BaseFreeCityUnit],
-		["old world", App.Mods.SecExp.BaseOldWorldUnit],
-		["freedom fighters", App.Mods.SecExp.BaseFreedomFighterUnit],
+		["自由城市", App.Mods.SecExp.BaseFreeCityUnit],
+		["旧世界", App.Mods.SecExp.BaseOldWorldUnit],
+		["自由斗士", App.Mods.SecExp.BaseFreedomFighterUnit],
 	]);
 	const unitData = {
 		troops: troops,
@@ -1231,13 +1231,13 @@ App.Mods.SecExp.Unit = class SecExpUnit {
 	/** @abstract
 	 * @returns {number} */
 	get attack() {
-		throw Error("derive me");
+		throw Error("推导我");
 	}
 
 	/** @abstract
 	 * @returns {number} */
 	get defense() {
-		throw Error("derive me");
+		throw Error("推导我");
 	}
 
 	/** @abstract
@@ -1249,13 +1249,13 @@ App.Mods.SecExp.Unit = class SecExpUnit {
 	/** @abstract
 	 * @returns {number} */
 	get hp() {
-		throw Error("derive me");
+		throw Error("推导我");
 	}
 
 	/** @abstract
 	 * @returns {DocumentFragment} */
 	printStats() {
-		throw Error("derive me");
+		throw Error("推导我");
 	}
 };
 
@@ -1284,11 +1284,11 @@ App.Mods.SecExp.DroneUnit = class SecExpDroneUnit extends App.Mods.SecExp.Unit {
 
 	printStats() {
 		const r = new DocumentFragment();
-		App.UI.DOM.appendNewElement("div", r, `Security drones base attack: ${this._baseUnit.attack} (After modifiers: ${Math.trunc(this.attack)})`);
-		App.UI.DOM.appendNewElement("div", r, `Security drones base defense: ${this._baseUnit.defense} (After modifiers: ${Math.trunc(this.defense)})`);
-		App.UI.DOM.appendNewElement("div", r, `Equipment bonus: +${this._data.equip * 15}%`);
-		App.UI.DOM.appendNewElement("div", r, `Security drones base hp: ${this._baseUnit.hp} (Total after modifiers for ${this._data.troops} drones: ${this.hp})`);
-		App.UI.DOM.appendNewElement("div", r, `Security drones base morale: ${this._baseUnit.morale}`);
+		App.UI.DOM.appendNewElement("div", r, `安保无人机基础攻击：${this._baseUnit.attack}（修正后：${Math.trunc(this.attack)}）`);
+		App.UI.DOM.appendNewElement("div", r, `安保无人机基础防御：${this._baseUnit.defense}（修正后：${Math.trunc(this.defense)}）`);
+		App.UI.DOM.appendNewElement("div", r, `装备加成：+${this._data.equip * 15}%`);
+		App.UI.DOM.appendNewElement("div", r, `安保无人机基础生命值：${this._baseUnit.hp}（${this._data.troops} 架无人机的修正后总值：${this.hp}）`);
+		App.UI.DOM.appendNewElement("div", r, `安保无人机基础士气：${this._baseUnit.morale}`);
 		return r;
 	}
 };
@@ -1327,30 +1327,30 @@ App.Mods.SecExp.HumanUnit = class SecExpHumanUnit extends App.Mods.SecExp.Unit {
 	printStats() {
 		const r = new DocumentFragment();
 		this._descType = App.Mods.SecExp.unit.checkID(this._data.ID);
-		App.UI.DOM.appendNewElement("div", r, `${this._descType} base attack: ${this._baseUnit.attack} (After modifiers: ${Math.trunc(this.attack)})`);
-		App.UI.DOM.appendNewElement("div", r, `${this._descType} base defense: ${this._baseUnit.defense} (After modifiers: ${Math.trunc(this.defense)})`);
+		App.UI.DOM.appendNewElement("div", r, `${this._descType} 基础攻击：${this._baseUnit.attack}（修正后：${Math.trunc(this.attack)}）`);
+		App.UI.DOM.appendNewElement("div", r, `${this._descType} 基础防御：${this._baseUnit.defense}（修正后：${Math.trunc(this.defense)}）`);
 		if (this._data.equip > 0) {
-			App.UI.DOM.appendNewElement("div", r, `Equipment bonus: +${this._data.equip * 15}%`);
+			App.UI.DOM.appendNewElement("div", r, `装备加成：+${this._data.equip * 15}%`);
 		}
 		if (this._data.cyber > 0) {
-			App.UI.DOM.appendNewElement("div", r, `Cyber enhancements bonus: +1`);
+			App.UI.DOM.appendNewElement("div", r, `义体强化加成：+1`);
 		}
 		if (this._data.training > 0) {
-			App.UI.DOM.appendNewElement("div", r, `Experience bonus: +${Math.trunc(App.Mods.SecExp.trainingValueToBonusFactor(this._data.training)*100)}%`);
+			App.UI.DOM.appendNewElement("div", r, `经验加成：+${Math.trunc(App.Mods.SecExp.trainingValueToBonusFactor(this._data.training)*100)}%`);
 		}
 		if (this._data.loyalty > 0) {
-			App.UI.DOM.appendNewElement("div", r, `Loyalty bonus: +${Math.trunc(App.Mods.SecExp.loyaltyValueToBonusFactor(this._data.loyalty)*100)}%`);
+			App.UI.DOM.appendNewElement("div", r, `忠诚度加成：+${Math.trunc(App.Mods.SecExp.loyaltyValueToBonusFactor(this._data.loyalty)*100)}%`);
 		}
 		if (this._data.SF > 0) {
-			App.UI.DOM.appendNewElement("div", r, `Special Force advisors bonus: +20%`);
+			App.UI.DOM.appendNewElement("div", r, `特种部队顾问加成：+20%`);
 		}
-		App.UI.DOM.appendNewElement("div", r, `${this._descType} base morale: ${this._baseUnit.morale} (After modifiers: ${this.morale})`);
+		App.UI.DOM.appendNewElement("div", r, `${this._descType} 基础士气：${this._baseUnit.morale}（修正后：${this.morale}）`);
 		if (jsDef(V.SecExp.buildings.barracks) && V.SecExp.buildings.barracks.luxury > 0) {
-			App.UI.DOM.appendNewElement("div", r, `Barracks bonus: +${V.SecExp.buildings.barracks.luxury * 5}%`);
+			App.UI.DOM.appendNewElement("div", r, `兵营加成：+${V.SecExp.buildings.barracks.luxury * 5}%`);
 		}
-		App.UI.DOM.appendNewElement("div", r, `${this._descType} base hp: ${this._baseUnit.hp} (Total after modifiers for ${this._data.troops} troops: ${this.hp})`);
+		App.UI.DOM.appendNewElement("div", r, `${this._descType} 基础生命值：${this._baseUnit.hp}（${this._data.troops} 名士兵的修正后总值：${this.hp}）`);
 		if (this._data.medics > 0) {
-			App.UI.DOM.appendNewElement("div", r, `Medics detachment bonus: +25%`);
+			App.UI.DOM.appendNewElement("div", r, `医疗兵分队加成：+25%`);
 		}
 		return r;
 	}

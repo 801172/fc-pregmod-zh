@@ -57,7 +57,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 			hole = 1;
 			break;
 		default:
-			throw new Error(`Unexpected act type '${act}' in fAnimal()`);
+			throw new Error(`在 fAnimal() 中遇到意外的行为类型 '${act}' in fAnimal()`);
 	}
 
 	if (slave.fetish === Fetish.CUMSLUT && act === Acts.ORAL) {
@@ -65,7 +65,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 	} else if (slave.fetish === Fetish.HUMILIATION) {
 		fetishDesc = `committing such a humiliating act`;
 	} else if (slave.fetish === Fetish.BUTTSLUT && act === Acts.ANAL) {
-		fetishDesc = `getting to take a cock up ${his} ass`;
+		fetishDesc = `即将接受一个阴茎插入 ${his} 肛门`;
 	} else if (slave.fetish === Fetish.MASOCHIST) {
 		fetishDesc = `committing such a painful act`;
 	} else if (slave.fetish === Fetish.BESTIALITY) {
@@ -122,19 +122,19 @@ App.Interact.fAnimal = function(slave, type, act) {
 		const text = [];
 
 		if (canWalk(slave)) {
-			text.push(`你唤 ${him} over and`);
+			text.push(`你唤 ${him} 并且`);
 		} else {
-			text.push(`You order another slave to bring ${slave.slaveName} over. Once ${he} is situated, you`);
+			text.push(`你命令另一个奴隶把${slave.slaveName}带过来。等${he}就位后，你`);
 		}
 
-		text.push(`tell ${him} you want to watch ${him} ${act === Acts.ORAL
+		text.push(`告诉 ${him}你想看 ${him} ${act === Acts.ORAL
 			? `suck off`
 			: act === Acts.VAGINAL
 				? `get fucked by`
 				: `get fucked in the ass by`} ${anAnimal}.`);
 
 		if (slave.fetish === Fetish.MINDBROKEN) {
-			text.push(`${slave.slaveName} nods ${his} head dumbly, ${his} eyes vacant${!canSee(slave) ? ` as always` : ``}.`);
+			text.push(`${slave.slaveName}呆呆地点了点${his}的头，${his}眼神空洞${!canSee(slave) ? ` as always` : ``}.`);
 		} else {
 			if (slave.devotion > 50) {
 				if (act === Acts.ORAL) {
@@ -167,7 +167,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 						if (slaveApproves) {
 							text.push(`${slave.slaveName}一想到${fetishDesc}，脸上就明显露出喜色，不过${he}想到要把${his}童贞献给一只动物时，似乎有些犹豫。`);
 						} else {
-							text.push(`${slave.slaveName} 想到要……就显得明显动摇 ${his} precious ${!canDoVaginal(slave) ? `anal ` : ``}贞操被动物夺走，但对你意愿如此体贴周到，以至于 ${he} 最终同意了。`);
+							text.push(`${slave.slaveName} 想到要……就显得明显动摇 ${his} 珍贵 ${!canDoVaginal(slave) ? `anal ` : ``}贞操被动物夺走，但对你意愿如此体贴周到，以至于 ${he} 最终同意了。`);
 						}
 					}
 				}
@@ -428,7 +428,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 				case V.active.canine:
 					if (type === Acts.ORAL) {
 						if (slaveApproves) {
-							text.push(`奴隶恶狠狠地瞪着你，如同 ${he} 将犬科动物的整根阴茎完全吞入 ${his} mouth, but ${slave.dick
+							text.push(`奴隶恶狠狠地瞪着你，如同 ${he} 将犬科动物的整根阴茎完全吞入 ${his} 嘴巴，但 ${slave.dick
 								? canAchieveErection(slave)
 									? `${his} fully-erect dick`
 									: `the precum leaking from ${his} dick`
@@ -451,7 +451,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 				case V.active.hooved:
 					if (type === Acts.ORAL) {
 						if (slaveApproves) {
-							text.push(`奴隶恶狠狠地瞪着你，如同 ${he} takes the full length of the ${animal.name}'s cock in ${his} mouth, but ${slave.dick
+							text.push(`奴隶恶狠狠地瞪着你，如同 ${he}占据了${animal.name}'s cock in ${his} mouth, but ${slave.dick
 								? canAchieveErection(slave)
 									? `${his} fully-erect dick`
 									: `the precum leaking from ${his} dick`
@@ -516,7 +516,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 				break;
 			case V.active.feline:
 				if (act === Acts.ORAL) {
-					text.push(`${slave.slaveName}开始工作，${his}的头部有节奏地来回摆动，而${he}则努力让${animal.name}达到高潮。几分钟后，${His}的努力终于有了回报，${animal.name}开始喘息，因为高潮即将到来。经过几分钟痛苦的交合，${animal.species}的冲刺终于减缓，然后完全停止，它的${animal.species !== "cat" ? `large` : ``} cock erupts down ${slave.slaveName}'s throat. With a ${animal.species !== "cat" ? `deep bellow` : `loud meow`}，他终于下来，久久地看了你一眼，然后大步走开。`);
+					text.push(`${slave.slaveName}开始工作，${his}的头部有节奏地来回摆动，而${he}则努力让${animal.name}达到高潮。几分钟后，${His}的努力终于有了回报，${animal.name}开始喘息，因为高潮即将到来。经过几分钟痛苦的交合，${animal.species}的冲刺终于减缓，然后完全停止，它的${animal.species !== "cat" ? `large` : ``} cock erupts down ${slave.slaveName}的喉咙。用一个 ${animal.species !== "cat" ? `deep bellow` : `loud meow`}，他终于下来，久久地看了你一眼，然后大步走开。`);
 				} else {
 					text.push(`${animal.name}开始移动，越来越快地插入。${girl}身下的人无法抑制地发出痛苦的呻吟，${his}的嘴唇因${animal.species}带刺的阴茎在${his}${orifice()}内部摩擦而变得生疼。经过几分钟痛苦的交合，${animal.species}的插入动作终于减缓，然后完全停止，它的${animal.species !== "cat" ? `large` : ``} 阴茎喷发，精液灌满 ${slave.slaveName}。伴随着 ${animal.species !== "cat" ? `deep bellow` : `loud meow`}，他终于下来，久久地看了你一眼，然后大步走开。`);
 				}
@@ -536,7 +536,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 		if (act !== Acts.ORAL) {
 			if (act === Acts.VAGINAL) {
 				if (slave.vagina === 3) {
-					text.push(`${capFirstChar(animal.name)} 的精液从 ${his} 被fuck得发胀的洞里滴落出来。`);
+					text.push(`${capFirstChar(animal.name)} 的精液从 ${his}被fuck得发胀的洞里滴落出来。`);
 				} else if (slave.vagina === 2) {
 					text.push(`${capFirstChar(animal.name)}的精液从${his}扩张的阴道滴落。`);
 				} else if (slave.vagina === 1) {
@@ -676,7 +676,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 				];
 
 				if (act === Acts.ANAL) {
-					quirks.push("painal queen");
+					quirks.push("疼痛女王");
 				}
 				if (animal.dick.size > 4) {
 					quirks.push("size queen");
@@ -690,13 +690,13 @@ App.Interact.fAnimal = function(slave, type, act) {
 					return `${slave.slaveName}的肛门在发情期被猛烈抽插过，${he}${slave.dick > 0 ? `'s sporting an erection` : ``}${slave.vagina > -1 ? slave.dick > 0 ? ` and ` : ` has a distinct sheen on ${his} pussylips` : ` seems distinctly uncomfortable`} after the fact. <span class="fetish gain">看来 ${he} got off on the painal.</span`;
 				}
 				if (quirk === "perverted") {
-					return `${He} 交配结束后显得明显很不舒服，仿佛 <span class="fetish gain">doing something so perverted had turned ${him} on.</span>`;
+					return `${He} 交配结束后显得明显很不舒服，仿佛 <span class="fetish gain">doing something so perverted had turned ${him}在.</span>`;
 				}
 				if (quirk === "size queen") {
-					return `这 ${animal.name} 有一根大到足以让本钱雄厚的男人都自愧不如的鸡巴，而它所带来的高潮 ${him} left ${him} wondering aloud if <span class="fetish gain">normal-sized cocks would ever satisfy ${him} again.</span>`;
+					return `这 ${animal.name} 有一根大到足以让本钱雄厚的男人都自愧不如的鸡巴，而它所带来的高潮 ${him} 左 ${him} wondering aloud if <span class="fetish gain">normal-sized cocks would ever satisfy ${him} 再次.</span>`;
 				}
 				if (quirk === "unflinching") {
-					return `像动物一样被一个 <i>actual</i> 当动物并不容易，但你能看出它确实是只动物 ${he} enjoyed. <span class="fetish gain">看来 ${he} 现在更能接受做更禁忌、甚至相当令人不安的行为。</span>`;
+					return `像动物一样被一个 <i>actual</i> 当动物并不容易，但你能看出它确实是只动物 ${he} 享受了。<span class="fetish gain">看来 ${he} 现在更能接受做更禁忌、甚至相当令人不安的行为。</span>`;
 				}
 			}
 		}
@@ -720,16 +720,16 @@ App.Interact.fAnimal = function(slave, type, act) {
 			fetishChange(slave, fetish);
 
 			if (fetish === Fetish.BUTTSLUT) {
-				return `${He} couldn't help but orgasm when the ${animal.name} filled ${him} 带着它的种子，而现在一想到另一个成员进入 ${his} bottom <span class="fetish gain>turns ${him} on.</span>`;
+				return `${He} 在 ${animal.name} 填满 ${him} 带着它的种子，而现在一想到另一个成员进入 ${his} 底部 <span class="fetish gain>turns ${him} on.</span>`;
 			}
 			if (fetish === Fetish.HUMILIATION) {
-				return `You can't help but notice that ${he} ${slave.dick > 0 ? `is sporting an erection` : ``}${slave.vagina > -1 ? slave.dick > 0 ? ` and ` : `has a distinct sheen on ${his} pussylips` : `seems distinctly uncomfortable`} 在野兽完事之后。 <span class="fetish gain">看来 ${he} 有点喜欢受辱的荡妇！</span>`;
+				return `你不禁注意到，${he}${slave.dick > 0 ? `is sporting an erection` : ``}${slave.vagina > -1 ? slave.dick > 0 ? ` and ` : `has a distinct sheen on ${his} pussylips` : `seems distinctly uncomfortable`} 在野兽完事之后。 <span class="fetish gain">看来 ${he} 有点喜欢受辱的荡妇！</span>`;
 			}
 			if (fetish === Fetish.MASOCHIST) {
-				return `${He} didn't seem to mind the pain – in fact, it seems ${he} got off on it. <span class="fetish gain">${He}'s a masochist!</span>`;
+				return `${He}似乎并不在意疼痛——事实上，${he}好像还从中得到了快感。<span class="fetish gain">${He}是个受虐狂！</span>`;
 			}
 			if (fetish === Fetish.BESTIALITY) {
-				return `${He} seems to have <span class="devotion inc">真的喜欢被</span>动物 fucking – <span class="fetish gain">${he} has a bestiality fetish!</span>`;
+				return `${He} seems to have <span class="devotion inc">真的喜欢被</span>动物 fucking – <span class="fetish gain">${he}有兽癖！</span>`;
 			}
 		}
 	}
@@ -742,25 +742,25 @@ App.Interact.fAnimal = function(slave, type, act) {
 		switch (type) {
 			case Acts.VAGINAL:
 				if (act === Acts.VAGINAL && slave.vagina === 0) {
-					text.push(`The slave gives a loud ${slave.devotion > 20 ? `moan` : `groan`} as <span class="virginity loss">${his} virginity is taken from ${him}${slave.devotion < -20 ? ` by force` : ``}.</span>`);
+					text.push(`奴隶发出一声响亮的 ${slave.devotion > 20 ? `moan` : `groan`} as <span class="virginity loss">${his} 处女膜被取下 ${him}${slave.devotion < -20 ? ` by force` : ``}.</span>`);
 
 					if (slave.devotion >= -20) {
 						if (slaveApproves) {
-							text.push(`Losing ${his} 以如此痛苦的方式失去童贞已 <span class="devotion inc">increased ${his} devotion to you.</span>`);
+							text.push(`失去 ${his} 以如此痛苦的方式失去童贞已 <span class="devotion inc">提高${his} devotion to you.</span>`);
 
 							slave.devotion += 10;
 						} else {
 							if (slave.devotion > 50) {
-								text.push(`自从 ${he} is well broken, losing ${his} virginity in such a manner has <span class="devotion inc">increased ${his} submission to you.</span>`);
+								text.push(`自从 ${he} is well broken, losing ${his} 童贞以这种方式已经 <span class="devotion inc">提高${his} 对你的顺从度。</span>`);
 
 								slave.devotion += 5;
 							} else if (slave.devotion >= -20) {
-								text.push(`Losing ${his} virginity in such a manner has <span class="devotion inc">提高了${his}对你的顺从度，</span>尽管${he}是<span class=\""trust dec">fearful</span> that you'll decide to only use ${him} to sate your animals' lust.`);
+								text.push(`Losing ${his} 童贞以这种方式已经 <span class="devotion inc">提高了${his}对你的顺从度，</span>尽管${he}是<span class=\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\""trust dec">恐惧的</span> 你决定只使用${him} 来满足你动物的欲望。`);
 
 								slave.devotion += 5;
 								slave.trust -= 5;
 							} else {
-								text.push(`${He} is clearly <span class="devotion dec"对${his}童贞被夺走的方式有</span>不满，并且${he} <span class="trust dec">fears</span> you'll decide to only use ${him} to sate your animals' lust.`);
+								text.push(`${He} 是显然 <span class="devotion dec"对${his}童贞被夺走的方式有</span>不满，并且${he} <span class="trust dec">担心</span>你会决定只使用 ${him} to sate your animals' lust.`);
 
 								slave.devotion -= 10;
 								slave.trust -= 10;
@@ -799,7 +799,7 @@ App.Interact.fAnimal = function(slave, type, act) {
 								slave.devotion += 5;
 								slave.trust -= 5;
 							} else {
-								text.push(`${He} is clearly <span class="devotion dec">不高兴</span>于 ${his} 处女肛门被取走的方式，以及 ${he} <span class="trust dec">fears</span> you'll decide to only use ${him} to sate your animals' lust.`);
+								text.push(`${He} 明显 <span class="devotion dec">不高兴</span>于 ${his} 处女肛门被取走的方式，以及 ${he} <span class="trust dec">fears</span> you'll decide to only use ${him} to sate your animals' lust.`);
 
 								slave.devotion -= 10;
 								slave.trust -= 10;

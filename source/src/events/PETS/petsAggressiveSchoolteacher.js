@@ -51,9 +51,9 @@ App.Events.petsAggressiveSchoolteacher = class petsAggressiveSchoolteacher exten
 			let r = [];
 			r.push(`当${S.Schoolteacher.slaveName}用完${subSlave.slaveName}的嘴后，${subSlave.slaveName}从${his2}的课桌下爬出来，踉跄着朝${his2}的座位走去。当${he2}意识到你正坐在那座位上时，${He2}猛地停住。当${subSlave.slaveName}回到座位时，其他所有学生都竭尽全力装得无比勤奋好学`);
 			if (hasBothLegs(subSlave)) {
-				r.push(`to ${his2} knees,`);
+				r.push(`跪在${his2}的膝盖上，`);
 			} else {
-				r.push(`in position,`);
+				r.push(`进入位置，`);
 			}
 			r.push(`这次是为你回来。下课后，你告诉${him2}，既然${he2}肯定没有特别专心，${he2}就得在其他人结束后上<span class="green">补习课</span>。${S.Schoolteacher.slaveName}在“补习课”上把${subSlave.slaveName}仔仔细细地摸了个遍，还特意捏了捏${his}学生的乳头。`);
 			seX(subSlave, "oral", S.Schoolteacher, "penetrative");

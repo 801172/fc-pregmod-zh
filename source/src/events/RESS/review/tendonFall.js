@@ -50,9 +50,9 @@ App.Events.RESSTendonFall = class RESSTendonFall extends App.Events.BaseEvent {
 			if (eventSlave.lips > 70) {
 				r.push(`穿过${his}巨大的嘴唇`);
 			} else if (eventSlave.piercing.lips.weight+eventSlave.piercing.tongue.weight > 2) {
-				r.push(`through ${his} piercings`);
+				r.push(`穿过 ${his} 的穿刺`);
 			}
-			r.addToLast(`, "Help me, ${Master}!"`);
+			r.addToLast(`, "帮帮我，${Master}!"`);
 		} else {
 			r.push(`和你一起，拼命比划着${his}需要帮助。`);
 		}
@@ -63,7 +63,7 @@ App.Events.RESSTendonFall = class RESSTendonFall extends App.Events.BaseEvent {
 			(canDoVaginal(eventSlave) || canDoAnal(eventSlave))
 				?	new App.Events.Result(`操被俯卧的${his}身体`, prostate, (V.PC.dick !== 0 && ((eventSlave.anus === 0 && canDoAnal(eventSlave)) || (eventSlave.vagina === 0 && canDoVaginal(eventSlave)))) ? `此选项将夺走${his}的童贞` : null)
 				:	new App.Events.Result(),
-			new App.Events.Result(`Let ${him} struggle`, struggle),
+			new App.Events.Result(`让${him}挣扎`, struggle),
 		]);
 
 		function clean() {
@@ -72,7 +72,7 @@ App.Events.RESSTendonFall = class RESSTendonFall extends App.Events.BaseEvent {
 			if (canSee(eventSlave)) {
 				r.push(`透过蒸汽盯着你`);
 			} else {
-				r.push(`gazes towards you`);
+				r.push(`凝视着你`);
 			}
 			r.push(`片刻，然后红着脸移开视线。${He}期待你`);
 			if (V.PC.dick === 0) {
@@ -104,7 +104,7 @@ App.Events.RESSTendonFall = class RESSTendonFall extends App.Events.BaseEvent {
 			}
 			r.push(`当 ${he} 趴在淋浴间地板上呻吟时，你躺在 ${him} 身后，贴着 ${his} 无助的身体。`);
 			if (eventSlave.belly >= 5000) {
-				r.addToLast(`, your hands encircling ${his} ${belly}`);
+				r.addToLast(`, 你的手环绕着 ${his} ${belly}`);
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`pregnancy`);
 				} else {
@@ -123,16 +123,16 @@ App.Events.RESSTendonFall = class RESSTendonFall extends App.Events.BaseEvent {
 			if (V.PC.dick === 0) {
 				r.push(`你骑在 ${his} 温热湿润的身体上，直到仅凭摩擦你就达到了高潮。`);
 			} else {
-				r.push(`You leave a load of cum in`);
+				r.push(`你留下一滩精液在`);
 				if (canDoAnal(eventSlave) && canDoVaginal(eventSlave)) {
 					r.push(`${his}的每个洞`);
 					didVaginal = true;
 					didAnal = true;
 				} else if (canDoAnal(eventSlave)) {
-					r.push(`${his} loosened butthole`);
+					r.push(`${his} 松弛的肛门`);
 					didAnal = true;
 				} else {
-					r.push(`${his} loosened vagina`);
+					r.push(`${his} 松弛的阴道`);
 					didVaginal = true;
 				}
 				if (V.PC.vagina !== -1) {
@@ -141,7 +141,7 @@ App.Events.RESSTendonFall = class RESSTendonFall extends App.Events.BaseEvent {
 			}
 			r.push(`然后你才扶${him}重新站起，站回${his}双脚上。${He}滴着肥皂、水和`);
 			if (V.PC.dick === 0) {
-				r.push(`your juices.`);
+				r.push(`你的分泌物。`);
 			} else {
 				r.push(`ejaculate.`);
 			}

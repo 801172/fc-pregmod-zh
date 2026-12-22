@@ -12,12 +12,12 @@ App.Desc.vagina = function(slave, skills = true) {
 	if (slave.dick > 0) {
 		if (slave.vagina > -1) {
 			r.push(`${His}`);
-			if (slave.genes === "XX" || slave.prestigeDesc && slave.prestigeDesc.includes("natural-born hermaphrodite")) {
-				r.push(`beautifully natural`);
+			if (slave.genes === "XX" || slave.prestigeDesc && slave.prestigeDesc.includes("天生双性人")) {
+				r.push(`自然美观`);
 			} else if (slave.ovaries === 1) {
-				r.push(`finely crafted`);
+				r.push(`精工细作`);
 			} else {
-				r.push(`artificial`);
+				r.push(`人造的`);
 			}
 			r.push(`阴道位于${his}阴茎的基部下方，`);
 			if (slave.fuckdoll > 0) {
@@ -57,33 +57,33 @@ App.Desc.vagina = function(slave, skills = true) {
 		}
 
 		if (slave.labia === 0) {
-			r.push(`with minimal`);
+			r.push(`极简风格`);
 		} else if (slave.labia === 1) {
-			r.push(`with big puffy`);
+			r.push(`大而蓬松`);
 		} else if (slave.labia === 2) {
-			r.push(`with huge`);
+			r.push(`带有巨大的`);
 		} else {
-			r.push(`with huge dangling`);
+			r.push(`带有巨大的下垂的`);
 		}
 
 		if (V.seeRace === 1) {
 			if (slave.geneticQuirks.albinism === 2) {
 				r.push(`${slave.albinismOverride.skin} 阴唇。`);
 			} else if (slave.race === "white") {
-				r.push(`pink pussylips.`);
+				r.push(`粉红色的阴唇。`);
 			} else if (slave.race === "asian") {
 				r.push(`深色的 ${slave.race} 阴唇。`);
-			} else if (slave.race === "middle eastern") {
+			} else if (slave.race ==="middle eastern") {
 				r.push(`深色的 ${slave.race} 阴唇。`);
-			} else if (slave.race === "latina") {
+			} else if (slave.race ==="latina") {
 				r.push(`深色的 ${slave.race} 阴唇。`);
 			} else if (slave.race === "black") {
 				r.push(`深色的 ${slave.race} 阴唇。`);
 			} else {
-				r.push(`${slave.skin} pussylips.`);
+				r.push(`${slave.skin} 阴唇。`);
 			}
 		} else {
-			r.push(`${slave.skin} pussylips.`);
+			r.push(`${slave.skin} 阴唇。`);
 		}
 
 		if (slave.vagina > -1) {
@@ -93,7 +93,7 @@ App.Desc.vagina = function(slave, skills = true) {
 					if (slave.fuckdoll === 0) {
 						r.push(`需要保留${himself}`);
 					} else {
-						r.push(`is kept`);
+						r.push(`被保持`);
 					}
 					r.push(`人工润滑，供任何人使用 ${his} 的阴道。`);
 				} else {
@@ -107,7 +107,7 @@ App.Desc.vagina = function(slave, skills = true) {
 						} else {
 							r.push(`fluid`);
 						}
-						r.push(`when ${he} orgasms.`);
+						r.push(`当 ${he}达到高潮。`);
 						if (slave.prostate > 2) {
 							r.push(`由于其中嵌入了植入物，那次喷溅更像是一次爆发；${he} 会浸湿 ${himself} 以及 ${him} 附近的任何人。`);
 						}
@@ -116,10 +116,10 @@ App.Desc.vagina = function(slave, skills = true) {
 			} else if (slave.vaginaLube < 2) {
 				if (slave.assignment === Job.DAIRY && V.dairyPregSetting > 1) {
 					r.push(`该假阴茎的射精物中含有一种药物，会导致大量且持续的阴道润滑，使其能够与${him}发生性关系，尽管其体积巨大。多余的女性体液会从${him}滴落，并流入收集槽中。`);
-				} else if ((slave.aphrodisiacs > 0) || (slave.inflationType === "aphrodisiac")) {
+				} else if ((slave.aphrodisiacs > 0) || (slave.inflationType ==="aphrodisiac")) {
 					r.push(`催情剂让他们`);
-					if (slave.aphrodisiacs > 1 || (slave.inflationType === "aphrodisiac" && slave.inflation >= 2)) {
-						r.push(`sopping`);
+					if (slave.aphrodisiacs > 1 || (slave.inflationType ==="aphrodisiac" && slave.inflation >= 2)) {
+						r.push(`湿透的`);
 					}
 					r.push(`wet.`);
 				} else if (slave.energy > 95) {
@@ -128,44 +128,44 @@ App.Desc.vagina = function(slave, skills = true) {
 					r.push(`从${he}有多湿来判断，${he}大概正在幻想着`);
 					switch (slave.fetish) {
 						case "buttslut":
-							r.push(`being buttfucked.`);
+							r.push(`正在被肛交。`);
 							break;
 						case "cumslut":
-							r.push(`being facefucked.`);
+							r.push(`正在被口交。`);
 							break;
 						case "humiliation":
-							r.push(`being humiliated.`);
+							r.push(`正在被羞辱。`);
 							break;
 						case "submissive":
-							r.push(`submission.`);
+							r.push(`提交。`);
 							break;
 						case "dom":
-							r.push(`dominating someone.`);
+							r.push(`支配某人。`);
 							break;
 						case "sadist":
-							r.push(`hurting someone.`);
+							r.push(`伤害某人。`);
 							break;
 						case "masochist":
 							r.push(`pain.`);
 							break;
 						case "pregnancy":
 							if (slave.pregKnown) {
-								r.push(`having another`);
+								r.push(`拥有另一个`);
 								if (slave.pregType > 1) {
 									r.push(`brood`);
 								} else {
 									r.push(`child`);
 								}
-								r.push(`after this one.`);
+								r.push(`在这之后。`);
 							} else {
-								r.push(`getting pregnant.`);
+								r.push(`怀孕。`);
 							}
 							break;
 						case "boobs":
-							r.push(`boobs.`);
+							r.push(`胸部。`);
 							break;
 						default:
-							r.push(`getting fucked.`);
+							r.push(`被性交。`);
 							break;
 					}
 				} else if (slave.devotion > 50) {
@@ -189,7 +189,7 @@ App.Desc.vagina = function(slave, skills = true) {
 			} else {
 				if (slave.assignment === Job.DAIRY && V.dairyPregSetting > 1) {
 					r.push(`这个假阴茎射出的精液含有一种促进阴道润滑的药物，这对${him}产生了显著的影响，因为${he}在这方面已经非常出色。每当假阴茎插入${him}时，都会发出湿漉漉的声音，而女性的高潮则流入了${him}下方的收集槽中。阴道的气味令人难以忍受。`);
-				} else if ((slave.aphrodisiacs > 0) || (slave.gingering && slave.gingering.type === "vasodilator") || (slave.inflationType === "aphrodisiac")) {
+				} else if ((slave.aphrodisiacs > 0) || (slave.gingering && slave.gingering.type ==="vasodilator") || (slave.inflationType ==="aphrodisiac")) {
 					r.push(`春药和 ${his} 自然产生大量女性润滑液的结合正在产生巨大影响。${His} 的阴道完全被女性润滑液覆盖，而 ${he} 的气味则强烈地散发着湿润、干净的阴道味道。`);
 				} else if (slave.energy > 95) {
 					r.push(`${He} 的阴道天生湿润，再加上 ${his} 的性欲亢奋，简直湿透了。${He} 散发着干净的女性性兴奋的气味。`);
@@ -197,38 +197,38 @@ App.Desc.vagina = function(slave, skills = true) {
 					r.push(`${His} 自然湿润的阴道几乎滴落女性润滑液，而 ${he} 的气味散发着干净的女性性兴奋。${He} 可能正在幻想`);
 					switch (slave.fetish) {
 						case "buttslut":
-							r.push(`being buttfucked.`);
+							r.push(`正在被肛交。`);
 							break;
 						case "cumslut":
-							r.push(`being facefucked.`);
+							r.push(`正在被口交。`);
 							break;
 						case "humiliation":
-							r.push(`being humiliated.`);
+							r.push(`正在被羞辱。`);
 							break;
 						case "submissive":
-							r.push(`submission.`);
+							r.push(`提交。`);
 							break;
 						case "dom":
-							r.push(`dominating someone.`);
+							r.push(`支配某人。`);
 							break;
 						case "sadist":
-							r.push(`hurting someone.`);
+							r.push(`伤害某人。`);
 							break;
 						case "masochist":
 							r.push(`pain.`);
 							break;
 						case "pregnancy":
 							if (slave.pregKnown === 1) {
-								r.push(`growing rounder.`);
+								r.push(`越来越圆润。`);
 							} else {
-								r.push(`getting pregnant.`);
+								r.push(`怀孕。`);
 							}
 							break;
 						case "boobs":
-							r.push(`boobs.`);
+							r.push(`胸部。`);
 							break;
 						default:
-							r.push(`getting fucked.`);
+							r.push(`被性交。`);
 					}
 				} else if (slave.devotion > 50) {
 					r.push(`${His}的阴道几乎总是湿漉漉的，但你靠近她让${him}几乎要滴下来了。`);
@@ -268,7 +268,7 @@ App.Desc.vagina = function(slave, skills = true) {
 				if (slave.preg < -1) {
 					r.push(`排卵期，不过这对${him}没什么好处`);
 				} else {
-					r.push(`ovulation.`);
+					r.push(`排卵期。`);
 				}
 				break;
 			case "sympathy":
@@ -326,7 +326,7 @@ App.Desc.vagina = function(slave, skills = true) {
 					if (slave.devotion > 50) {
 						r.push(`${His} 的阴蒂非常巨大，已经达到了一个大阴茎的大小。它只是半硬，因为缺乏勃起组织，所以永远无法完全勃起。`);
 					} else {
-						r.push(`${His}的阴蒂巨大，已经达到了大 penis 的大小。`);
+						r.push(`${His}的阴蒂巨大，已经达到了大阴茎的大小。`);
 					}
 				}
 			} else if (slave.foreskin === 1) {
@@ -362,7 +362,7 @@ App.Desc.vagina = function(slave, skills = true) {
 					if (slave.devotion > 50) {
 						r.push(`${His} 的阴蒂非常巨大，已经达到了一个大阴茎的大小。它只是半硬，因为缺乏勃起组织，所以永远无法完全勃起。`);
 					} else {
-						r.push(`${His}的阴蒂巨大，已经达到了大 penis 的大小。`);
+						r.push(`${His}的阴蒂巨大，已经达到了大阴茎的大小。`);
 					}
 					r.push(`${His}的阴蒂罩无法再容纳它，已经滑回，导致${his}的阴蒂一直暴露在外`);
 				}
@@ -399,7 +399,7 @@ App.Desc.vagina = function(slave, skills = true) {
 					if (slave.devotion > 50) {
 						r.push(`${His} 的阴蒂非常巨大，已经达到了一个大阴茎的大小。它只是半硬，因为缺乏勃起组织，所以永远无法完全勃起。`);
 					} else {
-						r.push(`${His}的阴蒂巨大，已经达到了大 penis 的大小。`);
+						r.push(`${His}的阴蒂巨大，已经达到了大阴茎的大小。`);
 					}
 					r.push(`${His}的阴蒂罩无法再容纳它，已经滑回，导致${his}的阴蒂一直暴露在外`);
 				}
@@ -436,7 +436,7 @@ App.Desc.vagina = function(slave, skills = true) {
 					if (slave.devotion > 50) {
 						r.push(`${His} 的阴蒂非常巨大，已经达到了一个大阴茎的大小。它只是半硬，因为缺乏勃起组织，所以永远无法完全勃起。`);
 					} else {
-						r.push(`${His}的阴蒂巨大，已经达到了大 penis 的大小。`);
+						r.push(`${His}的阴蒂巨大，已经达到了大阴茎的大小。`);
 					}
 					r.push(`${His}的阴蒂罩无法再容纳它，已经滑回，导致${his}的阴蒂一直暴露在外`);
 				}
@@ -473,7 +473,7 @@ App.Desc.vagina = function(slave, skills = true) {
 					if (slave.devotion > 50) {
 						r.push(`${His} 的阴蒂非常巨大，已经达到了一个大阴茎的大小。它只是半硬，因为缺乏勃起组织，所以永远无法达到完全勃起。`);
 					} else {
-						r.push(`${His}的阴蒂巨大，已经达到了大 penis 的大小。`);
+						r.push(`${His}的阴蒂巨大，已经达到了大阴茎的大小。`);
 					}
 					r.push(`即使是它宽大的兜帽也遮不住，一半以上都露在外面。`);
 				}
@@ -481,68 +481,68 @@ App.Desc.vagina = function(slave, skills = true) {
 		}
 	}
 
-	r.push(App.Desc.mods(slave, "vagina"));
-	r.push(App.Desc.mods(slave, "genitals"));
+	r.push(App.Desc.mods(slave, "阴道"));
+	r.push(App.Desc.mods(slave, "生殖器"));
 
 	if (slave.fuckdoll === 0) {
 		if (slave.rules.release.masturbation === 1) {
-			if ((slave.aphrodisiacs > 0 || slave.inflationType === "aphrodisiac") && slave.drugs !== "priapism agents") {
-				if ((slave.aphrodisiacs > 1) || (slave.inflationType === "aphrodisiac" && slave.inflation > 1)) {
+			if ((slave.aphrodisiacs > 0 || slave.inflationType ==="aphrodisiac") && slave.drugs !=="priapism agents") {
+				if ((slave.aphrodisiacs > 1) || (slave.inflationType ==="aphrodisiac" && slave.inflation > 1)) {
 					if (slave.dick !== 0 && slave.hormoneBalance >= 100 && (!hasAnyArms(slave))) {
 						r.push(`超大剂量的催情剂与让${him}保持疲软的激素共同作用，使${him}陷入极度性挫败的状态；${he}的`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`不自觉地用${his}的屁股摩擦着任何在${him}旁边的东西，以获得肛交刺激和`);
 						}
 						r.push(`把${his}的阴茎顶着${he}在没手没脚的情况下能勉强骑上去的任何东西抽动。`);
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
-					} else if ((slave.dick !== 0) && (slave.balls > 0) && slave.ballType === "sterile" && (!hasAnyArms(slave))) {
+					} else if ((slave.dick !== 0) && (slave.balls > 0) && slave.ballType ==="sterile" && (!hasAnyArms(slave))) {
 						r.push(`极端的催情剂剂量，加上让${him}保持疲软的化学阉割，使${him}处于极度性挫折的状态；${he}的`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`不自觉地用${his}的屁股摩擦着任何在${him}旁边的东西，以获得肛交刺激和`);
 						}
 						r.push(`将${his}疲软的阴茎蹭向${he}在没有四肢的情况下勉强能骑上去的东西。`);
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					} else if ((slave.dick !== 0) && (slave.balls === 0) && (!hasAnyArms(slave))) {
 						r.push(`极端的催情剂剂量，加上让${him}保持疲软的睾丸缺失，使${him}处于极度性挫折的状态；${he}的`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`不自觉地用${his}的屁股摩擦着任何在${him}旁边的东西，以获得肛交刺激和`);
 						}
 						r.push(`将${his}疲软的阴茎蹭向${he}在没有四肢的情况下勉强能骑上去的东西。`);
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					} else if ((slave.dick !== 0) && (slave.hormoneBalance >= 100)) {
 						r.push(`极端剂量的催情药与让${him}保持疲软的激素相结合，使${him}处于极度性沮丧的状态；${he}正在揉搓${his}疲软的阴茎。`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`心不在焉且无意识地用 ${his} 的臀部摩擦着 ${him} 身边的任何东西以获得肛门刺激。`);
 						} else {
-							r.push(`distractedly.`);
+							r.push(`心不在焉地。`);
 						}
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					} else if ((slave.dick !== 0) && (slave.balls === 0)) {
 						r.push(`极量催情剂，再加上让${him}保持疲软的睾丸缺失，使${him}陷入极度性苦闷的状态；${he}正揉搓着${his}疲软的阴茎`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`心不在焉且无意识地用 ${his} 的臀部摩擦着 ${him} 身边的任何东西以获得肛门刺激。`);
 						} else {
-							r.push(`distractedly.`);
+							r.push(`心不在焉地。`);
 						}
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					} else if ((slave.dick !== 0) && !canAchieveErection(slave)) {
 						r.push(`极端剂量的春药加上${his}无法勃起的能力，使${him}处于极度的性挫败状态；${he}正在摩擦${his}软弱的阴茎`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`心不在焉且无意识地用 ${his} 的臀部摩擦着 ${him} 身边的任何东西以获得肛门刺激。`);
 						} else {
-							r.push(`distractedly.`);
+							r.push(`心不在焉地。`);
 						}
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					} else if (slave.dick !== 0) {
@@ -551,49 +551,49 @@ App.Desc.vagina = function(slave, skills = true) {
 				} else {
 					if (slave.dick !== 0 && slave.hormoneBalance >= 100 && (!hasAnyArms(slave))) {
 						r.push(`催情剂加上让 ${him} 保持疲软的激素，使 ${him} 性欲受挫；${he} 的`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`无意识地用${his}的屁股蹭着${him}旁边的任何东西，并且`);
 						}
 						r.push(`把${his}的阴茎顶着${he}在没手没脚的情况下能勉强骑上去的任何东西抽动。`);
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
-					} else if ((slave.dick !== 0) && (slave.balls > 0) && slave.ballType === "sterile" && (!hasAnyArms(slave))) {
+					} else if ((slave.dick !== 0) && (slave.balls > 0) && slave.ballType ==="sterile" && (!hasAnyArms(slave))) {
 						r.push(`春药加上让${him}保持疲软的化学阉割，使${him}性欲受挫；${he}的`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`无意识地用${his}的屁股蹭着${him}旁边的任何东西，并且`);
 						}
 						r.push(`把${his}的阴茎顶着${he}在没手没脚的情况下能勉强骑上去的任何东西抽动。`);
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					} else if ((slave.dick !== 0) && (slave.balls === 0) && (!hasAnyArms(slave))) {
 						r.push(`催情剂，再加上使 ${him} 保持疲软的睾丸缺失，让 ${him} 欲求不满；${he} 的`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`无意识地用${his}的屁股蹭着${him}旁边的任何东西，并且`);
 						}
 						r.push(`把${his}的阴茎顶着${he}在没手没脚的情况下能勉强骑上去的任何东西抽动。`);
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					} else if ((slave.dick !== 0) && (slave.hormoneBalance >= 100)) {
 						r.push(`春药与让${him}保持疲软的激素共同作用，让${him}性欲受挫；${he}正摸着${his}疲软的阴茎`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`心不在焉、无意识地把${his}的屁股蹭向${him}身旁的任何东西。`);
 						} else {
-							r.push(`distractedly.`);
+							r.push(`心不在焉地。`);
 						}
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					} else if ((slave.dick !== 0) && (slave.balls === 0)) {
 						r.push(`催情剂加上让${him}保持疲软的缺少睾丸，使${him}性欲受挫；${he}正在触摸${his}软垂的鸡巴。`);
-						if ((slave.fetish === "buttslut") || ((slave.sexualFlaw !== "hates anal") && (slave.counter.anal > 9))) {
+						if ((slave.fetish ==="buttslut") || ((slave.sexualFlaw !=="hates anal") && (slave.counter.anal > 9))) {
 							r.push(`心不在焉、无意识地把${his}的屁股蹭向${him}身旁的任何东西。`);
 						} else {
-							r.push(`distractedly.`);
+							r.push(`心不在焉地。`);
 						}
-						if (slave.inflationType === "aphrodisiac") {
+						if (slave.inflationType ==="aphrodisiac") {
 							r.push(`${His}的努力迫使${his}鼓胀的腹部晃动起来，搅动${his}肠道中含有的催情物质，并进一步增强其效果。`);
 						}
 					}
@@ -605,15 +605,15 @@ App.Desc.vagina = function(slave, skills = true) {
 	if (skills) {
 		if (slave.fuckdoll > 0) {
 			if (slave.vagina > 0) {
-				r.push(`${His} front hole`);
+				r.push(`${His}前孔`);
 				if (slave.fuckdoll <= 45) {
 					r.push(`在 ${he} 被束缚用于强奸时最为有用。`);
 				} else {
-					r.push(`will massage`);
+					r.push(`将会按摩`);
 					if (V.PC.dick !== 0) {
 						r.push(`cocks`);
 					} else {
-						r.push(`anything`);
+						r.push(`任何东西`);
 					}
 					r.push(`一声令下便放了进去。`);
 					if (slave.fuckdoll <= 85) {
@@ -621,7 +621,7 @@ App.Desc.vagina = function(slave, skills = true) {
 						if (V.PC.dick !== 0) {
 							r.push(`鸡巴。`);
 						} else {
-							r.push(`a strap-on.`);
+							r.push(`一条 strapon。`);
 						}
 					}
 				}
@@ -636,7 +636,7 @@ App.Desc.vagina = function(slave, skills = true) {
 					} else {
 						r.push(`the`);
 					}
-					r.push(`ass instead.`);
+					r.push(`代替臀部。`);
 				}
 			} else if (slave.skill.vaginal >= 100) {
 				r.push(`${He} 是一名 <span class="skill">常规性爱大师${skillBoth}`);
@@ -684,25 +684,25 @@ App.Desc.vagina = function(slave, skills = true) {
 		}
 	}
 
-	r.push(App.Desc.mods(slave, "pubic mound"));
+	r.push(App.Desc.mods(slave, "阴阜"));
 
 	const pubertyAge = Math.min(slave.pubertyAgeXX, slave.pubertyAgeXY);
 
-	if (slave.race === "catgirl") {
-		if (slave.pubicHStyle === "hairless" || slave.pubicHStyle === "bald" || slave.pubicHStyle === "waxed" || slave.pubicHStyle === "shaved") {
+	if (slave.race ==="catgirl") {
+		if (slave.pubicHStyle ==="hairless" || slave.pubicHStyle === "bald" || slave.pubicHStyle === "waxed" || slave.pubicHStyle ==="shaved") {
 			r.push(`${His} ${slave.skin} 的阴部毛发丝滑，与 ${his} 其余毛发难以区分。`);
-		} else if (slave.pubicHStyle === "in a strip") {
-			r.push(`${He}在${his}胯部上方有一道可爱的${slave.pubicHColor}毛。`);
+		} else if (slave.pubicHStyle ==="in a strip") {
+			r.push(`${He}在${his}胯部上方有一道可爱的${hairColorCn(slave.pubicHColor)}毛。`);
 		} else if (slave.pubicHStyle === "neat") {
-			r.push(`${He}在${his}胯部上方有一小片整齐的${slave.pubicHColor}毛发。`);
-		} else if (slave.pubicHStyle === "bushy" || slave.pubicHStyle === "前面浓密，后面修剪整齐") {
-			r.push(`${His} ${slave.pubicHColor}的毛发在${his}胯部周围格外浓密。`);
-		} else if (slave.pubicHStyle === "very bushy") {
-			r.push(`${He}的${his}胯部周围长着名副其实的一丛${slave.pubicHColor}毛发，一直向外蔓延到${his}的大腿。`);
+			r.push(`${He}在${his}胯部上方有一小片整齐的${hairColorCn(slave.pubicHColor)}毛发。`);
+		} else if (slave.pubicHStyle === "bushy" || slave.pubicHStyle ==="bushy in the front and neat in the back") {
+			r.push(`${His} ${hairColorCn(slave.pubicHColor)}的毛发在${his}胯部周围格外浓密。`);
+		} else if (slave.pubicHStyle ==="very bushy") {
+			r.push(`${He}的${his}胯部周围长着名副其实的一丛${hairColorCn(slave.pubicHColor)}毛发，一直向外蔓延到${his}的大腿。`);
 		}
 	} else if (slave.physicalAge < pubertyAge - 2) {
 		r.push(`${He}性发育太不成熟，还没有阴毛。`);
-	} else if (slave.pubicHStyle === "hairless") {
+	} else if (slave.pubicHStyle ==="hairless") {
 		r.push(`${He}天生光滑无毛。`);
 	} else if (slave.pubicHStyle === "bald") {
 		r.push(`${He}不再能长出阴毛，${him}因此变得光洁无毛。`);
@@ -715,56 +715,56 @@ App.Desc.vagina = function(slave, skills = true) {
 	} else if (slave.physicalAge < pubertyAge - 1) {
 		r.push(`${He} 有几缕稀疏的阴毛。`);
 	} else if (slave.physicalAge < pubertyAge) {
-		r.push(`${He} 即将进入青春期，在 ${his} 上方有一小片 ${slave.pubicHColor} 阴毛`);
+		r.push(`${He} 即将进入青春期，在 ${his} 上方有一小片 ${hairColorCn(slave.pubicHColor)} 阴毛`);
 		if (slave.dick > 0) {
 			r.push(`肉棒。`);
 		} else if (slave.vagina === -1) {
-			r.push(`smoothness.`);
+			r.push(`光滑。`);
 		} else {
 			r.push(`小穴。`);
 		}
-	} else if (slave.pubicHStyle === "in a strip") {
-		r.push(`${His} ${slave.pubicHColor}的阴毛被蜡除成${his}上方的一条窄带`);
+	} else if (slave.pubicHStyle ==="in a strip") {
+		r.push(`${His} ${hairColorCn(slave.pubicHColor)}的阴毛被蜡除成${his}上方的一条窄带`);
 		if (slave.dick > 0) {
 			r.push(`肉棒。`);
 		} else if (slave.vagina === -1) {
-			r.push(`smoothness.`);
+			r.push(`光滑。`);
 		} else {
 			r.push(`小穴。`);
 		}
 	} else if (slave.pubicHStyle === "neat") {
-		r.push(`${His} ${slave.pubicHColor}的阴毛被蜡除成${his}上方的一块整洁毛斑`);
+		r.push(`${His} ${hairColorCn(slave.pubicHColor)}的阴毛被蜡除成${his}上方的一块整洁毛斑`);
 		if (slave.dick > 0) {
 			r.push(`肉棒。`);
 		} else if (slave.vagina === -1) {
-			r.push(`smoothness.`);
+			r.push(`光滑。`);
 		} else {
 			r.push(`小穴。`);
 		}
-	} else if (slave.pubicHStyle === "前面浓密，后面修剪整齐") {
-		r.push(`${His} ${slave.pubicHColor} 的阴毛在 ${his} 上方自然生长成一丛`);
+	} else if (slave.pubicHStyle ==="bushy in the front and neat in the rear") {
+		r.push(`${His} ${hairColorCn(slave.pubicHColor)} 的阴毛在 ${his} 上方自然生长成一丛`);
 		if (slave.dick > 0) {
 			r.push(`肉棒。`);
 		} else if (slave.vagina === -1) {
-			r.push(`smoothness.`);
+			r.push(`光滑。`);
 		} else {
 			r.push(`小穴。`);
 		}
 	} else if (slave.pubicHStyle === "bushy") {
-		r.push(`${His} ${slave.pubicHColor} 的阴毛在 ${his} 上方自然生长成一丛`);
+		r.push(`${His} ${hairColorCn(slave.pubicHColor)} 的阴毛在 ${his} 上方自然生长成一丛`);
 		if (slave.dick > 0) {
 			r.push(`肉棒。`);
 		} else if (slave.vagina === -1) {
-			r.push(`smoothness.`);
+			r.push(`光滑。`);
 		} else {
 			r.push(`小穴。`);
 		}
-	} else if (slave.pubicHStyle === "very bushy") {
-		r.push(`${His} ${slave.pubicHColor} 的阴毛在 ${his} 上方形成浓密的一丛`);
+	} else if (slave.pubicHStyle ==="very bushy") {
+		r.push(`${His} ${hairColorCn(slave.pubicHColor)} 的阴毛在 ${his} 上方形成浓密的一丛`);
 		if (slave.dick > 0) {
 			r.push(`cock`);
 		} else if (slave.vagina === -1) {
-			r.push(`smoothness`);
+			r.push(`流畅度`);
 		} else {
 			r.push(`pussy`);
 		}

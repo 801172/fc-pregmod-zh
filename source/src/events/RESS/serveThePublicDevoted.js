@@ -30,7 +30,7 @@ App.Events.RESSServeThePublicDevoted = class RESSServeThePublicDevoted extends A
 		t.push(App.UI.DOM.slaveDescriptionDialog(eventSlave));
 		t.push(`是真正的公仆。今天早上，${he} 早起，做了 ${his} 的家务，并照顾了 ${himself}。`);
 		if (canWalk(eventSlave) || (canMove(eventSlave) && eventSlave.rules.mobility === "permissive")) {
-			t.push(`${He} heads out`);
+			t.push(`${He} 出去`);
 		} else {
 			t.push(`${He} 正被护送`);
 		}
@@ -56,13 +56,13 @@ App.Events.RESSServeThePublicDevoted = class RESSServeThePublicDevoted extends A
 		}
 		t.push(`显然，${he}迫不及待地想要`);
 		if (eventSlave.fetish === Fetish.SUBMISSIVE) {
-			t.push(`play the submissive.`);
+			t.push(`扮演顺从的一方。`);
 		} else if (eventSlave.fetish === "humiliation") {
-			t.push(`be publicly degraded.`);
+			t.push(`被公开羞辱。`);
 		} else if (eventSlave.fetish === "masochist") {
-			t.push(`be roughly handled.`);
+			t.push(`被粗暴对待。`);
 		} else if (eventSlave.fetish === "dom") {
-			t.push(`play the dom.`);
+			t.push(`扮演支配者。`);
 		} else if (eventSlave.fetish === "sadist") {
 			t.push(`找到一个心甘情愿的受虐者。`);
 		} else if (eventSlave.fetish === "pregnancy" && eventSlave.preg > eventSlave.pregData.normalBirth / 4) {
@@ -78,9 +78,9 @@ App.Events.RESSServeThePublicDevoted = class RESSServeThePublicDevoted extends A
 		} else if (eventSlave.attrXX > 65) {
 			t.push(`享受所有女人。`);
 		} else if (eventSlave.attrXY > 65) {
-			t.push(`enjoy all the men.`);
+			t.push(`享受所有男人。`);
 		} else {
-			t.push(`be a complete slut.`);
+			t.push(`彻底沦为荡妇。`);
 		}
 		t.push(`如果你选择 ${him}，你当然可以炫耀一下。`);
 
@@ -121,7 +121,7 @@ App.Events.RESSServeThePublicDevoted = class RESSServeThePublicDevoted extends A
 			if (V.PC.dick === 0) {
 				t.push(`strap-on`);
 			} else {
-				t.push(`rigid cock`);
+				t.push(`坚硬的阴茎`);
 			}
 			t.push(`这样${he}就能把其余的一切提供给公众。`);
 			if (V.PC.vagina !== -1 && V.PC.dick !== 0) {
@@ -135,7 +135,7 @@ App.Events.RESSServeThePublicDevoted = class RESSServeThePublicDevoted extends A
 			if (canDoVaginal(eventSlave)) {
 				t.push(`数小时内，市民们来来往往，大多数人选择与 ${his} 那湿润且可及的阴道发生性关系。你因这`);
 				if (V.PC.dick === 0) {
-					t.push(`titillating nature of`);
+					t.push(`令人兴奋的`);
 				} else {
 					t.push(`${his}的臀部在……期间格外丰满`);
 				}
@@ -162,7 +162,7 @@ App.Events.RESSServeThePublicDevoted = class RESSServeThePublicDevoted extends A
 					}
 					t.push(`belly`);
 				} else {
-					t.push(`even stomach`);
+					t.push(`甚至胃部`);
 				}
 				t.push(`上面布满了精液。`);
 			} else {
@@ -183,7 +183,7 @@ App.Events.RESSServeThePublicDevoted = class RESSServeThePublicDevoted extends A
 					}
 					t.push(`belly`);
 				} else {
-					t.push(`even stomach`);
+					t.push(`甚至胃部`);
 				}
 				t.push(`上面布满了精液。`);
 			}
@@ -286,13 +286,13 @@ App.Events.RESSServeThePublicDevoted = class RESSServeThePublicDevoted extends A
 			}
 			t.push(`时光飞逝，当你终于起身继续你的夜晚时，${he}甜美地感谢你倾听了${him}`);
 			if (eventSlave.belly >= 10000) {
-				t.push(`as you help ${his}`);
+				t.push(`当你帮助${his}`);
 				if (eventSlave.bellyPreg >= 3000) {
 					t.push(`pregnant`);
 				} else {
 					t.push(`heavy`);
 				}
-				t.push(`body off the couch`);
+				t.push(`从沙发上起身`);
 			}
 			t.push(t.pop() + ".");
 			t.push(`<span class="hotpink">${His}对你的忠诚增加了。</span>`);

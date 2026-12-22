@@ -132,19 +132,19 @@ App.EndWeek.penthouseReport = function() {
 				r.push(App.SlaveAssignment.recruitGirls(slave));
 				break;
 			case Job.CLINIC:
-				r.push(`is given preliminary treatment in ${V.clinicName} while ${his} bed is being prepared.`);
+				r.push(`在 ${V.clinicName} 接受初步治疗，同时准备 ${his} 的床铺。`);
 				break;
 			case Job.CELLBLOCK:
-				r.push(`is kept in holding until ${his} cell in ${fcs.cellblock.name} is ready.`);
+				r.push(`一直被关在候押区，直到 ${his} 位于 ${fcs.cellblock.name} 的牢房准备好。`);
 				break;
 			case Job.SCHOOL:
-				r.push(`现在加入正在进行的课程已经太晚，将被正式注册进入 ${V.schoolroomName} next week.`);
+				r.push(`现在加入正在进行的课程已经太晚，将被正式注册进入 ${V.schoolroomName} 下周。`);
 				break;
 			case Job.NURSE:
 			case Job.WARDEN:
 			case Job.TEACHER:
 			case Job.ATTENDANT:
-				r.push(`is settling into ${his} role and will properly head ${his} facility next week.`);
+				r.push(`正在适应 ${his} 的角色，并将于下周正式掌管 ${his} 设施。`);
 				break;
 			default:
 				removeJob(slave, slave.assignment);
@@ -152,37 +152,37 @@ App.EndWeek.penthouseReport = function() {
 		}
 
 		if (V.servantMilkers === 1 && slave.lactation > 0 && slave.assignment !== Job.MILKED) {
-			r.push(`${His} assignment`);
+			r.push(`${His} 任务`);
 			if (App.Data.misc.servantMilkersJobs.includes(slave.assignment)) {
-				r.push(`is not strenuous, so ${he}`);
+				r.push(`并不费力，所以${he}`);
 				if (slave.devotion > 20) {
 					if (slave.fetish === Fetish.BOOBS) {
 						r.push(`eagerly`);
 					}
 					r.push(`uses`);
 				} else if (slave.devotion >= -20) {
-					r.push(`is required to use`);
+					r.push(`需要使用`);
 				} else {
-					r.push(`is forced to use`);
+					r.push(`被迫使用`);
 				}
-				r.push(`the penthouse milkers frequently,`);
+				r.push(`经常使用顶层的挤奶机，`);
 				milkResults = App.SlaveAssignment.getMilked(slave, 0.5);
 			} else {
-				r.push(`keeps ${him} busy, but ${he}`);
+				r.push(`让${him}忙碌，但${he}`);
 				if (slave.devotion > 20) {
 					if (slave.fetish === Fetish.BOOBS) {
 						r.push(`eagerly`);
 					}
 					r.push(`uses`);
 				} else if (slave.devotion >= -20) {
-					r.push(`is required to use`);
+					r.push(`需要使用`);
 				} else {
-					r.push(`is forced to use`);
+					r.push(`被迫使用`);
 				}
-				r.push(`the penthouse milkers whenever ${he} can,`);
+				r.push(`只要 ${he} 能，就用顶层公寓的挤奶设备，`);
 				milkResults = App.SlaveAssignment.getMilked(slave, 0.25);
 			}
-			r.push(`and ${he} gives ${milkResults.milk} 升牛奶，本周售出所得为 <span class="yellowgreen">${cashFormat(milkResults.milkSale)}.</span>`);
+			r.push(`和 ${he}给予@${milkResults.milk} 升牛奶，本周售出所得为 <span class="yellowgreen">${cashFormat(milkResults.milkSale)} 喝。</span>`);
 		}
 		App.Events.addNode(el, r);
 
@@ -251,98 +251,98 @@ App.EndWeek.penthouseReport = function() {
 			slave.health.tired += 25;
 		}
 
-		r.push(`<span style="font-weight: bold">你的女班长</span>`, popup, ` notices that <span class='slave-name'>${slave.slaveName}</span>`);
+		r.push(`<span style="font-weight: bold">你的女班长</span>`, popup, ` 注意到 <span class='slave-name'>${slave.slaveName}</span>`);
 		switch (headGirlsTraining) {
 			case "health":
-				r.push(`is unwell.`);
+				r.push(`身体不适。`);
 				break;
 			case "obedience":
-				r.push(`is disobedient.`);
+				r.push(`不服从。`);
 				break;
 			case "paraphilia":
-				r.push(`has a paraphilia.`);
+				r.push(`有恋物癖。`);
 				break;
 			case "flaw":
 				r.push(`有一个令人不快的缺陷，值得修复。`);
 				break;
 			case "soften":
-				r.push(`has an unpleasant flaw that ${he} 可以尝试将其淡化成一个独特的怪癖。`);
+				r.push(`有一个令人不愉快的缺陷，${he} 可以尝试将其淡化成一个独特的怪癖。`);
 				break;
-			case "oral skill":
-				r.push(`isn't as orally skilled as ${he} 是。`);
+			case "speech":
+				r.push(`不如 ${he} 是。`);
 				break;
-			case "anal skill":
+			case "anus":
 				r.push(`在承受肛交方面不如 ${he} 是。`);
 				break;
-			case "fuck skill":
+			case "fuck":
 				r.push(`在阴道性交方面不如 ${he} 是。`);
 				break;
 			case "penetrative skill":
-				r.push(`isn't as skilled at penetration as ${he} 是。`);
+				r.push(`不如 ${he} 是。`);
 				break;
-			case "whore skill":
+			case "prostitution":
 				r.push(`在卖身赚钱这门精湛技艺方面不如 ${he} 是。`);
 				break;
-			case "entertain skill":
-				r.push(`isn't as skilled at entertainment as ${he} 是。`);
+			case "entertainment":
+				r.push(`不如 ${he} 是。`);
 		}
 
 		if (headGirlsTraining === "health") {
-			r.push(`${He} helps ${slave.slaveName} however ${he} can. The tender care has <span class="health inc">improved ${slave.slaveName}'s health.</span>`);
+			r.push(`${He}尽${he}所能帮助${slave.slaveName}。这份温柔的照料<span class="health inc">改善了${slave.slaveName}的健康。</span>`);
 			improveCondition(slave, 10);
 			slave.health.tired = Math.clamp(slave.health.tired - 10, 0, 1000);
 			slave.training = 0;
 		} else {
 			if (S.HeadGirl.career === "an arcology owner") {
-				r.push(`${He} was once an arcology owner ${himself}, making ${him} 作为女班长真是无人能及。`);
+				r.push(`${He} 曾经是一位弧形都市的业主 ${himself}, 使 ${him} 作为女班长真是无人能及。`);
 				effectiveness += 50;
 			} else if (App.Data.Careers.Leader.HG.includes(S.HeadGirl.career)) {
-				r.push(`${He} 习惯了在……中发号施令并被人服从 ${his} life before ${he} was a slave, experience ${he} can call on now.`);
+				r.push(`${He} 习惯了在……中发号施令并被人服从 ${his} 生命之前 ${he} 曾是奴隶，体验 ${he} 可以现在召唤。`);
 				effectiveness += 5;
 			} else if (S.HeadGirl.skill.headGirl >= Constant.MASTERED_XP) {
-				r.push(`${He} 习惯于发号施令并凭经验让人服从，使其 ${him} very effective.`);
+				r.push(`${He} 习惯于发号施令并凭经验让人服从，使其 ${him} 非常有效。`);
 				effectiveness += 5;
 			} else if (S.HeadGirl.skill.headGirl > 120) {
-				r.push(`${He} 懂得如何下达命令并留意潜在问题，使其 ${him} more effective.`);
+				r.push(`${He} 懂得如何下达命令并留意潜在问题，使其 ${him} 更有效。`);
 				effectiveness += 3;
 			} else if (S.HeadGirl.skill.headGirl > 60) {
-				r.push(`${He} 懂得如何以他人愿意听从的方式下达命令，使其 ${him} more effective.`);
+				r.push(`${He} 懂得如何以他人愿意听从的方式下达命令，使其 ${him} 更有效。`);
 				effectiveness += 2;
 			} else if (S.HeadGirl.skill.headGirl > 30) {
-				r.push(`${He} 基本掌握了如何下达命令的要领，使其 ${him} slightly more effective.`);
+				r.push(`${He} 基本掌握了如何下达命令的要领，使其 ${him} 稍微更有效。`);
 				effectiveness += 1;
 			}
 
 			if (S.HeadGirl.actualAge > 30) {
-				r.push(`${His} age and experience help ${him} as ${he} works with ${slave.slaveName}.`);
+				r.push(`${His}的年龄与经验在${he}与${slave.slaveName}共事时对${him}有所帮助。`);
 			} else if (S.HeadGirl.actualAge < 25 && V.AgePenalty > 0) {
-				r.push(`${His} youth and inexperience impede ${him} as ${he} works with ${slave.slaveName}.`);
+				r.push(`${His}的年轻与缺乏经验在${he}与${slave.slaveName}共事时对${him}形成阻碍。`);
 			}
 
 			if (S.HeadGirl.accent >= 3) {
-				r.push(`${He} does ${his} best to give orders in ${V.language}, 但不得不大量使用不体面的手势和喊叫，使其 ${him} much less effective.`);
+				r.push(`${He}做${his} best to give orders in ${V.language}, 但不得不大量使用不体面的手势和喊叫，使其 ${him} 效果差很多。`);
 			} else if (S.HeadGirl.accent === 2) {
-				r.push(`${His} heavy ${aNational(S.HeadGirl.nationality)} accent impedes ${his} clarity in ${V.language}, making ${him} somewhat less effective.`);
+				r.push(`${His}浓重的${aNational(S.HeadGirl.nationality)}口音影响了${his}在${V.language}中的清晰度，使${him}的效果有所降低。`);
 			}
 
 			if (headGirlsTraining === "obedience" || headGirlsTraining === "flaw" || headGirlsTraining === "soften") {
 				if (S.HeadGirl.intelligence + S.HeadGirl.intelligenceImplant > 50) {
 					if (slave.intelligence + slave.intelligenceImplant > 50) {
-						r.push(`${He} needs ${his} wits about ${him} to mold ${slave.slaveName}, who's quite intelligent ${himself2}.`);
+						r.push(`${He}需要${his}让${him}保持头脑清醒，才能塑造${slave.slaveName}，而${slave.slaveName}相当聪明${himself2}。`);
 					} else if (slave.intelligence + slave.intelligenceImplant >= -50) {
-						r.push(`${His} intelligence helps ${him} mold ${slave.slaveName}.`);
+						r.push(`${His}的智力帮助${him}塑造${slave.slaveName}。`);
 					} else {
-						r.push(`Molding ${slave.slaveName} 非常简单，尤其是对于一位聪明的女学生会主席来说，就像 ${him}.`);
+						r.push(`塑造@${slave.slaveName} 非常简单，尤其是对于一位聪明的女学生会主席来说，就像 ${him}.`);
 					}
 				}
 			} else {
 				if (S.HeadGirl.intelligence + S.HeadGirl.intelligenceImplant > 50) {
 					if (slave.intelligence + slave.intelligenceImplant > 50) {
-						r.push(`Both slaves are quite intelligent, making ${his} job much easier.`);
+						r.push(`两名奴隶都相当聪明，这让${his}的工作轻松了许多。`);
 					} else if (slave.intelligence + slave.intelligenceImplant >= -50) {
-						r.push(`${He}'s quite intelligent and can teach ${slave.slaveName} well.`);
+						r.push(`${He}相当聪明，能很好地教导${slave.slaveName}。`);
 					} else {
-						r.push(`${He} needs all ${his} 需要相当高的智力才能让这个白痴明白过来 ${he} has to teach.`);
+						r.push(`${He} 需要所有@${his} 需要相当高的智力才能让这个白痴明白过来 ${he} 必须进行教学。`);
 					}
 				}
 			}
@@ -354,80 +354,80 @@ App.EndWeek.penthouseReport = function() {
 
 			if (V.HGSeverity > 0) {
 				sexAmount += 10;
-				r.push(`Your directives encourage ${him} 强奸任何稍有差池的奴隶，这项任务 ${he} approaches`);
+				r.push(`你的指令鼓励@${him} 强奸任何稍有差池的奴隶，这项任务 ${he} 的方法`);
 				if (S.HeadGirl.sexualFlaw === SexualFlaw.ABUSIVE) {
-					r.push(`eagerly, since ${he} prefers to take ${his} pleasure without consent.`);
+					r.push(`急切地，因为${he}更愿意不经同意就获取${his}的快感。`);
 					sexAmount += 5;
 				} else if (S.HeadGirl.fetish === Fetish.SADIST) {
-					r.push(`with sadistic enthusiasm.`);
+					r.push(`带着残忍的热忱。`);
 					sexAmount += 5;
 				} else if (S.HeadGirl.fetish === Fetish.DOM) {
-					r.push(`with confidence.`);
+					r.push(`带着自信。`);
 					sexAmount += 5;
 				} else if (isHorny(S.HeadGirl)) {
-					r.push(`as a convenient way to`);
+					r.push(`作为一种便捷的方式`);
 					if (S.HeadGirl.balls > 0) {
-						r.push(`drain ${his} 始终被过度灌满的睾丸，注入一连串痉挛着的孔洞中。`);
+						r.push(`排水 ${his} 始终被过度灌满的睾丸，注入一连串痉挛着的孔洞中。`);
 					} else {
-						r.push(`sate ${his} excess sexual appetite.`);
+						r.push(`满足${his}过剩的性欲。`);
 					}
 					sexAmount += 5;
 				} else {
 					r.push(`dutifully.`);
 				}
 				if (slave.vagina === 0) {
-					r.push(`在 ${slave.slaveName}'s case, ${he}'s careful to limit ${his2} 对不肯接受这些的事物施以性虐待 ${girl2}'s virginity. The slave`);
+					r.push(`在 ${slave.slaveName}'s case, ${he}'s careful to limit ${his2} 对不肯接受这些的事物施以性虐待 ${girl2}的处女膜。奴隶`);
 				} else if (slave.anus === 0) {
-					r.push(`${He}'小心地以不会……的方式骚扰${slave.slaveName}'t involve penetrating ${his2} virgin ass. The slave`);
+					r.push(`${He}'小心地以不会……的方式骚扰${slave.slaveName}'t involve penetrating ${his2}处女的屁股。奴隶`);
 				} else {
 					r.push(`${slave.slaveName}`);
 				}
 				if (slave.devotion > 50) {
-					r.push(`accepts the abuse, believing ${he2} deserves to be raped.`);
+					r.push(`接受这种虐待，认为${he2}活该被强奸。`);
 				} else if (slave.devotion >= -20) {
 					r.push(`is <span class="gold">frightened</span> by the unceasing abuse.`);
 					slave.trust -= 1;
 				} else {
-					r.push(`<span class="mediumorchid">hates</span> and <span class="gold">fears</span> the constant abuse.`);
+					r.push(`<span class="mediumorchid">憎恨</span>，而<span class="gold">害怕</span>持续不断的虐待。`);
 					slave.trust -= 1;
 					slave.devotion -= 1;
 				}
-				r.push(`${S.HeadGirl.slaveName} makes sure ${his} victim hates it, every time, and ${slave.slaveName} can't help but do ${his2} 最好极力避免这种待遇。`);
+				r.push(`${S.HeadGirl.slaveName}确保 ${his} victim hates it, every time, and ${slave.slaveName}不得不做${his2} 最好极力避免这种待遇。`);
 			} else if (V.HGSeverity === 0) {
 				sexAmount += 5;
-				r.push(`You allow ${him} to use ${his} own judgment when punishing failures,`);
+				r.push(`你允许${him}在惩罚犯错者时运用${his}自己的判断，`);
 				if (S.HeadGirl.sexualFlaw === SexualFlaw.ABUSIVE) {
-					r.push(`and ${he} 通常会决定支持强迫行为不端的奴隶去接受 ${him} 高潮。`);
+					r.push(`和 ${he} 通常会决定支持强迫行为不端的奴隶去接受 ${him} 高潮。`);
 					sexAmount += 5;
 				} else if (S.HeadGirl.fetish === Fetish.SADIST) {
-					r.push(`permission the sadist uses for ${his} own gratification.`);
+					r.push(`这份许可被这位施虐者用来满足${his}自己的快感。`);
 					sexAmount += 5;
 				} else if (S.HeadGirl.fetish === Fetish.DOM) {
-					r.push(`which the dominant ${girl} uses confidently.`);
+					r.push(`而${girl}这位支配者自信地加以利用。`);
 					sexAmount += 5;
 				} else if (isHorny(S.HeadGirl)) {
-					r.push(`which ${he} uses to`);
+					r.push(`这是${he}用来`);
 					if (S.HeadGirl.balls > 0) {
-						r.push(`force ${his} subordinates to keep ${his} balls drained.`);
+						r.push(`强迫${his}下属让${his}的睾丸保持排空。`);
 					} else {
-						r.push(`extract the constant sexual favors ${his} libido demands.`);
+						r.push(`不断榨取${his}性欲所要求的性服务。`);
 					}
 					sexAmount += 5;
 				} else {
-					r.push(`and ${he} does ${his} best to be fair.`);
+					r.push(`并且${he}尽${his}所能保持公正。`);
 				}
 				r.push(`${slave.slaveName}`);
 				if (slave.devotion > 50) {
-					r.push(`is <span class="mediumaquamarine">grateful</span> that ${he2} is punished justly when ${he2} makes mistakes.`);
+					r.push(`<span class="mediumaquamarine">很感激</span>，因为当${he2}犯错时，${he2}会受到公正的惩罚。`);
 					slave.trust += 1;
 				} else if (slave.devotion >= -20) {
-					r.push(`does ${his2} 最好尽快学会，以免受罚。`);
+					r.push(`做${his2} 最好尽快学会，以免受罚。`);
 				} else {
-					r.push(`is <span class="gold">scared</span> by ${his2} inability to get away with the smallest disobedience.`);
+					r.push(`<span class="gold">因${his2}连最微小的违抗都无法得逞而<span class="gold">害怕</span>。`);
 					slave.trust -= 1;
 				}
 			} else {
-				r.push(`You require ${him} to use respect when punishing; ${he} does ${his} best to motivate, but is unable to use real fear as a tool. ${slave.slaveName} understands this, and <span class="mediumaquamarine">trusts</span> that if ${he2} 失败的话，后果也不会太糟糕。`);
+				r.push(`需要${him}使用尊重来惩罚；${he}做${his}最好通过激励，但无法使用真实的恐惧作为工具。${slave.slaveName} 理解这一点，并 <span class="mediumaquamarine">信任</span> 如果 ${he2} 失败的话，后果也不会太糟糕。`);
 				slave.trust += 1;
 				if (isHorny(slave) && (slave.devotion >= 20 || slave.relationshipTarget === S.HeadGirl.ID)) { // slave consenting to sex
 					sexAmount += 5;
@@ -438,37 +438,37 @@ App.EndWeek.penthouseReport = function() {
 				slave.training = 0;
 				effectiveness -= (slave.intelligence + slave.intelligenceImplant) / 3;
 				if (effectiveness <= 0) {
-					r.push(`${slave.slaveName} is smart enough to complicate things; ${he2} manages to outwit ${him} 本周，且毫无进展。`);
+					r.push(`${slave.slaveName} 足够聪明以至于让事情复杂化； ${he2} 设法智取 ${him} 本周，且毫无进展。`);
 				} else {
 					slave.devotion += Math.ceil(effectiveness / 4);
 					if (slave.devotion < -50) {
-						r.push(`${He} helps watch and restrain the rebellious ${slave.slaveName}, helping wear ${him2} down, <span class="gold">breaking ${slave.slaveName}'s rebelliousness.</span>`);
+						r.push(`${He}协助看管并约束叛逆的${slave.slaveName}，帮助消磨${him2}的意志，<span class="gold">打破${slave.slaveName}的叛逆。</span>`);
 					} else if (slave.devotion < -20) {
-						r.push(`${He} keeps ${slave.slaveName} constantly aware of ${his2} slavery, <span class="gold">breaking ${slave.slaveName}'s resistance.</span>`);
+						r.push(`${He}让${slave.slaveName}时刻意识到${his2}的奴役处境，<span class="gold">瓦解${slave.slaveName}的抵抗。</span>`);
 					} else {
-						r.push(`${He} 充当另一双监视的眼睛 ${slave.slaveName} and metes out punishments, <span class="gold">improving ${slave.slaveName}'s servitude.</span>`);
+						r.push(`${He} 充当另一双监视的眼睛 ${slave.slaveName} 并施以惩罚，<span class="gold">改善 ${slave.slaveName}'s servitude.</span>`);
 					}
 				}
 				SimpleSexAct.Slaves(slave, S.HeadGirl, jsRandom(sexAmount - 2, sexAmount + 2));
 			} else if (headGirlsTraining === "paraphilia") {
 				effectiveness -= (slave.intelligence + slave.intelligenceImplant) / 3;
 				slave.training += effectiveness;
-				r.push(`${S.HeadGirl.slaveName} does ${his} best to get ${slave.slaveName} past it with punishments and rewards,`);
+				r.push(`${S.HeadGirl.slaveName}尽${his}所能，用惩罚和奖励帮${slave.slaveName}克服这一点，`);
 				if (slave.training > 100) {
-					r.push(`and <span class="green">resolves ${slave.slaveName}'s paraphilia.</span>`);
+					r.push(`和 <span class="green">解决${slave.slaveName}'s paraphilia.</span>`);
 					slave.training = 0;
 					slave.sexualFlaw = SexualFlaw.NONE;
 				} else {
-					r.push(`and makes partial progress.`);
+					r.push(`并取得了一定进展。`);
 				}
 				// TODO: paraphilia specific sex acts
 				SimpleSexAct.Slaves(slave, S.HeadGirl, jsRandom(sexAmount - 2, sexAmount + 2));
 			} else if (headGirlsTraining === "flaw") {
 				effectiveness -= (slave.intelligence + slave.intelligenceImplant) / 3;
 				slave.training += effectiveness;
-				r.push(`${S.HeadGirl.slaveName} punishes ${slave.slaveName} whenever ${he} catches ${him2} indulging in ${his2} bad habits,`);
+				r.push(`每当${he}发现${him2}沉溺于${his2}的坏习惯时，${S.HeadGirl.slaveName}就会惩罚${slave.slaveName}，`);
 				if (slave.training > 100) {
-					r.push(`and <span class="green">fixes ${slave.slaveName}'s flaw.</span>`);
+					r.push(`和 <span class="green">修复 ${slave.slaveName}'s flaw.</span>`);
 					slave.training = 0;
 					if (slave.behavioralFlaw !== BehavioralFlaw.NONE) {
 						slave.behavioralFlaw = BehavioralFlaw.NONE;
@@ -476,24 +476,24 @@ App.EndWeek.penthouseReport = function() {
 						slave.sexualFlaw = SexualFlaw.NONE;
 					}
 				} else {
-					r.push(`and makes partial progress.`);
+					r.push(`并取得了一定进展。`);
 				}
 				// TODO: flaw specific sex acts
 				SimpleSexAct.Slaves(slave, S.HeadGirl, jsRandom(sexAmount - 2, sexAmount + 2));
 			} else if (headGirlsTraining === "soften") {
 				effectiveness -= (slave.intelligence + slave.intelligenceImplant) / 3;
 				slave.training += effectiveness;
-				r.push(`${He} punishes ${slave.slaveName} whenever ${he} sees ${him2} breaking the rules yet does ${his} 最好保留让奴隶与众不同的特质,`);
+				r.push(`${He}惩罚${slave.slaveName}每当@${he}看到 ${him2} 正在打破规则却尚未 ${his} 最好保留让奴隶与众不同的特质,`);
 				if (slave.training > 150) {
 					slave.training = 0;
-					r.push(`and successfully <span class="green">softens ${slave.slaveName}'s flaw.</span>`);
+					r.push(`和成功<span class="green">软化${slave.slaveName}'s flaw.</span>`);
 					if (slave.behavioralFlaw !== BehavioralFlaw.NONE) {
 						SoftenBehavioralFlaw(slave);
 					} else if (slave.sexualFlaw !== SexualFlaw.NONE) {
 						SoftenSexualFlaw(slave);
 					}
 				} else {
-					r.push(`and makes partial progress.`);
+					r.push(`并取得了一定进展。`);
 				}
 				// TODO: flaw specific sex acts
 				SimpleSexAct.Slaves(slave, S.HeadGirl, jsRandom(sexAmount - 2, sexAmount + 2));
@@ -501,7 +501,7 @@ App.EndWeek.penthouseReport = function() {
 				slave.training = 0;
 				let skillIncrease = Math.ceil(effectiveness / 5);
 				if (S.HeadGirl.fetish === Fetish.CUMSLUT && S.HeadGirl.fetishStrength > 60) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} 如何吸吮阴茎、阴户和肛门。 ${His} 对口交的热情是有感染力的。 ${slave.slaveName}'s <span class="green">oral skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何吸吮阴茎、阴户和肛门。 ${His} 对口交的热情是有感染力的。 ${slave.slaveName}'s <span class="green">口头技巧有了提高.</span>`);
 					skillIncrease += random(1, 6);
 					if (slave.balls > 0) {
 						if (slave.dick > 0 && slave.chastityPenis > 0) {
@@ -514,13 +514,13 @@ App.EndWeek.penthouseReport = function() {
 						seX(S.HeadGirl, 'penetrative', slave, 'oral', Math.trunc(sexAmount / 2));
 					}
 				} else if (S.HeadGirl.dick > 0 && canPenetrate(S.HeadGirl)) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to suck cocks, cunts, and assholes. Your Head Girl uses ${his} 阴茎作为有效的教学工具。 ${slave.slaveName}'s <span class="green">oral skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何吸吮阴茎、阴道和肛门。你的首席女孩使用 ${his} 阴茎作为有效的教学工具。 ${slave.slaveName}'s <span class="green">口头技巧有了提高.</span>`);
 					skillIncrease += random(1, 6);
 				} else if (S.HeadGirl.clit > 2 && S.HeadGirl.chastityVagina === 0) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to suck cocks, cunts, and assholes. Your Head Girl uses ${his} 假阳具大小的阴蒂作为有效的教学工具。 ${slave.slaveName}'s <span class="green">oral skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何吸吮阴茎、阴道和肛门。你的首席女孩使用 ${his} 假阳具大小的阴蒂作为有效的教学工具。 ${slave.slaveName}'s <span class="green">口头技巧有了提高.</span>`);
 					skillIncrease += random(1, 6);
 				} else {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} 如何吸吮阴茎、阴户和肛门。 ${slave.slaveName}'s <span class="green">oral skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何吸吮阴茎、阴户和肛门。 ${slave.slaveName}'s <span class="green">口头技巧有了提高.</span>`);
 				}
 				SimpleSexAct.Service(slave, S.HeadGirl, jsRandom(sexAmount, sexAmount + 4));
 				const maxIncrease = S.HeadGirl.skill.oral - slave.skill.oral;
@@ -529,7 +529,7 @@ App.EndWeek.penthouseReport = function() {
 				slave.training = 0;
 				let skillIncrease = Math.ceil(effectiveness / 5);
 				if (S.HeadGirl.fetish === Fetish.BUTTSLUT && S.HeadGirl.fetishStrength > 60) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to take it up the ass. Your Head Girl'对后门性爱的热情很有感染力。${slave.slaveName}'s <span class="green">anal skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何接受肛交。你的首席女孩对后门性爱的热情很有感染力。${slave.slaveName}'s <span class="green">肛交技巧有了提高.</span>`);
 					skillIncrease += random(1, 6);
 					if (canPenetrateAny(slave) && canDoAnal(S.HeadGirl)) {
 						seX(S.HeadGirl, 'anal', slave, 'penetrative', Math.trunc(sexAmount / 2));
@@ -538,14 +538,14 @@ App.EndWeek.penthouseReport = function() {
 						}
 					}
 				} else if (S.HeadGirl.dick > 0 && canPenetrate(S.HeadGirl)) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to take a dick up the butt. Your Head Girl uses ${his} 阴茎作为有效的教学工具。 ${slave.slaveName}'s <span class="green">anal skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何接受肛交。你的首席女孩使用 ${his} 阴茎作为有效的教学工具。 ${slave.slaveName}'s <span class="green">肛交技巧有了提高.</span>`);
 					tryKnockMeUp(slave, sexAmount, 1, S.HeadGirl);
 					skillIncrease += random(1, 6);
 				} else if (S.HeadGirl.clit > 2 && S.HeadGirl.chastityVagina === 0) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to take a phallus up the butt. Your Head Girl uses ${his} 假阳具大小的阴蒂作为有效的教学工具。 ${slave.slaveName}'s <span class="green">anal skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何接受阴茎插入肛门。你的首席女孩使用 ${his} 假阳具大小的阴蒂作为有效的教学工具。 ${slave.slaveName}'s <span class="green">肛交技巧有了提高.</span>`);
 					skillIncrease += random(1, 6);
 				} else {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} 如何让阴茎插入后庭。 ${slave.slaveName}'s <span class="green">anal skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何让阴茎插入后庭。 ${slave.slaveName}'s <span class="green">肛交技巧有了提高.</span>`);
 				}
 				seX(S.HeadGirl, 'penetrative', slave, 'anal', jsRandom(sexAmount, sexAmount + 4));
 				const maxIncrease = S.HeadGirl.skill.anal - slave.skill.anal;
@@ -554,7 +554,7 @@ App.EndWeek.penthouseReport = function() {
 				slave.training = 0;
 				let skillIncrease = Math.ceil(effectiveness / 5);
 				if (isHorny(S.HeadGirl)) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to take a dick. Your Head Girl's enthusiasm for sex is infectious. ${slave.slaveName}'s <span class="green">基础性技巧有所提升。</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName}如何接受插入。你的头女孩对性的热情具有感染力。${slave.slaveName}'s <span class="green">基础性技巧有所提升。</span>`);
 					skillIncrease += random(1, 6);
 					if (canPenetrateAny(slave) && canDoVaginal(S.HeadGirl)) {
 						seX(S.HeadGirl, 'vaginal', slave, 'penetrative', Math.trunc(sexAmount / 2));
@@ -563,14 +563,14 @@ App.EndWeek.penthouseReport = function() {
 						}
 					}
 				} else if (S.HeadGirl.dick > 0 && canPenetrate(S.HeadGirl)) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to take a dick. Your Head Girl uses ${his} 阴茎作为有效的教学工具。 ${slave.slaveName}'s <span class="green">基础性技巧有所提升。</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName}如何接受插入。你的头女孩使用${his} 阴茎作为有效的教学工具。 ${slave.slaveName}'s <span class="green">基础性技巧有所提升。</span>`);
 					tryKnockMeUp(slave, sexAmount, 0, S.HeadGirl);
 					skillIncrease += random(1, 6);
 				} else if (S.HeadGirl.clit >= 3) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to take a phallus. Your Head Girl uses ${his} 假阳具大小的阴蒂作为有效的教学工具。 ${slave.slaveName}'s <span class="green">基础性技巧有所提升。</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName}如何接受阴茎。你的头女孩使用${his} 假阳具大小的阴蒂作为有效的教学工具。 ${slave.slaveName}'s <span class="green">基础性技巧有所提升。</span>`);
 					skillIncrease += random(1, 6);
 				} else {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} 如何承受阴茎。 ${slave.slaveName}'s <span class="green">基础性技巧有所提升。</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何承受阴茎。 ${slave.slaveName}'s <span class="green">基础性技巧有所提升。</span>`);
 				}
 				seX(S.HeadGirl, 'penetrative', slave, 'vaginal', jsRandom(sexAmount, sexAmount + 4));
 				const maxIncrease = S.HeadGirl.skill.vaginal - slave.skill.vaginal;
@@ -579,44 +579,44 @@ App.EndWeek.penthouseReport = function() {
 				slave.training = 0;
 				let skillIncrease = Math.ceil(effectiveness / 5);
 				if (isHorny(S.HeadGirl)) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to properly fuck a ${girl}. 你的女班长'对性的热情很有感染力。${slave.slaveName}'s <span class="green">penetrative skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName}如何正确地插入一个${girl}. 你的女班长'对性的热情很有感染力。${slave.slaveName}'s <span class="green">插入技巧有所提高。</span>`);
 					skillIncrease += random(1, 6);
 					SimpleSexAct.Slaves(S.HeadGirl, slave, jsRandom(sexAmount + 2, sexAmount + 6));
 				} else if (S.HeadGirl.vagina > 0 && canDoVaginal(S.HeadGirl) && S.HeadGirl.fetish === "pregnancy" && S.HeadGirl.fetishStrength > 60) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to properly fuck a ${girl}. 你的女仆长使用 ${his} 小穴作为一种有效的教学工具。 ${slave.slaveName}'s <span class="green">penetrative skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName}如何正确地插入一个${girl}. 你的女仆长使用 ${his} 小穴作为一种有效的教学工具。 ${slave.slaveName}'s <span class="green">插入技巧有所提高。</span>`);
 					skillIncrease += random(1, 6);
 					seX(S.HeadGirl, 'vaginal', slave, 'penetrative', sexAmount + 4);
 					if (canPenetrate(slave)) {
 						tryKnockMeUp(S.HeadGirl, sexAmount + 10, 0, slave);
 					}
 				} else if (S.HeadGirl.anus > 0 && canDoAnal(S.HeadGirl) && S.HeadGirl.fetish === Fetish.BUTTSLUT && S.HeadGirl.fetishStrength > 60) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to properly fuck a ${girl}. 你的女仆长使用 ${his} 后穴作为一种有效的教学工具。 ${slave.slaveName}'s <span class="green">penetrative skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName}如何正确地插入一个${girl}. 你的女仆长使用 ${his} 后穴作为一种有效的教学工具。 ${slave.slaveName}'s <span class="green">插入技巧有所提高。</span>`);
 					skillIncrease += random(1, 6);
 					seX(S.HeadGirl, 'anal', slave, 'penetrative', sexAmount + 4);
 					if (canPenetrate(slave)) {
 						tryKnockMeUp(S.HeadGirl, sexAmount + 10, 1, slave);
 					}
 				} else {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to properly fuck a ${girl}. ${slave.slaveName}'s <span class="green">penetrative skills have improved.</span>`);
+					r.push(`闲暇时，${he}教${slave.slaveName}如何正确地操${girl}。${slave.slaveName}的<span class="green">插入技巧有所提高。</span>`);
 					SimpleSexAct.Slaves(S.HeadGirl, slave, jsRandom(sexAmount, sexAmount + 4));
 				}
 				const maxIncrease = S.HeadGirl.skill.penetrative - slave.skill.penetrative;
 				slaveSkillIncrease('penetrative', slave, Math.min(skillIncrease, maxIncrease));
 			} else if (headGirlsTraining === "whore skill") {
 				slave.training = 0;
-				r.push(`In spare moments ${he} teaches ${slave.slaveName} how to prostitute ${himself2}. ${slave.slaveName}'s <span class="green">whoring skills have improved.</span>`);
+				r.push(`闲暇时，${he}教${slave.slaveName}如何让${himself2}卖淫。${slave.slaveName}的<span class="green">卖淫技巧有所提高。</span>`);
 				let skillIncrease = Math.ceil(effectiveness / 5);
 				const maxIncrease = S.HeadGirl.skill.whoring - slave.skill.whoring;
 				slaveSkillIncrease('whoring', slave, Math.min(skillIncrease, maxIncrease));
 				SimpleSexAct.Slaves(slave, S.HeadGirl, jsRandom(sexAmount - 2, sexAmount + 2));
-			} else if (headGirlsTraining === "entertain skill") {
+			} else if (headGirlsTraining === "entertainment skill") {
 				slave.training = 0;
 				let skillIncrease = Math.ceil(effectiveness / 5);
 				if (S.HeadGirl.fetish === Fetish.HUMILIATION && S.HeadGirl.fetishStrength > 60) {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} how to entertain. Your Head Girl'对公开露出的热情很有感染力。${slave.slaveName}'s <span class="green">entertainment skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName}如何取悦。你的首席女孩对公开露骨的热情很有感染力。${slave.slaveName}'s <span class="green">娱乐技能已经提高了。</span>`);
 					skillIncrease += random(1, 6);
 				} else {
-					r.push(`In spare moments ${he} teaches ${slave.slaveName} 如何娱乐。 ${slave.slaveName}'s <span class="green">entertainment skills have improved.</span>`);
+					r.push(`在空闲时间 ${he} 教 ${slave.slaveName} 如何娱乐。 ${slave.slaveName}'s <span class="green">娱乐技能已经提高了。</span>`);
 				}
 				const maxIncrease = S.HeadGirl.skill.entertainment - slave.skill.entertainment;
 				slaveSkillIncrease('entertainment', slave, Math.min(skillIncrease, maxIncrease));
@@ -631,7 +631,7 @@ App.EndWeek.penthouseReport = function() {
 				if (slave.attrXY <= 40) {
 					r.push(`<span class="red">disgusted by men</span>`);
 				} else if (slave.attrXY <= 60) {
-					r.push(`indifferent to men`);
+					r.push(`对男性漠不关心`);
 				} else if (slave.attrXY <= 80) {
 					r.push(`<span class="green">attracted to men</span>`);
 				} else {
@@ -641,7 +641,7 @@ App.EndWeek.penthouseReport = function() {
 				if (slave.attrXX <= 40) {
 					r.push(`<span class="red">disgusted by women.</span>`);
 				} else if (slave.attrXX <= 60) {
-					r.push(`indifferent to women.`);
+					r.push(`对女性漠不关心。`);
 				} else if (slave.attrXX <= 80) {
 					r.push(`<span class="green">attracted to women.</span>`);
 				} else {
@@ -685,9 +685,9 @@ App.EndWeek.penthouseReport = function() {
 					slave.piercing.ear.weight = 0;
 				} else {
 					if (FutureSocieties.isActive('FSDegradationist')) {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要适应奴隶生活${girl2}, so ${he} has the slave's ears pierced. This will be a constant reminder that ${he2} 在这里只是一个性对象。`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要适应奴隶生活${girl2}, so ${he}给奴隶穿了耳洞。这将是一个持续的提醒，${he2} 在这里只是一个性对象。`);
 					} else {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he} has the slave's ears pierced. A little feminine touch can make a big difference.`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he}给奴隶穿了耳洞。一点女性化的触感可以带来巨大的不同。`);
 					}
 					cashX(forceNeg(V.modCost), "slaveMod", slave);
 					return;
@@ -704,9 +704,9 @@ App.EndWeek.penthouseReport = function() {
 					slave.piercing.nose.weight = 0;
 				} else {
 					if (FutureSocieties.isActive('FSDegradationist')) {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要适应奴隶生活${girl2}, so ${he} gives the slave nasal studs and a large septum ring. It should push ${slave.slaveName} to see ${himself2} 作为供他人使用的性工具。`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要适应奴隶生活${girl2}, so ${he}给奴隶做了鼻钉和一个大鼻中隔环。这应该会促使${slave.slaveName}看到${himself2} 作为供他人使用的性工具。`);
 					} else {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he} gives the slave a cute little nose piercing. It should help ${slave.slaveName} see ${himself2} as a bit more feminine.`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he}给奴隶做了可爱的小鼻环。这应该会帮助${slave.slaveName}看到${himself2}看起来更女性化一些。`);
 					}
 					cashX(forceNeg(V.modCost), "slaveMod", slave);
 					return;
@@ -723,9 +723,9 @@ App.EndWeek.penthouseReport = function() {
 					slave.piercing.eyebrow.weight = 0;
 				} else {
 					if (FutureSocieties.isActive('FSDegradationist')) {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要适应奴隶生活${girl2}, so ${he} gives the slave multiple eyebrow piercings. A slutty touch for a slave${girl2} should help ${him2} 会让人更渴望肉棒。`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要适应奴隶生活${girl2}, so ${he}给奴隶做了多处眉毛穿孔。一种让奴隶显得很下贱的装饰${girl2}应该有所帮助 ${him2} 会让人更渴望肉棒。`);
 					} else {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he} gives the slave a cute little eyebrow piercing. A slutty touch for a slave${girl2} should help ${him2} 会让人更渴望肉棒。`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he}给奴隶做了个可爱的小眉毛穿孔。一种让奴隶显得很下贱的装饰${girl2}应该有所帮助 ${him2} 会让人更渴望肉棒。`);
 					}
 					cashX(forceNeg(V.modCost), "slaveMod", slave);
 					return;
@@ -742,9 +742,9 @@ App.EndWeek.penthouseReport = function() {
 					slave.piercing.lips.weight = 0;
 				} else {
 					if (FutureSocieties.isActive('FSDegradationist')) {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要适应奴隶生活${girl2}, so ${he} has the slave'的下唇被穿孔了。${His2}的嘴巴现在是为了取悦阴茎而存在的，所以它'll help ${him2} if it looks like it.`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要适应奴隶生活${girl2}, so ${he}的下唇被穿孔了。${His2}的嘴巴现在是为了取悦阴茎而存在的，所以它'll help ${him2}如果看起来像那样的话。`);
 					} else {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he} has the slave'的下唇被穿孔了。${His2}的嘴巴现在是为了取悦阴茎而存在的，所以它'll help ${him2} if it looks like it.`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he}的下唇被穿孔了。${His2}的嘴巴现在是为了取悦阴茎而存在的，所以它'll help ${him2}如果看起来像那样的话。`);
 					}
 					cashX(forceNeg(V.modCost), "slaveMod", slave);
 					return;
@@ -761,9 +761,9 @@ App.EndWeek.penthouseReport = function() {
 					slave.piercing.navel.weight = 0;
 				} else {
 					if (FutureSocieties.isActive('FSDegradationist')) {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he} has the slave's navel pierced with a big ring. Whatever ${he2} thinks in ${his2} mind, ${S.HeadGirl.slaveName} makes clear to ${him2} that ${his2} body belongs to you.`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he}用一个大环给奴隶的肚脐穿孔。无论怎样 ${he2} thinks in ${his2} 精神， ${S.HeadGirl.slaveName} 明确告知 ${him2}来说， ${his2}身体属于你。`);
 					} else {
-						r.push(`${S.HeadGirl.slaveName} knows that ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he} has the slave's navel pierced. The prettier ${his2} lower half looks, the less reluctant ${he2} 应该会喜欢被从后面干。`);
+						r.push(`${S.HeadGirl.slaveName}知道 ${slave.slaveName} 需要帮助适应奴隶生活${girl2}, so ${he} 的奴隶的肚脐被穿孔了。更漂亮 ${his2}下半身看起来越少，越不情愿${he2} 应该会喜欢被从后面干。`);
 					}
 					cashX(forceNeg(V.modCost), "slaveMod", slave);
 					return;
@@ -771,9 +771,9 @@ App.EndWeek.penthouseReport = function() {
 			}
 			if (piercingForbidden) {
 				if (FutureSocieties.isActive('FSDegradationist')) {
-					r.push(`${S.HeadGirl.slaveName} thinks some piercings might push ${slave.slaveName} 以适应奴隶的生活${girl2}, but ${he} 也知道你对这个奴隶施加了禁止此事的规则。`);
+					r.push(`${S.HeadGirl.slaveName} thinks some piercings might push ${slave.slaveName} 以适应奴隶的生活${girl2}, 但 ${he} 也知道你对这个奴隶施加了禁止此事的规则。`);
 				} else {
-					r.push(`${S.HeadGirl.slaveName} thinks some cute piercings might help ${slave.slaveName} adjust to life as a slave${girl2}, but ${he} 也知道你对这个奴隶施加了禁止此事的规则。`);
+					r.push(`${S.HeadGirl.slaveName} thinks some cute piercings might help ${slave.slaveName}适应奴隶的生活${girl2}, 但 ${he} 也知道你对这个奴隶施加了禁止此事的规则。`);
 				}
 			}
 		}
@@ -839,17 +839,17 @@ App.EndWeek.penthouseReport = function() {
 
 					if (V.headGirlTrainsSkills) {
 						if (slave.skill.oral < S.HeadGirl.skill.oral) {
-							HGPossibleSlaves[5].push({ID: slave.ID, training: "oral skill"});
+							HGPossibleSlaves[5].push({ID: slave.ID, training: "口头技能"});
 						} else if (slave.skill.vaginal < S.HeadGirl.skill.vaginal && slave.vagina > 0 && canDoVaginal(slave)) {
-							HGPossibleSlaves[5].push({ID: slave.ID, training: "fuck skill"});
+							HGPossibleSlaves[5].push({ID: slave.ID, training: "fuck技能"});
 						} else if (slave.skill.penetrative < S.HeadGirl.skill.penetrative && penetrativeSocialUse(slave) >= 40) {
-							HGPossibleSlaves[5].push({ID: slave.ID, training: "penetrative skill"});
+							HGPossibleSlaves[5].push({ID: slave.ID, training: "插入技能"});
 						} else if (slave.skill.anal < S.HeadGirl.skill.anal && slave.anus > 0 && canDoAnal(slave)) {
-							HGPossibleSlaves[5].push({ID: slave.ID, training: "anal skill"});
+							HGPossibleSlaves[5].push({ID: slave.ID, training: "肛门技能"});
 						} else if (slave.skill.whoring < S.HeadGirl.skill.whoring) {
-							HGPossibleSlaves[5].push({ID: slave.ID, training: "whore skill"});
+							HGPossibleSlaves[5].push({ID: slave.ID, training: "妓女技能"});
 						} else if (slave.skill.entertainment < S.HeadGirl.skill.entertainment && !isAmputee(slave)) {
-							HGPossibleSlaves[5].push({ID: slave.ID, training: "entertain skill"});
+							HGPossibleSlaves[5].push({ID: slave.ID, training: "娱乐技能"});
 						}
 					}
 				}

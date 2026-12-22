@@ -58,7 +58,7 @@ App.Events.RESSRestrictedProfession = class RESSRestrictedProfession extends App
 			r.push(`你从办公桌前站起来，非常靠近${him}却没有触碰${him}。直视`);
 			if (hasAnyEyes(eventSlave)) {
 				r.push(`进入 ${his} ${hasBothEyes(eventSlave) ? "eyes" : "eye"}，`);
-				r.push(`which are`);
+				r.push(`哪些是`);
 				if (canSee(eventSlave)) {
 					r.push(`无助地定格在你身上，`);
 				} else {
@@ -94,9 +94,9 @@ App.Events.RESSRestrictedProfession = class RESSRestrictedProfession extends App
 			r.push(`将躯干搂入你的怀中，一只手托着${his}的后脑勺，另一只手抚摸着${his}颤抖的后背。最终，${he}放松下来，靠进`);
 			if (PC.boobs >= 300) {
 				if (PC.boobsImplant !== 0) {
-					r.push(`your fake breasts,`);
+					r.push(`你的假乳房，`);
 				} else {
-					r.push(`your soft chest,`);
+					r.push(`你的柔软胸部，`);
 				}
 			} else {
 				r.push(`you,`);
@@ -110,7 +110,7 @@ App.Events.RESSRestrictedProfession = class RESSRestrictedProfession extends App
 			r = [];
 			r.push(`由于你猜得到${he}想说什么，你`);
 			if (!hasAnyLegs(eventSlave)) {
-				r.push(`carry ${him} out`);
+				r.push(`携带 ${him} 出来`);
 			} else if (hasAnyArms(eventSlave)) {
 				r.push(`牵着${him}的手`);
 			} else {
@@ -118,11 +118,11 @@ App.Events.RESSRestrictedProfession = class RESSRestrictedProfession extends App
 			}
 			r.push(`onto the club, busy with citizens. You tell ${him} quietly that ${he}'s to shout whatever it is ${he} 想说，如果这是所有人都该听到的事; otherwise ${he}'s to keep it to ${himself}. ${He}`);
 			if (canSee(eventSlave)) {
-				r.push(`looks around`);
+				r.push(`环顾四周`);
 			} else if (canHear(eventSlave)) {
 				r.push(`listens`);
 			} else {
-				r.push(`opens ${his} mouth`);
+				r.push(`张开 ${his} 嘴巴`);
 			}
 			r.push(`紧张地，${his}${eventSlave.skin}的皮肤透出越来越明显的红晕，随后${his}清了两次嗓子，舔了舔${his}嘴唇，用尽${his}的肺活量吼道“我爱我的${Master.toUpperCase()}”。这话一出口，${him}${he}就有些瘫软下来，仿佛一直把这句话憋在心里的压力在支撑着${him}。这引来了相当多的注意，几乎全是<span class="reputation inc">正面</span>的，许多路人被这有趣的一幕逗笑，而你的奴隶主同行们则向你投来心照不宣的眼色，低声祝贺。`);
 			repX(750, "event", eventSlave);
@@ -141,13 +141,13 @@ App.Events.RESSRestrictedProfession = class RESSRestrictedProfession extends App
 			if (canHear(eventSlave)) {
 				r.push(`hearing`);
 			} else {
-				r.push(`the phrase`);
+				r.push(`这句话`);
 			}
 			r.push(`“安静时间，”以及 ${he}`);
 			if (!hasAnyLegs(eventSlave)) {
 				r.push(`呈上${himself}以供搬运`);
 			} else {
-				r.push(`follows you`);
+				r.push(`跟随你`);
 			}
 			r.push(`相当愉快。当${he}`);
 			if (canSee(eventSlave)) {

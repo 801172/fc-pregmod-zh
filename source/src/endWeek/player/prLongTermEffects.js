@@ -36,7 +36,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 	}
 	endWeekHealthDamage(PC); // contained in healthFunctions.js
 	slaveDeath(); // We can't die just yet.
-	if (!["bob cut", "buzzcut", "pixie cut", "shaved", "trimmed"].includes(PC.hStyle) && PC.bald !== 1 && PC.haircuts === 0) {
+	if (!["波波头", "buzzcut", "精灵短发", "shaved", "trimmed"].includes(PC.hStyle) && PC.bald !== 1 && PC.haircuts === 0) {
 		hairGrowth();
 	}
 
@@ -46,7 +46,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 		if (PC.ovaImplant === OvaryImplantType.ASEXUAL && isFertile(PC) && (PC.preg === 0 || (PC.preg >= 0 && PC.geneticQuirks.superfetation === 2))) {
 			r.push(`卵巢改造带来的内部射精使你频繁达到高潮，令你在性方面始终得到满足。`);
 			if (PC.energy >= 10) {
-				r.push(`However, the constant self-gratification <span class="libido dec">leaves sex less satisfying.</span>`);
+				r.push(`然而，持续不断的自我满足<span class="libido dec">让性爱变得不那么令人满足。</span>`);
 				PC.energy -= 10;
 			}
 			PC.need = 0;
@@ -68,7 +68,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				}
 			} else if (PC.nipples === NippleShape.PARTIAL) {
 				if (random(1, 100) > 70) {
-					r.push(`你的乳环让你的乳头一直半硬着，这 <span class="change positive">eventually protrudes them permanently.</span>`);
+					r.push(`你的乳环让你的乳头一直半硬着，这 <span class="change positive">最终会让它们永久突出。</span>`);
 					if (random(1, 2) === 1) {
 						r.push(`结果它们还挺可爱的。`);
 						PC.nipples = NippleShape.CUTE;
@@ -79,7 +79,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				}
 			} else if (PC.nipples === NippleShape.INVERTED) {
 				if (random(1, 100) > 90) {
-					r.push(`你的乳环让你的乳头时刻保持半硬状态，最终 <span class="change positive">eventually protrudes them permanently.</span>`);
+					r.push(`你的乳环让你的乳头时刻保持半硬状态，最终 <span class="change positive">最终会永久突出。</span>`);
 					if (random(1, 2) === 1) {
 						r.push(`结果它们还挺可爱的。`);
 						PC.nipples = NippleShape.CUTE;
@@ -145,12 +145,12 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				}
 			} else if (PC.nipples === NippleShape.PARTIAL || PC.nipples === NippleShape.INVERTED) {
 				if (random(1, 100) > 80) {
-					r.push(`You lactate so much that your nipples never get a chance to retreat back to their inverted state. Lactation has <span class="change positive">permanently protruded them,</span> 使它们充血肿胀、浮肿鼓胀。`);
+					r.push(`你分泌的乳汁如此之多，以至于乳头根本没有机会退回到内陷的状态。分泌乳汁已经<span class="change positive">永久地将它们突出,</span> 使它们充血肿胀、浮肿鼓胀。`);
 					PC.nipples = NippleShape.PUFFY;
 				}
 			} else if (PC.nipples === NippleShape.FLAT) {
 				if (random(1, 100) > 50) {
-					r.push(`You lactate so much that your nipples just can't stay flattened. Lactation has <span class="change positive">permanently engorged them,</span> leaving them positively massive.`);
+					r.push(`你泌乳量如此之大，以至于乳头根本无法保持扁平。泌乳已经<span class="change positive">使它们永久性地胀大，</span>让它们变得极其巨大。`);
 					PC.nipples = NippleShape.HUGE;
 				}
 			} else {
@@ -172,41 +172,41 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 			PC.boobs += 50;
 			effect = random(1, 10);
 			if (PC.boobs > 50000) {
-				r.push(`Your breasts just cannot handle them growing any larger, so some serum is drained from them.`);
+				r.push(`你的乳房实在无法承受再继续增大了，因此从中抽走了一些血清。`);
 				PC.boobs -= 100;
 				PC.boobsImplant -= 100;
 			} else if (PC.boobsImplant > 25000 && effect >= 2) {
-				r.push(`Their growth <span class="health dec">is painful,</span> 因为它会极大地刺激你的乳房组织，以产生大量液体来持续使其膨胀。`);
+				r.push(`他们的生长<span class="health dec">是痛苦的，</span> 因为它会极大地刺激你的乳房组织，以产生大量液体来持续使其膨胀。`);
 				healthDamage(PC, 20);
 			} else if (PC.boobsImplant > 15000 && effect >= 3) {
-				r.push(`Their growth <span class="health dec">is a bit painful,</span> 因为它们刺激你乳房的组织，以产生继续肿胀所需的大量液体。`);
+				r.push(`它们的成长<span class="health dec">有点痛苦，</span> 因为它们刺激你乳房的组织，以产生继续肿胀所需的大量液体。`);
 				healthDamage(PC, 10);
 			} else if (PC.boobsImplant > 10000 && effect >= 4) {
-				r.push(`Their growth <span class="health dec">is a bit painful,</span> 因为它们刺激你乳房的组织，以产生继续肿胀所需的大量液体。`);
+				r.push(`它们的成长<span class="health dec">有点痛苦，</span> 因为它们刺激你乳房的组织，以产生继续肿胀所需的大量液体。`);
 				healthDamage(PC, 10);
 			} else if (PC.boobsImplant > 8000 && effect >= 5) {
-				r.push(`Their growth <span class="health dec">is a bit painful,</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
+				r.push(`它们的成长<span class="health dec">有点痛苦，</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
 				healthDamage(PC, 10);
 			} else if (PC.boobsImplant > 6000 && effect >= 6) {
-				r.push(`Their growth <span class="health dec">is a bit painful,</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
+				r.push(`它们的成长<span class="health dec">有点痛苦，</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
 				healthDamage(PC, 10);
 			} else if (PC.boobsImplant > 4500 && effect >= 7) {
-				r.push(`Their growth <span class="health dec">is a bit painful,</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
+				r.push(`它们的成长<span class="health dec">有点痛苦，</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
 				healthDamage(PC, 10);
 			} else if (PC.boobsImplant > 3000 && effect >= 8) {
-				r.push(`Their growth <span class="health dec">is uncomfortable,</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
+				r.push(`它们的成长令人不适，因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
 				healthDamage(PC, 7);
 			} else if (PC.boobsImplant > 2000 && effect >= 9) {
-				r.push(`Their growth <span class="health dec">is a bit uncomfortable,</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
+				r.push(`它们的成长<span class="health dec">有点不舒服，</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
 				healthDamage(PC, 5);
 			} else if (PC.boobsImplant > 1000 && effect > 9) {
-				r.push(`Their growth <span class="health dec">is a bit uncomfortable,</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
+				r.push(`它们的成长<span class="health dec">有点不舒服，</span> 因为它们刺激你乳房的組織，以產生腫脹所需的液體。`);
 				healthDamage(PC, 3);
 			}
 		}
 		if (PC.boobsImplant >= PC.boobs + PC.boobsMilk && PC.boobsImplant > 0) {
 			/* catch in case breast implants get larger than boobs */
-			r.push(`Your breast tissue has naturally <span class="change positive">stretched and grown</span> 为了更好地适应你的植入物。`);
+			r.push(`你的乳房组织已经自然 <span class="change positive">拉伸和生长</span> 为了更好地适应你的植入物。`);
 			PC.boobs = PC.boobsImplant + PC.boobsMilk + 10;
 		} else if (PC.boobsImplant > 1000) {
 			if (PC.boobs - PC.boobsImplant < 1000) {
@@ -229,45 +229,45 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 		}
 		if (implantsSwellBoobs === 1) {
 			if (PC.geneMods.rapidCellGrowth) {
-				r.push(`Your genetically modified breast tissue <span class="change positive">stretches and grows</span> around your implants.`);
+				r.push(`你经过基因改造的乳房组织在植入物周围<span class="change positive">拉伸并生长</span>。`);
 			} else {
-				r.push(`Your breast tissue has naturally <span class="change positive">stretched and grown</span> 为了更好地适应你的植入物。`);
+				r.push(`你的乳房组织已经自然 <span class="change positive">拉伸和生长</span> 为了更好地适应你的植入物。`);
 			}
 			PC.boobs += 50;
 		}
 		if (PC.buttImplantType === "string") {
-			r.push(`Your string implants absorb fluid <span class="change positive">slowly swelling your ass</span> week to week.`);
+			r.push(`你的线状植入物吸收液体，<span class="change positive">逐周缓慢地使你的臀部膨胀</span>。`);
 			PC.buttImplant += .25;
 			PC.butt += .25;
 			if (PC.butt + PC.buttImplant > 10 && PC.buttImplant > 1) {
-				r.push(`Your body is unable to handle them at their current size, so some serum is drained from them.`);
+				r.push(`你的身体无法承受它们目前的尺寸，因此从中抽走了一些血清。`);
 				PC.butt -= 1;
 				PC.buttImplant -= 1;
 			}
 			effect = random(1, 8);
 			if (PC.buttImplant > 7 && effect >= 2) {
-				r.push(`Their growth <span class="health dec">is painful,</span> 因为它们会强烈刺激你脸颊的组织，以产生继续肿胀所需的大量液体。`);
+				r.push(`它们的成长<span class="health dec">是痛苦的，</span> 因为它们会强烈刺激你脸颊的组织，以产生继续肿胀所需的大量液体。`);
 				healthDamage(PC, 20);
 			} else if (PC.buttImplant > 6 && effect >= 2) {
-				r.push(`Their growth <span class="health dec">is painful,</span> 因为它们会强烈刺激你脸颊的组织，以产生继续肿胀所需的大量液体。`);
+				r.push(`它们的成长<span class="health dec">是痛苦的，</span> 因为它们会强烈刺激你脸颊的组织，以产生继续肿胀所需的大量液体。`);
 				healthDamage(PC, 20);
 			} else if (PC.buttImplant > 5 && effect >= 3) {
-				r.push(`Their growth <span class="health dec">is a bit painful,</span> 因为它们刺激你脸颊的组织，以产生继续肿胀所需的大量液体。`);
+				r.push(`它们的成长<span class="health dec">有点疼痛，</span> 因为它们刺激你脸颊的组织，以产生继续肿胀所需的大量液体。`);
 				healthDamage(PC, 10);
 			} else if (PC.buttImplant > 4 && effect >= 4) {
-				r.push(`Their growth <span class="health dec">is a bit painful,</span> 因为它们刺激你脸颊的组织，以产生继续肿胀所需的大量液体。`);
+				r.push(`它们的成长<span class="health dec">有点疼痛，</span> 因为它们刺激你脸颊的组织，以产生继续肿胀所需的大量液体。`);
 				healthDamage(PC, 10);
 			} else if (PC.buttImplant > 3 && effect >= 5) {
-				r.push(`Their growth <span class="health dec">is uncomfortable,</span> 因为它们刺激你脸颊的组织，以产生使脸颊肿胀所需的液体。`);
+				r.push(`它们的成长<span class="health dec">是不舒服的，</span> 因为它们刺激你脸颊的组织，以产生使脸颊肿胀所需的液体。`);
 				healthDamage(PC, 5);
 			} else if (PC.buttImplant > 2 && effect >= 6) {
-				r.push(`Their growth <span class="health dec">is uncomfortable,</span> 因为它们刺激你脸颊的组织，以产生使脸颊肿胀所需的液体。`);
+				r.push(`它们的成长<span class="health dec">是不舒服的，</span> 因为它们刺激你脸颊的组织，以产生使脸颊肿胀所需的液体。`);
 				healthDamage(PC, 5);
 			} else if (PC.buttImplant > 1 && effect >= 7) {
-				r.push(`Their growth <span class="health dec">is a bit uncomfortable,</span> 因为它们刺激你脸颊的组织，以产生使脸颊肿胀所需的液体。`);
+				r.push(`它们的成长<span class="health dec">有点不舒服，</span>因为它们刺激你脸颊的组织，以产生使脸颊肿胀所需的液体。`);
 				healthDamage(PC, 3);
 			} else if (PC.buttImplant > 0 && effect > 7) {
-				r.push(`Their growth <span class="health dec">is a bit uncomfortable,</span> 因为它们刺激你脸颊的组织，以产生使脸颊肿胀所需的液体。`);
+				r.push(`它们的成长<span class="health dec">有点不舒服，</span>因为它们刺激你脸颊的组织，以产生使脸颊肿胀所需的液体。`);
 				healthDamage(PC, 3);
 			}
 		}
@@ -346,7 +346,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 		} else if (PC.drugs === Drug.HORMONEBLOCK) {
 			r.push(`你正在服用的激素阻滞剂会抑制你的激素，无论天然的与否。`);
 			if (PC.energy > 20) {
-				r.push(`You sex drive is similarly <span class="stat drop">suppressed.</span>`);
+				r.push(`你的性欲也同样<span class="stat drop">受到抑制。</span>`);
 				PC.energy--;
 			}
 			if (PC.hormoneBalance > 0) {
@@ -462,7 +462,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 							PC.hips += 1;
 						}
 						if (PC.butt < 4 && random(1, 100) < 10 + (5 * rearQuirk)) {
-							r.push(`There's no mistaking that <span class="change positive">你的臀部变大了。</span>`);
+							r.push(`毫无疑问 <span class="change positive">你的臀部变大了。</span>`);
 							PC.butt += 1;
 						}
 					}
@@ -519,9 +519,9 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				} else if (PC.drugs === Drug.HYPERTESTICLE) {
 					precocious -= 0.5;
 					if (PC.geneMods.NCS === 0) {
-						r.push(`You feel an <span class="change positive">unusual heat</span> in your groin. It feels good to touch.`);
+						r.push(`你感到腹股沟处有一种<span class="change positive">异样的燥热</span>。触摸起来很舒服。`);
 						if (PC.dick.isBetween(0, 4) && random(1, 100) < 30) {
-							r.push(`You penis has grown <span class="change positive">heavy, hot and oversensitive.</span>`);
+							r.push(`你的阴茎变得<span class="change positive">沉重、发烫且过度敏感。</span>`);
 							PC.dick += 1;
 						}
 						if (PC.balls < 4 && random(1, 100) < 30) {
@@ -561,7 +561,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				}
 			}
 			if (earlyPubertyFlag === 1) {
-				r.push(`It looks like you are <span class="puberty">beginning to go through puberty,</span> if a bit early.`);
+				r.push(`看起来你<span class="puberty">开始进入青春期了</span>，只是稍微早了些。`);
 			}
 		}
 		if (PC.ovaries === 1 || PC.mpreg === 1) {
@@ -613,7 +613,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 							r.push(`<span class="puberty">现在你知道做一个男人是什么感觉了。</span>`);
 						}
 					} else {
-						r.push(`你最近一直情欲旺盛，而这件事只会让这种感觉更加确定 ${(PC.genes === GenderGenes.MALE) ? "你正在成为男人" : "你的男性特征已经成熟"}. 幸运的是，你正过着能满足自己这些新需求的最理想生活。`);
+						r.push(`你最近一直情欲旺盛，而这件事只会让这种感觉更加确定 ${(PC.genes === GenderGenes.MALE) ? "you're becoming a man" : "你的男性特征已经成熟"}. 幸运的是，你正过着能满足自己这些新需求的最理想生活。`);
 					}
 
 					if (PC.geneticQuirks.galactorrhea === 3) {
@@ -649,7 +649,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				if (PC.fertLate === -1) {
 					r.push(`You missed your period; it's probably just late.`);
 				} else {
-					r.push(`Your period is ${Math.abs(PC.fertLate)} weeks late; you might be pregnant...`);
+					r.push(`的月经是 ${Math.abs(PC.fertLate)} weeks late; you might be pregnant...`);
 				}
 			}
 		}
@@ -772,16 +772,16 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				if (random(1, 100) > 1) {
 					r.push(`Your loose, yet still visible, abdominals <span class="change positive">都急于恢复身材</span> after being`);
 					if (PC.bellySagPreg > 0) {
-						r.push(`worked over by pregnancy`);
+						r.push(`被怀孕折腾得精疲力尽`);
 					} else {
-						r.push(`stretched out`);
+						r.push(`被拉长`);
 					}
-					r.push(`for so long.`);
+					r.push(`持续了这么久。`);
 					bellySagReduction = 0.5;
 				}
 			} else if (PC.muscles >= 30) {
 				if (random(1, 100) > 20) {
-					r.push(`Your sagging muscular belly <span class="change positive">firms up</span> readily`);
+					r.push(`你松弛而肌肉发达的腹部<span class="change positive">迅速地变得紧实</span>`);
 					if (PC.bellySagPreg > 0) {
 						r.push(`在被怀孕撑得变形之后。`);
 					} else {
@@ -791,7 +791,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				}
 			} else if (PC.muscles >= 5) {
 				if (random(1, 100) > 40) {
-					r.push(`Your sagging belly <span class="change positive">regains some of its tone</span>`);
+					r.push(`你松弛的腹部<span class="change positive">恢复了一些紧致</span>`);
 					if (PC.bellySagPreg > 0) {
 						r.push(`在被怀孕撑得变形之后。`);
 					} else {
@@ -801,9 +801,9 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 				}
 			} else {
 				if (random(1, 100) > 60) {
-					r.push(`Your sagging belly <span class="change positive">tightens up a little</span>`);
+					r.push(`你松弛的腹部<span class="change positive">稍微紧了一些</span>`);
 					if (PC.bellySagPreg > 0) {
-						r.push(`after your pregnancy.`);
+						r.push(`怀孕之后。`);
 					} else {
 						r.push(`既然你不再通过过度膨胀不断把它撑大。`);
 					}
@@ -846,7 +846,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 			if (PC.counter.birthsTotal > 0) {
 				r.push(`<span class="red">一阵钝痛沿着你的腹部向下蔓延。</span> 你很快就会分娩了。`);
 			} else {
-				r.push(`You begin to experience <span class="red">odd cramps</span> in your lower body. Contractions, more than likely.`);
+				r.push(`你开始感到下半身出现<span class="red">奇怪的痉挛</span>。很可能是宫缩。`);
 			}
 		}
 		/*
@@ -907,12 +907,12 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 						miscarriage = 1;
 					} else {
 						// this needs to move to birth
-						r.push(`Your overwhelmed body has <span class="miscarriage">forced you to miscarry,</span> possibly saving your life.`);
+						r.push(`你的身体不堪重负，<span class="miscarriage">迫使你流产了</span>，这或许救了你的命。`);
 						TerminatePregnancy(PC);
 						actX(PC, "abortions");
 						if (PC.abortionTat > -1) {
 							PC.abortionTat++;
-							r.push(`The temporary tattoo of a child has been replaced with your ${ordinalSuffix(PC.abortionTat)} crossed out infant.`);
+							r.push(`那个孩子的临时纹身已经被你${ordinalSuffix(PC.abortionTat)}划掉的婴儿图案替换了。`);
 							cashX(forceNeg(V.modCost), "slaveMod", PC);
 						}
 						miscarriage = 1;
@@ -948,9 +948,9 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 							} else {
 								r.push(`Constant <span class="health dec">`);
 								if (PC.geneticQuirks.uterineHypersensitivity === 2) {
-									r.push(`painful orgasms`);
+									r.push(`痛苦的高潮`);
 								} else {
-									r.push(`sharp pains`);
+									r.push(`剧烈的疼痛`);
 								}
 								r.push(`</span> emanate from your womb; <span class="health dec">it is beginning to break!</span>`);
 							}

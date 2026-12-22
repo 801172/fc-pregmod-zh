@@ -157,11 +157,11 @@ function build() {
 	}
 }
 
-console.log(colors.blue(`监视器会将其输出保存到"bin/FC_pregmod.watcher.html"`));
+console.log(colors.blue(`监视器会将其输出保存到"bin/FC_pregmod.监视器.超文本标记语言"`));
 if (settings.compilerCopyToFCHost === true && jetpack.exists(settings.FCHostPath) === "dir") {
 	console.log(colors.blue(`观察者的输出将被复制到“${settings.FCHostPath}”`));
 }
-console.log("Watcher 正在启动，请稍候...");
+console.log("监视器正在启动，请稍候...");
 
 // hash all files
 jetpack.find(".").forEach(file => {

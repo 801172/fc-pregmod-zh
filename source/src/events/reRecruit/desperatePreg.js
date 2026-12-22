@@ -10,7 +10,7 @@ App.Events.recDesperatePreg = class recDesperatePreg extends App.Events.BaseEven
 	}
 
 	get eventName() {
-		return "Desperate Pregnancy";
+		return "绝望的怀孕";
 	}
 
 	execute(node) {
@@ -23,7 +23,7 @@ App.Events.recDesperatePreg = class recDesperatePreg extends App.Events.BaseEven
 		let r = [];
 		r.push(`一名年轻的 ${woman} 来到你的顶层公寓参加面谈。你接受了 ${his} 想见你的请求，因为 ${he} 做出了不寻常的举动：承诺只要你肯接见 ${him}，就把 ${himself} 卖给你。当 ${he} 进来时，这种古怪行为的原因就清楚了。${He} 穿着破旧的衣裳，明显身体不健康，而且肚子大得惊人，怀有身孕。${he} 没有站在你的办公桌前，而是跪了下来，在 ${he} 说话时盯着地板。`);
 
-		r.push(Spoken(slave, `“${title}，我走投无路了。我明白奴隶的婴儿出生后必须送往孤儿院。但我在流落街头，又病又饿，怕会流产。你能把我收为奴隶吗，${title.toLowerCase()}？我还算漂亮，而且……我知道有些男人喜欢孕妇。我的屁股——嗯，我听说奴隶要是后面紧就更值钱，而我那里从没被碰过。我也开始有点奶水了。我知道我必须放弃孩子。我想就这些了。”`));
+		r.push(Spoken(slave, `“${title}，我真的快撑不住了。我知道奴隶的孩子一出生就得被扔进孤儿院，但我现在在街上，又饿又病，怕自己会流产。你能不能把我抓去当奴隶，${title.toLowerCase()}？我虽然沦落到这地步，但……我还算有点姿色，而且……我知道有些男人特别喜欢怀孕的女奴。我的屁股——你不会相信，我听说如果一个奴隶的屁股紧，价钱更高，而我那里从没被碰过，还很紧。我还开始分泌奶水了，味道有点腥，黏糊糊的，流到大腿上。我知道我最后还得把孩子扔掉，反正也没人要。我想，这就是全部了。”`));
 		r.push(`${He}在${he}说话时默默哭泣，但${he}足够勇敢，能说完${his}那番简短的话。`);
 		App.Events.addParagraph(node, r);
 
@@ -31,11 +31,11 @@ App.Events.recDesperatePreg = class recDesperatePreg extends App.Events.BaseEven
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -45,7 +45,7 @@ App.Events.recDesperatePreg = class recDesperatePreg extends App.Events.BaseEven
 			const el = new DocumentFragment();
 			let r = [];
 			cashX(forceNeg(contractCost), "slaveTransfer", slave);
-			r.push(`${He} 配合着，生物识别扫描仪一丝不苟地记录下 ${his} 每一处细节都不属于一个人，而属于一件人类财产。 ${He} willingly places ${his} 生物特征签名，以证明……的真实性 ${his} voluntary enslavement. The process is completed with a distinct anticlimax: ${he} is one of your slaves now. ${He} looks almost relaxed, as though ${he}'s at peace, now.`);
+			r.push(`${He} 配合着，生物识别扫描仪一丝不苟地记录下 ${his} 每一处细节都不属于一个人，而属于一件人类财产。 ${He} 愿意地放置 ${his} 生物特征签名，以证明……的真实性 ${his} 自愿奴役。这个过程以一种明显的反高潮结束：${he} 现在是你的奴隶之一了。${He} 看起来几乎放松，仿佛 ${he} 现在感到平静了。`);
 			App.Events.addNode(el, r);
 			el.appendChild(App.UI.newSlaveIntro(slave));
 			return el;

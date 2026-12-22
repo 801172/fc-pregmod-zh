@@ -24,12 +24,12 @@ App.Events.SEFcnnStation = class SEFcnnStation extends App.Events.BaseEvent {
 
 		const choices = [];
 		if (V.cash > cost) {
-			choices.push(new App.Events.Result(`Accept`, accept));
+			choices.push(new App.Events.Result(`接受`, accept));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你付不起这个要价`));
 		}
 
-		choices.push(new App.Events.Result(`Decline`, decline));
+		choices.push(new App.Events.Result(`拒绝`, decline));
 		App.Events.addResponses(node, choices);
 
 		function accept() {

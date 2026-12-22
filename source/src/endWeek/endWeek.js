@@ -311,14 +311,14 @@ globalThis.endWeek = (function() {
 
 	function resetMiscGlobals() {
 		// if a global is going to be used by the end-of-week reports, it must be reset here instead of in Next Week
-		App.UI.StoryCaption.encyclopedia = "How to Play";
+		App.UI.StoryCaption.encyclopedia = "如何游玩";
 		V.StudID = 0;
 	}
 
 	function advance() {
 		// check for Gameover and if not gameover then continue to the Slave Assignments Report
 		if (slaveCount() < 1) {
-			V.temp.gameover = "no slaves";
+			V.temp.gameover = "没有奴隶";
 			Engine.play("Gameover");
 		} else if (V.arcologies[0].ownership < V.arcologies[0].minority) {
 			V.temp.gameover = "ownership";

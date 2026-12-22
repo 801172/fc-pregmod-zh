@@ -239,7 +239,7 @@ App.SlaveAssignment.guardYou = function saGuardYou(slave) {
 		} else {
 			r.push("constant");
 		}
-		r.push(`presence is`);
+		r.push(`存在是`);
 		const impressiveness = deadliness(slave).value * pMod;
 		if (impressiveness > 6) {
 			r.push(`极具威慑力，<span class="green">大大提升了你的声望。</span>`);
@@ -281,10 +281,10 @@ App.SlaveAssignment.guardYou = function saGuardYou(slave) {
 	function trainReplacements(slave) {
 		/** @type {[boolean, string][]} */
 		const requirements = [
-			[slave.devotion <= 95, "not devoted enough"],
-			[slave.trust <= 50, "too fearful"],
+			[slave.devotion <= 95, "不够投入"],
+			[slave.trust <= 50, "过于恐惧"],
 			[slave.skill.combat <= 60, "训练还不够"],
-			[slave.intelligence + slave.intelligenceImplant <= 15, "too stupid"],
+			[slave.intelligence + slave.intelligenceImplant <= 15, "过于愚蠢"],
 		];
 
 		if (requirements.filter(s => s[0]).length > 0) {
@@ -311,7 +311,7 @@ App.SlaveAssignment.guardYou = function saGuardYou(slave) {
 						} else if (slave.relationship === 3) {
 							r.push(`${candidatePronouns.girl} friend`);
 						} else {
-							r.push(`best friend`);
+							r.push(`最好的朋友`);
 						}
 						r.push(`可以被改造得能够接替${his}的位置。`);
 					}

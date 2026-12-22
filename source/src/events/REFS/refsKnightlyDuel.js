@@ -31,12 +31,12 @@ App.Events.refsKnightlyDuel = class refsKnightlyDuel extends App.Events.BaseEven
 
 		App.Events.drawEventArt(node, [slave, slave]); // Draw the same slave twice since there are two knights (and neither is enslavable)
 
-		App.Events.addParagraph(node, [`在${V.arcologies[0].name}的新帝国社会崛起之后，骑士已成为新社会秩序的基石。他们骄傲、高贵、富有骑士精神，在公众眼中是英雄甚至传奇人物，并以他们超凡脱俗的个性在保卫你的生态建筑免受暴力威胁方面发挥重要作用。然而，你的骑士骄傲且个人主义的本性偶尔会引发问题。`]);
+		App.Events.addParagraph(node, [`在${V.arcologies[0].name}的新帝国社会崛起之后，骑士已成为新社会秩序的基石。他们骄傲、高贵、富有骑士精神，在公众眼中是英雄甚至传奇人物，并以他们超凡脱俗的个性在保卫你的生态建筑免受暴力威胁方面发挥重要作用。然而，你的骑士骄傲且个人主义的本性偶尔会引发问题，有时甚至会因彼此之间的竞争与冲突而暴露在危险之中，甚至可能在战斗中因各自为战而陷入困境。`]);
 
 		App.Events.addParagraph(node, [`最近，你的两名骑士开始彼此争斗。起因是一些如今两人都记不清的小摩擦，过去几周里他们一直公开互相辱骂，而最近他们各自的手下卫兵也卷入了数场街头斗殴。厌倦了这种帮派般的行为，两名骑士都来找你，请求你允许他们进行一场正式的生死决斗，以彻底解决彼此的分歧。`]);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Allow the duel`, allow),
+			new App.Events.Result(`允许决斗`, allow),
 			new App.Events.Result(`电视转播这场决斗，并作为按次付费的现场娱乐节目出售`, televise),
 			new App.Events.Result(`惩罚双方并强迫他们和解`, nowKiss),
 		]);
@@ -54,7 +54,7 @@ App.Events.refsKnightlyDuel = class refsKnightlyDuel extends App.Events.BaseEven
 
 		function nowKiss() {
 			repX(1500, "event");
-			return `你向两位不和的骑士大发雷霆，痛斥他们的公众形象以及这场小肚鸡肠的争斗有多么幼稚; after only a few minutes of yelling into their faces, both enormous men shirk like disciplined schoolboys under your gaze, their scarred faces pushing back into their heavy Imperial plate as if for protection. Even as you announce you'll be having both of them flogged for daring to request a duel to the death for such a trivial matter, they simply mutter apologies, red-faced at the humiliation. Some days later, after having beaten both of their hides raw in the marketplace, you see the two Knights, out of armor, sharing beers at a local bar and laughing with one another. It seems they've forgotten their blood feud as soon as they started it, and both they and the arcology are <span class="reputation inc">pleased</span> 为能摆脱这么一桩丑事而松了口气。`;
+			return `你向两位不和的骑士大发雷霆，痛斥他们的公众形象以及这场小肚鸡肠的争斗有多么幼稚；在只对着他们吼了几分钟之后，这两个高大的男人在你注视下像受过纪律训练的男孩一样缩了回去，他们那布满伤疤的脸庞仿佛为了保护自己而重新躲进了厚重的帝国盔甲中。即使你宣布要将他们两人鞭打一顿，因为他们竟敢为如此琐碎的事情请求决斗至死，他们只是低声道歉，因羞辱而满脸通红。几天之后，在集市上将他们两人打得皮开肉绽后，你看到那两个骑士脱下盔甲，在当地酒吧里一边喝啤酒一边互相打趣。看来他们刚一开启这场血仇就立刻忘记了，他们和生态建筑城都<span class="reputation inc">感到欣慰</span>，终于摆脱了这桩丑事。`;
 		}
 	}
 };

@@ -15,7 +15,7 @@ const args = yargs(hideBin(process.argv))
 	.showHelpOnFail(true)
 	.option('settings', {
 		type: 'boolean',
-		description: '创建/更新 settings.json 后退出',
+		description: '创建/更新 设置.资源文件 后退出',
 		default: false,
 	})
 	.parse();

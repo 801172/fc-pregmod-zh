@@ -19,7 +19,7 @@ App.Events.debugEvent = function(eventName, hostPassage) {
 			}
 		}
 		if (!missingCast) {
-			App.UI.DOM.appendNewElement("div", cast, App.UI.DOM.link('Run event now', (evt) => { V.event = evt; }, [event], hostPassage));
+			App.UI.DOM.appendNewElement("div", cast, App.UI.DOM.link('立即运行事件', (evt) => { V.event = evt; }, [event], hostPassage));
 		} else {
 			App.UI.DOM.appendNewElement("div", cast, "必须为所有角色分配演员才能运行事件。", "note");
 		}
@@ -51,7 +51,7 @@ App.Events.debugEvent = function(eventName, hostPassage) {
 				));
 			} else {
 				App.UI.DOM.appendNewElement("div", tab, App.UI.DOM.link(
-					"Show all slaves",
+					"显示所有奴隶",
 					() => {
 						displayOnlyValid = false;
 						$('#actorList').empty().append(makeActorList());
@@ -67,9 +67,9 @@ App.Events.debugEvent = function(eventName, hostPassage) {
 					App.UI.DOM.appendNewElement("div", slaveDiv, p.name || p.toString(), [passed ? "green" : "red", "indent"]);
 				}
 				if (event.actors.includes(slave.ID)) {
-					App.UI.DOM.appendNewElement("div", slaveDiv, App.UI.DOM.link("Remove this slave", removeCasted, [slave]), "indent");
+					App.UI.DOM.appendNewElement("div", slaveDiv, App.UI.DOM.link("移除此奴隶", removeCasted, [slave]), "indent");
 				} else if (!slaveFails) {
-					App.UI.DOM.appendNewElement("div", slaveDiv, App.UI.DOM.link("Choose this slave", castSlave, [slave, i]), "indent");
+					App.UI.DOM.appendNewElement("div", slaveDiv, App.UI.DOM.link("选择此奴隶", castSlave, [slave, i]), "indent");
 				} else if (displayOnlyValid) { // Filter out slaves that are not valid
 					continue;
 				}
@@ -112,7 +112,7 @@ App.Events.debugEvent = function(eventName, hostPassage) {
 	}
 
 	const prereqs = App.UI.DOM.appendNewElement("div", frag);
-	App.UI.DOM.appendNewElement("span", prereqs, `${eventName} - Global Prerequisites:`, "note");
+	App.UI.DOM.appendNewElement("span", prereqs, `${eventName} - 全局前提条件：`, "note");
 	if (event instanceof App.Events.BaseEvent) {
 		let anyFailed = false;
 		for (const p of event.eventPrerequisites()) {
@@ -144,7 +144,7 @@ App.Events.renderEventDebugger = function(hostPassage) {
 	App.UI.DOM.appendNewElement("br", div);
 	const text = App.UI.DOM.appendNewElement("input", div);
 	text.type = "text";
-	div.append(App.UI.DOM.link("Check Prerequisites and Casting", () => $(resultDiv).empty().append(App.Events.debugEvent(text.value, hostPassage))));
+	div.append(App.UI.DOM.link("检查前提条件并施放", () => $(resultDiv).empty().append(App.Events.debugEvent(text.value, hostPassage))));
 	App.UI.DOM.appendNewElement("br", div);
 	App.UI.DOM.appendNewElement("span", div, `（例如，"App.Events.RESSMuscles"）`, "note");
 

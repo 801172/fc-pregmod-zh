@@ -8,7 +8,7 @@ App.UI.SlaveInteract.modify = function(slave) {
 
 	const isAgent = [Job.AGENT, Job.AGENTPARTNER].includes(slave.assignment);
 
-	App.UI.DOM.appendNewElement('p', el, isAgent ? "召回你的代理人来改造他们。" : "把奴隶带到另一个房间。", ["scene-intro"]);
+	App.UI.DOM.appendNewElement('p', el, isAgent ? "Recall your agent to modify them." : "把奴隶带到另一个房间。", ["scene-intro"]);
 
 	if (isAgent) {
 		return el;
@@ -25,15 +25,15 @@ App.UI.SlaveInteract.modify = function(slave) {
 	function rooms() {
 		const p = document.createElement("p");
 
-		makeRoomLink(p, "Auto salon", "Salon", '修改头发（颜色、长度、发型）、指甲，甚至肤色。');
+		makeRoomLink(p, "自动沙龙", "Salon", '修改头发（颜色、长度、发型）、指甲，甚至肤色。');
 
-		makeRoomLink(p, "Body mod studio", "Body Modification", ' 用穿孔、纹身、烙印甚至疤痕来标记你的奴隶。');
+		makeRoomLink(p, "身体改造工作室", "身体改造", ' 用穿孔、纹身、烙印甚至疤痕来标记你的奴隶。');
 
-		makeRoomLink(p, "Remote surgery", "Remote Surgery", ` 通过最先进的整形手术及其他手段对你的奴隶进行外科改造。改变 ${his} 的感官、骨骼结构、器官，甚至更多。`);
+		makeRoomLink(p, "远程手术", "远程手术", ` 通过最先进的整形手术及其他手段对你的奴隶进行外科改造。改变 ${his} 的感官、骨骼结构、器官，甚至更多。`);
 
 		// Prosthetics
 		if (V.prostheticsUpgrade > 0) {
-			makeRoomLink(p, "Configure cybernetics", "Prosthetics Configuration", ` 如果${he}已通过手术植入了支持它的接口，可配置假肢。`,
+			makeRoomLink(p, "配置义体", "义体配置", ` 如果${he}已通过手术植入了支持它的接口，可配置假肢。`,
 				() => {
 					V.temp.prostheticsConfig = "main";
 				}
@@ -42,7 +42,7 @@ App.UI.SlaveInteract.modify = function(slave) {
 
 		// Analyze Pregnancy
 		if (V.pregnancyMonitoringUpgrade > 0) {
-			makeRoomLink(p, "Internal scan", "Analyze Pregnancy", ` 腹部和生殖器官的全面扫描。`);
+			makeRoomLink(p, "内部扫描", "分析怀孕", ` 腹部和生殖器官的全面扫描。`);
 		}
 
 		return p;

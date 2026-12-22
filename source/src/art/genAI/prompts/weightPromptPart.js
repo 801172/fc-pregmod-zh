@@ -5,7 +5,7 @@ App.Art.GenAI.WeightPromptPart = class WeightPromptPart extends App.Art.GenAI.Pr
 	positive() {
 		if (this.helper.isXLOrPony()) {
 			if (this.slave.weight < -95) {
-				return ['skinny, emaciated'];
+				return ['瘦削，骨瘦如柴'];
 			} else if (this.slave.weight < -30) {
 				return ['skinny'];
 			} else if (this.slave.weight < -10) {
@@ -19,13 +19,13 @@ App.Art.GenAI.WeightPromptPart = class WeightPromptPart extends App.Art.GenAI.Pr
 			} else if (this.slave.weight < 95) {
 				return ['obese'];
 			} else {
-				return ['fat, obese'];
+				return ['肥胖，臃肿'];
 			}
 		}
 		if (this.slave.weight < -95) {
-			return [`emaciated, very thin, skinny`];
+			return [`骨瘦如柴，非常瘦，瘦削`];
 		} else if (this.slave.weight < -30) {
-			return [`very thin, skinny`];
+			return [`非常瘦，瘦削`];
 		} else if (this.slave.weight < -10) {
 			return [`slim`];
 		} else if (this.slave.weight < 10) {
@@ -33,9 +33,9 @@ App.Art.GenAI.WeightPromptPart = class WeightPromptPart extends App.Art.GenAI.Pr
 		} else if (this.slave.weight < 30) {
 			return [`curvy`];
 		} else if (this.slave.weight < 95) {
-			return [`plump, chubby`];
+			return [`丰满，丰腴`];
 		} else {
-			return [`fat, obese, plump`];
+			return [`肥胖的，臃肿的，丰满的`];
 		}
 	}
 
@@ -50,11 +50,11 @@ App.Art.GenAI.WeightPromptPart = class WeightPromptPart extends App.Art.GenAI.Pr
 			}
 		}
 		if (this.slave.weight < -30) {
-			parts.push(`plump, chubby`);
+			parts.push(`丰满，丰腴`);
 		} else if (this.slave.weight < 50) {
 			// do nothing
 		} else {
-			parts.push(`thin, skinny`);
+			parts.push(`瘦的，消瘦的`);
 		}
 		return parts;
 	}

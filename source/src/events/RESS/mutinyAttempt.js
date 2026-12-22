@@ -34,13 +34,13 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 		let mutinyAttempted = true;
 
 		let r = [];
-		r.push(`完成工作后，你向后靠去，享受应得的休息。然而，顶层公寓走廊尽头传来的几声巨响很快打破了你的安宁。你从书桌前起身时，听见有人沿走廊奔跑，还没等你反应过来，`);
+		r.push(`完成工作后，你懒洋洋地靠在椅背上，准备好好休息一下。然而，顶层公寓走廊深处传来的几声巨响瞬间撕裂了这份宁静。你从书桌前站起身，听见有人在走廊里狂奔，声音伴随着沉重的脚步声回荡在空旷的通道中，还未等你反应过来，`);
 		r.push(contextualIntro(V.PC, eventSlave, true));
 		r.push(`在里面。${He}看起来相当危险，而且`);
 		if (eventSlave.skill.combat > 30) {
-			r.push(`relatively confident.`);
+			r.push(`相对自信。`);
 		} else {
-			r.push(`somewhat unsure.`);
+			r.push(`有些不确定。`);
 		}
 		r.push(`${He}迅速伸手进来抓你，`);
 		if (V.PC.career === "gang") {
@@ -53,7 +53,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 		} else if (V.PC.career === "street urchin") {
 			r.push(`但你用信赖的刀向 ${him} 砍去，让 ${him} 措手不及，留下了一道狰狞的伤口。在 ${he} 恢复 ${his} 意识之前，你确保把刀抵在 ${his} 的喉咙上。`);
 			mutinyAttempted = false;
-			App.Medicine.Modification.addScar(eventSlave, either("left shoulder", "right shoulder", "back", "lower back", "belly", "left buttock", "right buttock"), "generic");
+			App.Medicine.Modification.addScar(eventSlave, either("左肩", "右肩", "back", "下背部", "belly", "左臀部", "右臀部"), "generic");
 		} else if (V.PC.career === "mercenary" || V.PC.career === "recruit") {
 			if (V.personalArms !== 0) {
 				r.push(`但你迅速抽出总是随身携带的武器，迫使那奴隶把${his} ${hands}放到${his}的后脑上。`);
@@ -70,7 +70,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 		} else if (V.PC.skill.warfare >= 20) {
 			r.push(`但你完全可以抓住${him}，把${him}推倒在地，抓住`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`both of`);
+				r.push(`两者都`);
 			}
 			r.push(`${his}`);
 			if (hasBothArms(eventSlave)) {
@@ -113,7 +113,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 				r.push(Spoken(S.HeadGirl, `“对不起，${getWrittenTitle(S.HeadGirl)}，${he}在${his}来这里的路上试图打晕我。但我一站起来就跑来了。我保证我什么都没看见，不过我们该怎么处理${him}？”`));
 				mutinyAttempted = false;
 			} else {
-				r.push(`你试图击退${him}，但${his}的握力比你预想的更强，所以你只能忍耐，至少等到出现可乘之机。如果这件事传出顶层公寓，你作为生态建筑所有者和奴隶贩子的名声都将毁于一旦。`);
+				r.push(`你试图挣脱${him}的束缚，但${his}的抓握比你想象中更加牢固，仿佛铁钳般死死扣住你的手腕，让你动弹不得。你只能咬牙忍受这令人窒息的力道，直到机会出现。若此事泄露到顶层公寓之外，你作为生态建筑所有者和奴隶贩子的声誉将彻底崩溃，沦为整个地下世界唾弃的笑柄。`);
 			}
 		}
 
@@ -122,17 +122,17 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 		let choices2 = [];
 		if (mutinyAttempted) {
 			choices.push(new App.Events.Result(`尽可能击退${him}`, fight));
-			choices.push(new App.Events.Result(`Try to talk it out`, talk));
-			choices.push(new App.Events.Result(`Fake playing along`, fake));
+			choices.push(new App.Events.Result(`试着沟通解决`, talk));
+			choices.push(new App.Events.Result(`假装配合`, fake));
 			App.Events.addResponses(node, choices);
 		} else {
 			App.Events.addParagraph(node, [`由于母狗被束缚，你有足够的时间来设计 ${his} 的惩罚。`]);
 			choices2.push(new App.Events.Result(`将${his}的阴茎锁入贞操装置`, lock));
-			choices2.push(new App.Events.Result(`Flog ${him}`, flog));
+			choices2.push(new App.Events.Result(`抽打${him}`, flog));
 			if (eventSlave.voice !== 0) {
-				choices2.push(new App.Events.Result(`Mute ${him}`, mute, `此选项将花费 ${cashFormat(V.surgeryCost)}`));
+				choices2.push(new App.Events.Result(`让${him}闭嘴`, mute, `此选项将花费 ${cashFormat(V.surgeryCost)}`));
 			}
-			choices2.push(new App.Events.Result(`Castrate ${him}`, castrate, `此选项将花费 ${cashFormat(V.surgeryCost)}`));
+			choices2.push(new App.Events.Result(`阉割${him}`, castrate, `此选项将花费 ${cashFormat(V.surgeryCost)}`));
 			if (eventSlave.vagina === -1) {
 				choices2.push(new App.Events.Result(`手术改变${his}的性别`, genderbender, `此选项将花费 ${cashFormat(V.surgeryCost * 2)}`));
 			} else {
@@ -222,7 +222,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 			}
 			r.push(`${He} 似乎不太热衷于`);
 			if (canHear(eventSlave)) {
-				r.push(`listening to`);
+				r.push(`正在聆听`);
 			} else {
 				r.push(`acknowledging`);
 			}
@@ -296,11 +296,11 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 			} else {
 				r.push(`hypertrophied`);
 			}
-			r.push(`dick inside your`);
-			if (["escort", "prostitute", "child prostitute", "servant"].includes(V.PC.career)) {
+			r.push(`阴茎插入你的`);
+			if (["escort", "prostitute", "儿童妓女", "servant"].includes(V.PC.career)) {
 				r.push(`expert`);
 			}
-			r.push(`mouth. You diligently suck until you feel ${him} begin to tense up; this is your chance. You clamp down on ${his} cock while simultaneously punching ${him} in the balls. ${He} howls in pain, until you headbutt ${him} 击中腹部，让你喘不过气来 ${him}. You quickly pull ${him} into an arm lock and force ${him} over your desk. Now that you have ${him} restrained, it's time ${he} learned ${his} place — 不过是在你尝过那骚货的滋味之后。`);
+			r.push(`mouth. 你认真地吸吮，直到你感觉到 ${him} 开始紧张起来；这是你的机会。你紧紧咬住 ${his} 的阴茎，同时猛击 ${him} 的睾丸。${He} 痛得嚎叫，直到你用头撞击 ${him} 击中腹部，让你喘不过气来 ${him}。你迅速将 ${him} 拉入一个手臂锁中，并迫使 ${him} 趴在你的桌子上。现在你已经将 ${him} 控制住，是时候让 ${he} 学习 ${his} 的位置 —— 不过是在你尝过那骚货的滋味之后。`);
 			App.Events.addParagraph(frag, r);
 			App.Events.addResponses(frag, choices2);
 			return frag;
@@ -310,7 +310,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 			eventSlave.trust += 10;
 			eventSlave.chastityPenis = 1;
 			getSlaves().forEach(function(s) { if (s.devotion < -50) { s.trust += 5; } });
-			return `你干脆把贞操笼锁在 ${his} limp dick; ${he}'ll be taking a little break from fucking girls for the time being. When ${he} comes to and finds ${himself} locked in chastity, ${he} 立刻开始摆弄它，试图把它取下来。 ${He} 觉得这种惩罚很可笑，只是 <span class="defiant inc">grows more defiant.</span> 你的奴隶中传开了消息，试图强奸的唯一坏处 ${getWrittenTitle(eventSlave)} is getting locked in chastity, <span class="defiant inc">spreading defiance</span> through your rebellious slaves.`;
+			return `你干脆把贞操笼锁在 ${his} 软绵绵的阴茎上；${he} 会暂时停止与女孩发生关系。当 ${he} 苏醒并发现 ${himself} 被锁在贞操笼里时，${he} 立刻开始摆弄它，试图把它取下来。${He} 觉得这种惩罚很可笑，只是 <span class="defiant inc"> 越发顽固不化。</span> 你的奴隶中传开了消息，试图强奸的唯一坏处 ${getWrittenTitle(eventSlave)} 是被锁进贞操笼，<span class="defiant inc"> 传播着反抗 </span> 通过你的叛逆奴隶。`;
 		}
 
 		function flog() {
@@ -326,7 +326,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 			eventSlave.voice = 0;
 			getSlaves().forEach(function(s) { if (s.devotion < -50) { s.trust += 10; } });
 			cashX(forceNeg(V.surgeryCost), "slaveSurgery", eventSlave);
-			return `As you pull ${his} 瘫软的身体送往远处的手术室，你注意到 ${he} understands what ${he} 所做的事，并恳求你重新考虑你的决定; but your mind is set. ${He} tried to rape you, ${he} must be silenced. Restrained as ${he} is, the most ${he} can do is cry and beg. When ${he} awakens from surgery, ${he} realizes all you did was stop ${him} from talking; <span class="defiant inc">what stops ${him} ……再次对你下手？</span> 你其他叛逆的奴隶认为这是一次小损失，却可能换来巨大的收益，而且，如果说有什么影响的话, <span class="defiant inc">become more defiant.</span>`;
+			return `当你拖着 ${his} 瘫软的身体送往远处的手术室时，你注意到 ${he} 理解了 ${he} 所做的事，并恳求你重新考虑你的决定；但你心意已决。${He} 尝试强奸你，${he} 必须被噤声。尽管 ${he} 被束缚着，${he} 能做的只是哭泣和恳求。当 ${he} 从手术中醒来时，${he} 意识到你所做的只是阻止 ${him} 谈话；<span class="defiant inc"> 什么能阻止 ${him} ……再次对你下手？</span> 你其他叛逆的奴隶认为这是一次小损失，却可能换来巨大的收益，而且，如果说有什么影响的话，<span class="defiant inc"> 变得更加顽固不化。</span>`;
 		}
 
 		function castrate() {
@@ -337,7 +337,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 			getSlaves().forEach(function(s) { if (s.devotion < -50) { s.trust -= 10; } });
 			cashX(forceNeg(V.surgeryCost), "slaveSurgery", eventSlave);
 			surgeryDamage(eventSlave, 10);
-			return `As you pull ${his} 瘫软的身体送往远处的手术室，你注意到 ${he} understands what ${he} 所做的事，并恳求你重新考虑你的决定; but your mind is set. ${He} 竟有胆量试图强奸你，而现在 ${he} won't. Restrained as ${he} is, the most ${he} can do is cry and beg. Once ${he} comes to after the surgery, ${he} faces ${his} new life; <span class="devotion dec">${he}'ll never get hard again</span> and ${he}'s <span class="trust dec">the only one to blame</span> for ${his} <span class="health dec">suffering.</span> 其他每一个叛逆的奴隶都 <span class="trust dec">mortified by the example.</span>`;
+			return `当你把${his}瘫软的身体送往远处的手术室时，你注意到${he}明白${he}所做的事情，并恳求你重新考虑你的决定；但你的心意已决。${He}竟有胆量试图强奸你，而现在${he}不会了。尽管${he}被束缚着，${he}能做的只是哭泣和恳求。一旦${he}从手术中恢复过来，${he}将面对${his}全新的生活；<span class="devotion dec">${he}将永远无法再硬起来</span>，而${he}的<span class="trust dec">唯一要为此负责的人</span>就是${his} <span class="health dec">所承受的痛苦.</span>其他每一个叛逆的奴隶都<span class="trust dec">因这个例子而感到羞愧.</span>`;
 		}
 
 		function genderbender() {
@@ -355,7 +355,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 			surgeryDamage(eventSlave, 20);
 
 			let r = [];
-			r.push(`你问 ${him} if ${he} enjoyed the last time ${he} used ${his} dick and if it was worth crossing you, because it will not happen again. Restrained as ${he} is, the most ${he} can do is cry and beg. Once ${he} comes to after the surgery, ${he} faces ${his} new body; <span class="devotion dec">${he}'s now a shemale</span> and ${he}'s <span class="trust dec">the only one to blame</span> for ${his} <span class="health dec">suffering.</span> You waste no time in shoving ${him} against the wall and forcing your ${dick} into ${his} virgin pussy. You use ${him} until you are satisfied and toss ${him} to the floor to think about ${his} new life. Every other rebellious slave is <span class="trust dec">horrified by the example.</span>`);
+			r.push(`你问 ${him} if ${he} 享受上一次 ${he} 使用 ${his} 阴茎 的感觉，以及是否值得冒犯你，因为这不会再发生了。尽管 ${he} 被束缚着，${he} 能做的最多只是哭泣和恳求。一旦 ${he} 手术之后恢复意识，${he} 就要面对 ${his} 新的身体；<span class="devotion dec">${he} 现在是个 Shemale</span>，而 ${he} 是 <span class="trust dec">唯一要为 ${his} <span class="health dec"> 痛苦负责的人</span>。</span> 你没有浪费时间，直接把 ${him} 顶到墙上，强迫你的 ${dick} 进入 ${his} 处女阴。你一直使用 ${him} 直到自己满意，然后把 ${him} 扔到地上，让他思考 ${his} 新的生活。每一个其他叛逆的奴隶都 <span class="trust dec"> 被这个例子吓坏了。</span>`);
 			r.push(VCheck.Vaginal(eventSlave, 1));
 			return r;
 		}
@@ -394,7 +394,7 @@ App.Events.RESSMutinyAttempt = class RESSMutinyAttempt extends App.Events.BaseEv
 			surgeryDamage(eventSlave, 20);
 
 			let r = [];
-			r.push(`你问 ${him} if ${he} enjoyed ${his} last orgasm, because ${he} won't be getting any more. Restrained as ${he} is, the most ${he} can do is cry and beg. Once ${he} comes to after the surgery, ${he} faces ${his} new body; <span class="devotion dec">${he}'s now a surgical null,</span> though ${he} retains ${his} balls, and ${he}'s <span class="trust dec">the only one to blame</span> for ${his} <span class="health dec">suffering.</span> You waste no time in shoving ${him} against the wall and forcing your ${dick} into ${his} anus. As ${his} arousal grows, ${he} realizes you not only took ${his} dick, but ${his} prostate as well. ${He} quickly finds ${himself} desperate for release but lacking any way to do so. You watch ${him} squirm in sexual frustration. This will be ${his} new life. Every other rebellious slave is <span class="trust dec">horrified by the example.</span>`);
+			r.push(`你问 ${him} if ${he} 享受 ${his} 上次的高潮，因为 ${he} 不会再有更多了。尽管 ${he} 被束缚着，${he} 能做的最多只是哭泣和恳求。一旦 ${he} 手术之后恢复意识，${he} 就要面对 ${his} 新的身体；<span class="devotion dec">${he} 现在是个手术废料，</span> 尽管 ${he} 保留了 ${his} 睾丸，而 ${he} 是 <span class="trust dec">唯一要为 ${his} <span class="health dec"> 痛苦负责的人</span>。</span> 你没有浪费时间，直接把 ${him} 顶到墙上，强迫你的 ${dick} 进入 ${his} 肛门。随着 ${his} 兴奋感的增长，${he} 意识到你不仅取走了 ${his} 的阴茎，还取走了 ${his} 的前列腺。${He} 很快发现 ${himself} 对释放极度渴望，却没有任何办法。你看着 ${him} 在性挫败中扭动。这将是 ${his} 新的生活。每一个其他叛逆的奴隶都 <span class="trust dec"> 被这个例子吓坏了。</span>`);
 			r.push(VCheck.Anal(eventSlave, 1));
 			return r;
 		}

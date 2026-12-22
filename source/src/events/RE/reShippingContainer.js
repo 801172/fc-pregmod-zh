@@ -38,11 +38,11 @@ App.Events.REShippingContainer = class REShippingContainer extends App.Events.Ba
 		}
 		r.push(`没有适当的文件，甚至根本没有任何文件。这在自由城市商业的混乱世界中并不罕见；自动处理系统会扫描此类集装箱以查找危险材料，然后将其放入暂存区，直到事情得以理清。它们在那里会累积费用，而当费用累积到足够多时，你常常能够没收其中的物品。不过，关于这个集装箱有一些不寻常的报告：位于`);
 		if (V.terrain === "urban") {
-			r.push(`shipping area`);
+			r.push(`运输区`);
 		} else if (V.terrain === "rural") {
-			r.push(`transport hub`);
+			r.push(`转运中心`);
 		} else if (V.terrain === "ravine") {
-			r.push(`loading port`);
+			r.push(`装卸港`);
 		} else {
 			r.push(`docks`);
 		}
@@ -51,14 +51,14 @@ App.Events.REShippingContainer = class REShippingContainer extends App.Events.Ba
 		App.Events.addParagraph(node, r);
 		r = [];
 
-		r.push(`路上，${V.assistant.name}向你汇报：一群好奇的人被骚动吸引，正在聚集。你走出电梯时，发现确实如此。人群友善地为你让路，带着人类共有的那种想知道锁着的箱子里有什么的急切，也知道你大概会满足他们的好奇心。你手边就有扫描记录，而且就算之前还不明显，现在也清楚了：集装箱里装满了奴隶。用集装箱把新到的奴隶运到生态建筑完全正常。但当你命令集装箱处理系统强行打开它时，显然这活儿干得很粗劣。集装箱里杂七杂八的奴隶只是被塞在里面，完全没有安全措施。大约有三十人，不过其中大多数，说得客气点，只是做粗活的料。你向${V.assistant.name}确认了你的怀疑：这是企图绕过你的奴隶市场法规偷运奴隶，不过手法差得可笑，根本不可能成功。大概有人指望稍后把他们从扣押区弄出来。`);
+		r.push(`路上，${V.assistant.name}向你汇报：一群好奇的人被骚动吸引，正在聚集。你走出电梯时，发现确实如此。人群友善地为你让路，带着人类共有的那种想知道锁着的箱子里有什么的急切，也知道你大概会满足他们的好奇心。你手边就有扫描记录，而且就算之前还不明显，现在也清楚了：集装箱里装满了奴隶。用集装箱把新到的奴隶运到生态建筑完全正常。但当你命令集装箱处理系统强行打开它时，显然这活儿干得很粗劣。集装箱里杂七杂八的奴隶只是被塞在里面，完全没有安全措施。他们的身体被粗暴地塞进狭小的空间，身上布满血迹与伤痕，有些甚至已经奄奄一息，口中不断发出微弱的呻吟。大约有三十人，不过其中大多数，说得客气点，只是做粗活的料。你向${V.assistant.name}确认了你的怀疑：这是企图绕过你的奴隶市场法规偷运奴隶，不过手法差得可笑，根本不可能成功。大概有人指望稍后把他们从扣押区弄出来，然后在黑市上高价卖出。`);
 
 		App.Events.addParagraph(node, r);
 		r = [];
 
 		r.push(`眼下，你周围的人群正看着这些无助的人类货物，带着`);
 		if (FutureSocieties.isActive('FSDegradationist')) {
-			r.push(`undisguised lust.`);
+			r.push(`毫不掩饰的欲望。`);
 		} else if (FutureSocieties.isActive('FSPaternalist')) {
 			r.push(`关切，想知道她们中是否有人需要医疗救助，并想让她们对进入的这座生态建筑放心。`);
 		} else {
@@ -67,7 +67,7 @@ App.Events.REShippingContainer = class REShippingContainer extends App.Events.Ba
 
 		const choices = [];
 		choices.push(new App.Events.Result(`举行临时拍卖`, auction));
-		choices.push(new App.Events.Result(`Keep them`, keep));
+		choices.push(new App.Events.Result(`留下他们`, keep));
 		if (FutureSocieties.isActive('FSDegradationist')) {
 			choices.push(new App.Events.Result(`纵容群众的堕落主义`, degradationism));
 		} else if (FutureSocieties.isActive('FSPaternalist')) {
@@ -118,7 +118,7 @@ App.Events.REShippingContainer = class REShippingContainer extends App.Events.Ba
 				setHealth(slave, -20, undefined, undefined, undefined, random(60, 100));
 				newSlave(slave); /* skip New Slave Intro */
 			}
-			r.push(`你使用容器处理系统，将明显是杂役的人与那些有潜力成为性奴隶的人分离开来。杂役被送入另一个容器，随即被迅速带走，留下一群瑟瑟发抖、惊恐万分的裸体身体，显得脆弱无助。人群对此情景都抱有良好的幽默感，现场足够安静，以至于每个人都听到了你那轻声的宣布。你宣布这趟货物违反了运输和奴隶市场法规，将被没收；不过，你并不指望这些特定的奴隶会在几个小时内被送到你的顶层公寓。然后你转过身，背对着他们走开。人群发出了一种 <span class="reputation inc">赞赏的嚎叫</span>，这自然引发了奴隶们的阵阵惊恐尖叫。当你离开时，哭泣声逐渐变成了尖叫声。听起来，你的新奴隶们似乎在某些地方被拉伸得有些过度。`);
+			r.push(`你使用容器处理系统，将那些明显只是杂役的家伙与那些有潜力成为性奴隶的人分离开来。杂役们被送进另一个容器，随即被迅速带走，留下一群瑟瑟发抖、惊恐万分的裸体身体，显得脆弱无助，皮肤在冷风中泛着青白，浑身肌肉因恐惧而颤抖。人群对此情景都抱有良好的幽默感，现场安静得可怕，以至于每个人都听到了你那低沉、几乎轻蔑的宣布。你宣布这趟货物违反了运输和奴隶市场法规，将被没收；不过，你并不指望这些特定的奴隶会在几个小时内被送到你的顶层公寓。然后你转过身，背对着他们缓缓走开，皮鞋踩在地面上发出一声声冰冷的回响。人群发出了一种 <span class="reputation inc">赞赏的嚎叫</span>，那声音像是野兽在兴奋地咆哮，这自然引发了奴隶们一阵阵撕心裂肺的惊恐尖叫，他们的喉咙因为恐惧而干涩，声音在空旷的场地中回荡，像是受伤的野兽在哀嚎。当你离开时，哭泣声逐渐变成了尖叫声，带着撕裂般的痛苦。听起来，你的新奴隶们似乎在某些地方被拉伸得有些过度，肌肉和皮肉在被强行扭曲时发出令人作呕的摩擦声，一些人甚至已经出现了血迹，沿着被强行拉长的四肢缓缓滑落。`);
 			repX(1000, "event");
 			App.Events.addParagraph(frag, r);
 			return frag;

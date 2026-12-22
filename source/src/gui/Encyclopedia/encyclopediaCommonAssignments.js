@@ -6,7 +6,7 @@ App.Encyclopedia.Assignments = {
 	 */
 	attendingClasses() {
 		return App.UI.DOM.combineNodes(
-			App.Encyclopedia.topic("Attending classes"),
+			App.Encyclopedia.topic("上课"),
 			" 是一项教育奴隶的任务，若有可能可提高其智力。受过教育会提高价值，并对某些工作和领导职位有用。"
 		);
 	},
@@ -28,9 +28,9 @@ App.Encyclopedia.Assignments = {
 	 */
 	fucktoy() {
 		return App.UI.DOM.combineNodes(
-			App.Encyclopedia.topic("Fucktoy service"),
+			App.Encyclopedia.topic("玩偶服务"),
 			"是一项让奴隶保持在主人视线范围内并靠近主人的任务。它主要是为了娱乐，但性玩具可以提高 ",
-			App.Encyclopedia.link("reputation", "Arcologies and Reputation", "reputation inc"),
+			App.Encyclopedia.link("reputation", "生态穹顶与声望", "声誉增加"),
 			" 根据她们的美貌，且玩家角色的注意力可以定向到奴隶身体的各个部位，对幸福的奴隶可能产生恋物效果。"
 		);
 	},
@@ -54,10 +54,10 @@ App.Encyclopedia.Assignments = {
 		const fragment = document.createDocumentFragment();
 
 		fragment.append(
-			App.Encyclopedia.topic("Getting milked"),
+			App.Encyclopedia.topic("被挤奶"),
 			"这是一个以奴隶的乳房为基础进行哺乳并从中获利的任务，",
 			App.Encyclopedia.link("health"),
-			" and hormonal status."
+			"以及激素状态。"
 		);
 		if (V.seeDicks > 0) {
 			fragment.append(" 有睾丸的奶牛也会产生精液。");
@@ -93,7 +93,7 @@ App.Encyclopedia.Assignments = {
 	 */
 	publicService() {
 		return App.UI.DOM.combineNodes(
-			App.Encyclopedia.topic("Public Service"),
+			App.Encyclopedia.topic("公共服务"),
 			" 是一项任务，会根据奴隶的美貌、性吸引力和技能提升声望。与卖淫非常相似，但获得的是声望而非金钱。"
 		);
 	},
@@ -115,10 +115,10 @@ App.Encyclopedia.Assignments = {
 	 */
 	sexualServitude() {
 		return App.UI.DOM.combineNodes(
-			App.Encyclopedia.topic("Sexual servitude"),
+			App.Encyclopedia.topic("性奴役"),
 			" 是一项通过强迫该奴隶为他们提供性服务来取悦其他奴隶的任务。可用于驱使目标奴隶的 ",
 			App.Encyclopedia.link("devotion"),
-			" up quickly."
+			"迅速上升。"
 		);
 	},
 
@@ -130,7 +130,7 @@ App.Encyclopedia.Assignments = {
 			App.Encyclopedia.topic("Servitude"),
 			" 是一项根据奴隶的来减少你维护费用的任务 ",
 			App.Encyclopedia.link("devotion"),
-			". 与其他工作相比，此工作对服从度要求较低，对奴隶身体质量不敏感，也不需要技能；是一个不错的过渡性任务。不寻常的是，低性欲作为仆人是有优势的，因为它减少了分心。哺乳的奴隶在此工作中表现稍好，因为她们可以为其他奴隶提供营养。"
+			". 与其他工作相比，此工作对服从度要求较低，对奴隶身体质量不敏感，也不需要技能；是一个不错的过渡性任务。不寻常的是，低性欲作为仆人是有优势的，因为它减少了分心。哺乳的奴隶在此工作中表现稍好，因为她们可以为其他奴隶提供营养，同时她们丰满的乳房在劳作时不断渗出乳汁，让其他奴隶忍不住想要舔舐、吮吸，甚至在她们跪伏在地上搬运沉重物品时，乳汁会从乳头溢出，沾湿了地面，引来其他奴隶贪婪的目光和舔舐的欲望。"
 		);
 	},
 
@@ -145,11 +145,11 @@ App.Encyclopedia.Assignments = {
 	}
 };
 
-App.Encyclopedia.addArticle("Slave Assignments", function() {
+App.Encyclopedia.addArticle("奴隶分配", function() {
 	const frag = new DocumentFragment();
 	const r = [];
 	r.push("奴隶指派被分为普通指派和");
-	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("leadership positions", "Leadership Positions"), "."));
+	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("领导职位", "领导职位"), "."));
 	App.Events.addParagraph(frag, r);
 
 	App.UI.DOM.appendNewElement("p", frag, "在下方选择更具体的条目：");
@@ -157,12 +157,12 @@ App.Encyclopedia.addArticle("Slave Assignments", function() {
 	return frag;
 }, "assignmentCommon");
 
-App.Encyclopedia.addArticle("Attending Classes", function() {
+App.Encyclopedia.addArticle("上课", function() {
 	const frag = new DocumentFragment();
 	const r = [];
 	r.push(App.Encyclopedia.Assignments.attendingClasses());
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Schoolroom")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Schoolroom")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
@@ -173,7 +173,7 @@ App.Encyclopedia.addArticle("Confinement", function() {
 	const r = [];
 	r.push(App.Encyclopedia.Assignments.confinement());
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Cellblock")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Cellblock")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
@@ -184,18 +184,18 @@ App.Encyclopedia.addArticle("Fucktoy", function() {
 	const r = [];
 	r.push(App.Encyclopedia.Assignments.fucktoy());
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Master Suite")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Master Suite")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
 }, "assignmentCommon");
 
-App.Encyclopedia.addArticle("Glory Hole", function() {
+App.Encyclopedia.addArticle("暗道", function() {
 	const frag = new DocumentFragment();
 	const r = [];
 	r.push(App.Encyclopedia.Assignments.gloryHole());
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Arcade")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Arcade")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
@@ -208,7 +208,7 @@ App.Encyclopedia.addArticle("Milking", function() {
 	r.push(App.Encyclopedia.Assignments.milking());
 
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Dairy")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Dairy")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
@@ -220,19 +220,19 @@ App.Encyclopedia.addArticle("Farming", function() {
 	r.push(App.Encyclopedia.Assignments.farming());
 
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Farmyard")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Farmyard")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
 }, "assignmentCommon");
 
-App.Encyclopedia.addArticle("Public Service", function() {
+App.Encyclopedia.addArticle("公共服务", function() {
 	const frag = new DocumentFragment();
 	const r = [];
 	r.push(App.Encyclopedia.Assignments.publicService());
 
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Club")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Club")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
@@ -244,14 +244,14 @@ App.Encyclopedia.addArticle("Rest", function() {
 	r.push(App.Encyclopedia.Assignments.rest());
 
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facilities: ", App.Encyclopedia.link("Spa"),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Spa"),
 			", ", App.Encyclopedia.link("Clinic")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
 }, "assignmentCommon");
 
-App.Encyclopedia.addArticle("Sexual Servitude", App.Encyclopedia.Assignments.sexualServitude, "assignmentCommon");
+App.Encyclopedia.addArticle("性奴役", App.Encyclopedia.Assignments.sexualServitude, "assignmentCommon");
 
 App.Encyclopedia.addArticle("Servitude", function() {
 	const frag = new DocumentFragment();
@@ -259,7 +259,7 @@ App.Encyclopedia.addArticle("Servitude", function() {
 	r.push(App.Encyclopedia.Assignments.servitude());
 
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Servants' Quarters")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Servants' Quarters")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
@@ -271,7 +271,7 @@ App.Encyclopedia.addArticle("Whoring", function() {
 	r.push(App.Encyclopedia.Assignments.whoring());
 
 	r.push(App.UI.DOM.makeElement("span",
-		App.UI.DOM.combineNodes("Associated facility: ", App.Encyclopedia.link("Brothel")),
+		App.UI.DOM.combineNodes("关联设施： ", App.Encyclopedia.link("Brothel")),
 		"note"));
 	frag.append(...App.Events.spaceSentences(r));
 	return frag;
@@ -279,17 +279,17 @@ App.Encyclopedia.addArticle("Whoring", function() {
 
 App.Encyclopedia.addCategory("assignmentCommon", function() {
 	const r = [];
-	r.push(App.Encyclopedia.link("Common Assignments", "Slave Assignments"));
-	r.push(App.Encyclopedia.link("Career Experience"));
-	r.push(App.Encyclopedia.link("Attending Classes"));
+	r.push(App.Encyclopedia.link("常见任务", "奴隶分配"));
+	r.push(App.Encyclopedia.link("职业经验"));
+	r.push(App.Encyclopedia.link("上课"));
 	r.push(App.Encyclopedia.link("Confinement"));
 	r.push(App.Encyclopedia.link("Farming"));
 	r.push(App.Encyclopedia.link("Fucktoy"));
-	r.push(App.Encyclopedia.link("Glory Hole"));
+	r.push(App.Encyclopedia.link("暗道"));
 	r.push(App.Encyclopedia.link("Milking"));
-	r.push(App.Encyclopedia.link("Public Service"));
+	r.push(App.Encyclopedia.link("公共服务"));
 	r.push(App.Encyclopedia.link("休息"));
-	r.push(App.Encyclopedia.link("Servitude, Sexual", "Sexual Servitude"));
+	r.push(App.Encyclopedia.link("奴役，性相关", "性奴役"));
 	r.push(App.Encyclopedia.link("Servitude"));
 	r.push(App.Encyclopedia.link("Whoring"));
 	return App.UI.DOM.generateLinksStrip(r);

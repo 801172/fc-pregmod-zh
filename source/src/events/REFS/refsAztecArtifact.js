@@ -15,10 +15,10 @@ App.Events.refsAztecArtifact = class refsAztecArtifact extends App.Events.BaseEv
 	execute(node) {
 		const cost = this.cost;
 
-		App.Events.addParagraph(node, [`You are contacted by a very dour looking arcology owner who is set up near Mexico City. In a monotone voice, he explains that several months ago his construction crews found a large stone object with stairs carved into it, leading to an upper platform. It was determined to be a sacrificial stone, and a survey of the area was conducted, which led to the discovery of an ornate obsidian dagger believed to be intended for use on the platform. The arcology owner explains that he and his people have grown tired of sacrificing slaves on the platform, and have moved onto other things. He is willing to sell and transport both the platform and knife to you for a large fee.`]);
+		App.Events.addParagraph(node, [`一位看起来非常阴沉的生态建筑主人联系了你，他的设施位于墨西哥城附近。他用单调的声音解释说，几个月前，他的施工队发现了一块巨大的石头，上面刻有台阶，通往一个上层平台。经鉴定这是一块祭祀石，随后对该地区进行了勘测，发现了一把华丽的黑曜石匕首，据信是准备在平台上使用的。这位生态建筑主人解释说，他和手下已经厌倦了在平台上献祭奴隶，转而去做其他事情。他愿意收取高额费用，将平台和匕首出售并运送给你。`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Ignore the offer. For that price you could build your own platform, or several.`, ignore));
+		choices.push(new App.Events.Result(`无视这个提议。用那个价钱，你可以建造自己的平台，甚至好几个。`, ignore));
 		choices.push(new App.Events.Result(`买下平台和匕首供自己使用。`, buy, `Costs ${cashFormat(cost)}`));
 		App.Events.addResponses(node, choices);
 
@@ -36,7 +36,7 @@ App.Events.refsAztecArtifact = class refsAztecArtifact extends App.Events.BaseEv
 				V.eventResults.artifactsBought.push("aztec");
 			}
 			const frag = new DocumentFragment();
-			App.Events.addParagraph(frag, [`You buy the ancient Aztec altar and have it hauled in and set up in the center of your sacrifice room. It'移动起来确实很痛苦，但你'肯定会找到它的用处的。`]);
+			App.Events.addParagraph(frag, [`你购买了这尊古老的阿兹特克祭坛，并让人将它运进来，安置在你祭祀房间的中央。移动它确实很痛苦，但你肯定会找到它的用处的。`]);
 			const t = [`你在办公桌后的展示柜里为这把黑曜石tecpatl找到了一处稳妥的位置，让它时刻提醒你的血统传承。`];
 			if (FutureSocieties.isActive('FSPaternalist')) { // no blood sacrifice allowed for paternalists
 				t.push(`方便的是，当你想要献祭奴隶时，也很容易取用。`);
@@ -60,17 +60,17 @@ App.Events.refsAztecArtifact = class refsAztecArtifact extends App.Events.BaseEv
 			function chooseSlave() {
 				const frag = App.UI.DOM.makeElement("div", null, ['margin-top']);
 
-				frag.append(`Choose a slave to sacrifice. This slave will die.`);
+				frag.append(`选择一名奴隶献祭。这名奴隶将会死亡。`);
 
 				getSlaves()
 					.filter(s => (s.breedingMark === 0 || V.propOutcome === 0 || V.eugenicsFullControl === 1 || !FutureSocieties.isActive('FSRestart')))
 					.forEach(slave => {
 						App.Events.addNode(frag, [
-							App.UI.DOM.link(`Sacrifice ${SlaveFullName(slave)}`, () => {
+							App.UI.DOM.link(`献祭${SlaveFullName(slave)}`, () => {
 								App.UI.DOM.replace(frag, App.UI.SlaveInteract.aztecSlaveSacrificeLife(slave));
 							}),
 							slave.custom.label ? App.UI.DOM.makeElement('span', `(${slave.custom.label})`, ["custom-label"]) : ``,
-							isShelterSlave(slave) ? App.UI.DOM.makeElement("span", "(Shelter)", ["red"]) : ``,
+							isShelterSlave(slave) ? App.UI.DOM.makeElement("span", "（庇护所）", ["red"]) : ``,
 							App.UI.DOM.slaveDescriptionDialog(slave, "(Inspect)"),
 						], "div", ['indent']);
 					});

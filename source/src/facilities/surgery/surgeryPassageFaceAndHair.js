@@ -21,12 +21,12 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 		const artificiality = faceSurgeryArtificiality();
 		const facilityControlledAspects = App.Utils.assignmentControlledAspects(slave);
 
-		App.UI.DOM.appendNewElement("h3", frag, `Hair:`);
+		App.UI.DOM.appendNewElement("h3", frag, `头发：`);
 		frag.append(
 			mainHair(), eyebrows(), armpitHair()
 		);
 
-		App.UI.DOM.appendNewElement("h3", frag, `Face:`);
+		App.UI.DOM.appendNewElement("h3", frag, `面部：`);
 		frag.append(
 			faceShape(), eyes(), ears(), topEars(), hearing(), horns(), lips(), teeth(), voice(), chemosensory()
 		);
@@ -79,11 +79,11 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 			if ((slave.underArmHStyle !== "bald" && slave.underArmHStyle !== "hairless") || (slave.pubicHStyle !== "bald" && slave.pubicHStyle !== "hairless")) {
 				r.push(`${He}`);
 				if (slave.physicalAge >= pubertyAge) {
-					r.push(`naturally grows`);
+					r.push(`自然生长`);
 				} else if (slave.physicalAge >= pubertyAge - 1) {
 					r.push(`开始生长`);
 				} else {
-					r.push(`will someday grow`);
+					r.push(`将会有一天成长`);
 				}
 				r.push(`${slave.origHColor}体毛。`);
 				App.Events.addNode(el, r, "div");
@@ -115,19 +115,19 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 			r.push(`${His} ${slave.faceShape}的脸是`);
 			const faceDiv = App.UI.DOM.appendNewElement("div", el);
 			if (slave.face < -95) {
-				r.push(`very ugly.`);
+				r.push(`非常丑陋。`);
 			} else if (slave.face < -40) {
 				r.push(`ugly.`);
 			} else if (slave.face < -10) {
 				r.push(`unattractive.`);
 			} else if (slave.face <= 10) {
-				r.push(`quite average.`);
+				r.push(`相当普通。`);
 			} else if (slave.face <= 40) {
 				r.push(`attractive.`);
 			} else if (slave.face <= 95) {
 				r.push(`beautiful.`);
 			} else if (slave.face > 95) {
-				r.push(`very beautiful.`);
+				r.push(`非常美丽。`);
 			}
 
 			if (slave.faceImplant === 0) {
@@ -340,33 +340,33 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 			const linkArray = [];
 			r.push(`${He} has`);
 			if (slave.earShape === "normal") {
-				r.push(`normal ears.`);
+				r.push(`普通的耳朵。`);
 			} else if (slave.earShape === "damaged") {
-				r.push(`damaged ears.`);
+				r.push(`受损的耳朵。`);
 				linkArray.push(App.Medicine.Surgery.makeLink(
 					new App.Medicine.Surgery.Procedures.EarRestore(slave),
 					refresh, cheat, facilityControlledAspects
 				));
 			} else if (slave.earShape === "pointy") {
-				r.push(`small pointy ears.`);
+				r.push(`小而尖的耳朵。`);
 			} else if (slave.earShape === "elven") {
-				r.push(`long elf ears.`);
+				r.push(`长长的精灵耳朵。`);
 			} else if (slave.earShape === "orcish") {
-				r.push(`distinct orcish ears.`);
+				r.push(`独特的兽人耳朵。`);
 			} else if (slave.earShape === "cow") {
 				r.push(`耷拉的${App.Utils.translate("cow")}耳朵。`);
 			} else if (slave.earShape === "sheep") {
-				r.push(`cupped sheep ears.`);
+				r.push(`捧着羊的耳朵。`);
 			} else if (slave.earShape === "gazelle") {
-				r.push(`cupped gazelle ears.`);
+				r.push(`捧着羚羊的耳朵。`);
 			} else if (slave.earShape === "deer") {
-				r.push(`cupped deer ears.`);
+				r.push(`捧着鹿的耳朵。`);
 			} else if (slave.earShape === "bird") {
 				r.push(`普通的耳朵，后面长着小簇 ${slave.hColor} 色的羽毛。`);
 			} else if (slave.earShape === "dragon") {
-				r.push(`elongated draconic ears.`);
+				r.push(`延长的龙族耳朵。`);
 			} else if (slave.earShape === "none") {
-				r.push(`no ears.`);
+				r.push(`没有耳朵。`);
 			} else {
 				r.push(`耳朵出错了。你搞砸了。<span class="note">报告此问题</span>`);
 			}
@@ -392,7 +392,7 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 					if (slave.earShape !== "pointy") {
 						if (slave.earShape !== "elven") {
 							linkArray.push(App.Medicine.Surgery.makeLink(
-								new App.Medicine.Surgery.Procedures.EarMinorReshape(slave, "small elfin", "pointy"),
+								new App.Medicine.Surgery.Procedures.EarMinorReshape(slave, "小精灵般的", "pointy"),
 								refresh, cheat, facilityControlledAspects
 							));
 						}
@@ -424,7 +424,7 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 				if (slave.earShape !== "none") {
 					r.push(`只有一对耳朵。`);
 				} else {
-					r.push(`no secondary ears.`);
+					r.push(`没有次要耳朵。`);
 				}
 			} else if (slave.earT === "normal") {
 				if (slave.earShape !== "none") {
@@ -467,7 +467,7 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 			} else if (slave.earT === "horse") {
 				r.push(`一对${App.Utils.translate("horse")}耳朵装点着${his}的头。`);
 			} else {
-				r.push(`You done goofed.`);
+				r.push(`你搞砸了。`);
 				r.push(`<span class="note">举报此内容</span>`);
 			}
 			if (slave.indentureRestrictions >= 2) {
@@ -530,12 +530,12 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 					}
 					if (slave.earT !== "round hyena") {
 						linkArray.push(App.Medicine.Surgery.makeLink(
-							new App.Medicine.Surgery.Procedures.TopEarReshape(slave, "round hyena"),
+							new App.Medicine.Surgery.Procedures.TopEarReshape(slave, "圆润的鬣狗"),
 							refresh, cheat, facilityControlledAspects));
 					}
 					if (slave.earT !== "pointy hyena") {
 						linkArray.push(App.Medicine.Surgery.makeLink(
-							new App.Medicine.Surgery.Procedures.TopEarReshape(slave, "pointy hyena"),
+							new App.Medicine.Surgery.Procedures.TopEarReshape(slave, "尖嘴的鬣狗"),
 							refresh, cheat, facilityControlledAspects));
 					}
 					if (slave.earT !== "fox") {
@@ -606,9 +606,9 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 			if (slave.earImplant === 1) {
 				r.push(`${He} 装有耳蜗植入体。`);
 			} else if (slave.hears <= -2) {
-				r.push(`${He} is deaf.`);
+				r.push(`${He} 是聋的。`);
 			} else {
-				r.push(`${He} has working`);
+				r.push(`${He} 有可用的`);
 				if (slave.hears === -1) {
 					r.push(`内耳，但有听力障碍${(slave.earShape === "none") ? `, 可能是因为缺少外部结构` : ``}.`);
 				} else {
@@ -661,7 +661,7 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 			const linkArray = [];
 			r.push(`${He} has`);
 			if (slave.horn === "none") {
-				r.push(`no horns.`);
+				r.push(`没有角。`);
 			} else {
 				r.push(`${slave.horn}.`);
 			}
@@ -674,12 +674,12 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 				 * @type {Array<[string, FC.HornType, string]>}
 				 */
 				const hornArray = [
-					["Succubus horns", "curved succubus horns", "jet black"],
-					["Backswept horns", "backswept horns", "jet black"],
-					["Bovine horns", "cow horns", "ivory"],
-					["One oni horn", "one long oni horn", slave.skin],
-					["Two oni horns", "two long oni horns", slave.skin],
-					["Small horns", "small horns", "ivory"],
+					["恶魔角", "弯曲的恶魔角", "纯黑"],
+					["向后翘的角", "向后弯曲的角", "纯黑"],
+					["牛角", "牛角", "ivory"],
+					["一个鬼怪角", "一个长长的鬼面角", slave.skin],
+					["两个鬼怪角", "两只长长的鬼怪角", slave.skin],
+					["小角", "小角", "ivory"],
 				];
 				for (const horn of hornArray) {
 					linkArray.push(App.Medicine.Surgery.makeLink(
@@ -703,13 +703,13 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 			const linkArray = [];
 			r.push(`${He} has`);
 			if (slave.lips <= 10) {
-				r.push(`thin, unattractive lips.`);
+				r.push(`瘦削、不吸引人的嘴唇。`);
 			} else if (slave.lips <= 20) {
-				r.push(`normal lips.`);
+				r.push(`普通的嘴唇。`);
 			} else if (slave.lips <= 40) {
-				r.push(`full, attractive lips.`);
+				r.push(`丰满、有吸引力的嘴唇。`);
 			} else if (slave.lips <= 70) {
-				r.push(`plump, beestung lips.`);
+				r.push(`丰润、泛红的嘴唇。`);
 			} else if (slave.lips <= 95) {
 				r.push(`巨大、明显经过改造的嘴唇。`);
 			} else {
@@ -870,7 +870,7 @@ App.UI.surgeryPassageHairAndFace = function(slave, refresh, cheat = false) {
 				r.push(`${He} 有一个人工喉。`);
 			} else {
 				if (slave.voice === 0) {
-					r.push(`${He} is mute.`);
+					r.push(`${He} 是哑的。`);
 				} else if (slave.voice === 1) {
 					r.push(`${He} 声音低沉。`);
 				} else if (slave.voice === 2) {

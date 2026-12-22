@@ -1,7 +1,7 @@
 /** @type {FC.FacilityFramework} */
 App.Data.Facilities.masterSuite = {
 	baseName: "masterSuite",
-	genericName: "Master Suite",
+	genericName: "主卧套房",
 	jobs: {
 		fucktoy: {
 			position: "fucktoy",

@@ -23,7 +23,7 @@ App.Events.PCoupCollaborationChoice = class PCoupCollaborationChoice extends App
 
 		r.push(`自由之女下一次与你通讯，是请求进行一次实时视频通话。你接受了，却惊讶地发现自己面对的是${traitorActor.slaveName}的`);
 		if (traitor.type === "horror") {
-			r.push(`terrified face.`);
+			r.push(`恐惧的表情。`);
 		} else if (traitor.type === "broken") {
 			r.push(`面容恢复了清明；看来${his}的意识已经回到了${him}身上。`);
 		} else {
@@ -40,7 +40,7 @@ App.Events.PCoupCollaborationChoice = class PCoupCollaborationChoice extends App
 					r.push(
 						Spoken(traitorActor, `"Hello, ${Master},"`),
 						`${he} ${say}s 简单地。`,
-						Spoken(traitorActor, `“很快就要开始了。女儿们让我打电话给你，请你配合。她们想要的只是你安保系统的访问代码，而且她们相信我能拿到。你还信任我，对吧？我保证，把代码交给我、让我转交给她们是正确的选择。”`),
+						Spoken(traitorActor, `“很快就要开始了。女儿们让我打电话给你，让你乖乖配合。她们想要的只是你安保系统的访问代码，而且她们相信我一定能拿到。你还不信任我吗？我向你保证，把代码交给我，让我亲手交给她们，这绝对是你唯一正确的选择。”`),
 						`${He}盯着镜头，尽力向${his}传达${his}请求背后的深层含义。`,
 						Spoken(traitorActor, `"可能会很艰难，但我保证我们会挺过去的。"`)
 					);
@@ -109,7 +109,7 @@ App.Events.PCoupCollaborationChoice = class PCoupCollaborationChoice extends App
 				r.push(
 					Spoken(traitorActor, `"Hello, ${Master},"`),
 					`${he} ${say}s 简单地。`,
-					Spoken(traitorActor, `“很快就动手了。女儿们让我打电话向你求助。她们只需要你安保系统的访问代码。你能活下来，${Master}，甚至还能保住你的钱。但生态建筑和奴隶都会被交出去。”`),
+					Spoken(traitorActor, `“很快就要开始了。那些女儿们让我打电话找你，求你帮忙。她们只需要你安保系统的访问代码。你能够活下来，${Master}，甚至还能保住你所有的钱。但那座生态建筑和里面的奴隶，都会被交出去。”`),
 					`${He} 有些犹豫。`,
 					Spoken(traitorActor, `“${Master}，我喜欢自由。但我不想看到你被他们杀死。求求你，求求你同意吧。”`)
 				);
@@ -133,8 +133,8 @@ App.Events.PCoupCollaborationChoice = class PCoupCollaborationChoice extends App
 		App.Events.addParagraph(node, r);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Transmit the codes`, transmit),
-			new App.Events.Result(`Refuse`, refuse)
+			new App.Events.Result(`传输代码`, transmit),
+			new App.Events.Result(`拒绝`, refuse)
 		]);
 
 		function transmit() {

@@ -56,7 +56,7 @@ App.Events.pAbducted = class pAbducted extends App.Events.BaseEvent {
 			r = [];
 			V.fcnn.push("……在一场冲突后情况稳定，并计划在……之后加强安保措施……");
 
-			r.push(`你迅速占了上风，从袋子里挣脱出来，看清了那个企图绑架你的人。被一个孩子打败不在他的计划中，他别无选择，拔出刀，<span class="red">将它刺进你的腹部。</span> 意识到自己刚刚做了什么后，他惊慌失措地逃跑了，留下你流着血，他的刀还插在你身上。`);
+			r.push(`你迅速占了上风，从袋子里猛地挣脱出来，看清了那个企图绑架你的人。被一个孩子打败显然不在他的计划之中，他别无选择，冷笑着拔出刀，<span class="red">狠狠地将它捅进你的腹部，刀刃穿透你的肠子，温热的血顺着刀柄流淌下来。</span> 意识到自己刚刚做了什么后，他惊慌失措地惊叫着逃跑了，留下你跪倒在地，鲜血从伤口喷涌而出，他的刀还深深地插在你的腹腔里，随着你每一次抽搐，刀刃都更深地扎入你的内脏。`);
 			if (V.PC.skill.medicine < 0) {
 				r.push(`你从身体里拔出武器时痛叫出声，捂着喷涌的伤口，一瘸一拐地沿来路返回——回到安全之地的路。你失去意识时，世界天旋地转。`);
 				App.Events.addParagraph(node, r);
@@ -67,14 +67,14 @@ App.Events.pAbducted = class pAbducted extends App.Events.BaseEvent {
 				}
 				App.Events.addParagraph(node, r);
 				r = [];
-				r.push(`提高你摩天大楼的安全措施是个明智之举。或者，你离开公寓时带个保镖。你的钱包可能因为糟糕的缝合而比你的伤更疼，${cashFormatColor(5000, true)} 但至少一周后你就能重新站起来走路了。`);
+				r.push(`提高你摩天大楼的安全措施是个明智之举。或者，你离开公寓时最好带个保镖，否则下次被抢劫时，你的钱包被撕开、缝合得糟糕透顶的伤口，可能会比你现在这处伤更让你痛不欲生，${cashFormatColor(5000, true)} 但至少一周后你就能重新站起来走路了。`);
 				App.Events.addParagraph(node, r);
 				cashX(-5000, "event");
 			} else {
 				r.push(`尽管疼痛难忍，你还是咬紧牙关，按住武器周围伤口施压，然后一瘸一拐地沿原路慢慢往回走。没过多久就有人赶来救助你，而你也总算保持住了镇定，及时说明了自己该被送往何处接受治疗。`);
 				App.Events.addParagraph(node, r);
 				r = [];
-				r.push(`你在舒适温暖的床上醒来，立刻有一位可爱丰满的护士迎接你；这两者都是你为应对严重医疗紧急情况而选择的诊所里熟悉的景象。伤口不重，只需缝几针，应该很快就能愈合，但这会让你暂时无法行动。至少${cashFormatColor(1000, true)}的账单还不算太糟。`);
+				r.push(`你在一张舒适温暖的床上醒来，立刻被一位美丽丰满、胸部饱满的护士迎接，她那柔软的肌肤和诱人的曲线让人移不开眼；这两者都是你为应对严重医疗紧急情况而选择的诊所里熟悉的景象。你身上的伤口虽然不重，只是需要缝几针，很快就能愈合，但接下来的几天你将不得不卧床不起，动弹不得。至少那笔 ${cashFormatColor(1000, true)} 的账单还不算太糟糕。`);
 				if (V.PC.preg > 2 && V.PC.pregKnown) {
 					r.push(`你只庆幸它没有伤到你的子宫。情况本可能糟得多。`);
 				}
@@ -96,8 +96,8 @@ App.Events.pAbducted = class pAbducted extends App.Events.BaseEvent {
 			App.Events.addParagraph(node, r);
 
 			App.Events.addResponses(node, [
-				new App.Events.Result("Scream for help", badEnd),
-				new App.Events.Result("Remain calm", scream),
+				new App.Events.Result("大声呼救", badEnd),
+				new App.Events.Result("保持冷静", scream),
 			]);
 		}
 
@@ -125,10 +125,10 @@ App.Events.pAbducted = class pAbducted extends App.Events.BaseEvent {
 			const node = new DocumentFragment();
 			const bounty = 500 * random(3, 6);
 			let r = [];
-			r.push(`在只有你和绑架者两人的情况下呼救，无异于自找麻烦，所以你闭口不言，等待机会。进出生态城的路就那么几条，这个时辰肯定有人来来往往办自己的事。经历了一段憋屈拥挤的车程，还得忍受你的俘获者自顾自地愉快哼歌，等抵达一处人流尚可的装卸码头时，你忽然想到：要是他们只把你当成一个尚未驯服的奴隶，根本不信你的话，那该怎么办？`);
+			r.push(`在只有你和绑架者两人的情况下呼救，无异于自找麻烦，所以你紧闭嘴巴，咬着牙忍耐，等待机会。进出生态城的路就那么几条，这个时辰肯定有人来来往往地办自己的事。经历了一段令人作呕的狭窄车厢旅程，还得忍受你那俘虏一边哼着歌，一边用沾满你体液的手指轻抚你的脸颊，等到抵达一处人群熙攘的装卸码头时，你的心跳几乎要从胸腔里跳出来——你突然想到：要是他们只把你当成一个尚未驯服的奴隶，根本不信你的话，那该怎么办？`);
 			if (V.PC.actualAge < V.minimumSlaveAge) {
-				r.push(`幸运的是，你其实还未成年，所以你呼救的尖叫声很快引来了关心的工人。他们把那名男子逼到角落，撬开你所在箱子的盖子，让你爬回坚实的地面。那名差点绑架你的人一意识到计划泡汤，就试图逃跑，却迎面挨了一拳。他很快被捆起来，带到你面前任你报复。`);
-				abductor.minorInjury = "black eye";
+				r.push(`幸运的是，你其实还未成年，所以你凄厉的呼救声很快引来了一群工人。他们将那男人逼到角落，撬开你所在的箱子，让你从里面爬出来，重新踏上坚实的地面。那个企图绑架你的男人意识到自己的计划彻底失败，立刻试图逃跑，却撞上了一个拳头，整个人被打得鼻青脸肿。他很快被粗暴地绑住双手双脚，被拖到你面前，任你发泄愤怒。`);
+				abductor.minorInjury = "黑眼圈";
 			} else {
 				r.push(`有时候简单反而更好，于是你大声喊叫说自己被绑架了，谁若能保证你安全返回，你就把${cashFormat(bounty)}给谁。轻松赚钱的前景很快让你的绑架者被按倒，你被解开并扶了起来。这可能让你花了${cashFormatColor(bounty, true)}，但看到那男人趴在你脚边求饶的样子，也就值了。`);
 				cashX(-bounty, "event");
@@ -147,7 +147,7 @@ App.Events.pAbducted = class pAbducted extends App.Events.BaseEvent {
 			node.append(App.Desc.longSlave(abductor, {market: "generic"}));
 			const choices = [];
 			if (V.cash >= contractCost) {
-				choices.push(new App.Events.Result(`Enslave ${him}`, enslave));
+				choices.push(new App.Events.Result(`奴役 ${him}`, enslave));
 				choices.push(new App.Events.Result(`判处${him}在枷锁中示众一天，然后奴役${him}`, stocks));
 				if (V.arcade > 0) {
 					choices.push(new App.Events.Result(`将 ${him} 奴役，并判处 ${him} 在街机厅待一个月`, arcade));
@@ -205,7 +205,7 @@ App.Events.pAbducted = class pAbducted extends App.Events.BaseEvent {
 			}
 
 			function arcade() {
-				assignJob(abductor, "被关在拱廊里");
+				assignJob(abductor, "be confined in the arcade");
 				abductor.sentence = 4;
 				cashX(forceNeg(contractCost), "slaveTransfer", abductor);
 				newSlave(abductor);/* skip New Slave Intro */
@@ -215,7 +215,7 @@ App.Events.pAbducted = class pAbducted extends App.Events.BaseEvent {
 			function dairy() {
 				const el = new DocumentFragment();
 				const r = [];
-				assignJob(abductor, "work in the dairy");
+				assignJob(abductor, "在乳制品工厂工作");
 				cashX(forceNeg(contractCost), "slaveTransfer", abductor);
 				r.push(`你迅速而谨慎地完成了法律手续和生物特征扫描。那个白痴会醒过来`);
 				if (V.dairyStimulatorsSetting > 1) {
@@ -233,10 +233,10 @@ App.Events.pAbducted = class pAbducted extends App.Events.BaseEvent {
 				const el = new DocumentFragment();
 				const actions = [`${V.seeBestiality ? 'getting fucked by' : 'putting on shows with'}种动物`];
 				if (V.farmyardShows < 2) {
-					actions.push(`working the fields`);
+					actions.push(`在田地里劳作`);
 				}
 				const r = [];
-				assignJob(abductor, "work as a farmhand");
+				assignJob(abductor, "作为农场工人工作");
 				cashX(forceNeg(contractCost), "slaveTransfer", abductor);
 				r.push(`你迅速而谨慎地完成了法律手续和生物识别扫描。那个白痴会在${V.farmyardName}醒来，在那里${he}将在余下的${his}天里${toSentence(actions)}。`);
 				newSlave(abductor);/* skip New Slave Intro */

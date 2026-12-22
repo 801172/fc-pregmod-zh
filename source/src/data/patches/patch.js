@@ -43,7 +43,7 @@
  * So is `App.Utils.objectExistsAndHasKeys()` 处理简单/扁平对象时。\n * @see App.Utils.objectExistsAndHasKeys\n *\n * 旧版补丁的命名方案为： `legacy_[save's releaseID].js`.
  * The releaseID of a legacy patch should be the save's releaseID +1.
  *
- * If a legacy patch already exists for the save'releaseID，但存档仍然不会't load.
+ * If a legacy patch already exists for the save'发布ID，但存档仍然不会't load.
  * Then add the code needed to make the save load to the bottom of the existing patch.
  * Make sure not to modify the existing code in the patch as that code is what was required to get other peoples saves to load
  *
@@ -68,9 +68,9 @@
  */
 App.Patch.register = (patchRecord) => {
 	if (patchRecord.releaseID === 2000) {
-		throw new Error("releaseID 2000 无法使用，跳过它并改用 2001");
+		throw new Error("发布ID 2000 无法使用，跳过它并改用 2001");
 	} else if (Object.keys(App.Patch.Patches).includes(String(patchRecord.releaseID))) {
-		throw new Error(`每个 releaseID 只能有一个补丁，而 releaseID ${patchRecord.releaseID} 已经存在一个补丁。`);
+		throw new Error(`每个发布编号只能对应一个补丁，而发布编号 ${patchRecord.releaseID} 已经存在一个补丁。`);
 	} else if (patchRecord.releaseID > App.Version.release) {
 		throw new Error(`已存在针对版本${patchRecord.releaseID}的补丁，但App.Version.release === ${App.Version.release}。你是否忘记在'src/002-config/fc-version.js'中递增版本号了？`);
 	} else if (patchRecord.descriptionOfChanges.trim() === "") {

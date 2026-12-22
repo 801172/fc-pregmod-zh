@@ -32,7 +32,7 @@ App.Desc.collar = function(slave) {
 						r.push(`"I'm a mommy now!"`);
 					} else if (slave.pregKnown === 1) {
 						if (slave.pregType === 1) {
-							r.push(`"${num(1)} baby`);
+							r.push(`"${num(1)} 婴儿`);
 						} else {
 							r.push(`"${num(slave.pregType)}宝宝们`);
 						}
@@ -167,11 +167,11 @@ App.Desc.collar = function(slave) {
 			r.push(`${He}戴着一条领带，不过它遮住了一个实际上非常适合用于束缚的项圈。`);
 			break;
 		case "ancient Egyptian":
-			r.push(`${He} 戴着一条美丽的金色 wesekh 宽项圈，它从 ${his} 的颈部延伸到双肩，并垂落在 ${his} 的胸前。`);
+			r.push(`${He}戴着一条美丽的金色 乌塞赫 宽项圈，它从${his} 的颈部延伸到双肩，并垂落在 ${his} 的胸前。`);
 			break;
 		case "cruel retirement counter":
 		case "nice retirement counter":
-			r.push(`${He} is wearing a`);
+			r.push(`${He} 正穿着一件`);
 			if (slave.collar === "cruel retirement counter") {
 				r.push(`heavy metal collar`);
 			} else {

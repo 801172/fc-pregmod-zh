@@ -894,7 +894,7 @@ App.Update.SlaveDatatypeCleanup = (function SlaveDatatypeCleanup() {
 		slave.chastityPenis = Math.clamp(+slave.chastityPenis, 0, 1) || 0;
 		slave.chastityVagina = Math.clamp(+slave.chastityVagina, 0, 1) || 0;
 		slave.choosesOwnClothes = Math.clamp(+slave.choosesOwnClothes, 0, 1) || 0;
-		if (typeof slave.clothes !== "string" || slave.clothes === "选择她自己的衣服") {
+		if (typeof slave.clothes !== "string" || slave.clothes ==="choosing her own clothes") {
 			slave.clothes = "no clothing";
 		}
 		if (typeof slave.collar !== "string") {
@@ -2869,7 +2869,7 @@ App.Update.RARuleDatatypeCleanup = function() {
 				set[acc] = null;
 			}
 		}
-		if (set.clothes === "选择她自己的衣服") {
+		if (set.clothes ==="choosing her own clothes") {
 			set.clothes = null;
 			set.choosesOwnClothes = 1;
 		}

@@ -40,9 +40,9 @@ App.Events.RESSSurgeryAddict = class RESSSurgeryAddict extends App.Events.BaseEv
 		}
 		r.push(`远程手术室，`);
 		if (canSee(eventSlave)) {
-			r.push(`staring intently at`);
+			r.push(`专注地盯着`);
 		} else {
-			r.push(`gazing longingly towards`);
+			r.push(`渴望地凝视着`);
 		}
 		r.push(`设备。${He} 没有违反任何规则，但这种行为太奇怪了，于是你展开调查。${He} 问道`);
 		if (eventSlave.lips > 70) {
@@ -81,7 +81,7 @@ App.Events.RESSSurgeryAddict = class RESSSurgeryAddict extends App.Events.BaseEv
 			}
 			r.push(`${He}有着夸张巨大的嘴唇、乳房和臀部；${he}看起来像是一个傻瓜的漫画形象。${He}感激地哭泣着`);
 			if (canSee(eventSlave)) {
-				r.push(`to see ${himself},`);
+				r.push(`为了看到${himself},`);
 			} else if (!hasAnyArms(eventSlave)) {
 				r.push(`to`);
 				if (canHear(eventSlave)) {
@@ -89,7 +89,7 @@ App.Events.RESSSurgeryAddict = class RESSSurgeryAddict extends App.Events.BaseEv
 				} else {
 					r.push(`discover`);
 				}
-				r.push(`how ${he} looks,`);
+				r.push(`看看${he}的外貌,`);
 			} else {
 				r.push(`而${he}感受着${his}的新身体，`);
 			}

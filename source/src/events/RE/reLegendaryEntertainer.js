@@ -36,7 +36,7 @@ App.Events.RELegendaryEntertainer = class RELegendaryEntertainer extends App.Eve
 		App.Events.addParagraph(node, r);
 		r = [];
 
-		r.push(`这是一个难得的机会。这样的受欢迎程度和名气今天还在，明天就可能消失。通过在宣传上投入大笔资金，有可能真正让${him}在公众心中确立为一位引人注目的名妓。成功没有保证，但如果你成功了，${his}的价值将大大提升。`);
+		r.push(`这是一个难得的机会。这样的受欢迎程度和名气今天还在，明天就可能消失。通过在宣传上投入大笔资金，有可能真正让${him}在公众心中确立为一位令人垂涎的名妓，一个以肉体和欲望换取财富与地位的尤物。成功没有保证，但如果你成功了，${his}的价值将大大提升，甚至可能成为整个城市最炙手可热的玩物，供人观赏、玩弄与支配。`);
 
 		App.Events.addParagraph(node, r);
 
@@ -79,12 +79,12 @@ App.Events.RELegendaryEntertainer = class RELegendaryEntertainer extends App.Eve
 					slave.prestige = 1;
 					slave.prestigeDesc = "$He 是自由之城中著名的妓女，可以取悦任何人。";
 				}
-				addTrinket(`famous courtesan`, {
+				addTrinket(`著名妓女`, {
 					name: slave.slaveName,
 					id: slave.ID
 				});
 			} else {
-				r.push(`You buy media coverage of ${him}, 投资一场广告宣传活动，甚至安排有影响力且品味出众的人士品尝并评价 ${his} gentle caresses. Unfortunately, popularity remains an art, not a science; though you do your best, the public mind's fancy eludes your grasp. As ${his} owner, your reputation has <span class="green">increased,</span> but in a week ${he}'ll be forgotten.`);
+				r.push(`你购买了 ${him} 的媒体曝光，投资了一场广告宣传活动，甚至安排有影响力且品味出众的人士品尝并评价 ${his} 的温柔抚摸。不幸的是，流行度仍是一门艺术，而非科学；尽管你尽了最大努力，公众的喜好仍难以捉摸。作为 ${his} 的主人，你的声誉已经 <span class="green">增加</span>，但一周后 ${he} 就会被遗忘。`);
 			}
 
 			App.Events.addParagraph(frag, r);
@@ -103,12 +103,12 @@ App.Events.RELegendaryEntertainer = class RELegendaryEntertainer extends App.Eve
 					slave.prestige = 1;
 					slave.prestigeDesc = "$He 是自由之城中著名的妓女，可以取悦任何人。";
 				}
-				addTrinket(`famous courtesan`, {
+				addTrinket(`著名妓女`, {
 					name: slave.slaveName,
 					id: slave.ID
 				});
 			} else {
-				r.push(`You buy prime media coverage of ${him}, 投入巨资开展一场盛大的广告宣传，甚至安排极具影响力且品味高雅的人士前来品尝并撰写评价 ${his} gentle caresses. Unfortunately, popularity remains an art, not a science; though you do your best, the public mind's fancy eludes your grasp. As ${his} owner, your reputation has <span class="reputation">increased,</span> but in a week ${he}'ll be forgotten.`);
+				r.push(`你购买了 ${him} 的顶级媒体曝光，投入巨资开展了一场盛大的广告宣传，甚至安排极具影响力且品味高雅的人士前来品尝并撰写评价 ${his} 的温柔抚摸。不幸的是，流行度仍是一门艺术，而非科学；尽管你尽了最大努力，公众的喜好仍难以捉摸。作为 ${his} 的主人，你的声誉已经 <span class="reputation">增加</span>，但一周后 ${he} 就会被遗忘。`);
 				repX(2000, "event", slave);
 			}
 			App.Events.addParagraph(frag, r);

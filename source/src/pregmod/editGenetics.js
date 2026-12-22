@@ -302,7 +302,7 @@ App.UI.editGenetics = function() {
 		makeHeader(`Breast shape`);
 		cell = App.UI.DOM.appendNewElement("td", row, s.boobShape, ["editor", "choice-editor"]);
 		cell.setAttribute("data-param", "boobShape");
-		cell.setAttribute("data-choices", "正常，挺拔，下垂， torpedo-shaped（ torpedo-shaped ），向下，宽距");
+		cell.setAttribute("data-choices", "正常，挺拔，下垂，鱼雷形（鱼雷形），向下，宽距");
 
 		makeHeader(`Nipples`);
 		cell = App.UI.DOM.appendNewElement("td", row, s.nipples, ["editor", "choice-editor"]);
@@ -644,7 +644,7 @@ App.UI.editGenetics = function() {
 	 */
 	function parentFullName(id) {
 		if (id === 0) {
-			return App.UI.DOM.makeElement("span", "unknown", "note");
+			return App.UI.DOM.makeElement("span", "未知", "note");
 		}
 		if (id === -1) {
 			/* The PC */
@@ -654,7 +654,7 @@ App.UI.editGenetics = function() {
 			return parent
 				? birthFullName(parent)
 				: App.Events.makeNode([
-					App.UI.DOM.makeElement("span", "missing", "note"),
+					App.UI.DOM.makeElement("span", "缺失", "note"),
 					`(${id})`
 				]);
 		}

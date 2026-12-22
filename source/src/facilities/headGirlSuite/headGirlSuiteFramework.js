@@ -4,7 +4,7 @@ App.Data.Facilities.headGirlSuite = {
 	genericName: null,
 	jobs: {
 		HGToy: {
-			position: "Head Girl's toy",
+			position: "女班长的玩具",
 			assignment: Job.HEADGIRLSUITE,
 			publicSexUse: true,
 			fuckdollAccepted: false,
@@ -19,7 +19,7 @@ App.Data.Facilities.headGirlSuite = {
 	},
 	defaultJob: "HGToy",
 	manager: {
-		position: "Head Girl",
+		position: "女领班",
 		assignment: Job.HEADGIRL,
 		careers: App.Data.Careers.Leader.HG,
 		skill: "headGirl",

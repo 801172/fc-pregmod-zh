@@ -29,7 +29,7 @@ App.Facilities.Brothel.ads = function() {
 				text.push(`${capFirstChar(V.brothelName)}装饰成古埃及的生育神庙。顾客被请到流水旁的沙发上放松，以便奴隶们跳舞来引诱他们。`);
 				break;
 			case "Edo Revivalist":
-				text.push(`${capFirstChar(V.brothelName)}的布置像江户时代的风月场所，以当时的标准看也颇为下流。不过，女孩们通常会穿着衣服，直到把客人领到纸拉门后面，尽管这并不能阻止里面活动的剪影映在门上被看见。`);
+				text.push(`${capFirstChar(V.brothelName)}的布置仿若江户时代的风月场所，以当时的标准来看也极为肮脏低俗。尽管如此，女孩们一般仍穿着衣物，直到将客人引至纸拉门后才脱去衣衫，然而即便如此，门帘上仍隐约映出她们在后方进行的种种肉欲活动，那些扭曲的影子仿佛在诱惑着门外的人，令人忍不住想要窥视那被遮掩的秘境。`);
 				break;
 			case "Arabian Revivalist":
 				text.push(`${capFirstChar(V.brothelName)}被布置成阿拉伯奴隶市场，商品站在小平台上，价格清晰可见。顾客在做出决定并把女孩拖到帘子后面之前，被允许抚摸。`);
@@ -128,7 +128,7 @@ App.Facilities.Brothel.ads = function() {
 				text.push(`各种大小和形状的乳房和臀部`);
 			}
 
-			text.push(`are on display, and`);
+			text.push(`正在展示，且`);
 
 			if (V.brothelAdsImplanted === 1) {
 				text.push(`其中大部分都通过植入物得到了增强。`);
@@ -202,20 +202,20 @@ App.Facilities.Brothel.ads = function() {
 		App.Events.addNode(div, text);
 
 		if (V.brothelAdsSpending >= 1000) {
-			links.push(App.UI.DOM.link(`Decrease`, () => {
+			links.push(App.UI.DOM.link(`减少`, () => {
 				V.brothelAdsSpending -= 1000;
 				App.UI.reload();
 			}));
 		} else {
-			links.push(App.UI.DOM.disabledLink(`Decrease`, [`Minimum reached`]));
+			links.push(App.UI.DOM.disabledLink(`Decrease`, [`最低要求已达到`]));
 		}
 		if (V.brothelAdsSpending < 5000) {
-			links.push(App.UI.DOM.link(`Increase`, () => {
+			links.push(App.UI.DOM.link(`增加`, () => {
 				V.brothelAdsSpending += 1000;
 				App.UI.reload();
 			}));
 		} else {
-			links.push(App.UI.DOM.disabledLink(`Increase`, [`Maximum reached`]));
+			links.push(App.UI.DOM.disabledLink(`Increase`, [`已达上限`]));
 		}
 
 		App.UI.DOM.appendNewElement("div", div, App.UI.DOM.generateLinksStrip(links), ['indent']);
@@ -226,7 +226,7 @@ App.Facilities.Brothel.ads = function() {
 	function report() {
 		const div = document.createElement("div");
 
-		App.UI.DOM.appendNewElement("h2", div, `Ad Campaign`);
+		App.UI.DOM.appendNewElement("h2", div, `广告活动`);
 		App.UI.DOM.appendNewElement("div", div, App.Ads.report("brothel", true));
 
 		return div;

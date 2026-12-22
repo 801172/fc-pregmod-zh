@@ -27,11 +27,11 @@ App.Events.RESSShapedAreolae = class RESSShapedAreolae extends App.Events.BaseEv
 		r.push(App.UI.DOM.slaveDescriptionDialog(eventSlave));
 		r.addToLast(`的乳房是真正的艺术作品。${His}`);
 		if ((eventSlave.boobsImplant/eventSlave.boobs) >= .60) {
-			r.push(`massive fake`);
+			r.push(`巨大的假货`);
 		} else if (eventSlave.boobsImplant > 0) {
-			r.push(`massive, partially unnatural`);
+			r.push(`巨大的，部分不自然`);
 		} else {
-			r.push(`massive, sagging natural`);
+			r.push(`巨大的，下垂的天然`);
 		}
 		r.push(`胸部是${his}身材最显眼的部分，但真正吸引眼球的是${his}那独特的、${eventSlave.areolaeShape}形状的乳晕。${his}乳头周围的深色皮肉在其他任何${woman}身上都会是——也本应是——圆形的，而可爱的${eventSlave.areolaeShape}形状环绕在${eventSlave.slaveName}的乳头周围，这证明了你对${him}的改造有多深。${He}对你忠心耿耿，以至于${he}很喜欢炫耀${his}的特别本钱。`);
 
@@ -58,7 +58,7 @@ App.Events.RESSShapedAreolae = class RESSShapedAreolae extends App.Events.BaseEv
 				r.push(`无肢体的躯干和头部完全暴露：除了 ${his} 面部的下部，还有 ${his} 的乳房。`);
 			} else {
 				if (hasAllLimbs(eventSlave)) {
-					r.push(`arms, legs,`);
+					r.push(`手臂，腿，`);
 				} else {
 					r.push(`limbs`);
 				}
@@ -80,7 +80,7 @@ App.Events.RESSShapedAreolae = class RESSShapedAreolae extends App.Events.BaseEv
 			} else {
 				r.push(`可能看不见，`);
 			}
-			r.push(`but ${he} can still`);
+			r.push(`但 ${he} 仍然可以`);
 			if (canHear(eventSlave)) {
 				r.push(`听到赞许的低语声`);
 			} else {

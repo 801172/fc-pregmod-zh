@@ -20,29 +20,29 @@ App.PersonalAttention.reset = function() {
 App.PersonalAttention.update = function(input) {
 	switch (input) {
 		case "soften her behavioral flaw":
-			return "soften behavioral flaw";
+			return "缓和行为缺陷";
 		case "fix her behavioral flaw":
-			return "fix behavioral flaw";
+			return "修复行为缺陷";
 		case "soften her sexual flaw":
-			return "soften sexual flaw";
+			return "缓解性缺陷";
 		case "fix her sexual flaw":
-			return "fix sexual flaw";
+			return "修复性缺陷";
 		case "break her will":
-			return "break will";
+			return "打破意志";
 		case "harshly break her will":
-			return "harshly break will";
+			return "严厉打破意志";
 		case "build her devotion":
-			return "build devotion";
+			return "建立奉献";
 		case "look after her health":
 			return "health";
 		case "teach her":
-			return "learn skills";
+			return "学习技能";
 		case "train her":
-			return "combat training";
+			return "战斗训练";
 		case "spar with her":
 			return "spar";
 		case "explore her sexuality":
-			return "explore sexuality";
+			return "探索性取向";
 		case "manage your libido":
 			return "ravish";
 		case "sate your lust":
@@ -70,30 +70,30 @@ App.PersonalAttention.getText = function(objective, slave) {
 			return `减轻${his}的性缺陷`;
 		case "fix sexual flaw":
 			if (App.Data.misc.paraphiliaList.includes(slave.sexualFlaw)) {
-				return `remove ${his} paraphilia`;
+				return `移除 ${his} 的恋物癖`;
 			} else {
 				return `修复 ${his} 的性缺陷`;
 			}
 		case "break will":
-			return `break ${his} will`;
+			return `击碎 ${his} 的意志`;
 		case "harshly break will":
 			return `粗暴地摧毁${his}的意志`;
 		case "build devotion":
-			return `build ${his} devotion`;
+			return `建立 ${his} 的忠诚`;
 		case "health":
 			return `照顾${his}的健康`;
 		case "learn skills":
 			return `teach ${him}`;
 		case "combat training":
-			return `teach ${him} combat`;
+			return `教授${him}战斗技巧`;
 		case "spar":
-			return `spar with ${him}`;
+			return `与${him}切磋`;
 		case "explore sexuality":
-			return `explore ${his} sexuality`;
+			return `探索${his}的性取向`;
 		case "ravish":
-			return `manage your libido`;
+			return `管理你的性欲`;
 		case "ravished":
-			return `sate your lust`;
+			return `满足你的欲望`;
 		case "torture":
 			return `torture ${him}`;
 	}
@@ -107,7 +107,7 @@ App.PersonalAttention.getText = function(objective, slave) {
  * @returns {boolean}
  */
 globalThis.getPersonalAttention = function(ID, objective = null) {
-	const tasks = ["soften behavioral flaw", "fix behavioral flaw", "soften sexual flaw", "fix sexual flaw", "break will", "harshly break will", "build devotion", "health", "learn skills", "combat training", "spar", "explore sexuality"]; // Not counting rutting and torture as training.
+	const tasks = ["缓和行为缺陷", "修复行为缺陷", "缓解性缺陷", "修复性缺陷", "打破意志", "严厉打破意志", "建立奉献", "health", "学习技能", "战斗训练", "spar", "探索性取向"]; // Not counting rutting and torture as training.
 	if (typeof V.personalAttention.slaves === "undefined") {
 		return false;
 	} else if (!ID) {

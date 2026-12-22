@@ -45,7 +45,7 @@ App.Events.RESSSolitaryDesperation = class RESSSolitaryDesperation extends App.E
 		r.push(Spoken(eventSlave, `“请别走！只要你再待一会儿，我什么都愿意做，不管你是谁！我只是需要有人陪陪我！求你了！”`));
 		App.Events.addParagraph(node, r);
 
-		let choices = [new App.Events.Result("Keep walking", walk), new App.Events.Result(`冒充奴隶并操纵 ${him}`, impersonate)];
+		let choices = [new App.Events.Result("继续走", walk), new App.Events.Result(`冒充奴隶并操纵 ${him}`, impersonate)];
 		if (V.PC.belly < 5000){
 			if (canPenetrate(V.PC) && (canDoAnal(eventSlave) || canDoVaginal(eventSlave)) && canWalk(eventSlave)) {
 				choices.push(new App.Events.Result(`利用 ${his} 对人际接触的需求`, exploit,
@@ -66,7 +66,7 @@ App.Events.RESSSolitaryDesperation = class RESSSolitaryDesperation extends App.E
 			if (eventSlave.pregKnown === 1) {
 				r.push(`pregnant`);
 			}
-			r.push(`piece of meat, now.`);
+			r.push(`一块肉，现在。`);
 			applyMindbroken(eventSlave);
 			return r;
 		}
@@ -85,9 +85,9 @@ App.Events.RESSSolitaryDesperation = class RESSSolitaryDesperation extends App.E
 			} else {
 				r.push(`brothel.`);
 			}
-			r.push(`In your`);
+			r.push(`在你的`);
 			if (V.PC.title === 1 || V.PC.voice === 1) {
-				r.push(`fake female`);
+				r.push(`假女性`);
 			} else {
 				r.push(`slave's`);
 			}
@@ -95,11 +95,11 @@ App.Events.RESSSolitaryDesperation = class RESSSolitaryDesperation extends App.E
 			if (canSee(eventSlave)) {
 				r.push(`揭示你真实的身份，并让`);
 			} else {
-				r.push(`and let`);
+				r.push(`并让`);
 			}
-			r.push(`your voice return to`);
+			r.push(`你的声音回到`);
 			if (V.PC.title === 1 || V.PC.voice === 1) {
-				r.push(`its masculine harshness.`);
+				r.push(`其男性粗哑的音色。`);
 			} else {
 				r.push(`那是一个自信而强大的女人的姿态。`);
 			}

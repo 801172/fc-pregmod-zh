@@ -330,7 +330,7 @@ App.Mods.SecExp.securityReport = function(oldACitizens) {
 		if (V.SecExp.buildings.secHub.coldstorage < 6) {
 			if (V.SecExp.core.authority > 12000) {
 				if (V.SecExp.buildings.secHub.coldstorage === 0) {
-					r.push(`Adding a facility`);
+					r.push(`添加一个设施`);
 				} else {
 					r.push(`改善附设的冷藏设施`);
 				}
@@ -485,11 +485,11 @@ App.Mods.SecExp.securityReport = function(oldACitizens) {
 		} else {
 			r.push(`伟大的大脑植入项目正在稳步推进。本周我们取得了`);
 			if (V.SecExp.buildings.riotCenter.brainImplantProject <= 2) {
-				r.push(`some small progress.`);
+				r.push(`一些微小的进展。`);
 			} else if (V.SecExp.buildings.riotCenter.brainImplantProject <= 4) {
-				r.push(`some progress.`);
+				r.push(`一些进展。`);
 			} else {
-				r.push(`good progress.`);
+				r.push(`良好的进展。`);
 			}
 		}
 	}

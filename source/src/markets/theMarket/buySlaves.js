@@ -7,7 +7,7 @@ App.UI.buySlaves = function() {
 	const minCost = minimumSlaveCost();
 	let linkArray;
 
-	App.UI.DOM.appendNewElement("h1", el, "The Market");
+	App.UI.DOM.appendNewElement("h1", el, "市场");
 	App.UI.DOM.appendNewElement("p", el, `有许多不同的组织可以购买奴隶，但其中许多对客户很挑剔，只有你声誉良好时才会卖给你。`, ["note"]);
 
 	if (V.slaveCostFactor > 1.1) {
@@ -22,19 +22,19 @@ App.UI.buySlaves = function() {
 		App.UI.DOM.appendNewElement("div", el, `奴隶市场行情稳定；奴隶价格中等。`);
 	}
 
-	App.UI.DOM.appendNewElement("h2", el, "Sex Slave Purchase Options");
+	App.UI.DOM.appendNewElement("h2", el, "性奴购买选项");
 
 	// Cheap
 	el.append(storeBlock(App.Data.Markets.low));
 
 	// Neighbors
-	App.UI.DOM.appendNewElement("h3", el, "Neighboring Arcologies");
+	App.UI.DOM.appendNewElement("h3", el, "邻近的生态建筑");
 	App.UI.DOM.appendNewElement("div", el, "生态建筑的繁荣与文化会影响曾在那里生活过的奴隶。", ["note"]);
 	App.UI.DOM.appendNewElement("div", el, neighborsBlock());
 
 	// Schools
 	if (V.rep > 6000) {
-		App.UI.DOM.appendNewElement("h3", el, "Slave Schools");
+		App.UI.DOM.appendNewElement("h3", el, "奴隶学校");
 		App.UI.DOM.appendNewElement("div", el, "价格高昂；会年轻且健康。", ["note"]);
 		el.append(storeBlock(App.Data.Markets.schools));
 	} else {
@@ -42,7 +42,7 @@ App.UI.buySlaves = function() {
 	}
 
 	// High end
-	App.UI.DOM.appendNewElement("h3", el, "Special");
+	App.UI.DOM.appendNewElement("h3", el, "特殊");
 	el.append(storeBlock(App.Data.Markets.high));
 	return el;
 
@@ -68,7 +68,7 @@ App.UI.buySlaves = function() {
 				const linkUnit = document.createElement("span");
 				linkUnit.append(
 					App.UI.DOM.link(
-						"Slaves from",
+						"奴隶来源",
 						() => {
 							V.market = new App.Markets.Global("neighbor");
 							V.market.numArcology = i;
@@ -92,7 +92,7 @@ App.UI.buySlaves = function() {
 								V.returnTo = "Buy Slaves";
 							},
 							[],
-							"Bulk Slave Intro"
+							"批量奴隶介绍"
 						)
 					);
 				}
@@ -108,7 +108,7 @@ App.UI.buySlaves = function() {
 								V.returnTo = "Buy Slaves";
 							},
 							[],
-							"Bulk Slave Intro"
+							"批量奴隶介绍"
 						)
 					);
 				}
@@ -161,7 +161,7 @@ App.UI.buySlaves = function() {
 							V.returnTo = "Buy Slaves";
 						},
 						[],
-						`Bulk Slave Intro`
+						`批量奴隶介绍`
 					)
 				);
 			}
@@ -176,7 +176,7 @@ App.UI.buySlaves = function() {
 							V.returnTo = "Buy Slaves";
 						},
 						[],
-						`Bulk Slave Intro`
+						`批量奴隶介绍`
 					)
 				);
 			}
@@ -205,7 +205,7 @@ App.UI.buySlaves = function() {
 		V.nextButton = "Back";
 		V.nextLink = "Buy Slaves";
 		V.returnTo = "Buy Slaves";
-		App.UI.StoryCaption.encyclopedia = store && store.encyclopedia ? store.encyclopedia : "Obtaining Slaves";
+		App.UI.StoryCaption.encyclopedia = store && store.encyclopedia ? store.encyclopedia : "获得奴隶";
 		// Multi-Purchase Support
 		if (V.market.newSlaves.length > 0) {
 			V.nextButton = "Continue";

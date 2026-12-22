@@ -12,7 +12,7 @@ App.Facilities.StatsHelper = class {
 		this._slaveExtraCols = slaveExtraCols;
 
 		const row = document.createElement("tr");
-		App.UI.DOM.appendNewElement("th", row, "Items").colSpan = 1 + this._slaveExtraCols;
+		App.UI.DOM.appendNewElement("th", row, "物品").colSpan = 1 + this._slaveExtraCols;
 		for (let i = 0; i < columns.length; ++i) {
 			App.UI.DOM.appendNewElement("th", row, columns[i]); // additional narrow columns
 		}
@@ -181,7 +181,7 @@ App.Facilities.Brothel.Stats = function(showDetails) {
 	if (!V.showEconomicDetails) {
 		return document.createDocumentFragment();
 	} else if (!V.facility || !V.facility.brothel) {
-		return App.UI.DOM.makeElement("h4", `- No statistics for ${V.brothelName} gathered this week -`);
+		return App.UI.DOM.makeElement("h4", `- 本周未收集到 ${V.brothelName} 的统计数据 -`);
 	}
 
 	const b = V.facility.brothel;
@@ -196,25 +196,25 @@ App.Facilities.Brothel.Stats = function(showDetails) {
 		}
 	}
 
-	const H = new App.Facilities.StatsHelper(["Revenue", "Expenses", "Net Income", "Rep. Change"],
+	const H = new App.Facilities.StatsHelper(["Revenue", "Expenses", "净收入", "声望变化"],
 		adsIncome > 0 ? 2 : 1);
 
-	H.addValueRow("Total whoring income", [
+	H.addValueRow("总卖淫收入", [
 		H.makeValueCell(b.whoreIncome, {type: "cash"}),
 		H.makeEmptyCell(),
 		H.makeValueCell(b.whoreIncome, {type: "cash"}),
 		H.makeValueCell(b.rep, {showSign: true, type: "reputation"})
 	]);
-	H.addValueRow("Total whore living costs", [
+	H.addValueRow("总妓女生活成本", [
 		H.makeEmptyCell(),
 		H.makeValueCell(b.whoreCosts, {forceNeg: true, type: "cash"}),
 		H.makeValueCell(b.whoreCosts, {forceNeg: true, showSign: true, type: "cash"}),
 		H.makeEmptyCell()
 	]);
 	if (showDetails) {
-		H.startSlaveStatsSection("Whore details", ["Whore", "Customers",
-			...adsIncome > 0 ? ["Ad Revenue", "Total Revenue"] : ["Revenue"],
-			"Expenses", "Net Income", "Rep. Change"]);
+		H.startSlaveStatsSection("妓女详情", ["Whore", "Customers",
+			...adsIncome > 0 ? ["广告收入", "总收入"] : ["Revenue"],
+			"Expenses", "净收入", "声望变化"]);
 		for (const record of b.income.values()) {
 			const revenue = record.income + record.adsIncome;
 			const netIncome = revenue - record.cost;
@@ -230,21 +230,21 @@ App.Facilities.Brothel.Stats = function(showDetails) {
 	}
 	H.startSummarySection();
 	if (b.adsIncome > 0) {
-		H.addValueRow("Additional income", [
+		H.addValueRow("额外收入", [
 			H.makeValueCell(b.adsIncome, {type: "cash"}),
 			H.makeEmptyCell(),
 			H.makeValueCell(b.adsIncome, {type: "cash"}),
 			H.makeEmptyCell()
 		]);
 	}
-	H.addValueRow("Brothel maintenance", [
+	H.addValueRow("妓院维护", [
 		H.makeEmptyCell(),
 		H.makeValueCell(b.maintenance, {forceNeg: true, type: "cash"}),
 		H.makeValueCell(b.maintenance, {forceNeg: true, showSign: true, type: "cash"}),
 		H.makeEmptyCell()
 	]);
 	if (b.adsCosts > 0) {
-		H.addValueRow("Advertising program", [
+		H.addValueRow("广告计划", [
 			H.makeValueCell(b.adsIncome, {type: "cash"}),
 			H.makeValueCell(b.adsCosts, {forceNeg: true, type: "cash"}),
 			H.makeValueCell(b.adsIncome - b.adsCosts, {type: "cash"}),
@@ -272,7 +272,7 @@ App.Facilities.Club.Stats = function(showDetails) {
 	if (!V.showEconomicDetails) {
 		return document.createDocumentFragment();
 	} else if (!V.facility || !V.facility.club) {
-		return App.UI.DOM.makeElement("h4", `- No statistics for ${V.clubName} gathered this week -`);
+		return App.UI.DOM.makeElement("h4", `- 本周未收集到 ${V.clubName} 的统计数据 -`);
 	}
 
 	const b = V.facility.club;
@@ -280,22 +280,22 @@ App.Facilities.Club.Stats = function(showDetails) {
 		b[prop] = b[prop] || 0;
 	}
 
-	const H = new App.Facilities.StatsHelper(["Rep. Gain", "Expenses", "Rep/Expenses", "Extra Income"]);
-	H.addValueRow("Total slut rep gain", [
+	const H = new App.Facilities.StatsHelper(["代表声望", "Expenses", "Rep/Expenses", "额外收入"]);
+	H.addValueRow("总奴隶代表声望", [
 		H.makeValueCell(b.whoreIncome, {showSign: true, type: "reputation"}),
 		H.makeEmptyCell(),
 		H.makeEmptyCell(),
 		H.makeValueCell(b.rep, {type: "cash"})
 	]);
-	H.addValueRow("Total slut living costs", [
+	H.addValueRow("总奴隶生活费用", [
 		H.makeEmptyCell(),
 		H.makeValueCell(b.whoreCosts, {forceNeg: true, type: "cash"}),
 		H.makeEmptyCell(),
 		H.makeEmptyCell()
 	]);
 	if (showDetails) {
-		H.startSlaveStatsSection("Public slut details", ["Slut", "Customers", "Rep. Gain",
-			"Expenses", "Rep/Expenses", "Extra Income"]);
+		H.startSlaveStatsSection("公开奴隶详情", ["Slut", "Customers", "代表声望",
+			"Expenses", "Rep/Expenses", "额外收入"]);
 		for (const record of b.income.values()) {
 			const netIncome = record.income / record.cost;
 			H.addValueRow(H.makeSlaveLabel(record.slaveName, record.customLabel), [
@@ -309,21 +309,21 @@ App.Facilities.Club.Stats = function(showDetails) {
 	}
 	H.startSummarySection();
 	if (b.adsIncome > 0) {
-		H.addValueRow("Additional rep gain", [
+		H.addValueRow("额外声望", [
 			H.makeValueCell(b.adsIncome, {type: "reputation"}),
 			H.makeEmptyCell(),
 			H.makeEmptyCell(),
 			H.makeEmptyCell()
 		]);
 	}
-	H.addValueRow("Club maintenance", [
+	H.addValueRow("俱乐部维护", [
 		H.makeEmptyCell(),
 		H.makeValueCell(b.maintenance, {forceNeg: true, type: "cash"}),
 		H.makeEmptyCell(),
 		H.makeEmptyCell()
 	]);
 	if (b.adsCosts > 0) {
-		H.addValueRow("Advertising program", [
+		H.addValueRow("广告计划", [
 			H.makeEmptyCell(),
 			H.makeValueCell(b.adsCosts, {forceNeg: true, type: "cash"}),
 			H.makeEmptyCell(),
@@ -372,8 +372,8 @@ App.Facilities.Arcade.Stats = function(showDetails) {
 		b[prop] = b[prop] || 0;
 	}
 
-	const H = new App.Facilities.StatsHelper(["Revenue", "Expenses", "Net Income", "Rep. Change"]);
-	H.addValueRow("Total arcade income", [
+	const H = new App.Facilities.StatsHelper(["Revenue", "Expenses", "净收入", "声望变化"]);
+	H.addValueRow("总街机收入", [
 		H.makeValueCell(b.whoreIncome, {type: "cash"}),
 		H.makeEmptyCell(),
 		H.makeValueCell(b.whoreIncome, {type: "cash"}),
@@ -387,7 +387,7 @@ App.Facilities.Arcade.Stats = function(showDetails) {
 			H.makeEmptyCell()
 		]);
 	}
-	H.addValueRow("总 fuckmeat 生活成本", [
+	H.addValueRow("总 傻瓜 生活成本", [
 		H.makeEmptyCell(),
 		H.makeValueCell(b.whoreCosts, {forceNeg: true, type: "cash"}),
 		H.makeValueCell(b.whoreCosts, {forceNeg: true, showSign: true, type: "cash"}),
@@ -402,8 +402,8 @@ App.Facilities.Arcade.Stats = function(showDetails) {
 		]);
 	}
 	if (showDetails) {
-		H.startSlaveStatsSection("Fuckmeat details", ["Fuckmeat", "Customers", "Revenue",
-			"Expenses", "Net Income", "Rep. Change"]);
+		H.startSlaveStatsSection("Fuckmeat详情", ["Fuckmeat", "Customers", "Revenue",
+			"Expenses", "净收入", "声望变化"]);
 		for (const record of b.income.values()) {
 			const revenue = record.income + record.adsIncome;
 			const netIncome = revenue - record.cost;
@@ -417,7 +417,7 @@ App.Facilities.Arcade.Stats = function(showDetails) {
 		}
 	}
 	H.startSummarySection();
-	H.addValueRow("Arcade maintenance", [
+	H.addValueRow(" Arcade维护", [
 		H.makeEmptyCell(),
 		H.makeValueCell(b.maintenance, {forceNeg: true, type: "cash"}),
 		H.makeValueCell(b.maintenance, {forceNeg: true, showSign: true, type: "cash"}),
@@ -451,8 +451,8 @@ App.Facilities.Dairy.Stats = function(showDetails) {
 		b[prop] = b[prop] || 0;
 	}
 
-	const H = new App.Facilities.StatsHelper(["Revenue", "Expenses", "Net Income", "Rep. Change"], 3);
-	H.addValueRow("Total cow income", [
+	const H = new App.Facilities.StatsHelper(["Revenue", "Expenses", "净收入", "声望变化"], 3);
+	H.addValueRow("总牛收入", [
 		H.makeValueCell(b.whoreIncome, {type: "cash"}),
 		H.makeEmptyCell(),
 		H.makeValueCell(b.whoreIncome, {type: "cash"}),
@@ -465,8 +465,8 @@ App.Facilities.Dairy.Stats = function(showDetails) {
 		H.makeEmptyCell()
 	]);
 	if (showDetails) {
-		H.startSlaveStatsSection("Cow details", ["Cow", "Milk [L]", "Cum [L]", "Fluids [L]", "Revenue",
-			"Expenses", "Net Income", "Rep. Change"]);
+		H.startSlaveStatsSection("牛详情", ["Cow", "Milk [L]", "Cum [L]", "Fluids [L]", "Revenue",
+			"Expenses", "净收入", "声望变化"]);
 		for (const record of b.income.values()) {
 			const netIncome = record.income - record.cost;
 			H.addValueRow(H.makeSlaveLabel(record.slaveName, record.customLabel), [
@@ -481,7 +481,7 @@ App.Facilities.Dairy.Stats = function(showDetails) {
 		}
 	}
 	H.startSummarySection();
-	H.addValueRow("Dairy maintenance", [
+	H.addValueRow("乳制品维护", [
 		H.makeEmptyCell(),
 		H.makeValueCell(b.maintenance, {forceNeg: true, type: "cash"}),
 		H.makeValueCell(b.maintenance, {forceNeg: true, showSign: true, type: "cash"}),
@@ -515,7 +515,7 @@ App.Facilities.Farmyard.Stats = function(showDetails) {
 		b[prop] = b[prop] || 0;
 	}
 
-	const H = new App.Facilities.StatsHelper(["Revenue", "Expenses", "Food [kg]", "Net Income", "Rep. Change"]);
+	const H = new App.Facilities.StatsHelper(["Revenue", "Expenses", "Food [kg]", "净收入", "声望变化"]);
 	H.addValueRow("Farmhands", [
 		H.makeValueCell(b.whoreIncome, {type: "cash"}),
 		H.makeValueCell(b.whoreCosts, {forceNeg: true, type: "cash"}),
@@ -541,7 +541,7 @@ App.Facilities.Farmyard.Stats = function(showDetails) {
 			H.makeEmptyCell()
 		]);
 	}
-	H.addValueRow("Total food produced", [
+	H.addValueRow("总生产食物", [
 		H.makeEmptyCell(),
 		H.makeEmptyCell(),
 		H.makeValueCell(b.menialFoodCounts + b.slaveFoodCounts, {type: "food"}),
@@ -549,7 +549,7 @@ App.Facilities.Farmyard.Stats = function(showDetails) {
 		H.makeEmptyCell()
 	]);
 	if (V.mods.food.overstocked > 0) {
-		H.addValueRow("Total food sold", [
+		H.addValueRow("总售出食物", [
 			H.makeEmptyCell(),
 			H.makeValueCell(App.Facilities.Farmyard.foodSellValue(V.mods.food.overstocked), {type: "cash"}),
 			H.makeValueCell(V.mods.food.overstocked, {type: "food", forceNeg: true}),
@@ -558,8 +558,8 @@ App.Facilities.Farmyard.Stats = function(showDetails) {
 		]);
 	}
 	if (showDetails) {
-		H.startSlaveStatsSection("Farmhand details", ["Farmhand", "Revenue", "Expenses",
-			"Food [kg]", "Net Income", "Rep. Change"]);
+		H.startSlaveStatsSection("农场工人详情", ["Farmhand", "Revenue", "Expenses",
+			"Food [kg]", "净收入", "声望变化"]);
 		for (const record of b.income.values()) {
 			const netIncome = record.income - record.cost;
 			H.addValueRow(H.makeSlaveLabel(record.slaveName, record.customLabel), [
@@ -571,7 +571,7 @@ App.Facilities.Farmyard.Stats = function(showDetails) {
 			]);
 		}
 	}
-	H.addValueRow("Farmyard maintenance", [
+	H.addValueRow("农场维护", [
 		H.makeEmptyCell(),
 		H.makeValueCell(b.maintenance, {forceNeg: true, type: "cash"}),
 		H.makeEmptyCell(),

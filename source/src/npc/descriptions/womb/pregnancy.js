@@ -23,9 +23,9 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 	if (slave.preg === -2 && slave.vagina < 0 && slave.mpreg === 0) {
 		// TODO: write me
 	} else if ((slave.preg <= -3) && (slave.ovaries === 1 || slave.mpreg === 1)) {
-		r.push(`${He} is sterilized.`);
+		r.push(`${He} 是经过灭菌的。`);
 	} else if ((slave.preg <= -2) && (slave.ovaries === 1 || slave.mpreg === 1)) {
-		r.push(`${He} is sterile.`);
+		r.push(`${He} 是无菌的。`);
 	} else if ((slave.pregWeek < 0) && (slave.ovaries === 1 || slave.mpreg === 1)) {
 		r.push(`${He} 正在从${his}最近的怀孕中恢复。`);
 	} else if (slave.preg === 0 && slave.vagina > -1) {
@@ -72,7 +72,7 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 	} else if (slave.bellyPreg >= 750000 && slave.pregKnown === 1) {
 		r.push(`${He} is`);
 		if (slave.belly > (slave.pregAdaptation * 1000)) {
-			r.push(`<span class="red">on the brink of bursting!</span> ${His} belly is painfully stretched and ${his} womb packed to capacity; the slightest provocation could cause ${him} to rupture.`);
+			r.push(`<span class="red">即将爆裂！</span>${His}腹部被痛苦地拉伸着，${his}子宫已满载；最轻微的刺激都可能引发${him} 会破裂。`);
 		} else {
 			r.push(`<span class="pink">怀着${slave.pregType}个婴儿，肚子大得令人难以置信</span>。`);
 		}
@@ -111,7 +111,7 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 		} else if (slave.preg >= slave.pregData.normalBirth * 1.075) {
 			overgrownBaby3();
 		} else {
-			r.push(`${slave.pregType} children.`);
+			r.push(`${slave.pregType} 孩子们。`);
 		}
 		r.push(App.Desc.superfetation(slave, descType));
 	} else if (slave.bellyImplant >= 300000) {
@@ -336,7 +336,7 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 		}
 		r.push(App.Desc.superfetation(slave, descType));
 	} else if (slave.bellyImplant >= 1500) {
-		r.push(`${He}看起来<span class="pink">明显怀孕了。</span> ${He}圆润的腹部是由${his} ${slave.bellyImplant}cc的腹部植入物造成的。`);
+		r.push(`${He}看起来<span class="pink">明显怀孕了。</span>${He}圆润的腹部是由${his} ${slave.bellyImplant}cc的腹部植入物造成的。`);
 	} else if (slave.bellyPreg >= 100 && slave.pregKnown === 1) {
 		r.push(`${He} <span class="pink">怀孕了</span>，刚开始显怀，不过一眼看去很难看出来。`);
 		r.push(App.Desc.superfetation(slave, descType));
@@ -466,7 +466,7 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 			}
 		} else {
 			if (slave.pregSource === SID.LAB) {
-				r.push(`${His} womb contains`);
+				r.push(`${His} 子宫包含`);
 				if (slave.pregType > 1) {
 					if (slave.pregType > 10) {
 						r.push(`many`);
@@ -543,7 +543,7 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 					}
 					r.push(`由社会精英所生育。`);
 				} else if (slave.pregSource === SID.FUTA) {
-					r.push(`${His} womb contains`);
+					r.push(`${His} 子宫包含`);
 					if (slave.pregType > 1) {
 						if (slave.pregType > 10) {
 							r.push(`many`);
@@ -610,7 +610,7 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 					daddy = desc.get(daddy);
 				}
 
-				r.push(`${His} ${slave.pregType > 1 ? `children were` : `child was`} fathered by ${daddy}.`);
+				r.push(`${His} ${slave.pregType > 1 ? `children were` : `child was`} 父亲是 ${daddy}.`);
 			} else {
 				r.push(`现在判断孩子的生父究竟是谁还为时过早，孩子正在${his}的子宫里孕育。`);
 			}
@@ -637,7 +637,7 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 		} else if (slave.preg >= slave.pregData.normalBirth * 1.075) {
 			overgrownBaby3();
 		} else {
-			r.push(`${slave.pregType} babies.`);
+			r.push(`${slave.pregType} 婴儿。`);
 		}
 		r.push(App.Desc.superfetation(slave, descType));
 	}
@@ -701,7 +701,7 @@ App.Desc.pregnancy = function(slave, descType = DescType.NORMAL) {
 		} else if (slave.pregType >= 30) {
 			r.push(`孩子实在太多了。`);
 		} else if (slave.pregType >= 10) {
-			r.push(`${slave.pregType} children.`);
+			r.push(`${slave.pregType} 孩子们。`);
 		} else {
 			r.push(`${pregNumberName(slave.pregType, 2)}.`);
 		}

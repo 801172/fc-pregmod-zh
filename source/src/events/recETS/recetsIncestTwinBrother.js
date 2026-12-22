@@ -8,11 +8,11 @@ App.Events.recetsIncestTwinBrother = class recetsIncestTwinBrother extends App.E
 	}
 
 	get eventName() {
-		return `Twin Brother Incest`;
+		return `双胞胎兄弟乱伦`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		const contractCost = 10000 * 2;
 		const brother1 = GenerateNewSlave("XY", {
 			minAge: Math.max(V.potencyAge, V.minimumSlaveAge), maxAge: 20, ageOverridesPedoMode: 1, disableDisability: 1
@@ -47,11 +47,11 @@ App.Events.recetsIncestTwinBrother = class recetsIncestTwinBrother extends App.E
 		brother1.relationshipTarget = brother2.ID;
 
 		const {sister} = getPronouns(brother1);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
-		App.Events.addParagraph(node, [`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`]);
+		App.Events.addParagraph(node, [`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`]);
 
-		App.Events.addParagraph(node, [`这通电话来自一个公共信息亭，通常意味着电话那头是一个决定选择奴役而非无家可归的流浪者。然而在这种情况下，事情更为不寻常——来电者听起来很紧张，但除此之外很正常。他们吞吞吐吐地低声解释说，他们是一对双胞胎${sister}，在父母发现他们彼此发生性关系后不得不逃离家中。他们觉得，一起生活在生态建筑里，即使是作为奴隶，也比目前流落街头的生活更好。`]);
+		App.Events.addParagraph(node, [`这通电话是从一个公共信息亭打来的，通常这意味着电话那头的人是个选择沦为奴隶而非继续流浪的过客。然而这一次的情况却格外特殊——来电者的声音透着明显的紧张，除此之外，听起来却异常正常。他们结结巴巴、压低声音解释着，他们是一对双胞胎${sister}，因为父母发现了他们彼此之间偷偷进行的亲密性行为，不得不逃离了家。他们觉得，即便要作为奴隶，一起在那座生态建筑里生活，也胜过现在在街头苟延残喘的日子。`]);
 
 		App.Events.addParagraph(node, [`${capFirstChar(V.assistant.name)} 根据对方发来的、描述其身体和技能的信息，整理出一份包含资料和照片的档案，用来代替当面检查。`]);
 
@@ -63,7 +63,7 @@ App.Events.recetsIncestTwinBrother = class recetsIncestTwinBrother extends App.E
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Buy them both`, both, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`把两个都买下`, both, `这将花费${cashFormat(contractCost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役他们所需的资金。`));
 		}

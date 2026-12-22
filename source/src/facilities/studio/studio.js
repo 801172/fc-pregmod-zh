@@ -101,7 +101,7 @@ App.UI.mediaStudio = function() {
 	r.push(`你的${num(slaveCount())}名奴隶中有${num(summary.actors)}名目前出现在色情作品中。你总共花费${cashFormatColor(summary.totalCost)}来推广其中${num(summary.promoted)}名。`);
 	r.toParagraph();
 
-	App.UI.DOM.appendNewElement("h2", t, `Genre Coverage`);
+	App.UI.DOM.appendNewElement("h2", t, `类型覆盖`);
 
 	// the returns below is valid and also attempting to disable this warning doesn't work
 	/**
@@ -134,7 +134,7 @@ App.UI.mediaStudio = function() {
 
 	const table = App.UI.DOM.appendNewElement("table", t, ``, ["genre-stats"]);
 	const thead = App.UI.DOM.appendNewElement("thead", table);
-	App.UI.DOM.makeRow(thead, "Genre", "Slaves qualified", "Slaves focusing", "Investment", "Saturation", "Active pornstars", "World-famous pornstar");
+	App.UI.DOM.makeRow(thead, "Genre", "奴隶合格", "奴隶专注", "Investment", "Saturation", "活跃的色情演员", "世界著名的色情演员");
 	const tbody = App.UI.DOM.appendNewElement("tbody", table);
 	for (const [genre, stats] of byGenre) {
 		App.UI.DOM.makeRow(tbody, `<span class="genre ${stats.type}">${genre}</span>`, grayZero(stats.qualified), grayZero(stats.focusing), cashFormatColor(stats.investment), grayZero(stats.p1), grayZero(stats.highFame), stats.p3 ? `✓` : ``);
@@ -155,7 +155,7 @@ App.UI.mediaStudio = function() {
 		$(this).addClass("sort-" + dir);
 	});
 
-	App.UI.DOM.appendNewElement("h2", t, `Slaves`);
+	App.UI.DOM.appendNewElement("h2", t, `奴隶`);
 
 	/** @param {FC.SlaveState} slave */
 	function slavePornSummary(slave) {
@@ -177,10 +177,10 @@ App.UI.mediaStudio = function() {
 		const r = new SpacedTextAccumulator(res);
 		r.push(App.UI.DOM.referenceSlaveWithPreview(slave, SlaveFullName(slave)));
 		if (slave.porn.feed) {
-			r.push("is making porn.");
+			r.push("正在制作色情内容。");
 		} else {
 			r.push("is");
-			r.push(App.UI.DOM.makeElement("span", "not making porn.", ["red"]));
+			r.push(App.UI.DOM.makeElement("span", "不制作色情内容。", ["red"]));
 		}
 		const f2 = new DocumentFragment();
 		App.UI.SlaveSummaryImpl.bits.long.pornPrestige(slave, f2); // why do these bits not just return the element?
@@ -190,33 +190,33 @@ App.UI.mediaStudio = function() {
 		r.push(f2);
 		if (V.studioFeed && slave.porn.feed) {
 			if (slave.porn.focus === "none") {
-				r.push("Guided by viewers.");
+				r.push("受观众引导。");
 			} else {
 				const genre = App.Porn.getGenreByFocusName(slave.porn.focus);
-				r.push("Focused on");
+				r.push("专注于");
 				r.push(App.UI.DOM.makeElement("span", `${genre.focusName}`, ["genre", genre.type.name]));
 				r.push("porn.");
 			}
 		}
 		if (slave.porn.spending > 0) {
-			r.push("Spending", App.UI.DOM.cashFormat(slave.porn.spending), "on promotion.");
+			r.push("Spending", App.UI.DOM.cashFormat(slave.porn.spending), "推广。");
 		}
 		r.toNode("div");
 
 		if (slave.porn.feed) {
-			r.push(App.UI.DOM.link("Stop releasing porn", () => {
+			r.push(App.UI.DOM.link("停止发布色情内容", () => {
 				slave.porn.feed = 0;
 				slave.porn.spending = 0;
 				slave.porn.focus = "none";
 				App.UI.reload();
 			}));
 			if (V.studioFeed) {
-				r.push("Change Focus:");
+				r.push("更改焦点：");
 				r.push(App.Porn.genreChoiceLinks(slave, () => { App.UI.reload(); }));
 			}
 			r.push("Promotion:");
 			if (slave.porn.spending === 0) {
-				r.push(App.UI.DOM.link("Start promoting", () => {
+				r.push(App.UI.DOM.link("开始宣传", () => {
 					slave.porn.spending = 1000;
 					App.UI.reload();
 				}));
@@ -224,18 +224,18 @@ App.UI.mediaStudio = function() {
 				r.push(App.UI.DOM.generateLinksStrip([
 					slave.porn.spending > 4000
 						? App.UI.DOM.disabledLink("Increase", [`每周花费超过${cashFormat(5000)}没有效果`])
-						: App.UI.DOM.link("Increase", () => {
+						: App.UI.DOM.link("增加", () => {
 							slave.porn.spending += 1000;
 							App.UI.reload();
 						}),
-					App.UI.DOM.link("Decrease", () => {
+					App.UI.DOM.link("减少", () => {
 						slave.porn.spending -= 1000;
 						App.UI.reload();
 					})
 				]));
 			}
 		} else {
-			r.push(App.UI.DOM.link("Start releasing porn", () => {
+			r.push(App.UI.DOM.link("开始发布色情内容", () => {
 				slave.porn.feed = 1;
 				App.UI.reload();
 			}));

@@ -3,10 +3,10 @@ App.Facilities.StewardessSelect = function() {
 
 	if (S.Stewardess) {
 		f.append(`${SlaveFullName(S.Stewardess)} 正担任你的女管家，管理仆役宿舍。`);
-		f.append(App.UI.DOM.link("Remove Stewardess", () => {
+		f.append(App.UI.DOM.link("移除空乘", () => {
 			removeJob(S.Stewardess, Job.STEWARD);
 		},
-		[], "Servants' Quarters"
+		[], "仆役宿舍"
 		));
 	} else {
 		f.append(`未指派女管家，请从你忠心的奴隶中任命一位。`);

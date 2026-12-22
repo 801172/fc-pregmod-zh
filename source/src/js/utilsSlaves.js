@@ -132,7 +132,7 @@ globalThis.SlaveSort = function() {
 		const slaves = getSlaves();
 		const cmp = _comparator();
 		if (!slaveIDs) {
-			console.error(new Error(`SlaveSort.IDs() must be passed an array`));
+			console.error(new Error(`SlaveSort.IDs() 必须传入一个数组`));
 			return;
 		}
 		slaveIDs.sort((IDa, IDb) => cmp(slaves.get(IDa), slaves.get(IDb)));
@@ -146,7 +146,7 @@ globalThis.SlaveSort = function() {
 	 */
 	/** @returns {slaveComparator} */
 	function _comparator() {
-		return _makeStableComparator(comparators[(V.sortSlavesOrder === "ascending" ? '一个' : 'D') + V.sortSlavesBy]);
+		return _makeStableComparator(comparators[(V.sortSlavesOrder === "ascending" ? 'A' : 'D') + V.sortSlavesBy]);
 	}
 
 	/** secondary-sort by ascending ID if the primary comparator would return 0 (equal), so we have a guaranteed stable order regardless of input

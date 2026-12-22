@@ -31,34 +31,34 @@ App.Budget.table = function(budgetType) {
 	if (budgetType === "cash") {
 		// PENTHOUSE
 		addToggle(generateRowGroup("Penthouse", "PENTHOUSE"), [
-			...generateRowCategory("Resting Slaves", "slaveAssignmentRest"),
-			...generateRowCategory("Resting Vign", "slaveAssignmentRestVign"),
+			...generateRowCategory("休息的奴隶", "slaveAssignmentRest"),
+			...generateRowCategory("休息的维恩", "slaveAssignmentRestVign"),
 			...generateRowCategory("Fucktoys", "slaveAssignmentFucktoy"),
-			...generateRowCategory("Taking Classes", "slaveAssignmentClasses"),
-			...generateRowCategory("House Servants", "slaveAssignmentHouse"),
-			...generateRowCategory("House Servant Vign", "slaveAssignmentHouseVign"),
+			...generateRowCategory("上课中", "slaveAssignmentClasses"),
+			...generateRowCategory("家仆", "slaveAssignmentHouse"),
+			...generateRowCategory("家仆维恩", "slaveAssignmentHouseVign"),
 			...generateRowCategory("Whores", "slaveAssignmentWhore"),
-			...generateRowCategory("Whore Vign", "slaveAssignmentWhoreVign"),
-			...generateRowCategory("Public Sluts", "slaveAssignmentPublic"),
-			...generateRowCategory("Public Slut Vign", "slaveAssignmentPublicVign"),
-			...generateRowCategory("Subordinate Slaves", "slaveAssignmentSubordinate"),
+			...generateRowCategory("妓女维恩", "slaveAssignmentWhoreVign"),
+			...generateRowCategory("公共妓女", "slaveAssignmentPublic"),
+			...generateRowCategory("公共妓女维恩", "slaveAssignmentPublicVign"),
+			...generateRowCategory("附属奴隶", "slaveAssignmentSubordinate"),
 			...generateRowCategory("Milked", "slaveAssignmentMilked"),
 			...generateRowCategory("MilkedVign", "slaveAssignmentMilkedVign"),
 			...generateRowCategory("ExtraMilk", "slaveAssignmentExtraMilk"),
 			...generateRowCategory("ExtraMilkVign", "slaveAssignmentExtraMilkVign"),
 			...generateRowCategory("Gloryhole", "slaveAssignmentGloryhole"),
-			...generateRowCategory("Confined Slaves", "slaveAssignmentConfinement")
+			...generateRowCategory("被拘禁的奴隶", "slaveAssignmentConfinement")
 		]);
 		// Other
-		generateRowCategory("Choosing Own Assignment", "slaveAssignmentChoice");
+		generateRowCategory("自主选择任务", "slaveAssignmentChoice");
 
 		// LEADERSHIP ROLES
 
 		// HEAD GIRL
 		// find passage name for HGSuite
 		addToggle(generateRowGroup(F.headGirlSuite.nameCaps, "HEADGIRLSUITE"), [
-			...generateRowCategory("Head Girl", "slaveAssignmentHeadgirl"),
-			...generateRowCategory("Head Girl Fucktoys", "slaveAssignmentHeadgirlsuite")
+			...generateRowCategory("女领班", "slaveAssignmentHeadgirl"),
+			...generateRowCategory("女仆长的玩物", "slaveAssignmentHeadgirlsuite")
 		]);
 
 		// RECRUITER
@@ -74,153 +74,153 @@ App.Budget.table = function(budgetType) {
 
 		// CONCUBINE
 		addToggle(generateRowGroup(F.masterSuite.nameCaps, "MASTERSUITE"), [
-			...generateRowCategory("Master Suite Operation", "masterSuite"),
-			...generateRowCategory("Master Suite Concubine", "slaveAssignmentConcubine"),
-			...generateRowCategory("Master Suite Fucktoys", "slaveAssignmentMastersuite")
+			...generateRowCategory("主人套房操作", "masterSuite"),
+			...generateRowCategory("主人套房妾室", "slaveAssignmentConcubine"),
+			...generateRowCategory("主人套房玩物", "slaveAssignmentMastersuite")
 		]);
 
 		// AGENT
 		addToggle(generateRowGroup("Agent", "AGENT"), [
 			...generateRowCategory("Agent", "slaveAssignmentAgent"),
-			...generateRowCategory("Agent's Partner", "slaveAssignmentAgentPartner")
+			...generateRowCategory("特工的伴侣", "slaveAssignmentAgentPartner")
 		]);
 
 		// ARCADE
 		addToggle(generateRowGroup(F.arcade.nameCaps, "ARCADE"), [
-			...generateRowCategory("Arcade Operation", "arcade"),
-			...generateRowCategory("Arcade Fuckdolls", "slaveAssignmentArcade")
+			...generateRowCategory("街机运营", "arcade"),
+			...generateRowCategory("街机玩偶", "slaveAssignmentArcade")
 		]);
 
 		// BROTHEL
 		addToggle(generateRowGroup(F.brothel.nameCaps, "BROTHEL"), [
-			...generateRowCategory("Brothel Operation", "brothel"),
-			...generateRowCategory("Brothel Madam", "slaveAssignmentMadam"),
-			...generateRowCategory("Brothel MadamVign", "slaveAssignmentMadamVign"),
-			...generateRowCategory("Brothel Whore", "slaveAssignmentBrothel"),
-			...generateRowCategory("Brothel WhoreVign", "slaveAssignmentBrothelVign"),
-			...generateRowCategory("Brothel Ads", "brothelAds")
+			...generateRowCategory("妓院运营", "brothel"),
+			...generateRowCategory("妓院鸨母", "slaveAssignmentMadam"),
+			...generateRowCategory("妓院鸨母插图", "slaveAssignmentMadamVign"),
+			...generateRowCategory("妓院妓女", "slaveAssignmentBrothel"),
+			...generateRowCategory("妓院妓女插图", "slaveAssignmentBrothelVign"),
+			...generateRowCategory("妓院广告", "brothelAds")
 		]);
 
 		// CELLBLOCK
 		addToggle(generateRowGroup(F.cellblock.nameCaps, "CELLBLOCK"), [
-			...generateRowCategory("Cellblock Operation", "cellblock"),
-			...generateRowCategory("Cellblock Warden", "slaveAssignmentWarden"),
-			...generateRowCategory("Cellblock Slaves", "slaveAssignmentCellblock")
+			...generateRowCategory("牢房区行动", "cellblock"),
+			...generateRowCategory("牢房区看守", "slaveAssignmentWarden"),
+			...generateRowCategory("牢房区奴隶", "slaveAssignmentCellblock")
 		]);
 
 		// CLUB
 		addToggle(generateRowGroup(F.club.nameCaps, "CLUB"), [
-			...generateRowCategory("Club Operation", "club"),
-			...generateRowCategory("Club DJ", "slaveAssignmentDj"),
-			...generateRowCategory("Club DJVign", "slaveAssignmentDjVign"),
-			...generateRowCategory("Club Sluts", "slaveAssignmentClub"),
-			...generateRowCategory("Club Slut Vign", "slaveAssignmentClubVign"),
-			...generateRowCategory("Club Ads", "clubAds")
+			...generateRowCategory("俱乐部行动", "club"),
+			...generateRowCategory("俱乐部DJ", "slaveAssignmentDj"),
+			...generateRowCategory("俱乐部DJ特写", "slaveAssignmentDjVign"),
+			...generateRowCategory("俱乐部妓女", "slaveAssignmentClub"),
+			...generateRowCategory("俱乐部妓女特写", "slaveAssignmentClubVign"),
+			...generateRowCategory("俱乐部广告", "clubAds")
 		]);
 
 		// CLINIC
 		addToggle(generateRowGroup(F.clinic.nameCaps, "CLINIC"), [
-			...generateRowCategory("Clinic Operation", "clinic"),
-			...generateRowCategory("Clinic Nurse", "slaveAssignmentNurse"),
-			...generateRowCategory("Clinic Slaves", "slaveAssignmentClinic")
+			...generateRowCategory("诊所运营", "clinic"),
+			...generateRowCategory("诊所护士", "slaveAssignmentNurse"),
+			...generateRowCategory("诊所奴隶", "slaveAssignmentClinic")
 		]);
 
 		// DAIRY
 		addToggle(generateRowGroup(F.dairy.nameCaps, "DAIRY"), [
-			...generateRowCategory("Dairy Operation", "dairy"),
-			...generateRowCategory("Dairy Milkmaid", "slaveAssignmentMilkmaid"),
-			...generateRowCategory("Dairy Cows", "slaveAssignmentDairy"),
-			...generateRowCategory("Dairy CowsVign", "slaveAssignmentDairyVign")
+			...generateRowCategory("乳制品运营", "dairy"),
+			...generateRowCategory("乳制品挤奶女工", "slaveAssignmentMilkmaid"),
+			...generateRowCategory("乳制品奶牛", "slaveAssignmentDairy"),
+			...generateRowCategory("乳制品奶牛插图", "slaveAssignmentDairyVign")
 		]);
 
 		// FARMYARD
 		addToggle(generateRowGroup(F.farmyard.nameCaps, "FARMYARD"), [
-			...generateRowCategory("Farmyard Operation", "farmyard"),
-			...generateRowCategory("Farmyard Farmer", "slaveAssignmentFarmer"),
-			...generateRowCategory("Farmyard Farmhands", "slaveAssignmentFarmyard"),
-			...generateRowCategory("Farmyard FarmhandsVign", "slaveAssignmentFarmyardVign")
+			...generateRowCategory("农场作业", "farmyard"),
+			...generateRowCategory("农场农夫", "slaveAssignmentFarmer"),
+			...generateRowCategory("农场帮工", "slaveAssignmentFarmyard"),
+			...generateRowCategory("农场帮工特写", "slaveAssignmentFarmyardVign")
 		]);
 
 		// INCUBATOR
 		addToggle(generateRowGroup(F.incubator.nameCaps, "INCUBATOR"), [
-			...generateRowCategory("Incubator Operation", "incubator"),
-			...generateRowCategory("Incubator Babies", "incubatorSlaves")
+			...generateRowCategory("孵化器作业", "incubator"),
+			...generateRowCategory("孵化器幼崽", "incubatorSlaves")
 		]);
 
 		// NURSERY
 		addToggle(generateRowGroup(F.nursery.nameCaps, "NURSERY"), [
-			...generateRowCategory("Nursery Operation", "nursery"),
-			...generateRowCategory("Nursery Matron", "slaveAssignmentMatron"),
-			...generateRowCategory("Nursery Nannies", "slaveAssignmentNursery"),
-			...generateRowCategory("Nursery NanniesVign", "slaveAssignmentNurseryVign")
+			...generateRowCategory("育婴室作业", "nursery"),
+			...generateRowCategory("育婴室主管", "slaveAssignmentMatron"),
+			...generateRowCategory("育婴室保姆", "slaveAssignmentNursery"),
+			...generateRowCategory("育婴室保姆Vign", "slaveAssignmentNurseryVign")
 		]);
 
 		// PIT
 		addToggle(generateRowGroup(F.pit.nameCaps, "PIT"), [
-			...generateRowCategory("Pit Operation", "pit")
+			...generateRowCategory("矿坑作业", "pit")
 		]);
 
 		// PROSTHETIC LAB
-		addToggle(generateRowGroup("Prosthetic Lab", "PROSTHETICLAB"), [
-			...generateRowCategory("Prosthetic Lab Operation", "lab"),
-			...generateRowCategory("Prosthetic Lab Research", "labResearch"),
-			...generateRowCategory("Prosthetic Lab Scientists", "labScientists"),
-			...generateRowCategory("Prosthetic Lab Menials", "labMenials")
+		addToggle(generateRowGroup("义肢实验室", "PROSTHETICLAB"), [
+			...generateRowCategory("义肢实验室作业", "lab"),
+			...generateRowCategory("义肢实验室研究", "labResearch"),
+			...generateRowCategory("义肢实验室科学家", "labScientists"),
+			...generateRowCategory("义肢实验室杂工", "labMenials")
 		]);
 
 		// SCHOOLROOM
 		addToggle(generateRowGroup(F.schoolroom.nameCaps, "SCHOOLROOM"), [
-			...generateRowCategory("Schoolroom Operation", "school"),
-			...generateRowCategory("Schoolroom Teacher", "slaveAssignmentTeacher"),
-			...generateRowCategory("Schoolroom Students", "slaveAssignmentSchool")
+			...generateRowCategory("教室作业", "school"),
+			...generateRowCategory("教室教师", "slaveAssignmentTeacher"),
+			...generateRowCategory("教室学生", "slaveAssignmentSchool")
 		]);
 
 		// SERVANTS' QUARTERS
 		addToggle(generateRowGroup(F.servantsQuarters.nameCaps, "SERVANTSQUARTERS"), [
-			...generateRowCategory("Servants' Quarters Operation", "servantsQuarters"),
-			...generateRowCategory("Servants' Quarters Steward", "slaveAssignmentSteward"),
-			...generateRowCategory("Servants' Quarters Servants", "slaveAssignmentQuarter"),
-			...generateRowCategory("Servants' Quarters ServantsVign", "slaveAssignmentQuarterVign")
+			...generateRowCategory("仆人宿舍运营", "servantsQuarters"),
+			...generateRowCategory("仆人宿舍管理员", "slaveAssignmentSteward"),
+			...generateRowCategory("仆人宿舍仆人", "slaveAssignmentQuarter"),
+			...generateRowCategory("仆人宿舍仆人Vign", "slaveAssignmentQuarterVign")
 		]);
 
 		// SPA
 		addToggle(generateRowGroup(F.spa.nameCaps, "SPA"), [
-			...generateRowCategory("Spa Operation", "spa"),
-			...generateRowCategory("Spa Attendant", "slaveAssignmentAttendant"),
-			...generateRowCategory("Spa Slaves", "slaveAssignmentSpa")
+			...generateRowCategory("温泉运营", "spa"),
+			...generateRowCategory("温泉服务员", "slaveAssignmentAttendant"),
+			...generateRowCategory("水疗奴隶", "slaveAssignmentSpa")
 		]);
 
 		// HEADER: ARCOLOGY
 		createSectionHeader("Arcology");
 
 		// SLAVES
-		addToggle(generateRowGroup("Slave Miscellaneous", "SLAVES"), [
-			...generateRowCategory("Slave Porn", "porn"),
-			...generateRowCategory("Slave Modifications", "slaveMod"),
-			...generateRowCategory("Slave Surgery", "slaveSurgery"),
-			...generateRowCategory("Slave Birthing", "birth")
+		addToggle(generateRowGroup("奴隶杂项", "SLAVES"), [
+			...generateRowCategory("奴隶色情", "porn"),
+			...generateRowCategory("奴隶改造", "slaveMod"),
+			...generateRowCategory("奴隶手术", "slaveSurgery"),
+			...generateRowCategory("奴隶生育", "birth")
 		]);
 
 		// MENIAL LABOR
-		addToggle(generateRowGroup("Menial Labor", "LABOR"), [
-			...generateRowCategory("Menials: Slaves", "menialTrades"),
-			...generateRowCategory("Menials: Fuckdolls", "fuckdolls"),
-			...generateRowCategory("Menials: Bioreactors", "menialBioreactors")
+		addToggle(generateRowGroup("苦力劳动", "LABOR"), [
+			...generateRowCategory("苦力：奴隶", "menialTrades"),
+			...generateRowCategory("杂役：玩偶", "fuckdolls"),
+			...generateRowCategory("杂役：生物反应器", "menialBioreactors")
 		]);
 
 		// FLIPPING
 		addToggle(generateRowGroup("Flipping", "FLIPPING"), [
-			...generateRowCategory("Slave Transfer", "slaveTransfer"),
-			...generateRowCategory("Indenture Renewal", "indentureRenewal"),
+			...generateRowCategory("奴隶转移", "slaveTransfer"),
+			...generateRowCategory("契约续签", "indentureRenewal"),
 			...generateRowCategory("Menials", "menialTransfer"),
 			...generateRowCategory("Fuckdolls", "fuckdollsTransfer"),
 			...generateRowCategory("Bioreactors", "menialBioreactorsTransfer"),
-			...generateRowCategory("Assistant: Menials", "menialTransferA"),
-			...generateRowCategory("Assistant: Fuckdolls", "fuckdollsTransferA"),
-			...generateRowCategory("Assistant: Bioreactors", "menialBioreactorsTransferA"),
-			...generateRowCategory("Menial Retirement", "menialRetirement"),
-			...generateRowCategory("Scientist Transfer", "labScientistsTransfer"),
-			...generateRowCategory("Slave Babies", "babyTransfer")
+			...generateRowCategory("助手：杂役", "menialTransferA"),
+			...generateRowCategory("助手：玩偶", "fuckdollsTransferA"),
+			...generateRowCategory("助手：生物反应器", "menialBioreactorsTransferA"),
+			...generateRowCategory("杂役退休", "menialRetirement"),
+			...generateRowCategory("科学家转移", "labScientistsTransfer"),
+			...generateRowCategory("奴隶婴儿", "babyTransfer")
 		]);
 
 		// FINANCIALS
@@ -229,17 +229,17 @@ App.Budget.table = function(budgetType) {
 			...generateRowCategory("Rents", "rents"),
 			...generateRowCategory("Fines", "fines"),
 			...generateRowCategory("Events", "event"),
-			...generateRowCategory("Capital Expenses", "capEx"),
-			...generateRowCategory("Future Society Shaping", "futureSocieties"),
-			...generateRowCategory("School Subsidy", "schoolBacking"),
-			...generateRowCategory("Arcology conflict", "war"),
+			...generateRowCategory("资本支出", "capEx"),
+			...generateRowCategory("未来社会塑造", "futureSocieties"),
+			...generateRowCategory("学校补贴", "schoolBacking"),
+			...generateRowCategory("生态穹顶冲突", "war"),
 			...generateRowCategory("Cheating", "cheating")
 		]);
 
 		// POLICIES
 		addToggle(generateRowGroup("Policies", "POLICIES"), [
 			...generateRowCategory("Policies", "policies"),
-			...generateRowCategory("Subsidies and Barriers", "subsidiesAndBarriers")
+			...generateRowCategory("补贴与障碍", "subsidiesAndBarriers")
 		]);
 
 		if (V.scenarios.contraceptivesBan) {
@@ -254,72 +254,72 @@ App.Budget.table = function(budgetType) {
 		]);
 
 		// PERSONAL FINANCE
-		addToggle(generateRowGroup("Personal Finance", "PERSONALFINANCE"), [
-			...generateRowCategory("Personal Business", "personalBusiness"),
-			...generateRowCategory("Personal Living Expenses", "personalLivingExpenses"),
-			...generateRowCategory("Your skills", "PCSkills"),
-			...generateRowCategory("Your training expenses", "PCtraining"),
-			...generateRowCategory("Your food expenses", "PCdiet"),
-			...generateRowCategory("Your drug expenses", "PCdrugs"),
-			...generateRowCategory("Your medical expenses", "PCmedical"),
-			...generateRowCategory("Your cosmetic expenses", "PCcosmetics"),
-			...generateRowCategory("Citizen Orphanage", "citizenOrphanage"),
-			...generateRowCategory("Private Orphanage", "privateOrphanage"),
-			...generateRowCategory("Stock dividends", "stocks"),
-			...generateRowCategory("Stock trading", "stocksTraded")
+		addToggle(generateRowGroup("个人理财", "PERSONALFINANCE"), [
+			...generateRowCategory("个人事务", "personalBusiness"),
+			...generateRowCategory("个人生活开支", "personalLivingExpenses"),
+			...generateRowCategory("你的技能", "PCSkills"),
+			...generateRowCategory("你的培训开支", "PCtraining"),
+			...generateRowCategory("你的食物开支", "PCdiet"),
+			...generateRowCategory("你的药物开支", "PCdrugs"),
+			...generateRowCategory("你的医疗开支", "PCmedical"),
+			...generateRowCategory("你的美容开支", "PCcosmetics"),
+			...generateRowCategory("市民孤儿院", "citizenOrphanage"),
+			...generateRowCategory("私立孤儿院", "privateOrphanage"),
+			...generateRowCategory("股票分红", "stocks"),
+			...generateRowCategory("股票交易", "stocksTraded")
 		]);
 
 		// SECURITY
 		addToggle(generateRowGroup("Security", "SECURITY"), [
 			...generateRowCategory("Mercenaries", "mercenaries"),
-			...generateRowCategory("Security Expansion", "securityExpansion"),
-			...generateRowCategory("Special Forces", "specialForces"),
-			...generateRowCategory("Special Forces Capital Expenses", "specialForcesCap"),
+			...generateRowCategory("安全扩展", "securityExpansion"),
+			...generateRowCategory("特种部队", "specialForces"),
+			...generateRowCategory("特种部队资本支出", "specialForcesCap"),
 			...generateRowCategory("Peacekeepers", "peacekeepers")
 		]);
 	} else if (budgetType === "rep") {
 		// PENTHOUSE
 		addToggle(generateRowGroup("Penthouse", "PENTHOUSE"), [
 			...generateRowCategory("Fucktoys", "fucktoy"),
-			...generateRowCategory("Public servants", "publicServant"),
-			...generateRowCategory("Free glory holes", "gloryhole"),
+			...generateRowCategory("公务员", "publicServant"),
+			...generateRowCategory("自由 glory holes", "gloryhole"),
 			...generateRowCategory("Concubine", "concubine"),
-			...generateRowCategory("Head girl", "headGirl"),
+			...generateRowCategory("班长", "headGirl"),
 			...generateRowCategory("Bodyguard", "bodyguard"),
 			...generateRowCategory("Recruiter", "recruiter"),
 		]);
 
 		// ARCADE
 		addToggle(generateRowGroup(F.arcade.nameCaps, "ARCADE"), [
-			...generateRowCategory("Arcade Operation", "arcade"),
-			...generateRowCategory("Free arcade", "gloryholeArcade")
+			...generateRowCategory("街机运营", "arcade"),
+			...generateRowCategory("免费游乐场", "gloryholeArcade")
 		]);
 
 		// BROTHEL
 		addToggle(generateRowGroup(F.brothel.nameCaps, "BROTHEL"), [
-			...generateRowCategory("Brothel Operation", "brothel"),
+			...generateRowCategory("妓院运营", "brothel"),
 		]);
 
 		// CLUB
 		addToggle(generateRowGroup(F.club.nameCaps, "CLUB"), [
-			...generateRowCategory("Club Operation", "club"),
-			...generateRowCategory("Club servants", "publicServantClub"),
-			...generateRowCategory("Club ads", "clubAds"),
+			...generateRowCategory("俱乐部行动", "club"),
+			...generateRowCategory("俱乐部仆人", "publicServantClub"),
+			...generateRowCategory("俱乐部广告", "clubAds"),
 		]);
 
 		// PIT
 		addToggle(generateRowGroup(F.pit.nameCaps, "PIT"), [
-			...generateRowCategory("Pit Operation", "pit")
+			...generateRowCategory("矿坑作业", "pit")
 		]);
 
 		// SERVANTS' QUARTERS
 		addToggle(generateRowGroup(F.servantsQuarters.nameCaps, "SERVANTSQUARTERS"), [
-			...generateRowCategory("Servants' Quarters Operation", "servantsQuarters"),
+			...generateRowCategory("仆人宿舍运营", "servantsQuarters"),
 		]);
 
 		// SPA
 		addToggle(generateRowGroup(F.spa.nameCaps, "SPA"), [
-			...generateRowCategory("Spa Operation", "spa"),
+			...generateRowCategory("温泉运营", "spa"),
 		]);
 
 		// FARMYARD
@@ -331,24 +331,24 @@ App.Budget.table = function(budgetType) {
 		createSectionHeader("Arcology");
 
 		// SLAVES
-		addToggle(generateRowGroup("Slave Miscellaneous", "SLAVES"), [
+		addToggle(generateRowGroup("奴隶杂项", "SLAVES"), [
 			...generateRowCategory("奴隶的信任与忠诚", "slavesViewOfPC"),
-			...generateRowCategory("Prestigious slaves", "prestigiousSlave"),
+			...generateRowCategory("有声望的奴隶", "prestigiousSlave"),
 			...generateRowCategory("Porn", "porn"),
 			...generateRowCategory("出售/购买主要奴隶", "slaveTransfer"),
-			...generateRowCategory("Public breeders", "publicBreeding"),
-			...generateRowCategory("Selling babies", "babyTransfer"),
+			...generateRowCategory("公共繁殖者", "publicBreeding"),
+			...generateRowCategory("贩卖婴儿", "babyTransfer"),
 			...generateRowCategory("Birth", "birth"),
-			...generateRowCategory("Slave retirement", "retirement"),
+			...generateRowCategory("奴隶退休", "retirement"),
 			...generateRowCategory("Vignettes", "vignette"),
-			...generateRowCategory("Free Fuckdolls", "fuckdolls"),
+			...generateRowCategory("免费人偶", "fuckdolls"),
 		]);
 
 		// POLICIES
 		addToggle(generateRowGroup("Policies", "POLICIES"), [
-			...generateRowCategory("Capital expenses", "capEx"),
-			...generateRowCategory("Subsidies and Barriers", "subsidiesAndBarriers"),
-			...generateRowCategory("Society shaping", "futureSocieties"),
+			...generateRowCategory("资本支出", "capEx"),
+			...generateRowCategory("补贴与障碍", "subsidiesAndBarriers"),
+			...generateRowCategory("社会塑造", "futureSocieties"),
 			...generateRowCategory("Food", "food"),
 		]);
 
@@ -358,27 +358,27 @@ App.Budget.table = function(budgetType) {
 		]);
 
 		// PERSONAL FINANCE
-		addToggle(generateRowGroup("Personal Finance", "PERSONALFINANCE"), [
-			...generateRowCategory("Personal Business", "personalBusiness"),
-			...generateRowCategory("Your appearance", "PCappearance"),
-			...generateRowCategory("Your actions", "PCactions"),
-			...generateRowCategory("Your skills", "PCRelationships"),
-			...generateRowCategory("Slave relationships", "SlaveRelationships"),
+		addToggle(generateRowGroup("个人理财", "PERSONALFINANCE"), [
+			...generateRowCategory("个人事务", "personalBusiness"),
+			...generateRowCategory("你的外貌", "PCappearance"),
+			...generateRowCategory("你的行为", "PCactions"),
+			...generateRowCategory("你的技能", "PCRelationships"),
+			...generateRowCategory("奴隶关系", "SlaveRelationships"),
 			...generateRowCategory("Events", "event"),
 		]);
 
 		// SECURITY
 		addToggle(generateRowGroup("Security", "SECURITY"), [
-			...generateRowCategory("Security Expansion", "securityExpansion"),
-			...generateRowCategory("Special Forces", "specialForces"),
+			...generateRowCategory("安全扩展", "securityExpansion"),
+			...generateRowCategory("特种部队", "specialForces"),
 			...generateRowCategory("Conflict", "war"),
 			...generateRowCategory("Peacekeepers", "peacekeepers")
 		]);
 
 		addToggle(generateRowGroup("Waste", "WASTE"), [
-			...generateRowCategory("Reputation decay", "multiplier"),
+			...generateRowCategory("声誉衰减", "multiplier"),
 			...generateRowCategory("溢出（你的声望不能高于 2 万）", "overflow"),
-			...generateRowCategory("Income curve", "curve")
+			...generateRowCategory("收入曲线", "curve")
 		]);
 	}
 
@@ -388,16 +388,16 @@ App.Budget.table = function(budgetType) {
 	return tableDiv;
 
 	function generateHeader() {
-		App.UI.DOM.appendNewElement("div", tableDiv, (budgetType === "cash") ? "Budget Overview" : "Reputation Overview", ["header"]);
-		App.UI.DOM.appendNewElement("div", tableDiv, "Income", ["header"]);
-		App.UI.DOM.appendNewElement("div", tableDiv, "Expense", ["header"]);
-		App.UI.DOM.appendNewElement("div", tableDiv, "Totals", ["header"]);
+		App.UI.DOM.appendNewElement("div", tableDiv, (budgetType === "cash") ? "Budget Overview" : "声望概览", ["header"]);
+		App.UI.DOM.appendNewElement("div", tableDiv, "收入", ["header"]);
+		App.UI.DOM.appendNewElement("div", tableDiv, "支出", ["header"]);
+		App.UI.DOM.appendNewElement("div", tableDiv, "总计", ["header"]);
 	}
 
 	function generateSummary() {
-		createSectionHeader("Summary Report");
+		createSectionHeader("摘要报告");
 
-		App.UI.DOM.appendNewElement("div", tableDiv, "Tracked totals");
+		App.UI.DOM.appendNewElement("div", tableDiv, "已跟踪总计");
 
 		App.UI.DOM.appendNewElement("div", tableDiv, formatNumber(Math.trunc(V[income].Total)), ["number",
 			"final-result"]);
@@ -413,7 +413,7 @@ App.Budget.table = function(budgetType) {
 			tableDiv.append(document.createElement("div"));
 		}
 
-		App.UI.DOM.appendNewElement("div", tableDiv, `Last week actuals`);
+		App.UI.DOM.appendNewElement("div", tableDiv, `上周实际值`);
 		tableDiv.append(document.createElement("div"));
 		tableDiv.append(document.createElement("div"));
 		if (budgetType === "cash") {

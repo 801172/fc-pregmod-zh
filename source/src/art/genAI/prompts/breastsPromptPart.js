@@ -284,11 +284,11 @@ App.Art.GenAI.BreastsPromptPart = class BreastsPromptPart extends App.Art.GenAI.
 	 */
 	negative() {
 		if (this.slave.boobs < 300) {
-			return [`medium breasts, large breasts, huge breasts${this.censored ? ", bare breasts, (nipples:1.1), areola, exposed chest" : ""}`];
+			return [`中等胸部，大胸部，巨大胸部${this.censored ? ", bare breasts, (nipples:1.1), areola, exposed chest" : ""}`];
 		} else if (this.slave.boobs < 650) {
 			return this.censored ? ["bare breasts, (nipples:1.1), areola, exposed chest"] : [];
 		} else {
-			return [`small breasts, flat chest${this.censored ? ", bare breasts, (nipples:1.3), areola, exposed chest" : ""}`];
+			return [`小胸部，平坦胸部${this.censored ? ", bare breasts, (nipples:1.3), areola, exposed chest" : ""}`];
 		}
 	}
 };

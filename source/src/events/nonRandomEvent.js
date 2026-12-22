@@ -149,9 +149,9 @@ App.Events.playNonrandomEvent = function() {
 		if (V.debugMode > 0 && V.debugModeEventSelection > 0) {
 			V.nextButton = "Refresh";
 			// show all the scheduled, nonrandom, and queued events, and allow the player to play them in any order and skip the remainder
-			App.UI.DOM.appendNewElement("h2", d, "Scheduled and Nonrandom Events");
+			App.UI.DOM.appendNewElement("h2", d, "定时事件与非随机事件");
 			App.UI.DOM.appendNewElement("div", d, "这些已安排和非随机事件本周仍需要按此顺序播放。");
-			App.UI.DOM.appendNewElement("div", d, "WARNING: 以错误的顺序播放某些预定事件，或跳过它们，可能会导致游戏出错！ Be careful!", ["note", "warning"]);
+			App.UI.DOM.appendNewElement("div", d, "警告：以错误的顺序播放某些预定事件，或跳过它们，可能会导致游戏出错！请小心！", ["note", "warning"]);
 			const events = App.Events.getWeekNonrandomEvents();
 			const linkList = App.UI.DOM.appendNewElement("div", d, '', ["event-section"]);
 			for (const event of events) {
@@ -162,11 +162,11 @@ App.Events.playNonrandomEvent = function() {
 				App.UI.DOM.appendNewElement("div", linkList, App.UI.DOM.passageLink(event.eventName, passage(), () => { V.event = event; V.eventQueue[0].deleteAll(event); }));
 			}
 			if (events.length + queuedEvents.length > 0) {
-				App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("SKIP remaining events and proceed", "Random Nonindividual Event"));
+				App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("跳过剩余事件并继续", "Random Nonindividual Event"));
 			} else {
-				App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("No more events. Proceed.", "Random Nonindividual Event"));
+				App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("没有更多事件。继续。", "Random Nonindividual Event"));
 			}
-			d.append(App.Events.renderEventDebugger("Scheduled Event"));
+			d.append(App.Events.renderEventDebugger("计划事件"));
 		} else {
 			// pick the next scheduled or nonrandom event, if there is one
 			const event = App.Events.getNextNonrandomEvent();

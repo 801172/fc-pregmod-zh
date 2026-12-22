@@ -41,7 +41,7 @@ App.Events.RESSCowMilking = class RESSCowMilking extends App.Events.BaseEvent {
 		} else {
 			r.push(`${He}没有被安排做全职人牛，因为${his}的主要精力放在${eventSlave.assignment}上，但${he}仍然必须定期去挤奶器那里。`);
 		}
-		r.push(`无论如何，${he}显然急需一次milking。${He}正匆忙地和${his}一起行动。`);
+		r.push(`无论如何，${he}显然急需一次挤奶。${He}正匆忙地和${his}一起行动。`);
 		if (eventSlave.boobs > 4000) {
 			r.push(`absurd`);
 		} else {
@@ -73,7 +73,7 @@ App.Events.RESSCowMilking = class RESSCowMilking extends App.Events.BaseEvent {
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Treat ${him} right`, right),
+			new App.Events.Result(`善待${him}`, right),
 			new App.Events.Result(`把${him}当作奶牛对待`, cow, virginityWarning())
 		]);
 
@@ -141,9 +141,9 @@ App.Events.RESSCowMilking = class RESSCowMilking extends App.Events.BaseEvent {
 			} else {
 				r.push(`取来一对矮凳，让 ${him} 跪在一张上，把 ${his} ${hands} 放到另一张上，这样 ${he} 的`);
 				if (hasAllLimbs(eventSlave)) {
-					r.push(`on all fours`);
+					r.push(`四肢着地`);
 				} else {
-					r.push(`bent over`);
+					r.push(`弯下腰`);
 				}
 				r.push(`${his} 的乳房垂在 ${him} 下方`);
 				if (eventSlave.boobs > 5000) {
@@ -157,7 +157,7 @@ App.Events.RESSCowMilking = class RESSCowMilking extends App.Events.BaseEvent {
 			if (eventSlave.fetish === "boobs") {
 				r.push(`让 ${him} 非常接近高潮。`);
 			} else {
-				r.push(`eventually relaxes ${him}.`);
+				r.push(`最终放松了${him}。`);
 			}
 			r.push(`看到这一幕，你像是自言自语般出声寻思：既然这里除了你和一头奶牛之外再无他人，稍微来点农场兽交也无妨。你占有欲十足地抚摸着奶牛的后躯，挑衅般地用手指${him}，然后决定`);
 			if (canDoVaginal(eventSlave) && V.PC.dick !== 0) {

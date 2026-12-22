@@ -28,7 +28,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 
 	function mobility() {
 		if (PC.weight >= 300) {
-			immobilities.push("fat body");
+			immobilities.push("肥胖的身躯");
 		}
 		if (PC.belly >= 1100000) {
 			immobilities.push("belly");
@@ -45,7 +45,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 			r.push(r.pop() + `, 让你卡在床上动弹不得。除非动用工业级设备，否则根本没法把你抬起来，而要把那种东西弄进顶层公寓的后勤难度也摆明了：在把这一切都解决掉之前，你哪儿也去不了。`);
 		}
 		if (tooFatSlave(PC) && !immobilities.includes("fat body")) {
-			noWalking.push("fat body");
+			noWalking.push("肥胖的身躯");
 		}
 		if (tooBigBreasts(PC) && !immobilities.includes("breasts")) {
 			noWalking.push("breasts");
@@ -64,7 +64,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 		}
 		if (PC.physicalImpairment > 1 || noWalking.length > 0) {
 			if (immobilities.length > 0) {
-				r.push(`Ignoring the obvious,`);
+				r.push(`忽视显而易见的,`);
 				if (noWalking.length > 0) {
 					r.push(`你${toSentence(noWalking)}的重量反正会让你走不了路。`);
 					if (PC.physicalImpairment > 1) {
@@ -209,7 +209,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 			} else {
 				if (PC.boobs > 10000) {
 					if (PC.muscles <= 95) {
-						r.push(`你的巨大胸部几乎让你难以承受；你那孩子气的身体根本无法支撑如此沉重的重量悬挂在胸前。你享受每一次能够将它们放在某物上休息、减轻背部负担的时刻，但每个早晨你仍然会醒来时感到 <span class="health dec">各种疼痛和不适。</span>`);
+						r.push(`你的巨乳几乎让你无法站立；你那娇小的身体根本无法承受如此庞大的重量压在胸前。你珍惜每一次能将它们搁置在某处、让背部得到片刻喘息的机会，但每个清晨你依旧会醒来时感受到 <span class="health dec">各种剧烈的疼痛与折磨。</span>`);
 						healthDamage(PC, 3);
 					} else {
 						r.push(`作为一位青少年 ${girlP}，胸部因 ${hisP} 而剧烈晃动，你经常被人盯着看，偶尔还会有人评论你背部一定很疼。只要稍微绷紧一下肌肉，那些担忧就会很快平息。`);
@@ -240,7 +240,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 	function boobAccessibility() {
 		if (isMovable(PC) && !(onBedRest(PC, true))) {
 			if (PC.boobs > 5000) {
-				r.push(`你的乳房在进行业务时往往会 <span class="hindrance low">妨碍；</span>使用平板电脑很不方便，你总是会压住传统键盘，视频通话需要调整以适应你的胸部，更不用说在弧形建筑中处理日常事务时的麻烦了。`);
+				r.push(`你的乳房在进行业务时往往会 <span class="hindrance low">碍事；</span>使用平板电脑时总是难以操作，你的胸部总是压住传统键盘，视频通话时还得不断调整角度以避开你的胸部，更不用说在弧形建筑中处理日常事务时，那饱满的胸部不断摩擦衣物、渗出汗液，让人分心，甚至在行走时都因重心不稳而频频跌撞，令人难以专注于手头的工作。`);
 				if (V.boobAccessibility === 1) {
 					r.push(`幸运的是，这间顶层公寓已经为拥有巨大胸部的生活做了适应，所以你感觉就像在家一样。`);
 				} else if (PC.boobs > 25000) {
@@ -261,7 +261,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 		if (PC.belly > (PC.pregAdaptation * 4500)) {
 			r.push(`你可能犯了个错误；你胀鼓鼓的`);
 			if (PC.mpreg === 0 && PC.ovaries === 0) {
-				r.push(`implant-filled middle`);
+				r.push(`植入物填充的中段`);
 			} else {
 				r.push(`womb`);
 			}
@@ -275,7 +275,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 			} else {
 				r.push(`疼痛难以忍受，每一次`);
 				if (PC.bellyPreg > 100) {
-					r.push(`movement within you`);
+					r.push(`你体内的运动`);
 				} else {
 					r.push(`breath`);
 				}
@@ -292,7 +292,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 			if (PC.mpreg === 0 && PC.ovaries === 0) {
 				r.push(`塞满植入物的腹腔`);
 			} else {
-				r.push(`straining womb`);
+				r.push(`子宫承受着压力`);
 			}
 			r.push(`占据了你体内所有可用空间，对你的皮肤施加<span class="health dec">巨大压力，并挤压你的器官。</span>`);
 			if (PC.geneticQuirks.uterineHypersensitivity === 2 && PC.preg > 0) {
@@ -319,7 +319,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 		} else if (PC.belly > (PC.pregAdaptation * 2000)) {
 			r.push(`你的体腔完全被你的`);
 			if (PC.mpreg === 0 && PC.ovaries === 0) {
-				r.push(`belly implant,`);
+				r.push(`腹部植入物,`);
 			} else {
 				r.push(`womb,`);
 			}
@@ -335,7 +335,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 				if (PC.bellyPreg > 100) {
 					r.push(`你的宝宝们很活跃。`);
 				} else {
-					r.push(`you have to move.`);
+					r.push(`你必须行动。`);
 				}
 			}
 			healthDamage(PC, (10 / resting));
@@ -347,7 +347,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 		} else if (PC.belly > (PC.pregAdaptation * 1000)) {
 			r.push(`你的身体被你的`);
 			if (PC.mpreg === 0 && PC.ovaries === 0) {
-				r.push(`belly implant,`);
+				r.push(`腹部植入物,`);
 			} else {
 				r.push(`womb,`);
 			}
@@ -381,7 +381,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 			PC.pregAdaptation += 1;
 		}
 		if (PC.wombImplant === "restraint" && PC.belly >= 400000) {
-			r.push(`植入你子宫壁的网片已接近极限，<span class="health dec">开始勒紧</span>它本应支撑的器官。虽然结构上仍然完好，但如果被迫再拉伸更多，它可能会在你身上失效。`);
+			r.push(`植入你子宫壁的网片已经接近极限，<span class="health dec">开始紧紧勒住、挤压</span>它本应支撑的器官。尽管结构上尚未损坏，但如果被迫进一步拉伸，它可能会在你身上突然断裂，导致器官被撕裂或内出血。`);
 			healthDamage(PC, 15, 2);
 		}
 
@@ -550,7 +550,7 @@ App.EndWeek.Player.mobility = function(PC = V.PC) {
 			if (onBedRest(PC)) {
 				r.push(`<span class="hindrance high">你的行动相当受限，</span>但既然你是卧床工作，这也是意料之中。`);
 			} else if (degree <= .3) {
-				r.push(`你的身体<span class="hindrance max">对你来说是一种严重的拖累。</span> 也许最好别再试图过正常生活，就继续长下去，直到你再也下不了床；这样你就永远不会被指望在顶层公寓外做事，也能围绕你的身体来安排。`);
+				r.push(`你的身体<span class="hindrance max">对你来说是一种难以承受的障碍。</span> 也许最好别再试图过正常生活，就继续长下去，直到你彻底被束缚在床上，连翻身都变得困难；这样你就永远不会被期待离开顶层公寓去面对外面的世界，也能在你的身体不断膨胀、腐烂、溃烂的痛苦中找到一种扭曲的适应方式。`);
 			} else if (degree <= .5) {
 				r.push(`你的身体 <span class="hindrance high">对你来说是一个重大阻碍。</span>`);
 			} else if (degree <= .7) {

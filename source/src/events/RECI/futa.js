@@ -76,7 +76,7 @@ App.Events.RECIFuta = class RECIFuta extends App.Events.BaseEvent {
 		t.push(`显然，${he} 有话要说。当你向 ${him} 问完最后一个问题，正在考虑是打发 ${him} 走，还是操 ${him} 然后再打发 ${him} 走时，${he} 自信地开口了。`);
 		t.push(Spoken(eventSlave, `"${Master},"`));
 		t.push(`${he} ${say}s.`);
-		t.push(Spoken(eventSlave, `"我想感谢你。当我们的 Futa Sisters 小组在这里失败时，我非常害怕。我们都害怕！我们不知道会发生什么，不知道我们会遭到强奸、被割开，还是更糟的事情。但你救了我们 ${Master}，你也救了我。我跟你在一起时的快乐，和跟 Sisters 时一样。我以为我得从梦中醒来，但我仍在做梦。谢谢你。"`));
+		t.push(Spoken(eventSlave, `我想感谢你。当我们的 Futa Sisters 小组在这里失败时，我非常害怕。我们都害怕得发抖！我们不知道会发生什么，不知道我们会遭到怎样的强奸，被残忍地剖开身体，还是被施以更可怕的酷刑。但你救了我们 ${Master}，你也救了我。跟你在一起时的快感，甚至比跟 Sisters 在一起时更强烈。我以为我得从那个梦中醒来，但我不但没有醒来，反而沉溺得更深，仿佛还在做着最肮脏、最疯狂的梦。谢谢你，谢谢你把我从恐惧的深渊中拉出来，让我在你的掌控下体验那种极致的屈辱与快感。`));
 		t.push(`${He}向你行了一个漂亮的半屈膝半鞠躬礼，既优雅又带着诱人的性感。`);
 		App.Events.addParagraph(node, t);
 
@@ -137,7 +137,7 @@ App.Events.RECIFuta = class RECIFuta extends App.Events.BaseEvent {
 							t.push(`erection.`);
 						}
 					} else {
-						t.push(`你 arousal 的温暖。`);
+						t.push(`你 唤醒 的温暖。`);
 					}
 				} else if (V.PC.belly >= 8000) {
 					t.push(`${He}轻声咕哝着把${himself}滑到你的隆起下方，感受着`);
@@ -147,7 +147,7 @@ App.Events.RECIFuta = class RECIFuta extends App.Events.BaseEvent {
 							t.push(`以及更下方的温暖`);
 						}
 					} else {
-						t.push(`你 arousal 的温暖`);
+						t.push(`你 唤醒 的温暖`);
 					}
 					t.push(`对抗 ${his} 她的两性生殖器。`);
 				} else {
@@ -160,7 +160,7 @@ App.Events.RECIFuta = class RECIFuta extends App.Events.BaseEvent {
 							t.push(`erection`);
 						}
 					} else {
-						t.push(`你 arousal 的温暖`);
+						t.push(`你 唤醒 的温暖`);
 					}
 					t.push(`而你们俩的肚子都不会碍事。`);
 				}
@@ -172,7 +172,7 @@ App.Events.RECIFuta = class RECIFuta extends App.Events.BaseEvent {
 						t.push(`以及更下方的温暖`);
 					}
 				} else {
-					t.push(`你 arousal 的温暖`);
+					t.push(`你 唤醒 的温暖`);
 				}
 				t.push(`对抗 ${his} 她的两性生殖器。`);
 			}
@@ -182,7 +182,7 @@ App.Events.RECIFuta = class RECIFuta extends App.Events.BaseEvent {
 			} else if (eventSlave.boobs > 4000) {
 				t.push(`${His} 的胸部如此巨大，以至于面对面接吻时，它会非常坚硬地夹在你们的躯干之间，这极大地刺激了 ${his} 的乳头，从 ${he} 在你嘴里发出的尖叫和笑声中可以看出来。`);
 			} else if (eventSlave.boobs + V.PC.boobs > 4000 && V.PC.boobs >= 1000) {
-				t.push(`你和 ${him} 之间的胸部数量迫使你们紧紧地将身体靠在一起接吻，这是一场令人愉快的挣扎，极大地刺激了双方的乳头。从 ${he} 的尖叫和笑声中，以及你对 ${hers} 的反应来看，这一点很明显。`);
+				t.push(`你和 ${him} 之间的胸部数量迫使你们紧紧地将身体挤压在一起，几乎无法呼吸地接吻，这是一场令人愉悦的挣扎，双方的乳头被挤压得发烫，几乎要从胸膛中爆出来。随着 ${he} 在你口中发出尖锐的尖叫和咯咯的笑声，你也不由自主地将嘴唇狠狠地压在 ${hers} 的唇上，唾液混杂着喘息与呻吟，彼此的舌头纠缠在一起，仿佛想要将对方彻底吞噬。`);
 			} else if (V.PC.boobs >= 300 || V.PC.title === 0) {
 				t.push(`你脱下衣服，没有打破唇吻，将裸露的胸部贴向 ${hers}，温暖而充满爱意地拥抱着。`);
 			} else {

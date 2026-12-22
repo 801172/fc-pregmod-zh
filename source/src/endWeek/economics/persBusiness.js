@@ -16,7 +16,7 @@ App.EndWeek.personalBusiness = function() {
 	const nymphoMod = isPlayerLusting() ? .75 : 1;
 	const {girlP} = getPronouns(V.PC).appendSuffix("P");
 	if (V.useTabs === 0) {
-		App.UI.DOM.appendNewElement("h2", el, `Personal Business`);
+		App.UI.DOM.appendNewElement("h2", el, `个人事务`);
 	}
 
 	if (V.cash < 0) {
@@ -25,7 +25,7 @@ App.EndWeek.personalBusiness = function() {
 		r.push(`<span class="red">你负债了。</span> 本周利息达到 ${cashFormat(interest)}。`);
 		if (FutureSocieties.isActive('FSRomanRevivalist')) {
 			r.push(`社会<span class="red">非常强烈地不赞成</span>你负债；这损害了你以罗马领袖应有的样子为榜样的形象。`);
-			FutureSocieties.Change("Roman Revivalist", -10);
+			FutureSocieties.Change("罗马复兴主义者", -10);
 		}
 		if (V.cash < 0 && V.cash > -25000 && V.arcologies[0].FSRestartDecoration === 100) {
 			if (V.eugenicsFullControl !== 1) {
@@ -52,7 +52,7 @@ App.EndWeek.personalBusiness = function() {
 		if (App.Facilities.Farmyard.foodAvailable() < App.Facilities.Farmyard.foodConsumption() && V.cash < App.Facilities.Farmyard.foodBuyCost(App.Facilities.Farmyard.foodConsumption())) {
 			r.push(`<span class="red">警告：除非采取行动，否则你的生态建筑将在下周陷入饥荒。</span>`);
 			if (V.mods.food.warned === true) {
-				V.temp.gameover = "starving citizens";
+				V.temp.gameover = "饥饿的公民";
 				V.nextLink = "Gameover";
 			} else {
 				V.mods.food.warned = true;
@@ -65,7 +65,7 @@ App.EndWeek.personalBusiness = function() {
 	}
 	if (onBedRest(V.PC, true)) {
 		if (V.PC.majorInjury > 0) {
-			r.push(`You're stuck in bed`);
+			r.push(`你被困在床上`);
 			if (V.PC.majorInjury === 1) {
 				r.push(`正在从伤势中恢复，但你开始觉得自己又像从前一样了。到本周末你应该会 <span class="green">完全康复</span>。`);
 			} else {
@@ -75,9 +75,9 @@ App.EndWeek.personalBusiness = function() {
 				} else {
 					r.push(`${V.PC.majorInjury - 1}周，`);
 				}
-				r.push(`according to`);
+				r.push(`根据`);
 				if (V.doctor.state > 0) {
-					r.push(`your doctor.`);
+					r.push(`你的医生说。`);
 				} else {
 					r.push(`治疗你的医生。`);
 				}
@@ -154,9 +154,9 @@ App.EndWeek.personalBusiness = function() {
 			if (X !== 1) {
 				r.push(`has`);
 			} else {
-				r.push(`have all`);
+				r.push(`都`);
 			}
-			r.push(`been negatively affected.`);
+			r.push(`受到了负面影响。`);
 		}
 		if (V.PC.skill.hacking < 100) {
 			r.push(`${IncreasePCSkills('hacking', 0.5)}`);
@@ -178,9 +178,9 @@ App.EndWeek.personalBusiness = function() {
 			if (V.SecExp.proclamation.currency === "authority") {
 				r.push(`对生态建筑的控制`);
 			} else if (V.SecExp.proclamation.currency === "reputation") {
-				r.push(`great influence`);
+				r.push(`巨大影响`);
 			} else if (V.SecExp.proclamation.currency === "cash") {
-				r.push(`vast financial means`);
+				r.push(`雄厚的财力`);
 			}
 			r.push(`to`);
 			if (V.SecExp.proclamation.type === "security") {
@@ -249,7 +249,7 @@ App.EndWeek.personalBusiness = function() {
 				r.push(`用于你的主要市民。`);
 				repX(-50, "personalBusiness");
 			} else {
-				r.push(`Though you are not`);
+				r.push(`虽然你不是`);
 				r.push(App.UI.DOM.spanWithTooltip("定期举办社交活动", "定期社交活动是一项每周花费 ¤5000 的国内政策，你可以采纳。"));
 				r.push(`对于你的主要公民来说，你缺乏名望反而使这件事不会损害你的声誉；他们并不指望一个相对默默无闻的人会举办派对。`);
 			}
@@ -309,9 +309,9 @@ App.EndWeek.personalBusiness = function() {
 			r = [];
 			r.push(`武器制造综合体生产军备`);
 			if (V.SecExp.buildings.weapManu.productivity <= 2) {
-				r.push(`at a steady pace.`);
+				r.push(`以稳定的速度。`);
 			} else {
-				r.push(`with great efficiency.`);
+				r.push(`以高效率。`);
 			}
 			income = 0;
 			const price = Math.trunc(Math.clamp(random(1, 2) + (V.arcologies[0].prosperity / 15) - (V.week / 30), 2, 8));
@@ -478,7 +478,7 @@ App.EndWeek.personalBusiness = function() {
 	V.costs = Math.trunc(Math.abs(calculateCosts.bill()) * 100) / 100;
 	/* overwrite the prediction and actually pay the bill. GetCost should return a negative. Round to two decimal places.*/
 	if (isNaN(V.costs)) {
-		r.push(App.UI.DOM.makeElement("div", `Error, costs is NaN`, "red"));
+		r.push(App.UI.DOM.makeElement("div", `错误，成本为 NaN`, "red"));
 	}
 	App.Events.addParagraph(el, r);
 
@@ -1214,9 +1214,9 @@ App.EndWeek.personalBusiness = function() {
 						}
 						r.push(`从所有灌入的精液中`);
 						if (V.PC.cervixImplant === 1) {
-							r.push(`your pussy.`);
+							r.push(`你的阴户。`);
 						} else if (V.PC.cervixImplant === 2) {
-							r.push(`your asshole.`);
+							r.push(`你的肛门。`);
 						} else {
 							r.push(`you.`);
 						}
@@ -1369,7 +1369,7 @@ App.EndWeek.personalBusiness = function() {
 					r.push(knockMeUp(V.PC, 20, 2, -5));
 				}
 				if (V.PC.geneticQuirks.albinism === 2) {
-					r.push(`人们愿意为和像你这样的 albino 发生关系支付更多，所以你顺从他们，把他们的账户里的额外 ¤ 都掏空。`);
+					r.push(`人们愿意为和像你这样的白化病患者发生关系支付更多，所以你顺从他们，把他们的账户里的额外 ¤ 都掏空。`);
 				}
 				if (soldVirginity) {
 					r.push(`你知道自己会因此失去童贞，所以确保对任何想夺走它的人收取三倍价格。<span class="virginity loss">而他们确实夺走了。</span>`);
@@ -1421,9 +1421,9 @@ App.EndWeek.personalBusiness = function() {
 				}
 				r.push(`来自灌入体内的大量精液`);
 				if (V.PC.cervixImplant === 1) {
-					r.push(`your pussy.`);
+					r.push(`你的阴户。`);
 				} else if (V.PC.cervixImplant === 2) {
-					r.push(`your asshole.`);
+					r.push(`你的肛门。`);
 				} else {
 					r.push(`you.`);
 				}
@@ -1483,7 +1483,7 @@ App.EndWeek.personalBusiness = function() {
 				if (V.PC.preg > 0) {
 					r.push(`pregnancy`);
 				} else {
-					r.push(`big belly`);
+					r.push(`大肚子`);
 				}
 				r.push(`会让大多数${girlP}慢下来，`);
 				if (V.PC.counter.birthMaster > 0) {
@@ -1500,11 +1500,11 @@ App.EndWeek.personalBusiness = function() {
 	function relax() {
 		const MSL = App.Entity.facilities.masterSuite.employeesIDs().size;
 		const fuckSlavesCount = haremLength();
-		const fucktoy = fuckSlavesCount > 1 ? "你众多性玩具中的一个" : "your fucktoy";
+		const fucktoy = fuckSlavesCount > 1 ? "one of your fucktoys" : "你的玩物";
 		r.push(`你这一周没有任何计划、任何义务，也无忧无虑。`);
 		if (S.Concubine) {
 			const {his, him} = getPronouns(S.Concubine);
-			r.push(`You just`);
+			r.push(`你刚刚`);
 			if (S.Concubine.belly >= 1500) {
 				r.push(`把头靠在 ${S.Concubine.slaveName} 圆润的腹部上`);
 			} else if (S.Concubine.boobs > 2000) {
@@ -1520,7 +1520,7 @@ App.EndWeek.personalBusiness = function() {
 			} else {
 				r.push(`躺下，一只手臂搂着${S.Concubine.slaveName}`);
 			}
-			r.push(`and enjoy`);
+			r.push(`并享受`);
 			if (S.Concubine.fetish !== Fetish.MINDBROKEN && hasAnyArms(S.Concubine)) {
 				if (V.PC.refreshmentType === 0) {
 					r.push(`让${him}为你点燃${V.PC.refreshment}`);
@@ -1614,7 +1614,7 @@ App.EndWeek.personalBusiness = function() {
 			} else if (V.PC.refreshmentType === 6) {
 				r.push(`一张${V.PC.refreshment}`);
 			}
-			r.push(`to help you relax.`);
+			r.push(`以帮助你放松。`);
 		}
 		improveCondition(V.PC, 10);
 	}
@@ -1649,7 +1649,7 @@ App.EndWeek.personalBusiness = function() {
 			qualifiedFS.push("supremacist");
 		}
 		if (V.arcologies[0].FSBodyPuristDecoration >= 80) {
-			qualifiedFS.push("body purist");
+			qualifiedFS.push("身体纯粹主义者");
 		}
 		if (V.arcologies[0].FSRestartDecoration >= 80) {
 			qualifiedFS.push("eugenics");
@@ -1688,33 +1688,33 @@ App.EndWeek.personalBusiness = function() {
 			qualifiedFS.push("religion");
 		}
 		if (V.arcologies[0].FSRomanRevivalistLaw === 1) {
-			qualifiedFS.push("roman law");
+			qualifiedFS.push("罗马法");
 		} else if (V.arcologies[0].FSRomanRevivalistDecoration >= 80) {
 			qualifiedFS.push("roman");
 		} else if (V.arcologies[0].FSEgyptianRevivalistDecoration >= 80) {
 			qualifiedFS.push("egyptian");
 		} else if (V.arcologies[0].FSAztecRevivalistLaw === 1) {
-			qualifiedFS.push("aztec law");
+			qualifiedFS.push("阿兹特克法");
 		} else if (V.arcologies[0].FSAztecRevivalistDecoration >= 80) {
 			qualifiedFS.push("aztec");
 		} else if (V.arcologies[0].FSNeoImperialistLaw1 === 1) {
-			qualifiedFS.push("imperial law");
+			qualifiedFS.push("帝国法");
 		} else if (V.arcologies[0].FSNeoImperialistDecoration >= 80) {
 			qualifiedFS.push("imperial");
 		} else if (V.arcologies[0].FSArabianRevivalistLaw === 1) {
-			qualifiedFS.push("arabian law");
+			qualifiedFS.push("阿拉伯法律");
 		} else if (V.arcologies[0].FSArabianRevivalistDecoration >= 80) {
 			qualifiedFS.push("arabian");
 		} else if (V.arcologies[0].FSEdoRevivalistLaw === 1) {
-			qualifiedFS.push("edo law");
+			qualifiedFS.push("江户法律");
 		} else if (V.arcologies[0].FSEdoRevivalistDecoration >= 80) {
 			qualifiedFS.push("edo");
 		} else if (V.arcologies[0].FSChineseRevivalistLaw === 1) {
-			qualifiedFS.push("chinese law");
+			qualifiedFS.push("中国法律");
 		} else if (V.arcologies[0].FSChineseRevivalistDecoration >= 80) {
 			qualifiedFS.push("chinese");
 		} else if (V.arcologies[0].FSAntebellumRevivalistLaw1 === 1) {
-			qualifiedFS.push("southron law");
+			qualifiedFS.push("南方法律");
 		} else if (V.arcologies[0].FSAntebellumRevivalistDecoration >= 80) {
 			qualifiedFS.push("southron");
 		}
@@ -1732,7 +1732,7 @@ App.EndWeek.personalBusiness = function() {
 			case "eugenics":
 				income += random(2500, 4000);
 				if (V.eugenicsFullControl !== 1) {
-					r.push(`You are smuggling`);
+					r.push(`你正在走私`);
 					if (V.PC.dick !== 0) {
 						r.push(`your`);
 					} else {
@@ -1742,7 +1742,7 @@ App.EndWeek.personalBusiness = function() {
 					V.failedElite += 50;
 					caught = 1;
 				} else {
-					r.push(`You are smuggling`);
+					r.push(`你正在走私`);
 					if (V.PC.dick !== 0) {
 						r.push(`your`);
 					} else {
@@ -1764,11 +1764,11 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "degradationist":
 				income += random(2000, 3000);
-				r.push(`在空闲时间，你与几个不入流的奴隶贩子做买卖，设法买下偷来的奴隶并转卖获利。即使有人认出了你，这种对待奴隶的方式也很平常，只有少数人会真正对此抱怨。你的交易让你<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`在空闲时间，你与几个低三下四的奴隶贩子勾结，设法买下偷来的奴隶，并将他们卖到各地以谋取暴利。即使有人认出了你，这种虐待奴隶的手段在这些人眼中也显得再正常不过，只有极少数人会对此发出微弱的抱怨。你的勾当让你 <span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "repopulation":
 				income += random(1500, 2500);
-				r.push(`你设法悄悄把远程手术室出租用于堕胎。如果堕胎请求不是为本人提出，你会让他们蒙眼或昏迷着前来，确保他们认不出你的顶层公寓。借此，你赚得<span class="yellowgreen">${cashFormat(income)}.</span>`);
+				r.push(`你设法悄悄将远程手术室出租用于堕胎。如果堕胎请求不是为自己提出，你就会让他们蒙着眼睛或被药物弄晕过去，确保他们无法辨认出你的顶层公寓。你利用这种手段，赚取了 <span class="yellowgreen">${cashFormat(income)}.</span>。`);
 				break;
 			case "fundamentalist":
 				income += random(1500, 2500);
@@ -1776,13 +1776,13 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "hedonistic":
 				income += random(1500, 2500);
-				r.push(`由于旧世界视为非法的大多数事情在你的生态建筑里都合法，“走私”相当常见，你很容易找到愿意付钱请你帮忙对付竞争对手的人。借此，你成功赚到了<span class="yellowgreen">${cashFormat(income)}.</span>`);
+				r.push(`由于旧世界视为非法的大多数事情在你的生态建筑里都合法，“走私”相当常见，你很容易找到那些愿意出钱请你帮忙收拾竞争对手的家伙。他们往往饥渴难耐，渴望看到对方被剥得赤条条，被丢进污水池里泡得发胀，再被鱼群啃食殆尽。借此，你成功赚到了<span class="yellowgreen">${cashFormat(income)}.</span>`);
 				break;
 			case "pastoralist":
 				income += random(1500, 2500);
 				r.push(`你利用自己制定的法律，确保动物制品仍能进入你的生态建筑。但你也确保让它们尽可能令人作呕，好让人们宁愿转而选择奴隶生产的产品。这让你能赚取<span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
-			case "body purist":
+			case "Body Purist":
 				income += random(1500, 2500);
 				r.push(`在你的生态建筑里，人们被期望保持完全自然，但这并不意味着外面也适用同样的规则。通过购买奴隶、给他们植入植入物，并在任何人注意到之前迅速将他们卖掉，你成功获得了<span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
@@ -1792,7 +1792,7 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "radicalist":
 				income += random(2500, 4000);
-				r.push(`在你的摩天大楼中，肛门怀孕可能是被接受的，但看到它违背自然法则，使它成为肮脏生意的金矿；你有富裕的奴隶主和著名的奴隶贩子带着他们最好的娘娘腔来找你，让你将人工子宫植入他们体内。这个蓬勃发展的生意让你 <span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`在你的摩天大楼中，肛门怀孕或许是被容忍的，但正因其违背自然法则，反而成为肮脏生意的温床；富裕的奴隶主和臭名昭著的奴隶贩子纷纷带着他们最柔弱、最顺从的男奴前来找你，恳求你将人工子宫植入他们那紧闭的肛门深处。这个迅速膨胀的黑市产业，让你 <span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "transformation":
 				income += random(2500, 4000);
@@ -1812,35 +1812,35 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "expansionist":
 				income += random(2500, 4000);
-				r.push(`你的生态建筑喜欢奴隶身材丰满挺拔，而你正好有对应的药物。但你总会确保多采购一点——多到不会引起任何可能监视你的人警觉，但也足够卖给你生态建筑之外的其他显赫奴隶主，他们为此付给你 <span class="yellowgreen">${cashFormat(income)}</span>。`);
+				r.push(`你的生态建筑偏爱那些丰满挺拔、被药物控制得服服帖帖的奴隶，而你正好掌握着能让他们完美顺从的药剂。但你从不会贪多——只多出那么一点点，刚好不会引起任何可能在暗中监视你的人的注意，却又足够卖给那些住在你生态建筑之外的其他显赫奴隶主，他们为此付给你 <span class="yellowgreen">${cashFormat(income)}</span>。`);
 				break;
 			case "idealist":
 				income += random(1500, 2500);
-				r.push(`你们社会对健美肌肉奴隶的痴迷，催生了对类固醇和各种塑身药物的特殊兴趣。作为穹顶都市主人，你总能获得最强效的药物，但下层公民却并非如此；他们中有些人就是不愿花大价钱买这些药，于是便从黑市购买实验性药物。参与这些活动使你<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`你们社会对健美肌肉奴隶的痴迷，催生了对类固醇和各种塑身药物的特殊兴趣。作为穹顶都市主人，你总能获得最强效的药物，但下层公民却并非如此；他们中有些人就是不愿花大价钱买这些药，于是便从黑市购买实验性药物。参与这些活动使你 <span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "professionalism":
 				income += random(2500, 5500);
-				r.push(`你的生态建筑对于谁可以留在围墙之内有严格的法律，不合规定的人往往急于寻找漏洞；而你可以轻易提供。<span class="yellowgreen">${cashFormat(income)}</span>进你的口袋，又多一个纳税公民。双赢。`);
+				r.push(`你的生态建筑对谁可以留在围墙之内有着极其严苛的法律，那些不符合规定的人往往陷入绝望，迫切地寻找漏洞；而你却能轻而易举地提供这样的机会。让<span class="yellowgreen">${cashFormat(income)}</span>落入你的口袋，再增添一名纳税的公民。这是一场双赢的交易，你不仅获得了利益，还让那可怜的灵魂在你的掌控之下颤抖。`);
 				break;
 			case "dependency":
 				income += random(5500, 15000);
-				r.push(`你的生态建筑对于谁可以被申报为受抚养人并因此免征税有严格的法律。当然，总有人想为自己谋利而欺骗系统，并且非常愿意塞给你一笔信用点来办成此事。虽然从长远来看这可能让你付出代价，但眼下你通过伪造文件迅速捞到了<span class="yellowgreen">${cashFormat(income)}</span>。`);
+				r.push(`你的生态建筑对谁可以被申报为受抚养人并因此免征税有着极其严苛的法律规定。当然，总有人为了自己的私利，不惜铤而走险，甚至愿意塞给你一大笔信用点，只为了让你帮他们搞定这件事。虽然从长远来看，这或许会让你付出惨痛的代价，但眼下，你通过伪造文件，轻松赚到了<span class="yellowgreen">${cashFormat(income)}</span>。`);
 				break;
 			case "statuesque":
 				income += random(1500, 3500);
-				r.push(`你的穹顶喜欢高大的奴隶，但即便如此，偶尔也会有例外。这样的例外通常很乐意付一笔可观的钱，让一个矮小得令人尴尬的奴隶悄悄落入自己手中。别人只看到两只手提箱易手，而你则带着<span class="yellowgreen">${cashFormat(income)}.</span>离开了。`);
+				r.push(`你的穹顶建筑偏好高大的奴隶，但即便如此，偶尔也会出现一些不符合标准的例外。这类例外通常愿意出一笔丰厚的金额，只为悄悄地将一个矮小得令人羞耻的奴隶收入囊中。旁人只看到两只行李箱在两人之间交换，而你却带着<span class="yellowgreen">${cashFormat(income)}.</span>悄然离去，嘴角还带着一丝讥讽的笑意。`);
 				break;
 			case "petite":
 				income += random(1500, 3000);
-				r.push(`你的生态建筑更青睐身高差距较大的情侣。当他们无法完全达到这一目标时，便会诉诸一切可用手段。几台隐秘手术和生长抑制剂的销售本周为你净赚<span class="yellowgreen">${cashFormat(income)}</span>。`);
+				r.push(`你的生态建筑更偏爱那些身高差异明显的伴侣。当他们无法如愿达成这个目标时，便会不择手段地去实现。几场秘密的整形手术和生长抑制剂的兜售，让你本周净赚<span class="yellowgreen">${cashFormat(income)}</span>。`);
 				break;
 			case "religion":
 				income += random(2000, 3000);
-				r.push(`最好的走私者知道如何利用法律为自己谋利，而你不仅是个非常优秀的走私者，你本身就是法律。你放出消息说某家公司做了亵渎之事，让他们祈祷并花钱求得宽恕。公司的上层被他们先知的话吓坏了，为求拯救给了你 <span class="yellowgreen">${cashFormat(income)}</span>。`);
+				r.push(`最好的走私者知道如何利用法律来榨取利益，而你不仅是个非常优秀的走私者，你本身就是法律的化身。你放出消息，说某家公司做了极其亵渎的事，必须跪下祈祷、流干眼泪，用体液和金币来求得宽恕。公司的高层在听到他们那位虚伪的先知传来的消息后，惊恐万分，颤抖着跪倒在地，口中不断念诵着忏悔的词句，最终将 <span class="yellowgreen">${cashFormat(income)}</span> 毫无保留地交到你手中，连指甲缝里都沾满了悔恨的泪水。`);
 				break;
 			case "roman law":
 				income += random(2000, 3000);
-				r.push(`你的生态城中的每位公民都接受战争技艺训练，并理应在需要时保卫生态城。当然，这也意味着人们理应能够自卫。通过安排周围最优秀的战士，你设法让一些公民遭受了极其惨重的损失；事实上，惨重到他们被迫支付<span class="yellowgreen">${cashFormat(income)}</span>，好让你忘记他们给生态城带来的耻辱。`);
+				r.push(`你的生态城中的每位公民都接受战争技艺训练，并理应在需要时保卫生态城。当然，这也意味着人们理应能够自卫。通过安排周围最优秀的战士，你设法让一些公民遭受了极其惨重的损失；事实上，惨重到他们被迫支付<span class="yellowgreen">${cashFormat(income)}</span>，好让你忘记他们给生态城带来的耻辱。那些被选中的倒霉蛋被拖到训练场，他们的身体被撕裂，鲜血浸透了地面，肌肉在残酷的殴打下撕裂，骨头在重击下断裂，他们被鞭打、被强奸、被折磨到奄奄一息，只为了让你记住他们曾经的失败与屈辱。`);
 				break;
 			case "roman":
 				income += random(1500, 2500);
@@ -1848,11 +1848,11 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "egyptian":
 				income += random(1500, 2500);
-				r.push(`一个喜欢乱伦的社会往往意味着人们愿意不择手段地得到与自己奴隶有关的人。在走私行业中，这意味着被绑架的亲属很常见，而作为能够获取大多数奴隶数据的生态建筑主人，你能够稍微控制这种交易，以换取<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`一个沉迷于乱伦的社会往往意味着人们不惜一切代价想要得到与自己奴隶有血缘关系的人。在走私行业里，这意味着被绑架的亲属屡见不鲜，而作为能够掌握绝大多数奴隶资料的生态穹顶所有者，你能够稍加操控这项交易，以换取<span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "aztec law":
 				income += random(2000, 3000);
-				r.push(`继承家业的人有时懒得去学院上课，但同时又害怕违抗你会有什么后果。为解决这两个问题，你安排了一场假文凭交易，确保上面总有一个可辨认的小细节，以便他们到时被揭穿。这使你成为了<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`继承家业的人有时懒得去学院上课，但同时又害怕违抗你会有什么后果。为解决这两个问题，你安排了一场假文凭交易，确保上面总有一个可辨认的小细节，以便他们到时被揭穿。你用沾满黏液的指尖在每张文凭上刻下独特的印记，让那些人不仅会被揭穿，还会在众人面前被羞辱。这使你成为了<span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "aztec":
 				income += random(1500, 2500);
@@ -1860,11 +1860,11 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "imperial law":
 				income += random(2000, 3000);
-				r.push(`帝国骑士不断在街头巡逻，而从你的男爵直接向上延伸到你本人的森严贵族等级体系，让你在法律条文和建筑规章上拥有极大的操作空间——当然，这些条文和规章也在不断被修改，以永远对你有利。维持你生态建筑的男爵与骑士们乐于对你把贸易收入直接揣进自己口袋的行为视而不见——毕竟，他们也将从你的成功中获益。对贸易法规的巧妙操弄为你赚得了<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`帝国骑士们昼夜不停地在街道上巡视，而从你的男爵直接向上延伸至你本人的森严贵族等级制度，使你在法律条文和建筑规章上拥有极大的操控空间——当然，这些条文和规章也在不断被修改，永远地偏向你。那些维持你生态建筑的男爵和骑士们对此视而不见，甚至心甘情愿地让你将贸易收入直接塞进自己的口袋——毕竟，他们也会从你的成功中获得好处。通过巧妙地操纵贸易法规，你为自己赚得了 <span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "imperial":
 				income += random(1500, 2500);
-				r.push(`你的新帝国文化因其对高科技和旧世界文化的迷恋，促进了特别大量的贸易。新时尚、新材料和新技术的不断涌入，为像你这样超级富有的富豪提供了最难得的机会之一：赚一笔干净钱的机会。通过在熙熙攘攘的市场消磨时间并从事时尚交易，你赚到了<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`你的新帝国文化因其对高科技和旧世界文化的迷恋，促进了大量贸易。新时尚、新材料和新技术的不断涌入，为像你这样超级富有的富豪提供了最难得的机会之一：赚一笔干净钱的机会。通过在熙熙攘攘的市场中穿梭，亲手抚摸那些昂贵的布料、嗅着皮革的气味、感受金属的冰冷，你一边用身体吸引那些渴望财富的商人，一边在交易中剥削他们的欲望，你赚到了<span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "arabian law":
 				income += random(2000, 3000);
@@ -1872,7 +1872,7 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "arabian":
 				income += random(1500, 2500);
-				r.push(`在你的生态建筑里，人们理应拥有大量奴隶作为私人后宫，做不到这一点会被视为极其不光彩。这为走私打开了一些机会，因为人们愿意竭尽全力在与竞争对手的较量中占据优势。参与这门生意让你<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`在你的生态建筑里，人们理应拥有大量奴隶作为私人后宫，做不到这一点会被视为极其不光彩。这为走私打开了机会，因为人们愿意不惜一切代价在与竞争对手的较量中占据优势。参与这门生意让你 <span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "edo law":
 				income += random(2000, 3000);
@@ -1880,7 +1880,7 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "edo":
 				income += random(1500, 2500);
-				r.push(`在与上流社会的重要会面中，准备大量奴隶供他人支配是明智之举。但有些奴隶主对自己的奴隶产生了很深的感情，因此他们更愿意从匿名主人的库存中租用陌生奴隶，而不是使用自己的奴隶。这是一个赚钱的好机会，正如你设法赚到的 <span class="yellowgreen">${cashFormat(income)}</span> 所示。`);
+				r.push(`在与上流社会的重要会面中，准备大量奴隶供他人随意支配和虐待是明智之举。但有些奴隶主对自己的奴隶产生了深深的依恋，甚至沉迷于他们的呻吟与顺从，因此他们更愿意从匿名主人的库存中租用陌生奴隶，而不是使用自己的奴隶。这不仅能让他们的私密欲望得到满足，还能避免与自己心爱的奴隶产生情感纠葛。这是一个赚钱的好机会，正如你设法赚到的 <span class="yellowgreen">${cashFormat(income)}</span> 所示。`);
 				break;
 			case "chinese law":
 				income += random(2000, 3000);
@@ -1889,7 +1889,7 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "chinese":
 				income += random(1500, 2500);
-				r.push(`身负人们所称的“天命”意味着你在社会中具有至关重要的意义，一些绝望的人愿意仅仅为了你朝他们的方向说句话或做个小手势而付钱，比如只是认可一个孩子或一个奴隶，认为这样就能确保上天对他们微笑。对于这些服务，你获得<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`身负人们所称的“天命”意味着你在社会中具有至关重要的意义，一些绝望的人愿意仅仅为了你朝他们的方向说句话或做个小手势而付钱，比如只是用目光扫过一个孩子或一个奴隶，甚至只是轻轻碰触他们的身体，认为这样就能确保上天对他们微笑。对于这些服务，你获得<span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			case "southron law":
 				income += random(2000, 3000);
@@ -1897,7 +1897,7 @@ App.EndWeek.personalBusiness = function() {
 				break;
 			case "southron":
 				income += random(1500, 2500);
-				r.push(`自从步入战前时代以来，市民举办的舞会和庆典等正式活动的人气急剧上升。这些活动被用作提升社会地位的机会，通过炫耀奢靡无度的财富、展示训练有素的奴隶以及邀请显贵宾客出席来彰显身份。作为生态建筑的所有者，您是最尊贵的宾客，经常收到鼓励您出席的“礼物”。本周您收到了<span class="yellowgreen">${cashFormat(income)}。</span>`);
+				r.push(`自从步入战前时代以来，市民举办的舞会和庆典等正式活动的人气急剧上升。这些活动被用作提升社会地位的机会，通过炫耀奢靡无度的财富，展示那些被训练得服服帖帖、衣着华丽、皮肤被鞭打得泛红发亮的奴隶，以及邀请那些身份显赫、衣着奢华的宾客出席，来彰显自己的地位。作为生态建筑的所有者，您是最尊贵的宾客，经常收到鼓励您出席的“礼物”——那些礼物通常是被剥光衣服、四肢被铁链锁住、身体被涂抹得黏糊糊的奴隶，或是被塞满各种体液、鲜血、粪便的奢华礼盒。本周您收到了<span class="yellowgreen">${cashFormat(income)}。</span>`);
 				break;
 			default:
 				income += random(500, 2000);
@@ -1917,7 +1917,7 @@ App.EndWeek.personalBusiness = function() {
 			} else {
 				r.push(`你几乎骗过了所有人，凭借你的`);
 				if (V.PC.actualAge >= 30) {
-					r.push(`experience and`);
+					r.push(`经验和`);
 				}
 				r.push(`狡猾，但仅仅走私者存在于你的生态建筑中这一事实，<span class="red">就会损害你的声誉。</span>`);
 				repX((V.rep * .95) - V.rep, "personalBusiness");
@@ -1939,7 +1939,7 @@ App.EndWeek.personalBusiness = function() {
 			}
 		} else { /* low reputation */
 			if (!caught && random(1, 100) >= 90) {
-				r.push(`你工作效率很高，不会在与人交谈上花费超出必要的时间。你的高效甚至为你赢得了<span class="green">不少好评</span>，来自一些像你一样过着双重生活的人，他们确保在生意交谈中替你美言几句。`);
+				r.push(`你工作效率极高，从不浪费任何与人交谈的多余时间。你的高效甚至为你赢得了<span class="green">不少赞誉和暗地里的夸奖</span>，来自那些和你一样过着双重生活的人，他们在生意往来中暗中替你说话，确保你的好名声在暗处传得更远。`);
 				repX((V.rep * 1.05) - V.rep, "personalBusiness");
 			} else if (!caught && random(1, 100) >= 50) {
 				if (onBedRest(V.PC)) {
@@ -2024,9 +2024,9 @@ App.EndWeek.personalBusiness = function() {
 			if (V.PC.title === 1) {
 				r.push(`体态圆润的罗马男人。`);
 			} else {
-				r.push(`responsible Roman lady.`);
+				r.push(`负责的罗马女士。`);
 			}
-			FutureSocieties.Change("Roman Revivalist", 2);
+			FutureSocieties.Change("罗马复兴主义者", 2);
 		}
 	}
 

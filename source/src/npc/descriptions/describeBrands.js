@@ -1,10 +1,10 @@
 /**
  * @param {FC.SlaveState} slave
  * @param {string} surface
- * @returns {string} Slave's brand. Slave is the slave in question, but call the body part without modifiers. Rather than using "left breast" and "right breast" just use "breast". The function will then describe any brands on the breasts, if present, in natural language.
+ * @returns {string} Slave's brand. Slave is the slave in question, but call the body part without modifiers. Rather than using "左胸" and "右胸" just use "breast". The function will then describe any brands on the breasts, if present, in natural language.
  */
 App.Desc.brand = function(slave, surface) {
-	"use strict";
+	"使用严格模式";
 	let r = ``;
 	const {
 		his, He, His
@@ -33,7 +33,7 @@ App.Desc.brand = function(slave, surface) {
 			} else {
 				const description = desc(surface);
 				if (description !== "") {
-					r += `${He} has ${description}. `;
+					r += `${He}有 ${description}. `;
 				}
 			}
 		}
@@ -59,7 +59,7 @@ App.Desc.brand = function(slave, surface) {
 				return ""; // we already described it on the left
 			} else if (leftBrand === rightBrand) {
 				// matching places and marks
-				// note that the slave.brand object won't have slave.brand["upper armS"] with an S defined, just the left and right, so we just use the left since we know they match.
+				// note that the slave.brand object won't have slave.brand["上臂"] with an S defined, just the left and right, so we just use the left since we know they match.
 				return `${leftBrand} 印刻在 ${his} ${surface.both} 的血肉之上`;
 			} else if (leftBrand && rightBrand) {
 				// matching places but different marks

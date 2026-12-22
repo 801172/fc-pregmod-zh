@@ -26,7 +26,7 @@ App.UI.SlaveInteract.artificialInsemination = function() {
 
 			r.push(App.UI.DOM.makeElement("div",
 				App.Medicine.Surgery.makeLink(
-					new App.Medicine.Surgery.Procedures.Insemination(targetSlave, `Use ${his} sperm.`, slave),
+					new App.Medicine.Surgery.Procedures.Insemination(targetSlave, `使用 ${his} 精子。`, slave),
 					exit, false, facilityControlledAspects
 				)
 			));
@@ -69,7 +69,7 @@ App.UI.SlaveInteract.artificialInsemination = function() {
 	if (V.PC.balls !== 0) {
 		App.UI.DOM.appendNewElement("p", f,
 			App.Medicine.Surgery.makeLink(
-				new App.Medicine.Surgery.Procedures.Insemination(targetSlave, "Use your own", V.PC),
+				new App.Medicine.Surgery.Procedures.Insemination(targetSlave, "使用你自己的", V.PC),
 				exit, false, facilityControlledAspects
 			)
 		);

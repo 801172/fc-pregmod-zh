@@ -10,7 +10,7 @@ App.Events.recOrphanRebelliousFemale = class recOrphanRebelliousFemale extends A
 	}
 
 	get eventName() {
-		return "Orphan Rebellious Female";
+		return "孤苦叛逆少女";
 	}
 
 	execute(node) {
@@ -33,7 +33,7 @@ App.Events.recOrphanRebelliousFemale = class recOrphanRebelliousFemale extends A
 		const contractCost = 1500;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
@@ -84,8 +84,8 @@ App.Events.recOrphanRebelliousFemale = class recOrphanRebelliousFemale extends A
 			slave.intelligence = random(-50, 50);
 			slave.career = "an orphan";
 			slave.fetish = "pregnancy";
-			slave.behavioralFlaw = either("bitchy", "hates men", "hates women");
-			slave.sexualFlaw = either("apathetic", "crude", "hates anal", "hates oral", "judgemental");
+			slave.behavioralFlaw = either("bitchy", "憎恨男人", "憎恨女人");
+			slave.sexualFlaw = either("apathetic", "crude", "厌恶肛交", "厌恶口交", "judgemental");
 			return slave;
 		}
 	}

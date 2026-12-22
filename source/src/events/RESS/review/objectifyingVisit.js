@@ -25,7 +25,7 @@ App.Events.RESSObjectifyingVisit = class RESSObjectifyingVisit extends App.Event
 		App.Events.drawEventArt(node, eventSlave);
 
 		let r = [];
-		r.push(`在一天中的适当间隔，${V.assistant.name}会指派一名空闲的奴隶前往你的办公室，以确保你当前的所有需求都得到满足。面对如此模糊的任务，以这种方式进入你领地的奴隶常常发现自己被以各种令人耳目一新的新奇方式使用。此时此刻，`);
+		r.push(`在一天中的适当间隔，${V.assistant.name}会指派一名空闲的奴隶前往你的办公室，以确保你当前的所有需求都得到满足。面对如此模糊的任务，以这种方式进入你领地的奴隶常常发现自己被以各种令人耳目一新的新奇方式使用，甚至被你用粗糙的手指撕开衣襟，露出那白皙的肌肤，任由你舔舐、啃咬，或是用皮鞭抽打至皮开肉绽。此时此刻，`);
 		r.push(contextualIntro(V.PC, eventSlave, true));
 		r.push(`从你办公室的门走进来，顺从地`);
 		if (eventSlave.belly >= 300000) {
@@ -57,9 +57,9 @@ App.Events.RESSObjectifyingVisit = class RESSObjectifyingVisit extends App.Event
 			} else {
 				r.push(`你命令${him}钻到你的桌子底下`);
 				if (hasAllLimbs(eventSlave)) {
-					r.push(`on all fours,`);
+					r.push(`四肢着地，`);
 				} else {
-					r.push(`and bend over,`);
+					r.push(`并弯下腰，`);
 				}
 				r.push(`一项${he}迅速而顺从地完成的任务。一旦${he}尽可能舒服地别扭地蹲坐在你的书桌下，`);
 			}
@@ -88,13 +88,13 @@ App.Events.RESSObjectifyingVisit = class RESSObjectifyingVisit extends App.Event
 			r = [];
 			r.push(`${He} 来到你的办公室，显然期待被操，但当你命令 ${him} 跪在你身旁并挺出 ${his} 的乳房时，${He} 从容应对。当你第一次伸手去抓住 ${his} 的其中一只时，${He} 同样镇定自若。`);
 			if (eventSlave.boobs > 2000) {
-				r.push(`massive breasts`);
+				r.push(`巨大的乳房`);
 			} else if (eventSlave.boobs > 1000) {
-				r.push(`large breasts`);
+				r.push(`大胸部`);
 			} else if (eventSlave.boobs > 400) {
 				r.push(`breasts`);
 			} else {
-				r.push(`tiny breasts`);
+				r.push(`娇小的乳房`);
 			}
 			r.push(`握在手中，缓缓捏紧。结果，当一条格外恼人的消息通过你的显示器传来时，你突然作为回应狠狠捏紧了手中握着的乳房，${eventSlave.slaveName}忍不住发出一声尖锐的惊叫，随后又让${himself}安静下来。${He}很快意识到，${his}近期与你相处的时间将成为你发泄挫败感的出口，而${his}的乳房将首当其冲承受惩罚。几小时后你让${him}离开时，${he}抱着${his}淤青的胸部匆匆溜出你的办公室，<span class="trust dec">因${his}最近被物化的经历而颤抖。</span>`);
 			eventSlave.trust -= 5;
@@ -139,14 +139,14 @@ App.Events.RESSObjectifyingVisit = class RESSObjectifyingVisit extends App.Event
 				if (eventSlave.preg > (eventSlave.pregData.normalBirth / 4)) {
 					r.push(`你几乎没完成什么工作。那动作幅度之大`);
 					if (V.PC.dick !== 0) {
-						r.push(`beneath your balls`);
+						r.push(`在你的蛋下方`);
 						if (V.PC.vagina !== -1) {
 							r.push(`并迅速在你的阴户上滑动，使你的阴茎完全兴奋，阴户渗出女性精液。`);
 						} else {
 							r.push(`并且在你双腿之间迅速引起你阴茎的注意，并开始渗出预射精液。`);
 						}
 					} else {
-						r.push(`在你的 pussy 和 asshole 上快速让你感到火热和激动。`);
+						r.push(`在你的私处和肛门上快速让你感到火热和激动。`);
 					}
 					r.push(`你忍不住在蠕动的躯体上摩擦，享受着那独特的起伏在你下身带来的快感。没过多久，${his} 的腹部就被一层液体覆盖了。就这样以物化的方式羞辱了几个小时后，你从这把令人愉悦的座椅上起身，去处理顶层公寓其他地方的业务，并打发了 ${eventSlave.slaveName}。虽然你没有插入 ${him}，但 ${his} 作为供你取乐的性玩具的经历 <span class="devotion inc"> 增加了 ${his} 的顺从度。</span>`);
 				} else {
@@ -156,13 +156,13 @@ App.Events.RESSObjectifyingVisit = class RESSObjectifyingVisit extends App.Event
 			} else {
 				r.push(`你命令${him}趴下到`);
 				if (hasAllLimbs(eventSlave)) {
-					r.push(`all fours`);
+					r.push(`四肢着地`);
 				} else {
-					r.push(`the ground`);
+					r.push(`地面`);
 				}
 				r.push(`并让${his}把屁股翘到空中，${he}以资深性奴的熟练效率摆出这个姿势。${He}正期待着后入式，而当你`);
 				if (V.PC.dick === 0) {
-					r.push(`don a strap-on and`);
+					r.push(`戴上 strapon 并`);
 				}
 				r.push(`从后面骑上${his}的臀部。`);
 				if (canDoVaginal(eventSlave)) {

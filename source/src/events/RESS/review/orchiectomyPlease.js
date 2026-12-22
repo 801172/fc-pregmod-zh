@@ -33,7 +33,7 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 
 		const r = new SpacedTextAccumulator(node);
 		r.push(
-			`Near the end of`,
+			`在……的尽头`,
 			contextualIntro(PC, eventSlave, true)
 		);
 		r.addToLast(`的每周检查中，很明显${SlaveTitle(eventSlave)}正在给${himself}壮胆，好让${himself}向你开口问点什么。`);
@@ -48,7 +48,7 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 		if (!canTalk(eventSlave)) {
 			r.push(`${He}小心地用手势详细解释${himself}。${He}表示接受${his}作为性奴的身份，并说${he}已经习惯了阳痿。然而${He}正饱受情绪波动之苦，并且`);
 			if (canHear(eventSlave)) {
-				r.push(`heard rumors`);
+				r.push(`听闻传闻`);
 			} else {
 				r.push(`learned`);
 			}
@@ -95,7 +95,7 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 			const r = new SpacedTextAccumulator();
 			r.push(`你同意了，并把${him}直接送去手术。${He}看起来有些犹豫，仿佛事情真要发生时这个前景令人畏惧，但${he}还是顺从地照办了。你吩咐${V.assistant.name}，一旦${he}完全康复，就把${him}带回你的办公室。手术后立即使用的治疗剂加快了${his}的恢复，${he}第二天就回来了，站姿有些小心翼翼，${his}疲软的阴茎看起来有点酸痛。${He}规规矩矩地向你打招呼，当你靠回椅背时便主动走过来并`);
 			if (canSee(eventSlave)) {
-				r.push(`crook a finger at`);
+				r.push(`勾起手指示意`);
 			} else {
 				r.push(`beckon`);
 			}
@@ -103,11 +103,11 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 			if (canSee(eventSlave)) {
 				r.push(`随着 ${he} 靠近，${he} 注意到`);
 				if (PC.dick !== 0) {
-					r.push(`you've got your`);
+					r.push(`你已经拥有`);
 					if (PC.vagina !== -1) {
 						r.push(`futa`);
 					}
-					r.push(`dick out,`);
+					r.push(`逃跑，`);
 				} else {
 					r.push(`你戴着穿戴式假阳具，`);
 				}
@@ -117,31 +117,31 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 			}
 			r.push(`但${he}顺从地坐了下来，`);
 			if (PC.dick !== 0) {
-				r.push(`your erection`);
+				r.push(`你的勃起`);
 			} else {
-				r.push(`the phallus`);
+				r.push(`阴茎`);
 			}
 			r.push(`停在${his}双腿与臀部下方之间，抵着${his}的会阴，以及${his}阴茎根部那块光滑、刚愈合不久的皮肤——那里曾是${his}的阴囊。${He}对这种`);
 			if (PC.dick !== 0) {
-				r.push(`your hot cock`);
+				r.push(`你的热乎的阴茎`);
 				if (PC.vagina !== -1) {
 					r.push(`并位于它下方的湿润阴蒂`);
 				}
 			} else {
-				r.push(`the hard thing`);
+				r.push(`那个坚硬的东西`);
 			}
 			r.push(`紧贴在 ${his} 最私密的部位，但 ${he} 没有退缩。`);
 			r.toParagraph();
 			r.push(`你不紧不慢地对待 ${him}，向后靠在椅子上，让 ${he} 躺着`);
 			if (PC.boobs >= 1400) {
-				r.push(`against your enormous`);
+				r.push(`抵着你巨大的`);
 				if (PC.boobsImplant !== 0) {
-					r.push(`fake breasts.`);
+					r.push(`假乳房。`);
 				} else {
-					r.push(`cow tits.`);
+					r.push(`牛的乳房。`);
 				}
 			} else if (PC.boobs >= 1200) {
-				r.push(`against your huge`);
+				r.push(`抵着你巨大的`);
 				if (PC.boobsImplant !== 0) {
 					r.push(`firm`);
 				} else {
@@ -149,17 +149,17 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 				}
 				r.push(`乳房。`);
 			} else if (PC.boobs >= 1000) {
-				r.push(`against your big`);
+				r.push(`抵着你大的`);
 				if (PC.boobsImplant !== 0) {
 					r.push(`firm`);
 				}
 				r.push(`乳房。`);
 			} else if (PC.boobs >= 300) {
-				r.push(`against your tits`);
+				r.push(`抵着你的胸部`);
 			} else if (PC.title === 0) {
 				r.push(`贴着你平坦的胸口`);
 			} else {
-				r.push(`on your chest`);
+				r.push(`在你的胸口`);
 			}
 			r.push(`并把 ${his} 的头转过来，好让你们亲热。你摆弄着 ${his}`);
 			if (eventSlave.boobs > 1000) {
@@ -171,18 +171,18 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 			}
 			r.push(`持续了一会儿，开始缓慢地研磨`);
 			if (PC.dick !== 0) {
-				r.push(`your dick`);
+				r.push(`你的阴茎`);
 				if (PC.vagina !== -1) {
 					r.push(`并附着在它上面的阴蒂`);
 				}
 			} else {
-				r.push(`the strap-on`);
+				r.push(`套具`);
 			}
 			r.push(`在${his}双腿之间来回移动的感觉倒吸一口气。${He}开始骑到你身上，并开始求你肏${him}。你架住${him}的腋下，把${him}拉起来，让`);
 			if (PC.dick !== 0) {
-				r.push(`your erection`);
+				r.push(`你的勃起`);
 			} else {
-				r.push(`the dildo`);
+				r.push(`那个假阴茎`);
 			}
 			r.push(`弹脱出来；${he}领会了暗示，将头部对准${his}`);
 			if (eventSlave.anus > 2) {
@@ -190,12 +190,12 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 			} else if (eventSlave.anus > 1) {
 				r.push(`混蛋。`);
 			} else {
-				r.push(`tight pucker.`);
+				r.push(`紧绷的肛门。`);
 			}
 			r.push(VCheck.Anal(eventSlave, 1));
 			r.push(`${He}在你把${him}放低到它上面时因快感而颤抖，${he}感受到压力`);
 			if (eventSlave.prostate > 0) {
-				r.push(`against ${his} prostate.`);
+				r.push(`抵着${his}的前列腺。`);
 			} else {
 				r.push(`in ${his} 直肠。`);
 			}
@@ -210,7 +210,7 @@ App.Events.RESSOrchiectomyPlease = class RESSOrchiectomyPlease extends App.Event
 				r.push(`令人震惊的小阴茎滴着精液`);
 			}
 			if (eventSlave.prostate > 2) {
-				r.push(`an obscene`);
+				r.push(`淫秽的`);
 			} else if (eventSlave.prostate > 1) {
 				r.push(`a large`);
 			} else if (eventSlave.prostate === 0) {

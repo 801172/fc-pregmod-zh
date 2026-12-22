@@ -860,12 +860,12 @@ App.Entity.HumanState = class HumanState extends App.Entity.GenePoolRecord {
 		 * * "a skimpy loincloth"
 		 * * "a slave gown"
 		 * * "a slutty klan robe"
-		 * * "一个 slutty 的女仆装"
-		 * * "一个 slutty 的护士装"
+		 * * "一个性感的女仆装"
+		 * * "一个性感的护士装"
 		 * * "a slutty outfit"
-		 * * "一个 slutty 的小马装"
+		 * * "一个性感的小马装"
 		 * * "a slutty qipao"
-		 * * "一个 slutty 的党卫军制服"
+		 * * "一个性感的党卫军制服"
 		 * * "a sports bra"
 		 * * "a string bikini"
 		 * * "a striped bra"
@@ -1577,7 +1577,7 @@ App.Entity.HumanState = class HumanState extends App.Entity.GenePoolRecord {
 				break;
 			case "subjugated":
 				// @ts-ignore while stampTat does take custom strings we have intentionally omitted that from its type to allow for correct auto completes, causing this to throw a TSC error - franklygeorge
-				slave.stampTat = `'${capFirstChar(slave.race)} Fuckmeat' 印在 $his 的屁股上方。`;
+				slave.stampTat = `'${capFirstChar(slave.race)} 糟糕肉' 印在 $his 的屁股上方。`;
 				break;
 			case "none":
 				break;

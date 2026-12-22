@@ -73,7 +73,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 	 */
 	function chainMakesMasochist(slave) {
 		if (slave.fetish === Fetish.MASOCHIST && slave.fetishKnown === 0) {
-			r.push(`${His} chains pinch and constrict ${him} whenever ${he}'s used. ${He} 似乎能从这种不适中获得快感; ${he}'s a <span class="lightcoral">natural masochist.</span>`);
+			r.push(`${His} 铁链收紧并勒紧 ${him} whenever ${he}'s used. ${He} 似乎能从这种不适中获得快感; ${he}' 是 <span class="lightcoral">自然的受虐者.</span>`);
 			slave.fetishKnown = 1;
 		} else if (slave.fetish === Fetish.NONE || slave.fetishKnown === 0) {
 			if (fetishChangeChance(slave) > jsRandom(0, 100)) {
@@ -88,7 +88,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 	 */
 	function harshMakesMasochist(slave) {
 		if (slave.fetish === Fetish.MASOCHIST && slave.fetishKnown === 0) {
-			r.push(`${His} outfit pinches and constricts ${him} whenever ${he}'s used. ${He} 似乎能从这种不适中获得快感; ${he}'s a <span class="lightcoral">natural masochist.</span>`);
+			r.push(`${His} 服装紧贴并束缚 ${him} whenever ${he}'s used. ${He} 似乎能从这种不适中获得快感; ${he}'s a <span class="lightcoral">natural masochist.</span>`);
 			slave.fetishKnown = 1;
 		} else if (slave.fetish === Fetish.NONE || slave.fetishKnown === 0) {
 			if (fetishChangeChance(slave) > jsRandom(0, 100)) {
@@ -128,7 +128,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					r.push(`${He} 假装对 ${his} 的裸体感到尴尬，但 <span class="hotpink"> 明显对此感到兴奋。</span>`);
 					slave.devotion += 2;
 				} else if (slave.fetish === Fetish.HUMILIATION) {
-					r.push(`${He} 假装对 ${his} 的裸体感到尴尬，但 <span class="hotpink"> 秘密地对此感到兴奋。</span>`);
+					r.push(`${He} 假装对 ${his} 对于<span class="hotpink">的裸体感到尴尬，但</span>秘密地对此感到兴奋。`);
 					slave.devotion += 1;
 				} else if (slave.energy > 95) {
 					r.push(`${His}的性欲如此强烈，以至于${he} <span class="hotpink">享受赤身裸体并随时待命。</span>`);
@@ -140,7 +140,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 		if (slave.fetishKnown === 0 || slave.fetish === Fetish.NONE) {
 			if (getExposure(slave) === 3) {
 				if (fetishChangeChance(slave) > jsRandom(0, 100)) {
-					r.push(`令人惊讶的是，${he} 喜欢上了 ${his} 极其暴露的衣物，并从中获得了明显的快感。<span class="lightcoral">${He} 变成了一个羞辱恋物癖者！</span>`);
+					r.push(`令人惊讶的是，${he} 喜欢上了 ${his} 穿着极其暴露的衣物，并从中获得了明显的快感。<span class="lightcoral">${He} 变成了一个羞辱恋物癖者！</span>`);
 					fetishChange(slave, Fetish.HUMILIATION, 10);
 				}
 			}
@@ -173,7 +173,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 							slave.devotion += 1;
 							slave.trust -= 1;
 							if (slave.fetish === Fetish.MASOCHIST && slave.fetishKnown === 0) {
-								r.push(`The straps pinch and constrict ${him} whenever ${he}'s used. ${He} 似乎能从这种不适中获得快感; ${he}'s a <span class="lightcoral">natural masochist.</span>`);
+								r.push(`皮带收紧并勒紧 ${him} whenever ${he}'s used. ${He} 似乎能从这种不适中获得快感; ${he}'s a <span class="lightcoral">natural masochist.</span>`);
 								slave.fetishKnown = 1;
 							} else if (slave.fetish === Fetish.NONE || slave.fetishKnown === 0) {
 								if (fetishChangeChance(slave) > jsRandom(0, 100)) {
@@ -183,7 +183,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 							}
 						} else {
 							if (slave.fetish === Fetish.MASOCHIST && slave.fetishKnown === 0) {
-								r.push(`${His} straps pinch and constrict ${him} whenever ${he}'s used. ${He} 似乎能从这种不适中获得快感; ${he}'s a <span class="lightcoral">natural masochist.</span>`);
+								r.push(`${His}皮带收紧并勒紧 ${him} whenever ${he}'s used. ${He} 似乎能从这种不适中获得快感; ${he}'s a <span class="lightcoral">natural masochist.</span>`);
 								slave.fetishKnown = 1;
 							} else if (slave.fetish === Fetish.NONE || slave.fetishKnown === 0) {
 								if (fetishChangeChance(slave) > jsRandom(0, 100)) {
@@ -209,7 +209,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					case "restrictive latex":
 						if (slave.devotion > 20 && slave.trust >= -50 && slave.fetish === Fetish.SUBMISSIVE) {
 							if (slave.fetishKnown === 0) {
-								r.push(`The latex ${he}'s wearing limits ${his} 世界听从你的输入与控制。 ${He} 似乎从失去控制中获得了快感; ${he}'s a <span class="lightcoral">total submissive.</span>`);
+								r.push(`乳胶 ${he}'s wearing limits ${his} 世界听从你的输入与控制。 ${He} 似乎从失去控制中获得了快感; ${he}'s a <span class="lightcoral">总从属者.</span>`);
 								slave.fetishKnown = 1;
 							} else if (slave.fetishStrength > 60) {
 								r.push(`作为一个顺从的${he}，<span class="hotpink">公开享受被禁锢在乳胶中。</span>`);
@@ -227,7 +227,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					case "shibari ropes":
 						if (slave.devotion > 20 && slave.trust >= -50 && slave.fetish === Fetish.SUBMISSIVE) {
 							if (slave.fetishKnown === 0) {
-								r.push(`The ropes ${he}'s wearing restrict ${him} and leave ${him} completely helpless. ${He} 似乎从失去控制中获得了快感; ${he}'s a <span class="lightcoral">natural submissive.</span>`);
+								r.push(`绳索 ${he}'s wearing restrict ${him} 和离开 ${him} 完全无助。 ${He} 似乎从失去控制中获得了快感; ${he}'s a <span class="lightcoral">自然的服从者。</span>`);
 								slave.fetishKnown = 1;
 							} else if (slave.fetishStrength > 60) {
 								r.push(`作为顺从的${he}，<span class="hotpink">公开喜欢把束缚绳当作衣服穿。</span>`);
@@ -245,7 +245,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					case "no clothing":
 						if (slave.devotion > 20 && slave.trust >= -50 && slave.fetish === Fetish.SUBMISSIVE) {
 							if (slave.fetishKnown === 0) {
-								r.push(`${His} 完全不着衣物不断提醒着，对⟦0⟧的接触权由你掌控 ${his} 身体，无处可藏。 ${He} 似乎从失去控制中获得了快感; ${he}'s a <span class="lightcoral">total submissive.</span>`);
+								r.push(`${His} 完全不着衣物不断提醒着，对的接触权由你掌控 ${his} 身体，无处可藏。 ${He} 似乎从失去控制中获得了快感; ${he}'s a <span class="lightcoral">total submissive.</span>`);
 								slave.fetishKnown = 1;
 							} else if (slave.fetishStrength > 60) {
 								r.push(`作为顺从的${he}，<span class="hotpink">公开接受你对${his}身体的控制。</span>`);
@@ -295,14 +295,14 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 								if (slave.bellyPreg > 100) {
 									r.push(`increasingly`);
 								}
-								r.push(`gravid frame.`);
+								r.push(`怀孕的身躯。`);
 								slave.devotion += 2;
 							} else {
 								r.push(`${He} <span class="hotpink">私下因${he}只在${his}上套着围裙时那种慈母般的感觉而兴奋</span>`);
 								if (slave.bellyPreg > 100) {
 									r.push(`increasingly`);
 								}
-								r.push(`gravid frame.`);
+								r.push(`怀孕的身躯。`);
 								slave.devotion += 1;
 							}
 						} else if (slave.devotion <= 20) {
@@ -351,10 +351,10 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					default:
 						if (slave.devotion <= 20) {
 							if (App.Data.clothes.get(slave.clothes).exposure === 0) {
-								r.push(`${He} is <span class="mediumorchid">inappropriately proud</span> of the modest clothes ${he}'s wearing; their decency <span class="mediumaquamarine">rapidly building ${his} confidence.</span>`);
+								r.push(`${He} 对 <span class="mediumorchid">不恰当地自豪</span> 于朴素的衣着 ${he}'s wearing; their decency <span class="mediumaquamarine">rapidly building ${his}信心.</span>`);
 								slave.trust += 7;
 							} else if (App.Data.clothes.get(slave.clothes).exposure === 1) {
-								r.push(`${He} is <span class="mediumorchid">inappropriately proud</span> of the nice clothes ${he}'s wearing; their relative decency <span class="mediumaquamarine">building ${his} confidence.</span>`);
+								r.push(`${He} 对 <span class="mediumorchid">穿着得体</span> 感到不恰当的自豪 ${he}'s wearing; their relative decency <span class="mediumaquamarine">building ${his} confidence.</span>`);
 								slave.trust += 5;
 							} else if (App.Data.clothes.get(slave.clothes).exposure <= 3) {
 								r.push(`${He}对${he}穿着的漂亮衣服<span class="mediumorchid">过分自豪</span>，<span class="mediumaquamarine">这增强了${his}的自信。</span>`);
@@ -460,10 +460,10 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 				slave.devotion += 1;
 			}
 		} else if (slave.devotion <= 20) {
-			if (slave.collar === "tight steel" || slave.collar === "cruel retirement counter") {
+			if (slave.collar === "tight steel" || slave.collar === "Cruel retirement counter") {
 				r.push(`${he} 戴着的紧勒的金属项圈<span class="gold">提醒 ${him} 要害怕</span>，每当 ${he} 呼吸时。`);
 				slave.trust -= 1;
-			} else if (slave.collar === "uncomfortable leather" || slave.collar === "neck corset") {
+			} else if (slave.collar === "Uncomfortable leather" || slave.collar === "Neck corset") {
 				r.push(`${he} 戴着的不舒服的皮革项圈<span class="gold">提醒 ${him} 要害怕</span>，每当 ${he} 转动 ${his} 的头时。`);
 				slave.trust -= 1;
 			} else if (slave.collar === "shock punishment") {
@@ -476,9 +476,9 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					slave.trust -= 10;
 					slave.behavioralFlaw = BehavioralFlaw.ODD;
 				}
-			} else if (["dog collar", "狗项圈和一条皮带"].includes(slave.collar)) {
+			} else if (["狗项圈", "狗项圈和一条皮带"].includes(slave.collar)) {
 				r.push(`${He}戴的狗项圈<span class="mediumorchid">非人化</span>${him}，并让${him}<span class="gold">害怕</span>你其实没把${him}当人看。`);
-				if (slave.collar === "狗项圈和一条皮带") {
+				if (slave.collar ==="dog collar and a leash") {
 					r.push(`从项圈上垂下的松散项圈妨碍了 ${him} 的日常任务。`);
 				}
 				slave.devotion -= 3;
@@ -489,13 +489,13 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 				slave.trust += 3;
 			}
 		} else {
-			if (slave.collar === "heavy gold" || slave.collar === "ancient Egyptian") {
+			if (slave.collar === "Heavy gold" || slave.collar === "ancient Egyptian") {
 				r.push(`${He}以<span class="mediumaquamarine">自信的姿态承受着${his}沉重金项圈的负担。</span>`);
 				slave.trust += 1;
-			} else if (slave.collar === "bowtie" || slave.collar === "neck tie") {
+			} else if (slave.collar === "bowtie" || slave.collar === "Neck tie") {
 				r.push(`${he}戴的${slave.collar}和衬衫领让${him}充满<span class="mediumaquamarine">自信</span>，因为尽管它们遮住了可用于束缚${him}的更传统的奴隶项圈，但看上去并不像。`);
 				slave.trust += 1;
-			} else if (["nice retirement counter", "pretty jewelry", "satin choker", "silk ribbon", "stylish leather"].includes(slave.collar)) {
+			} else if (["不错的退休计数器", "漂亮的珠宝", "缎面颈圈", "丝绸丝带", "时尚皮革"].includes(slave.collar)) {
 				r.push(`${he}戴着的可爱项圈让${him}充满<span class="mediumaquamarine">自信。</span>`);
 				slave.trust += 1;
 			} else if (slave.collar === "leather with cowbell") {
@@ -506,19 +506,19 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					r.push(`${He} <span class="hotpink">喜欢</span>${his}的奶牛项圈能鼓励所有人触摸${his}的乳房。`);
 					slave.devotion += 1;
 				}
-			} else if (["dog collar", "狗项圈和一条皮带"].includes(slave.collar)) {
+			} else if (["狗项圈", "狗项圈和一条皮带"].includes(slave.collar)) {
 				if (slave.fetish === Fetish.SUBMISSIVE) {
 					if (slave.fetishStrength > 95) {
-						r.push(`${He} <span class="hotpink">loves</span> the dog collar ${he} is wearing; it encourages ${him} to be the best pet for you.`);
+						r.push(`${He} <span class="hotpink">喜欢</span> 项圈 ${he} is wearing; it encourages ${him} 作为你最好的宠物。`);
 					} else {
-						r.push(`${He} <span class="hotpink">likes</span> the dog collar ${he} is wearing; it encourages ${him} to be a good pet for you.`);
+						r.push(`${He} <span class="hotpink">喜欢</span>这条狗项圈 ${he} is wearing; it encourages ${him} 作为你的好宠物。`);
 					}
 					slave.devotion += 3;
 				} else {
 					r.push(`${he}戴着的狗项圈让${him} <span class="hotpink">温顺</span>。`);
 					slave.devotion += 1;
 				}
-				if (slave.collar === "狗项圈和一条皮带") {
+				if (slave.collar ==="dog collar and a leash") {
 					if (slave.fetish === Fetish.HUMILIATION) {
 						r.push(`${He}知道系在上面的牵引绳意味着你随时可以带${him}到外面散步，而${he}几乎无法掩饰${his}<span class="hotpink">兴奋</span>。`);
 						slave.devotion += 1;
@@ -536,7 +536,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 	 */
 	function maskEffects(slave) {
 		if (slave.devotion <= 20) {
-			if (slave.faceAccessory === "porcelain mask") {
+			if (slave.faceAccessory === "Porcelain mask") {
 				r.push(`${he}戴着的美丽瓷面具正慢慢侵蚀${his}的身份，迫使${him}<span class="hotpink">服从</span>你的意志。${He} <span class="gold">质疑</span>${he}是谁。`);
 				slave.devotion++;
 				slave.trust -= 2;
@@ -546,7 +546,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 				slave.trust -= 2;
 			}
 		} else {
-			if (slave.faceAccessory === "porcelain mask") {
+			if (slave.faceAccessory === "Porcelain mask") {
 				if (slave.fetish === Fetish.SUBMISSIVE && slave.fetishStrength > 95) {
 					r.push(`${He} <span class="hotpink">喜爱</span>${his}的面具如何让${him}对你而言足够美丽。`);
 					slave.devotion += 1;
@@ -579,7 +579,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 				r.push(`${he}戴着的球形口塞使${his}的嘴被塞满；由于${he}无法出声，这迫使${him}<span class="hotpink">服从</span>你的意志。每有一句被压抑的话，${He}<span class="gold">就</span>为${his}的安全感到害怕。`);
 				slave.devotion++;
 				slave.trust -= 2;
-			} else if (slave.mouthAccessory === "ring gag") {
+			} else if (slave.mouthAccessory === "Ring gag") {
 				r.push(`${he}戴着的环形口塞使${his}的嘴被撑大并流着口水。由于${he}无法清楚说话，这迫使${him}<span class="hotpink">服从</span>你的意志。每有一句被压抑的话，${He}<span class="gold">就</span>为${his}的安全感到害怕。`);
 				slave.devotion++;
 				slave.trust -= 2;
@@ -593,7 +593,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 				slave.trust -= 2;
 			}
 		} else {
-			if (slave.mouthAccessory === "ball gag" || slave.mouthAccessory === "bit gag" || slave.mouthAccessory === "ring gag") {
+			if (slave.mouthAccessory === "ball gag" || slave.mouthAccessory === "bit gag" || slave.mouthAccessory === "Ring gag") {
 				if (slave.fetish === Fetish.SUBMISSIVE && slave.fetishStrength > 95) {
 					r.push(`${He} <span class="hotpink">热爱</span> ${his}口塞迫使${him}保持沉默的样子。`);
 					slave.devotion += 1;
@@ -765,7 +765,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 						healthDamage(slave, 5);
 						if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 							if (slave.devotion < -20) {
-								r.push(`${He} <span class="hotpink">几乎连思考的气力都没有，</span>尽管${he}还有足够的力气去<span class="gold">恐惧。</span>`);
+								r.push(`${He}<span class="hotpink">几乎连思考的气力都没有，</span>尽管${he}还有足够的力气去<span class="gold">恐惧。</span>`);
 								slave.devotion += 2;
 								slave.trust -= 2;
 							}
@@ -840,12 +840,12 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 						r.push(`戴着假肚子的 ${he} <span class="gold">担心</span> ${him} 你很快就会让 ${him} 怀上真正的孩子。`);
 						slave.trust -= 1;
 					}
-					if (slave.bellyAccessory === "一个巨大的共情孕肚" && slave.fetish !== Fetish.PREGNANCY) {
+					if (slave.bellyAccessory ==="a huge empathy belly" && slave.fetish !== Fetish.PREGNANCY) {
 						if (slave.devotion > 50) {
 							r.push(`${His}双胞胎足月的大肚子沉重而笨拙，但${he}为你<span class="hotpink">自豪地</span>挺着它。`);
 							slave.devotion += 1;
 						} else {
-							r.push(`${His}怀着足月双胞胎的肚子沉重而笨拙，${he} <span class="mediumorchid">厌恶</span>被迫挺着它。`);
+							r.push(`${His}怀着足月双胞胎的肚子沉重而笨拙，${he}<span class="mediumorchid">厌恶</span>被迫挺着它。`);
 							slave.devotion -= 1;
 						}
 					}
@@ -854,7 +854,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 							r.push(`假装怀孕<span class="lightcoral">加深了${his}对怀孕的兴趣。</span>`);
 							slave.fetishStrength += 4;
 						} else if (slave.fetishStrength <= 40) {
-							r.push(`这一周一直挺着假孕肚，让 ${him} 明白 ${he} <span class="coral">并不像 ${he} 以为的那样喜欢怀孕。</span>`);
+							r.push(`这一周一直挺着假孕肚，让 ${him} 明白 ${he}<span class="coral">并不像 ${he}以为的那样喜欢怀孕。</span>`);
 							fetishChange(slave, Fetish.NONE, 10);
 						}
 					}
@@ -877,44 +877,44 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					}
 				}
 			} else {
-				r.push(`${His} P-Limb`);
+				r.push(`${His} P-肢体`);
 				if (hasBothLegs(slave)) {
-					r.push(`legs work`);
+					r.push(`双腿运作`);
 				} else {
-					r.push(`leg works`);
+					r.push(`腿功能`);
 				}
 				r.push(`穿高跟鞋也一样好，如同`);
 				if (hasBothLegs(slave)) {
-					r.push(`they do`);
+					r.push(`它们确实如此`);
 				} else {
-					r.push(`it does`);
+					r.push(`它确实如此`);
 				}
-				r.push(`out of them.`);
+				r.push(`其中的。`);
 			}
 		} else if (slave.shoes === "boots") {
 			if (hasAnyNaturalLegs(slave)) {
 				if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 					if (slave.devotion < -20) {
-						r.push(`${He} <span class="mediumorchid">厌恶被迫</span>穿高跟靴子。`);
+						r.push(`${He}<span class="mediumorchid">厌恶被迫</span>穿高跟靴子。`);
 						slave.devotion -= 2;
 					}
 				}
 			} else {
 				r.push(`${His} P-Limb`);
 				if (hasBothLegs(slave)) {
-					r.push(`legs work`);
+					r.push(`双腿运作`);
 				} else {
-					r.push(`leg works`);
+					r.push(`腿功能`);
 				}
 				r.push(`穿靴子也一样好，如同`);
 				if (hasBothLegs(slave)) {
-					r.push(`they do`);
+					r.push(`它们确实如此`);
 				} else {
-					r.push(`it does`);
+					r.push(`它确实如此`);
 				}
-				r.push(`out of them.`);
+				r.push(`其中的。`);
 			}
-		} else if (slave.shoes === "platform heels") {
+		} else if (slave.shoes === "Platform heels") {
 			if (hasAnyNaturalLegs(slave)) {
 				if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 					if (slave.devotion < -20) {
@@ -925,17 +925,17 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 			} else {
 				r.push(`${His} P-Limb`);
 				if (hasBothLegs(slave)) {
-					r.push(`legs work`);
+					r.push(`双腿运作`);
 				} else {
-					r.push(`leg works`);
+					r.push(`腿功能`);
 				}
 				r.push(`穿厚底鞋也一样好，如同`);
 				if (hasBothLegs(slave)) {
-					r.push(`they do`);
+					r.push(`它们确实如此`);
 				} else {
-					r.push(`it does`);
+					r.push(`它确实如此`);
 				}
-				r.push(`out of them.`);
+				r.push(`其中的。`);
 			}
 			if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN && canWalk(slave) && slave.height < 160 && slave.devotion <= 20) {
 				r.push(`${his}超高跟鞋带来的巨幅身高提升<span class="trust inc">增强了${his}的信心。</span>`);
@@ -973,17 +973,17 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 			} else {
 				r.push(`${His} P-Limb`);
 				if (hasBothLegs(slave)) {
-					r.push(`legs work`);
+					r.push(`双腿运作`);
 				} else {
-					r.push(`leg works`);
+					r.push(`腿功能`);
 				}
 				r.push(`穿超高跟鞋也一样自如，如同`);
 				if (hasBothLegs(slave)) {
-					r.push(`they do`);
+					r.push(`它们确实如此`);
 				} else {
-					r.push(`it does`);
+					r.push(`它确实如此`);
 				}
-				r.push(`out of them.`);
+				r.push(`其中的。`);
 			}
 		} else if (slave.shoes === "extreme platform heels") {
 			if (hasAnyNaturalLegs(slave)) {
@@ -1017,15 +1017,15 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 			} else {
 				r.push(`${His} P-Limb`);
 				if (hasBothLegs(slave)) {
-					r.push(`legs work`);
+					r.push(`双腿运作`);
 				} else {
-					r.push(`leg works`);
+					r.push(`腿功能`);
 				}
 				r.push(`穿高得吓人的厚底鞋也一样自如，如同`);
 				if (hasBothLegs(slave)) {
-					r.push(`they do`);
+					r.push(`它们确实如此`);
 				} else {
-					r.push(`it does`);
+					r.push(`它确实如此`);
 				}
 				r.push(`从它们里面出来。如果说有什么不同，它们实际上可能更稳定。`);
 			}
@@ -1066,7 +1066,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 					r.push(`持续在 ${his} 处女阴部佩戴假阴茎，使 <span class="lime"> 逐渐习惯被插入。</span>`);
 					slave.vagina += 1;
 				} else {
-					r.push(`${His} 的阴道很容易容纳 ${he} 所需佩戴的 dildo。`);
+					r.push(`${His} 的阴道很容易容纳 ${he}所需佩戴的 dildo。`);
 				}
 				if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 					if (slave.sexualFlaw === SexualFlaw.HATESPEN && jsRandom(1, 100) > 50) {
@@ -1092,7 +1092,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 						r.push(`大型假阴茎 ${he} 需要佩戴的尺寸对 ${his} 的阴道来说是个挑战，但阴茎具有韧性，所以 ${hers} 并未受到严重的影响。`);
 					}
 				} else {
-					r.push(`${His} 的阴道容纳了 ${he} 所需佩戴的大 dildo。`);
+					r.push(`${His} 的阴道容纳了 ${he}所需佩戴的大 dildo。`);
 				}
 				if (slave.fuckdoll === 0) {
 					if (slave.fetish !== Fetish.MINDBROKEN) {
@@ -1303,7 +1303,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 	function analAccessories(slave) {
 		const plugDiameter = plugWidth(slave);
 		if (plugDiameter === 1) {
-			if (["cat tail", "cow tail", "fox tail", "tail"].includes(slave.buttplugAttachment)) {
+			if (["猫尾", "牛尾", "狐狸尾巴", "tail"].includes(slave.buttplugAttachment)) {
 				if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 					if (slave.anus < 1) {
 						r.push(`在${his}未经开发的屁眼里持续佩戴尾塞<span class="lime">会将其撑开</span>，并且<span class="gold">是${his}臣服的持续羞辱性提醒。</span>`);
@@ -1327,7 +1327,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 				}
 			}
 		} else if (plugDiameter === 2) {
-			if (["cat tail", "cow tail", "fox tail", "tail"].includes(slave.buttplugAttachment)) {
+			if (["猫尾", "牛尾", "狐狸尾巴", "tail"].includes(slave.buttplugAttachment)) {
 				if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 					if (slave.anus < 2) {
 						r.push(`${his}肛门里不适的带尾塞`);
@@ -1385,7 +1385,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 				}
 			}
 		} else if (plugDiameter === 3) {
-			if (["cat tail", "cow tail", "fox tail", "tail"].includes(slave.buttplugAttachment)) {
+			if (["猫尾", "牛尾", "狐狸尾巴", "tail"].includes(slave.buttplugAttachment)) {
 				if (slave.anus < 4) {
 					if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
 						if (slave.sexualQuirk === SexualQuirk.SIZEQUEEN) {
@@ -1491,9 +1491,9 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 			}
 		}
 		if (slave.fuckdoll === 0 && slave.fetish !== Fetish.MINDBROKEN) {
-			if (["cat tail", "cow tail", "fox tail", "tail"].includes(slave.buttplugAttachment)) {
+			if (["猫尾", "牛尾", "狐狸尾巴", "tail"].includes(slave.buttplugAttachment)) {
 				if (slave.fetish === Fetish.HUMILIATION && slave.fetishKnown === 0) {
-					r.push(`${He} 对往⟦0⟧里插入尾巴的例行流程表现出出人意料的顺从 ${his} ass each morning; ${he} seems to <span class="lightcoral">naturally enjoy the humiliation.</span>`);
+					r.push(`${He} 对往里插入尾巴的例行流程表现出出人意料的顺从 ${his} ass each morning; ${he}似乎<span class="lightcoral">自然地享受被羞辱。</span>`);
 					slave.fetishKnown = 1;
 				} else if (slave.fetish === Fetish.NONE || slave.fetishKnown === 0) {
 					if (fetishChangeChance(slave) > jsRandom(0, 100)) {
@@ -1503,7 +1503,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 				}
 			} else if (plugWidth(slave) > 0) {
 				if (slave.fetish === Fetish.BUTTSLUT && slave.fetishKnown === 0) {
-					r.push(`${He} 对例行塞入肛塞表现出出人意料的顺从 ${his} butt in the morning; ${he} seems to <span class="lightcoral">naturally enjoy anal stimulation.</span>`);
+					r.push(`${He} 对例行塞入肛塞表现出出人意料的顺从 ${his} butt in the morning; ${he}似乎<span class="lightcoral">自然地享受肛交刺激。</span>`);
 					slave.fetishKnown = 1;
 				} else if (slave.fetish === Fetish.NONE || slave.fetishKnown === 0) {
 					if (fetishChangeChance(slave) > jsRandom(0, 100)) {

@@ -48,7 +48,7 @@ App.UI.SlaveInteract.fatGraft = function(slave, refreshPage) {
 		if (availableFat > 0) {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Increase",
+					"增加",
 					() => {
 						boobFat++;
 						availableFat--;
@@ -62,7 +62,7 @@ App.UI.SlaveInteract.fatGraft = function(slave, refreshPage) {
 		if (boobFat > 0) {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Decrease",
+					"减少",
 					() => {
 						boobFat--;
 						availableFat++;
@@ -84,7 +84,7 @@ App.UI.SlaveInteract.fatGraft = function(slave, refreshPage) {
 		} else if (availableFat / buttCost() >= 1) {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Increase",
+					"增加",
 					() => {
 						buttFatSpent += buttCost();
 						availableFat -= buttCost();
@@ -101,7 +101,7 @@ App.UI.SlaveInteract.fatGraft = function(slave, refreshPage) {
 		if (buttFat > 0) {
 			linkArray.push(
 				App.UI.DOM.link(
-					"Decrease",
+					"减少",
 					() => {
 						buttFat--;
 						buttFatSpent -= buttCost();

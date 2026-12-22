@@ -32,7 +32,7 @@ App.Events.REFISadist = class REFISadist extends App.Events.BaseEvent {
 		t.push(contextualIntro(V.PC, subSlave, true));
 		t.push(`用马鞭抽打另一名奴隶。这几乎已成为日常，因为如果${he2}不被允许找机会满足${his2}的施虐倾向，${he2}就可能会越界攻击你的其他奴隶。这名奴隶`);
 		if (hasBothLegs(subSlave)) {
-			t.push(`at ${his2} feet`);
+			t.push(`在 ${his2} 英尺处`);
 		} else {
 			t.push(`before ${him2}`);
 		}
@@ -147,24 +147,24 @@ App.Events.REFISadist = class REFISadist extends App.Events.BaseEvent {
 			} else if (!canTalk(eventSlave)) {
 				t.push(`${he} 转过身，开始粗暴地打 ${himself} 的屁股。`);
 			} else {
-				t.push(Spoken(eventSlave, `"Please let me beat someone, ${master}!"`));
+				t.push(Spoken(eventSlave, `"请让我打 ${master} 一顿！"`));
 			}
 			t.push(`你叫来另一名奴隶，让 ${himU} 跪在地上，屁股撅起。然后你把一条皮制九尾鞭递给 ${him}，告诉 ${him} 赶紧动手，否则 ${he} 就会取代另一名奴隶的位置。你注意到 ${his} 脸上的悔意，便告诉 ${him} 要习惯这一切。${his} 的职责之一如今就是制造痛苦，不管是否心有不忍。`);
 
 			if (!hasAnyArms(eventSlave)) {
 				t.push(`当唯一的握持方式是用嘴咬住时，使用细枝鞭实在很别扭，因此 ${him} 试了好几次，${he} 才逼出奴隶第一声痛苦的抽气。${He} 很快就掌握了窍门，让 ${girlU} 一声接一声地倒吸凉气，直到 ${he} 终于结结实实地抽下一鞭，打得 ${his} 玩具流出血来，并发出一声痛苦的尖叫。${He} 失去了 ${his} 对鞭柄的握持，再也忍不住那`);
 				if (canTalk(eventSlave)) {
-					t.push(`malicious laugh`);
+					t.push(`恶意的笑声`);
 				} else {
-					t.push(`silent laugh`);
+					t.push(`沉默的笑声`);
 				}
 				t.push(`显露出${his}施虐的一面。`);
 			} else {
 				t.push(`${him} 挥了好几下，才逼出奴隶第一声痛苦的抽气，但 ${he} 一旦做到，就好像 ${he} 在 ${his} 的整个一生中都在做这种事。一声接一声的抽气从扭动着的 ${girlU} 身上逸出，直到 ${he} 抽出一记真正精妙的鞭打，打得 ${his} 玩具流出血来，并发出一声痛苦的尖叫。`);
 				if (canTalk(eventSlave)) {
-					t.push(`Malicious laughter`);
+					t.push(`恶意的笑声`);
 				} else {
-					t.push(`Silent laughter`);
+					t.push(`沉默的笑声`);
 				}
 				t.push(`开始从${his}唇间逸出，与此同时${he}被正式引见给${him}内心的施虐狂。`);
 			}
@@ -180,12 +180,12 @@ App.Events.REFISadist = class REFISadist extends App.Events.BaseEvent {
 			t = [];
 			t.push(`好奴隶会根据主人的 whims 而不是他们愚蠢的倾向而感到兴奋。你在 ${eventSlave.slaveName} 被叫来之前就叫 ${he} 说话，表达 ${his} 对施加痛苦的兴趣，`);
 			if (canDoVaginal(eventSlave) || (eventSlave.dick > 0 && eventSlave.chastityPenis === 0)) {
-				t.push(`and let ${him} masturbate while`);
+				t.push(`并让 ${him} 在`);
 				if (V.PC.dick === 0) {
-					t.push(`eating you out,`);
+					t.push(`吃你阴茎,`);
 					seX(eventSlave, "oral", V.PC, "vaginal");
 				} else {
-					t.push(`sucking you off,`);
+					t.push(`吸你阴茎时，`);
 					seX(eventSlave, "oral", V.PC, "penetrative");
 				}
 			} else {

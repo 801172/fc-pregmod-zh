@@ -84,7 +84,7 @@ App.Interact.fButt = function(slave) {
 		}
 
 		if (slave.piercing.anus.weight > 1) {
-			text.push(`环绕着${his}肛门的环形穿刺环在你 sodomize ${him} 时应该会非常愉悦地按摩你。`);
+			text.push(`环绕着${his}肛门的环形穿刺环在你强暴${him}时应该会非常愉悦地按摩你。`);
 		} else if (slave.piercing.anus.weight === 1) {
 			text.push(`${His}的会阴穿孔上有一个大环，当你整根没入${his}的屁股时应该能感觉到它。`);
 		}
@@ -378,7 +378,7 @@ App.Interact.fButt = function(slave) {
 			slave.fetish = "buttslut";
 			slave.fetishKnown = 1;
 
-			return `在使用 ${his} fuckhole <span class="fetish gain"> 时达到高潮 ${him} 对更多肛交充满渴望。</span>`;
+			return `在使用 ${his} 粪坑 <span class="fetish gain"> 时达到高潮 ${him} 对更多肛交充满渴望。</span>`;
 		}
 
 		return ``;
@@ -410,7 +410,7 @@ App.Interact.fButt = function(slave) {
 						if (canDoVaginal(slave) && canDoAnal(slave)) {
 							text.push(`洞，然后再回去公开售卖它们。`);
 						} else if (canDoVaginal(slave) || canDoAnal(slave)) {
-							text.push(`在公开出售之前，先去一趟fuckhole。`);
+							text.push(`在公开出售之前，先去一趟粪坑。`);
 						} else {
 							text.push(`回到公开售卖${his}口部之前。`);
 						}
@@ -421,7 +421,7 @@ App.Interact.fButt = function(slave) {
 						if (canDoVaginal(slave) && canDoAnal(slave)) {
 							text.push(`洞，然后回到免费提供。`);
 						} else if (canDoVaginal(slave) || canDoAnal(slave)) {
-							text.push(`在再次免费提供之前先fuckhole。`);
+							text.push(`在再次免费提供之前先搞砸。`);
 						} else {
 							text.push(`先面对，再回来免费提供${his}的嘴。`);
 						}

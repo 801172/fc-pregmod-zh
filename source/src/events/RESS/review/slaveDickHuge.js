@@ -45,21 +45,21 @@ App.Events.RESSSlaveDickHuge = class RESSSlaveDickHuge extends App.Events.BaseEv
 			if (eventSlave.bellyPreg >= 3000) {
 				r.push(`pregnant`);
 			}
-			r.push(`belly and`);
+			r.push(`腹部和`);
 		}
 		r.push(`塞进${his}的嘴里，但${he}显然同样享受。让${him}自慰并不违反规则；${he}只是找到了一种令人印象深刻的方式。`);
 		if (eventSlave.scrotum > 0) {
 			if (eventSlave.balls >= 10) {
 				r.push(`当${he}在${himself}上忙活时，${he}玩弄着${his}那对非人的睾丸，按摩并爱抚它们${he}，${he}能抚弄多少就抚弄多少，并与`);
 				if (hasBothArms(eventSlave)) {
-					r.push(`both hands.`);
+					r.push(`双手。`);
 				} else {
 					r.push(`${his} hand.`);
 				}
 			} else if (eventSlave.balls > 8) {
 				r.push(`当${he}服侍${himself}时，${he}玩弄着${his}硕大的睾丸，按摩并爱抚它们，用`);
 				if (hasBothArms(eventSlave)) {
-					r.push(`both hands.`);
+					r.push(`双手。`);
 				} else {
 					r.push(`${his} hand.`);
 				}
@@ -132,7 +132,7 @@ App.Events.RESSSlaveDickHuge = class RESSSlaveDickHuge extends App.Events.BaseEv
 			if (eventSlave.belly >= 1500) {
 				r.push(`淋浴间和${his}的肚子，`);
 			} else {
-				r.push(`of the shower,`);
+				r.push(`淋浴间，`);
 			}
 			r.push(`更不用说被……的感觉`);
 			if (canDoVaginal(eventSlave)) {
@@ -146,9 +146,9 @@ App.Events.RESSSlaveDickHuge = class RESSSlaveDickHuge extends App.Events.BaseEv
 			}
 			r.push(`你抽出来，让${him}自己完成`);
 			if (PC.dick === 0) {
-				r.push(`giving you oral`);
+				r.push(`给你口交`);
 			} else {
-				r.push(`sucking your dick`);
+				r.push(`吸你的 dick`);
 				if (PC.vagina !== -1) {
 					r.push(`以及吃你的阴道`);
 				}
@@ -209,7 +209,7 @@ App.Events.RESSSlaveDickHuge = class RESSSlaveDickHuge extends App.Events.BaseEv
 			} else {
 				r.push(VCheck.Anal(eventSlave, 1));
 			}
-			r.push(`So contorted, ${his}`);
+			r.push(`如此扭曲，${his}`);
 			if (canDoVaginal(eventSlave)) {
 				r.push(`pussy`);
 			} else {
@@ -224,7 +224,7 @@ App.Events.RESSSlaveDickHuge = class RESSSlaveDickHuge extends App.Events.BaseEv
 			r.push(`所以 ${he} 很快就呻吟着、喘息着，将 ${his} 的阴茎插入 ${him} 的身体中。`);
 			r.push(`${He} finishes`);
 			if (eventSlave.balls >= 3) {
-				r.push(`${his} enormous ejaculation`);
+				r.push(`${his}巨大的射精`);
 			}
 			r.push(`送进 ${his} 自己的嘴里，然后`);
 			if (PC.dick === 0) {

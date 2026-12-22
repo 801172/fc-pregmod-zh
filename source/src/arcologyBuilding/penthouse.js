@@ -24,8 +24,8 @@ App.Arcology.Cell.Penthouse = class extends App.Arcology.Cell.BaseCell {
 	cellContent(path) {
 		const fragment = document.createDocumentFragment();
 
-		const link = App.UI.DOM.passageLink("Penthouse", "Manage Penthouse");
-		const hotkey = App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("Manage Penthouse"), ["hotkey"]);
+		const link = App.UI.DOM.passageLink("顶层公寓", "Manage Penthouse");
+		const hotkey = App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("管理顶层公寓"), ["hotkey"]);
 		if (V.verticalizeArcologyLinks === 0) {
 			const div = document.createElement("div");
 			div.append(link, " ", hotkey);
@@ -53,8 +53,8 @@ App.Arcology.Cell.Penthouse = class extends App.Arcology.Cell.BaseCell {
 
 		if (V.verticalizeArcologyLinks !== -1){
 			addFacility(fcs.masterSuite);
-			addFacility(fcs.headGirlSuite, "Head Girl Suite");
-			addFacility(fcs.armory, "BG Select");
+			addFacility(fcs.headGirlSuite, "女仆长套房");
+			addFacility(fcs.armory, "背景选择");
 			addFacility(fcs.servantsQuarters);
 			addFacility(fcs.spa);
 			addFacility(fcs.nursery);
@@ -75,11 +75,11 @@ App.Arcology.Cell.Penthouse = class extends App.Arcology.Cell.BaseCell {
 				}
 			}
 			if (V.researchLab.level > 0) {
-				wrapper.append(createFacilityDiv(App.UI.DOM.passageLink("Prosthetic Lab", "Prosthetic Lab")));
+				wrapper.append(createFacilityDiv(App.UI.DOM.passageLink("义肢实验室", "Prosthetic Lab")));
 			}
 		} else {
-			addFacility(fcs.headGirlSuite, "Head Girl Suite");
-			addFacility(fcs.armory, "BG Select");
+			addFacility(fcs.headGirlSuite, "女仆长套房");
+			addFacility(fcs.armory, "背景选择");
 		}
 
 		return fragment;
@@ -138,5 +138,5 @@ App.Arcology.Cell.Penthouse = class extends App.Arcology.Cell.BaseCell {
 		return new App.Arcology.Cell.Penthouse()._init(this);
 	}
 
-	get className() { return "顶层公寓"; }
+	get className() { return "App.Arcology.Cell.Penthouse"; }
 };

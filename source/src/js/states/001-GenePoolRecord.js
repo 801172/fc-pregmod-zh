@@ -73,7 +73,7 @@ globalThis.makeSparseGeneRecord = (record) => {
 				if (template[key] && typeof template[key] === "object" && !Array.isArray(template[key])) {
 					stripKeys(obj[key], template[key]);
 				} else if (!["womb", "albinismOverride"].includes(key)) {
-					console.error(`addToGenePool.stripKeys: ignoring key '${key}' 因为它在模板中不是ID的对象'${record.ID}'`);
+					console.error(`addToGenePool.stripKeys: 忽略键 '${key}' 因为它在模板中不是ID的对象'${record.ID}'`);
 				}
 			}
 		}
@@ -97,7 +97,7 @@ globalThis.makeSparseGeneRecord = (record) => {
 					if (template[key] && typeof template[key] === "object" && !Array.isArray(template[key])) {
 						removeDefaults(obj[key], template[key]);
 					} else if (!["womb", "albinismOverride"].includes(key)) {
-						console.error(`addToGenePool.removeDefaults: ignoring key '${key}' 因为它在模板中不是ID的对象'${record.ID}'`);
+						console.error(`addToGenePool.removeDefaults: 忽略键 '${key}' 因为它在模板中不是ID的对象'${record.ID}'`);
 					}
 				}
 			}
@@ -130,12 +130,12 @@ globalThis.addToGenePool = (actor) => {
 		);
 	} else if (slave) {
 		App.Verify.slaveState(
-			`<Slave with ID '${record.ID}' passed to addToGenePool()>`,
+			`<ID 为 '${record.ID}' passed to addToGenePool()>`,
 			slave,
 			"gene pool"
 		);
 	} else {
-		console.error(`addToGenePool: actor with ID '${record.ID}' 不是有效的 SlaveState 或 PlayerState 对象`);
+		console.error(`addToGenePool: ID 为 '${record.ID}' 的对象不是有效的 SlaveState 或 PlayerState 对象`);
 		// TODO:@franklygeorge double check that all the keys from new App.Entity.GenePoolRecord() exist on actor
 		// TODO:@franklygeorge if not then throw an error; once you write that code change the console.error above to console.warn
 	}
@@ -146,7 +146,7 @@ globalThis.addToGenePool = (actor) => {
 	}
 
 	if (record.ID in V.genePool) {
-		throw new Error(`ID 已存在 genePool 记录 '${record.ID}'`);
+		throw new Error(`ID 已存在于 genePool 记录 '${record.ID}'`);
 	}
 
 	// cull the contents of womb from the record
@@ -174,7 +174,7 @@ globalThis.deleteGenePoolRecord = (actor, force=false) => {
 		return; // nothing to do
 	}
 	if (force === true) {
-		console.log(`deleteGenePoolRecord: force=true, deleting record for ID ${actor.ID} without running checks`);
+		console.log(`deleteGenePoolRecord: force=true，正在删除 ID 为 ${actor.ID} 的记录，不进行检查`);
 		// @ts-expect-error V.genePool is set to read only. This is the one of the few lines that should be writing to it
 		delete V.genePool[String(actor.ID)]; // skip checks and just delete it
 	}
@@ -189,7 +189,7 @@ globalThis.deleteGenePoolRecord = (actor, force=false) => {
 		);
 	});
 	if (!keep) {
-		// console.log(`deleteGenePoolRecord: deleting record for ID ${actor.ID} because it is no longer needed`);
+		// console.log(`deleteGenePoolRecord: 正在删除 ID 为 ${actor.ID} 的记录，因为它不再需要`);
 		// @ts-expect-error V.genePool is set to read only. This is the one of the few lines that should be writing to it
 		delete V.genePool[actor.ID];
 	}

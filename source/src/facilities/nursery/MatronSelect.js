@@ -3,7 +3,7 @@ App.Facilities.MatronSelect = function() {
 
 	if (S.Matron) {
 		f.append(`${SlaveFullName(S.Matron)} 正担任你的护士长，管理育婴室。 `);
-		f.append(App.UI.DOM.link("Remove Matron", () => {
+		f.append(App.UI.DOM.link("移除女舍监", () => {
 			removeJob(S.Matron, Job.MATRON);
 		},
 		[], "Nursery"

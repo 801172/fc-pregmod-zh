@@ -1,4 +1,4 @@
-App.Encyclopedia.addArticle("RA Condition Editor", function() {
+App.Encyclopedia.addArticle("RA状况编辑器", function() {
 	/**
 	 * @param {HTMLElement} container
 	 * @param {string} col1
@@ -52,18 +52,18 @@ App.Encyclopedia.addArticle("RA Condition Editor", function() {
 		const el = document.createElement("p");
 		el.classList.add("rule-help-table");
 
-		tableHead(el, "Name", "Description", "Data types");
+		tableHead(el, "Name", "Description", "数据类型");
 
 		transformerRow(el, "还有", "如果所有输入值都为真，则为真。", "Boolean");
 		transformerRow(el, "或者", "若至少一个输入值为真，则为真。", "Boolean");
-		transformerRow(el, "Sum all", "汇总所有输入值", "Number");
-		transformerRow(el, "Multiply all", "乘以所有输入值", "Number");
+		transformerRow(el, "全部相加", "汇总所有输入值", "Number");
+		transformerRow(el, "全部相乘", "乘以所有输入值", "Number");
 		transformerRow(el, "Maximum", "给出最大的输入值", "Number");
 		transformerRow(el, "Minimum", "给出最小的输入值", "Number");
 		transformerRow(el, "=, ≠", "根据比较器比较输入值 " +
-			"中间。两边需要具有相同的数据类型。", "Boolean, Number, String");
+			"中间。两边需要具有相同的数据类型。", "布尔值、数字、字符串");
 		transformerRow(el, "<, ⩽, >, ⩾", "根据比较器比较输入值 " +
-			"中间。两边需要具有相同的数据类型。", "Boolean, Number");
+			"中间。两边需要具有相同的数据类型。", "布尔值、数字");
 		transformerRow(el, "-", "从第一个值中减去第二个值", "Number");
 		transformerRow(el, "/", "将第二个值除以第一个值", "Number");
 		transformerRow(el, "Contains", "没错，如果第二个值位于第一个值中的某处",
@@ -73,7 +73,7 @@ App.Encyclopedia.addArticle("RA Condition Editor", function() {
 		transformerRow(el, "Not …", "抵消输入值。", "Boolean");
 		transformerRow(el, "如果 … 然后 … Else …",
 			"如果第一个值为真，返回第二个值，否则返回第三个值。第二个" +
-			"并且第三个输入值必须是相同的数据类型。", "Boolean / Any");
+			"并且第三个输入值必须是相同的数据类型。", "布尔值 / 任意值");
 
 		return el;
 	}
@@ -90,10 +90,10 @@ App.Encyclopedia.addArticle("RA Condition Editor", function() {
 	acc.toParagraph();
 
 	acc.push("要构建新条件，请将所需元素从部件浏览器拖入主条件 " +
-		"field next to it.");
+		"旁边的字段。");
 	acc.toParagraph();
 
-	App.UI.DOM.appendNewElement("h2", acc.container(), "Finding errors");
+	App.UI.DOM.appendNewElement("h2", acc.container(), "查找错误");
 	acc.push("有可能创建无效的元素树，例如因为某个 " +
 		"元素的数据类型错误。在这种情况下，规则上方会出现一条错误信息 " +
 		"编辑器，损坏的元素会被标记出来。只要存在错误，规则就无法保存，并且将 " +
@@ -102,7 +102,7 @@ App.Encyclopedia.addArticle("RA Condition Editor", function() {
 		"在外部，因为外部的错误往往是由更内部的错误引起的。");
 	acc.toParagraph();
 
-	App.UI.DOM.appendNewElement("h2", acc.container(), "Data transformers");
+	App.UI.DOM.appendNewElement("h2", acc.container(), "数据转换器");
 	acc.push("数据转换器可以处理3种不同的数据类型：布尔值、数字和字符串。并非所有转换器 " +
 		"接受所有数据类型。数字和布尔值可以互换使用，转换方式如下： " +
 		"将数字放入布尔转换器时，0 会被解释为 false，其他所有值都会被解释为 true。 " +
@@ -110,26 +110,26 @@ App.Encyclopedia.addArticle("RA Condition Editor", function() {
 	acc.toParagraph();
 	acc.container().append(transformerTable());
 
-	App.UI.DOM.appendNewElement("h2", acc.container(), "Data getters");
+	App.UI.DOM.appendNewElement("h2", acc.container(), "数据获取器");
 
 	acc.push("有许多预定义的获取器，可从奴隶或全局读取值 " +
 		"状态。它们总是有预定义的数据类型。");
 	acc.toParagraph();
 
 	let c = acc.container();
-	App.UI.DOM.appendNewElement("h3", c, "Boolean getters");
+	App.UI.DOM.appendNewElement("h3", c, "布尔值获取器");
 	c.append(getterTable(App.RA.Activation.getterManager.booleanGetters));
-	App.UI.DOM.appendNewElement("h3", c, "Assignment getters");
+	App.UI.DOM.appendNewElement("h3", c, "赋值获取器");
 	acc.push("一种特殊的布尔型 getter，用于检查奴隶是否具有给定的指派");
 	acc.toParagraph();
 	c = acc.container();
 	c.append(getterTable(App.RA.Activation.getterManager.assignmentGetters));
-	App.UI.DOM.appendNewElement("h3", c, "Number getters");
+	App.UI.DOM.appendNewElement("h3", c, "数字获取器");
 	c.append(getterTable(App.RA.Activation.getterManager.numberGetters));
-	App.UI.DOM.appendNewElement("h3", c, "String getters");
+	App.UI.DOM.appendNewElement("h3", c, "字符串获取器");
 	c.append(getterTable(App.RA.Activation.getterManager.stringGetters));
 
-	App.UI.DOM.appendNewElement("h3", c, "Custom getters");
+	App.UI.DOM.appendNewElement("h3", c, "自定义获取器");
 	acc.push("如果需要更大的自由度来满足所需条件，可以使用自定义数据获取器。",
 		"它作用于具有以下属性的上下文对象：",
 		"<ul>",
@@ -138,8 +138,8 @@ App.Encyclopedia.addArticle("RA Condition Editor", function() {
 		"必须显式设置返回类型。如果设置的类型与实际返回类型不匹配，条件求值将会失败！");
 	acc.toParagraph();
 	acc.push("例如，要获取奴隶的名字，你可以使用");
-	acc.push(App.UI.DOM.makeElement("span", "context => context.slave.slaveName", ["monospace"]));
-	acc.push("并将 getter 类型设置为 string。");
+	acc.push(App.UI.DOM.makeElement("span", "上下文 => context.slave.slaveName", ["monospace"]));
+	acc.push("并将 获取者 类型设置为 字符串。");
 	acc.toParagraph();
 	acc.push(
 		"奴隶属性的说明文档可参见",

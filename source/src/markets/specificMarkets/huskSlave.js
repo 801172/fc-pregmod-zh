@@ -1,4 +1,4 @@
-App.Markets["Husk Slave"] = function() {
+App.Markets["空壳奴隶"] = function() {
 	const el = new DocumentFragment();
 	let r = [];
 
@@ -17,7 +17,7 @@ App.Markets["Husk Slave"] = function() {
 	el.append(nationality());
 	el.append(raceSelect());
 	el.append(virginity());
-	App.UI.DOM.appendNewElement("h2", el, "Reservations");
+	App.UI.DOM.appendNewElement("h2", el, "预约");
 	el.append(reserve());
 	return el;
 
@@ -29,7 +29,7 @@ App.Markets["Husk Slave"] = function() {
 	}
 	function age() {
 		const p = document.createElement("p");
-		App.UI.DOM.appendNewElement("div", p, "Age:");
+		App.UI.DOM.appendNewElement("div", p, "年龄：");
 		App.UI.DOM.appendNewElement(
 			"div",
 			p,
@@ -65,7 +65,7 @@ App.Markets["Husk Slave"] = function() {
 
 	function nationality() {
 		const p = document.createElement("p");
-		App.UI.DOM.appendNewElement("div", p, "Nationality:");
+		App.UI.DOM.appendNewElement("div", p, "国籍：");
 		App.UI.DOM.appendNewElement(
 			"div",
 			p,
@@ -77,13 +77,17 @@ App.Markets["Husk Slave"] = function() {
 				},
 			)
 		);
-		p.append(links(App.Data.misc.baseNationalities.concat(["Stateless"]), "nationality"));
+		const nationalityLinks = {};
+		for (const n of App.Data.misc.baseNationalities.concat(["Stateless"])) {
+			nationalityLinks[App.Data.misc.nationalityNames[n] || n] = n;
+		}
+		p.append(links(nationalityLinks, "nationality"));
 		return p;
 	}
 
 	function raceSelect() {
 		const p = document.createElement("p");
-		App.UI.DOM.appendNewElement("div", p, "Race: ");
+		App.UI.DOM.appendNewElement("div", p, "种族：");
 		App.UI.DOM.appendNewElement(
 			"div",
 			p,
@@ -98,13 +102,13 @@ App.Markets["Husk Slave"] = function() {
 
 		const linkArray = [];
 		const races = new Map(App.Data.misc.filterRacesPublic);
-		races.set("not important", "Not Important");
+		races.set("不重要", "不重要");
 		for (const [race, capRace] of races) {
 			if (V.huskSlave.race === race) {
 				linkArray.push(
 					App.UI.DOM.disabledLink(
 						capRace,
-						["current selection"]
+						["当前选择"]
 					)
 				);
 			} else {
@@ -134,7 +138,7 @@ App.Markets["Husk Slave"] = function() {
 		}
 		const choices = {
 			"Important": 0,
-			"Not Important": 1,
+			"不重要": 1,
 		};
 		p.append(links(choices, "virgin"));
 		return p;
@@ -147,7 +151,7 @@ App.Markets["Husk Slave"] = function() {
 		if (V.huskSlaveOrdered === 1) {
 			p.append(
 				App.UI.DOM.link(
-					`Withdraw body order`,
+					`撤回身体订单`,
 					() => {
 						V.huskSlaveOrdered = 0;
 						cashX(10000, "slaveTransfer");
@@ -161,7 +165,7 @@ App.Markets["Husk Slave"] = function() {
 		} else {
 			p.append(
 				App.UI.DOM.link(
-					`Post body order`,
+					`发布身体订单`,
 					() => {
 						V.huskSlaveOrdered = 1;
 						cashX(-10000, "slaveTransfer");
@@ -193,7 +197,7 @@ App.Markets["Husk Slave"] = function() {
 				linkArray.push(
 					App.UI.DOM.disabledLink(
 						title,
-						["current selection"]
+						["当前选择"]
 					)
 				);
 			} else {
@@ -211,6 +215,6 @@ App.Markets["Husk Slave"] = function() {
 	}
 
 	function refresh() {
-		jQuery("#slave-markets").empty().append(App.Markets["Husk Slave"]);
+		jQuery("#slave-markets").empty().append(App.Markets["空壳奴隶"]);
 	}
 };

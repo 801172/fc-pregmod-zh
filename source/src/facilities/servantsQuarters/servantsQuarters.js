@@ -4,7 +4,7 @@ App.Facilities.ServantsQuarters.servantsQuarters = class ServantsQuarters extend
 		const decommissionHandler = () => {
 			let sq = App.Entity.facilities.servantsQuarters;
 			sq.capacity = 0;
-			sq.name = "the Servants' Quarters";
+			sq.name = "仆人宿舍";
 			sq.decoration = "standard";
 			sq.setUpgrade('monitoring', 0);
 			sq.setRule('stewardessImpregnates', 0);
@@ -16,9 +16,9 @@ App.Facilities.ServantsQuarters.servantsQuarters = class ServantsQuarters extend
 			decommissionHandler,
 		);
 
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
-		App.UI.StoryCaption.encyclopedia = "Servants' Quarters";
+		App.UI.StoryCaption.encyclopedia = "仆役宿舍";
 	}
 
 	/** @returns {string} */
@@ -45,7 +45,7 @@ App.Facilities.ServantsQuarters.servantsQuarters = class ServantsQuarters extend
 		/** @type {FC.Facilities.Decoration} */
 		const FS = {
 			"Roman Revivalist": `简朴却实用。长长的宿舍一端有一处壁龛，里面设着一座供奉罗马家庭女神的神龛。`,
-			"Neo-Imperialist": `对于单纯的仆人住所来说，这些地方出乎意料地豪华。它们是一间大型公共宿舍，但那些营房式的床铺是柔软、干净的高科技舱体，每排叠放两张，之间挂着饰有你家族纹章的旗帜。墙上点缀着几幅小挂毯，大多描绘着看起来很快乐的仆人在打扫和做饭。`,
+			"Neo-Imperialist": `对于单纯的仆人住所来说，这些地方出乎意料地豪华。它们是一间大型公共宿舍，但那些营房式的床铺是柔软、干净的高科技舱体，每排叠放两张，之间挂着饰有你家族纹章的旗帜，旗帜在空气中轻轻飘荡，仿佛在嘲弄你的存在。墙上点缀着几幅小挂毯，大多描绘着看起来很快乐的仆人在打扫和做饭，那些仆人衣衫褴褛，汗水顺着他们布满老茧的手臂滑落，而他们却笑容满面，仿佛在享受着被主人支配和羞辱的快感。`,
 			"Aztec Revivalist": `朴素却宏伟。每个角落都矗立着一座神祇纪念碑，当阳光透进来时，所有黑曜石装饰都闪烁着光芒。`,
 			"Egyptian Revivalist": `实用，但温暖且维护良好。在长宿舍的一端有一个壁龛，里面供奉着埃及的奴性女神。`,
 			"Edo Revivalist": `简朴而实用。每天地板上都会铺上新鲜垫子，由毯子和木块搭成的简易床铺会在日出前整齐地收靠在墙边。`,
@@ -69,8 +69,8 @@ App.Facilities.ServantsQuarters.servantsQuarters = class ServantsQuarters extend
 			"Youth Preferentialist": `舒适，但设备齐全，足以管束不听话的奴隶。公共区域设有教学屏幕，讲解擦地板和口交等基本奴隶任务。`,
 			"Body Purist": `都很舒适且保养良好。墙上挂着色情画，画中美艳的奴隶正尽情享受性爱。`,
 			"Slimness Enthusiast": `都很舒适且保养良好。墙上挂着色情画，画中纤细的奴隶正尽情享受性爱。`,
-			"Hedonistic": `舒适且维护良好。轮班之间有许多柔软的沙发可供躺卧，还有若干喂食器让仆从们吃饱喝足、心满意足。墙上挂着色情图片，描绘着肥胖的奴隶一边认真地享受性爱，一边把她们自己和伴侣的脸塞满。`,
-			"Intellectual Dependency": `很舒适，但设备齐全，足以管束不听话的奴隶。公共区域设有教学屏幕，讲解擦地板、不要乱跑等基本奴隶任务。还提供大量玩具，力求让心思集中在工作上，而不只是性上。`,
+			"Hedonistic": `舒适且维护良好。轮班之间有许多柔软的沙发可供躺卧，还有若干喂食器让仆从们吃饱喝足、心满意足。墙上挂着色情图片，描绘着肥胖的奴隶一边认真地享受性爱，一边把她们自己和伴侣的脸塞得满满的，口水和精液顺着下巴滴落，沾湿了彼此的衣襟和地板。`,
+			"Intellectual Dependency": `很舒适，但设备齐全，足以牢牢控制那些不听话的奴隶。公共区域设有教学屏幕，播放着如何彻底擦净地板、如何乖乖待在原地等基本奴隶任务的演示。各种各样的玩具被随意摆放，目的是让奴隶们在工作时分散对性事的注意力，保持头脑清醒，专注于服从与劳动。`,
 			"Slave Professionalism": `舒适且维护良好，前提是奴隶能够理解如何使用这些设施。这里有大量杂役可供分配，让头脑保持忙碌和敏锐。`,
 			"Petite Admiration": `舒适且维护良好——当然，前提是奴隶个子够矮。那些站得太高的会觉得住处局促，工具也短得恼人。`,
 			"Statuesque Glorification": `舒适且维护良好——当然，前提是奴隶足够高。那些太矮的会发现这些设施够不着，而工具则长得令人痛苦。`,
@@ -80,7 +80,7 @@ App.Facilities.ServantsQuarters.servantsQuarters = class ServantsQuarters extend
 		const res = FS[this.facility.decoration];
 
 		if (!res) {
-			throw new Error(`在 decorations() 中发现未知的 decoration 值 '${this.facility.decoration}'。`);
+			throw new Error(`在 装饰项() 中发现未知的 装饰项 值 '${this.facility.decoration}'。`);
 		}
 
 		return res;
@@ -90,7 +90,7 @@ App.Facilities.ServantsQuarters.servantsQuarters = class ServantsQuarters extend
 	get expand() {
 		return {
 			desc: `${this.facility.nameCaps} 有空间在 ${numberWithPluralOne(this.facility.capacity, "slave")} 服役期间收留对方。那里 ${this.facility.hostedSlaves() === 1 ? `is currently ${num(this.facility.hostedSlaves())} slave` : `are currently ${num(this.facility.hostedSlaves())} slaves`} serving in ${this.facility.name}.`,
-			removeSlave: "be a servant",
+			removeSlave: "成为仆人",
 		};
 	}
 
@@ -144,7 +144,7 @@ App.Facilities.ServantsQuarters.servantsQuarters = class ServantsQuarters extend
 							const {his} = getPronouns(S.Stewardess);
 							return `让女仆们保持怀孕是 ${his} 工作的一部分。`;
 						},
-						link: `Impregnate maids`,
+						link: `与女仆怀孕`,
 						value: 1,
 					},
 				],
@@ -161,7 +161,7 @@ App.Facilities.ServantsQuarters.servantsQuarters = class ServantsQuarters extend
 					},
 					{
 						text: `女仆会在奴隶提出要求时提供有限的性服务和纾解，作为其日常职责的一部分。`,
-						link: `Provide sexual services`,
+						link: `提供性服务`,
 						value: 1,
 					},
 				],

@@ -49,7 +49,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				slave = GenerateNewSlave(null, SGProp);
 			}
 
-			slave.origin = "$他曾被你的公司奴役并训练。";
+			slave.origin = "$He。";
 			slave.devotion = jsRandom(-30, 0);
 			slave.trust = jsRandom(-45, -25);
 			setHealth(slave, jsRandom(25, 50), Math.max(normalRandInt(0, 4), 0), Math.max(normalRandInt(0, 4), 0), Math.max(normalRandInt(0, 0.5), 0), jsRandom(10, 40));
@@ -80,7 +80,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			if (V.corp.SpecRaces.length === 0 || V.corp.SpecRaces.length === 12) {
 				r += `受训者选拔不涉及种族因素。 `;
 			} else if (V.corp.SpecRaces.length === 1) {
-				r += `The corporation specializes in ${V.corp.SpecRaces[0]} 奴隶。 `;
+				r += `该企业专精于 ${V.corp.SpecRaces[0]} 奴隶。 `;
 			} else {
 				r += `公司根据种族挑选奴隶。 `; /* getting into the specifics of which races exactly is a hellhole I'd rather not jump into*/
 			}
@@ -130,7 +130,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				} else if (V.corp.SpecWeight === 2) { // -45 to -5
 					r += `受训者被安排节食，以保持苗条匀称。 `;
 				} else if (V.corp.SpecWeight === 3) { // -25 to 25
-					r += `Thin trainees are fattened up; 肥胖的受训者被减瘦。 `;
+					r += `瘦弱的受训者被增肥；肥胖的受训者被减瘦。 `;
 				} else if (V.corp.SpecWeight === 5) { // 15 to 85
 					r += `受训者被喂胖，直到身材丰满曲线优美。 `;
 				} else { // V.corp.SpecWeight === 6; weight 35 to 115
@@ -503,7 +503,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			}
 			slave = GenerateNewSlave(genes, SGProp);
 			const {his} = getPronouns(slave);
-			slave.origin = "You bought $him from ";
+			slave.origin = "你从 $him 那里买了";
 			slave.origin += neighbor.name;
 			slave.origin += ".";
 			slave.devotion = -20 + Math.trunc(neighbor.prosperity / 10) + jsRandom(0, 10);
@@ -544,13 +544,13 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				slave.behavioralFlaw = "none";
 			}
 			if (neighbor.FSSubjugationist > 20) {
-				r += `They're universally ${neighbor.FSSubjugationistRace}. `;
+				r += `它们普遍 ${neighbor.FSSubjugationistRace}. `;
 			}
 			if (neighbor.FSYouthPreferentialist > 20) {
 				r += `她们通常偏年轻一些。 `;
 				if (slave.actualAge > 30) {
 					if (neighbor.FSYouthPreferentialistResearch === 1) {
-						r += `Well, all of them certainly look it. Always best to check their ages before buying. `;
+						r += `嗯，他们看起来确实如此。购买前最好总是先核实年龄。`;
 						slave.visualAge = jsRandom(18, 25);
 						slave.chem += jsRandom(10, 40);
 					} else {
@@ -784,7 +784,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 			}
 			if (neighbor.FSIntellectualDependency > 20) {
-				r += `The only thing that rivals their idiocy is their uncontrollable libido. `;
+				r += `唯一能与他们的愚蠢相提并论的是他们无法控制的性欲。`;
 				slave.slaveName = App.Data.misc.bimboSlaveNames.random();
 				if (slave.intelligence > -50) {
 					slave.intelligence = Intelligence.random({limitIntelligence: [-100, -50]});
@@ -886,7 +886,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				slave.lipsImplant = jsEither([10, 20]);
 				slave.lips += slave.lipsImplant;
 				if (neighbor.FSTransformationFetishistResearch === 1 && jsRandom(1, 100) <= 20) {
-					r += `This one's implants are unusually large; a showcase of what ${his} 家庭生态建筑所能做到的。 `;
+					r += `这个的植入物异常巨大；展示了 ${his} 家庭生态建筑所能做到的。 `;
 					slave.boobsImplant += 200 * jsRandom(100, 200);
 					slave.boobs += slave.boobsImplant;
 					slave.boobsImplantType = "hyper fillable";
@@ -934,7 +934,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					slave.weight = jsRandom(-30, 0);
 				}
 				if (neighbor.FSSlimnessEnthusiastResearch === 1 && jsRandom(1, 100) <= 50) {
-					r += `This one is perfectly flat; an ideal showcase of ${his} home arcology's tastes. `;
+					r += `这个完全平坦；完美展示了 ${his} 家用弧学的品味。 `;
 					slave.boobs = 100;
 					slave.butt = 0;
 					slave.weight = jsRandom(-30, 0);
@@ -952,7 +952,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					slave.weight += jsRandom(0, 20);
 				}
 				if (neighbor.FSAssetExpansionistResearch === 1 && jsRandom(1, 100) <= 20) {
-					r += `This one is unusually large; a showcase of what ${his} 家庭生态建筑所能做到的。 `;
+					r += `这个异常巨大；展示了 ${his} 家庭生态建筑所能做到的。 `;
 					slave.boobs = 200 * jsRandom(100, 200);
 					slave.butt = jsRandom(10, 20);
 					if (slave.dick > 0 && V.seeDicks !== 0) {
@@ -1025,7 +1025,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 			}
 			if (neighbor.FSPastoralist > 20) {
-				r += `Lactation is nearly universal among them, sometimes in ludicrous quantities. They tend to have huge udders, as well. `;
+				r += `泌乳在他们中几乎普遍存在，有时量多得荒唐。他们往往还有巨大的乳房。`;
 				slave.chem += jsRandom(10, 100);
 				if (slave.boobs < 5000) {
 					slave.boobs += 100 * jsRandom(5, 50);
@@ -1040,7 +1040,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					slave.weight += jsRandom(0, 20);
 				}
 			} else if (neighbor.FSCummunism > 20) {
-				r += `Big balls and huge loads are commonplace among them, even if they sometimes lack dicks. They tend to be hard workers, as well. `;
+				r += `大睾丸和巨量精液在他们中司空见惯，尽管他们有时没有阴茎。他们往往也很勤劳。`;
 				slave.chem += jsRandom(10, 100);
 				if (neighbor.FSRestart > 50) {
 					slave.dick = 0;
@@ -1126,7 +1126,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 			}
 			if (neighbor.FSIncestFetishist > 20) {
-				r += `Incest is acceptable, if not preferable to them. Some of the younger slaves seem to be a bit inbred. `;
+				r += `乱伦对他们来说是可以接受的，甚至可能更受青睐。一些较年轻的奴隶似乎有些近亲繁殖的迹象。`;
 				if (slave.sexualQuirk === "none" && slave.behavioralQuirk === "none") {
 					if (jsRandom(0, 1) === 0) {
 						slave.sexualQuirk = "perverted";
@@ -1155,27 +1155,27 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			if (FutureSocieties.isActive('FSDegradationist') && FutureSocieties.isActive('FSPaternalist', neighbor)) {
 				slave.devotion = jsRandom(-90, -60);
 				slave.trust = -20;
-				r += `<b>${neighbor.name}</b> is Paternalist, and your arcology is Degradationist. To its slaves, other niceties of social alignment are trivial. They view your arcology as a literal Hell on Earth. `;
+				r += `<b>${neighbor.name}</b> 是家长主义者，而你的生态建筑是堕落主义者。对其奴隶而言，社会阵营的其他微妙之处都无关紧要。他们把您的生态建筑视为字面意义上的人间地狱。`;
 			} else if (FutureSocieties.isActive('FSPaternalist') && FutureSocieties.isActive('FSDegradationist', neighbor)) {
 				slave.devotion = jsRandom(60, 90);
 				slave.trust = 20;
-				r += `<b>${neighbor.name}</b> is Degradationist, and your arcology is Paternalist. To its slaves, other niceties of social alignment are trivial. They view your arcology as a promised land. `;
+				r += `<b>${neighbor.name}</b> 是堕落主义者，而你的生态建筑是家长主义者。对其奴隶而言，社会阵营的其他微妙之处都无关紧要。他们把您的生态建筑视为应许之地。`;
 			} else if (opinion !== 0) {
 				slave.devotion += opinion;
 				slave.trust += opinion;
 				slave.devotion = Math.clamp(slave.devotion, -100, 75);
 				slave.trust = Math.clamp(slave.trust, -100, 75);
 				if (opinion > 2) {
-					r += `Your arcology'与<b>${neighbor.name}</b>密切的社会结盟关系，使其奴隶更能接受在你的生态建筑中生活的设想，并愿意相信他们'll 知道如何在那里生存。 `;
+					r += `你的弧学与<b>${neighbor.name}</b>密切的社会结盟关系，使其奴隶更能接受在你的生态建筑中生活的设想，并愿意相信他们'll 知道如何在那里生存。 `;
 				} else if (opinion < -2) {
-					r += `Your arcology'与<b>${neighbor.name}</b>截然不同的文化's 让它的奴隶对在你的生态建筑中的生活前景感到不满，并害怕在那里会遭遇什么。 `;
+					r += `你的弧学与<b>${neighbor.name}</b>截然不同的文化's 让它的奴隶对在你的生态建筑中的生活前景感到不满，并害怕在那里会遭遇什么。 `;
 				}
 			}
 			break;
 		}
 		case "heap": {
 			slave = GenerateNewSlave(null, SGProp);
-			slave.origin = "You bought $把他从弃尸场弄出来，已经完全垮了。";
+			slave.origin = "你把他从弃尸场弄出来，已经完全垮了。";
 			slave.career = "a slave";
 			setHealth(slave, jsRandom(-50, 0), Math.max(normalRandInt(10, 4), 0), Math.max(normalRandInt(10, 4), 0), Math.max(normalRandInt(0), 0), 0);
 			slave.weight = jsRandom(-100, 0);
@@ -1196,13 +1196,13 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 						break;
 					case 3:
 						// 1/16 chance no arms
-						removeLimbs(slave, "left arm");
-						removeLimbs(slave, "right arm");
+						removeLimbs(slave, "左臂");
+						removeLimbs(slave, "右臂");
 						break;
 					case 4:
 						// 1/16 chance no legs
-						removeLimbs(slave, "left leg");
-						removeLimbs(slave, "right leg");
+						removeLimbs(slave, "左腿");
+						removeLimbs(slave, "右腿");
 						break;
 					case 5:
 					case 6:
@@ -1258,10 +1258,10 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				RC: "a college scout",	// Recruiter
 				ST: "a secretary",		// Stewardess
 				TE: "a teacher",		// Teacher
-				WD: "a prison guard"	// Warden
+				WD: "一名狱警"	// Warden
 			};
 			const model = jsEither(Object.keys(wetwareModelCareers));
-			slave.origin = "You bought $him from a wetware CPU farm, $his body ruined but $他的心智经受了模拟职业生涯的塑造。";
+			slave.origin = "你从湿件CPU农场买了 $him，$his 的身体毁坏了，但 他的心智经受了模拟职业生涯的塑造。";
 			slave.devotion = 40;
 			slave.trust = -100;
 			slave.career = wetwareModelCareers[model];
@@ -1326,7 +1326,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 		}
 		case "kidnappers": {
 			slave = GenerateNewSlave(null, SGProp);
-			slave.origin = "You bought $把他从绑匪的奴隶市场买下，所以 $他很可能是被迫沦为奴隶的。";
+			slave.origin = "你从绑匪的奴隶市场买下$him，所以$he很可能是被迫沦为奴隶的。";
 			slave.devotion -= 5;
 			slave.trust = jsRandom(-45, -25);
 			generateSalonModifications(slave);
@@ -1346,7 +1346,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			SGProp.race = "nonslave";
 			slave = GenerateNewSlave(null, SGProp);
 			slave.health.tired = jsRandom(0, 30);
-			slave.origin = "You purchased $his indenture contract, making $只要期限未满，他就归你所有。";
+			slave.origin = "你购买了 $his 的契约，只要期限未满，$him 就归你所有。";
 			slave.indentureRestrictions = jsEither([0, 1, 1, 2, 2, 2, 2]);
 			if (slave.indentureRestrictions >= 2) {
 				slave.devotion = jsRandom(25, 45);
@@ -1364,7 +1364,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 		}
 		case "hunters": {
 			slave = GenerateNewSlave(null, SGProp);
-			slave.origin = "You bought $在追奴猎人重新抓回他之后，从他们的奴隶市场 $him and $他的原主人没有支付他们的费用。";
+			slave.origin = "你在追奴猎人重新抓回他之后，从他们的奴隶市场买了 $him，而 $his 原主人没有支付他们的费用。";
 			slave.devotion = jsRandom(-60, -30);
 			slave.trust = jsRandom(-15, 15);
 			slave.intelligence = Intelligence.random({limitIntelligence: [0, 100]});
@@ -1440,7 +1440,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			}
 			SGProp.ageOverridesPedoMode = 1;
 			slave = GenerateNewSlave(null, SGProp);
-			slave.origin = "You bought $将他从未成年掠袭者的奴隶市场";
+			slave.origin = "你从未成年掠袭者的奴隶市场将$him买下";
 			slave.trust -= 25;
 			setHealth(slave, jsRandom(-30, 70), Math.max(normalRandInt(10, 4), 0), Math.max(normalRandInt(0, 2), 0), Math.max(normalRandInt(0, 0.7), 0), jsRandom(30, 100));
 			slave.career = App.Data.Careers.General.veryYoung.random();
@@ -1465,7 +1465,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			SGProp.maxAge = 18;
 			SGProp.ageOverridesPedoMode = 1; // Supposed to have just reached the age of majority.
 			slave = GenerateNewSlave(null, SGProp);
-			slave.origin = "You bought $him from the $girl raiders' slave market the week $he reached $his majority.";
+			slave.origin = "你从 $girl 流氓的奴隶市场买了 $him，在 $he 达到 $his 成年年龄的那一周。";
 			slave.trust -= 25;
 			setHealth(slave, jsRandom(-30, 70), Math.max(normalRandInt(10, 4), 0), Math.max(normalRandInt(0, 3), 0), Math.max(normalRandInt(0, 0.7), 0), jsRandom(30, 100));
 			slave.career = jsEither(["a cheerleader", "a farm laborer", "a party girl", "a student", "a student", "a student", "a student", "a student"]);
@@ -1495,7 +1495,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 		case "trainers": {
 			SGProp.maxAge = 42;
 			slave = GenerateNewSlave(null, SGProp);
-			slave.origin = "You bought $在他被训练师放入奴隶市场后，将他从那里 $him through basic training.";
+			slave.origin = "你买了在他被训练师放入奴隶市场后，将他从那里 $him through basic training.";
 			slave.devotion = jsRandom(-45, 15);
 			slave.trust = jsRandom(-35, 15);
 			setHealth(slave, jsRandom(-20, 80), Math.max(normalRandInt(0, 2), 0), undefined, Math.max(normalRandInt(0, 0.4), jsRandom(10, 40)));
@@ -1548,13 +1548,13 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.butt = jsEither([1, 2, 2, 3]);
 			slave.boobs = jsEither([200, 300, 300, 400]);
 			if (V.TSS.schoolUpgrade === 1) {
-				slave.origin = "You bought $他刚从新的奴隶女孩学校出来之后 $he was retrained as a slave $女孩。";
+				slave.origin = "你买了$him刚从新的奴隶女孩学校出来之后，$he被重新训练成一名奴隶女孩。";
 				slave.butt += 1;
 				slave.boobs += 200;
 				slave.anus = 1;
 				slave.vagina = 1;
 			} else {
-				slave.origin = "You bought $他刚从奴隶女孩学校出来，紧接着 $his majority.";
+				slave.origin = "你买了他刚从奴隶女孩学校出来，紧接着他成年之后。";
 				slave.anus = 0;
 				slave.vagina = 0;
 				slave.trueVirgin = 1;
@@ -1592,7 +1592,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.sexualFlaw = "none";
 			slave.behavioralFlaw = "none";
 			slave.hStyle = "tails";
-			slave.custom.tattoo = "$他身上纹着运营奴隶女孩学校的那家公司的简洁标志，纹在 $his left cheek.";
+			slave.custom.tattoo = "他身上纹着运营奴隶女孩学校的那家公司的简洁标志，纹在左脸颊上。";
 
 			break;
 		}
@@ -1608,7 +1608,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			}
 			SGProp.disableDisability = 1;
 			slave = GenerateNewSlave("XX", SGProp);
-			slave.origin = "You bought $紧接着从乌托邦孤儿院领养他 $his graduation.";
+			slave.origin = "你买了他，就在他毕业之后，从乌托邦孤儿院领养的。";
 			slave.career = "a slave";
 			slave.birthWeek = random(0, 31);
 			setHealth(slave, jsRandom(60, 80), 0, Math.max(normalRandInt(0, 4), 0), 0, jsRandom(5, 20));
@@ -1673,7 +1673,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			}
 			SGProp.disableDisability = 1;
 			slave = GenerateNewSlave("XX", SGProp);
-			slave.origin = "You bought $紧接着，来自成长研究所的他 $他作为实验对象的用途结束了。";
+			slave.origin = "你买了$him，来自成长研究所的他 $his。";
 			slave.career = "a slave";
 			slave.intelligenceImplant = 0;
 			slave.devotion = jsRandom(-15, -5);
@@ -1723,7 +1723,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.behavioralFlaw = "odd";
 			slave.hStyle = "shaved";
 			slave.hLength = 0;
-			slave.custom.tattoo = "$He has a barcode that identified $him when $他是生长研究所的试验对象，身上纹着 $his left cheek.";
+			slave.custom.tattoo = "他身上左脸颊纹着一条条形码，那是他在生长研究所当试验对象时被识别的标记。";
 			break;
 		}
 		case "SCP": {
@@ -1741,7 +1741,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			}
 			SGProp.disableDisability = 1;
 			slave = GenerateNewSlave("XX", SGProp);
-			slave.origin = "You bought $把他从圣克莱弗预科学校带走之后 $他成了一名整形外科医生通过期末考试的考核对象。";
+			slave.origin = "你买了$him $he。";
 			slave.chem = 20;
 			slave.career = "a slave";
 			if (V.SCP.schoolUpgrade === 1) {
@@ -1811,7 +1811,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.overrideHColor = 1;
 			slave.overrideRace = 1;
 			slave.overrideSkin = 1;
-			slave.custom.tattoo = "$他身上纹着圣克莱弗预备学校的校徽，纹在 $his left cheek.";
+			slave.custom.tattoo = "他身上纹着圣克莱弗预备学校的校徽，纹在左脸颊。";
 			break;
 		}
 		case "LDE": {
@@ -1825,7 +1825,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			SGProp.disableDisability = 1;
 			SGProp.ageOverridesPedoMode = 1; // Minimal difference from pure pedo mode--we're guaranteeing a year for the drugs to work.
 			slave = GenerateNewSlave("XY", SGProp);
-			slave.origin = "You bought $him from the innovative École des Enculées right after $his graduation.";
+			slave.origin = "你买了$him from the innovative École des Enculées right after $his graduation.";
 			slave.career = "a slave";
 			slave.intelligenceImplant = 0;
 			slave.chem = 100;
@@ -1886,7 +1886,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.attrKnown = 1;
 			slave.hStyle = "tails";
 			slave.hLength = 100;
-			slave.custom.tattoo = "$他身上有……的臀部形状标志 École des Enculées that created $him tattooed on $his left cheek.";
+			slave.custom.tattoo = "$He身上有……的臀部形状标志École des Enculées that created $him tattooed on $his左脸颊。";
 			break;
 		}
 		case "TGA": {
@@ -1901,7 +1901,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			}
 			SGProp.disableDisability = 1;
 			slave = GenerateNewSlave("XY", SGProp);
-			slave.origin = "You bought $他刚从高强度的体操学院出来，紧接着 $his majority.";
+			slave.origin = "你买了他刚从高强度的体操学院出来，紧接着他成年之后。";
 			slave.career = "a slave";
 			slave.intelligenceImplant = 30;
 			slave.teeth = "normal";
@@ -1955,7 +1955,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				SGProp.ageOverridesPedoMode = 1;
 				SGProp.disableDisability = 1;
 				slave = GenerateNewSlave("XX", SGProp);
-				slave.origin = "You bought $him from The Cattle Ranch.";
+				slave.origin = "你从牧场买了 $him。";
 				slave.career = "a dairy slave";
 				slave.slaveName = App.Data.misc.cowSlaveNames.random();
 				slave.slaveSurname = 0;
@@ -1991,7 +1991,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				slave.heels = 1;
 				slave.hStyle = "neat";
 				slave.collar = "leather with cowbell";
-				App.Medicine.Modification.addBrand(slave, "right thigh", "the logo of the Cattle Ranch");
+				App.Medicine.Modification.addBrand(slave, "right thigh", "养牛场的标志");
 			} else if (V.TCR.schoolUpgrade === 1 && jsRandom(1, 100) <= 20) {
 				SGProp.minAge = V.potencyAge + 1;
 				SGProp.maxAge = 24;
@@ -2000,7 +2000,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				slave = GenerateNewSlave("XY", SGProp);
 				slave.slaveName = App.Data.misc.cowSlaveNames.random();
 				slave.slaveSurname = 0;
-				slave.origin = "You bought $him from The Cattle Ranch.";
+				slave.origin = "你从牧场买了 $him。";
 				slave.career = "a breeding bull";
 				slave.butt = jsEither([3, 3, 4, 4, 4, 5, 6]);
 				slave.boobs = 100;
@@ -2023,7 +2023,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				slave.energy = 100;
 				applyMindbroken(slave, -100);
 				slave.hStyle = "neat";
-				App.Medicine.Modification.addBrand(slave, "right thigh", "the logo of the Cattle Ranch");
+				App.Medicine.Modification.addBrand(slave, "right thigh", "养牛场的标志");
 			} else {
 				SGProp.minAge = 19;
 				SGProp.maxAge = 24;
@@ -2032,7 +2032,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				slave = GenerateNewSlave("XX", SGProp);
 				slave.slaveName = App.Data.misc.cowSlaveNames.random();
 				slave.slaveSurname = 0;
-				slave.origin = "You bought $him from The Cattle Ranch.";
+				slave.origin = "你从牧场买了 $him。";
 				slave.career = "a dairy cow";
 				slave.butt = jsEither([3, 3, 4, 4, 4, 5, 6]);
 				slave.boobs = ((slave.physicalAge * 100) * 2) + jsEither([-100, -100, 0, 0, 100, 100, 200, 200, 300, 500]);
@@ -2063,7 +2063,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				applyMindbroken(slave, jsEither([-100, -100, -100, -100, -60, -60, -30]));
 				slave.hStyle = "neat";
 				slave.collar = "leather with cowbell";
-				App.Medicine.Modification.addBrand(slave, "right thigh", "the logo of the Cattle Ranch");
+				App.Medicine.Modification.addBrand(slave, "right thigh", "养牛场的标志");
 			}
 			break;
 		}
@@ -2117,7 +2117,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				slave.slaveName = generateName(slave.nationality, slave.race, false);
 				slave.birthName = "";
 			}
-			slave.origin = "You bought $他从神秘的扶他那里亚姐妹会那里得到他，在她们卖掉 $him into slavery.";
+			slave.origin = "你买了 他从神秘的扶他那里亚姐妹会那里得到他，在她们卖掉 $him into slavery.";
 			slave.career = "a Futanari Sister";
 			slave.faceShape = jsEither(["exotic", "sensual"]);
 			slave.pubertyXY = 1;
@@ -2325,7 +2325,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.attrKnown = 0;
 			slave.hStyle = "neat";
 			slave.hLength = 150;
-			slave.custom.tattoo = "$他身上纹着一颗简单的粉色心形 $his right temple.";
+			slave.custom.tattoo = "他身上纹着一颗简单的粉色心形，位于右太阳穴。";
 			slave.trueVirgin = 1;
 			slave.canRecruit = 0;
 			break;
@@ -2336,7 +2336,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			SGProp.ageOverridesPedoMode = 1;
 			SGProp.disableDisability = 1;
 			slave = GenerateNewSlave("XX", SGProp);
-			slave.origin = "You bought $他来自声名显赫的希波吕忒学院。";
+			slave.origin = "你买了 $him。";
 			slave.career = "a bodyguard";
 			slave.intelligenceImplant = 30;
 			slave.faceShape = jsEither(["cute", "normal"]);
@@ -2403,7 +2403,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.hStyle = jsEither(["braided", "bun", "neat", "ponytail", "tails"]);
 			slave.hLength = jsRandom(5, 50);
 			slave.clothes = "a nice maid outfit";
-			slave.custom.tattoo = "$他身上刺有希波吕忒学院的剑与鹰徽记 $his left shoulder.";
+			slave.custom.tattoo = "他身上刺有希波吕忒学院的剑与鹰徽记在左肩。";
 			break;
 		}
 		case "NUL": {
@@ -2421,7 +2421,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			}
 			SGProp.disableDisability = 1;
 			slave = GenerateNewSlave(null, SGProp);
-			slave.origin = "You bought $他身上的刺青来自自由新大学，紧接着 $his graduation.";
+			slave.origin = "你买了他身上的刺青来自自由新大学，紧接着毕业。";
 			slave.career = "a slave";
 			setHealth(slave, jsRandom(60, 80), 0, Math.max(normalRandInt(0, 4), 0), 0, jsRandom(5, 20));
 			slave.devotion = jsRandom(60, 75);
@@ -2466,7 +2466,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.hStyle = "bald";
 			slave.bald = 1;
 			slave.behavioralFlaw = jsEither(["none", "odd"]);
-			slave.custom.tattoo = "$他身上刺有自由新大学的抽象徽记 $his left shoulder.";
+			slave.custom.tattoo = "他身上刺有自由新大学的抽象徽记在左肩。";
 			break;
 		}
 		case "gangs and smugglers": {
@@ -2493,7 +2493,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 
 			switch (criminal) {
 				case "mule": {
-					slave.origin = "You purchased $his life at a prison sale. $他因在体内藏匿走私违禁品而被关押 $his body.";
+					slave.origin = "你从监狱拍卖会上买了 $his 的生命。$He 因在体内藏匿走私违禁品而被关押。";
 					r += "因自愿充当毒品运货人而被监禁。";
 					slave.career = "a drug mule";
 					slave.devotion = jsRandom(-20, 20);
@@ -2508,7 +2508,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "arms smuggler": {
-					slave.origin = "You purchased $his life at a prison sale. $他因向敌对自由城市的势力走私武器而被关押。";
+					slave.origin = "你从监狱拍卖会上买了 $his 的生命。$He 因向敌对自由城市的势力走私武器而被关押。";
 					r += "因从事军火交易而被监禁。";
 					slave.career = "an arms dealer";
 					slave.devotion = jsRandom(-100, -50);
@@ -2523,7 +2523,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "drug smuggler": {
-					slave.origin = "You purchased $his life at a prison sale. $他因向自由城市走私毒品而被关押。";
+					slave.origin = "你从监狱拍卖会上买了 $his 的生命。$He 因向自由城市走私毒品而被关押。";
 					r += "因走私毒品而被监禁。";
 					slave.career = "a drug smuggler";
 					slave.devotion = jsRandom(-60, -20);
@@ -2535,7 +2535,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "smuggler": {
-					slave.origin = "You purchased $his life at a prison sale. $他因向自由城市走私货物而被关押。";
+					slave.origin = "你从监狱拍卖会上买了 $his 的生命。$He 因向自由城市走私货物而被关押。";
 					r += "因走私货物而服刑。";
 					slave.career = "a smuggler";
 					slave.devotion = jsRandom(-80, -20);
@@ -2547,7 +2547,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "fence": {
-					slave.origin = "You purchased $his life at a prison sale. $他因倒卖赃物而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 年寿命。$He 因倒卖赃物而被关押。";
 					r += "因收购和销售赃物而服刑。";
 					slave.career = "a fence";
 					slave.devotion = jsRandom(-100, -20);
@@ -2559,7 +2559,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "gang murderer": {
-					slave.origin = "You purchased $his life at a prison sale. $他因涉及帮派的谋杀而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 年寿命。$He 因涉及帮派的谋杀而被关押。";
 					r += "因涉及帮派的多起谋杀而服刑。";
 					slave.career = "a gang member";
 					slave.devotion = jsRandom(-100, -50);
@@ -2576,7 +2576,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "gang assaulter": {
-					slave.origin = "You purchased $his life at a prison sale. $他因帮派相关的勒索当地商户而入狱。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 年寿命。$He 因帮派相关的勒索当地商户而入狱。";
 					r += "因帮派活动而被监禁。";
 					slave.career = "a gang member";
 					slave.devotion = jsRandom(-100, -50);
@@ -2595,7 +2595,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "gang bruiser": {
-					slave.origin = "You purchased $his life at a prison sale. $他因帮派相关殴打一名当地商人而入狱。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 年寿命。$He 因帮派相关殴打一名当地商人而入狱。";
 					r += "因帮派活动而被监禁。";
 					slave.career = "a gang member";
 					slave.devotion = jsRandom(-100, -50);
@@ -2614,7 +2614,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "gang thief": {
-					slave.origin = "You purchased $his life at a prison sale. $他因参与帮派相关的多起当地仓库劫掠而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 年寿命。$He 因参与帮派相关的多起当地仓库劫掠而被关押。";
 					r += "因帮派活动而被监禁。";
 					slave.career = "a gang member";
 					slave.devotion = jsRandom(-100, -50);
@@ -2633,7 +2633,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "drug peddler": {
-					slave.origin = "You purchased $his life at a prison sale. $他因参与帮派相关的毒品分销而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 年寿命。$He 因参与帮派相关的毒品分销而被关押。";
 					r += "因帮派活动而被监禁。";
 					slave.career = "a drug pusher";
 					slave.devotion = jsRandom(-100, -50);
@@ -2649,7 +2649,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "hitman": {
-					slave.origin = "You purchased $his life at a prison sale. $他因一系列备受瞩目的谋杀案而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 年寿命。$He 因一系列备受瞩目的谋杀案而被关押。";
 					r += "因一系列受雇杀人案而被监禁。";
 					slave.career = "a hitman";
 					slave.devotion = jsRandom(-75, -50);
@@ -2665,7 +2665,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "assassin": {
-					slave.origin = "You purchased $his life at a prison sale. $他因一起备受瞩目的暗杀而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 年寿命。$He 因一起备受瞩目的暗杀而被关押。";
 					r += "因实施暗杀而入狱。";
 					slave.career = "an assassin";
 					slave.devotion = -100;
@@ -2681,7 +2681,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "murder": {
-					slave.origin = "You purchased $his life at a prison sale. $他因多次谋杀而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 的生命。$He 因多次谋杀而被关押。";
 					r += "is incarcerated for murder.";
 					slave.career = "a murderer";
 					slave.devotion = jsRandom(-100, -50);
@@ -2695,7 +2695,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "manslaughter": {
-					slave.origin = "You purchased $his life at a prison sale. $他因过失杀人而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 的生命。$He 因过失杀人而被关押。";
 					r += "is incarcerated for manslaughter.";
 					slave.career = "a criminal";
 					slave.devotion = jsRandom(-20, 50);
@@ -2707,7 +2707,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "attempted murder": {
-					slave.origin = "You purchased $his life at a prison sale. $他因企图谋杀一位重要人物而被关押。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 的生命。$He 因企图谋杀一位重要人物而被关押。";
 					r += "因企图谋杀而入狱。";
 					slave.career = "a criminal";
 					slave.devotion = jsRandom(-20, 50);
@@ -2741,7 +2741,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 
 			switch (criminal) {
 				case "spy": {
-					slave.origin = "You purchased $his life at a prison sale. $他是一名在潜入自由城时被俘的间谍。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 的生命。$He 是一名在潜入自由城时被俘的间谍。";
 					r += "is incarcerated for spying.";
 					slave.career = "a spy";
 					slave.devotion = jsRandom(-20, 20);
@@ -2758,7 +2758,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "terrorist": {
-					slave.origin = "You purchased $his life at a prison sale. $He was a terrorist captured when $他企图炸毁一座公共建筑及其内部人员的行动被挫败了。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 的生命。$He 是一名恐怖分子，在 他企图炸毁一座公共建筑及其内部人员的行动被挫败时被捕。";
 					r += "is incarcerated for terrorism.";
 					slave.career = "a terrorist";
 					slave.devotion = jsRandom(-80, -20);
@@ -2772,7 +2772,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "war criminal": {
-					slave.origin = "You purchased $his life at a prison sale. $他是一名士兵，因犯下难以言喻的暴行而入狱，即便以这个末日般的奴隶贸易社会的标准来看也是如此。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 的生命。$He 是一名士兵，因犯下难以言喻的暴行而入狱，即便以这个末日般的奴隶贸易社会的标准来看也是如此。";
 					r += "因一系列战争罪行而被监禁。";
 					slave.career = "a soldier";
 					slave.devotion = jsRandom(-100, -80);
@@ -2790,7 +2790,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "deserter": {
-					slave.origin = "You purchased $his life at a prison sale. $He was a soldier that abandoned $his post.";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 的生命。$He 是一名放弃 $his 岗位的士兵。";
 					r += "is incarcerated for going A.W.O.L.";
 					slave.career = "a soldier";
 					slave.devotion = jsRandom(-100, -80);
@@ -2805,7 +2805,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "officer": {
-					slave.origin = "You purchased $his life at a prison sale. $He was an officer that over-extended $他的部队，并被击溃。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 的生命。$He 是一名指挥官，因过度扩张 他的部队并被击溃而入狱。";
 					r += "是一名被俘的敌方军官。";
 					slave.career = "a military officer";
 					slave.devotion = jsRandom(-40, 20);
@@ -2822,7 +2822,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "specOps": {
-					slave.origin = "You purchased $his life at a prison sale. $他是一名特种作战军官，因情报有误而行动，最终被俘。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名特种作战军官，因情报有误而行动，最终被俘。";
 					r += "是一名被俘的敌方特种作战军官。";
 					slave.career = "spec ops";
 					slave.devotion = jsRandom(-80, -50);
@@ -2839,7 +2839,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "sniper": {
-					slave.origin = "You purchased $his life at a prison sale. $他是一名敌方狙击手，在 $其连队败于你的军事实力后被俘。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名敌方狙击手，在 $his 连队败于你的军事实力后被俘。";
 					r += "is a captured enemy sniper.";
 					slave.career = "a sniper";
 					slave.devotion = jsRandom(-50, -20);
@@ -2860,7 +2860,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "gunner": {
-					slave.origin = "You purchased $his life at a prison sale. $他是一名敌方机枪手，在以下战斗后被俘： $其连队败于你的军事实力后被俘。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名敌方机枪手，在其连队败于你的军事实力后被俘。";
 					r += "is a captured enemy gunner.";
 					slave.career = "a soldier";
 					slave.devotion = jsRandom(-50, -20);
@@ -2877,7 +2877,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "soldier": {
-					slave.origin = "You purchased $his life at a prison sale. $他是一名敌方士兵，在以下战斗后被俘： $其连队败于你的军事实力后被俘。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名敌方士兵，在其连队败于你的军事实力后被俘。";
 					r += "是一名被俘的敌方士兵。";
 					slave.career = "a soldier";
 					slave.devotion = jsRandom(-100, -20);
@@ -2894,7 +2894,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 					break;
 				}
 				case "private": {
-					slave.origin = "You purchased $his life at a prison sale. $他是一名敌方普通兵，在以下战斗后被俘： $其连队败于你的军事实力后被俘。";
+					slave.origin = "你以监狱拍卖的方式购买了 $his 条生命。$He 是一名敌方普通兵，在其连队败于你的军事实力后被俘。";
 					r += "是一名被俘的敌方列兵。";
 					slave.career = "a private";
 					slave.devotion = jsRandom(-40, -20);
@@ -2934,7 +2934,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			switch (criminal) {
 				case "racketeering": {
 					slave.career = jsEither(["a businessman", "a lawyer", "a stockbroker"]);
-					slave.origin = `You purchased $his life at a prison sale. $他因敲诈勒索罪被定罪。`;
+					slave.origin = `你以监狱拍卖的方式购买了 $his 条生命。他因敲诈勒索罪被定罪。`;
 					r += "is incarcerated for racketeering.";
 					slave.devotion = jsRandom(-20, 20);
 					slave.trust = jsRandom(-20, 20);
@@ -2945,7 +2945,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "bribery": {
 					slave.career = jsEither(["a businessman", "a lawyer", "a stockbroker"]);
-					slave.origin = `You purchased $his life at a prison sale. $他因贿赂政府官员而被捕并被判刑。`;
+					slave.origin = `你以监狱拍卖的方式购买了 $his 条生命。他因贿赂政府官员而被捕并被判刑。`;
 					r += "is incarcerated for bribery.";
 					slave.devotion = jsRandom(-50, -20);
 					slave.trust = jsRandom(20, 50);
@@ -2957,7 +2957,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "blackmail": {
 					slave.career = jsEither(["a businessman", "a lawyer", "a stockbroker"]);
-					slave.origin = `You purchased $his life at a prison sale. $他因敲诈一个大学女生联谊会并强迫她们提供性服务而被定罪。`;
+					slave.origin = `你以监狱拍卖的方式购买了 $his 条生命。他因敲诈一个大学女生联谊会并强迫她们提供性服务而被定罪。`;
 					r += "is incarcerated for blackmail.";
 					slave.devotion = jsRandom(-20, 20);
 					slave.trust = jsRandom(20, 50);
@@ -2971,7 +2971,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "embezzlement": {
 					slave.career = jsEither(["a businessman", "a lawyer", "a stockbroker"]);
-					slave.origin = `You purchased $his life at a prison sale. $他卷入一桩丑闻，并因挪用公款被定罪。`;
+					slave.origin = `你在监狱拍卖会上买下了$his的一生。他卷入一桩丑闻，并因挪用公款被定罪。`;
 					r += "is incarcerated for embezzlement.";
 					slave.devotion = jsRandom(0, 20);
 					slave.trust = jsRandom(-10, 10);
@@ -2982,7 +2982,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "fraud": {
 					slave.career = jsEither(["a businessman", "a lawyer", "a stockbroker"]);
-					slave.origin = `You purchased $his life at a prison sale. $He was convicted of fraud.`;
+					slave.origin = `你在监狱拍卖会上买下了$his的一生。$He被判定犯有欺诈罪。`;
 					r += "因证券欺诈被监禁。";
 					slave.devotion = jsRandom(20, 40);
 					slave.trust = jsRandom(20, 50);
@@ -2993,7 +2993,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "tax evasion": {
 					slave.career = jsEither(["a businessman", "a lawyer", "a stockbroker"]);
-					slave.origin = `You purchased $his life at a prison sale. $他因逃税被判有罪。`;
+					slave.origin = `你在监狱拍卖会上买下了$his的一生。他因逃税被判有罪。`;
 					r += "is incarcerated for tax evasion.";
 					slave.devotion = jsRandom(-20, 0);
 					slave.trust = jsRandom(20, 50);
@@ -3004,7 +3004,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "confidence": {
 					slave.career = jsEither(["a psychologist", "a mediator", "a therapist"]);
-					slave.origin = `You purchased $his life at a prison sale. $He was ${slave.career} that ran a confidence scheme on $his clients.`;
+					slave.origin = `你在监狱拍卖会上买下了$his的一生。$He是${slave.career}，曾对$his客户实施诈骗计划。`;
 					r += "因涉及诈骗骗局的欺诈行为而被监禁。";
 					slave.devotion = jsRandom(-20, 20);
 					slave.trust = jsRandom(20, 50);
@@ -3015,7 +3015,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "malpractice": {
 					slave.career = jsEither(["a doctor", "a nurse", "a physician"]);
-					slave.origin = `You purchased $his life at a prison sale. $He was ${slave.career} that took advantage of $his position to molest and modify $his patients.`;
+					slave.origin = `你在监狱拍卖会上买下了$his的一生。$He是${slave.career}，曾利用$his的职位对$his患者进行性侵犯和档案篡改。`;
 					r += "is incarcerated for malpractice.";
 					slave.devotion = jsRandom(-50, 0);
 					slave.trust = jsRandom(-100, -50);
@@ -3026,7 +3026,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "abuse of power": {
 					slave.career = jsEither(["a judge", "a lawyer", "a police officer"]);
-					slave.origin = `You purchased $his life at a prison sale. $He was ${slave.career} that took advantage of $his position for $his own benefit.`;
+					slave.origin = `你在监狱拍卖会上买下了$his的一生。$He是${slave.career}，曾利用$his的职位为自己谋取$his利益。`;
 					r += "因滥用权力而被监禁。";
 					slave.devotion = jsRandom(-100, 0);
 					slave.trust = jsRandom(-50, 50);
@@ -3038,7 +3038,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "records tampering": {
 					slave.career = jsEither(["a dean", "a principal", "a professor"]);
-					slave.origin = `You purchased $his life at a prison sale. $他因收受贿赂篡改学生档案而被判有罪。`;
+					slave.origin = `你在监狱拍卖会上买下了$his的一生。他因收受贿赂篡改学生档案而被判有罪。`;
 					r += "因篡改学生档案而入狱。";
 					slave.devotion = jsRandom(-50, 0);
 					slave.trust = jsRandom(50, 50);
@@ -3097,7 +3097,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				}
 				case "murder": {
 					if (jsRandom(1, 100) > 70) {
-						slave.origin = "你在监狱拍卖会上买下了$his的性命。$He因谋杀被关押。$His的行为沉重地压在$his良心上。";
+						slave.origin = "你在监狱拍卖会上买下了$his的性命。$He因谋杀被关押。$His的行为沉重地压在$his的良心上。";
 						setHealth(slave, jsRandom(-50, 20), Math.max(normalRandInt(0, 4), 0), Math.max(normalRandInt(0, 4), 0), undefined, jsRandom(40, 100));
 						applyMindbroken(slave, jsRandom(-80, 70));
 					} else {
@@ -3382,7 +3382,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				case "theft":
 					slave.origin = "你在监狱拍卖会上买下了$his的一生。$He因盗窃罪被关押。";
 					r += "因盗窃被拘留。";
-					slave.career = either("a street urchin", "an orphan", "a juvenile delinquent");
+					slave.career = either("a street urchin", "an orphan", "一名未成年罪犯");
 					slave.devotion = jsRandom(-70, -20);
 					slave.trust = jsRandom(-100, -60);
 					slave.hStyle = "buzzcut";
@@ -3412,7 +3412,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 				case "assault":
 					slave.origin = "你在监狱拍卖会上买下了$his的一生。$He因袭击罪被关押。";
 					r += "因袭击罪被拘留。";
-					slave.career = either("a bully", "a bully hunter");
+					slave.career = either("a bully", "一名欺凌猎人");
 					slave.devotion = jsRandom(-70, -20);
 					slave.trust = jsRandom(-100, -60);
 					slave.hStyle = "buzzcut";

@@ -37,7 +37,7 @@ App.Interact.fPCImpreg = function(slave) {
 	} else if (V.PC.prostate > 0) {
 		fillHim = `倾倒进${him}直到${he}被你的精液塞满`;
 	} else if (V.PC.balls > 8) {
-		fillHim = ` pouring into ${him}`;
+		fillHim = `倾泻而入 ${him}`;
 	}
 
 	text.push(`你把${him}叫过来，以便你能`);
@@ -48,7 +48,7 @@ App.Interact.fPCImpreg = function(slave) {
 			: `asshole`;
 
 		if (slave.anus > 2) {
-			text.push(`狠狠 fucking ${his} 张开的、肥沃的 ${asshole}。`);
+			text.push(`狠狠地 ${his} 张开的、肥沃的 ${asshole}。`);
 		} else if (slave.anus === 2) {
 			text.push(`使用${his}淫荡的、能生育的${asshole}。`);
 		} else if (slave.anus === 1) {
@@ -64,7 +64,7 @@ App.Interact.fPCImpreg = function(slave) {
 		}
 	} else {
 		if (slave.vagina > 2) {
-			text.push(`狠狠 fucking ${his} 张开的、肥沃的阴道。`);
+			text.push(`狠狠操 ${his} 张开的、肥沃的阴道。`);
 		} else if (slave.vagina === 2) {
 			text.push(`使用 ${his} 妓女般、肥沃的阴道。`);
 		} else if (slave.vagina === 1) {
@@ -95,15 +95,15 @@ App.Interact.fPCImpreg = function(slave) {
 			if (slave.clit === 1) {
 				text.push(`${His} 大阴唇 ${slave.foreskin ? `peeks out from under its hood` : `can't be missed`}.`);
 			} else if (slave.clit > 1) {
-				text.push(`${His} huge clit is impossible to miss.`);
+				text.push(`${His}巨大的阴蒂难以被忽视。`);
 			}
 		}
 
 		if (slave.piercing.vagina.weight > 0) {
 			if (slave.piercing.vagina.weight > 1) {
-				text.push(`${His} pierced lips and clit have ${him} nice and wet.`);
+				text.push(`${His}打了环的阴唇和阴蒂让${him}又舒服又湿润。`);
 			} else if (slave.piercing.vagina.weight === 1) {
-				text.push(`${His} pierced clit has ${him} nice and moist.`);
+				text.push(`${His}打了环的阴蒂让${him}又舒服又湿润。`);
 			}
 		}
 	}
@@ -111,20 +111,20 @@ App.Interact.fPCImpreg = function(slave) {
 	if (!hasPenis) {
 		text.push(`你佩戴着一个带有微型泵的特殊穿戴式假阳具，它能确保任何精液都通过人造阳具排出。`);
 		if (V.PC.clit > 3) {
-			text.push(`所附带的假阳具是中空的，可以舒适地套在你的 ${clitDesc(V.PC, true)}, providing additional stimulation.`);
+			text.push(`所附带的假阳具是中空的，可以舒适地套在你的 ${clitDesc(V.PC, true)}，提供额外的刺激。`);
 		}
 	}
 
 	if (virgin) {
 		if (pregnancyFetish) {
 			if (isSexuallyPure(slave)) {
-				firstTime = `, knowing that ${his} 第一次总是特别的，对 ${him}`;
+				firstTime = `，知道 ${his} 第一次总是特别的，对 ${him}`;
 			}
 
-			text.push(`${He} cries with joy and presents ${his} virgin`);
+			text.push(`${He}喜极而泣，献上${his}处女之身`);
 
 			if (slave.mpreg) {
-				text.push(`asshole for fertilization.`);
+				text.push(`傻瓜，用于施肥。`);
 			} else if (['bushy', 'very bushy', 'bushy in the front and neat in the rear'].includes(slave.pubicHStyle)) {
 				text.push(`她的阴毛杂乱浓密，珍宝几乎难以看清，但已做好受精的准备。`);
 			} else if (slave.pubicHStyle === 'in a strip') {
@@ -137,26 +137,26 @@ App.Interact.fPCImpreg = function(slave) {
 				text.push(`pussy, ready for fertilization.`);
 			}
 
-			text.push(`你骑上去时毫不浪费时间做前戏 ${him} and get to work. As you claim ${his} pearl, ${his} breath hitches in ${his} 喉咙，但快感很快压过了疼痛。 ${He} 在你的骨盆反复拍打着时呻吟 ${him} over and over, anticipating what's to come. Just before you reach your peak, you hilt yourself within ${him}, signaling that it's time. ${He} sobs with happiness when ${he} finally feels your hot seed${fillHim}${firstTime}. ${He} 余下的一天里一直珍视着 ${his} ${bellyAdjective(slave)} stomach. This new connection with ${his} ${getWrittenTitle(slave)} <span class="devotion inc">increases ${his} devotion to you.</span> <span class="virginity loss">${His} ${hole} 已经被调教好了，而且很有可能 ${he}'s ${superfetation ? `got another bun in the oven` : `pregnant`}.</span>
+			text.push(`你骑上去时毫不浪费时间做前戏 ${him} 和开始工作。当你声称 ${his} 珍珠， ${his} 呼吸急促 ${his} 喉咙，但快感很快压过了疼痛。 ${He} 在你的骨盆反复拍打着时呻吟 ${him} over and over, anticipating what's to come. Just before you reach your peak, you hilt yourself within ${him}, 表示现在是时候了。 ${He} sobs with happiness when ${he}终于感受到你炽热的种子${fillHim}${firstTime}. ${He} 余下的一天里一直珍视着 ${his} ${bellyAdjective(slave)} 腹部。这种与 ${his} ${getWrittenTitle(slave)} <span class="devotion inc">增加了 ${his} 对你的忠诚度。</span> <span class="virginity loss">${His} ${hole} 已经被调教好了，而且很有可能 ${he}'s ${superfetation ? `got another bun in the oven` : `pregnant`}.</span>
 			`);
 
 			slave.devotion += 15;
 
 			loseVirginity();
 		} else if (accepting) {
-			text.push(`${He} 二话不说地接受了你的命令，并呈上 ${his} virgin ${hole} for fertilization. ${He} gasps in shock when ${he} feels your hot seed${fillHim}. ${He} spends the rest of the day struggling with roiling emotions. Since ${he} is already well broken${superfetation ? ` and pregnant` : ``}, this new connection with ${his} ${getWrittenTitle(slave)} <span class="devotion inc">increases ${his} devotion to you.</span> <span class="virginity loss">${His} ${hole} 已经被调教好了，而且很有可能 ${he}'s ${superfetation ? `got another bun in the oven` : `pregnant`}.</span>`);
+			text.push(`${He} 二话不说地接受了你的命令，并呈上 ${his} 处女 ${hole} 用于受精。 ${He} 惊讶地喘息着，当 ${he} 感受到你炽热的精液${fillHim}. ${He} 整天都在与翻腾的情绪作斗争。自从 ${he} 已经被彻底摧毁${superfetation ? ` and pregnant` : ``}, this new connection with ${his} ${getWrittenTitle(slave)} <span class="devotion inc">increases ${his} devotion to you.</span> <span class="virginity loss">${His} ${hole} 已经被调教好了，而且很有可能 ${he}'s ${superfetation ? `got another bun in the oven` : `pregnant`}.</span>`);
 
 			slave.devotion += 10;
 
 			loseVirginity();
 		} else if (hesitant) {
-			text.push(`${He} is clearly unhappy at losing ${his} pearl of great price to you; this probably isn't what ${he} imagined ${his} first real sex would be like. Worse, ${he} knows ${he}'s fertile and realizes ${superfetation ? `${his} 现有的怀孕并不会阻止你再添一个孩子 ${his} womb.` : `${he}'ll likely get pregnant.`} 然而，与 ${his} 的这份新联系 ${getWrittenTitle(slave)} <span class="devotion inc"> 增强了 ${his} 对你的奉献。</span> <span class="virginity loss">${His} ${hole} 已被驯服。</span>`);
+			text.push(`${He} is clearly unhappy at losing ${his} pearl of great price to you; this probably isn't what ${he} 所想象的 ${his} 第一次真正的性经历会是这样的。更糟的是， ${he} knows ${he} 肥沃并意识到 ${superfetation ? `${his} 现有的怀孕并不会阻止你再添一个孩子 ${his} womb.` : `${he}'ll likely get pregnant.`} 然而，与 ${his} 的这份新联系 ${getWrittenTitle(slave)} <span class="devotion inc"> 增强了 ${his} 对你的奉献。</span> <span class="virginity loss">${His} ${hole} 已被驯服。</span>`);
 
 			slave.devotion += 4;
 
 			loseVirginity();
 		} else if (resistant) {
-			text.push(`正如你所预料的，${he}拒绝给你${his}的童贞。而正如你所期望的，${he}无法抗拒你。${He}在你强行与${him}发生关系时哭泣，你的阴茎刺入${his}新鲜、紧致的洞口。之后，${he} ${hasAnyArms(slave) ? `clutches ${his} ${bellyAdjective(slave)} stomach` : `lies there`} 抽泣着，因知道${superfetation ? 而惊恐万分`${his} unborn ${slave.pregType === 1 ? `child is` : `children are`} now sharing quarters with ${his} rapist's child.` : `${he}'s probably carrying ${his} rapist's child.`} Being raped pregnant <span class="devotion dec">decreases ${his} devotion to you</span> and <span class="trust dec">fills ${him} with fear.</span> <span class="virginity loss">${His} ${hole} has been broken in.</span>`);
+			text.push(`正如你所预料的，${he}拒绝给你${his}的童贞。而正如你所期望的，${he}无法抗拒你。${He}在你强行与${him}发生关系时哭泣，你的阴茎刺入${his}新鲜、紧致的洞口。之后，${he} ${hasAnyArms(slave) ? `clutches ${his} ${bellyAdjective(slave)} stomach` : `lies there`} 抽泣着，因知道${superfetation ? 而惊恐万分`${his} unborn ${slave.pregType === 1 ? `child is` : `children are`} now sharing quarters with ${his} rapist's child.` : `${he}'s probably carrying ${his} rapist's child.`} Being raped pregnant <span class="devotion dec">decreases ${his} 对你的奉献</span>和<span class="trust dec">填满了 ${him} 与恐惧。</span> <span class="virginity loss">${His} ${hole}已被打破.</span>`);
 
 			slave.devotion -= 5;
 			slave.trust -= 5;
@@ -165,7 +165,7 @@ App.Interact.fPCImpreg = function(slave) {
 		}
 	} else {
 		if (pregnancyFetish) {
-			text.push(`${He} cries with joy and presents ${his} fertile`);
+			text.push(`${He}喜极而泣，献上${his}能生育的身体`);
 
 			if (slave.mpreg) {
 				text.push(`asshole for breeding.`);
@@ -185,23 +185,23 @@ App.Interact.fPCImpreg = function(slave) {
 
 			slave.devotion += 10;
 		} else if (isAmputee(slave)) {
-			text.push(`你有 ${his} 无四肢的躯干放在沙发一端，脸-${superfetation ? `up` : `down`}, with ${his} hips up in the air. This way, you get the greatest degree of penetration into ${his} fertile ${hole} you can manage. ${He} moans ${superfetation ? `openly` : `into the cushions`}, knowing that when ${he} feels the hot flow of semen${fillHim}, ${he} has probably ${superfetation ? `got another bun in the oven` : `gotten pregnant`}.`);
+			text.push(`你有 ${his} 无四肢的躯干放在沙发一端，脸-${superfetation ? `up` : `down`}, with ${his}臀部向上抬起。这样，你可以最大程度地深入到 ${his} fertile ${hole}你能够做到的。 ${He}呻吟${superfetation ? `openly` : `into the cushions`}, knowing that when ${he}感受到热腾腾的精液流动${fillHim}, ${he}可能已经${superfetation ? `got another bun in the oven` : `gotten pregnant`}.`);
 		} else if (tooBigBelly(slave)) {
 			if (V.PC.prostate > 1) {
-				fillHim = ` filling ${him} until ${his} 压力迫使它绕着你的茎身喷溅`;
+				fillHim = `充满${him} until ${his} 压力迫使它绕着你的茎身喷溅`;
 			} else if (V.PC.prostate > 0) {
-				fillHim = ` pouring into ${him} until ${he} is stuffed with your cum`;
+				fillHim = `涌入${him}，直到${he}被你的精液填满`;
 			} else if (V.PC.balls > 8) {
 				fillHim = ` pouring into ${him}`;
 			}
 
-			text.push(`自从 ${he} already has trouble moving with ${his} ${bellyAdjective(slave)} belly, you just tip ${him} onto it; this leaves ${his} fertile ${hole} exposed and vulnerable. ${He} moans${hasAnyArms(slave) ? ` as ${he} clutches the sides of ${his} stomach` : ``}, knowing that when ${he} feels the hot flow of semen${fillHim}, ${he} has probably gotten ${superfetation ? `another bun added to the oven` : `pregnant`}.`);
+			text.push(`自从 ${he}已经难以移动${his} ${bellyAdjective(slave)} 肚子，你只是轻推 ${him} onto it; this leaves ${his} fertile ${hole} 裸露且脆弱。 ${He} 呻吟${hasAnyArms(slave) ? ` as ${he} clutches the sides of ${his} stomach` : ``}, knowing that when ${he} feels the hot flow of semen${fillHim}, ${he} 可能已经 ${superfetation ? `another bun added to the oven` : `pregnant`}.`);
 		} else if (tooFatSlave(slave)) {
-			text.push(`You set ${him} down on the couch, face-down, with ${his} hips up in the air. This way, ${he}'被……的重量压在原地 ${his} 自己的身体，而你得以最大程度地深入 ${his} fertile ${hole}; after you push into ${his} 柔软的褶皱，当然足以够到它。 ${He} 对着靠垫呻吟，心里清楚当 ${he} feels the hot flow of semen${fillHim}, ${he} has probably ${superfetation ? `又怀上了一胎` : `gotten pregnant`}.`);
+			text.push(`你把 ${him} 放在沙发上，趴着， ${his} 臀部高高抬起。这样， ${he}'被……的重量压在原地 ${his} 自己的身体，而你得以最大程度地深入 ${his} fertile ${hole}; after you push into ${his} 柔软的褶皱，当然足以够到它。 ${He} 对着靠垫呻吟，心里清楚当 ${he} feels the hot flow of semen${fillHim}, ${he} has probably ${superfetation ? `又怀上了一胎` : `gotten pregnant`}.`);
 		} else if (tooBigBreasts(slave)) {
 			text.push(`You set ${him} down on the couch, face-down, with ${his} hips up in the air. This way, ${he}'被……的重量压在原地 ${his} 夸张得离谱的乳房，而你得以最大程度地深入 ${his} fertile ${hole}. ${He} 对着靠垫呻吟，心里清楚当 ${he} feels the hot flow of semen${fillHim}, ${he} has probably ${superfetation ? `got another bun in the oven` : `gotten pregnant`}.`);
 		} else if (tooBigButt(slave)) {
-			text.push(`You set ${him} down on the couch, face-down, with ${his} hips up in the air. This way, ${he}'s stuck under ${his} 夸张的屁股，你换来极其柔软的臀部可供撞击，而且你能获得最大程度的插入深度，进入 ${his} fertile ${hole}. ${He} 对着靠垫呻吟，心里清楚当 ${he} feels the hot flow of semen${fillHim}, ${he} has probably ${superfetation ? `又怀上了一胎` : `gotten pregnant`}.`);
+			text.push(`You set ${him} down on the couch, face-down, with ${his} hips up in the air. This way, ${he} 被卡在 ${his} 夸张的屁股，你换来极其柔软的臀部可供撞击，而且你能获得最大程度的插入深度，进入 ${his} fertile ${hole}. ${He} 对着靠垫呻吟，心里清楚当 ${he} feels the hot flow of semen${fillHim}, ${he} has probably ${superfetation ? `又怀上了一胎` : `gotten pregnant`}.`);
 		} else if (tooBigDick(slave)) {
 			text.push(`You set ${him} down on the couch, face-down, with ${his} hips up in the air. This way, ${he}'s 被……的重量固定在原处 ${his} 夸张的阴茎，而且你能获得最大程度的插入深度，进入 ${his} fertile ${hole}. ${He} 对着靠垫呻吟，心里清楚当 ${he} feels the hot flow of semen${fillHim}, ${he} has probably ${superfetation ? `got another bun in the oven` : `gotten pregnant`}.`);
 		} else if (tooBigBalls(slave)) {
@@ -210,16 +210,16 @@ App.Interact.fPCImpreg = function(slave) {
 			let fillsHim = '';
 
 			if (V.PC.prostate > 1) {
-				fillsHim = `fills ${him} until ${his} 腹部因你的精液而鼓起，晃动着`;
+				fillsHim = `填满 ${him} until ${his} 腹部因你的精液而鼓起，晃动着`;
 			} else if (V.PC.prostate > 0) {
-				fillsHim = `pours into ${him} until ${he} is stuffed with your cum`;
+				fillsHim = `涌入${him}，直到${he}被你的精液填满`;
 			} else if (V.PC.balls > 8) {
-				fillsHim = `pours into ${him}`;
+				fillsHim = `倒入 ${him}`;
 			} else {
-				fillsHim = `jets into ${his} welcoming depths`;
+				fillsHim = `喷射进 ${his}欢迎的深处`;
 			}
 
-			text.push(`${He} ${slave.belly >= 10000 ? `waddles` : `comes`} 顺从地俯下身，带着一丝顺从的微笑，并张开 ${himself} for you. ${slave.belly < 5000
+			text.push(`${He} ${slave.belly >= 10000 ? `waddles` : `comes`} 顺从地俯下身，带着一丝顺从的微笑，并张开 ${himself}为你。 ${slave.belly < 5000
 				? `你抓住 ${him} 在书桌旁的沙发上，以传教士体位。 ${He} hugs ${his} torso to you and ${his} breasts press against your chest; you can feel ${his} heart beating hard.`
 				: `你从背后将${him}按在桌面上。${He}稳住${himself}，而${he}感受到你的手在${his} ${bellyAdjective(slave)}的肚子上游走。当性爱达到高潮时，${his}的呼吸变得急促，${his}发出热情的呻吟。`}
 			当性爱达到高潮时，你的精液 ${fillsHim} as ${he} begs you to use ${his} 不配的身体来制造新的奴隶。`);
@@ -227,19 +227,19 @@ App.Interact.fPCImpreg = function(slave) {
 			let fillingHim = '';
 
 			if (V.PC.prostate > 1) {
-				fillingHim = `flowing into ${him} until ${his} 胃部因你的精液而胀起并晃动`;
+				fillingHim = `流入 ${him} until ${his} 胃部因你的精液而胀起并晃动`;
 			} else if (V.PC.prostate > 0) {
-				fillingHim = `pouring into ${him} until ${he} is stuffed with your cum`;
+				fillingHim = `涌入${him}，直到${he}被你的精液填满`;
 			} else if (V.PC.balls > 8) {
-				fillingHim = `pouring into ${him}`;
+				fillingHim = `倾入 ${him}`;
 			} else {
-				fillingHim = `jetting into ${him}`;
+				fillingHim = `喷入 ${him}`;
 			}
 
 			text.push(`${slave.belly < 5000
 				? `${He} 跳过微笑，迅速吻了你一下。你将 ${him} 带到沙发上去，坐在你书桌旁边，采用传教士姿势。${He} 将 ${his} 的躯干紧紧地抱在你身上，${his} 的乳房紧贴着你的 ${V.PC.boobs > 300 ? `own;` : `chest; `} 你能感觉到${his}的心跳得厉害。随着性爱达到高潮，${his}的吻变得急切而热烈。${He}紧紧依偎着你，`
 				: `${He} 高兴地摇摇晃晃地走过来，凑近给你一个快速的吻。你决定从背后将 ${him} 抱在你的书桌前。${He} 把 ${himself} 抵在家具上，${he} 感受到你的手在 ${his} ${bellyAdjective(slave)} 的腹部游走。你开始猛烈地进入 ${him}，当性爱达到高潮时，${his} 的呼吸变得急促，${his} 发出热情的呻吟。当你们各自达到高潮时，${he} 将 ${himself} 推回你身上，感受着`}
-			your semen ${fillingHim} as ${he} rides the downslope of ${his} orgasm. ${He} kisses you and promises to do ${his} best to use ${his} womb to make ${superfetation ? `another` : `a`} good slave for you.`);
+			your semen ${fillingHim} as ${he} rides the downslope of ${his} 快感。 ${He} kisses you and promises to do ${his} 最好使用 ${his} womb to make ${superfetation ? `another` : `a`} good slave for you.`);
 		} else if (hesitant) {
 			let full = '';
 
@@ -251,19 +251,19 @@ App.Interact.fPCImpreg = function(slave) {
 				full = ` to capacity`;
 			}
 
-			text.push(`${He} 顺从地躺在你办公桌旁的沙发上${hasAnyLegs(slave) ? ` 有 ${his} 条腿${hasBothLegs(slave) ? `s spread` : ` moved aside`}` : ``}. 你跪在地上，进入 ${him}${hasAnyLegs(slave) ? `, a hand on ${hasBothLegs(slave) ? `each of ${his} legs` : `${his} leg`} to give you purchase` : ``}. 抽插猛烈而迅速， ${he} gasps and whines. ${slave.belly > 100000 ? `你抬手逗弄${his}那因怀孕而紧绷隆起的腹部。` : `你伸手下去粗暴地揉捏${his}的乳房。`} ${He} begs you not to cum inside ${him}, knowing ${he}'受孕，但很快便分不清 ${his} fears as ${he} enjoys ${himself}. ${He} bites ${his} lip and moans as ${he} climaxes. You follow ${him} 随着你最后深深一顶、填满其中，她越过了高潮的边缘 ${his} squeezing fuckhole${full} with your cum; ${he} 倒吸一口凉气，露出担忧的神色，明白了你所做的事。`);
+			text.push(`${He} 顺从地躺在你办公桌旁的沙发上${hasAnyLegs(slave) ? ` 有 ${his} 条腿${hasBothLegs(slave) ? `s spread` : `移开了`}` : ``}. 你跪在地上，进入 ${him}${hasAnyLegs(slave) ? `, a hand on ${hasBothLegs(slave) ? `每个 ${his} 腿` : `${his} leg`} to give you purchase` : ``}. 抽插猛烈而迅速， ${he} 气喘吁吁并抱怨。 ${slave.belly > 100000 ? `你抬手逗弄${his}那因怀孕而紧绷隆起的腹部。` : `你伸手下去粗暴地揉捏${his}的乳房。`} ${He}恳求你不要在里面射精${him}, 知道 ${he}'受孕，但很快便分不清 ${his}害怕如 ${he} enjoys ${himself}. ${He}咬${his}嘴唇和呻吟如 ${he}高潮了。你跟随 ${him} 随着你最后深深一顶、填满其中，她越过了高潮的边缘 ${his}挤压着肛门${full} with your cum; ${he} 倒吸一口凉气，露出担忧的神色，明白了你所做的事。`);
 		} else if (resistant) {
 			if (V.PC.prostate > 1) {
 				fillHim = `filling ${him} until ${his} 腹部因你的精液而鼓起，晃动着`;
 			} else if (V.PC.prostate > 0) {
-				fillHim = `pouring into ${him} until ${he} is stuffed with your cum`;
+				fillHim = `涌入${him}，直到${he}被你的精液填满`;
 			} else if (V.PC.balls > 8) {
 				fillHim = `pouring into ${him}`;
 			} else {
 				fillHim = `blow your load`;
 			}
 
-			text.push(`${He} tries to refuse, so you bend the disobedient slave over your desk and take ${him} hard from behind. ${His} breasts slide back and forth across the desk. You give ${his} 在你猛烈抽插时，朝臀部来上几记漂亮的狠拍 ${him}. ${He} 咕哝着、呻吟着，但知道不该试图逃跑。 ${He} begs you not to cum inside ${him}, knowing ${he}'s fertile, and sobs when ${he} feels you ${fillHim} despite ${his} pleas.`);
+			text.push(`${He}试图拒绝，于是你把不听话的奴隶弯到你的桌子上，并从后面插入 ${him}从后面猛烈插入。${His}乳房在桌面上来回滑动。你给了 ${his} 在你猛烈抽插时，朝臀部来上几记漂亮的狠拍 ${him}. ${He} 咕哝着、呻吟着，但知道不该试图逃跑。 ${He} begs you not to cum inside ${him}, knowing ${he}'的生育能力，并在 ${he}感受到你 ${fillHim}时尽管 ${his}的恳求。`);
 		}
 	}
 
@@ -286,7 +286,7 @@ App.Interact.fPCImpreg = function(slave) {
 			text.push(`你整周都重复这一仪式，确保 ${slave.slaveName}`);
 
 			if (superfetation) {
-				text.push(`has <span class="pregnant">added your child</span> to ${his} pregnancy.`);
+				text.push(`已<span class="pregnant">将你的孩子</span>加到了${his}的孕期里。`);
 			} else {
 				text.push(`is <span class="pregnant">carrying your child.</span>`);
 			}
@@ -294,26 +294,26 @@ App.Interact.fPCImpreg = function(slave) {
 	} else if (V.pregnancyKnown === 0 && !success) {
 		text.push(`尽管整周都重复这一仪式, ${slave.slaveName} <span class="red">未能怀上你的孩子。</span>`);
 	} else {
-		text.push(`You repeat this ritual throughout the week, expecting to`);
+		text.push(`你整周都在重复这个仪式，期待着`);
 
 		if (superfetation) {
-			text.push(`add your child to ${slave.slaveName}'s 怀孕。`);
+			text.push(`将你的孩子添加到 ${slave.slaveName}'s 怀孕。`);
 		} else {
-			text.push(`impregnate ${slave.slaveName} with your child.`);
+			text.push(`受孕${slave.slaveName}与你的孩子。`);
 		}
 	}
 
 	if (FutureSocieties.isActive('FSRestart') && (!slave.breedingMark || V.propOutcome === 0) && V.eugenicsFullControl !== 1) {
-		text.push(`Rumors spread about ${slave.pregKnown === 1 && success ? `you` : `your attempts at`} fucking your slaves pregnant; the Societal Elite are <span class="reputation dec">very displeased</span> by these rumors.`);
+		text.push(`关于...的谣言传播开来 ${slave.pregKnown === 1 && success ? `you` : `your attempts at`} fucking your slaves pregnant; the Societal Elite are <span class="reputation dec">very displeased</span> by these rumors.`);
 		V.failedElite += 5;
 	}
 
 	if (FutureSocieties.isActive('FSGenderRadicalist') && slave.mpreg) {
-		text.push(`社会 <span class="reputation inc">approves</span> of ${slave.pregKnown === 1 && success ? `you` : `your attempts at`} fucking your slaves' asses pregnant; 这推进了这样一种理想：奴隶所需的一切不过是 ${his} 后面。`);
+		text.push(`社会 <span class="reputation inc">批准</span> ${slave.pregKnown === 1 && success ? `you` : `your attempts at`} fucking your slaves' asses pregnant; 这推进了这样一种理想：奴隶所需的一切不过是 ${his} 后面。`);
 		FutureSocieties.Change("FSGenderRadicalist", 1);
 	} else if (FutureSocieties.isActive('FSGenderFundamentalist')) {
 		if (slave.mpreg) {
-			text.push(`社会 <span class="reputation dec">is disgusted</span> 通过这种堕落的繁殖方式。`);
+			text.push(`社会 <span class="reputation dec">感到厌恶</span> 通过这种堕落的繁殖方式。`);
 			FutureSocieties.Change("FSGenderFundamentalist", -1);
 		} else {
 			text.push(`社会 <span class="reputation inc">approves</span> of ${slave.pregKnown === 1 && success ? `you` : `your attempts at`} putting a new slave in ${him}; 这宣扬了所有奴隶都应为她们的主人孕育后代的观念。`);

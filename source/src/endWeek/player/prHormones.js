@@ -869,15 +869,15 @@ App.EndWeek.Player.hormones = function(PC, selfManufactured, hormonePower) {
 		}
 
 		if (effects.length > 0) {
-			r.push(`Hormonal effects cause your`);
+			r.push(`荷尔蒙影响导致你`);
 			r.push(effectsListToText(effects));
 			r.push(`${r.pop()}.</span>`);
 		}
 		if (faceShape !== 0) {
 			if (effects.length > 0) {
-				r.push(`More importantly, they cause`);
+				r.push(`更重要的是，它们导致`);
 			} else {
-				r.push(`Hormonal effects cause`);
+				r.push(`荷尔蒙影响导致`);
 			}
 			if (PC.faceShape === FaceShape.MASC && faceShape === FaceShape.ANDRO) {
 				r.push(`<span class="change positive">你的面容柔化成一种`);

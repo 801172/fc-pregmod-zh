@@ -1,0 +1,5387 @@
+{
+"summarystats": {
+"n": 192,
+"samples": [
+"⟦0⟧可能非常聪明${V.summaryStats ? ",
+"⟦0⟧可能非常缓慢${V.summaryStats ? ",
+"⟦0⟧濒临死亡${V.summaryStats ? "
+]
+},
+"slave": {
+"n": 189,
+"samples": [
+"N）时的默认值。长话短说，  * \t\t如果你需要 slave.value >= a，使用 slave.valu",
+"果你需要 slave.value >= a，使用 slave.value = Math.max(+slave.",
+" slave.value = Math.max(+slave.value, a) || default;  *"
+]
+},
+"oversized": {
+"n": 60,
+"samples": [
+"⟦0⟧穿着一件 oversized 毛衣，因为那是唯一能勉强遮住⟦1⟧ ⟦2⟧的上衣",
+"⟦0⟧的巨大乳房将⟦1⟧的 oversized 毛衣推开，远离⟦2⟧深不可测、极度肿胀、充满⟦3",
+"⟦0⟧的巨大胸部使⟦1⟧的 oversized 毛衣远离⟦2⟧那难以理解的、极度膨胀的、充满植入"
+]
+},
+"child": {
+"n": 51,
+"samples": [
+"合，使⟦1⟧处于极度性压抑的状态；⟦2⟧'s${(child.fetish === \"buttslut\" ||",
+"fetish === \"buttslut\" || child.sexualFlaw !== \"hates an",
+"law !== \"hates anal\") && child.counter.anal > 9 ? "
+]
+},
+"eventslave": {
+"n": 46,
+"samples": [
+"\" ⟦1⟧显然得到了${canPenetrate(eventSlave) ? ",
+"钩子，片刻之后 ⟦0⟧ 就被狗 fuck 了 ${eventSlave.counter.bestiality === 0",
+"⟧ 因恐惧而睁大双眼。 ⟦2⟧ ${canSee(eventSlave) ? `可以"
+]
+},
+"fucking": {
+"n": 43,
+"samples": [
+"后，你躺下并给你的奴隶下达指令：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你用双手将那个",
+"后，你躺下并给你的奴隶下达指令：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你用双手将那个",
+"后，你躺下并给你的奴隶下达指示：\"用注射器狠狠地 fucking 我，直到我射精。当我射精时，我希望你把活塞推进去"
+]
+},
+"strapon": {
+"n": 39,
+"samples": [
+"在四处散落的长椅上，随心所欲地用他们的阴茎或个人 strapon 对他们进行强奸或肛交。在角落里，一些士兵情侣大声",
+"，另一只⟦0⟧的族群滑入⟦1⟧的产道，压迫着你的 strapon 并将其固定住。你试图扭动它，但它就是无法移动。你",
+"婴儿通过 ⟦1⟧ 的产道移动时施加的压力压在你的 strapon 上并将其固定住。你试图扭动它以松开，但它就是不动"
+]
+},
+"none": {
+"n": 37,
+"samples": [
+"ve.appendagesEffect === \"none\" ? ",
+"ve.appendagesEffect === \"none\" ? ",
+"ve.appendagesEffect === \"none\" ? "
+]
+},
+"hasbotharms": {
+"n": 25,
+"samples": [
+"中扭动，⟦0⟧珍惜着⟦1⟧ ⟦2⟧上的灼伤，用${hasBothArms(eventSlave) ? \"双手\" : ",
+"当你接近高潮时，你将⟦0⟧ ${hasBothArms(slave) ? ",
+"⟦0⟧匆忙地从⟦1⟧脖子上摘下精美的珠宝，${hasBothArms(slave) ? "
+]
+},
+"hasbothlegs": {
+"n": 21,
+"samples": [
+"⟦2⟧ 性感晚礼服中溢出，随时可能随着每一次 ${hasBothLegs(slave) ? ",
+"屁股滑上舞台，然后戏剧性地抬起⟦2⟧修长的 ${(hasBothLegs(slave)) ? ",
+"把⟦0⟧锁在办公桌上，并强迫⟦1⟧去⟦2⟧ ${(hasBothLegs(slave)) ? "
+]
+},
+"slavename": {
+"n": 19,
+"samples": [
+"Loner */ \t\tID: 800024, \t\tslaveName: ",
+"onder */ \t\tID: 900053, \t\tslaveName: ",
+"oneyM */ \t\tID: 900027, \t\tslaveName: "
+]
+},
+"appendageseffect": {
+"n": 16,
+"samples": [
+"⟧ 有一对又大又宽的⟦1⟧蝴蝶翅膀${slave.appendagesEffect === \"none\" ? ",
+"0⟧ 有一对又大又柔软的⟦1⟧蛾翅${slave.appendagesEffect === \"none\" ? ",
+"对小巧玲珑、半透明的⟦1⟧仙子翅膀${slave.appendagesEffect === \"none\" ? "
+]
+},
+"showdickcms": {
+"n": 16,
+"samples": [
+"而且⟦0⟧有一对肥大、明显不自然的睾丸${V.showDickCMs ? ",
+"而⟦0⟧有一对大睾丸${V.showDickCMs ? ",
+"而⟦0⟧有一对巨大的睾丸${V.showDickCMs ? "
+]
+},
+"fuck": {
+"n": 15,
+"samples": [
+"狗咬了钩子，片刻之后 ⟦0⟧ 就被狗 fuck 了 ${eventSlave.counter.b",
+"，看着 ⟦1⟧ 你戴上 strapon 并移动去 fuck ⟦2⟧ 的处女洞。",
+"al ⟦1⟧，你什么也没带，就粗暴地强奸了⟦2⟧，fuck ⟦3⟧"
+]
+},
+"diffusion": {
+"n": 14,
+"samples": [
+"BreezeIndigo 的 Pony Diffusion 需要在 ComfyUI 中安装一些额外扩展。可以",
+"为 Stable Diffusion 添加 Anima 基础模型、Anima Turb",
+"，例如 MajicMIX 或 Life Like Diffusion。"
+]
+},
+"fertknown": {
+"n": 14,
+"samples": [
+"⟧被留在那里，闷闷不乐地看着你与⟦1⟧发生关系${fertKnown(slave) ? ",
+"sFertile(agent, true) && fertKnown(agent) ? ",
+"1⟧，让客人清楚地看到你正在fuck ⟦2⟧ ${fertKnown(slave) ? "
+]
+},
+"value": {
+"n": 12,
+"samples": [
+"值。长话短说，  * \t\t如果你需要 slave.value >= a，使用 slave.value = Ma",
+"lave.value >= a，使用 slave.value = Math.max(+slave.value,",
+".value = Math.max(+slave.value, a) || default;  * \t\t如果你"
+]
+},
+"arcology": {
+"n": 12,
+"samples": [
+"也会亏本。另一方面，光是让他们留在那里，可能就对 arcology 的繁荣有好处。",
+"⟧的 fuck-holes 会受到 \"同情\" 的 arcology 公民的 \"特别关注\"。",
+"isActive('FSBodyPurist', arcology) ? "
+]
+},
+"stable": {
+"n": 12,
+"samples": [
+"为 Stable Diffusion 添加 Anima 基础模型、",
+"为 Stable Diffusion WebUI Forge - ",
+"从 Stable Diffusion 获取检查点基础模型失败 - "
+]
+},
+"cansee": {
+"n": 12,
+"samples": [
+" ⟦0⟧ ⟦1⟧ 因恐惧而睁大双眼。 ⟦2⟧ ${canSee(eventSlave) ? `可以",
+"missionary anal loving${(canSee(S.Concubine)) ? ",
+"⟦0⟧的仆役随从中迅速将米莉的话转达给⟦1⟧，${canSee(slave) ? "
+]
+},
+"vagina": {
+"n": 12,
+"samples": [
+"0⟧ fucking 的性风暴中骑了出来${PC.vagina !== -1 ? ",
+"不是一种罪'纹在了⟦0⟧的左臀上；${child.vagina > -1 ? ",
+"1⟧ 身上，经历几次喷射的高潮。 ${slave.vagina > -1 ? "
+]
+},
+"dildo": {
+"n": 11,
+"samples": [
+"激感到满意后，你最后一次用力深入插入，只为了确保 dildo 坚定地留在 ⟦3⟧ 的肛门中。你耸耸肩，这不关你",
+"将 ⟦0⟧ 的 dildo 插入奴隶的处女肛门。这个混蛋必须 fucking",
+"⟦2⟧ 知道处女的阴道比处女的肛门更有价值。这个 dildo 大小适中，润滑良好，但可怜的奴隶仍然因肛门疼痛而"
+]
+},
+"param": {
+"n": 11,
+"samples": [
+"不会对场景产生任何机制性影响。  * @param {FC.HumanState} context ",
+".HumanState} context  * @param {FC.HumanState} actor  *",
+"FC.HumanState} actor  * @param {boolean} [asLink] 当为tru"
+]
+},
+"clothes": {
+"n": 11,
+"samples": [
+"⟦0⟧ 迅速 ${App.Data.clothes.get(eventSlave.clothes).",
+"a.clothes.get(eventSlave.clothes).exposure <= 3 ? ",
+"你必须强行迫使⟦0⟧ ${App.Data.clothes.get(slave.clothes).expos"
+]
+},
+"math": {
+"n": 10,
+"samples": [
+"ll 要么使用 Math.max、Math.min、Math.clamp，",
+"ll 要么使用 Math.max、Math.min、Math.clamp，要么都不使用。  ",
+"l 要么使用 Math.max、Math.min、Math.clamp，要么都不使用。  * \t最后，你需要"
+]
+},
+"arcologies": {
+"n": 10,
+"samples": [
+"一起放松，还有种类丰富的油腻食物配着酒水。${V.arcologies[0].FSHedonisticDecadence",
+"清洁难以触及的部位和褶皱之间的全方位淋浴。${V.arcologies[0].FSHedonisticDecadence",
+"，这套装束还包括一件镶金边的白色皮革束腰${(V.arcologies[0].FSRepopulationFocusLa"
+]
+},
+"dick": {
+"n": 10,
+"samples": [
+"的关心，只剩下被操的欲望。当你完成并抽出${PC.dick === 0 ? ",
+"⟦2⟧的阴茎是一个柔软而敏感的巨石${child.dick * 6 > child.height ? ",
+"⟧的整个阴茎放进⟦2⟧的嘴里时，但${slave.dick \t\t\t\t\t\t\t\t? canAchieveErec"
+]
+},
+"decorations": {
+"n": 10,
+"samples": [
+"在 decorations() 中发现未知的 V.arcadeDecorat",
+"在 decorations() 中发现未知的 V.brothelDecora",
+"在 decorations() 中发现未知的 V.clinicDecorat"
+]
+},
+"events": {
+"n": 9,
+"samples": [
+"们乱伦的人——也就是你。 \t\t]); \t\tApp.Events.addParagraph(node, [ \t\t\t",
+"个链控制器会跟踪它们何时应该执行。 */ App.Events.TimeGatedPlotEvent = cla",
+"tedPlotEvent extends App.Events.BaseEvent { \tconstructor"
+]
+},
+"data": {
+"n": 9,
+"samples": [
+": App.Data.misc.antebellumSlaveSurn",
+"化看来是相同的）男性姓氏关联起来。 */ App.Data.misc.maleSurnamePoolSele",
+"⟦0⟧ 迅速 ${App.Data.clothes.get(eventSlave.c"
+]
+},
+"subslave": {
+"n": 9,
+"samples": [
+"然已经忙了一整天，很累了，但⟦1⟧正表现得很乖${subSlave.relationship > 4 ? ",
+"1⟧臀下垫了几个枕头，让臀部倾斜，好让⟦2⟧ ${subSlave.relationship > 4 ? ",
+"孕期已到后期，⟦1⟧ 每天醒来都带着 ⟦2⟧ ${subSlave.boobShape === \"normal\" ?"
+]
+},
+"derangedloner": {
+"n": 9,
+"samples": [
+"生成女性名字。添加了职业以匹配出身。添加了口音。-DerangedLoner */ \t\tID: 800024, \t\tslave",
+"，然后添加了男性名字以防止可能随机生成女性名字。-DerangedLoner */ \t\tID: 800016, \t\tslave",
+"，然后添加了男性名字以防止可能随机生成女性名字。-DerangedLoner */ \t\tID: 800020, \t\tslave"
+]
+},
+"boneym": {
+"n": 9,
+"samples": [
+"拼写错误，提高了妓女和娱乐技能，改变了眼睛颜色 -BoneyM*/ \t\t/* 添加了职业以匹配出身。添加了口音。",
+"征。改变了眼睛颜色，添加了性欲旺盛，添加了起源。-BoneyM */ \t\tID: 900027, \t\tslave",
+"tchy 以符合 ⟦0⟧ 精明的马索希斯特个性。-BoneyM*/ \t\t/* 增加了 "
+]
+},
+"name": {
+"n": 9,
+"samples": [
+" : animal.name} 开始越来越快地顶动，导致 ⟦0⟧ 不断发出呻吟",
+"要注入的艺术家标签，例如 ⟦0⟧artist_name⟦1⟧ 或 ⟦2⟧(asanagi:1.1)⟦3⟧",
+"下一道菜是 ${name === \"Baby Veal Ragout\" ?"
+]
+},
+"pregknown": {
+"n": 9,
+"samples": [
+"系列 ⟦1⟧ 被划掉的婴儿形纹身${(slave.pregKnown === 1) ? ",
+"床，蜷缩成胎儿姿势${(hostageActor.pregKnown === 1) ? ",
+"为 fertKnown 和 pregKnown 添加控制器，并添加展示政策"
+]
+},
+"seecircumcision": {
+"n": 9,
+"samples": [
+"⟦0⟧有着令人心智崩溃的${V.seeCircumcision ? ",
+"⟦0⟧有着真正气势逼人的${V.seeCircumcision ? ",
+"⟦0⟧有着令人敬畏的${V.seeCircumcision ? "
+]
+},
+"string": {
+"n": 8,
+"samples": [
+"N 市场助手的代词。  * @property {string} attire 记录玩家在某些分支中选择的服装类",
+" s 要格式化的数字。  * @returns {string} 返回带或不带逗号分隔符的数字，取决于用户",
+"皮肤取决于其是否患有白化病  * @param {string} race 孩子"
+]
+},
+"counter": {
+"n": 8,
+"samples": [
+"= \"hates anal\") && child.counter.anal > 9 ? ",
+"= \"hates anal\") && child.counter.anal > 9 ? ",
+"母亲，⟦1⟧ 还是很高兴能成为母亲${(body.counter.birthsTotal > 0) ? "
+]
+},
+"fuckpit": {
+"n": 8,
+"samples": [
+"⟦2⟧变得更加残忍，⟦3⟧，因为fuckpit里有这么多妓女，只要⟦1⟧打她们一下，她们就会为⟦",
+"⟦2⟧在被fuckpit里众多强势的奴隶按住⟦0⟧并使用⟦1⟧取乐后，变得",
+"⟦1⟧在fuckpit里花了很多时间，从⟦0⟧的其他fucktoys的乳"
+]
+},
+"true": {
+"n": 8,
+"samples": [
+"ram {boolean} [asLink] 当为true时，不使用奴隶",
+"样影响游戏。 \ttags: {}, \tloop: true, \t// @ts-ignore \tdisable",
+"gnore \tdisableSelection: true, \tintro: `正在直播的⟦0⟧"
+]
+},
+"body": {
+"n": 8,
+"samples": [
+"验过被变成母亲，⟦1⟧ 还是很高兴能成为母亲${(body.counter.birthsTotal > 0)",
+"对这一事态变化${(canGetPregnant(body, true, true)) ? ",
+"手指，手臂⟦0⟧${(canSee(body)) ? "
+]
+},
+"showsecexp": {
+"n": 8,
+"samples": [
+"为前仆人，你会发现 ⟦0⟧ 难以维持声望${(V.showSecExp === 1) ? ",
+"前妓女，你会发现要 ⟦0⟧ 很难维持声誉${(V.showSecExp === 1) ? ",
+"你在商业追求上会更⟦0⟧有成效。⟦1⟧${(V.showSecExp === 1) ? "
+]
+},
+"hasanyarms": {
+"n": 8,
+"samples": [
+"若狂地用 ⟦1⟧ 舌头舔过 ⟦2⟧ 湿润的嘴唇${hasAnyArms(slave) ? ",
+"须爬到 ⟦1⟧ ⟦2⟧ 的肚子上，才能把所有 ${hasAnyArms(eventSlave) ? \"four\" : ",
+"放，⟦0⟧ 的呻吟声变得更加响亮，音调也更高${(hasAnyArms(slave)) ? "
+]
+},
+"preg": {
+"n": 7,
+"samples": [
+"起了你的注意；⟦2⟧⟦1⟧怀孕了${(slave.preg > slave.pregData.normalB",
+"起了你的注意；⟦2⟧⟦1⟧怀孕了${(slave.preg > slave.pregData.normalB",
+"起你的注意；⟦2⟧⟦1⟧ 怀孕了${(slave.preg > slave.pregData.normalB"
+]
+},
+"incubator": {
+"n": 7,
+"samples": [
+"定到你的远程手术台上以同意手术。契约仆从${(V.incubator.capacity > 0 || V.nurser",
+"宫数组  * @param {boolean} [incubator=false] 若该孩子注定要进入培育器则为 tr",
+"在进一步推进设施改造工作之前，必须将 V.incubator.upgrade 移至 V.incubator.u"
+]
+},
+"relationshiptarget": {
+"n": 7,
+"samples": [
+"\t * * 0: 没有关系 \t\t * * 1: 与relationshipTarget是朋友 \t\t * * 2: 与relationsh",
+"shipTarget是朋友 \t\t * * 2: 与relationshipTarget是挚友 \t\t * * 3: 与relationsh",
+"shipTarget是挚友 \t\t * * 3: 与relationshipTarget有好处的友谊 \t\t * * 4: 与relatio"
+]
+},
+"canachieveerection": {
+"n": 7,
+"samples": [
+"，但${slave.dick \t\t\t\t\t\t\t\t? canAchieveErection(slave) \t\t\t\t\t\t\t\t\t? ",
+"，但${slave.dick \t\t\t\t\t\t\t\t? canAchieveErection(slave) \t\t\t\t\t\t\t\t\t? ",
+"，但${slave.dick \t\t\t\t\t\t\t\t? canAchieveErection(slave) \t\t\t\t\t\t\t\t\t? "
+]
+},
+"releaseid": {
+"n": 7,
+"samples": [
+"V.releaseID (⟦0⟧) !== App.Version.re",
+"s releaseID].js`.  * 旧版补丁的 releaseID",
+"releaseID].js`.  * 旧版补丁的 releaseID 应为存档"
+]
+},
+"normal": {
+"n": 7,
+"samples": [
+"{subSlave.boobShape === \"normal\" ? ",
+"{subSlave.boobShape === \"normal\" ? ",
+"PC.boobsImplantType === \"normal\" ? \"乳房\" : "
+]
+},
+"vector": {
+"n": 7,
+"samples": [
+"s vector art    | \t * | *2*    \t ",
+"Art_Vector_Revamp_躯干_服装_舞会礼服_⟦0⟧",
+"Art_Vector_Revamp_躯干_服装_绑带_⟦0⟧"
+]
+},
+"heffect": {
+"n": 7,
+"samples": [
+"你穿着⟦0⟧${PC.hEffect === \"none\" ? ",
+"⟦0⟧的头发是⟦1⟧${slave.hEffect === \"none\" ? ",
+"⟦0⟧假发是⟦1⟧${slave.hEffect === \"none\" ? "
+]
+},
+"fetish": {
+"n": 6,
+"samples": [
+"处于极度性压抑的状态；⟦2⟧'s${(child.fetish === \"buttslut\" || child.",
+"相结合，使⟦1⟧性压抑；⟦2⟧的${(child.fetish === \"buttslut\" || child.",
+"ate} slave  * @param {FC.Fetish} [fetish] 如果未指定，则使用奴隶的"
+]
+},
+"anal": {
+"n": 6,
+"samples": [
+"ld.sexualFlaw !== \"hates anal\") && child.counter.anal ",
+" anal\") && child.counter.anal > 9 ? ",
+"ld.sexualFlaw !== \"hates anal\") && child.counter.anal "
+]
+},
+"vaginal": {
+"n": 6,
+"samples": [
+"把你压得动都动不了，直到你分不清是乳房还是你的${vaginal ? ",
+"大的 ⟦1⟧ 阴茎 ${act === Acts.VAGINAL ? ",
+"Approves && act === Acts.VAGINAL ?"
+]
+},
+"pregtype": {
+"n": 6,
+"samples": [
+"子的选择，到将其引入⟦1⟧等待 ${(slave.pregType > 1) ? ",
+"更不用说还为⟦2⟧孩子担惊受怕${fighter.pregType > 1 ? ",
+"你的预产期临近了，但你的 ${PC.pregType > 1 ? "
+]
+},
+"sodomize": {
+"n": 6,
+"samples": [
+"穷人 ⟦0⟧ 肿胀的肚子在你 sodomize ⟦2⟧ 时给 ⟦1⟧ 带来一些不适，尽管那粗暴的",
+"ldo 推入 ⟦1⟧ 的 butt 并开始猛烈地 sodomize ⟦2⟧ 时哭泣。",
+"可怜的 ⟦0⟧ 被填充的腹部植入物在你 sodomize ⟦2⟧ 时造成 ⟦1⟧ 一些不适。"
+]
+},
+"animal": {
+"n": 6,
+"samples": [
+" : animal.name} 开始越来越快地顶动，导致 ⟦0⟧ 不",
+"雄性${animal.name ? 有多大",
+"有多致命 ${animal.name ? "
+]
+},
+"fuckdoll": {
+"n": 6,
+"samples": [
+"让 fuckdoll 站直。如果你使用 OpenPose 的话，这个功",
+"Fuckdoll 无法在 ⟦1⟧ ⟦0⟧。",
+"另一个奴隶将清理 Fuckdoll。"
+]
+},
+"cantalk": {
+"n": 6,
+"samples": [
+"的痴迷，因此 ⟦1⟧ 很可能会冷静下来并停止 ${canTalk(eventSlave) ? \"大喊大叫\" : ",
+"柔地将 ⟦0⟧ 放回地面时，⟦1⟧ 拥抱你并 ${canTalk(eventSlave) ? ",
+"你已决定暂时饶 ⟦0⟧ 一命。⟦2⟧ 点点头，${canTalk(slave) ? "
+]
+},
+"commithash": {
+"n": 6,
+"samples": [
+"存档创建时所用版本：⟦0⟧，发行版：⟦1⟧${(\"commitHash\" in V && V.commitHash !=",
+"{(\"commitHash\" in V && V.commitHash !== \"\") ? ",
+"：⟦0⟧，构建：⟦1⟧${App.Version.commitHash ? "
+]
+},
+"boobshape": {
+"n": 6,
+"samples": [
+"⟧ 每天醒来都带着 ⟦2⟧ ${subSlave.boobShape === \"normal\" ? ",
+"⟦1⟧ 每天醒来时 ⟦2⟧ ${subSlave.boobShape === \"normal\" ? ",
+"⟦0⟧ 沉重的${eventSlave.boobShape === \"normal\" ? "
+]
+},
+"taileffect": {
+"n": 6,
+"samples": [
+"⟦0⟧ 有一条⟦1⟧的尾巴${slave.tailEffect === \"none\" ? ",
+"⟦0⟧ 有一条长长的、尖端为黑色的${slave.tailEffect === \"none\" ? ",
+"⟦0⟧ 有一条长长的、尖端为白色的${slave.tailEffect === \"none\" ? "
+]
+},
+"default": {
+"n": 5,
+"samples": [
+".max(+slave.value, a) || default;  * \t\t如果你需要 slave.value ",
+".min(+slave.value, a) || default;  * \t\t如果你需要 a <= slave.v",
+"p(+slave.value, a, b) || default;  * \t\t如果 slave.value 可以是"
+]
+},
+"utils": {
+"n": 5,
+"samples": [
+"的助手。  * @property {App.Utils.Pronouns} marketPN 市场助手的",
+" 处理简单/扁平对象时。  * @see App.Utils.objectExistsAndHasKeys  ",
+"心，以至于⟦0⟧对获得高潮没什么兴趣${(App.Utils.releaseRestricted(slave)"
+]
+},
+"hasanylegs": {
+"n": 5,
+"samples": [
+"觉。⟦1⟧慢慢将⟦2⟧的身体越来越近地靠向你${!hasAnyLegs(slave) ? ",
+"当你轻轻将⟦0⟧的身体按向你的胸口${!hasAnyLegs(slave) ? ",
+"你跪在地上，进入⟦0⟧${hasAnyLegs(slave) ? "
+]
+},
+"lora": {
+"n": 5,
+"samples": [
+"Anima 基础模型的可选 turbo LoRA。使用时，将 CFG Scale 设为 1，Sam",
+" Model 标签页中的“Anima Turbo LoRA”选项切换。",
+"加 Anima 基础模型、Anima Turbo LoRA 开关、AI 自定义画师选项，以及 Shift（蒸"
+]
+},
+"humanstate": {
+"n": 5,
+"samples": [
+"产生任何机制性影响。  * @param {FC.HumanState} context  * @param {FC.H",
+"e} context  * @param {FC.HumanState} actor  * @param {boolea",
+"key 必须是 FC.HumanState 对象或有效的 HumanState.ID！得到："
+]
+},
+"version": {
+"n": 5,
+"samples": [
+"已存在针对版本⟦0⟧的补丁，但App.Version.release === ⟦1⟧。你是否忘记在's",
+".releaseID (⟦0⟧) !== App.Version.release (⟦1⟧)。必须在调用 'App",
+"模组版本：⟦0⟧，构建：⟦1⟧${App.Version.commitHash ? "
+]
+},
+"cole": {
+"n": 5,
+"samples": [
+"她刚从创新的 École des Enculées 的一所倒闭分校毕业，就",
+"École des Enculées，或称健身房学院，将达到",
+"“这就是我喜欢L'École的地方，”她的邻居插话道。${(V.languag"
+]
+},
+"minimumslaveage": {
+"n": 5,
+"samples": [
+"练${(thing2.actualAge > V.minimumSlaveAge) ? ",
+"lées，或称健身房学院，将达到或接近 ${(V.minimumSlaveAge > 10 ? \", ",
+"${(slave.actualAge === V.minimumSlaveAge) ? `既然它没"
+]
+},
+"mpreg": {
+"n": 5,
+"samples": [
+"${slave.ovaries || slave.mpreg ? ",
+"entiallyFertile && slave.mpreg === 0 ? ",
+"服用 ⟦0⟧ ⟦1⟧${slave.mpreg === 1 ? "
+]
+},
+"cover": {
+"n": 5,
+"samples": [
+"top can never completely cover ⟦0⟧ 胸部，随着 ⟦1⟧ 的移动，会露出不同程",
+" modestly cover ⟦0⟧的乳房，尽管这些布料难以完全遮住它们。",
+"comes down far enough to cover ⟦0⟧ 胯部."
+]
+},
+"exposure": {
+"n": 5,
+"samples": [
+".get(eventSlave.clothes).exposure <= 3 ? ",
+"othes.get(slave.clothes).exposure <= 3 ? ",
+"othes.get(slave.clothes).exposure <= 3 ? "
+]
+},
+"entity": {
+"n": 5,
+"samples": [
+"上周的广告使利润增加了⟦0⟧${App.Entity.facilities.brothel.hoste",
+".genePool 从数组改为对象；添加 App.Entity.GenePoolRecord",
+"。  * 参见 App.Entity.Fetus  * "
+]
+},
+"pregmod": {
+"n": 5,
+"samples": [
+"在⟦0⟧处似乎没有 FC_pregmod.html 文件",
+"监视器会将其输出保存到\"bin/FC_pregmod.watcher.html\"",
+"将当前 pregmod 版本号添加到输出文件名中"
+]
+},
+"modestly": {
+"n": 5,
+"samples": [
+" modestly cover ⟦0⟧的乳房，尽管这些布料难以完全遮",
+" modestly covers ⟦0⟧的乳房，尽管这些布料难以完全",
+" modestly covers ⟦0⟧的 breasts，尽管无法"
+]
+},
+"weight": {
+"n": 5,
+"samples": [
+"tSlave.piercing.genitals.weight > 1 ? ",
+"起。 ${s.piercing.genitals.weight > 1 ? ",
+"0⟧为维持⟦1⟧而吃下的巨量食物 ${slave.weight > 195 ? "
+]
+},
+"pregunsure": {
+"n": 5,
+"samples": [
+"作为怀孕癖好者，⟦0⟧they非常享受被 ${pregUnsure ? ",
+"接下来的几天里，你会反复fuck⟦0⟧，${pregUnsure ? ",
+"接下来的几天里，你会反复fuck他们，${pregUnsure ? "
+]
+},
+"genes": {
+"n": 5,
+"samples": [
+"ngGirlsNonNumericPresets.genes 不会",
+"父亲姓名：${(genes.fatherName) ? genes.fath",
+"名：${(genes.fatherName) ? genes.fatherName : "
+]
+},
+"revamp": {
+"n": 5,
+"samples": [
+"Art_Vector_Revamp_躯干_服装_舞会礼服_⟦0⟧",
+"Art_Vector_Revamp_躯干_服装_绑带_⟦0⟧",
+"Art_Vector_Revamp_Torso_Outfit_背心_⟦0⟧"
+]
+},
+"isfetus": {
+"n": 5,
+"samples": [
+"生长刺激注射系统 ${isFetus ? ",
+"繁殖管理系统 ${isFetus ? ",
+"力量管理系统 ${isFetus ? "
+]
+},
+"hostageactor": {
+"n": 4,
+"samples": [
+"ival.hostageState > 0 && hostageActor) ? ",
+"瘫倒进⟦0⟧发臭的简易床，蜷缩成胎儿姿势${(hostageActor.pregKnown === 1) ? ",
+"⟦0⟧ 会变成一个白痴${(hostageActor.intelligence < 0) ? "
+]
+},
+"clamp": {
+"n": 4,
+"samples": [
+"用 Math.max、Math.min、Math.clamp，要么都不使用。  * \t最后，你需要考虑当 .m",
+" * \t最后，你需要考虑当 .max/.min/.clamp 返回 0（或 NaN）时的默认值。长话短说，  ",
+" b，使用 slave.value = Math.clamp(+slave.value, a, b) || d"
+]
+},
+"fshedonisticdecadenceresearch": {
+"n": 4,
+"samples": [
+"食物配着酒水。${V.arcologies[0].FSHedonisticDecadenceResearch === 1 ? ",
+"的全方位淋浴。${V.arcologies[0].FSHedonisticDecadenceResearch === 1 ? ",
+"间休息时使用 ${V.arcologies[0].FSHedonisticDecadenceResearch === 1 ? "
+]
+},
+"class": {
+"n": 4,
+"samples": [
+"nts.TimeGatedPlotEvent = class TimeGatedPlotEvent exten",
+"喜欢被⟦0⟧动物 fucking – <span class=",
+">⟦0⟧.⟦1⟧ 仍然 <span class="
+]
+},
+"fsrepopulationfocuslaw": {
+"n": 4,
+"samples": [
+"白色皮革束腰${(V.arcologies[0].FSRepopulationFocusLaw === 1) ? ",
+"身装扮，苗条${(V.arcologies[0].FSRepopulationFocusLaw === 1) ? ",
+"当丰满的女性${(V.arcologies[0].FSRepopulationFocusLaw === 1) ? "
+]
+},
+"pregdata": {
+"n": 4,
+"samples": [
+"怀孕了${(slave.preg > slave.pregData.normalBirth/4) ? ",
+"怀孕了${(slave.preg > slave.pregData.normalBirth/4) ? ",
+"怀孕了${(slave.preg > slave.pregData.normalBirth/4) ? "
+]
+},
+"normalbirth": {
+"n": 4,
+"samples": [
+"ve.preg > slave.pregData.normalBirth/4) ? ",
+"ve.preg > slave.pregData.normalBirth/4) ? ",
+"ve.preg > slave.pregData.normalBirth/4) ? "
+]
+},
+"buttslut": {
+"n": 4,
+"samples": [
+"2⟧'s${(child.fetish === \"buttslut\" || child.sexualFlaw !==",
+"⟦2⟧的${(child.fetish === \"buttslut\" || child.sexualFlaw !==",
+"t match (即\"anal\"强化了\"buttslut\")  * @param {FC.SlaveSta"
+]
+},
+"relationship": {
+"n": 4,
+"samples": [
+"很累了，但⟦1⟧正表现得很乖${subSlave.relationship > 4 ? ",
+"s relationship \t\t * * -3: 与你结婚 \t\t * * -",
+"头，让臀部倾斜，好让⟦2⟧ ${subSlave.relationship > 4 ? "
+]
+},
+"anima": {
+"n": 4,
+"samples": [
+"Anima 基础模型的可选 turbo LoRA。使用时，将",
+" 设为 8-12。可通过 Model 标签页中的“Anima Turbo LoRA”选项切换。",
+"为 Stable Diffusion 添加 Anima 基础模型、Anima Turbo LoRA 开关"
+]
+},
+"height": {
+"n": 4,
+"samples": [
+"${child.dick * 6 > child.height ? ",
+"的小个子旧世界⟦1⟧朋友${eventSlave.height > 185 ? ",
+"Height.mean(): 未知基因 ⟦0⟧，返回 XX 与"
+]
+},
+"nipples": {
+"n": 4,
+"samples": [
+"1⟧的呼吸，带来⟦2⟧更多的愉悦${(slave.nipples === \"inverted\") ? ",
+"开始对 ⟦0⟧ 进行护理，以照顾你${slave.nipples.endsWith(\"inverted\") ? ",
+"盈的乳房滴落香甜的奶油到你的脸上${(slave.nipples === \"inverted\") ? "
+]
+},
+"devotion": {
+"n": 4,
+"samples": [
+"，⟦1⟧摇摇摆摆地走回你的办公室${(slave.devotion < -20) ? ",
+"⟦0⟧，带着⟦1⟧恐惧⟦2⟧${slave.devotion < 18 ? ",
+"⟦0⟧ ⟦1⟧讨厌 ${slave.devotion <= 20 ? "
+]
+},
+"openpose": {
+"n": 4,
+"samples": [
+"让 fuckdoll 站直。如果你使用 OpenPose 的话，这个功能将不会被使用。这是 NGBot 的",
+"使用OpenPose为⟦0⟧指定自定义姿势：",
+"使用 OpenPose 指定自定义姿势："
+]
+},
+"encul": {
+"n": 4,
+"samples": [
+"她刚从创新的 École des Enculées 的一所倒闭分校毕业，就被交给了你。",
+"École des Enculées，或称健身房学院，将达到或接近 ${(V.m",
+"1⟧刚毕业后就从富有创新精神的École des Enculées买下了⟦0⟧。"
+]
+},
+"sodomizer": {
+"n": 4,
+"samples": [
+"经过大量使用过的臀部，自动 sodomizer 配备了一个巨大的阴茎。它有漂亮的条纹以提供额外刺",
+"⟦0⟧ 没有 prostate，所以自动 sodomizer 被迫无情地猛击 ⟦1⟧ 以让 ⟦2⟧ 精液射出。",
+"张开的肛门，自动 sodomizer 装备着巨大的马形阴茎。它危险地摇晃着。"
+]
+},
+"object": {
+"n": 4,
+"samples": [
+"被覆盖，他们应该穿什么？ \t * @param {object|object[]} [extraClothes]",
+"该穿什么？ \t * @param {object|object[]} [extraClothes] - 如果奴隶",
+"应被覆盖，他们应该穿什么？  * @param {object|object[]} [extraClothes]"
+]
+},
+"huipil": {
+"n": 4,
+"samples": [
+"⟦0⟧ 的 huipil 隐藏了 ⟦1⟧ 所携带的大部分武器，但将它们直接",
+"huipil 仅仅下垂到足以遮住 ⟦0⟧ 无特色的阴茎部位。",
+"huipil barely comes down far en"
+]
+},
+"agent": {
+"n": 4,
+"samples": [
+"，你实际上不能让⟦0⟧怀孕${isFertile(agent, true) && fertKnown(agen",
+"gent, true) && fertKnown(agent) ? ",
+"宝贝，我迫不及待想 ${hasAnyArms(agent) ? "
+]
+},
+"breasts": {
+"n": 4,
+"samples": [
+"正在用⟦0⟧ oversized breasts under ⟦1⟧ swimsuit 和告诉⟦2",
+"Expander of the Breasts 可以在 ⟦0⟧ arcology 一看到 ⟦1⟧",
+"Purifier of the Breasts 可以在 ⟦0⟧ arcology 一看到 ⟦1⟧"
+]
+},
+"facilities": {
+"n": 4,
+"samples": [
+"App.Facilities.Farmyard.foodSell() 被传入的",
+"的广告使利润增加了⟦0⟧${App.Entity.facilities.brothel.hostedSlaves() >",
+"App.Facilities.Farmyard.foodBuy() 被传入的数"
+]
+},
+"outcomes": {
+"n": 4,
+"samples": [
+" ${!fertKnown(slave) || !outcomes.get(slave.ID) ? ",
+" ${!fertKnown(slave) || !outcomes.get(slave.ID) ? ",
+" ${!fertKnown(slave) || !outcomes.get(slave.ID) ? "
+]
+},
+"clubslut": {
+"n": 4,
+"samples": [
+"clubslut 网状物覆盖了 ⟦0⟧ 无特征的阴部，使得那里什么",
+"clubslut 网衣紧紧包裹着⟦0⟧的⟦1⟧。",
+"clubslut 网衣紧紧包裹着⟦0⟧的胸部。"
+]
+},
+"corp": {
+"n": 4,
+"samples": [
+"当然，你对公司了如指掌，但销售${V.corp.SpecAge === 3 ? womenU :",
+"并抬起 ⟦0⟧的臀部${(V.corp.SpecBalls === -1 && (V.a",
+"⟦0⟧ 的⟦1⟧，当然${(V.corp.SpecAccent === 1) ? "
+]
+},
+"genepool": {
+"n": 4,
+"samples": [
+"将 V.genePool 从数组改为对象；添加 App.Entity.Ge",
+"将 V.genePool 从数组改为对象",
+"无法直接访问V.genePool，因为它不"
+]
+},
+"mother": {
+"n": 4,
+"samples": [
+"孤身一人，没有家人${(slave.mother === SID.PC || slave.fath",
+"母亲：${slave.mother ? getParent(slave.mother",
+"mother ? getParent(slave.mother) : "
+]
+},
+"tankborn": {
+"n": 4,
+"samples": [
+"捡起它，猛干 ⟦0⟧ 自己的屁股。⟦1⟧${(tankBorn) ? ",
+"捡起来砸 ⟦0⟧ 自己的 pussy。⟦1⟧${(tankBorn) ? ",
+"臀部，享受着⟦0⟧在 ${(tankBorn) ? "
+]
+},
+"span": {
+"n": 4,
+"samples": [
+"UI.DOM.appendNewElement(\"span\", div, ",
+">真的喜欢被⟦0⟧动物 fucking – <span class=",
+">⟦0⟧.⟦1⟧ 仍然 <span class="
+]
+},
+"seepreg": {
+"n": 4,
+"samples": [
+"性别传统主义，包括社会对女性奴隶的偏好${(V.seePreg !== 0) ? ",
+"社会更偏好女性化的奴隶${(V.seePreg !== 0) ? ",
+"他们振作起来，带着他们的${V.seePreg ? "
+]
+},
+"species": {
+"n": 4,
+"samples": [
+"tAnimal(V.active.canine).species === 'dog' ? ",
+"这${animal.species === \"dog\" ? ",
+"这${animal.species === \"horse\" ? "
+]
+},
+"fucktoy": {
+"n": 4,
+"samples": [
+"将 strapon 深深插入⟦0⟧的肛门${fucktoy.anus === 0 ? ",
+"将 strapon 深深插入⟦0⟧的阴道${fucktoy.vagina === 0 ? ",
+"深入 ⟦0⟧ 的肛门${fucktoy.anus === 0 ? "
+]
+},
+"milkflavor": {
+"n": 4,
+"samples": [
+"⟦0⟧ 挤出一股 ${inspectee.milkFlavor === \"none\" ? ",
+"是${slave.milkFlavor === \"none\" ? 的惊人生产者",
+"取一些 ⟦0⟧ 的奶油${subSlave.milkFlavor === \"none\" ? "
+]
+},
+"discount": {
+"n": 4,
+"samples": [
+"这将花费 ⟦0⟧ 并 ${discount ? ",
+"这将花费 ⟦0⟧ 并 ${discount ? ",
+"这将花费 ⟦0⟧ 并 ${discount ? "
+]
+},
+"actors": {
+"n": 3,
+"samples": [
+"BaseEvent { \tconstructor(actors, params) { \t\tsuper(actor",
+"ctors, params) { \t\tsuper(actors, params);  \t\t// 稀疏数组，按有效",
+"missingParentTag 从已分离奴隶的 actors 移至其 stats"
+]
+},
+"missionary": {
+"n": 3,
+"samples": [
+"你知道⟦0⟧的味道，但通过这种亲密的 missionary 爱爱方式，你无声地命令⟦1⟧加入你，一起享受片刻",
+"到⟦1⟧达到高潮，一路亲吻着⟦2⟧，在你们温柔的 missionary 爱情中",
+"ng，而 ⟦1⟧则将 ⟦2⟧的双腿向后托起，接受 missionary anal loving${(canSee(S.C"
+]
+},
+"free": {
+"n": 3,
+"samples": [
+"会更加习惯我们，\" ⟦2⟧调皮地说。\"让他们习惯于Free Cities的女孩经常吸他们的阴茎！\"",
+"《Free Cities》中的所有关系都是一对一的，这是 T",
+"面向偏爱带把女孩的《Free Cities》。"
+]
+},
+"cities": {
+"n": 3,
+"samples": [
+"我们，\" ⟦2⟧调皮地说。\"让他们习惯于Free Cities的女孩经常吸他们的阴茎！\"",
+"《Free Cities》中的所有关系都是一对一的，这是 Twine 的限",
+"面向偏爱带把女孩的《Free Cities》。"
+]
+},
+"nurserychildren": {
+"n": 3,
+"samples": [
+"ubator.capacity > 0 || V.nurseryChildren) ? ",
+"⟧足够聪明，因此⟦1⟧能更有效地照顾⟦2⟧${V.nurseryChildren ? ",
+"⟦0⟧尽⟦1⟧所能，好好照顾${V.nurseryChildren ? "
+]
+},
+"lactation": {
+"n": 3,
+"samples": [
+"停止挤压 ⟦2⟧ 的乳头并抽出时${(slave.lactation > 0) ? ",
+"头，吸吮着它们，感受到它们变硬了。${slave.lactation >= 1 ? ",
+"想将⟦1⟧的乳房膨胀到荒谬的程度${(slave.lactation > 0) ? "
+]
+},
+"slaves": {
+"n": 3,
+"samples": [
+"s natural that slaves required to carry such b",
+"ncubator.tanks 的索引，使其与 V.slaves 和 V.cribs 相匹配",
+"⟦0⟧有空间供养⟦1⟧。那里 ${slaves === 1 ? "
+]
+},
+"canpenetrate": {
+"n": 3,
+"samples": [
+"拿去，你这个爱哭的小婊子。\" ⟦1⟧显然得到了${canPenetrate(eventSlave) ? ",
+"允许一个足够大的阴蒂来评估true in canPenetrate()",
+"\"我不是！请、请收下 ${canPenetrate(eventSlave) ? "
+]
+},
+"bhalwi": {
+"n": 3,
+"samples": [
+"“Bhalwi al-sham asmik qalbik，狗东西",
+"Bhalwi al-sham asmik qalbik, ab",
+"“Bhalwi al-sham asmik qalbik，狗东西"
+]
+},
+"al-sham": {
+"n": 3,
+"samples": [
+"“Bhalwi al-sham asmik qalbik，狗东西。”塞赫麦特刺客",
+"Bhalwi al-sham asmik qalbik, abna Sakhm",
+"“Bhalwi al-sham asmik qalbik，狗东西。”刺客啐了一口"
+]
+},
+"asmik": {
+"n": 3,
+"samples": [
+"“Bhalwi al-sham asmik qalbik，狗东西。”塞赫麦特刺客啐了一口，随",
+"Bhalwi al-sham asmik qalbik, abna Sakhmat dam",
+"“Bhalwi al-sham asmik qalbik，狗东西。”刺客啐了一口，朝你扑过来"
+]
+},
+"qalbik": {
+"n": 3,
+"samples": [
+"“Bhalwi al-sham asmik qalbik，狗东西。”塞赫麦特刺客啐了一口，随后最后一次向前",
+"Bhalwi al-sham asmik qalbik, abna Sakhmat damkun.（以太",
+"“Bhalwi al-sham asmik qalbik，狗东西。”刺客啐了一口，朝你扑过来。"
+]
+},
+"turbo": {
+"n": 3,
+"samples": [
+"Anima 基础模型的可选 turbo LoRA。使用时，将 CFG Scale 设为 ",
+"12。可通过 Model 标签页中的“Anima Turbo LoRA”选项切换。",
+"sion 添加 Anima 基础模型、Anima Turbo LoRA 开关、AI 自定义画师选项，以及 Sh"
+]
+},
+"futuresocieties": {
+"n": 3,
+"samples": [
+"向设施中央，那里立着一座祭坛，装饰着仪式性的 ${FutureSocieties.isActive('FSPaternalist'",
+"然你是新客户，⟦0⟧今天的基础手术半价！⟦1⟧${FutureSocieties.isActive('FSBodyPurist',",
+"一声沉闷的 ${FutureSocieties.isActive('FSPaternalist'"
+]
+},
+"isactive": {
+"n": 3,
+"samples": [
+"饰着仪式性的 ${FutureSocieties.isActive('FSPaternalist') ? ",
+"术半价！⟦1⟧${FutureSocieties.isActive('FSBodyPurist', arcology",
+"一声沉闷的 ${FutureSocieties.isActive('FSPaternalist') ? "
+]
+},
+"actor": {
+"n": 3,
+"samples": [
+"* @param {FC.HumanState} actor  * @param {boolean} [asL",
+" 无法分配给类型 ... \tactor.shoulders = Math.clamp(+",
+".shoulders = Math.clamp(+actor.shoulders, -2, 2) ?? 0; "
+]
+},
+"comfyui": {
+"n": 3,
+"samples": [
+"igo 的 Pony Diffusion 需要在 ComfyUI 中安装一些额外扩展。可以使用 ComfyMana",
+"-loader 脚本！是否已安装 RGThree ComfyUI 扩展？",
+"⟦0⟧：连接 ComfyUi 时出错"
+]
+},
+"inverted": {
+"n": 3,
+"samples": [
+"的愉悦${(slave.nipples === \"inverted\") ? ",
+"{slave.nipples.endsWith(\"inverted\") ? ",
+"的脸上${(slave.nipples === \"inverted\") ? "
+]
+},
+"wesekh": {
+"n": 3,
+"samples": [
+"⟦0⟧ 戴着一条美丽的金色 wesekh 宽项圈，它从 ⟦1⟧ 的颈部延伸到双肩，并垂落在",
+"⟦0⟧ 戴着一条美丽的金色 wesekh 宽项圈，它从 ⟦1⟧ 的颈部延伸到双肩，并垂落在",
+"⟦0⟧ 的 wesekh 项圈随着⟦1⟧的动作熠熠生辉，闪烁着奢华与性感的"
+]
+},
+"scrotum": {
+"n": 3,
+"samples": [
+"亲自把这么多金属插进⟦0⟧的阴茎${(slave.scrotum > 0) ? ",
+"微笑，并将 ⟦1⟧ 的阴道指向你${(slave.scrotum > 0) ? ",
+"⟦0⟧ 睾丸静置${slave.scrotum > 0 ? "
+]
+},
+"foreskin": {
+"n": 3,
+"samples": [
+"邦邦地挺出来，有一滴前液${eventSlave.foreskin === 0 ? \"在其光滑的顶端形成\" : ",
+"⟧ ⟦1⟧的阴茎硬邦邦地挺出来，有一滴前液${s.foreskin === 0 ? \"在其光滑的顶端形成\" : ",
+"⟦0⟧ 大阴唇 ${slave.foreskin ? "
+]
+},
+"arousal": {
+"n": 3,
+"samples": [
+"把⟦0⟧推到地上。除了带着 arousal ⟦1⟧，你什么也没带，就粗暴地强奸了⟦2⟧，fu",
+"你 arousal 的温暖",
+"你 arousal 的温暖。"
+]
+},
+"actualage": {
+"n": 3,
+"samples": [
+"。同卵双胞胎。我们还接受过训练${(thing2.actualAge > V.minimumSlaveAge) ? ",
+"我也做过臀部整形。${(slave.actualAge === V.minimumSlaveAge) ?",
+"意识到一个 ${hostageActor.actualAge < 16 ? "
+]
+},
+"either": {
+"n": 3,
+"samples": [
+"的耳朵后面伸出几小簇⟦1⟧色的羽毛。这些羽毛 ${either(",
+"⟦0⟧有着细长、杯状的鹿耳，${either(",
+"⟦0⟧有着细长、杯状的瞪羚耳，${either("
+]
+},
+"showinches": {
+"n": 3,
+"samples": [
+"⟧ 的背上；纹身利用宽阔的空间让每个字母 ${V.showInches === 2 ? ",
+"以实用为主，丝毫不迁就样式。每一处可用的 ${V.showInches === 2 ? ",
+"超过半${V.showInches === 2 ? "
+]
+},
+"prostate": {
+"n": 3,
+"samples": [
+"⟦0⟧ 没有 prostate，所以自动 sodomizer 被迫无情地猛击 ⟦",
+"从⟦0⟧有多硬来看${child.prostate > 1 ? ",
+"根据 ${child.prostate > 1 ? "
+]
+},
+"ovaries": {
+"n": 3,
+"samples": [
+"个风格化的剪影，其形状让人联想到 ${slave.ovaries || slave.mpreg ? ",
+"预计安全 ${(slave.ovaries === 1 || slave.mpreg ===",
+"估计 ${(slave.ovaries === 1 || slave.mpreg ==="
+]
+},
+"canwalk": {
+"n": 3,
+"samples": [
+"地试图掩饰 ⟦1⟧ 对给动物口交这一想法的恐惧${canWalk(slave) ? ",
+"⟦0⟧试图徒劳地隐藏⟦1⟧对与动物交配的恐惧${canWalk(slave) ? ",
+"不得不${canWalk(slave) ? "
+]
+},
+"fuckdolls": {
+"n": 3,
+"samples": [
+"游乐场里有空间容纳 ⟦0⟧ 个仆人fuckdolls。${V.fuckdolls > 1 \t\t\t\t\t\t",
+"间容纳 ⟦0⟧ 个仆人fuckdolls。${V.fuckdolls > 1 \t\t\t\t\t\t\t? ",
+"标准 Fuckdolls 的市场价格是 ⟦1⟧⟦0⟧。⟦2⟧"
+]
+},
+"seebestiality": {
+"n": 3,
+"samples": [
+"筑低矮，均为单层，便于身材较矮小者出入。 ${V.seeBestiality ? ",
+"会 ⟦0⟧非常赞成⟦1⟧你拥有怀孕的奴隶 ${V.seeBestiality ? ",
+"我喜欢 ${V.seeBestiality ? "
+]
+},
+"addnode": {
+"n": 3,
+"samples": [
+"*/ \t\t\t} \t\t} \t\tApp.Events.addNode(p, r, ",
+"*/ \t\t\t} \t\t} \t\tApp.Events.addNode(p, r, ",
+"*/ \t\t\t} \t\t} \t\tApp.Events.addNode(p, r, "
+]
+},
+"farmyard": {
+"n": 3,
+"samples": [
+"App.Facilities.Farmyard.foodSell() 被传入的食物数量超过了可用",
+"App.Facilities.Farmyard.foodBuy() 被传入的数量大于 App.F",
+" 被传入的数量大于 App.Facilities.Farmyard.foodStorageAvailable()"
+]
+},
+"potentiallyfertile": {
+"n": 3,
+"samples": [
+"快，自动受孕器就会将阴茎插入 ⟦0⟧ 的身体中${potentiallyFertile && slave.mpreg === 0 ? ",
+"⟦0⟧射在唯一的${potentiallyFertile ? \"",
+"⟦0⟧确保⟦1⟧ ${potentiallyFertile ? "
+]
+},
+"html": {
+"n": 3,
+"samples": [
+"Tools JS：无法为颜色字符串 ' 确定符合 HTML 规范的颜色代码",
+"在⟦0⟧处似乎没有 FC_pregmod.html 文件",
+"到\"bin/FC_pregmod.watcher.html\""
+]
+},
+"pedomode": {
+"n": 3,
+"samples": [
+"学校将花费 ⟦0⟧，并增加少量维护费用。${(V.pedoMode === 0 ? ",
+"这将花费 ⟦0⟧${(V.pedoMode === 1 && V.minimumSlaveA",
+"这将花费⟦0⟧${(V.pedoMode === 1 ? "
+]
+},
+"canhear": {
+"n": 3,
+"samples": [
+"你通过语音命令给厨房下达指令。${canHear(eventSlave) ? \"这是技术性的\" :",
+"在让 ⟦0⟧ 确认 ${canHear(eventSlave) ? ",
+"用你的双臂和 ${canHear(eventSlave) ? "
+]
+},
+"covers": {
+"n": 3,
+"samples": [
+" modestly covers ⟦0⟧的乳房，尽管这些布料难以完全遮住它们。",
+" modestly covers ⟦0⟧的 breasts，尽管无法掩盖它们荒谬的",
+" modestly covers ⟦0⟧ 的乳房。"
+]
+},
+"bellypreg": {
+"n": 3,
+"samples": [
+"背，并更向前倾，⟦2⟧ ${eventSlave.bellyPreg >= 2000 ? ",
+"勃起紧贴着⟦0⟧${child.bellyPreg > 2000 ? ",
+"量完全移到 ⟦2⟧ 上 ${eventSlave.bellyPreg >= 2000 ? "
+]
+},
+"jean": {
+"n": 3,
+"samples": [
+"jean cutoffs 短款牛仔裤虽然很短，但仍然能很好",
+"jean cutoffs 简短但能很好地覆盖 ⟦0⟧ 无特",
+"jean cutoffs 短短的，但能 decently "
+]
+},
+"cutoffs": {
+"n": 3,
+"samples": [
+"jean cutoffs 短款牛仔裤虽然很短，但仍然能很好地覆盖 ⟦0⟧ ",
+"jean cutoffs 简短但能很好地覆盖 ⟦0⟧ 无特征的腹股沟。",
+"jean cutoffs 短短的，但能 decently 覆盖 ⟦0⟧ 阴"
+]
+},
+"makeup": {
+"n": 3,
+"samples": [
+"⟦0⟧ 嘴里塞着填满口腔的东西，${child.makeup === 3 || child.makeup ==",
+"ld.makeup === 3 || child.makeup === 6 || child.makeup ==",
+"ld.makeup === 6 || child.makeup === 8 ? "
+]
+},
+"father": {
+"n": 3,
+"samples": [
+"ther === SID.PC || slave.father === SID.PC) ? ",
+"父亲：${slave.father ? getParent(slave.father",
+"father ? getParent(slave.father) : "
+]
+},
+"seedicks": {
+"n": 3,
+"samples": [
+"undamentalist === 0 || V.seeDicks > 0)) ? ",
+"它已经被改装，可以挤出哺乳奴隶的乳汁${V.seeDicks !== 0 ? ",
+"⟦0⟧ 有 ${V.seeDicks > 0 ? "
+]
+},
+"assignmentrecords": {
+"n": 3,
+"samples": [
+"⟦0⟧ 当前任务是 ⟦1⟧${(V.assignmentRecords[bioSlave.ID]) ? ",
+"⟦0⟧ 当前的任务是 ⟦1⟧${(V.assignmentRecords[juliet.ID]) ? ",
+"⟦0⟧ 最近的任务是 ${(V.assignmentRecords[slave]) ? "
+]
+},
+"visualage": {
+"n": 3,
+"samples": [
+"戴着牙套，尽管⟦1⟧的牙齿很整齐，${child.visualAge < 15 ? ",
+"许多人猜测⟦0⟧仍是处女${(slave.visualAge > 32) ? ",
+"⟦0⟧ 戴着牙套，${child.visualAge < 15 ? "
+]
+},
+"attendant": {
+"n": 3,
+"samples": [
+"0⟧管不住⟦1⟧ ${hasBothArms(S.Attendant) ? ",
+" 无法保持⟦1⟧ ${hasBothArms(S.Attendant) ? ",
+"过滤器${S.Attendant ? \", "
+]
+},
+"fchost": {
+"n": 3,
+"samples": [
+"已选择下载预编译的 Windows 版 FCHost。",
+"使用 Wine 运行 Windows 版 FCHost",
+"FCHost 在\"⟦0⟧\"处不存在"
+]
+},
+"anus": {
+"n": 3,
+"samples": [
+"apon 深深插入⟦0⟧的肛门${fucktoy.anus === 0 ? ",
+"深入 ⟦0⟧ 的肛门${fucktoy.anus === 0 ? ",
+"⟦0⟧ ⟦1⟧是${anus > 1 ? "
+]
+},
+"servantsquarters": {
+"n": 3,
+"samples": [
+"oggle(generateRowGroup(F.servantsQuarters.nameCaps, \"SERVANTSQUART",
+"vantsQuarters.nameCaps, \"SERVANTSQUARTERS\"), [ \t\t\t...generateRowCa",
+"将 V.servantsQuarters 转换为对象"
+]
+},
+"porn": {
+"n": 3,
+"samples": [
+"⟦0⟧以${slave.porn.fameType === \"generic\" ?",
+" : slave.porn.fameType} 色情${(slave.por",
+"orn.fameType} 色情${(slave.porn.prestige > 1) ? "
+]
+},
+"human": {
+"n": 3,
+"samples": [
+"isChild：human 是数字或未定义",
+"isPlayer：human 是数字或未定义",
+"isTankSlave：human 是数字或未定义"
+]
+},
+"transplantable": {
+"n": 3,
+"samples": [
+"移出 #transplantable 个你的胎儿",
+"移植 #transplantable 个你的胎儿",
+"移植 #transplantable 个可移植 #fetuses"
+]
+},
+"base": {
+"n": 3,
+"samples": [
+"base2/睫毛/Genesis8Eyelashes 2.",
+"base2/睫毛/Genesis8Eyelashes 9.",
+"数据:⟦0⟧;base64,⟦1⟧"
+]
+},
+"cell": {
+"n": 3,
+"samples": [
+"App.Arcology.Cell.制造业",
+"App.Arcology.Cell.市场",
+"App.Arcology.Cell.商店"
+]
+},
+"rival": {
+"n": 2,
+"samples": [
+"做。我会离开，并把我剩下的一切都签给你。${(V.rival.hostageState > 0 && host",
+"领主之间的生态城间战争已经拖了 ⟦0⟧ ${(V.rival.duration > 1) ? "
+]
+},
+"creampie": {
+"n": 2,
+"samples": [
+"作，为你巧妙地利用自己的睾丸来获得一次令人满意的 creampie 而感到自豪。当然，总是有奴隶可以做这件事，但这样",
+"意感到自豪——利用自己的睾丸来获得一次令人满足的 creampie。当然，总会有奴隶来做这件事，但为什么要用奴隶的精"
+]
+},
+"abna": {
+"n": 2,
+"samples": [
+"圣子纳入麾下——哪怕作为奴隶——是多么严重的错误。Abna Sakhmat damk-”你关掉了报告。这差不",
+"wi al-sham asmik qalbik, abna Sakhmat damkun.（以太阳之名，我攫"
+]
+},
+"sakhmat": {
+"n": 2,
+"samples": [
+"下——哪怕作为奴隶——是多么严重的错误。Abna Sakhmat damk-”你关掉了报告。这差不多就是你需要看到",
+"-sham asmik qalbik, abna Sakhmat damkun.（以太阳之名，我攫取你的心；塞赫麦"
+]
+},
+"property": {
+"n": 2,
+"samples": [
+"的助手。  * @property {App.Utils.Pronouns} mar",
+"s} marketPN 市场助手的代词。  * @property {string} attire 记录玩家在某些分"
+]
+},
+"birthweek": {
+"n": 2,
+"samples": [
+"中选择的服装类型。  */  /**  * 当 `birthWeek` 达到 0 时，PC 生日事件可以触发。  * ",
+"你的生日是 ${PC.birthWeek === 51 ? "
+]
+},
+"gingering": {
+"n": 2,
+"samples": [
+"有时也会采用更传统的 gingering 方法。许多新奴隶在给予肛门刺激物以缓解不适区域时",
+"误导，这也是为什么很少有经验丰富的经纪人真正反对 gingering。"
+]
+},
+"addparagraph": {
+"n": 2,
+"samples": [
+"也就是你。 \t\t]); \t\tApp.Events.addParagraph(node, [ \t\t\t`⟦0⟧整理了一份信息和照",
+"的生活要好。`]);  \t\tApp.Events.addParagraph(node, [`⟦1⟧ 搜集了一份包含信息和照片"
+]
+},
+"node": {
+"n": 2,
+"samples": [
+"\tApp.Events.addParagraph(node, [ \t\t\t`⟦0⟧整理了一份信息和照片的档案，",
+"\tApp.Events.addParagraph(node, [`⟦1⟧ 搜集了一份包含信息和照片的档案，这"
+]
+},
+"misc": {
+"n": 2,
+"samples": [
+": App.Data.misc.antebellumSlaveSurnames ",
+"同的）男性姓氏关联起来。 */ App.Data.misc.maleSurnamePoolSelector "
+]
+},
+"timegatedplotevent": {
+"n": 2,
+"samples": [
+"踪它们何时应该执行。 */ App.Events.TimeGatedPlotEvent = class TimeGatedPlotEve",
+"meGatedPlotEvent = class TimeGatedPlotEvent extends App.Events.BaseE"
+]
+},
+"params": {
+"n": 2,
+"samples": [
+"t { \tconstructor(actors, params) { \t\tsuper(actors, param",
+"arams) { \t\tsuper(actors, params);  \t\t// 稀疏数组，按有效周索引 \t\t//"
+]
+},
+"farmyardupgrades": {
+"n": 2,
+"samples": [
+"花园与果园相得益彰，各种作物的田地生长在 ${V.farmyardUpgrades.hydroponics ? ",
+"上是一座改造过的仓库，被分隔成各种“部门”${V.farmyardUpgrades.machinery ? "
+]
+},
+"terrain": {
+"n": 2,
+"samples": [
+"筑的一部分专用于航空出行，另一部分主要被 ${V.terrain !== \"oceanic\" && V.terra",
+"rrain !== \"oceanic\" && V.terrain !== \"marine\" ? "
+]
+},
+"capacity": {
+"n": 2,
+"samples": [
+"以同意手术。契约仆从${(V.incubator.capacity > 0 || V.nurseryChildren",
+"0⟧ 个培育舱为空。${(V.incubator.capacity !== 1) ? "
+]
+},
+"revivalist": {
+"n": 2,
+"samples": [
+"的生理指标和产量。`, \t\t\t\t\"Aztec Revivalist\": `这些看起来像生育雕像的挤奶机，让人感觉这个",
+"个地方非常威严。`, \t\t\t\t\"Egyptian Revivalist\": `那里的屏幕列出每个奴隶"
+]
+},
+"sexualflaw": {
+"n": 2,
+"samples": [
+" === \"buttslut\" || child.sexualFlaw !== \"hates anal\") && chi",
+" === \"buttslut\" || child.sexualFlaw !== \"hates anal\") && chi"
+]
+},
+"hates": {
+"n": 2,
+"samples": [
+"|| child.sexualFlaw !== \"hates anal\") && child.counter.",
+"|| child.sexualFlaw !== \"hates anal\") && child.counter."
+]
+},
+"minority": {
+"n": 2,
+"samples": [
+"着大约⟦1⟧⟦0⟧%⟦2⟧的生态建筑${(arc.minority > 0) ? ",
+"了大约⟦1⟧⟦0⟧%⟦2⟧的生态建筑${(arc.minority > 0) ? "
+]
+},
+"emcc": {
+"n": 2,
+"samples": [
+"仅在 Web Worker 中有效。请在主线程的 emcc 中使用 --embed-file 或 --pre",
+"bworker 之外执行同步二进制 XHR。请在 emcc 中使用 --embed-file 或 --pre"
+]
+},
+"embed-file": {
+"n": 2,
+"samples": [
+"er 中有效。请在主线程的 emcc 中使用 --embed-file 或 --preload-file。",
+"行同步二进制 XHR。请在 emcc 中使用 --embed-file 或 --preload-file"
+]
+},
+"preload-file": {
+"n": 2,
+"samples": [
+"mcc 中使用 --embed-file 或 --preload-file。",
+"mcc 中使用 --embed-file 或 --preload-file"
+]
+},
+"fuckhole": {
+"n": 2,
+"samples": [
+"⟦2⟧ ⟦0⟧的身体稍微有趣一些，但同意一个简单的fuckhole可能不值得太多投资。",
+"在使用 ⟦0⟧ fuckhole ⟦2⟧ 时达到高潮 ⟦1⟧ 对更多肛交充满渴望。"
+]
+},
+"fspaternalist'": {
+"n": 2,
+"samples": [
+"utureSocieties.isActive('FSPaternalist') ? ",
+"utureSocieties.isActive('FSPaternalist') ? "
+]
+},
+"boolean": {
+"n": 2,
+"samples": [
+"nState} actor  * @param {boolean} [asLink] 当为true时，不使用奴隶",
+"s 子宫数组  * @param {boolean} [incubator=false] 若该孩子注"
+]
+},
+"push": {
+"n": 2,
+"samples": [
+"w.`, ignore)); \t\tchoices.push(new App.Events.Result(`购",
+"`)); \t\t\tt.push(`你的工作到这里就完成了，一旦 ⟦0⟧ 完成在 "
+]
+},
+"release": {
+"n": 2,
+"samples": [
+"在针对版本⟦0⟧的补丁，但App.Version.release === ⟦1⟧。你是否忘记在'src/002-c",
+"ID (⟦0⟧) !== App.Version.release (⟦1⟧)。必须在调用 'App.Verify."
+]
+},
+"drugs": {
+"n": 2,
+"samples": [
+" boob growth drugs？如果每个人都一看到我就立刻想到触摸和吸吮和与我丰",
+"些春药让⟦0⟧的阴茎痛苦地坚硬起来${child.drugs === \"hormone blockers\" |"
+]
+},
+"bimbo": {
+"n": 2,
+"samples": [
+"每个人都一看到我就立刻想到触摸和吸吮和与我丰满的 bimbo 乳房交配，我会非常高兴！",
+"一位同样为 Shemale 的 bimbo，不过新头像更年轻，显然更书呆子气。⟦0⟧是裸体的"
+]
+},
+"tags": {
+"n": 2,
+"samples": [
+"是一个平衡性问题，或者像奴隶礼物一样影响游戏。 \ttags: {}, \tloop: true, \t// @t",
+"[tags=\"Twine.image\"][name=\"世界\""
+]
+},
+"returns": {
+"n": 2,
+"samples": [
+" {number} s 要格式化的数字。  * @returns {string} 返回带或不带逗号分隔符的数字，",
+"am {string} [career]  * @returns {"
+]
+},
+"fuckmachine": {
+"n": 2,
+"samples": [
+"在用一个 absurdly 大的 dildo 的 fuckmachine 进行肛交。",
+"与两台 fuckmachine 一起猛烈撞击"
+]
+},
+"customdesc": {
+"n": 2,
+"samples": [
+" \t}, \t{ \t\t/* 修正了 customDesc 的拼写错误，提高了妓女和娱乐技能，改变了眼睛颜色",
+"/* 马索希斯特*/ \t\t/* 增加了穿刺，修正了customDesc语法，增加了 bitchy 以符合 ⟦0⟧ 精明的"
+]
+},
+"acts": {
+"n": 2,
+"samples": [
+"出呻吟，巨大的 ⟦1⟧ 阴茎 ${act === Acts.VAGINAL ? ",
+"slaveApproves && act === Acts.VAGINAL ?"
+]
+},
+"facefuck": {
+"n": 2,
+"samples": [
+"⟦0⟧ 的面部纹身包括‘Facefuck Me’横跨 ⟦1⟧ 的额头，‘Cock’在 ⟦2",
+"⟦0⟧ 的面部纹身包括‘Facefuck Me’横跨 ⟦1⟧ 的额头，‘Cock’在 ⟦2"
+]
+},
+"cock’": {
+"n": 2,
+"samples": [
+"‘Facefuck Me’横跨 ⟦1⟧ 的额头，‘Cock’在 ⟦2⟧ 嘴的左边，‘Sucker’在 ⟦2⟧ ",
+"‘Facefuck Me’横跨 ⟦1⟧ 的额头，‘Cock’在 ⟦2⟧ 嘴的左边，‘Sucker’在 ⟦2⟧ "
+]
+},
+"sucker’": {
+"n": 2,
+"samples": [
+"1⟧ 的额头，‘Cock’在 ⟦2⟧ 嘴的左边，‘Sucker’在 ⟦2⟧ 嘴的右边。",
+"1⟧ 的额头，‘Cock’在 ⟦2⟧ 嘴的左边，‘Sucker’在 ⟦2⟧ 嘴的右边。"
+]
+},
+"earlobes": {
+"n": 2,
+"samples": [
+"常使用阳性形式，并以“$”开头。文本中的“⟦0⟧ earlobes”会变成“Her earlobes”。",
+"本中的“⟦0⟧ earlobes”会变成“Her earlobes”。"
+]
+},
+"boobs": {
+"n": 2,
+"samples": [
+"1⟧ 的乳房进一步推动了奴隶上 bouncing boobs 的时尚。",
+"舔 ⟦0⟧ ${clone.boobs >= 300 ? "
+]
+},
+"alrukh": {
+"n": 2,
+"samples": [
+"附近被称为“Eash Alrukh”的无人机舱区，存放着坚固而强大的“saghir ",
+"”的无人机舱区，存放着坚固而强大的“saghir alrukh”无人机，它们带有风格化的机翼，随时可以部署。"
+]
+},
+"brotheladspreg": {
+"n": 2,
+"samples": [
+"此，⟦0⟧被公认为理想去处，如果你想租一个${V.brothelAdsPreg ? ",
+"因此，如果你想租用，⟦0⟧是公认的首选之地${V.brothelAdsPreg ? "
+]
+},
+"balls": {
+"n": 2,
+"samples": [
+"one blockers\" || !(child.balls > 0 ? child.hormoneBalan",
+"⟦0⟧的 ${child.balls > 0 ? "
+]
+},
+"hormonebalance": {
+"n": 2,
+"samples": [
+"(child.balls > 0 ? child.hormoneBalance < 100 : child.hormoneBal",
+"oneBalance < 100 : child.hormoneBalance <= -100) || child.ballTy"
+]
+},
+"balltype": {
+"n": 2,
+"samples": [
+"alance <= -100) || child.ballType === \"sterile\" ? ",
+"pubertyXY === 0 || slave.ballType === \"sterile\") ? "
+]
+},
+"sterile": {
+"n": 2,
+"samples": [
+") || child.ballType === \"sterile\" ? ",
+"0 || slave.ballType === \"sterile\") ? "
+]
+},
+"verify": {
+"n": 2,
+"samples": [
+"release (⟦1⟧)。必须在调用 'App.Verify.gameVariables()' 之前运行 BC",
+"当执行 'App.Verify.instructions.⟦0⟧.⟦1⟧'：'{"
+]
+},
+"slavestate": {
+"n": 2,
+"samples": [
+"buttslut\")  * @param {FC.SlaveState} slave  * @param {FC.Fet",
+". * 参见 App.Entity.SlaveState  *"
+]
+},
+"extraclothes": {
+"n": 2,
+"samples": [
+"param {object|object[]} [extraClothes] - 如果奴隶的其他部分",
+"param {object|object[]} [extraClothes] - 如果奴隶的其他部位"
+]
+},
+"farmer": {
+"n": 2,
+"samples": [
+"⟧ 错过指示时，这都会妨碍 ⟦1⟧ 的工作${S.Farmer ? \"",
+"，每当⟦2⟧漏听指令时都会妨碍⟦1⟧的工作${S.Farmer ? "
+]
+},
+"ooobabooga": {
+"n": 2,
+"samples": [
+"AI 出错！⚠️ 请检查你的自托管 LLM 后端（Ooobabooga、KBCPP）以及你的 IP 地址/权限",
+" AI 响应无效！请检查你的自托管 LLM 后端（Ooobabooga、KBCPP）以及你的 IP 地址/权限"
+]
+},
+"kbcpp": {
+"n": 2,
+"samples": [
+"查你的自托管 LLM 后端（Ooobabooga、KBCPP）以及你的 IP 地址/权限",
+"查你的自托管 LLM 后端（Ooobabooga、KBCPP）以及你的 IP 地址/权限"
+]
+},
+"butt": {
+"n": 2,
+"samples": [
+"⟧ 在机器将一个大 dildo 推入 ⟦1⟧ 的 butt 并开始猛烈地 sodomize ⟦2⟧ 时哭泣。",
+"(child.buttImplant/child.butt)*100)>>% 是植入物。"
+]
+},
+"fighter": {
+"n": 2,
+"samples": [
+"⟧效率大打折扣，更不用说还为⟦2⟧孩子担惊受怕${fighter.pregType > 1 ? ",
+"⟦0⟧ 感到阵痛。⟦1⟧ ${fighter.pregType > 1 ? "
+]
+},
+"intelligence": {
+"n": 2,
+"samples": [
+"来时感觉真的、真的很好。${eventSlave.intelligence + eventSlave.intelligenc",
+"⟧ 会变成一个白痴${(hostageActor.intelligence < 0) ? "
+]
+},
+"candovaginal": {
+"n": 2,
+"samples": [
+" : \"\"} 并将你⟦0⟧的整根插入⟦1⟧ ${canDoVaginal(eventSlave) && (isVagina",
+"你把⟦0⟧带到沙发旁，${!canDoVaginal(eventSlave) ? "
+]
+},
+"isvaginalvirgin": {
+"n": 2,
+"samples": [
+"oVaginal(eventSlave) && (isVaginalVirgin || !isAnalVirgin) ? ",
+"此选项将夺走⟦0⟧ ${isVaginalVirgin ? "
+]
+},
+"pubertyxy": {
+"n": 2,
+"samples": [
+"术，当⟦1⟧射精时只会射出空包弹${(slave.pubertyXY === 0 || slave.ballType ",
+"⟦0⟧ 的睾丸运作正常${(slave.pubertyXY === 0) ? "
+]
+},
+"twine": {
+"n": 2,
+"samples": [
+"e Cities》中的所有关系都是一对一的，这是 Twine 的限制。",
+"[tags=\"Twine.image\"][name=\"世界\"]"
+]
+},
+"shoulders": {
+"n": 2,
+"samples": [
+" 无法分配给类型 ... \tactor.shoulders = Math.clamp(+actor.shou",
+"ders = Math.clamp(+actor.shoulders, -2, 2) ?? 0; \t// @ts-ex"
+]
+},
+"canpenetratethroat": {
+"n": 2,
+"samples": [
+"⟧让⟦1⟧的双唇裹住⟦2⟧的阴茎，并且正在承受${canPenetrateThroat(partnerSlave) ? ",
+"⟦0⟧ 是 ${canPenetrateThroat(activeSlave) ? "
+]
+},
+"hasfuckedanimals": {
+"n": 2,
+"samples": [
+" 看起来对与动物发生关系这个想法并不太感兴趣 ${hasFuckedAnimals ? ",
+"奴隶明显作呕，因为${hasFuckedAnimals ? "
+]
+},
+"releaserestricted": {
+"n": 2,
+"samples": [
+"0⟧对获得高潮没什么兴趣${(App.Utils.releaseRestricted(slave)) ? ",
+"淡，对达到高潮没什么兴趣${(App.Utils.releaseRestricted(slave)) ? "
+]
+},
+"arcologyinfo": {
+"n": 2,
+"samples": [
+"为一名色情狂，⟦0⟧ 从每次性行为中获得性释放${arcologyInfo.fsActive('FSSlaveProfess",
+"为一个慕男狂，⟦0⟧从每笔交易中都能获得性释放${arcologyInfo.fsActive('FSSlaveProfess"
+]
+},
+"fsactive": {
+"n": 2,
+"samples": [
+"次性行为中获得性释放${arcologyInfo.fsActive('FSSlaveProfessionalism'",
+"交易中都能获得性释放${arcologyInfo.fsActive('FSSlaveProfessionalism'"
+]
+},
+"fsslaveprofessionalism'": {
+"n": 2,
+"samples": [
+"${arcologyInfo.fsActive('FSSlaveProfessionalism') ? ",
+"${arcologyInfo.fsActive('FSSlaveProfessionalism') ? "
+]
+},
+"pussy": {
+"n": 2,
+"samples": [
+"⟦1⟧的肛门周围纹有一圈文字，写着‘Second Pussy.’",
+"捡起来砸 ⟦0⟧ 自己的 pussy。⟦1⟧${(tankBorn) ? "
+]
+},
+"dickholster'": {
+"n": 2,
+"samples": [
+"'Dickholster'纹在了⟦0⟧的左肩上，'Fuckmeat'纹在了⟦",
+"'Dickholster'纹在了⟦0⟧的左肩上，'Fuckmeat'纹在了⟦"
+]
+},
+"fuckmeat'": {
+"n": 2,
+"samples": [
+"'Dickholster'纹在了⟦0⟧的左肩上，'Fuckmeat'纹在了⟦1⟧的右肩上。",
+"'Dickholster'纹在了⟦0⟧的左肩上，'Fuckmeat'纹在了⟦1⟧的右肩上。 "
+]
+},
+"getter": {
+"n": 2,
+"samples": [
+"一种特殊的布尔型 getter，用于检查奴隶是否具有给定的指派",
+"并将 getter 类型设置为 string。"
+]
+},
+"nympho": {
+"n": 2,
+"samples": [
+"这个 nympho 女奴喜欢被展示，而⟦0⟧毫不羞耻地炫耀着⟦1⟧植",
+"这个 nympho 女仆喜欢被展示，而且 ⟦0⟧ 毫无羞耻地炫耀着 "
+]
+},
+"blessed": {
+"n": 2,
+"samples": [
+"纹身，写着‘fuck my ass and be blessed.’",
+"纹身，写着‘fuck my ass and be blessed.’"
+]
+},
+"piercing": {
+"n": 2,
+"samples": [
+"⟦1⟧的阴蒂明显勃起。 ${eventSlave.piercing.genitals.weight > 1 ? ",
+"⟦0⟧ ⟦1⟧的阴蒂明显勃起。 ${s.piercing.genitals.weight > 1 ? "
+]
+},
+"genitals": {
+"n": 2,
+"samples": [
+"起。 ${eventSlave.piercing.genitals.weight > 1 ? ",
+"⟦1⟧的阴蒂明显勃起。 ${s.piercing.genitals.weight > 1 ? "
+]
+},
+"prosperity": {
+"n": 2,
+"samples": [
+"]);  \t\t\t\tV.arcologies[0].prosperity = 2; \t\t\t\tcashX(loot, ",
+"估计GSP为⟦0⟧${prosperity > 0 ? "
+]
+},
+"patch": {
+"n": 2,
+"samples": [
+"App.Patch.Utils.patch 被调用时传入 patch",
+"App.Patch.Utils.patch 被调用时传入 patchType '⟦0⟧'，但"
+]
+},
+"patchtype": {
+"n": 2,
+"samples": [
+"Patch.Utils.patch 被调用时传入 patchType '⟦0⟧'，但未指定 location！",
+"patchType '⟦0⟧' 只能与 V 一起使用"
+]
+},
+"numberwithpluralone": {
+"n": 2,
+"samples": [
+"你还需要额外的 ⟦0⟧ 来供养 ${numberWithPluralOne(slaveCount(), ",
+"这足以供养 ${numberWithPluralOne(slaveCount(), "
+]
+},
+"slavecount": {
+"n": 2,
+"samples": [
+"供养 ${numberWithPluralOne(slaveCount(), ",
+"供养 ${numberWithPluralOne(slaveCount(), "
+]
+},
+"lithgow": {
+"n": 2,
+"samples": [
+"以及，秉承⟦0⟧的传统，一支Lithgow EF88 Austeyr无托突击步枪",
+"并且，秉承⟦0⟧的传统，一挺Lithgow F89 Maximi通用机枪"
+]
+},
+"ischild": {
+"n": 2,
+"samples": [
+"isChild：ID 为 ⟦0⟧ 的人类缺少以下属性：⟦1⟧",
+"isChild：human 是数字或未定义"
+]
+},
+"isplayer": {
+"n": 2,
+"samples": [
+"isPlayer：ID 为 ⟦0⟧ 的人类缺少以下属性：⟦1⟧",
+"isPlayer：human 是数字或未定义"
+]
+},
+"istankslave": {
+"n": 2,
+"samples": [
+"isTankSlave：ID 为 ⟦0⟧ 的人类缺少以下属性：⟦1⟧",
+"isTankSlave：human 是数字或未定义"
+]
+},
+"race": {
+"n": 2,
+"samples": [
+"患有白化病  * @param {string} race 孩子",
+"⟦0⟧是⟦1⟧${(slave.race !== slave.origRace) ? "
+]
+},
+"spoken": {
+"n": 2,
+"samples": [
+"⟦0⟧试图用你的目光遮住⟦1⟧的裸体 ${Spoken(slave, ",
+"忍不住想要 pamper ⟦0⟧的乳房。${Spoken(eventSlave, "
+]
+},
+"lora-loader": {
+"n": 2,
+"samples": [
+"找不到 lora-loader 脚本！是否已安装 RGThree ComfyUI",
+"正在获取 lora-loader，请稍候……"
+]
+},
+"bodyguard": {
+"n": 2,
+"samples": [
+"你完全缺乏战斗技巧，这让上校确信${S.Bodyguard ? ",
+"凭借一些战争专长，上校认为 ${S.Bodyguard ? "
+]
+},
+"appendnewelement": {
+"n": 2,
+"samples": [
+"果开关是详尽的 \t\t\t\t\t\tApp.UI.DOM.appendNewElement(\"span\", div, ",
+"构造。`  \t\t);  \t\tApp.UI.DOM.appendNewElement("
+]
+},
+"inspectee": {
+"n": 2,
+"samples": [
+"riginSlave.slaveName !== inspectee.slaveName) ? ",
+"⟦0⟧ 挤出一股 ${inspectee.milkFlavor === \"none\" ? "
+]
+},
+"mean": {
+"n": 2,
+"samples": [
+"Height.mean(): 未知基因 ⟦0⟧，返回 XX 与 XY 之",
+"Height.mean()：不可存活基因 ⟦0⟧"
+]
+},
+"assignmissingdefaults": {
+"n": 2,
+"samples": [
+"assignMissingDefaults() 要求位置 ⟦0⟧ 的参数必须是对象",
+"assignMissingDefaults() 要求第 1 个位置的参数为对象"
+]
+},
+"ceil": {
+"n": 2,
+"samples": [
+"我 ⟦0⟧ ${Math.ceil(child.preg) - 40 > 1 ? ",
+"我 ⟦0⟧ ${Math.ceil(slave.preg) - 40 > 1 ? "
+]
+},
+"eslint": {
+"n": 2,
+"samples": [
+"an/fc-pregmod 相比有改动的文件运行 ESLint",
+"正在对 ⟦0⟧ 个文件运行 ESLint"
+]
+},
+"windows": {
+"n": 2,
+"samples": [
+"已选择下载预编译的 Windows 版 FCHost。",
+"使用 Wine 运行 Windows 版 FCHost"
+]
+},
+"candoanal": {
+"n": 2,
+"samples": [
+"这位女商人显然想要⟦0⟧的屁股，所以你${!canDoAnal(eventSlave) ? ",
+"你把⟦0⟧带到沙发旁，${!canDoAnal(eventSlave) ? "
+]
+},
+"belly": {
+"n": 2,
+"samples": [
+"⟦0⟧脸朝下扔到沙发上，${eventSlave.belly >= 5000 ? ",
+"⟦0⟧分开⟦1⟧的双腿${eventSlave.belly >= 10000 ? "
+]
+},
+"barely": {
+"n": 2,
+"samples": [
+"huipil barely comes down far enough to",
+"qipao barely comes down far enough to"
+]
+},
+"comes": {
+"n": 2,
+"samples": [
+"huipil barely comes down far enough to cover",
+"qipao barely comes down far enough to cover"
+]
+},
+"down": {
+"n": 2,
+"samples": [
+"huipil barely comes down far enough to cover ⟦0⟧ ",
+"qipao barely comes down far enough to cover ⟦0⟧ "
+]
+},
+"enough": {
+"n": 2,
+"samples": [
+"il barely comes down far enough to cover ⟦0⟧ 胯部.",
+"ao barely comes down far enough to cover ⟦0⟧ 胯部."
+]
+},
+"career": {
+"n": 2,
+"samples": [
+"的职业在  * @param {string} [career]  * @returns {",
+" 被纹在 ⟦0⟧ 左大腿内侧。'}, \t\tcareer: "
+]
+},
+"agentlover": {
+"n": 2,
+"samples": [
+"⟦0⟧ 牵起你的手，领着你${agentLover ? ",
+"与⟦0⟧共度时光${agentLover ? "
+]
+},
+"path": {
+"n": 2,
+"samples": [
+".instructions.⟦0⟧.⟦1⟧'：'{path}' {change}",
+"path.resolve的参数必须是字符串"
+]
+},
+"earshape": {
+"n": 2,
+"samples": [
+"内耳，但有听力障碍${(slave.earShape === \"none\") ? ",
+"⟦0⟧ 有 ${child.earShape !== \"none\" ? "
+]
+},
+"fametype": {
+"n": 2,
+"samples": [
+"⟦0⟧以${slave.porn.fameType === \"generic\" ? ",
+" : slave.porn.fameType} 色情${(slave.porn.prestig"
+]
+},
+"markings": {
+"n": 2,
+"samples": [
+"⟦0⟧ ⟦1⟧ 是 ⟦2⟧${child.markings === \"freckles\" ? ",
+" : child.markings === \"满脸雀斑\" ? "
+]
+},
+"earteffect": {
+"n": 2,
+"samples": [
+"⟦0⟧ 的耳朵是 ⟦1⟧${slave.earTEffect === \"none\" ? ",
+"你有 ⟦0⟧ 耳朵${PC.earTEffect === \"none\" ? "
+]
+},
+"setkey": {
+"n": 2,
+"samples": [
+"setKey '⟦0⟧' 只能与 V 一起使用",
+"setKey '⟦0⟧' 没有对象则无法使用"
+]
+},
+"gitlab": {
+"n": 2,
+"samples": [
+"你是否处于GitLab CI环境中？",
+"假定使用 GitLab CI 环境"
+]
+},
+"json": {
+"n": 2,
+"samples": [
+"创建/更新 settings.json 后退出",
+"resources/姿势/⟦0⟧.json"
+]
+},
+"typescript": {
+"n": 2,
+"samples": [
+"TypeScript 编译器发现了 ⟦0⟧ 个问题。",
+"TypeScript 编译器未发现任何问题。"
+]
+},
+"fpcimpreg": {
+"n": 2,
+"samples": [
+"在 fPCImpreg() 中发现意外的肛门值 '⟦0⟧'",
+"在 fPCImpreg() 中发现意外的阴道值 '⟦0⟧'"
+]
+},
+"javascript": {
+"n": 2,
+"samples": [
+"为容忍我的JavaScript无能。",
+"这段内容是 JavaScript 代码片段，不是可翻译的自然语言文本；其中包含正则"
+]
+},
+"marked": {
+"n": 2,
+"samples": [
+"marked()：输入参数未定义或为 null",
+"marked(): 输入参数类型为 "
+]
+},
+"resources": {
+"n": 2,
+"samples": [
+"resources/姿势/⟦0⟧.json",
+"resources/姿态/⟦0⟧.png"
+]
+},
+"pregweek": {
+"n": 2,
+"samples": [
+"“⟦0⟧周${child.pregWeek !== -1 ? ",
+"为 ⟦0⟧ ${(slave.pregWeek === 1) ? "
+]
+},
+"buttimplanttype": {
+"n": 2,
+"samples": [
+"⟦0⟧ 有着过大的 ${child.buttImplantType === \"string\" ? ",
+"⟦0⟧ 有 ${child.buttImplantType === \"string\" ? "
+]
+},
+"reactiveimagedb": {
+"n": 2,
+"samples": [
+"为ReactiveImageDB添加实验性头像功能。",
+"ReactiveImageDB：意外的头像条目 > 1"
+]
+},
+"fathername": {
+"n": 2,
+"samples": [
+"父亲姓名：${(genes.fatherName) ? genes.fatherName : ",
+"enes.fatherName) ? genes.fatherName : "
+]
+},
+"getparent": {
+"n": 2,
+"samples": [
+"父亲：${slave.father ? getParent(slave.father) : ",
+"母亲：${slave.mother ? getParent(slave.mother) : "
+]
+},
+"mothername": {
+"n": 2,
+"samples": [
+"母亲名字：${(genes.motherName) ? genes.motherName : ",
+"enes.motherName) ? genes.motherName : "
+]
+},
+"terminatable": {
+"n": 2,
+"samples": [
+"终止 #terminatable 个你的胎儿",
+"终止 #terminatable 个可终止的 #fetuses"
+]
+},
+"genesis": {
+"n": 2,
+"samples": [
+"base2/睫毛/Genesis8Eyelashes 2.jpg",
+"base2/睫毛/Genesis8Eyelashes 9.jpg"
+]
+},
+"eyelashes": {
+"n": 2,
+"samples": [
+"base2/睫毛/Genesis8Eyelashes 2.jpg",
+"base2/睫毛/Genesis8Eyelashes 9.jpg"
+]
+},
+"pako": {
+"n": 2,
+"samples": [
+"pako 压缩（来自 Nodeca 项目）",
+"pako 解压（来自 Nodeca 项目）"
+]
+},
+"nodeca": {
+"n": 2,
+"samples": [
+"pako 压缩（来自 Nodeca 项目）",
+"pako 解压（来自 Nodeca 项目）"
+]
+},
+"lightbox-btn-": {
+"n": 2,
+"samples": [
+"#lightbox-btn-复制-负",
+"#lightbox-btn-生成添加"
+]
+},
+"tweego": {
+"n": 2,
+"samples": [
+"在以下位置找到系统 tweego：",
+"正在使用捆绑的 tweego 于 "
+]
+},
+"fetuses": {
+"n": 2,
+"samples": [
+"终止 #terminatable 个可终止的 #fetuses",
+"移植 #transplantable 个可移植 #fetuses"
+]
+},
+"hypertrophied": {
+"n": 2,
+"samples": [
+" hypertrophied 阴茎裸露悬挂。",
+" hypertrophied 阴茎裸露悬挂。 "
+]
+},
+"hostagestate": {
+"n": 1,
+"samples": [
+"，并把我剩下的一切都签给你。${(V.rival.hostageState > 0 && hostageActor) ? "
+]
+},
+"prestigious": {
+"n": 1,
+"samples": [
+"会——显然，虽然你在你的摩天大楼里就读于一所相当 prestigious 的大学，但这并不意味着这些男生在金钱管理方面懂得"
+]
+},
+"damk-": {
+"n": 1,
+"samples": [
+"隶——是多么严重的错误。Abna Sakhmat damk-”你关掉了报告。这差不多就是你需要看到的全部内容。"
+]
+},
+"pronouns": {
+"n": 1,
+"samples": [
+"  * @property {App.Utils.Pronouns} marketPN 市场助手的代词。  * @p"
+]
+},
+"marketpn": {
+"n": 1,
+"samples": [
+"rty {App.Utils.Pronouns} marketPN 市场助手的代词。  * @property {s"
+]
+},
+"attire": {
+"n": 1,
+"samples": [
+"词。  * @property {string} attire 记录玩家在某些分支中选择的服装类型。  */  "
+]
+},
+"back": {
+"n": 1,
+"samples": [
+"s back up to the nape of her ne"
+]
+},
+"nape": {
+"n": 1,
+"samples": [
+"s back up to the nape of her neck. \t\t\t⟦0⟧ \t\t\t⟦"
+]
+},
+"neck": {
+"n": 1,
+"samples": [
+"ck up to the nape of her neck. \t\t\t⟦0⟧ \t\t\t⟦1⟧ \t\t\t\t突然，较小"
+]
+},
+"superfetation": {
+"n": 1,
+"samples": [
+"女人为了生育而在婚姻的纽带中发生性关系的线索${(superfetation === 1) ? "
+]
+},
+"ppmod": {
+"n": 1,
+"samples": [
+"进一步扩展——又通过异期复孕进一步扩展。也感谢其对ppmod、ramod、implmod、cfpmod和psm"
+]
+},
+"ramod": {
+"n": 1,
+"samples": [
+"—又通过异期复孕进一步扩展。也感谢其对ppmod、ramod、implmod、cfpmod和psmod（怀孕速"
+]
+},
+"implmod": {
+"n": 1,
+"samples": [
+"复孕进一步扩展。也感谢其对ppmod、ramod、implmod、cfpmod和psmod（怀孕速度）的贡献。为孵"
+]
+},
+"cfpmod": {
+"n": 1,
+"samples": [
+"也感谢其对ppmod、ramod、implmod、cfpmod和psmod（怀孕速度）的贡献。为孵化器添加了怀孕"
+]
+},
+"psmod": {
+"n": 1,
+"samples": [
+"mod、ramod、implmod、cfpmod和psmod（怀孕速度）的贡献。为孵化器添加了怀孕适应升级。"
+]
+},
+"futanari": {
+"n": 1,
+"samples": [
+"性别激进主义：上校现在变成了一个拥有巨大生殖器的 futanari；你经常看到她与她的奴隶女孩在沙发上玩弄它。当她不"
+]
+},
+"antebellumslavesurnames": {
+"n": 1,
+"samples": [
+": App.Data.misc.antebellumSlaveSurnames }; /* * 男性姓氏池的工作方式不同：大多数"
+]
+},
+"malesurnamepoolselector": {
+"n": 1,
+"samples": [
+"姓氏关联起来。 */ App.Data.misc.maleSurnamePoolSelector = { \t"
+]
+},
+"extends": {
+"n": 1,
+"samples": [
+"class TimeGatedPlotEvent extends App.Events.BaseEvent { \t"
+]
+},
+"baseevent": {
+"n": 1,
+"samples": [
+"Event extends App.Events.BaseEvent { \tconstructor(actors, p"
+]
+},
+"constructor": {
+"n": 1,
+"samples": [
+" App.Events.BaseEvent { \tconstructor(actors, params) { \t\tsupe"
+]
+},
+"super": {
+"n": 1,
+"samples": [
+"ctor(actors, params) { \t\tsuper(actors, params);  \t\t// 稀"
+]
+},
+"assistant": {
+"n": 1,
+"samples": [
+"办公室你的办公桌前 ⟦1⟧，⟦2⟧ 你，${(V.assistant.personality > 0) ? "
+]
+},
+"personality": {
+"n": 1,
+"samples": [
+"⟦1⟧，⟦2⟧ 你，${(V.assistant.personality > 0) ? "
+]
+},
+"associate": {
+"n": 1,
+"samples": [
+"见惯，但不知为何，这从未停止过乐趣。你看了看你的 associate 留下的润滑剂瓶子，然后决定没有必要使用，因为这个"
+]
+},
+"rejuvenation": {
+"n": 1,
+"samples": [
+"喜欢佩戴贞洁带，所有屁股奴隶都喜欢臀部增强和肛门 rejuvenation 手术。屁股奴隶不介意缺乏荷尔蒙女性化。这种癖好会"
+]
+},
+"lurcher": {
+"n": 1,
+"samples": [
+"孩子，奴隶尽 ⟦2⟧ 所能地顺从。受到启发，你的 lurcher 轻抚 ⟦3⟧，制造出一种令人作呕的伪爱怀孕性行为"
+]
+},
+"hydroponics": {
+"n": 1,
+"samples": [
+"生长在 ${V.farmyardUpgrades.hydroponics ? "
+]
+},
+"hotties": {
+"n": 1,
+"samples": [
+"，仿佛是在一个欣赏的观众面前。\"如果我们卖掉这些 hotties，他们会更加习惯我们，\" ⟦2⟧调皮地说。\"让他们"
+]
+},
+"oceanic": {
+"n": 1,
+"samples": [
+"另一部分主要被 ${V.terrain !== \"oceanic\" && V.terrain !== \"marin"
+]
+},
+"marine": {
+"n": 1,
+"samples": [
+"eanic\" && V.terrain !== \"marine\" ? "
+]
+},
+"handjob": {
+"n": 1,
+"samples": [
+"着一个你奴隶的小型代表，给 ⟦2⟧ 一个强有力的 handjob。这个奴隶一定是在使用 penthouse 的许多"
+]
+},
+"penthouse": {
+"n": 1,
+"samples": [
+"个强有力的 handjob。这个奴隶一定是在使用 penthouse 的许多振动器之一。奴隶达到高潮后瘫倒，精疲力尽。"
+]
+},
+"head": {
+"n": 1,
+"samples": [
+"由于你的可怜的Head Girl出于某种原因无法勃起，⟦0⟧便在⟦1⟧的"
+]
+},
+"girl": {
+"n": 1,
+"samples": [
+"由于你的可怜的Head Girl出于某种原因无法勃起，⟦0⟧便在⟦1⟧的阴茎上套上"
+]
+},
+"inconsolably": {
+"n": 1,
+"samples": [
+"你把药片递给⟦0⟧，而⟦1⟧继续 inconsolably 哭泣，一边道歉，直到药物夺走了⟦2⟧对任何事情的"
+]
+},
+"aztec": {
+"n": 1,
+"samples": [
+"的生理指标和产量。`, \t\t\t\t\"Aztec Revivalist\": `这些看起来像生育雕像"
+]
+},
+"egyptian": {
+"n": 1,
+"samples": [
+"挤奶机，让人感觉这个地方非常威严。`, \t\t\t\t\"Egyptian Revivalist\": `那里的屏幕列出每个奴"
+]
+},
+"glory": {
+"n": 1,
+"samples": [
+"你带⟦0⟧去到 glory hole 区域，那里有明确的标签标明为奴隶种族保"
+]
+},
+"hole": {
+"n": 1,
+"samples": [
+"你带⟦0⟧去到 glory hole 区域，那里有明确的标签标明为奴隶种族保留的孔洞，"
+]
+},
+"fuck-holes": {
+"n": 1,
+"samples": [
+"有明确的标签标明为奴隶种族保留的孔洞，而⟦1⟧的 fuck-holes 会受到 \"同情\" 的 arcology 公民的 "
+]
+},
+"thighs": {
+"n": 1,
+"samples": [
+"微笑的跨性别者奉献出⟦2⟧的肛门，而每个⟦3⟧的 thighs 展示着一个跨性别者同时被 sodomized 和"
+]
+},
+"sodomized": {
+"n": 1,
+"samples": [
+"⟦3⟧的 thighs 展示着一个跨性别者同时被 sodomized 和 sodomizing 的后视图。"
+]
+},
+"sodomizing": {
+"n": 1,
+"samples": [
+"展示着一个跨性别者同时被 sodomized 和 sodomizing 的后视图。"
+]
+},
+"natural": {
+"n": 1,
+"samples": [
+"s natural that slaves required to "
+]
+},
+"that": {
+"n": 1,
+"samples": [
+"s natural that slaves required to carry"
+]
+},
+"required": {
+"n": 1,
+"samples": [
+"s natural that slaves required to carry such burdens sh"
+]
+},
+"carry": {
+"n": 1,
+"samples": [
+" that slaves required to carry such burdens should rese"
+]
+},
+"such": {
+"n": 1,
+"samples": [
+"slaves required to carry such burdens should resent ⟦0"
+]
+},
+"burdens": {
+"n": 1,
+"samples": [
+"s required to carry such burdens should resent ⟦0⟧.`, \t\t\t"
+]
+},
+"should": {
+"n": 1,
+"samples": [
+"ed to carry such burdens should resent ⟦0⟧.`, \t\t\t\t\tapply"
+]
+},
+"resent": {
+"n": 1,
+"samples": [
+"arry such burdens should resent ⟦0⟧.`, \t\t\t\t\tapplyDesc: `"
+]
+},
+"applydesc": {
+"n": 1,
+"samples": [
+"hould resent ⟦0⟧.`, \t\t\t\t\tapplyDesc: `比⟦1⟧之前更加为⟦2⟧苗条的身材感到自豪，"
+]
+},
+"still": {
+"n": 1,
+"samples": [
+"疲力尽地堆在一起睡着了。他们变得更加信任你。⟦0⟧still more trusting of you.⟦1⟧"
+]
+},
+"more": {
+"n": 1,
+"samples": [
+"一起睡着了。他们变得更加信任你。⟦0⟧still more trusting of you.⟦1⟧"
+]
+},
+"trusting": {
+"n": 1,
+"samples": [
+"。他们变得更加信任你。⟦0⟧still more trusting of you.⟦1⟧"
+]
+},
+"createlazyfile": {
+"n": 1,
+"samples": [
+"延迟加载本应在 createLazyFile 中执行（设置内容），但并没有。延迟加载仅在 We"
+]
+},
+"worker": {
+"n": 1,
+"samples": [
+"执行（设置内容），但并没有。延迟加载仅在 Web Worker 中有效。请在主线程的 emcc 中使用 --em"
+]
+},
+"nakhtu-aa": {
+"n": 1,
+"samples": [
+"时，当地的伊姆霍特普神庙是治疗与强化的场所，你的 nakhtu-aa 可以在那里获得前沿现代医学的奇迹以及更传统的疗法"
+]
+},
+"cavernous": {
+"n": 1,
+"samples": [
+" ⟦1⟧ 的结局显而易见：⟦2⟧ 被锁链绑在某个 cavernous 工厂农场的挤奶架上，牛奶正从 ⟦3⟧ 的身体中流"
+]
+},
+"monolithic": {
+"n": 1,
+"samples": [
+" ⟦1⟧ oversized 的毛衣远离 ⟦2⟧ monolithic 的植入物填充的肚子，但它们几乎无法掩盖其庞大的质"
+]
+},
+"lewdly": {
+"n": 1,
+"samples": [
+"它们几乎无法掩盖其庞大的质量，因为 ⟦2⟧的肚子 lewdly 膨胀在它们之间。"
+]
+},
+"titanic": {
+"n": 1,
+"samples": [
+" ⟦1⟧ oversized 的毛衣远离 ⟦2⟧ titanic 的植入物填充的肚子，但它们几乎无法掩盖其尺寸，因"
+]
+},
+"scale": {
+"n": 1,
+"samples": [
+"的可选 turbo LoRA。使用时，将 CFG Scale 设为 1，Sampling Steps 设为 8"
+]
+},
+"sampling": {
+"n": 1,
+"samples": [
+"oRA。使用时，将 CFG Scale 设为 1，Sampling Steps 设为 8-12。可通过 Model "
+]
+},
+"steps": {
+"n": 1,
+"samples": [
+" CFG Scale 设为 1，Sampling Steps 设为 8-12。可通过 Model 标签页中的“"
+]
+},
+"model": {
+"n": 1,
+"samples": [
+"mpling Steps 设为 8-12。可通过 Model 标签页中的“Anima Turbo LoRA”选"
+]
+},
+"society": {
+"n": 1,
+"samples": [
+" Society ⟦1⟧would prefer⟦2⟧ ⟦0⟧的身"
+]
+},
+"would": {
+"n": 1,
+"samples": [
+" Society ⟦1⟧would prefer⟦2⟧ ⟦0⟧的身体稍微有趣一些，但"
+]
+},
+"prefer": {
+"n": 1,
+"samples": [
+" Society ⟦1⟧would prefer⟦2⟧ ⟦0⟧的身体稍微有趣一些，但同意一个简单的"
+]
+},
+"context": {
+"n": 1,
+"samples": [
+"* @param {FC.HumanState} context  * @param {FC.HumanState"
+]
+},
+"aslink": {
+"n": 1,
+"samples": [
+"tor  * @param {boolean} [asLink] 当为true时，不使用奴隶"
+]
+},
+"have": {
+"n": 1,
+"samples": [
+" : \"have yor own orgasm\"} 并抽出，⟦0⟧"
+]
+},
+"orgasm": {
+"n": 1,
+"samples": [
+" : \"have yor own orgasm\"} 并抽出，⟦0⟧冲动地将⟦1⟧的双臂环住你的脖"
+]
+},
+"breezeindigo": {
+"n": 1,
+"samples": [
+"BreezeIndigo 的 Pony Diffusion 需要在 Com"
+]
+},
+"pony": {
+"n": 1,
+"samples": [
+"BreezeIndigo 的 Pony Diffusion 需要在 ComfyUI 中安"
+]
+},
+"comfymanager": {
+"n": 1,
+"samples": [
+"在 ComfyUI 中安装一些额外扩展。可以使用 ComfyManager 或手动安装。每个扩展的链接如下。"
+]
+},
+"offer": {
+"n": 1,
+"samples": [
+"s offer. The swords may not even"
+]
+},
+"swords": {
+"n": 1,
+"samples": [
+"s offer. The swords may not even be genuine "
+]
+},
+"even": {
+"n": 1,
+"samples": [
+"ffer. The swords may not even be genuine for all you k"
+]
+},
+"genuine": {
+"n": 1,
+"samples": [
+"e swords may not even be genuine for all you know.`, igno"
+]
+},
+"know": {
+"n": 1,
+"samples": [
+"n be genuine for all you know.`, ignore)); \t\tchoices.p"
+]
+},
+"ignore": {
+"n": 1,
+"samples": [
+"uine for all you know.`, ignore)); \t\tchoices.push(new Ap"
+]
+},
+"choices": {
+"n": 1,
+"samples": [
+" you know.`, ignore)); \t\tchoices.push(new App.Events.Resu"
+]
+},
+"result": {
+"n": 1,
+"samples": [
+"ices.push(new App.Events.Result(`购买这些剑。也许有一天你会"
+]
+},
+"orifice": {
+"n": 1,
+"samples": [
+" \t\t\t\t\t\t: orifice()}, 导致一股浓稠的精液从里面滑出。完成任务后"
+]
+},
+"config": {
+"n": 1,
+"samples": [
+"e === ⟦1⟧。你是否忘记在'src/002-config/fc-version.js'中递增版本号了？"
+]
+},
+"fc-version": {
+"n": 1,
+"samples": [
+"1⟧。你是否忘记在'src/002-config/fc-version.js'中递增版本号了？"
+]
+},
+"openapi": {
+"n": 1,
+"samples": [
+"奴隶互动中启用聊天标签页。它使用你选择的 LLM OpenAPI 端点。（不要使用 OPENAI，使用 Oobab"
+]
+},
+"openai": {
+"n": 1,
+"samples": [
+"选择的 LLM OpenAPI 端点。（不要使用 OPENAI，使用 Oobabooga、KoboldCPP 等"
+]
+},
+"oobabooga": {
+"n": 1,
+"samples": [
+"enAPI 端点。（不要使用 OPENAI，使用 Oobabooga、KoboldCPP 等）"
+]
+},
+"koboldcpp": {
+"n": 1,
+"samples": [
+"不要使用 OPENAI，使用 Oobabooga、KoboldCPP 等）"
+]
+},
+"scandalously": {
+"n": 1,
+"samples": [
+"塞得满满的。你臀部的一半实际上在短裤里，另一半则 scandalously 地鼓了出来。"
+]
+},
+"fsbodypurist'": {
+"n": 1,
+"samples": [
+"utureSocieties.isActive('FSBodyPurist', arcology) ? "
+]
+},
+"boob": {
+"n": 1,
+"samples": [
+" boob growth drugs？如果每个人都一看到我就"
+]
+},
+"growth": {
+"n": 1,
+"samples": [
+" boob growth drugs？如果每个人都一看到我就立刻想到触摸和"
+]
+},
+"linkreplace": {
+"n": 1,
+"samples": [
+"重机商店。 `, \t\t\t\t\tApp.UI.DOM.linkReplace(\"去那里购物\", \t\t\t\t\t\t`你决定去看看起重"
+]
+},
+"loop": {
+"n": 1,
+"samples": [
+"像奴隶礼物一样影响游戏。 \ttags: {}, \tloop: true, \t// @ts-ignore \td"
+]
+},
+"ts-ignore": {
+"n": 1,
+"samples": [
+"s: {}, \tloop: true, \t// @ts-ignore \tdisableSelection: true,"
+]
+},
+"disableselection": {
+"n": 1,
+"samples": [
+"p: true, \t// @ts-ignore \tdisableSelection: true, \tintro: `正在直播的⟦0⟧"
+]
+},
+"intro": {
+"n": 1,
+"samples": [
+"disableSelection: true, \tintro: `正在直播的⟦0⟧"
+]
+},
+"device": {
+"n": 1,
+"samples": [
+"，⟦1⟧ 被搀扶着回到你的办公室${(slave.device < -20) ? "
+]
+},
+"fucktoys": {
+"n": 1,
+"samples": [
+"1⟧在fuckpit里花了很多时间，从⟦0⟧的其他fucktoys的乳房中喝酒后，获得了对乳房的癖好。⟦2⟧"
+]
+},
+"arcologyupgrade": {
+"n": 1,
+"samples": [
+"续减少，不久之后，食品价格便因此开始上涨。${V.arcologyUpgrade.hydro ? "
+]
+},
+"hydro": {
+"n": 1,
+"samples": [
+"开始上涨。${V.arcologyUpgrade.hydro ? "
+]
+},
+"heroslavespurchased": {
+"n": 1,
+"samples": [
+"每个数据库都有自己的 ID 范围；这确保修复 V.heroSlavesPurchased 中的 ID"
+]
+},
+"genemods": {
+"n": 1,
+"samples": [
+"注入你的乳头，⟦1⟧ 保持它们肿胀和充血${PC.geneMods.NCS === 1 ? "
+]
+},
+"duration": {
+"n": 1,
+"samples": [
+"态城间战争已经拖了 ⟦0⟧ ${(V.rival.duration > 1) ? "
+]
+},
+"number": {
+"n": 1,
+"samples": [
+"s 设置。  * @param {number} s 要格式化的数字。  * @returns "
+]
+},
+"absurdly": {
+"n": 1,
+"samples": [
+"⟦0⟧的化身的屁股。在下面，奴隶⟦1⟧正在用一个 absurdly 大的 dildo 的 fuckmachine 进"
+]
+},
+"derangedlonder": {
+"n": 1,
+"samples": [
+" \t\t/* 添加了职业以匹配出身。添加了口音。 -DerangedLonder */ \t\tID: 900053, \t\tslave"
+]
+},
+"pristine": {
+"n": 1,
+"samples": [
+"并发现只有一個 pristine 的肛门等待着 ⟦0⟧。尊重 ⟦1⟧ 的处女肛门，"
+]
+},
+"milking": {
+"n": 1,
+"samples": [
+"⟧ 的情况下仍然享受着。⟦1⟧ 在剩下的 ⟦2⟧ milking 时间里试图隐藏显而易见的愉悦，但失败了 ⟦3⟧"
+]
+},
+"shift": {
+"n": 1,
+"samples": [
+"bo LoRA 开关、AI 自定义画师选项，以及 Shift（蒸馏 CFG 比例）配置。"
+]
+},
+"damkun": {
+"n": 1,
+"samples": [
+"mik qalbik, abna Sakhmat damkun.（以太阳之名，我攫取你的心；塞赫麦特之子掌握着你"
+]
+},
+"birthstotal": {
+"n": 1,
+"samples": [
+"是很高兴能成为母亲${(body.counter.birthsTotal > 0) ? "
+]
+},
+"ngbot": {
+"n": 1,
+"samples": [
+"penPose 的话，这个功能将不会被使用。这是 NGBot 的 FC LoRA 包的一部分。"
+]
+},
+"approves": {
+"n": 1,
+"samples": [
+"社会 ⟦2⟧approves⟦3⟧ 对 ⟦0⟧ 的巨大乳房；⟦1⟧ 的乳房进一"
+]
+},
+"bouncing": {
+"n": 1,
+"samples": [
+"⟧ 的巨大乳房；⟦1⟧ 的乳房进一步推动了奴隶上 bouncing boobs 的时尚。"
+]
+},
+"bestiality": {
+"n": 1,
+"samples": [
+"k 了 ${eventSlave.counter.bestiality === 0 ? \"第一次。\" : "
+]
+},
+"grotesquely": {
+"n": 1,
+"samples": [
+"当你试图吸引顾客来强奸 ⟦0⟧ 那个 grotesquely 膨胀的身体时， ⟦1⟧ 的身体开始生出 ⟦2⟧ "
+]
+},
+"shemale": {
+"n": 1,
+"samples": [
+"一位同样为 Shemale 的 bimbo，不过新头像更年轻，显然更书呆子气"
+]
+},
+"pudicitia": {
+"n": 1,
+"samples": [
+"暗示她的贞洁（pudicitia），也就是她的纯洁，若与像你这样有权势的人发生性关"
+]
+},
+"slaveapproves": {
+"n": 1,
+"samples": [
+"尝试几次，但⟦0⟧终于成功将阴茎插入了⟦1⟧ ${slaveApproves && act === Acts.VAGINAL "
+]
+},
+"eash": {
+"n": 1,
+"samples": [
+"附近被称为“Eash Alrukh”的无人机舱区，存放着坚固而强大的“"
+]
+},
+"saghir": {
+"n": 1,
+"samples": [
+" Alrukh”的无人机舱区，存放着坚固而强大的“saghir alrukh”无人机，它们带有风格化的机翼，随时"
+]
+},
+"thing": {
+"n": 1,
+"samples": [
+"双胞胎，⟦0⟧。同卵双胞胎。我们还接受过训练${(thing2.actualAge > V.minimumSl"
+]
+},
+"welcoming": {
+"n": 1,
+"samples": [
+"⟦0⟧的臀部放松而 welcoming，而 ⟦1⟧则将 ⟦2⟧的双腿向后托起，接受 mi"
+]
+},
+"loving": {
+"n": 1,
+"samples": [
+"腿向后托起，接受 missionary anal loving${(canSee(S.Concubine)) ?"
+]
+},
+"concubine": {
+"n": 1,
+"samples": [
+"y anal loving${(canSee(S.Concubine)) ? "
+]
+},
+"hormone": {
+"n": 1,
+"samples": [
+"苦地坚硬起来${child.drugs === \"hormone blockers\" || !(child.bal"
+]
+},
+"blockers": {
+"n": 1,
+"samples": [
+"child.drugs === \"hormone blockers\" || !(child.balls > 0 ? "
+]
+},
+"gamevariables": {
+"n": 1,
+"samples": [
+" (⟦1⟧)。必须在调用 'App.Verify.gameVariables()' 之前运行 BC。"
+]
+},
+"fucks": {
+"n": 1,
+"samples": [
+"你狠狠地 fucks ⟦0⟧ 的嘴，甚至强迫 ⟦1⟧ 不间断地深喉你的"
+]
+},
+"match": {
+"n": 1,
+"samples": [
+"t match (即\"anal\"强化了\"buttslut\")  "
+]
+},
+"fakepreg": {
+"n": 1,
+"samples": [
+"ve met \t\tfakePreg: 0, // 女性一半是否在戏弄男性玩家？ \t\t"
+]
+},
+"cooldown": {
+"n": 1,
+"samples": [
+": 0, // 女性一半是否在戏弄男性玩家？ \t\tcooldown: 0, // 再次可用需要多少周 \t\tvisit"
+]
+},
+"visits": {
+"n": 1,
+"samples": [
+"ldown: 0, // 再次可用需要多少周 \t\tvisits: 0, // 你已经进行了多少次"
+]
+},
+"isfertile": {
+"n": 1,
+"samples": [
+"当然，你们俩都知道，你实际上不能让⟦0⟧怀孕${isFertile(agent, true) && fertKnow"
+]
+},
+"false": {
+"n": 1,
+"samples": [
+"ram {boolean} [incubator=false] 若该孩子注定要进入培育器则为 true；否则为"
+]
+},
+"bitchy": {
+"n": 1,
+"samples": [
+"加了穿刺，修正了customDesc语法，增加了 bitchy 以符合 ⟦0⟧ 精明的马索希斯特个性。-Bone"
+]
+},
+"stress": {
+"n": 1,
+"samples": [
+" 被限制在阴道和口腔的 stress 对 ⟦0⟧ 来说 ⟦1⟧ 很困难。⟦2⟧"
+]
+},
+"trust": {
+"n": 1,
+"samples": [
+"开始褪去⟦2⟧的衣物，${(eventSlave.trust > 20) ? "
+]
+},
+"webworker": {
+"n": 1,
+"samples": [
+"在现代浏览器中，无法在 webworker 之外执行同步二进制 XHR。请在 emcc 中使"
+]
+},
+"upgrade": {
+"n": 1,
+"samples": [
+"设施改造工作之前，必须将 V.incubator.upgrade 移至 V.incubator.upgrades。"
+]
+},
+"upgrades": {
+"n": 1,
+"samples": [
+"r.upgrade 移至 V.incubator.upgrades。"
+]
+},
+"objectexistsandhaskeys": {
+"n": 1,
+"samples": [
+"扁平对象时。  * @see App.Utils.objectExistsAndHasKeys  *  * 旧版补丁的命名方案为： "
+]
+},
+"orgy": {
+"n": 1,
+"samples": [
+"作为fuckpit orgy的常客，⟦1⟧极大地提高了 ⟦0⟧ 的性欲。⟦2⟧"
+]
+},
+"majicmix": {
+"n": 1,
+"samples": [
+"果，请使用经过适当训练的照片级写实基础模型，例如 MajicMIX 或 Life Like Diffusion。"
+]
+},
+"life": {
+"n": 1,
+"samples": [
+"的照片级写实基础模型，例如 MajicMIX 或 Life Like Diffusion。"
+]
+},
+"like": {
+"n": 1,
+"samples": [
+"实基础模型，例如 MajicMIX 或 Life Like Diffusion。"
+]
+},
+"pregmood": {
+"n": 1,
+"samples": [
+"怀孕进度（pregMood 在 24+ 周时生效）—— -2：不孕，0：未怀"
+]
+},
+"were": {
+"n": 1,
+"samples": [
+"d get if a new FS were added \t *  这是评估你是否"
+]
+},
+"added": {
+"n": 1,
+"samples": [
+"d get if a new FS were added \t *  这是评估你是否"
+]
+},
+"rules": {
+"n": 1,
+"samples": [
+"访。你能看出⟦0⟧很紧张${eventSlave.rules.speech === \"restrictive\""
+]
+},
+"speech": {
+"n": 1,
+"samples": [
+"⟦0⟧很紧张${eventSlave.rules.speech === \"restrictive\" ? "
+]
+},
+"restrictive": {
+"n": 1,
+"samples": [
+"tSlave.rules.speech === \"restrictive\" ? "
+]
+},
+"intense": {
+"n": 1,
+"samples": [
+"intense. 当你进入你的奢华避风港时，只需轻轻一触，便可释"
+]
+},
+"under": {
+"n": 1,
+"samples": [
+"正在用⟦0⟧ oversized breasts under ⟦1⟧ swimsuit 和告诉⟦2⟧ 丰满的胸"
+]
+},
+"swimsuit": {
+"n": 1,
+"samples": [
+"rsized breasts under ⟦1⟧ swimsuit 和告诉⟦2⟧ 丰满的胸部很棒。"
+]
+},
+"school": {
+"n": 1,
+"samples": [
+"school⟦0⟧ 的形象，穿着牧师领和 ⟦1⟧ 平常的短格子"
+]
+},
+"intelligenceimplant": {
+"n": 1,
+"samples": [
+"ntelligence + eventSlave.intelligenceImplant > 50 ? `我"
+]
+},
+"tank": {
+"n": 1,
+"samples": [
+"tank top can never completely"
+]
+},
+"never": {
+"n": 1,
+"samples": [
+"tank top can never completely cover ⟦0⟧ 胸部，"
+]
+},
+"completely": {
+"n": 1,
+"samples": [
+"tank top can never completely cover ⟦0⟧ 胸部，随着 ⟦1⟧ 的移动，"
+]
+},
+"medicine": {
+"n": 1,
+"samples": [
+"带着 ⟦0⟧ 在 ⟦1⟧${(App.Medicine.Modification.scarRecord("
+]
+},
+"modification": {
+"n": 1,
+"samples": [
+"⟦0⟧ 在 ⟦1⟧${(App.Medicine.Modification.scarRecord(slave)[V.scar"
+]
+},
+"scarrecord": {
+"n": 1,
+"samples": [
+"pp.Medicine.Modification.scarRecord(slave)[V.scarTarget.loca"
+]
+},
+"scartarget": {
+"n": 1,
+"samples": [
+"tion.scarRecord(slave)[V.scarTarget.local]) ? "
+]
+},
+"local": {
+"n": 1,
+"samples": [
+"cord(slave)[V.scarTarget.local]) ? "
+]
+},
+"isanalvirgin": {
+"n": 1,
+"samples": [
+" && (isVaginalVirgin || !isAnalVirgin) ? "
+]
+},
+"cangetpregnant": {
+"n": 1,
+"samples": [
+"0⟧ ⟦1⟧愤怒地皱眉⟦2⟧面对这一事态变化${(canGetPregnant(body, true, true)) ? "
+]
+},
+"week-eventslave": {
+"n": 1,
+"samples": [
+"⟦0⟧和你在一起的时间还不长；仅仅才${V.week-eventSlave.weekAcquired > 1 ? "
+]
+},
+"weekacquired": {
+"n": 1,
+"samples": [
+"长；仅仅才${V.week-eventSlave.weekAcquired > 1 ? "
+]
+},
+"endweek": {
+"n": 1,
+"samples": [
+"未能完成所有 ⟦1⟧ 分配的工作，但 ${App.EndWeek.saVars.maidStats.count >"
+]
+},
+"savars": {
+"n": 1,
+"samples": [
+"1⟧ 分配的工作，但 ${App.EndWeek.saVars.maidStats.count > 2 ? "
+]
+},
+"maidstats": {
+"n": 1,
+"samples": [
+"作，但 ${App.EndWeek.saVars.maidStats.count > 2 ? "
+]
+},
+"count": {
+"n": 1,
+"samples": [
+"EndWeek.saVars.maidStats.count > 2 ? "
+]
+},
+"weekdisplay": {
+"n": 1,
+"samples": [
+"成长目前正在加速。⟦1⟧ 大约会在 ⟦2⟧ ${(weekDisplay > 1) ? "
+]
+},
+"foodsell": {
+"n": 1,
+"samples": [
+"App.Facilities.Farmyard.foodSell() 被传入的食物数量超过了可用食物量。"
+]
+},
+"machinery": {
+"n": 1,
+"samples": [
+"“部门”${V.farmyardUpgrades.machinery ? "
+]
+},
+"brothel": {
+"n": 1,
+"samples": [
+"⟧${App.Entity.facilities.brothel.hostedSlaves() > 1 ? "
+]
+},
+"hostedslaves": {
+"n": 1,
+"samples": [
+"ntity.facilities.brothel.hostedSlaves() > 1 ? "
+]
+},
+"sodomizers": {
+"n": 1,
+"samples": [
+"厂里既没有提供个人协助的挤奶女工，也没有安装自动 sodomizers。"
+]
+},
+"cockfeeder": {
+"n": 1,
+"samples": [
+"对着喂食器呻吟时，你抚摸着逐渐鼓胀的隆起 ${V.cockFeeder === 1 ? "
+]
+},
+"expander": {
+"n": 1,
+"samples": [
+"Expander of the Breasts 可以在 ⟦0⟧ a"
+]
+},
+"purifier": {
+"n": 1,
+"samples": [
+"Purifier of the Breasts 可以在 ⟦0⟧ a"
+]
+},
+"painal": {
+"n": 1,
+"samples": [
+"strapon 药物分配器升级、肛交配件，并成为 painal queen。"
+]
+},
+"queen": {
+"n": 1,
+"samples": [
+" 药物分配器升级、肛交配件，并成为 painal queen。"
+]
+},
+"pussies": {
+"n": 1,
+"samples": [
+"你将利用你个人的影响力，让 pussies 成为 arcology 中最时尚的洞穴。"
+]
+},
+"ts-expect-error": {
+"n": 1,
+"samples": [
+"lders, -2, 2) ?? 0; \t// @ts-expect-error 类型 "
+]
+},
+"language": {
+"n": 1,
+"samples": [
+"L'École的地方，”她的邻居插话道。${(V.language !== \"French\") ? "
+]
+},
+"french": {
+"n": 1,
+"samples": [
+"邻居插话道。${(V.language !== \"French\") ? "
+]
+},
+"four": {
+"n": 1,
+"samples": [
+"asAnyArms(eventSlave) ? \"four\" : "
+]
+},
+"accent": {
+"n": 1,
+"samples": [
+"思是“我爱你。”⟦1⟧继续打手语${(slave.accent === 3) ? "
+]
+},
+"partnerslave": {
+"n": 1,
+"samples": [
+"正在承受${canPenetrateThroat(partnerSlave) ? "
+]
+},
+"antebellum": {
+"n": 1,
+"samples": [
+">Antebellum South:⟦0⟧ 一个关于战前南方的愿景.⟦1"
+]
+},
+"south": {
+"n": 1,
+"samples": [
+">Antebellum South:⟦0⟧ 一个关于战前南方的愿景.⟦1⟧*/ \t\t"
+]
+},
+"artist": {
+"n": 1,
+"samples": [
+"要注入的艺术家标签，例如 ⟦0⟧artist_name⟦1⟧ 或 ⟦2⟧(asanagi:1."
+]
+},
+"asanagi": {
+"n": 1,
+"samples": [
+" ⟦0⟧artist_name⟦1⟧ 或 ⟦2⟧(asanagi:1.1)⟦3⟧。"
+]
+},
+"deepmurk": {
+"n": 1,
+"samples": [
+"使用原始 NoX/Deepmurk 内嵌矢量包绘制奴隶（BaroqueDress 的"
+]
+},
+"baroquedress": {
+"n": 1,
+"samples": [
+"始 NoX/Deepmurk 内嵌矢量包绘制奴隶（BaroqueDress 的作品就在那里）"
+]
+},
+"endswith": {
+"n": 1,
+"samples": [
+"进行护理，以照顾你${slave.nipples.endsWith(\"inverted\") ? "
+]
+},
+"undercut": {
+"n": 1,
+"samples": [
+"一侧被剃成一个长长的 undercut，垂落到 ⟦0⟧ 的乳房下方。"
+]
+},
+"just": {
+"n": 1,
+"samples": [
+"s just how ⟦0⟧ is.\"`)} ⟦1⟧ 咯咯笑。"
+]
+},
+"vibes": {
+"n": 1,
+"samples": [
+"0⟧ is.\"`)} ⟦1⟧ 咯咯笑。⟦2⟧ 有 vibes 手指。所以那"
+]
+},
+"syncfs": {
+"n": 1,
+"samples": [
+"警告：同时有 ⟦0⟧ 个 FS.syncfs 操作正在进行中，可能只是做了额外的工作"
+]
+},
+"isvirgin": {
+"n": 1,
+"samples": [
+"\"\"} 然后慢慢将你的 ⟦0⟧ 推入 ⟦1⟧ ${isVirgin ? "
+]
+},
+"second": {
+"n": 1,
+"samples": [
+"⟦0⟧在⟦1⟧的肛门周围纹有一圈文字，写着‘Second Pussy.’"
+]
+},
+"loser": {
+"n": 1,
+"samples": [
+"回垫子上，强迫⟦2⟧ ${hasBothLegs(loser) ? "
+]
+},
+"foodbuy": {
+"n": 1,
+"samples": [
+"App.Facilities.Farmyard.foodBuy() 被传入的数量大于 App.Facilitie"
+]
+},
+"foodstorageavailable": {
+"n": 1,
+"samples": [
+" App.Facilities.Farmyard.foodStorageAvailable()"
+]
+},
+"color": {
+"n": 1,
+"samples": [
+"Art Color Tools JS：无法为颜色字符串 ' 确定符合"
+]
+},
+"tools": {
+"n": 1,
+"samples": [
+"Art Color Tools JS：无法为颜色字符串 ' 确定符合 HTML "
+]
+},
+"frelation": {
+"n": 1,
+"samples": [
+"fRelation的无效伙伴：主⟦0⟧，伙伴⟦1⟧。"
+]
+},
+"specage": {
+"n": 1,
+"samples": [
+"当然，你对公司了如指掌，但销售${V.corp.SpecAge === 3 ? womenU : "
+]
+},
+"womenu": {
+"n": 1,
+"samples": [
+"${V.corp.SpecAge === 3 ? womenU : "
+]
+},
+"simple-compiler": {
+"n": 1,
+"samples": [
+"使用高级编译器时，请改为运行“simple-compiler.⟦0⟧”以使用简单编译器。"
+]
+},
+"strap-on": {
+"n": 1,
+"samples": [
+"当⟦0⟧享受着⟦1⟧ ⟦2⟧用strap-on fucking ⟦3⟧的感觉时。"
+]
+},
+"role": {
+"n": 1,
+"samples": [
+"role 角色 tabIndex 制表符索引 aria-l"
+]
+},
+"tabindex": {
+"n": 1,
+"samples": [
+"role 角色 tabIndex 制表符索引 aria-live 无障碍实时播报 "
+]
+},
+"aria-live": {
+"n": 1,
+"samples": [
+"role 角色 tabIndex 制表符索引 aria-live 无障碍实时播报 aria-busy 无障碍忙碌状"
+]
+},
+"aria-busy": {
+"n": 1,
+"samples": [
+" 制表符索引 aria-live 无障碍实时播报 aria-busy 无障碍忙碌状态 aria-selected 无障"
+]
+},
+"aria-selected": {
+"n": 1,
+"samples": [
+"障碍实时播报 aria-busy 无障碍忙碌状态 aria-selected 无障碍选中状态 aria-labelledby "
+]
+},
+"aria-labelledby": {
+"n": 1,
+"samples": [
+"状态 aria-selected 无障碍选中状态 aria-labelledby 无障碍标签关联 aria-hidden 无障碍隐"
+]
+},
+"aria-hidden": {
+"n": 1,
+"samples": [
+" aria-labelledby 无障碍标签关联 aria-hidden 无障碍隐藏状态 aria-expanded 无障"
+]
+},
+"aria-expanded": {
+"n": 1,
+"samples": [
+"标签关联 aria-hidden 无障碍隐藏状态 aria-expanded 无障碍展开状态"
+]
+},
+"loosens": {
+"n": 1,
+"samples": [
+"s 巨大的阴茎插入⟦1⟧loosens⟦2⟧ ⟦0⟧"
+]
+},
+"validgeneticeyecolor": {
+"n": 1,
+"samples": [
+"validGeneticEyeColor 收到的是 'undefined' 而不是字符串！"
+]
+},
+"undefined'": {
+"n": 1,
+"samples": [
+"lidGeneticEyeColor 收到的是 'undefined' 而不是字符串！正在将眼睛颜色设为 'brown'"
+]
+},
+"brown'": {
+"n": 1,
+"samples": [
+"fined' 而不是字符串！正在将眼睛颜色设为 'brown'"
+]
+},
+"damned": {
+"n": 1,
+"samples": [
+"纹身，写着‘fuck my ass and be damned.’"
+]
+},
+"impregnator": {
+"n": 1,
+"samples": [
+"⟦0⟧ 的阴道还远未准备好接受药物的通过 ${impregnator ? "
+]
+},
+"cashx": {
+"n": 1,
+"samples": [
+"s[0].prosperity = 2; \t\t\t\tcashX(loot, "
+]
+},
+"loot": {
+"n": 1,
+"samples": [
+"rosperity = 2; \t\t\t\tcashX(loot, "
+]
+},
+"tanks": {
+"n": 1,
+"samples": [
+"添加 V.incubator.tanks 的索引，使其与 V.slaves 和 V.cri"
+]
+},
+"cribs": {
+"n": 1,
+"samples": [
+"nks 的索引，使其与 V.slaves 和 V.cribs 相匹配"
+]
+},
+"location": {
+"n": 1,
+"samples": [
+"时传入 patchType '⟦0⟧'，但未指定 location！"
+]
+},
+"gzip": {
+"n": 1,
+"samples": [
+"在 gzip 上，LazyFiles 在访问长度时会强制下载整"
+]
+},
+"lazyfiles": {
+"n": 1,
+"samples": [
+"在 gzip 上，LazyFiles 在访问长度时会强制下载整个文件"
+]
+},
+"genepoolrecord": {
+"n": 1,
+"samples": [
+"ol 从数组改为对象；添加 App.Entity.GenePoolRecord"
+]
+},
+"descriptions": {
+"n": 1,
+"samples": [
+"奴隶顶部耳朵“⟦0⟧”未在“src/npc/descriptions/ears.js”中处理"
+]
+},
+"ears": {
+"n": 1,
+"samples": [
+"”未在“src/npc/descriptions/ears.js”中处理"
+]
+},
+"further": {
+"n": 1,
+"samples": [
+"在 ⟦0⟧ 的食物 ⟦1⟧further 中精液的高浓度"
+]
+},
+"boobsimplanttype": {
+"n": 1,
+"samples": [
+"并且主要由你的 ⟦0⟧ CC ${PC.boobsImplantType === \"normal\" ? \"乳房\" : "
+]
+},
+"khaybar": {
+"n": 1,
+"samples": [
+"及，秉承⟦0⟧的传统，一支DIO KH-2002 Khaybar无托突击步枪"
+]
+},
+"austeyr": {
+"n": 1,
+"samples": [
+"，秉承⟦0⟧的传统，一支Lithgow EF88 Austeyr无托突击步枪"
+]
+},
+"nexter": {
+"n": 1,
+"samples": [
+"以及，秉承⟦0⟧的传统，一支Nexter FAMAS G2无托突击步枪"
+]
+},
+"famas": {
+"n": 1,
+"samples": [
+"以及，秉承⟦0⟧的传统，一支Nexter FAMAS G2无托突击步枪"
+]
+},
+"pistolul": {
+"n": 1,
+"samples": [
+"以及，秉承⟦0⟧的传统，一支UMS Pistolul md.98 Dracula冲锋手枪"
+]
+},
+"dracula": {
+"n": 1,
+"samples": [
+"的传统，一支UMS Pistolul md.98 Dracula冲锋手枪"
+]
+},
+"produkt": {
+"n": 1,
+"samples": [
+"以及，秉承⟦0⟧的传统，一支HS Produkt VHS-2无托突击步枪"
+]
+},
+"vhs-": {
+"n": 1,
+"samples": [
+"以及，秉承⟦0⟧的传统，一支HS Produkt VHS-2无托突击步枪"
+]
+},
+"outnumber": {
+"n": 1,
+"samples": [
+"里面有几个看起来很孤独的性玩具，被靠垫远远地 outnumber 了。"
+]
+},
+"industriously": {
+"n": 1,
+"samples": [
+" industriously 吸吮 ⟦0⟧ 的阴茎，直到 ⟦1⟧ 吞下了最后一"
+]
+},
+"stock": {
+"n": 1,
+"samples": [
+"of Stock 能在⟦1⟧想要的那一刻获得⟦0⟧ arcolog"
+]
+},
+"thrusting": {
+"n": 1,
+"samples": [
+"s thrusting shaft` : him2}. ⟦0⟧ 借 ⟦1"
+]
+},
+"shaft": {
+"n": 1,
+"samples": [
+"s thrusting shaft` : him2}. ⟦0⟧ 借 ⟦1⟧ 放肆地和"
+]
+},
+"prestigedesc": {
+"n": 1,
+"samples": [
+" 乐趣\", \tprestigeDesc3: \"数百万人对⟦0⟧对⟦1⟧伴侣的奉献非常熟悉"
+]
+},
+"faceshape": {
+"n": 1,
+"samples": [
+"⟦0⟧的⟦1⟧门牙之间有明显的缝隙${child.faceShape === \"cute\" ? "
+]
+},
+"cute": {
+"n": 1,
+"samples": [
+"缝隙${child.faceShape === \"cute\" ? "
+]
+},
+"outcome": {
+"n": 1,
+"samples": [
+"fertKnown(eventSlave) && outcome ? "
+]
+},
+"clothing": {
+"n": 1,
+"samples": [
+"着${child.clothes !== \"no clothing\" ? "
+]
+},
+"rgthree": {
+"n": 1,
+"samples": [
+"找不到 lora-loader 脚本！是否已安装 RGThree ComfyUI 扩展？"
+]
+},
+"watcher": {
+"n": 1,
+"samples": [
+"器会将其输出保存到\"bin/FC_pregmod.watcher.html\""
+]
+},
+"mastersuite": {
+"n": 1,
+"samples": [
+"你利用空闲时间确保${V.masterSuite === 0 ? \"你的住处是\" : "
+]
+},
+"specballs": {
+"n": 1,
+"samples": [
+"并抬起 ⟦0⟧的臀部${(V.corp.SpecBalls === -1 && (V.arcologies["
+]
+},
+"fsgenderfundamentalist": {
+"n": 1,
+"samples": [
+"= -1 && (V.arcologies[0].FSGenderFundamentalist === 0 || V.seeDicks > 0)"
+]
+},
+"dgim": {
+"n": 1,
+"samples": [
+"以及一把秉承⟦0⟧传统的 DGIM FX-05 Xiuhcoatl 突击步枪"
+]
+},
+"xiuhcoatl": {
+"n": 1,
+"samples": [
+"以及一把秉承⟦0⟧传统的 DGIM FX-05 Xiuhcoatl 突击步枪"
+]
+},
+"ots-": {
+"n": 1,
+"samples": [
+"以及一把秉承⟦0⟧传统的 KBP OTs-33 Pernach 冲锋手枪"
+]
+},
+"pernach": {
+"n": 1,
+"samples": [
+"以及一把秉承⟦0⟧传统的 KBP OTs-33 Pernach 冲锋手枪"
+]
+},
+"romarm": {
+"n": 1,
+"samples": [
+"以及一把秉承⟦0⟧传统的 ROMARM PA md.86 突击步枪"
+]
+},
+"tisas": {
+"n": 1,
+"samples": [
+"以及一把秉承⟦0⟧传统的 TiSAS Zigana F 冲锋手枪"
+]
+},
+"zigana": {
+"n": 1,
+"samples": [
+"以及一把秉承⟦0⟧传统的 TiSAS Zigana F 冲锋手枪"
+]
+},
+"rachot": {
+"n": 1,
+"samples": [
+"，依照⟦0⟧的传统，一挺ZVI Uk vz.59 Rachot通用机枪"
+]
+},
+"ui-datepicker-prev": {
+"n": 1,
+"samples": [
+"按钮, .ui-datepicker-prev, .ui-datepicker-next, .u"
+]
+},
+"ui-datepicker-next": {
+"n": 1,
+"samples": [
+"钮, .ui-datepicker-prev, .ui-datepicker-next, .ui-datepicker-calendar"
+]
+},
+"ui-datepicker-calendar": {
+"n": 1,
+"samples": [
+"v, .ui-datepicker-next, .ui-datepicker-calendar td a"
+]
+},
+"elohiem": {
+"n": 1,
+"samples": [
+"式矢量艺术 | \t * | *4*    \t | Elohiem"
+]
+},
+"gagfuck": {
+"n": 1,
+"samples": [
+"升级为阴茎形状的食品分配器、精液饮食，以及成为被 gagfuck 的女王。"
+]
+},
+"originslave": {
+"n": 1,
+"samples": [
+"\"我是来检查⟦0⟧的，${(originSlave.slaveName !== inspectee."
+]
+},
+"bioslave": {
+"n": 1,
+"samples": [
+"1⟧${(V.assignmentRecords[bioSlave.ID]) ? "
+]
+},
+"juliet": {
+"n": 1,
+"samples": [
+"1⟧${(V.assignmentRecords[juliet.ID]) ? "
+]
+},
+"floor": {
+"n": 1,
+"samples": [
+"⟦0⟧ 的臀部大约有 Math.floor((child.buttImplant/child"
+]
+},
+"buttimplant": {
+"n": 1,
+"samples": [
+"的臀部大约有 Math.floor((child.buttImplant/child.butt)*100)>>% 是植入物"
+]
+},
+"incubus": {
+"n": 1,
+"samples": [
+"⟦0⟧ 的 incubus（恶魔）化身随着 ⟦1⟧ 阴茎的每一次抽动计数："
+]
+},
+"webui": {
+"n": 1,
+"samples": [
+"为 Stable Diffusion WebUI Forge - Neo 添加 Spectrum "
+]
+},
+"forge": {
+"n": 1,
+"samples": [
+"为 Stable Diffusion WebUI Forge - Neo 添加 Spectrum Integr"
+]
+},
+"spectrum": {
+"n": 1,
+"samples": [
+"ion WebUI Forge - Neo 添加 Spectrum Integrated 加速选项。"
+]
+},
+"integrated": {
+"n": 1,
+"samples": [
+" Forge - Neo 添加 Spectrum Integrated 加速选项。"
+]
+},
+"they": {
+"n": 1,
+"samples": [
+"作为怀孕癖好者，⟦0⟧they非常享受被 ${pregUnsure ? "
+]
+},
+"missingparenttag": {
+"n": 1,
+"samples": [
+"正在将 missingParentTag 从已分离奴隶的 actors 移至其 stats"
+]
+},
+"stats": {
+"n": 1,
+"samples": [
+"ntTag 从已分离奴隶的 actors 移至其 stats"
+]
+},
+"seerace": {
+"n": 1,
+"samples": [
+"由于⟦0⟧没有阴道，⟦1⟧就负责了${V.seeRace ? "
+]
+},
+"aphrodisiacs": {
+"n": 1,
+"samples": [
+"催情剂让她们${child.aphrodisiacs > 1 || child.inflationTy"
+]
+},
+"inflationtype": {
+"n": 1,
+"samples": [
+"phrodisiacs > 1 || child.inflationType === \"aphrodisiac\" && chi"
+]
+},
+"aphrodisiac": {
+"n": 1,
+"samples": [
+"child.inflationType === \"aphrodisiac\" && child.inflation >= 2"
+]
+},
+"inflation": {
+"n": 1,
+"samples": [
+"= \"aphrodisiac\" && child.inflation >= 2 ? "
+]
+},
+"facsa": {
+"n": 1,
+"samples": [
+"并且，依照⟦0⟧的传统，一把FACSA PM md.93轻机枪"
+]
+},
+"maximi": {
+"n": 1,
+"samples": [
+"且，秉承⟦0⟧的传统，一挺Lithgow F89 Maximi通用机枪"
+]
+},
+"minebea": {
+"n": 1,
+"samples": [
+"并且，秉承⟦0⟧的传统，一支Minebea PM-9冲锋手枪"
+]
+},
+"pindad": {
+"n": 1,
+"samples": [
+"并且，秉承⟦0⟧的传统，一支Pindad PM1A1冲锋枪"
+]
+},
+"cugir": {
+"n": 1,
+"samples": [
+"并且，秉承⟦0⟧的传统，一支UM Cugir LP7冲锋枪"
+]
+},
+"negev": {
+"n": 1,
+"samples": [
+"并且，秉承⟦0⟧的传统，一挺IWI Negev NG7通用机枪"
+]
+},
+"bedslaves": {
+"n": 1,
+"samples": [
+"躺下，并分开⟦1⟧的腿${hasBothLegs(bedSlaves[1]) ? "
+]
+},
+"policies": {
+"n": 1,
+"samples": [
+"已花费大量金钱用于${V.policies.sexualOpenness === 0 ? "
+]
+},
+"sexualopenness": {
+"n": 1,
+"samples": [
+"已花费大量金钱用于${V.policies.sexualOpenness === 0 ? "
+]
+},
+"metadata": {
+"n": 1,
+"samples": [
+"metadata[\"modelspec.architecture\""
+]
+},
+"modelspec": {
+"n": 1,
+"samples": [
+"metadata[\"modelspec.architecture\"] === \"⟦0⟧\""
+]
+},
+"architecture": {
+"n": 1,
+"samples": [
+"metadata[\"modelspec.architecture\"] === \"⟦0⟧\" 在 getCheckpo"
+]
+},
+"getcheckpointpotentialbasemodels": {
+"n": 1,
+"samples": [
+"chitecture\"] === \"⟦0⟧\" 在 getCheckpointPotentialBaseModels 中未被处理"
+]
+},
+"startinggirlsnonnumericpresets": {
+"n": 1,
+"samples": [
+"只在这里使用，以便 App.Data.StartingGirlsNonNumericPresets.genes 不会"
+]
+},
+"question": {
+"n": 1,
+"samples": [
+"忍不住 ⟦0⟧question⟦1⟧ 为什么你不"
+]
+},
+"hassight": {
+"n": 1,
+"samples": [
+"⟦0⟧举在你们头顶，并${hasSight ? '指' : "
+]
+},
+"fctv": {
+"n": 1,
+"samples": [
+"“FCTV SERVICE 献给⟦0⟧”纹在⟦1⟧的上背部。"
+]
+},
+"service": {
+"n": 1,
+"samples": [
+"“FCTV SERVICE 献给⟦0⟧”纹在⟦1⟧的上背部。"
+]
+},
+"continent": {
+"n": 1,
+"samples": [
+"Continent 不是字符串。实际得到类型 \"⟦0⟧\"。"
+]
+},
+"pregmodfan": {
+"n": 1,
+"samples": [
+"对与 pregmodfan/fc-pregmod 相比有改动的文件运行 ES"
+]
+},
+"fc-pregmod": {
+"n": 1,
+"samples": [
+"对与 pregmodfan/fc-pregmod 相比有改动的文件运行 ESLint"
+]
+},
+"getanimal": {
+"n": 1,
+"samples": [
+"增添情趣：${getAnimal(V.active.canine).species"
+]
+},
+"active": {
+"n": 1,
+"samples": [
+"增添情趣：${getAnimal(V.active.canine).species === 'dog"
+]
+},
+"canine": {
+"n": 1,
+"samples": [
+"添情趣：${getAnimal(V.active.canine).species === 'dog' ? "
+]
+},
+"dog'": {
+"n": 1,
+"samples": [
+"ive.canine).species === 'dog' ? "
+]
+},
+"chattel": {
+"n": 1,
+"samples": [
+"在⟦0⟧的 chattel 习惯之下，⟦1⟧的肛膜贞洁带阻止了肛交。"
+]
+},
+"virginities": {
+"n": 1,
+"samples": [
+"发现意外的 V.pit.virginities 值 '⟦0⟧'"
+]
+},
+"arcadedecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.arcadeDecoration 值 '⟦0⟧'。"
+]
+},
+"brotheldecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.brothelDecoration 值 '⟦0⟧'。"
+]
+},
+"clinicdecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.clinicDecoration 值 '⟦0⟧'。"
+]
+},
+"clubdecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.clubDecoration 值 '⟦0⟧'。"
+]
+},
+"farmyarddecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.farmyardDecoration 值 '⟦0⟧'。"
+]
+},
+"mastersuitedecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.masterSuiteDecoration 值 '⟦0⟧'。"
+]
+},
+"nurserydecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.nurseryDecoration 值 '⟦0⟧'。"
+]
+},
+"schoolroomdecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.schoolroomDecoration 值 '⟦0⟧'。"
+]
+},
+"spadecoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 V.spaDecoration 值 '⟦0⟧'。"
+]
+},
+"decoration": {
+"n": 1,
+"samples": [
+"在 decorations() 中发现未知的 decoration 值 '⟦0⟧'。"
+]
+},
+"hasanyprostheticarms": {
+"n": 1,
+"samples": [
+"靠着办公室沙发的靠背${hasAnyProstheticArms(S.HeadGirl) ? "
+]
+},
+"headgirl": {
+"n": 1,
+"samples": [
+"${hasAnyProstheticArms(S.HeadGirl) ? "
+]
+},
+"norinco": {
+"n": 1,
+"samples": [
+"并且，秉承⟦0⟧的传统，一支Norinco QCQ-05冲锋枪"
+]
+},
+"qcq-": {
+"n": 1,
+"samples": [
+"并且，秉承⟦0⟧的传统，一支Norinco QCQ-05冲锋枪"
+]
+},
+"sedena": {
+"n": 1,
+"samples": [
+"并且，秉承⟦0⟧的传统，一挺SEDENA MG-21通用机枪"
+]
+},
+"decently": {
+"n": 1,
+"samples": [
+"jean cutoffs 短短的，但能 decently 覆盖 ⟦0⟧ 阴茎。"
+]
+},
+"devtools": {
+"n": 1,
+"samples": [
+"节点 devTools/scripts/advancedCompiler"
+]
+},
+"scripts": {
+"n": 1,
+"samples": [
+"节点 devTools/scripts/advancedCompiler.js --sk"
+]
+},
+"advancedcompiler": {
+"n": 1,
+"samples": [
+"节点 devTools/scripts/advancedCompiler.js --skip-sanity-checks "
+]
+},
+"skip-sanity-checks": {
+"n": 1,
+"samples": [
+"ts/advancedCompiler.js --skip-sanity-checks --no-interaction"
+]
+},
+"no-interaction": {
+"n": 1,
+"samples": [
+"s --skip-sanity-checks --no-interaction"
+]
+},
+"qipao": {
+"n": 1,
+"samples": [
+"qipao barely comes down far en"
+]
+},
+"weightchange": {
+"n": 1,
+"samples": [
+"胃里，不过⟦0⟧觉得没什么特别的${(weightChange === 1) ? "
+]
+},
+"betterra": {
+"n": 1,
+"samples": [
+"为原版FC的旧0.9.5.4版本制作了betterRA模组的人。"
+]
+},
+"addtoggle": {
+"n": 1,
+"samples": [
+" 区域 \t\taddToggle(generateRowGroup(F.serva"
+]
+},
+"generaterowgroup": {
+"n": 1,
+"samples": [
+" 区域 \t\taddToggle(generateRowGroup(F.servantsQuarters.nameC"
+]
+},
+"namecaps": {
+"n": 1,
+"samples": [
+"Group(F.servantsQuarters.nameCaps, \"SERVANTSQUARTERS\"), [ "
+]
+},
+"generaterowcategory": {
+"n": 1,
+"samples": [
+"VANTSQUARTERS\"), [ \t\t\t...generateRowCategory(\"仆人"
+]
+},
+"assignment": {
+"n": 1,
+"samples": [
+"觉得自己只是一个无用的 ${eventSlave.assignment === Job.WHORE ? "
+]
+},
+"whore": {
+"n": 1,
+"samples": [
+"Slave.assignment === Job.WHORE ? "
+]
+},
+"collar": {
+"n": 1,
+"samples": [
+"⟦0⟧戴着${child.collar === \"cruel retirement co"
+]
+},
+"cruel": {
+"n": 1,
+"samples": [
+"⟦0⟧戴着${child.collar === \"cruel retirement counter\" ? "
+]
+},
+"retirement": {
+"n": 1,
+"samples": [
+"{child.collar === \"cruel retirement counter\" ? "
+]
+},
+"ginger": {
+"n": 1,
+"samples": [
+" Ginger ⟦0⟧；⟦2⟧检测到：⟦1⟧。"
+]
+},
+"rulegroup": {
+"n": 1,
+"samples": [
+"0⟧ 和 ⟦1⟧ 或 ⟦2⟧ 或 ⟦3⟧ 模式的 RuleGroup！"
+]
+},
+"partner": {
+"n": 1,
+"samples": [
+"Partner 必须是对象或 ID，而不是“⟦0⟧”"
+]
+},
+"reportslave": {
+"n": 1,
+"samples": [
+"移除从 ReportSlave 代理中泄漏的变量"
+]
+},
+"temp": {
+"n": 1,
+"samples": [
+"未处理的 V.temp.prostheticsConfig 值 '⟦0⟧"
+]
+},
+"prostheticsconfig": {
+"n": 1,
+"samples": [
+"未处理的 V.temp.prostheticsConfig 值 '⟦0⟧'"
+]
+},
+"wine": {
+"n": 1,
+"samples": [
+"使用 Wine 运行 Windows 版 FCHost"
+]
+},
+"instructions": {
+"n": 1,
+"samples": [
+"当执行 'App.Verify.instructions.⟦0⟧.⟦1⟧'：'{path}' {chang"
+]
+},
+"change": {
+"n": 1,
+"samples": [
+"tions.⟦0⟧.⟦1⟧'：'{path}' {change}"
+]
+},
+"eugenicsfullcontrol": {
+"n": 1,
+"samples": [
+"不到一小时，你被叫到${(V.eugenicsFullControl === 1) ? "
+]
+},
+"pamper": {
+"n": 1,
+"samples": [
+"忍不住想要 pamper ⟦0⟧的乳房。${Spoken(eventSla"
+]
+},
+"patchrecord": {
+"n": 1,
+"samples": [
+"releaseID ⟦0⟧ 的 patchRecord 缺少描述"
+]
+},
+"doanal": {
+"n": 1,
+"samples": [
+"当然，这正是⟦0⟧所拥有的${doAnal ? "
+]
+},
+"serene": {
+"n": 1,
+"samples": [
+"\t}, \t\t{ \t\t/* 名字拼写差异是故意的。-Serene*/ \t\tID: 900104, \t\tslaveN"
+]
+},
+"bitchy'": {
+"n": 1,
+"samples": [
+" 讽刺*/ \t\t/* 添加了 '顺从的' 和 ' bitchy' -BoneyM*/ \t\tID: 900020, "
+]
+},
+"setup": {
+"n": 1,
+"samples": [
+" 在 \"setup.⟦0⟧\" 中设置为 "
+]
+},
+"specaccent": {
+"n": 1,
+"samples": [
+"⟦0⟧ 的⟦1⟧，当然${(V.corp.SpecAccent === 1) ? "
+]
+},
+"hasanyeyes": {
+"n": 1,
+"samples": [
+"⟦0⟧ 有 ⟦1⟧${(hasAnyEyes(slave)) ? "
+]
+},
+"jseither": {
+"n": 1,
+"samples": [
+"⟦0⟧ 长着细长的精灵耳朵，${jsEither("
+]
+},
+"origrace": {
+"n": 1,
+"samples": [
+"⟧${(slave.race !== slave.origRace) ? "
+]
+},
+"generic": {
+"n": 1,
+"samples": [
+"slave.porn.fameType === \"generic\" ? "
+]
+},
+"freckles": {
+"n": 1,
+"samples": [
+"⟦2⟧${child.markings === \"freckles\" ? "
+]
+},
+"birthself": {
+"n": 1,
+"samples": [
+"⟦0⟧，即 ${PC.counter.birthSelf > 1 ? "
+]
+},
+"nationality": {
+"n": 1,
+"samples": [
+"⟦0⟧ 用⟦1⟧野蛮的 ${eventSlave.nationality !== \"Stateless\" ? "
+]
+},
+"stateless": {
+"n": 1,
+"samples": [
+"ntSlave.nationality !== \"Stateless\" ? "
+]
+},
+"heroslaves": {
+"n": 1,
+"samples": [
+"App.Data.HeroSlaves \"⟦0⟧ ⟦1⟧\" 模板"
+]
+},
+"torso": {
+"n": 1,
+"samples": [
+"Art_Vector_Revamp_Torso_Outfit_背心_⟦0⟧"
+]
+},
+"outfit": {
+"n": 1,
+"samples": [
+"Art_Vector_Revamp_Torso_Outfit_背心_⟦0⟧"
+]
+},
+"cost": {
+"n": 1,
+"samples": [
+"奴役⟦0⟧将花费⟦1⟧。${((cost - contractCost) > 0) ? "
+]
+},
+"contractcost": {
+"n": 1,
+"samples": [
+"奴役⟦0⟧将花费⟦1⟧。${((cost - contractCost) > 0) ? "
+]
+},
+"finddata": {
+"n": 1,
+"samples": [
+"在过去，他们是：`, \t\t\t..._findData(V.findBackground, "
+]
+},
+"findbackground": {
+"n": 1,
+"samples": [
+"他们是：`, \t\t\t..._findData(V.findBackground, "
+]
+},
+"tankslavestates": {
+"n": 1,
+"samples": [
+"从除 TankSlaveStates 之外的所有 HumanStates 中移除 in"
+]
+},
+"humanstates": {
+"n": 1,
+"samples": [
+"从除 TankSlaveStates 之外的所有 HumanStates 中移除 incubatorSettings"
+]
+},
+"incubatorsettings": {
+"n": 1,
+"samples": [
+"es 之外的所有 HumanStates 中移除 incubatorSettings"
+]
+},
+"baby": {
+"n": 1,
+"samples": [
+"下一道菜是 ${name === \"Baby Veal Ragout\" ? "
+]
+},
+"veal": {
+"n": 1,
+"samples": [
+"下一道菜是 ${name === \"Baby Veal Ragout\" ? "
+]
+},
+"ragout": {
+"n": 1,
+"samples": [
+"菜是 ${name === \"Baby Veal Ragout\" ? "
+]
+},
+"relations": {
+"n": 1,
+"samples": [
+"在 relations() 中发现意外值 '⟦0⟧'"
+]
+},
+"seefcnn": {
+"n": 1,
+"samples": [
+"你暗自琢磨他们的提议。${(V.seeFCNN === 1) ? "
+]
+},
+"dairyrestraintssetting": {
+"n": 1,
+"samples": [
+"你牢牢束缚住你的新奴隶${(V.dairyRestraintsSetting > 1) ? "
+]
+},
+"mods": {
+"n": 1,
+"samples": [
+"你的奴隶${(App.Mods.SecExp.battle.deployedUn"
+]
+},
+"secexp": {
+"n": 1,
+"samples": [
+"你的奴隶${(App.Mods.SecExp.battle.deployedUnits('mi"
+]
+},
+"battle": {
+"n": 1,
+"samples": [
+"你的奴隶${(App.Mods.SecExp.battle.deployedUnits('militia')"
+]
+},
+"deployedunits": {
+"n": 1,
+"samples": [
+"{(App.Mods.SecExp.battle.deployedUnits('militia') >= 1) ? "
+]
+},
+"militia'": {
+"n": 1,
+"samples": [
+"xp.battle.deployedUnits('militia') >= 1) ? "
+]
+},
+"against": {
+"n": 1,
+"samples": [
+"against ⟦0⟧ 肛门 and then past ⟦1⟧"
+]
+},
+"then": {
+"n": 1,
+"samples": [
+"against ⟦0⟧ 肛门 and then past ⟦1⟧ 睾丸袋,"
+]
+},
+"past": {
+"n": 1,
+"samples": [
+"against ⟦0⟧ 肛门 and then past ⟦1⟧ 睾丸袋,"
+]
+},
+"bikini": {
+"n": 1,
+"samples": [
+"string bikini 隐藏了 ⟦0⟧ 阴部的无特征"
+]
+},
+"eventresults": {
+"n": 1,
+"samples": [
+"你承诺营救${(V.eventResults.aidTarget === \"seizedMis"
+]
+},
+"aidtarget": {
+"n": 1,
+"samples": [
+"你承诺营救${(V.eventResults.aidTarget === \"seizedMission\") ? "
+]
+},
+"seizedmission": {
+"n": 1,
+"samples": [
+"ntResults.aidTarget === \"seizedMission\") ? "
+]
+},
+"prestige": {
+"n": 1,
+"samples": [
+"ameType} 色情${(slave.porn.prestige > 1) ? "
+]
+},
+"buttplug": {
+"n": 1,
+"samples": [
+" 你的奴隶有一个标准的 ${buttPlug.name || "
+]
+},
+"vaginalacc": {
+"n": 1,
+"samples": [
+" 你的奴隶有一个标准的 ${vaginalAcc.name || "
+]
+},
+"birthdegenerate": {
+"n": 1,
+"samples": [
+"⟦0⟧ 私生子 ${PC.counter.birthDegenerate > 1 ? "
+]
+},
+"hasbotheyes": {
+"n": 1,
+"samples": [
+"⟦0⟧已被给予${hasBothEyes(slave) ? "
+]
+},
+"noun": {
+"n": 1,
+"samples": [
+"%ADJ %NOUN，%VOLUME CCs，会填满 %ACUP。"
+]
+},
+"volume": {
+"n": 1,
+"samples": [
+"%ADJ %NOUN，%VOLUME CCs，会填满 %ACUP。"
+]
+},
+"acup": {
+"n": 1,
+"samples": [
+"J %NOUN，%VOLUME CCs，会填满 %ACUP。"
+]
+},
+"hpreg": {
+"n": 1,
+"samples": [
+"（HPreg ⟦0⟧ 周⟦1⟧）"
+]
+},
+"resolve": {
+"n": 1,
+"samples": [
+"path.resolve的参数必须是字符串"
+]
+},
+"settings": {
+"n": 1,
+"samples": [
+"创建/更新 settings.json 后退出"
+]
+},
+"lolimode": {
+"n": 1,
+"samples": [
+"献给那些对 lolimode 版本不满意的人。"
+]
+},
+"transistion": {
+"n": 1,
+"samples": [
+"将大多数临时变量移至 V.transistion"
+]
+},
+"detached": {
+"n": 1,
+"samples": [
+"将已分离的奴隶移入 V.detached"
+]
+},
+"market": {
+"n": 1,
+"samples": [
+"来自你公司的奴隶${V.corp.Market === 1 ? "
+]
+},
+"personalarms": {
+"n": 1,
+"samples": [
+"正式的\"⟦0⟧\"s${(V.personalArms > 0 && V.invasionVictory"
+]
+},
+"invasionvictory": {
+"n": 1,
+"samples": [
+"(V.personalArms > 0 && V.invasionVictory > 0) ? "
+]
+},
+"flushed": {
+"n": 1,
+"samples": [
+"how flushed and eager ⟦0⟧ 老婆 is,"
+]
+},
+"eager": {
+"n": 1,
+"samples": [
+"how flushed and eager ⟦0⟧ 老婆 is,"
+]
+},
+"null": {
+"n": 1,
+"samples": [
+"marked()：输入参数未定义或为 null"
+]
+},
+"shibari": {
+"n": 1,
+"samples": [
+"shibari绳索，束缚，绳索 harness 股绳"
+]
+},
+"harness": {
+"n": 1,
+"samples": [
+"shibari绳索，束缚，绳索 harness 股绳"
+]
+},
+"butthole": {
+"n": 1,
+"samples": [
+"dildo 正在 fucking ⟦0⟧ 巨大的 butthole,"
+]
+},
+"isreproductivelyadvanced": {
+"n": 1,
+"samples": [
+"你帮助⟦0⟧到⟦1⟧英尺${isReproductivelyAdvanced ? "
+]
+},
+"croix": {
+"n": 1,
+"samples": [
+"— St. Croix, Marianne，《数字货币：综述》，"
+]
+},
+"marianne": {
+"n": 1,
+"samples": [
+"— St. Croix, Marianne，《数字货币：综述》，"
+]
+},
+"w-we": {
+"n": 1,
+"samples": [
+"\"W-we是你的fuckslaves，甜心，\""
+]
+},
+"fuckslaves": {
+"n": 1,
+"samples": [
+"\"W-we是你的fuckslaves，甜心，\""
+]
+},
+"playeravirgin": {
+"n": 1,
+"samples": [
+">你不再是${playerAVirgin ? "
+]
+},
+"farmmenials": {
+"n": 1,
+"samples": [
+"已指派给 ⟦0⟧ ${V.farmMenials === 1 ? "
+]
+},
+"xmaiimages": {
+"n": 1,
+"samples": [
+"与xmAIImages IndexedDB的连接意外关闭。"
+]
+},
+"indexeddb": {
+"n": 1,
+"samples": [
+"与xmAIImages IndexedDB的连接意外关闭。"
+]
+},
+"displayclass": {
+"n": 1,
+"samples": [
+"不兼容的 SVG 队列。displayClass 必须匹配。"
+]
+},
+"success": {
+"n": 1,
+"samples": [
+"slave.pregKnown === 1 && success ? "
+]
+},
+"ainationality": {
+"n": 1,
+"samples": [
+"aiNationality 的值意外：⟦0⟧"
+]
+},
+"working": {
+"n": 1,
+"samples": [
+"一个 dildo 正在 working ⟦0⟧ 紧致的阴道,"
+]
+},
+"sdxl": {
+"n": 1,
+"samples": [
+"不良解剖_SDXL_负面_LORA_AutismMix_v1"
+]
+},
+"autismmix": {
+"n": 1,
+"samples": [
+"不良解剖_SDXL_负面_LORA_AutismMix_v1"
+]
+},
+"hgexclusion": {
+"n": 1,
+"samples": [
+"用于HGExclusion和动物怀孕相关工作。"
+]
+},
+"imagechoice": {
+"n": 1,
+"samples": [
+"imageChoice ⟦0⟧ 超出范围"
+]
+},
+"separator": {
+"n": 1,
+"samples": [
+"在 t?t.separator:u,r="
+]
+},
+"jquery": {
+"n": 1,
+"samples": [
+"jQuery UI Tabs：片段标识符不匹配。"
+]
+},
+"tabs": {
+"n": 1,
+"samples": [
+"jQuery UI Tabs：片段标识符不匹配。"
+]
+},
+"cliiiiiit": {
+"n": 1,
+"samples": [
+"阴蒂。Cliiiiiit，哦⟦0⟧的n-nuh，"
+]
+},
+"n-nuh": {
+"n": 1,
+"samples": [
+"阴蒂。Cliiiiiit，哦⟦0⟧的n-nuh，"
+]
+},
+"cumslut": {
+"n": 1,
+"samples": [
+"{slave.fetish === Fetish.CUMSLUT ? `"
+]
+},
+"x-user-defined": {
+"n": 1,
+"samples": [
+"文本/纯文本；字符集=x-user-defined"
+]
+},
+"didvaginal": {
+"n": 1,
+"samples": [
+"被迫……的极度羞辱 ${didVaginal ? "
+]
+},
+"cantaste": {
+"n": 1,
+"samples": [
+" : \"was\"} 难以置信。${canTaste(slave) ? "
+]
+},
+"next-child": {
+"n": 1,
+"samples": [
+"#next-child a.macro-link #下一个孩子 一个宏链"
+]
+},
+"macro-link": {
+"n": 1,
+"samples": [
+"#next-child a.macro-link #下一个孩子 一个宏链接"
+]
+},
+"unicode": {
+"n": 1,
+"samples": [
+"，不是可翻译的自然语言文本；其中包含正则表达式和 Unicode 编码。为避免传播其中的混淆内容，我不能将其作为文"
+]
+},
+"ressmuscles": {
+"n": 1,
+"samples": [
+"（例如，\"App.Events.RESSMuscles\"）"
+]
+},
+"availablefat": {
+"n": 1,
+"samples": [
+"总计 ⟦0⟧ ${(availableFat === 1) ? "
+]
+},
+"bubbles": {
+"n": 1,
+"samples": [
+"Bubbles 是个好名字"
+]
+},
+"promise": {
+"n": 1,
+"samples": [
+"无法用自身解析 promise"
+]
+},
+"trinkets": {
+"n": 1,
+"samples": [
+"正在转换V.trinkets的数据结构"
+]
+},
+"tooltip": {
+"n": 1,
+"samples": [
+"花费 ⟦0⟧${tooltip !== \"\" ? "
+]
+},
+"isparent": {
+"n": 1,
+"samples": [
+"方法 'isParent()' 必须被实现。"
+]
+},
+"removechild": {
+"n": 1,
+"samples": [
+"方法 'removeChild()' 必须被实现。"
+]
+},
+"render": {
+"n": 1,
+"samples": [
+"方法 'render()' 必须被实现。"
+]
+},
+"validate": {
+"n": 1,
+"samples": [
+"方法 'validate()' 必须被实现。"
+]
+},
+"nodejs": {
+"n": 1,
+"samples": [
+"Nodejs 流输入适配器，用于 "
+]
+},
+"trouble": {
+"n": 1,
+"samples": [
+"第一个公司是 {trouble}"
+]
+},
+"fertunknown": {
+"n": 1,
+"samples": [
+"机器检测到一个 ${fertUnknown ? "
+]
+},
+"acquire": {
+"n": 1,
+"samples": [
+"你获得了 {name}{acquire}"
+]
+},
+"neighbors": {
+"n": 1,
+"samples": [
+"你的生态建筑有 ⟦0⟧ ${(neighbors === 1) ? "
+]
+},
+"image": {
+"n": 1,
+"samples": [
+"[tags=\"Twine.image\"][name=\"世界\"]"
+]
+},
+"fuckable": {
+"n": 1,
+"samples": [
+"{eventSlave.nipples !== \"fuckable\" ? "
+]
+},
+"typeof": {
+"n": 1,
+"samples": [
+"糟糕的评价：${typeof ex === 'object' ? "
+]
+},
+"object'": {
+"n": 1,
+"samples": [
+"糟糕的评价：${typeof ex === 'object' ? "
+]
+},
+"currentpassage": {
+"n": 1,
+"samples": [
+"currentPassage 必须是字符串"
+]
+},
+"hstyle": {
+"n": 1,
+"samples": [
+"眉毛${child.hStyle === \"shaved\" ? "
+]
+},
+"shaved": {
+"n": 1,
+"samples": [
+"眉毛${child.hStyle === \"shaved\" ? "
+]
+},
+"getvalue": {
+"n": 1,
+"samples": [
+"getValue 的类型无效：⟦0⟧"
+]
+},
+"womb": {
+"n": 1,
+"samples": [
+"mother.womb 必须包含胎儿"
+]
+},
+"activeslave": {
+"n": 1,
+"samples": [
+"⟧ 是 ${canPenetrateThroat(activeSlave) ? "
+]
+},
+"fetus": {
+"n": 1,
+"samples": [
+"。  * 参见 App.Entity.Fetus  * "
+]
+},
+"playerstate": {
+"n": 1,
+"samples": [
+".  * 参见 App.Entity.PlayerState  *"
+]
+},
+"apsup": {
+"n": 1,
+"samples": [
+"⟦0⟧医生：ApSup⟦1⟧ "
+]
+},
+"dick-": {
+"n": 1,
+"samples": [
+"⟦0⟧医生：Dick-⟦1⟧ "
+]
+},
+"hormxx": {
+"n": 1,
+"samples": [
+"⟦0⟧医生:HormXX++⟦1⟧ "
+]
+},
+"ster": {
+"n": 1,
+"samples": [
+"⟦0⟧医生:Ster⟦1⟧ "
+]
+},
+"tankindices": {
+"n": 1,
+"samples": [
+"正在添加 V.incubator.tankIndices"
+]
+},
+"facilityretrievalworkaround": {
+"n": 1,
+"samples": [
+"App.UI.facilityRetrievalWorkaround(\"育儿室\")"
+]
+},
+"effectivewhoreclass": {
+"n": 1,
+"samples": [
+"effectiveWhoreClass 出错，对象："
+]
+},
+"datagain": {
+"n": 1,
+"samples": [
+"错误，dataGain 为 NaN"
+]
+},
+"milkmaid": {
+"n": 1,
+"samples": [
+"缺少 ${S.Milkmaid.dick > 0 ? "
+]
+},
+"clone": {
+"n": 1,
+"samples": [
+"舔 ⟦0⟧ ${clone.boobs >= 300 ? "
+]
+},
+"player": {
+"n": 1,
+"samples": [
+"把你的 ${player.dick ? "
+]
+},
+"queueoverlay": {
+"n": 1,
+"samples": [
+"QueueOverlay 被初始化了多次"
+]
+},
+"horse": {
+"n": 1,
+"samples": [
+"这${animal.species === \"horse\" ? "
+]
+},
+"fuckmeat": {
+"n": 1,
+"samples": [
+"总 fuckmeat 生活成本"
+]
+},
+"monstrous": {
+"n": 1,
+"samples": [
+"真正 monstrous 的勃起"
+]
+},
+"winner": {
+"n": 1,
+"samples": [
+"并且，在${canSee(winner) ? "
+]
+},
+"areolaeshape": {
+"n": 1,
+"samples": [
+"乳晕${(slave.areolaeShape !== \"circle\") ? "
+]
+},
+"circle": {
+"n": 1,
+"samples": [
+"(slave.areolaeShape !== \"circle\") ? "
+]
+},
+"button": {
+"n": 1,
+"samples": [
+"button:contains('中断渲染')"
+]
+},
+"contains": {
+"n": 1,
+"samples": [
+"button:contains('中断渲染')"
+]
+},
+"plug": {
+"n": 1,
+"samples": [
+"由一个大型臀 plug ⟦0⟧ ⟦1⟧。"
+]
+},
+"furiously": {
+"n": 1,
+"samples": [
+"furiously ⟦0⟧ 正在自慰，"
+]
+},
+"bgcolor": {
+"n": 1,
+"samples": [
+"图表 [bgcolor=transparent]⟦0⟧"
+]
+},
+"transparent": {
+"n": 1,
+"samples": [
+"图表 [bgcolor=transparent]⟦0⟧"
+]
+},
+"alongside": {
+"n": 1,
+"samples": [
+"在 alongside 的 dildo 旁边。"
+]
+},
+"studio": {
+"n": 1,
+"samples": [
+"茂盛_s4studio_网格_4"
+]
+},
+"markettype": {
+"n": 1,
+"samples": [
+"marketType 未设置"
+]
+},
+"facesmr": {
+"n": 1,
+"samples": [
+"政策.SMR.优生学.faceSMR"
+]
+},
+"cunt": {
+"n": 1,
+"samples": [
+"s 的 cunt，⟦0⟧"
+]
+},
+"gelding": {
+"n": 1,
+"samples": [
+"对 gelding 的肛交。"
+]
+},
+"values": {
+"n": 1,
+"samples": [
+"values 不可迭代"
+]
+},
+"graphviz": {
+"n": 1,
+"samples": [
+"获取 Graphviz 版本"
+]
+}
+}

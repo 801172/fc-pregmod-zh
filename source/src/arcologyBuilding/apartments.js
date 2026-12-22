@@ -36,11 +36,11 @@ App.Arcology.Cell.Apartment = class extends App.Arcology.Cell.BaseCell {
 	get name() {
 		switch (this.type) {
 			case 1:
-				return "Luxury Apartments";
+				return "豪华公寓";
 			case 2:
 				return "Apartments";
 			case 3:
-				return "Dense Apartments";
+				return "密集公寓";
 			default:
 				return super.name;
 		}
@@ -129,5 +129,5 @@ App.Arcology.Cell.Apartment = class extends App.Arcology.Cell.BaseCell {
 		return (new App.Arcology.Cell.Apartment(this.owner))._init(this);
 	}
 
-	get className() { return "公寓"; }
+	get className() { return "App.Arcology.Cell.Apartment"; }
 };

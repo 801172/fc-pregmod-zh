@@ -15,7 +15,7 @@ App.Interact.fFuckdollOral = function(slave) {
 	} = getPronouns(slave);
 
 	seX(slave, "oral", V.PC, "penetrative");
-	r.push(`你决定使用 Fuckdoll 的`);
+	r.push(`你决定使用 fuckdoll 的`);
 	if (slave.lips > 95) {
 		r.push(`facepussy.`);
 	} else {

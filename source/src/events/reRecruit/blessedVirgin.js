@@ -11,7 +11,7 @@ App.Events.recBlessedVirgin = class recBlessedVirgin extends App.Events.BaseEven
 	}
 
 	get eventName() {
-		return "Blessed Virgin";
+		return "圣母祝福";
 	}
 
 	execute(node) {
@@ -22,7 +22,7 @@ App.Events.recBlessedVirgin = class recBlessedVirgin extends App.Events.BaseEven
 		} = getPronouns(slave);
 		let r = [];
 
-		r.push(`在你每天的新闻下载中，作为一个小的补充信息，你看到又一个新宗教（实际上就是邪教）在自由之城中如杂草般涌现后，几乎不可避免地迎来了它的结局。即使有最有魅力的领袖，狂热的理想主义或无尽的贪婪通常都会迅速终结各种自封的教堂、寺庙和圣地。在这个案例中，邪教领袖成功地仓促逃跑了，留下了他的债权人和被欺骗的信徒。大量收债人被派出去，将"宗教场所"的内容和该男子所住的豪华公寓中的物品运走。`);
+		r.push(`在你每日新闻下载中，作为一个小小的补充信息，你看到又一个新兴宗教（严格来说就是邪教）在自由之城中如杂草般疯长后，几乎不可避免地迎来了它的结局。即使拥有最具魅力的领袖，狂热的理想主义或无尽的贪婪通常都会迅速终结那些自封的教堂、寺庙和圣地。在这个案例中，这位邪教领袖成功地仓促逃离，丢下了他的债主和被欺骗的信徒。大量收债人被派出去，将“宗教场所”内的所有东西，以及这位男子所居住的豪华公寓中的物品，一一搬走。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`想知道这个骗子可能收藏了什么奇怪的器具或怪异的性玩具来取乐，你随意调出了俯瞰该区域的一台监控摄像头的画面。果然，从那里搬出的许多箱子里的东西确实带着某种变态的意味，促使你放大了画面——就在这时，一个年轻漂亮、赤身裸体且身怀六甲`);
@@ -44,7 +44,7 @@ App.Events.recBlessedVirgin = class recBlessedVirgin extends App.Events.BaseEven
 		} else {
 			r.push(`child`);
 		}
-		r.push(`is likely a virgin, given ${his} 对被人戳弄摆弄以供展示明显感到不适，并正试图 ${his} hardest to cover ${his} shame. Quickly reading through the details, your suspicions are confirmed; ${he} is indeed a heavily pregnant virgin. Odds are high that ${he} was treated as a "Virgin Mary" 供教团使用，而且很可能会引起任何宗教物品收藏者的注意。`);
+		r.push(`很可能还是处女，鉴于${his}对被人戳弄摆弄以供展示明显感到不适，并正试图${his} hardest to cover ${his}的羞耻。快速浏览细节后，你的怀疑得到了证实；${he}确实是一个怀孕严重的处女。有很大可能${he}曾被当作"圣母玛利亚"供教团使用，而且很可能会引起任何宗教物品收藏者的注意。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(App.UI.DOM.makeElement("span", `已经有人开始为${him}出价，而且更多出价正迅速涌来。按照这类事情的惯例，你猜最终价格大约会是${cashFormat(10000)}。`, "note"));
@@ -54,11 +54,11 @@ App.Events.recBlessedVirgin = class recBlessedVirgin extends App.Events.BaseEven
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 

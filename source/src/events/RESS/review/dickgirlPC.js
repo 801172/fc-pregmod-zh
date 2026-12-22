@@ -45,14 +45,14 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 			if (PC.boobs >= 1400) {
 				r.push(`enormous`);
 				if (PC.boobsImplant > 0) {
-					r.push(`chest balloons`);
+					r.push(`箱子膨胀`);
 				} else {
-					r.push(`cow tits`);
+					r.push(`牛乳房`);
 				}
 			} else if (PC.boobs >= 1200) {
 				r.push(`huge,`);
 				if (PC.boobsImplant > 0) {
-					r.push(`clearly fake`);
+					r.push(`明显假的`);
 				} else {
 					r.push(`heavy`);
 				}
@@ -64,46 +64,46 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 				}
 				r.push(`breasts`);
 			} else if (PC.boobs >= 800) {
-				r.push(`generous breasts`);
+				r.push(`丰满的乳房`);
 			} else if (PC.boobs >= 650) {
-				r.push(`handfilling breasts`);
+				r.push(`手填乳房`);
 			} else if (PC.boobs >= 500) {
-				r.push(`average breasts`);
+				r.push(`普通乳房`);
 			} else if (PC.boobs >= 300) {
-				r.push(`small breasts`);
+				r.push(`小胸部`);
 			}
 			r.push(`继续向下追踪。当它到达你仍然半硬的阴茎时，由于刚刚的性行为和温暖的淋浴，${he}感到不适并僵硬起来。`);
 		} else {
 			r.push(`${he}移开${his}的目光，避开你的`);
 			if (PC.boobs >= 1400) {
-				r.push(`enormous, bare`);
+				r.push(`巨大、裸露`);
 				if (PC.boobsImplant > 0) {
-					r.push(`chest balloons`);
+					r.push(`箱子膨胀`);
 				} else {
-					r.push(`cow tits`);
+					r.push(`牛乳房`);
 				}
 			} else if (PC.boobs >= 1200) {
-				r.push(`huge, bare,`);
+				r.push(`巨大、裸露，`);
 				if (PC.boobsImplant > 0) {
-					r.push(`clearly fake`);
+					r.push(`明显假的`);
 				} else {
 					r.push(`heavy`);
 				}
 				r.push(`breasts`);
 			} else if (PC.boobs >= 1000) {
-				r.push(`big, bare`);
+				r.push(`大、裸露`);
 				if (PC.boobsImplant > 0) {
 					r.push(r.pop() + `, perky`);
 				}
 				r.push(`breasts`);
 			} else if (PC.boobs >= 800) {
-				r.push(`generous, bare breasts`);
+				r.push(`丰腴、裸露的乳房`);
 			} else if (PC.boobs >= 650) {
-				r.push(`handfilling, bare breasts`);
+				r.push(`手填、裸露的乳房`);
 			} else if (PC.boobs >= 500) {
-				r.push(`average, bare breasts`);
+				r.push(`普通、裸露的乳房`);
 			} else if (PC.boobs >= 300) {
-				r.push(`small, bare breasts`);
+				r.push(`小而裸露的乳房`);
 			}
 			r.push(`尽可能地，${he}迅速向下看。${His}的目光在你的阴茎上停留了一瞬，它仍因性爱和温暖的淋浴而半硬，但${he}因不适而变得坚硬。`);
 		}
@@ -111,7 +111,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 		if (eventSlave.attrXY <= 35) {
 			r.push(`你的胸部和认真地避开你的阴茎。`);
 		} else {
-			r.push(`your dick`);
+			r.push(`你的阴茎`);
 			if (PC.balls >= 8) {
 				r.push(`以及巨大的睾丸，同时`);
 			} else {
@@ -123,7 +123,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 			r.push(`${He}行了个正式的问候礼，双手因紧张而颤抖。`);
 		} else {
 			r.push(
-				Spoken(eventSlave, `"Um, hi, ${Master},"`),
+				Spoken(eventSlave, `"嗯，你好，${Master}，"`),
 				`${he} ${say}s 紧张地。`
 			);
 		}
@@ -157,7 +157,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 				if (eventSlave.boobs > 5000) {
 					r.push(`巨大的乳房，正被挤在你们两人之间。`);
 				} else if (eventSlave.boobs > 1000) {
-					r.push(`own lovely boobs.`);
+					r.push(`自己可爱的胸部。`);
 				} else {
 					r.push(`胸口。`);
 				}
@@ -165,14 +165,14 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 				if (PC.boobs >= 1400) {
 					r.push(`enormous`);
 					if (PC.boobsImplant !== 0) {
-						r.push(`chest balloons.`);
+						r.push(`胸部充气球。`);
 					} else {
-						r.push(`cow tits.`);
+						r.push(`牛的乳房。`);
 					}
 				} else if (PC.boobs >= 1200) {
 					r.push(`huge,`);
 					if (PC.boobsImplant !== 0) {
-						r.push(`clearly fake`);
+						r.push(`明显假的`);
 					} else {
 						r.push(`heavy`);
 					}
@@ -184,13 +184,13 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					}
 					r.push(`乳房。`);
 				} else if (PC.boobs >= 800) {
-					r.push(`generous breasts.`);
+					r.push(`丰满的乳房。`);
 				} else if (PC.boobs >= 650) {
-					r.push(`handfilling breasts`);
+					r.push(`手填乳房`);
 				} else if (PC.boobs >= 500) {
-					r.push(`average breasts`);
+					r.push(`普通乳房`);
 				} else if (PC.boobs >= 300) {
-					r.push(`small breasts`);
+					r.push(`小胸部`);
 				}
 				App.Events.addParagraph(frag, r);
 				r = [];
@@ -214,7 +214,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 				} else if (eventSlave.weight > 30) {
 					r.push(`soft`);
 				} else if (eventSlave.muscles > 30) {
-					r.push(`rock hard`);
+					r.push(`坚硬如石的`);
 				} else if (eventSlave.weight > 10) {
 					r.push(`plush`);
 				} else if (eventSlave.muscles > 5) {
@@ -241,17 +241,17 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 				if (canDoVaginal(eventSlave)) {
 					r.push(`clit`);
 				} else if (canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
-					r.push(`own erection`);
+					r.push(`自己的勃起`);
 				} else if (eventSlave.dick > 6 && !canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
-					r.push(`fat member`);
+					r.push(`粗壮的阴茎`);
 				} else if (eventSlave.dick > 0 && !canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
-					r.push(`soft member`);
+					r.push(`柔软的阴茎`);
 				} else if (eventSlave.chastityPenis === 1) {
 					r.push(`nipples`);
 				} else if (eventSlave.chastityVagina) {
 					r.push(`nipples`);
 				} else {
-					r.push(`soft perineum`);
+					r.push(`柔软的会阴`);
 				}
 				r.push(`一些手部刺激，把${him}推过了临界点。${He}缓缓睁开${his}双眼，<span class="devotion inc">感激</span>你如此仁慈。`);
 			} else if (eventSlave.attrXX <= 35) {
@@ -288,7 +288,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 				if (eventSlave.boobs > 5000) {
 					r.push(`巨大的乳房，正被挤在你们两人之间。`);
 				} else if (eventSlave.boobs > 1000) {
-					r.push(`own lovely boobs.`);
+					r.push(`自己可爱的胸部。`);
 				} else {
 					r.push(`胸口。`);
 				}
@@ -318,27 +318,27 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 						r.push(`pregnant`);
 					}
 				}
-				r.push(`belly, thighs, and`);
+				r.push(`腹部、大腿和`);
 				if (canDoVaginal(eventSlave)) {
 					r.push(`labia.`);
 				} else if (canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
-					r.push(`own dick.`);
+					r.push(`自己的阴茎。`);
 				} else if (eventSlave.dick > 6 && !canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
-					r.push(`fat cock.`);
+					r.push(`肥胖的阴茎。`);
 				} else if (eventSlave.dick > 0 && !canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
-					r.push(`limp member.`);
+					r.push(`软弱的阴茎。`);
 				} else if (eventSlave.chastityPenis === 1) {
-					r.push(`caged dick.`);
+					r.push(`被关在笼子里的阴茎。`);
 				} else if (eventSlave.chastityVagina) {
-					r.push(`chastity belt.`);
+					r.push(`贞洁带。`);
 				} else {
-					r.push(`soft perineum.`);
+					r.push(`柔软的会阴。`);
 				}
 				r.push(`${He}不适地颤抖着，当${he}意识到${he}正在变得兴奋，${his}`);
 				if (eventSlave.vagina > -1) {
-					r.push(`pussy moistening`);
+					r.push(`湿润阴道`);
 				} else if (canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
-					r.push(`dick hardening`);
+					r.push(`阴茎变硬`);
 				} else if (eventSlave.dick > maxErectionSize(eventSlave) && !canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
 					r.push(`阴茎艰难地充血勃起`);
 				} else if (eventSlave.dick > 0 && !canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
@@ -354,7 +354,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					if (eventSlave.belly >= 300000) {
 						r.push(`在${his}的${belly}肚子上方，`);
 					} else {
-						r.push(`to ${his} knees,`);
+						r.push(`跪下${his},`);
 					}
 					r.push(`而${his}尽力放松。`);
 					App.Events.addParagraph(frag, r);
@@ -367,7 +367,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					if (eventSlave.belly >= 300000) {
 						r.push(`在${his}的${belly}肚子上方，`);
 					} else {
-						r.push(`to ${his} knees,`);
+						r.push(`跪下${his},`);
 					}
 					r.push(`而${his}尽力放松。`);
 					App.Events.addParagraph(frag, r);
@@ -375,19 +375,19 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					r.push(`${He}紧紧闭起${his}双眼，而你则挪动身体进入${his}`);
 					if (canDoVaginal(eventSlave)) {
 						if (eventSlave.vagina > 2) {
-							r.push(`cavernous cunt.`);
+							r.push(`洞穴般的阴户。`);
 						} else if (eventSlave.vagina > 1) {
-							r.push(`welcoming pussy.`);
+							r.push(`热情的阴道。`);
 						} else {
-							r.push(`tight flower.`);
+							r.push(`紧致的花朵。`);
 						}
 					} else {
 						if (eventSlave.anus > 2) {
-							r.push(`unresisting asspussy.`);
+							r.push(`顺从的肛门阴道。`);
 						} else if (eventSlave.anus > 1) {
-							r.push(`welcoming butthole.`);
+							r.push(`热情的肛门。`);
 						} else {
-							r.push(`tight anus.`);
+							r.push(`紧缩的肛门。`);
 						}
 					}
 					r.push(`你安顿好后，粗声命令${him}睁开${his}眼睛，往${him}身后看。${He}不情愿地照做了，尽${he}所能弯下身子，看看你离得有多近。${He}看不到它从何处进入${his}`);
@@ -412,26 +412,26 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					r.push(`${He}紧紧闭起${his}双眼，而你则挪动身体进入${his}`);
 					if (canDoVaginal(eventSlave)) {
 						if (eventSlave.vagina > 2) {
-							r.push(`cavernous cunt.`);
+							r.push(`洞穴般的阴户。`);
 						} else if (eventSlave.vagina > 1) {
-							r.push(`welcoming pussy.`);
+							r.push(`热情的阴道。`);
 						} else {
-							r.push(`tight flower.`);
+							r.push(`紧致的花朵。`);
 						}
 					} else {
 						if (eventSlave.anus > 2) {
-							r.push(`unresisting asspussy.`);
+							r.push(`顺从的肛门阴道。`);
 						} else if (eventSlave.anus > 1) {
-							r.push(`welcoming butthole.`);
+							r.push(`热情的肛门。`);
 						} else {
-							r.push(`tight anus.`);
+							r.push(`紧缩的肛门。`);
 						}
 					}
 					r.push(`一旦你确信自己的阴茎已经稳稳插入${him}体内，而且不会把${him}摔下去，你就粗暴地命令${him}睁开${his}眼睛往下看。${He}不情愿地服从了，尽${he}所能弯下身，去看你阴茎的根部，那里它`);
 					if (canDoVaginal(eventSlave)) {
-						r.push(`enters ${his} womanhood.`);
+						r.push(`进入 ${his} 女性生殖器。`);
 					} else {
-						r.push(`disappears beneath`);
+						r.push(`消失在下方`);
 						if (canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
 							r.push(`${his} 自己竖起阴茎。`);
 						} else if (eventSlave.dick > 6 && !canAchieveErection(eventSlave) && !(eventSlave.chastityPenis)) {
@@ -467,7 +467,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 				if (eventSlave.boobs > 5000) {
 					r.push(`巨大的乳房，正被挤在你们两人之间。`);
 				} else if (eventSlave.boobs > 1000) {
-					r.push(`own lovely boobs.`);
+					r.push(`自己可爱的胸部。`);
 				} else {
 					r.push(`胸口。`);
 				}
@@ -485,14 +485,14 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					if (PC.butt >= 5) {
 						r.push(`enormous,`);
 						if (PC.buttImplant !== 0) {
-							r.push(`beachball cheeks,`);
+							r.push(`海滩球般的脸颊，`);
 						} else {
-							r.push(`wobbling ass,`);
+							r.push(`摇晃的屁股，`);
 						}
 					} else if (PC.butt >= 4) {
 						r.push(`huge,`);
 						if (PC.buttImplant !== 0) {
-							r.push(`balloon of an`);
+							r.push(`一个充气的`);
 						} else {
 							r.push(`soft`);
 						}
@@ -506,7 +506,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					} else {
 						r.push(`ass,`);
 					}
-					r.push(`像音乐老师引导学生的手一样引导着${him}。当${he}正确地抚摸着你的臀部时，你磨蹭着${him}一会儿，自己偷偷地笑着，感受到自己大腿之间一个不愿出现的勃起。满意后，你向前倾身，对齐你的`);
+					r.push(`像音乐老师引导学生的手一样引导着${him}。当${he}的手粗暴地抓着你的臀部时，你紧紧地贴着${him}来回摩擦，嘴角露出阴险的笑容，感受着自己双腿之间那股无法抑制的勃起逐渐膨胀。你满意地向前倾身，将身体与对方对齐，任由自己的臀部在对方的掌控下摆动，仿佛一只被驯服的动物，等待着进一步的支配与羞辱。`);
 					if (PC.vagina !== -1) {
 						r.push(`pussy`);
 					} else {
@@ -524,7 +524,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					} else {
 						r.push(`anus`);
 					}
-					r.push(`begging for more`);
+					r.push(`乞求更多`);
 					if (eventSlave.balls > 0) {
 						r.push(`当一团 ${his} 的精液从你身上滴落`);
 					}
@@ -538,14 +538,14 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 					if (PC.butt >= 5) {
 						r.push(`enormous,`);
 						if (PC.buttImplant !== 0) {
-							r.push(`beachball cheeks,`);
+							r.push(`海滩球般的脸颊，`);
 						} else {
-							r.push(`wobbling ass,`);
+							r.push(`摇晃的屁股，`);
 						}
 					} else if (PC.butt >= 4) {
 						r.push(`huge,`);
 						if (PC.buttImplant !== 0) {
-							r.push(`balloon of an`);
+							r.push(`一个充气的`);
 						} else {
 							r.push(`soft`);
 						}
@@ -590,7 +590,7 @@ App.Events.RESSDickgirlPC = class RESSDickgirlPC extends App.Events.BaseEvent {
 						} else {
 							r.push(`belly`);
 						}
-						r.push(`pushing into you`);
+						r.push(`推入你体内`);
 					}
 					r.push(r.pop() + `。当${he}犹豫着，不知道该怎么办时，你抓住${his}的手，把它们放在你的奶子上，像音乐老师引导学生的手一样引导${him}。当${he}正确地揉搓你的乳头时，你对着${him}磨蹭了一会儿，暗自咧嘴笑着，因为你感觉到`);
 					if (canDoVaginal(eventSlave)) {

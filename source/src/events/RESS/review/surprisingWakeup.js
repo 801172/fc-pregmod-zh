@@ -28,9 +28,9 @@ App.Events.RESSSurprisingWakeup = class RESSSurprisingWakeup extends App.Events.
 		const r = new SpacedTextAccumulator(node);
 		r.push(`你正熟睡时被某人急切地唤醒`);
 		if (PC.dick !== 0) {
-			r.push(`sucking your dick.`);
+			r.push(`吸你的 dick。`);
 		} else {
-			r.push(`eating you out.`);
+			r.push(`吃你。`);
 		}
 		r.push(
 			`你的奴隶们都懂得不该打扰你，更不用说主动了，但当你掀开被单，露出……的笑容时，你震惊不已`,
@@ -54,8 +54,8 @@ App.Events.RESSSurprisingWakeup = class RESSSurprisingWakeup extends App.Events.
 		r.toParagraph();
 		App.Events.addResponses(node, [
 			new App.Events.Result(`允许${him}继续`, permit),
-			new App.Events.Result(`Embrace ${him}`, embrace),
-			new App.Events.Result(`Rape ${him}`, rape, virginityWarning()),
+			new App.Events.Result(`拥抱${him}`, embrace),
+			new App.Events.Result(`强暴${him}`, rape, virginityWarning()),
 			new App.Events.Result(`因叫醒你惩罚${him}`, punish),
 		]);
 
@@ -81,7 +81,7 @@ App.Events.RESSSurprisingWakeup = class RESSSurprisingWakeup extends App.Events.
 			} else {
 				r.push(`clit`);
 			}
-			r.push(`for round two.`);
+			r.push(`第二轮开始。`);
 			r.push(`${He}<span class="green">不再精神崩溃</span>，而且不管出于什么扭曲的原因，<span class="devotion inc">都深深地、真诚地爱着</span>，并<span class="trust inc">信任</span>你。`);
 			eventSlave.devotion = 90;
 			eventSlave.oldDevotion = 90;
@@ -111,7 +111,7 @@ App.Events.RESSSurprisingWakeup = class RESSSurprisingWakeup extends App.Events.
 			} else {
 				r.push(`他们一如既往地乏味，但这不是${his}的错。${His}在表演时的面部表情已经说明了一切。`);
 			}
-			r.push(`你把你的${wife}紧紧拥入怀中——${him}回到你身边已经是最好的礼物；${he}现在不必再做任何事。你拉过被子盖住你们俩，开始打盹，微笑着感受那越来越贴近你的温暖。`);
+			r.push(`你将你的${wife}紧紧搂入怀中——${him}回到你身边，已经是最好的馈赠；${he}此刻无需再做任何事。你将被子拉上，将两人裹得严严实实，开始昏昏欲睡，嘴角带着笑意，感受着那具温热的身躯越来越紧地贴在你身上，肌肤相贴的触感让你忍不住轻颤，仿佛每一寸肌肤都在回应着你的占有与渴望。`);
 			r.push(`${He} <span class="green">不再心智崩溃</span>，得益于你的照料，<span class="devotion inc">深深地、真诚地爱着</span>并<span class="trust inc">信任</span>你。`);
 			eventSlave.devotion = 100;
 			eventSlave.oldDevotion = 100;

@@ -23,13 +23,13 @@ App.Art.GenAI.Ill.ButtPromptPart = class ButtPromptPart extends App.Art.GenAI.Pr
 		 * _* Descriptions vary for just how big 2 is, as such, it may be better to just go with 3_
 		 */
 		if (this.slave.butt === 0) {
-			return [`flat ass`];
+			return [`平坦的屁股`];
 		} else if (this.slave.butt <= 2) {
 			return [];
 		} else if (this.slave.butt <= 4) {
-			return [`bubble butt`];
+			return [`泡泡臀`];
 		} else  {
-			return [`(bubble butt)`];
+			return [`(泡泡臀)`];
 		}
 	}
 

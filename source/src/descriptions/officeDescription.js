@@ -31,9 +31,9 @@ App.Desc.officeDescription = function(lastElement) {
 			if (onBedRest(V.PC)) {
 				r.push(`Stashed`);
 				if (V.PC.dick > 0 || V.PC.clit >= 3) {
-					r.push(`in a nearby drawer`);
+					r.push(`在附近的抽屉里`);
 				} else {
-					r.push(`beneath your pillow`);
+					r.push(`在你的枕头下`);
 				}
 			} else {
 				r.push(`安全地收在其中一个抽屉里`);
@@ -41,9 +41,9 @@ App.Desc.officeDescription = function(lastElement) {
 			r.push(`是您的个性化智能穿戴假阳具`);
 			if (V.PC.dick > 0 || V.PC.clit >= 3) {
 				r.push(r.pop() + ",");
-				r.push(`but since`);
+				r.push(`但自从`);
 				if (V.PC.dick > 0) {
-					r.push(`you have a dick,`);
+					r.push(`你有阴茎，`);
 				} else {
 					r.push(`你的阴蒂已经长大到可以用来fuck别人了，`);
 				}
@@ -55,7 +55,7 @@ App.Desc.officeDescription = function(lastElement) {
 
 		if (V.clubAdsSpending >= 5000) {
 			if (onBedRest(V.PC)) {
-				r.push(`Your bedstand`);
+				r.push(`你的床头柜`);
 			} else {
 				r.push(`你书桌的一角`);
 			}
@@ -71,26 +71,26 @@ App.Desc.officeDescription = function(lastElement) {
 						if (modeledSlave.dick >= 10) {
 							r.push(`鸡巴；那玩意儿根本不可能塞进任何人身体里。`);
 						} else if (modeledSlave.dick > 6) {
-							r.push(`massive penis`);
+							r.push(`巨大的阴茎`);
 						} else if (modeledSlave.dick > 3) {
-							r.push(`huge cock`);
+							r.push(`巨大的阴茎`);
 						} else if (modeledSlave.dick > 2) {
 							r.push(`dick`);
 						} else {
-							r.push(`tiny little erection`);
+							r.push(`微小的勃起`);
 						}
 						r.push(r.pop() + ".");
 					} else if (random(1, 3) === 1 && modeledSlave.skill.vaginal >= 100) {
 						if (modeledSlave.vagina > 3) {
-							r.push(`massive vagina`);
+							r.push(`巨大的阴道`);
 						} else if (modeledSlave.vagina > 2) {
-							r.push(`gaping cunt`);
+							r.push(`张开的阴道`);
 						} else if (modeledSlave.vagina > 1) {
-							r.push(`hot cunt`);
+							r.push(`热乎的阴道`);
 						} else if (modeledSlave.vagina > 0) {
-							r.push(`tight pussy`);
+							r.push(`紧致的阴道`);
 						} else {
-							r.push(`virgin pussy`);
+							r.push(`处女的阴道`);
 						}
 						r.push(r.pop() + ".");
 					} else if (random(1, 2) === 1 && modeledSlave.skill.oral >= 100) {
@@ -103,18 +103,18 @@ App.Desc.officeDescription = function(lastElement) {
 						} else {
 							r.push(`thin`);
 						}
-						r.push(`lips and throat.`);
+						r.push(`嘴唇和喉咙。`);
 					} else {
 						if (modeledSlave.anus > 3) {
-							r.push(`blown-out butthole`);
+							r.push(`被吹胀的肛门`);
 						} else if (modeledSlave.anus > 2) {
-							r.push(`roomy anus`);
+							r.push(`宽敞的肛门`);
 						} else if (modeledSlave.anus > 1) {
-							r.push(`big butthole`);
+							r.push(`大屁股`);
 						} else if (modeledSlave.anus > 0) {
-							r.push(`tight asshole`);
+							r.push(`紧致的肛门`);
 						} else {
-							r.push(`virgin backdoor`);
+							r.push(`处女后门`);
 						}
 						r.push(r.pop() + ".");
 					}
@@ -123,7 +123,7 @@ App.Desc.officeDescription = function(lastElement) {
 					if (random(1, 4) === 1 && modeledSlave.skill.penetrative >= 100 && canAchieveErection(modeledSlave) && penetrativeSocialUse(modeledSlave) > 70) {
 						r.push(`挺动${his}的臀部，炫耀${his}`);
 						if (modeledSlave.dick < 10) {
-							r.push(["former", "tiny", "little", "", "big", "huge", "gigantic", "massive", "truly imposing", "monstrous", "inhuman"][modeledSlave.dick]);
+							r.push(["former", "tiny", "little", "", "big", "huge", "gigantic", "massive", "真正令人印象深刻", "monstrous", "inhuman"][modeledSlave.dick]);
 						} else {
 							r.push(`hypertrophied`);
 						}
@@ -157,25 +157,25 @@ App.Desc.officeDescription = function(lastElement) {
 					} else {
 						r.push(`弯腰并分开${his}`);
 						if (modeledSlave.butt > 6) {
-							r.push(`gigantic buttocks`);
+							r.push(`巨大的臀部`);
 						} else if (modeledSlave.butt > 4) {
-							r.push(`meaty asscheeks`);
+							r.push(`丰满的臀部`);
 						} else if (modeledSlave.butt > 2) {
-							r.push(`healthy buttocks`);
+							r.push(`健康的臀部`);
 						} else {
-							r.push(`cute butt`);
+							r.push(`可爱的小屁股`);
 						}
-						r.push(`to show off ${his}`);
+						r.push(`来展示 ${his}`);
 						if (modeledSlave.anus > 3) {
-							r.push(`blown-out butthole`);
+							r.push(`被吹胀的肛门`);
 						} else if (modeledSlave.anus > 2) {
-							r.push(`roomy butthole`);
+							r.push(`宽敞的肛门`);
 						} else if (modeledSlave.anus > 1) {
-							r.push(`big butthole`);
+							r.push(`大屁股`);
 						} else if (modeledSlave.anus > 0) {
-							r.push(`tight asshole`);
+							r.push(`紧致的肛门`);
 						} else {
-							r.push(`virgin backdoor`);
+							r.push(`处女后门`);
 						}
 						r.push(r.pop() + ".");
 					}
@@ -187,12 +187,12 @@ App.Desc.officeDescription = function(lastElement) {
 			if (V.clubAdsSpending >= 5000) {
 				r.push(`来自类似的宣传活动广告${V.brothelName}也有同样多的量`);
 				if (onBedRest(V.PC)) {
-					r.push(`adorning your dresser`);
+					r.push(`装饰你的梳妆台`);
 				}
 				r.push(r.pop() + ".");
 			} else {
 				if (onBedRest(V.PC)) {
-					r.push(`Your bedstand`);
+					r.push(`你的床头柜`);
 				} else {
 					r.push(`你书桌的一角`);
 				}
@@ -207,15 +207,15 @@ App.Desc.officeDescription = function(lastElement) {
 					r.push(`其中包括一个基于 ${modeledSlave.slaveName} 的性玩具`);
 					if (random(1, 3) === 1 && modeledSlave.skill.vaginal >= 100) {
 						if (modeledSlave.vagina > 3) {
-							r.push(`massive vagina`);
+							r.push(`巨大的阴道`);
 						} else if (modeledSlave.vagina > 2) {
-							r.push(`gaping cunt`);
+							r.push(`张开的阴道`);
 						} else if (modeledSlave.vagina > 1) {
-							r.push(`hot cunt`);
+							r.push(`热乎的阴道`);
 						} else if (modeledSlave.vagina > 0) {
-							r.push(`tight pussy`);
+							r.push(`紧致的阴道`);
 						} else {
-							r.push(`virgin pussy`);
+							r.push(`处女的阴道`);
 						}
 						r.push(r.pop() + ".");
 					} else if (random(1, 2) === 1 && modeledSlave.skill.oral >= 100) {
@@ -228,18 +228,18 @@ App.Desc.officeDescription = function(lastElement) {
 						} else {
 							r.push(`thin`);
 						}
-						r.push(`lips and throat.`);
+						r.push(`嘴唇和喉咙。`);
 					} else {
 						if (modeledSlave.anus > 3) {
-							r.push(`blown-out butthole`);
+							r.push(`被吹胀的肛门`);
 						} else if (modeledSlave.anus > 2) {
-							r.push(`roomy butthole`);
+							r.push(`宽敞的肛门`);
 						} else if (modeledSlave.anus > 1) {
-							r.push(`big butthole`);
+							r.push(`大屁股`);
 						} else if (modeledSlave.anus > 0) {
-							r.push(`tight asshole`);
+							r.push(`紧致的肛门`);
 						} else {
-							r.push(`virgin backdoor`);
+							r.push(`处女后门`);
 						}
 						r.push(r.pop() + ".");
 					}
@@ -252,7 +252,7 @@ App.Desc.officeDescription = function(lastElement) {
 						if (hasAnyLegs(modeledSlave)) {
 							r.push(`${his} ${hasBothLegs(modeledSlave) ? "knees" : "knee"}`);
 						} else {
-							r.push(`the ground`);
+							r.push(`地面`);
 						}
 						r.push(`with ${his}`);
 						if (modeledSlave.lips > 40) {
@@ -302,7 +302,7 @@ App.Desc.officeDescription = function(lastElement) {
 		} else if (slavesLength > 10) {
 			r.push(`numerous`);
 		} else if (slavesLength > 5) {
-			r.push(`handful of`);
+			r.push(`一把`);
 		} else {
 			r.push(`few`);
 		}
@@ -318,7 +318,7 @@ App.Desc.officeDescription = function(lastElement) {
 			if (V.assistant.personality > 0) {
 				const {
 					HeA, heA, hisA, himA, girlA, himselfA, womanA, loliA
-				} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+				} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 				r.push(`上次${heA}让人维护它时，${V.assistant.name}添加了`);
 				switch (V.assistant.appearance) {
@@ -411,7 +411,7 @@ App.Desc.officeDescription = function(lastElement) {
 								if (V.arcologies[0].FSPhysicalIdealistStrongFat === 1) {
 									r.push(`${r.pop()}，脂肪遮掩`);
 								}
-								r.push(`musculature intimidatingly.`);
+								r.push(`肌肉令人望而生畏。`);
 								break;
 							case "hedonistic decadence":
 								r.push(`${heA}被描绘成深喉吞吃香蕉，同时抚摸着${hisA}柔软的大肚子。`);
@@ -423,7 +423,7 @@ App.Desc.officeDescription = function(lastElement) {
 								} else if (V.arcologies[0].FSGenderRadicalistLawFuta === 2) {
 									r.push(`${hisA} 的肛门。一对沉重的睾丸从 ${hisA} 的阴囊下垂下来。`);
 								} else if (V.arcologies[0].FSGenderRadicalistLawFuta === 3) {
-									r.push(`${hisA} gigantic ass.`);
+									r.push(`${hisA}巨大的臀部。`);
 								} else if (V.arcologies[0].FSGenderRadicalistLawFuta === 4) {
 									r.push(`${hisA} 的肛门。一对小小的睾丸从 ${hisA} 的阴囊下垂下来。`);
 								} else {
@@ -451,9 +451,9 @@ App.Desc.officeDescription = function(lastElement) {
 							case "slimness enthusiast":
 								r.push(`${heA}被描绘成摆出性感姿势，同时用${hisA}的手抚过${hisA}`);
 								if (V.arcologies[0].FSSlimnessEnthusiastLaw === 1) {
-									r.push(`flat chest.`);
+									r.push(`平坦的胸部。`);
 								} else {
-									r.push(`slim assets.`);
+									r.push(`纤细的身材。`);
 								}
 								break;
 							case "body purist":
@@ -514,7 +514,7 @@ App.Desc.officeDescription = function(lastElement) {
 			r.push(`你的桌上放着一面小镜子，正对着你。`);
 			r.push(`一名 ${V.PC.visualAge} 岁，${V.PC.faceShape}`);
 			if (V.PC.markings === "freckles") {
-				r.push(`${r.pop()}, freckled`);
+				r.push(`${r.pop()}，有雀斑的`);
 			} else if (V.PC.markings === "heavily freckled") {
 				r.push(`${r.pop()}，密布雀斑`);
 			}
@@ -539,7 +539,7 @@ App.Desc.officeDescription = function(lastElement) {
 		frag.append(
 			`${onBedRest(V.PC) ? "on the wall" : "behind your desk"}有一个展示柜，里面`,
 			App.UI.DOM.linkReplace(`${num(V.trinkets.size)} 物品`, trinkets()), // TODO: this doesn't take slave trinkets into account
-			` in it.`,
+			`在其中。`,
 		);
 
 		return frag;
@@ -564,12 +564,12 @@ App.Desc.officeDescription = function(lastElement) {
 
 			if (trinketElements.length === 1) {
 				if (V.trinkets.size === 1) {
-					frag.append(`a single item:`);
+					frag.append(`一件物品：`);
 				} else {
 					frag.append(`:`);
 				}
 			} else if (trinketElements.length === 2 && plurals === false) {
-				frag.append(`a couple of items:`);
+				frag.append(`几件物品：`);
 			}
 			const list = App.UI.DOM.appendNewElement("ul", frag);
 
@@ -593,63 +593,63 @@ App.Desc.officeDescription = function(lastElement) {
 		switch (desc) {
 			case "best in show balls":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`最佳展示奖丝带，授予`, slaveSentence(value), `for ${his} balls`]);
+					App.Events.addNode(el, [`最佳展示奖丝带，授予`, slaveSentence(value), `为了${his}的睾丸`]);
 				} else {
-					App.Events.addNode(el, [`Best in show ribbons awarded to`, slaveSentence(value), `for their balls`]);
+					App.Events.addNode(el, [`最佳展示奖颁发给`, slaveSentence(value), `为了他们的睾丸`]);
 				}
 				return el;
 			case "best in show milk cow":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`最佳展示奖丝带，授予`, slaveSentence(value), `as a milk cow`]);
+					App.Events.addNode(el, [`最佳展示奖丝带，授予`, slaveSentence(value), `作为一头奶牛`]);
 				} else {
-					App.Events.addNode(el, [`Best in show ribbons awarded to`, slaveSentence(value), `as milk cows`]);
+					App.Events.addNode(el, [`最佳展示奖颁发给`, slaveSentence(value), `作为奶牛`]);
 				}
 				return el;
 			case "best in show breeder":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`最佳展示奖丝带，授予`, slaveSentence(value), `as a breeder`]);
+					App.Events.addNode(el, [`最佳展示奖丝带，授予`, slaveSentence(value), `作为繁殖者`]);
 				} else {
-					App.Events.addNode(el, [`Best in show ribbons awarded to`, slaveSentence(value), `as breeders`]);
+					App.Events.addNode(el, [`最佳展示奖颁发给`, slaveSentence(value), `作为繁殖者们`]);
 				}
 				return el;
 			case "famous courtesan":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`A framed article written about`, slaveSentence(value), `when ${he} debuted as a famous courtesan`]);
+					App.Events.addNode(el, [`一篇被装裱的文章写关于`, slaveSentence(value), `当${he}以著名妓女身份出道时`]);
 				} else {
-					App.Events.addNode(el, [`Framed articles written about`, slaveSentence(value), `when they debuted as famous courtesans`]);
+					App.Events.addNode(el, [`被装裱的文章`, slaveSentence(value), `当她们以著名交际花身份初次登场时`]);
 				}
 				return el;
-			case "famous whore":
+			case "著名妓女":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`A framed pornographic advertisement for`, slaveSentence(value), `from the week ${he} became a famous whore`]);
+					App.Events.addNode(el, [`被装裱的色情广告`, slaveSentence(value), `自从${he}成为著名娼妓的那一周起`]);
 				} else {
-					App.Events.addNode(el, [`Framed pornographic advertisements from`, slaveSentence(value), `来自她们成为著名妓女的那几周`]);
+					App.Events.addNode(el, [`被装裱的色情广告`, slaveSentence(value), `来自她们成为著名妓女的那几周`]);
 				}
 				return el;
 			case "catgirl icon":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`A gorgeous quasi-religious icon made by`, slaveSentence(value), `showing you creating the catgirl race`]);
+					App.Events.addNode(el, [`A gorgeous quasi-religious icon made by`, slaveSentence(value), `展示你创造猫娘种族`]);
 				} else {
-					App.Events.addNode(el, [`Gorgeous quasi-religious icons made by`, slaveSentence(value), `showing you creating the catgirl race`]);
+					App.Events.addNode(el, [`Gorgeous quasi-religious icons made by`, slaveSentence(value), `展示你创造猫娘种族`]);
 				}
 				return el;
 			case "cat clay sculpture":
 				if (value.size === 1) {
 					App.Events.addNode(el, [`一件小巧精致的黏土雕塑，制作者为`, slaveSentence(value), `描绘了你被快乐的猫娘奴隶们环绕的场景`]);
 				} else {
-					App.Events.addNode(el, [`Small, elegant clay sculptures made by`, slaveSentence(value), `描绘了你被快乐的猫娘奴隶们环绕的场景`]);
+					App.Events.addNode(el, [`由……制作的小巧优雅的黏土雕塑`, slaveSentence(value), `描绘了你被快乐的猫娘奴隶们环绕的场景`]);
 				}
 				return el;
 			case "cat drawing":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`A pretty drawing of you and`, slaveSentence(value), `cuddling together peacefully`]);
+					App.Events.addNode(el, [`A pretty drawing of you and`, slaveSentence(value), `依偎在一起和平相处`]);
 				} else {
-					App.Events.addNode(el, [`Pretty drawings of you and`, slaveSentence(value), `cuddling together peacefully`]);
+					App.Events.addNode(el, [`Pretty drawings of you and`, slaveSentence(value), `依偎在一起和平相处`]);
 				}
 				return el;
 			case "cat crayon":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`一颗红色手工纸爱心，上面有用蜡笔粗略画出的你和`, slaveSentence(value), `holding hands above text reading "I LUV U ${V.PC.title !== 0 ? `MASTER` : `MISTRESS`}"`]);
+					App.Events.addNode(el, [`一颗红色手工纸爱心，上面有用蜡笔粗略画出的你和`, slaveSentence(value), `手牵手，上方有文字写着"I LUV U"${V.PC.title !== 0 ? `MASTER` : `MISTRESS`}"`]);
 				} else {
 					App.Events.addNode(el, [`红色手工纸心形，上面有粗糙的蜡笔小人，画的是你和`, slaveSentence(value), `holding hands above text reading "I LUV U ${V.PC.title !== 0 ? `MASTER` : `MISTRESS`}"`]);
 				}
@@ -667,21 +667,21 @@ App.Desc.officeDescription = function(lastElement) {
 						}
 						napkinMap.get(slave.napkinShape).push(slave);
 					}
-					r.push(`Cloth napkins skillfully folded into ${napkinMap.size === 1 ? "a single shape" : "various shapes"} by your slaves.`);
+					r.push(`你的奴隶巧妙地把餐巾折成了${napkinMap.size === 1 ? "a single shape" : "various shapes"}。`);
 					// Make a fragment for each napkin type that we have, including the slaves that made that type
 					for (const [shape, slaves] of napkinMap) {
-						r.push(App.UI.DOM.combineNodes(slaveSentence(slaves), ` ${slaves.length === 1 ? "" : "each "}made ${shape}.`,));
+						r.push(App.UI.DOM.combineNodes(slaveSentence(slaves), ` ${slaves.length === 1 ? "" : "each "}制作 ${shape}.`,));
 					}
 					App.Events.addNode(el, r);
 				}
 				return el;
 			case "a framed shot from porn starring":
 				if (value.size === 1) {
-					App.Events.addNode(el, [`A framed shot from porn starring`, slaveSentence(value), `, ${value.atIndex(0).extra}`]);
+					App.Events.addNode(el, [`一幅装裱的色情影片剧照，主演是`, slaveSentence(value), `, ${value.atIndex(0).extra}`]);
 				} else {
 					const r = [];
 					const sl = [];
-					r.push(`Framed shots from porn starring`);
+					r.push(`装裱起来的色情片剧照，主演是`);
 					for (const slave of value) {
 						sl.push(App.UI.DOM.combineNodes(slaveName(slave), ` (${slave.extra})`));
 					}
@@ -704,8 +704,8 @@ App.Desc.officeDescription = function(lastElement) {
 			case "a framed picture of your late Master":
 			case "your favorite handgun, whose sight has instilled fear in many":
 			case "a news clipping of your first successful live hack":
-			case "一件带有自由之女标志的损坏的携板背心":
-			case "一面自由之女的旗帜，曾悬挂在你生态建筑内他们的前沿指挥所中":
+			case "a damaged plate carrier bearing Daughters of Liberty insignia":
+			case "a Daughters of Liberty flag that once hung in their forward command post within your arcology":
 			case "a Daughters of Liberty brassard":
 			case "a shot-torn flag of the failed nation whose militants attacked the Free City":
 				return App.UI.DOM.makeElement("span", capFirstChar(desc));
@@ -742,7 +742,7 @@ App.Desc.officeDescription = function(lastElement) {
 						V.temp.AS = obj.id;
 					},
 					[],
-					"Slave Interact"
+					"奴隶互动"
 				);
 			} else {
 				return obj.name;

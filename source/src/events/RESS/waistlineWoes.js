@@ -29,7 +29,7 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 
 		let t = [];
 		t.push(App.UI.DOM.slaveDescriptionDialog(eventSlave));
-		t.push(`过去半小时一直在你办公室前的走廊里来回踱步，显然陷入了沉思。虽然${he}此刻无处可去，但这已经开始妨碍你的工作，于是你把${him}叫进来弄清事情原委。`);
+		t.push(`过去半小时一直在你办公室前的走廊里来回踱步，显然陷入了沉思。那双布满血丝的眼睛紧盯着地面，汗水顺着脖颈滑落，在衣领上晕开深色的痕迹。虽然${he}此刻无处可去，但这已经开始妨碍你的工作，于是你把${him}叫进来弄清事情原委。`);
 		App.Events.addParagraph(node, t);
 
 		t = [];
@@ -374,9 +374,9 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 			} else {
 				t.push(`当然，${he}没有长胖。${He}琢磨了一下你的回答，然后才答道`);
 				if (canTalk(eventSlave)) {
-					t.push(`"Thank you, ${Master}"`);
+					t.push(`"谢谢，${Master}"`);
 				} else {
-					t.push(`with a smile`);
+					t.push(`面带微笑`);
 				}
 				t.push(`并带着<span class="devotion inc">欢快的步伐${his}离开你的办公室。</span>危机已解除。`);
 				eventSlave.devotion++;
@@ -456,9 +456,9 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 				if (V.PC.butt <= 3) {
 					t.push(`ass,`);
 				} else if (V.PC.butt <= 4) {
-					t.push(`with some effort,`);
+					t.push(`费了很大劲，`);
 				} else {
-					t.push(`with a struggle,`);
+					t.push(`挣扎着，`);
 				}
 				t.push(`调整连接着的玩具`);
 			} else {
@@ -466,7 +466,7 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 			}
 			t.push(`直到它高高挺立，准备好让${him}张开${his}双腿跨坐上去。`);
 			if (eventSlave.behavioralQuirk === "fitness") {
-				t.push(`${He} barely hesitates`);
+				t.push(`${He}几乎犹豫了一下`);
 			} else {
 				t.push(`${He}踌躇了片刻`);
 			}
@@ -506,7 +506,7 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 				}
 			} else {
 				if (V.PC.bellyPreg > 2000 || V.PC.bellyImplant > 2000) {
-					t.push(`gravid swell,`);
+					t.push(`怀孕的隆起，`);
 				} else {
 					t.push(`塞满 ${V.PC.inflationType} 的肚子，`);
 				}
@@ -515,13 +515,13 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 			if (eventSlave.balls !== 0) {
 				t.push(`and a`);
 				if (eventSlave.prostate === 3) {
-					t.push(`flood of cum`);
+					t.push(`高潮的喷射`);
 				} else if (eventSlave.prostate === 2) {
-					t.push(`splatter of cum`);
+					t.push(`精液的飞溅`);
 				} else if (eventSlave.prostate === 1) {
-					t.push(`splurt of cum`);
+					t.push(`精液喷溅`);
 				} else {
-					t.push(`dribble of fluid`);
+					t.push(`液体滴落`);
 				}
 			}
 			t.push(`宣布它。${He}的`);
@@ -554,19 +554,19 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 			t.push(`在昏睡过去之前。${He}在${he}回来之前该小睡一会儿`);
 			switch (eventSlave.assignment) {
 				case Job.REST:
-					t.push(`the dorm,`);
+					t.push(`宿舍，`);
 					break;
 				case Job.HOUSE:
 					t.push(`${his} chores,`);
 					break;
 				case Job.MILKED:
-					t.push(`getting milked,`);
+					t.push(`被挤奶，`);
 					break;
 				case Job.PUBLIC:
 					t.push(`${his} slutting,`);
 					break;
 				case Job.FUCKTOY:
-					t.push(`servicing you,`);
+					t.push(`为你服务，`);
 					break;
 				case Job.WHORE:
 					t.push(`selling ${himself},`);
@@ -578,10 +578,10 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 					t.push(`${his} solitude,`);
 					break;
 				case Job.GLORYHOLE:
-					t.push(`being used,`);
+					t.push(`被使用，`);
 					break;
 				case Job.SUBORDINATE:
-					t.push(`serving ${his} superior,`);
+					t.push(`为${his}上级服务，`);
 					break;
 				case Job.QUARTER:
 					t.push(`${his} 作为仆人工作，`);
@@ -590,7 +590,7 @@ App.Events.RESSWaistlineWoes = class RESSWaistlineWoes extends App.Events.BaseEv
 					t.push(`你的床，等待下一组，`);
 					break;
 				case Job.MASTERSUITE:
-					t.push(`the other fucktoys,`);
+					t.push(`其他玩物，`);
 					break;
 				default:
 					t.push(`${his} post,`);

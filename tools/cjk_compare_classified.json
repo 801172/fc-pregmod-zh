@@ -1,0 +1,1502 @@
+{
+ "有意为之": {
+  "count": 227,
+  "hot": [
+   [
+    "src/data/backwardsCompatibility/updateSlaveObject.js",
+    195
+   ],
+   [
+    "src/descriptions/officeDescription.js",
+    25
+   ],
+   [
+    "src/npc/descriptions/crotch/crotch.js",
+    3
+   ],
+   [
+    "src/data/backwardsCompatibility/backwardsCompatibility.js",
+    2
+   ],
+   [
+    "src/npc/descriptions/crotch/vagina.js",
+    1
+   ],
+   [
+    "src/player/desc/pLongCrotch.js",
+    1
+   ]
+  ],
+  "first": [
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/backwardsCompatibility.js",
+    "line": 1468,
+    "text": ".includes(\"你在成为生态建筑所有者之前就认识$him\") && s.newGamePlus === 0)) { \t\tV.rival"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/backwardsCompatibility.js",
+    "line": 1473,
+    "text": ".includes(\"你在成为生态建筑所有者之前就认识$him\") && s.newGamePlus === 0)) { \t\tV.rival"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 564,
+    "text": ".includes(\"当时正在为公众服务\")) || (slavetext.includes(\"You bought her from\"))"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 566,
+    "text": ".includes(\"你的\")) && (slavetext.includes(\"while raiding\")))) { \t\t\t\t\tsla"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 569,
+    "text": ".includes(\"曾是旧世界一位有权势女人的年轻花瓶丈夫，但她把他卖了\")) { \t\t\t\t\tslavetext = \"$He曾是旧世界中"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 571,
+    "text": ".includes(\"巨大的阴茎，要成为一个真正独特的奴隶\")) { \t\t\t\t\tslavetext = \"$He 尽管 $his 有着巨大的"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 573,
+    "text": ".includes(\"因企图强奸自由女性而被奴役\")) { \t\t\t\t\tslavetext = \"你判处$him沦为奴隶，因其试图强奸一名自由"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 575,
+    "text": ".includes(\"因强奸自由女性而被奴役作为惩罚\")) { \t\t\t\t\tslavetext = \"你判处 $him 为奴，作为对一名自由女"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 577,
+    "text": ".includes(\"获得将$him变成女性的手术的唯一途径\")) { \t\t\t\t\tslavetext = \"$He 接受了奴役，因为这是 $"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 579,
+    "text": ".includes(\"离婚后被卖为奴隶，以支付她的配偶赡养费\")) { \t\t\t\t\tslavetext = \"曾经，$he 是一名生态建筑安保"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 581,
+    "text": ".includes(\"请求被奴役，希望你能善待一位女性同胞\")) { \t\t\t\t\tslavetext = \"$He 请求被奴役，希望你能善待一"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 139,
+    "text": "case \"在她短暂但非常有前途的奴隶赛车生涯之后——期间她以处女之身完成了几场比赛——许多人仍深情地记得曾幻想占有她。\": \t\t\t\tsla"
+   }
+  ],
+  "all": [
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/backwardsCompatibility.js",
+    "line": 1468,
+    "text": ".includes(\"你在成为生态建筑所有者之前就认识$him\") && s.newGamePlus === 0)) { \t\tV.rival"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/backwardsCompatibility.js",
+    "line": 1473,
+    "text": ".includes(\"你在成为生态建筑所有者之前就认识$him\") && s.newGamePlus === 0)) { \t\tV.rival"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 564,
+    "text": ".includes(\"当时正在为公众服务\")) || (slavetext.includes(\"You bought her from\"))"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 566,
+    "text": ".includes(\"你的\")) && (slavetext.includes(\"while raiding\")))) { \t\t\t\t\tsla"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 569,
+    "text": ".includes(\"曾是旧世界一位有权势女人的年轻花瓶丈夫，但她把他卖了\")) { \t\t\t\t\tslavetext = \"$He曾是旧世界中"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 571,
+    "text": ".includes(\"巨大的阴茎，要成为一个真正独特的奴隶\")) { \t\t\t\t\tslavetext = \"$He 尽管 $his 有着巨大的"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 573,
+    "text": ".includes(\"因企图强奸自由女性而被奴役\")) { \t\t\t\t\tslavetext = \"你判处$him沦为奴隶，因其试图强奸一名自由"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 575,
+    "text": ".includes(\"因强奸自由女性而被奴役作为惩罚\")) { \t\t\t\t\tslavetext = \"你判处 $him 为奴，作为对一名自由女"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 577,
+    "text": ".includes(\"获得将$him变成女性的手术的唯一途径\")) { \t\t\t\t\tslavetext = \"$He 接受了奴役，因为这是 $"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 579,
+    "text": ".includes(\"离婚后被卖为奴隶，以支付她的配偶赡养费\")) { \t\t\t\t\tslavetext = \"曾经，$he 是一名生态建筑安保"
+   },
+   {
+    "kind": "includes",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 581,
+    "text": ".includes(\"请求被奴役，希望你能善待一位女性同胞\")) { \t\t\t\t\tslavetext = \"$He 请求被奴役，希望你能善待一"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 139,
+    "text": "case \"在她短暂但非常有前途的奴隶赛车生涯之后——期间她以处女之身完成了几场比赛——许多人仍深情地记得曾幻想占有她。\": \t\t\t\tsla"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 142,
+    "text": "case \"她全身纹有详细的动脉图，再加上白化症，使她呈现出一种近乎半透明的质感。\": \t\t\t\tslavetext = \"$His的整个身体"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 145,
+    "text": "case \"她的丈夫为了逃债把她卖为奴隶。\": \t\t\t\tslavetext = \"$His丈夫为了逃债把$him卖为奴隶。\"; \t\t\t\tbr"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 148,
+    "text": "case \"她的母亲把她献给你，作为收留她的激励。\": \t\t\t\tslavetext = \"$His 的母亲把 $him 献给你，作为收留他们"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 151,
+    "text": "case \"她那张容易辨认的脸表明她是一个被推翻的王室后裔。\": \t\t\t\tslavetext = \"$His那易于辨认的面部印记表明$him"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 154,
+    "text": "case \"许多人记得她是因为在奴隶女孩比赛中，她将她的阴茎插入了无数被抓住的跑者的阴道中。\": \t\t\t\tslavetext = \"许多人记"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 157,
+    "text": "case \"在她的制作人告知她债务后，她来找你是为了逃避被卖给一个残忍的主人。\": \t\t\t\tslavetext = \"$He来找你，是为了逃"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 160,
+    "text": "case \"她出身富贵世家，为了满足自己对奴隶制度的痴迷而把自己卖为奴隶，并相信家人之后会把她赎回去。\": \t\t\t\tslavetext = "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 163,
+    "text": "case \"她在奴隶色情作品中拥有追随者。成千上万的人喜欢看她无视自身快感的样子。\": \t\t\t\tslavetext = \"$He在奴隶色情作"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 166,
+    "text": "case \"她在奴隶色情作品中拥有一批追随者。成千上万的人喜欢看她全心投入地取悦伴侣。\": \t\t\t\tslavetext = \"$He在奴隶色"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 169,
+    "text": "case \"她在奴隶色情作品中拥有一批追随者。成千上万的人乐于看她为了屁股里塞进一根鸡巴而什么都肯做。\": \t\t\t\tslavetext = "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 172,
+    "text": "case \"她右手手背上有一道小疤痕。那是在参加全国剑道锦标赛决赛时受的伤，她决定保留这道疤，用来提醒自己曾取得的成就。\": \t\t\t\tsla"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 175,
+    "text": "case \"她体内植入了 GPS 追踪器，以防她跟踪漂亮女孩的癖好失控时能找到她。\": \t\t\t\tslavetext = \"$He体内植入了G"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 178,
+    "text": "case \"她背部有巨大的C形夹穿刺，可以让她充当家具，而且她拥有一个真正巨大的阴道。\": \t\t\t\tslavetext = \"$He 的 $"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 181,
+    "text": "case \"她背上刺着数字，记录着你怀她时她父亲射在你体内的次数。\": \t\t\t\tslavetext = \"$He把$his的父亲在你怀着$h"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 184,
+    "text": "case \"她是一位著名的自由城市妓女，可以取悦任何人。\": \t\t\t\tslavetext = \"$He 是自由之城中著名的妓女，可以取悦任何"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 187,
+    "text": "case \"她是一位著名的自由城市妓女，而且价格高昂。\": \t\t\t\tslavetext = \"$He 是自由之城中著名的妓女，价格昂贵。\";"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 190,
+    "text": "case \"她是由“牛场”在当地一个经营失败的牧场送给你的珍贵奶牛。\": \t\t\t\tslavetext = \"$He 是当地一个经营失败的养牛"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 193,
+    "text": "case \"她是一名被奴役的自由之女。\": \t\t\t\tslavetext = \"$He 是被奴役的自由之女。\"; \t\t\t\tbreak; \t\t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 196,
+    "text": "case \"她是一个反奴隶制极端组织的被奴役成员。\": \t\t\t\tslavetext = \"$He 是一个反奴隶制极端组织的被奴役成员。\"; "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 199,
+    "text": "case \"她因作为繁育者赢得最佳展示奖而被人铭记。\": \t\t\t\tslavetext = \"$He 因作为繁育者赢得全场最佳而为人铭记。\";"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 202,
+    "text": "case \"她因作为榨精者赢得最佳展示奖而被人铭记。\": \t\t\t\tslavetext = \"$He 因在榨精比赛中赢得全场最佳而被人铭记。\""
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 205,
+    "text": "case \"她因作为奶牛赢得最佳展示奖而被人铭记。\": \t\t\t\tslavetext = \"$He 因作为奶牛赢得最佳展品而被人铭记。\"; \t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 208,
+    "text": "case \"她是一位富有旧世界商人的被宠坏的女儿。许多人愿意出高价利用她来败坏她父亲和家族的名声。\": \t\t\t\tslavetext = \"$"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 211,
+    "text": "case \"她因在奴隶色情作品中的职业生涯而广为人知。她的众多粉丝爱看她虐待他人。\": \t\t\t\tslavetext = \"$He 因$his"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 214,
+    "text": "case \"她因在奴隶色情产业中的职业生涯而广为人知。她的许多粉丝都享受看到她被强奸的场面。\": \t\t\t\tslavetext = \"$He因"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 217,
+    "text": "case \"她因在奴隶色情作品中的职业生涯而广为人知。她的众多粉丝爱看她被人使用。\": \t\t\t\tslavetext = \"$He 因$his"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 220,
+    "text": "case \"她因奴隶色情片生涯而闻名。她的众多粉丝津津乐道于她克制自己快感的样子。\": \t\t\t\tslavetext = \"$He因$his在"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 223,
+    "text": "case \"她因在奴隶色情片中出演而闻名。她的众多粉丝喜欢看她为了有一根鸡巴插进屁股而愿意做任何事的样子。\": \t\t\t\tslavetext "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 226,
+    "text": "case \"她因在奴隶色情片中的职业生涯而小有名气。她的众多粉丝津津乐道于她为博关注而做的任何事。\": \t\t\t\tslavetext = \"$"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 229,
+    "text": "case \"她因在奴隶色情片中的职业生涯而闻名。她的许多粉丝都享受看到她为了 cum 做任何事情。\": \t\t\t\tslavetext = \"$"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 232,
+    "text": "case \"她因在奴隶色情作品中的职业生涯而闻名。她的许多粉丝喜欢看她因自己造成的痛苦而获得快感。\": \t\t\t\tslavetext = \"$"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 235,
+    "text": "case \"她因奴隶色情片生涯而闻名。她的众多粉丝津津乐道于她怀孕隆起的模样。\": \t\t\t\tslavetext = \"$He因$his在奴隶"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 238,
+    "text": "case \"她因在奴隶色情产业中的职业生涯而世界闻名。数以百万计的人对她的被强奸场景非常熟悉。\": \t\t\t\tslavetext = \"$He"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 241,
+    "text": "case \"她因在奴隶色情片中的职业生涯而闻名世界。数百万人对她压抑自己快感的样子极为熟悉。\": \t\t\t\tslavetext = \"$He因"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 244,
+    "text": "case \"她因在奴隶色情行业中的职业生涯而闻名世界。数百万人对她为博取关注而做任何事的画面都无比熟悉。\": \t\t\t\tslavetext ="
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 247,
+    "text": "case \"她因在奴隶色情片中的职业生涯而世界闻名。数以百万计的人对她的形象非常熟悉，她为了精液做任何事情。\": \t\t\t\tslavetext"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 250,
+    "text": "case \"她因奴隶色情片生涯而世界闻名。数百万人对她交合中的模样熟悉得不能再熟悉。\": \t\t\t\tslavetext = \"$He因$his"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 253,
+    "text": "case \"她因在奴隶色情作品中的职业生涯而世界闻名。数百万人都熟知她受苦的画面。\": \t\t\t\tslavetext = \"$He 因$his"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 256,
+    "text": "case \"她因在奴隶色情片中的职业生涯而闻名世界。数百万人对她怀胎大肚的样子极为熟悉。\": \t\t\t\tslavetext = \"$He因$h"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 259,
+    "text": "case \"她自愿提供自己被奴役，选择你作为她的新主人，因为你善待哺乳的女孩子。\": \t\t\t\tslavetext = \"$He 提供 $hi"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 262,
+    "text": "case \"她自愿让你奴役，希望你能保留 $his 与兄弟姐妹的乱伦关系。\": \t\t\t\tslavetext = \"$He 将 $himsel"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 265,
+    "text": "case \"她主动提出成为你的奴隶，以保护她的乱伦关系。\": \t\t\t\tslavetext = \"$He 提出成为你的奴隶，以保护$his的乱"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 268,
+    "text": "case \"她因担心街头生活危及自己的怀孕而把自己卖为奴隶。\": \t\t\t\tslavetext = \"$He 因担心街头生活危及 $his 的"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 271,
+    "text": "case \"她把自己卖给你，希望有朝一日能生育孩子。\": \t\t\t\tslavetext = \"$He把$himself卖给你，希望有朝一日能生"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 274,
+    "text": "case \"她接受奴役，是为了获得比当流民时更好的生存机会。\": \t\t\t\tslavetext = \"$He 接受奴役，是为了获得比 $he "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 277,
+    "text": "case \"她出于加入一个性放纵社会的错误愿望而屈服于奴役。\": \t\t\t\tslavetext = \"$He出于加入性自由社会的错误愿望而自愿"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 280,
+    "text": "case \"她为了逃避旧世界妓女的艰难生活，选择了服从奴役。\": \t\t\t\tslavetext = \"$He为了逃避旧世界妓女艰难的生活而自愿"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 283,
+    "text": "case \"她屈服于被奴役，以获得现代产前护理。\": \t\t\t\tslavetext = \"$He 为了获得现代产前护理而接受了奴役。\"; \t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 286,
+    "text": "case \"她曾是一名扶她修女，直到你策划让她提前沦为奴隶。\": \t\t\t\tslavetext = \"$He曾是一名扶她修女，直到你策划让$h"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 289,
+    "text": "case \"她在一所激进的奴隶学校中长大，以与她的双胞胎相匹配。\": \t\t\t\tslavetext = \"$He 在一所激进的奴隶学校长大，以"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 292,
+    "text": "case \"她曾充当一名整形外科医生通过最终考试的考题，之后被圣克莱弗预备学校一所经营失败的分校交给了你。\": \t\t\t\tslavetext "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 295,
+    "text": "case \"她刚成年就被希波吕忒学院一个失败的分校送给了你。\": \t\t\t\tslavetext = \"$He 是希波吕忒学院一所倒闭的分校在 "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 298,
+    "text": "case \"她刚从创新的 École des Enculées 的一所倒闭分校毕业，就被交给了你。\": \t\t\t\tslavetext = \"$"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 301,
+    "text": "case \"她刚成年，就被那所严格的体育学院的一个失败分校交给了你。\": \t\t\t\tslavetext = \"$He是由严格的文理中学—学院一"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 304,
+    "text": "case \"她是由奴隶女孩学校一个倒闭的分校在将她重新训练为奴隶女孩后送给你的。\": \t\t\t\tslavetext = \"$He是由奴隶女孩学"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 307,
+    "text": "case \"她刚成年就被奴隶女孩学校一个失败的分校送给了你。\": \t\t\t\tslavetext = \"$He 是在 $his 刚成年后不久，由"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 310,
+    "text": "case \"她作为实验对象的使用结束后，就被成长研究所一个失败的附属实验室交给了你。\": \t\t\t\tslavetext = \"$He是在$hi"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 313,
+    "text": "case \"她曾是一个旧世界王国的王储，直到你协助她的兄弟让她“消失”。\": \t\t\t\tslavetext = \"$He曾是一个旧世界王国的王"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 316,
+    "text": "case \"她曾是一个旧世界王国的公主，直到她放荡的习性终于招致恶果，被流放。\": \t\t\t\tslavetext = \"$He曾是旧世界一个王"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 319,
+    "text": "case \"她曾是旧世界一位有权势男人的年轻花瓶妻，但他为了报复她的不忠，把她卖为奴隶。\": \t\t\t\tslavetext = \"$He曾是旧"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 322,
+    "text": "case \"她自幼在一所激进的奴隶学校长大，从很小的时候就接受改造，以至于从未经历过男性青春期。\": \t\t\t\tslavetext = \"$H"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 325,
+    "text": "case \"她在一所激进的奴隶学校长大，从很小的时候起就被施以药物和手术。\": \t\t\t\tslavetext = \"$He 在一所激进的奴隶学"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 328,
+    "text": "case \"她被自己的姐姐卖为奴隶。\": \t\t\t\tslavetext = \"$He被$his的姐姐卖为奴隶。\"; \t\t\t\tbreak; \t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 331,
+    "text": "case \"她曾是你生态建筑中扶她姐妹会的领袖，直到你策划了她所属团体的覆灭与被奴役。\": \t\t\t\tslavetext = \"$He曾是你生"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 334,
+    "text": "case \"她是与一名客户无保护性行为的结果。她出生多年后，她的母亲找到了你，硬要你收下她。\": \t\t\t\tslavetext = \"$He是"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 337,
+    "text": "case \"她在认定你的生态建筑是她获取类固醇的最佳去处后自愿为奴，她早已让这些类固醇定义了自己的人生。\": \t\t\t\tslavetext ="
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 340,
+    "text": "case \"她曾是你的奴隶，但你释放了她，而她报答你的方式是参与了一场针对你的政变企图。政变失败了，她再次成为你的财产。\": \t\t\t\tsla"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 343,
+    "text": "case \"出生后不久，她就被封入一个催老舱中，直到她成年。她对外界的了解仅限于舱体灌输给她的内容。\": \t\t\t\tslavetext = \""
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 346,
+    "text": "case \"出生后不久，她就被封进催熟舱直到成年。她只知道，若不服从主人，等待她的将是何等的恐怖。\": \t\t\t\tslavetext = \"出"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 349,
+    "text": "case \"尽管她的声带已被改造以阻止她说话，她仍偶尔能发出哞哞声。\": \t\t\t\tslavetext = \"尽管$his的声带已被改造以阻止"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 352,
+    "text": "case \"为敲定一笔生意，一位客户让你把她搞怀孕。她就是那次露水情缘的最终结果。\": \t\t\t\tslavetext = \"为敲定一笔生意，一"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 355,
+    "text": "case \"当你从她的前任主人那里带走她时，她被锁在一个内衬红色天鹅绒的漂亮红木盒子里哭泣。\": \t\t\t\tslavetext = \"当你从$"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 358,
+    "text": "case \"家族生意失败时，你连同她的母亲一起得到了她。\": \t\t\t\tslavetext = \"家族生意失败时，你连同$his的母亲一起获得"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 361,
+    "text": "case \"你得到了她，连同她的伪娘姐妹，因为她作为老鸨缺乏经验。\": \t\t\t\tslavetext = \"你得到了$him，连同$his的伪"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 364,
+    "text": "case \"你使她破产并沦为奴隶，以报复她参与自由之女对你生态建筑群的袭击。\": \t\t\t\tslavetext = \"你使 $him 破产并沦"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 367,
+    "text": "case \"你刚从严格的体操学院买下她，那时她刚成年。\": \t\t\t\tslavetext = \"你刚从严格的体操学院买下$him，当时$his"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 370,
+    "text": "case \"你刚从新的女奴学校买下她，她此前被重新训练为女奴。\": \t\t\t\tslavetext = \"你刚从新的女奴学校买下$him，$he"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 373,
+    "text": "case \"你刚在她成年后不久就从奴隶女孩学校新买了她。\": \t\t\t\tslavetext = \"你刚在$his成年后不久就从奴隶女孩学校新买"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 376,
+    "text": "case \"你从弃尸场买下了她，她已彻底崩溃。\": \t\t\t\tslavetext = \"你从弃尸场买下了$him，她已彻底崩溃。\"; \t\t\t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 379,
+    "text": "case \"你从湿件CPU农场买下了她，她的身体已被毁掉，但她的心智被灌输了模拟职业生涯。\": \t\t\t\tslavetext = \"你从湿件C"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 382,
+    "text": "case \"你在她达到成年年龄的那一周，从少女掠夺者的奴隶市场买下了她。\": \t\t\t\tslavetext = \"你在$he达到$his成年的"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 385,
+    "text": "case \"她作为测试对象的使用刚一结束，你就从成长研究所买下了她。\": \t\t\t\tslavetext = \"在$his作为测试对象的使用结束"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 388,
+    "text": "case \"你从富有创新精神的École des Enculées买下了她，就在她刚毕业之后。\": \t\t\t\tslavetext = \"你在$"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 391,
+    "text": "case \"在逃亡猎人奴隶市场重新抓回她后，你买下了她，因为她的原主人没有支付他们的费用。\": \t\t\t\tslavetext = \"在逃亡猎人"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 394,
+    "text": "case \"在卖家夺走她的童贞、买家不再想要她之后，你买断了她的出售交易。\": \t\t\t\tslavetext = \"在卖家夺走$his的童贞、"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 397,
+    "text": "case \"你在奴隶庇护所得到了她。她的背景模糊不清，但似乎涉及了对她巨大阴茎和睾丸的严重虐待。\": \t\t\t\tslavetext = \"你在"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 400,
+    "text": "case \"你在奴隶收容所得到了她。她的孔洞因长期使用塞子而被残忍地撑大。\": \t\t\t\tslavetext = \"你在奴隶收容所得到了 $h"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 403,
+    "text": "case \"你在奴隶收容所得到了她。她的主人故意把沸水倒进她的眼睛，将她弄瞎。\": \t\t\t\tslavetext = \"你在奴隶收容所得到了 "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 406,
+    "text": "case \"你在奴隶收容所得到了她。她的前任主人在多次怀孕后抛弃了她。\": \t\t\t\tslavetext = \"你在奴隶收容所得到了$him。"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 409,
+    "text": "case \"你从奴隶收容所得到了她。她的前主人强迫她割下她的乳房并煮了它们。\": \t\t\t\tslavetext = \"你从奴隶收容所得到了 $"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 412,
+    "text": "case \"你在奴隶收容所买下了她。她的前主人强迫她割下自己的鸡巴和睾丸并煮熟。\": \t\t\t\tslavetext = \"你在奴隶收容所买下了"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 415,
+    "text": "case \"你从奴隶庇护所得到了她。她的前主人阉割了她并用她进行肛交虐待。\": \t\t\t\tslavetext = \"你从奴隶庇护所得到了 $h"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 418,
+    "text": "case \"你在奴隶收容所得到了她。不清楚她的前任主人为什么砍掉了她的胳膊和腿。\": \t\t\t\tslavetext = \"你在奴隶收容所得到了"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 421,
+    "text": "case \"你是在奴隶收容所得到她的。自从她带着破碎的心智来到收容所以来，她从未透露过任何关于自己背景的信息。\": \t\t\t\tslavetex"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 424,
+    "text": "case \"你在奴隶收容所得到了她。她是一名被奴役的自由之女，在政变失败数周后被捕。她的前主人把她当作沙袋和飞镖靶，之后玩腻了她，便在她全身"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 427,
+    "text": "case \"你在奴隶收容所得到了她。她因对生长激素治疗产生严重不良反应而被遗弃。\": \t\t\t\tslavetext = \"你在奴隶收容所得到了"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 430,
+    "text": "case \"你在奴隶庇护所得到了她。她是在下层穹顶建筑中被发现的，阴部张开，腹部塌陷，没有反应。不清楚到底发生了什么到她身上。\": \t\t\t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 433,
+    "text": "case \"你是在奴隶收容所得到她的。她被二十年的妓院服务耗得精疲力尽。\": \t\t\t\tslavetext = \"你是在奴隶收容所得到$him"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 436,
+    "text": "case \"你帮助她从战俘营中获释，此前她被自己的国家抛弃，这让她对你感激不尽。\": \t\t\t\tslavetext = \"你帮助$him从战俘"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 439,
+    "text": "case \"在她主人未能支付你为她做手术的费用后，你留下了她。\": \t\t\t\tslavetext = \"在$his的主人未能支付你为$him."
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 442,
+    "text": "case \"你买下她，算是帮她父亲的忙。\": \t\t\t\tslavetext = \"你买下$him，算是帮$his父亲的忙。\"; \t\t\t\tbre"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 445,
+    "text": "case \"你从一位国王手中买下了她，因为他的儿子在她子宫里留下了私生继承人。\": \t\t\t\tslavetext = \"你从一位国王手中买下了"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 448,
+    "text": "case \"你买下她是为了给她的兄弟铺路，让他登上王位。\": \t\t\t\tslavetext = \"你买下$him是为了给$his的兄弟铺路，让"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 451,
+    "text": "case \"你购买了她的劳役契约，使她在契约有效期内归你所有。\": \t\t\t\tslavetext = \"你买下了$his的劳役契约，使$him"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 454,
+    "text": "case \"你判处她为奴，作为对试图偷窃奴隶的惩罚。\": \t\t\t\tslavetext = \"你判处 $him 为奴，作为对试图偷窃奴隶的惩罚"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 457,
+    "text": "case \"你判处她沦为奴隶，作为对其作为雇佣兵对你职责的疏忽和盗窃的惩罚。\": \t\t\t\tslavetext = \"你判处 $him 为奴，"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 460,
+    "text": "case \"你判处她为奴，作为对在她体内走私奴隶的惩罚。\": \t\t\t\tslavetext = \"你判处 $him 为奴，作为对在 $his "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 463,
+    "text": "case \"你突袭了她的生态城市，杀死了她的守卫，并将她奴役，以报复她在晚宴上对你的侮辱。\": \t\t\t\tslavetext = \"你突袭了 "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 466,
+    "text": "case \"你诱骗她沦为奴隶，利用她的手术成瘾操控她。\": \t\t\t\tslavetext = \"你诱骗$him沦为奴隶，利用$his的手术成瘾"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 469,
+    "text": "case \"你骗她的母亲把她卖为奴隶，用来还清成瘾债务。\": \t\t\t\tslavetext = \"你骗 $his 的母亲把 $him 卖为奴隶"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 472,
+    "text": "case \"你在成为生态城领主之前就认识她；你的对手曾试图利用她来操纵你，但你救了她。\": \t\t\t\tslavetext = \"你在成为生态城"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 475,
+    "text": "case \"你的奴隶部队保留了几名女孩作为性玩具；你在最喜欢的那名女孩身上生下了她。\": \t\t\t\tslavetext = \"你的奴隶部队保留"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 478,
+    "text": "case \"你买下她的债务时，她就成了你的奴隶。\": \t\t\t\tslavetext = \"$He是在你买下$his债务时被你奴役的。\"; \t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 481,
+    "text": "case \"一名新捕获的奴隶曾制服了你并对你为所欲为。你把她留着，作为痛苦的提醒，让你永不放松警惕。\": \t\t\tcase \"毒品和酒精混合起"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 482,
+    "text": "case \"毒品和酒精混合起来效力很强；随之而来的那个夜晚有时很难记得清。不用说，一旦你的肚子因为她而鼓起来，你就不得不暂时在佣兵团里改做文"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 483,
+    "text": "case \"她身上那股麝香般的乳汁气息，让周围的男女都因情欲而咯咯傻笑、神魂颠倒。\": \t\t\tcase \"她选择成为奴隶，因为她对奴隶制的浪"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 484,
+    "text": "case \"她选择成为奴隶，因为她对奴隶制的浪漫化想象让她兴奋。\": \t\t\tcase \"她在庇护与顺从的环境中长大，这使她很容易成为奴役的目"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 485,
+    "text": "case \"她在庇护与顺从的环境中长大，这使她很容易成为奴役的目标。\": \t\t\tcase \"她身上带着一丝淡淡的疲惫，也有力量：那是幸存者的"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 486,
+    "text": "case \"她身上带着一丝淡淡的疲惫，也有力量：那是幸存者的力量。\": \t\t\tcase \"她在奴隶色情作品中拥有追随者。成千上万的人喜欢看她"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 487,
+    "text": "case \"她在奴隶色情作品中拥有追随者。成千上万的人喜欢看她因自己造成的痛苦而获得快感。\": \t\t\tcase \"她在奴隶色情作品中拥有一批"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 488,
+    "text": "case \"她在奴隶色情作品中拥有一批追随者。成千上万的人欣赏过她羞辱自己的样子。\": \t\t\tcase \"她在奴隶色情作品中有众多追随者。数"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 489,
+    "text": "case \"她在奴隶色情作品中有众多追随者。数千人享受过她被强奸的场面。\": \t\t\tcase \"她在奴隶色情作品中拥有一批追随者。成千上万的"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 490,
+    "text": "case \"她在奴隶色情作品中拥有一批追随者。成千上万的人享受过看她被使用的场面。\": \t\t\tcase \"她在奴隶色情作品中拥有追随者。成千"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 491,
+    "text": "case \"她在奴隶色情作品中拥有追随者。成千上万的人喜欢看她进食并长胖的样子。\": \t\t\tcase \"她在奴隶色情作品中拥有一批追随者。成"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 492,
+    "text": "case \"她在奴隶色情作品中拥有一批追随者。成千上万的人喜欢看她虐待他人。\": \t\t\tcase \"她拥有大量追随者，成千上万的人享受观看她"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 493,
+    "text": "case \"她拥有大量追随者，成千上万的人享受观看她为了高潮做任何事。\": \t\t\tcase \"她在奴隶色情作品中拥有一批追随者。成千上万的人"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 494,
+    "text": "case \"她在奴隶色情作品中拥有一批追随者。成千上万的人喜欢看她为了博取关注什么都肯做。\": \t\t\tcase \"她在奴隶色情作品中拥有一批"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 495,
+    "text": "case \"她在奴隶色情作品中拥有一批追随者。成千上万的人喜欢看她愉快地受苦。\": \t\t\tcase \"她在奴隶色情片中拥有一批追随者。成千上"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 496,
+    "text": "case \"她在奴隶色情片中拥有一批追随者。成千上万的人喜欢看她痴迷于不断生育。\": \t\t\tcase \"她在奴隶色情作品中拥有一批追随者。成"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 497,
+    "text": "case \"她在奴隶色情作品中拥有一批追随者。成千上万的人喜欢看她怀孕隆起的样子。\": \t\t\tcase \"她有一种言语抽动，会让她频繁地说“"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 498,
+    "text": "case \"她有一种言语抽动，会让她频繁地说“呵，呵，呵”。\": \t\t\tcase \"她身上有许多手术疤痕，而且她似乎有些不对劲。\": \t\t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 499,
+    "text": "case \"她身上有许多手术疤痕，而且她似乎有些不对劲。\": \t\t\tcase \"她的心智完全一片空白；对她而言，只有主人。\": \t\t\tcas"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 500,
+    "text": "case \"她的心智完全一片空白；对她而言，只有主人。\": \t\t\tcase \"她是世界上被合法奴役时间最长的人之一，已经当了15年奴隶。她几"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 501,
+    "text": "case \"她是世界上被合法奴役时间最长的人之一，已经当了15年奴隶。她几乎把所有时间都用来做奴隶妓女，并经过大量改造以保持生产力。\": \t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 502,
+    "text": "case \"她是一场武术奴隶锦标赛的冠军。你在一场赌局中赢下了她。\": \t\t\tcase \"她自愿让你奴役她，以逃避强加给她的整形手术。\": "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 503,
+    "text": "case \"她自愿让你奴役她，以逃避强加给她的整形手术。\": \t\t\tcase \"她是一名逃跑的奴隶，在你们的弧城之外被一伙帮派抓住。他们对她"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 504,
+    "text": "case \"她是一名逃跑的奴隶，在你们的弧城之外被一伙帮派抓住。他们对她粗暴虐待之后，你以低价买下了她。\": \t\t\tcase \"她是你从受威"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 505,
+    "text": "case \"她是你从受威胁的旧世界小学疏散时奴役的一名学生。\": \t\t\tcase \"她曾是一名排球运动员；你从一辆抛锚的公交车上疏散她时，把"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 506,
+    "text": "case \"她曾是一名排球运动员；你从一辆抛锚的公交车上疏散她时，把她变成了奴隶。\": \t\t\tcase \"她是你从受威胁的旧世界医院疏散时奴"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 507,
+    "text": "case \"她是你从受威胁的旧世界医院疏散时奴役的一名孕妇。\": \t\t\tcase \"她曾是个孤儿，被迫在街头生活和偷窃，直到你收养了她。\":"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 508,
+    "text": "case \"她曾是个孤儿，被迫在街头生活和偷窃，直到你收养了她。\": \t\t\tcase \"你通过收取过高手术费把她变成了奴隶。\": \t\t\tca"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 509,
+    "text": "case \"你通过收取过高手术费把她变成了奴隶。\": \t\t\tcase \"你得到她时，她刚从奴隶市场出来。\": \t\t\tcase \"她曾无家可归"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 510,
+    "text": "case \"你得到她时，她刚从奴隶市场出来。\": \t\t\tcase \"她曾无家可归，为了食物什么都愿意做，最终因此沦为奴隶。\": \t\t\tcas"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 511,
+    "text": "case \"她曾无家可归，为了食物什么都愿意做，最终因此沦为奴隶。\": \t\t\tcase \"她之前属于一个富有创意的施虐者，后者在她身上留下了"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 512,
+    "text": "case \"她之前属于一个富有创意的施虐者，后者在她身上留下了各种心理创伤。\": \t\t\tcase \"她是由一个希望她受苦的匿名人士卖给你的。"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 513,
+    "text": "case \"她是由一个希望她受苦的匿名人士卖给你的。\": \t\t\tcase \"她被一位苏丹收为奴隶，后者又将她作为礼物送给了一名勘测员。\": "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 514,
+    "text": "case \"她被一位苏丹收为奴隶，后者又将她作为礼物送给了一名勘测员。\": \t\t\tcase \"她是从一位待她平等的所有者手中被收归你监管的。"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 515,
+    "text": "case \"她是从一位待她平等的所有者手中被收归你监管的。\": \t\t\tcase \"她曾是一个骗子邪教领袖的私人奴隶，后来他不得不抛弃她逃亡。"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 516,
+    "text": "case \"她曾是一个骗子邪教领袖的私人奴隶，后来他不得不抛弃她逃亡。\": \t\t\tcase \"她是一次入侵者暴力破解你的防火墙、使你的快感传"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 517,
+    "text": "case \"她是一次入侵者暴力破解你的防火墙、使你的快感传感器过载，并让一个损坏的数据包溜进来所造成的结果。你用烈酒快速清空了自己的内存和缓"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 518,
+    "text": "case \"你是在作为著名私人军事承包商的职业生涯后期得到她的。\": \t\t\tcase \"你是在自己作为成功风险投资家的职业生涯最后阶段得到她"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 519,
+    "text": "case \"你是在自己作为成功风险投资家的职业生涯最后阶段得到她的。\": \t\t\tcase \"你在拍卖会上买下了她。\": \t\t\tcase \"你"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 520,
+    "text": "case \"你在拍卖会上买下了她。\": \t\t\tcase \"你从牧牛场买下了她。\": \t\t\tcase \"你从神秘的扶她姐妹会手中买下了她，此前"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 521,
+    "text": "case \"你从牧牛场买下了她。\": \t\t\tcase \"你从神秘的扶她姐妹会手中买下了她，此前她们已将她卖为奴隶。\": \t\t\tcase \"你"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 522,
+    "text": "case \"你从神秘的扶她姐妹会手中买下了她，此前她们已将她卖为奴隶。\": \t\t\tcase \"你从家庭清盘人那里买下了她。\": \t\t\tcas"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 523,
+    "text": "case \"你从家庭清盘人那里买下了她。\": \t\t\tcase \"你从绑匪的奴隶市场买下了她，所以她很可能是被迫为奴的。\": \t\t\tcase "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 524,
+    "text": "case \"你从绑匪的奴隶市场买下了她，所以她很可能是被迫为奴的。\": \t\t\tcase \"你是从声望卓著的希波吕忒学院买下她的。\": \t\t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 525,
+    "text": "case \"你是从声望卓著的希波吕忒学院买下她的。\": \t\t\tcase \"你从训练者的奴隶市场买下了她，他们已让她接受了基础训练。\": \t\t"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 526,
+    "text": "case \"你从训练者的奴隶市场买下了她，他们已让她接受了基础训练。\": \t\t\tcase \"你从掠童者的奴隶市场买下了她。\": \t\t\tcas"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 527,
+    "text": "case \"你从掠童者的奴隶市场买下了她。\": \t\t\tcase \"你买断了一项涉及把她训练成专家级阉割性奴的交易。\": \t\t\tcase \"你"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 528,
+    "text": "case \"你买断了一项涉及把她训练成专家级阉割性奴的交易。\": \t\t\tcase \"你把她带进生态建筑时，她已精神崩溃，几乎只是个活体肉便器"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 529,
+    "text": "case \"你把她带进生态建筑时，她已精神崩溃，几乎只是个活体肉便器。\": \t\t\tcase \"你带她进入弧形都市的思维崩溃者，不过是个行走的"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 530,
+    "text": "case \"你带她进入弧形都市的思维崩溃者，不过是个行走的、可供玩弄的洞穴集合罢了。\": \t\t\tcase \"你是在向生态建筑过渡期间抓住她的"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 531,
+    "text": "case \"你是在向生态建筑过渡期间抓住她的\": \t\t\tcase \"一位男性穹顶都市主人对你的工作印象深刻，奖赏你一个难忘之夜，之后你怀上了"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 532,
+    "text": "case \"一位男性穹顶都市主人对你的工作印象深刻，奖赏你一个难忘之夜，之后你怀上了她。\": \t\t\tcase \"在你奴役生涯的最后阶段，你亲"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 533,
+    "text": "case \"在你奴役生涯的最后阶段，你亲手奴役了她。\": \t\t\tcase \"你帮她接生，让她对你感激不尽。\": \t\t\tcase \"你从未想过"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 534,
+    "text": "case \"你帮她接生，让她对你感激不尽。\": \t\t\tcase \"你从未想过自己能让自己受孕，但多年来在任务后与自己寻欢作乐，终于创造了她。"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 535,
+    "text": "case \"你从未想过自己能让自己受孕，但多年来在任务后与自己寻欢作乐，终于创造了她。\": \t\t\tcase \"你通过特殊订购购买了她。\": "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 536,
+    "text": "case \"你通过特殊订购购买了她。\": \t\t\tcase \"在她表示知道王子与另一名仆人的私情后，你从一位国王手中买下了她。\": \t\t\tca"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 537,
+    "text": "case \"在她表示知道王子与另一名仆人的私情后，你从一位国王手中买下了她。\": \t\t\tcase \"你从 FCTV 的“家庭奴隶购物”直播频"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 538,
+    "text": "case \"你从 FCTV 的“家庭奴隶购物”直播频道购买了她。\": \t\t\tcase \"你从一位对你的工作颇为赏识的生态建筑所有者那里收到了"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 539,
+    "text": "case \"你从一位对你的工作颇为赏识的生态建筑所有者那里收到了她这份礼物。\": \t\t\tcase \"你从一名外科医生那里得到了她，他在她身上"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 540,
+    "text": "case \"你从一名外科医生那里得到了她，他在她身上搞砸了一次植入手术，需要把她藏起来。\": \t\t\tcase \"你从血肉堆中预订了一个像她一"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 541,
+    "text": "case \"你从血肉堆中预订了一个像她一样没有心智的奴隶。\": \t\t\tcase \"你因她试图盗窃而判处她沦为奴隶作为惩罚。\": \t\t\tcas"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 542,
+    "text": "case \"你因她试图盗窃而判处她沦为奴隶作为惩罚。\": \t\t\tcase \"你判处她为奴，作为对违反当地种族隔离法律的惩罚。\": \t\t\tca"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 543,
+    "text": "case \"你判处她为奴，作为对违反当地种族隔离法律的惩罚。\": \t\t\tcase \"你因欺诈和盗窃判处她沦为奴隶作为惩罚。\": \t\t\tcas"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 544,
+    "text": "case \"你因欺诈和盗窃判处她沦为奴隶作为惩罚。\": \t\t\tcase \"你因怀疑她试图逃跑而判处她沦为奴隶作为惩罚。\": \t\t\tcase "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 545,
+    "text": "case \"你因怀疑她试图逃跑而判处她沦为奴隶作为惩罚。\": \t\t\tcase \"你因盗窃和殴打判处她沦为奴隶作为惩罚。\": \t\t\tcase "
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 546,
+    "text": "case \"你因盗窃和殴打判处她沦为奴隶作为惩罚。\": \t\t\tcase \"你因她走私毒品进入生态建筑而判处她奴役。\": \t\t\tcase \"你"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 547,
+    "text": "case \"你因她走私毒品进入生态建筑而判处她奴役。\": \t\t\tcase \"你是在一位女性生态建筑所有者对你的工作印象深刻，并用一个你永远不"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 548,
+    "text": "case \"你是在一位女性生态建筑所有者对你的工作印象深刻，并用一个你永远不会忘记的夜晚奖赏你之后，让她怀上的。\": \t\t\tcase \"一位"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 549,
+    "text": "case \"一位弧区所有者对你的工作印象深刻，奖赏了你一个难忘之夜；之后你让她怀上了你的孩子。\": \t\t\tcase \"在她欠你债后，你把她变"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 550,
+    "text": "case \"在她欠你债后，你把她变成了奴隶女孩。\": \t\t\tcase \"你在与其他生态建筑所有者的霰弹枪比赛中赢下了她。\": \t\t\tcase"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 551,
+    "text": "case \"你在与其他生态建筑所有者的霰弹枪比赛中赢下了她。\": \t\t\tcase \"你在牌局上赢下了她，这是你成为弧区所有者之前作为闲散富人"
+   },
+   {
+    "kind": "case",
+    "file": "src/data/backwardsCompatibility/updateSlaveObject.js",
+    "line": 552,
+    "text": "case \"你在牌局上赢下了她，这是你成为弧区所有者之前作为闲散富人生活的一件纪念品。\": \t\t\t\tslavetext = slavetex"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 594,
+    "text": "case \"最佳展示球\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el, "
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 601,
+    "text": "case \"最佳展示奶牛\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el,"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 608,
+    "text": "case \"最佳展示繁殖者\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 615,
+    "text": "case \"著名妓女\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el, ["
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 622,
+    "text": "case \"著名妓女\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el, ["
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 629,
+    "text": "case \"猫女图标\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el, ["
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 636,
+    "text": "case \"猫黏土雕塑\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el, "
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 643,
+    "text": "case \"猫绘画\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el, [`"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 650,
+    "text": "case \"猫蜡笔\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tApp.Events.addNode(el, [`"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 696,
+    "text": "case \"一整套来自昂贵学校的文凭\": \t\t\tcase \"一张装裱起来的来自你祖国的低面额纸币\": \t\t\tcase \"一把破损的旧突击步枪"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 697,
+    "text": "case \"一张装裱起来的来自你祖国的低面额纸币\": \t\t\tcase \"一把破损的旧突击步枪\": \t\t\tcase \"一幅装裱起来的奴隶照片，"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 698,
+    "text": "case \"一把破损的旧突击步枪\": \t\t\tcase \"一幅装裱起来的奴隶照片，底部潦草地写着她的售价\": \t\t\tcase \"早期生态建筑设"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 699,
+    "text": "case \"一幅装裱起来的奴隶照片，底部潦草地写着她的售价\": \t\t\tcase \"早期生态建筑设计的艺术家构想图\": \t\t\tcase \"第一"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 700,
+    "text": "case \"早期生态建筑设计的艺术家构想图\": \t\t\tcase \"第一篇报道你的新闻的装裱剪报\": \t\t\tcase \"你第一座生态建筑的微缩"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 701,
+    "text": "case \"第一篇报道你的新闻的装裱剪报\": \t\t\tcase \"你第一座生态建筑的微缩模型\": \t\t\tcase \"你主演的第一部色情片的拷贝"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 702,
+    "text": "case \"你第一座生态建筑的微缩模型\": \t\t\tcase \"你主演的第一部色情片的拷贝\": \t\t\tcase \"你已故主人的装裱照片\": \t"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 703,
+    "text": "case \"你主演的第一部色情片的拷贝\": \t\t\tcase \"你已故主人的装裱照片\": \t\t\tcase \"你最喜欢的手枪，它的准星曾让许多人"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 704,
+    "text": "case \"你已故主人的装裱照片\": \t\t\tcase \"你最喜欢的手枪，它的准星曾让许多人胆寒\": \t\t\tcase \"你首次成功实时黑客行动"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 705,
+    "text": "case \"你最喜欢的手枪，它的准星曾让许多人胆寒\": \t\t\tcase \"你首次成功实时黑客行动的新闻剪报\": \t\t\tcase \"一件受损的"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 706,
+    "text": "case \"你首次成功实时黑客行动的新闻剪报\": \t\t\tcase \"一件受损的防弹背心，上面印有自由女儿的标志\": \t\t\tcase \"一面曾"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 707,
+    "text": "case \"一件受损的防弹背心，上面印有自由女儿的标志\": \t\t\tcase \"一面曾经挂在你摩天大楼前哨指挥所内的自由女儿旗帜\": \t\t\tc"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 708,
+    "text": "case \"一面曾经挂在你摩天大楼前哨指挥所内的自由女儿旗帜\": \t\t\tcase \"一个自由女儿的铜制臂章\": \t\t\tcase \"一面被子弹"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 709,
+    "text": "case \"一个自由女儿的铜制臂章\": \t\t\tcase \"一面被子弹撕裂的旗帜，属于那个失败国家的 militants，他们曾袭击了自由城市"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 710,
+    "text": "case \"一面被子弹撕裂的旗帜，属于那个失败国家的 militants，他们曾袭击了自由城市\": \t\t\t\treturn App.UI.DO"
+   },
+   {
+    "kind": "case",
+    "file": "src/descriptions/officeDescription.js",
+    "line": 713,
+    "text": "case \"来自一位 MILF 游客的感谢便条，你让她在弧形建筑中感到受欢迎\": \t\t\t\treturn App.UI.DOM.makeEle"
+   },
+   {
+    "kind": "strict_eq",
+    "file": "src/npc/descriptions/crotch/crotch.js",
+    "line": 243,
+    "text": "=== \"一个巨大的共情孕肚\") || (slave.bellyAccessory === \"一个大型共情孕肚\") || (slave.be"
+   },
+   {
+    "kind": "strict_eq",
+    "file": "src/npc/descriptions/crotch/crotch.js",
+    "line": 243,
+    "text": "=== \"一个大型共情孕肚\") || (slave.bellyAccessory === \"一个中等共情肚\")) { \t\t\t\t\t\t\tr.pu"
+   },
+   {
+    "kind": "strict_eq",
+    "file": "src/npc/descriptions/crotch/crotch.js",
+    "line": 243,
+    "text": "=== \"一个中等共情肚\")) { \t\t\t\t\t\t\tr.push(`旗袍甚至远远遮不到${his}的胯部。`); \t\t\t\t\t\t} else i"
+   },
+   {
+    "kind": "includes",
+    "file": "src/npc/descriptions/crotch/vagina.js",
+    "line": 15,
+    "text": ".includes(\"天生双性人\")) { \t\t\t\tr.push(`自然美观`); \t\t\t} else if (slave.ovaries "
+   },
+   {
+    "kind": "strict_eq",
+    "file": "src/player/desc/pLongCrotch.js",
+    "line": 40,
+    "text": "=== \"前面浓密，后面修剪整齐\") { \t\t\t\t\tr.push(`你的${PC.pubicHColor}阴毛`); \t\t\t\t} else "
+   }
+  ]
+ },
+ "死判断": {
+  "count": 0,
+  "hot": [],
+  "first": [],
+  "all": []
+ },
+ "待查": {
+  "count": 1,
+  "hot": [
+   [
+    "src/gui/options/options.js",
+    1
+   ]
+  ],
+  "first": [
+   {
+    "kind": "includes",
+    "file": "src/gui/options/options.js",
+    "line": 1452,
+    "text": ".includes(\"版本不匹配\") || App.Art.webglErrorMessage.includes(\"Could not fi",
+    "switch": ""
+   }
+  ],
+  "all": [
+   {
+    "kind": "includes",
+    "file": "src/gui/options/options.js",
+    "line": 1452,
+    "text": ".includes(\"版本不匹配\") || App.Art.webglErrorMessage.includes(\"Could not fi",
+    "switch": ""
+   }
+  ]
+ }
+}

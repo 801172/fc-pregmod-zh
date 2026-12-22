@@ -188,13 +188,13 @@ App.Interact.fSuckDick = function(slave) {
 
 	r.push(`你停止正在做的事情，指示${him}在${he}即将射精时通知你。`);
 	if (slave.fetish === Fetish.MINDBROKEN) {
-		r.push(`${He} focuses ${his}`);
+		r.push(`${He}专注于${his}`);
 		r.push(canSee(slave) ? "dull" : "blind");
 		r.push(`目光投向你。`);
 	} else if (disobedience(slave) === 0) {
-		r.push(`${He} nods.`);
+		r.push(`${He}点头。`);
 	} else {
-		r.push(`${He} smiles slyly.`);
+		r.push(`${He} 微微一笑。`);
 	}
 
 	r.push(`你再次为 ${him} 口交，这一次`);
@@ -244,7 +244,7 @@ App.Interact.fSuckDick = function(slave) {
 			App.Events.addParagraph(node, r);
 			r = [];
 
-			r.push(`最初的印象过后，你突然大笑起来，而 ${he} 仍留在地上，${slave.fetish === Fetish.MINDBROKEN ? "排出剩下的尿" : "trembling with fear"}。很明显这不是 ${his} 的错，${he} 已经尽 ${he} 所能去满足你的愿望，但你没有做出明智的选择，挑对给 ${him} 口交的奴隶。无论如何，发生的事不能就这样算了，必须给予适当的惩罚。`);
+			r.push(`最初的印象过后，你突然大笑起来，而 ${he} 仍留在地上，${slave.fetish === Fetish.MINDBROKEN ? "letting out the rest of the pee" : "trembling with fear"}。很明显这不是 ${his} 的错，${he} 已经尽 ${he} 所能去满足你的愿望，但你没有做出明智的选择，挑对给 ${him} 口交的奴隶。无论如何，发生的事不能就这样算了，必须给予适当的惩罚。`);
 			if (canWalk(V.PC)) {
 				r.push(`你站起身，站在 ${him} 面前，`);
 			} else {
@@ -330,7 +330,7 @@ App.Interact.fSuckDick = function(slave) {
 			return node;
 		}
 	} else {
-		r.push(`你继续吸吮 ${dickAdj} 奴隶的阴茎一段时间，用舌头和嘴唇，确保用唾液充分润滑。柔和的呻吟从 ${his} 的嘴唇中逸出。在某一刻，你嘴里的阴茎变得更加坚硬，你知道你给予这根阴茎的出色崇拜将带来主人强大的高潮。`);
+		r.push(`你继续疯狂地吸吮 ${dickAdj} 奴隶的阴茎，舌头疯狂地舔舐着那根坚硬的肉柱，嘴唇紧紧包裹住它，用唾液不断润滑着那根不断勃起的阴茎。柔软的呻吟声从 ${his} 的嘴唇中不断溢出，像是痛苦又像是享受。就在某一刻，你嘴中的阴茎突然变得更加坚硬，几乎要刺穿你的喉咙，你知道你给予这根阴茎的狂热崇拜即将带来主人狂暴而强烈的高潮，那股快感几乎要将他撕裂。`);
 		if (isHorny(V.PC)) {
 			r.push(`这一切让你兴奋到几乎要自己达到高潮，除了嘴里含着一个阴茎外，没有任何身体上的刺激。`);
 		}
@@ -348,9 +348,9 @@ App.Interact.fSuckDick = function(slave) {
 		r = [];
 
 		if (slave.fetish === Fetish.MINDBROKEN) { // Mindbroken slaves don't warn the player
-			r.push(`He's mentally broken, so ${he}'在 ${he} 做出高潮时无法反应。 ${He} 不't warn you, ${he} 没有给你任何线索，你只能感觉到 ${his} penis twitch a bit before ${his} 精液开始涌入你的嘴里。`);
+			r.push(`他精神已经崩溃，所以 ${he}'在 ${he} 做出高潮时无法反应。 ${He} 不't warn you, ${he} 没有给你任何线索，你只能感觉到 ${his} 阴茎微微颤动之前 ${his} 精液开始涌入你的嘴里。`);
 			if (isHorny(V.PC)) {
-				r.push(`${His} semen in your mouth takes you beyond your limits and an intense, extremely pleasurable and endless orgasm takes control of your mind. Instinctively you swallow the seed that the slave unloads in your mouth while`);
+				r.push(`口中的${His}精液让你超越极限，一阵强烈、极其愉悦且无休止的高潮掌控了你的心智。你本能地吞下奴隶射入你口中的精液，同时`);
 				if (V.PC.dick > 0) {
 					r.push(`你自己的精液洒落在你身下的地板上${V.PC.vagina >= 0 ? " and" : "."}`);
 				}
@@ -370,14 +370,14 @@ App.Interact.fSuckDick = function(slave) {
 					r.push(cumFinal(150));
 				}
 			} else {
-				r.push(`You should have known this would happen. You turn your head away, releasing what you have in your mouth.`);
+				r.push(`你本该知道会发生这种事。你转过头，吐出嘴里的东西。`);
 				r.push(cumFinal());
 			}
 
 			App.Events.addParagraph(node, r);
 			r = [];
 
-			r.push(`It is not worth scolding ${him}, ${his} mental state won't allow ${him} to understand it.`);
+			r.push(`不值得责骂${him}，${his}的精神状态不允许${him}理解这件事。`);
 
 			liquid = "cum";
 
@@ -388,44 +388,44 @@ App.Interact.fSuckDick = function(slave) {
 			App.Events.addParagraph(node, r);
 			return node;
 		} else if ((disobedience(slave) > 0 || (slave.fetish === Fetish.DOM && slave.devotion < 20 && slave.trust > 20)) && hasAnyArms(slave)) { // Disobedient slaves try to force the player to swallow, dominant slaves have a plus
-			r.push(`你感到阴茎根部一阵搏动， ${amount <= 100 ? "液体溅在你的口腔深处" : "a thick spurt fills your mouth"}. 你感到 ${hasBothArms(slave) ? "the slave's hands" : "a hand"} 压在你的头上，把你往下按。`);
+			r.push(`你感到阴茎根部一阵搏动， ${amount <= 100 ? "liquid splatters in the back of your mouth" : "a thick spurt fills your mouth"}. 你感到 ${hasBothArms(slave) ? "the slave's hands" : "a hand"} 压在你的头上，把你往下按。`);
 			if (canTalk(slave)) {
 				r.push(`<span class="orangered">${Spoken(slave, "Yeah, now, I cum! All for you!")}</span>`);
 			} else {
-				r.push(`奴隶发出一声愉悦的哼叫，你明白了 <span class="orangered">${he} is determined to unload all ${his} semen in your mouth.</span>`);
+				r.push(`奴隶发出一声愉悦的哼叫，你明白了 <span class="orangered">${he} 确定要将所有 ${his} 精液射入你的口中.</span>`);
 			}
 			App.Events.addParagraph(node, r);
 			r = [];
 
 			if (isHorny(V.PC)) { // Horny player can't resist the disobedient slave
-				r.push(`A new throbbing of ${his} cock, with the consequent seminal discharge in your oral cavity, takes you beyond your limits and an intense, extremely pleasurable and endless orgasm takes control of your mind. You have no strength or desire to resist, and you simply let yourself be carried away by your pleasure and let the hands of the slave guide your head.`);
+				r.push(`${his}的阴茎再次搏动，随之而来的精液射入口腔，让你超越极限，一阵强烈、极其愉悦且无休止的高潮掌控了你的心智。你没有力气也没有意愿抵抗，只是任由快感将你席卷，任由奴隶的双手引导你的头。`);
 				r.push(swallow());
 			} else if (overpowerCheck(slave, V.PC) >= jsRandom(1, 100)) {
-				r.push(`You slam ${his} hand${hasBothArms(slave) ? "s" : ""} with yours, releasing ${his} 抓住你的头，你设法把嘴从 ${his} 肉棒。`);
+				r.push(` 撞向 ${his} hand${hasBothArms(slave) ? "s" : ""} 并释放出 ${his} 抓住你的头，你设法把嘴从 ${his} 肉棒。`);
 				if (canWalk(V.PC)) {
 					if (slave.balls > 0 && slave.scrotum > 0) {
-						r.push(`You stand up and kick ${him} hard in ${his} ${genitals}.`);
+						r.push(`你站起身，狠狠踢${him}的${his} ${genitals}。`);
 					} else if (slave.vagina >= 0) {
-						r.push(`You pinch and twist ${his} labia furiously.`);
+						r.push(`你愤怒地捏住并拧转${his}的阴唇。`);
 					} else {
-						r.push(`You stand up and kick ${him} 在肛门里，硬得能进去半英尺。`);
+						r.push(` 你站起来并踢向 ${him} 在肛门里，硬得能进去半英尺。`);
 					}
 				} else {
 					if (slave.balls > 0 && slave.scrotum > 0) {
-						r.push(`你稍微挪开一点，然后 ${him} two strong punches in ${his} ${genitals}.`);
+						r.push(`你稍微挪开一点，然后 ${him} 两记强有力的拳头击中 ${his} ${genitals}.`);
 					} else if (slave.vagina >= 0) {
-						r.push(`You pinch and twist ${his} labia furiously.`);
+						r.push(`你愤怒地捏住并拧转${his}的阴唇。`);
 					} else {
-						r.push(`You punch ${him} 在肛门里插得如此用力，以至于半只拳头卡在了里面。`);
+						r.push(` 你击打 ${him} 在肛门里插得如此用力，以至于半只拳头卡在了里面。`);
 					}
 				}
-				r.push(`尽管 ${his} pained face, ${his} orgasm doesn't stop.`);
+				r.push(`尽管 ${his} 疼痛的面孔, ${his}高潮没有停止。`);
 
 				r.push(cumFinal());
 
 				slave.devotion--;
 			} else {
-				r.push(`你试图挣脱，但力气不够，而你徒劳的尝试只会让 ${him} more. Finally you give up and decide to cooperate as best you can so that ${he} 尽快结束。`);
+				r.push(`你试图挣脱，但力气不够，而你徒劳的尝试只会让 ${him}再多一点。最终你放弃了，决定尽可能地合作，这样${he} 尽快结束。`);
 				r.push(swallow());
 				V.rapedThisWeek = (V.rapedThisWeek || 0) + 1;
 			}
@@ -433,7 +433,7 @@ App.Interact.fSuckDick = function(slave) {
 			App.Events.addParagraph(node, r);
 			r = [];
 
-			r.push(`你看着 ${him} with a deeply angry face. Deep down you know that what happened is your fault, you shouldn't have put yourself in danger with a rebellious slave. You decide not to be harsh and simply lecture ${him} about the duties of slaves, the rules they must follow, and the respect they owe their owner. You assure ${him} that you trust ${him} 会改好，好让你能为之感到骄傲 ${him}. <span class="trust inc">${He} nods, without much conviction.</span>`);
+			r.push(`你看着 ${him}面带深深的愤怒。你内心清楚，发生的事情是你的错，你不应该让一个叛逆的奴隶把你置于危险之中。你决定不要严厉，只是简单地教训${him}关于奴隶的职责，他们必须遵守的规则，以及他们对主人应尽的尊重。你向${him}保证你信任${him} 会改好，好让你能为之感到骄傲 ${him}. <span class="trust inc">${He}点头了，但并没有多少信心。</span>`);
 
 			liquid = "cum";
 
@@ -446,7 +446,7 @@ App.Interact.fSuckDick = function(slave) {
 			App.Events.addParagraph(node, r);
 			return node;
 		} else if (!hasAnyArms(slave)) { // Slaves with no arms
-			r.push(`You continue sucking ${him} until ${he} warns you that ${his} orgasm is imminent. You pull your mouth away and take hold of the base of ${his} member ${slave.dick > 2 ? "with your hand" : "with your forefinger and thumb"}, 正好来得及感受到第一次收缩。`);
+			r.push(`你继续吸吮${him} until ${he} warns you that ${his}高潮即将到来。你移开嘴唇，抓住${his} 成员 ${slave.dick > 2 ? "with your hand" : "with your forefinger and thumb"}, 正好来得及感受到第一次收缩。`);
 
 			r.push(cumFinal());
 
@@ -463,13 +463,13 @@ App.Interact.fSuckDick = function(slave) {
 			App.Events.addParagraph(node, r);
 			return node;
 		} else if (slave.skill.oral < 30 || (slave.skill.oral < 70 && jsRandom(1, 100) > 70)) { // Player decides to give an oral lesson to the slave
-			r.push(`你翻阅了档案，意识到 ${slave.slaveName} can improve on ${his} 口交技巧，所以你决定给 ${him} a master class in pleasing a penis all the way. You take ${his} 双手放到你的头上，明确表示你想要 ${him} 来接手掌控，而你则专注于用你的 ${lipsLong} and tongue to teach ${him}. At the same time you caress ${his} body until you take ${him} to the limit. You know your slaves well and you are aware ${he}'即将在你口中喷发。`);
+			r.push(`你翻阅了档案，意识到 ${slave.slaveName} 可以改进 ${his} 口交技巧，所以你决定给 ${him} 一堂关于如何彻底取悦阴茎的 master class。你采取 ${his} 双手放到你的头上，明确表示你想要 ${him} 来接手掌控，而你则专注于用你的 ${lipsLong}用言语和行动去教导${him}. 同时你抚摸着 ${his} 体征直到你采取 ${him}推到极限。你很了解你的奴隶，你也清楚 ${he}'即将在你口中喷发。`);
 			r.push(swallow());
 
 			App.Events.addParagraph(node, r);
 			r = [];
 
-			r.push(`You smile at ${him} and give ${him} 你如何用嘴、嘴唇和舌头让 ${his} orgasm as pleasant as possible. You ask ${him} 好好记下，并在工作中或必要时加以运用。 ${He} nods, grateful.`);
+			r.push(`你对 ${him}微笑，然后给 ${him} 你如何用嘴、嘴唇和舌头让 ${his}尽可能愉悦的高潮。你问 ${him} 好好记下，并在工作中或必要时加以运用。 ${He}点头，心怀感激。`);
 			r.push(slaveSkillIncrease('oral', slave, 5));
 
 			App.Events.addParagraph(node, r);
@@ -486,10 +486,10 @@ App.Interact.fSuckDick = function(slave) {
 			return node;
 		} else if (isHorny(slave) && slave.devotion < 50 && slave.trust > 50 && jsRandom(1, 100) > 50) { // Slaves unable to warn with time enough
 			r.push(`${He} warns you that ${his} 当你感到阴茎根部有搏动感时，高潮即将来临，并且 ${amount <= 100 ? "液体溅在你的口腔深处" : "a thick spurt fills your mouth"}.`);
-			r.push(`你立刻退开，把嘴里的东西取了出来。 ${He} lets ${himself} go, the expression on ${his} face is worried, but ${his} orgasm and ${his} 呻吟声愈发急促，在你口中射精让她更加兴奋 ${him}${isHorny(V.PC) ? ", and you too." : "."} 你看着 ${him} threateningly, you're really angry.`);
+			r.push(`你立刻退开，把嘴里的东西取了出来。 ${He}让 ${himself}走，${his}脸上露出担忧的神情，但 ${his} 快感和 ${his} 呻吟声愈发急促，在你口中射精让她更加兴奋 ${him}${isHorny(V.PC) ? ", and you too." : "."} 你看着 ${him}威胁地，你真的很生气。`);
 
 			if (isHorny(V.PC)) {
-				r.push(`You can't control yourself anymore and an intense, extremely pleasurable and endless orgasm takes control of your mind,`);
+				r.push(`你再也控制不住自己，一阵强烈、极其愉悦且无休止的高潮掌控了你的心智，`);
 				if (V.PC.dick > 0) {
 					r.push(`你自己的精液洒落在你身下的地板上${V.PC.vagina >= 0 ? " and" : "."}`);
 				}
@@ -510,7 +510,7 @@ App.Interact.fSuckDick = function(slave) {
 			App.Events.addParagraph(node, r);
 			r = [];
 
-			r.push(`Finally, you decide that what has happened is not serious enough to deserve a severe punishment. You lecture ${him} about self-control, the rules slaves must follow, and the respect they owe their owner. You assure ${him} that you trust ${him} 会改好，好让你能为之感到骄傲 ${him}. <span class="trust inc">${He} nods, without much conviction.</span>`);
+			r.push(`最后，你决定发生的事情并不严重到值得受到严厉的惩罚。你训诫 ${him} about self-control, the rules slaves must follow, and the respect they owe their owner. You assure ${him} that you trust ${him} 会改好，好让你能为之感到骄傲 ${him}. <span class="trust inc">${He} nods, without much conviction.</span>`);
 
 			App.Events.addParagraph(node, r);
 			r = [];
@@ -525,7 +525,7 @@ App.Interact.fSuckDick = function(slave) {
 			slave.devotion += 2;
 			slave.trust += 5;
 		} else if (V.week - slave.weekAcquired > 30 && slave.devotion > 90 && isPlayerLusting()) { // Senior devoted slaves can be rewarded by a horny player
-			r.push(`This devoted slave has been serving you for quite some time. Horny as you are, you decide to reward ${him} by letting ${him} go all the way. When ${he} tells you that ${he} 即将射精，你没有把嘴移开，而是 ${his} 手与你的手相握，引导它放到你的头顶，让 ${him} know that you want ${him} to take the initiative and set the right pace. The slave understands it and, breathing heavily, ${he} 准备非常愉快地满足你的愿望。`);
+			r.push(`This devoted slave has been serving you for quite some time. Horny as you are, you decide to reward ${him} 通过让 ${him} 继续前进。当 ${he} tells you that ${he} 即将射精，你没有把嘴移开，而是 ${his} 手与你的手相握，引导它放到你的头顶，让 ${him}知道你想要${him}主动并掌握正确的节奏。奴隶明白这一点，喘着粗气，${he} 准备非常愉快地满足你的愿望。`);
 			r.push(swallow());
 
 			App.Events.addParagraph(node, r);
@@ -543,7 +543,7 @@ App.Interact.fSuckDick = function(slave) {
 
 			return node;
 		} else { // Default
-			r.push(`You continue to suck ${him}, stroking ${his} body with one hand, making sure the blowjob is memorable. At one point you feel ${his} member stiffen and ${he} lets you know that ${his} orgasm is imminent. You take one last firm suck before slowly letting the glans out of your mouth and taking the base of ${his} ${dickAdj} member ${slave.dick > 2 ? "with your hand" : "with your forefinger and thumb"}, toying the shaft with your ${lipsLong}, 正好来得及感受到第一次收缩。`);
+			r.push(`继续吸吮${him}, 用一只手抚摸${his}的身体，确保这个口交令人难忘。在某一刻你感觉到${his}的阴茎变硬，而${he}让你知道${his}的高潮即将到来。你最后一次用力吸吮后，慢慢地将龟头从嘴里吐出，取而代之的是${his} ${dickAdj} member ${slave.dick > 2 ? "with your hand" : "with your forefinger and thumb"}, 用你的 ${lipsLong}, 正好来得及感受到第一次收缩。`);
 			r.push(cumFinal());
 
 			if (isHorny(V.PC)) {
@@ -586,18 +586,18 @@ App.Interact.fSuckDick = function(slave) {
 	function swallow() {
 		const text = [];
 
-		text.push(`你把双手放在 ${his} body, for balance,`);
+		text.push(`你把双手放在 ${his}身体来保持平衡,`);
 		if (slave.dick > 7) {
-			text.push(`as ${he} 用力把你的头向下按，试图把更多 ${his} ${dickAdj} cock inside you, but the apple-sized cockhead can't go any deeper. ${His} 尿道口卡在你喉咙深处，正在排出液体 ${his} 直接射进你的肠道里。`);
+			text.push(`as ${he} 用力把你的头向下按，试图把更多 ${his} ${dickAdj}将阴茎插入你体内，但苹果大小的龟头无法再深入。 ${His} 尿道口卡在你喉咙深处，正在排出液体 ${his} 直接射进你的肠道里。`);
 		} else if (slave.dick > 4) {
-			text.push(`while ${he} pushes your head down and ${his} 抬起臀部，借助你充沛的唾液，尽管它很厚 ${his} cock, ${he} manages to put it through your throat and lodge it in your esophagus. Your distended ${lipsLong} 环绕阴茎宽大的根部，你的鼻子紧贴在 ${his} pubis. You sense how ${his} ${dickAdj} cock throbs as it unloads ${his} cum in your stomach.`);
+			text.push(`while ${he}把你头按下去并 ${his} 抬起臀部，借助你充沛的唾液，尽管它很厚 ${his}阴茎，${he}成功地将它穿过你的喉咙并卡在食道里。你的膨胀的 ${lipsLong} 环绕阴茎宽大的根部，你的鼻子紧贴在 ${his}阴部。你感受到 ${his} ${dickAdj}阴茎在射精时的跳动 ${his} 在你的胃里。`);
 		} else if (canPenetrateThroat(slave)) {
-			text.push(`while ${he} pushes your head down and ${his} 抬起臀部，借助你丰富的唾液, ${he} manages to lodge ${his} ${dickAdj} cock in your throat. Your ${lipsLong} 环绕阴茎的根部，你的鼻子紧贴在 ${his} pubis, as you feel ${his} cock throbbing, forcing ${his} cum down your throat.`);
+			text.push(`while ${he} pushes your head down and ${his} 抬起臀部，借助你丰富的唾液, ${he} 设法卡住 ${his} ${dickAdj} 阴茎在你的喉咙里。你的 ${lipsLong} 环绕阴茎的根部，你的鼻子紧贴在 ${his} 阴毛，当你感到 ${his} 阴茎跳动，迫使 ${his} 精液流进你的喉咙。`);
 		} else {
-			text.push(`as ${he} pushes your head down and ${his} hips up, making sure all of ${his} ${dickAdj} cock is inside your mouth. Your ${lipsLong} encircle the base of ${his} phallus and your nose flattens against ${his} pubis as you feel ${his} cock throb, releasing ${his} 精液射到你舌头的后部。`);
+			text.push(`as ${he} pushes your head down and ${his} 髋部向上，确保全部的 ${his} ${dickAdj} 阴茎都在你的嘴里。你的 ${lipsLong}环绕@${his}的基部@${his}阴茎，你的鼻子贴着@${his}阴毛，当你感到@${his} 精液射到你舌头的后部。`);
 		}
 		if (amount + (V.PC.belly > 5000 ? 100 : 0) > 150) {
-			text.push(`${His} 精液量多到你的胃再也承受不住，你把手拍在 ${his} hips to let ${him} know. ${He} 明白了，松开了你的头，于是你可以释放 ${his} member from your ${canPenetrateThroat(slave) ? "throat" : "mouth"}.`);
+			text.push(`${His} 精液量多到你的胃再也承受不住，你把手拍在 ${his} hips to let ${him}阴茎跳动，释放@${He} 明白了，松开了你的头，于是你可以释放 ${his}从你的@${canPenetrateThroat(slave) ? "throat" : "mouth"}.`);
 			text.push(cumFinal(150));
 		}
 
@@ -613,18 +613,18 @@ App.Interact.fSuckDick = function(slave) {
 		} else if (rest < 10) {
 			text2.push(`${His} 肉棒抽搐了一下，一大滴黏稠的精液从顶端溢出，顺着茎身滑到根部。`);
 		} else if (rest < 20) {
-			text2.push(`${His} cock twitches and ${he} 羞怯地喷出几小股精液，洒在 ${his} pubis.`);
+			text2.push(`${His}阴茎抽动，@${he} 羞怯地喷出几小股精液，洒在 ${his}阴毛。`);
 		} else {
 			let text3 = [];
 			text3.push(`on ${his} ${belly}`);
 			if (rest > 80) {
-				text3.push(`over ${his} ${App.Desc.boobBits.noun(slave.boobs, false, true)}`);
+				text3.push(`超过 ${his} ${App.Desc.boobBits.noun(slave.boobs, false, true)}`);
 				if (rest > 150) {
-					text3.push(`on ${his} face`);
+					text3.push(`on ${his}脸`);
 					if (rest > 180) {
 						text3.push(`${his} ${slave.hStyle === "bald" ? "bald head" : "hair"}`);
 						if (rest >= 200) {
-							text3.push(`the floor over ${his} head`);
+							text3.push(`在...上方的地板${his} head`);
 						}
 					}
 				}
@@ -661,75 +661,75 @@ App.Interact.fSuckDick = function(slave) {
 		if (slaveCount() > 1) {
 			text.push(`你命令你的另一名奴隶清理地板上的污物。`);
 		} else if (canMove(slave)) {
-			text.push(`你命令 ${slave.slaveName} 清理地板上的污物，这 ${he} does.`);
+			text.push(`你命令 ${slave.slaveName} 清理地板上的污物，这 ${he}做了。`);
 		}
 
 		if (canTaste(V.PC)) {
-			text.push(`The taste of the slave's ${liquid} fills your mouth,`);
+			text.push(`奴隶的${liquid}味道充满你的口腔，`);
 		} else if (canSmell(V.PC)) {
 			text.push(`你觉得自己的嘴里有那名奴隶的 ${liquid},`);
 		} else {
 			text.push(`你知道自己的嘴里有那名奴隶的 ${liquid},`);
 		}
 		if (V.PC.refreshmentType === 0) {
-			text.push(`so you smoke your preferred ${V.PC.refreshment} to get rid of it.`);
+			text.push(`于是你抽起你偏爱的${V.PC.refreshment}来消除它。`);
 		} else if (V.PC.refreshmentType === 1) {
-			text.push(`so you drink a glass of ${V.PC.refreshment} to get rid of it.`);
+			text.push(`于是你喝了一杯${V.PC.refreshment}来消除它。`);
 		} else if (V.PC.refreshmentType === 2) {
-			text.push(`so you eat a plate of ${V.PC.refreshment} to get rid of it.`);
+			text.push(`于是你吃了一盘${V.PC.refreshment}来消除它。`);
 		} else {
 			text.push(`于是你漱口以去除那股味道。`);
 		}
 
 		if (canMove(slave) && slave.fetish !== Fetish.MINDBROKEN && V.postSexCleanUp > 0) {
-			text.push(`你的${liquid === "cum" ? " satisfied" : ""} slave`);
+			text.push(`你的${liquid === "cum" ? " satisfied" : ""}奴隶`);
 			switch (slave.assignment) {
 				case "whore":
-					text.push(`heads to the bathroom to clean ${himself} before returning to selling ${his} body publicly.`);
+					text.push(`前往浴室清理${himself}，然后回去继续公开出卖${his}的身体。`);
 					break;
 				case "serve the public":
-					text.push(`heads to the bathroom to clean ${himself} 然后重新允许公众使用 ${his} 身体。`);
+					text.push(`头部去浴室清洁@${himself} 然后重新允许公众使用 ${his} 身体。`);
 					break;
 				case "rest":
-					text.push(`heads to the bathroom to clean ${himself} before crawling back into bed.`);
+					text.push(`前往浴室清理${himself}，然后爬回床上。`);
 					break;
 				case "get milked":
-					text.push(`hurries to the bathroom to clean ${himself}`);
+					text.push(`匆忙去浴室清洁@${himself}`);
 					if (slave.lactation > 0) {
-						text.push(`before going to get ${his} uncomfortably milk-filled tits drained.`);
+						text.push(`然后去把${his}胀奶胀得难受的乳房排空。`);
 					} else {
-						text.push(`and then rests until ${his} 睾丸已经准备好再次被榨干了。`);
+						text.push(`然后休息到@${his} 睾丸已经准备好再次被榨干了。`);
 					}
 					break;
 				case "please you":
 					text.push(`hurries to the bathroom to clean ${himself} 然后重新等待你下次使用 ${his} 身体，仿佛什么都没发生过。`);
 					break;
 				case "be a subordinate slave":
-					text.push(`moves to the bathroom to clean ${himself}, 不过迟早会有另一个奴隶决定轮到自己来享用 ${him}.`);
+					text.push(`移动到浴室清洁@${himself}, 不过迟早会有另一个奴隶决定轮到自己来享用 ${him}.`);
 					break;
 				case "be a servant":
 					text.push(`hurries to the bathroom to clean ${himself}, since ${his} 你使用……的时候，杂务可不会自己完成 ${him}.`);
 					break;
 				case "be your Head Girl":
-					text.push(`hurries to the bathroom to clean ${himself}, worried that ${his} 你使用……的时候，那些家伙可不会闲着惹麻烦 ${him}.`);
+					text.push(`hurries to the bathroom to clean ${himself},担心@${his} 你使用……的时候，那些家伙可不会闲着惹麻烦 ${him}.`);
 					break;
 				case "guard you":
-					text.push(`hurries off to clean ${himself} so you'll be unguarded for as little time as possible.`);
+					text.push(`匆匆离开去清理${himself}，以便你无人看守的时间尽可能短。`);
 					break;
 				case "work in the brothel":
-					text.push(`goes to clean ${himself} so ${his} next customer has no idea what ${he}'s been up to.`);
+					text.push(`去清理${himself}，这样${his}的下一位顾客就完全不知道${he}刚才做了什么。`);
 					break;
 				case "serve in the club":
-					text.push(`goes to clean ${himself} to make it appear unused.`);
+					text.push(`去清洗${himself}，让它看起来没被使用过。`);
 					break;
 				case "work in the dairy":
-					text.push(`goes off to carefully clean ${himself} to avoid besmirching the nice clean dairy.`);
+					text.push(`离开去仔细清洗${himself}，以免弄脏整洁的奶牛场。`);
 					break;
 				case "work as a farmhand":
-					text.push(`goes off to clean ${himself} to avoid tainting the food in ${V.farmyardName}.`);
+					text.push(`去清洗${himself}，以免污染${V.farmyardName}里的食物。`);
 					break;
 				case "work as a servant":
-					text.push(`rushes to clean ${himself}, impatient to get back to ${his} undiminished chores.`);
+					text.push(`急忙去清洗${himself}，迫不及待地想回去处理${his}尚未做完的杂务。`);
 					break;
 				case "work as a nanny":
 					text.push(`匆匆离开去清理${himself}，然后返回${V.nurseryName}。`);

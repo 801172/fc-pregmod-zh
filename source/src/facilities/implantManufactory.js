@@ -25,11 +25,11 @@ App.UI.implantManufactory = function() {
 		}
 	};
 
-	App.UI.DOM.appendNewElement("h1", node, "The Implant Manufactory");
+	App.UI.DOM.appendNewElement("h1", node, "植入物工厂");
 
 	App.UI.DOM.appendNewElement("p", node, `植入体工厂运转顺畅。它能廉价生产高级植入体，使你不再依赖外部来源获取特种植入体。如果你获得建造更复杂植入体所需的图纸，它也能轻松生产这些植入体。`, ["scene-intro"]);
 
-	App.UI.DOM.appendNewElement("h2", node, "Implant Production");
+	App.UI.DOM.appendNewElement("h2", node, "植入物生产");
 
 	App.UI.DOM.appendNewElement("div", node, "该工厂能够生产定制的可填充植入物。");
 
@@ -65,7 +65,7 @@ App.UI.implantManufactory = function() {
 			App.UI.DOM.appendNewElement("div", node, "制造厂能够制作用于可填充腹部植入物的宫颈和直肠过滤微型泵。");
 		}
 		if (V.cervixImplantUpgrade !== 1 && V.cervixImplants > 0) {
-			upgradeOption(node, 6000, "micropump system extension", ["将允许升级微型泵，以便将填充物转移到其他可填充植入物中"],
+			upgradeOption(node, 6000, "微泵系统扩展", ["将允许升级微型泵，以便将填充物转移到其他可填充植入物中"],
 				120000, () => { V.cervixImplantUpgrade = 1; },
 				"获取填充物循环系统的设计图"
 			);
@@ -75,7 +75,7 @@ App.UI.implantManufactory = function() {
 	}
 
 	if (V.seePreg !== 0) {
-		App.UI.DOM.appendNewElement("h2", node, "Fertility Implants");
+		App.UI.DOM.appendNewElement("h2", node, "生育植入物");
 
 		if (V.fertilityImplant === 1) {
 			App.UI.DOM.appendNewElement("div", node, "制造厂能够制作增强卵巢生育能力的植入物。");
@@ -104,7 +104,7 @@ App.UI.implantManufactory = function() {
 		}
 	}
 
-	App.UI.DOM.appendNewElement("h2", node, "Fluid Production Implants");
+	App.UI.DOM.appendNewElement("h2", node, "体液生产植入物");
 
 	if (V.prostateImplants !== 1) {
 		upgradeOption(node, 3_000, "增强射精的前列腺植入物方案",

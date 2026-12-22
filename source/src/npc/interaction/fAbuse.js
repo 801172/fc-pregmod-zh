@@ -578,7 +578,7 @@ App.Interact.fAbuse = function(slave) {
 		r.push(`你扯下了${his}的贞操锁，尽管${he}知道不该因此松一口气。${His}的阴茎现在只是变得脆弱，并不是自由了。`);
 	}
 
-	if (slave.collar === "狗项圈和一条皮带") {
+	if (slave.collar ==="dog collar and a leash") {
 		r.push(`你拉扯着从 ${his} 颈部挂下来的绳子，切断 ${his} 的氧气供应，让 ${him} 咳嗽起来。你用力掐住 ${him}，直到 ${his} 的眼睛开始闭上，${his} 的嘴唇变成紫色，${he} 咳嗽着喘不过气来，但你不会让 ${him} 休息，直到你把 ${him} 强行推回原位。`);
 	}
 
@@ -646,7 +646,7 @@ App.Interact.fAbuse = function(slave) {
 		} else {
 			r.push(`your dick`);
 		}
-		r.push(`强行将阴茎插入 ${him} 的体内，不使用润滑剂，狠狠地 sodomize ${him}，但不要损坏你的财产。`);
+		r.push(`强行将阴茎插入 ${him} 的体内，不使用润滑剂，狠狠地插入 ${him}，但不要损坏你的财产。`);
 		if (V.PC.vagina !== -1 && V.PC.dick !== 0) {
 			r.push(`对${him}来说幸运的是，这让你湿得厉害，一些淫水顺着流到你的肉棒上，充当了临时润滑剂。`);
 		}

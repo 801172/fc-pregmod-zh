@@ -13,7 +13,7 @@ App.Events.recOverwhelmedFarmgirl = class recOverwhelmedFarmgirl extends App.Eve
 	}
 
 	get eventName() {
-		return "Overwhelmed Farmgirl";
+		return "不堪重负的农女";
 	}
 
 	execute(node) {
@@ -31,11 +31,11 @@ App.Events.recOverwhelmedFarmgirl = class recOverwhelmedFarmgirl extends App.Eve
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -48,7 +48,7 @@ App.Events.recOverwhelmedFarmgirl = class recOverwhelmedFarmgirl extends App.Eve
 			r.push(`${He} 勉强摇摇摆摆走进你的顶层公寓，得到许可后便一屁股瘫倒在你的沙发上。${He} 自愿留下 ${his} 生物特征签名，作为 ${his} 自愿为奴属实的证明。${He} 看上去几乎是如释重负。`);
 			r.push(Spoken(slave, `“我用童贞换了面包，看看它给我带来了什么。我真高兴你收留了我，我不知道再过几个月我该怎么撑下去，我是说看看我。”`));
 			r.push(`${He}指了指${his}隆起的孕腹。‘几个月了’？你进一步试探。`);
-			r.push(Spoken(slave, `“嗯？哦，是的……我才怀孕四个月……你现在明白我为什么需要这个了吧？我比我见过的任何女孩都大，而且还没到一半。你救了我的命，即使你，呃，把它们弄掉，你仍然救了我。所以谢谢你。”`));
+			r.push(Spoken(slave, `“嗯？哦，对啊……我才怀孕四个月……你现在明白我为什么需要这个了吧？我的肚子已经比我看过的所有女孩都大了，而且才刚开始，还没到一半呢。你救了我的命，即使你……呃……把那些东西弄掉，你还是救了我。所以，谢谢你。”`));
 			r.push(`你简直不敢相信自己听到的话，但一次快速超声检查证实了这一点。你和${him}震惊地盯着${his}子宫里孕育的众多孩子。粗略估算，数量竟高达一百五十个。`);
 			r.push(Spoken(slave, `"……不可能……我体内不可能有那么多……"`));
 			slave.geneticQuirks.fertility = 2;

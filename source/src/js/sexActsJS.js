@@ -1,5 +1,5 @@
 globalThis.VCheck = (function() {
-	"use strict";
+	"使用严格模式";
 	let he;
 	let him;
 	let his;
@@ -291,7 +291,7 @@ globalThis.VCheck = (function() {
 })();
 
 globalThis.SimpleSexAct = (function() {
-	"use strict";
+	"使用严格模式";
 
 	return {
 		Player: SimpleSexActPlayer,
@@ -653,7 +653,7 @@ globalThis.seX = function(slave1, act1, slave2, act2 = "penetrative", count = 1)
 
 	/**
 	 * @param {FC.HumanState} slave
-	 * @param {FC.HumanState|FC.AnimalState|number} partner The slave's partner, or the ID of the slave's partner.
+	 * @param {FC.HumanState|FC.AnimalState|number} partner The slave's 伴侣，或奴隶的ID's partner.
 	 *
 	 * | ***ID*** | **Type**              |
 	 * |---------:|:----------------------|

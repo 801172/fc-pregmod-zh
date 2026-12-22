@@ -33,10 +33,10 @@ App.Events.recFSRomanRevivalist = class recFSRomanRevivalist extends App.Events.
 			He,
 			his, he, him, himself, woman
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = sexSlaveContractCost();
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`电话来自旧世界的一所大学。来电者是一位年轻的${woman}，解释说${he}正被沉重的学生债务所困，最近刚获得历史学位，而${he}似乎无法靠它找到有薪工作。${He}滔滔不绝地讲述${he}多么热爱古代历史，以及${he}听说了你在自由城市复兴古代文化的种种想法。${He}把加入你的家庭视作摆脱${his}困境的浪漫出路。显然，${he}只读了历史中田园诗般的部分，却不知怎的漏掉了盐矿和奴隶桨船。${He}不太漂亮，似乎也不善交际，但这很可能有附带的好处。${He}紧张地给你发来一份关于${himself}的完整档案。`);
@@ -48,8 +48,8 @@ App.Events.recFSRomanRevivalist = class recFSRomanRevivalist extends App.Events.
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}
@@ -74,7 +74,7 @@ App.Events.recFSRomanRevivalist = class recFSRomanRevivalist extends App.Events.
 
 		function sell() {
 			cashX(cost, "slaveTransfer");
-			return `${He} arrives with doubt already clouding ${his} eyes. It seems ${he} 初次见识了罗马复兴主义的现实，就在 ${his} way up the arcology to your villa. The violence it did to ${his} vision of Rome is deeply ironic; ${V.arcologies[0].name} is a fair reproduction of the decadence and vigor of imperial Rome. If ${he}'因奴隶在角斗中垂死的惨叫、或因外省囚犯被公开拍卖的景象而感到震惊，那正是 ${his} ignorance. When you cause a price placard to be affixed to ${his} chest so ${he} 可以送去拍卖时，其现实 ${his} future finally comes home to ${him}.`;
+			return `${He} arrives with doubt already clouding ${his} eyes. It seems ${he} 初次见识了罗马复兴主义的现实，就在 ${his} way up the arcology to your villa. The violence it did to ${his} vision of Rome is deeply ironic; ${V.arcologies[0].name} is a fair reproduction of the decadence and vigor of imperial Rome. If ${he} 因奴隶在角斗中垂死的惨叫、或因外省囚犯被公开拍卖的景象而感到震惊，那正是 ${his} ignorance. When you cause a price placard to be affixed to ${his} chest so ${he} 可以送去拍卖时，其现实 ${his} future finally comes home to ${him}.`;
 		}
 	}
 };

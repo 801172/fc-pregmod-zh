@@ -63,11 +63,11 @@ App.Events.recFSPetiteAdmirationTwo = class recFSPetiteAdmirationTwo extends App
 			He,
 			his, he, him
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const contractCost = 3000;
 		const cost = slaveCost(slave) - contractCost;
 		const {say} = getEnunciation(slave);
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`打电话的人在体型上相当不寻常，甚至显得明显不自然，因为他们是个侏儒，却有着按比例来说极其巨大的植入体。${He}把${his}双臂交叉在${his}胸前，并鉴于${his}的体型开始了一段颇为傲慢的长篇大论。`);
@@ -86,8 +86,8 @@ App.Events.recFSPetiteAdmirationTwo = class recFSPetiteAdmirationTwo extends App
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}
@@ -97,8 +97,8 @@ App.Events.recFSPetiteAdmirationTwo = class recFSPetiteAdmirationTwo extends App
 			const frag = new DocumentFragment();
 			r = [];
 			r.push(`${He} 毫不掩饰地穿着${his}精美衣物到来。`);
-			r.push(Spoken(slave, `"I'm not sorry,"`));
-			r.push(`${he} says coyly,`);
+			r.push(Spoken(slave, `"我并不后悔，"`));
+			r.push(`${he} 悄悄地说，`);
 			r.push(Spoken(slave, `“但这套衣服能凸显我的好身材。”`));
 			r.push(`最终${he}叹了口气，动手把${his}的胸部从紧绷的连衣裙里挤出来。`);
 			r.push(Spoken(slave, `“那么，我们先做什么呢？我确定我知道一些能让你也脸红的招数，性感宝贝。”`));

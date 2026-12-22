@@ -523,7 +523,7 @@ App.Events.PEHeadgirlConcubine = class PEHeadgirlConcubine extends App.Events.Ba
 						} else if (S.Concubine.anus === 3) {
 							r.push(`开始用三根手指fuck ${S.Concubine.slaveName} 的柔软肛门。`);
 						} else if (S.Concubine.anus === 2) {
-							r.push(`开始用两个手指fuck ${S.Concubine.slaveName}的asspussy。`);
+							r.push(`开始用两个手指fuck ${S.Concubine.slaveName}的屁股。`);
 						} else {
 							r.push(`开始用手指fuck ${S.Concubine.slaveName}紧致的小肛门。`);
 						}
@@ -576,7 +576,7 @@ App.Events.PEHeadgirlConcubine = class PEHeadgirlConcubine extends App.Events.Ba
 					} else if (S.Concubine.anus === 3) {
 						r.push(`开始用三根手指fuck ${S.Concubine.slaveName} 的柔软肛门。`);
 					} else if (S.Concubine.anus === 2) {
-						r.push(`开始用两个手指fuck ${S.Concubine.slaveName}的asspussy。`);
+						r.push(`开始用两个手指fuck ${S.Concubine.slaveName}的屁股。`);
 					} else {
 						r.push(`开始用手指fuck ${S.Concubine.slaveName}紧致的小肛门。`);
 					}

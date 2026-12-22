@@ -20,7 +20,7 @@ App.Events.pessTiredCollectrix = class pessTiredCollectrix extends App.Events.Ba
 		App.Events.drawEventArt(node, S.Milkmaid, "no clothing");
 
 		App.Events.addParagraph(node, [
-			`Your milkmaid`,
+			`你的挤奶女工`,
 			App.UI.DOM.slaveDescriptionDialog(S.Milkmaid),
 			`今天辛苦了一天。${He}显然筋疲力尽，但${he}似乎认为表现出这种疲惫有失${him}的身份。${He}把${his}下巴抬平，挺直${his}的肩膀，${he}则走向浴室，准备睡前洗个澡。${his}洗完澡后，${he}仔细检查${his}的胯部，看起来像是要开始自慰。但仔细一看，${he}其实正非常轻柔地把止痛乳液按摩进${his}的阴茎，${he}这样做时还微微皱眉。你走进房间时，${He}微微一惊，但当你告诉${him}继续${his}的按摩，并在${he}这样做时告诉你${he}感觉如何后，${He}放松了下来。`
 		]);
@@ -47,17 +47,17 @@ App.Events.pessTiredCollectrix = class pessTiredCollectrix extends App.Events.Ba
 		function useHim() {
 			const frag = new DocumentFragment();
 			let r = [];
-			r.push(`Wordlessly, you`);
+			r.push(`你默默地`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			r.push(`从${him}身后靠近；第一个碰到${him}的是`);
 			if (V.PC.dick === 0) {
-				r.push(`the phallus,`);
+				r.push(`阴茎，`);
 			} else {
 				r.push(`你迅速硬起的阴茎，`);
 			}
-			r.push(`which pokes against`);
+			r.push(`哪边戳着`);
 			if (S.Milkmaid.height >= 170) {
 				r.push(`紧贴着${his}的肛门，因为${he}足够高，可以站着进行肛交。${He}轻声喘息了一下，并调整了${his}的臀部以接受你的阴茎。`);
 			} else {
@@ -87,7 +87,7 @@ App.Events.pessTiredCollectrix = class pessTiredCollectrix extends App.Events.Ba
 			if (V.PC.dick === 0) {
 				r.push(`使用 strapon 进行 fuck`);
 			} else {
-				r.push(`balls deep in`);
+				r.push(`球深插进`);
 			}
 			r.push(`一个呜咽的挤奶奴的屁股，${he}立刻明白你是来帮忙的。${He}感到<span class="devotion inc">欣慰，</span>并尽${his}最大努力确保你玩得开心。有这么多奴隶被身体束缚着以便他们的后门可用，很难不这样做。${S.Milkmaid.slaveName}尽${his}最大努力使用你旁边的奴隶，以便${he}可以随时提供额外娱乐，而你们俩则继续鸡奸。`);
 			S.Milkmaid.devotion += 4;

@@ -76,7 +76,7 @@ App.Events.RESSHugeNaturals = class RESSHugeNaturals extends App.Events.BaseEven
 			r = [];
 			r.push(`你坐在办公桌旁的沙发上，拍了拍大腿。${He}微笑着走过来，低下${himself}`);
 			if (V.PC.belly >= 10000) {
-				r.push(`在你旁边，依偎着你的怀孕腹部，滑动着手向下查看你的阴道，毫不犹豫。你帮助 ${him} 舒服地坐下，而不是要求 ${he} 为你服务或四肢着地，你只是坐在那里，与 ${him} 一起`);
+				r.push(`在你身旁，他贪婪地贴近你那隆起的腹部，手掌缓缓滑向你的私处，毫不迟疑地探入其中，指尖在你湿润的褶皱间游走。你协助 ${him} 俯身靠近，却没有强迫 ${he} 为你跪下或服从你的命令，而是任由自己坐在那里，与 ${him} 一同感受着那令人窒息的亲密与支配。`);
 			} else if (V.PC.dick === 0) {
 				r.push(`毫不犹豫地坐进你怀里。你帮${him}舒服地坐好，而不是`);
 				if (V.PC.dick === 0) {
@@ -86,7 +86,7 @@ App.Events.RESSHugeNaturals = class RESSHugeNaturals extends App.Events.BaseEven
 				}
 				r.push(`或者叫${him}骑上来，你只是坐在那里，让${him}坐在你腿上，`);
 			} else {
-				r.push(`onto your member`);
+				r.push(`到你的生殖器上`);
 				if (V.PC.vagina !== -1) {
 					r.push(`并滑动一只手下去查看你的阴道`);
 				}
@@ -115,7 +115,7 @@ App.Events.RESSHugeNaturals = class RESSHugeNaturals extends App.Events.BaseEven
 			r = [];
 			r.push(`你让 ${him} 跪在光滑的地板上。${He} 知道这意味着后入式，于是 ${he} 顺从地弓起 ${his} 的背，翘起 ${his} 的臀部，把 ${himself} 献给你。你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			r.push(`enter`);
 			if (canDoVaginal(eventSlave)) {
@@ -163,7 +163,7 @@ App.Events.RESSHugeNaturals = class RESSHugeNaturals extends App.Events.BaseEven
 			} else if (eventSlave.fetishKnown === 1 && eventSlave.fetishStrength > 60 && eventSlave.fetish === "humiliation") {
 				r.push(`这个荡妇喜欢被羞辱，当 ${his} 的乳头因兴奋而变硬时，${he} 惊慌地满脸通红。`);
 			} else if (eventSlave.energy > 95) {
-				r.push(`这个 nympho 女仆喜欢被展示，而且 ${he} 毫无羞耻地炫耀着 ${his} 的胸部。`);
+				r.push(`这个 荡妇 女仆喜欢被展示，而且 ${he} 毫无羞耻地炫耀着 ${his} 的胸部。`);
 			} else if (eventSlave.counter.anal > 100 && eventSlave.counter.oral > 100) {
 				r.push(`${He}是个如此老练的性奴，${he}对众人的目光泰然处之。`);
 			} else {
@@ -171,15 +171,15 @@ App.Events.RESSHugeNaturals = class RESSHugeNaturals extends App.Events.BaseEven
 			}
 			r.push(`当你找到合适的位置时，你抓住${his}`);
 			if (eventSlave.weight > 30) {
-				r.push(`fat ass`);
+				r.push(`胖屁股`);
 			} else if (eventSlave.weight > 10) {
-				r.push(`plush hips`);
+				r.push(`柔软的臀部`);
 			} else if (eventSlave.weight >= -10) {
-				r.push(`trim hips`);
+				r.push(`修长的臀部`);
 			} else if (eventSlave.butt > 2) {
-				r.push(`big butt`);
+				r.push(`丰满的臀部`);
 			} else {
-				r.push(`skinny ass`);
+				r.push(`瘦小的屁股`);
 			}
 			r.push(`and`);
 			if (eventSlave.height >= 185) {
@@ -260,7 +260,7 @@ App.Events.RESSHugeNaturals = class RESSHugeNaturals extends App.Events.BaseEven
 			} else if (eventSlave.muscles > 5) {
 				r.push(`${his}的腹肌在${he}高潮时美味地抽搐着。`);
 			} else if (canDoVaginal(eventSlave)) {
-				r.push(`${his} pussy tightening.`);
+				r.push(`${his} 紧缩的阴道。`);
 			} else {
 				r.push(`${his} 贫穷的肛门环紧缩。`);
 			}

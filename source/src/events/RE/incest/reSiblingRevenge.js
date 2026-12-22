@@ -9,7 +9,7 @@ App.Events.RESiblingRevenge = class RESiblingRevenge extends App.Events.BaseEven
 		return [
 			[
 				(s) => s.sisters > 0,
-				(s) => s.origin === "$He被$his的姐姐卖为奴隶。",
+				(s) => s.origin ==="$He被$his的姐姐卖为奴隶。",
 				canPenetrate,
 			],
 			[
@@ -67,7 +67,7 @@ App.Events.RESiblingRevenge = class RESiblingRevenge extends App.Events.BaseEven
 			}
 			r.push(`毫不留情。${His} 的阴茎是`);
 			if (youngerSis.dick < 3) {
-				r.push(`pathetically small,`);
+				r.push(`可怜的小，`);
 			} else if (youngerSis.dick < 5) {
 				r.push(`没有什么特别之处，`);
 			} else if (youngerSis.dick < 7) {
@@ -76,7 +76,7 @@ App.Events.RESiblingRevenge = class RESiblingRevenge extends App.Events.BaseEven
 				r.push(`你奴隶们极为嫉妒的根源，`);
 			}
 			r.push(`但看 ${olderSis.slaveName} 的反应，这简直就像棒球棍一样。${youngerSis.slaveName} 很少能插入什么，大多只是充当口交婊子${canDoAnal(youngerSis) ? "and anal cocksleeve" : ""}，所以 ${he} 立刻就高潮了，并轮到自己把 ${olderSis.slaveName} 按住${canDoAnal(olderSis) ? `这样你就能捡别人剩下的了 ${his2} spasming butthole` : ""}.`);
-			r.push(`<span class="devotion inc">${youngerSis.slaveName} 对你更加忠诚，</span> 而 ${olderSis.slaveName} <span class="trust inc">恨你</span>，并且 <span class="trust dec">更害怕你了，</span>${canDoAnal(olderSis) ? `and <span class="virginity loss">${olderSis.slaveName} has lost ${his2} anal virginity.</span>` : `.`}`);
+			r.push(`<span class="devotion inc">${youngerSis.slaveName} 对你更加忠诚，</span> 而 ${olderSis.slaveName} <span class="trust inc">恨你</span>，并且 <span class="trust dec">更害怕你了，</span>${canDoAnal(olderSis) ? `and <span class="处女膜破裂">${olderSis.slaveName} has lost ${his2} anal virginity.</span>` : `.`}`);
 			youngerSis.devotion += 4;
 
 			olderSis.trust -= 5;
@@ -108,7 +108,7 @@ App.Events.RESiblingRevenge = class RESiblingRevenge extends App.Events.BaseEven
 			}
 			r.push(`毫不留情。${His} 的阴茎是`);
 			if (youngerSis.dick < 3) {
-				r.push(`pathetically small,`);
+				r.push(`可怜的小，`);
 			} else if (youngerSis.dick < 5) {
 				r.push(`没有什么特别之处，`);
 			} else if (youngerSis.dick < 7) {
@@ -118,16 +118,16 @@ App.Events.RESiblingRevenge = class RESiblingRevenge extends App.Events.BaseEven
 			}
 			r.push(`但从${olderSis.slaveName}的反应来看，那简直就像一根棒球棍。${youngerSis.slaveName}服从您的命令，在插入${himself}后保持不动。你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on,`);
+				r.push(`穿上 strapon，`);
 			}
-			r.push(`move around`);
+			r.push(`四处走动`);
 			if (canDoAnal(youngerSis)) {
 				r.push(`在${him}身后，开始后庭`);
 			} else {
 				r.push(`在${him}面前，开始用脸`);
 			}
 			r.push(`轮流干着 ${him}，慢慢让 ${him} 找到一种节奏，使 ${he} 能同时操人和被操。${He} 承受的比 ${he} 给予的猛烈得多，但 ${he} 经验足够丰富，所以 ${he} 很快就来了。`);
-			r.push(`<span class="devotion inc">${youngerSis.slaveName} 对你更加忠诚了，</span> 而 <span class="devotion dec">${olderSis.slaveName} 变得更加叛逆，</span>${(canDoAnal(olderSis)) ? ` and <span class="virginity loss">${olderSis.slaveName} has lost ${his2} anal virginity.</span>` : `.`}`);
+			r.push(`<span class="devotion inc">${youngerSis.slaveName} 对你更加忠诚了，</span> 而 <span class="devotion dec">${olderSis.slaveName} 变得更加叛逆，</span>${(canDoAnal(olderSis)) ? ` and <span class="处女膜破裂">${olderSis.slaveName} has lost ${his2} anal virginity.</span>` : `.`}`);
 			youngerSis.devotion += 4;
 			if (canDoAnal(youngerSis)) {
 				seX(youngerSis, "anal", V.PC, "penetrative");

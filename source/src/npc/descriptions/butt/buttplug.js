@@ -14,7 +14,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 		if (V.dairyStimulatorsSetting > 1) {
 			r.push(`被一个巨大的假阴茎填满`);
 			if (slave.balls > 0) {
-				r.push(`这正在猛烈地 sodomizing ${him} 以强迫其射精。`);
+				r.push(`这正在猛烈地施暴${him} 以强迫其射精。`);
 			} else {
 				r.push(`正用治疗液灌满${his}的直肠。`);
 			}
@@ -24,7 +24,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 	} else {
 		if (V.showClothing === 1 && descType !== DescType.MARKET) {
 			const clothing = App.Data.clothes.get(slave.clothes);
-			if (clothing && clothing.desc && "buttplug" in clothing.desc) {
+			if (clothing && clothing.desc && "但tplug" in clothing.desc) {
 				r.push(clothing.desc.buttplug(slave));
 			} else {
 				switch (slave.clothes) {
@@ -39,7 +39,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 							if (slave.anus > 2) {
 								r.push(`臀缝；${his}的屁眼太大了，偶尔有吞下一节链环的危险。`);
 							} else {
-								r.push(`asscrack.`);
+								r.push(`屁股裂开.`);
 							}
 						}
 						break;
@@ -89,7 +89,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${His}的丝质内裤遮住${his}`);
 							if (slave.anus > 3) {
-								r.push(`gaping asshole.`);
+								r.push(`张开的屁股.`);
 							} else {
 								r.push(`混蛋。`);
 							}
@@ -162,7 +162,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${His}`);
 							if (slave.anus > 1) {
-								r.push(`well-fucked`);
+								r.push(`被好好操过的`);
 							} else {
 								r.push(`tight`);
 							}
@@ -173,7 +173,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						if (slave.chastityAnus) {
 							r.push(`${His} 的肛门贞洁带被展示出来。`);
 						} else {
-							r.push(`${His} g-string`);
+							r.push(`${His} 内裤`);
 							if (slave.anus > 1) {
 								r.push(`无法隐藏${his}被彻底操过的`);
 							} else {
@@ -189,9 +189,9 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${His}的泳衣完全遮住${his}`);
 							if (slave.anus > 1) {
-								r.push(`well-fucked asshole.`);
+								r.push(`被好好操过的屁股.`);
 							} else {
-								r.push(`tight butthole.`);
+								r.push(`紧绷的肛门。`);
 							}
 						}
 						break;
@@ -202,11 +202,11 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${His}背带裤完全看不出`);
 							if (slave.anus > 1) {
-								r.push(`well-fucked butthole`);
+								r.push(`被充分操过的肛门`);
 							} else {
-								r.push(`tight asshole`);
+								r.push(`紧绷的屁股眼`);
 							}
-							r.push(`underneath.`);
+							r.push(`在下面。`);
 						}
 						break;
 					case "an apron":
@@ -215,11 +215,11 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`由于 ${he} 在 ${his} 的围裙下是裸体的，所以 ${his}`);
 							if (slave.anus > 1) {
-								r.push(`well-fucked asshole`);
+								r.push(`被充分操过的屁股眼`);
 							} else {
-								r.push(`tight butthole`);
+								r.push(`紧绷的肛门`);
 							}
-							r.push(`is on open display.`);
+							r.push(`正在公开展示。`);
 						}
 						break;
 					case "a cybersuit":
@@ -228,9 +228,9 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${His} 连体衣完全遮住 ${his}`);
 							if (slave.anus > 1) {
-								r.push(`well-fucked asshole.`);
+								r.push(`被好好操过的屁股.`);
 							} else {
-								r.push(`tight butthole.`);
+								r.push(`紧绷的肛门。`);
 							}
 						}
 						break;
@@ -240,9 +240,9 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						} else {
 							r.push(`${His} 连体衣完全遮住 ${his}`);
 							if (slave.anus > 1) {
-								r.push(`well-fucked asshole.`);
+								r.push(`被好好操过的屁股.`);
 							} else {
-								r.push(`tight butthole.`);
+								r.push(`紧绷的肛门。`);
 							}
 						}
 						break;
@@ -313,7 +313,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 							r.push(`${his} 肛门贞洁带。`);
 						} else {
 							if (slave.anus > 1) {
-								r.push(`${his} lewd butthole.`);
+								r.push(`${his} 肉感的屁股洞。`);
 							} else {
 								r.push(`一点 ${his} 紧致的肛门。`);
 							}
@@ -341,7 +341,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						break;
 					case "a chattel habit":
 						if (slave.chastityAnus) {
-							r.push(`在${his}的 chattel 习惯之下，${his}的肛膜贞洁带阻止了肛交。`);
+							r.push(`在${his}的财产习惯之下，${his}的肛膜贞洁带阻止了肛交。`);
 						} else {
 							r.push(`覆盖在 ${his}肛门上的布条可以翻起用于肛交，或塞到腰带下以进行长时间的肛交。`);
 						}
@@ -354,7 +354,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						}
 						break;
 					case "a slutty outfit":
-						r.push(`${His} slutty outfits`);
+						r.push(`${His} 妓女装`);
 						if (slave.chastityAnus) {
 							r.push(`背叛${his}的肛门贞洁带。`);
 						} else {
@@ -387,12 +387,12 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						if (slave.chastityAnus) {
 							r.push(`肛门贞洁配饰显然是`);
 						} else {
-							r.push(`anus is distinctly`);
+							r.push(`肛门明显`);
 						}
-						r.push(`visible.`);
+						r.push(`可见。`);
 						break;
 					case "a latex catsuit":
-						r.push(`${His} crotch zipper`);
+						r.push(`${His} 阴部拉链`);
 						if (slave.chastityAnus) {
 							r.push(`当${his}的肛门贞洁装置在其下方时，什么也不做。`);
 						} else {
@@ -414,7 +414,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 							if (slave.butt > 3) {
 								r.push(`如果${he}张开则可见。`);
 							} else {
-								r.push(`visible.`);
+								r.push(`可见。`);
 							}
 						}
 						break;
@@ -424,9 +424,9 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 							r.push(`下面穿着肛门贞洁器具。`);
 						} else {
 							if (slave.anus > 1) {
-								r.push(`lewd butthole.`);
+								r.push(`淫秽的屁股眼。`);
 							} else {
-								r.push(`tight anus.`);
+								r.push(`紧缩的肛门。`);
 							}
 						}
 						break;
@@ -434,7 +434,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 						if (slave.chastityAnus) {
 							r.push(`非常紧身的裙子遮住了 ${his} 的肛门贞操装置`);
 						} else {
-							r.push(`裙子足够紧，抬起它去fuck ${his}的屁股就像一场有趣的摔跤比赛。`);
+							r.push(`裙子足够紧，抬起它去性交${his}的屁股就像一场有趣的摔跤比赛。`);
 						}
 						break;
 					case "a schoolgirl outfit":
@@ -481,12 +481,12 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 					case "a burqa":
 						r.push(`罩袍厚重的布料让它有些难以掀起，这有助于遮掩${his}。`);
 						if (slave.chastityAnus) {
-							r.push(`anal chastity accessory.`);
+							r.push(`肛门贞操器具。`);
 						} else {
 							if (slave.anus > 2) {
-								r.push(`immorally used asshole.`);
+								r.push(`不道德使用的屁股眼。`);
 							} else {
-								r.push(`naked asshole.`);
+								r.push(`裸露的屁股眼。`);
 							}
 						}
 						break;
@@ -688,11 +688,11 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 	} else if (buttplug.width === 2) {
 		r.push(`It's`);
 		if (slave.anus < 2) {
-			r.push(`agonizingly stretched`);
+			r.push(`痛苦地被拉伸`);
 		} else if (slave.anus < 3) {
-			r.push(`uncomfortably stretched`);
+			r.push(`不舒服地被拉伸`);
 		} else {
-			r.push(`comfortably stretched`);
+			r.push(`舒适地伸展`);
 		}
 		if (buttplug.length === 1) {
 			r.push(`被一个巨大的${slave.buttplug}。`);
@@ -729,7 +729,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 			if (slave.buttplugAttachment === "tail") {
 				r.push(`${He} 随着 ${his} 臀部的每一次小心翼翼的动作，前后摆动着尾巴。`);
 			} else if (slave.buttplugAttachment === "fox tail") {
-				r.push(`${He} 随着${his}臀部的每一次谨慎移动，来回摇摆着${slave.hColor}毛茸茸的尾巴。`);
+				r.push(`${He} 随着${his}臀部的每一次谨慎移动，来回摇摆着${hairColorCn(slave.hColor)}毛茸茸的尾巴。`);
 			} else if (slave.buttplugAttachment === "cow tail") {
 				r.push(`${He} 随着${his}臀部的每一次小心翼翼的动作，来回摆动着带斑点的尾巴。`);
 			} else if (slave.buttplugAttachment === "cat tail") {
@@ -740,7 +740,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 			if (slave.buttplugAttachment === "tail") {
 				r.push(`${He} 随着 ${his} 臀部的每一次挪动，左右摆动着尾巴。`);
 			} else if (slave.buttplugAttachment === "fox tail") {
-				r.push(`${He} 随着${his}臀部的每一次挪动，左右摆动着${slave.hColor}毛茸茸的尾巴。`);
+				r.push(`${He} 随着${his}臀部的每一次挪动，左右摆动着${hairColorCn(slave.hColor)}毛茸茸的尾巴。`);
 			} else if (slave.buttplugAttachment === "cow tail") {
 				r.push(`${He} 随着${his}臀部的每一次挪动，左右甩动着带斑点的尾巴。`);
 			} else if (slave.buttplugAttachment === "cat tail") {
@@ -751,7 +751,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 			if (slave.buttplugAttachment === "tail") {
 				r.push(`一根尾巴从肛塞后端伸出，从${his}身后垂下来。`);
 			} else if (slave.buttplugAttachment === "fox tail") {
-				r.push(`一条毛茸茸的${slave.hColor}尾巴，尖端为白色，从肛塞后部伸出，垂在${his}身后。`);
+				r.push(`一条毛茸茸的${hairColorCn(slave.hColor)}尾巴，尖端为白色，从肛塞后部伸出，垂在${his}身后。`);
 			} else if (slave.buttplugAttachment === "cow tail") {
 				r.push(`一条细长、带斑点的尾巴从塞子的后端伸出，尾尖有一撮可爱的毛簇，从 ${his} 的身后垂下。`);
 			} else if (slave.buttplugAttachment === "cat tail") {

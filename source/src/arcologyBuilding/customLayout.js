@@ -124,17 +124,17 @@ App.Arcology.customLayoutEditor = function(terrain, onBuild) {
 
 	/** @type {Array<{key: string, label: string, effect: string}>} */
 	const zones = [
-		{key: "shops", label: "Shops", effect: "商业街：缴纳租金的商铺，可以改造成妓院、俱乐部或未来社会设施"},
-		{key: "apartments", label: "Apartments", effect: "住房——市民人口的主要驱动力"},
-		{key: "markets", label: "Markets", effect: "大厅：奴隶市场和批量交易"},
-		{key: "manufacturing", label: "Manufacturing", effect: "服务水平：可容纳杂役奴隶；可变为乳品场或营房"},
+		{key: "shops", label: "商铺", effect: "商业街：缴纳租金的商铺，可以改造成妓院、俱乐部或未来社会设施"},
+		{key: "apartments", label: "公寓", effect: "住房——市民人口的主要驱动力"},
+		{key: "markets", label: "市场", effect: "大厅：奴隶市场和批量交易"},
+		{key: "manufacturing", label: "制造业", effect: "服务水平：可容纳杂役奴隶；可变为乳品场或营房"},
 	];
 
 	// apartment swatch colors mirror css/arcologyBuilding/arcologyBuilding.css
 	const apartmentLegend = {
-		1: {label: "Luxury Apartments", color: "palegreen"},
-		2: {label: "Apartments", color: "limegreen"},
-		3: {label: "Dense Apartments", color: "seagreen"},
+		1: {label: "豪华公寓", color: "palegreen"},
+		2: {label: "公寓", color: "limegreen"},
+		3: {label: "密集公寓", color: "seagreen"},
 	};
 
 	const container = document.createElement("div");
@@ -170,13 +170,13 @@ App.Arcology.customLayoutEditor = function(terrain, onBuild) {
 			["note"]);
 
 		container.append(
-			stepper("Floor width", "width", `${footprint.width} 的 ${env.maxWidth} 很宽`, "每层楼都是这个宽度"),
+			stepper("楼层宽度", "width", `${footprint.width} 的 ${env.maxWidth} 很宽`, "每层楼都是这个宽度"),
 		);
 
 		for (const zone of zones) {
 			let hint = zone.effect;
 			if (zone.key === "markets") {
-				hint += " (ground level)";
+				hint += " (地面层)";
 			} else if (underground.includes(zone.key)) {
 				hint += " (underground)";
 			}
@@ -205,11 +205,11 @@ App.Arcology.customLayoutEditor = function(terrain, onBuild) {
 
 		const buttons = document.createElement("div");
 		if (cost > budget) {
-			const disabled = App.UI.DOM.makeElement("span", "Build my arcology");
+			const disabled = App.UI.DOM.makeElement("span", "建造我的生态建筑");
 			disabled.style.opacity = "0.35";
 			buttons.append(disabled);
 		} else {
-			buttons.append(App.UI.DOM.link("Build my arcology", () => {
+			buttons.append(App.UI.DOM.link("建造我的生态建筑", () => {
 				V.customBuilding = App.Arcology.buildingFromZones(terrain, config);
 				V.customBuildingCost = cost;
 				if (onBuild) {
@@ -218,7 +218,7 @@ App.Arcology.customLayoutEditor = function(terrain, onBuild) {
 			}));
 		}
 		buttons.append(" | ");
-		buttons.append(App.UI.DOM.link("Reset to default", () => {
+		buttons.append(App.UI.DOM.link("重置为默认", () => {
 			Object.assign(config, App.Arcology.defaultZoneConfig(terrain));
 			render();
 		}));
@@ -268,8 +268,8 @@ App.Arcology.customLayoutEditor = function(terrain, onBuild) {
 	 */
 	function makeDensitySelector() {
 		const div = document.createElement("div");
-		App.UI.DOM.appendNewElement("span", div, "Apartment style: ", ["bold"]);
-		const styles = [{type: 2, label: "Normal"}, {type: 1, label: "Luxury"}, {type: 3, label: "Dense"}];
+		App.UI.DOM.appendNewElement("span", div, "公寓风格：", ["bold"]);
+		const styles = [{type: 2, label: "正常"}, {type: 1, label: "豪华"}, {type: 3, label: "密集"}];
 		styles.forEach((style, index) => {
 			if (index > 0) {
 				div.append(" | ");
@@ -292,11 +292,11 @@ App.Arcology.customLayoutEditor = function(terrain, onBuild) {
 	 */
 	function makeLegend() {
 		const entries = [
-			{label: "Penthouse", color: "teal"},
-			{label: "Shops", color: "thistle"},
+			{label: "顶层公寓", color: "teal"},
+			{label: "商铺", color: "thistle"},
 			apartmentLegend[config.apartmentType],
-			{label: "Markets", color: "mediumorchid"},
-			{label: "Manufacturing", color: "slategray"},
+			{label: "市场", color: "mediumorchid"},
+			{label: "制造业", color: "slategray"},
 		];
 		const div = App.UI.DOM.makeElement("div", null, ["note"]);
 		div.append("Legend: ");

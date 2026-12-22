@@ -39,9 +39,9 @@ App.Events.RESSSexySuccubus = class RESSSexySuccubus extends App.Events.BaseEven
 			`当${he}从起居区走到${eventSlave.assignment}时，${his}的一天刚刚开始。${He}充满活力，${his}的魅魔装束十分迷人。${He}`
 		);
 		if (canSee(eventSlave)) {
-			r.push(`sees your glance`);
+			r.push(`注意到你的目光`);
 		} else {
-			r.push(`recognizes your whistle`);
+			r.push(`认出你的口哨声`);
 		}
 		r.push(`并以这样的方式迎接你`);
 		if (canSee(eventSlave)) {
@@ -55,13 +55,13 @@ App.Events.RESSSexySuccubus = class RESSSexySuccubus extends App.Events.BaseEven
 		} else if (eventSlave.lactation > 0) {
 			r.push(`裸露的乳房，因 ${milkFlavor(eventSlave)}乳汁而沉甸甸`);
 		} else if (eventSlave.boobsImplant > 0) {
-			r.push(`naked fake tits`);
+			r.push(`裸露的假乳房`);
 		} else if (eventSlave.boobs > 800) {
-			r.push(`heavy, naked breasts`);
+			r.push(`丰满的、裸露的乳房`);
 		} else if (eventSlave.boobs > 300) {
-			r.push(`naked little tits`);
+			r.push(`裸露的小乳头`);
 		} else {
-			r.push(`pretty chest`);
+			r.push(`漂亮的胸部`);
 		}
 		r.push(`然后以一个皮鲁埃特旋转舞步继续向你靠近。${His}的尾巴俏皮地弹跳着，${his}则托起裙子的后摆来炫耀展示`);
 		if (eventSlave.butt > 8) {
@@ -69,30 +69,30 @@ App.Events.RESSSexySuccubus = class RESSSexySuccubus extends App.Events.BaseEven
 		} else if (eventSlave.analArea > 3) {
 			r.push(`围绕${his}放荡的肛门处那片隆起的皮肤区域。`);
 		} else if (eventSlave.buttImplant > 0) {
-			r.push(`${his} butt implants.`);
+			r.push(`${his}臀部植入物。`);
 		} else if (eventSlave.butt > 5) {
-			r.push(`${his} big butt.`);
+			r.push(`${his}大屁股。`);
 		} else if (eventSlave.anus > 1) {
 			r.push(`隐约可见${his}的屁眼，${his}可爱的臀部并未完全遮住。`);
 		} else {
-			r.push(`${his} cute bottom.`);
+			r.push(`${his}可爱的小屁股。`);
 		}
 		App.Events.addParagraph(node, r);
 
 		r = [];
-		r.push(`${He} looks like`);
+		r.push(`${He}看起来像`);
 		if (eventSlave.bellyPreg >= 1500 || eventSlave.bellyImplant >= 1500) {
 			r.push(`一位健壮、怀孕、饥饿的`);
 		} else if (eventSlave.bellyFluid >= 1500) {
 			r.push(`一个贪吃、吃得过饱却仍然饥饿的`);
 		} else if (eventSlave.height > 180) {
-			r.push(`an imposing, hungry`);
+			r.push(`令人印象深刻的、饥饿的`);
 		} else if (eventSlave.muscles > 30) {
-			r.push(`a muscular, hungry`);
+			r.push(`肌肉发达、饥饿的`);
 		} else if (eventSlave.weight > 10) {
 			r.push(`吃得饱却依然饥渴`);
 		} else if (eventSlave.energy > 95) {
-			r.push(`a desperately hungry`);
+			r.push(`极度饥饿的`);
 		} else {
 			r.push(`可爱又饥饿的小`);
 		}
@@ -119,9 +119,9 @@ App.Events.RESSSexySuccubus = class RESSSexySuccubus extends App.Events.BaseEven
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Let ${him} eat`, eat),
+			new App.Events.Result(`让 ${him} 吃`, eat),
 			(canDoVaginal(eventSlave) && PC.dick !== 0)
-				? new App.Events.Result(`Feed ${him}`, feed, (eventSlave.vagina === 0) ?`此选项将夺走${his}的童贞` : null)
+				? new App.Events.Result(`喂 ${him}`, feed, (eventSlave.vagina === 0) ?`此选项将夺走${his}的童贞` : null)
 				: new App.Events.Result(),
 			(canDoAnal(eventSlave) && eventSlave.anus > 0 && PC.dick !== 0)
 				? new App.Events.Result(`在不喂养 ${him} 的情况下与 ${him} 交配`, fuck, (eventSlave.vagina === 0) ?`此选项将夺走${his}的童贞` : null)
@@ -135,11 +135,11 @@ App.Events.RESSSexySuccubus = class RESSSexySuccubus extends App.Events.BaseEven
 				r.push(`倚靠在${his}${belly}的肚子上`);
 			} else {
 				if (eventSlave.belly >= 5000) {
-					r.push(`gently lowers ${himself}`);
+					r.push(`轻轻放下${himself}`);
 				} else {
 					r.push(`gets`);
 				}
-				r.push(`to ${his} knees`);
+				r.push(`跪在${his}面前`);
 			}
 			r.push(`迅速地，将${him} ${eventSlave.nipples}的乳头压在你的大腿上，并抓住你的臀部以提供${himself}的杠杆，进行非常激烈的口交。之后`);
 			if (PC.dick !== 0) {
@@ -169,7 +169,7 @@ App.Events.RESSSexySuccubus = class RESSSexySuccubus extends App.Events.BaseEven
 				} else {
 					r.push(`bloated`);
 				}
-				r.push(`bulk up,`);
+				r.push(`增肌，`);
 			} else {
 				r.push(`长到 ${his} 英尺，`);
 			}
@@ -248,9 +248,9 @@ App.Events.RESSSexySuccubus = class RESSSexySuccubus extends App.Events.BaseEven
 			r.push(VCheck.Vaginal(eventSlave, 1));
 			r.push(`你来这里是为了交配，而不是做爱，你狠狠地干 ${him}，迫使`);
 			if (eventSlave.voice >= 3) {
-				r.push(`high squeals`);
+				r.push(`高声尖叫`);
 			} else {
-				r.push(`animal grunts`);
+				r.push(`动物般的低吼`);
 			}
 			r.push(`从${him}中抽出。${He}强烈地达到高潮，那美妙的感觉也让你一同缴械，一股又一股精液喷射进${him}体内。${He}因这感觉而呻吟，而当${he}`);
 			if (eventSlave.belly >= 5000 || eventSlave.weight > 190) {
@@ -264,7 +264,7 @@ App.Events.RESSSexySuccubus = class RESSSexySuccubus extends App.Events.BaseEven
 			}
 			r.push(`你的精液和……的混合物`);
 			if (PC.vagina !== -1) {
-				r.push(`both of your`);
+				r.push(`你的`);
 			} else {
 				r.push(`${his}`);
 			}

@@ -96,16 +96,16 @@ App.Events.SEWedding = class SEWedding extends App.Events.BaseEvent {
 			if (V.weddingPlanned === 3) { // Impregnation ceremony
 				r.push(`并让${hisC}的子宫${s}成为你的私人繁殖地，这是一件礼貌的事务，你通常在公寓的底层举办。`);
 				if (FutureSocieties.isActive('FSRestart') && (slave1.breedingMark === 0 || V.propOutcome === 0)) {
-					r.push(`几乎没人到场，到场的大多是下层阶级的市民，其中几个人带着他们的奴隶。你其他的奴隶，也就是今晚不会被结婚并强暴怀孕的那些奴隶，也在这里为你的客人服务，但他们的穿着比平时更为保守。房间里弥漫着一种明显的不安气氛，仿佛缺席的精英们对你的行为不满，他们以某种方式取而代之。`);
+					r.push(`几乎没人到场，到场的大多是下层阶级的市民，其中几个人带着他们的奴隶。你其他的奴隶，也就是今晚不会被结婚并强暴怀孕的那些奴隶，也在这里为你的客人服务，但他们的穿着比平时更为保守，甚至遮住了大腿和肩膀，只露出紧贴身体的布料，仿佛在压抑着某种欲望。房间里弥漫着一种明显的不安气氛，仿佛缺席的精英们对你的行为不满，他们以某种方式取而代之，空气中充满了压抑和愤怒的气息，仿佛随时可能爆发。`);
 				} else {
-					r.push(`弧城中所有最显赫的市民都在那里，大多数人都有几位心爱的奴隶，甚至有些人还带着他们的奴隶妻子。你其他许多奴隶，即今晚没有被结婚并被强奸怀孕的奴隶，也都在场为你的客人服务，但她们的穿着比平时更为保守。当市民与奴隶之间产生指派关系时，客人会被礼貌地鼓励在侧室中进行，而不是在主要聚会的视野范围内进行。`);
+					r.push(`弧城中所有最显赫的市民都在那里，大多数人都有几位心爱的奴隶，甚至有些人还带着他们的奴隶妻子，这些妻子被锁链束缚着，裸露的肌肤上布满鞭痕，口中含着铁制的项圈。你其他许多奴隶，即今晚没有被结婚并被强奸怀孕的奴隶，也都在场为你的客人服务，但她们的穿着比平时更为保守，只露出部分肌肤，以便于主人随时查看她们的身体状况。当市民与奴隶之间产生指派关系时，客人会被礼貌地鼓励在侧室中进行，而不是在主要聚会的视野范围内进行，那些侧室里早已备好了各种刑具、润滑剂和皮鞭，等待着主人的命令。`);
 				}
 				App.Events.addParagraph(node, r);
 				r = [];
 			} else if (V.weddingPlanned === 2) { // Orgiastic ceremony
 				r.push(`要耗费一整天。`);
 			} else if (V.weddingPlanned === 1) { // Straightforward ceremony
-				r.push(`是一场体面的聚会，你在顶层公寓的下层举办。拱顶城市所有最显赫的公民都在场，大多数带着一两个宠爱的奴隶，有些甚至带着他们的奴隶妻子。你的许多其他奴隶，也就是今晚不结婚的那些奴隶，在场招待你的客人，但穿着比平时更保守。当公民与奴隶之间出现私会时，客人们会被礼貌地鼓励在侧室里进行，而不是在主聚会的视线之下。`);
+				r.push(`是一场体面的聚会，你在一个顶层公寓的下层举办。拱顶城市所有最显赫的公民都出席了，大部分都带来了一两个宠爱的奴隶，有些甚至带来了他们的奴隶妻子。你的许多其他奴隶，也就是今晚不会被结婚的那些奴隶，也在这里为宾客们服务，但他们穿得比平时更加保守。当公民与奴隶之间产生私密的交媾欲望时，宾客们会被礼貌地引导到侧室中进行，以免在主会场的众人眼前玷污了这体面的氛围。`);
 				App.Events.addParagraph(node, r);
 				r = [];
 			}
@@ -203,7 +203,7 @@ App.Events.SEWedding = class SEWedding extends App.Events.BaseEvent {
 			if (!solo && brides.every((b) => b.boobs > 4000)) {
 				r.push(`她们的蕾丝新娘胸罩堪称工程奇迹，经过巧妙加固以承托她们巨大的乳房。`);
 			} else if (!solo && brides.every((b) => b.boobs > 1200)) {
-				r.push(`她们蕾丝婚纱内衣 barely 限制着她们巨大的胸部，露出乳晕的顶部。`);
+				r.push(`她们蕾丝婚纱内衣刚刚好地限制着她们巨大的胸部，露出乳晕的顶部。`);
 			} else if (!solo && brides.every((b) => b.boobs > 400)) {
 				r.push(`她们蕾丝婚纱文胸衬托出迷人的胸部。`);
 			} else if (!solo && brides.every((b) => b.boobs <= 400)) {
@@ -640,7 +640,7 @@ App.Events.SEWedding = class SEWedding extends App.Events.BaseEvent {
 						he, his, him, wife
 					} = getPronouns(slave1);
 					const knees = (hasBothLegs(slave1)) ? "knees" : "knee";
-					r.push(`你未来的${wives}对即将发生的事并不特别兴奋，但他们已做好充分准备，并把它当作生活的一部分接受了。比起成为富有生态建筑主人的奴隶${wife}，还有更糟的事。你`);
+					r.push(`你未来的${wives}对即将到来的折磨并不感到兴奋，但他们早已做好准备，甚至将它视作生活中无法逃避的现实。成为一位富裕生态建筑主人的奴隶${wife}，比起其他更可怕的命运，或许还算幸运。你`);
 					if (!hasAnyLegs(slave1)) {
 						r.push(`把${slave1.slaveName}抱起，将${him}举到你面前，同时顺手把${his}的内裤拉下。你展现出相当灵巧的身手，一边把肉棒送进${him}体内，一边把${him}贴在你的`);
 						if (V.PC.boobs >= 300) {
@@ -1328,7 +1328,7 @@ App.Events.SEWedding = class SEWedding extends App.Events.BaseEvent {
 					r.push(`仪式完成后，你一把抱起你那个新的、正抗议着的奴隶 ${wives} to carry them back into the master bedroom. They rest their heads against your ${PCChest}, simply too tired to care anymore. By the time they're home, they're fast asleep. You set them gently down on the bed and curl up behind them, feeling the animal warmth of their bodies as the exhausted slaves' chests rise and fall with their breathing. They squirm slightly in their sleep to the unwelcome feeling of your arm around them.`);
 				} else if (slave1.devotion < -20) {
 					// TODO: rewrite for slaves that can't walk
-					r.push(`他们在前一天花了一整天的时间休息和哭泣，这是必要的预防措施。他们大部分时间都在派对的中心，被一群群人轮奸，发出混合着快感和恐惧的尖叫。理论是，从这一天起，他们将永远成为你的奴隶 ${wives}，所以他们现在必须先释放出性奴应尽的放荡责任。无论他们对这个想法有什么看法，你的客人都充满热情地参与其中，完全不受你奴隶的彻底不愿意所影响。许多人还带来了自己的奴隶一起参与。 ${namesString} 他们与无数的阴茎在一起度过数小时，随行的奴隶则用嘴巴去舔舐他们能触及的任何敏感部位。当仪式的时刻临近时，他们被取出并送往洗澡。`);
+					r.push(`他们在前一天花了一整天的时间休息和哭泣，这是必要的预防措施。他们大部分时间都被塞在派对的中心，被一群群人轮奸，发出混合着快感和恐惧的尖叫，声音撕裂了喉咙。理论是，从这一天起，他们将永远成为你的奴隶 ${wives}，所以他们现在必须彻底释放出性奴应尽的放荡责任，将身体彻底献上。无论他们对这个想法有什么看法，你的客人都充满狂热地参与其中，完全无视你奴隶那歇斯底里的抗拒。许多人还带来了自己的奴隶一起参与，场面更加混乱。 ${namesString} 他们被无数根阴茎贯穿，身体被塞满，每一根都深入到最深处，随行的奴隶则用嘴疯狂地舔舐他们能触及的每一个敏感部位，舌头在大腿内侧、肛门周围、阴蒂上反复游走，唾液和体液混合成粘稠的液体，滴落在地板上。当仪式的时刻临近时，他们被从人群中拽出，拖到一旁，被粗暴地清洗，水柱狠狠地冲刷着他们满是精液和汗水的身体，直到他们彻底干净，被重新带入到下一个环节。`);
 					App.Events.addParagraph(node, r);
 					r = [];
 					r.push(`他们很快回来了，看上去筋疲力尽、神情沮丧。他们仍然赤裸着，皮肤干净，不情愿地站到你身边参加仪式，只想快点结束。唯一明显的迹象表明他们今天和一百多个人发生过性关系——他们的屁股看起来历经风雨，以及他们的疲惫。他们出于对惩罚的恐惧尽力掩饰疲惫，尽管对婚礼和你心怀不满，还是靠在你身上寻求支撑。${capFirstChar(V.assistant.name)}替他们念了简短的誓词，你把一枚朴素的钢戒指戴上`);

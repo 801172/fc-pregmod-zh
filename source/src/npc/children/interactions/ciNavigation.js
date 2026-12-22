@@ -8,7 +8,7 @@ App.UI.ChildInteract.navigation = function(infant) {
 	/*
 	if (V.cheatMode) {
 		App.UI.DOM.appendNewElement("div", f,
-			App.UI.DOM.passageLink("Cheat Edit Slave", "Cheat Edit Actor", () => {
+			App.UI.DOM.passageLink("作弊编辑奴隶", "Cheat Edit Actor", () => {
 				App.Verify.infantState(`获取婴儿(${V.temp.AS})`, getInfant(V.temp.AS));
 				V.tempSlave = clone(getInfant(V.temp.AS));
 			}),
@@ -33,7 +33,7 @@ App.UI.ChildInteract.navigation = function(infant) {
 	previous.append(
 		App.UI.DOM.makeElement("span", App.UI.Hotkeys.hotkeys("prev-slave"), ['hotkey']),
 		" ",
-		App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("Prev", "Slave Interact", () => {
+		App.UI.DOM.makeElement("span", App.UI.DOM.passageLink("上一个", "Slave Interact", () => {
 			V.temp.AS = placeInLine[0];
 		}), ["adjacent-slave"]),
 	);

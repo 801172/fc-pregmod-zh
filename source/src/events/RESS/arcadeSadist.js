@@ -42,11 +42,11 @@ App.Events.RESSArcadeSadist = class RESSArcadeSadist extends App.Events.BaseEven
 		if (canSee(eventSlave)) {
 			r.push(`盯着${him}上方的天花板`);
 		} else {
-			r.push(`leaning back`);
+			r.push(`靠在后面`);
 		}
 		r.push(`${his}脸上带着梦幻般的表情。${He}的`);
 		if (eventSlave.rules.release.masturbation === 1) {
-			r.push(`touching ${himself} idly.`);
+			r.push(`闲散地触碰${himself}。`);
 		} else {
 			r.push(`不允许触碰${himself}，但${he}极度兴奋。`);
 		}
@@ -80,7 +80,7 @@ App.Events.RESSArcadeSadist = class RESSArcadeSadist extends App.Events.BaseEven
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
 			new App.Events.Result(`向 ${him} 询问 ${his} 的幻想`, fantasy),
-			new App.Events.Result(`Just fuck ${him}`, fuck),
+			new App.Events.Result(`直接操 ${him}`, fuck),
 		]);
 
 		function fantasy() {
@@ -117,7 +117,7 @@ App.Events.RESSArcadeSadist = class RESSArcadeSadist extends App.Events.BaseEven
 			App.Events.addParagraph(frag, r);
 			r = [];
 
-			r.push(`这里几乎没有什么声音；奴隶们被紧紧地束缚着。事实上，你必须仔细观察才能发现他们是否正在被fuck。不过，偶尔还是有一些迹象。当有人fuck奴隶的脸时，${hisU}的喉咙会鼓起，而${heU}经常会在束缚中稍微干呕和挣扎一下。当他们的`);
+			r.push(`这里几乎没有什么声音；奴隶们被紧紧地束缚着，几乎动弹不得。事实上，你必须非常仔细地观察，才能发现他们是否正在被强行fuck。不过，偶尔还是有一些迹象。当有人将阴茎狠狠地插入奴隶的脸部时，${hisU}的喉咙剧烈鼓动，喉管被粗暴地撑开，而${heU}则在紧锁的束缚中拼命挣扎，口中不断涌出混杂着唾液和秽物的液体，伴随着剧烈的干呕和痛苦的呻吟，身体被狠狠地抽打和折磨，每一次插入都伴随着撕裂般的痛楚和羞辱。当他们的`);
 			if (App.Entity.facilities.arcade.employees().some(s => s.vagina > 0)) {
 				r.push(`pussies`);
 			} else {
@@ -132,16 +132,16 @@ App.Events.RESSArcadeSadist = class RESSArcadeSadist extends App.Events.BaseEven
 			if (V.arcadeUpgradeCollectors === 1) {
 				r.push(`连接在奴隶乳房上的抽吸收集器`);
 				if (App.Entity.facilities.arcade.employees().some(s => s.dick > 0)) {
-					r.push(`and cocks`);
+					r.push(`以及阴茎`);
 				}
 				r.push(`将白色液体运往别处加工。`);
 			}
-			r.push(`整体效果微妙却强烈。有一种完全奴役的感觉，上面还笼罩着某种无意识绝望的气息——甚至可能是气味。难怪${eventSlave.slaveName}喜欢它；这里有无穷无尽的单纯人类痛苦。`);
+			r.push(`整体效果微妙却极具冲击力。一种彻底的奴役感笼罩着全身，仿佛空气中弥漫着某种令人窒息的绝望气息，甚至能闻到那腐败而潮湿的苦涩味道。难怪${eventSlave.slaveName}如此痴迷；这里充斥着取之不尽、用之不竭的纯粹人类痛苦，每一寸肌肤都在哀鸣，每一滴汗水都浸透着无助与屈辱。`);
 
 			App.Events.addParagraph(frag, r);
 			App.Events.addResponses(frag, [ // TODO: Why the fuck are you crawling around random access shafts?
 				(V.PC.belly < 5000 && eventSlave.belly < 5000)
-					? new App.Events.Result(`Fuck ${him} here`, here)
+					? new App.Events.Result(`在这里操 ${him}`, here)
 					: new App.Events.Result(null, null, `在这里和${him}发生关系会很有趣；不幸的是，这里空间太小，无法容纳两个准妈妈。`),
 				new App.Events.Result(`教${him}真正的施虐`, truShit),
 			]);
@@ -173,7 +173,7 @@ App.Events.RESSArcadeSadist = class RESSArcadeSadist extends App.Events.BaseEven
 					r.push(`把${him}拉到合适的高度，将你的阴茎滑入${him}体内，让你们两人都保持站立，好让你站着干${him}。`);
 					r.push(VCheck.Vaginal(eventSlave, 1));
 				} else if (canDoAnal(eventSlave) && eventSlave.anus > 0) {
-					r.push(`把你的 dick 粗暴地插入 ${his} 的 asshole，让 ${him} 稍微挣扎一下，直到 ${he} 找到合适的角度进行站立式肛交。`);
+					r.push(`把你的阴茎粗暴地插入 ${his} 的肛门，让 ${him} 稍微挣扎一下，直到 ${he} 找到合适的角度进行站立式肛交。`);
 					r.push(VCheck.Anal(eventSlave, 1));
 				} else {
 					r.push(`把你硬挺的鸡巴滑入处女的大腿之间，来一场腿交。`);
@@ -181,7 +181,7 @@ App.Events.RESSArcadeSadist = class RESSArcadeSadist extends App.Events.BaseEven
 				if (eventSlave.belly >= 5000 || V.PC.belly >= 5000 || V.PC.weight > 160 || V.PC.boobs > 40000 || V.PC.butt > 10 || eventSlave.weight > 160 || eventSlave.boobs > 40000 || eventSlave.butt > 10) {
 					r.push(`当你在狭窄的走廊里进行性交时，${his}`);
 				} else {
-					r.push(`As you fuck, ${his}`);
+					r.push(`当你 fucking 的时候，${his}`);
 				}
 				if (canSee(eventSlave)) {
 					r.push(`目光沿着这一排上下扫视`);
@@ -226,7 +226,7 @@ App.Events.RESSArcadeSadist = class RESSArcadeSadist extends App.Events.BaseEven
 				if (canAchieveErection(eventSlave)) {
 					r.push(`射出${his}的精液到地板上。`);
 				} else if (eventSlave.dick > 0) {
-					r.push(`dribbling a little.`);
+					r.push(`流了一点点。`);
 				} else if (eventSlave.vaginaLube > 0 || eventSlave.balls > 0) {
 					r.push(`喷溅到地板上。`);
 				} else {

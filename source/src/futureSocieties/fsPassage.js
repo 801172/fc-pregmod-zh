@@ -13,7 +13,7 @@ App.UI.fsPassage = function() {
 
 	if (V.cheatMode) {
 		App.UI.DOM.appendNewElement("div", f, App.UI.DOM.passageLink(
-			"Cheat Edit Future Society",
+			"作弊编辑未来社会",
 			"MOD_Edit Arcology Cheat",
 			() => {
 				V.cheater = 1;
@@ -21,7 +21,7 @@ App.UI.fsPassage = function() {
 		), "cheat-menu");
 	}
 
-	App.UI.DOM.appendNewElement("h1", f, "Future Societies");
+	App.UI.DOM.appendNewElement("h1", f, "未来社会");
 
 	f.append(overview());
 	f.append(FSPerception());
@@ -30,7 +30,7 @@ App.UI.fsPassage = function() {
 	f.append(rename());
 	f.append(selectFS());
 
-	App.UI.DOM.appendNewElement("h2", f, "Facility Redecoration");
+	App.UI.DOM.appendNewElement("h2", f, "设施重新装修");
 
 	f.append(App.UI.facilityRedecoration());
 	return f;
@@ -348,7 +348,7 @@ App.UI.fsPassage = function() {
 		}
 
 		if (linkArray.length > 0) {
-			App.UI.DOM.appendNewElement("h3", el, "Names");
+			App.UI.DOM.appendNewElement("h3", el, "姓名");
 			el.append(App.UI.DOM.generateLinksStrip(linkArray));
 		}
 
@@ -396,16 +396,16 @@ App.UI.fsPassage = function() {
 				App.UI.DOM.appendNewElement("div", grid2, neighbor.name);
 				switch (opinion) {
 					case -2:
-						App.UI.DOM.appendNewElement("div", grid2, "Anathema", ["red"]);
+						App.UI.DOM.appendNewElement("div", grid2, "深恶痛绝", ["red"]);
 						break;
 					case -1:
-						App.UI.DOM.appendNewElement("div", grid2, "Opposes", ["orange"]);
+						App.UI.DOM.appendNewElement("div", grid2, "反对", ["orange"]);
 						break;
 					case 1:
-						App.UI.DOM.appendNewElement("div", grid2, "Favors", ["yellowgreen"]);
+						App.UI.DOM.appendNewElement("div", grid2, "偏好", ["yellowgreen"]);
 						break;
 					case 2:
-						App.UI.DOM.appendNewElement("div", grid2, "Supports", ["green"]);
+						App.UI.DOM.appendNewElement("div", grid2, "支持", ["green"]);
 						break;
 				}
 				someoneHasOpinion = true;
@@ -419,7 +419,7 @@ App.UI.fsPassage = function() {
 		} else if (avg > 0.5) {
 			tip.appendChild(document.createTextNode(`采纳${FutureSocieties.displayName(proposedFS)}应该相对无痛。多亏你的行动，你的生态建筑已经愿意朝这个方向发展，你的奴隶们也与其保持一致。`));
 		} else if (avg > -0.1) {
-			tip.appendChild(document.createTextNode(`接纳${FutureSocieties.displayName(proposedFS)}需要投入和努力。你的生态城并不反对朝这个方向发展，但根据你过去的所作所为，它也并不期待如此。为了提高成功率，可以考虑先让你的奴隶与${FutureSocieties.displayAdj(proposedFS)}的目标保持一致。`));
+			tip.appendChild(document.createTextNode(`接纳${FutureSocieties.displayName(proposedFS)}需要投入和努力。你的生态城并不反对朝这个方向发展，但根据你过去的所作所为，它也并不期待如此。为了提高成功率，可以考虑先让你的奴隶与${FutureSocieties.displayAdj(proposedFS)}的目标保持一致，哪怕这意味着要他们跪着爬行、舔舐地板，直到他们的意志彻底被碾碎，完全服从你的每一个命令。`));
 		} else {
 			tip.appendChild(document.createTextNode(`在你的生态建筑处于当前状态时尝试收养${FutureSocieties.displayName(proposedFS)}很可能会失败。在批准之前，你应该认真考虑让你的奴隶与${FutureSocieties.displayAdj(proposedFS)}的目标保持一致。`));
 		}
@@ -469,7 +469,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Racial Supremacism",
+						"种族至上主义",
 						() => {
 							arc.FSSupremacist = 4;
 							App.UI.reload();
@@ -506,7 +506,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Racial Subjugationism",
+						"种族奴役主义",
 						() => {
 							arc.FSSubjugationist = 4;
 							App.UI.reload();
@@ -549,7 +549,7 @@ App.UI.fsPassage = function() {
 					if (FSCredits > 0) {
 						r.push(
 							App.UI.DOM.link(
-								"Repopulation Efforts",
+								"鼓励生育措施",
 								() => {
 									arc.FSRepopulationFocus = 4 + arc.FSRepopulationFocusInterest - arc.FSEugenicsInterest;
 									arc.FSRepopulationFocusPregPolicy = 0;
@@ -574,7 +574,7 @@ App.UI.fsPassage = function() {
 						r.push(`Eugenics.`);
 						r.push(activeFS("FSRestart"));
 					} else {
-						r.push(App.UI.DOM.makeElement("span", "You have established", "bold"));
+						r.push(App.UI.DOM.makeElement("span", "你已建立", "bold"));
 						r.push(`Eugenics.`);
 						r.push(activeFS("FSRestart"));
 						r.push(`社会精英作为最高阶层存在，让你能获得各种好处。`);
@@ -583,7 +583,7 @@ App.UI.fsPassage = function() {
 					if (FSCredits > 0) {
 						r.push(
 							App.UI.DOM.link(
-								"Eugenics",
+								"优生学",
 								() => {
 									arc.FSRestart = 4 + arc.FSEugenicsInterest - arc.FSRepopulationFocusInterest;
 									arc.FSRepopulationFocusPregPolicy = 0;
@@ -615,7 +615,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Intellectual Dependency",
+							"智力依赖",
 							() => {
 								arc.FSIntellectualDependency = 4;
 								App.UI.reload();
@@ -640,7 +640,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Slave Professionalism",
+							"奴隶职业化",
 							() => {
 								arc.FSSlaveProfessionalism = 4;
 								App.UI.reload();
@@ -670,7 +670,7 @@ App.UI.fsPassage = function() {
 					if (FSCredits > 0) {
 						r.push(
 							App.UI.DOM.link(
-								"Gender radicalism",
+								"性别激进主义",
 								() => {
 									arc.FSGenderRadicalist = 4;
 									App.UI.reload();
@@ -696,7 +696,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Gender traditionalism",
+							"性别传统主义",
 							() => {
 								arc.FSGenderFundamentalist = 4;
 								App.UI.reload();
@@ -729,7 +729,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Paternalism",
+							"父权主义",
 							() => {
 								arc.FSPaternalist = 4;
 								App.UI.reload();
@@ -754,7 +754,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Degradationism",
+							"堕落主义",
 							() => {
 								arc.FSDegradationist = 4;
 								App.UI.reload();
@@ -783,7 +783,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Body Purism",
+							"身体纯净主义",
 							() => {
 								arc.FSBodyPurist = 4;
 								App.UI.reload();
@@ -808,7 +808,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Transformation Fetishism",
+							"身体改造恋物癖",
 							() => {
 								arc.FSTransformationFetishist = 4;
 								App.UI.reload();
@@ -837,7 +837,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Youth Preferentialism",
+							"青年偏好主义",
 							() => {
 								arc.FSYouthPreferentialist = 4;
 								if (V.idealAge >= 30) {
@@ -871,7 +871,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Maturity Preferentialism",
+							"成熟偏好主义",
 							() => {
 								arc.FSMaturityPreferentialist = 4;
 								if (V.idealAge < 30) {
@@ -907,7 +907,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Petite Admiration",
+							"娇小崇拜",
 							() => {
 								arc.FSPetiteAdmiration = 4;
 								App.UI.reload();
@@ -932,7 +932,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Statuesque Glorification",
+							"高挑健美颂扬",
 							() => {
 								arc.FSStatuesqueGlorification = 4;
 								App.UI.reload();
@@ -954,14 +954,14 @@ App.UI.fsPassage = function() {
 		r = [];
 		if (!arcInfo.fsActive('FSAssetExpansionist')) {
 			if (arcInfo.fsActive('FSSlimnessEnthusiast')) {
-				r.push(App.UI.DOM.makeElement("span", "You are supporting", "bold"));
+				r.push(App.UI.DOM.makeElement("span", "你正在支持", "bold"));
 				r.push(`对少女体型奴隶的热情。`);
 				r.push(activeFS("FSSlimnessEnthusiast"));
 			} else {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Slimness Enthusiasm",
+							"苗条热衷",
 							() => {
 								arc.FSSlimnessEnthusiast = 4;
 								App.UI.reload();
@@ -986,7 +986,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Asset Expansionism",
+							"资产扩张主义",
 							() => {
 								arc.FSAssetExpansionist = 4;
 								App.UI.reload();
@@ -1013,7 +1013,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Slave Pastoralism",
+						"奴隶畜牧主义",
 						() => {
 							arc.FSPastoralist = 4;
 							App.UI.reload();
@@ -1040,7 +1040,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Physical Idealism",
+							"身体理想主义",
 							() => {
 								arc.FSPhysicalIdealist = 4;
 								App.UI.reload();
@@ -1059,20 +1059,20 @@ App.UI.fsPassage = function() {
 		if (!arcInfo.fsActive('FSPhysicalIdealist')) {
 			if (arcInfo.fsActive('FSHedonisticDecadence')) {
 				r.push(pursuit());
-				r.push(`societal normalization of overindulgence and immediate gratification. Be it food, drink, sex, drugs or whatever one's desire may be.`);
+				r.push(`使过度放纵和即时满足在社会中常态化。无论是食物、饮品、性、毒品，还是任何个人欲望。`);
 				r.push(activeFS("FSHedonisticDecadence"));
 			} else {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Hedonistic Decadence",
+							"享乐颓废主义",
 							() => {
 								arc.FSHedonisticDecadence = 4;
 								App.UI.reload();
 							}
 						)
 					);
-					r.push(`is societal acceptance of overindulgence and immediate gratification. Be it food, drink, sex, drugs or whatever one's desire may be.`);
+					r.push(`是社会对过度放纵和即时满足的接纳。无论是食物、饮品、性、毒品，还是任何个人欲望。`);
 					r.push(evaluation("FSHedonisticDecadence"));
 				} else {
 					/* <span class="note"><span style="font-weight:Bold">HedonisticDecadence:</span> societal acceptance of over indulgence, particularly of food, drink, sex and drugs.</span>*/
@@ -1094,7 +1094,7 @@ App.UI.fsPassage = function() {
 				if (FSCredits > 0) {
 					r.push(
 						App.UI.DOM.link(
-							"Chattel Religionism",
+							"动产宗教主义",
 							() => {
 								arc.FSChattelReligionist = 4;
 								App.UI.reload();
@@ -1201,7 +1201,7 @@ App.UI.fsPassage = function() {
 
 		function withdrawRel(num) {
 			return App.UI.DOM.link(
-				"Withdraw",
+				"撤回",
 				() => {
 					if (arcInfo.fsActive('FSNull')) {
 						arc.FSNull -= num;
@@ -1213,7 +1213,7 @@ App.UI.fsPassage = function() {
 
 		function abandonRel() {
 			return App.UI.DOM.link(
-				"Abandon",
+				"放弃",
 				() => {
 					FutureSocieties.remove("FSNull");
 					App.UI.reload();
@@ -1223,7 +1223,7 @@ App.UI.fsPassage = function() {
 
 		function advanceRel(num) {
 			const f = new DocumentFragment();
-			f.append(App.UI.DOM.link("Advance", () => {
+			f.append(App.UI.DOM.link("推进", () => {
 				if (arcInfo.fsActive('FSNull')) {
 					arc.FSNull += num;
 				}
@@ -1235,11 +1235,11 @@ App.UI.fsPassage = function() {
 
 		function MulticulturalismRel(num) {
 			const f = new DocumentFragment();
-			f.append(App.UI.DOM.link("Multiculturalism", () => {
+			f.append(App.UI.DOM.link("多元文化主义", () => {
 				arc.FSNull = num;
 				App.UI.reload();
 			}));
-			f.append(` is a commitment to allow your arcology's citizens cultural freedom. It is an alternative to societal advancement, and will not advance naturally.`);
+			f.append(` 是允许你的生态建筑公民享有文化自由的承诺。它是社会进步的另一种选择，且不会自然推进。`);
 			return f;
 		}
 
@@ -1258,7 +1258,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Roman Revivalism",
+						"罗马复兴主义",
 						() => {
 							arc.FSRomanRevivalist = 4;
 							App.UI.reload();
@@ -1282,7 +1282,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Neo-Imperialism",
+						"新帝国主义",
 						() => {
 							arc.FSNeoImperialist = 4;
 							App.UI.reload();
@@ -1305,7 +1305,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Aztec Revivalism",
+						"阿兹特克复兴主义",
 						() => {
 							arc.FSAztecRevivalist = 4;
 							App.UI.reload();
@@ -1328,7 +1328,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Egyptian Revivalism",
+						"埃及复兴主义",
 						() => {
 							arc.FSEgyptianRevivalist = 4 + arc.FSEgyptianRevivalistInterest;
 							arc.FSEgyptianRevivalistIncestPolicy = 0;
@@ -1352,7 +1352,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Edo Revivalism",
+						"江户复兴主义",
 						() => {
 							arc.FSEdoRevivalist = 4;
 							App.UI.reload();
@@ -1375,7 +1375,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Arabian Revivalism",
+						"阿拉伯复兴主义",
 						() => {
 							arc.FSArabianRevivalist = 4;
 							App.UI.reload();
@@ -1398,7 +1398,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Chinese Revivalism",
+						"中国复兴主义",
 						() => {
 							arc.FSChineseRevivalist = 4;
 							App.UI.reload();
@@ -1421,7 +1421,7 @@ App.UI.fsPassage = function() {
 			if (FSCredits > 0) {
 				r.push(
 					App.UI.DOM.link(
-						"Antebellum Revivalism",
+						"战前复兴主义",
 						() => {
 							arc.FSAntebellumRevivalist = 4;
 							App.UI.reload();
@@ -1440,7 +1440,7 @@ App.UI.fsPassage = function() {
 		return el;
 
 		function pursuit() {
-			return App.UI.DOM.makeElement("span", "You are pursuing", "bold");
+			return App.UI.DOM.makeElement("span", "你正在追求", "bold");
 		}
 
 		/**
@@ -1458,7 +1458,7 @@ App.UI.fsPassage = function() {
 			} else {
 				r.push(
 					App.UI.DOM.link(
-						"Abandon",
+						"放弃",
 						() => {
 							FutureSocieties.remove(FS);
 							App.UI.reload();
@@ -1475,7 +1475,7 @@ App.UI.fsPassage = function() {
 			// Assistant
 			if (V.policies.publicPA === 1) {
 				if (App.Data.Assistant.appearanceForFS.get(FS).includes(V.assistant.appearance)) {
-					const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix('一个');
+					const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix('A');
 					r.push(`随着 ${hisA} ${V.assistant.appearance} appearance,`);
 					r.push(
 						App.UI.DOM.passageLink(V.assistant.name, "Personal assistant options")

@@ -54,8 +54,8 @@ App.UI.StoryCaption.render = function() {
 			fragment.append(slavesSimple());
 		}
 
-		if (pass !== "管理顶层公寓") {
-			if (V.sideBarOptions.GSP > 0 && pass !== "与邻居互动") {
+		if (pass !== "Manage Penthouse") {
+			if (V.sideBarOptions.GSP > 0 && pass !== "Neighbor Interact") {
 				fragment.append(economy());
 			}
 
@@ -80,7 +80,7 @@ App.UI.StoryCaption.render = function() {
 
 		fragment.append(App.UI.quickMenu());
 
-		if (V.nextButton !== "继续" && V.nextButton !== " ") {
+		if (V.nextButton !== "Carry on" && V.nextButton !== " ") {
 			if (V.debugMode > 0) {
 				fragment.append(debug());
 			}
@@ -93,10 +93,10 @@ App.UI.StoryCaption.render = function() {
 		fragment.append(
 			App.UI.DOM.generateLinksStrip([
 				reminders,
-				App.UI.DOM.link("Log", App.PersonalLog.dialog)
+				App.UI.DOM.link("日志", App.PersonalLog.dialog)
 			])
 		);
-	} else if (pass === "初始女孩") {
+	} else if (pass ==="Starting Girls") {
 		fragment.append(startingGirls());
 	}
 
@@ -156,16 +156,16 @@ App.UI.StoryCaption.render = function() {
 		}
 		const cashDiv = document.createElement("div");
 		const cashDiff = V.cash - V.cashLastWeek;
-		const classes = cashDiff > 0 ? 'cash' : 'cash dec';
+		const classes = cashDiff > 0 ? 'cash' : '现金减少';
 
-		App.UI.DOM.appendNewElement("span", cashDiv, "Cash", css);
+		App.UI.DOM.appendNewElement("span", cashDiv, "现金", css);
 		cashDiv.append(" | ");
 		App.UI.DOM.appendNewElement("span", cashDiv, cashFormat(V.cash), css);
 		fragment.append(cashDiv);
 
 		if (V.sideBarOptions.Style === 'compact') {
 			tippy(cashDiv, {
-				content: `<span class="⟦0⟧">${cashFormat(cashDiff)}</span>自上周起`,
+				content: `<span class="">${cashFormat(cashDiff)}</span>自上周起`,
 				allowHTML: true,
 			});
 		} else {
@@ -215,10 +215,10 @@ App.UI.StoryCaption.render = function() {
 			css.push("dec");
 		}
 		const foodDiff = V.mods.food.amount - V.mods.food.lastWeek;
-		const classes = foodDiff > 0 ? 'food' : 'food dec';
+		const classes = foodDiff > 0 ? 'food' : '食物减少';
 
 		/* check if there is enough food for the next week */
-		App.UI.DOM.appendNewElement("span", foodDiv, "Food", css);
+		App.UI.DOM.appendNewElement("span", foodDiv, "食物", css);
 		if (V.mods.food.amount < 0) {
 			V.mods.food.amount = 0;
 		}
@@ -228,7 +228,7 @@ App.UI.StoryCaption.render = function() {
 
 		if (V.sideBarOptions.Style === 'compact') {
 			tippy(foodDiv, {
-				content: `<span class="⟦0⟧">${massFormat(foodDiff)}</span>自上周起`,
+				content: `<span class="">${massFormat(foodDiff)}</span>自上周起`,
 				allowHTML: true,
 			});
 		} else {
@@ -255,7 +255,7 @@ App.UI.StoryCaption.render = function() {
 	function upkeep() {
 		const div = document.createElement("div");
 		if (passageSafe) {
-			div.append(App.UI.DOM.passageLink("Upkeep", "费用预算"), " | ");
+			div.append(App.UI.DOM.passageLink("维护费", "Costs Budget"), " | ");
 		} else {
 			div.append(" Upkeep | ");
 		}
@@ -344,58 +344,58 @@ App.UI.StoryCaption.render = function() {
 	function reputation() {
 		const div = document.createElement("div");
 		if (passageSafe) {
-			div.append(App.UI.DOM.passageLink("Rep", "声誉预算"));
+			div.append(App.UI.DOM.passageLink("声望", "Rep Budget"));
 		} else {
-			App.UI.DOM.appendNewElement("span", div, "Rep", ["reputation", "inc"]);
+			App.UI.DOM.appendNewElement("span", div, "声望", ["reputation", "inc"]);
 		}
 		div.append(" | ");
 
 		if (V.rep > 19000) {
-			App.UI.DOM.appendNewElement("span", div, "worshipped").style.color = "rgb(0,145,0)";
+			App.UI.DOM.appendNewElement("span", div, "受崇拜").style.color = "rgb(0,145,0)";
 		} else if (V.rep > 18000) {
-			App.UI.DOM.appendNewElement("span", div, "great").style.color = "rgb(0,150,0)";
+			App.UI.DOM.appendNewElement("span", div, "伟大").style.color = "rgb(0,150,0)";
 		} else if (V.rep > 17000) {
-			App.UI.DOM.appendNewElement("span", div, "exalted").style.color = "rgb(0,155,0)";
+			App.UI.DOM.appendNewElement("span", div, "崇高").style.color = "rgb(0,155,0)";
 		} else if (V.rep > 16000) {
-			App.UI.DOM.appendNewElement("span", div, "illustrious").style.color = "rgb(0,160,0)";
+			App.UI.DOM.appendNewElement("span", div, "显赫").style.color = "rgb(0,160,0)";
 		} else if (V.rep > 15000) {
-			App.UI.DOM.appendNewElement("span", div, "prestigious").style.color = "rgb(0,165,0)";
+			App.UI.DOM.appendNewElement("span", div, "声望卓著").style.color = "rgb(0,165,0)";
 		} else if (V.rep > 14000) {
-			App.UI.DOM.appendNewElement("span", div, "renowned").style.color = "rgb(0,170,0)";
+			App.UI.DOM.appendNewElement("span", div, "闻名").style.color = "rgb(0,170,0)";
 		} else if (V.rep > 13000) {
-			App.UI.DOM.appendNewElement("span", div, "famed").style.color = "rgb(0,175,0)";
+			App.UI.DOM.appendNewElement("span", div, "著名").style.color = "rgb(0,175,0)";
 		} else if (V.rep > 12000) {
-			App.UI.DOM.appendNewElement("span", div, "celebrated").style.color = "rgb(0,180,0)";
+			App.UI.DOM.appendNewElement("span", div, "闻名遐迩").style.color = "rgb(0,180,0)";
 		} else if (V.rep > 11000) {
-			App.UI.DOM.appendNewElement("span", div, "honored").style.color = "rgb(0,185,0)";
+			App.UI.DOM.appendNewElement("span", div, "荣誉").style.color = "rgb(0,185,0)";
 		} else if (V.rep > 10000) {
-			App.UI.DOM.appendNewElement("span", div, "acclaimed").style.color = "rgb(0,190,0)";
+			App.UI.DOM.appendNewElement("span", div, "备受赞誉").style.color = "rgb(0,190,0)";
 		} else if (V.rep > 9000) {
-			App.UI.DOM.appendNewElement("span", div, "eminent").style.color = "rgb(0,195,0)";
+			App.UI.DOM.appendNewElement("span", div, "杰出").style.color = "rgb(0,195,0)";
 		} else if (V.rep > 8250) {
-			App.UI.DOM.appendNewElement("span", div, "prominent").style.color = "rgb(0,200,0)";
+			App.UI.DOM.appendNewElement("span", div, "卓越").style.color = "rgb(0,200,0)";
 		} else if (V.rep > 7500) {
-			App.UI.DOM.appendNewElement("span", div, "distinguished").style.color = "rgb(0,205,0)";
+			App.UI.DOM.appendNewElement("span", div, "尊贵").style.color = "rgb(0,205,0)";
 		} else if (V.rep > 6750) {
-			App.UI.DOM.appendNewElement("span", div, "admired").style.color = "rgb(0,210,0)";
+			App.UI.DOM.appendNewElement("span", div, "受人钦佩").style.color = "rgb(0,210,0)";
 		} else if (V.rep > 6000) {
-			App.UI.DOM.appendNewElement("span", div, "esteemed").style.color = "rgb(0,215,0)";
+			App.UI.DOM.appendNewElement("span", div, "受人敬重").style.color = "rgb(0,215,0)";
 		} else if (V.rep > 5250) {
-			App.UI.DOM.appendNewElement("span", div, "respected").style.color = "rgb(0,220,0)";
+			App.UI.DOM.appendNewElement("span", div, "受人尊敬").style.color = "rgb(0,220,0)";
 		} else if (V.rep > 4500) {
-			App.UI.DOM.appendNewElement("span", div, "known").style.color = "rgb(0,225,0)";
+			App.UI.DOM.appendNewElement("span", div, "知名").style.color = "rgb(0,225,0)";
 		} else if (V.rep > 3750) {
-			App.UI.DOM.appendNewElement("span", div, "recognized").style.color = "rgb(0,230,0)";
+			App.UI.DOM.appendNewElement("span", div, "公认").style.color = "rgb(0,230,0)";
 		} else if (V.rep > 3000) {
-			App.UI.DOM.appendNewElement("span", div, "rumored").style.color = "rgb(0,235,0)";
+			App.UI.DOM.appendNewElement("span", div, "有传闻").style.color = "rgb(0,235,0)";
 		} else if (V.rep > 2250) {
-			App.UI.DOM.appendNewElement("span", div, "envied").style.color = "rgb(0,240,0)";
+			App.UI.DOM.appendNewElement("span", div, "受嫉妒").style.color = "rgb(0,240,0)";
 		} else if (V.rep > 1500) {
-			App.UI.DOM.appendNewElement("span", div, "resented").style.color = "rgb(0,245,0)";
+			App.UI.DOM.appendNewElement("span", div, "受怨恨").style.color = "rgb(0,245,0)";
 		} else if (V.rep > 750) {
-			App.UI.DOM.appendNewElement("span", div, "disliked").style.color = "rgb(0,250,0)";
+			App.UI.DOM.appendNewElement("span", div, "受厌恶").style.color = "rgb(0,250,0)";
 		} else {
-			App.UI.DOM.appendNewElement("span", div, "unknown").style.color = "rgb(0,255,0)";
+			App.UI.DOM.appendNewElement("span", div, "未知").style.color = "rgb(0,255,0)";
 		}
 		div.append(` (${num(V.rep)})`);
 
@@ -411,7 +411,7 @@ App.UI.StoryCaption.render = function() {
 
 	function authority() {
 		const div = document.createElement("div");
-		App.UI.DOM.appendNewElement("span", div, "Auth", ["darkviolet"]);
+		App.UI.DOM.appendNewElement("span", div, "权威", ["darkviolet"]);
 
 		div.append(" | ");
 		const span = document.createElement("span");
@@ -489,7 +489,7 @@ App.UI.StoryCaption.render = function() {
 	function crime() {
 		V.SecExp.core.crimeLow = Math.clamp(V.SecExp.core.crimeLow, 0, 100);
 		const div = document.createElement("div");
-		App.UI.DOM.appendNewElement("span", div, "Crime", ["orangered"]);
+		App.UI.DOM.appendNewElement("span", div, "犯罪", ["orangered"]);
 		div.append(" | ");
 		App.UI.DOM.appendNewElement("span", div, `${Math.trunc(V.SecExp.core.crimeLow)}%`, ["orangered"]);
 
@@ -516,7 +516,7 @@ App.UI.StoryCaption.render = function() {
 		App.UI.DOM.appendNewElement("div", p, App.UI.DOM.link("显示已更改变量", () => {
 			/* makes sure we store the current state so we can return to it */
 			Config.history.maxStates = 2;
-			Engine.play("变量差异");
+			Engine.play("Variable Difference");
 		}));
 
 		if (V.debugModeCustomFunction > 0) {

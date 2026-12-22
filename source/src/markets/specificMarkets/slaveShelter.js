@@ -1,4 +1,4 @@
-App.Markets["Slave Shelter"] = function() {
+App.Markets["奴隶庇护所"] = function() {
 	const el = new DocumentFragment();
 	let r = [];
 
@@ -23,22 +23,22 @@ App.Markets["Slave Shelter"] = function() {
 			if (V.seeExtreme === 1) {
 				possibleOrigins.push("amputee", "blind", "deaf");
 				if (jsRandom(1, 100) <= V.seeDicks) {
-					possibleOrigins.push("cannibal victim male");
+					possibleOrigins.push("食人族男性受害者");
 				} else {
-					possibleOrigins.push("cannibal victim female");
+					possibleOrigins.push("食人族女性受害者");
 				}
 			}
 			if (jsRandom(1, 100) <= V.seeDicks) {
 				possibleOrigins.push("dickpain", "gelding");
 			}
 			if (jsRandom(0, 99) >= V.seeDicks) {
-				possibleOrigins.push("plugs", "reaction", "used whore");
+				possibleOrigins.push("plugs", "reaction", "被使用过的妓女");
 				if (V.seePreg !== 0) {
-					possibleOrigins.push("breeder", "broken womb");
+					possibleOrigins.push("breeder", "破碎的子宫");
 				}
 			}
 			if (V.week > 80) {
-				possibleOrigins.push("degraded DoL");
+				possibleOrigins.push("被贬低的DoL");
 			}
 
 			const origin = possibleOrigins.random();
@@ -62,15 +62,15 @@ App.Markets["Slave Shelter"] = function() {
 					shelterSlave.actor.devotion = jsRandom(-100, -90);
 					shelterSlave.actor.trust = jsRandom(-100, -90);
 					setHealth(shelterSlave.actor, jsRandom(-60, -40), normalRandInt(10, 3), normalRandInt(20, 3));
-					shelterSlave.actor.behavioralFlaw = either("hates men", "hates women", "odd");
-					shelterSlave.actor.sexualFlaw = either("apathetic", "hates anal", "hates oral", "hates penetration");
+					shelterSlave.actor.behavioralFlaw = either("憎恨男人", "憎恨女人", "odd");
+					shelterSlave.actor.sexualFlaw = either("apathetic", "厌恶肛交", "厌恶口交", "厌恶插入");
 					break;
 				case "blind":
 					shelterSlave.actor = GenerateNewSlave(null, {minAge: V.minimumSlaveAge, maxAge: 22, disableDisability: 1});
 					shelterSlave.actor.origin = "$His的主人故意把沸水倒进$his的眼睛，使$him失明。";
 					shelterSlave.actor.career = "a slave";
 					eyeSurgery(shelterSlave.actor, "both", "blind");
-					setEyeColor(shelterSlave.actor, "milky white");
+					setEyeColor(shelterSlave.actor, "乳白色");
 					App.Medicine.Modification.addScar(shelterSlave.actor, "face", "burn", 2);
 					shelterSlave.actor.devotion = jsRandom(-100, -90);
 					shelterSlave.actor.trust = jsRandom(-100, -90);
@@ -122,9 +122,9 @@ App.Markets["Slave Shelter"] = function() {
 					shelterSlave.actor.scrotum = 0;
 					shelterSlave.actor.skill.penetrative = 0;
 					shelterSlave.actor.behavioralFlaw = either("anorexic", "anorexic", "anorexic", "odd");
-					shelterSlave.actor.sexualFlaw = either("apathetic", "neglectful", "self hating");
+					shelterSlave.actor.sexualFlaw = either("apathetic", "neglectful", "自我憎恨");
 					shelterSlave.actor.fetish = either("masochist", "none", "none");
-					App.Medicine.Modification.addScar(shelterSlave.actor, "pubic mound", "$his粗暴自宫留下的疤痕");
+					App.Medicine.Modification.addScar(shelterSlave.actor, "阴阜", "$his粗暴自宫留下的疤痕");
 					break;
 				case "cannibal victim female":
 					if (V.pedoMode === 1) {
@@ -145,10 +145,10 @@ App.Markets["Slave Shelter"] = function() {
 					shelterSlave.actor.boobsImplantType = "none";
 					shelterSlave.actor.nipples = "tiny";
 					shelterSlave.actor.behavioralFlaw = either("anorexic", "anorexic", "anorexic", "odd");
-					shelterSlave.actor.sexualFlaw = either("apathetic", "neglectful", "self hating");
+					shelterSlave.actor.sexualFlaw = either("apathetic", "neglectful", "自我憎恨");
 					shelterSlave.actor.fetish = either("masochist", "none", "none");
-					App.Medicine.Modification.addScar(shelterSlave.actor, "left breast", "一团难看的疤痕组织");
-					App.Medicine.Modification.addScar(shelterSlave.actor, "right breast", "一团难看的疤痕组织");
+					App.Medicine.Modification.addScar(shelterSlave.actor, "左胸", "一团难看的疤痕组织");
+					App.Medicine.Modification.addScar(shelterSlave.actor, "右胸", "一团难看的疤痕组织");
 					break;
 				case "degraded DoL":
 					shelterSlave.actor = GenerateNewSlave(null, {minAge: 14, disableDisability: 1, ageOverridesPedoMode: 1});
@@ -159,20 +159,20 @@ App.Markets["Slave Shelter"] = function() {
 					setHealth(shelterSlave.actor, jsRandom(-60, -40), normalRandInt(10, 3), normalRandInt(20, 3));
 					shelterSlave.actor.slaveName = either("Cumbitch", "Cumbucket", "Cumdoll", "Cumgulper", "Fuckhole", "Fuckmeat", "Fuckpuppet", "Fuckslut", "Fucktoy", "Rapemeat", "Sluttypig", "Spunkbucket", "Spunkswallow", "Whorelips");
 					shelterSlave.actor.slaveSurname = 0;
-					shelterSlave.actor.minorInjury = either("black eye", "bruise", "split lip", 0);
+					shelterSlave.actor.minorInjury = either("黑眼圈", "bruise", "嘴唇裂开", 0);
 					shelterSlave.actor.weight = jsRandom(-90, -30);
 					shelterSlave.actor.muscles = jsRandom(-75, 0);
 					shelterSlave.actor.energy = jsRandom(0, 30);
 					shelterSlave.actor.fetish = either("humiliation", "humiliation", "masochist", "none", "none", "submissive");
-					shelterSlave.actor.boobsTat = either("degradation", "rude words", "none");
-					shelterSlave.actor.buttTat = either("degradation", "rude words", 0);
-					shelterSlave.actor.lipsTat = either("degradation", "rude words", 0);
-					shelterSlave.actor.anusTat = either("degradation", "rude words", 0);
-					shelterSlave.actor.shouldersTat = either("degradation", "rude words", 0);
-					shelterSlave.actor.armsTat = either("degradation", "rude words", 0);
-					shelterSlave.actor.legsTat = either("degradation", "rude words", 0);
-					shelterSlave.actor.backTat = either("degradation", "rude words", 0);
-					shelterSlave.actor.stampTat = either("degradation", "rude words", 0);
+					shelterSlave.actor.boobsTat = either("degradation", "粗俗的词语", "none");
+					shelterSlave.actor.buttTat = either("degradation", "粗俗的词语", 0);
+					shelterSlave.actor.lipsTat = either("degradation", "粗俗的词语", 0);
+					shelterSlave.actor.anusTat = either("degradation", "粗俗的词语", 0);
+					shelterSlave.actor.shouldersTat = either("degradation", "粗俗的词语", 0);
+					shelterSlave.actor.armsTat = either("degradation", "粗俗的词语", 0);
+					shelterSlave.actor.legsTat = either("degradation", "粗俗的词语", 0);
+					shelterSlave.actor.backTat = either("degradation", "粗俗的词语", 0);
+					shelterSlave.actor.stampTat = either("degradation", "粗俗的词语", 0);
 					shelterSlave.actor.skill.anal = jsRandom(10, 25);
 					shelterSlave.actor.anus = jsRandom(1, 4);
 					if (isFertile(shelterSlave.actor) && V.seePreg !== 0) {
@@ -187,10 +187,10 @@ App.Markets["Slave Shelter"] = function() {
 					if (shelterSlave.actor.vagina > -1) {
 						shelterSlave.actor.vagina = jsRandom(1, 4);
 						shelterSlave.actor.skill.vaginal = jsRandom(10, 25);
-						shelterSlave.actor.vaginaTat = either("degradation", "rude words", 0);
+						shelterSlave.actor.vaginaTat = either("degradation", "粗俗的词语", 0);
 					}
 					if (shelterSlave.actor.dick > 1) {
-						shelterSlave.actor.dickTat = either("degradation", "rude words", 0);
+						shelterSlave.actor.dickTat = either("degradation", "粗俗的词语", 0);
 					}
 					break;
 				case "gelding":
@@ -211,8 +211,8 @@ App.Markets["Slave Shelter"] = function() {
 					shelterSlave.actor.skill.entertainment = 0;
 					shelterSlave.actor.skill.combat = 0;
 					shelterSlave.actor.attrXY = jsRandom(40, 60);
-					shelterSlave.actor.behavioralFlaw = either("anorexic", "gluttonous", "hates men", "odd");
-					shelterSlave.actor.sexualFlaw = either("apathetic", "hates anal");
+					shelterSlave.actor.behavioralFlaw = either("anorexic", "gluttonous", "憎恨男人", "odd");
+					shelterSlave.actor.sexualFlaw = either("apathetic", "厌恶肛交");
 					break;
 				case "dickpain":
 					shelterSlave.actor = GenerateNewSlave("XY", {minAge: 20, maxAge: 42, disableDisability: 1});
@@ -233,7 +233,7 @@ App.Markets["Slave Shelter"] = function() {
 					shelterSlave.actor.skill.combat = 0;
 					shelterSlave.actor.energy = jsRandom(5, 10);
 					shelterSlave.actor.attrXX = 0;
-					shelterSlave.actor.behavioralFlaw = either("hates women", "odd");
+					shelterSlave.actor.behavioralFlaw = either("憎恨女人", "odd");
 					shelterSlave.actor.sexualFlaw = either("apathetic");
 					break;
 				case "plugs":
@@ -252,7 +252,7 @@ App.Markets["Slave Shelter"] = function() {
 					shelterSlave.actor.skill.entertainment = 0;
 					shelterSlave.actor.skill.combat = 0;
 					shelterSlave.actor.behavioralFlaw = either("anorexic", "gluttonous", "odd");
-					shelterSlave.actor.sexualFlaw = either("hates anal", "hates oral", "hates penetration");
+					shelterSlave.actor.sexualFlaw = either("厌恶肛交", "厌恶口交", "厌恶插入");
 					break;
 				case "breeder":
 					if (V.pedoMode === 1) {
@@ -282,8 +282,8 @@ App.Markets["Slave Shelter"] = function() {
 					shelterSlave.actor.skill.whoring = 0;
 					shelterSlave.actor.skill.entertainment = 0;
 					shelterSlave.actor.skill.combat = 0;
-					shelterSlave.actor.behavioralFlaw = either("gluttonous", "hates men", "odd");
-					shelterSlave.actor.sexualFlaw = either("apathetic", "hates penetration", "repressed");
+					shelterSlave.actor.behavioralFlaw = either("gluttonous", "憎恨男人", "odd");
+					shelterSlave.actor.sexualFlaw = either("apathetic", "厌恶插入", "repressed");
 					break;
 				case "used whore":
 					shelterSlave.actor = GenerateNewSlave("XX", {
@@ -305,8 +305,8 @@ App.Markets["Slave Shelter"] = function() {
 					shelterSlave.actor.skill.whoring = 35;
 					shelterSlave.actor.skill.entertainment = 15;
 					shelterSlave.actor.skill.combat = 0;
-					shelterSlave.actor.behavioralFlaw = either("anorexic", "gluttonous", "hates men", "odd");
-					shelterSlave.actor.sexualFlaw = either("apathetic", "hates anal", "hates oral", "hates penetration");
+					shelterSlave.actor.behavioralFlaw = either("anorexic", "gluttonous", "憎恨男人", "odd");
+					shelterSlave.actor.sexualFlaw = either("apathetic", "厌恶肛交", "厌恶口交", "厌恶插入");
 					break;
 				case "reaction":
 					shelterSlave.actor = GenerateNewSlave(null, {disableDisability: 1});
@@ -329,11 +329,11 @@ App.Markets["Slave Shelter"] = function() {
 						shelterSlave.actor.butt += jsRandom(3, 5);
 					}
 					shelterSlave.actor.behavioralFlaw = either("anorexic", "gluttonous", "odd");
-					shelterSlave.actor.sexualFlaw = either("apathetic", "hates anal", "hates oral", "hates penetration");
+					shelterSlave.actor.sexualFlaw = either("apathetic", "厌恶肛交", "厌恶口交", "厌恶插入");
 					break;
 				default:
 					shelterSlave.actor = GenerateNewSlave(null, {disableDisability: 1});
-					throw Error(`"${origin}" not found`);
+					throw Error(`"${origin}" 未找到`);
 			}
 		}
 		const cost = sexSlaveContractCost();

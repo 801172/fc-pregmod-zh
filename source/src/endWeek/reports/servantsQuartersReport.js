@@ -110,9 +110,9 @@ App.EndWeek.servantsQuartersReport = function() {
 					if (stewardessTookVirginity > 0) {
 						r.push(`${He} 需要磨合`);
 						if (stewardessImpregnated === 1) {
-							r.push(`their hole`);
+							r.push(`他们的洞口`);
 						} else {
-							r.push(`several holes`);
+							r.push(`几个洞口`);
 						}
 						r.push(`来确定 ${his} 的种子已经扎根；一种 ${he} <span class="devotion inc">颇为享受的</span>乐事。`);
 						S.Stewardess.devotion += stewardessTookVirginity;
@@ -191,13 +191,13 @@ App.EndWeek.servantsQuartersReport = function() {
 					slave.trust++;
 				}
 				switch (slave.prestigeDesc) {
-					case "$他是自由城邦中著名的男妓，能要到最高价。":
+					case "$He is a famed Free Cities whore, and commands top prices.":
 						r.push(`${He} 竭尽 ${his} 所能去激励那位名妓 ${slave.slaveName}，尽管 ${he} 不明白 ${he2} 为何在这里。`);
 						break;
-					case "$他是自由城邦中著名的骚货，能取悦任何人。":
+					case "$He is a famed Free Cities slut, and can please anyone.":
 						r.push(`${He}无视${his}的职责，只为讨好著名艺人${slave.slaveName}。`);
 						break;
-					case "$他因作为榨精者赢得最佳展示奖而被铭记。":
+					case "$He is remembered for winning best in show as a cockmilker.":
 						if (slave.dick !== 0 && slave.balls !== 0 && slave.prostate > 1) {
 							r.push(`${slave.slaveName}在${he2}走过的任何地方都留下了一条精液的痕迹，并经常停下来自慰，这让${S.Stewardess.slaveName}非常恼火。`);
 							if (jsRandom(1, 100) > 90 && S.Stewardess.rivalry === 0 && slave.rivalry === 0) {
@@ -208,7 +208,7 @@ App.EndWeek.servantsQuartersReport = function() {
 							}
 						}
 						break;
-					case "$她因作为奶牛赢得最佳展示奖而被铭记。":
+					case "$He is remembered for winning best in show as a dairy cow.":
 						if (slave.lactation > 0 && (slave.boobs-slave.boobsImplant) > 6000) {
 							r.push(`${slave.slaveName}巨大的乳房经常妨碍${his2}的工作，而且${he2}的乳汁到处泄漏，极大地烦扰了${S.Stewardess.slaveName}。`);
 							if (jsRandom(1, 100) > 90 && S.Stewardess.rivalry === 0 && slave.rivalry === 0) {
@@ -219,7 +219,7 @@ App.EndWeek.servantsQuartersReport = function() {
 							}
 						}
 						break;
-					case "$他作为繁育者，因赢得最佳展品奖而被人铭记。":
+					case "$He is remembered for winning best in show as a breeder.":
 						if (slave.bellyPreg >= 10000) {
 							r.push(`${slave.slaveName}的大孕肚经常妨碍${his2}工作。不过，${S.Stewardess.slaveName}愿意对此睁一只眼闭一只眼，并允许${him2}做轻松的活儿，因为${his2}的子宫实在太有价值了。`);
 						}

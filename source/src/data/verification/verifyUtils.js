@@ -165,7 +165,7 @@ App.Verify.Utils.verify = (setKey, identifier, obj, extra, div) => {
 				obj = App.Verify.instructions[setKey][instructionID](obj);
 			}
 			if (obj.releaseID !== original.releaseID) {
-				throw new Error(`releaseID was changed from '${original.releaseID}' to '${obj.releaseID}'. This is not allowed!`);
+				throw new Error(`releaseID 已从 '${original.releaseID}' 更改为 '${obj.releaseID}'。这是不允许的！`);
 			}
 		} catch (e) {
 			App.Verify.Utils.verificationError = true;

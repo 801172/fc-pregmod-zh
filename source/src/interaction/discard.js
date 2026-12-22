@@ -16,7 +16,7 @@ App.Interact.discard = function(slave) {
 
 	App.UI.DOM.appendNewElement("p", frag, `这将永久从游戏中移除${SlaveFullName(slave)}，你将获得${cashFormat(cost)}作为${him}的最低补偿。这主要是为了让你摆脱出现bug的奴隶。你确定吗？`);
 
-	App.UI.DOM.appendNewElement("div", result, App.UI.DOM.link(`Discard ${him}`, () => {
+	App.UI.DOM.appendNewElement("div", result, App.UI.DOM.link(`丢弃 ${him}`, () => {
 		$(result).empty();
 		try {
 			result.append(App.Interact.Sale.separationReactions(slave));
@@ -28,7 +28,7 @@ App.Interact.discard = function(slave) {
 
 		cashX(cost, "slaveTransfer");
 		removeSlave(slave);
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		App.Utils.scheduleSidebarRefresh();
 	}));

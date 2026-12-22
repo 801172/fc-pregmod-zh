@@ -9,13 +9,13 @@ App.Art.GenAI.AgePromptPart = class AgePromptPart extends App.Art.GenAI.PromptPa
 		} else if (this.slave.visualAge < 13) {
 			ageTags = `pre-teen`;
 		} else if (this.slave.visualAge < 18) {
-			ageTags = `teen, teenager`;
+			ageTags = `青少年`;
 		} else if (this.slave.visualAge < 25) {
-			ageTags = `youthful adult, college age`;
+			ageTags = `年轻成年人，大学年龄`;
 		} else if (this.slave.visualAge < 40) {
 			ageTags = `adult`;
 		} else if (this.slave.visualAge < 60) {
-			ageTags = `middle age`;
+			ageTags = `中年`;
 		} else {
 			ageTags = `elderly`;
 		}
@@ -34,7 +34,7 @@ App.Art.GenAI.AgePromptPart = class AgePromptPart extends App.Art.GenAI.PromptPa
 		if (this.censored) {
 			parts.push(grade);
 		} else {
-			parts.push(`${this.slave.visualAge} year old`);
+			parts.push(`${this.slave.visualAge} 岁`);
 		}
 		return parts;
 	}
@@ -53,9 +53,9 @@ App.Art.GenAI.AgePromptPart = class AgePromptPart extends App.Art.GenAI.PromptPa
 		} else if (this.slave.visualAge < 30) {
 			/* empty */
 		} else if (this.slave.visualAge < 40) {
-			return [`child, teen`];
+			return [`儿童、青少年`];
 		} else {
-			return [`child, young, teen, college age`];
+			return [`儿童、青少年、大学生`];
 		}
 		return [];
 	}

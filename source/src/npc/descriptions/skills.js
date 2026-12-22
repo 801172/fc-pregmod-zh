@@ -39,13 +39,13 @@ App.Desc.skills = function(slave) {
 			if (slave.skill.entertainment <= 10) {
 				// no text
 			} else if (slave.skill.entertainment <= 30) {
-				r.push(`${He} <span class="skill">相当有趣</span>，并且`);
+				r.push(`${He}<span class="skill">相当有趣</span>，并且`);
 			} else if (slave.skill.entertainment <= 60) {
-				r.push(`${He} <span class="skill">是一位技艺娴熟的娱乐者</span>，并且`);
+				r.push(`${He}<span class="skill">是一位技艺娴熟的娱乐者</span>，并且`);
 			} else if (slave.skill.entertainment < 100) {
-				r.push(`${He} 是一名 <span class="skill">专业艺人</span>，并且`);
+				r.push(`${He}是一名 <span class="skill">专业艺人</span>，并且`);
 			} else {
-				r.push(`${He} 是<span class="skill">娱乐大师</span>，并且`);
+				r.push(`${He}是<span class="skill">娱乐大师</span>，并且`);
 			}
 		}
 		if (slave.skill.whoring <= 10) {

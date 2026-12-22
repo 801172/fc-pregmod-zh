@@ -16,7 +16,7 @@ App.Events.PCitizensAndCivilians = class PCitizensAndCivilians extends App.Event
 
 		const {
 			HeA, heA, hisA, girlA, himselfA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 
 		if (V.assistant.personality > 0) {
 			r.push(`当你在书桌前工作时，${V.assistant.name}对${himselfA}哼唱的美妙声音陪伴着你，${heA}这样做是为了表示${heA}正在处理一项困难的任务。这种情况持续了一会儿之后，`);
@@ -74,7 +74,7 @@ App.Events.PCitizensAndCivilians = class PCitizensAndCivilians extends App.Event
 			}
 			r.push(`说道：“${properTitle()}，我有个建议。应你的要求，我一直在研究历史上的奴隶社会，寻找与我们当前处境的相似之处。我计算过，把你的雇佣兵更紧密地绑定到生态建筑会非常有利。这会很昂贵，但如果他们都被授予奴隶、更好的武器和某种头衔，他们会誓死保卫这个地方。”`);
 		} else {
-			r.push(`你在办公桌前工作时，${capFirstChar(V.assistant.name)}引起了你的注意。${HeA}说：“${properTitle()}，一项建议。对历史奴隶社会与你当前处境相似之处的审查已经完成。分析表明，提高你雇佣兵的忠诚度会是有利的。这会很昂贵，但如果给他们奴隶、更好的武器和一个荣誉头衔，他们就会以更高的效率保卫生态建筑。”`);
+			r.push(`你在办公桌前工作时，${capFirstChar(V.assistant.name)}引起了你的注意。${HeA}用一种低沉而带着嘲讽的语气说：“${properTitle()}，一项建议。对历史奴隶社会与你当前处境相似之处的审查已经完成。分析表明，提高你雇佣兵的忠诚度会是有利的。这会很昂贵，但如果给他们奴隶、更好的武器和一个荣誉头衔，他们就会以更高的效率保卫生态建筑。”他的手指在桌面上轻轻敲击，仿佛在强调每一句话，眼神中透出一种令人不安的支配欲望。`);
 		}
 
 		App.Events.addParagraph(node, r);
@@ -209,15 +209,15 @@ App.Events.PCitizensAndCivilians = class PCitizensAndCivilians extends App.Event
 			return `你请求与你的雇佣兵队长会面，并就${V.PC.refreshment}期间双方的新合同提出了一份方案。他审阅条款时，先是显得怀疑，接着惊讶，然后产生兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多有趣。”他起身，向你微微鞠了一躬。“百夫长前来报到，${properTitle()}。”雇佣兵——不，是埃沃卡提——得到了妥善的照顾。他们每人都分到一套不错的公寓、一名新沦为奴隶的仆人，以及一套配备最新武器、带有罗马军旗的原型盔甲。这一创新的消息在自由城市中<span class="green">如野火般传开。</span>`;
 		}
 		function FSNeoImperialist() {
-			setConsequences("Black Eagles");
+			setConsequences("黑鹰");
 			return `你请求与你的雇佣兵队长会面，并就${V.PC.refreshment}期间双方的新合同提出了一份方案。他审阅条款时，先是显得怀疑，接着惊讶，然后产生兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多有趣。”他起身，向你微微鞠了一躬。“黑色元帅前来报到，${properTitle()}。”雇佣兵——不，是黑鹰——得到了妥善的照顾。他们每人都分到一套不错的公寓、一名新沦为奴隶的仆人，以及一套配备最新武器、饰有你的帝国徽记旗帜的原型盔甲。这一创新的消息在自由城市中<span class="green">如野火般传开。</span>`;
 		}
 		function FSAztecRevivalist() {
-			setConsequences("Shorn Ones");
+			setConsequences("被剥夺者");
 			return `你请求与雇佣兵队长会面，并提出一份你们之间关于${V.PC.refreshment}的新合同方案。他审阅条款时，先是面露怀疑，继而惊讶，接着显出兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本不知道这会多有意思。”他起身向你微微鞠躬。“百夫长前来报到，${properTitle()}。”这些雇佣兵——不，是剃发者——得到了妥善照料。他们每人分到一套不错的公寓、一名新近沦为奴隶的仆人，以及一套配备最新武器的原型盔甲，长矛上饰有阿兹特克旗徽。这一创新的消息<span class="green">如野火般传遍自由城市。</span>`;
 		}
 		function FSChineseRevivalist() {
-			setConsequences("Imperial Guards");
+			setConsequences("帝国卫队");
 			return `你请求与雇佣兵队长会面，并提出一份你们之间关于${V.PC.refreshment}的新合同方案。他审阅条款时，先是面露怀疑，继而惊讶，接着显出兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本不知道这会多有意思。”他起身向你微微鞠躬。“帝国卫队将军前来报到，${properTitle()}。”这些雇佣兵——不，是帝国卫队——得到了妥善照料。他们每人分到一套不错的公寓、一名新近沦为奴隶的仆人，以及一套配备最新武器的原型盔甲，上面饰有中华帝国战旗。这一创新的消息<span class="green">如野火般传遍自由城市。</span>`;
 		}
 		function FSEgyptianRevivalist() {
@@ -233,11 +233,11 @@ App.Events.PCitizensAndCivilians = class PCitizensAndCivilians extends App.Event
 			return `你请求与佣兵队长会面，并提出一份你们之间为期${V.PC.refreshment}的新合同提案。他审阅条款时，先是面露怀疑，随后惊讶，接着产生兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多好玩。”他起身向你短促地鞠了一躬。“科尔巴吉向您报到，${properTitle()}。”这些佣兵——不，是耶尼切里——得到了很好的照顾。他们每人都分到一套不错的公寓、一名新近被奴役的仆人，以及一套配备最新武器的原型盔甲，外面还披着精美的东方丝绸外袍。这一创新的消息如野火般传遍自由城市<span class="green">。</span>`;
 		}
 		function FSAntebellumRevivalist() {
-			setConsequences("Knights of the White Camelia");
+			setConsequences("白玫瑰骑士");
 			return `你请求与佣兵队长会面，并提出一份你们之间为期${V.PC.refreshment}的新合同提案。他审阅条款时，先是面露怀疑，随后惊讶，接着产生兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多好玩。”他起身向你短促地鞠了一躬。“骑士团长向您报到，${properTitle()}。”这些佣兵——不，是白山茶骑士团——得到了很好的照顾。他们每人都分到一套不错的公寓，以及一套配备最新武器的原型盔甲，盔甲饰有白色与金色珐琅，并带有白黄相间的山茶花徽记。这一创新的消息如野火般传遍自由城市<span class="green">。</span>`;
 		}
 		function FSChattelReligionist() {
-			setConsequences("Knights Templar");
+			setConsequences("圣殿骑士");
 			return `你请求与佣兵队长会面，并提出一份你们之间为期${V.PC.refreshment}的新合同提案。他审阅条款时，先是面露怀疑，随后惊讶，接着产生兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多好玩。”他起身向你短促地鞠了一躬。“大审判官向您报到，${properTitle()}。”这些佣兵——不，是圣殿骑士团——得到了很好的照顾。他们每人都分到一套不错的公寓、一名新近被奴役的仆人，以及一套配备最新武器的原型盔甲，并披着印有上帝标志的斗篷。这一创新的消息如野火般传遍自由城市<span class="green">。</span>`;
 		}
 		function FSDegradationist() {
@@ -245,19 +245,19 @@ App.Events.PCitizensAndCivilians = class PCitizensAndCivilians extends App.Event
 			return `你请求与佣兵队长会面，并提出一份你们之间为期${V.PC.refreshment}的新合同提案。他审阅条款时，先是面露怀疑，随后惊讶，接着产生兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多好玩。”他起身向你短促地鞠了一躬。“总督向您报到，${properTitle()}。”这些佣兵——不，是不死军——得到了很好的照顾。他们每人都分到一套不错的公寓、一名新近被奴役的仆人，以及一套配备最新武器的原型盔甲，还配有不止一把凶险的弯刀。这一创新的消息如野火般传遍自由城市<span class="green">。</span>`;
 		}
 		function FSAssetExpansionist() {
-			setConsequences("Vast Legions");
+			setConsequences("庞大的军团");
 			return `你请求与雇佣兵队长会面，并提出一份关于在${V.PC.refreshment}期间你们之间新合同的提案。他审阅条款时，先是怀疑，然后惊讶，接着感兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多好玩。”他起身向你微微鞠躬。“浩瀚军团前来报到，${properTitle()}。”这些雇佣兵——不，是浩瀚军团——得到了很好的照顾。他们每人分到一间不错的公寓、一名新近被奴役的仆人，以及一套笨重、装甲厚重的原型护甲。这一创新的消息在自由城市<span class="green">如野火般传开。</span>`;
 		}
 		function FSTransformationFetishist() {
-			setConsequences("Surgical Corps");
+			setConsequences("外科部队");
 			return `你请求与雇佣兵队长会面，并提出一份关于在${V.PC.refreshment}期间你们之间新合同的提案。他审阅条款时，先是怀疑，然后惊讶，接着感兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多好玩。”他起身向你微微鞠躬。“军医长前来报到，${properTitle()}。”这些雇佣兵——不，是外科军团——得到了很好的照顾。他们每人分到一间不错的公寓、一名新近被奴役的仆人，以及一套配备最新医疗设备的原型护甲。这一创新的消息在自由城市<span class="green">如野火般传开。</span>`;
 		}
 		function FSGenderRadicalist() {
-			setConsequences("Inglorious Bitches");
+			setConsequences("不光彩的婊子");
 			return `你请求与雇佣兵队长会面，并提出一份关于在${V.PC.refreshment}期间你们之间新合同的提案。他审阅条款时，先是怀疑，然后惊讶，接着感兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多好玩。”他起身向你微微鞠躬。“看来这让我成了个婊子，${properTitle()}。”这些雇佣兵——不，是无耻婊子——得到了很好的照顾。他们每人分到一间不错的公寓、一名新近被奴役的仆人，以及一套涂满俗艳霓虹漆的原型护甲。这一创新的消息在自由城市<span class="green">如野火般传开。</span>`;
 		}
 		function FSGenderFundamentalist() {
-			setConsequences("Thousand Sons");
+			setConsequences("千子");
 			return `你请求与雇佣兵队长会面，并提出一份关于在${V.PC.refreshment}期间你们之间新合同的提案。他审阅条款时，先是怀疑，然后惊讶，接着感兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本想象不到这会有多好玩。”他起身向你微微鞠躬。“众神之父前来报到，${properTitle()}。”这些雇佣兵——不，是千子——得到了很好的照顾。他们每人分到一间不错的公寓、一名新近被奴役的仆人、一间私人健身房，以及一套可在穿戴者死亡时保存其基因样本的原型护甲。这一创新的消息在自由城市<span class="green">如野火般传开。</span>`;
 		}
 		function FSRepopulationFocus() {
@@ -265,7 +265,7 @@ App.Events.PCitizensAndCivilians = class PCitizensAndCivilians extends App.Event
 			return `你请求与雇佣兵队长会面，并就${V.PC.refreshment}提出一份你与他之间的新合约提议。他审阅条款时，先是面露怀疑，继而惊讶，接着显出兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本不知道这会多么有趣。”他起身向你微微鞠躬。“胎儿守护者报到，${properTitle()}。”这些雇佣兵——不，是未生者守护者——得到了妥善的照料。他们每人分到一套不错的公寓，男性配有三名能生育的女奴，女性则有保障的产假，还有一套原型盔甲，其设计即使怀孕最重的雇佣兵也能让孩子安然无恙。这一创举的消息<span class="green">像野火一样传遍了自由城市。</span>`;
 		}
 		function FSRestart() {
-			setConsequences("Shadowed Hand");
+			setConsequences("阴影之手");
 			return `你请求与雇佣兵队长会面，并就${V.PC.refreshment}提出一份你与他之间的新合约提议。他审阅条款时，先是面露怀疑，继而惊讶，接着显出兴趣，最后大笑起来。“${properTitle()}，”他说，“你根本不知道这会多么有趣。”他起身向你微微鞠躬。“你的右手报到，${properTitle()}。”这些雇佣兵——不，是社会精英的暗影之手——得到了妥善的照料。他们每人分到一套豪华公寓、一名自选的奴隶、任何他们想得到的奢侈品，还有一套配备最新武器与防御的原型盔甲。这一创举的消息<span class="green">像野火一样传遍了自由城市。</span>`;
 		}
 		function FSPhysicalIdealist() {

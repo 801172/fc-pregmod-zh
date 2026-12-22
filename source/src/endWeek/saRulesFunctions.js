@@ -228,7 +228,7 @@ App.EndWeek.Rules.playerDiscoversFetish = function(slave) {
 			el.append(`你发现当${he}做这件事时真的很喜欢`);
 			switch (slave.fetish) {
 				case Fetish.SUBMISSIVE:
-					el.append(`抓住${him}并将其按住，然后 fuck ${him}； `);
+					el.append(`抓住${him}并将其按住，然后操${him}；`);
 					App.UI.DOM.appendNewElement("span", el, `${he} 是个顺从者！`, ["lightcoral"]);
 					break;
 				case Fetish.CUMSLUT:
@@ -568,7 +568,7 @@ App.EndWeek.Rules.masturbationDrugEffects = function(slave) {
 				} else {
 					el.append(`${his} 的射精孔无论 ${he} 憋了多久，都只会缓慢而无力地射精。`);
 				}
-				el.append(`${He} 每次 masturbate 的频率和 ${he} 一样，但 `);
+				el.append(`${He} 自慰的频率和 ${he} 一样高，但`);
 				App.UI.DOM.appendNewElement("span", el, `can't find relief.`, "mediumorchid");
 				slave.devotion--;
 			} else {
@@ -953,7 +953,7 @@ App.EndWeek.Rules.consentFetish = function(slave) {
 				if (slave.anus.isBetween(0, 3) && canDoAnal(slave)) {
 					if ((slave.anus * 40) - (App.EndWeek.saVars.averageDick * 5) < random(1, 100)) {
 						App.UI.DOM.appendNewElement("span", el, `${His} 的屁眼变松了 `, "lime");
-						el.append(` 在与其他奴隶发生性关系时，因为大多数 ${he} 允许支配 ${his} 的 backdoor 的 cocks 都非常大。 `);
+						el.append(`在与其他奴隶发生性关系时，因为大多数 ${he} 允许支配 ${his} 的肛门的阴茎都非常大。`);
 						slave.anus += 1;
 						seX(slave, "anal", "slaves", "penetrative", 3);
 					}
@@ -1171,7 +1171,7 @@ App.EndWeek.Rules.consentDiscoversFetish = function(slave) {
 				el.append(`让${slave.slaveName}打${him}，而${slave.slaveName}很享受这么做； `);
 				App.UI.DOM.appendNewElement("span", el, `${he}'s a sadist!`, ["lightcoral"]);
 			} else if (slave.fetish === Fetish.MASOCHIST) {
-				el.append(`击打 ${slave.slaveName} 的同时 fucking ${him}，这只会让 ${him} 更加兴奋；`);
+				el.append(`击打 ${slave.slaveName} 的同时进行 ${him}，这只会让 ${him} 更加兴奋；`);
 				App.UI.DOM.appendNewElement("span", el, `${he} 是个受虐狂！`, ["lightcoral"]);
 			} else if (slave.fetish === Fetish.DOM) {
 				el.append(`要求${slave.slaveName}让他们成为${slave.slaveName}的 bitch，这${slave.slaveName}处理起来得心应手；`);
@@ -1205,7 +1205,7 @@ App.EndWeek.Rules.rapeDiscoversFetish = function(slave) {
 			slave.fetishKnown = 1;
 			el.append(`你发现当其他奴隶${he}时，${he}真的很喜欢`);
 			if (slave.fetish === Fetish.SUBMISSIVE) {
-				el.append(`抓住${him}并将其按住，然后 fuck ${him}； `);
+				el.append(`抓住${him}并将其按住，然后操${him}；`);
 				App.UI.DOM.appendNewElement("span", el, `${he} 是个顺从者！`, ["lightcoral"]);
 			} else if (slave.fetish === Fetish.CUMSLUT) {
 				el.append(`精液进入 ${his} 的口中; `);

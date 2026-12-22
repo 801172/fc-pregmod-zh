@@ -11,7 +11,7 @@ App.Data.Facilities.penthouse = {
 			commonControlledAspects: []
 		},
 		chooseOwn: {
-			position: "Choose own",
+			position: "自行选择",
 			assignment: Job.CHOICE,
 			publicSexUse: false,
 			fuckdollAccepted: false,
@@ -32,7 +32,7 @@ App.Data.Facilities.penthouse = {
 			commonControlledAspects: []
 		},
 		houseServant: {
-			position: "House Servant",
+			position: "家仆",
 			assignment: Job.HOUSE,
 			publicSexUse: false,
 			fuckdollAccepted: false,
@@ -46,14 +46,14 @@ App.Data.Facilities.penthouse = {
 			commonControlledAspects: []
 		},
 		publicServant: {
-			position: "Public Servant",
+			position: "公共服务人员",
 			assignment: Job.PUBLIC,
 			publicSexUse: true,
 			fuckdollAccepted: false,
 			commonControlledAspects: []
 		},
 		subordinateSlave: {
-			position: "Subordinate slave",
+			position: "附属奴隶",
 			assignment: Job.SUBORDINATE,
 			publicSexUse: false,
 			fuckdollAccepted: false,
@@ -154,7 +154,7 @@ App.Entity.Facilities.PenthouseJobs = {
 
 		assignmentLinkElement(ID, passage, callback, linkText) {
 			linkText = linkText || this.desc.position;
-			return App.UI.DOM.assignmentLink(getSlave(ID), this.desc.assignment, "Subordinate Targeting",
+			return App.UI.DOM.assignmentLink(getSlave(ID), this.desc.assignment, "下属目标",
 				(slave, assignment) => {
 					if (callback) {
 						callback(slave, assignment);
@@ -173,7 +173,7 @@ App.Entity.Facilities.PenthouseJobs = {
 			const cumMilkingBlocked = App.Facilities.Dairy.cumMilkingBlocked(slave);
 			const {his} = getPronouns(slave);
 			if (slave.lactation === 0 && (slave.balls === 0 || cumMilkingBlocked)) {
-				r.push(`${slave.slaveName} 不在泌乳` + ((V.seeDicks > 0 && slave.balls === 0) ? ' or producing semen.' : '.'));
+				r.push(`${slave.slaveName} 不在泌乳` + ((V.seeDicks > 0 && slave.balls === 0) ? ' 或产生精液。' : '.'));
 				if (cumMilkingBlocked) {
 					if (slave.dick > 0) {
 						r.push(`${slave.slaveName}的${dickDesc(slave, true)}被贞操笼锁住，无法被妥善榨取`);

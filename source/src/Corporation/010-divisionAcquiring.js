@@ -49,10 +49,10 @@ App.Corporate.Division.Acquiring = class extends App.Corporate.Division.Base {
 		let newSlaves = divLedger.slaves.value;
 		if (newSlaves > 0) {
 			return `<span class="positive">获得了${numberWithPlural(newSlaves, "slave")}` +
-				(this.hadMercenaryHelp ? "</span> 在你的雇佣兵帮助下。" : ".</span>");
+				(this.hadMercenaryHelp ? "</span> with the help of your mercenaries." : ".</span>");
 		} else {
 			return `<span class="red">未能获得任何奴隶` +
-				(this.hadMercenaryHelp ? "</span>，即使有你的佣兵帮忙。" : ".</span>");
+				(this.hadMercenaryHelp ? "</span> even with the help of your mercenaries." : ".</span>");
 		}
 	}
 

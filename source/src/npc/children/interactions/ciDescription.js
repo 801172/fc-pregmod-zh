@@ -21,7 +21,7 @@ App.UI.ChildInteract.description = function(infant) {
 	} else {
 		descriptionLink.append(
 			App.UI.DOM.link(
-				"Show descriptions",
+				"显示描述",
 				() => {
 					V.seeDetails = 1;
 				},
@@ -36,7 +36,7 @@ App.UI.ChildInteract.description = function(infant) {
 
 	function showOptions() {
 		return App.UI.DOM.link(
-			"Description Options",
+			"描述选项",
 			() => {
 				jQuery("#description-link").empty().append(hideOptions());
 				jQuery("#description-options").empty().append(App.UI.descriptionOptions());
@@ -46,7 +46,7 @@ App.UI.ChildInteract.description = function(infant) {
 
 	function hideOptions() {
 		return App.UI.DOM.link(
-			"Description Options",
+			"描述选项",
 			() => {
 				jQuery("#description-link").empty().append(showOptions());
 				jQuery("#description-options").empty().append();

@@ -57,7 +57,7 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 			}
 			r.push(`腹部。`);
 		} else {
-			r.push(`on a tray.`);
+			r.push(`在托盘上。`);
 		}
 		App.Events.addParagraph(node, r);
 
@@ -205,7 +205,7 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 				}
 			}
 			if (V.PC.vagina !== -1) {
-				r.push(`some cunnilingus`);
+				r.push(`一些舔阴`);
 			}
 			r.push(r.pop() + ".");
 			r.push(`转向${eventSlave.slaveName}，你`);
@@ -243,17 +243,17 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 				}
 				r.push(`belly`);
 			} else if (eventSlave.belly >= 5000) {
-				r.push(`gently lowers ${his}`);
+				r.push(`轻轻放下${his}`);
 				if (eventSlave.bellyPreg >= 3000) {
 					r.push(`pregnant`);
 				} else {
 					r.push(`swollen`);
 				}
-				r.push(`body to its knees`);
+				r.push(`身体跪下`);
 			} else {
 				r.push(`立刻跪倒在${his}膝前`);
 			}
-			r.push(`and gets to work,`);
+			r.push(`并开始工作，`);
 			if (eventSlave.skill.oral >= 100) {
 				r.push(`运用 ${his} 全部的口交技巧。`);
 			} else if (eventSlave.skill.oral > 60) {
@@ -274,13 +274,13 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 			} else if (eventSlave.teeth === "straightening braces" || eventSlave.teeth === "cosmetic braces") {
 				r.push(`当 ${he} 小心翼翼地不让 ${his} 的牙套碰到你时，你能感觉到那轻微的迟疑。`);
 			}
-			r.push(`You take your time,`);
+			r.push(`你慢慢来，`);
 			if (V.PC.refreshmentType === 0) {
-				r.push(`smoking meditatively`);
+				r.push(`冥想般地抽烟`);
 			} else if (V.PC.refreshmentType === 1) {
-				r.push(`taking meditative sips`);
+				r.push(`小口品尝`);
 			} else if (V.PC.refreshmentType === 2) {
-				r.push(`taking meditative bites`);
+				r.push(`细细咀嚼`);
 			} else if (V.PC.refreshmentType === 3) {
 				r.push(`享受你的${V.PC.refreshment}兴奋感`);
 			} else if (V.PC.refreshmentType === 4) {
@@ -311,13 +311,13 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 					r.push(`已经开始喘息。`);
 				} else {
 					if (canSee(eventSlave)) {
-						r.push(`watching you closely`);
+						r.push(`密切注视着你`);
 					} else if (canHear(eventSlave)) {
-						r.push(`listening closely`);
+						r.push(`仔细聆听`);
 					} else {
 						r.push(`waiting`);
 					}
-					r.push(`for further instructions.`);
+					r.push(`以获取进一步指示。`);
 				}
 				r.push(`令${his}毫不意外的是，你让${him}把${his}的腿往后拉，并分开${his}的${canDoVaginal(eventSlave) ? `holes` : "hole"}. 随着 ${he} opens ${himself} for you, ${he}`);
 				if (canSee(eventSlave)) {
@@ -365,9 +365,9 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 				} else if (V.PC.refreshmentType === 4) {
 					r.push(`注射器的尖端刺入${his}`);
 					if (eventSlave.dick > 0) {
-						r.push(`cock head`);
+						r.push(`鸡冠头`);
 					} else if (eventSlave.vagina === -1) {
-						r.push(`tiny front hole`);
+						r.push(`小小的前端孔洞`);
 					} else {
 						r.push(`clit`);
 					}
@@ -396,33 +396,33 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 					r.push(`已经开始喘息。`);
 				} else {
 					if (canSee(eventSlave)) {
-						r.push(`watching you closely`);
+						r.push(`密切注视着你`);
 					} else if (canHear(eventSlave)) {
-						r.push(`listening closely`);
+						r.push(`仔细聆听`);
 					} else {
 						r.push(`waiting`);
 					}
-					r.push(`for further instructions.`);
+					r.push(`以获取进一步指示。`);
 				}
 				r.push(`令 ${his} 惊讶的是，你`);
 				if (V.PC.boobs >= 300) {
 					r.push(`解开上衣，露出胸部，`);
 				}
-				r.push(`uncover your`);
+				r.push(`揭开你的`);
 				if (V.PC.dick !== 0) {
-					r.push(`stiffening cock`);
+					r.push(`僵硬的阴茎`);
 					if (V.PC.vagina !== -1) {
-						r.push(`and moistening pussy`);
+						r.push(`和湿润的阴道`);
 					}
 				} else {
-					r.push(`moistening pussy`);
+					r.push(`湿润的阴道`);
 				}
 				r.push(r.pop() + ".");
 				r.push(`用一些${V.PC.refreshment}放在手指上，你将其按摩到自己勃起的`);
 				if (V.PC.dick !== 0 && V.PC.boobs >= 300) {
-					r.push(`nipples and dick`);
+					r.push(`乳头和阴茎`);
 				} else if (V.PC.vagina !== -1 && V.PC.boobs >= 300) {
-					r.push(`nipples and clit`);
+					r.push(`乳头和阴蒂`);
 				} else if (V.PC.dick !== 0) {
 					r.push(`dick`);
 				} else {
@@ -458,7 +458,7 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 				}
 				r.push(`关于你和${V.PC.refreshment}。你心想，能这样随意挥霍好东西，大概算是某种财富上的里程碑。等${he}有时间回味这件怪事之后，${he}<span class="trust inc">决心今后更信任你，</span>因为这样很有趣`);
 				if (canTaste(eventSlave)) {
-					r.push(`and tasty`);
+					r.push(`和美味的`);
 				}
 				r.push(r.pop() + `.`);
 				if (V.PC.dick !== 0) {
@@ -477,7 +477,7 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 			r = [];
 			r.push(`你挑了一个${V.PC.refreshment}开始抽烟，命令${him}待在旁边，把${his}的奶子露出来。${He}觉得这没什么太不寻常的，顺从地照做了，赤着${his}的乳房站在你身旁。你一边抽烟一边伸手玩弄${him}，挑逗${his}`);
 			if (eventSlave.nipples === "huge") {
-				r.push(`massive, erect nipples.`);
+				r.push(`巨大而勃起的乳头。`);
 			} else if (eventSlave.nipples === "inverted") {
 				r.push(`疼痛的敏感内陷乳头。`);
 			} else if (eventSlave.nipples === "partially inverted") {
@@ -485,13 +485,13 @@ App.Events.RESSRefreshmentDelivery = class RESSRefreshmentDelivery extends App.E
 			} else if (eventSlave.nipples === "fuckable") {
 				r.push(`用手指抚摸乳头阴道。`);
 			} else if (eventSlave.lactation > 0) {
-				r.push(`motherly nipples.`);
+				r.push(`母性的乳头。`);
 			} else {
 				r.push(`乳头和玩弄${his}的乳房。`);
 			}
-			r.push(`决定不再继续抽${V.PC.refreshment}后，你深深吸了一口烟，让烟脚处的烟煤泛出微光。随后你把烟从嘴里抽出，按在奴隶毫无防备的${eventSlave.skin}上`);
+			r.push(`决定不再继续抽${V.PC.refreshment}后，你狠狠地吸了一口烟，让烟脚处的烟煤燃烧得通红发亮。接着你将烟杆从嘴里抽出，狠狠地按在奴隶那毫无防备的${eventSlave.skin}上，逼得他不由自主地发出一声低沉的呻吟。`);
 			if (eventSlave.preg > eventSlave.pregData.normalBirth / 2) {
-				r.push(`pregnant belly.`);
+				r.push(`怀孕的腹部。`);
 			} else {
 				r.push(`breast.`);
 			}

@@ -20,10 +20,10 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 		const facilityControlledAspects = App.Utils.assignmentControlledAspects(slave);
 		// const artificiality = 25 - (5 * Math.trunc(V.PC.skill.medicine / 50)) - (5 * V.surgeryUpgrade);
 
-		App.UI.DOM.appendNewElement("h3", frag, `Butt:`);
+		App.UI.DOM.appendNewElement("h3", frag, `臀部：`);
 		frag.append(butt(), asshole());
 
-		App.UI.DOM.appendNewElement("h3", frag, `Sex:`);
+		App.UI.DOM.appendNewElement("h3", frag, `性别：`);
 		frag.append(labia(), fertility(), sexDescription(), extraSex());
 		if (slave.balls > 0) {
 			frag.append(balls());
@@ -39,13 +39,13 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 			if (slave.butt <= 1) {
 				r.push(`flat and ${either("skinny", "slim", "taut")} 臀部。`);
 			} else if (slave.butt <= 2) {
-				r.push(`${either("rounded, small", "small but rounded", "small, sleek")} rear end.`);
+				r.push(`${either("rounded, small", "small but rounded", "small, sleek")} 的屁股。`);
 			} else if (slave.butt <= 3) {
-				r.push(`${either("big and healthy", "curved and plump", "healthy and plump")} derrière.`);
+				r.push(`${either("big and healthy", "curved and plump", "healthy and plump")} 的臀部。`);
 			} else if (slave.butt <= 4) {
 				r.push(`${either("big bubble", "curvy and enticing", "juicy and large")} 臀部。`);
 			} else if (slave.butt <= 5) {
-				r.push(`${either("huge", "juicy and huge", "massive and undeniable")} rear end.`);
+				r.push(`${either("huge", "juicy and huge", "massive and undeniable")} 的屁股。`);
 			} else if (!hasBothLegs(slave)) {
 				r.push(`荒唐的屁股。它太大了，只要${he}一走就会颤晃——如果${he}走得动的话。`);
 			} else {
@@ -56,7 +56,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 				r.push(`${He} has`);
 				if (slave.buttImplantType === "string") {
 					if (slave.buttImplant > 2) {
-						r.push(`massively engorged`);
+						r.push(`极度肿胀的`);
 					}
 				} else if (slave.buttImplantType === "normal") {
 					if (slave.buttImplant === 1) {
@@ -100,7 +100,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 				if (slave.buttImplantType !== "normal") {
 					r.push(`${slave.buttImplantType}`);
 				}
-				r.push(`butt implants.`);
+				r.push(`臀部植入物。`);
 				if (slave.buttImplant > 3 && slave.buttImplantType === "string") {
 					r.push(App.UI.DOM.makeElement("span", "大型绳状植入物对奴隶的健康构成风险。", "yellow"));
 				}
@@ -119,11 +119,11 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 			const linkArray = [];
 			r.push(`${He} has`);
 			if (slave.anus === 0) {
-				r.push(`a virgin asshole.`);
+				r.push(`处女的肛门。`);
 			} else if (slave.anus === 1) {
-				r.push(`a tight asshole.`);
+				r.push(`一个紧绷的肛门。`);
 			} else if (slave.anus === 2) {
-				r.push(`a loose asshole.`);
+				r.push(`一个松弛的肛门。`);
 			} else if (slave.anus === 3) {
 				r.push(`一个非常松弛的肛门。`);
 			} else {
@@ -137,7 +137,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 				));
 			} else if (V.surgeryUpgrade === 1 && slave.indentureRestrictions < 2) {
 				if (slave.anus > 1) {
-					r.push(`${His} 的肛门括约肌可能需要微手术 rejuvenation。`);
+					r.push(`${His} 的肛门括约肌可能需要微手术重建。`);
 					linkArray.push(App.Medicine.Surgery.makeLink(
 						new App.Medicine.Surgery.Procedures.TightenAnus(slave),
 						refresh, cheat, facilityControlledAspects
@@ -193,16 +193,16 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 					linkArray = [];
 					r.push(`${He} has`);
 					if (slave.clit === 0) {
-						r.push(`a small clit`);
+						r.push(`一个小阴唇`);
 					} else if (slave.clit === 1) {
-						r.push(`a big clit`);
+						r.push(`一个大阴唇`);
 					} else if (slave.clit === 2) {
-						r.push(`a huge clit`);
+						r.push(`一个巨大的阴唇`);
 					} else if (slave.clit > 2) {
-						r.push(`an enormous clit`);
+						r.push(`一个巨大的阴唇`);
 					}
 					if (V.seeCircumcision === 1 && slave.foreskin > 0) {
-						r.push(`with a hood.`);
+						r.push(`带有阴蒂包皮。`);
 					} else {
 						r.push(r.pop() + `.`);
 					}
@@ -256,7 +256,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 			if (isFertile(slave, true) && !isMenstruating(slave) && slave.contraceptives === 0 && slave.pregKnown === 0) {
 				linkArray.push(
 					App.UI.DOM.passageLink(
-						"Artificially inseminate",
+						"人工授精",
 						"Artificial Insemination"
 					)
 				);
@@ -290,7 +290,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 					}
 					r.push(`有卵巢，但${his}还没有来过初潮。`);
 				} else {
-					r.push(`${He} has working`);
+					r.push(`${He} 有可用的`);
 					if (slave.eggType !== "human") {
 						r.push(slave.eggType);
 					}
@@ -435,7 +435,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 					if (slave.foreskin === 0) {
 						r.push(`a circumcised`);
 					} else if (slave.foreskin >= 1) {
-						r.push(`an uncircumcised`);
+						r.push(`未割包皮的`);
 					}
 				} else {
 					r.push(`a`);
@@ -443,11 +443,11 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 				if (slave.vagina === -1) {
 					r.push(`penis.`);
 				} else if (slave.ovaries !== 0) {
-					r.push(`penis and a`);
+					r.push(`阴茎和一个`);
 				} else if (slave.vagina !== -1) {
-					r.push(`penis and`);
+					r.push(`阴茎和`);
 					if (slave.genes === "XY") {
-						r.push(`an artificial`);
+						r.push(`人工的`);
 					} else {
 						r.push(`a`);
 					}
@@ -460,13 +460,13 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 				if (slave.vagina === 0) {
 					r.push(`处女的小穴。`);
 				} else if (slave.vagina === 1) {
-					r.push(`tight pussy.`);
+					r.push(`紧缩的阴道。`);
 				} else if (slave.vagina === 2) {
-					r.push(`used pussy.`);
+					r.push(`使用过的阴道。`);
 				} else if (slave.vagina === 3) {
-					r.push(`loose pussy.`);
+					r.push(`松弛的阴道。`);
 				} else if (slave.vagina === 10) {
-					r.push(`ruined cunt.`);
+					r.push(`毁坏的阴道。`);
 				} else {
 					r.push(`gaping cunt.`);
 				}
@@ -546,7 +546,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 				));
 			} else if (V.surgeryUpgrade === 1 && slave.indentureRestrictions < 2) {
 				if (slave.vagina > 1) {
-					r.push(`${His} 的阴道肌肉可能需要微手术 rejuvenation（复原）治疗。`);
+					r.push(`${His} 的阴道肌肉可能需要微手术复原治疗。`);
 					linkArray.push(App.Medicine.Surgery.makeLink(
 						new App.Medicine.Surgery.Procedures.TightenVagina(slave),
 						refresh, cheat, facilityControlledAspects
@@ -571,7 +571,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 			if (slave.balls === 1) {
 				r.push(`${His} 的睾丸已经退化，但 ${he} 确实有睾丸。严格来说。它们`);
 			} else if (slave.balls > 1) {
-				r.push(`${He} has testicles`);
+				r.push(`${He} 有睾丸`);
 			}
 			if (slave.scrotum > 0) {
 				r.push(`位于${his}的阴囊中。`);
@@ -643,7 +643,7 @@ App.UI.surgeryPassageLower = function(slave, refresh, cheat = false) {
 			if (slave.prostate) {
 				r.push(`${He} has a`);
 				if (slave.prostate > 2) {
-					r.push(`hyperactive, ejaculation enhancing`);
+					r.push(`过度活跃，增强射精`);
 				} else if (slave.prostate > 1) {
 					r.push(`hyperactive`);
 				} else {

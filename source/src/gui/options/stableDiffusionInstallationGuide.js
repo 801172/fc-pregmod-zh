@@ -75,7 +75,7 @@ App.UI.A1111InstallationGuide = function(text) {
  */
 App.UI.loraInstallationGuide = function(text) {
 	return App.UI.DOM.link(text ? text : "LoRA 安装指南", () => {
-		Dialog.create("Stable Diffusion LoRA 安装指南");
+		Dialog.create("稳定扩散 LoRA 安装指南");
 		const content = document.createElement("div").innerHTML = loraHTML;
 		Dialog.append(content);
 		Dialog.open();
@@ -88,8 +88,8 @@ App.UI.loraInstallationGuide = function(text) {
  * @returns {HTMLElement} link
  */
 App.UI.comfyUIInstallationGuide = function(text) {
-	return App.UI.DOM.link(text ? text : "ComfyUI 安装指南", () => {
-		Dialog.create("ComfyUI 安装指南");
+	return App.UI.DOM.link(text ? text : "comfyUI 安装指南", () => {
+		Dialog.create("comfyUI 安装指南");
 		const content = document.createElement("div").innerHTML = comfyHTML;
 		Dialog.append(content);
 		Dialog.open();
@@ -102,8 +102,8 @@ App.UI.comfyUIInstallationGuide = function(text) {
  * @returns {HTMLElement} link
  */
 App.UI.comfyUICustomWorkflowGuide = function(text) {
-	return App.UI.DOM.link(text ? text : "ComfyUI 自定义工作流指南", () => {
-		Dialog.create("ComfyUI 自定义工作流指南");
+	return App.UI.DOM.link(text ? text : "comfyUI 自定义工作流指南", () => {
+		Dialog.create("comfyUI 自定义工作流指南");
 		const content = document.createElement("div").innerHTML = comfyCustomWorkflowHTML;
 		Dialog.append(content);
 		Dialog.open();

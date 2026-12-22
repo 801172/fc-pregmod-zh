@@ -28,7 +28,7 @@ App.Facilities.Incubator.init = function(state) {
 			capacity: 1,
 			tanks: new Map(),
 			bulkRelease: 0,
-			name: "the Incubator",
+			name: "孵化器",
 			organs: [],
 			upgrades: {
 				speed: 5,

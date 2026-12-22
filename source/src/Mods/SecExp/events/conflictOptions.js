@@ -30,8 +30,8 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 							r.push(`你的一些市民看到混乱的掠夺者群正向城市逼近，并迅速上报。对这类豺狼而言，你的生态建筑群无疑像一块诱人的肥肉。`);
 						}
 						const div = document.createElement("div");
-						App.UI.DOM.makeElement("span", `Raiders`, ["strong"]);
-						App.UI.DOM.makeElement("span", `是四处游荡的匪帮，专门劫掠自由城市和旧世界国家脆弱的补给线。他们很少配备像样的武器，更少有受过任何正规军事训练的人，但他们以高机动性和人数优势弥补了这一点。`);
+						App.UI.DOM.makeElement("span", `掠夺者`, ["strong"]);
+						App.UI.DOM.makeElement("span", `是四处游荡的匪帮，专门劫掠自由城市和旧世界国家脆弱的补给线。他们几乎没有任何像样的武器，甚至连一个受过正规军事训练的人都没有，但他们依靠着极高的机动性和庞大的人数，用刀刃和暴力填补了武器与训练的缺失。`);
 						r.push(div);
 					} else if (V.SecExp.war.attacker.type === "free city") {
 						if (App.Mods.SecExp.battle.recon() >= 1) {
@@ -41,8 +41,8 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 							r.push(`你的一些市民看到了奴隶贩子和雇佣兵组成的威胁性队伍，急忙赶到你的办公室带来这个坏消息。另一座自由城市准备动用他们最好的手段来打垮一个危险的竞争对手。`);
 						}
 						const div = document.createElement("div");
-						App.UI.DOM.makeElement("span", `Free City expeditions`, ["strong"]);
-						App.UI.DOM.makeElement("span", `通常由雇佣兵组成，受雇摧毁重要的补给或基础设施，以打击雇主的敌人。他们平均而言装备精良、训练有素，机动性也相当不错，是一支不可小觑的力量。然而他们最大的弱点是人数相对较少。`);
+						App.UI.DOM.makeElement("span", `自由城远征`, ["strong"]);
+						App.UI.DOM.makeElement("span", `通常由雇佣兵组成，受雇于摧毁重要的补给线或基础设施，以打击雇主的敌人。他们装备精良、训练有素，具备相当不错的机动性，是一支不可小觑的力量。然而，他们最大的弱点是人数相对稀少，往往在面对大规模敌军时显得力不从心。`);
 						r.push(div);
 					} else if (V.SecExp.war.attacker.type === "freedom fighters") {
 						if (App.Mods.SecExp.battle.recon() >= 1) {
@@ -52,8 +52,8 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 							r.push(`你的一些公民看到一支外表危险的游击队正在巨构城市外集结。这些狂热分子和理想主义者武装着死人的话语与希望，决心抹去你初生的帝国。`);
 						}
 						const div = document.createElement("div");
-						App.UI.DOM.makeElement("span", `Freedom Fighters`, ["strong"]);
-						App.UI.DOM.makeElement("span", `是一些正在为清除星球上的“邪恶”而战的个人团体，比如自由城市及其生活方式。由于缺乏直接进攻一座城市的力量，他们采用游击战，慢慢饿死敌人。他们很少装备精良，但凭借良好的训练和机动性，他们并非可以轻视的威胁。`);
+						App.UI.DOM.makeElement("span", `自由战士`, ["strong"]);
+						App.UI.DOM.makeElement("span", `是一群为铲除星球上所谓“邪恶”而战的个人组织，比如自由城市及其所代表的生活方式。他们没有力量直接进攻自由城市，便采取游击战术，以饥饿和折磨慢慢将敌人逼至死亡。他们通常装备简陋，但凭借严酷的训练和高度的机动性，成为难以小觑的威胁。`);
 						r.push(div);
 					} else if (V.SecExp.war.attacker.type === "old world") {
 						if (App.Mods.SecExp.battle.recon() >= 1) {
@@ -63,26 +63,26 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 							r.push(`你的一些市民看到一支纪律严明却满身尘土、衣衫褴褛的旧世界军队正在逼近你的生态建筑群边界。没有什么比一场好战争更能团结选民，而你的生态建筑群正是完美的目标。`);
 						}
 						const div = document.createElement("div");
-						App.UI.DOM.makeElement("span", `Old world expeditions`, ["strong"]);
+						App.UI.DOM.makeElement("span", `旧世界远征`, ["strong"]);
 						App.UI.DOM.makeElement("span", `通常被派去为本国确保资源和贸易路线，或者更常见的是，给本国公民提供一个可供恐惧的假想敌。他们通常装备精良、训练有素，再加上数量众多，因此难以对付。然而，他们往往缺乏机动性。`);
 						r.push(div);
 					}
 				} else {
 					r.push(`你的助手打断了你的休息，带来了这个坏消息。你迅速冲到控制台前，在那里你可以看到，为你的生态建筑供货的一支运输队遭到了袭击和抢劫。似乎是一群看起来走投无路的匪徒认为从你这里偷东西是个好主意。`);
-					r.push(`由于其巨大的财富，自由城不可避免地会成为任何能派出武装人员之人的可口猎物。考虑到生态建筑的特殊需求，它们的补给线往往是脆弱的生命线，常常被那些能从自由城衰落中获利的人盯上。`);
+					r.push(`由于其巨大的财富，自由城不可避免地成为任何能派出武装人员之人的诱人猎物。考虑到生态建筑的特殊需求，它们的补给线往往脆弱得如同一条条濒死的血管，被那些渴望从自由城衰落中攫取利益的贪婪者盯上，随时可能被割断、撕裂、踩在脚下。`);
 				}
 			} else {
 				if (V.SecExp.battles.major > 0) {
 					r.push(`不祥的消息占据了办公室的屏幕，${V.assistant.name}迅速收集所有可用信息，为即将到来的大战做准备。`);
 				} else {
-					r.push(`你的助手打断了你的休息，带来这个严峻的消息。你迅速冲向控制台，在那里可以看到卫星图像传来，显示那支力量即将撞上你的生态建筑。这不是你的军队第一次为帝国的存亡而战，但这一次似乎将是一场生死之战。`);
+					r.push(`你的助手打断了你的休息，带来这个令人不快的消息。你迅速冲向控制台，那里正传来了卫星图像，显示那股力量即将撞上你的生态建筑。这不是你的军队第一次为帝国的存亡而战，但这一次似乎将是一场决定生死的战斗。`);
 				}
 				if (V.SecExp.war.attacker.type === "raiders") {
 					if (App.Mods.SecExp.battle.recon() >= 1) {
 						r.push(`一大群庞大而混乱的掠夺者正向你的城市袭来。看来一位废土军阀集结了足够多的人手，试图夺取一块属于自己的地盘；如果不击败他，这座生态建筑就没有明天了。`);
 						r.push(`幸运的是，多亏了你的侦察系统，你提前知道了他们的到来。`);
 					} else {
-						r.push(`你的部分市民看到庞大而混乱的掠夺者部落正朝城市涌来，并迅速上报。看来某位废土军阀集结了足够多的人手，企图为自己夺取一片领地；如果他不被击败，这座生态建筑将没有明天。`);
+						r.push(`你的部分市民看到那群庞大而混乱的掠夺者部落正像一群恶兽般朝城市狂奔而来，并迅速上报。看来某位废土军阀终于攒够了人手，企图通过暴力手段为自己夺取一片属于自己的领地；如果他不被彻底击溃，这座生态建筑将没有明天，所有居民都将沦为那些野蛮掠夺者的奴隶，被撕裂、强奸、折磨至死。`);
 					}
 					r.push(App.UI.DOM.makeElement("div", `掠夺者是四处流窜的匪帮，专门袭击自由城市和旧世界国家脆弱的补给线。他们很少配备像样的武器，更少有正规军事训练，但以高机动性和人数弥补了这一点。`));
 				} else if (V.SecExp.war.attacker.type === "free city") {
@@ -90,17 +90,17 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 						r.push(`一支庞大而骇人的奴隶贩子和雇佣兵队伍正朝你的城市开来。这次进攻投入的资金数额惊人；看来你结下了一些非常有权势的敌人。如果他们不被击败，你的故事今天就会终结。`);
 						r.push(`幸运的是，多亏了你的侦察系统，你提前知道了他们的到来。`);
 					} else {
-						r.push(`你的一些市民看到了那支庞大而气势汹汹的奴隶贩子和雇佣兵队伍，急忙赶到你的办公室带来这个严峻的消息。这次袭击投入的金钱数量惊人；看来你树敌不少，而且都是非常有权势的敌人。如果他们不被击败，你的故事今天就会终结。`);
+						r.push(`你的一些市民看到了那支庞大而令人胆寒的奴隶贩子和雇佣兵队伍，他们惊恐地冲进你的办公室，将这个令人绝望的消息告诉你。这次袭击所耗费的金钱数目骇人听闻；看来你已经得罪了一些极为强大的敌人。如果他们不能被彻底击溃，你的故事将在今天就迎来终结。`);
 					}
-					r.push(App.UI.DOM.makeElement("div", `自由城市的远征队通常由雇佣兵组成，他们受雇摧毁关键补给或基础设施，以打击雇主的敌人。他们平均而言装备精良、训练有素，并具备不错的机动性，因此是一支不容小觑的力量。然而，他们最大的弱点是人数相对较少。`));
+					r.push(App.UI.DOM.makeElement("div", `自由城市的远征队通常由雇佣兵组成，他们受雇于摧毁关键补给线或基础设施，以削弱雇主的敌人。他们一般都配备了精良的武器和装备，接受了严格的训练，具备良好的机动能力，是一支不容小觑的武装力量。然而，他们最大的弱点是人数相对稀少，往往在面对大规模敌军时显得捉襟见肘。`));
 				} else if (V.SecExp.war.attacker.type === "freedom fighters") {
 					if (App.Mods.SecExp.battle.recon() >= 1) {
 						r.push(`一支庞大而危险的游击队正在生态建筑外集结。那是一片由狂热者和理想主义者组成的汪洋，他们武装着死人的话语和希望，决心将你初生的帝国彻底抹去。而这一次，他们不会停手，直到你的身体被烧成焦炭。`);
 						r.push(`幸运的是，多亏了你的侦察系统，你提前知道了他们的到来。`);
 					} else {
-						r.push(`你的一些公民看到，庞大而危险的游击队军队正在生态建筑外集结。由狂热分子和理想主义者组成的浩瀚海洋，手持死者的言辞与希望，决心将你初生的帝国彻底抹去。而这一次，他们不把你的尸体烧成焦炭就不会停手。`);
+						r.push(`你的一些公民看到，庞大而危险的游击队军队正在生态建筑外集结。那些狂热分子和理想主义者，如同一片翻滚的海洋，他们手中紧握着死人的话语与虚无缥缈的希望，一心要将你这初生的帝国彻底抹杀。这一次，他们绝不会停手，直到你的身体被烈火吞噬，化作灰烬，连骨头都不剩半根。`);
 					}
-					r.push(App.UI.DOM.makeElement("div", `自由斗士是那些为清除星球上的“邪恶”而战的人群，比如自由城市及其生活方式。由于缺乏直接进攻一座城市的力量，他们以游击方式作战，慢慢将敌人困至绝境。他们很少装备精良，但凭借良好的训练和机动性，他们绝非可以轻视的威胁。`));
+					r.push(App.UI.DOM.makeElement("div", `自由斗士是一群以清除星球上所谓“邪恶”为目标的狂热分子，他们的目标直指自由城市及其所代表的生活方式。由于无法正面强攻城市，他们采取游击战术，用极端手段将敌人逼入绝境，直至其因饥饿与恐惧而崩溃。他们并不总是拥有精良的装备，但凭借残酷的训练和高度的机动性，他们成为令人难以忽视的威胁，常常在暗处发动突袭，将敌方折磨至精神崩溃与身体残废。`));
 				} else if (V.SecExp.war.attacker.type === "old world") {
 					if (App.Mods.SecExp.battle.recon() >= 1) {
 						r.push(`一支庞大而纪律严明的旧世界军队正在逼近你的生态建筑。旧世界的某个国家似乎决心一劳永逸地让你的生态建筑安息，或者为此而死。`);
@@ -108,7 +108,7 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 					} else {
 						r.push(`你的一些市民看到那支庞大而纪律严明的旧世界军队正在逼近你的生态建筑的范围。看来旧世界的某个国家决心要将你的生态建筑彻底终结，否则便誓不罢休。`);
 					}
-					r.push(App.UI.DOM.makeElement("div", `旧世界的远征队通常被派去为国家确保资源和贸易路线，或者更常见的是，为公民提供一个可供恐惧的妖魔鬼怪。他们通常装备精良、训练有素，再加上人数众多，使他们成为一块难啃的骨头。然而，他们往往缺乏机动性。`));
+					r.push(App.UI.DOM.makeElement("div", `旧世界的远征队通常被派去为国家掠夺资源、控制贸易路线，或者更常见的是，为本国的民众制造一个令人胆寒的恐怖对象。他们装备精良、训练有素，再加上人数众多，简直是一群难以对付的铁血机器。然而，他们却常常行动迟缓，缺乏机动性，就像一群臃肿的巨兽，虽然看起来可怕，却在灵活的对手面前显得笨拙不堪。`));
 				}
 			}
 			App.Events.addParagraph(node, r);
@@ -120,23 +120,23 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 			const isOceanic = V.terrain === "oceanic";
 			r.push(`看来你的部队和对手将会交战`);
 			if (V.SecExp.war.terrain === "rural") {
-				r.push(`in`, App.UI.DOM.makeElement("span", `the rural land`, ["strong"]), `环绕自由城。`);
+				r.push(`in`, App.UI.DOM.makeElement("span", `乡村土地`, ["strong"]), `环绕自由城。`);
 			} else if (V.SecExp.war.terrain === "urban") {
-				r.push(`in the old`, App.UI.DOM.makeElement("span", `abandoned city`, ["strong"]), `环绕自由城。`);
+				r.push(`在旧时代`, App.UI.DOM.makeElement("span", `废弃城市`, ["strong"]), `环绕自由城。`);
 			} else if (V.SecExp.war.terrain === "hills") {
-				r.push(`on`, App.UI.DOM.makeElement("span", `the hills`, ["strong"]), `环绕自由城。`);
+				r.push(`on`, App.UI.DOM.makeElement("span", `丘陵`, ["strong"]), `环绕自由城。`);
 			} else if (V.SecExp.war.terrain === "coast") {
-				r.push(`along`, App.UI.DOM.makeElement("span", `the coast`, ["strong"]), `就在自由城外面。`);
+				r.push(`along`, App.UI.DOM.makeElement("span", `海岸`, ["strong"]), `就在自由城外面。`);
 			} else if (V.SecExp.war.terrain === "outskirts") {
-				r.push(`right against`, App.UI.DOM.makeElement("span", `生态建筑的高墙。`, ["strong"]));
+				r.push(`正对着`, App.UI.DOM.makeElement("span", `生态建筑的高墙。`, ["strong"]));
 			} else if (V.SecExp.war.terrain === "mountains") {
-				r.push(`in`, App.UI.DOM.makeElement("span", `the mountains`, ["strong"]), `overlooking the arcology.`);
+				r.push(`in`, App.UI.DOM.makeElement("span", `山脉`, ["strong"]), `俯瞰着摩天大楼群。`);
 			} else if (V.SecExp.war.terrain === "wasteland") {
-				r.push(`in`, App.UI.DOM.makeElement("span", `the wastelands`, ["strong"]), `在自由城市领地之外。`);
+				r.push(`in`, App.UI.DOM.makeElement("span", `荒地`, ["strong"]), `在自由城市领地之外。`);
 			} else if (V.SecExp.war.terrain === "international waters") {
-				r.push(`in`, App.UI.DOM.makeElement("span", `the water surrounding`, ["strong"]), `the free city.`);
-			} else if (["a sunken ship", "an underwater cave"].includes(V.SecExp.war.terrain)) {
-				r.push(`in`, App.UI.DOM.makeElement("span", `${V.SecExp.war.terrain}`, ["strong"]), `near the free city.`);
+				r.push(`in`, App.UI.DOM.makeElement("span", `周围水域`, ["strong"]), `自由之城。`);
+			} else if (["一艘沉船", "一个水下洞穴"].includes(V.SecExp.war.terrain)) {
+				r.push(`in`, App.UI.DOM.makeElement("span", `${V.SecExp.war.terrain}`, ["strong"]), `在自由之城附近。`);
 			} else if (V.SecExp.war.terrain === "error") {
 				r.push(App.UI.DOM.makeElement("span", `错误：无法分配地形。`, ["red"]), `${V.SecExp.war.terrain} 上写着：${V.SecExp.war.terrain}。`);
 			} else {
@@ -152,28 +152,28 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 				r.push(`你的侦察能力几乎不存在。收集到的信息充其量只是胡乱猜测：`);
 			}
 			r.push(`approximately`);
-			r.push(App.UI.DOM.makeElement("span", `${estimatedMen} men`, ["strong"]));
+			r.push(App.UI.DOM.makeElement("span", `${estimatedMen} 名男子`, ["strong"]));
 			r.push(`来了，他们似乎是`);
 			if (expectedEquip <= 0) {
-				r.push(App.UI.DOM.makeElement("span", `poorly armed.`, ["strong"]));
+				r.push(App.UI.DOM.makeElement("span", `装备简陋。`, ["strong"]));
 				r.push(`旧而生锈的轻武器司空见惯，只有少数勉强能用的民用${isOceanic ? 'boats' : 'vehicles'}。`);
 			} else if (expectedEquip === 1) {
-				r.push(App.UI.DOM.makeElement("span", `lightly armed,`, ["strong"]));
+				r.push(App.UI.DOM.makeElement("span", `装备较轻，`, ["strong"]));
 				r.push(`主要使用轻武器和一些改装过的民用 ${isOceanic ? 'boats' : 'vehicles'}，并有零星的机枪支援。没有重型 ${isOceanic ? 'boats' : 'vehicles'}、${isOceanic ? 'submarines' : 'artillery'} 或飞机的迹象。`);
 			} else if (expectedEquip === 2) {
-				r.push(App.UI.DOM.makeElement("span", `decently armed`, ["strong"]));
+				r.push(App.UI.DOM.makeElement("span", `装备尚可`, ["strong"]));
 				r.push(`配备优质轻武器、机枪和几门迫击炮。看来还有一些重型军用${isOceanic ? 'boats' : 'vehicles'}也在赶来。`);
 			} else if (expectedEquip === 3) {
-				r.push(App.UI.DOM.makeElement("span", `well armed`, ["strong"]));
+				r.push(App.UI.DOM.makeElement("span", `装备精良`, ["strong"]));
 				r.push(`装备有高质量轻武器、${isOceanic ? 'spear men' : 'snipers'}、爆破小队、重型机枪和迫击炮。重型军用${isOceanic ? 'boats' : 'vehicles'}数量众多，还有少数${isOceanic ? 'submarines' : 'artillery pieces'}随分遣队同行。`);
 			} else if (expectedEquip >= 4) {
-				r.push(App.UI.DOM.makeElement("span", `extremely well armed`, ["strong"]));
+				r.push(App.UI.DOM.makeElement("span", `装备极为精良`, ["strong"]));
 				r.push(`配备精良的轻武器，以及装备重型步兵支援武器的专业小队。大量装甲军用 ${isOceanic ? 'boats' : 'vehicles'}、${isOceanic ? 'submarines' : 'artillery pieces'}，甚至还有一些攻击直升机。`);
 			}
 			App.Events.addParagraph(node, r);
 			r = [];
 
-			App.UI.DOM.appendNewElement("h2", node, `Battle plan`);
+			App.UI.DOM.appendNewElement("h2", node, `作战计划`);
 			if (V.SecExp.war.commander === "bodyguard" && V.BodyguardID === 0 || V.SecExp.war.commander === "headGirl" && V.HeadGirlID === 0) {
 				App.UI.DOM.makeElement("span", `找不到所选领袖 ${V.SecExp.war.commander}，请选择其他领袖。`, ["warning"]);
 				V.SecExp.war.commander = "PC";
@@ -186,57 +186,57 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 				option.addValue("Bodyguard", "Bodyguard");
 			}
 			if (V.HeadGirlID !== 0 && V.SecExp.edicts.defense.slavesOfficers === 1) {
-				option.addValue("Head Girl", "HeadGirl");
+				option.addValue("女领班", "HeadGirl");
 			}
 			if (V.SecExp.edicts.defense.militia >= 1) {
-				option.addValue("Citizens' militia officers", "citizen");
+				option.addValue("民兵军官", "citizen");
 			}
 			if (V.mercenaries > 0) {
-				option.addValue("Mercenary officers", "mercenary");
+				option.addValue("雇佣兵军官", "mercenary");
 			}
 			if (V.SF.Toggle && V.SF.Active >= 1 && V.SF.MercCon.CanAttend === -2) {
-				option.addValue("Colonel", "colonel");
+				option.addValue("上校", "colonel");
 			}
 			node.append(options.render());
 
 			options = new App.UI.OptionsGroup();
 			const tacticsDesc = new Map([
-				["Bait and Bleed", `将诱敌调包战术与游击式袭击相结合，旨在慢慢消耗敌人。`],
+				["诱饵与消耗", `将诱敌调包战术与游击式袭击相结合，旨在慢慢消耗敌人。`],
 				[`Guerrilla`, `包括利用地形知识和快速小规模攻击来阻碍并削弱敌人。`],
-				[`Choke Points`, `利用地形知识和坚固的防御工事来阻止敌人前进`],
-				[`Interior Lines`, `涉及利用防守方更短的后勤线和重新部署时间，以持续向敌人施压。`],
-				[`Pincer Maneuver`, `包括让敌人推回中路以便包围其阵型。`],
-				[`Defense In Depth`, `涉及通过交替采取迟滞行动和小规模反击，让敌人占领地形以换取战术优势。`],
+				[`咽喉要道`, `利用地形知识和坚固的防御工事来阻止敌人前进`],
+				[`内线防御`, `涉及利用防守方更短的后勤线和重新部署时间，以持续向敌人施压。`],
+				[`钳形攻势`, `包括让敌人推回中路以便包围其阵型。`],
+				[`纵深防御`, `涉及通过交替采取迟滞行动和小规模反击，让敌人占领地形以换取战术优势。`],
 				[`Blitzkrieg`, `涉及用集中在小范围内的快速装甲部队突破敌军前线。`],
-				[`Human Wave`, `以大量步兵冲击敌人，压倒其阵线。`],
+				[`人海战术`, `以大量步兵冲击敌人，压倒其阵线。`],
 			]);
 
-			App.UI.DOM.appendNewElement("h3", node, `Tactics`);
+			App.UI.DOM.appendNewElement("h3", node, `战术`);
 			const tactics = App.Data.SecExp.TerrainAndTactics.get(V.SecExp.war.terrain);
 			for (const tactic in tactics) {
-				option = options.addOption(tactic, "chosenTactic", V.SecExp.war).addValue("Select", tactic);
+				option = options.addOption(tactic, "chosenTactic", V.SecExp.war).addValue("选择", tactic);
 				const comment = document.createElement("span");
 				if (tactics[tactic].atkMod > 0.1) {
-					App.UI.DOM.appendNewElement("span", comment, "Atk+, ", ["green"]);
+					App.UI.DOM.appendNewElement("span", comment, "攻击力+，", ["green"]);
 				} else if (tactics[tactic].atkMod < 0.1) {
-					App.UI.DOM.appendNewElement("span", comment, "Atk-, ", ["red"]);
+					App.UI.DOM.appendNewElement("span", comment, "攻击力-，", ["red"]);
 				}
 				if (tactics[tactic].defMod > 0.1) {
-					App.UI.DOM.appendNewElement("span", comment, "Def+, ", ["green"]);
+					App.UI.DOM.appendNewElement("span", comment, "防御力+，", ["green"]);
 				} else if (tactics[tactic].defMod < 0.1) {
-					App.UI.DOM.appendNewElement("span", comment, "Def-, ", ["red"]);
+					App.UI.DOM.appendNewElement("span", comment, "防御力-，", ["red"]);
 				}
 				comment.append(tacticsDesc.get(tactic));
 				option.addComment(comment);
 			}
 			node.append(options.render());
 
-			App.UI.DOM.appendNewElement("h3", node, `Troops`);
+			App.UI.DOM.appendNewElement("h3", node, `部队`);
 			if (V.SF.Toggle && V.SF.Active >= 1 && V.SecExp.war.type.includes("Major")) {
-				const capSF = capFirstChar(V.SF.Lower || "the Special Force");
+				const capSF = capFirstChar(V.SF.Lower || "特别部队");
 				options = new App.UI.OptionsGroup();
 				options.addOption(`来袭攻击的规模表明需要部署${capSF}。`, "deploySF", V.SecExp.war)
-					.addValue("Green light", 1).on().addValue("Red light", 0).off()
+					.addValue("绿灯", 1).on().addValue("红灯", 0).off()
 					.addComment(`即使 ${capSF} 未部署，一些升级也能支援你的部队。`);
 				node.append(options.render());
 			}
@@ -245,7 +245,7 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 			if (V.SecExp.battles.lastSelection.length > 0) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Restore saved`,
+						`恢复存档`,
 						() => {
 							V.SecExp.war.deployed = V.SecExp.battles.lastSelection;
 							V.SecExp.war.saveValid = 1;
@@ -256,12 +256,12 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 					)
 				);
 			} else {
-				r.push(`Restore saved`);
+				r.push(`恢复存档`);
 			}
 			if (V.SecExp.war.saveValid !== 1) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Save current`,
+						`保存当前`,
 						() => {
 							V.SecExp.battles.lastSelection = V.SecExp.war.deployed;
 							V.SecExp.war.saveValid = 1;
@@ -272,12 +272,12 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 					)
 				);
 			} else {
-				r.push(`Save current`);
+				r.push(`保存当前`);
 			}
 			if (App.Mods.SecExp.battle.deployedUnits() > 0) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Clear current`,
+						`清除当前`,
 						() => {
 							V.SecExp.war.deployed = [];
 							V.SecExp.war.saveValid = 0;
@@ -286,12 +286,12 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 					)
 				);
 			} else {
-				r.push(`Clear current`);
+				r.push(`清除当前`);
 			}
 			if (V.SecExp.battles.lastSelection.length > 0) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Clear saved`,
+						`清除已保存`,
 						() => {
 							V.SecExp.battles.lastSelection = [];
 							V.SecExp.war.saveValid = 0;
@@ -300,7 +300,7 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 					)
 				);
 			} else {
-				r.push(`Clear saved`);
+				r.push(`清除已保存`);
 			}
 			node.append("Roster: ", App.UI.DOM.generateLinksStrip(linkArray));
 
@@ -333,7 +333,7 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 			const rebelling = [];
 			const defending = [];
 			if (V.arcologyUpgrade.drones === 1) {
-				defending.push(`Your security drones`);
+				defending.push(`你的安保无人机`);
 			}
 			if (V.SF.Toggle && V.SF.Active >= 1) {
 				let SFname = defending.length > 0 ? V.SF.Lower : capFirstChar(V.SF.Lower);
@@ -359,7 +359,7 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 			}
 			App.Events.addParagraph(node, r);
 			r = [];
-			r.push(`生态建筑内空间局促，墙内又有大量至关重要却脆弱的系统，因此战术灵活性十分有限。这将是一场漫长而艰苦的战斗，一条街接一条街，一道路障接一道路障。为了保持建筑的结构完整并保全平民的生命，我们必须限制火力。`);
+			r.push(`生态建筑内空间狭小，墙内布满大量至关重要的脆弱系统，这让战术上的选择极为有限。这将是一场漫长而艰难的战斗，街道接街道，路障接路障。为了确保建筑结构不被破坏，并保全平民的生命，我们必须限制火力。`);
 			App.Events.addParagraph(node, r);
 
 			let text;
@@ -378,11 +378,11 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 
 			const engageRules = new Map([
 				[0, `仅限轻型火器和非致命武器`],
-				[1, `No heavy ordnance`],
-				[2, `Normal engagement rules`],
+				[1, `禁用重型武器`],
+				[2, `常规交战规则`],
 			]);
 			if (V.SecExp.buildings.riotCenter && V.SecExp.buildings.riotCenter.advancedRiotEquip === 1) {
-				engageRules.set(3, `Advanced riot protocol`);
+				engageRules.set(3, `高级骚乱协议`);
 			}
 
 			for (const [value, text] of engageRules) {
@@ -409,14 +409,14 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 			for (const [loc, text] of locations) {
 				const choices = [];
 				choices.push(App.UI.DOM.link(
-					`Garrison the ${text}`,
+					`让 ${text} 驻防`,
 					() => {
 						V.SecExp.war[loc] = 1;
 						App.UI.reload();
 					}
 				));
 				choices.push(App.UI.DOM.link(
-					`Discard the order`,
+					`放弃命令`,
 					() => {
 						delete V.SecExp.war[loc];
 						App.UI.reload();
@@ -429,12 +429,12 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 		node.append(App.Mods.SecExp.unit.replenishAll());
 		if (isBattle) {
 			if (App.Mods.SecExp.battle.deployableUnits() === 0) {
-				App.UI.DOM.appendNewElement("div", node, `Unit roster full.`, ["strong"]);
+				App.UI.DOM.appendNewElement("div", node, `单位名册已满。`, ["strong"]);
 			}
 			if (App.Mods.SecExp.unit.squads().length > 0) {
 				options = new App.UI.OptionsGroup();
-				options.addOption("Unit descriptions are", "unitDescriptions", V.SecExp.settings)
-					.addValueList([["Abbreviated", 1], ["Summarized", 0]]);
+				options.addOption("单位描述为", "unitDescriptions", V.SecExp.settings)
+					.addValueList([["缩写", 1], ["摘要", 0]]);
 				node.append(options.render());
 
 				const tabBar = new App.UI.Tabs.TabBar("SecExpAttackOptions");
@@ -450,7 +450,7 @@ App.Events.conflictOptions = class conflictOptions extends App.Events.BaseEvent 
 		options = new App.UI.OptionsGroup();
 		option = options.addCustomOption(isBattle ? "Send your orders" : "Actions");
 		if (isBattle && App.Mods.SecExp.battle.deployedUnits() > 0 || !isBattle) {
-			option.addButton(isBattle ? `Deploy troops` : `Proceed`, () => {
+			option.addButton(isBattle ? `部署部队` : `Proceed`, () => {
 				V.SecExp.war.result = 4; // Sets to a value outside accepted range (-3, 3) to avoid evaluation problems
 			}, `conflictHandler`);
 		} else if (isBattle && App.Mods.SecExp.battle.deployedUnits() === 0) {

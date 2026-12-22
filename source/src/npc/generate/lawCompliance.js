@@ -692,7 +692,7 @@ App.Desc.lawCompliance = function(slave, market = 0) {
 			limitMult: [0, 5 * V.policies.SMR.height.advancedSMR]
 		});
 		slave.height = Height.forAge(slave.natural.height, slave);
-		let t = [`当${he}在奴隶围栏中时，${he}看到身高曲线较矮的奴隶立即被指定为杂役和Fuckdolls。`];
+		let t = [`当${he}在奴隶围栏中时，${he}看到身高曲线较矮的奴隶立即被指定为杂役和 Fuckdolls。`];
 		if (slave.physicalAge < 16) {
 			t.push(`${He}非常<span class="gold">害怕</span>，如果${he}不继续生长，${he}会立刻被重新分配，而不会多想一下。`);
 			slave.trust -= 5;
@@ -709,7 +709,7 @@ App.Desc.lawCompliance = function(slave, market = 0) {
 			limitMult: [0, 5 * V.policies.SMR.height.advancedSMR]
 		});
 		slave.height = Height.forAge(slave.natural.height, slave);
-		let t = [`当${he}在奴隶围栏中时，${he}看到身高曲线较高的奴隶立即被指定为杂役和Fuckdolls。`];
+		let t = [`当${he}在奴隶围栏中时，${he}看到身高较高的奴隶立即被指定为杂役和Fuckdolls。`];
 		if (slave.physicalAge < 16) {
 			t.push(`${He}是<span class="gold">terrified</span>，生怕${he}一旦经历一次猛长，${he}就会立刻被重新分配，丝毫不加考虑。`);
 			slave.trust -= 5;

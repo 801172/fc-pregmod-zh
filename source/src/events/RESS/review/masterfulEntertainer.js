@@ -124,7 +124,7 @@ App.Events.RESSMasterfulEntertainer = class RESSMasterfulEntertainer extends App
 				}
 				r.push(`belly,`);
 			}
-			r.push(`裂开，以及双乳的两侧。${He}有着${his}精心梳理成的完美发髻，点缀着最新款的珠宝，妆容浓重，使${him}看起来时而贵族优雅。这场milonga的主办方是一位热爱传统探戈的旧世界爱好者，深知社交礼仪，作为最突出的宾客，邀请你表演开场的传统示范探戈。表演非常精彩，整个聚会的人都发出赞叹之声。你放下了${eventSlave.slaveName}`);
+			r.push(`裂开，以及双乳的两侧。${He}有着${his}精心梳理成的完美发髻，点缀着最新款的珠宝，妆容浓重，使${him}看起来时而贵族优雅。这场milonga的主办方是一位热爱传统探戈的旧世界爱好者，深知社交礼仪，邀请你作为最突出的宾客，表演开场的传统示范探戈。表演非常精彩，整个聚会的人都发出赞叹之声。你放下了${eventSlave.slaveName}`);
 			if (eventSlave.belly >= 10000 || eventSlave.weight > 130) {
 				r.push(`'s heavy body`);
 			}

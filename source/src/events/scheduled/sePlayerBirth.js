@@ -67,31 +67,31 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 		for (const baby of birthed) {
 			if (baby.fatherID === SID.GENERIC) {
 				others++;
-				babies.push("some guy");
+				babies.push("某个家伙");
 			} else if (baby.fatherID === SID.PC) {
 				self++;
-				babies.push("your own");
+				babies.push("你自己的");
 			} else if (baby.fatherID === SID.CITIZEN) {
 				citizens++;
-				babies.push("an arcology citizen");
+				babies.push("一个弧形生态建筑公民");
 			} else if (baby.fatherID === SID.FORMERMASTER) {
 				oldMaster++;
-				babies.push("your Master");
+				babies.push("你的主人");
 			} else if (baby.fatherID === SID.ARCOWNER) {
 				arcOwner++;
-				babies.push("another arcology owner");
+				babies.push("另一位弧形生态城所有者");
 			} else if (baby.fatherID === SID.CLIENT) {
 				clients++;
-				babies.push("your client");
+				babies.push("你的客户");
 			} else if (baby.fatherID === SID.ELITE) {
 				elite++;
-				babies.push("the Societal Elite");
+				babies.push("社会精英");
 			} else if (baby.fatherID === SID.LAB) {
 				lab++;
 				babies.push("designer");
 			} else if (baby.fatherID === SID.FUTA) {
 				futaS++;
-				babies.push("a Futanari Sister");
+				babies.push("一个跨性别姐妹");
 			} else if (baby.fatherID === -SID.RAPIST) {
 				rapists++;
 				babies.push("a rapist");
@@ -103,7 +103,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 					actX(babyDaddy, "PCChildrenFathered");
 				} else {
 					others++;
-					babies.push("some guy");
+					babies.push("某个家伙");
 				}
 			}
 		}
@@ -112,13 +112,13 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 		let r = new SpacedTextAccumulator(node);
 
 		if ((elite > 0 || self > 0) && FutureSocieties.isActive('FSRestart')) { /* for simplicity's sake, not going to allow other embryos to be added during an elite pregnancy */
-			r.push(`Since you are heavily pregnant with`);
+			r.push(`由于你身怀六甲，怀着`);
 			if (elite + self >= 2) {
 				r.push(`children`);
 			} else {
 				r.push(`a child`);
 			}
-			r.push(`of the Societal Elite, you are quickly taken to the finest clinic the arcology has to offer. After a quick sedation, you awake to find your belly no longer round with child; 除此之外，还有一张写明你下一位育种伴侣的便条，以及一份通知，称 ${cashFormat(50000)} has been added to your account. The Societal Elite are <span class="green">very pleased</span> at their new addition to the ranks. You just wish you could have seen your`);
+			r.push(`作为社会精英的一员，你很快被带到了这座弧形建筑中最好的诊所。在短暂的镇静后，你醒来时发现自己的肚子不再隆起，里面的孩子已经不见了；除此之外，还有一张写明你下一位育种伴侣的便条，以及一份通知，称 ${cashFormat(50000)} 已经添加到你的账户中。社会精英们对新加入的成员感到 <span class="green">非常高兴</span>。你只是希望你能看到你的`);
 			if (curBabies === 1) {
 				r.push(`little`);
 				if (gender === "XX") {
@@ -126,48 +126,48 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 				} else {
 					r.push(`boy`);
 				}
-				r.push(`before they took`);
+				r.push(`在他们带走之前`);
 				if (gender === "XX") {
 					r.push(`her`);
 				} else {
 					r.push(`him`);
 				}
 			} else {
-				r.push(`babies before they took them`);
+				r.push(`婴儿，在他们把孩子们带走之前`);
 			}
-			r.push(`away to be raised into`);
+			r.push(`带离去接受培养成为`);
 			if (curBabies > 1) {
-				r.push(`proper members`);
+				r.push(`正式成员`);
 			} else {
-				r.push(`a proper member`);
+				r.push(`一名正式成员`);
 			}
-			r.push(`of the future world.`);
+			r.push(`未来世界的一部分。`);
 			V.PC.counter.birthElite += elite;
 			if (V.PC.ovaryAge >= 47 && V.playerAging === 2) {
-				r.push(`你年纪太大了，不适合再要孩子; you feel like`);
+				r.push(`你年纪太大了，不适合再要孩子；你感觉`);
 				if (curBabies > 1) {
 					r.push(`they`);
 				} else {
 					r.push(`this`);
 				}
-				r.push(`may be your last.`);
+				r.push(`可能是你最后的机会。`);
 				V.PC.preg = -2;
 			}
 			r.toParagraph();
 		} else {
-			r.push(`当你坐在桌前规划一天的事务时, <span class="lime">your water breaks,</span> thoroughly soaking your crotch and the slave servicing it. You`);
+			r.push(`当你坐在桌前规划一天的事务时，<span class="lime">你的羊水破了，</span>彻底浸湿了你的下身和为你服务的奴隶。你`);
 			if (V.PC.belly >= 60000) {
-				r.push(`struggle to`);
+				r.push(`努力`);
 			}
 			r.push(`费力地撑起疲惫的身体，并通知 ${V.assistant.name} 该是时候了，于是开始前往`);
 			if (V.masterSuite !== 0 && V.masterSuiteUpgradePregnancy === 1) {
-				r.push(`${V.masterSuiteName}, since you had it redesigned to accommodate pregnant slaves. You should be able to give birth in both luxury and privacy there.`);
+				r.push(`${V.masterSuiteName}，因为你已经把它重新设计，以便容纳怀孕的奴隶。你应该能在那里既奢华又私密地分娩。`);
 			} else if (V.clinic !== 0) {
-				r.push(`${V.clinicName}; everything you'需要分娩的地方可以在那里找到。虽然你不'不知道你在那里能得到多少隐私。`);
+				r.push(`${V.clinicName}；你所需要的一切分娩设施都可以在那里找到。虽然你不知道在那里能得到多少隐私。`);
 			} else if (V.masterSuite !== 0) {
-				r.push(`${V.masterSuiteName}, since you'd like to be as comfortable as possible for the upcoming birth. You should be able to give birth in relative privacy there.`);
+				r.push(`${V.masterSuiteName}，因为你希望在即将到来的分娩中尽可能舒适。你应该能在那里相对私密地分娩。`);
 			} else {
-				r.push(`your bed, since you'd like to be as comfortable as possible for the upcoming birth. You should be able to give birth in complete privacy there.`);
+				r.push(`你的床，因为你希望在即将到来的分娩中尽可能舒适。你应该能在那里完全私密地分娩。`);
 			}
 			r.toParagraph();
 			const {
@@ -178,7 +178,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 				if (S.Concubine) {
 					concubinePresent = 1;
 				}
-				r.push(`After what feels like a`);
+				r.push(`在感觉像是经历了`);
 				if (V.showInches === 2) {
 					r.push(`mile`);
 				} else {
@@ -187,50 +187,50 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 				r.push(`终于，你摇摇晃晃地步入了目的地，发现`);
 				if (S.Nurse) {
 					const {he} = getPronouns(S.Nurse);
-					r.push(`<span class="pink">${S.Nurse.slaveName}</span> waiting for you with everything ${he} 需要一位能干的助产士来为你接生。`);
+					r.push(`<span class="pink">${S.Nurse.slaveName}</span> 正在等待着你，${he} 需要一位能干的助产士来为你接生。`);
 					if (concubinePresent === 1) {
 						r.push(`<span class="pink">${S.Concubine.slaveName}</span>`);
 						if (hasAnyArms(S.Concubine)) {
-							r.push(`wraps ${his2} ${hasBothArms(S.Concubine) ? "arms" : "arm"} around`);
+							r.push(`将 ${his2} ${hasBothArms(S.Concubine) ? "arms" : "arm"} 包裹起来`);
 						} else {
-							r.push(`leans into`);
+							r.push(`靠向`);
 						}
-						r.push(`you from behind, letting you know ${he2}'会在你分娩时陪在你身边安慰你。`);
+						r.push(`从你背后靠近你，让你知道 ${he2}'会在你分娩时陪在你身边安慰你。`);
 					}
 				} else if (V.BodyguardID !== 0) {
 					const {he, his} = getPronouns(S.Bodyguard);
-					r.push(`<span class="pink">${S.Bodyguard.slaveName}</span> waiting for you. Ever since ${he} realized ${he} was protecting for`);
+					r.push(`<span class="pink">${S.Bodyguard.slaveName}</span>正在等你。自从${he}意识到${he}一直在保护`);
 					if (V.PC.pregType > 1) {
 						r.push(`many,`);
 					} else {
 						r.push(`two,`);
 					}
-					r.push(`${he} made sure to hone ${his} 助产士的本领，以确保 ${he} could protect you and your unborn ${onlyPlural(V.PC.pregType, 'child', 'children')} from any dangers.`);
+					r.push(`${he} 确保 ${his} 助产士的本领已经磨练得炉火纯青，以确保 ${he} 能够保护你和你尚未出生的 ${onlyPlural(V.PC.pregType, 'child', 'children')} 免受任何危险。`);
 					if (concubinePresent === 1) {
 						r.push(`<span class="pink">${S.Concubine.slaveName}</span>`);
 						if (hasAnyArms(S.Concubine)) {
-							r.push(`wraps ${his2} ${hasBothArms(S.Concubine) ? "arms" : "arm"} around`);
+							r.push(`将 ${his2} ${hasBothArms(S.Concubine) ? "arms" : "arm"} 包裹起来`);
 						} else {
-							r.push(`leans into`);
+							r.push(`靠向`);
 						}
-						r.push(`you from behind, letting you know ${he2}'会在你分娩时陪在你身边安慰你。`);
+						r.push(`从你背后靠近你，让你知道 ${he2}'会在你分娩时陪在你身边安慰你。`);
 					}
 				} else if (V.HeadGirlID !== 0) {
 					const {He, he} = getPronouns(S.HeadGirl);
-					r.push(`<span class="pink">${S.HeadGirl.slaveName}</span> is waiting for you. ${He} promises to do everything ${he} can to help you.`);
+					r.push(`<span class="pink">${S.HeadGirl.slaveName}</span>正在等你。${He}承诺会尽${he}所能来帮助你。`);
 					if (concubinePresent === 1) {
 						r.push(`<span class="pink">${S.Concubine.slaveName}</span>`);
 						if (hasAnyArms(S.Concubine)) {
-							r.push(`wraps ${his2} ${hasBothArms(S.Concubine) ? "arms" : "arm"} around`);
+							r.push(`将 ${his2} ${hasBothArms(S.Concubine) ? "arms" : "arm"} 包裹起来`);
 						} else {
-							r.push(`leans into`);
+							r.push(`靠向`);
 						}
-						r.push(`you from behind, letting you know ${he2}'会在你分娩时陪在你身边安慰你。`);
+						r.push(`从你背后靠近你，让你知道 ${he2}'会在你分娩时陪在你身边安慰你。`);
 					}
 				} else if (concubinePresent === 1) {
-					r.push(`<span class="pink">${S.Concubine.slaveName}</span> is waiting for you. ${He2} believes, if anything, that ${he2} 至少能在你分娩时安慰你。`);
+					r.push(`<span class="pink">${S.Concubine.slaveName}</span> 正在等待着你。${He2} 相信，如果有什么的话，${he2} 至少能在你分娩时安慰你。`);
 				} else {
-					r.push(`it quite empty. At least ${V.assistant.name} 知道你在哪里，以便出了任何差错。`);
+					r.push(`它看起来相当空旷。至少 ${V.assistant.name} 知道你在哪里，以便出了任何差错。`);
 				}
 			} else {
 				if (S.Concubine) {
@@ -240,47 +240,47 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						concubinePresent = 1;
 					}
 				}
-				r.push(`You barely make it half-way down the hall before you feel the first of your many children drop into position at the entrance to your birth canal. You try to keep going, but as it forces its way through your pelvis, spreading it wider, you're forced to the ground. Fortunately the penthouse is littered with supply rooms and closets, so you drag your laboring body into the nearest one instead. Fortunately, ${V.assistant.name} discretely directs`);
+				r.push(`你勉强走到走廊一半，就感觉到众多孩子中的第一个落到了产道口的位置。你试图继续往前走，但当它硬挤过你的骨盆、将其撑得更宽时，你被迫倒在了地上。幸运的是，顶层公寓里到处都是储藏室和壁橱，于是你拖着正在分娩的身体钻进了最近的一间。幸运的是，${V.assistant.name}悄悄地把`);
 				if (S.Nurse) {
 					const {he, him} = getPronouns(S.Nurse);
-					r.push(`<span class="pink">${S.Nurse.slaveName}</span> to you with everything ${he}'ll need to deliver your ${(V.PC.pregType > 1) ? "children" : "child"}.`);
+					r.push(`<span class="pink">${S.Nurse.slaveName}</span>交给你，随附${he}交付你的${(V.PC.pregType > 1) ? "children" : "child"}所需的一切。`);
 					if (concubinePresent === 1) {
-						r.push(`<span class="pink">${S.Concubine.slaveName}</span> bursts in after ${him} and circles around behind you before`);
+						r.push(`<span class="pink">${S.Concubine.slaveName}</span>跟在${him}后面冲了进来，绕到你身后，然后`);
 						if (hasAnyArms(S.Concubine)) {
-							r.push(`wrapping ${his2} ${hasAnyArms(S.Concubine) ? "arms" : "arm"} around`);
+							r.push(`将 ${his2} ${hasAnyArms(S.Concubine) ? "arms" : "arm"} 包裹起来`);
 						} else {
-							r.push(`nuzzling against`);
+							r.push(`蹭着`);
 						}
-						r.push(`your contraction wracked middle. ${He2}'会在你分娩时陪在你身边安慰你。`);
+						r.push(`你的子宫收缩剧烈。${He2} 会在你分娩时陪在你身边安慰你。`);
 					}
 				} else if (V.BodyguardID !== 0) {
 					const {He, he, his, him} = getPronouns(S.Bodyguard);
-					r.push(`<span class="pink">${S.Bodyguard.slaveName}</span> to your location. Ever since ${he} realized ${he} 不仅在保护你，也在保护你孕育的生命, ${he} made sure to hone ${his} 助产士的本领，以确保 ${he} could protect you and your unborn ${(V.PC.pregType > 1) ? "children" : "child"} from any dangers. ${He} 为在你需要时没能陪在身边而连连道歉 ${him} most; ${he} 想确保一切都已为你的到来准备妥当。`);
+					r.push(`<span class="pink">${S.Bodyguard.slaveName}</span> 到你的位置。自 ${he} 发现 ${he} 不仅在保护你，也在保护你孕育的生命，${he} 就确保自己不断磨练 ${his} 助产士的本领，以确保 ${he} 能够保护你和你尚未出生的 ${(V.PC.pregType > 1) ? "children" : "child"} 免受任何危险。${He} 为在你需要时没能陪在身边而连连道歉 ${him} 最多；${he} 想确保一切都已为你的到来准备妥当。`);
 					if (concubinePresent === 1) {
-						r.push(`<span class="pink">${S.Concubine.slaveName}</span> bursts in after ${him} and circles around behind you before`);
+						r.push(`<span class="pink">${S.Concubine.slaveName}</span>跟在${him}后面冲了进来，绕到你身后，然后`);
 						if (hasAnyArms(S.Concubine)) {
-							r.push(`wrapping ${his2} ${hasAnyArms(S.Concubine) ? "arms" : "arm"} around`);
+							r.push(`将 ${his2} ${hasAnyArms(S.Concubine) ? "arms" : "arm"} 包裹起来`);
 						} else {
-							r.push(`nuzzling against`);
+							r.push(`蹭着`);
 						}
-						r.push(`your contraction wracked middle. ${He2}'会在你分娩时陪在你身边安慰你。`);
+						r.push(`你的子宫收缩剧烈。${He2} 会在你分娩时陪在你身边安慰你。`);
 					}
 				} else if (V.HeadGirlID !== 0) {
 					const {He, he, him} = getPronouns(S.HeadGirl);
-					r.push(`<span class="pink">${S.HeadGirl.slaveName}</span> 到你的位置。 ${He} promises to do everything ${he} can to help you.`);
+					r.push(`<span class="pink">${S.HeadGirl.slaveName}</span> 到你的位置。${He} 承诺会尽 ${he} 所能帮助你。`);
 					if (concubinePresent === 1) {
-						r.push(`<span class="pink">${S.Concubine.slaveName}</span> bursts in after ${him} and circles around behind you before`);
+						r.push(`<span class="pink">${S.Concubine.slaveName}</span>跟在${him}后面冲了进来，绕到你身后，然后`);
 						if (hasAnyArms(S.Concubine)) {
-							r.push(`wrapping ${his2} ${hasAnyArms(S.Concubine) ? "arms" : "arm"} around`);
+							r.push(`将 ${his2} ${hasAnyArms(S.Concubine) ? "arms" : "arm"} 包裹起来`);
 						} else {
-							r.push(`nuzzling against`);
+							r.push(`蹭着`);
 						}
-						r.push(`your contraction wracked middle. ${He2}'会在你分娩时陪在你身边安慰你。`);
+						r.push(`你的子宫收缩剧烈。${He2} 会在你分娩时陪在你身边安慰你。`);
 					}
 				} else if (concubinePresent === 1) {
 					r.push(`<span class="pink">${S.Concubine.slaveName}</span> 到你的位置。 ${He2} believes, if anything, that ${he2} 至少能在你分娩时安慰你。`);
 				} else {
-					r.push(`a camera on the room you crawled into. At least ${V.assistant.name} 知道你在哪里，以便出了任何差错。`);
+					r.push(`你爬进的房间里有一台摄像机。至少 ${V.assistant.name} 知道你在哪里，以便出了任何差错。`);
 				}
 			}
 			r.toParagraph();
@@ -288,9 +288,9 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 			if (concubinePresent === 1) {
 				r.push(`${S.Concubine.slaveName} 在你身旁安顿下来，一只手安抚着你因宫缩而痛苦不堪的腹部，另一只手`);
 				if (V.PC.dick !== 0) {
-					r.push(`stroking your hardening dick.`);
+					r.push(`抚摸着你逐渐变硬的阴茎。`);
 				} else {
-					r.push(`teasing your stiffening clit.`);
+					r.push(`挑逗着你逐渐变硬的阴蒂。`);
 				}
 			}
 			if (badBirth > random(1, 100)) { /* shits going wrong */
@@ -298,31 +298,31 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 					const {he, his} = getPronouns(S.Nurse);
 					r.push(`你不停地用力，可孩子就是不出来。`);
 					if (concubinePresent === 1) {
-						r.push(`${S.Concubine.slaveName} shifts to massaging your gravid middle${canTalk(S.Concubine) ? ", 一边在你耳边低声说着鼓励的话" : ""} until ${S.Nurse.slaveName} shoos ${him2} away so ${he} 可以接手，把这个孩子从你身体里接出来。`);
+						r.push(`${S.Concubine.slaveName}开始按摩你怀孕的腹部${canTalk(S.Concubine) ? ", 一边在你耳边低声说着鼓励的话" : ""}直到 ${S.Nurse.slaveName}赶走了 ${him2}，这样 ${he} 可以接手，把这个孩子从你身体里接出来。`);
 					}
-					r.push(`${S.Nurse.slaveName} 对此早有准备，调整了你的姿势和节奏，不久便抱着你的 <span class="lime">new baby`);
+					r.push(`${S.Nurse.slaveName}对此早有准备，调整了你的姿势和节奏，不久便抱着你的 <span class="lime">new baby`);
 					if (gender === "XX") {
 						r.push(`girl`);
 					} else {
 						r.push(`boy`);
 					}
-					r.push(`</span> in ${his} arms.`);
+					r.push(`</span> 在 ${his}的臂弯里。`);
 					if (V.PC.pregType >= 8) {
-						r.push(`But you're far from done; 你紧绷隆起的腹部里还怀着另一个 ${num(V.PC.pregType - 1)} infants. You moan as the next child begins its descent; you'这会持续一阵子。如果${S.Nurse.slaveName}不'不在这里，你和你的孩子们恐怕早已丧命。`);
+						r.push(`但你远未结束；你紧绷隆起的腹部里还怀着另一个 ${num(V.PC.pregType - 1)} 婴儿。当下一个孩子开始向下移动时，你呻吟着；这会持续一阵子。如果 ${S.Nurse.slaveName} 不在这里，你和你的孩子们恐怕早已丧命。`);
 					} else if (V.PC.pregType >= 4) {
-						r.push(`But you aren'远未结束；你紧绷如穹顶的腹部里还住着另外${num(V.PC.pregType - 1)}个婴儿。当下一个孩子开始向下移动时，你呻吟着；你'll be at this for a while. If ${S.Nurse.slaveName} 不在这里，你和你的孩子们恐怕早已丧命。`);
+						r.push(`但你远未结束；你紧绷如穹顶的腹部里还住着另外 ${num(V.PC.pregType - 1)} 个婴儿。当下一个孩子开始向下移动时，你呻吟着；你'll be at this for a while. 如果 ${S.Nurse.slaveName} 不在这里，你和你的孩子们恐怕早已丧命。`);
 					} else if (V.PC.pregType === 3) {
-						r.push(`But you aren't done; your swollen belly still houses another pair of infants. You moan as the next child begins its descent; if ${S.Nurse.slaveName} 不在这里，你和你的孩子们恐怕早已丧命。`);
+						r.push(`但你还没结束；你肿胀的腹部里还住着另一对婴儿。当下一个孩子开始向下移动时，你呻吟着；如果 ${S.Nurse.slaveName} 不在这里，你和你的孩子们恐怕早已丧命。`);
 					} else if (V.PC.pregType === 2) {
-						r.push(`But you aren't done; your rounded belly still houses another infant. You moan as they begin their decent; if ${S.Nurse.slaveName} 不在这里，你和你的孩子们恐怕早已丧命。`);
+						r.push(`但你还没结束；你圆润的腹部里还住着另一个婴儿。当他们开始向下移动时，你呻吟着；如果 ${S.Nurse.slaveName} 不在这里，你和你的孩子们恐怕早已丧命。`);
 					}
 				} else if (V.BodyguardID !== 0) {
 					const {he, his} = getPronouns(S.Bodyguard);
 					r.push(`你不停地用力，可孩子就是不出来。`);
 					if (concubinePresent === 1) {
-						r.push(`${S.Concubine.slaveName} shifts to massaging your gravid middle${canTalk(S.Concubine) ? ", 一边在你耳边低声说着鼓励的话" : ""}. ${He2} begins to worry as ${his2} lover weakens in front of ${him2}. ${S.Bodyguard.slaveName} quickly pulls ${him2} 从你身边退开，担心着最坏的情况。`);
+						r.push(`${S.Concubine.slaveName} shifts to massaging your gravid middle${canTalk(S.Concubine) ? ", 一边在你耳边低声说着鼓励的话" : ""}. ${He2} 开始担心 ${his2} 的恋人虚弱地出现在 ${him2}. ${S.Bodyguard.slaveName} 快速拉住 ${him2} 从你身边退开，担心着最坏的情况。`);
 					}
-					r.push(`${S.Bodyguard.slaveName} 读到过这种可能性，想尽一切办法 ${he} can to coax your child out. As time passes, ${he} notices your consciousness begin to fade as exhaustion kicks in. Fearing for your lives, and desperate to save you, ${he} draws ${his} 将剑从鞘中拔出，双手因方才的一切而颤抖 ${he} is about to do. Carefully, ${he} 切开你的下腹部，让你的宝宝-`);
+					r.push(`${S.Bodyguard.slaveName} 读到过这种可能性，想尽一切办法 ${he} 能够哄你的孩子出来。随着时间的推移， ${he} 注意到你的意识开始因疲惫而消退。担心你们的安危，并迫切想要救你， ${he} draws ${his} 将剑从鞘中拔出，双手因方才的一切而颤抖 ${he} 正准备采取行动。小心地， ${he} 切开你的下腹部，让你的宝宝-`);
 					if (V.PC.pregType < 3) {
 						r.push(`filled`);
 					} else if (V.PC.pregType < 5) {
@@ -332,10 +332,10 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 					} else {
 						r.push(`bursting`);
 					}
-					r.push(`womb to pop out through the incision. Doing ${his} best, ${he} cuts open your uterus, pulls your ${onlyPlural(V.PC.pregType, 'child', 'children')}`);
+					r.push(`子宫从切口处脱出。${his}竭尽全力，${he}切开你的子宫，把你的${onlyPlural(V.PC.pregType, 'child', 'children')}拉出来`);
 					r.push(`从你身上，并切断脐带${(V.PC.pregType > 1) ? "s all at once" : ""}.`);
 					r.toParagraph();
-					r.push(`一段时间后，你在偏僻的手术室里醒来，腹部极度酸痛; you quickly realize you're no longer round with child. As you try to rise, ${S.Bodyguard.slaveName} stops you; ${he} hefts you into a bridal carry and takes you to a recovery room, before gently placing you into a warm bed, tucking you in, and hurrying out of the room. Before you can call out, ${he} returns carrying`);
+					r.push(`一段时间后，你在偏僻的手术室里醒来，腹部极度酸痛; you quickly realize you're no longer round with child. As you try to rise, ${S.Bodyguard.slaveName} stops you; ${he} 将你抱起，带你去恢复室，然后轻轻地将你放在温暖的床上，为你掖好被角，匆匆离开了房间。在你还没来得及呼喊之前， ${he}返回时携带`);
 					if (curBabies === 1) {
 						r.push(`<span class="lime">your baby`);
 						if (gender === "XX") {
@@ -345,11 +345,11 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						}
 						r.push(`</span>`);
 					} else if (curBabies < 6) {
-						r.push(`<span class="lime">your newborn ${pregNumberName(curBabies, 2)}</span>`);
+						r.push(`<span class="lime">你的新生儿${pregNumberName(curBabies, 2)}</span>`);
 					} else {
-						r.push(`a big bassinet containing <span class="lime">your newborn ${pregNumberName(curBabies, 2)}</span>`);
+						r.push(`一个放着<span class="lime">你的新生儿${pregNumberName(curBabies, 2)}</span>的大摇篮`);
 					}
-					r.push(`in ${his} arms.`);
+					r.push(`在 ${his} 的臂弯中。`);
 					wounded = 1;
 				} else if (V.HeadGirlID !== 0) {
 					const {he, his, him} = getPronouns(S.HeadGirl);
@@ -361,32 +361,32 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						} else {
 							r.push(`upright`);
 						}
-						r.push(`and orders ${him2} to help ${him} carry you to the remote`);
+						r.push(`并命令${him2}帮${him}把你抬到偏远的地方`);
 						if (!canWalk(S.Concubine)) {
-							r.push(`surgery; in ${his} rush, ${he} completely forgot`);
+							r.push(`surgery; in ${his}冲向，${he}完全忘记了`);
 							if (tooBigBreasts(S.Concubine)) {
-								r.push(`${S.Concubine.slaveName}'s breasts have ${him2} pinned to the bed`);
+								r.push(`${S.Concubine.slaveName}的乳房将${him2}压在床上`);
 							} else if (tooBigBelly(S.Concubine)) {
-								r.push(`${S.Concubine.slaveName}'s pregnancy renders ${him2} immobile`);
+								r.push(`${S.Concubine.slaveName} 的怀孕使 ${him2} 无法动弹`);
 							} else if (tooBigDick(S.Concubine)) {
 								r.push(`${S.Concubine.slaveName} 那玩意儿那么大，根本走不了路`);
 							} else if (tooBigButt(S.Concubine)) {
-								r.push(`${S.Concubine.slaveName}'s butt pins ${him2} to the bed`);
+								r.push(`${S.Concubine.slaveName}的屁股把${him2}按在了床上`);
 							} else if (tooBigBalls(S.Concubine)) {
 								r.push(`${S.Concubine.slaveName}'的睾丸像巨大的锚一样`);
 							} else if (tooFatSlave(S.Concubine)) {
-								r.push(`${S.Concubine.slaveName} is so fat, the bed is ${his2} home now`);
+								r.push(`${S.Concubine.slaveName}太胖了，床现在成了${his2}的家`);
 							} else {
-								r.push(`${S.Concubine.slaveName} can't walk.`);
+								r.push(`${S.Concubine.slaveName}无法行走。`);
 							}
 						} else {
 							r.push(`surgery.`);
 						}
 					} else {
-						r.push(`${S.HeadGirl.slaveName} 注意到你的痛苦，把你抱到偏僻的手术室${(V.PC.pregType >= 8) ? "，鉴于你处于极度妊娠状态，这是一项艰巨的任务" : ""}.`);
+						r.push(`${S.HeadGirl.slaveName} 注意到你的痛苦，把你抱到偏僻的手术室${(V.PC.pregType >= 8) ? ", a daunting task given your extreme gravidity" : ""}.`);
 					}
 					r.toParagraph();
-					r.push(`一段时间后，你在恢复室里醒来${(concubinePresent > 0) ? `, ${S.Concubine.slaveName} beside you` : ""}, your stomach extremely sore; a quick glance at the prominent scar tells you everything you need to know. Seeing you're awake, ${S.HeadGirl.slaveName} catches your attention. In ${his} arms`);
+					r.push(`一段时间后，你在恢复室里醒来${(concubinePresent > 0) ? `, ${S.Concubine.slaveName} beside you` : ""}, your stomach extremely sore; a quick glance at the prominent scar tells you everything you need to know. Seeing you're awake, ${S.HeadGirl.slaveName}引起了你的注意。在 ${his}手臂`);
 					if (curBabies === 1) {
 						r.push(`is <span class="lime">your baby`);
 						if (gender === "XX") {
@@ -395,22 +395,22 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							r.push(`boy,</span>`);
 						}
 						if (S.HeadGirl.lactation > 0) {
-							r.push(`happily nursing from ${his} breast,`);
+							r.push(`开心地从${his}的乳房吸奶，`);
 						}
 					} else {
-						r.push(`are <span class="lime">your newborn ${pregNumberName(curBabies, 2)},</span>`);
+						r.push(`are <span class="lime">你的新生儿 ${pregNumberName(curBabies, 2)},</span>`);
 						if (S.HeadGirl.lactation > 0) {
-							r.push(`happily nursing from ${his} breasts,`);
+							r.push(`开心地从${his}的乳房吸奶，`);
 						}
 					}
-					r.push(`alive and well.`);
+					r.push(`活着，而且很好。`);
 					wounded = 1;
 				} else if (concubinePresent === 1) {
 					r.push(`你不停地用力，可孩子就是不出来。`);
 					if (canWalk(S.Concubine)) {
-						r.push(`In a panic, ${S.Concubine.slaveName} 把你带到偏远的手术室。`);
+						r.push(`惊慌失措地， ${S.Concubine.slaveName} 把你带到偏远的手术室。`);
 					} else {
-						r.push(`你昏迷前记得的最后一件事是 ${S.Concubine.slaveName}'s look of panic.`);
+						r.push(`你昏迷前记得的最后一件事是 ${S.Concubine.slaveName}'s惊恐的表情。`);
 					}
 					r.toParagraph();
 					r.push(`过了一段时间，你在恢复室里醒来，腹部极度酸痛; a quick glance at the prominent scar tells you everything you need to know. A content sigh comes from beside you; ${S.Concubine.slaveName} 依偎在你身旁，一同打着盹`);
@@ -428,48 +428,48 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 					} else {
 						r.push(`<span class="lime">your newborn ${pregNumberName(curBabies, 2)}</span> in ${his2} arms.`);
 						if (S.Concubine.lactation > 0) {
-							r.push(`Your children have managed to free ${S.Concubine.slaveName}'的乳房，正急切地吮吸着它们那溢着奶水的乳头。`);
+							r.push(`你的孩子们设法解开了${S.Concubine.slaveName}的乳房，正急切地吮吸着它们那溢着奶水的乳头。`);
 						}
 					}
 					if (!canWalk(S.Concubine)) {
 						if (tooBigBreasts(S.Concubine)) {
-							r.push(`You don't know how ${he2} managed to get you here when ${his2} breasts prevent ${him2} from walking${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}, 但你温柔地抚摸了那对乳房以示感谢。`);
+							r.push(`你不知道${he2}是如何在${his2}的乳房阻止${him2}行走${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}的情况下把你带到这里来的，但你温柔地抚摸了那对乳房以示感谢。`);
 						} else if (tooBigBelly(S.Concubine)) {
-							r.push(`You don't know how ${he2} managed to get you here when ${he2}'身孕如此沉重，${he2}能't walk${(V.PC.pregType >= 8) ? "，尤其是考虑到你的孕期如此沉重" : ""}, 但你温柔地抚摸了那挺紧的乳峰以示感谢。`);
+							r.push(`你不知道${he2}是如何在${he2}身孕如此沉重，${he2}不能行走${(V.PC.pregType >= 8) ? "，尤其是考虑到你的孕期如此沉重" : ""}的情况下把你带到这里来的，但你温柔地抚摸了那挺紧的乳峰以示感谢。`);
 						} else if (tooBigDick(S.Concubine)) {
-							r.push(`You don't know how ${he2} managed to get you here when ${his2} dick prevents ${him2} from walking${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}, 但你温柔地抚摸了那根肉棒以示感谢。`);
+							r.push(`你不知道${he2}是如何在${his2}的阴茎阻止${him2}行走${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}的情况下把你带到这里来的，但你温柔地抚摸了那根肉棒以示感谢。`);
 						} else if (tooBigButt(S.Concubine)) {
-							r.push(`You don't know how ${he2} managed to get you here when ${his2} ass prevent ${him2} from walking${(V.PC.pregType >= 8) ? "，尤其是考虑到你的孕期如此沉重" : ""}, 但你温柔地抚摸了那晃动的巨乳以示感谢。`);
+							r.push(`你不知道${he2}是如何在${his2}的屁股阻止${him2}行走${(V.PC.pregType >= 8) ? "，尤其是考虑到你的孕期如此沉重" : ""}的情况下把你带到这里来的，但你温柔地抚摸了那晃动的巨乳以示感谢。`);
 						} else if (tooBigBalls(S.Concubine)) {
-							r.push(`You don't know how ${he2} managed to get you here when ${his2} balls prevent ${him2} from walking${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}, 但你温柔地抚摸了那对乳房以示感谢。 ${He2} 以一个颤抖和一大片湿痕作为回报，湿痕蔓延在 ${his2} crotch.`);
+							r.push(`你不知道${he2}是如何在${his2}的睾丸阻止${him2}行走${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}的情况下把你带到这里来的，但你温柔地抚摸了那对乳房以示感谢。${He2}以一个颤抖和一大片湿痕作为回报，湿痕蔓延在${his2}的裆部。`);
 						} else if (tooFatSlave(S.Concubine)) {
-							r.push(`You don't know how ${he2} managed to get you here when ${he2}'s so fat ${he2} can't walk${(V.PC.pregType >= 8) ? "，尤其是考虑到你的孕期如此沉重" : ""}, but you give ${his2} 柔软的躯体，作为感谢，轻轻爱抚。`);
+							r.push(`你不知道${he2}是如何在${he2}如此肥胖导致${he2}无法行走${(V.PC.pregType >= 8) ? "，尤其是考虑到你的孕期如此沉重" : ""}的情况下把你带到这里来的，但你给了${his2}柔软的躯体，作为感谢，轻轻爱抚。`);
 						} else if (!hasAnyLegs(S.Concubine)) {
-							r.push(`You don't know how ${he2} managed to get you here when ${he2} has no legs to walk on${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}, but you give ${his2} 残肢，作为感谢，轻轻爱抚。`);
+							r.push(`你不知道${he2}是如何在${he2}没有腿可以行走${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}的情况下把你带到这里来的，但你给了${his2}残肢，作为感谢，轻轻爱抚。`);
 						} else {
-							r.push(`You don't know how ${he2} managed to get you here, since ${he2} can'无法走${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}，但你're thankful either way.`);
+							r.push(`你不知道${he2}是如何把你带到这里来的，因为${he2}无法走${(V.PC.pregType >= 8) ? ", 尤其是考虑到你怀孕时身子那么沉" : ""}，但无论如何你都心怀感激。`);
 						}
 					}
 					wounded = 1;
 				} else {
-					r.push(`你不停地用力，可孩子就是不出来。 <span class="red">Something is wrong,</span> but you keep persisting.`);
+					r.push(`你不停地用力，可孩子就是不出来。<span class="red">Something is wrong,</span> 但你仍然坚持着。`);
 					playerDead = true;
-					V.temp.gameover = "birth complications";
-					V.nextButton = "Have to keep trying!";
+					V.temp.gameover = "分娩并发症";
+					V.nextButton = "必须继续尝试！";
 					V.nextLink = "Gameover";
 					App.Utils.scheduleSidebarRefresh();
 				}
 			} else {
 				if (S.Nurse) {
-					r.push(`Under ${S.Nurse.slaveName}'s的指导，分娩对你来说轻而易举。`);
+					r.push(`在${S.Nurse.slaveName}的指导下，分娩对你来说轻而易举。`);
 					if (V.PC.pregType === 1) {
 						if (concubinePresent === 1) {
-							r.push(`Or it would have been, had ${S.Concubine.slaveName} 没有在孩子降临人世的那一刻将你推向剧烈的高潮。`);
+							r.push(`或者，如果${S.Concubine.slaveName}没有在孩子降临人世的那一刻将你推向剧烈的高潮，事情本该如此。`);
 							if (V.PC.balls >= 9) {
-								r.push(`An orgasm that resulted in ${S.Concubine.slaveName}, ${S.Nurse.slaveName}, 以及你的新生儿被精液喷洒。`);
+								r.push(`一次高潮导致了${S.Concubine.slaveName}，${S.Nurse.slaveName}，以及你的新生儿被精液喷洒。`);
 							}
 						}
-						r.push(`${S.Nurse.slaveName} 剪断脐带，把你的孩子裹好，递给你 <span class="lime">your new baby`);
+						r.push(`${S.Nurse.slaveName}剪断脐带，把你孩子裹好，递给你 <span class="lime">你的新宝宝`);
 						if (gender === "XX") {
 							r.push(`女孩。</span>`);
 						} else {
@@ -477,13 +477,13 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						}
 					} else {
 						if (concubinePresent === 1) {
-							r.push(`Or it would have been, had ${S.Concubine.slaveName} 没有在你第一个孩子降生之际把你推向强烈的高潮。`);
+							r.push(`或者本来会是这样，如果 ${S.Concubine.slaveName} 没有在你第一个孩子降生之际把你推向强烈的高潮。`);
 							if (V.PC.balls >= 9) {
-								r.push(`An orgasm that resulted in ${S.Concubine.slaveName},${S.Nurse.slaveName}, 以及你的新生儿被精液喷洒。`);
+								r.push(`一次高潮导致了${S.Concubine.slaveName}，${S.Nurse.slaveName}，以及你的新生儿被精液喷洒。`);
 							}
-							r.push(`But it isn't over: 你还没来得及从高潮中缓过来，下一个婴儿就滑进了你的产道`);
+							r.push(`但事情还没结束：你还没从高潮中缓过神来，下一个婴儿就滑进了你的产道`);
 							if (V.PC.pregType >= 3) {
-								r.push(`canal, followed closely by the`);
+								r.push(`运河，后面紧跟着的是`);
 								if (V.PC.pregType === 3) {
 									r.push(`last,`);
 								} else {
@@ -492,11 +492,11 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							} else {
 								r.push(`canal`);
 							}
-							r.push(`and immediately pushes you back over the edge. In minutes, after ${num(curBabies)} children and ${num(curBabies)} 一阵阵强烈的高潮之后，你几乎失去了意识。 ${S.Concubine.slaveName} 在你恢复意识时，滑到你身后依偎着你。`);
+							r.push(`并立即将你推回高潮的边缘。几分钟后，在${num(curBabies)}个孩子和${num(curBabies)}一阵阵强烈的高潮之后，你几乎失去了意识。${S.Concubine.slaveName}在你恢复意识时，滑到你身后依偎着你。`);
 						} else {
-							r.push(`With one out, you realize`);
+							r.push(`随着一个孩子出生，你意识到`);
 							if (V.PC.pregType >= 6) {
-								r.push(`you still have ${num(V.PC.pregType - 1)} more to go.`);
+								r.push(`你还有${num(V.PC.pregType - 1)}更多要走。`);
 							} else if (V.PC.pregType === 5) {
 								r.push(`你紧绷圆隆的腹部里还怀着四个。`);
 							} else if (V.PC.pregType === 4) {
@@ -506,27 +506,27 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							} else if (V.PC.pregType === 2) {
 								r.push(`你圆润的腹部里还怀着一个。`);
 							}
-							r.push(`You moan as`);
+							r.push(`你呻吟着，`);
 							if (V.PC.pregType >= 3) {
-								r.push(`the next child begins its`);
+								r.push(`下一个孩子开始它的`);
 							} else {
-								r.push(`they begin their`);
+								r.push(`他们开始`);
 							}
-							r.push(`descent; you'会花上一阵子。有${S.Nurse.slaveName}在旁边，你不可't worried at all.`);
+							r.push(`下降；你会花上一阵子。有${S.Nurse.slaveName}在旁边，你一点也不担心。`);
 						}
-						r.push(`${S.Nurse.slaveName} 剪断脐带，包好你的孩子，然后递给你 <span class="lime">your new ${pregNumberName(curBabies, 2)}.</span>`);
+						r.push(`${S.Nurse.slaveName}剪断脐带，包好你的孩子，然后递给你<span class="lime">你的新${pregNumberName(curBabies, 2)}。</span>`);
 					}
 				} else if (V.BodyguardID !== 0) {
 					const {his} = getPronouns(S.Bodyguard);
-					r.push(`随着 ${S.Bodyguard.slaveName} watching over you, you feel safe enough to let your guard down and focus on giving birth. Once you are relaxed, you feel your child begin to inch down your birth canal. Before long you've completed the job without any trouble.`);
+					r.push(`随着 ${S.Bodyguard.slaveName} 的守护，你感到足够安全，可以放松警惕，专注于生产。一旦你放松下来，你感觉到孩子开始沿着产道缓缓下降。不久之后，你顺利完成了生产，没有任何困难。`);
 					if (V.PC.pregType === 1) {
 						if (concubinePresent === 1) {
-							r.push(`Or it would have, had ${S.Concubine.slaveName} 没有在孩子降临人世的那一刻将你推向剧烈的高潮。`);
+							r.push(`或者，如果 ${S.Concubine.slaveName} 没有在孩子降临人世的那一刻将你推向剧烈的高潮，事情就会是这样。`);
 							if (V.PC.balls >= 9) {
-								r.push(`An orgasm that resulted in ${S.Concubine.slaveName},${S.Bodyguard.slaveName}, 以及你的新生儿被精液喷洒。`);
+								r.push(`一次高潮导致了 ${S.Concubine.slaveName},${S.Bodyguard.slaveName}，以及你的新生儿被精液喷洒。`);
 							}
 						}
-						r.push(`${S.Bodyguard.slaveName} cuts the cord with ${his} blade, and hands you <span class="lime">your new baby`);
+						r.push(`${S.Bodyguard.slaveName}用${his}刀片剪断脐带，把<span class="lime">你的新生婴儿递给你`);
 						if (gender === "XX") {
 							r.push(`女孩。</span>`);
 						} else {
@@ -534,13 +534,13 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						}
 					} else {
 						if (concubinePresent === 1) {
-							r.push(`Or you would have, had ${S.Concubine.slaveName} 没有在孩子降临人世的那一刻将你推向剧烈的高潮。`);
+							r.push(`或者，如果 ${S.Concubine.slaveName} 没有在孩子降临人世的那一刻将你推向剧烈的高潮，事情就会是这样。`);
 							if (V.PC.balls >= 9) {
-								r.push(`An orgasm that resulted in ${S.Concubine.slaveName}, ${S.Bodyguard.slaveName}, 以及你的新生儿被精液喷洒。`);
+								r.push(`一次高潮导致了${S.Concubine.slaveName}，${S.Bodyguard.slaveName}，以及你的新生儿被精液喷洒。`);
 							}
-							r.push(`But it isn't over; 你还没来得及从高潮中缓过来，下一个婴儿就滑进了你的产道 `);
+							r.push(`但事情还没结束；你还没从高潮中恢复过来，下一个婴儿就滑进了你的产道`);
 							if (V.PC.pregType >= 3) {
-								r.push(`canal, followed closely by the`);
+								r.push(`运河，后面紧跟着的是`);
 								if (V.PC.pregType === 3) {
 									r.push(`last,`);
 								} else {
@@ -549,11 +549,11 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							} else {
 								r.push(`canal`);
 							}
-							r.push(`and immediately pushes you back over the edge. In minutes, after ${num(curBabies)} children and ${num(curBabies)} 强烈的高潮让你几乎失去意识，几近恐慌 ${S.Bodyguard.slaveName}. ${S.Concubine.slaveName} 在你恢复意识时，滑到你身后依偎着你。`);
+							r.push(`并立刻将你推回高潮的边缘。几分钟后，经历了${num(curBabies)}个孩子和${num(curBabies)}次强烈的高潮，让你几乎失去意识，几近恐慌 ${S.Bodyguard.slaveName}。${S.Concubine.slaveName}在你恢复意识时，滑到你身后依偎着你。`);
 						} else {
-							r.push(`With one out, you realize`);
+							r.push(`随着一个孩子出生，你意识到`);
 							if (V.PC.pregType >= 6) {
-								r.push(`you still have ${num(V.PC.pregType - 1)} more to go.`);
+								r.push(`你还有${num(V.PC.pregType - 1)}更多要走。`);
 							} else if (V.PC.pregType === 5) {
 								r.push(`你紧绷圆隆的腹部里还怀着四个。`);
 							} else if (V.PC.pregType === 4) {
@@ -563,26 +563,26 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							} else if (V.PC.pregType === 2) {
 								r.push(`你圆润的腹部里还怀着一个。`);
 							}
-							r.push(`You moan as`);
+							r.push(`你呻吟着，`);
 							if (V.PC.pregType >= 3) {
-								r.push(`the next child begins its`);
+								r.push(`下一个孩子开始它的`);
 							} else {
-								r.push(`they begin their`);
+								r.push(`他们开始`);
 							}
-							r.push(`descent; you'll be at this for a while. With ${S.Bodyguard.slaveName} 在身边，你感到完全安全。`);
+							r.push(`下降；你将要经历一段时间。有${S.Bodyguard.slaveName}在身边，你感到完全安全。`);
 						}
-						r.push(`${S.Bodyguard.slaveName} cuts the cords with ${his} blade, and hands you <span class="lime">your new ${pregNumberName(curBabies, 2)}.</span>`);
+						r.push(`${S.Bodyguard.slaveName}用${his}刀片剪断脐带，把<span class="lime">你的新${pregNumberName(curBabies, 2)}递给你。</span>`);
 					}
 				} else if (V.HeadGirlID !== 0) {
 					r.push(`随着 ${S.HeadGirl.slaveName} 一切所需都已备齐，等待着，分娩顺利进行，毫无波折。`);
 					if (V.PC.pregType === 1) {
 						if (concubinePresent === 1) {
-							r.push(`Or it would have been, had ${S.Concubine.slaveName} 没有在孩子降临人世的那一刻将你推向剧烈的高潮。`);
+							r.push(`或者，如果${S.Concubine.slaveName}没有在孩子降临人世的那一刻将你推向剧烈的高潮，事情本该如此。`);
 							if (V.PC.balls >= 9) {
-								r.push(`An orgasm that resulted in ${S.Concubine.slaveName},${S.HeadGirl.slaveName}, 以及你的新生儿被精液喷洒。`);
+								r.push(`一次高潮导致了${S.Concubine.slaveName},${S.HeadGirl.slaveName}，以及你的新生儿被精液喷洒。`);
 							}
 						}
-						r.push(`${S.HeadGirl.slaveName} 剪断脐带，把你的孩子裹好，递给你 <span class="lime">your new baby`);
+						r.push(`${S.HeadGirl.slaveName}剪断脐带，把你的孩子裹好，递给你<span class="lime">你的新婴儿`);
 						if (gender === "XX") {
 							r.push(`女孩。</span>`);
 						} else {
@@ -590,13 +590,13 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						}
 					} else {
 						if (concubinePresent === 1) {
-							r.push(`Or it would have been, had ${S.Concubine.slaveName} 没有在你第一个孩子降生之际把你推向强烈的高潮。`);
+							r.push(`或者本来会是这样，如果 ${S.Concubine.slaveName} 没有在你第一个孩子降生之际把你推向强烈的高潮。`);
 							if (V.PC.balls >= 9) {
-								r.push(`An orgasm that resulted in ${S.Concubine.slaveName},${S.HeadGirl.slaveName}, 以及你的新生儿被精液喷洒。`);
+								r.push(`一次高潮导致了${S.Concubine.slaveName},${S.HeadGirl.slaveName}，以及你的新生儿被精液喷洒。`);
 							}
-							r.push(`But it isn't over: 你还没来得及从高潮中缓过来，下一个婴儿就滑进了你的产道`);
+							r.push(`但事情还没结束：你还没从高潮中缓过神来，下一个婴儿就滑进了你的产道`);
 							if (V.PC.pregType >= 3) {
-								r.push(`canal, followed closely by the`);
+								r.push(`运河，后面紧跟着的是`);
 								if (V.PC.pregType === 3) {
 									r.push(`last,`);
 								} else {
@@ -605,11 +605,11 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							} else {
 								r.push(`canal`);
 							}
-							r.push(`and immediately pushes you back over the edge. In minutes, after ${num(curBabies)} children and ${num(curBabies)} 一阵阵强烈的高潮之后，你几乎失去了意识。 ${S.Concubine.slaveName} 在你恢复意识时，滑到你身后依偎着你。`);
+							r.push(`并立即将你推回高潮的边缘。几分钟后，在${num(curBabies)}个孩子和${num(curBabies)}一阵阵强烈的高潮之后，你几乎失去了意识。${S.Concubine.slaveName}在你恢复意识时，滑到你身后依偎着你。`);
 						} else {
-							r.push(`With one out, you realize`);
+							r.push(`随着一个孩子出生，你意识到`);
 							if (V.PC.pregType >= 6) {
-								r.push(`you still have ${num(V.PC.pregType - 1)} more to go.`);
+								r.push(`你还有${num(V.PC.pregType - 1)}更多要走。`);
 							} else if (V.PC.pregType === 5) {
 								r.push(`你紧绷圆隆的腹部里还怀着四个。`);
 							} else if (V.PC.pregType === 4) {
@@ -619,26 +619,26 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							} else if (V.PC.pregType === 2) {
 								r.push(`你圆润的腹部里还怀着一个。`);
 							}
-							r.push(`You moan as`);
+							r.push(`你呻吟着，`);
 							if (V.PC.pregType >= 3) {
-								r.push(`the next child begins its`);
+								r.push(`下一个孩子开始它的`);
 							} else {
-								r.push(`they begin their`);
+								r.push(`他们开始`);
 							}
-							r.push(`descent; you'll be at this for a while. With ${S.HeadGirl.slaveName} 周围的一切，你知道都在掌控之中。`);
+							r.push(`下降；你得花些时间。有了${S.HeadGirl.slaveName}周围的一切，你知道都在掌控之中。`);
 						}
-						r.push(`${S.HeadGirl.slaveName} 剪断脐带，包好你的孩子，然后递给你 <span class="lime">your new ${pregNumberName(curBabies, 2)}.</span>`);
+						r.push(`${S.HeadGirl.slaveName}剪断脐带，包好你的孩子，然后递给你<span class="lime">你的新 ${pregNumberName(curBabies, 2)}.</span>`);
 					}
 				} else if (concubinePresent === 1) {
-					r.push(`${S.Concubine.slaveName} alternates between calming your nerves and driving your to orgasm. It works fairly well, as your child rapidly enters the world alongside a particularly powerful climax. You reach down and draw <span class="lime">your new baby`);
+					r.push(`${S.Concubine.slaveName}一边安抚你的神经，一边驱使你达到高潮。效果相当不错，你的孩子伴随着一次特别强烈的高潮迅速降生。你伸手向下，把<span class="lime">你的新生婴儿拉向自己`);
 					if (gender === "XX") {
 						r.push(`girl`);
 					} else {
 						r.push(`boy`);
 					}
-					r.push(`</span> into your arms, while ${S.Concubine.slaveName} shifts to eagerly "clean" your crotch with ${his2} tongue.`);
+					r.push(`</span>抱入你的怀中，而${S.Concubine.slaveName}则急切地用${his2}舌头"清洁"你的下身。`);
 					if (V.PC.pregType > 1) {
-						r.push(`${His2} over-stimulation of you quickly has ${him2} 舔着第二个孩子露出的头顶。 ${He2} 勤勉地摆弄着你，直到你所有的孩子都出生，确保你彻底精疲力竭; both from the birth and from ${his2} ministrations.`);
+						r.push(`${His2} 过度刺激你很快让 ${him2} 舔着第二个孩子露出的头顶。 ${He2} 勤勉地摆弄着你，直到你所有的孩子都出生，确保你彻底精疲力竭; 既是因为分娩，也是因为 ${his2} 的照料。`);
 						if (canPenetrate(S.Concubine) && canImpreg(V.PC, S.Concubine)) {
 							r.push(`${S.Concubine.slaveName}`);
 							if (canSee(S.Concubine)) {
@@ -646,16 +646,16 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							} else {
 								r.push(`faces`);
 							}
-							r.push(`your spread pussy hungrily as ${his2} erection bobs with anticipation. But you're too tired right now and ${he2} realizes it.`);
+							r.push(`你张开的阴户饥渴地张着，${his2}的勃起因期待而晃动。但你现在太累了，${he2}也看出来了。`);
 						}
-						r.push(`${He2} helps gather your ${onlyPlural(V.PC.pregType, 'child', 'children')} to`);
+						r.push(`${He2}帮助你收集你的${onlyPlural(V.PC.pregType, 'child', 'children')}，`);
 						if (S.Concubine.lactation > 0) {
-							r.push(`${his2} and`);
+							r.push(`${his2}和`);
 						}
-						r.push(`你的乳房，希望你能奖励 ${him2} when you recover.`);
+						r.push(`你的乳房，希望你能奖励 ${him2} 当你恢复时。`);
 					}
 				} else {
-					r.push(`You keep pushing and pushing, your child slowly working its way from your body. With the last of your strength, you bear down, freeing your child from your body at last. Panting, you gather <span class="lime">your new baby`);
+					r.push(`你不停地用力推，你的孩子慢慢从你的身体里向外移动。你用尽最后一丝力气向下使劲，终于把孩子从身体里解放出来。你喘着气，抱起<span class="lime">你的新生婴儿`);
 					if (gender === "XX") {
 						r.push(`girl`);
 					} else {
@@ -668,11 +668,11 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						r.push(`然后陷入了应得的休息之中。`);
 					}
 					if (V.PC.pregType >= 2) {
-						r.push(`You struggle to pass the second `);
+						r.push(`你挣扎着生出第二个`);
 						if (V.PC.pregType >= 3) {
 							r.push(`婴儿，心里很清楚第三个很快就会接着出生`);
 							if (V.PC.pregType >= 4) {
-								r.push(`and a fourth after that`);
+								r.push(`然后是第四位`);
 							}
 						} else {
 							r.push(`baby.`);
@@ -688,9 +688,9 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						if (V.PC.pregType >= 7) {
 							r.push(`到那时你几乎已经神志不清`);
 							if (V.PC.pregType >= 8) {
-								r.push(`it comes to the final ${num(V.PC.pregType - 6)}; your efforts to push them out are falling flat. You're just too tired. With one final push, you feel the first crown then exit your ruined pussy; the second`);
+								r.push(`它来到最后${num(V.PC.pregType - 6)}; your efforts to push them out are falling flat. You're just too tired. With one final push, you feel the first crown then exit your ruined pussy; the second`);
 								if (V.PC.pregType >= 9) {
-									r.push(`and the rest follow`);
+									r.push(`剩下的也纷纷`);
 								} else {
 									r.push(`follows`);
 								}
@@ -699,17 +699,17 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 								r.push(`they are all born; you still look pregnant. It dawns on you as your cervix stretches wide; you forgot one.`);
 							}
 						}
-						r.push(`You are`);
+						r.push(`你是`);
 						if (V.PC.pregType >= 6) {
 							r.push(`thoroughly`);
 						}
 						r.push(`当你把……生出来时，已经筋疲力尽 ${pregNumberName(curBabies, 2)},`);
 						if (V.PC.pregType >= 8) {
-							r.push(`unable to even`);
+							r.push(`甚至无法`);
 						} else {
-							r.push(`barely able to`);
+							r.push(`勉强能够`);
 						}
-						r.push(`gather them to your chest. Fortunately, ${V.assistant.name} 唤来几名忠心的奴隶协助你; 你在别人的搀扶下回到床上，随后独自与你的孩子们建立联系。`);
+						r.push(`把他们聚集到你的胸前。幸运的是，${V.assistant.name} 召来了几名忠心的奴隶协助你；你被人搀扶着回到床上，随后独自与你的孩子们建立联系。`);
 					}
 				}
 			}
@@ -744,14 +744,14 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						PCDegree++;
 					}
 
-					r.push(`Your little`);
+					r.push(`你那小小的`);
 					if (gender === "XX") {
 						r.push(`girl`);
 					} else {
 						r.push(`boy`);
 					}
 					if (V.PC.pregSource === SID.PC) {
-						r.push(`looks exactly like you, in fact, the resemblance seems uncanny. Since`);
+						r.push(`长得和你一模一样，事实上，这种相似简直不可思议。既然`);
 						if (gender === "XX") {
 							r.push(`she`);
 						} else {
@@ -769,7 +769,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						} else {
 							r.push(`he's`);
 						}
-						r.push(`your age.`);
+						r.push(`你的年龄。`);
 					} else if (PCDegree === 4) {
 						r.push(`looks just like you;`);
 						if (gender === "XX") {
@@ -779,7 +779,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						}
 						r.push(`很可能会长得与你本人极为相似。`);
 					} else if (birthed[p].genetics.eyeColor === V.PC.eye.origColor) {
-						r.push(`has your lovely ${V.PC.eye.origColor} 目光。`);
+						r.push(`让你可爱的 ${V.PC.eye.origColor} 目光。`);
 					} else if (PCDegree > 0) {
 						r.push(`有几分像你，足以`);
 						if (gender === "XX") {
@@ -787,13 +787,13 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						} else {
 							r.push(`he'll`);
 						}
-						r.push(`be recognizable as yours.`);
+						r.push(`能被辨认为你的。`);
 					} else {
 						r.push(`looks nothing like you; it's hard to believe`);
 						if (gender === "XX") {
-							r.push(`she's your daughter`);
+							r.push(`她是你的女儿`);
 						} else {
-							r.push(`he's you son`);
+							r.push(`他是你的儿子`);
 						}
 					}
 
@@ -812,13 +812,13 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 								/** @type {object} */
 								const incubatorSetting = ("tankSetting" in birthed[0]) ? birthed[0].tankSetting : (birthed[0].noticeData.child.genes === "XX" ? V.incubator.femaleSetting : V.incubator.maleSetting);
 								if (incubatorSetting.imprint === "terror") {
-									birthed[0].noticeData.child.origin = "$从出生起，他就在一台老旧的培养槽中被条件化，陷入无意识的恐惧。";
+									birthed[0].noticeData.child.origin = "$He，他就在一台老旧的培养槽中被条件化，陷入无意识的恐惧。";
 									birthed[0].noticeData.child.tankBaby = 2;
 								} else if (incubatorSetting.imprint === "trust") {
-									birthed[0].noticeData.child.origin = "$从出生起，他就在一台老旧的培养槽中被条件化，形成信任的顺从。";
+									birthed[0].noticeData.child.origin = "$He，他就在一台老旧的培养槽中被条件化，形成信任的顺从。";
 									birthed[0].noticeData.child.tankBaby = 1;
 								} else {
-									birthed[0].noticeData.child.origin = "$除了最基本的机能之外，他的大脑一片空白。";
+									birthed[0].noticeData.child.origin = "$His，他的大脑一片空白。";
 									applyMindbroken(birthed[0].noticeData.child, birthed[0].noticeData.child.intelligence);
 									birthed[0].noticeData.child.tankBaby = 3;
 								}
@@ -859,10 +859,10 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						}
 
 						if (firstChild === 1) {
-							r.push(`Your first`);
+							r.push(`你的第一个`);
 							firstChild = 0;
 						} else {
-							r.push(`The next`);
+							r.push(`下一个`);
 						}
 						r.push(`little`);
 						if (birthed[p].genetics.gender === "XX") {
@@ -873,9 +873,9 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						if (identicalChildGen === 1) { // TODO: fixme: completely unique variable. -_-
 							r.push(`looks exactly like the previous; they're identical twins.`);
 						} else if (V.PC.pregSource === SID.PC) {
-							r.push(`looks exactly like`);
+							r.push(`看起来完全像`);
 							if (p === 0) {
-								r.push(`you, in fact, the resemblance seems uncanny. Since`);
+								r.push(`你，事实上，这种相似简直不可思议。既然`);
 								if (birthed[p].genetics.gender === "XX") {
 									r.push(`she`);
 								} else {
@@ -893,7 +893,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 								} else {
 									r.push(`he's`);
 								}
-								r.push(`your age.`);
+								r.push(`你的年龄。`);
 							} else {
 								r.push(`you.`);
 							}
@@ -907,7 +907,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							}
 							r.push(`很可能会长得与你本人极为相似。`);
 						} else if (birthed[p].genetics.eyeColor === V.PC.eye.origColor) {
-							r.push(`has your lovely ${V.PC.eye.origColor} 目光。`);
+							r.push(`让你可爱的 ${V.PC.eye.origColor} 目光。`);
 						} else if (PCDegree > 0) {
 							r.push(`有几分像你，足以`);
 							if (birthed[p].genetics.gender === "XX") {
@@ -915,13 +915,13 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							} else {
 								r.push(`he'll`);
 							}
-							r.push(`be recognizable as yours.`);
+							r.push(`能被辨认为你的。`);
 						} else {
 							r.push(`looks nothing like you; it's hard to believe`);
 							if (birthed[p].genetics.gender === "XX") {
-								r.push(`she's your daughter`);
+								r.push(`她是你的女儿`);
 							} else {
-								r.push(`he's your son`);
+								r.push(`他是你的儿子`);
 							}
 						}
 						if (birthed[p].reserve === "incubator") {
@@ -961,7 +961,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							if (spb < babiesReduced.length - 1) {
 								r.push(`${babiesReduced[spb]},`);
 							} else {
-								r.push(`and${babiesReduced[spb]}'s`);
+								r.push(`和${babiesReduced[spb]}'s`);
 							}
 						}
 					} else if (babiesReduced.length > 1) {
@@ -973,7 +973,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							r.push(babiesReduced[0]);
 						}
 					}
-					r.push(`babies into the world.`);
+					r.push(`将婴儿带入世界。`);
 				}
 
 
@@ -984,9 +984,9 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 						if (V.arcologies[0].FSRestartDecoration === 100 && V.eugenicsFullControl !== 1) {
 							r.push(`消息在你的同侪中迅速传开，说你生下了`);
 							if (curBabies > 1) {
-								r.push(`low class infants`);
+								r.push(`低阶层婴儿`);
 							} else {
-								r.push(`a low class child`);
+								r.push(`一个低阶层的孩子`);
 							}
 							r.push(`<span class="red">彻底摧毁了你在精英阶层中的地位。</span>`);
 							V.failedElite += 200;
@@ -994,26 +994,26 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 							r.push(`有传言说先知生下了一个奴隶的 ${(curBabies > 1) ? "children" : "child"}.`);
 							if (FutureSocieties.isActive('FSSupremacist')) {
 								if (pb.race !== V.arcologies[0].FSSupremacistRace) {
-									r.push(`Word is that your child${curBabies > 1 ? `ren were` : ` was`} not ${V.arcologies[0].FSSupremacistRace}. 既然先知认为生下这样一个孩子是合适的，社会便将其视为一种征兆， <span class="red">reject ${V.arcologies[0].FSSupremacistRace} supremacy.</span>`);
+									r.push(`传闻说你的孩子${curBabies > 1 ? `ren were` : ` was`} not ${V.arcologies[0].FSSupremacistRace}. 既然先知认为生下这样一个孩子是合适的，社会便将其视为一种征兆， <span class="red">拒绝${V.arcologies[0].FSSupremacistRace}的统治.</span>`);
 									V.arcologies[0].FSSupremacist -= 120;
 								}
 							}
 							if (FutureSocieties.isActive('FSSubjugationist')) {
 								if (pb.race === V.arcologies[0].FSSubjugationistRace) {
-									r.push(`In addition, The Prophet's womb bore ${V.arcologies[0].FSSubjugationistRace} ${(curBabies > 1) ? "children" : "a child"}, surely a sign to <span class="red">reject ${V.arcologies[0].FSSubjugationistRace} subjugation.</span>`);
+									r.push(`此外，先知的子宫生下了${V.arcologies[0].FSSubjugationistRace} ${(curBabies > 1) ? "children" : "a child"}，这无疑是<span class="red">拒绝${V.arcologies[0].FSSubjugationistRace}奴役的征兆。</span>`);
 									V.arcologies[0].FSSubjugationist -= 120;
 								}
 							}
 						} else {
-							r.push(`Rumors spread that your child${curBabies > 1 ? `ren were` : ` was`} fathered by a slave, <span class="red">harming your lasting reputation.</span>`);
+							r.push(`谣言传开，说你的孩子${curBabies > 1 ? `ren were` : ` was`} fathered by a slave, <span class="red">harming your lasting reputation.</span>`);
 							if (FutureSocieties.isActive('FSSupremacist')) {
 								if (pb.race !== V.arcologies[0].FSSupremacistRace) {
-									r.push(`Furthermore, word is that your child${curBabies > 1 ? `ren were` : ` was`} not ${V.arcologies[0].FSSupremacistRace}, <span class="red">进一步损害了你持久的名誉。</span>`);
+									r.push(`此外，有消息说你的孩子${curBabies > 1 ? `ren were` : ` was`} not ${V.arcologies[0].FSSupremacistRace}, <span class="red">进一步损害了你持久的名誉。</span>`);
 								}
 							}
 							if (FutureSocieties.isActive('FSSubjugationist')) {
 								if (pb.race === V.arcologies[0].FSSubjugationistRace) {
-									r.push(`此外，还有一个恶毒的谣言，说你生下了 ${V.arcologies[0].FSSubjugationistRace} ${(curBabies > 1) ? "children" : "a child"}, <span class="red">devastating your lasting reputation.</span>`);
+									r.push(`此外，还有一个恶毒的谣言，说你生下了 ${V.arcologies[0].FSSubjugationistRace} ${(curBabies > 1) ? "children" : "a child"}, <span class="red">毁掉了你长久以来的声誉。</span>`);
 								}
 							}
 						}
@@ -1031,15 +1031,15 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 					} else {
 						r.push(`new`);
 					}
-					r.push(`${(curBabies > 1) ? "children" : "child"}. You're far too busy to keep`);
+					r.push(`${(curBabies > 1) ? "children" : "child"}。你实在太忙，没空继续`);
 					if (curBabies > 1) {
 						r.push(`them`);
 					} else {
 						r.push(`it`);
 					}
-					r.push(`yourself, but you could <span class="orange">把他们送到寄宿学校抚养，直到他们成年后成为你的继承人。</span> Other options include sending them to <span class="orange">成为奴隶孤儿院里的奴隶,</span> sending them to <span class="orange">a citizen school,</span> 与弧塔的其他年轻人平等地一同抚养长大，或者送到 <span class="orange">raised privately,</span> 由专家照料和辅导。`);
+					r.push(`你自己，但你可以<span class="orange">把他们送到寄宿学校抚养，直到他们成年后成为你的继承人。</span> 其他选项包括将他们送到<span class="orange">成为奴隶孤儿院里的奴隶，</span>送到<span class="orange">一所公民学校，</span>与弧塔的其他年轻人平等地一同抚养长大，或者送到<span class="orange">由私人抚养，</span>由专家照料和辅导。`);
 					if (V.arcologies[0].FSRepopulationFocus > 40) {
-						r.push(`Of course, there are also the <span class="orange">breeding schools,</span> where your`);
+						r.push(`当然，还有<span class="orange">繁育学校，</span>在那里你的`);
 						if (curBabies === 1) {
 							if (gender === "XX") {
 								r.push(`女儿将被教导母性的喜悦，直到她大约`);
@@ -1071,36 +1071,36 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 					}
 					if (V.policies.cash4Babies === 1) {
 						seed = random(1, 10);
-						r.push(`Alternatively, since it is <span class="orange">legal to sell slave babies,</span> 你的孩子应该值不少钱 ¤ at auction.`);
+						r.push(`另外，由于<span class="orange">贩卖奴隶婴儿是合法的，</span>你的孩子应该值不少钱 ¤ 在拍卖会上。`);
 					}
 					if (((V.eliteFail > 0 || V.eugenicsFullControl > 0) && V.PC.pregSource === SID.PC) || V.PC.pregSource === SID.ELITE) {
-						r.push(`The Societal Elite should look forward <span class="orange">to raising them.</span>`);
+						r.push(`社会精英应该期待<span class="orange">养育他们。</span>`);
 					}
 					if (V.PC.pregSource === SID.FUTA) {
-						r.push(`The Futanari Sisters would happily <span class="orange">take them in.</span>`);
+						r.push(`扶她姐妹会很乐意<span class="orange">收留他们。</span>`);
 					}
 
 					r.toParagraph();
 
-					App.UI.DOM.appendNewElement("p", node, `What will it be?`);
+					App.UI.DOM.appendNewElement("p", node, `要选哪个？`);
 
 					const choices = [
-						new App.Events.Result(`Boarding School`, boarding),
-						new App.Events.Result(`Slave Orphanage`, orphanage),
-						new App.Events.Result(`Citizen School`, citizenSchool),
-						new App.Events.Result(`Privately Raised`, privateSchool),
+						new App.Events.Result(`寄宿学校`, boarding),
+						new App.Events.Result(`奴隶孤儿院`, orphanage),
+						new App.Events.Result(`公民学校`, citizenSchool),
+						new App.Events.Result(`私人抚养`, privateSchool),
 					];
 					if (V.arcologies[0].FSRepopulationFocus > 40) {
-						choices.push(new App.Events.Result(`Breeding School`, breeding));
+						choices.push(new App.Events.Result(`繁育学校`, breeding));
 					}
 					if (V.policies.cash4Babies === 1) {
-						choices.push(new App.Events.Result(`Auction Them`, auction));
+						choices.push(new App.Events.Result(`拍卖他们`, auction));
 					}
 					if (((V.eliteFail > 0 || V.eugenicsFullControl > 0) && V.PC.pregSource === SID.PC) || V.PC.pregSource === SID.ELITE) {
-						choices.push(new App.Events.Result(`Societal Elite`, eliteRaise));
+						choices.push(new App.Events.Result(`社会精英`, eliteRaise));
 					}
 					if (V.PC.pregSource === SID.FUTA) {
-						choices.push(new App.Events.Result(`Futanari Sisters`, futa));
+						choices.push(new App.Events.Result(`扶她姐妹`, futa));
 					}
 
 					App.Events.addResponses(node, choices);
@@ -1113,7 +1113,7 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 				}
 
 				if (wounded === 1) {
-					r.push(`Things didn'事情不太按计划发展，让你<span class="health dec">虚弱又受伤。</span> 你'你需要几周时间才能从这场磨难中恢复过来，重新站起来。`);
+					r.push(`事情不太按计划发展，让你<span class="health dec">虚弱又受伤。</span> 你'你需要几周时间才能从这场磨难中恢复过来，重新站起来。`);
 					healthDamage(V.PC, 40);
 				}
 				r.toParagraph();
@@ -1143,33 +1143,33 @@ App.Events.SEPlayerBirth = class SEPlayerBirth extends App.Events.BaseEvent {
 
 		function citizenSchool() {
 			V.citizenOrphanageTotal += curBabies;
-			return "You have decided to send them to a citizen school to become a future citizen. Perhaps you'll even see them again, though you are unlikely to recognize them if you do.";
+			return "你已决定把他们送进公民学校，培养成未来的公民。也许你还会再见到他们，但即使见到，你也很可能认不出来。";
 		}
 
 		function privateSchool() {
 			V.privateOrphanageTotal += curBabies;
-			return `You have decided to send them to be privately raised. Perhaps you'甚至会再见到他们，尽管这's unlikely that there will be any connection between you. At least you'll know they've been properly reared.`;
+			return `你决定让他们被私下抚养。或许你甚至会再次见到他们，尽管你们之间不太可能有任何联系。至少你知道他们已经被妥善抚养。`;
 		}
 
 		function breeding() {
 			V.breederOrphanageTotal += curBabies;
-			return `You have decided to send them to be raised into a proper breeder. Perhaps you'甚至会再见到他们，尽管这'以它们专为繁衍而改造的身体，你多半认不出它们。`;
+			return `你决定让他们被培养成合格的繁殖者。或许你甚至会再次见到他们，尽管以它们专为繁衍而改造的身体，你多半认不出它们。`;
 		}
 
 		function auction() {
 			cashX((1000 * seed * curBabies), "babyTransfer");
-			return `You send the ${(curBabies > 1) ? "children" : "child"} to be sold at auction amongst other prestigious slaves. The winning bid for your offspring came in at <span class="yellowgreen">${cashFormat(1000 * seed * curBabies)}.</span>"`;
+			return `你将 ${(curBabies > 1) ? "children" : "child"}送去与其他尊贵的奴隶一起拍卖。你孩子的最高出价为<span class="yellowgreen">${cashFormat(1000 * seed * curBabies)}.</span>"`;
 		}
 
 		function eliteRaise() {
 			const r = [];
 			r.push(`你已决定将它们赠予社会精英阶层，培养成`);
 			if (curBabies > 1) {
-				r.push(`proper members`);
+				r.push(`正式成员`);
 			} else {
-				r.push(`a proper member`);
+				r.push(`一名正式成员`);
 			}
-			r.push(`of the future world.`);
+			r.push(`未来世界的一部分。`);
 			return r.join(" ");
 		}
 

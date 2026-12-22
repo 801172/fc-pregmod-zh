@@ -78,9 +78,9 @@ App.Events.RESSImplantInspection = class RESSImplantInspection extends App.Event
 			const r = new SpacedTextAccumulator();
 			r.push(`你坐在办公桌旁的沙发上，拍了拍大腿。${He}微笑着走过来，低下${himself}`);
 			if (V.PC.dick === 0) {
-				r.push(`into your lap`);
+				r.push(`放在你的膝上`);
 			} else {
-				r.push(`onto your member`);
+				r.push(`到你的生殖器上`);
 				if (V.PC.vagina !== -1) {
 					r.push(`并滑动一只手下去查看你的阴道`);
 				}
@@ -111,7 +111,7 @@ App.Events.RESSImplantInspection = class RESSImplantInspection extends App.Event
 			}
 			r.push(`弓起${his}的背部，抬起${his}的臀部，向你提供${himself}。你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			r.push(`enter`);
 			if (canDoVaginal(eventSlave)) {
@@ -163,11 +163,11 @@ App.Events.RESSImplantInspection = class RESSImplantInspection extends App.Event
 				if (eventSlave.nipples !== "fuckable") {
 					r.push(`stiffen`);
 				} else {
-					r.push(`swell shut`);
+					r.push(`肿胀闭合`);
 				}
 				r.push(`尽管 ${his} 植入物使他们失去了一些敏感度，但他们仍然感到兴奋。`);
 			} else if (eventSlave.energy > 95) {
-				r.push(`这个 nympho 女奴喜欢被展示，而${he}毫不羞耻地炫耀着${his}植入的乳房。`);
+				r.push(`这个 荡妇 女奴喜欢被展示，而${he}毫不羞耻地炫耀着${his}植入的乳房。`);
 			} else if (eventSlave.counter.anal > 100 && eventSlave.counter.oral > 100) {
 				r.push(`${He}是个如此老练的性奴，${he}对众人的目光泰然处之。`);
 			} else {
@@ -175,15 +175,15 @@ App.Events.RESSImplantInspection = class RESSImplantInspection extends App.Event
 			}
 			r.push(`当你找到合适的位置时，你抓住${his}`);
 			if (eventSlave.weight > 30) {
-				r.push(`fat ass`);
+				r.push(`胖屁股`);
 			} else if (eventSlave.weight > 10) {
-				r.push(`plush hips`);
+				r.push(`柔软的臀部`);
 			} else if (eventSlave.weight >= -10) {
-				r.push(`trim hips`);
+				r.push(`修长的臀部`);
 			} else if (eventSlave.butt > 2) {
-				r.push(`big butt`);
+				r.push(`丰满的臀部`);
 			} else {
-				r.push(`skinny ass`);
+				r.push(`瘦小的屁股`);
 			}
 			r.push(`and`);
 			if (eventSlave.height >= 185) {
@@ -264,7 +264,7 @@ App.Events.RESSImplantInspection = class RESSImplantInspection extends App.Event
 			} else if (eventSlave.muscles > 5) {
 				r.push(`${his}的腹肌在${he}高潮时美味地抽搐着。`);
 			} else if (canDoVaginal(eventSlave)) {
-				r.push(`${his} pussy tightening.`);
+				r.push(`${his} 紧缩的阴道。`);
 			} else {
 				r.push(`${his} 贫穷的肛门环紧缩。`);
 			}

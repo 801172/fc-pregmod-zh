@@ -1,6 +1,6 @@
 App.Patch.register({
 	releaseID: 1261,
-	descriptionOfChanges: "有些角色的眼部对象缺少iris和origColor值，有些角色的partners属性缺失或损坏，此项可修复该问题。",
+	descriptionOfChanges: "有些角色的眼部对象缺少虹膜和原始颜色值，有些角色的搭档属性缺失或损坏，此项可修复该问题。",
 	humanState: (div, actor, location) => {
 		if (!("partners" in actor)) {
 			App.Patch.log(`Adding partners set`);

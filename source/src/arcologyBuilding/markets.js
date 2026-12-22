@@ -60,15 +60,15 @@ App.Arcology.Cell.Market = class extends App.Arcology.Cell.BaseCell {
 			case "Markets":
 				return App.Arcology.getCellLinkFromPath(path, "Markets");
 			case "Transport Hub":
-				return App.UI.DOM.passageLink("Transport Hub", "Transport Hub");
+				return App.UI.DOM.passageLink("交通枢纽", "Transport Hub");
 			case "Corporate Market":
 				return App.UI.DOM.passageLink(
-					"Corporate Market",
+					"企业市场",
 					"Market",
 					this._prepareCorporateMarket
 				);
 			default:
-				return App.UI.DOM.makeElement("span", "ERROR: invalid type: " + this.type, ["error"]);
+				return App.UI.DOM.makeElement("span", "错误：无效类型： " + this.type, ["error"]);
 		}
 	}
 
@@ -121,7 +121,7 @@ App.Arcology.Cell.Market = class extends App.Arcology.Cell.BaseCell {
 				() => {
 					this.type = "Transport Hub";
 					App.Mods.SecExp.transportHub.Init();
-				}, cost, "Transport Hub"
+				}, cost, "交通枢纽"
 			));
 		}
 
@@ -146,7 +146,7 @@ App.Arcology.Cell.Market = class extends App.Arcology.Cell.BaseCell {
 	 */
 	_prepareCorporateMarket() {
 		V.market = new App.Markets.Global("corporate");
-		V.nextButton = "Back to Main";
+		V.nextButton = "返回主界面";
 		V.nextLink = "Main";
 		V.returnTo = "Main";
 	}
@@ -168,5 +168,5 @@ App.Arcology.Cell.Market = class extends App.Arcology.Cell.BaseCell {
 		return (new App.Arcology.Cell.Market(this.owner))._init(this);
 	}
 
-	get className() { return "App.Arcology.Cell.市场"; }
+	get className() { return "App.Arcology.Cell.Market"; }
 };

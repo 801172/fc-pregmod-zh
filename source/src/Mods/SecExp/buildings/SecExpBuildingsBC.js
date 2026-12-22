@@ -41,7 +41,7 @@ App.Mods.SecExp.BC = (function() {
 			delete V.SecExp.buildings.propHub.secretService;
 			delete V.SecExp.buildings.propHub.SS;
 
-			V.SecExp.buildings.propHub.focus = V.SecExp.buildings.propHub.focus || "social engineering";
+			V.SecExp.buildings.propHub.focus = V.SecExp.buildings.propHub.focus || "社会工程";
 			if (V.propFocus && V.propFocus !== "none") {
 				V.SecExp.buildings.propHub.focus = V.propFocus;
 			}
@@ -133,25 +133,25 @@ App.Mods.SecExp.BC = (function() {
 				V.SecExp.buildings.weapManu.upgrades.queue = V.SecExp.buildings.weapManu.upgrades.queue || [];
 				if (jsDef(V.currentUpgrade)) {
 					if (!jsDef(V.currentUpgrade.ID)) {
-						if (V.currentUpgrade.name === "磁基弹道武器") {
+						if (V.currentUpgrade.name ==="magnetic based ballistic weaponry") {
 							V.currentUpgrade.ID = 0;
 						} else if (V.currentUpgrade.name === "ceramo-metallic alloys") {
 							V.currentUpgrade.ID = 1;
 						} else if (V.currentUpgrade.name === "rapid action stimulants") {
 							V.currentUpgrade.ID = 2;
-						} else if (V.currentUpgrade.name === "快速反应神经兴奋剂") {
+						} else if (V.currentUpgrade.name ==="fast response neural stimulant") {
 							V.currentUpgrade.ID = 3;
 						} else if (V.currentUpgrade.name === "universal cyber enhancements") {
 							V.currentUpgrade.ID = 4;
 						} else if (V.currentUpgrade.name === "remote neural links") {
 							V.currentUpgrade.ID = 5;
-						} else if (V.currentUpgrade.name === "与特种部队合并训练计划") {
+						} else if (V.currentUpgrade.name ==="combined training regimens with the special force") {
 							V.currentUpgrade.ID = 6;
-						} else if (V.currentUpgrade.name === "特种部队所创兴奋剂混合液的一种变体") {
+						} else if (V.currentUpgrade.name ==="a variant of the stimulant cocktail that the special force created") {
 							V.currentUpgrade.ID = 7;
-						} else if (V.currentUpgrade.name === "一个基于特种部队定制网络的网状网络") {
+						} else if (V.currentUpgrade.name ==="a mesh network based off the custom network of the special force") {
 							V.currentUpgrade.ID = 8;
-						} else if (V.currentUpgrade.name === "动态战斗感知 AI") {
+						} else if (V.currentUpgrade.name ==="dynamic battle aware AI") {
 							V.currentUpgrade.ID = -1;
 						} else if (V.currentUpgrade.name === "adaptive armored frames") {
 							V.currentUpgrade.ID = -2;

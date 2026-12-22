@@ -19,7 +19,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 		const {
 			HeA, HisA,
 			heA, hisA, himA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {say, title: Master} = getEnunciation(traitorActor);
 		V.fcnn.push("……若您认为有奴隶曾与自由之女会接触，请致电……");
 
@@ -125,7 +125,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 		} else {
 			r.push(`“${properTitle()}，您在过去的三十秒内没有收到任何消息。”`);
 		}
-		r.push(`至少可以说，这令人不安。经过仔细调查，似乎有人成功地在你的邮件系统中植入了一条简单的文本消息，而 ${V.assistant.name} 或你的其他任何安全系统都没有察觉。更糟的是，你的神秘通信者似乎愿意用这种小家子气的炫耀来展示这项能力，而不是简单地匿名发送消息。`);
+		r.push(`至少可以说，这令人极度不安。经过仔细调查，似乎有人成功地在你的邮件系统中植入了一条简单的文本消息，而 ${V.assistant.name} 或你的其他任何安全系统竟然毫无察觉。更糟糕的是，你的神秘通信者似乎故意通过这种低劣的炫耀来展示自己的能力，而不是老老实实地匿名发送一条消息。他显然渴望让你感受到被窥视、被操控的恐惧，仿佛在你毫无防备的系统中留下了一道无法抹去的羞辱印记。`);
 
 		App.Events.addParagraph(node, r);
 		r = [];
@@ -144,7 +144,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			if (canTalk(traitorActor)) {
 				r.push(
 					`${say}s,`,
-					Spoken(traitorActor, `"我想我有个主意，${Master}。如果你‘释放’我，他们很可能会收留我，然后也许我就能给你提供情报，${Master}。我可以帮你揭露他们，而他们根本不会意识到自己犯了什么错误。"`)
+					Spoken(traitorActor, `我想我有个主意，${Master}。如果你‘释放’我，他们很可能会把我抓去，然后也许我就能给你提供情报，${Master}。我可以帮你揭露他们，而他们根本不会意识到自己犯了什么错误。我可以一边被他们虐待，一边把他们的秘密告诉你，他们甚至不会察觉自己已经彻底被出卖了。`)
 				);
 			} else {
 				r.push(`示意这里或许有个机会；如果${he}被释放，而${he}能作为双面间谍从团体内部为你效力，他们很可能会收留${him}。`);
@@ -154,7 +154,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			r = [];
 
 			App.Events.addResponses(node, [
-				new App.Events.Result(`Let ${him} go`, agentRelease),
+				new App.Events.Result(`放走 ${him}`, agentRelease),
 				new App.Events.Result(`告诉${him}以后不要再理会女儿们`, agentIgnore)
 			]);
 		} else if (traitor.type === "broken") {
@@ -164,15 +164,15 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			r = [];
 
 			App.Events.addResponses(node, [
-				new App.Events.Result(`Free ${him}`, brokenFree),
-				new App.Events.Result(`Ignore the situation`, brokenIgnore)
+				new App.Events.Result(`释放 ${him}`, brokenFree),
+				new App.Events.Result(`无视这种情况`, brokenIgnore)
 			]);
 		} else {
 			r.push(`你把${traitorActor.slaveName}叫进来，礼貌地询问${he}是否知道此事的任何情况。`);
 			if (traitor.type === "horror") {
 				r.push(`一提到这件事，${He}就崩溃大哭，勉强告诉你，${he}在工作中偶尔见到的几名不起眼的市民给${him}传了几条消息。显然，他们只是问${he}是否希望获得自由。当被问及${he}是否真的希望获得自由时，`);
 				if (canTalk(traitorActor)) {
-					r.push(`${he} sobs a yes.`);
+					r.push(`${he} 抽泣着说 yes。`);
 				} else {
 					r.push(`${he} 哭着点头。`);
 				}
@@ -198,17 +198,17 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 					} else if (traitorActor.piercing.lips.weight + traitorActor.piercing.tongue.weight > 2) {
 						r.push(`透过${his}的穿孔怯生生地含糊说道`);
 					} else {
-						r.push(`mumbles meekly`);
+						r.push(`怯生生地咕哝`);
 					}
 				} else {
-					r.push(`gestures meekly`);
+					r.push(`怯生生地比划`);
 				}
 				r.push(`${he}在工作中偶尔见到的几名不起眼的市民给${him}传了几条消息。显然，他们只是问${he}是否希望获得自由。当被问及${he}是否真的希望获得自由时，${he}`);
 				if (canTalk(traitorActor)) {
 					if (SlaveStatsChecker.checkForLisp(traitorActor)) {
-						r.push(`lisps faintly,`);
+						r.push(`含糊地吐出`);
 					} else {
-						r.push(`mutters faintly,`);
+						r.push(`低声咕哝，`);
 					}
 					r.push(Spoken(traitorActor, `"对不起，${Master}。是的。"`));
 				} else {
@@ -218,7 +218,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			App.Events.addParagraph(node, r);
 
 			const responses = [
-				new App.Events.Result(`Free ${him}`, free),
+				new App.Events.Result(`释放 ${him}`, free),
 				new App.Events.Result(`告诉${him}以后不要再理会女儿们`, ignore),
 				new App.Events.Result(`因叛国言论公开鞭笞${him}`, flog),
 			];
@@ -226,7 +226,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			if (V.seeExtreme === 1) {
 				responses.push(new App.Events.Result(`对 ${him} 进行化学脑叶切除，以抹除该事件的任何记录`, lobotomy));
 				if (!FutureSocieties.isActive('FSPaternalist')) {
-					responses.push(new App.Events.Result(`Publicly execute ${him}`, execute));
+					responses.push(new App.Events.Result(`公开处决 ${him}`, execute));
 				}
 			}
 
@@ -357,7 +357,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			unlock();
 			r.push(`你告知 ${him} that ${he} 可能会为你充当双面间谍。 ${He} 点头，匆匆走出顶层公寓。 ${He} wanders down through the arcology, attracting little notice. One moment the monitors have ${him} 艰难地穿过密不透风的人群，下一刻，他们便不见了。`);
 			if (traitorActor.intelligence + traitorActor.intelligenceImplant < 10) {
-				r.push(`${He} isn't the brightest slave, but ${he} means well. Hopefully this will not come back to bite you.`);
+				r.push(`${He}算不上最聪明的奴隶，但${he}是好意。希望这不会反过来给你带来麻烦。`);
 			} else {
 				r.push(`${He} 足够聪明，至少很可能对尾随你的那群人造成一些伤害。`);
 			}
@@ -370,7 +370,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			const frag = new DocumentFragment();
 			let r = [];
 			unlock();
-			r.push(`${traitorActor.slaveName} nods ${his} head in acceptance. There is too much at stake to take such a risk. All attempts to use your monitoring systems to find the citizens who contacted ${him} fail; 看来他们破坏你系统的能力相当可观。 ${He} keeps ${his} 双唇紧闭，努力阻止流言传播，但 <span class="devotion dec">whispers of freedom</span> 仍然设法耗尽了你的奴隶。`);
+			r.push(`${traitorActor.slaveName} 点点头，接受 ${his} 的提议。事情关系重大，不能冒这个险。所有尝试使用你的监控系统来寻找与 ${him} 联系的市民都失败了；看来他们破坏你系统的能力相当可观。${He} 保持 ${his} 双唇紧闭，努力阻止流言传播，但 <span class="devotion dec">whispers of freedom</span> 仍然设法耗尽了你的奴隶。`);
 			getSlaves().filter(desiresFreedom).forEach(s => s.devotion -= 5);
 			App.Events.addParagraph(frag, r);
 			return frag;
@@ -380,7 +380,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			const frag = new DocumentFragment();
 			let r = [];
 			unlock();
-			r.push(`You decide to release ${him} 到街上去，留意 ${him}. ${He} is quickly scooped up by several citizens, some of which you recognize from the earlier video, and taken away. There is a plot in motion against you, and it extends worryingly deep into your domain.`);
+			r.push(`你决定将 ${him} 释放到街上，留意 ${him}。${He} 被几个市民迅速带走，其中一些你之前在视频中见过。对你而言，一场阴谋正在酝酿，而且令人担忧地深入到了你的领地。`);
 			sendTraitor();
 			App.Events.addParagraph(frag, r);
 			return frag;
@@ -390,7 +390,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			const frag = new DocumentFragment();
 			let r = [];
 			unlock();
-			r.push(`You see no reason to humor them. All attempts to use your monitoring systems to find the citizens who visited ${traitorActor.slaveName} fail; it seems their ability to corrupt your systems is considerable. While ${he} doesn't talk, <span class="devotion dec">whispers of freedom</span> 仍然设法耗尽了你的奴隶。`);
+			r.push(`你没有理由去取悦他们。所有尝试使用你的监控系统来寻找访问过 ${traitorActor.slaveName} 的市民都失败了；看来他们破坏你系统的能力相当可观。虽然 ${he} 不说话，但 <span class="devotion dec">whispers of freedom</span> 仍然设法耗尽了你的奴隶。`);
 			getSlaves().filter(desiresFreedom).forEach(s => s.devotion -= 5);
 			App.Events.addParagraph(frag, r);
 			return frag;
@@ -400,13 +400,13 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			const frag = new DocumentFragment();
 			let r = [];
 			unlock();
-			r.push(`You calmly inform ${him} that ${he}'s free to go.`);
+			r.push(`你平静地告知${him}，${he}可以自由离开了。`);
 			if (traitor.type === "defiant") {
 				r.push(`${He} 发出了一声刺耳的冷笑，匆匆离开了顶层公寓。`);
 			} else {
 				r.push(`${He} 几乎震惊得瘫倒在地，但还是转过身，匆匆走出顶层公寓，泪水从 ${his} 目光。`);
 			}
-			r.push(`${He} wanders down through the arcology, attracting little notice. One moment the monitors have ${him} 艰难地穿过密不透风的人群，下一刻，他们便不见了。`);
+			r.push(`${He} 漫无目的地穿过弧形建筑，几乎没有引起注意。片刻之前，监控画面中还显示 ${him} 艰难地穿过密不透风的人群，下一刻，他们便不见了。`);
 			sendTraitor();
 			App.Events.addParagraph(frag, r);
 			return frag;
@@ -417,11 +417,11 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			let r = [];
 			unlock();
 			if (traitor.type === "defiant") {
-				r.push(`${traitorActor.slaveName} merely <span class="devotion dec">smirks</span> 当明显可以看出你并不打算惩罚 ${him} for ${his} transgressions.`);
+				r.push(`${traitorActor.slaveName} merely <span class="devotion dec">冷笑</span> 当明显可以看出你并不打算惩罚 ${him} for ${his} transgressions.`);
 			} else {
-				r.push(`${traitorActor.slaveName} almost <span class="devotion dec">faints with relief</span> 当明显可以看出你并不打算惩罚 ${him} for speaking of freedom.`);
+				r.push(`${traitorActor.slaveName} almost <span class="devotion dec">因如释重负而晕倒</span> 当明显可以看出你并不打算惩罚 ${him} for speaking of freedom.`);
 			}
-			r.push(`所有试图利用监控系统找出联系 ${him} fail; 看来他们破坏你系统的能力相当可观。 <span class="devotion dec">Whispers of freedom</span> 在你的奴隶中间如火燎原般传播。`);
+			r.push(`所有试图利用监控系统找出联系 ${him} fail; 看来他们破坏你系统的能力相当可观。 <span class="devotion dec">自由的低语</span> 在你的奴隶中间如火燎原般传播。`);
 			getSlaves().filter(desiresFreedom).forEach(s => s.devotion -= 10);
 			traitorActor.devotion -= 15;
 			newRumor.weakness();
@@ -433,7 +433,7 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			const frag = new DocumentFragment();
 			let r = [];
 			unlock();
-			r.push(`You announce that a treasonous slave will be publicly flogged. Treason is understood in the Free Cities to be activity that tends to undermine slavery, and public interest is considerable when ${traitorActor.slaveName} is dragged out into a public atrium and secured to a post. You do your duty; the one that passes the sentence should swing the lash. The ordeal is long and bloody. The populace understand the necessity of the punishment, though they are <span class="reputation dec">disturbed</span> that such a thing could happen in your penthouse of all places. The effect on ${traitorActor.slaveName}'s health <span class="health dec">is serious,</span> and ${he} is <span class="trust dec">害怕再次让你失望。</span>`);
+			r.push(`你宣布将对一名叛逆的奴隶进行公开鞭刑。在自由之城中，叛逆被定义为任何倾向于破坏奴隶制的活动，而当 ${traitorActor.slaveName} 被拖到公共广场并绑在柱子上时，公众的兴趣相当高涨。你履行了你的职责；下达判决的人应当挥动鞭子。这场折磨漫长而血腥。民众理解惩罚的必要性，尽管他们对这样的事情竟然发生在你的豪宅里感到 <span class="reputation dec">不安</span>。${traitorActor.slaveName} 的健康 <span class="health dec">受到了严重损害</span>，而 ${he} 则 <span class="trust dec">害怕再次让你失望</span>。`);
 			traitorActor.trust -= 15;
 			repX(-500, "event", traitorActor);
 			healthDamage(traitorActor, 30);
@@ -445,13 +445,13 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			const frag = new DocumentFragment();
 			let r = [];
 			unlock();
-			r.push(`你告知 ${traitorActor.slaveName} that ${he} is to return to ${his} duties, which ${he} does, mystified. Later in the day ${he} finds ${himself} scheduled for surgery, and meekly goes. As ${he} 感受到注射器的冰凉触感，里面装满了强效的化学脑叶切除剂, ${he} 抬头看向自动手术设备上方的摄像头，带着一丝`);
+			r.push(`你告知 ${traitorActor.slaveName} that ${he} 是要返回 ${his} 的职责，这 ${he} 做到了，一脸困惑。当天晚些时候，${he} 发现 ${himself} 被安排接受手术，于是默默地去了。当 ${he} 感受到注射器冰冷的触感，里面装满了强效的化学脑叶切除剂，${he} 抬头看向自动手术设备上方的摄像头，带着一丝`);
 			if (traitor.type === "defiant") {
 				r.push(`regret`);
 			} else {
-				r.push(`resigned apology`);
+				r.push(`无奈的道歉`);
 			}
-			r.push(`in ${his} eyes. When ${he} 几小时后被解除手术监护，那一丝神情已经消失。 <span class="red">As is everything.</span>`);
+			r.push(`在 ${his} 眼中。当 ${he} 几小时后被解除手术监护，那一丝神情已经消失。 <span class="red">As is everything.</span>`);
 			applyMindbroken(traitorActor);
 			App.Events.addParagraph(frag, r);
 			return frag;
@@ -461,17 +461,17 @@ App.Events.PUndergroundRailroad = class PUndergroundRailroad extends App.Events.
 			const frag = new DocumentFragment();
 			let r = [];
 			unlock();
-			r.push(`You announce that a treasonous slave will be publicly executed. Treason is understood in the Free Cities to be activity that tends to undermine slavery, and public interest is considerable when ${traitorActor.slaveName} 被拖进公共中庭，并被`);
+			r.push(`你宣布一名叛逆的奴隶将被公开处决。在自由城市中，叛逆被理解为任何倾向于破坏奴隶制的活动，而当 ${traitorActor.slaveName} 被拖进公共中庭并被`);
 			if (FutureSocieties.isActive('FSAztecRevivalist')) {
-				r.push(`has ${his} heart cut out of ${his} living body.`);
+				r.push(`从${his}活生生的身体里挖出了${his}的心脏。`);
 			} else if (FutureSocieties.isActive('FSEdoRevivalist')) {
-				r.push(`is boiled alive.`);
+				r.push(`被活活煮死。`);
 			} else if (FutureSocieties.isActive('FSRomanRevivalist')) {
 				r.push(`被钉在十字架上悬挂着，直到${he}死去。`);
 			} else {
-				r.push(`is summarily hanged.`);
+				r.push(`被立即绞死。`);
 			}
-			r.push(`民众理解这项惩罚的必要性，尽管他们 <span class="reputation dec">disturbed</span> that such a thing could happen in your penthouse of all places. The surviving slaves are <span class="trust dec">terrified</span> 在示众时……但至少你可以确信，他们会记住辜负你的代价。`);
+			r.push(`民众理解这项惩罚的必要性，尽管他们 <span class="reputation dec">震惊</span> 这样的事情竟然会发生在你的公寓里。幸存的奴隶们 <span class="trust dec">恐惧</span> 在示众时……但至少你可以确信，他们会记住辜负你的代价。`);
 			repX(-500, "event", traitorActor);
 			getSlaves().forEach(function(s) {
 				s.trust -= 10 + random(10);

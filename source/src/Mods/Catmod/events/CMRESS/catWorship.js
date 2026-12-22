@@ -56,11 +56,11 @@ App.Events.CMRESSCatWorship = class CMRESSCatWorship extends App.Events.BaseEven
 			t = [];
 			t.push(`你也走进淋浴间，伴随着${eventSlave.slaveName}喵呜般的呻吟声，以及水轻柔拍打在皮肤和皮毛上的声音。你脱掉裤子和${PC.dick !== 0 ? "gripping your dick with one hand" : "准备好你随身携带的假阳具，正是为了应对这种情况"}，那名奴隶正服侍着${eventSlave.slaveName}的`);
 			if (eventSlave.dick > 0) {
-				t.push(`throbbing cock`);
+				t.push(`勃起的阴茎`);
 			} else if (eventSlave.vagina > 0) {
-				t.push(`drooling cunt`);
+				t.push(`流口水的屁股`);
 			} else {
-				t.push(`smooth crotchfur`);
+				t.push(`光滑的阴毛`);
 			}
 			t.push(`当你从后方把${himU}提起时，${himU}惊讶地叫了一声，但当你调整角度将${PC.dick !== 0 ? "yourself" : "your strapon"}顶入${himU}时，${himU}并没有反抗。剧烈的扭动立刻让${hisU}对${eventSlave.slaveName}胯部的侍奉变得不稳而颤抖——但你抽插带来的零散舔舐，再加上另一名奴隶仍在膜拜${his}的臀部，只是让${eventSlave.slaveName}更加气喘吁吁、一塌糊涂。${He}用${his}那双猫似的大眼睛<span class="devotion inc">深情地</span>向你眨动，并向前倾身，在你向前顶入下方奴隶时，在你唇上落下<span class="trust inc">温柔的一吻</span>，随后在舌头深深顶入${his}臀部的状态下，喷涌出你所见过最激烈的高潮，你们的双唇紧锁在一起，而且`);
 			if (eventSlave.dick > 0) {
@@ -82,7 +82,7 @@ App.Events.CMRESSCatWorship = class CMRESSCatWorship extends App.Events.BaseEven
 				if (canPenetrateThroat(eventSlave)) {
 					t.push(`吞咽 ${himselfU} 的阴茎`);
 				} else {
-					t.push(`sucking ${his} cock`);
+					t.push(`吸${his}的阴茎`);
 				}
 			} else if (eventSlave.vagina > 0) {
 				t.push(`将毛茸茸的大腿紧紧夹在 ${his} 头上，舔弄 ${him}`);

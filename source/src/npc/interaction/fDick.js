@@ -31,9 +31,9 @@ App.Interact.fDick = function(slave) {
 	} else if (amount <= 140) {
 		load = "a huge spurt of seed";
 	} else if (amount <= 160) {
-		load = "a giant and drawn out gush";
+		load = "一股巨大而绵长的喷涌";
 	} else if (amount <= 180) {
-		load = "an enormous and belly swelling load";
+		load = "一股巨大到令腹部鼓起的量";
 	} else if (amount <= 200) {
 		load = "一股惊人的、持久而令腹部膨胀的精液";
 	} else {
@@ -119,7 +119,7 @@ App.Interact.fDick = function(slave) {
 		}
 
 		if (!isAmputee(slave)) {
-			text.push(`You direct ${slave.slaveName} to lie down and ready ${himself} as you step over to ${him} and align your`);
+			text.push(`你指示${slave.slaveName}躺下并准备好${himself}，同时跨步到${him}身旁，将你的`);
 
 			if (!anusFirst) {
 				if (V.PC.vagina === 0) {
@@ -138,28 +138,28 @@ App.Interact.fDick = function(slave) {
 			text.push(`with ${his}`);
 
 			if (slave.piercing.vagina.weight > 1 && slave.dick !== 0) {
-				text.push(`pierced cock-head.`);
+				text.push(`穿刺的鸡巴头。`);
 			} else if (slave.piercing.vagina.weight === 1 && slave.dick !== 0) {
-				text.push(`pierced cock.`);
+				text.push(`被刺穿的阴茎。`);
 			} else {
 				text.push(`肉棒。`);
 			}
 
 			if (slave.fetish !== Fetish.MINDBROKEN && slave.fuckdoll === 0) {
 				if (slave.devotion > 20) {
-					text.push(`${He} thought ${he} would be fucking another slave, not ${his} ${getWrittenTitle(slave)}, so to say ${he}'s 感到喜出望外，这种说法都算是轻描淡写。`);
+					text.push(`${He} thought ${he} 会是另一个该死的奴隶，而不是 ${his} ${getWrittenTitle(slave)}，这么说吧${he}'s 感到喜出望外，这种说法都算是轻描淡写。`);
 				} else if (slave.devotion >= -20) {
-					text.push(`${He} thought ${he} would be fucking another slave, not ${his} ${getWrittenTitle(slave)} ${he} has mixed feelings about this, but ${his} 身体迫不及待地想刺入你的深处。`);
+					text.push(`${He} thought ${he} would be fucking another slave, not ${his} ${getWrittenTitle(slave)} ${he} 对此感到复杂，但 ${his} 身体迫不及待地想刺入你的深处。`);
 				} else {
 					if (slave.trust < -20) {
-						text.push(`${He} 一想到被命令躺下、让另一个奴隶强暴，就已经惊恐万分， ${his} dick, but when ${he} 意识到换成是你时，那份恐惧便化作了困惑与极度惊骇交织。`);
+						text.push(`${He} 一想到被命令躺下、让另一个奴隶强暴，就已经惊恐万分， ${his} 但当你 ${he} 意识到换成是你时，那份恐惧便化作了困惑与极度惊骇交织。`);
 					} else {
 						text.push(`${His} 一想到要刺入你的深处，阴茎便立刻勃起; this may be ${his} 换个机会反过来压你一头。`);
 					}
 				}
 			}
 
-			text.push(`You slowly lower yourself onto ${his} ${dickAdj} dick, savoring every`);
+			text.push(`你缓缓沉下身，坐到${his} ${dickAdj}的阴茎上，细细品味着每一`);
 
 			if (V.showInches === 2) {
 				text.push(`inch,`);
@@ -168,12 +168,12 @@ App.Interact.fDick = function(slave) {
 			}
 
 			if (slave.dick <= 6) {
-				text.push(`直到你发现自己将它完全吞入，坐在 ${his} pelvis.`);
+				text.push(`直到你发现自己将它完全吞入，坐在 ${his} 骨盆。`);
 			} else {
-				text.push(`直到你觉得自己再也承受不住 ${him} inside you.`);
+				text.push(`直到你觉得自己再也承受不住 ${him} 在你体内。`);
 			}
 
-			text.push(`Making eye contact${!canSee(slave) ? `（尽你所能）` : ``}, you reach`);
+			text.push(`进行眼神交流${!canSee(slave) ? `（尽你所能）` : ``}, you reach`);
 
 			if (V.PC.belly < 5000 && slave.belly < 5000) {
 				text.push(`back`);
@@ -182,17 +182,17 @@ App.Interact.fDick = function(slave) {
 			}
 
 			if (slave.scrotum > 0) {
-				text.push(`and stroke ${his} ${ballSize} balls,`);
+				text.push(`并抚摸 ${his} ${ballSize} 睾丸，`);
 			} else if (slave.vagina > -1) {
-				text.push(`and tease ${his} neglected pussy,`);
+				text.push(`并挑逗 ${his} 被忽视的阴道，`);
 			} else {
-				text.push(`and stroke ${his} soft perineum,`);
+				text.push(`and stroke ${his}柔软的会阴，`);
 			}
 
 			text.push(`明确无误地表明你想要 ${his} cum.`);
 
 			if (slave.fetish === Fetish.MINDBROKEN) {
-				text.push(`Like a doll, ${he} dumbly remains still, completely indifferent that ${he}'深陷于${his} ${getWrittenTitle(slave)}之中's`);
+				text.push(`像一个洋娃娃， ${he}呆滞地保持不动，完全对 ${he}'深陷于${his} ${getWrittenTitle(slave)}之中's`);
 
 				if (!anusFirst) {
 					text.push(`小穴。`);
@@ -208,16 +208,16 @@ App.Interact.fDick = function(slave) {
 					text.push(`anus;`);
 				}
 
-				text.push(`it seems ${slave.slaveName} came too. Since ${he} is mindbroken, ${his} 对你的反应纯粹是生理性的，你的行为对 ${him} mentally. You leave your toy for one of your other slaves to clean and maintain.`);
+				text.push(`似乎 ${slave.slaveName}也来了。自从 ${he} is mindbroken, ${his} 对你的反应纯粹是生理性的，你的行为对 ${him}在心理上。你把你的玩具留给其他奴隶之一去清理和维护。`);
 			} else if (slave.devotion > 50) {
 				if (slave.trust < -20) {
-					text.push(`已经以尽可能快的速度遵从了你的指示 ${he} could in fear of your wrath, ${he} tries ${his} 在你颠动时尽力取悦你`);
+					text.push(`已经以尽可能快的速度遵从了你的指示 ${he}可能因为害怕你的愤怒， ${he} tries ${his} 在你颠动时尽力取悦你`);
 
 					if (V.PC.belly >= 5000) {
-						text.push(`your gravid bulk`);
+						text.push(`你怀孕的臃肿身体`);
 					}
 
-					text.push(`on ${his} obedient cock. ${He} timidly warns you that ${he} is about to cum; 作为回应，你加快节奏，并用力夹紧 ${his} throbbing shaft. ${He} squeaks lewdly, overwhelmed by your orgasmic ${cunt} spasms, and unloads ${load} 进入你体内，随后顺从地道歉。`);
+					text.push(`on ${his}顺从的阴茎。${He}胆怯地警告你${he} is about to cum; 作为回应，你加快节奏，并用力夹紧 ${his}抽动的阴茎。${He}淫荡地呻吟着，被你狂暴的${cunt}痉挛所淹没，并释放出${load} 进入你体内，随后顺从地道歉。`);
 				} else if (slave.trust <= 20) {
 					text.push(`迅速而顺从地遵从了你的指示, ${he} tries ${his} 在你颠动时尽力取悦你`);
 
@@ -225,51 +225,51 @@ App.Interact.fDick = function(slave) {
 						text.push(`your gravid bulk`);
 					}
 
-					text.push(`on ${his} eager cock. ${He} grabs your hips and warns you ${he} is about to cum; 作为回应，你加快节奏，鼓励着 ${him} to impale you on ${his} throbbing shaft. ${He} squeals lewdly, overwhelmed by your orgasmic ${cunt} spasms, and unloads ${load} 进入你体内，然后扶你起来。`);
+					text.push(`on ${his}渴望的阴茎。${He}抓住你的臀部并警告你${he} is about to cum; 作为回应，你加快节奏，鼓励着 ${him}将你刺穿${his} throbbing shaft. ${He}淫荡地尖叫着，被你狂暴的${cunt} spasms, and unloads ${load} 进入你体内，然后扶你起来。`);
 				} else {
-					text.push(`Having followed your instructions with gusto, ${he} energetically pounds you while you bounce`);
+					text.push(`热情地遵照你的指示后，${he}在你起伏晃动时奋力地撞击着你`);
 
 					if (V.PC.belly >= 5000) {
 						text.push(`your gravid bulk`);
 					}
 
-					text.push(`on ${his} eager cock. ${He} 抓住你的腰，拼命地警告你 ${he} can't hold out any longer; 作为回应，你加快节奏，身体前倾 ${him} over the edge and forcing ${him} to impale you on ${his} twitching shaft. ${He} moans loudly, overwhelmed by your orgasmic ${cunt} spasms, and unloads ${load} 进入你体内，然后将你拉入性爱后的拥抱中。`);
+					text.push(`on ${his} eager cock. ${He} 抓住你的腰，拼命地警告你 ${he} can't hold out any longer; 作为回应，你加快节奏，身体前倾 ${him}失控并迫使${him} to impale you on ${his}抽搐的阴茎。${He}大声呻吟，被你狂喜的${cunt} spasms, and unloads ${load} 进入你体内，然后将你拉入性爱后的拥抱中。`);
 				}
 			} else if (slave.devotion >= -20) {
 				if (slave.trust < -20) {
-					text.push(`Having hesitatingly followed your instructions, ${he} lies as still as ${he} can beneath you while you bounce`);
+					text.push(`在犹豫不决地遵循你的指示后，${he}像${he}一样静止地躺在你下面，而你则在`);
 
 					if (V.PC.belly >= 5000) {
 						text.push(`your gravid bulk`);
 					}
 
-					text.push(`on ${his} terrified cock. While ${he} is too afraid to enjoy pleasuring you, ${he} obediently thrusts into you. ${He} timidly warns you that ${he} is about to cum; 作为回应，你加快节奏，并用力夹紧 ${his} throbbing shaft. ${He} 惊讶地叫出声来，被你的高潮快感所淹没 ${cunt} spasms, and blows ${load} 在你体内，像个乖巧的小奴隶。`);
+					text.push(`on ${his}害怕的阴茎。当${he}太害怕享受为你服务时，${he} 顺从地插入你体内。 ${He} timidly warns you that ${he} is about to cum; 作为回应，你加快节奏，并用力夹紧 ${his} throbbing shaft. ${He} 惊讶地叫出声来，被你的高潮快感所淹没 ${cunt} 抽搐着，吹出 ${load} 在你体内，像个乖巧的小奴隶。`);
 				} else if (slave.trust <= 20) {
-					text.push(`Having obediently followed your instructions, ${he} lies as still as ${he} can beneath you while you bounce`);
+					text.push(`乖乖听从了你的指示后，${he}躺在你身下，尽${he}所能保持不动，任由你起伏`);
 
 					if (V.PC.belly >= 5000) {
 						text.push(`your gravid bulk`);
 					}
 
-					text.push(`on ${his} willing cock. While ${he} is too uncertain of ${his} 在等级体系中的位置才能真正享受 ${himself}, ${he} hesitatingly thrusts into you. When ${he} feels ${he} is nearing ${his} limit, ${he} gives you proper warning that ${he} is about to cum; 作为回应，你加快节奏，并用力夹紧 ${his} throbbing shaft. ${He} 惊讶地叫出声来，被你的高潮快感所淹没 ${cunt} spasms and boldness, and blows ${load} 在混乱中进入你体内。`);
+					text.push(`on ${his} 愿意的阴茎。当 ${he} 对于 ${his} 在等级体系中的位置才能真正享受 ${himself}, ${he} 犹豫地插入你体内。当 ${he} feels ${he} 接近 ${his} 极限时， ${he} 给你适当的警告，${he} is about to cum; 作为回应，你加快节奏，并用力夹紧 ${his} throbbing shaft. ${He} 惊讶地叫出声来，被你的高潮快感所淹没 ${cunt}痉挛和大胆，以及击打${load} 在混乱中进入你体内。`);
 				} else {
-					text.push(`Having obediently followed your instructions, ${he} energetically pounds you while you bounce`);
+					text.push(`顺从地遵照你的指示后，${he}在你起伏晃动时奋力地撞击着你`);
 
 					if (V.PC.belly >= 5000) {
 						text.push(`your gravid bulk`);
 					}
 
-					text.push(`on ${his} eager cock. ${He} 抓住你的臀部，过于急切地撞击你，甚至在你开始感到 ${him} tense with orgasm. Without so much as a warning to you, ${he} trembles with orgasm, pumping ${his} load deep into your ${cunt} and setting off your own. You glare daggers at ${him} as ${he} profusely apologizes for ${his} lack of restraint.`);
+					text.push(`on ${his} eager cock. ${He} 抓住你的臀部，过于急切地撞击你，甚至在你开始感到 ${him}紧张得快要达到高潮。没有给你任何警告，${he}因高潮而颤抖，喷射着${his}将精液深深注入你的${cunt}并引发你自己的高潮。你怒视着${him} as ${he} profusely apologizes for ${his}缺乏自制力。`);
 				}
 			} else {
 				if (slave.trust < -20) {
-					text.push(`已经以尽可能快的速度遵从了你的指示 ${he} could, ${he} lies as still as ${he} can beneath you while you bounce`);
+					text.push(`已经以尽可能快的速度遵从了你的指示 ${he} 可能， ${he} lies as still as ${he} can beneath you while you bounce`);
 
 					if (V.PC.belly >= 5000) {
 						text.push(`your gravid bulk`);
 					}
 
-					text.push(`on ${his} reluctant cock. While ${he} 太害怕主动参与取悦你，你只好将就着用 ${he}'s giving. ${He} timidly warns you that ${he} is about to cum; 作为回应，你加快节奏，并用力夹紧 ${his} throbbing shaft. ${He} 淫荡地叫出声，被你的高潮所淹没 ${cunt} spasms, and unloads ${load} inside of you despite ${his} fear.`);
+					text.push(`on ${his}不情愿的阴茎。虽然 ${he} 太害怕主动参与取悦你，你只好将就着用 ${he}'正在给予。 ${He} timidly warns you that ${he} is about to cum; 作为回应，你加快节奏，并用力夹紧 ${his} throbbing shaft. ${He} 淫荡地叫出声，被你的高潮所淹没 ${cunt} spasms, and unloads ${load}在你体内，尽管 ${his}恐惧。`);
 				} else if (slave.trust <= 20) {
 					text.push(`已经以尽可能快的速度遵从了你的指示 ${he} could, ${he} lies as still as ${he} can beneath you while you bounce`);
 
@@ -277,18 +277,18 @@ App.Interact.fDick = function(slave) {
 						text.push(`your gravid bulk`);
 					}
 
-					text.push(`on ${his} reluctant cock. While ${he} is too hateful to be an active participant in pleasuring you, you make do with what ${he}'s got. ${He} 淫荡地叫出声，被你的高潮所淹没 ${cunt} spasms, and unloads ${load} 毫无预兆地深深插入你体内。 ${He} <span class="orangered">smirks a little</span> as you glare daggers at ${him}.`);
+					text.push(`on ${his} reluctant cock. While ${he}太恨你，无法主动参与取悦你，你只能将就着 ${he}'所拥有的。 ${He} 淫荡地叫出声，被你的高潮所淹没 ${cunt} spasms, and unloads ${load} 毫无预兆地深深插入你体内。 ${He} <span class="orangered">露出一丝微笑</span>，当你怒视着 ${him}.`);
 
 					slave.trust++;
 				} else if (overpowerCheck(slave, V.PC) < random(1, 100)) {
-					text.push(`Without warning, ${he} 将你翻成侧卧，仍保持完全插入,`);
+					text.push(`毫无预警，${he} 将你翻成侧卧，仍保持完全插入,`);
 
 					if (slave.belly >= 300000) {
-						text.push(`一边用着，一边把你摆成双手双膝撑地的姿势 ${his} ${belly} belly to pin you under ${him}.`);
+						text.push(`一边用着，一边把你摆成双手双膝撑地的姿势 ${his} ${belly} 腹部将你压在下面 ${him}.`);
 					} else if (V.PC.belly >= 5000) {
 						text.push(`将你翻成传教士体位，同时按住你的手臂和腿。`);
 					} else if (V.PC.boobs >= 1000) {
-						text.push(`pushes your face down into your`);
+						text.push(`把你的脸按进你的`);
 						if (V.PC.boobsImplant > 0) {
 							text.push(`fake`);
 						}
@@ -297,7 +297,7 @@ App.Interact.fDick = function(slave) {
 						text.push(`翻过你的身体让你仰面躺下，同时按住你的双臂，强迫你摆出交配按压的姿势。`);
 					}
 
-					text.push(`如此大胆的举动让你完全措手不及，并给予你 ${him} the edge ${he} needs to pull it off. ${He} 毫不顾及你的感受，在你体内猛烈地抽送${(V.PC.pregKnown === 1) ? ` or your pregnancy` : ``}, fucking you senseless until ${he} 已经忍到了极限，深深地射进你的`);
+					text.push(`如此大胆的举动让你完全措手不及，并给予你 ${him} 边缘 ${he} 需要把它取下来。 ${He} 毫不顾及你的感受，在你体内猛烈地抽送${(V.PC.pregKnown === 1) ? ` or your pregnancy` : ``}, fucking you senseless until ${he} 已经忍到了极限，深深地射进你的`);
 					if (!anusFirst) {
 						text.push(`小穴。`);
 					} else {
@@ -306,16 +306,16 @@ App.Interact.fDick = function(slave) {
 
 					if (canImpreg(V.PC, slave) && slave.fetish === "pregnancy") {
 						if (hasAnyArms(slave)) {
-							text.push(`Running a hand across`);
+							text.push(`用手抚摸着`);
 						} else {
-							text.push(`Grinding against`);
+							text.push(`摩擦着`);
 						}
 
-						text.push(`your firm belly, ${he} decides ${his} job is not yet done`);
+						text.push(`你紧实的腹部，${he}认定${his}的工作还没做完`);
 						if (anusFirst && V.PC.mpreg !== 1) {
 							text.push(`so ${he} 把肉棒从你的后穴中抽出，戳进你的 ${V.PC.vagina < 2 ? "pussy" : "cunt"},`);
 							if (V.PC.vagina === 0) {
-								text.push(`<span class="virginity loss">taking your virginity in the way</span>,`);
+								text.push(`<span class="virginity loss">以</span>的方式夺走了你的童贞，`);
 								V.PC.vagina++;
 							}
 						} else if (!anusFirst && V.PC.mpreg === 1) {
@@ -327,18 +327,18 @@ App.Interact.fDick = function(slave) {
 						}
 						text.push(`然后再次狠狠地操弄你，铁了心要借这个机会`);
 						if (tryKnockMeUp(V.PC, 100, 2, slave)) {
-							text.push(`<span class="orangered">通过让你怀上 ${his} child.</span>`);
+							text.push(`<span class="orangered">通过让你怀孕 ${his}孩子。</span>`);
 						} else {
-							text.push(`通过试图让你怀上 ${his} child.`);
+							text.push(`通过试图让你怀上 ${his} 孩子。`);
 						}
-						text.push(`${He} manages to empty ${his} balls in your ${V.PC.mpreg ? "anal " : ""}在子宫里又来了几次，直到精疲力竭，迫使 ${him} 让你浑身抽搐、嘴角流着精液。`)
+						text.push(`${He} 设法排空 ${his} 睾丸在你的 ${V.PC.mpreg ? "anal " : ""}在子宫里又来了几次，直到精疲力竭，迫使 ${him} 让你浑身抽搐、嘴角流着精液。`)
 						if (V.PC.mpreg) {
 							seX(V.PC, "anal", slave, "penetrative", 5);
 						} else {
 							seX(V.PC, "vaginal", slave, "penetrative", 5);
 						}
 					} else {
-						text.push(`Contently sighing, ${he} pulls ${his} 从你被压垮的身体里抽出依然坚硬的阴茎，强行塞进你嘴里，准备再射一次，给你一个 <span class="orangered">taste of your place,</span> 然后留下你浑身抽搐、嘴角淌着精液。`);
+						text.push(` 满意地叹气，${he} pulls ${his} 从你被压垮的身体里抽出依然坚硬的阴茎，强行塞进你嘴里，准备再射一次，给你一个 <span class="orangered">taste of your place,</span> 然后留下你浑身抽搐、嘴角淌着精液。`);
 						seX(V.PC, "oral", slave, "penetrative");
 					}
 					slave.trust += 5;
@@ -347,24 +347,24 @@ App.Interact.fDick = function(slave) {
 					text.push(`你感到 ${him} 在你身下强势地挪动身体，并作为回应`);
 
 					if (slave.scrotum > 0) {
-						text.push(`clamp down on ${his} balls`);
+						text.push(`夹紧 ${his} balls`);
 					} else {
-						text.push(`twist ${his} dick at an odd angle`);
+						text.push(`扭转 ${his}阴茎以奇怪的角度`);
 					}
 
-					text.push(`until ${he} behaves. ${He} 在你起伏时，发出一声混杂着厌恶与快感的呻吟`);
+					text.push(`until ${he} 表现。 ${He} 在你起伏时，发出一声混杂着厌恶与快感的呻吟`);
 
 					if (V.PC.belly >= 5000) {
 						text.push(`your gravid bulk`);
 					}
 
-					text.push(`on ${his} traitorous cock. ${He} 也许不愿顺从你的意愿，但你已经 ${his} 身体已完全被你掌控，尽管仍要你包揽所有体力活。 ${He} 淫荡地叫出声，被你的高潮所淹没 ${cunt} 痉挛起来，毫无预兆地在你体内深处释放。 ${He} <span class="orangered">smirks a little</span> as you glare daggers at ${him}.`);
+					text.push(`on ${his}叛徒的阴茎。 ${He} 也许不愿顺从你的意愿，但你已经 ${his} 身体已完全被你掌控，尽管仍要你包揽所有体力活。 ${He} 淫荡地叫出声，被你的高潮所淹没 ${cunt} 痉挛起来，毫无预兆地在你体内深处释放。 ${He} <span class="orangered">smirks a little</span> as you glare daggers at ${him}.`);
 
 					slave.trust++;
 				}
 			}
 		} else {
-			text.push(`You step over to pick up ${slave.slaveName}, lie ${him} down and get ${him} ready. Then you align your`);
+			text.push(`你走过去抱起${slave.slaveName}，把${him}放下并让${him}做好准备。然后你调整好你的`);
 
 			if (!anusFirst) {
 				if (V.PC.vagina === 0) {
@@ -381,33 +381,33 @@ App.Interact.fDick = function(slave) {
 			text.push(`with`);
 
 			if (slave.piercing.vagina.weight > 1 && slave.dick !== 0) {
-				text.push(`${his} pierced cock-head.`);
+				text.push(`${his}被穿透的阴茎头。`);
 			} else if (slave.piercing.vagina.weight === 1 && slave.dick !== 0) {
-				text.push(`${his} pierced cock`);
+				text.push(`${his}被穿透的阴茎`);
 			} else {
-				text.push(`${his} cock`);
+				text.push(`${his} 阴茎`);
 			}
 
-			text.push(`and lower yourself onto ${his} ${dickAdj} dick`);
+			text.push(`然后沉下身，坐到${his} ${dickAdj}的阴茎上`);
 
 			if (slave.dick <= 6) {
-				text.push(`until you are sitting on ${his} loins.`);
+				text.push(`直到你坐在${his}的胯部。`);
 			} else {
 				text.push(`直到你觉得自己再也承受不住 ${him} inside you.`);
 			}
 
-			text.push(`You reach back`);
+			text.push(`你向后伸手`);
 
 			if (slave.scrotum > 0) {
 				text.push(`and stroke ${his} ${ballSize} 睾丸。`);
 			} else if (slave.vagina > -1) {
-				text.push(`and tease ${his} neglected pussy.`);
+				text.push(`and tease ${his} 被忽视的阴道。`);
 			} else {
-				text.push(`and stroke ${his} soft perineum.`);
+				text.push(`and stroke ${his} 柔软的会阴。`);
 			}
 
 			if (slave.fetish === Fetish.MINDBROKEN) {
-				text.push(`Like a broken doll, ${he} dumbly remains still, watching you without interest. You start moving up and on ${his} 肉棒，直到你高潮，并注意到⟦0⟧也高潮了 ${slave.slaveName}. 自从 ${he} is mindbroken, ${his} 对你的反应纯粹是生理性的，你的行为对 ${him} mentally. You leave your toy for one of your other slaves to clean and maintain.`);
+				text.push(`像一个破碎的娃娃， ${he} 愚钝地保持不动，无趣地看着你。你开始向上移动 ${his} 肉棒，直到你高潮，并注意到也高潮了 ${slave.slaveName}. 自从 ${he} is mindbroken, ${his} 对你的反应纯粹是生理性的，你的行为对 ${him} mentally. You leave your toy for one of your other slaves to clean and maintain.`);
 			} else {
 				text.push(`你骑乘着无助的奴隶，直到你们两人都高潮。`);
 			}
@@ -423,39 +423,39 @@ App.Interact.fDick = function(slave) {
 		if (canMove(slave) && slave.fetish !== Fetish.MINDBROKEN && V.postSexCleanUp > 0) {
 			switch (slave.assignment) {
 				case "whore":
-					text.push(`${He} heads to the bathroom to clean ${his} dick before returning to selling ${his} body publicly.`);
+					text.push(`${He}去浴室清洗${his}的阴茎，然后回来继续公开售卖${his}的身体。`);
 					break;
 				case "serve the public":
-					text.push(`${He} heads to the bathroom to clean ${his} 阴茎，然后重新允许公众使用 ${his} 身体。`);
+					text.push(`${He} 去浴室清洁 ${his} 阴茎，然后重新允许公众使用 ${his} 身体。`);
 					break;
 				case "rest":
 					text.push(`${He} heads to the bathroom to clean ${his} 阴茎，然后爬回床上。`);
 					break;
 				case "get milked":
-					text.push(`${He} hurries to the bathroom to clean ${his} dick`);
+					text.push(`${He}匆忙赶去浴室清洗${his}的阴茎`);
 					if (slave.lactation > 0) {
-						text.push(`before going to get ${his} uncomfortably milk-filled tits drained.`);
+						text.push(`然后去把${his}胀奶胀得难受的乳房排空。`);
 					} else {
 						text.push(`and then rests until ${his} 睾丸已经准备好再次被榨干了。`);
 					}
 					break;
 				case "please you":
-					text.push(`${He} hurries to the bathroom to clean ${his} 肉棒，然后回去等待你下次使用 ${his} 身体，仿佛什么都没发生过。`);
+					text.push(`${He} 匆忙去浴室清洁 ${his} 肉棒，然后回去等待你下次使用 ${his} 身体，仿佛什么都没发生过。`);
 					break;
 				case "be a subordinate slave":
-					text.push(`${He} moves to the bathroom to clean ${his} 肉棒，不过另一个奴隶决定来轮番使用它只是时间问题 ${his} 肉棒。`);
+					text.push(`${He} 移动去浴室清洁 ${his} 肉棒，不过另一个奴隶决定来轮番使用它只是时间问题 ${his} 肉棒。`);
 					break;
 				case "be a servant":
 					text.push(`${He} hurries to the bathroom to clean ${his} dick, since ${his} 你使用……的时候，杂务可不会自己完成 ${him}.`);
 					break;
 				case "be your Head Girl":
-					text.push(`${He} hurries to the bathroom to clean ${his} dick, worried that ${his} 你使用……的时候，那些家伙可不会闲着惹麻烦 ${him}.`);
+					text.push(`${He} hurries to the bathroom to clean ${his} 该死，担心那 ${his} 你使用……的时候，那些家伙可不会闲着惹麻烦 ${him}.`);
 					break;
 				case "guard you":
-					text.push(`${He} hurries off to wash ${his} 鸡巴，这样你无人看守的时间就会尽可能短。`);
+					text.push(`${He} 匆忙离开去洗 ${his} 鸡巴，这样你无人看守的时间就会尽可能短。`);
 					break;
 				case "work in the brothel":
-					text.push(`${He} goes to wash ${his} dick so ${his} next customer has no idea what ${he}'s been up to.`);
+					text.push(`${He}去清洗${his}的阴茎，好让${his}的下一位客人完全不知道${he}刚才干了什么。`);
 					break;
 				case "serve in the club":
 					text.push(`${He} goes to wash ${his} 鸡巴，让它看起来没被用过。`);
@@ -467,10 +467,10 @@ App.Interact.fDick = function(slave) {
 					text.push(`${He} goes off to wash ${his} 鸡巴，以免污染里面的食物 ${V.farmyardName}.`);
 					break;
 				case "work as a servant":
-					text.push(`${He} rushes to wash ${his} dick, impatient to get back to ${his} undiminished chores.`);
+					text.push(`${He}匆忙去清洗${his}的阴茎，急着回去继续${his}那没完没了的杂务。`);
 					break;
 				case "work as a nanny":
-					text.push(`${He} hurries off to wash off ${his} dick before heading back to the ${V.nurseryName}.`);
+					text.push(`${He}急忙跑去洗掉${his}阴茎，然后回到${V.nurseryName}。`);
 			}
 		}
 

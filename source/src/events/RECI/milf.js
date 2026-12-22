@@ -73,7 +73,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			}
 			t.push(`腿搭在${his}的壮硕身躯上，并展示${his}`);
 			if (eventSlave.chastityPenis === 1) {
-				t.push(`chastity caged dick.`);
+				t.push(`被贞操锁链束缚的阴茎。`);
 			} else if (canAchieveErection(eventSlave)) {
 				t.push(`勃起的阴茎紧紧压着${his}的腹部。`);
 			} else if (eventSlave.dick > 6) {
@@ -83,16 +83,16 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			} else if (eventSlave.labia > 0 && canDoVaginal(eventSlave)) {
 				t.push(`阴部，其唇部如此丰盈以至于 ${he}`);
 				if (hasBothArms(eventSlave)) {
-					t.push(`uses both hands`);
+					t.push(`使用双手`);
 				} else {
-					t.push(`uses ${his} hand`);
+					t.push(`使用${his}手`);
 				}
-				t.push(`to peel them apart.`);
+				t.push(`将它们分开。`);
 			} else if (canDoVaginal(eventSlave)) {
 				if (eventSlave.vagina > 1) {
 					t.push(`漂亮的大型阴道， ${he} 毫不羞耻地为你张开，`);
 				} else if (eventSlave.vagina > 0) {
-					t.push(`tight pussy.`);
+					t.push(`紧缩的阴道。`);
 				} else {
 					t.push(`处女的小穴。`);
 				}
@@ -100,47 +100,47 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 				if (eventSlave.anus > 1) {
 					t.push(`经验丰富的肛门， ${he} 为你毫不羞耻地眨眼睛。`);
 				} else if (eventSlave.vagina > 0) {
-					t.push(`tight anus.`);
+					t.push(`紧缩的肛门。`);
 				} else {
-					t.push(`virgin anus.`);
+					t.push(`处女的肛门。`);
 				}
 			}
 		} else if (eventSlave.belly >= 100000) {
 			t.push(`${he}顺从地转过身，稳住${himself}，然后向前倾身展示${his}`);
 			if (eventSlave.chastityPenis === 1) {
-				t.push(`chastity caged dick`);
+				t.push(`贞洁笼中的阴茎`);
 			} else if (canAchieveErection(eventSlave)) {
-				t.push(`erect cock`);
+				t.push(`勃起的阴茎`);
 			} else if (eventSlave.dick > 6) {
-				t.push(`fat member`);
+				t.push(`粗壮的阴茎`);
 			} else if (eventSlave.dick > 0) {
-				t.push(`poor flaccid member`);
+				t.push(`贫瘠的松弛成员`);
 			} else if (canDoVaginal(eventSlave)) {
 				if (eventSlave.vagina > 1) {
 					t.push(`漂亮的大型阴道， ${he} 毫不羞耻地为你张开，`);
 				} else if (eventSlave.vagina > 0) {
-					t.push(`tight pussy`);
+					t.push(`紧致的阴道`);
 				} else {
-					t.push(`virgin pussy`);
+					t.push(`处女的阴道`);
 				}
 			} else {
 				if (eventSlave.anus > 1) {
 					t.push(`经验丰富的肛门， ${he} 毫无羞耻地对你眨眼睛，`);
 				} else if (eventSlave.vagina > 0) {
-					t.push(`tight anus`);
+					t.push(`紧缩的肛门`);
 				} else {
-					t.push(`virgin anus`);
+					t.push(`处女的肛门`);
 				}
 			}
 			t.push(`没有${his} ${belly}的肚子碍事。`);
 		} else {
 			t.push(`${he} 顺从地后退坐到沙发上，张开${his}的${legs}，`);
 			if (eventSlave.belly >= 5000 || eventSlave.weight > 95) {
-				t.push(`lift ${his} belly,`);
+				t.push(`抬起${his}腹部，`);
 			}
-			t.push(`and display ${his}`);
+			t.push(`并展示${his}`);
 			if (eventSlave.chastityPenis === 1) {
-				t.push(`chastity caged dick.`);
+				t.push(`被贞操锁链束缚的阴茎。`);
 			} else if (canAchieveErection(eventSlave)) {
 				t.push(`勃起的阴茎，这不需要${he}触碰就能保持直立。`);
 			} else if (eventSlave.dick > 6) {
@@ -150,16 +150,16 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			} else if (eventSlave.labia > 0 && canDoVaginal(eventSlave)) {
 				t.push(`阴部，其唇部如此丰盈以至于 ${he}`);
 				if (hasBothArms(eventSlave)) {
-					t.push(`uses both hands`);
+					t.push(`使用双手`);
 				} else {
-					t.push(`uses ${his} hand`);
+					t.push(`使用${his}手`);
 				}
-				t.push(`to peel them apart.`);
+				t.push(`将它们分开。`);
 			} else if (canDoVaginal(eventSlave)) {
 				if (eventSlave.vagina > 1) {
 					t.push(`漂亮的大型阴道， ${he} 毫不羞耻地为你张开，`);
 				} else if (eventSlave.vagina > 0) {
-					t.push(`tight pussy.`);
+					t.push(`紧缩的阴道。`);
 				} else {
 					t.push(`处女的小穴。`);
 				}
@@ -167,16 +167,16 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 				if (eventSlave.anus > 1) {
 					t.push(`经验丰富的肛门， ${he} 为你毫不羞耻地眨眼睛。`);
 				} else if (eventSlave.vagina > 0) {
-					t.push(`tight anus.`);
+					t.push(`紧缩的肛门。`);
 				} else {
-					t.push(`virgin anus.`);
+					t.push(`处女的肛门。`);
 				}
 			}
 		}
 		App.Events.addParagraph(node, t);
 
 		t = [];
-		t.push(`你经常在这种检查中向奴隶连连发问；这有助于你判断他们的精神状态，而且用言语检查奴隶的思想，和用眼睛检查他们的身体部位同样重要。你突然清晰地记起当初得到${him}时${eventSlave.slaveName}是什么样子。那时${He}显得更年长。`);
+		t.push(`你经常会在这类检查中不断向奴隶抛出问题；这有助于你评估他们的精神状态，用言语去审问奴隶的内心，和用目光审视他们的身体部位一样至关重要。你突然清晰地回想起当初获得${him}时，${eventSlave.slaveName}是怎样的光景。那时的${He}看起来更加年长。`);
 		if (eventSlave.faceImplant > 0) {
 			t.push(`当然，从那时起${His}的容貌已经有所改善，让${him}漂亮了不少。`);
 		}
@@ -190,7 +190,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 		t.push(`良好的照料、饮食和锻炼创造了奇迹。但比所有这些微不足道的身体改善更重要的是，${his} ${App.Desc.eyesColor(eventSlave)}中显露出的性渴望让${him}看起来像个青少年。你问${him}，${he}是否还记得你奴役${him}时${he}是什么样子。${He}犹豫着，不知该如何回答，但决定诚实为上，并${say}，`);
 		t.push(Spoken(eventSlave, `“我每天都记得，${Master}。我很感激。那时我没觉得自己有多漂亮。”`));
 		t.push(`${He} giggles.`);
-		t.push(Spoken(eventSlave, `"成为fuckslave真的提升了我的自尊心。`));
+		t.push(Spoken(eventSlave, `成为fuckslave真的提升了我的自尊心。`));
 		if (eventSlave.energy > 95) {
 			t.push(Spoken(eventSlave, `我无法想象回到过去那种性生活那么少的日子。那太糟糕了。`));
 		} else if (eventSlave.fetish === "cumslut" && eventSlave.fetishStrength > 60) {
@@ -208,13 +208,13 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 		} else {
 			t.push(`${He}优美地拱起${his}的背，然后沿着沙发坐垫往下挪动${himself}，把${his} ${hands}从${his}的胯部移开，将${his} ${legs}分得更开，展示出${he}拥有的一切。`);
 		}
-		t.push(Spoken(eventSlave, `"我其实不太欣赏被 ${V.PC.title !== 0 ? `gorgeous` : `hot`} ${womenP} then, either. Not like I do now..."`));
+		t.push(Spoken(eventSlave, `"我其实不太欣赏被 ${V.PC.title !== 0 ? `gorgeous` : `hot`} ${womenP} 那么，也一样。不像我现在这样..."`));
 		App.Events.addParagraph(node, t);
 
 
 		App.Events.addResponses(node, [
 			new App.Events.Result(`然后 ${he} 就能享受一场美妙的挣扎 fuck`, roughSex, virginityWarning()),
-			new App.Events.Result(`Appreciate ${his} body`, gentleSex, virginityWarning()),
+			new App.Events.Result(`欣赏${his}的身体`, gentleSex, virginityWarning()),
 			new App.Events.Result(`让好色的老${girl}去干活`, partyGirl, virginityWarningDouble()),
 		]);
 
@@ -264,7 +264,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			if (eventSlave.belly >= 100000 || eventSlave.weight > 160) { // muscles check here!
 				t.push(`把自己拉到 ${his} 上`);
 			} else {
-				t.push(`haul ${his}`);
+				t.push(`拖拽 ${his}`);
 			}
 			if (eventSlave.weight > 160) {
 				t.push(`rippling`);
@@ -285,45 +285,45 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			}
 			if (eventSlave.belly >= 750000) {
 				if (eventSlave.bellyPreg > 0) {
-					t.push(`grotesquely pregnant`);
+					t.push(`畸形怀孕`);
 				} else {
-					t.push(`grotesquely inflated`);
+					t.push(`畸形膨胀`);
 				}
 			} else if (eventSlave.belly >= 600000) {
 				if (eventSlave.bellyPreg > 0) {
-					t.push(`dangerously pregnant`);
+					t.push(`危险怀孕`);
 				} else {
-					t.push(`dangerously distended`);
+					t.push(`危险膨胀`);
 				}
 			} else if (eventSlave.belly >= 450000) {
 				if (eventSlave.bellyPreg > 0) {
-					t.push(`immensely pregnant`);
+					t.push(`极度怀孕`);
 				} else {
-					t.push(`immensely distended`);
+					t.push(`极度膨胀`);
 				}
 			} else if (eventSlave.belly >= 150000) {
 				if (eventSlave.bellyPreg > 0) {
-					t.push(`massively pregnant`);
+					t.push(`巨大怀孕`);
 				} else {
-					t.push(`massively distended`);
+					t.push(`巨大膨胀`);
 				}
 			} else if (eventSlave.belly >= 120000) {
 				if (eventSlave.bellyPreg > 0) {
-					t.push(`enormously pregnant`);
+					t.push(`极其怀孕`);
 				} else {
-					t.push(`greatly gravid`);
+					t.push(`非常怀孕`);
 				}
 			} else if (eventSlave.belly >= 10000) {
 				if (eventSlave.bellyPreg > 3000) {
-					t.push(`heavily pregnant`);
+					t.push(`严重怀孕`);
 				} else if (eventSlave.bellyImplant > 3000) {
-					t.push(`very gravid`);
+					t.push(`非常怀孕`);
 				} else {
 					t.push(`taut`);
 				}
 			} else if (eventSlave.belly >= 5000) {
 				if (eventSlave.bellyPreg > 3000) {
-					t.push(`very pregnant`);
+					t.push(`非常怀孕的`);
 				} else if (eventSlave.bellyImplant > 3000) {
 					t.push(`gravid`);
 				} else {
@@ -331,9 +331,9 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 				}
 			} else if (eventSlave.belly >= 1500) {
 				if (eventSlave.bellyPreg > 0) {
-					t.push(`slightly pregnant`);
+					t.push(`略微怀孕`);
 				} else if (eventSlave.bellyImplant > 0) {
-					t.push(`slightly distended`);
+					t.push(`略微膨胀`);
 				} else {
 					t.push(`bloated`);
 				}
@@ -351,9 +351,9 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			}
 			t.push(`pushing`);
 			if (V.PC.dick === 0) {
-				t.push(`the strap-on`);
+				t.push(`套具`);
 			} else {
-				t.push(`your hard cock`);
+				t.push(`你的坚硬阴茎`);
 			}
 			if (canDoVaginal(eventSlave) && (!canDoAnal(eventSlave) || eventSlave.anus === 0 || eventSlave.vagina > 0)) {
 				t.push(`进入扭动的${girl}的`);
@@ -384,7 +384,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 						t.push(`疯狂地摆弄 ${his} 乳头。`);
 					}
 				} else if (canDoVaginal(eventSlave) && inHole === "ass" && eventSlave.dick === 0) {
-					t.push(`schlicking away.`);
+					t.push(`滑动着离开。`);
 				} else if (eventSlave.chastityPenis && !canDoVaginal(eventSlave)) {
 					t.push(`疯狂地揉搓${his}的会阴。`);
 				} else if (canAchieveErection(eventSlave)) {
@@ -424,7 +424,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 				}
 				t.push(`vagina`);
 			}
-			t.push(`off your thrusting`);
+			t.push(`停止推进`);
 			if (V.PC.dick === 0) {
 				t.push(`phallus,`);
 			} else {
@@ -432,9 +432,9 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			}
 			t.push(`但这只会给你强迫它的快感`);
 			if (inHole === "ass") {
-				t.push(`up ${his} ass`);
+				t.push(`向上${his}屁股`);
 			} else {
-				t.push(`into ${his} cunt`);
+				t.push(`进入${his}阴道`);
 			}
 			t.push(`再次伴随着假装少女般的抗议。${He}尽${his}所能维持伪装，但很快${he}能想出的最好办法就是可笑的`);
 			if (inHole === "ass") {
@@ -444,7 +444,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			}
 			t.push(`${He}'s`);
 			if (virginityLoss > 0) {
-				t.push(`quite sore from`);
+				t.push(`相当疼痛`);
 				if (virginityLoss === 2) {
 					t.push(`<span class="virginity loss">以如此粗暴的方式失去了${his}的肛门处女膜</span>`);
 					eventSlave.anus = 1;
@@ -453,7 +453,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 					eventSlave.vagina = 1;
 				}
 			} else {
-				t.push(`a little sore,`);
+				t.push(`有点疼`);
 			}
 			t.push(`并在${he}时僵硬地皱眉`);
 			if (eventSlave.belly < 600000) {
@@ -463,7 +463,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			}
 			t.push(`但摇了摇头摆脱它，然后<span class="devotion inc">给了你一个吻</span>，带着对于一个成熟奴隶而言出人意料的羞怯，而这位奴隶`);
 			if (inHole === "ass") {
-				t.push(`你刚刚fuck过的肛门。`);
+				t.push(`你刚刚操过的肛门。`);
 				seX(eventSlave, "anal", V.PC, "penetrative");
 				if (canPenetrate(V.PC)) {
 					tryKnockMeUp(eventSlave, 10, 1, V.PC);
@@ -499,23 +499,23 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			}
 			t.push(`供你细看。当你到达${him}时，你伸出手`);
 			if (hasBothArms(eventSlave)) {
-				t.push(`one of`);
+				t.push(`其中之一`);
 			}
-			t.push(`${hers}; ${he} takes it <span class="trust inc">trustingly,</span> ${his} grip`);
+			t.push(`${hers}; ${he} takes it <span class="trust inc">信任地,</span> ${his}握持`);
 			if (eventSlave.muscles > 50) {
-				t.push(`powerful and decisive.`);
+				t.push(`强大而果断`);
 			} else if (eventSlave.muscles > 30) {
-				t.push(`strong and sure.`);
+				t.push(`坚强而果断。`);
 			} else if (eventSlave.weight > 160) {
-				t.push(`excessively soft.`);
+				t.push(`过于柔软。`);
 			} else if (eventSlave.muscles > 5) {
-				t.push(`firm and warm.`);
+				t.push(`坚实而温暖。`);
 			} else if (eventSlave.muscles < -95) {
-				t.push(`almost nonexistent.`);
+				t.push(`几乎不存在。`);
 			} else if (eventSlave.muscles < -30) {
-				t.push(`weak and submissive.`);
+				t.push(`软弱而顺从。`);
 			} else {
-				t.push(`soft and feminine.`);
+				t.push(`柔软而女性化。`);
 			}
 			t.push(`你拉 ${him} 跪到沙发坐垫上，面朝房间里的一面镜墙。`);
 			if (canSee(eventSlave)) {
@@ -523,7 +523,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			} else {
 				t.push(`你得以一睹${his}失明的脸`);
 			}
-			t.push(`as you`);
+			t.push(`正如你`);
 			if (V.PC.belly >= 100000) {
 				t.push(`awkwardly`);
 			} else {
@@ -537,13 +537,13 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			} else if (V.PC.belly >= 1500) {
 				t.push(`捧着隆起的孕肚`);
 			} else if (V.PC.boobs >= 300) {
-				t.push(`holding your`);
+				t.push(`抱着你的`);
 				if (V.PC.boobsImplant / V.PC.boobs >= .60) {
 					t.push(`firm`);
 				} else {
 					t.push(`soft`);
 				}
-				t.push(`breasts hard`);
+				t.push(`乳房坚硬`);
 			} else if (V.PC.title === 1) {
 				t.push(`紧紧捂着你结实的胸部`);
 			} else {
@@ -551,19 +551,19 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			}
 			t.push(`against ${his}`);
 			if (eventSlave.weight > 160) {
-				t.push(`rippling backfat.`);
+				t.push(`波浪状的背肌。`);
 			} else if (eventSlave.weight > 130) {
-				t.push(`soft backfat.`);
+				t.push(`柔软的背肌。`);
 			} else if (eventSlave.weight > 95) {
-				t.push(`soft back.`);
+				t.push(`柔软的背部。`);
 			} else if (eventSlave.muscles > 95) {
-				t.push(`ripped back.`);
+				t.push(`肌肉分明的背部。`);
 			} else if (eventSlave.muscles > 30) {
-				t.push(`strong back.`);
+				t.push(`强壮的背部。`);
 			} else if (eventSlave.muscles > 5) {
-				t.push(`toned back.`);
+				t.push(`线条分明的背部。`);
 			} else {
-				t.push(`warm back.`);
+				t.push(`温暖的背部。`);
 			}
 			t.push(`一旦你在 ${his} 中就座`);
 			if (canDoVaginal(eventSlave) && (!canDoAnal(eventSlave) || eventSlave.anus === 0 || eventSlave.vagina > 0)) {
@@ -611,11 +611,11 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 					t.push(`${his} 胸口。`);
 				}
 			}
-			t.push(`Your fingers`);
+			t.push(`你的手指`);
 			if (eventSlave.faceShape === "cute" || eventSlave.weight > 97) {
 				t.push(`抚摸${his}柔软的脸颊，`);
 			} else {
-				t.push(`trace ${his} cheekbones,`);
+				t.push(`描绘${his}的颧骨，`);
 			}
 			if (eventSlave.weight > 130) {
 				t.push(`${his} 多余的下巴赘肉，`);
@@ -624,7 +624,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			} else {
 				t.push(`${his}下颌的线条，`);
 			}
-			t.push(`and the`);
+			t.push(`和`);
 			if (eventSlave.lips > 95) {
 				t.push(`${his}脸部最显著的特征；${his}极度膨胀的双唇。`);
 			} else if (eventSlave.lips > 70) {
@@ -638,7 +638,7 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			} else {
 				t.push(`${his}嘴部的轮廓。`);
 			}
-			t.push(`Your hands`);
+			t.push(`你的手`);
 			if (eventSlave.boobs >= 25000) {
 				t.push(`尽可能多地抚摸${his}难以置信的乳房，然后潜入${his}巨大乳房下方温暖的深处。`);
 			} else if (eventSlave.boobs >= 10000) {
@@ -743,9 +743,9 @@ App.Events.RECIMilf = class RECIMilf extends App.Events.BaseEvent {
 			if (eventSlave.belly >= 600000) {
 				t.push(`在 ${his} 的身躯上扭动`);
 			} else if (eventSlave.belly >= 100000) {
-				t.push(`straightening up`);
+				t.push(`站直`);
 			} else if (hasBothLegs(eventSlave)) {
-				t.push(`relaxing ${his} leg`);
+				t.push(`放松${his}的腿`);
 			} else {
 				t.push(`让${his}的双腿再次并拢`);
 			}

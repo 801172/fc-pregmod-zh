@@ -12,7 +12,7 @@ App.Events.TrickShotNight = class TrickShotNight extends App.Events.BaseEvent {
 		const buyIn = 50000;
 		const {
 			HeA
-		} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const shootChance = Math.max(25 + V.PC.skill.warfare * 0.2, 25 + V.PC.skill.warfare * 0.65); // Odds increase slowly up to 0 skill, then greatly after. Always some odds to succeed or fail.
 
 		App.Events.addParagraph(node, [`尽管你有直达电梯，但与特种部队大多数成员的接触仍然相对稀少。除了在火力基地里互相点头致意和偶尔的简报之外，你的${V.SF.Lower}享有一定程度的自主权。`]);
@@ -26,7 +26,7 @@ App.Events.TrickShotNight = class TrickShotNight extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, r);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Politely decline`, decline));
+		choices.push(new App.Events.Result(`礼貌拒绝`, decline));
 		if (V.cash < buyIn) {
 			choices.push(new App.Events.Result(null, null, "你缺乏参加所需的资金。"));
 		} else {
@@ -43,9 +43,9 @@ App.Events.TrickShotNight = class TrickShotNight extends App.Events.BaseEvent {
 			App.Events.addParagraph(frag, [`你吩咐 ${V.assistant.name} 去通知 ${V.SF.Lower}，说你将出席他们的特技射击之夜；在顶层公寓处理完事务后，你动身前往火力基地。基地里的气氛很随意，尤其与你平时见他们的那些场合相比，不过你的特种部队作为雇员对你仍然保持着一定程度的礼数。最终，你和几名 ${V.SF.Lower} 军官在桌边落了座，把你带来的 <span class="cash">${cashFormat(buyIn)}</span> 装进弹夹。剩下要做的就是决定今晚的策略。`]);
 
 			const choices = [];
-			choices.push(new App.Events.Result(`Play it safe`, safe));
+			choices.push(new App.Events.Result(`稳妥行事`, safe));
 			if (random(1, 100) < shootChance) {
-				choices.push(new App.Events.Result(`Up the ante`, ante));
+				choices.push(new App.Events.Result(`加大赌注`, ante));
 			}
 			App.Events.addResponses(frag, choices);
 			return frag;
@@ -54,7 +54,7 @@ App.Events.TrickShotNight = class TrickShotNight extends App.Events.BaseEvent {
 				if (random(1, 100) > shootChance) {
 					repX(5000, "event");
 					cashX(-25000, "event");
-					return `尽管你试图减轻风险并尽可能采取最安全的射击方式，但今晚似乎命运女神与你作对。然而，当你最后一颗子弹射出时，一些特种部队成员递给你几颗子弹，让你继续在今晚的游戏中坚持下去。你可能失去了大部分的¤，但看起来你<span class="reputation inc">交到了一些朋友.</span>`;
+					return `尽管你试图减轻风险并尽可能采取最安全的射击方式，但今晚似乎命运女神与你作对。然而，当你最后一颗子弹射出时，一些特种部队成员递给你几颗子弹，让你继续在今晚的游戏中坚持下去。你可能失去了大部分的¤，但看起来你<span class="reputation inc">交到了一些朋友。</span>`;
 				} else {
 					const winnings = buyIn * 2;
 					repX(5000, "event");
@@ -98,12 +98,12 @@ App.Events.TrickShotNight = class TrickShotNight extends App.Events.BaseEvent {
 					he, his
 				} = getPronouns(soldier);
 
-				r.push(`一些激进的打法，加上善于激怒其他玩家的本事，带来了巨额收益；随着局势升级，你的对手中除一人外都已弃牌。唯一仍在竞争的玩家是一个狡猾的老雇佣兵，在战场和射击场上都经历过 ${his} 应得的那份战斗的老兵。然而，${He} 的子弹不够了，${he} 将不得不拿别的东西作为抵押来跟注。`);
+				r.push(`一些激进的打法，加上你那善于挑逗、激怒其他玩家的本事，让你获得了巨额收益；随着局势的升级，你的对手中除了一个之外都已经弃牌。唯一仍在竞争的玩家，是个狡猾的老雇佣兵，经历过 ${his} 场足以令常人胆寒的战斗，无论是战场还是射击场，他都曾浴血奋战。然而，${He} 的子弹已经所剩无几，而 ${he} 将不得不以别的东西作为抵押——或许是血肉之躯，或许是自己的尊严，来继续这场赌局。`);
 				App.Events.addParagraph(frag, r);
 
 				App.Events.addResponses(frag, [
-					new App.Events.Result(`A year of servitude`, serve),
-					new App.Events.Result(`Dock ${his} wages`, wages)
+					new App.Events.Result(`一年的奴役`, serve),
+					new App.Events.Result(`扣除 ${his} 的工资`, wages)
 				]);
 				return frag;
 
@@ -111,7 +111,7 @@ App.Events.TrickShotNight = class TrickShotNight extends App.Events.BaseEvent {
 					const frag = new DocumentFragment();
 					let r = [];
 					if (random(1, 100) > shootChance) {
-						r.push(`尽管你巧妙地周旋才走到这一步，但最终胜负还是取决于运气。然而这次幸运女神没有站在你这边。胜利者扫走${his}战利品时，其他特种部队成员拍拍你的背，对你的失败表示慰问。虽然你可能损失了¤，但看来你<span class="green">交到了一些朋友。</span>`);
+						r.push(`尽管你巧妙地周旋才走到这一步，但最终胜负还是取决于运气。然而这次幸运女神没有站在你这边。胜利者粗暴地扫走${his}战利品，手指沾满你被撕裂的血肉和黏液，其他特种部队成员则冷笑着拍着你的背，用沾满你精液和血的双手拍打你那被折断的肋骨，对你的失败表示“慰问”。虽然你可能损失了¤，但看来你<span class="green">交到了一些朋友。</span>`);
 						repX(5000, "event");
 						cashX(-buyIn, "event");
 					} else {
@@ -130,7 +130,7 @@ App.Events.TrickShotNight = class TrickShotNight extends App.Events.BaseEvent {
 					if (random(1, 100) > shootChance) {
 						repX(5000, "event");
 						cashX(-buyIn, "event");
-						return `尽管你巧妙地运筹帷幄才走到这个位置，但最终的胜利终究取决于运气。然而这一次，幸运没有站在你这边。当胜利者收走${his}战利品时，其他特种部队成员拍拍你的背，对你的失败表示慰问。虽然你可能失去了你的¤，但看来你<span class="reputation inc">交到了一些朋友。</span>`;
+						return `尽管你巧妙地运筹帷幄才走到这个位置，但最终的胜利终究取决于运气。然而这一次，幸运没有站在你这边。当胜利者粗暴地抢走${his}战利品时，其他特种部队成员冷笑着拍了拍你的背，用沾满汗水和血腥的手掌狠狠地揉搓你的肩膀，对你的失败表示嘲讽和慰问。虽然你可能失去了你的¤，但看来你<span class="reputation inc">交到了一些朋友——那些在你被剥夺得一无所有时，仍然愿意用沾满你体液的双手与你握手的家伙。</span>`;
 					} else {
 						repX(10000, "event");
 						cashX(buyIn, "event");

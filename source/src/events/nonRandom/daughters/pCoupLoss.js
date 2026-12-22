@@ -25,7 +25,7 @@ App.Events.PCoupLoss = class PCoupLoss extends App.Events.BaseEvent {
 			SetBellySize(traitorActor); /* In any case it's useful to do.*/
 		}
 
-		r.push(`You are awakened in the middle of the night by a jolt that shakes the entire arcology, accompanied by a distant boom. It is followed by another, and another, and then the wail of the arcology's alarm systems, and then finally by a faint crackle that grows to a constant chatter of gunfire. Main power goes out, and you claw your way in the darkness to the video feeds, running on emergency backup.`);
+		r.push(`半夜，一阵震动整个生态建筑的猛晃将你惊醒，伴随着远处的一声巨响。紧接着又是一声，又一声，随后是生态建筑警报系统的尖啸，最后是一阵微弱的噼啪声，逐渐变成持续不断的枪声。主电源中断，你在黑暗中摸索着爬到视频监控前，监控靠应急备用电源运行。`);
 
 		App.Events.addParagraph(node, r);
 		r = [];
@@ -33,63 +33,63 @@ App.Events.PCoupLoss = class PCoupLoss extends App.Events.BaseEvent {
 		if (V.mercenaries > 0) {
 			r.push(`成片的火焰正从你的雇佣兵营房喷涌而出; 看来他们是最先遭到炸弹袭击的目标之一。`);
 		}
-		r.push(`Heavy gunfire is bringing down security drones by the scores. The attackers seem to have figured out where the drone hangars are, and are laying down fire on the exits the drones must use to get into action.`);
+		r.push(`猛烈的枪火正成批击落安保无人机。袭击者似乎已经摸清了无人机机库的位置，并正朝着无人机出动时必须经过的出口倾泻火力。`);
 		if (traitorActor !== 0 && traitor.type !== "hostage") {
 			const {
 				his, he,
 			} = getPronouns(traitorActor ? traitorActor : {pronoun: App.Data.Pronouns.Kind.neutral});
-			r.push(`You can see`);
+			r.push(`你可以看到`);
 			if (traitorActor.bellyPreg >= 100000) {
-				r.push(`the staggeringly pregnant`);
+				r.push(`惊人地怀孕的`);
 			} else if (traitorActor.bellyPreg >= 15000) {
-				r.push(`the heavily pregnant`);
+				r.push(`怀孕严重的`);
 			} else if (traitorActor.bellyPreg >= 10000) {
-				r.push(`the very pregnant`);
+				r.push(`非常怀孕的`);
 			} else if (traitorActor.bellyPreg >= 5000) {
-				r.push(`the pregnant`);
+				r.push(`怀孕的`);
 			}
-			r.push(`${traitorActor.slaveName} on one of the feeds,`);
+			r.push(`${traitorActor.slaveName} 在其中一个直播中,`);
 			if (traitor.type === "agent" || traitor.type === "trapper") {
 				r.push(`试图破坏一处炸药储备。`);
 			} else if (traitor.type === "horror") {
-				r.push(`encouraging ${his} fellow fighters`);
+				r.push(`鼓励 ${his} 的战友`);
 				if (canTalk(traitorActor)) {
-					r.push(`with yells`);
+					r.push(`通过喊叫`);
 				}
-				r.push(`from the back lines.`);
+				r.push(`来自后方的线路。`);
 			} else if (traitor.type === "defiant") {
-				r.push(`encouraging ${his} fellow fighters`);
+				r.push(`鼓励 ${his} 的战友`);
 				if (canTalk(traitorActor)) {
-					r.push(`with yells`);
+					r.push(`通过喊叫`);
 				}
-				r.push(`and spearheading the charge${(traitorActor.bellyPreg >= 15000) ? ` as best ${he} can` : ""}.`);
+				r.push(`并率先发起冲锋${(traitorActor.bellyPreg >= 15000) ? ` as best ${he} can` : ""}.`);
 			} else {
-				r.push(`encouraging ${his} fellow fighters${(canTalk(traitorActor)) ? " with yells" : ""}, 当这些都失败时，便以身作则带领他们${(traitorActor.bellyPreg >= 15000) ? ` as best ${he} can` : ""}.`);
+				r.push(`鼓励${his} 名同僚战士${(canTalk(traitorActor)) ? " with yells" : ""}，当这些都失败时，便以身作则带领他们${(traitorActor.bellyPreg >= 15000) ? ` as best ${he} can` : ""}.`);
 			}
 		}
 		r.push(`在已被你的敌人控制的地区，奴隶主正在街头被就地枪决。`);
 		if (V.hackerSupport === 1) {
 			r.push(`"${properTitle()}," ${V.assistant.name} says, "the Daughters of Liberty are attempting a coup. They appear to have smuggled a significant quantity of arms and explosives into the arcology.`);
 		} else {
-			r.push(`"${properTitle()}," ${V.assistant.name} says, "the Daughters of Liberty are attempting a coup. They appear to have smuggled a significant qua — zzzt —" 计算机系统中没有更多信息了。`);
+			r.push(`"${properTitle()}," ${V.assistant.name} 说，"自由之女正在试图发动政变。他们似乎已经走私了大量——zzzt——" 计算机系统中没有更多信息了。`);
 		}
 
 		App.Events.addParagraph(node, r);
 		r = [];
 
 		if (traitorActor !== 0) {
-			r.push(`If this were a movie,`);
+			r.push(`如果这是一部电影，`);
 			if (traitor.type === "agent" || traitor.type === "hostage" || traitor.type === "trapper") {
 				r.push(`你会在抽泣者的怀中失血而亡 ${traitorActor.slaveName}`);
 			} else {
 				r.push(`${traitorActor.slaveName} 将会是杀死你的人`);
 			}
-			r.push(`after a desperate struggle in your office. Reality does not have such a refined sense of drama.`);
+			r.push(`在你的办公室里经过一番殊死搏斗后。现实并没有如此细腻的戏剧感。`);
 		}
-		r.push(`If the Daughters had any plans to take you alive, they are lost to the exigencies of combat. Your penthouse remains locked down, forcing them to use breaching charges to make an entrance. These prove entirely too effective, and your last impression is of the floor heaving bodily up toward the ceiling.`);
+		r.push(`如果自由之女曾有任何活捉你的计划，那也已在战斗的紧急需要中化为泡影。你的顶层公寓仍处于封锁状态，迫使她们使用破门炸药才能进入。这些炸药的效果实在太好，你最后的印象是地板整个向上朝着天花板掀起。`);
 
 		App.Events.addParagraph(node, r);
-		App.UI.DOM.appendNewElement("p", node, "GAME OVER", "bold");
+		App.UI.DOM.appendNewElement("p", node, "游戏结束", "bold");
 		V.ui = "start";
 	}
 };

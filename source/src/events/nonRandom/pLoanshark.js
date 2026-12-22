@@ -10,17 +10,17 @@ App.Events.pLoanshark = class pLoanshark extends App.Events.BaseEvent {
 
 		const loan = V.loans.find(loan => loan.name === 'shark');
 
-		App.Events.addParagraph(node, [`你向当地的一个放高利贷者借了钱，如今到了收债的时候。你收到${V.assistant.name}的通知，说一名使者和一队雇佣兵已经抵达要见你；这群人被护送进来后，放贷人的代表清了清嗓子，开始说道。`]);
+		App.Events.addParagraph(node, [`你从当地一个放高利贷的家伙那儿借了笔钱，现在到了该还钱的时候了。你收到了来自${V.assistant.name}的通知，说一名使者带着一队雇佣兵已经抵达，要来见你。这些人被带进来后，放贷人的代表清了清嗓子，缓缓开口说道。`]);
 		App.Events.addParagraph(node, [`“我的记录显示你最近从我老板那里借走了${cashFormat(Math.trunc(loan.principal))}。是时候履行你那边的交易了。”`]);
 
 		App.Events.addResponses(node, [
 			V.cash > loan.full
-				? new App.Events.Result(`Pay the man`, pay)
+				? new App.Events.Result(`付钱给那人`, pay)
 				: new App.Events.Result(null, null, `你没有足够的现金偿还贷款`),
 			getSlaves().some(slave => slaveCost(slave) > loan.full)
 				? new App.Events.Result(`改为提供你的一名奴隶`, slave)
 				: new App.Events.Result(null, null, `你没有任何价值足够抵偿贷款的奴隶`),
-			new App.Events.Result(`Refuse`, refuse)
+			new App.Events.Result(`拒绝`, refuse)
 		]);
 
 		function pay() {
@@ -30,7 +30,7 @@ App.Events.pLoanshark = class pLoanshark extends App.Events.BaseEvent {
 			V.nextButton = "Continue";
 			App.Utils.scheduleSidebarRefresh();
 
-			return `没必要再拖延了。你翻了个白眼，命令 ${V.assistant.name} 转账 ¤。特使见一切妥当，满意地微微鞠躬，并向随行人员迅速点了点头。没有再说什么，那几个人转身便离开了。`;
+			return `没必要再拖延了。你翻了个白眼，冷冷地命令 ${V.assistant.name} 立即把那笔钱转过去。特使确认一切已经办妥，满意地低下头，微微鞠躬，然后迅速朝随行的几个人点了点脑袋。没有再多说一句话，那几个男人立刻掉转身，背对着你，快步离开了，连影子都懒得留下。`;
 		}
 
 		function slave() {
@@ -56,7 +56,7 @@ App.Events.pLoanshark = class pLoanshark extends App.Events.BaseEvent {
 						const {him} = getPronouns(slave);
 
 						App.Events.addNode(div, [
-							App.UI.DOM.link(`Send `, () => {
+							App.UI.DOM.link(`送往 `, () => {
 								App.UI.DOM.replace(frag, `你把${SlaveFullName(slave)}叫了进来。那位代表花了一会儿检查${him}后，满意地点了点头，并在平板上点了些什么。片刻之后，你收到通知，你与贷方的债务已经结清。那人再次转向你。“合作愉快，”他干巴巴地说道。说完，一行人带着${slave.slaveName}离开了。`);
 
 								removeSlave(slave);

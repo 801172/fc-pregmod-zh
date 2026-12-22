@@ -39,20 +39,20 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 
 		let t = [];
 
-		t.push(`宿舍里传来一种性爱遭遇的独特声响，其中恰好只有一名参与者正在享受${himself}。这绝非罕见，但这次非自愿的幽会听起来很有趣，于是你路过时探头进去。你看到的景象是`);
+		t.push(`宿舍里传来一阵性爱的独特声响，其中只有一方在享受着${himself}。这种事并不罕见，但这次非自愿的性交易听起来格外引人入胜，于是你顺路探头进去。你看到的景象是`);
 		t.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, eventSlave, true), `'s ${eventSlave.skin} 后背和`));
 		if (eventSlave.butt > 4) {
-			t.push(`massive ass`);
+			t.push(`巨大的屁股`);
 		} else if (eventSlave.butt > 2) {
-			t.push(`plush rear`);
+			t.push(`毛绒绒的屁股`);
 		} else {
-			t.push(`cute butt`);
+			t.push(`可爱的小屁股`);
 		}
 		t.push(`as ${he}`);
 		if (!canStand(eventSlave)) {
 			t.push(`kneels`);
 		} else {
-			t.push(`leans over`);
+			t.push(`俯身`);
 		}
 		t.push(`在其中一张铺盖上。一时看不清发生了什么，但 ${he} 正在对 ${his} 做些什么`);
 		if (canPenetrate(eventSlave)) {
@@ -66,7 +66,7 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 
 		t.push(`你上前想看得更清楚，辨认出底部是`);
 		if (subSlave.bellyPreg >= 5000) {
-			t.push(`the pregnant`);
+			t.push(`怀孕的`);
 		}
 		t.push(App.UI.DOM.combineNodes(App.UI.DOM.slaveDescriptionDialog(subSlave), "."));
 		t.push(`${eventSlave.slaveName} has`);
@@ -101,11 +101,11 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 		if (canPenetrate(eventSlave)) {
 			t.push(`将 ${his} 的阴茎固定不动`);
 		} else {
-			t.push(`holding ${his} fingers`);
+			t.push(`拿着 ${his} 的手指`);
 		}
 		t.push(`插进${subSlave.slaveName}的后穴。${His2}的臀部被狠狠打过，所以${his2}的不高兴可能有一部分是因为被迫啃床单，还要让${eventSlave.slaveName}玩弄${his2}的屁股。但随后你注意到${eventSlave.slaveName}正`);
 		if (canPenetrate(eventSlave)) {
-			t.push(`reaching around`);
+			t.push(`绕到后面`);
 		} else {
 			t.push(`用${his}的另一只手伸过去`);
 		}
@@ -118,7 +118,7 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 		if (eventSlave.skill.oral >= 60) {
 			t.push(`以${his}的全部高超技艺。`);
 		} else if (eventSlave.skill.oral > 30) {
-			t.push(`with considerable skill.`);
+			t.push(`技艺娴熟。`);
 		} else {
 			t.push(`显得十分费力。`);
 		}
@@ -128,7 +128,7 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 
 		App.Events.addParagraph(node, t);
 		App.Events.addResponses(node, [
-			new App.Events.Result("Just watch", watch),
+			new App.Events.Result("只是看着", watch),
 			new App.Events.Result(`${He} 太温柔了`, join)
 		]);
 
@@ -152,7 +152,7 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 				if (subSlave.belly >= 5000) {
 					t.push(`gravid`);
 				}
-				t.push(`torso partway up`);
+				t.push(`上半身抬起`);
 			} else {
 				t.push(`向可怜的${girl2}弯下腰`);
 			}
@@ -190,7 +190,7 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 			if (subSlave.balls > 0 || subSlave.prostate > 0) {
 				t.push(`并在铺盖上弄得一团糟，`);
 			} else {
-				t.push(`with orgasm,`);
+				t.push(`伴随着高潮，`);
 			}
 			t.push(`在 ${his2} 肛门括约肌紧贴入侵者时发出呻吟，`);
 			if (canPenetrate(eventSlave)) {
@@ -221,7 +221,7 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 			if (canSee(eventSlave)) {
 				t.push(`你无声而有力地用一个简单的手势明确指示${him}`);
 			} else {
-				t.push(`${He} can feel`);
+				t.push(`${He}可以感受到`);
 			}
 			t.push(`那 ${he}'s 就要停止胡闹，狠狠地揍那女人的屁股。${He} 看起来有点惊讶，但立刻服从了，`);
 			if (canPenetrate(eventSlave)) {
@@ -239,47 +239,47 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 				} else {
 					t.push(`feminine`);
 				}
-				t.push(`thighs, past your`);
+				t.push(`大腿，越过你的`);
 				if (V.PC.dick !== 0) {
 					if (V.PC.vagina !== -1) {
 						t.push(`肿胀的阴茎和泛红的阴道，`);
 					} else {
-						t.push(`turgid dick,`);
+						t.push(`勃起的阴茎，`);
 					}
 				} else {
-					t.push(`flushed pussy,`);
+					t.push(`充血的阴道，`);
 				}
-				t.push(`across your`);
+				t.push(`横跨你的`);
 				if (V.PC.belly >= 100000) {
-					t.push(`massively pregnant middle`);
+					t.push(`明显怀孕的腹部`);
 				} else if (V.PC.belly >= 10000) {
-					t.push(`hugely pregnant middle`);
+					t.push(`非常怀孕的腹部`);
 				} else if (V.PC.belly >= 5000) {
-					t.push(`pregnant middle`);
+					t.push(`怀孕的腹部`);
 				} else if (V.PC.belly >= 1500) {
-					t.push(`swollen middle`);
+					t.push(`肿胀的腹部`);
 				} else if (V.PC.belly >= 100) {
-					t.push(`suspiciously swollen midriff`);
+					t.push(`可疑地肿胀的腹部`);
 				} else if (FutureSocieties.isActive('FSPhysicalIdealist')) {
-					t.push(`shredded abs`);
+					t.push(`撕裂的腹肌`);
 				} else {
-					t.push(`muscular abs`);
+					t.push(`肌肉发达的腹肌`);
 				}
-				t.push(`and over your`);
+				t.push(`和你的`);
 				if (V.PC.boobs < 300) {
 					if (FutureSocieties.isActive('FSPhysicalIdealist')) {
-						t.push(`strong chest`);
+						t.push(`强壮的胸膛`);
 					} else if (V.PC.title !== 0) {
-						t.push(`firm chest`);
+						t.push(`结实的胸膛`);
 					} else {
-						t.push(`flat chest`);
+						t.push(`平坦的胸部`);
 					}
 				} else if (V.PC.boobs >= 1400) {
 					t.push(`giant`);
 					if (V.PC.boobsImplant > 0) {
-						t.push(`fake breasts`);
+						t.push(`假乳房`);
 					} else {
-						t.push(`cow tits`);
+						t.push(`牛乳房`);
 					}
 				} else if (V.PC.boobs >= 1200) {
 					t.push(`huge`);
@@ -294,9 +294,9 @@ App.Events.RETSIfYouEnjoyIt = class RETSIfYouEnjoyIt extends App.Events.BaseEven
 					}
 					t.push(`breasts`);
 				} else if (V.PC.boobs >= 800) {
-					t.push(`pretty breasts`);
+					t.push(`漂亮的乳房`);
 				} else {
-					t.push(`cute breasts`);
+					t.push(`可爱丰满的胸部`);
 				}
 				t.push(`贴在你冷酷无情的脸上。`);
 			} else {

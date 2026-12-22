@@ -51,17 +51,17 @@ App.Events.recFSSlaveProfessionalism = class recFSSlaveProfessionalism extends A
 			He,
 			his, he, him
 		} = getPronouns(slave);
-		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		const {say} = getEnunciation(slave);
 		const contractCost = 3000;
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`);
+		r.push(`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`这一封很有意思，即便以那些想成为奴隶的人发来的信息标准来看也是如此。此人既没有生病，也没有受虐待，言谈聪明而直率。`);
 		r.push(Spoken(slave, `"我听说过很多关于${V.arcologies[0].name}重视经验的事，"`));
 		r.push(`${he} ${say}s.`);
-		r.push(Spoken(slave, `“而且，人们已经看腻了我在视频里露屁股，钱也快枯竭了。如果我最终要被奴役，最好是被一个能利用我职业生涯中所学技能的人拥有。否则我的才能就太浪费了。当然，你可能直接把我锁进箱子里就完事了，但人生有时就是一场赌博，而我的系统说这是赢家。”`));
+		r.push(Spoken(slave, `“而且，人们早就看够了我那张屁股在视频里晃来晃去，钱也快被榨干了。如果我真的要沦为奴隶，那最好是由一个能真正利用我这多年来在各种场合积累的特殊技能的人来拥有我。否则，我的本事就白白浪费了。当然，你也许会干脆把我塞进个木箱里，然后就完事了。不过人生嘛，有时候就像一场赌局，而我的系统告诉我，这次我赢定了。”`));
 
 		App.Events.addParagraph(node, r);
 
@@ -70,8 +70,8 @@ App.Events.recFSSlaveProfessionalism = class recFSSlaveProfessionalism extends A
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

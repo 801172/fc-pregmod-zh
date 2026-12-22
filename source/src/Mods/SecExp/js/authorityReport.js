@@ -97,7 +97,7 @@ App.Mods.SecExp.authorityReport = function() {
 
 	const activeUnits = App.Mods.SecExp.battle.activeUnits();
 	if (activeUnits >= 4) {
-		r.push(`Your military is`);
+		r.push(`你的军队`);
 		if (activeUnits >= 9) {
 			r.push(`庞大；指挥如此多的部队极大地`);
 		} else if (activeUnits >= 7) {
@@ -105,7 +105,7 @@ App.Mods.SecExp.authorityReport = function() {
 		} else if (activeUnits >= 4) {
 			r.push(`尺寸可观；统率着一支小军队`);
 		}
-		r.push(`increases your authority.`);
+		r.push(`提高你的权威。`);
 		authGrowth += (12 * activeUnits);
 	}
 
@@ -253,7 +253,7 @@ App.Mods.SecExp.authorityReport = function() {
 		}
 
 		r.push(`<br><br><strong>公民安全分析：</strong>`);
-		r.push(authorityEffects('your citizens').text); citizen = authorityEffects('your citizens').bonus;
+		r.push(authorityEffects('你的市民').text); citizen = authorityEffects('你的市民').bonus;
 		if (V.SecExp.core.crimeLow >= 90) {
 			r.push(`生态城极高的犯罪率在你的市民中滋生了极端的不满。`);
 			citizen += 30;
@@ -344,88 +344,88 @@ App.Mods.SecExp.authorityReport = function() {
 			switch (miniEvent) {
 				case 1:
 					if (rand === 0) {
-						r.push(`This week several slaves were found plotting the death of their master. They were quickly dealt with, but their owner's choice of punishment did little to calm tensions in the arcology.`);
+						r.push(`本周发现数名奴隶密谋杀害他们的主人。他们很快被处理掉，但主人选择的惩罚几乎没有缓解生态建筑内的紧张局势。`);
 					} else if (rand === 1) {
-						r.push(`This week a large group of slaves attempted to escape. Several were recaptured, but others were deemed too dangerous and were shot on sight. The unfortunate circumstances raised the disapproval of many citizens, either because of the waste of good slaves or the brutality with which the operation was carried. With a bit of luck, however, the incident will be soon forgotten.`);
+						r.push(`本周，一大群奴隶试图逃跑。其中一些被重新抓获，但另一些被认为过于危险而当场击毙。这一不幸事件引起了许多公民的不满，或者是因为浪费了好奴隶，或者是因为行动执行的残暴。不过，运气好的话，这件事很快就会被遗忘。`);
 					} else if (rand === 2) {
-						r.push(`This week books of unknown origin and dangerous content were found in the possession of several slaves. They were mostly sociopolitical treaties, making it clear that the intent of the ones responsible was to fan the fire of rebellion. The books were quickly collected and archived, hopefully this affair will not have lasting consequences.`);
+						r.push(`本周，在几名奴隶的持有物中发现了来源不明且内容危险的书籍。它们大多是社会政治论著，清楚表明幕后之人的意图是煽动叛乱之火。这些书很快被收缴并归档，希望此事不会留下持久后果。`);
 					} else if (rand === 3) {
-						r.push(`This week a citizen was caught giving refuge to an escaped slave. He was not able to pay for the value of the stolen goods, so he was processed as the case required and the slave returned to their rightful master. Many questions however remain without answers.`);
+						r.push(`本周，一名公民因窝藏一名逃跑奴隶而被捕。他无力支付被盗财产的价值，因此按案件要求被处理，奴隶则归还给其合法主人。然而，许多问题仍然没有答案。`);
 					} else if (rand === 4) {
-						r.push(`This week a member of a well known anti-slavery group was caught trying to infiltrate the arcology. During the capture attempt shots were fired and several guards were injured, and in the end the fugitive unfortunately managed to escape. Reports indicate several slaves helped the criminal, some going as far as using themselves as shields against the bullets of the security drones.`);
+						r.push(`本周，一个知名反奴隶制组织的成员在试图潜入生态建筑时被捕。在抓捕过程中发生了枪击，数名守卫受伤，最终该逃犯不幸成功逃脱。报告显示，有几名奴隶帮助了这名罪犯，有些人甚至用自己的身体挡住安保无人机的子弹。`);
 					} else if (rand === 5) {
-						r.push(`本周，一名奴隶在一家工厂里试图破坏机器时被抓获。 ${HeU} explained ${hisU} action as "试图保护${himselfU}免受危险机器的伤害". 报告证实，该装置确实相当致命，自安装以来已导致数名奴隶死亡，但那娴熟的…… ${heU} handled the sabotage leaves open the possibility of a deliberate plan or even external help.`);
+						r.push(`本周，一名奴隶在一家工厂里试图破坏机器时被抓获。 ${HeU} 解释了 ${hisU} 行动为 "试图保护${himselfU}免受危险机器的伤害". 报告证实，该装置确实相当致命，自安装以来已导致数名奴隶死亡，但那娴熟的…… ${heU} 处理了破坏行为，这留下了存在蓄意计划甚至外部帮助的可能性。`);
 					} else {
-						r.push(`This week a slave was found dead in one of the sewer tunnels. It seems ${heU} 被尖锐物体反复刺伤。 ${HeU} was fairly famous for ${hisU} capabilities as a slave trainer; ${hisU} 老主人花了一大笔钱试图找到 ${himU} once he realized ${heU} was missing. The episode might have been a simple mugging gone wrong, but ${hisU} 他作为驯奴者的活动可能在其中起了作用 ${hisU} homicide.`);
+						r.push(`本周在一条下水道隧道中发现一名奴隶尸体。看起来，${heU} 被尖锐物体反复刺伤。 ${HeU}在被发现失踪之前${hisU} capabilities as a slave trainer; ${hisU} 老主人花了一大笔钱试图找到 ${himU}曾经相当出名${heU}似乎${hisU} 他作为驯奴者的活动可能在其中起了作用 ${hisU}是谋杀案。`);
 					}
 					break;
 				case 2:
 					if (rand === 0) {
-						r.push(`本周传来了一些奇怪的消息: it seems some assemblies of slaves were observed several nights in a row. The slaves were traced and their masters notified, but many suspect there may be something deeper than a few slaves congregating in the night.`);
+						r.push(`本周传来了一些奇怪的消息：似乎有几次连续的夜晚观察到了奴隶的集会。这些奴隶被追踪并通知了他们的主人，但许多人怀疑这背后可能隐藏着比几个奴隶更深层的东西。ves congregating in the night.`);
 					} else if (rand === 1) {
-						r.push(`This week an underground railroad was discovered. The rebels did not go down without a fight, but in the end your ${V.mercenaries >= 1 ? 'mercenaries' : 'security drones'} 成功摧毁了他们用来把奴隶运出生态建筑的旧隧道。`);
+						r.push(`本周发现了一条地下铁路。叛乱者并没有轻易投降，但最终你的${V.mercenaries >= 1 ? 'mercenaries' : 'security drones'} 成功摧毁了他们用来把奴隶运出生态建筑的旧隧道。`);
 					} else if (rand === 2) {
-						r.push(`This week a famous citizen was assaulted and brutally murdered by his slaves. The ones responsible were apprehended and dealt with easily enough, but the mere fact something like this could have happened is concerning. Those slaves had to be aware of their certain doom.`);
+						r.push(`本周，一名著名公民遭到其奴隶袭击并被残忍杀害。肇事者被抓获并轻松处理，但竟然可能发生这种事本身就令人担忧。那些奴隶肯定知道自己在劫难逃。`);
 					} else if (rand === 3) {
-						r.push(`This week a group of slavers entering the arcology was assaulted. Many reported heavy injuries, but fortunately there were no casualties. The attackers were disguised, but the security systems already identified several slaves who were likely part of the group, based on camera feeds.`);
+						r.push(`本周，一群进入生态建筑的奴隶贩子遭到袭击。许多人报告受重伤，但幸运的是没有人员死亡。袭击者进行了伪装，但安保系统已根据摄像头画面确认了几名很可能属于该团伙的奴隶。`);
 					} else if (rand === 4) {
-						r.push(`This week the waterways were found infected by a virulent pathogen. The cause was later found to be a diseased slave that died while in the maintenance tunnels. It's not clear if the slave was there because of orders given to ${himU} or if ${heU} was trying to escape.`);
+						r.push(`本周，水道被发现感染了一种致命病原体。后来查明，原因是一名患病的奴隶死在维护隧道中。目前尚不清楚这名奴隶出现在那里是因为 ${himU} 下达的命令，还是 ${heU} 试图逃跑。`);
 					} else {
-						r.push(`This week a sleeper cell of a famous anti slavery organization was discovered in the low levels of the arcology. The group, however, was aware of the coming security forces and retreated before they could be dealt with.`);
+						r.push(`本周，一个著名反奴隶制组织的潜伏小组在生态建筑下层被发现。然而，该组织察觉到安保部队即将到来，在遭到处置前便已撤退。`);
 					}
 					break;
 				case 3:
 					if (rand === 0) {
-						r.push(`This week a group of slaves took control of one of the manufacturing plants and barricaded themselves inside. It took several days of negotiations and skirmishes to finally end this little insurrection. Many of the slaves involved will be executed in the next few days.`);
+						r.push(`本周，一群奴隶控制了一座制造厂并设障固守在内。经过数天的谈判和小规模冲突，这场小小的叛乱才最终平息。许多参与其中的奴隶将在接下来几天内被处决。`);
 					} else if (rand === 1) {
-						r.push(`This week a number of shops were burned to the ground by rioting slaves and sympathetic citizens. It took considerable effort for the security forces to take control of the situation. Harsh punishment is required and scheduled for the instigators.`);
+						r.push(`本周，一群暴动的奴隶和同情他们的市民烧毁了几家商店。安保部队花费了相当大的力气才控制住局势。必须严惩煽动者，相关惩罚已经安排。`);
 					} else if (rand === 2) {
-						r.push(`This week a mass escape attempt was barely stopped before becoming a catastrophe. Many citizens were trampled by the desperate horde of slaves. It will take some time to restore the streets involved to working order.`);
+						r.push(`本周，一场大规模逃亡企图在酿成灾难前勉强被制止。许多市民被绝望的奴隶人群踩踏。相关街道需要一段时间才能恢复正常秩序。`);
 					} else if (rand === 3) {
-						r.push(`This week a number of riots inflamed the arcology. Many slaves took violent actions against citizens and security personnel. The number of victims keeps getting higher as still now the last sparks of revolt are still active.`);
+						r.push(`本周，多起骚乱席卷生态建筑。许多奴隶对市民和安保人员采取暴力行动。随着叛乱最后的火花仍在燃烧，受害者人数还在不断上升。`);
 					}
 					break;
 				case 4:
 					if (rand === 0) {
-						r.push(`This week a citizen refused to pay rent, claiming ideological opposition to the arcology's ownership policies. He was quickly dealt with, but his words might not have fallen silent yet.`);
+						r.push(`本周，一名市民拒绝支付租金，声称出于意识形态原因反对生态建筑的所有权政策。他很快被处理，但他的言论可能尚未沉寂。`);
 					} else if (rand === 1) {
-						r.push(`This week books of unknown origin and dangerous content were found in the possession of several citizens. They were mostly sociopolitical treaties, making it clear that the intent of the ones responsible was to fan the fire of rebellion. Most of them were bought and archived, but a few are still circling amongst the citizens of the arcology.`);
+						r.push(`本周，几名市民被发现持有来源不明、内容危险的书籍。这些书大多是社会政治论著，清楚表明责任者的意图是煽动叛乱。其中大部分已被买下并归档，但仍有少数在生态建筑的市民中流传。`);
 					} else if (rand === 2) {
-						r.push(`This week a citizen was caught giving refuge to other citizens, who would be liable to be enslaved because of their debts. The situation was quickly resolved, but the misplaced generosity of that citizen might have inflamed a few souls.`);
+						r.push(`本周，一名市民被发现收留其他市民，而这些人因债务可能被奴役。情况很快得到解决，但这名市民不合时宜的慷慨可能已经煽动了一些人。`);
 					} else if (rand === 3) {
-						r.push(`This week a citizen died in one of the factories. His death sparked some outrage, even some talk of protests against the owners of the factory, but things seem to have calmed down for now.`);
+						r.push(`本周，一名市民在一家工厂死亡。他的死引发了一些愤怒，甚至出现了抗议工厂主的议论，但事态目前似乎已经平息。`);
 					} else if (rand === 4) {
-						r.push(`This week a citizen refused to be evicted from his house. After some negotiations the man was forcibly removed from the property by your security forces. Unfortunately the forced entry caused some damage to the building.`);
+						r.push(`本周，一名市民拒绝被驱逐出自己的房屋。经过一番谈判，此人被你的安保部队强行带离。不幸的是，强行进入对建筑造成了一些损坏。`);
 					} else if (rand === 5) {
-						r.push(`This week a citizen refused to be enslaved as his contract established. With an impressive display of his rhetoric capabilities he managed to gather a small crowd agreeing with his position. The impromptu assembly was promptly disrupted by the drones.`);
+						r.push(`本周，一名市民拒绝按照合同约定被奴役。他凭借令人印象深刻的辩才召集了一小群赞同其立场的人。这场临时集会被无人机迅速驱散。`);
 					} else {
-						r.push(`This week a security drone was found disabled and stripped of important electronic components. It seems the act was not dictated by greed, as the most precious parts of the drone were left on the machine, but rather to cover up something that the drone saw.`);
+						r.push(`本周，一架安保无人机被发现失灵，重要电子元件被拆走。这一行为似乎并非出于贪婪，因为无人机最贵重的部件仍留在机上，而是为了掩盖无人机看到的某些东西。`);
 					}
 					break;
 				case 5:
 					if (rand === 0) {
-						r.push(`This week a factory was subject to a strike by a group of citizens protesting against the owner. They were promptly arrested and the factory returned to its rightful proprietor by your security department.`);
+						r.push(`本周，一家工厂遭到一群市民罢工，他们抗议工厂主。这些人被迅速逮捕，工厂由你的安保部门归还合法业主。`);
 					} else if (rand === 1) {
-						r.push(`This week a group of citizens organized a protest against the systemic enslavement of the citizens of the arcology. Their little parade gathered a surprisingly large crowd, but it was nonetheless quickly suppressed by your forces.`);
+						r.push(`本周，一群市民组织了一场抗议，反对生态建筑对市民的系统性奴役。他们的小规模游行聚集了出人意料的大批人群，但仍被你的部队迅速镇压。`);
 					} else if (rand === 2) {
-						r.push(`This week the security department registered the formation of several assemblies of citizens, whose purpose seems to be political in nature. For now no further steps were taken, but it's a worrying sign of further political opposition within the arcology.`);
+						r.push(`本周，安全部门登记了数起公民集会的成立，其目的似乎具有政治性质。目前尚未采取进一步措施，但这是拱顶都市内部政治反对力量进一步增强的令人担忧的迹象。`);
 					} else if (rand === 3) {
-						r.push(`This week there was a protest against one of the wealthiest citizen of the arcology. Many criticize his near monopoly. Supporters of the citizen met the protesters on the streets and it was just thanks to the intervention of the security drones that violence was avoided.`);
+						r.push(`本周，针对拱顶都市最富有的公民之一发生了一场抗议。许多人批评他的近乎垄断地位。该公民的支持者在街头与抗议者对峙，多亏安全无人机的介入才避免了暴力。`);
 					} else if (rand === 4) {
-						r.push(`This week several cameras were sabotaged and in many cases damaged beyond repair. A group of anonymous citizens claims to be responsible; 他们的动机显然是方舟城内过度的监控，而他们的袭击是对侵犯隐私的回应。`);
+						r.push(`这周几台摄像头被破坏，许多情况下损坏得无法修复。一群匿名市民声称对此负责；他们的动机显然是方舟城内过度的监控，而他们的袭击是对侵犯隐私的回应。`);
 					} else {
-						r.push(`This week several citizens barricaded themselves in a private brothel. It seems their intention is to protest against the use of ex-citizens in the sex trade, claiming that such a position is unfitting for them. The problem was quickly resolved with the intervention of the security department.`);
+						r.push(`本周，数名公民将自己封锁在一家私人妓院内。他们的意图似乎是抗议在性交易中使用前公民，声称这种安排对他们不合适。在安全部门的介入下，问题很快得到解决。`);
 					}
 					break;
 				case 6:
 					if (rand === 0) {
-						r.push(`This week the arcology was shaken by a number of strikes throughout the manufacturing levels. Many lament the predatory nature of Free Cities society, many other just want to cause damage to their perceived oppressors. It was a significant effort for the security department to stop all protests.`);
+						r.push(`本周，整个制造层发生的一系列罢工震动了拱顶都市。许多人哀叹自由城市社会的掠夺性质，另一些人则只想对他们所认为的压迫者造成破坏。安全部门为制止所有抗议付出了巨大努力。`);
 					} else if (rand === 1) {
-						r.push(`This week several factories were set aflame by their workers. The security department worked day and night to control the fire and apprehend the criminals behind the act. Many are known dissidents, but there are a fair few new faces within them. This is a worrying sign.`);
+						r.push(`本周，数家工厂被工人纵火焚烧。安全部门日夜工作以控制火势并逮捕幕后罪犯。其中许多人是已知的异见者，但也出现了不少新面孔。这是一个令人担忧的迹象。`);
 					} else if (rand === 2) {
-						r.push(`This week numerous riots exploded all over the arcology. Many citizens took to the streets to protest against the arcology owner and its supporters. The security forces slowly managed to stop the rioters, with no small amount of trouble and only through generous use of violence.`);
+						r.push(`本周，拱顶都市各地爆发了多起骚乱。许多公民走上街头抗议拱顶都市所有者及其支持者。安全部队经过不小的麻烦，并仅靠大量使用暴力才慢慢制服了骚乱者。`);
 					} else if (rand === 3) {
-						r.push(`This week a massive protest of citizens and slaves gathered just outside the penthouse. The crowd was dispersed only after several hours. There were several victims from both sides and no shortage of injured.`);
+						r.push(`本周，一大群公民和奴隶聚集在顶层公寓外进行抗议。人群数小时后才被驱散。双方都有数名受害者，伤者也不少。`);
 					}
 					break;
 			}
@@ -445,7 +445,7 @@ App.Mods.SecExp.authorityReport = function() {
 		} else if (V.SecExp.rebellions.tension === oldTension && V.SecExp.rebellions.tension !== 0) {
 			r.push(`<br><br>本周 <span class="yellow">tensions did not change.</span><br>`);
 		} else if (V.SecExp.rebellions.tension > oldTension) {
-			r.push(`<br><br>本周 <span class="red">tension rose</span> and <span class="red">${rebellionEventFires} malcontent increased.</span><br>`);
+			r.push(`<br><br>本周 <span class="red">紧张局势上升</span>和<span class="red">${rebellionEventFires}不满情绪增加。</span><br>`);
 		} else if (!Number.isInteger(V.SecExp.rebellions.tension)) {
 			r.push(`<br><br><span class="red">Error: 紧张度超出可接受范围。</span><br>`);
 		}

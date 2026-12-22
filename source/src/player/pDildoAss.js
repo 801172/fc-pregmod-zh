@@ -7,10 +7,10 @@ App.UI.pDildoAss = function() {
 	r.push(`你舔了舔嘴唇，目光落在浴室水槽边缘那根粗壮的玻璃丁丁上。它光滑而冰冷，让你想起了许多次你将类似的东西插入奴隶的喉咙${V.seeDicks < 100 ? ', cunts' : ''}和肛门的经历。你缓缓伸出手，握住了这根阴茎状的物体，感受着它在手中的重量。你用手指沿着它光滑的曲线滑动，想象着它插入你肛门时的感觉。一想到有人会以这种方式侵犯你，一种禁忌的兴奋感便涌上心头，但今天，将要侵犯你最私密之处的，只有你一个人。`);
 	r.toParagraph();
 
-	r.push(`你凝视着镜子，闭上眼睛，深吸一口气。假阴茎在你的手指间显得沉重，但并不难以操控。你紧紧握住它，开始将其推向自己的肛门。起初，它仅仅勉强进入，尖端轻触着肛门周围敏感的皮肤。你皱起眉头，感受到这种感觉，但这种感觉令人兴奋。`);
+	r.push(`你盯着镜子，闭上眼睛，深吸一口气。假阴茎在你的手指间沉重而冰冷，但你仍能掌控。你紧紧攥住它，缓缓将它推向自己的肛门。最开始，它只是微微探入，尖端轻柔地摩挲着肛门周围那片敏感的肌肤。你忍不住皱起眉头，感受到那股刺痛与灼热，但那种感觉却让你浑身颤抖，兴奋得几乎无法呼吸。`);
 	r.toParagraph();
 
-	r.push(`Panting, you press forward, pushing the glass phallus deeper into your ass. It hurts, more than you expected, but also excites you. With each thrust, you open yourself wider, giving the dildo access to places no one has ever been before. Your sphincter muscles contract reflexively, trying to push the intruder out; 但你去意已决，一寸一寸地向前推进。`);
+	r.push(`喘息着，你向前推进，将玻璃阴茎更深地插入到你的肛门中。这很疼，比你预想的还要疼，但也让你感到兴奋。每一次的顶入，都让你的肛门张开得更宽，让那根假阴茎更容易进入你的身体。o places no one has ever been before. Your sphincter muscles contract reflexively, trying to push the intruder out; 但你去意已决，一寸一寸地向前推进。`);
 	r.toParagraph();
 
 	r.push(`你的眼眶湿润了，想要尖叫，但你强迫自己保持冷静。深呼吸，数到十，然后你再次尝试。这一次，不适感减轻了一些，当你继续推进时，你能感觉到自己的肛门括约肌正在放松。你继续缓慢但坚定地推进，直到整个 dildo 都进入了你体内。`);

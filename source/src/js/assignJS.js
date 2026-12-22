@@ -615,7 +615,7 @@ globalThis.removeJob = function(slave, assignment, saveRecord = false, duringAss
 			slave.assignment = Job.FUCKTOY;
 			break;
 
-		case "live with your head girl":
+		case "schoolroom":
 		case "head girl suite":
 		case "hgsuite":
 			slave.assignment = Job.REST;
@@ -686,7 +686,7 @@ globalThis.removeJob = function(slave, assignment, saveRecord = false, duringAss
 
 /**
  * Indicate whether a slave's current assignment is shown in Main
- * Often used as a proxy for "penthouse slave"
+ * Often used as a proxy for "顶层奴隶"
  * @param {FC.SlaveState} slave
  * @returns {boolean}
  */
@@ -775,7 +775,7 @@ globalThis.makeJobIdMap = function() {
  * Generates string with links for changing slave assignment
  */
 App.UI.jobLinks = function() {
-	"use strict";
+	"使用严格模式";
 	const facilitiesOrder = [
 		/* sorted by improvement before work, within improvement in order of progress, within work alphabetical for facilities*/
 		App.Entity.facilities.penthouse,
@@ -814,11 +814,11 @@ App.UI.jobLinks = function() {
 			const assignment = Job.CHOICE;
 			if (slave.assignment !== assignment) {
 				penthouseJobs = penthouseJobs.filter(item => !item.textContent.includes("Choose"));
-				penthouseJobs.push(App.UI.DOM.assignmentLink(slave, assignment, passage, callback, `Let ${sp.object} choose`));
+				penthouseJobs.push(App.UI.DOM.assignmentLink(slave, assignment, passage, callback, `让${sp.object}选择`));
 			}
 		} else {
 			penthouseJobs = penthouseJobs.filter(item => !item.textContent.includes("Choose"));
-			penthouseJobs.push(App.UI.DOM.disabledLink(`Let ${sp.object} choose`, ["Fuckdolls can't choose their job"]));
+			penthouseJobs.push(App.UI.DOM.disabledLink(`让${sp.object}选择`, ["肉便器不能选择自己的工作"]));
 		}
 		let res = document.createDocumentFragment();
 		// there is always at least one job
@@ -922,7 +922,7 @@ App.Utils.jobForAssignment = function() {
 		}
 		const res = map.get(assignment);
 		if (!res) {
-			throw Error(`Can't find job object for assignment '${assignment}'`);
+			throw Error(`找不到用于分配 '${assignment}' 的职业对象`);
 		}
 		return res;
 	}
@@ -964,11 +964,11 @@ globalThis.assignmentTransition = function(slave, assignTo, passage) {
 	assignJob(slave, assignTo);
 	if (V.showAssignToScenes === 1 && slave.fetish !== Fetish.MINDBROKEN) {
 		if (assignTo === Job.DAIRY && V.dairyRestraintsSetting >= 2 && ((V.dairyStimulatorsSetting >= 2) || (V.dairyFeedersSetting >= 2) || (V.dairyPregSetting >= 2))) {
-			detourThroughScene("Industrial Dairy Assignment Scene");
+			detourThroughScene("工业乳制品任务场景");
 		} else if (assignTo === Job.DAIRY && (V.dairyRestraintsSetting === 0 && slave.devotion > 0)) {
-			detourThroughScene("Free Range Dairy Assignment Scene");
+			detourThroughScene("自由放养乳制品任务场景");
 		} else if (assignTo === Job.BROTHEL) {
-			detourThroughScene("Brothel Assignment Scene");
+			detourThroughScene("妓院任务场景");
 		} else {
 			Engine.play(passage);
 		}
@@ -990,7 +990,7 @@ globalThis.removeFacilityWorkers = function(facility, managerAssignment, workerA
 	if (count > 0) {
 		frag.append(
 			App.UI.DOM.link(
-				"Remove all slaves",
+				"移除所有奴隶",
 				() => {
 					App.Utils.moveFacilityWorkers(facility, managerAssignment, workerAssignment);
 					penthouseCensus();

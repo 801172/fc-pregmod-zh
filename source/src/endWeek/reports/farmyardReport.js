@@ -100,12 +100,12 @@ App.EndWeek.farmyardReport = function farmyardReport() {
 				V.policies.bestialityOpenness &&
 				(V.animals.canine.length || V.animals.hooved.length || V.animals.feline.length)
 			) {
-				r.push(`<span class="reputation inc">看着农场工人在${V.farmyardDecoration}周围的环境中与动物发生关系。</span>`);
+				r.push(`<span class="reputation inc">看着农场工人在${fsDecoCn(V.farmyardDecoration)}周围的环境中与动物发生关系。</span>`);
 			} else {
-				r.push(`<span class="reputation inc">观看农场工人在${V.farmyardDecoration}环境中表演。</span>`);
+				r.push(`<span class="reputation inc">观看农场工人在${fsDecoCn(V.farmyardDecoration)}环境中表演。</span>`);
 			}
 		} else {
-			r.push(`<span class="reputation inc">在 ${V.farmyardDecoration} 的装潢中享用 ${capFirstChar(V.farmyardName)} 的优质产品。</span>`);
+			r.push(`<span class="reputation inc">在 ${fsDecoCn(V.farmyardDecoration)} 的装潢中享用 ${capFirstChar(V.farmyardName)} 的优质产品。</span>`);
 		}
 
 		App.Events.addNode(afterFrag, r, "p", ["indent"]);
@@ -258,7 +258,7 @@ App.EndWeek.farmyardReport = function farmyardReport() {
 		const {he, his, himself, He} = getPronouns(slave);
 
 		if (fetish === 2) {
-			return `${He} isn't above sampling the merchandise ${himself}; before long it's obvious to ${his} workers that ${he} <span class="fetish gain">really likes fucking them.</span> `;
+			return `${He} isn't above sampling the merchandise ${himself}; before long it's obvious to ${his} workers that ${he} <span class="fetish gain">真的很喜欢和他们发生关系。</span> `;
 		} else if (fetish === 1) {
 			return `${He}很注意确保所有在${his}监督下的农场工人每天早上都准备好干活，而${he} <span class="fetish inc">变得更加强势。</span> `;
 		}
@@ -420,7 +420,7 @@ App.EndWeek.farmyardReport = function farmyardReport() {
 
 	/** @param {number} count */
 	function farmhandCount(count) {
-		return `<strong>There ${count > 1 ? `are ${count} farmhands` : `is one farmhand`} working out of ${V.farmyardName}.</strong>`;
+		return `<strong>那里${count > 1 ? `are ${count} farmhands` : `is one farmhand`} working out of ${V.farmyardName}.</strong>`;
 	}
 
 	/** @param {FC.ReportSlave} slave */
@@ -430,7 +430,7 @@ App.EndWeek.farmyardReport = function farmyardReport() {
 			case 'standard':
 				slave.rules.living = 'spare';
 				break;
-			case 'Roman Revivalist':
+			case '罗马复兴主义者':
 				slave.rules.living = 'luxurious';
 				break;
 			default:
@@ -547,7 +547,7 @@ App.EndWeek.farmyardReport = function farmyardReport() {
 				}
 			}
 			if (V.animals.hooved.length > 0) {
-				animalText.push(`hooved animals`);
+				animalText.push(`有蹄动物`);
 			}
 			if (V.animals.feline.length > 0) {
 				if (V.animals.feline.every(f => getAnimal(f).species === "cat")) {

@@ -13,7 +13,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 	} = getPronouns(slave);
 
 	if (V.studio === 1) {
-		App.UI.DOM.appendNewElement("h3", el, "Media");
+		App.UI.DOM.appendNewElement("h3", el, "媒体");
 		slave.porn.spending = Math.clamp(Math.ceil(slave.porn.spending / 1000) * 1000, 0, 5000);
 
 		if (slave.porn.prestige === 3) {
@@ -24,7 +24,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 				r.push(`媒体中心没有发布${his}性生活的精彩片段。`);
 				r.push(
 					App.UI.DOM.link(
-						"Release",
+						"发布",
 						() => {
 							slave.porn.feed = 1;
 							refresh();
@@ -38,17 +38,17 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 				if (slave.porn.spending < 500) {
 					r.push(`给那些能找到它的人。`);
 				} else if (slave.porn.spending < 2500) {
-					r.push(`on several websites.`);
+					r.push(`在多个网站上。`);
 				} else if (slave.porn.spending > 5000) {
 					r.push(`通过你以前的经销商。`);
 				} else {
-					r.push(`on many websites.`);
+					r.push(`在许多网站上。`);
 				}
 				if (slave.porn.spending === 0) {
 					linkArray = [];
 					linkArray.push(
 						App.UI.DOM.link(
-							"Halt",
+							"停止",
 							() => {
 								slave.porn.feed = 0;
 								slave.porn.focus = "none";
@@ -58,7 +58,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 					);
 					linkArray.push(
 						App.UI.DOM.link(
-							"Publicize",
+							"宣传",
 							() => {
 								slave.porn.spending += 1000;
 								refresh();
@@ -86,7 +86,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 					linkArray = [];
 					linkArray.push(
 						App.UI.DOM.link(
-							"Halt",
+							"停止",
 							() => {
 								slave.porn.spending = 0;
 								slave.porn.feed = 0;
@@ -98,7 +98,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 					if (slave.porn.spending <= 4000) {
 						linkArray.push(
 							App.UI.DOM.link(
-								"Increase",
+								"增加",
 								() => {
 									slave.porn.spending += 1000;
 									refresh();
@@ -111,7 +111,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 					}
 					linkArray.push(
 						App.UI.DOM.link(
-							"Decrease",
+							"减少",
 							() => {
 								slave.porn.spending -= 1000;
 								refresh();
@@ -127,7 +127,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 						r.push(`${He}在色情领域的名气不足，无法看清${his}的信息流被标上了什么标签。`);
 					} else {
 						if (slave.porn.prestige > 0) {
-							r.push(`${He}以${slave.porn.fameType === "generic" ? `standard, vanilla` : slave.porn.fameType} 色情${(slave.porn.prestige > 1) ? ` 而观众也已经习惯了期待 ${him}` : ``}.`);
+							r.push(`${He}以${slave.porn.fameType === "generic" ? `标准、普通` : slave.porn.fameType} 色情${(slave.porn.prestige > 1) ? ` 而观众也已经习惯了期待 ${him}` : ``}.`);
 						}
 						if (slave.porn.focus === "none") {
 							r.push(`你正允许${his}名观众引导${his}内容的方向。`);
@@ -140,23 +140,23 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 				}
 			}
 			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.combineNodes(App.Porn.makeFameProgressChart(slave)));
-			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.combineNodes("Current viewership breakdown:", App.Porn.makeViewershipChart(slave)));
+			App.UI.DOM.appendNewElement("div", el, App.UI.DOM.combineNodes("当前观众分布：", App.Porn.makeViewershipChart(slave)));
 		}
 	}
-	App.UI.DOM.appendNewElement("h3", el, "Financial");
+	App.UI.DOM.appendNewElement("h3", el, "财务");
 	App.UI.DOM.appendNewElement("p", el, slaveExpenses(slave));
 
-	App.UI.DOM.appendNewElement("h3", el, `Statistics`);
+	App.UI.DOM.appendNewElement("h3", el, `统计`);
 	App.UI.DOM.appendNewElement("p", el, statistics());
 
 	if (V.debugMode === 1) {
-		App.UI.DOM.appendNewElement("h3", el, `Recent Sex Acts`);
+		App.UI.DOM.appendNewElement("h3", el, `近期性行为`);
 		const recentDiv = App.UI.DOM.appendNewElement('div', el);
 		App.Events.addNode(recentDiv, App.Desc.recentSexualHistory(slave));
 	}
 
 	if (V.experimental.slaveHistory) {
-		App.UI.DOM.appendNewElement("h3", el, `History Graph`);
+		App.UI.DOM.appendNewElement("h3", el, `历史图表`);
 		App.UI.DOM.appendNewElement("p", el, slaveHistoryGraph(slave));
 	}
 
@@ -213,10 +213,10 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 		const partners = new Map([
 			[SID.PC, "you"],
 			[SID.CITIZEN, `${V.arcologies[0].name}的公民`],
-			[SID.FORMERMASTER, `your former master`],
-			[SID.ARCOWNER, `another arcology owner`],
+			[SID.FORMERMASTER, `你的前主人`],
+			[SID.ARCOWNER, `另一位弧形生态城所有者`],
 			[SID.ELITE, `社会精英成员`],
-			[SID.ANIMAL, `your animals`],
+			[SID.ANIMAL, `你的动物`],
 			[SID.FUTA, `扶她姐妹会成员`],
 		]);
 
@@ -241,7 +241,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 			text.push(
 				`${He} 已经和...发生过性关系`,
 				link,
-				`so far.`,
+				`到目前为止。`,
 			);
 		}
 
@@ -268,18 +268,18 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 
 	if (slaveCount() < 2) {
 		r.push("你不能卖掉你最后一个奴隶");
-	} else if (slave.origin === "你从弃尸场买下了$him，她已彻底崩溃。" && (V.week - slave.weekAcquired <= 8)) {
+	} else if (slave.origin.includes("你从弃尸场买下了他，完全破碎。") && (V.week - slave.weekAcquired <= 8)) {
 		r.push(`被弃置的奴隶在出售前必须至少留置两个月以确保健康。`);
 	} else {
 		if (slave.accent < 4) {
 			linkArray.push(
 				App.UI.DOM.link(
-					`Sell ${him}`,
+					`出售 ${him}`,
 					() => {
 						cashX(-500, "personalBusiness", slave);
 					},
 					[],
-					"Sell Slave",
+					"出售奴隶",
 					`将${him}挂牌出售将花费${cashFormat(500)}`
 				)
 			);
@@ -289,14 +289,14 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 		if ((V.seeAge !== 0) && (slave.indenture < 1)) {
 			linkArray.push(
 				App.UI.DOM.passageLink(
-					`Retire ${him}`,
+					`让${him}退休`,
 					"retire",
 				)
 			);
 		}
 		linkArray.push(
 			App.UI.DOM.passageLink(
-				`Discard ${him}`,
+				`丢弃 ${him}`,
 				"Discard Confirm",
 			)
 		);
@@ -304,7 +304,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 			if (V.threatened[0].includes(slave.ID)) {
 				linkArray.push(
 					App.UI.DOM.disabledLink(
-						`Threaten ${his} life`,
+						`威胁${his}的生命`,
 						[
 							`这周你已经威胁过${him}了。`,
 						]
@@ -313,7 +313,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 			} else {
 				linkArray.push(
 					App.UI.DOM.passageLink(
-						`Threaten ${his} life`,
+						`威胁${his}的生命`,
 						"KillSlave",
 						() => {
 							V.threatened[0].push(slave.ID);
@@ -325,14 +325,14 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 	}
 	linkArray.push(
 		App.UI.DOM.passageLink(
-			`Export this slave`,
+			`导出此奴隶`,
 			"Export Slave",
 		)
 	);
 	if (V.slaveBotGeneration) {
 		linkArray.push(
 			App.UI.DOM.passageLink(
-				`Create slave bot`,
+				`创建奴隶机器人`,
 				"Create Slave Bot",
 			)
 		);
@@ -340,14 +340,14 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 	if (V.cheatMode) {
 		linkArray.push(
 			App.UI.DOM.passageLink(
-				`Import a slave`,
+				`导入奴隶`,
 				"Import Slave",
 			)
 		);
 
 		linkArray.push(
 			App.UI.DOM.passageLink(
-				`Import from Character Card`,
+				`从角色卡导入`,
 				"Import Slave CC",
 			)
 		);

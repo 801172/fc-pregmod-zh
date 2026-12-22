@@ -35,7 +35,7 @@ App.Arcology.changeLanguage = function() {
 		}
 	}
 
-	r.push(`生态建筑的通用语言是<span class='bold'>${V.language}。</span>`);
+	r.push(`生态建筑的通用语言是<span class='bold'>${App.Data.misc.languageNames[V.language] || V.language}。</span>`);
 	App.Events.addParagraph(el, r);
 
 	r = [];
@@ -66,9 +66,10 @@ App.Arcology.changeLanguage = function() {
 	}
 
 	for (const targetLanguage of languageList) {
+		const languageLabel = App.Data.misc.languageNames[targetLanguage] || targetLanguage;
 		const languageLink = (targetLanguage !== V.language)
-			? App.UI.DOM.link(targetLanguage, setLanguage, [targetLanguage], passage())
-			: App.UI.DOM.disabledLink(targetLanguage, ["这是你方舟都市目前的通用语。"]);
+			? App.UI.DOM.link(languageLabel, setLanguage, [targetLanguage], passage())
+			: App.UI.DOM.disabledLink(languageLabel, ["这是你方舟都市目前的通用语。"]);
 		const revivalistWarning = (revivalist.language !== "" && targetLanguage === revivalist.language)
 			? App.UI.DOM.makeElement("span", ` 不使用这种语言会延缓${revivalist.name}的接受度。`, ["note", "noteworthy"])
 			: ``;

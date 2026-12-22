@@ -9,11 +9,11 @@ App.Events.recetsIdenticalHermPair = class recetsIdenticalHermPair extends App.E
 	}
 
 	get eventName() {
-		return `Identical Hermaphrodite Pair`;
+		return `相同的双性人组合`;
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		const thing1 = GenerateNewSlave("XX", {
 			minAge: Math.max(V.fertilityAge, V.potencyAge), maxAge: 21, ageOverridesPedoMode: 1, disableDisability: 1
 		});
@@ -134,7 +134,7 @@ App.Events.recetsIdenticalHermPair = class recetsIdenticalHermPair extends App.E
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Buy them both`, both, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`把两个都买下`, both, `这将花费${cashFormat(contractCost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役他们所需的资金。`));
 		}

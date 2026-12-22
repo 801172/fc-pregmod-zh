@@ -34,23 +34,23 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 		if (eventSlave.belly >= 100000) {
 			r.push(`费力地将 ${his} 沉重、极度孕态的身躯放低到上面，`);
 		} else if (eventSlave.belly >= 10000) {
-			r.push(`cautiously lowers ${his}`);
+			r.push(`小心翼翼地放下${his}`);
 			if (eventSlave.bellyFluid >= 10000) {
 				r.push(`${eventSlave.inflationType}-stuffed`);
 			} else {
-				r.push(`very gravid`);
+				r.push(`非常怀孕`);
 			}
-			r.push(`body on it,`);
+			r.push(`身体在上面，`);
 		} else if (eventSlave.belly >= 5000) {
-			r.push(`delicately lowers ${his}`);
+			r.push(`轻柔地放下${his}`);
 			if (eventSlave.bellyFluid >= 5000) {
 				r.push(`bloated`);
 			} else {
 				r.push(`gravid`);
 			}
-			r.push(`body on it,`);
+			r.push(`身体在上面，`);
 		} else {
-			r.push(`squats on it,`);
+			r.push(`蹲在上面，`);
 		}
 		r.push(`随着那巨大的东西一寸寸进入 ${him}，${He} 愉快地呻吟着，开始在那东西上上下滑动`);
 		if (hasBothArms(eventSlave)) {
@@ -63,12 +63,12 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 			if (eventSlave.dick > 5) {
 				r.push(`用手淫${his}巨大的阴茎`);
 				if (hasBothArms(eventSlave)) {
-					r.push(`both hands.`);
+					r.push(`双手。`);
 				} else {
-					r.push(`${his} hand.`);
+					r.push(`${his} 手。`);
 				}
 			} else if (eventSlave.dick > 2) {
-				r.push(`jacks off with`);
+				r.push(`手淫`);
 				if (!hasBothArms(eventSlave)) {
 					r.push(`${his} hand.`);
 				} else {
@@ -85,7 +85,7 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 		} else if (eventSlave.dick > 5) {
 			r.push(`按摩${his}巨大而松弛的阴茎`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`both hands.`);
+				r.push(`双手。`);
 			} else {
 				r.push(`${his} hand.`);
 			}
@@ -118,7 +118,7 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 				r.push(`一只手，另一只手则捏着 ${pinches} 的乳头。`);
 			}
 		}
-		r.push(`当${he}享受${himself}时，${his}松弛的肛门进一步放松，直到几乎不再紧握着 dildo。`);
+		r.push(`当${he}享受${himself}时，${his} 松弛的肛门进一步放松，直到几乎不再紧握着 dildo。`);
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
@@ -133,27 +133,27 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 			r = [];
 			r.push(`${He} 忙得不可开交，以至于 ${he} 没有`);
 			if (canHear(eventSlave)) {
-				r.push(`hear you`);
+				r.push(`听到你`);
 			} else {
-				r.push(`sense your presence`);
+				r.push(`感知到你的存在`);
 			}
-			r.push(`until you`);
+			r.push(`直到你`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
-			r.push(`tip ${him} over face forward. With ${him} on ${his} knees, ${his} dildo-stuffed ass is in the air; ${he}'s still masturbating between ${his} legs. After a moment's consideration, you slide two exploratory fingers in alongside the dildo. ${He} gasps and masturbates harder. Thus encouraged, you shove`);
+			r.push(`尖端 ${him} 超过脸朝前。With ${him} on ${his}膝盖，${his} dildo-stuffed ass is in the air; ${he}'的屁股还在不停地摩擦着${his}大腿之间。经过片刻的思考，你滑入两根探索性的手指，沿着 dildo 一起进入。${He}发出一声喘息，并更加激烈地摩擦着。受到鼓励，你把`);
 			if (V.PC.dick === 0) {
-				r.push(`the strap-on`);
+				r.push(`套具`);
 			} else {
-				r.push(`your member`);
+				r.push(`你的生殖器`);
 			}
-			r.push(`在 alongside 的 dildo 旁边。`);
+			r.push(`在 伴随 的 假阴茎 旁边。`);
 			if (eventSlave.voice !== 0) {
 				r.push(`${He} 对意外的双肛插入大喊大叫，哭泣着恳求着，`);
 			} else {
 				r.push(`${He}在意外的双重肛交中无声地尖叫，挥舞着${his}的手表示痛苦，`);
 			}
-			r.push(`但${he}并没有试图阻止你，只是一味执拗地继续摩擦。等你结束时，${his}的屁眼已经变成一个比普通小穴大得多的洞。<span class="devotion inc">${He}对你变得更加顺从了。</span>`);
+			r.push(`但${he}并没有试图阻止你，只是一味执拗地继续摩擦。等你结束时，${his}的屁股已经变成一个比普通小穴大得多的洞。<span class="devotion inc">${He}对你变得更加顺从了。</span>`);
 			eventSlave.devotion += 4;
 			r.push(VCheck.Anal(eventSlave, 1));
 			return r;
@@ -169,7 +169,7 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 						r.push(`你助理的虚拟形象那可怕的嗓音也能被听到，鼓励 ${eventSlave.slaveName} 去做 "接受我的阴茎，奴隶。"`);
 						break;
 					case "shemale":
-						r.push(`你的助手的虚拟形象的声音也可以听到，鼓励 ${eventSlave.slaveName} 说："拿了我的 dick，bitch。"`);
+						r.push(`你的助手的虚拟形象的声音也可以听到，鼓励 ${eventSlave.slaveName}说："拿了我的 dick，bitch。"`);
 						break;
 					case "amazon":
 						r.push(`还能听到你助手头像那咄咄逼人的声音，鼓励${eventSlave.slaveName}“成为一名战士”。`);
@@ -239,7 +239,7 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 			} else {
 				r.push(`dick`);
 			}
-			r.push(`up ${his} gaping`);
+			r.push(`向上${his}张开`);
 			if (V.PC.vagina !== -1 && V.PC.dick !== 0) {
 				r.push(`臀部，你的裸露的阴道在你工作中的阴茎基部非常显眼`);
 			} else {
@@ -255,7 +255,7 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 			if (eventSlave.chastityPenis === 1) {
 				r.push(`由于可怜的女班长无法使用 ${his2} 饲养的公鸡，${he2} 直接拿起一个假阴茎，毫不犹豫地塞进 ${eventSlave.slaveName} 已经塞满的屁股里。`);
 			} else if (canAchieveErection(S.HeadGirl) && S.HeadGirl.dick > 7) {
-				r.push(`虽然你的女头子坚硬无比，随时准备被操，但${his2}的阴茎实在太大，就算是最被拉伸过的奴隶的洞穴也装不下。叹了口气，${he2}拿起一个假阴茎，塞进了${eventSlave.slaveName}已经塞满的屁股里。`);
+				r.push(`虽然你的女头子坚硬无比，随时准备被操，但${his2}的阴茎实在太大，就算是最被拉伸过的奴隶的洞穴也装不下。叹了口气，${he2}拿起一个假阴茎，狠狠地捅进${eventSlave.slaveName}已经塞满的屁股里，黏腻的粪便和润滑液混合着从肛门溢出，顺着大腿流下，发出令人作呕的声响。`);
 			} else if (canAchieveErection(S.HeadGirl) && S.HeadGirl.dick > 6) {
 				r.push(`你狂热的女班长已经硬了，她强迫${his2}巨大的阴茎插入${eventSlave.slaveName}已经满是粪便的屁股，同时`);
 				if (eventSlave.nipples !== "fuckable") {
@@ -285,7 +285,7 @@ App.Events.RESSLooseButtslut = class RESSLooseButtslut extends App.Events.BaseEv
 			} else {
 				r.push(`${He2} 戴上假阳具，二话不说就把它塞进 ${eventSlave.slaveName} 早已被填满的屁股里。`);
 			}
-			r.push(`你们两人在其中猛烈地来回抽插 ${eventSlave.slaveName}'s ass without mercy; the poor anal whore does ${his} 最好放松下来，但一次两根阴茎实在太多了，即使对 ${him}. ${He}'只有在……时才获准让肛门歇息 ${his} 括约肌已经被彻底操开了，从中几乎得不到什么肛门乐趣 ${him} any longer. ${He} has become <span class="devotion inc">more submissive to you,</span> and ${S.HeadGirl.slaveName} <span class="devotion inc">enjoyed</span> taking a break to fuck ${him} with you.`);
+			r.push(`你们两人在其中猛烈地来回抽插 ${eventSlave.slaveName}'s ass without mercy; the poor anal whore does ${his} 最好放松下来，但一次两根阴茎实在太多了，即使对 ${him}. ${He}'只有在……时才获准让肛门歇息 ${his} 括约肌已经被彻底操开了，从中几乎得不到什么肛门乐趣 ${him}不再。${He} has become <span class="devotion inc">more submissive to you,</span> and ${S.HeadGirl.slaveName} <span class="devotion inc">enjoyed</span> taking a break to fuck ${him} with you.`);
 			eventSlave.devotion += 4;
 			S.HeadGirl.devotion += 4;
 			seX(eventSlave, "anal", V.PC, "penetrative");

@@ -13,15 +13,15 @@ App.Art.GenAI.Ill.HairPromptPart = class HairPromptPart extends App.Art.GenAI.Pr
 		const heightVhLength = this.slave.hLength / this.slave.height;
 		let hairLength = '';
 		if (heightVhLength > 0.75) {
-			hairLength = `absurdly long hair`;
+			hairLength = `荒谬地长的头发`;
 		} else if (heightVhLength >= 0.5) {
-			hairLength = `very long hair`;
+			hairLength = `非常长的头发`;
 		} else if (heightVhLength >= 0.2) {
-			hairLength = `long hair`;
+			hairLength = `长发`;
 		} else if (this.slave.hLength >= 15) {
-			hairLength = `medium hair`;
+			hairLength = `中长发`;
 		} else {
-			hairLength = `short hair`;
+			hairLength = `短发`;
 		}
 
 		const parts = [hairLength];
@@ -32,7 +32,7 @@ App.Art.GenAI.Ill.HairPromptPart = class HairPromptPart extends App.Art.GenAI.Pr
 		if (this.slave.hEffect.includes(`undercoloring`) || this.slave.hEffect.includes(`highlights`)) {
 			parts.push(`${this.slave.hEffect} hair`); // color is already included in hEffect
 		} else if (this.slave.hEffect.includes(`stripes`)) {
-			parts.push(`${this.slave.hEffect} in hair`);
+			parts.push(`${this.slave.hEffect}在头发中`);
 		}
 
 		return parts;
@@ -43,7 +43,7 @@ App.Art.GenAI.Ill.HairPromptPart = class HairPromptPart extends App.Art.GenAI.Pr
 	 */
 	negative() {
 		if (this.slave.hStyle === "bald" || this.slave.hStyle === "shaved" || this.slave.hLength === 0) {
-			return [`hair, long hair, short hair`];
+			return [`头发，长发，短发`];
 		}
 		return [];
 	}

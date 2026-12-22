@@ -1,3 +1,6 @@
+const EYE_COLOR_CN = { brown: "棕色", blue: "蓝色", green: "绿色", hazel: "淡褐色", gray: "灰色", grey: "灰色", amber: "琥珀色", black: "黑色", red: "红色", violet: "紫色", gold: "金色", silver: "银色", white: "白色", pink: "粉色", orange: "橙色", yellow: "黄色", empty: "空洞" };
+function eyeColorCn(s) { return String(s).replace(/\b(light|dark|deep)\b/gi, function (m) { var k = m.toLowerCase(); return k === "light" ? "\u6d45\u8272" : (k === "dark" ? "\u6df1\u8272" : "\u6df1"); }).replace(/\b(brown|blue|green|hazel|gray|grey|amber|black|red|violet|gold|silver|white|pink|orange|yellow|empty)\b/gi, function (m) { return EYE_COLOR_CN[m.toLowerCase()] || m; }); }
+
 /**
  * returned string fits in a sentence like this:
  * She has {return}.
@@ -20,7 +23,7 @@ App.Desc.eyesType = function(slave) {
 			r = `一只${App.Desc.eyeTypeToString(getLeftEyeType(slave))}的眼睛`;
 		}
 	} else {
-		r = "no eyes";
+		r = "没有眼睛";
 	}
 
 	return r;
@@ -34,13 +37,13 @@ App.Desc.eyesType = function(slave) {
 App.Desc.eyeTypeToString = function(type) {
 	switch (type) {
 		case 1:
-			return "natural";
+			return "自然的";
 		case 2:
 			return "glass";
 		case 3:
-			return "artificial";
+			return "人造的";
 		default:
-			return "unknown eye type: " + type;
+			return "未知的眼型： " + type;
 	}
 };
 
@@ -68,7 +71,7 @@ App.Desc.eyesColor = function(slave, adj = "", eye = "eye", eyes = "eyes", a = t
 		}
 		r += leftEye.iris;
 		if (leftEye.iris !== rightEye.iris) {
-			r += ` and ${rightEye.iris}`;
+			r += `以及${rightEye.iris}`;
 		}
 		r += ` ${adj} ${eyes}`;
 		if (unusualSclera(leftEye) && leftEye.sclera === rightEye.sclera) {
@@ -87,7 +90,7 @@ App.Desc.eyesColor = function(slave, adj = "", eye = "eye", eyes = "eyes", a = t
 			r += ` 带有${a ? "a " : ""}${slaveEye.sclera}巩膜`;
 		}
 	} else {
-		r = "no eyes";
+		r = "没有眼睛";
 	}
 
 	return r;
@@ -123,7 +126,7 @@ App.Desc.eyesColorLong = function(slave) {
 				r += `${leftEye.pupil} `;
 			}
 			// This line is the only guaranteed line, every other line has a space on the side TOWARDS this line.
-			r += `${leftEye.iris} eyes`;
+			r += `${leftEye.iris}眼睛`;
 			let comma = false;
 			let left = "";
 			let right = "";
@@ -137,24 +140,24 @@ App.Desc.eyesColorLong = function(slave) {
 			}
 			if (leftEye.sclera !== rightEye.sclera) {
 				if (unusualSclera(leftEye)) {
-					left += ` with a ${leftEye.sclera} sclera`;
+					left += `带有${leftEye.sclera}巩膜的`;
 				}
 				if (unusualSclera(rightEye)) {
-					right += ` with a ${rightEye.sclera} sclera`;
+					right += `具有${rightEye.sclera}巩膜的`;
 				}
 			}
 			if (left !== "") {
-				r += `; one${left}`;
+				r += `；一个${left}`;
 				if (right !== "") {
-					r += ` and the other${right}`;
+					r += `另一只${right}`;
 				}
 				comma = true;
 			} else if (right !== "") {
-				r += `; one${right}`;
+				r += `；一个${right}`;
 				comma = true;
 			}
 			if (leftEye.sclera === rightEye.sclera && unusualSclera(leftEye)) {
-				r += `${comma ? "," : ""} with ${leftEye.sclera} sclerae`;
+				r += `${comma ? "," : ""}具有${leftEye.sclera}巩膜的`;
 			}
 		} else {
 			const splitPupil = leftEye.pupil !== rightEye.pupil;
@@ -164,30 +167,30 @@ App.Desc.eyesColorLong = function(slave) {
 				if (splitPupil && unusualPupil(leftEye)) {
 					r += ` ${leftEye.pupil}`;
 				}
-				r += ` ${leftEye.iris} eye`;
+				r += ` ${leftEye.iris} 眼睛`;
 				if (splitSclerae && unusualSclera(leftEye)) {
-					r += ` with a ${leftEye.sclera} sclera`;
+					r += `带有${leftEye.sclera}巩膜的`;
 				}
 				r += " and a";
 				if (splitPupil && unusualPupil(rightEye)) {
 					r += ` ${rightEye.pupil}`;
 				}
-				r += ` ${rightEye.iris} eye`;
+				r += ` ${rightEye.iris} 眼睛`;
 				if (splitSclerae && unusualSclera(rightEye)) {
-					r += ` with a ${rightEye.sclera} sclera`;
+					r += `具有${rightEye.sclera}巩膜的`;
 				}
 				if (!splitPupil && unusualPupil(leftEye)) {
-					r += `; both ${leftEye.pupil}`;
+					r += `；两者 ${leftEye.pupil}`;
 				} else if (!splitSclerae && unusualSclera(leftEye)) {
-					r += `; both with ${leftEye.sclera} sclerae`;
+					r += `；两者都有 ${leftEye.sclera} 角膜`;
 				}
 			} else {
 				if (unusualPupil(leftEye)) {
 					r += `${leftEye.pupil} `;
 				}
-				r += `${leftEye.iris} and ${rightEye.iris} eyes`;
+				r += `${leftEye.iris}和${rightEye.iris}眼睛的`;
 				if (unusualSclera(leftEye)) {
-					r += ` with ${leftEye.sclera} sclerae`;
+					r += `具有${leftEye.sclera}巩膜的`;
 				}
 			}
 		}
@@ -197,12 +200,12 @@ App.Desc.eyesColorLong = function(slave) {
 		if (unusualPupil(eye)) {
 			r += ` ${eye.pupil}`;
 		}
-		r += ` ${eye.iris} eye`;
+		r += ` ${eye.iris} 眼睛`;
 		if (unusualSclera(eye)) {
-			r += ` with a ${eye.sclera} sclera`;
+			r += `具有一个${eye.sclera}巩膜的`;
 		}
 	} else {
-		r = "no eyes";
+		r = "没有眼睛";
 	}
 	return r;
 
@@ -229,7 +232,7 @@ App.Desc.eyesColorLong = function(slave) {
  * @returns {string} Slave's eye color
  */
 App.Desc.eyeColor = function(slave) {
-	"use strict";
+	"使用严格模式";
 	let r;
 
 	if (!hasAnyEyes(slave)) {
@@ -245,7 +248,7 @@ App.Desc.eyeColor = function(slave) {
 	} else {
 		r = getRightEyeColor(slave);
 	}
-	return r;
+	return eyeColorCn(r);
 };
 
 /**
@@ -270,7 +273,7 @@ App.Desc.eyesVision = function(slave) {
 			r = `一只${App.Desc.eyeVisionToString(getLeftEyeVision(slave))}的眼睛`;
 		}
 	} else {
-		r = "no eyes";
+		r = "没有眼睛";
 	}
 
 	return r;
@@ -286,10 +289,10 @@ App.Desc.eyeVisionToString = function(type) {
 		case 0:
 			return "blind";
 		case 1:
-			return "nearsighted";
+			return "近视";
 		case 2:
-			return "normal";
+			return "正常";
 		default:
-			return "unknown eye vision: " + type;
+			return "未知眼视力： " + type;
 	}
 };

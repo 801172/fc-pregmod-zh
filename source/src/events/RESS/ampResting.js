@@ -33,7 +33,7 @@ App.Events.RESSAmpResting = class RESSAmpResting extends App.Events.BaseEvent {
 			} else if (eventSlave.prostate > 0 ) {
 				r.push(`leaking`);
 			} else {
-				r.push(`barely dripping`);
+				r.push(`几乎滴落`);
 			}
 			r.push(`脱离贞操。`);
 		} else if (eventSlave.dick > 0 && !canAchieveErection(eventSlave)) {
@@ -46,7 +46,7 @@ App.Events.RESSAmpResting = class RESSAmpResting extends App.Events.BaseEvent {
 				r.push(`分泌出一滴稀薄的前列腺液。`);
 			}
 		} else if (eventSlave.dick > 0) {
-			const erection = eventSlave.dick > 4 ? "massive erection" : eventSlave.dick > 2 ? "erection" : "pathetic little erection";
+			const erection = eventSlave.dick > 4 ? "巨大的勃起" : eventSlave.dick > 2 ? "erection" : "可怜的小勃起";
 			r.push(`${his} ${erection} 正在搭建帐篷`);
 			if (eventSlave.prostate > 1) {
 				r.push(`床单，因${his}过量前列腺液留下了一大块污渍`);
@@ -66,7 +66,7 @@ App.Events.RESSAmpResting = class RESSAmpResting extends App.Events.BaseEvent {
 		r.push(`在你注视下，${his} 熟睡的身体在床单下挣扎`);
 		if (eventSlave.boobs >= 800) {
 			r.push(r.pop() + ",");
-			r.push(`${his} smothering tits`);
+			r.push(`${his} 挤压的乳房`);
 		}
 		if (eventSlave.belly >= 10000) {
 			r.push(r.pop() + ",");
@@ -78,15 +78,15 @@ App.Events.RESSAmpResting = class RESSAmpResting extends App.Events.BaseEvent {
 		}
 		if (eventSlave.butt > 5) {
 			r.push(r.pop() + ",");
-			r.push(`${his} gigantic ass`);
+			r.push(`${his} 巨大的屁股`);
 		}
 		r.push(`而 ${his} 没有四肢，最终让 ${him} 赤身裸体地躺在 ${his} ${eventSlave.rules.living === "spare" ? "pad" : "bed"} 上。过了片刻，${he} 开始抽搐般地发抖。`);
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Check on ${him}`, check),
-			new App.Events.Result(`请将 ${him} warm`, warm),
-			new App.Events.Result(`Leave ${him} be`, leave),
+			new App.Events.Result(`查看 ${him} 的情况`, check),
+			new App.Events.Result(`请将 ${him} 温暖`, warm),
+			new App.Events.Result(`别管 ${him}`, leave),
 		]);
 
 		function check() {
@@ -101,7 +101,7 @@ App.Events.RESSAmpResting = class RESSAmpResting extends App.Events.BaseEvent {
 				r.push(`ill`);
 			}
 			if (eventSlave.pregKnown === 1) {
-				r.push(`and pregnant`);
+				r.push(`并且怀孕了`);
 			}
 			r.push(r.pop() + ",");
 			r.push(`${his} 的健康比大多数奴隶都要脆弱。你去看望 ${him}，当 ${he} 仍不停发抖时，你把床单重新拉回 ${him} 身上，把 ${him} 掖好，好让 ${he} 能舒服地躺着。到了早上，${he} 不明白为什么 ${he} 这么暖和又休息得这么好，但 <span class="health inc">${his} 的健康因充足的睡眠而有所好转。</span>`);

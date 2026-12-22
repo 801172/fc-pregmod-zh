@@ -10,7 +10,7 @@ App.Events.SEExpiration = class SEExpiration extends App.Events.BaseEvent {
 	}
 
 	execute(node) {
-		App.UI.StoryCaption.encyclopedia = "Indentured Servants";
+		App.UI.StoryCaption.encyclopedia = "契约劳工";
 		const that = this;
 		const artRenderer = V.seeImages && V.seeReportImages ? new App.Art.SlaveArtBatch(that.actors, 0, 0) : null;
 		if (artRenderer) {
@@ -78,7 +78,7 @@ App.Events.SEExpiration = class SEExpiration extends App.Events.BaseEvent {
 						keepSlave(-1000);
 						jQuery(result).empty().append(`你以迫不得已为由，让${him}再签一份契约，支付在${he}已为${his}自身预计的维持费用扣款后所剩的微薄费用。自然，${he}对这一切没有任何回应。`);
 					}));
-					App.UI.DOM.appendNewElement("span", div, ` This costs ${cashFormat(1000)}`, ["note"]);
+					App.UI.DOM.appendNewElement("span", div, ` 花费 ${cashFormat(1000)}`, ["note"]);
 					result.append(div);
 				} else {
 					App.UI.DOM.appendNewElement("div", result, `你负担不起这么做`, ["note"]);
@@ -101,7 +101,7 @@ App.Events.SEExpiration = class SEExpiration extends App.Events.BaseEvent {
 
 				if (V.cash > 1000) {
 					const div = document.createElement("div");
-					div.append(App.UI.DOM.link(`Enslave ${him}`, () => {
+					div.append(App.UI.DOM.link(`奴役 ${him}`, () => {
 						const el = new DocumentFragment();
 						const r = [];
 						r.push(`当你接受 ${his} 的恳求并奴役 ${him} 时，${He}欣喜地待在 ${himself} 身旁。${He} 给了你一个奴隶所能给出的最极致的忠诚证明：曾在法律之下尝到片刻自由，却以彻底的轻蔑将其抛弃。`);
@@ -113,19 +113,19 @@ App.Events.SEExpiration = class SEExpiration extends App.Events.BaseEvent {
 								r.push(`${hasBothEyes(slave) ? 'are' : 'is'} 睁大眼睛，带着`);
 							}
 						} else {
-							r.push(`${His} face shows`);
+							r.push(`${His} 的脸显示`);
 						}
 						r.push(`热切期盼，洋溢着喜悦，因为与你分离的可能已经消失。`);
 						App.Events.addNode(el, r);
 						slave.indenture = -1;
 						slave.indentureRestrictions = 0;
-						if (slave.origin === "你买下了$his的劳役契约，使$him在契约有效期内归你所有。") {
+						if (slave.origin.includes("him在契约有效期内归你所有")) {
 							slave.origin = "$his的契约到期时，$He请求你奴役$him，你答应了。";
 						}
 						keepSlave(-1000);
 						jQuery(result).empty().append(el);
 					}));
-					App.UI.DOM.appendNewElement("span", div, ` This costs ${cashFormat(1000)}`, ["note"]);
+					App.UI.DOM.appendNewElement("span", div, ` 花费 ${cashFormat(1000)}`, ["note"]);
 					result.append(div);
 				} else {
 					App.UI.DOM.appendNewElement("div", result, `你负担不起这么做`, ["note"]);
@@ -140,7 +140,7 @@ App.Events.SEExpiration = class SEExpiration extends App.Events.BaseEvent {
 					r.push(`${He}尽${his}所能表达愿意继续做你的奴隶，并暗示如果你再给${him}一份契约，${he}不会在价格上逼得太紧。`);
 				} else {
 					r.push(Spoken(slave, `"${Master}, um,"`));
-					r.push(`${he} says hesitantly.`);
+					r.push(`${he} �将犹豫地说。`);
 					r.push(Spoken(slave, `“我不介意做你的奴隶。我能不能——你愿意再给我一份契约吗？我，呃，不太担心价格。”`));
 				}
 
@@ -172,7 +172,7 @@ App.Events.SEExpiration = class SEExpiration extends App.Events.BaseEvent {
 				}
 			} else {
 				r.push(`${He} 毫不掩饰 ${his} 再次成为自由 ${woman} 的喜悦。`);
-				if (slave.origin === "$He在一场扑克赌局中将$himself作为抵押品，结果输掉了。") {
+				if (slave.origin ==="$He在一场扑克赌局中将$himself作为抵押品，结果输掉了。") {
 					r.push(`赌约就是赌约，但那一年真是漫~~长。你的 ${V.mercenariesTitle} 里仍有 ${him} 的位置，但其中许多人已经以一种新的、更……亲密的方式看待 ${him}。作为自由的 ${woman}，${he} 必须决定，是否值得冒着风险并付出性方面的代价留在这里，为你这个 ${he} 所憎恶的人而战……还是在一个愈发不确定的世界里到别处拿起武器。`);
 					if (slave.addict > 5) {
 						r.push(`${He} 得尽快赚钱，因为 ${he} 仍对你的催情药上瘾。`);
@@ -182,9 +182,9 @@ App.Events.SEExpiration = class SEExpiration extends App.Events.BaseEvent {
 				}
 			}
 			App.Events.addNode(desc, r);
-			App.UI.DOM.appendNewElement("h3", el, `Final notes?`);
+			App.UI.DOM.appendNewElement("h3", el, `最后的备注？`);
 			const note = App.UI.DOM.appendNewElement("div", el, null, ["note"]);
-			App.UI.DOM.appendNewElement("div", note, `${His} 最近的任务是 ${(V.assignmentRecords[slave]) ? `${slave.assignment}, and before that to ${V.assignmentRecords[slave]}` : slave.assignment}.`, ["indent"]);
+			App.UI.DOM.appendNewElement("div", note, `${His} 最近的任务是 ${(V.assignmentRecords[slave]) ? `${assignmentCn(slave.assignment)}，之前是 ${assignmentCn(V.assignmentRecords[slave])}` : assignmentCn(slave.assignment)}。`, ["indent"]);
 			note.append(slaveImpactLongTerm(slave));
 
 			return el;

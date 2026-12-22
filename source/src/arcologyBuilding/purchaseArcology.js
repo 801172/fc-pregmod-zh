@@ -9,7 +9,7 @@ App.Arcology.purchase = function() {
 	div.append(linkDiv);
 	linkDiv.append(
 		`你还可以购买一座新的生态建筑，搬到新地点。你将再次成为一个没有任何名声的无名人物。`,
-		App.UI.DOM.makeElement("div", App.UI.DOM.link(`See arcologies`, () => {
+		App.UI.DOM.makeElement("div", App.UI.DOM.link(`查看生态建筑`, () => {
 			App.UI.DOM.replace(linkDiv, purchase());
 		}), ['indent']),
 	);
@@ -21,7 +21,7 @@ App.Arcology.purchase = function() {
 	function purchase() {
 		const frag = new DocumentFragment();
 
-		const h3 = App.UI.DOM.makeElement("h3", `Purchase an arcology`);
+		const h3 = App.UI.DOM.makeElement("h3", `购买生态建筑`);
 
 		frag.append(h3, App.Intro.generateEstablishedArcologies());
 

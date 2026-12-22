@@ -1,8 +1,8 @@
 App.UI.incubator = function() {
-	V.nextButton = "Back to Main";
+	V.nextButton = "返回主界面";
 	V.nextLink = "Main";
 	V.returnTo = "Incubator";
-	App.UI.StoryCaption.encyclopedia = "The Incubation Facility";
+	App.UI.StoryCaption.encyclopedia = "孵化设施";
 	let incubator = App.Entity.facilities.incubator;
 	const tankMultiplier = [1, 5, 10, 20, 100, 500];
 
@@ -23,12 +23,12 @@ App.UI.incubator = function() {
 	const settingsContent = App.UI.DOM.makeElement('span', tankSettings());
 
 	const tabBar = new App.UI.Tabs.TabBar("Incubator");
-	tabBar.addTab("Mothers", "mothers", mothersContent);
+	tabBar.addTab("母亲", "mothers", mothersContent);
 	if (showPC) {
 		tabBar.addTab("你", "pc", pcContent);
 	}
-	tabBar.addTab("Tanks", "tanks", tanksContent);
-	tabBar.addTab("Default Settings", "settings", settingsContent);
+	tabBar.addTab("容器", "tanks", tanksContent);
+	tabBar.addTab("默认设置", "settings", settingsContent);
 	el.append(tabBar.render());
 
 	introDiv.after(release()); // run me late.
@@ -58,7 +58,7 @@ App.UI.incubator = function() {
 			r.push(`它空荡而安静。`);
 			r.push(
 				choice(
-					"Decommission the incubator",
+					"停用孵化器",
 					() => {
 						App.Facilities.Incubator.init('decommission');
 					},
@@ -129,7 +129,7 @@ App.UI.incubator = function() {
 			section.append(`获释的孩子将批量处理，不会得到个别关注。`);
 			section.append(
 				App.UI.DOM.link(
-					`Individual release`,
+					`单独释放`,
 					() => {
 						V.incubator.bulkRelease = 0;
 						refresh();
@@ -140,7 +140,7 @@ App.UI.incubator = function() {
 			section.append(`获释的孩子们将由您亲自过目。 `);
 			section.append(
 				App.UI.DOM.link(
-					`Bulk release`,
+					`批量释放`,
 					() => {
 						V.incubator.bulkRelease = 1;
 						refresh();
@@ -173,18 +173,18 @@ App.UI.incubator = function() {
 		}
 		r.push(`空置的。其中，${num(reservedChildren)}`);
 		if (reservedChildren === 1) {
-			r.push(`tank is`);
+			r.push(`坦克是`);
 		} else {
-			r.push(`tanks are`);
+			r.push(`坦克们是`);
 		}
 		r.push(`reserved.`);
 		App.Events.addNode(el, r, "div");
 
 		const sortingOptions = new Map([
 			["Name", "data-name"],
-			["Reserved Incubator Spots", "data-reserved-spots"],
-			["Pregnancy Week", "data-preg-week"],
-			["Number of Children", "data-preg-count"],
+			["保留的孵化器名额", "data-reserved-spots"],
+			["怀孕周数", "data-preg-week"],
+			["子女数量", "data-preg-count"],
 		]);
 
 		if (slaveCount() > 0) {
@@ -193,7 +193,7 @@ App.UI.incubator = function() {
 			 */
 			const sortingBarFunc = function(sortingOptions) {
 				const el = new DocumentFragment();
-				App.UI.DOM.appendNewElement("span", el, "Sorting: ", ["note"]);
+				App.UI.DOM.appendNewElement("span", el, "排序：", ["note"]);
 				const linkArray = [];
 				for (const [title, attr] of sortingOptions) {
 					if (V.sortIncubatorList === title) {
@@ -257,17 +257,17 @@ App.UI.incubator = function() {
 					} else if (slave.pregSource === SID.CITIZEN) {
 						r.push(`a citizen's`);
 					} else if (slave.pregSource === SID.FORMERMASTER) {
-						r.push(`your Master's`);
+						r.push(`你的导师的`);
 					} else if (slave.pregSource === SID.ARCOWNER) {
 						r.push(`另一位弧塔拥有者的`);
 					} else if (slave.pregSource === SID.CLIENT) {
-						r.push(`your client's`);
+						r.push(`你的客户的`);
 					} else if (slave.pregSource === SID.ELITE) {
 						r.push(`社会精英的`);
 					} else if (slave.pregSource === SID.LAB) {
-						r.push(`the lab's`);
+						r.push(`实验室的`);
 					} else if (slave.pregSource === SID.FUTA) {
-						r.push(`the Futanari Sisters'`);
+						r.push(`双胞胎未来人的`);
 					} else {
 						const father = getSlave(slave.pregSource);
 						if (father) {
@@ -298,18 +298,18 @@ App.UI.incubator = function() {
 							if (V.pregnancyMonitoringUpgrade === 1) {
 								linkArray.push(
 									App.UI.DOM.link(
-										`Inspect pregnancy`,
+										`检查怀孕`,
 										() => {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`Analyze Pregnancy`
+										`分析怀孕`
 									)
 								);
 							}
 							linkArray.push(
 								App.UI.DOM.link(
-									`Keep another child`,
+									`再留一个孩子`,
 									() => {
 										WombAddToGenericReserve(slave, 'incubator', 1);
 										refresh();
@@ -319,7 +319,7 @@ App.UI.incubator = function() {
 							if (reservedIncubator > 0) {
 								linkArray.push(
 									App.UI.DOM.link(
-										`Keep one less child`,
+										`少留一个孩子`,
 										() => {
 											WombCleanGenericReserve(slave, 'incubator', 1);
 											refresh();
@@ -353,18 +353,18 @@ App.UI.incubator = function() {
 							if (V.pregnancyMonitoringUpgrade === 1) {
 								linkArray.push(
 									App.UI.DOM.link(
-										`Inspect pregnancy`,
+										`检查怀孕`,
 										() => {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`Analyze Pregnancy`
+										`分析怀孕`
 									)
 								);
 							}
 							linkArray.push(
 								App.UI.DOM.link(
-									`Keep one less child`,
+									`少留一个孩子`,
 									() => {
 										WombCleanGenericReserve(slave, 'incubator', 1);
 										refresh();
@@ -389,12 +389,12 @@ App.UI.incubator = function() {
 							if (V.pregnancyMonitoringUpgrade === 1) {
 								linkArray.push(
 									App.UI.DOM.link(
-										`Inspect pregnancy`,
+										`检查怀孕`,
 										() => {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`Analyze Pregnancy`
+										`分析怀孕`
 									)
 								);
 							}
@@ -418,12 +418,12 @@ App.UI.incubator = function() {
 								if (V.pregnancyMonitoringUpgrade === 1) {
 									linkArray.push(
 										App.UI.DOM.link(
-											`Inspect pregnancy`,
+											`检查怀孕`,
 											() => {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`Analyze Pregnancy`
+											`分析怀孕`
 										)
 									);
 								}
@@ -453,12 +453,12 @@ App.UI.incubator = function() {
 						if (V.pregnancyMonitoringUpgrade === 1) {
 							linkArray.push(
 								App.UI.DOM.link(
-									`Inspect pregnancy`,
+									`检查怀孕`,
 									() => {
 										V.temp.AS = slave.ID;
 									},
 									[],
-									`Analyze Pregnancy`
+									`分析怀孕`
 								)
 							);
 						}
@@ -545,16 +545,16 @@ App.UI.incubator = function() {
 		}
 		r.push(`空置的。其中，${num(reservedChildren)}`);
 		if (reservedChildren === 1) {
-			r.push(`tank is`);
+			r.push(`坦克是`);
 		} else {
-			r.push(`tanks are`);
+			r.push(`坦克们是`);
 		}
 		r.push(`reserved.`);
 		App.Events.addNode(el, r, "div");
 		r = [];
 		r.push(App.UI.DOM.makeElement("span", `你是 ${V.PC.pregWeek} ${(V.PC.pregWeek === 1) ? `week` : `weeks`} pregnant`, ["pink", "bold"]));
 		if (WL === 1) {
-			r.push(`with a baby.`);
+			r.push(`带着一个婴儿。`);
 		} else {
 			r.push(`with ${pregNumberName(WL, 2)}.`);
 		}
@@ -572,10 +572,10 @@ App.UI.incubator = function() {
 		if (V.pregnancyMonitoringUpgrade === 1) {
 			r.push(
 				App.UI.DOM.link(
-					`Inspect pregnancy`,
+					`检查怀孕`,
 					() => { },
 					[],
-					`Analyze PC Pregnancy`
+					`分析PC怀孕`
 				)
 			);
 		}
@@ -588,7 +588,7 @@ App.UI.incubator = function() {
 		if (reservedIncubator > 0) {
 			childrenReserved = 1;
 			if (WL === 1) {
-				r.push(`Your child is `);
+				r.push(`你的孩子是 `);
 			} else if (reservedIncubator < WL) {
 				r.push(`你的孩子中有${reservedIncubator}个是 `);
 			} else if (WL === 2) {
@@ -655,7 +655,7 @@ App.UI.incubator = function() {
 		if (reservedIncubator > 0) {
 			linkArray.push(
 				App.UI.DOM.link(
-					`Keep one less child`,
+					`少留一个孩子`,
 					() => {
 						WombCleanGenericReserve(V.PC, 'incubator', 1);
 						refresh();
@@ -706,7 +706,7 @@ App.UI.incubator = function() {
 					he, him, his
 				} = getPronouns(tank);
 				r.push(App.UI.DOM.makeElement("span", SlaveFullName(tank), ["pink"]));
-				r.push(`occupies this tank.`);
+				r.push(`占据了这个坦克。`);
 				if (V.geneticMappingUpgrade >= 1) {
 					r.push(`${He} is a`);
 					if (tank.genes === "XX") {
@@ -716,11 +716,11 @@ App.UI.incubator = function() {
 					}
 					r.push(`拥有 ${tank.race} 血统，${App.Desc.eyesColor(tank)}，${tank.hColor} 色头发和 ${tank.skin} 色皮肤。鉴于 ${his} 的出身，${he} 被视为 ${tank.nationality}。`);
 				} else {
-					r.push(`${He} appears to be`);
+					r.push(`${He} 看起来是`);
 					if (tank.genes === "XX") {
-						r.push(`a natural girl,`);
+						r.push(`一个自然的女孩，`);
 					} else {
-						r.push(`a natural boy,`);
+						r.push(`一个自然的男孩，`);
 					}
 					r.push(`with ${tank.hColor}`);
 					if (getBestVision(tank) !== 0) {
@@ -736,50 +736,50 @@ App.UI.incubator = function() {
 				if (tank.weight <= 30 && tank.weight >= -30) {
 					r.push(`处于健康体重并且`);
 				} else if (tank.weight >= 31 && tank.weight <= 95) {
-					r.push(`quite overweight and`);
+					r.push(`相当肥胖且`);
 				} else if (tank.weight >= 96) {
-					r.push(`very overweight and`);
+					r.push(`非常肥胖且`);
 				} else if (tank.weight <= -31 && tank.weight >= -95) {
-					r.push(`quite thin and`);
+					r.push(`相当瘦弱且`);
 				} else if (tank.weight <= -96) {
-					r.push(`very thin and`);
+					r.push(`非常瘦弱且`);
 				}
 				if (tank.muscles <= 5 && tank.muscles >= -5) {
 					r.push(`肌肉发育正常。`);
 				} else if (tank.muscles >= 6 && tank.muscles <= 30) {
-					r.push(`quite toned.`);
+					r.push(`相当健壮。`);
 				} else if (tank.muscles >= 31 && tank.muscles <= 95) {
-					r.push(`quite muscular.`);
+					r.push(`相当健壮。`);
 				} else if (tank.muscles >= 96) {
 					r.push(`有着强壮的肌肉。`);
 				} else if (tank.muscles <= -6 && tank.muscles >= -30) {
-					r.push(`quite weak.`);
+					r.push(`相当虚弱。`);
 				} else if (tank.muscles <= -31 && tank.muscles >= -95) {
-					r.push(`very weak.`);
+					r.push(`非常虚弱。`);
 				} else if (tank.muscles <= -96) {
-					r.push(`extremely weak.`);
+					r.push(`极其虚弱。`);
 				}
 				r.push(`${His}的乳房预计会是`);
 				if (tank.boobs <= 299) {
-					r.push(`of small size,`);
+					r.push(`体型较小，`);
 				} else if (tank.boobs <= 799) {
-					r.push(`of normal size,`);
+					r.push(`正常大小的，`);
 				} else if (tank.boobs <= 1799) {
-					r.push(`of generous size,`);
+					r.push(`相当大的，`);
 				} else if (tank.boobs <= 3249) {
-					r.push(`of incredible size,`);
+					r.push(`难以置信大的，`);
 				} else {
-					r.push(`of humongous size,`);
+					r.push(`巨大无比的，`);
 				}
 				r.push(`而${his}的后部将会`);
 				if (tank.butt <= 1) {
 					r.push(`flat.`);
 				} else if (tank.butt <= 3) {
-					r.push(`a healthy size.`);
+					r.push(`健康大小的。`);
 				} else if (tank.butt <= 6) {
-					r.push(`quite impressive.`);
+					r.push(`相当令人印象深刻。`);
 				} else if (tank.butt <= 9) {
-					r.push(`very impressive.`);
+					r.push(`非常令人印象深刻。`);
 				} else {
 					r.push(`immense.`);
 				}
@@ -901,11 +901,11 @@ App.UI.incubator = function() {
 						r = [];
 						r.push(`${His}的生殖器官正变得`);
 						if (tank.incubatorSettings.pregAdaptationPower === 1) {
-							r.push(`an advanced`);
+							r.push(`先进的`);
 						} else if (tank.incubatorSettings.pregAdaptationPower === 2) {
-							r.push(`an intensive`);
+							r.push(`高强度的`);
 						} else if (tank.incubatorSettings.pregAdaptationPower === 3) {
-							r.push(`an extreme`);
+							r.push(`极端`);
 						} else {
 							r.push(`a standard`);
 						}
@@ -925,22 +925,22 @@ App.UI.incubator = function() {
 						}
 					)
 				);
-				r.push(App.UI.DOM.makeElement("span", `Given name only`, [`note`]));
+				r.push(App.UI.DOM.makeElement("span", `仅名字`, [`note`]));
 				App.Events.addNode(p, r, "div");
 
 				if (V.cheatMode === 1) {
 					row = document.createElement("div");
-					App.UI.DOM.appendNewElement("span", row, `Cheatmode: `, ["bold"]);
+					App.UI.DOM.appendNewElement("span", row, `作弊模式：`, ["bold"]);
 					let links = [
 						App.UI.DOM.link(
-							"Retrieve immediately",
+							"立即取回",
 							() => {
 								V.temp.AS = tank.ID;
 							},
 							[],
-							"Incubator Retrieval Workaround"
+							"孵化器回收变通方法"
 						),
-						App.UI.DOM.passageLink("Edit slave", "Cheat Edit Actor", () => {
+						App.UI.DOM.passageLink("编辑奴隶", "Cheat Edit Actor", () => {
 							App.Verify.tankSlaveState(`getTankSlave(${tank.ID})`, tank);
 							V.temp.cheatActor = clone(tank);
 						})
@@ -978,7 +978,7 @@ App.UI.incubator = function() {
 						if (tankOrgans.ovaries !== 1) {
 							linkArray.push(
 								makeLink(
-									"Prepare ovaries",
+									"准备卵巢",
 									() => {
 										App.Medicine.OrganFarm.growIncubatorOrgan(tank, "ovaries");
 									},
@@ -992,7 +992,7 @@ App.UI.incubator = function() {
 					if (tank.dick === 0 && (V.seeDicks > 0 || V.makeDicks > 0)) {
 						if (tankOrgans.penis !== 1) {
 							linkArray.push(
-								makeLink("Prepare penis", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "penis"); }, refresh)
+								makeLink("准备阴茎", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "penis"); }, refresh)
 							);
 						} else {
 							linkArray.push(App.UI.DOM.makeElement("span", `已经准备好一个阴茎`, ["detail"]));
@@ -1000,7 +1000,7 @@ App.UI.incubator = function() {
 					}
 					if (tank.balls === 0) {
 						if (tankOrgans.testicles !== 1) {
-							linkArray.push(makeLink("Prepare testicles", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "testicles"); }, refresh));
+							linkArray.push(makeLink("准备睾丸", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "testicles"); }, refresh));
 						} else {
 							linkArray.push(App.UI.DOM.makeElement("span", `睾丸已经准备好了。`, ["detail"]));
 						}
@@ -1018,15 +1018,15 @@ App.UI.incubator = function() {
 							linkArray.push(App.UI.DOM.makeElement("span", `${He}似乎${his}右眼失明：`));
 						}
 						if (vision.left === 0 && tankOrgans.leftEye !== 1) {
-							linkArray.push(makeLink("Prepare left eye", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "leftEye"); }, refresh));
+							linkArray.push(makeLink("准备左眼", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "leftEye"); }, refresh));
 						}
 						if (vision.right === 0 && tankOrgans.rightEye !== 1) {
-							linkArray.push(makeLink("Prepare right eye", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "rightEye"); }, refresh));
+							linkArray.push(makeLink("准备右眼", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "rightEye"); }, refresh));
 						}
 						if (vision.left === 0 && vision.right === 0 && tankOrgans.leftEye !== 1 && tankOrgans.rightEye !== 1) {
 							linkArray.push(
 								makeLink(
-									"Prepare both eyes",
+									"准备双眼",
 									() => {
 										App.Medicine.OrganFarm.growIncubatorOrgan(tank, "rightEye");
 										App.Medicine.OrganFarm.growIncubatorOrgan(tank, "leftEye");
@@ -1048,7 +1048,7 @@ App.UI.incubator = function() {
 						r = [];
 						r.push(`${He} 似乎哑了：`);
 						if (tankOrgans.voicebox !== 1) {
-							r.push(makeLink("Prepare vocal cords", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "voicebox"); }, refresh));
+							r.push(makeLink("准备声带", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "voicebox"); }, refresh));
 						} else {
 							r.push(App.UI.DOM.makeElement("span", `声带已经准备就绪。`, [`detail`]));
 						}
@@ -1058,7 +1058,7 @@ App.UI.incubator = function() {
 						r = [];
 						r.push(`${He} 似乎耳聋：`);
 						if (tankOrgans.cochleae !== 1) {
-							r.push(makeLink("Prepare cochleae", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "cochleae"); }, refresh));
+							r.push(makeLink("准备耳蜗", () => { App.Medicine.OrganFarm.growIncubatorOrgan(tank, "cochleae"); }, refresh));
 						} else {
 							r.push(App.UI.DOM.makeElement("span", `耳蜗已经准备好了。`, [`detail`]));
 						}
@@ -1070,12 +1070,12 @@ App.UI.incubator = function() {
 					"div",
 					p,
 					App.UI.DOM.link(
-						`Inspect tank settings`,
+						`查看培养槽设置`,
 						() => {
 							V.temp.AS = tank.ID;
 						},
 						[],
-						`Inspect Tank Settings`
+						`检查坦克设置`
 					)
 				);
 
@@ -1084,12 +1084,12 @@ App.UI.incubator = function() {
 						"div",
 						p,
 						App.UI.DOM.link(
-							`Release ${him}`,
+							`释放 ${him}`,
 							() => {
 								V.temp.AS = tank.ID;
 							},
 							[],
-							`Incubator Retrieval Workaround`
+							`孵化器回收变通方法`
 						)
 					);
 				}
@@ -1262,7 +1262,7 @@ App.UI.incubator = function() {
 			if (incubator.upgrade('pregAdaptation') === 1) {
 				section.append(`培育箱已升级，配备了一套特殊的机械臂、探针、喷嘴和注射器，并与特定程序联动，利用加速生长来提高可育的生殖能力。这些包括注射特殊血清，以及对生殖系统及相关组织、器官、肌肉和骨骼进行机械操作。`);
 			} else {
-				section.append(`培育管内部高度受控的环境，加上大幅加速的生长过程，是突破身体维持妊娠能力极限的绝佳机会。这将包括注射特殊血清，并通过一套由强大监控程序监督的专用机械手、探针、喷嘴和注射器，对其生殖系统进行机械操作。维护成本高昂。`);
+				section.append(`培育管内严密控制的环境，配合极度加速的生长过程，为彻底榨干身体维持妊娠极限提供了绝佳条件。这将涉及往体内注入特制血清，并利用一套专门的机械臂、探针、喷嘴和注射器，对生殖系统进行彻底的机械干预与操控，整个过程由强大的监控程序全程监督，确保每一个细胞都受到精确控制。维持这套系统代价高昂，几乎令人无法承受。`);
 				div.append(section);
 
 				section = document.createElement("div");
@@ -1323,8 +1323,8 @@ App.UI.incubator = function() {
 		el.append(section);
 
 		const tabBar = new App.UI.Tabs.TabBar("SettingsGender");
-		tabBar.addTab("Male Settings", "male", tankSettingsContent("XY"));
-		tabBar.addTab("Female Settings", "female", tankSettingsContent("XX"));
+		tabBar.addTab("男性设置", "male", tankSettingsContent("XY"));
+		tabBar.addTab("女性设置", "female", tankSettingsContent("XX"));
 		el.append(tabBar.render());
 
 		return el;
@@ -1359,7 +1359,7 @@ App.UI.incubator = function() {
 		linkArray = [];
 		linkArray.push(
 			App.UI.DOM.link(
-				`Minimum Legal Age`,
+				`最低法定年龄`,
 				() => {
 					setting.targetAge = V.minimumSlaveAge;
 					refresh();
@@ -1368,7 +1368,7 @@ App.UI.incubator = function() {
 		);
 		linkArray.push(
 			App.UI.DOM.link(
-				`Average Age of Fertility`,
+				`平均生育年龄`,
 				() => {
 					setting.targetAge = V.fertilityAge;
 					refresh();
@@ -1377,7 +1377,7 @@ App.UI.incubator = function() {
 		);
 		linkArray.push(
 			App.UI.DOM.link(
-				`Average Age of Potency`,
+				`平均性成熟年龄`,
 				() => {
 					setting.targetAge = V.potencyAge;
 					refresh();
@@ -1386,7 +1386,7 @@ App.UI.incubator = function() {
 		);
 		linkArray.push(
 			App.UI.DOM.link(
-				`Legal Adulthood`,
+				`法定成年年龄`,
 				() => {
 					setting.targetAge = 18;
 					refresh();
@@ -1406,7 +1406,7 @@ App.UI.incubator = function() {
 			if (setting.weight === 1) {
 				section.append(`体重没有得到妥善管理；很可能会出现体重过度增加。`);
 			} else {
-				linkArray.push(makeLink(`Estimate only`, () => { setting.weight = 1; }, refresh));
+				linkArray.push(makeLink(`仅估算`, () => { setting.weight = 1; }, refresh));
 			}
 
 			if (setting.weight === 2) {

@@ -13,9 +13,9 @@ App.Art.GenAI.CollarPromptPart = class CollarPromptPart extends App.Art.GenAI.Pr
 			return ["bowtie, collar"];
 		} else if (this.slave.collar === "leather with cowbell") {  // Doesn't work well, better than "leather with cowbell collar"
 			return ["leather collar, cowbell around neck"];
-		} else if (this.slave.collar === "neck corset") { // Doesn't work well, but doesn't add real corsets
+		} else if (this.slave.collar === "Neck corset") { // Doesn'T 工作得很好，但不't add real corsets
 			return ["tall leather collar, tight collar"];
-		} else if (this.slave.collar === "neck tie") {
+		} else if (this.slave.collar === "Neck tie") {
 			return ["(necktie:1.2), collar"];
 		} else if (this.slave.collar === "satin choker") {
 			return ["satin choker"];

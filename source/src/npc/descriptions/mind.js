@@ -28,7 +28,7 @@ App.Desc.mind = function(slave, descType) {
 		} else if (slave.intelligence + slave.intelligenceImplant > 15) {
 			r.push(`<span class="deepskyblue">智力高于平均水平</span>`);
 		} else if (slave.intelligence + slave.intelligenceImplant >= -15) {
-			r.push(`of average intelligence`);
+			r.push(`智力一般`);
 		} else if (slave.intelligence + slave.intelligenceImplant >= -50) {
 			r.push(`<span class="orangered">智力低于平均水平</span>`);
 		} else if (slave.intelligence + slave.intelligenceImplant >= -95) {
@@ -38,25 +38,25 @@ App.Desc.mind = function(slave, descType) {
 		}
 		if (slave.intelligence >= -15) {
 			if (slave.intelligenceImplant < 15) {
-				r.push(`but is uneducated.`);
+				r.push(`但没有受过教育。`);
 			} else if (slave.intelligenceImplant >= 30) {
 				r.push(`而且受过良好教育。`);
 			} else {
-				r.push(`and is educated.`);
+				r.push(`并且受过教育。`);
 			}
 		} else {
 			if (slave.intelligenceImplant < 15) {
-				r.push(`and is uneducated.`);
+				r.push(`并且没有受过教育。`);
 			} else if (slave.intelligenceImplant >= 30) {
 				r.push(`但受过良好教育。`);
 			} else {
-				r.push(`but is educated.`);
+				r.push(`但受过教育。`);
 			}
 		}
 
 		if (slave.behavioralFlaw !== "none" || slave.sexualFlaw !== "none" || slave.behavioralQuirk !== "none" || slave.sexualQuirk !== "none") {
 			if (slave.behavioralFlaw !== "none" || slave.sexualFlaw !== "none") {
-				r.push(`${His} 剩下的心理缺陷同样难以察觉，但如果 ${he} 被允许走出 ${his} 的制服，这具 Fuckdoll 可能仍然`);
+				r.push(`${His} 剩下的心理缺陷同样难以察觉，但如果 ${he} 被允许走出 ${his}的制服，这具 人偶 可能仍然`);
 				if (slave.behavioralFlaw !== "none") {
 					switch (slave.behavioralFlaw) {
 						case "hates men":
@@ -74,7 +74,7 @@ App.Desc.mind = function(slave, descType) {
 				}
 				if (slave.sexualFlaw !== "none") {
 					if (slave.behavioralFlaw !== "none") {
-						r.push(`and would still`);
+						r.push(`仍然会`);
 					}
 					switch (slave.sexualFlaw) {
 						case "hates oral":
@@ -131,7 +131,7 @@ App.Desc.mind = function(slave, descType) {
 				}
 				if (slave.sexualQuirk !== "none") {
 					if (slave.behavioralQuirk !== "none") {
-						r.push(`and still`);
+						r.push(`而且仍然`);
 					}
 					r.push(`be`);
 					switch (slave.sexualQuirk) {
@@ -145,7 +145,7 @@ App.Desc.mind = function(slave, descType) {
 							r.push(`一个<span class="green"> ${slave.sexualQuirk}。</span>`);
 					}
 				} else {
-					r.push(`in there.`);
+					r.push(`在里面。`);
 				}
 			}
 		}
@@ -163,7 +163,7 @@ App.Desc.mind = function(slave, descType) {
 					r.push(`<span class="lightcoral">在公共场合被插入</span>`);
 					break;
 				case "buttslut":
-					r.push(`<span class="lightcoral">正在被 sodomized</span>`);
+					r.push(`<span class="lightcoral">正在被施暴</span>`);
 					break;
 				case "boobs":
 					r.push(`<span class="lightcoral">处理${his}乳房</span>`);
@@ -227,9 +227,9 @@ App.Desc.mind = function(slave, descType) {
 			if (canDoVaginal(slave) && slave.vagina > 0 && canDoAnal(slave) && slave.anus > 0) {
 				r.push(`${his} 下方两个洞中的任意一个。`);
 			} else if (canDoVaginal(slave) && slave.vagina > 0) {
-				r.push(`${his} front hole.`);
+				r.push(`${his} 前孔。`);
 			} else if (canDoAnal(slave) && slave.anus > 0) {
-				r.push(`${his} rear hole.`);
+				r.push(`${his} 后孔。`);
 			} else {
 				r.push(`it.`);
 			}
@@ -244,69 +244,69 @@ App.Desc.mind = function(slave, descType) {
 		const r = [];
 		if (slave.behavioralFlaw === "arrogant") {
 			if (slave.devotion < -20 && slave.trust >= -20) {
-				r.push(`${He} is <span class="red">arrogant</span> and clings to ${his} dignity.`);
+				r.push(`${He}是 <span class="red">傲慢</span> 并且固执地坚持${his}尊严。`);
 			} else if (slave.devotion < -20) {
-				r.push(`${He} is still <span class="red">arrogant</span> at heart, but does ${his} 出于恐惧，最好把它藏起来。`);
+				r.push(`${He}仍然<span class="red">傲慢</span>，但确实${his} 出于恐惧，最好把它藏起来。`);
 			} else if (slave.devotion <= 20) {
-				r.push(`${He} is <span class="red">arrogant</span> and seems to think slavery beneath ${him}.`);
+				r.push(`${He} 很 <span class="red">傲慢</span>，似乎认为奴役他人有辱 ${him} 的身份。`);
 			} else {
-				r.push(`Despite being well broken, ${he} seems to retain hints of <span class="red">arrogance.</span>`);
+				r.push(`尽管已被驯服得很好，${he} 似乎仍保留着一丝 <span class="red">傲慢。</span>`);
 			}
 		} else if (slave.behavioralFlaw === "bitchy") {
 			if (slave.devotion < -20 && slave.trust >= -20) {
-				r.push(`${He} is <span class="red">bitchy</span> and insults you every chance ${he} gets.`);
+				r.push(`${He} 很 <span class="red">刻薄</span>，一有机会 ${he} 就会辱骂你。`);
 			} else if (slave.devotion < -20) {
-				r.push(`${He} is still <span class="red">bitchy</span> at times, but does ${his} 出于恐惧，最好保持沉默。`);
+				r.push(`${He}仍然<span class="red">刻薄</span>，但确实${his} 出于恐惧，最好保持沉默。`);
 			} else if (slave.devotion <= 20) {
-				r.push(`${He} is <span class="red">bitchy</span> 并且总是试图插话。`);
+				r.push(`${He}是 <span class="red">尖刻</span> 并且总是试图插话。`);
 			} else {
-				r.push(`自从 ${he} is well broken, ${he} tries to confine ${his} <span class="red">bitchy</span> 对你的其他奴隶说三道四。`);
+				r.push(`自从 ${he}已被彻底摧毁，${he}试图限制${his}<span class="red"> 尖刻 </span> 对你的其他奴隶说三道四。`);
 			}
 		} else if (slave.behavioralFlaw === "liberated") {
 			if (slave.devotion < -20 && slave.trust >= -20) {
-				r.push(`${He} strongly believes that <span class="red">slavery is wrong,</span> and resists it as best ${he} 能。`);
+				r.push(`${He}坚信<span class="red">奴隶制是错误的</span>，并尽最大努力抵抗它${he} 能。`);
 			} else if (slave.devotion < -20) {
-				r.push(`${He} strongly believes that <span class="red">slavery is wrong,</span> 但通常出于恐惧而保持沉默。`);
+				r.push(`${He}坚信 <span class="red"> 奴隶制是错误的， </span> 但通常出于恐惧而保持沉默。`);
 			} else if (slave.devotion <= 20) {
-				r.push(`${He} strongly believes that <span class="red">slavery is wrong,</span> 而且几乎不错过任何抱怨此事的机会。`);
+				r.push(`${He}强烈相信<span class="red">奴隶制是错误的，</span>而且几乎从不放过任何抱怨此事的机会。`);
 			} else {
-				r.push(`${He} strongly believes that <span class="red">slavery is wrong,</span> 但已学会将其藏在心底 ${himself}.`);
+				r.push(`${He}强烈相信<span class="red">奴隶制是错误的，</span>但已学会将其藏在心底${himself}.`);
 			}
 		} else if (slave.behavioralFlaw === "devout") {
-			r.push(`${He} is <span class="red">devoutly religious,</span>`);
+			r.push(`${He}是<span class="red">虔诚的宗教信徒</span>`);
 			if (slave.devotion < -20 && slave.trust >= -20) {
-				r.push(`and uses ${his} 将信仰视为抵抗的源泉。`);
+				r.push(`并使用${his} 将信仰视为抵抗的源泉。`);
 			} else if (slave.devotion < -20) {
-				r.push(`and uses ${his} faith as a place of refuge.`);
+				r.push(`并把 ${his} 的信仰当作避难所。`);
 			} else if (slave.devotion <= 20) {
-				r.push(`and uses ${his} faith as a private place within ${himself}.`);
+				r.push(`并把 ${his} 的信仰当作 ${himself} 内心的一处私密角落。`);
 			} else {
-				r.push(`but has learned to keep ${his} faith private.`);
+				r.push(`但已学会把 ${his} 的信仰藏在心里。`);
 			}
 		} else if (slave.behavioralFlaw === "odd") {
-			r.push(`${He} behaves <span class="red">oddly,</span> 说些、做些随意的事情。`);
+			r.push(`${He}行为 <span class="red"> 奇怪，</span> 说些、做些随意的事情。`);
 		} else if (slave.behavioralFlaw === "hates men") {
-			r.push(`${He} <span class="red">strongly dislikes</span> being around`);
+			r.push(`${He} <span class="red">非常讨厌</span>待在`);
 			if (slave.attrXY >= 85 && slave.energy >= 40) {
-				r.push(`men; since ${he} loves the dick, ${he}'被迫忍受它们。`);
+				r.push(`男性；因为${he}爱那根东西，${he}'被迫忍受它们。`);
 			} else if (slave.attrXY >= 65 && slave.energy >= 40) {
-				r.push(`men; since ${he} likes the dick, ${he} 不情愿地忍受它们。`);
+				r.push(`男性；因为${he}喜欢那根东西，${he} 不情愿地忍受它们。`);
 			} else {
 				r.push(`men.`);
 			}
 		} else if (slave.behavioralFlaw === "hates women") {
-			r.push(`${He} <span class="red">strongly dislikes</span> being around`);
+			r.push(`${He} <span class="red">非常讨厌</span>待在`);
 			if (slave.attrXX >= 85 && slave.energy >= 40) {
-				r.push(`women; since ${he} loves pussy, ${he}'被迫忍受它们。`);
+				r.push(`女性；因为${he}喜爱女性，${he}'被迫忍受它们。`);
 			} else if ((slave.attrXX >= 65) && (slave.energy >= 40)) {
-				r.push(`women; since ${he} likes pussy, ${he} 不情愿地忍受它们。`);
+				r.push(`女性；因为${he} 喜欢阴茎， ${he} 不情愿地忍受它们。`);
 			} else {
 				r.push(`女性。`);
 			}
 		} else if (slave.behavioralFlaw === "anorexic") {
-			r.push(`${He} suffers from <span class="red">anorexia.</span>`);
+			r.push(`${He}患有<span class="red">厌食症</span>`);
 		} else if (slave.behavioralFlaw === "gluttonous") {
-			r.push(`${He} <span class="red">tends to overeat</span> whenever ${he} 能够以暴饮暴食来应对性奴役的折磨。`);
+			r.push(`${He} <span class="red">倾向于在</span>时暴饮暴食${he} 能够以暴饮暴食来应对性奴役的折磨。`);
 		}
 		return r.join(" ");
 	}
@@ -343,7 +343,7 @@ App.Desc.mind = function(slave, descType) {
 				if (!FutureSocieties.isActive('FSChattelReligionist')) {
 					r.push(`${He}令人愉快地<span class="green">有罪，</span>以打破文化禁忌为真正的乐趣。`);
 				} else {
-					r.push(`${He}是一个虔诚的 Chattel 宗教主义者，对旧世界的信仰充满 <span class="green">sinful</span> 的攻击性。${He} 对 slutty 宗教服饰充满热情，并对故意的亵渎行为感到兴奋，比如公开使用旧世界的宗教图标作为性玩具，或在祭坛上举行 orgy。`);
+					r.push(`${He}是一个虔诚的动产宗教主义者，对旧世界的信仰充满 <span class="green">罪恶</span> 的攻击性。${He}对性感的宗教服饰充满热情，并对故意的亵渎行为感到兴奋，比如公开使用旧世界的宗教图标作为性玩具，或在祭坛上举行狂欢。`);
 				}
 				break;
 			case "advocate":
@@ -360,34 +360,34 @@ App.Desc.mind = function(slave, descType) {
 		const r = [];
 		switch (slave.sexualFlaw) {
 			case "hates oral":
-				r.push(`${He} <span class="red">hates</span> 口交，并试图避免它。`);
+				r.push(`${He}<span class="red">讨厌</span> 口交，并试图避免它。`);
 				break;
 			case "hates anal":
-				r.push(`${He} <span class="red">hates</span> 肛交，并试图避免它。`);
+				r.push(`${He}<span class="red">讨厌</span> 肛交，并试图避免它。`);
 				break;
 			case "hates penetration":
-				r.push(`${He} <span class="red">hates</span> 插入，并试图回避它。`);
+				r.push(`${He}<span class="red">讨厌</span> 插入，并试图回避它。`);
 				break;
 			case "repressed":
-				r.push(`${He} is <span class="red">sexually repressed,</span> 保留着对性的根本性厌恶，源自 ${his} upbringing.`);
+				r.push(`${He}在性方面很<span class="red">压抑，</span>保留着对性的根本性厌恶，源自${his} 的成长经历。`);
 				break;
 			case "idealistic":
-				r.push(`${He} is <span class="red">sexually idealistic,</span> 保留着性应基于爱与同意的信念。`);
+				r.push(`${He}在性方面很<span class="red">理想主义，</span>保留着性应基于爱与同意的信念。`);
 				break;
 			case "shamefast":
-				r.push(`${He} is <span class="red">shamefast,</span> 赤裸时会产生严重的焦虑。`);
+				r.push(`${He}在性方面很<span class="red">羞耻，</span>赤裸时会产生严重的焦虑。`);
 				break;
 			case "apathetic":
-				r.push(`${He} is <span class="red">sexually apathetic,</span> 在性行为中常常陷入呆滞无反应的状态。`);
+				r.push(`${He}在性方面很<span class="red">冷漠，</span>在性行为中常常陷入呆滞无反应的状态。`);
 				break;
 			case "crude":
-				r.push(`${He} is <span class="red">sexually crude,</span> 而且不太清楚伴侣在性爱中觉得什么恶心。`);
+				r.push(`${He}在性方面很<span class="red">粗俗，</span>而且不太清楚伴侣在性爱中觉得什么恶心。`);
 				break;
 			case "judgemental":
-				r.push(`${He} is <span class="red">sexually judgemental,</span> and often denigrates ${his} sexual partners' performance.`);
+				r.push(`${He}在性方面很<span class="red">爱评判，</span>并且经常贬低${his} 的性伴侣的表现。`);
 				break;
 			case "cum addict":
-				r.push(`${He}'s a <span class="yellow">cum addict:</span> ${he} has a deep psychological addiction to`);
+				r.push(`${He}是<span class="yellow">肛交成瘾者:</span>${he} 对`);
 				if (V.PC.balls > 0) {
 					r.push(`semen`);
 					if (V.PC.vagina !== -1) {
@@ -397,34 +397,34 @@ App.Desc.mind = function(slave, descType) {
 				if (V.PC.vagina !== -1) {
 					r.push(`pussyjuice`);
 				}
-				r.push(`and becomes anxious if ${he} 连续几个小时不喝任何东西。`);
+				r.push(`无法忍受@${he} 连续几个小时不喝任何东西。`);
 				break;
 			case "anal addict":
-				r.push(`${He}'s an <span class="yellow">anal addict:</span> ${he} 有被操屁股的深层心理需求，并且会变得焦虑，如果 ${he} 连续几个小时没有肛交。`);
+				r.push(`${He}是<span class="yellow">肛交成瘾者:</span>${he} 有被操屁股的深层心理需求，并且会变得焦虑，如果 ${he} 连续几个小时没有肛交。`);
 				break;
 			case "attention whore":
-				r.push(`${He}'s an <span class="yellow">attention whore:</span> 让观众震惊和兴奋，对……来说更重要 ${him} 而非性本身的实际快感。`);
+				r.push(`${He}'s an <span class="yellow">注意力寻求者：</span> 让观众震惊和兴奋，对……来说更重要${him} 而非性本身的实际快感。`);
 				break;
 			case "breast growth":
-				r.push(`${He} has a <span class="yellow">breast growth obsession:</span> ${he}'s nearly incapable of believing that ${his} breasts are big enough.`);
+				r.push(`${He} 对<span class="yellow">有强烈的乳房增长痴迷:</span>${he} 几乎无法相信 ${his}的乳房足够大。`);
 				break;
 			case "abusive":
-				r.push(`${He}'s sexually <span class="yellow">abusive:</span> ${he} 比起别人主动献上，更喜欢强行夺取性快感 ${him}.`);
+				r.push(`${He} 在性方面对 <span class="yellow">有虐待行为:</span>${he} 比起别人主动献上，更喜欢强行夺取性快感 ${him}.`);
 				break;
 			case "malicious":
-				r.push(`${He}'s sexually <span class="yellow">malicious:</span> ${he} 从他人的痛苦中获得快感。`);
+				r.push(`${He} 在性方面对 <span class="yellow">有恶意:</span>${he} 从他人的痛苦中获得快感。`);
 				break;
 			case "self hating":
-				r.push(`${He}'s filled with <span class="yellow">self hatred,</span> 并且令人不安地愿意配合可能造成伤害的事情 ${him}.`);
+				r.push(`${He}充满了<span class="yellow">自我憎恨，</span>并且令人不安地愿意配合可能造成伤害的事情${him}.`);
 				break;
 			case "neglectful":
-				r.push(`${He}'s sexually <span class="yellow">self neglectful,</span> 而且常常对获得高潮毫无兴趣 ${himself}.`);
+				r.push(`${He}在性方面 <span class="yellow">自我忽视，</span> 而且常常对获得高潮毫无兴趣${himself}.`);
 				break;
 			case "breeder":
-				r.push(`${He}'s <span class="yellow">obsessed with being bred</span> 以至于把怀孕本身与任何导致怀孕的行为同等恋物化。`);
+				r.push(`${He}<span class="yellow">痴迷于被配种</span>，以至于把怀孕本身与任何导致怀孕的行为同等恋物化。`);
 				break;
 			case "animal lover":
-				r.push(`${He}'s an exclusive <span class="yellow">zoophile:</span> ${he} 比起和人类发生性行为，更喜欢和动物发生性行为。`);
+				r.push(`${He} 是一个专一的 <span class="yellow">恋兽者:</span>${he} 比起和人类发生性行为，更喜欢和动物发生性行为。`);
 				break;
 		}
 		return r.join(" ");
@@ -477,114 +477,114 @@ App.Desc.mind = function(slave, descType) {
 			switch (slave.fetish) {
 				case "submissive":
 					if (slave.sexualFlaw === "apathetic") {
-						r.push(`This sexual apathy plays into ${his} preference for <span class="lightcoral">submission.</span>`);
+						r.push(`这种性冷淡正好迎合了 ${his} 对 <span class="lightcoral">顺从</span> 的偏好。`);
 					} else if (slave.behavioralFlaw === "arrogant") {
-						r.push(`${His} 傲慢其实只是一层薄薄的保护壳，用来保护 ${his} true need to <span class="lightcoral">submit.</span>`);
+						r.push(`${His} 傲慢其实只是一层薄薄的保护壳，用来保护 ${his} 真正需要 <span class="lightcoral">提交.</span>`);
 					} else if (slave.fetishStrength > 95) {
-						r.push(`${He}'s an extreme <span class="lightcoral">submissive,</span> 并且热衷于奴隶身份带来的约束。`);
+						r.push(`${He}是一个极端的 <span class="lightcoral">顺从的，</span> 并且热衷于奴隶身份带来的约束。`);
 					} else if (slave.fetishStrength > 60) {
-						r.push(`${He}'s a confirmed <span class="lightcoral">submissive,</span> 并且享受奴隶身份的约束。`);
+						r.push(`${He}是个确认的 <span class="lightcoral">顺从者，</span> 并且享受奴隶身份的约束。`);
 					} else {
-						r.push(`${He} has <span class="lightcoral">submissive</span> 的倾向，并且喜欢奴隶制的严苛约束。`);
+						r.push(`${He}具有 <span class="lightcoral">顺从</span> 的倾向，并且喜欢奴隶制的严苛约束。`);
 					}
 					break;
 				case "cumslut":
 					if (slave.sexualFlaw === "hates oral") {
-						r.push(`${He}'s torn between ${his} <span class="lightcoral">love of semen</span> and ${his} dislike of having cocks in ${his} 嘴。`);
+						r.push(`${He} 在...之间挣扎 ${his} <span class="lightcoral">对精液的热爱</span>和${his} 不喜欢有阴茎在 ${his} 嘴。`);
 					} else if (slave.fetishStrength > 95) {
-						r.push(`${He}'s a <span class="lightcoral">cumslut,</span> 并且喜欢口交和接受颜射。`);
+						r.push(`${He}是个 <span class="lightcoral">精液荡妇，</span> 并且喜欢口交和接受射精。`);
 					} else if (slave.fetishStrength > 60) {
-						r.push(`${He} <span class="lightcoral">prefers giving oral,</span> 并且喜欢吸吮阴茎和接受颜射。`);
+						r.push(`${He} <span class="lightcoral">更喜欢给予口交,</span> 并且喜欢吸吮阴茎和接受颜射。`);
 					} else {
-						r.push(`${He} has an <span class="lightcoral">oral fixation,</span> 并且喜欢为主人口交和接受颜射。`);
+						r.push(`${He} 有<span class="lightcoral">口交成瘾,</span> 并且喜欢为主人口交和接受颜射。`);
 					}
 					break;
 				case "humiliation":
 					if (slave.behavioralFlaw === "bitchy") {
-						r.push(`${His} 泼辣其实只是一种……的表现 ${his} deep need to be <span class="lightcoral">humiliated</span> ${himself}.`);
+						r.push(`${His} 泼辣其实只是一种……的表现 ${his} 深深需要被<span class="lightcoral">羞辱</span> ${himself}.`);
 					} else if (slave.sexualFlaw === "shamefast") {
-						r.push(`${His} 羞耻感是真实的，并且带着真正的自我厌恶， ${he} <span class="lightcoral">gets off on humiliation.</span>`);
+						r.push(`${His} 羞耻感是真实的，并且带着真正的自我厌恶， ${he} <span class="lightcoral">喜欢被羞辱。</span>`);
 					} else if (slave.fetishStrength > 95) {
-						r.push(`${He}'s a slut for <span class="lightcoral">humiliation,</span> 而且因被别人看到而兴奋 ${his} enslavement.`);
+						r.push(`${He}是个热衷于 <span class="lightcoral">羞辱，</span> 而且因被别人看到而兴奋${his} 的奴役。`);
 					} else if (slave.fetishStrength > 60) {
-						r.push(`${He} enjoys <span class="lightcoral">humiliating</span> sex.`);
+						r.push(`${He}享受<span class="lightcoral">羞辱</span>的性行为。`);
 					} else {
-						r.push(`${He} likes <span class="lightcoral">embarrassing</span> sex.`);
+						r.push(`${He}喜欢<span class="lightcoral">尴尬</span>的性行为。`);
 					}
 					break;
 				case "buttslut":
 					if (slave.sexualFlaw === "hates anal") {
-						r.push(`${His} hatred is just pretense to cover ${his} shame about how much ${he} really loves getting <span class="lightcoral">fucked in the butt.</span>`);
+						r.push(`${His} 的仇恨只是伪装，用来掩盖 ${his} 因 ${he} 其实有多喜欢被 <span class="lightcoral">操屁眼而感到的羞耻。</span>`);
 					} else if (slave.fetishStrength > 95) {
-						r.push(`${He}'s a <span class="lightcoral">buttslut,</span> 乐于让任何人把任何东西塞进去 ${his} 臀部。`);
+						r.push(`${He}是个 <span class="lightcoral">屁股荡妇，</span> 乐于让任何人把任何东西塞进去${his} 臀部。`);
 					} else if (slave.fetishStrength > 60) {
-						r.push(`${He} <span class="lightcoral">prefers anal.</span>`);
+						r.push(`${He} <span class="lightcoral">偏好肛交</span>。`);
 					} else {
-						r.push(`${He} has an <span class="lightcoral">anal fixation.</span>`);
+						r.push(`${He}有<span class="lightcoral">肛交执念</span>。`);
 					}
 					break;
 				case "boobs":
 					if (slave.fetishStrength > 95) {
-						r.push(`${He} <span class="lightcoral">prefers mammary intercourse</span> 对任何其他类型的性行为，并且很容易因乳头刺激而达到高潮。`);
+						r.push(`${He}<span class="lightcoral">更偏好乳头性交</span> 于任何其他类型的性行为，并且很容易因乳头刺激而达到高潮。`);
 					} else if (slave.fetishStrength > 60) {
-						r.push(`${He} enjoys <span class="lightcoral">breast play,</span> 并且会因乳头刺激而迅速被唤起。`);
+						r.push(`${He}享受<span class="lightcoral">乳房游戏，</span>并且会因乳头刺激而迅速被唤起。`);
 					} else {
-						r.push(`${He} <span class="lightcoral">really likes boobs,</span> ${hers} and others.`);
+						r.push(`${He} <span class="lightcoral">非常喜欢胸部，</span> ${hers}等人。`);
 					}
 					break;
 				case "pregnancy":
 					if (slave.fetishStrength > 95) {
-						r.push(`${He} has a <span class="lightcoral">pregnancy fetish,</span> 并且觉得任何与生育相关的事物都很性感。`);
+						r.push(`${He} 有<span class="lightcoral">恋孕癖，</span>并且觉得任何与生育相关的事物都很性感。`);
 					} else if (slave.fetishStrength > 60) {
 						if ((canDoVaginal(slave) && slave.vagina > 0) || (slave.mpreg && canGetPregnant(slave, true, true))) {
-							r.push(`${He} has an <span class="lightcoral">impregnation fantasy,</span> and enjoys bareback sex.`);
+							r.push(`${He} 有<span class="lightcoral">受孕幻想，</span>并且喜欢无套性爱。`);
 						} else {
-							r.push(`${He} has an <span class="lightcoral">impregnation fantasy,</span> 并且一想到怀孕后身体变重就兴奋不已。`);
+							r.push(`${He} 有<span class="lightcoral">受孕幻想，</span>并且一想到怀孕后身体变重就兴奋不已。`);
 						}
 					} else {
-						r.push(`${He} has a recurring <span class="lightcoral">impregnation fantasy.</span>`);
+						r.push(`${He}有反复出现的<span class="lightcoral">受孕幻想</span>。`);
 					}
 					break;
 				case "dom":
 					if (slave.sexualFlaw === "apathetic") {
-						r.push(`${He} is at war with ${himself}, since ${his} 性爱中习惯性的冷漠几乎掩盖不住想要 <span class="lightcoral">dominate.</span>`);
+						r.push(`${He} 与 作战，${himself}，自 ${his}性爱中习惯性的冷漠几乎掩盖不住想要 <span class="lightcoral">支配。</span>`);
 					} else if (slave.fetishStrength > 95) {
-						r.push(`${He} is a <span class="lightcoral">complete dom;</span> 与其他奴隶在一起时，这表现为强烈偏好做主动方，而与 ${his} betters ${he}'s 是个近乎好胜的情人。`);
+						r.push(`${He} 是一个<span class="lightcoral">完全的支配者；</span> 与其他奴隶在一起时，这表现为强烈偏好做主动方，而与 ${his}优于 ${he}'s 是个近乎好胜的情人。`);
 					} else if (slave.fetishStrength > 60) {
-						r.push(`${He} 喜欢在性爱中扮演主动、强势的角色; 对其他奴隶而言，这表现为 <span class="lightcoral">dominance,</span> and with ${his} betters ${he}'s a very energetic lover.`);
+						r.push(`${He} 喜欢在性爱中扮演主动、强势的角色; 对其他奴隶而言，这表现为 <span class="lightcoral">支配力，</span> 并且以 ${his} 优于 ${he}，是个非常热情的情人。`);
 					} else {
-						r.push(`${He} prefers to take a <span class="lightcoral">dominant</span> sexual role.`);
+						r.push(`${He} 更喜欢采取<span class="lightcoral">支配</span>的性角色。`);
 					}
 					break;
 				case "sadist":
 					if (slave.fetishStrength > 95) {
-						r.push(`${He} is an <span class="lightcoral">aggressive sadist;</span> ${he}'s 不断谋划着控制、虐待和伤害其他奴隶。`);
+						r.push(`${He}是个<span class="lightcoral">好斗的施虐狂</span>；${he}'s 不断谋划着控制、虐待和伤害其他奴隶。`);
 					} else if (slave.fetishStrength > 60) {
-						r.push(`${He} has <span class="lightcoral">sadistic tendencies;</span> ${he} 喜欢看着其他奴隶痛苦，但真正热爱的是制造痛苦 ${himself}.`);
+						r.push(`${He}有<span class="lightcoral">施虐倾向</span>；${he} 喜欢看着其他奴隶痛苦，但真正热爱的是制造痛苦 ${himself}.`);
 					} else {
-						r.push(`${He} gets off on <span class="lightcoral">the suffering of others;</span> ${he} 喜欢看着其他奴隶痛苦。`);
+						r.push(`${He} 以<span class="lightcoral">他人的痛苦</span>为乐；${he} 喜欢看着其他奴隶痛苦。`);
 					}
 					break;
 				case "masochist":
 					if (slave.fetishStrength > 95) {
-						r.push(`${He} is a <span class="lightcoral">pain slut.</span>`);
+						r.push(`${He}是个<span class="lightcoral">痛觉 女奴</span>。`);
 					} else if (slave.fetishStrength > 60) {
-						r.push(`${He} <span class="lightcoral">gets off on pain,</span> showing strong masochistic tendencies.`);
+						r.push(`${He} <span class="lightcoral">会因疼痛而兴奋，</span>表现出强烈的受虐倾向。`);
 					} else {
-						r.push(`${He} <span class="lightcoral">doesn't mind pain,</span> 并表现出一些受虐倾向。`);
+						r.push(`${He} <span class="lightcoral">不介意疼痛，</span>并表现出一些受虐倾向。`);
 					}
 					break;
 				case Fetish.BESTIALITY:
 					if (slave.fetishStrength > 95) {
-						r.push(`${He} has a <span class="lightcoral">bestiality fetish,</span> 并且比起人类的阴茎更喜欢动物的。`);
+						r.push(`${He} 有<span class="lightcoral">兽交癖，</span>并且比起人类的阴茎更喜欢动物的。`);
 					} else if (slave.fetishStrength > 60) {
 						r.push(`${He} <span class="lightcoral">光是想到和动物性交就会兴奋。</span>`);
 					} else {
-						r.push(`${He} has a <span class="lightcoral">bestiality fetish,</span> and enjoys fucking animals.`);
+						r.push(`${He} 有<span class="lightcoral">兽交感，</span>并且喜欢与动物性交。`);
 					}
 					break;
 				default:
-					r.push(`${His} sexual tastes are <span class="pink">quite normal.</span>`);
+					r.push(`${His} 的性口味<span class="pink">相当正常。</span>`);
 					break;
 			}
 		} else {
@@ -633,7 +633,7 @@ App.Desc.mind = function(slave, descType) {
 					}
 				}
 			} else if (slave.attrXY <= 15) {
-				r.push(`${He} <span class="red">认为男人的身体令人倒胃口，</span>`);
+				r.push(`${He}<span class="red">认为男人的身体令人倒胃口，</span>`);
 				if (slave.attrXX <= 5) {
 					r.push(`并且<span class="red">实际上对女人的感到恶心。</span>`);
 				} else if (slave.attrXX <= 15) {
@@ -684,7 +684,7 @@ App.Desc.mind = function(slave, descType) {
 					r.push(`但 <span class="green"> 对女性充满热情。</span>`);
 				}
 			} else if (slave.attrXY <= 85) {
-				r.push(`${He} <span class="green">觉得男人有吸引力，</span>`);
+				r.push(`${He}<span class="green">觉得男人有吸引力，</span>`);
 				if (slave.attrXX <= 5) {
 					r.push(`但 <span class="red">厌恶与女人亲密的想法。</span>`);
 				} else if (slave.attrXX <= 15) {
@@ -701,7 +701,7 @@ App.Desc.mind = function(slave, descType) {
 					r.push(`但确实<span class="green">对女性充满热情。</span>`);
 				}
 			} else if (slave.attrXY <= 95) {
-				r.push(`${He} <span class="green">大多数男性都会激起欲望，</span>`);
+				r.push(`${He}<span class="green">大多数男性都会激起欲望，</span>`);
 				if (slave.attrXX <= 5) {
 					r.push(`但 <span class="red">厌恶与女人亲密的想法。</span>`);
 				} else if (slave.attrXX <= 15) {
@@ -719,9 +719,9 @@ App.Desc.mind = function(slave, descType) {
 				}
 			} else {
 				if (slave.attrXX > 95) {
-					r.push(`${He} 的 <span class="green">泛性恋,</span>，并且对几乎所有人都怀有强烈的爱慕。`);
+					r.push(`${He}的 <span class="green">泛性恋,</span>，并且对几乎所有人都怀有强烈的爱慕。`);
 				} else {
-					r.push(`${He} 的 <span class="green">对男人充满热情，</span>`);
+					r.push(`${He}的 <span class="green">对男人充满热情，</span>`);
 					if (slave.attrXX <= 5) {
 						r.push(`但 <span class="red">厌恶与女人亲密的想法。</span>`);
 					} else if (slave.attrXX <= 15) {

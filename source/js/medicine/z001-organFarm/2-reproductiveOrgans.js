@@ -62,7 +62,7 @@ App.Medicine.OrganFarm.Testicles = class extends App.Medicine.OrganFarm.Organ {
 					surgeryProcedure: App.Medicine.Surgery.Procedures.OFAddTesticles,
 					surgeryProcedureParams: [ballType],
 					canImplant: slave => (slave.dick === 0 && slave.balls <= 0),
-					implantError: slave => ((slave.balls > 0) ? "这名奴隶已经有了睾丸。" : ""),
+					implantError: slave => ((slave.balls > 0) ? "This slave already has testicles." : ""),
 				}),
 				new App.Medicine.OrganFarm.TesticlesImplantAction({
 					name: "Replace",

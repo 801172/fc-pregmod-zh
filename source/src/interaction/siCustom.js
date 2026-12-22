@@ -41,7 +41,7 @@ globalThis.customImageSelector = (actor, refresh) => {
 
 	el.appendChild(
 		App.UI.DOM.link(
-			` Reset`,
+			` 重置`,
 			() => {
 				actor.custom.image = null;
 				refresh();
@@ -54,14 +54,14 @@ globalThis.customImageSelector = (actor, refresh) => {
 	choices.className = "choices";
 	let note = document.createElement('span');
 	note.className = "note";
-	note.append(`Place file in the `);
-	note.appendChild(App.UI.DOM.makeElement('kbd', 'resources'));
+	note.append(`请将文件放入 `);
+	note.appendChild(App.UI.DOM.makeElement('kbd', '资源'));
 	note.append(` 文件夹。请先从菜单中选择扩展名，然后在空白处输入文件名并按回车。例如，对于路径为 `);
 	note.appendChild(App.UI.DOM.makeElement('kbd', `\\bin\\resources\\headgirl.png`));
-	note.append(`, choose `);
+	note.append(`，选择 `);
 	note.appendChild(App.UI.DOM.makeElement('kbd', 'png'));
-	note.append(` then enter `);
-	note.appendChild(App.UI.DOM.makeElement('kbd', 'headgirl'));
+	note.append(` 然后输入 `);
+	note.appendChild(App.UI.DOM.makeElement('kbd', '女仆长'));
 	note.append(`.`);
 
 	choices.appendChild(note);
@@ -110,7 +110,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 	el.append(intro());
 
-	App.UI.DOM.appendNewElement("h3", el, `Art`);
+	App.UI.DOM.appendNewElement("h3", el, `美术`);
 	el.append(
 		customImageSelector(slave, refresh),
 		customHairImage(),
@@ -120,14 +120,14 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 		el.append(App.Art.GenAI.UI.SlaveInteract.custom(slave, refresh));
 	}
 
-	App.UI.DOM.appendNewElement("h3", el, `Names`);
+	App.UI.DOM.appendNewElement("h3", el, `姓名`);
 	el.append(
 		playerTitle(),
 		slaveFullName(),
 		pronouns()
 	);
 
-	App.UI.DOM.appendNewElement("h3", el, `Description`);
+	App.UI.DOM.appendNewElement("h3", el, `描述`);
 	el.append(
 		hair(),
 		eyeColor(),
@@ -150,7 +150,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 		p = document.createElement('p');
 		p.className = "scene-p";
 		p.append(`您可以在此处为您的奴隶的头发颜色、发型、纹身或其他任何内容输入自定义描述符。输入完成后，请按 `);
-		p.appendChild(App.UI.DOM.makeElement("kbd", "enter"));
+		p.appendChild(App.UI.DOM.makeElement("kbd", "进入"));
 		p.append(` 以确认你的更改。这些自定义描述符会出现在你奴隶的描述中，但不会产生任何游戏效果。更改它们是免费的。`);
 		frag.append(p);
 		return frag;
@@ -182,7 +182,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 					)
 				);
 				result.appendChild(hiddenTextBox);
-				shownTextBox.textContent = `Custom title: `;
+				shownTextBox.textContent = `自定义标题： `;
 				shownTextBox.append(
 					App.UI.DOM.makeTextBox(
 						"",
@@ -283,9 +283,9 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			slaveNameNode.appendChild(label);
 
 			if (slave.slaveName === slave.birthName) {
-				linkArray.push(App.UI.DOM.disabledLink(`${He} 的出生名叫 ${his}`, [`Nothing to reset`]));
+				linkArray.push(App.UI.DOM.disabledLink(`${He} 的出生名叫 ${his}`, [`没有可重置的内容`]));
 			} else if (slave.birthName === "") {
-				linkArray.push(App.UI.DOM.disabledLink(`${He}没有可恢复的本名`, [`Nothing to reset`]));
+				linkArray.push(App.UI.DOM.disabledLink(`${He}没有可恢复的本名`, [`没有可重置的内容`]));
 			} else {
 				linkArray.push(App.UI.DOM.link(
 					`恢复 ${his} 的本名`,
@@ -364,12 +364,12 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			result.id = "result";
 			result.className = "choices";
 
-			label.append(`Change ${his} surname`);
+			label.append(`更改 ${his} 的姓氏`);
 			if (slave.birthSurname !== slave.slaveSurname) {
 				if (slave.birthSurname === "") {
-					label.append(` (${his} birth surname is not known)`);
+					label.append(` (${his} 的出生姓氏未知)`);
 				} else {
-					label.append(` (${his} birth surname was ${slave.birthSurname})`);
+					label.append(` (${his} 的出生姓氏是 ${slave.birthSurname})`);
 				}
 			}
 			label.append(`: `);
@@ -390,20 +390,20 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			if (slave.slaveSurname === slave.birthSurname) {
 				linkArray.push(
 					App.UI.DOM.disabledLink(
-						`Restore ${his} birth surname`,
-						[`${He} has ${his} birth surname`]
+						`恢复 ${his} 的出生姓氏`,
+						[`${He} 有 ${his} 的出生姓氏`]
 					)
 				);
 			} else if (slave.birthSurname === "") {
 				linkArray.push(
 					App.UI.DOM.disabledLink(
-						`Restore ${his} birth surname`,
-						[`${He} has no birth surname to restore`]
+						`恢复 ${his} 的出生姓氏`,
+						[`${He} 没有可恢复的出生姓氏`]
 					)
 				);
 			} else {
 				linkArray.push(App.UI.DOM.link(
-					`Restore ${his} birth surname`,
+					`恢复 ${his} 的出生姓氏`,
 					() => {
 						slave.slaveSurname = slave.birthSurname;
 						updateName(slave, {oldName: oldName, oldSurname: oldSurname});
@@ -412,7 +412,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			}
 			if (getSlave(slave.mother) || getSlave(slave.father) || slave.mother === SID.PC || slave.father === SID.PC) {
 				linkArray.push(App.UI.DOM.link(
-					`Regenerate ${his} surname based on current Universal Rules`,
+					`根据当前通用规则重新生成 ${his} 的姓氏`,
 					() => {
 						regenerateSurname(slave);
 						updateName(slave, {oldName: oldName, oldSurname: oldSurname});
@@ -421,7 +421,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			}
 			if (V.surnameArcology) {
 				linkArray.push(App.UI.DOM.link(
-					`Give ${him} the arcology surname ${V.surnameArcology}`,
+					`给予 ${him} 方舟城姓氏 ${V.surnameArcology}`,
 					() => {
 						slave.slaveSurname = V.surnameArcology;
 						updateName(slave, {oldName: oldName, oldSurname: oldSurname});
@@ -430,7 +430,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			}
 			if (slave.slaveSurname) {
 				linkArray.push(App.UI.DOM.link(
-					`Take ${his} surname away`,
+					`移除 ${his} 的姓氏`,
 					() => {
 						slave.slaveSurname = 0;
 						updateName(slave, {oldName: oldName, oldSurname: oldSurname});
@@ -443,7 +443,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 					const wifePronouns = getPronouns(spouse);
 					linkArray.push(
 						App.UI.DOM.link(
-							`Give ${him} ${his} ${wifePronouns.wife}'s surname`,
+							`给予 ${him} ${his} ${wifePronouns.wife} 的姓氏`,
 							() => {
 								slave.slaveSurname = spouse.slaveSurname;
 								updateName(slave, {oldName: oldName, oldSurname: oldSurname});
@@ -456,7 +456,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 				if (V.PC.slaveSurname && slave.slaveSurname !== V.PC.slaveSurname) {
 					linkArray.push(
 						App.UI.DOM.link(
-							`Give ${him} your surname`,
+							`给予 ${him} 你的姓氏`,
 							() => {
 								slave.slaveSurname = V.PC.slaveSurname;
 								updateName(slave, {oldName: oldName, oldSurname: oldSurname});
@@ -468,7 +468,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			if (FutureSocieties.isActive('FSRomanRevivalist')) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Give ${him} a random full Roman name`,
+						`给予 ${him} 一个随机完整的罗马姓名`,
 						() => {
 							slave.slaveName = App.Data.misc.romanSlaveNames.random();
 							slave.slaveSurname = App.Data.misc.romanSlaveSurnames.random();
@@ -479,7 +479,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			} else if (FutureSocieties.isActive('FSAztecRevivalist')) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Give ${him} a random full Aztec name`,
+						`给予 ${him} 一个随机完整的阿兹特克姓名`,
 						() => {
 							slave.slaveName = App.Data.misc.aztecSlaveNames.random();
 							slave.slaveSurname = 0;
@@ -490,7 +490,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			} else if (FutureSocieties.isActive('FSEgyptianRevivalist')) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Give ${him} a random full ancient Egyptian name`,
+						`给予 ${him} 一个随机完整的古埃及姓名`,
 						() => {
 							slave.slaveName = App.Data.misc.ancientEgyptianSlaveNames.random();
 							slave.slaveSurname = 0;
@@ -501,7 +501,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			} else if (FutureSocieties.isActive('FSEdoRevivalist')) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Give ${him} a random full feudal Japanese name`,
+						`给予 ${him} 一个随机完整的封建日本姓名`,
 						() => {
 							slave.slaveName = App.Data.misc.edoSlaveNames.random();
 							slave.slaveSurname = App.Data.misc.edoSlaveSurnames.random();
@@ -512,7 +512,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			} else if (FutureSocieties.isActive('FSChineseRevivalist')) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Give ${him} a random full Ancient Chinese name`,
+						`给予 ${him} 一个随机完整的古代中国姓名`,
 						() => {
 							slave.slaveName = App.Data.misc.chineseSlaveNames.random();
 							slave.slaveSurname = App.Data.misc.chineseRevivalistSlaveSurnames.random();
@@ -523,7 +523,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			} else if (FutureSocieties.isActive('FSAntebellumRevivalist')) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Give ${him} a random full old Southern name`,
+						`给予 ${him} 一个随机完整的旧南方姓名`,
 						() => {
 							slave.slaveName = App.Data.misc.antebellumSlaveNames.random();
 							slave.slaveSurname = App.Data.misc.antebellumSlaveSurnames.random();
@@ -535,7 +535,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			if (FutureSocieties.isActive('FSDegradationist')) {
 				linkArray.push(
 					App.UI.DOM.link(
-						`Give ${him} a degrading full name`,
+						`给予 ${him} 一个贬低性的全名`,
 						() => {
 							DegradingName(slave);
 							updateName(slave, {oldName: oldName, oldSurname: oldSurname});
@@ -563,13 +563,13 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 		const pnNode = new DocumentFragment();
 
 		const grp = new App.UI.OptionsGroup(); // note that OptionsGroup's default refresh will reload the entire page, which is desirable in this case
-		grp.addOption("Pronouns to use:", "pronoun", slave)
-			.addValue("Feminine", App.Data.Pronouns.Kind.female)
-			.addValue("Masculine", App.Data.Pronouns.Kind.male)
-			.addValue("Neuter/Toy", App.Data.Pronouns.Kind.neutral)
-			// .addValue("Epicene/Plural", App.Data.Pronouns.Kind.epicene) - TODO: epicene pronouns have verb tense problems ("they is...")
-			// .addValue("Custom", App.Data.Pronouns.Kind.custom) - TODO: custom pronoun mechanism is incomplete/broken right now
-			.addComment(`${slave.slaveName} will be addressed as "${he}/${him}."`);
+		grp.addOption("使用的代词：", "pronoun", slave)
+			.addValue("女性", App.Data.Pronouns.Kind.female)
+			.addValue("男性", App.Data.Pronouns.Kind.male)
+			.addValue("中性/玩物", App.Data.Pronouns.Kind.neutral)
+			// .addValue("通性/复数", App.Data.Pronouns.Kind.epicene) - TODO: epicene pronouns have verb tense problems ("他们...")
+			// .addValue("自定义", App.Data.Pronouns.Kind.custom) - TODO: custom pronoun mechanism is incomplete/broken right now
+			.addComment(`${slave.slaveName} 将被称为 "${he}/${him}。"`);
 
 		pnNode.append(grp.render());
 
@@ -585,7 +585,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 		function hairStyle() {
 			let hairStyleNode = document.createElement('p');
 			let label = document.createElement('div');
-			label.append(`Custom hair description: `);
+			label.append(`自定义发型描述： `);
 
 			label.append(
 				App.UI.DOM.makeTextBox(
@@ -604,23 +604,23 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 				case "drills":
 				case "cornrows":
 				case "bangs":
-					label.append(` "${His}头发梳成${slave.hStyle}。"`);
+					label.append(` "${His}头发梳成${hairStyleCn(slave.hStyle)}。"`);
 					break;
 				case "ponytail":
-					label.append(` "${His}的头发在${slave.hStyle}里。"`);
+					label.append(` "${His}的头发在${hairStyleCn(slave.hStyle)}里。"`);
 					break;
 				case "hime":
-					label.append(` "${His}的头发剪成${slave.hStyle}的发型。"`);
+					label.append(` "${His}的头发剪成${hairStyleCn(slave.hStyle)}的发型。"`);
 					break;
 				default:
-					label.append(` "${His} 的头发是${slave.hStyle}。"`);
+					label.append(` "${His} 的头发是${hairStyleCn(slave.hStyle)}。"`);
 					break;
 			}
 			hairStyleNode.appendChild(label);
 
 			let choices = document.createElement('div');
 			choices.className = "choices";
-			choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用简短、不大写且不加标点的描述; for example: 'back in a ponytail'`, 'note'));
+			choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用简短、不大写且不加标点的描述；例如：'扎成马尾辫'`, 'note'));
 			hairStyleNode.appendChild(choices);
 			return hairStyleNode;
 		}
@@ -628,7 +628,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 		function hairColor() {
 			let hairStyleNode = document.createElement('p');
 			let label = document.createElement('div');
-			label.append(`Custom hair color: `);
+			label.append(`自定义发色： `);
 			label.append(
 				App.UI.DOM.makeTextBox(
 					slave.hColor,
@@ -638,12 +638,12 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 					}
 				)
 			);
-			label.append(` "${His} 的头发是${slave.hColor}。"`);
+			label.append(` "${His} 的头发是${hairColorCn(slave.hColor)}。"`);
 			hairStyleNode.appendChild(label);
 
 			let choices = document.createElement('div');
 			choices.className = "choices";
-			choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用简短、不大写且不加标点的描述; for example: '黑色带紫色挑染'`, 'note'));
+			choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用简短、不大写且不加标点的描述；例如：'黑色带紫色挑染'`, 'note'));
 			hairStyleNode.appendChild(choices);
 			return hairStyleNode;
 		}
@@ -653,9 +653,9 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 		let eyeColorNode = document.createElement('p');
 		let label = document.createElement('div');
 		if (getLenseCount(slave) > 0) {
-			label.textContent = `${He} is wearing ${App.Desc.eyesColor(slave, "", "lense", "lenses")}.`;
+			label.textContent = `${He} 正在佩戴${eyeColorCn(App.Desc.eyesColor(slave, "", "", ""))}镜片。`;
 		} else {
-			label.textContent = `${He} has ${App.Desc.eyesColor(slave)}.`;
+			label.textContent = `${He} 有一双${App.Desc.eyeColor(slave)}眼睛。`;
 		}
 		eyeColorNode.appendChild(label);
 
@@ -666,7 +666,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 		if (hasLeftEye(slave)) {
 			eye = document.createElement('div');
-			eye.append(`Custom left eye color: `);
+			eye.append(`自定义左眼颜色： `);
 			eye.append(
 				App.UI.DOM.makeTextBox(
 					slave.eye.left.iris,
@@ -680,7 +680,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 		}
 		if (hasRightEye(slave)) {
 			eye = document.createElement('div');
-			eye.append(`Custom right eye color: `);
+			eye.append(`自定义右眼颜色： `);
 			eye.append(
 				App.UI.DOM.makeTextBox(
 					slave.eye.right.iris,
@@ -692,14 +692,14 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			);
 			choices.appendChild(eye);
 		}
-		choices.appendChild(App.UI.DOM.makeElement('span', `为获得最佳效果，请使用简短、不大写且不加标点的描述; for example: 'blue'`, 'note'));
+		choices.appendChild(App.UI.DOM.makeElement('span', `为获得最佳效果，请使用简短、不大写且不加标点的描述；例如：'蓝色'`, 'note'));
 		eyeColorNode.appendChild(choices);
 		return eyeColorNode;
 	}
 
 	function customTattoo() {
 		let el = document.createElement('p');
-		el.append(`Change ${his} custom tattoo: `);
+		el.append(`更改 ${his} 自定义纹身： `);
 		el.appendChild(App.UI.DOM.makeTextBox(
 			slave.custom.tattoo,
 			v => {
@@ -709,7 +709,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 		let choices = document.createElement('div');
 		choices.className = "choices";
-		choices.appendChild(App.UI.DOM.makeElement('span', `For best results, use complete sentences; for example: '${He} 沿着 ${his} 颧骨纹着蓝色星星。'`, 'note'));
+		choices.appendChild(App.UI.DOM.makeElement('span', `为获得最佳效果，请使用完整的句子；例如：'${He} 沿着 ${his} 颧骨纹着蓝色星星。'`, 'note'));
 		el.appendChild(choices);
 
 		return el;
@@ -717,7 +717,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 	function customOriginStory() {
 		let el = document.createElement('p');
-		el.append(`Change ${his} origin story: `);
+		el.append(`更改 ${his} 起源故事： `);
 		el.appendChild(App.UI.DOM.makeTextBox(
 			slave.origin,
 			v => {
@@ -727,7 +727,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 		let choices = document.createElement('div');
 		choices.className = "choices";
-		choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用完整、首字母大写且带标点的句子; for example: '${He} 从宠物店跟着你回了家。'`, 'note'));
+		choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用完整、首字母大写且带标点的句子；例如：'${He} 从宠物店跟着你回了家。'`, 'note'));
 		el.appendChild(choices);
 
 		return el;
@@ -735,10 +735,10 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 	function customDescription() {
 		let el = document.createElement('p');
-		el.append(`Change ${his} custom description: `);
+		el.append(`更改 ${his} 自定义描述： `);
 		el.appendChild(
 			App.UI.DOM.makeTextBox(
-				pronounsForSlaveProp(slave, slave.custom.desc),
+				pronounsForSlaveProp(slave, legacyCn(slave.custom.desc)),
 				v => {
 					slave.custom.desc = v;
 					refresh();
@@ -748,7 +748,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 		let choices = document.createElement('div');
 		choices.className = "choices";
-		choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用完整、首字母大写且带标点的句子; for example: '${He}在${his}左乳头上方有一颗美人痣。'`, 'note'));
+		choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用完整、首字母大写且带标点的句子；例如：'${He}在${his}左乳头上方有一颗美人痣。'`, 'note'));
 		el.appendChild(choices);
 
 		return el;
@@ -756,7 +756,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 	function customSlaveTitle() {
 		let el = document.createElement('p');
-		el.append(`Change ${his} custom slave title: `);
+		el.append(`更改 ${his} 自定义奴隶称号： `);
 		el.appendChild(
 			App.UI.DOM.makeTextBox(slave.custom.name,
 				v => {
@@ -776,7 +776,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 	function customLabel() {
 		let el = document.createElement('p');
-		el.append(`Change ${his} custom label: `);
+		el.append(`更改 ${his} 自定义标签： `);
 		el.appendChild(App.UI.DOM.makeTextBox(
 			slave.custom.label,
 			v => {
@@ -786,7 +786,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 		let choices = document.createElement('div');
 		choices.className = "choices";
-		choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用简短短语; for example: 'Breeder.'`, 'note'));
+		choices.appendChild(App.UI.DOM.makeElement('span', ` 为获得最佳效果，请使用简短短语；例如：'繁殖者'`, 'note'));
 		el.appendChild(choices);
 
 		return el;
@@ -795,20 +795,20 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 	function artSeed() {
 		const frag = new DocumentFragment();
 		if (V.imageChoice === 4 || V.imageChoice === 6) { // webGL and AI art only right now
-			App.UI.DOM.appendNewElement("p", frag, `Some rendering methods use a "seed value" to make small changes to the appearance of your slaves. If you'对这名奴隶不满意's appearance and correcting ${his} physical parameters doesn't seem to help, you can try replacing the seed value. Slaves with identical seeds will look identical; 游戏会仔细为克隆体和同卵双胞胎保留此值，但如果你在此处更改它，则需由你自行负责。`);
+			App.UI.DOM.appendNewElement("p", frag, `某些渲染方式会使用“种子值”来对奴隶外观做细微调整。如果你对这名奴隶的外观不满意，而调整${his}身体参数也无济于事，可以试试更换种子值。种子相同的奴隶外观会完全相同；游戏会仔细为克隆体和同卵双胞胎保留此值，但如果你在此处更改它，则需由你自行负责。`);
 
 			const setArtSeed = (/** @type {number} */ num) => {
 				slave.natural.artSeed = num;
 				refresh();
 				App.Events.refreshEventArt(slave);
 			};
-			const button = App.UI.DOM.makeElement("button", "Randomize");
+			const button = App.UI.DOM.makeElement("button", "随机化");
 			button.onclick = () => setArtSeed(jsRandom(0, 10 ** 14));
 			const textbox = App.UI.DOM.makeTextBox(slave.natural.artSeed, (num) => setArtSeed(num), true);
 			textbox.style.maxWidth = "12em";
 			textbox.style.minWidth = "12em";
 			App.UI.DOM.appendNewElement("p", frag, App.UI.DOM.combineNodes(
-				"Art seed: ",
+				"艺术种子： ",
 				textbox,
 				button
 			));
@@ -822,7 +822,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 			if (!slave.custom.hairVector) {
 				slave.custom.hairVector = 0;
 			}
-			el.append(`为${him}指定自定义头发SVG图像：`);
+			el.append(`为${him}指定自定义头发矢量图像：`);
 
 			el.appendChild(App.UI.DOM.makeTextBox(
 				slave.custom.hairVector,
@@ -833,7 +833,7 @@ App.UI.SlaveInteract.custom = function(slave, refresh) {
 
 			el.appendChild(
 				App.UI.DOM.link(
-					` Reset`,
+					` 重置`,
 					() => {
 						slave.custom.hairVector = 0;
 						refresh();

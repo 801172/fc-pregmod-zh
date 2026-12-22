@@ -73,7 +73,7 @@ globalThis.getSlaveTrustClass = function(slave) {
 };
 
 /**
- * Returns a "disobedience factor" between 0 (perfectly obedient) and 100 (completely defiant)
+ * Returns a "不服从因素" between 0 (perfectly obedient) and 100 (completely defiant)
  * @param {FC.SlaveState} slave
  * @returns {number}
  */
@@ -209,7 +209,7 @@ globalThis.getWrittenTitle = function(slave) {
  */
 globalThis.SlaveFullName = function(actor) {
 	const pair = actor.slaveSurname ? [actor.slaveName, actor.slaveSurname] : [actor.slaveName];
-	if ((V.surnameOrder !== 1 && ["Cambodian", "Chinese", "Ancient Chinese Revivalist", "Hungarian", "Japanese", "Edo Revivalist", "Korean", "Mongolian", "Taiwanese", "Vietnamese"].includes(actor?.nationality)) || (V.surnameOrder === 2)) {
+	if ((V.surnameOrder !== 1 && ["Cambodian", "Chinese", "古汉语复兴者", "Hungarian", "Japanese", "江户复兴主义者", "Korean", "Mongolian", "Taiwanese", "Vietnamese"].includes(actor?.nationality)) || (V.surnameOrder === 2)) {
 		pair.reverse();
 	}
 	return pair.join(" ");
@@ -414,7 +414,7 @@ globalThis.plugLength = function(slave) {
 globalThis.dildoWidth = function(slave) {
 	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
 	if (dildo === undefined) {
-		console.log("missing dildo: ", slave.vaginalAccessory);
+		console.log("丢失的 dildo: ", slave.vaginalAccessory);
 		return 0;
 	}
 	return dildo.width || 0;

@@ -10,7 +10,7 @@ App.Art.GenAI.SkinPromptPart = class SkinPromptPart extends App.Art.GenAI.Prompt
 			skinDesc.push("albino");
 		// Furry races override standard skin
 		} else if (this.slave.race === "catgirl") {
-			skinDesc.push(`covered in ${this.slave.skin} fur`);
+			skinDesc.push(`覆盖着${this.slave.skin}毛发`);
 		// Otherwise, determine based on skin tone
 		} else {
 			switch (this.slave.skin) {
@@ -74,7 +74,7 @@ App.Art.GenAI.SkinPromptPart = class SkinPromptPart extends App.Art.GenAI.Prompt
 			} else if (marking === "heavily freckled") {
 				skinDesc.push("heavily freckled skin");
 			} else {
-				skinDesc.push(`with body markings: ${marking}`);
+				skinDesc.push(`身体上有纹身：${marking}`);
 			}
 		}
 

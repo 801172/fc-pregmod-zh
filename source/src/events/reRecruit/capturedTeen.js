@@ -13,7 +13,7 @@ App.Events.recCapturedTeen = class recCapturedTeen extends App.Events.BaseEvent 
 	}
 
 	get eventName() {
-		return "Captured Teen";
+		return "被俘虏的青少年";
 	}
 
 	execute(node) {
@@ -36,7 +36,7 @@ App.Events.recCapturedTeen = class recCapturedTeen extends App.Events.BaseEvent 
 		r.push(`怀着不安，你决定接通这个电话。屏幕从你的工作界面切换到视频通话。几个身穿黑衣的武装男子正围绕着一位漂亮的年轻${girl}。${He}被堵住嘴并绑在椅子上。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`这些男人解释说，他们绑架了旧世界一位富有商人的年轻的${daughter}，直接把${him}从一个封闭式社区里劫走。${girl}被抓获并卖作奴隶远非罕见，但这些人居然有胆量袭击封闭式社区，那就另当别论了。世界上仍有一些地方被视为安全之地，在那里，世界的恶化并不那么明显。表明这些地方也无法免于奴隶贩子的掠夺，会打破旧世界仅存的那点平衡，而这对自由城市来说并不总是好事。`);
+		r.push(`这些男人解释说，他们绑架了旧世界一位富有商人的年轻 ${daughter}，直接把 ${him} 从一个封闭式社区里劫走。对于 ${girl} 被抓获并卖作奴隶的事情，早已屡见不鲜，但这些人居然有胆量袭击封闭式社区，那就另当别论了。世界上仍有一些地方被视为安全之地，在那里，世界的恶化并不那么明显。而如今，这些地方也暴露在奴隶贩子的掠夺之下，打破了旧世界仅存的那点平衡，这对自由城市来说，未必是件好事。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`无论如何，${he}是个不错的捕获。不出所料，他们想尽快摆脱${him}。他们愿意为奴役${his}开出低于市场的价格。`);
@@ -49,11 +49,11 @@ App.Events.recCapturedTeen = class recCapturedTeen extends App.Events.BaseEvent 
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -63,7 +63,7 @@ App.Events.recCapturedTeen = class recCapturedTeen extends App.Events.BaseEvent 
 			const el = new DocumentFragment();
 			let r = [];
 			cashX(forceNeg(contractCost), "slaveTransfer", slave);
-			r.push(`你同意购买。那些人低声表示感谢，通话结束，将你与光明隔绝。几个小时后，他们抵达城外，你派出你的 VTOL 去接 ${girl}。当 ${he} 到达时，你发现 ${he} 被关在同样的束缚中。${He} 醒着，${his} 的眼神让 ${his} 对你的憎恨显而易见。`);
+			r.push(`你同意购买。那些人低声表示感谢，通话结束，将你与光明隔绝。几个小时后，他们抵达城外，你派出你的 VTOL 去接${girl}。当${he}到达时，你发现${he}被关在同样的束缚中。${He}醒着，${his}的眼神让${his}对你憎恨显而易见。`);
 			App.Events.addNode(el, r);
 			el.appendChild(App.UI.newSlaveIntro(slave));
 			return el;
@@ -73,7 +73,7 @@ App.Events.recCapturedTeen = class recCapturedTeen extends App.Events.BaseEvent 
 			const el = new DocumentFragment();
 			let r = [];
 			cashX(cost, "slaveTransfer");
-			r.push(`You agree to the purchase. The men give a hushed thank you, and the call ends, cutting you off from the light. They arrive outside the city just a few hours later, and you send your VTOL to pick up the ${girl}. 当 ${he} arrives, you see that ${he} 被同样的束缚捆着。 ${He}'s awake, and ${his} eyes make ${his} hatred of you unmistakable; fortunately, that's not your problem. You have a buyer with a taste for spoiled ${girl}们——她们在虚假的安全感中长大，排着队急切地想见到他的新玩具。 ${He} struggles against ${his} bindings as his agent carries ${him} off, but quickly loses hope when ${he} 发现根本没有获得宽恕的可能。`);
+			r.push(`你同意购买。那些人低声表示感谢，通话结束，将你与光明隔绝。几个小时后，他们抵达城外，你派出你的 VTOL 去接${girl}。当${he}到达时，你发现${he}被同样的束缚捆着。${He}醒着，${his}的眼神让${his}对你憎恨显而易见；幸运的是，这并不是你的问题。你有一个买家，他喜欢那些在虚假的安全感中长大的${girl}们——她们排着队急切地想见到他的新玩具。${He}挣扎着对抗${his}的束缚，他的代理人带着${him}离开，但很快在${he}发现根本没有获得宽恕的可能时，就失去了希望。`);
 			App.Events.addNode(el, r);
 			return el;
 		}
@@ -109,7 +109,7 @@ App.Events.recCapturedTeen = class recCapturedTeen extends App.Events.BaseEvent 
 			slave.muscles = 0;
 			slave.shoulders = random(-2, 0);
 			slave.intelligence = random(-50, -16);
-			slave.career = "出身于上层阶级家庭";
+			slave.career = "from an upper class family";
 			slave.fetish = "humiliation";
 			slave.behavioralFlaw = "arrogant";
 			slave.voice = 3;

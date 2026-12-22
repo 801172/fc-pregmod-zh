@@ -9,16 +9,16 @@ App.Desc.upperBack = function(slave) {
 	} = getPronouns(slave);
 
 
-	r.push(`On ${his} back,`);
+	r.push(`在 ${his} 背上，`);
 
 	if (slave.wingsShape === "angel") {
-		r.push(`${he} 有一对${slave.appendagesColor}天使般的翅膀${slave.appendagesEffect === "none" ? `` : ` that have ${slave.appendagesEffect} on them`}. They give ${him} a noble appearance.`);
+		r.push(`${he} 有一对${slave.appendagesColor}天使般的翅膀${slave.appendagesEffect === "none" ? `` : ` that have ${slave.appendagesEffect} on them`}. 它们赋予 ${him} 一种高贵的外观。`);
 	} else if (slave.wingsShape === "seraph") {
 		r.push(`${he} 有三对看起来雄伟的、${slave.appendagesColor} 天使翅膀${slave.appendagesEffect === "none" ? `` : ` that have ${slave.appendagesEffect} on them`} and can move simultaneously.`);
 	} else if (slave.wingsShape === "demon") {
 		r.push(`${he} 有一对光滑性感的${slave.appendagesColor}恶魔翅膀${slave.appendagesEffect === "none" ? `` : ` that have ${slave.appendagesEffect} on them`}。当 ${he} 调情时，${He} 喜欢把它们缠绕在 ${himself} 身上。`);
 	} else if (slave.wingsShape === "dragon") {
-		r.push(`${he} 长着一对气势逼人的${slave.appendagesColor}龙翼${slave.appendagesEffect === "none" ? `` : ` that have ${slave.appendagesEffect} on them`}; 它们往往会在……时带起一阵微风 ${he} flaps them.`);
+		r.push(`${he} 长着一对气势逼人的${slave.appendagesColor}龙翼${slave.appendagesEffect === "none" ? `` : ` that have ${slave.appendagesEffect} on them`}; 它们往往会在……时带起一阵微风 ${he} 扇动它们。`);
 	} else if (slave.wingsShape === "phoenix") {
 		r.push(`${he} 长着一对华丽的${slave.appendagesColor}凤凰翅膀${slave.appendagesEffect === "none" ? `` : ` that have ${slave.appendagesEffect} on them`}; 当笼罩在黑暗中时，它们会发出荧光。`);
 	} else if (slave.wingsShape === "bird") {

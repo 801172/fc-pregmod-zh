@@ -32,7 +32,7 @@ App.EndWeek.Player.drugs = function(PC = V.PC) {
 			if (V.geneticMappingUpgrade > 0) {
 				r.push(`女性激素的骤然激增毫不意外地<span class="change positive">引发了你的溢乳。</span>`);
 			} else {
-				r.push(`你经历了 <span class="change positive">sudden lactation</span>，这是药物的副作用。`);
+				r.push(`你经历了 <span class="change positive">突然泌乳</span>，这是药物的副作用。`);
 			}
 		}
 	}
@@ -232,7 +232,7 @@ App.EndWeek.Player.drugs = function(PC = V.PC) {
 					if (V.geneticMappingUpgrade > 0) {
 						r.push(`激素突然激增，毫不意外地<span class="change positive">引发了你的溢乳症。</span>`);
 					} else {
-						r.push(`你经历了 <span class="change positive">sudden lactation</span>，这是药物的副作用。`);
+						r.push(`你经历了 <span class="change positive">突然泌乳</span>，这是药物的副作用。`);
 					}
 				}
 				break;
@@ -328,7 +328,7 @@ App.EndWeek.Player.drugs = function(PC = V.PC) {
 					if (V.geneticMappingUpgrade > 0) {
 						r.push(`激素突然激增，毫不意外地<span class="change positive">引发了你的溢乳症。</span>`);
 					} else {
-						r.push(`你经历了 <span class="change positive">sudden lactation</span>，这是药物的副作用。`);
+						r.push(`你经历了 <span class="change positive">突然泌乳</span>，这是药物的副作用。`);
 					}
 				}
 				break;
@@ -484,7 +484,7 @@ App.EndWeek.Player.drugs = function(PC = V.PC) {
 					if (V.geneticMappingUpgrade > 0) {
 						r.push(`激素突然激增，毫不意外地<span class="change positive">引发了你的溢乳症。</span>`);
 					} else {
-						r.push(`你经历了 <span class="change positive">sudden lactation</span>，这是药物的副作用。`);
+						r.push(`你经历了 <span class="change positive">突然泌乳</span>，这是药物的副作用。`);
 					}
 				}
 				break;
@@ -1263,7 +1263,7 @@ App.EndWeek.Player.drugs = function(PC = V.PC) {
 				}
 				galactorrheaTriggerCheck();
 				if (PC.energy < 85 && random(0, 10) < PC.health.condition) {
-					r.push(`你经常被 intrusive thoughts <span class="libido inc">围绕着被粗暴地fuck的想法所侵扰。</span>`);
+					r.push(`你经常被侵扰着围绕着被粗暴对待的想法 <span class="libido inc">围绕着被粗暴地fuck的想法所侵扰。</span>`);
 					PC.energy += 2;
 				}
 				break;
@@ -1640,14 +1640,14 @@ App.EndWeek.Player.drugs = function(PC = V.PC) {
 				// Consider tiredness here.
 				break;
 			case ConsumerDrug.DETOX:
-				r.push(`你每餐都服用一颗催情药解毒丸，试图戒掉成瘾。它们比真正的催情药效力更弱，没有任何性方面的好处，而且 <span class="health dec">仍然对你有害</span>，但总比应付戒断反应强。`);
+				r.push(`你每餐都吞下一颗催情药解毒丸，试图戒除对催情药的依赖。这些药丸的效力远不如真正的催情药，完全没有性方面的快感，而且 <span class="health dec">它们仍然会损害你的身体，让你恶心、呕吐、浑身发冷，甚至会导致内脏痉挛和无法控制的腹泻</span>，但总比经历戒断时那种撕心裂肺的痛苦要好一些。`);
 				// handled in prHealth
 				break;
 			case Drug.SAGBGONE:
 				if (S.Concubine && S.Concubine.fetish !== Fetish.MINDBROKEN && hasAnyArms(S.Concubine)) {
-					r.push(`每天早晚，你都会让 ${S.Concubine.slaveName} 感性地 <span class="coral"> 按摩你的乳房，使用 Sag-B-Gone 产品。</span> 虽然这可能加强了你与你的妾室之间的联系，但似乎没有其他明显的效果。`);
+					r.push(`每天早晚，你都会让 ${S.Concubine.slaveName} 用充满挑逗的姿势 <span class="coral"> 为你按摩乳房，使用 Sag-B-Gone 产品。</span> 虽然这可能加深了你与妾室之间的情感纽带，但似乎对身体的其他部分没有明显的效果。`);
 				} else if (haremLength() > 0) {
-					r.push(`每天早晚，你都会习惯性地命令最近的性玩具<span class="coral">按摩你的乳房，使其不再下垂。</span>虽然这种感觉可能令人愉快，甚至有些刺激，但似乎并没有什么效果。`);
+					r.push(`每天早晚，你都会习惯性地命令最近的性玩具 <span class="coral"> 用粗糙的手掌狠狠揉捏你的乳房，试图让那下垂的肉块重新挺起。</span> 虽然这种被粗暴揉捏的感觉令人痛楚，甚至在某些瞬间带来一丝令人作呕的快感，但那柔软的组织依旧垂挂着，仿佛在嘲笑你的徒劳。`);
 				} else {
 					r.push(`每天早晚，你都习惯<span class="coral">把sag-B-gone按摩进乳房，</span>这虽然能自我满足，但似乎没有其他效果。`);
 				}

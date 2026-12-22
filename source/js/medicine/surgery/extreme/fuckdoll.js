@@ -84,7 +84,7 @@ App.Medicine.Surgery.Reactions.Fuckdoll = class extends App.Medicine.Surgery.Sim
 				} else {
 					name = `friend`;
 				}
-				r.push(`${name} 现在是个 Fuckdoll。`);
+				r.push(`${name} 现在是个玩偶。`);
 				reaction.shortReaction.push(`${His} ${name} will be <span class="devotion dec">horrified</span> and <span class="trust dec">afraid</span> when they find out about ${his} fate.`);
 				rel.devotion -= slave.relationship * 10;
 				rel.trust -= slave.relationship * 10;
@@ -116,7 +116,7 @@ App.Medicine.Surgery.Reactions.Fuckdoll = class extends App.Medicine.Surgery.Sim
 
 		reaction.longReaction.push(r);
 		r = [];
-		r.push(`Fuckdoll 服的系统连接到弧形建筑，并运行完整的系统检查。报告如瀑布般从最近的墙壁屏幕中流下，从 Fuckdoll 的顶部开始向下移动。简单的脑活动传感器显示读数升高，因为 ${slave.slaveName} 正在拼命寻找 ${his} 的方向。`);
+		r.push(`Fuckdoll 服的系统连接到弧形建筑，开始进行完整的系统检查。报告如瀑布般倾泻在最近的墙壁屏幕上，从 Fuckdoll 的头顶一路向下滚动。简单的脑活动传感器显示读数异常升高，因为 ${slave.slaveName} 正在疯狂地、几乎绝望地试图寻找 ${his} 的方向，身体因紧张与恐惧而颤抖，汗水沿着脊背滑落，混合着体内涌动的体液，让整个 Fuckdoll 服都变得湿透而黏腻。`);
 		if (slave.hLength > 20) {
 			r.push(`从覆盖着${his}头皮的服装材质中伸出的两条双马尾，随着${he}的挣扎而微微左右摇摆。`);
 		}
@@ -155,7 +155,7 @@ App.Medicine.Surgery.Reactions.Fuckdoll = class extends App.Medicine.Surgery.Sim
 				r.push(`Fuckdoll 无腿的躯干轻微前后摇摆`);
 			}
 		}
-		r.push(`心率读数如此之高，以至于 Fuckdoll 正在接收药物以安抚 ${him} 并防止损伤；这套装置可以通过静脉分流输送这些药物和其他必要的药物。再往下，在 Fuckdoll 的 ${his} 肋骨一侧，有两个金属接口。这些接口允许 ${him} 被喂食。`);
+		r.push(`心率读数高得离谱，以至于 Fuckdoll 被迫接受药物注射来镇定 ${him} 并避免身体受损；这套装置能通过静脉分流输送这些药物以及其他任何必要的药物。再往下，在 Fuckdoll 的 ${his} 肋骨一侧，有两个金属接口。这些接口允许 ${him} 被强行灌入，液体顺着管道流进身体，伴随着一阵刺痛和灼热感，仿佛有什么东西正在撕裂她的内脏。`);
 		if (slave.belly > 1500) {
 			r.push(`这套服装没有遮住${his}`);
 			if (slave.bellyPreg > 1500) {

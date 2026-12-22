@@ -30,7 +30,7 @@ App.UI.facilityRetrievalWorkaround = function(facility) {
 				const price = Math.trunc(slaveCost(readySlave)/3);
 				V.temp.husk = readySlave;
 				node.append(`一具躯壳已准备好被使用。`);
-				App.UI.DOM.appendNewElement("div", node, `正如预料的那样，${he}完全成了植物人，但这毕竟正是你想要的。你缺乏在这种状态下照料${him}的设施，所以应该尽快执行你的计划。或者，你可以把${him}卖给血肉堆。`, "note");
+				App.UI.DOM.appendNewElement("div", node, `正如预料的那样，${he}彻底变成了一个毫无意识的植物人，但这正是你所渴望的结果。你根本没有能力在这种状态下照料${him}，所以你最好尽快实施你的计划。否则，你也可以将${him}卖给那个血肉堆，让他们处理掉这个毫无用处的烂肉。`, "note");
 				if (V.cash >= V.surgeryCost) {
 					App.UI.DOM.appendNewElement("div", node, App.UI.DOM.passageLink("联系换体外科医生。", "Husk Slave Swap Workaround", null, "将显著增加所选奴隶的维护费用。"));
 					App.UI.DOM.appendNewElement("div", node, App.UI.DOM.passageLink("把空壳卖给血肉堆。", "Main", () => { cashX(price, "slaveTransfer"); }, `这具身体可以被Flesh Heap以${cashFormat(price)}的价格买下。`));
@@ -56,7 +56,7 @@ App.UI.facilityRetrievalWorkaround = function(facility) {
 		App.UI.DOM.appendNewElement("p", node, `以下奴隶已从 ${facilityName} 中遣散：`);
 		for (const tankSlave of newSlavePool) {
 			const slave = isIncubator ? App.Entity.TankSlaveState.fromTank(/** @type {FC.TankSlaveState} */ (tankSlave)) : tankSlave;
-			App.UI.DOM.appendNewElement("div", node, `Name: ${SlaveFullName(slave)}`);
+			App.UI.DOM.appendNewElement("div", node, `名称：${SlaveFullName(slave)}`);
 			App.UI.DOM.appendNewElement("div", node, parent(slave, "mother"));
 			App.UI.DOM.appendNewElement("div", node, parent(slave, "father"));
 			if (slave.father === SID.ANIMAL) {
@@ -85,7 +85,7 @@ App.UI.facilityRetrievalWorkaround = function(facility) {
 					if (Dialog.isOpen()) {
 						Dialog.close();
 					}
-				}, [], (retrieveReadyTanks ? `${facility} Retrieval Workaround` : facility))
+				}, [], (retrieveReadyTanks ? `${facility} 数据检索变通方法` : facility))
 			);
 			$(Dialog.body()).empty().append(frag);
 			Dialog.open();
@@ -112,23 +112,23 @@ App.UI.facilityRetrievalWorkaround = function(facility) {
 			r.append(PlayerName());
 		} else if (type === "father") {
 			if (slave.father === SID.CITIZEN) {
-				r.append(`Unknown citizen.`);
+				r.append(`未知的市民。`);
 			} else if (slave.father === SID.FORMERMASTER) {
-				r.append(`Your former Master.`);
+				r.append(`你以前的主人。`);
 			} else if (slave.father === SID.ARCOWNER) {
 				r.append(`另一座生态建筑的主人。`);
 			} else if (slave.father === SID.CLIENT) {
 				r.append(`你的一位客户。`);
 			} else if (slave.father === SID.ELITE) {
-				r.append(`Societal Elite.`);
+				r.append(`社会精英。`);
 			} else if (slave.father === SID.LAB) {
-				r.append(`Lab crafted.`);
+				r.append(`实验室制造的。`);
 			} else if (slave.father === SID.ANIMAL) {
-				r.append(`Your animals.`);
+				r.append(`你的动物。`);
 			} else if (slave.father === SID.FUTA) {
-				r.append(`Futanari Sister.`);
+				r.append(`双性人姐姐。`);
 			} else if (slave.father === SID.RAPIST) {
-				r.append(`Your rapist.`);
+				r.append(`你的强奸犯。`);
 			} else {
 				r.append(missingSlave);
 			}

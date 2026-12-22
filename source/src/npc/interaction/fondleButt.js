@@ -188,7 +188,7 @@ App.Interact.fondleButt = function(slave) {
 		}
 	} else if (slave.devotion > 20 && slave.anus === 0) {
 		if (canStand(slave)) {
-			r.push(`${He} 没有评论就接受了你的命令，并将 ${his} 的 virgin anus 呈现给你，然后转身面对你。`);
+			r.push(`${He} 没有评论就接受了你的命令，并将 ${his} 的处女肛门呈现在你面前，然后转身面对你。`);
 		}
 		r.push(`你伸手绕过去抓住${his}`);
 		if (slave.butt < 2) {

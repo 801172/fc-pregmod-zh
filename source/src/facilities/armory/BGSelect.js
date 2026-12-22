@@ -2,11 +2,11 @@ App.Facilities.BGSelect = function() {
 	let div = document.createElement("div");
 	const f = document.createDocumentFragment();
 
-	App.UI.DOM.appendNewElement("h1", f, "Bodyguard Management");
+	App.UI.DOM.appendNewElement("h1", f, "保镖管理");
 
 	if (S.Bodyguard) {
 		f.append(`${SlaveFullName(S.Bodyguard)}正担任你的保镖，始终紧跟在你的身边，护卫着你的人身安全。 `);
-		f.append(App.UI.DOM.link("Remove Bodyguard", () => {
+		f.append(App.UI.DOM.link("移除保镖", () => {
 			removeJob(S.Bodyguard, Job.BODYGUARD);
 		},
 		[], "Main"

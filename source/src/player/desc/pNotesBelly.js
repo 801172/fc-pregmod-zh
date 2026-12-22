@@ -31,7 +31,7 @@ App.Desc.Player.pNotesBelly = function(PC = V.PC) {
 				} else {
 					r.push(`问题。你服用了生育药物，但不该变得这么大。`);
 				}
-				r.push(`从你怀孕的进展来看，你怀的一定是${pregNumberName(PC.pregType, 2)}。你的主人总说他想要一个大家庭；可惜他不在这里看这一幕。你的裙子也开始变紧了，但眼下这远没那么值得担心。`);
+				r.push(`从你怀孕的进展来看，你怀的一定是${pregNumberName(PC.pregType, 2)}。你的主人总说他想要一个大家庭；可惜他不在这里看这一幕。你的裙子已经开始勒进你那鼓胀的腹部，随着胎儿在你子宫里不断踢动，布料几乎要撕裂开来，但眼下这远没那么值得担心。`);
 			} else if (PC.belly >= 75000) {
 				r.push(`你的肚子开始令人担忧了。你确实庞大得惊人，也很疲惫。不过好的一面是，你的裙子现在相当贴身。`);
 			} else if (PC.belly >= 60000) {
@@ -240,7 +240,7 @@ App.Desc.Player.pNotesBelly = function(PC = V.PC) {
 			} else if (PC.belly >= 3000) {
 				r.push(`你那淫荡的短裤开始被你圆润的腹部遮住。`);
 			} else if (PC.belly >= 1500) {
-				r.push(`你下身的 slutty 底裤性感地贴合着你肿胀的腹部。`);
+				r.push(`你下身的性感底裤紧紧贴合着你肿胀的腹部。`);
 			} else if (PC.belly >= 500) {
 				r.push(`你裸露的腹部隆起得足以暴露你日渐明显的怀孕。`);
 			} else if (PC.belly >= 250) {
@@ -323,7 +323,7 @@ App.Desc.Player.pNotesBelly = function(PC = V.PC) {
 				}
 				r.push(`从你的正面，并已彻底击败你的孕妇装。`);
 				if (PC.dick !== 0) {
-					r.push(`偶尔，其中一个bottom能够击中你的前列腺，不过你并不太在意，除非他们持续攻击，让你无法抑制自己的高潮。在会议中，你最不想做的就是突然高潮并在衣服上射精。`);
+					r.push(`偶尔，其中一个下位者能够击中你的前列腺，不过你并不太在意，除非他们持续攻击，让你无法抑制自己的高潮。在会议中，你最不想做的就是突然高潮并在衣服上射精。`);
 				}
 			} else if (PC.belly >= 105000) {
 				r.push(`你已经几乎无法正常运转了。你变得如此庞大沉重，就连最简单的动作也需要付出巨大的努力并费心思考才能完成。你西装的扣子不断崩开，而且让你恼火的是，你的 ${children} 总是不肯保持不动，让你没法重新扣好。`);
@@ -349,7 +349,7 @@ App.Desc.Player.pNotesBelly = function(PC = V.PC) {
 				}
 				r.push(`穿着如此寒酸却挺着这么大的肚子，在公众眼中显得格外扎眼。`);
 			} else if (PC.belly >= 15000) {
-				r.push(`You don't even bother to try to cover your full-term sized pregnancy, opting to just let it hang out of your old clothing. Every action you take is exhausting; 不过你的奴隶们完全有能力满足你的每一个欲望。`);
+				r.push(`你甚至懒得尝试遮掩你足月大小的怀孕，选择让肚子直接从你旧衣服里露出来。你每一个动作都令人筋疲力尽；不过你的奴隶们完全有能力满足你的每一个欲望。`);
 			} else if (PC.belly >= 12000) {
 				r.push(`你巨大的孕肚绷紧了孕妇装上的纽扣。`);
 			} else if (PC.belly >= 10000) {

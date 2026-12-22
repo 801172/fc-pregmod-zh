@@ -27,7 +27,7 @@ App.Data.FCTV.channels.set(17, {
 				} else {
 					r.push(`<p>看起来是某种高端的穿戴式阳具。</p>`);
 				}
-				r.push(`<p>广告继续展示产品的功能。"它会震动，会脉动！随时可以切换冷热！想要肿块或凸起吗？或许还有会起伏的环状结构？这种灵活的材料让这款性爱娃娃能够实现所有功能！我们专利的可调节充血系统，保证能填满任何洞穴，每次都能带来紧致的挤压感。我们还提到过吗？所有这些感觉都会反馈到你身上！每一次插入，你都能感受到那种感觉。你的伴侣快要高潮了吗？你最好相信，这款玩具会让你也处于边缘，准备和他们一起达到高潮！这款顶级型号甚至允许主人远程控制它，根据自己的确切需求调整设置。现在下单，只需专属价格 ${(cashFormat(3000))}！</p>`);
+				r.push(`<p>广告继续炫耀产品的功能。"它震颤，它脉动！冷热随心切换！想要肿胀的凸起，还是起伏的环状结构？这种柔软的材质，让这款性玩具能完成一切！我们专利的可调节充血系统，保证能填满任何洞穴，每一次都能带来极度紧缩的压迫感。我们还提到过吗？所有这些刺激都会直接反馈到你体内！每一次深入，都能让你感受到极致的快感。你的伴侣快要高潮了吗？你最好相信，这个玩具会让你也处于边缘，随时准备和他们一起爆发！这款顶级型号甚至允许主人远程操控，根据你最私密的欲望来调整设置。现在立刻下单，只要专属价格 ${(cashFormat(3000))}！</p>`);
 				if (V.boughtItem.toys.smartStrapon === 1) {
 					if (V.PC.dick === 0 && V.PC.clit < 3) {
 						r.push(`<p>你知道自己对此很满意。你的奴隶大概也是。</p>`);
@@ -58,7 +58,7 @@ App.Data.FCTV.channels.set(17, {
 						if (S.Concubine && canTalk(S.Concubine) && canSee(S.Concubine) && S.Concubine.fetish !== Fetish.MINDBROKEN) {
 							r.push(`<p>${S.Concubine.slaveName} 插话道，`);
 							if (S.Concubine.fetish === Fetish.PREGNANCY || S.Concubine.fetish === Fetish.CUMSLUT) {
-								r.push(Spoken(S.Concubine, `"什么？没有喷射功能？${Master}，这听起来像它能做所有事情吗？${isVirile(V.PC) ? "连你的精液都装不进去，也没法用它把我灌满" : "It's no fun if it can't cum in me"}..."`));
+								r.push(Spoken(S.Concubine, `"什么？没有喷射功能？${Master}，这听起来像它能做所有事情吗？${isVirile(V.PC) ? "Can't even load your cum up in it and fill me up with it" : "It's no fun if it can't cum in me"}..."`));
 							} else if (S.Concubine.energy > 95) {
 								r.push(Spoken(S.Concubine, `"如果你买下它，我就先做爱！"`));
 							} else if (S.Concubine.intelligence + S.Concubine.intelligenceImplant > 15) {

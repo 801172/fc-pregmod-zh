@@ -17,7 +17,7 @@ App.Mods.SF.Init = function() {
 			ROE: "hold",
 			Target: "recruit",
 			Regs: "strict",
-			Lower: "the Special Force",
+			Lower: "特别部队",
 			ArmySize: 40,
 			SatLaunched: 0,
 			Squad: {},
@@ -61,7 +61,7 @@ App.Mods.SF.env = function() {
 };
 
 App.Mods.SF.SFC = function() {
-	return `The Colonel`;
+	return `上校`;
 };
 
 App.Mods.SF.ColonelStatus = function() {

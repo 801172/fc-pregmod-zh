@@ -16,7 +16,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 		} else {
 			switch (slave.clothes) {
 				case "a Fuckdoll suit":
-					r.push(`The suit`);
+					r.push(`这套西装`);
 					if (slave.butt > 10) {
 						r.push(`分别抱住它那巨大的两瓣臀部，允许`);
 					} else if (slave.butt > 6) {
@@ -41,7 +41,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "a nice nurse outfit":
-					r.push(`${His} trousers are`);
+					r.push(`${His} 裤子是`);
 					if (slave.butt > 10) {
 						r.push(`剪裁合体，但接缝处紧绷着，勉力包裹${his}巨大的屁股。`);
 					} else if (slave.butt > 6) {
@@ -57,9 +57,9 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					if (slave.butt > 3) {
 						r.push(`disappearing`);
 					} else {
-						r.push(`running tightly`);
+						r.push(`紧密地奔跑`);
 					}
-					r.push(`under it.`);
+					r.push(`在它下面。`);
 					break;
 				case "Western clothing":
 					r.push(`${His}皮套裤是露臀的，而且${his}`);
@@ -68,32 +68,32 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 6) {
 						r.push(`屁股大得仿佛要从为它留下的洞里爆出来。`);
 					} else if (slave.butt > 3) {
-						r.push(`big butt is bare.`);
+						r.push(`丰满的臀部裸露着。`);
 					} else {
-						r.push(`butt is bare.`);
+						r.push(`臀部裸露着。`);
 					}
 					break;
 				case "body oil":
 					r.push(`${His}臀部涂了油，闪闪发亮。`);
 					break;
 				case "a toga":
-					r.push(`${His} toga`);
+					r.push(`${His} 托加长袍`);
 					if (slave.butt > 10) {
 						r.push(`几乎遮不住${his}的屁股，也完全无法掩盖其荒唐的尺寸。`);
 					} else if (slave.butt > 6) {
 						r.push(`遮住了${his}的屁股，却掩盖不了那离谱的尺寸。`);
 					} else {
-						r.push(`covers ${his} 臀部。`);
+						r.push(`覆盖 ${his} 臀部。`);
 					}
 					break;
 				case "a huipil":
-					r.push(`${His} huipil`);
+					r.push(`${His} 希普尔`);
 					if (slave.butt > 10) {
 						r.push(`消失在${his}怪物般的臀瓣之间。`);
 					} else if (slave.butt > 6) {
 						r.push(`遮住${his}的屁股，不过无法阻止它从两侧溢出。`);
 					} else {
-						r.push(`covers ${his} 臀部。`);
+						r.push(`覆盖 ${his} 臀部。`);
 					}
 					break;
 				case "kitty lingerie":
@@ -154,31 +154,31 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					switch (slave.sexualFlaw) {
 						case "neglectful":
-							r.push(`"For Your Pleasure"`);
+							r.push(`"为了你的愉悦"`);
 							break;
 						case "cum addict":
-							r.push(`"Cum Deep Inside"`);
+							r.push(`"在里面射精"`);
 							break;
 						case "anal addict":
-							r.push(`"Stick It In"`);
+							r.push(`"插进去"`);
 							break;
 						case "attention whore":
-							r.push(`"Have a Look"`);
+							r.push(`"看一看"`);
 							break;
 						case "breast growth":
 							r.push(`"Action Around Front"`);
 							break;
 						case "abusive":
-							r.push(`"No Escape"`);
+							r.push(`"无法逃脱"`);
 							break;
 						case "malicious":
-							r.push(`"Ball Breaker"`);
+							r.push(`"球破者"`);
 							break;
 						case "self hating":
-							r.push(`"Ride Me Dry"`);
+							r.push(`"让我干涸"`);
 							break;
 						case "breeder":
-							r.push(`"Wrong Hole"`);
+							r.push(`"错洞"`);
 							break;
 						default:
 							if (slave.fetishKnown === 1) {
@@ -187,7 +187,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 										r.push(`"Bend Me Over"`);
 										break;
 									case "cumslut":
-										r.push(`"Cum Hither"`);
+										r.push(`"来此地"`);
 										break;
 									case "humiliation":
 										r.push(`"Pants Me"`);
@@ -199,19 +199,19 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 										r.push(`"Grope My Tits"`);
 										break;
 									case "sadist":
-										r.push(`"Crush Warning"`);
+										r.push(`"碾压警告"`);
 										break;
 									case "masochist":
-										r.push(`"I've Been Bad"`);
+										r.push(`"我做过坏事"`);
 										break;
 									case "dom":
-										r.push(`"Always On Top"`);
+										r.push(`"始终置顶"`);
 										break;
 									case "pregnancy":
 										r.push(`"Knock Me Up"`);
 										break;
 									case Fetish.MINDBROKEN:
-										r.push(`"No Objections"`);
+										r.push(`"没有异议"`);
 										break;
 									default:
 										r.push(`"Fuck My Ass"`);
@@ -230,7 +230,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 6) {
 						r.push(`臀部，尽管它无法掩盖那荒谬的尺寸。`);
 					} else if (slave.butt > 3) {
-						r.push(`big butt.`);
+						r.push(`大屁股。`);
 					} else {
 						r.push(`臀部。`);
 					}
@@ -296,7 +296,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					r.push(`一条尾巴从${his}的小皮裙下伸出，向上弯曲，末端呈铲形尖。它把裙子后摆顶起，让${his}的屁股完全暴露出来。`);
 					break;
 				case "a slutty maid outfit":
-					r.push(`${His} maid dress`);
+					r.push(`${His} 侍女裙`);
 					if (slave.butt > 10) {
 						r.push(`无法遮盖${his}任何非人部位`);
 					} else if (slave.butt > 6) {
@@ -309,7 +309,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					r.push(`buttocks.`);
 					break;
 				case "a nice maid outfit":
-					r.push(`${His} maid dress`);
+					r.push(`${His} 侍女裙`);
 					if (slave.butt > 10) {
 						r.push(`缝线紧绷着，束缚住 ${his} 巨大的`);
 					} else if (slave.butt > 6) {
@@ -317,18 +317,18 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 3) {
 						r.push(`凸显出${his}丰满的曲线`);
 					} else {
-						r.push(`demurely covers ${his}`);
+						r.push(`矜持地遮住 ${his}`);
 					}
 					r.push(`buttocks.`);
 					break;
 				case "a string bikini":
 					r.push(`${His}`);
 					if (slave.butt > 10) {
-						r.push(`穿着 slutty string bikini 的下摆消失在 ${his} 非人类的`);
+						r.push(`穿着性感丁字裤的下摆消失在 ${his} 非人类的`);
 					} else if (slave.butt > 6) {
-						r.push(`穿着 slutty string bikini 的下摆消失在 ${his} 巨大的`);
+						r.push(`穿着性感丁字裤的下摆消失在 ${his} 巨大的`);
 					} else if (slave.butt > 3) {
-						r.push(`穿着 slutty string bikini 的底边从${his}的大腿之间露出来`);
+						r.push(`穿着性感丁字裤的底边从${his}的大腿之间露出来`);
 					} else {
 						r.push(`细带比基尼泳裤诱人地向下延伸进${his}之间`);
 					}
@@ -410,7 +410,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "clubslut netting":
-					r.push(`${His} netting`);
+					r.push(`${His} 网状`);
 					if (slave.butt > 6) {
 						r.push(`费力地支撑起${his}硕大的臀部。`);
 					} else if (slave.butt > 3) {
@@ -420,7 +420,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "cutoffs and a t-shirt":
-					r.push(`${His} cutoffs`);
+					r.push(`${His}截断`);
 					if (slave.butt > 10) {
 						r.push(`未能遮住${his}硕大的臀部，牛仔布料陷进两瓣之间。`);
 					} else if (slave.butt > 6) {
@@ -451,7 +451,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "a schoolgirl outfit":
-					r.push(`${His} skirt`);
+					r.push(`${His}裙`);
 					if (slave.butt > 10) {
 						r.push(`根本遮不住${his}硕大的屁股，只是搭在${his}的臀部上方，几乎让${his}的整个后面都露着。`);
 					} else if (slave.butt > 6) {
@@ -472,7 +472,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 3) {
 						r.push(`big`);
 					}
-					r.push(`buttocks bare.`);
+					r.push(`臀部裸露。`);
 					break;
 				case "a chattel habit":
 					r.push(`围绕${his}肋骨的腰带两侧各挂着一条长长的白色布条，从${his}的前后垂下，使${his}的两侧从${his}的腰部裸露到${his}的臀部。${His}`);
@@ -544,14 +544,14 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 6) {
 						r.push(`尽可能得体地展现${his}的庞大身躯`);
 					} else if (slave.butt > 3) {
-						r.push(`around ${his} big`);
+						r.push(`围绕 ${his}大`);
 					} else {
-						r.push(`around ${his}`);
+						r.push(`围绕 ${his}`);
 					}
 					r.push(`buttocks.`);
 					break;
 				case "nice business attire":
-					r.push(`${His} suit skirt`);
+					r.push(`${His}西装裙`);
 					if (slave.butt > 10) {
 						r.push(`虽经过量身改造，却仍勉强束缚住 ${his} 巨大的臀部。`);
 					} else if (slave.butt > 6) {
@@ -569,9 +569,9 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 6) {
 						r.push(`相当多硕大的`);
 					} else if (slave.butt > 3) {
-						r.push(`more than a hint of`);
+						r.push(`明显带有`);
 					} else {
-						r.push(`a hint of`);
+						r.push(`略带`);
 					}
 					r.push(`臀部在后面可见。`);
 					break;
@@ -594,7 +594,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "a military uniform":
-					r.push(`${His} uniform skirt`);
+					r.push(`${His}制服裙`);
 					if (slave.butt > 10) {
 						r.push(`被尽可能得体地裁剪，以约束${his}硕大的臀部，尽管其庞大的尺寸让接缝紧绷。`);
 					} else if (slave.butt > 6) {
@@ -606,7 +606,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "a mounty outfit":
-					r.push(`${His} uniform slacks`);
+					r.push(`${His}制服裤`);
 					if (slave.butt > 10) {
 						r.push(`被尽可能雅致地剪裁以约束 ${his} 巨大的臀部，不过其庞大的尺寸让接缝紧绷。`);
 					} else if (slave.butt > 6) {
@@ -619,7 +619,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					break;
 				case "a schutzstaffel uniform":
 				case "a confederate army uniform":
-					r.push(`${His} uniform trousers`);
+					r.push(`${His}制服长裤`);
 					if (slave.butt > 10) {
 						r.push(`被尽可能雅致地剪裁以约束 ${his} 巨大的臀部，不过其庞大的尺寸让接缝紧绷。`);
 					} else if (slave.butt > 6) {
@@ -631,7 +631,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "a slutty schutzstaffel uniform":
-					r.push(`${His} uniform miniskirt`);
+					r.push(`${His}制服短裙`);
 					if (slave.butt > 10) {
 						r.push(`被尽可能得体地裁剪，以约束${his}硕大的臀部，尽管其庞大的尺寸让接缝紧绷。`);
 					} else if (slave.butt > 6) {
@@ -643,7 +643,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "a red army uniform":
-					r.push(`${His} uniform skirt`);
+					r.push(`${His}制服裙`);
 					if (slave.butt > 10) {
 						r.push(`被尽可能得体地裁剪，以约束${his}硕大的臀部，尽管其庞大的尺寸让接缝紧绷。`);
 					} else if (slave.butt > 6) {
@@ -669,15 +669,15 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 				case "an apron":
 					r.push(`${His}少女风的荷叶边围裙在背后毫无防护，使${his}`);
 					if (slave.butt > 10) {
-						r.push(`enormous buttocks`);
+						r.push(`巨大的臀部`);
 					} else if (slave.butt > 6) {
-						r.push(`huge buttocks`);
+						r.push(`硕大的臀部`);
 					} else if (slave.butt > 3) {
-						r.push(`ample buttocks`);
+						r.push(`丰满的臀部`);
 					} else {
 						r.push(`buttocks`);
 					}
-					r.push(`completely exposed.`);
+					r.push(`完全暴露。`);
 					break;
 				case "a leotard":
 					r.push(`${His}的高叉紧身衣让${his}的臀部完全裸露，而且`);
@@ -694,11 +694,11 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 				case "a monokini":
 					r.push(`${His}连体泳衣完全覆盖${his}的臀部，布料紧贴着每一处`);
 					if (slave.butt > 10) {
-						r.push(`gargantuan cheek.`);
+						r.push(`巨大的脸颊。`);
 					} else if (slave.butt > 6) {
-						r.push(`giant cheek.`);
+						r.push(`巨大的脸颊。`);
 					} else if (slave.butt > 3) {
-						r.push(`substantial cheek.`);
+						r.push(`相当大的脸颊。`);
 					} else {
 						r.push(`cheek.`);
 					}
@@ -706,11 +706,11 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 				case "a cybersuit":
 					r.push(`${His}的紧身衣完全包裹住${his}的臀部，布料紧贴在${his}上。`);
 					if (slave.butt > 10) {
-						r.push(`gargantuan assflesh.`);
+						r.push(`巨大的臀部肌肤。`);
 					} else if (slave.butt > 6) {
-						r.push(`giant assflesh.`);
+						r.push(`巨大的臀部肌肤。`);
 					} else if (slave.butt > 3) {
-						r.push(`substantial assflesh.`);
+						r.push(`相当大的臀部肌肤。`);
 					} else {
 						r.push(`assflesh.`);
 					}
@@ -761,9 +761,9 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 6) {
 						r.push(`${his}大片臀部肌肤。`);
 					} else if (slave.butt > 3) {
-						r.push(`${his} big buttocks.`);
+						r.push(`${his}丰满的臀部。`);
 					} else {
-						r.push(`${his} buttocks.`);
+						r.push(`${his}臀部。`);
 					}
 					break;
 				case "slutty jewelry":
@@ -853,7 +853,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 3) {
 						r.push(`大臀部完全可见。`);
 					} else {
-						r.push(`butt completely visible.`);
+						r.push(`臀部完全可见。`);
 					}
 					break;
 				case "a button-up shirt and panties":
@@ -892,7 +892,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 3) {
 						r.push(`大屁股完全裸露。`);
 					} else {
-						r.push(`ass completely bare.`);
+						r.push(`臀部完全裸露。`);
 					}
 					break;
 				case "a gothic lolita dress":
@@ -1019,9 +1019,9 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else if (slave.butt > 7) {
 						r.push(`曲线玲珑的巨大屁股，却掩盖不了那离谱的尺寸。`);
 					} else if (slave.butt > 3) {
-						r.push(`curvaceous big ass.`);
+						r.push(`丰满的翘臀。`);
 					} else {
-						r.push(`curvaceous ass.`);
+						r.push(`曲线优美的臀部。`);
 					}
 					break;
 				case "a burkini":
@@ -1087,7 +1087,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "battledress":
-					r.push(`${His} fatigue pants`);
+					r.push(`${His}作战裤`);
 					if (slave.butt > 10) {
 						r.push(`被尽可能雅致地剪裁以约束 ${his} 巨大的臀部，不过它们庞大的尺寸让接缝紧绷。`);
 					} else if (slave.butt > 6) {
@@ -1099,7 +1099,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					}
 					break;
 				case "slave rags":
-					r.push(`${His} rags`);
+					r.push(`${His}破布`);
 					if (slave.butt > 10) {
 						r.push(`搁在${his}巨大的屁股上，让${his}的后背完全暴露。`);
 					} else if (slave.butt > 6) {
@@ -1149,11 +1149,11 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 		}
 	}
 
-	r.push(App.Desc.mods(slave, "lower back"));
+	r.push(App.Desc.mods(slave, "下背部"));
 
-	r.push(`${He}'s got a`);
+	r.push(`${He}'的`);
 	if (slave.butt <= 1) {
-		r.push(`flat and`);
+		r.push(`平坦且`);
 		if (V.arcologies[0].FSSlimnessEnthusiast > 20 && !FutureSocieties.isActive('FSHedonisticDecadence')) {
 			r.push(either("attractive", "enticing", "fashionable"));
 		} else {
@@ -1162,23 +1162,23 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 		r.push(`ass,`);
 	} else if (slave.butt <= 2) {
 		if (V.arcologies[0].FSSlimnessEnthusiast > 20 && !FutureSocieties.isActive('FSHedonisticDecadence')) {
-			r.push(either("fashionable", "sleek and attractive", "small and enticing"));
+			r.push(either("fashionable", "sleek and attractive", "小巧且诱人"));
 		} else {
-			r.push(either("small, rounded", "small but rounded", "small, sleek"));
+			r.push(either("small, rounded", "small but rounded", "小巧、修长"));
 		}
-		r.push(`rear end,`);
+		r.push(`臀部，`);
 	} else if (slave.butt <= 3) {
-		r.push(`${either("big and healthy", "curved and plump", "healthy and plump")} derrière,`);
+		r.push(`${either("又大又健康", "曲线丰满", "健康丰满")}臀部，`);
 	} else if (slave.butt <= 4) {
-		r.push(`${either("big bubble", "curvy and enticing", "juicy and large")} butt,`);
+		r.push(`${either("big bubble", "curvy and enticing", "juicy and large")}屁股，`);
 	} else if (slave.butt <= 5) {
-		r.push(`${either("huge", "juicy and huge", "massive and undeniable")} rear end,`);
+		r.push(`${either("huge", "juicy and huge", "massive and undeniable")} 臀部，`);
 	} else if (slave.butt <= 6) {
-		r.push(`${either("rather enormous", "truly massive")} posterior,`);
+		r.push(`${either("rather enormous", "truly massive")} 臀部，`);
 	} else if (slave.butt <= 7) {
-		r.push(`${either("gigantic", "titanic")} ass,`);
+		r.push(`${either("gigantic", "titanic")} 臀部，`);
 	} else if (slave.butt <= 10) {
-		r.push(`${either("gigantic", "titanic")} ass,`);
+		r.push(`${either("gigantic", "titanic")} 臀部，`);
 		if (slave.assignment === Job.DAIRY && V.dairyStimulatorsSetting > 1) {
 			r.push(`这么大，机器在强奸${his}的肛门时，它随着震动摇晃`);
 		} else if (!canWalk(slave)) {
@@ -1187,7 +1187,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 			r.push(`大得${he}一走就晃动，`);
 		}
 	} else if (slave.butt <= 14) {
-		r.push(`${either("cushion-like", "hall-crowding")} ass,`);
+		r.push(`${either("cushion-like", "hall-crowding")} 臀部，`);
 		if (slave.assignment === Job.DAIRY && V.dairyStimulatorsSetting > 1) {
 			r.push(`大得让机器在强奸${his}的屁股时剧烈晃动，`);
 		} else if (!canWalk(slave)) {
@@ -1196,7 +1196,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 			r.push(`大得${he}走路时不停晃动，`);
 		}
 	} else {
-		r.push(`${either("bean bag sized", "room-crowding")} ass,`);
+		r.push(`${either("bean bag sized", "room-crowding")} 臀部，`);
 		if (slave.assignment === Job.DAIRY && V.dairyStimulatorsSetting > 1) {
 			r.push(`如此巨大，随着机器强奸${his}的肛门，它不断摇晃。`);
 		} else if (!canWalk(slave)) {
@@ -1217,27 +1217,27 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 			} else if (slave.buttImplant === 2) {
 				r.push(`${His} 的大臀部植入物使 ${his} 的屁股无论 ${he} 摆什么姿势都曲线分明地翘出来。`);
 			} else if (slave.buttImplant > 2) {
-				r.push(`${He} has`);
+				r.push(`${He}有`);
 				if (slave.buttImplantType === "string") {
 					r.push(`engorged string`);
 				} else if (slave.buttImplantType === "normal") {
 					r.push(`butt`);
 				} else {
-					r.push(`fillable butt`);
+					r.push(`可填充的臀部`);
 				}
 				r.push(`植入物，而且效果显而易见。无论 ${his} 的姿势如何，${his} 的屁股看起来都同样具有人工的诱惑力。`);
 			} else if (slave.buttImplant > 7) {
-				r.push(`${He} has oversized`);
+				r.push(`${He} 有过度的`);
 				if (slave.buttImplantType === "string") {
 					r.push(`engorged string`);
 				} else if (slave.buttImplantType === "normal") {
-					r.push(`silicone butt`);
+					r.push(`硅胶臀部`);
 				} else {
 					r.push(`fillable butt`);
 				}
 				r.push(`植入物，而且完全显而易见。无论${his}是什么姿势，${his}的屁股看起来都像是有人把一对过度充气的沙滩球塞进了${his}的臀肉里。`);
 			} else if (slave.buttImplant > 12) {
-				r.push(`${He} has oversized`);
+				r.push(`${He} 有过度的`);
 				if (slave.buttImplantType === "string") {
 					r.push(`engorged string`);
 				} else {
@@ -1245,7 +1245,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 				}
 				r.push(`植入物，而且完全显而易见。无论${his}是什么姿势，${his}的屁股看起来就像有人把一对快要爆炸的气象气球塞进了${his}的臀瓣里。`);
 			} else if (slave.buttImplant > 17) {
-				r.push(`${He} has oversized`);
+				r.push(`${He} 有过度的`);
 				if (slave.buttImplantType === "string") {
 					r.push(`engorged string`);
 				} else {
@@ -1292,7 +1292,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 		(slave.physicalAge > 12 && slave.butt > 17)
 	) {
 		if (slave.fuckdoll > 0) {
-			r.push(`对于 Fuckdoll 来说，拥有巨大屁股的困难大大减少，因为 ${he} 几乎总是被束缚、静止不动，或者两者都有。`);
+			r.push(`对于性爱玩偶来说，拥有巨大屁股的困难大大减少，因为${he} 几乎总是被束缚、静止不动，或者两者都有。`);
 		} else {
 			if (canWalk(slave)) {
 				r.push(`${His} 的臀部过于巨大，${him} 移动起来都很困难。`);
@@ -1303,7 +1303,7 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					} else {
 						r.push(`arm`);
 					}
-					r.push(`to support them.`);
+					r.push(`来支持它们。`);
 				} else if (slave.muscles > 30) {
 					r.push(`${He} 几乎无法独自走到 ${his} 英尺远，通常走路时会把 ${his} ${hands} 嵌入 ${his} 臀部以帮助支撑体重。`);
 				} else if (slave.muscles > 5) {
@@ -1319,9 +1319,9 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 					r.push(`对${him}而言幸运的是，这套顶层公寓经过了改造，配有后部，便于日常生活`);
 				} else {
 					if (descType === DescType.MARKET) {
-						r.push(`${He}'ll have`);
+						r.push(`${He}'将会有`);
 					} else {
-						r.push(`${He} has`);
+						r.push(`${He}有`);
 					}
 					r.push(`在你的顶层公寓里生活很麻烦，因为这里并不是为长着臀部的${girl}设计的`);
 				}
@@ -1345,65 +1345,65 @@ App.Desc.butt = function(slave, descType = DescType.NORMAL) {
 	} else if (slave.tailShape === "tiger") {
 		r.push(`${He} 有一条长长的 ${slave.tailEffect === "none" ? `${slave.tailColor} tiger tail` : `${slave.tailColor} colored tiger tail with ${slave.tailEffect}`}，长度约为 ${his} 身体的一半，上面布满清晰的 ${slave.patternColor} 竖条纹。当 ${he} 专注于某项任务时，尾巴往往会左右摆动。`);
 	} else if (slave.tailShape === "jaguar") {
-		r.push(`${He} 有一条长长的、尖端为黑色的${slave.tailEffect === "none" ? `${slave.tailColor} jaguar tail` : `${slave.tailColor} colored jaguar tail with ${slave.tailEffect}, that's`} covered in ${slave.patternColor} rosettes. ${He} 在……时往往会使其左右摆动 ${he} is focused on a task.`);
+		r.push(`${He} 有一条长长的、尖端为黑色的${slave.tailEffect === "none" ? `${slave.tailColor} jaguar tail` : `${slave.tailColor} colored jaguar tail with ${slave.tailEffect}, that's`} 覆盖着 ${slave.patternColor}罗塞特。${He} 在……时往往会使其左右摆动 ${he} 正专注于一项任务。`);
 	} else if (slave.tailShape === "lion") {
-		r.push(`${He} has a long ${slave.tailEffect === "none" ? `${slave.tailColor} lion tail that ends` : `${slave.tailColor} colored lion tail with ${slave.tailEffect}, ending`} in a ${slave.hColor} tuft of hair. It can be seen swaying from side to side when ${he} is focusing on a task.`);
+		r.push(`${He} 有很长的 ${slave.tailEffect === "none" ? `${slave.tailColor} lion tail that ends` : `${slave.tailColor} colored lion tail with ${slave.tailEffect}, ending`} in a ${hairColorCn(slave.hColor)}毛发。当 ${he}正在专注于一项任务。`);
 	} else if (slave.tailShape === "dog") {
-		r.push(`${He} has a bushy, ${slave.tailEffect === "none" ? `${slave.tailColor} ${App.Utils.translate("dog")} tail` : `${slave.tailColor} colored ${App.Utils.translate("dog")} tail with ${slave.tailEffect}`}. ${He} tends to wag it energetically when ${he} gets exited.`);
+		r.push(`${He}有着浓密的@${slave.tailEffect === "none" ? `${slave.tailColor} ${App.Utils.translate("dog")} tail` : `${slave.tailColor} colored ${App.Utils.translate("dog")} tail with ${slave.tailEffect}`}. ${He}倾向于精力充沛地摇动它时，${he}变得兴奋起来。`);
 	} else if (slave.tailShape === "wolf") {
-		r.push(`${He} 有一条长而蓬松的狼尾，上面覆盖着浓密的 ${slave.tailEffect === "none" ? `${slave.tailColor} fur` : `带 ${slave.tailEffect} 的 ${slave.tailColor} 色毛发`}. It tends to wag energetically when ${he} gets exited.`);
+		r.push(`${He} 有一条长而蓬松的狼尾，上面覆盖着浓密的 ${slave.tailEffect === "none" ? `${slave.tailColor} fur` : `带 ${slave.tailEffect} 的 ${slave.tailColor} 色毛发`}. 它倾向于精力充沛地摇动当 ${he}变得兴奋起来。`);
 	} else if (slave.tailShape === "jackal") {
-		r.push(`${He} has a bushy, black-tipped and ${slave.tailEffect === "none" ? `${slave.tailColor}的胡狼尾` : `${slave.tailColor}的彩色胡狼尾，带有${slave.tailEffect}`}. It tends to wag energetically when ${he} gets exited.`);
+		r.push(`${He}拥有浓密的、黑尖端的和 ${slave.tailEffect === "none" ? `${slave.tailColor}的胡狼尾` : `${slave.tailColor}的彩色胡狼尾，带有${slave.tailEffect}`}. 它倾向于精力充沛地摇动当 ${he}变得兴奋起来。`);
 	} else if (slave.tailShape === "hyenaspotted") {
-		r.push(`${He} 有一条短而呈刷状、尖端为黑色的 ${slave.tailEffect === "none" ? `${slave.tailColor} 色的鬣狗尾巴` : `${slave.tailColor}的彩色鬣狗尾，带有${slave.tailEffect}`}. It wags when ${he} gets excited, and raises cutely when ${he} focuses intently on a task.`);
+		r.push(`${He} 有一条短而呈刷状、尖端为黑色的 ${slave.tailEffect === "none" ? `${slave.tailColor} 色的鬣狗尾巴` : `${slave.tailColor}的彩色鬣狗尾，带有${slave.tailEffect}`}. 当@${he} gets excited, and raises cutely when ${he}专注于一项任务。`);
 	} else if (slave.tailShape === "hyenastriped") {
 		r.push(`${He} has a short, bushy ${slave.tailEffect === "none" ? `${slave.tailColor} 色的鬣狗尾巴` : `${slave.tailColor}的彩色鬣狗尾，带有${slave.tailEffect}`}.`);
 	} else if (slave.tailShape === "fox") {
-		r.push(`${He} has a soft and fluffy, ${slave.tailEffect === "none" ? `${slave.tailColor}的${App.Utils.translate("fox")}尾巴` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("fox")}尾巴染了色`}.`);
+		r.push(`${He} 的尾巴柔软蓬松，${slave.tailEffect === "none" ? `${slave.tailColor}的${App.Utils.translate("fox")}尾巴` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("fox")}尾巴染了色`}.`);
 	} else if (slave.tailShape === "kitsune") {
-		r.push(`${He} has nine incredibly soft and fluffy, ${slave.tailEffect === "none" ? `${slave.tailColor}的${App.Utils.translate("fox")}尾巴` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("fox")}几条尾巴染了色`}; 摸起来手感美妙至极。`);
+		r.push(`${He}有九条极其柔软蓬松的${slave.tailEffect === "none" ? `${slave.tailColor}的${App.Utils.translate("fox")}尾巴` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("fox")}几条尾巴染了色`}; 摸起来手感美妙至极。`);
 	} else if (slave.tailShape === "tanuki") {
-		r.push(`${He} has a long and fluffy, ${slave.tailEffect === "none" ? `${slave.tailColor} 狸猫尾巴，带有` : `${slave.tailColor}色的狸猫尾巴，带有${slave.tailEffect}和`} a ${slave.patternColor} 中间有一条条纹贯穿而下。`);
+		r.push(`${He} 的尾巴又长又蓬松，${slave.tailEffect === "none" ? `${slave.tailColor} 狸猫尾巴，带有` : `${slave.tailColor}色的狸猫尾巴，带有${slave.tailEffect}和`} a ${slave.patternColor} 中间有一条条纹贯穿而下。`);
 	} else if (slave.tailShape === "raccoon") {
-		r.push(`${He} has a long and fluffy, ${slave.tailEffect === "none" ? `${slave.tailColor} 浣熊尾巴，带有` : `${slave.tailColor}色的浣熊尾巴，带有${slave.tailEffect}和`} ${slave.patternColor} 一圈圈环纹沿着它的长度延伸。`);
+		r.push(`${He} 的尾巴又长又蓬松，${slave.tailEffect === "none" ? `${slave.tailColor} 浣熊尾巴，带有` : `${slave.tailColor}色的浣熊尾巴，带有${slave.tailEffect}和`} ${slave.patternColor} 一圈圈环纹沿着它的长度延伸。`);
 	} else if (slave.tailShape === "rabbit") {
-		r.push(`${He} has a short and fluffy, ${slave.tailEffect === "none" ? `${slave.tailColor} ${App.Utils.translate("rabbit")} 尾巴` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("rabbit")}尾巴染了色`}.`);
+		r.push(`${He} 的尾巴又短又蓬松，${slave.tailEffect === "none" ? `${slave.tailColor} ${App.Utils.translate("rabbit")} 尾巴` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("rabbit")}尾巴染了色`}.`);
 	} else if (slave.tailShape === "squirrel") {
-		r.push(`${He} has a big and bushy, ${slave.tailEffect === "none" ? `${slave.tailColor} ${App.Utils.translate("squirrel")} 尾巴` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("squirrel")}尾巴染了色`}.`);
+		r.push(`${He} 的尾巴又大又蓬松，${slave.tailEffect === "none" ? `${slave.tailColor} ${App.Utils.translate("squirrel")} 尾巴` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("squirrel")}尾巴染了色`}.`);
 	} else if (slave.tailShape === "rat") {
-		r.push(`${He} 有着又长又粗、几乎覆满鳞片的 ${slave.tailEffect === "none" ? `${slave.skin} tail` : `${slave.skin}尾巴，带有${slave.tailEffect}`}. ${He} sometimes curls it around various things, but it's not strong or dextrous enough to use meaningfully.`);
+		r.push(`${He} 有着又长又粗、几乎覆满鳞片的 ${slave.tailEffect === "none" ? `${slave.skin} tail` : `${slave.skin}尾巴，带有${slave.tailEffect}`}. ${He}有时会把它缠绕在各种东西上，但它不够强壮或灵巧，无法有意义地使用。`);
 	} else if (slave.tailShape === "mouse") {
-		r.push(`${He} has a long, thin ${slave.tailEffect === "none" ? `${slave.skin} tail,` : `${slave.skin}尾巴，带有${slave.tailEffect}，`} 覆盖着一层非常薄的 ${slave.hColor} fur.`);
+		r.push(`${He}拥有长长的、细瘦的@${slave.tailEffect === "none" ? `${slave.skin} tail,` : `${slave.skin}尾巴，带有${slave.tailEffect}，`} 覆盖着一层非常薄的 ${hairColorCn(slave.hColor)}毛发。`);
 	} else if (slave.tailShape === "horse") {
-		r.push(`${He} has a long ${App.Utils.translate("horse")} tail consisting of ${slave.hColor} hair.`);
+		r.push(`${He}有一条长长的${App.Utils.translate("horse")}尾巴，由${hairColorCn(slave.hColor)}毛发组成。`);
 	} else if (slave.tailShape === "bird") {
-		r.push(`${He} has a bundle of soft, ${slave.tailEffect === "none" ? `${slave.tailColor}的尾羽` : `${slave.tailColor}的彩色尾羽，带有${slave.tailEffect}`}. 尾巴呈阶梯状，即中间的羽毛最长，越往两侧长度越短。`);
+		r.push(`${He}拥有一个柔软的@${slave.tailEffect === "none" ? `${slave.tailColor}的尾羽` : `${slave.tailColor}的彩色尾羽，带有${slave.tailEffect}`}. 尾巴呈阶梯状，即中间的羽毛最长，越往两侧长度越短。`);
 	} else if (slave.tailShape === "phoenix") {
-		r.push(`${He} has a bundle of magnificent, ${slave.tailEffect === "none" ? `${slave.tailColor} 尾羽，` : `${slave.tailColor}色的尾羽，带有${slave.tailEffect}。它们`} give off a luminescent glow when in the dark. The tail is graduated, meaning that the feathers are longest in the middle and decrease in length the further away they go from the middle.`);
+		r.push(`${He}拥有一个华丽的@${slave.tailEffect === "none" ? `${slave.tailColor} 尾羽，` : `${slave.tailColor}色的尾羽，带有${slave.tailEffect}。它们`} give off a luminescent glow when in the dark. The tail is graduated, meaning that the feathers are longest in the middle and decrease in length the further away they go from the middle.`);
 	} else if (slave.tailShape === "peacock") {
-		r.push(`${He} has a bundle of iridescent, ${slave.tailEffect === "none" ? `${slave.tailColor} 孔雀尾羽` : `${slave.tailColor}色的孔雀尾羽，带有${slave.tailEffect}`}; ${his} 尾巴可以展开以自豪地展示 ${his} pretty feathers.`);
+		r.push(`${He}拥有一个虹彩的@${slave.tailEffect === "none" ? `${slave.tailColor} 孔雀尾羽` : `${slave.tailColor}色的孔雀尾羽，带有${slave.tailEffect}`}; ${his} 尾巴可以展开以自豪地展示 ${his}漂亮的羽毛。`);
 	} else if (slave.tailShape === "raven") {
-		r.push(`${He} has a bundle of ${slave.tailEffect === "none" ? `${slave.tailColor} 渡鸦尾羽` : `${slave.tailColor}色的渡鸦尾羽，带有${slave.tailEffect}`}. 尾巴呈阶梯状，即中间的羽毛最长，越往两侧长度越短。`);
+		r.push(`${He}拿着一束@${slave.tailEffect === "none" ? `${slave.tailColor} 渡鸦尾羽` : `${slave.tailColor}色的渡鸦尾羽，带有${slave.tailEffect}`}. 尾巴呈阶梯状，即中间的羽毛最长，越往两侧长度越短。`);
 	} else if (slave.tailShape === "swan") {
-		r.push(`${He} has a small bundle of short ${slave.tailEffect === "none" ? `${slave.tailColor} 的天鹅尾羽，那` : `${slave.tailColor}用${slave.tailEffect}给天鹅尾羽上了色，它们`} have a slight upwards curve to them. The tail is graduated, meaning that the feathers are longest in the middle and decrease in length the further away they go from the middle.`);
+		r.push(`${He}拥有一个小捆短@${slave.tailEffect === "none" ? `${slave.tailColor} 的天鹅尾羽，那` : `${slave.tailColor}用${slave.tailEffect}给天鹅尾羽上了色，它们`} have a slight upwards curve to them. The tail is graduated, meaning that the feathers are longest in the middle and decrease in length the further away they go from the middle.`);
 	} else if (slave.tailShape === "sheep") {
-		r.push(`${He} has a short and soft ${slave.tailEffect === "none" ? `${slave.tailColor}的羊尾` : `${slave.tailColor}的彩色绵羊尾，带有${slave.tailEffect}`}.`);
+		r.push(`${He}拥有一个短而柔软的@${slave.tailEffect === "none" ? `${slave.tailColor}的羊尾` : `${slave.tailColor}的彩色绵羊尾，带有${slave.tailEffect}`}.`);
 	} else if (slave.tailShape === "cow") {
-		r.push(`${He} has a long ${slave.tailEffect === "none" ? `${slave.tailColor}一条${App.Utils.translate("cow")}的尾巴，带有` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("cow")}尾巴染了色，并且`} a small tuft of ${slave.hColor} hair at its end; ${he} 常常心不在焉地拍打东西。`);
+		r.push(`${He} 有很长的 ${slave.tailEffect === "none" ? `${slave.tailColor}一条${App.Utils.translate("cow")}的尾巴，带有` : `${slave.tailColor}用${slave.tailEffect}给${App.Utils.translate("cow")}尾巴染了色，并且`}一小撮${hairColorCn(slave.hColor)}末端有头发；${he} 常常心不在焉地拍打东西。`);
 	} else if (slave.tailShape === "gazelle") {
-		r.push(`${He} has a short and silky, ${slave.tailEffect === "none" ? `${slave.tailColor} 瞪羚尾巴，带有` : `${slave.tailColor}色的瞪羚尾巴，带有${slave.tailEffect}和`} a ${slave.patternColor} 中间有一条条纹。`);
+		r.push(`${He}拥有一个短而丝滑的,${slave.tailEffect === "none" ? `${slave.tailColor} 瞪羚尾巴，带有` : `${slave.tailColor}色的瞪羚尾巴，带有${slave.tailEffect}和`} a ${slave.patternColor} 中间有一条条纹。`);
 	} else if (slave.tailShape === "deer") {
-		r.push(`${He} has a short and soft, ${slave.tailEffect === "none" ? `${slave.tailColor}的鹿尾` : `${slave.tailColor}的彩色鹿尾，带有${slave.tailEffect}，`} that tends to wiggle when ${he} gets exited.`);
+		r.push(`${He} 的尾巴又短又柔软，${slave.tailEffect === "none" ? `${slave.tailColor}的鹿尾` : `${slave.tailColor}的彩色鹿尾，带有${slave.tailEffect}，`}，在@${he}变得兴奋起来。`);
 	} else if (slave.tailShape === "succubus") {
-		r.push(`${He} has a long and slim, ${slave.skin} succubus tail; the tail ends in a soft ${slave.tailEffect === "none" ? `${slave.tailColor}的心形` : `${slave.tailColor}的彩色心形，带有${slave.tailEffect}`}.`);
+		r.push(`${He}有长而纤细的@${slave.skin}诱惑妖精的尾巴；尾巴末端是柔软的${slave.tailEffect === "none" ? `${slave.tailColor}的心形` : `${slave.tailColor}的彩色心形，带有${slave.tailEffect}`}.`);
 	} else if (slave.tailShape === "dragon") {
-		r.push(`${He} 有一条又长又粗的龙尾; the tail is covered in ${slave.tailEffect === "none" ? `${slave.tailColor} scales` : `带 ${slave.tailEffect} 的 ${slave.tailColor} 色鳞片`}.`);
+		r.push(`${He} 有一条又长又粗的龙尾；尾巴覆盖着 ${slave.tailEffect === "none" ? `${slave.tailColor} scales` : `带 ${slave.tailEffect} 的 ${slave.tailColor} 色鳞片`}.`);
 	} else if (slave.tail === "stinger") {
-		r.push(`${He} has a long and segmented, ${slave.tailEffect === "none" ? `${slave.tailColor}的蝎尾` : `${slave.tailColor}的彩色蝎尾，带有${slave.tailEffect}`} made of advanced synthetic alloys. The tail ends in a sharp stinger that can fire projectiles. Its projectiles can kill or incapacitate.`);
+		r.push(`${He}有长而分节的@${slave.tailEffect === "none" ? `${slave.tailColor}的蝎尾` : `${slave.tailColor}的彩色蝎尾，带有${slave.tailEffect}`} made of advanced synthetic alloys. The tail ends in a sharp stinger that can fire projectiles. Its projectiles can kill or incapacitate.`);
 	} else if (slave.tail === "combat") {
-		r.push(`${He} has a very long, ${slave.tailEffect === "none" ? `${slave.tailColor} 金属尾巴，` : `${slave.tailColor}色的金属尾巴，带有${slave.tailEffect}。它`} 可以抽打、缠绕，并能按指令弹出锋利的尖刺。`);
+		r.push(`${He}有非常长的@${slave.tailEffect === "none" ? `${slave.tailColor} 金属尾巴，` : `${slave.tailColor}色的金属尾巴，带有${slave.tailEffect}。它`} 可以抽打、缠绕，并能按指令弹出锋利的尖刺。`);
 	} else if (slave.tail === "sex") {
-		r.push(`${He} has a long and slender, ${slave.tailEffect === "none" ? `${slave.tailColor} tail` : `带 ${slave.tailEffect} 的 ${slave.tailColor} 色尾巴`}. 虽然不强壮，但非常灵巧，末端有一个小巧的肉质铲形尖端，可以按指令振动并分泌润滑液。`);
+		r.push(`${He}有长而细长的@${slave.tailEffect === "none" ? `${slave.tailColor} tail` : `带 ${slave.tailEffect} 的 ${slave.tailColor} 色尾巴`}. 虽然不强壮，但非常灵巧，末端有一个小巧的肉质铲形尖端，可以按指令振动并分泌润滑液。`);
 	}
 
 	r.push(App.Desc.mods(slave, "buttock"));

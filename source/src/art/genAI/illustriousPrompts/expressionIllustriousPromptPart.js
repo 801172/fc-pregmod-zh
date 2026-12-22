@@ -12,7 +12,7 @@ App.Art.GenAI.Ill.ExpressionPromptPart = class ExpressionPromptPart extends App.
 
 		if (slave?.fuckdoll !== 0) {
 			if (slave?.fuckdoll < 50) {
-				return [`open mouth, clenched fists`]; // NG proxy for terrified for early adaptation
+				return [`张开嘴，紧握拳头`]; // NG proxy for terrified for early adaptation
 			} else {
 				return ["expressionless"];
 			}
@@ -24,16 +24,16 @@ App.Art.GenAI.Ill.ExpressionPromptPart = class ExpressionPromptPart extends App.
 		let prompts = [];
 
 		if (this.slave.devotion < -50) {
-			prompts.push(`angry, frown`);
+			prompts.push(`生气，皱眉`);
 		} else if (this.slave.devotion < -20) {
 			prompts.push(`angry`);
 		} else if (this.slave.devotion < 51) {
 			prompts.push("expressionless");
 		} else if (!(slave?.assignment === Job.PUBLIC || slave?.assignment === Job.ARCADE || slave?.assignment === Job.CLUB)) {
 			if (this.slave.devotion < 95 && this.slave.mouthAccessory === "none") {
-				prompts.push(`seductive smile`);
+				prompts.push(`诱惑的微笑`);
 			} else if (this.slave.mouthAccessory === "none") {
-				prompts.push(`seductive smile, parted lips, happy`);
+				prompts.push(`诱惑的微笑，嘴唇分开，开心`);
 			}
 		}
 
@@ -44,9 +44,9 @@ App.Art.GenAI.Ill.ExpressionPromptPart = class ExpressionPromptPart extends App.
 				if (slave.trust < -90) {
 					prompts.push(`害怕，低头，移开视线，哭泣，泪水`);
 				} else if (slave.trust < -50) {
-					prompts.push(`scared, looking down, looking away, crying`);
+					prompts.push(`害怕，低头，避开视线，哭泣`);
 				} else if (slave.trust < -20) {
-					prompts.push(`scared, looking down, looking away`);
+					prompts.push(`害怕，低头，避开视线`);
 				} else if (slave.trust < 51) {
 					prompts.push("looking down, looking away");
 				} else {

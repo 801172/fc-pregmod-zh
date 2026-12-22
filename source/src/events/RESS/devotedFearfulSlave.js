@@ -29,27 +29,27 @@ App.Events.RESSDevotedFearfulSlave = class RESSDevotedFearfulSlave extends App.E
 		t.push(`你今晚工作到很晚，正在仔细研究一些特别棘手的商业文件——不过谢天谢地，似乎终于快到头了。太阳几乎完全沉入地平线以下，将你的办公室淹没在忧郁的暮色中。看到你漫长的一天终于接近尾声，${V.assistant.name}擅自让人端来一个`);
 
 		if (V.PC.refreshmentType === 1) {
-			t.push(`glass of`);
+			t.push(`一杯`);
 		} else if (V.PC.refreshmentType === 2) {
-			t.push(`plate of`);
+			t.push(`一盘`);
 		} else if (V.PC.refreshmentType === 3) {
-			t.push(`line of`);
+			t.push(`一行`);
 		} else if (V.PC.refreshmentType === 4) {
-			t.push(`syringe of`);
+			t.push(`注射器装的`);
 		} else if (V.PC.refreshmentType === 5) {
-			t.push(`pill of`);
+			t.push(`药片装的`);
 		} else if (V.PC.refreshmentType === 6) {
-			t.push(`tab of`);
+			t.push(`片剂`);
 		}
 
-		t.push(`${V.PC.refreshment} 被带到了你面前。这一次`, contextualIntro(V.PC, eventSlave, true), `已被派去将其送达。 ${He} loves you, but fears you simultaneously. Such relationships were not uncommon before the advent of modern slavery, but they are especially prevalent in its wake, as fear has proven a highly effective control method for those slaveowners with the inclination and relative lack of conscience to utilize it as such. You hurriedly put the finishing touches on your work, eager to be done, and then reach for your ${V.PC.refreshment}. ${eventSlave.slaveName} flinches at your sudden movement, taking a few frightened steps back, nearly dropping the serving tray and leaving you grasping at thin air. It was a simple fear response; ${he} 没意识到你已经准备好享用你的犒赏，本能地以为你伸手是要打 ${him}. Tears well up in ${his} eyes as ${he} apologizes profusely.`);
+		t.push(`${V.PC.refreshment} 被带到了你面前。这一次`, contextualIntro(V.PC, eventSlave, true), `已被派去将其送达。${He} loves you, but fears you simultaneously. Such relationships were not uncommon before the advent of modern slavery, but they are especially prevalent in its wake, as fear has proven a highly effective control method for those slaveowners with the inclination and relative lack of conscience to utilize it as such. You hurriedly put the finishing touches on your work, eager to be done, and then reach for your ${V.PC.refreshment}. ${eventSlave.slaveName} flinches at your sudden movement, taking a few frightened steps back, nearly dropping the serving tray and leaving you grasping at thin air. It was a simple fear response; ${he} 没意识到你已经准备好享用你的犒赏，本能地以为你伸手是要打 ${him}. Tears well up in ${his} eyes as ${he} apologizes profusely.`);
 
 		App.Events.addParagraph(node, t);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Comfort ${him}`, comfort),
-			new App.Events.Result(`Gently reassure ${him}`, reassure),
-			new App.Events.Result(`Vindicate ${his} fears`, vindicate),
+			new App.Events.Result(`安慰${him}`, comfort),
+			new App.Events.Result(`温柔地安抚${him}`, reassure),
+			new App.Events.Result(`印证${his}的恐惧`, vindicate),
 		]);
 
 		function comfort() {

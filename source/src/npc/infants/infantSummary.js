@@ -215,7 +215,7 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 		if (V.seeImages !== 1 || V.seeSummaryImages !== 1 || V.imageChoice === 1) {
 			r += `&nbsp;&nbsp;&nbsp;&nbsp;`;
 		}
-		r += `<span class="gray">${child.origin}</span> `;
+		r += `<span class="gray">${originCn(child.origin)}</span> `;
 
 		return r;
 	}
@@ -950,22 +950,22 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 				}
 				break;
 			case "Ancient Chinese Revivalist":
-				r += `Chi Rev`;
+				r += `中国革命`;
 				break;
 			case "Ancient Egyptian Revivalist":
-				r += `Egy Rev`;
+				r += `埃及革命`;
 				break;
 			case "Arabian Revivalist":
-				r += `Ara Rev`;
+				r += `阿拉伯革命`;
 				break;
 			case "Aztec Revivalist":
-				r += `Azt Rev`;
+				r += `阿兹特克革命`;
 				break;
 			case "Edo Revivalist":
-				r += `Edo Rev`;
+				r += `江户革命`;
 				break;
 			case "Roman Revivalist":
-				r += `Rom Rev`;
+				r += `罗马革命`;
 				break;
 			case "":
 			case "none":
@@ -988,16 +988,16 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 
 		switch (child.nationality) {
 			case "a Cook Islander":
-				r += `Cook Islander. `;
+				r += `库克群岛人。 `;
 				break;
 			case "a Liechtensteiner":
 				r += `Liechtensteiner. `;
 				break;
 			case "a New Zealander":
-				r += `New Zealander. `;
+				r += `新西兰人。 `;
 				break;
 			case "a Solomon Islander":
-				r += `Solomon Islander. `;
+				r += `所罗门群岛人。 `;
 				break;
 			case "Zimbabwean":
 				if (child.race === "white") {
@@ -1170,7 +1170,7 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 	}
 
 	function longFace() {
-		let r = `Likely to have `;
+		let r = `很可能有 `;
 
 		if (child.face < -95) {
 			r += `一个<span class="red">非常丑陋${V.summaryStats ? `[${child.face}]`: ''}</span>`;
@@ -1303,9 +1303,9 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 		let r = `<span class="green">`;
 
 		if (child.prestige > 2) {
-			r += `Extremely prestigious. `;
+			r += `极其声望卓著。 `;
 		} else if (child.prestige === 2) {
-			r += `Very prestigious. `;
+			r += `非常声望卓著。 `;
 		} else if (child.prestige === 1) {
 			r += `Prestigious. `;
 		}
@@ -1333,11 +1333,11 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 		let r = `<span class="green">`;
 
 		if (child.porn?.prestige > 2) {
-			r += `Porn star. `;
+			r += `色情明星。 `;
 		} else if (child.porn?.prestige === 2) {
-			r += `Porn slut. `;
+			r += `色情妓女。 `;
 		} else if (child.porn?.prestige === 1) {
-			r += `Porn amateur. `;
+			r += `色情新人。 `;
 		}
 		r += `</span> `;
 
@@ -1398,22 +1398,22 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 				r += `Odd. `;
 				break;
 			case "hates men":
-				r += `Hates men. `;
+				r += `憎恨男性。 `;
 				break;
 			case "hates women":
-				r += `Hates women. `;
+				r += `憎恨女性。 `;
 				break;
 			case "gluttonous":
-				r += `Stress eater. `;
+				r += `压力吸收者。 `;
 				break;
 			case "anorexic":
 				r += `Anorexic. `;
 				break;
 			case "devout":
-				r += `Devoutly religious. `;
+				r += `虔诚宗教信徒。 `;
 				break;
 			case "liberated":
-				r += `Mentally liberated. `;
+				r += `思想解放者。 `;
 				break;
 			default:
 				child.behavioralFlaw = "none";
@@ -1628,7 +1628,7 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 			}
 			r += " ";
 		} else if (child.daughters > 1) {
-			r += `multiple daughters `;
+			r += `多个女儿 `;
 		}
 
 		if (child.sisters === 1) {
@@ -1643,7 +1643,7 @@ App.Facilities.Nursery.InfantSummary = function(child) {
 			}
 			r += " ";
 		} else if (child.sisters > 1) {
-			r += `multiple sisters `;
+			r += `多个姐妹 `;
 		}
 
 		if (child.relationship > 0 && handled !== 1) {

@@ -49,7 +49,7 @@ App.Events.recFSTransformationFetishist = class recFSTransformationFetishist ext
 		} = getPronouns(slave);
 		const contractCost = 1000;
 		const cost = slaveCost(slave) - contractCost;
-		r.push(`你收到一条标记为紧急的消息，来自一位你过去雇过的外科医生。你正准备用友好而公事公办的问候开始通话，却看到他憔悴担忧的脸，于是把问候改成了同情和理解。他急促地向你倾诉自己的麻烦。`);
+		r.push(`你收到一条标有“紧急”字样的加密信息，来自一位你过去曾雇用过的外科医生。你正准备用友好而职业的语气开始通话，却在视频接通的瞬间看到了他那张憔悴、布满血丝、几乎扭曲的脸，你立刻将原本的问候改成了充满同情和理解的语气。他急促地倾诉着自己的麻烦，声音颤抖，仿佛随时会崩溃。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 		r.push(`看来他在给一名自由的${woman}做植入手术时搞砸了。${He}仍未苏醒，植入物倒是成功装好了，但${he}离死亡不远，而且会持续这种状态一段时间。他需要${him}立刻消失得无影无踪。凭你的人脉，你可以轻易操纵财务状况来奴役${him}，同时把${him}从医生的地盘弄走。这算是帮他一个忙，而且从医疗记录来看，只要你把${him}调养恢复健康，对你也是件好事。${He}可是个不折不扣的植入物女王。`);
@@ -61,8 +61,8 @@ App.Events.recFSTransformationFetishist = class recFSTransformationFetishist ext
 		const choices = [];
 
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金。`));
 		}

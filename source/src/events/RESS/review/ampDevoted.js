@@ -29,9 +29,9 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 		r.push(`看起来像被冷落的`);
 		if (eventSlave.belly >= 600000) {
 			if (eventSlave.bellyPreg > 0) {
-				r.push(`baby-filled womb`);
+				r.push(`充满婴儿的子宫`);
 			} else {
-				r.push(`overinflated sex toy`);
+				r.push(`过度膨胀的性玩具`);
 			}
 		} else if (eventSlave.belly >= 5000) {
 			if (eventSlave.bellyPreg >= 3000) {
@@ -41,9 +41,9 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 			} else {
 				r.push(`${eventSlave.inflationType}-filled`);
 			}
-			r.push(`sex toy`);
+			r.push(`性玩具`);
 		} else {
-			r.push(`little sex toy`);
+			r.push(`小巧的性玩具`);
 		}
 		r.push(`这就是${he}。你一直很忙，有一阵子没用${him}了，而自从${he}接受了${his}作为无助的活体性玩具的位置后，${he}除了躺在那里看着${his}${getWrittenTitle(eventSlave)}干活之外无事可做，已经变得相当兴奋。${he}反正也再也碰不到${himself}了。`);
 		if (eventSlave.chastityPenis === 1) {
@@ -74,9 +74,9 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 		if (eventSlave.belly >= 10000) {
 			r.push(`${His}`);
 			if (eventSlave.bellyPreg >= 8000) {
-				r.push(`advanced pregnancy`);
+				r.push(`妊娠晚期`);
 			} else {
-				r.push(`greatly distended belly`);
+				r.push(`极度膨胀的腹部`);
 			}
 			r.push(`让${him}呈现出滑稽的圆润外观。`);
 		}
@@ -90,7 +90,7 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 			choices.push(new App.Events.Result(`将${him}带到你的工作中`, work, virginityCheck()));
 		}
 		if ((V.PC.dick !== 0) && (canDoAnal(eventSlave) || canDoVaginal(eventSlave)) && V.PC.belly < 100) {
-			choices.push(new App.Events.Result(`Carry ${him} outside`, outside, virginityCheck()));
+			choices.push(new App.Events.Result(`把${him}抱到外面`, outside, virginityCheck()));
 		}
 		choices.push(new App.Events.Result(`看看${his}的兴奋程度能上升到多高`, high));
 		App.Events.addResponses(node, choices);
@@ -151,7 +151,7 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 				} else if (canHear(eventSlave)) {
 					r.push(`在 ${eventSlave.slaveName} 沉浸于声响中时讲解所见景色`);
 					if (canSmell(eventSlave)) {
-						r.push(`and smells`);
+						r.push(`并且有异味`);
 					}
 					r.push(`${he}现在需要协助才能体验`);
 				} else {
@@ -176,7 +176,7 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 				} else if (canHear(eventSlave)) {
 					r.push(`在 ${eventSlave.slaveName} 沉浸于声响中时讲解所见景色`);
 					if (canSmell(eventSlave)) {
-						r.push(`and smells`);
+						r.push(`并且有异味`);
 					}
 					r.push(`${he}现在需要协助才能体验。`);
 				} else {
@@ -201,7 +201,7 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 				} else if (canHear(eventSlave)) {
 					r.push(`在 ${eventSlave.slaveName} 沉浸于声响中时讲解所见景色`);
 					if (canSmell(eventSlave)) {
-						r.push(`and smells`);
+						r.push(`并且有异味`);
 					}
 					r.push(`${he}现在需要协助才能体验。`);
 				} else {
@@ -226,7 +226,7 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 			if (eventSlave.vagina === -1) {
 				r.push(`groin,`);
 			} else {
-				r.push(`moist lips,`);
+				r.push(`湿润的嘴唇，`);
 			}
 			if (eventSlave.belly >= 10000) {
 				r.push(`在${his}的边缘`);
@@ -241,7 +241,7 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 			}
 			r.push(`肚子，或沿着${his}的手术疤痕。`);
 			if (canDoVaginal(eventSlave) && eventSlave.vagina > 0) {
-				r.push(`After so much of this that ${he}'s 显然只要再稍加触碰就会高潮，你轻轻按摩 ${his} 用一根手指拨弄阴唇，并 ${he} 痉挛般地高潮了，腹部肌肉颤抖着。 ${His} pussy relaxes and opens naturally; taking the cue, you pick ${him} up and lower ${him}, ${inch} by moaning ${inch}, onto`);
+				r.push(`在如此多的刺激之后，${he}显然只要再稍加触碰就会高潮，你轻轻按摩${his}的阴唇，并用一根手指拨弄，${he}痉挛般地高潮了，腹部肌肉颤抖着。${His}的阴部放松并自然张开；你抓住这个信号，将${him}抱起，将${him}放低，${inch}通过呻吟${inch}，放到了`);
 				if (V.PC.dick === 0) {
 					r.push(`你在与 ${his} 玩耍时戴上的假阳具。`);
 				} else {
@@ -250,7 +250,7 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 				r.push(VCheck.Vaginal(eventSlave, 1));
 				r.push(`在用你的手臂将${his}无助的躯干上下泵动后，你用${his}无助的身体进行了一场模仿自慰的表演，`);
 			} else if (canDoAnal(eventSlave) && eventSlave.anus > 0) {
-				r.push(`After so much of this that ${he}'s 显然只要再稍加触碰就会高潮，你轻轻按摩 ${his} anus with a single finger and ${he} 痉挛般地高潮了，腹部肌肉颤抖着。 ${His} sphincter relaxes and opens naturally; taking the cue, you pick ${him} up and lower ${his} rectum, ${inch} by sobbing ${inch}, onto`);
+				r.push(`在如此多的刺激之后，${he}显然只要再稍加触碰就会高潮，你轻轻按摩${his}的肛门，用一根手指拨弄，${he}痉挛般地高潮了，腹部肌肉颤抖着。${His}的括约肌放松并自然张开；你抓住这个信号，将${him}抱起，将${his}的直肠放低，${inch}通过哭泣${inch}，放到了`);
 				if (V.PC.dick === 0) {
 					r.push(`你在与 ${his} 玩耍时戴上的假阳具。`);
 				} else {
@@ -261,15 +261,15 @@ App.Events.RESSAmpDevoted = class RESSAmpDevoted extends App.Events.BaseEvent {
 			} else {
 				r.push(`在经历了这么多之后，${he}显然已经准备好在最轻微的进一步触碰下达到高潮，你抓住了${his}`);
 				if (eventSlave.boobs > 8000) {
-					r.push(`massive tits`);
+					r.push(`巨大的乳房`);
 				} else if ((eventSlave.boobsImplant/eventSlave.boobs) >= .60) {
-					r.push(`fake tits`);
+					r.push(`假乳房`);
 				} else if (eventSlave.boobs > 2000) {
-					r.push(`huge boobs`);
+					r.push(`大乳房`);
 				} else if (eventSlave.boobs > 400) {
 					r.push(`boobs`);
 				} else {
-					r.push(`petite chest`);
+					r.push(`娇小的胸部`);
 				}
 				r.push(`而${he}痉挛般地高潮了，液体浸湿了${himself}和你的桌子。等你揉捏${him}揉到厌倦，`);
 			}

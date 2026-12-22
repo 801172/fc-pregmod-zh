@@ -22,10 +22,10 @@ App.Medicine.Modification.eyeSelector = function(entity, cheat = false) {
 
 	let cosmetics = [];
 	if (hasAnyEyes(entity)) {
-		cosmetics.push("contact lenses");
+		cosmetics.push("隐形眼镜");
 	}
 	if (!hasBothEyes(entity)) {
-		cosmetics.push("glass eyes");
+		cosmetics.push("玻璃眼睛");
 	}
 
 	let removeDiv = document.createElement("div");
@@ -115,7 +115,7 @@ App.Medicine.Modification.eyeSelector = function(entity, cheat = false) {
 			let r = player ? "" : ` ${him}`;
 			if (both) {
 				if (leftGlass && rightGlass) {
-					r += ` ${selectedIris} glass eyes`;
+					r += ` ${selectedIris}玻璃眼睛`;
 				} else if (leftGlass || rightGlass) {
 					r += ` 一只玻璃眼球和一片${selectedIris}镜片`;
 				} else {
@@ -124,7 +124,7 @@ App.Medicine.Modification.eyeSelector = function(entity, cheat = false) {
 			} else {
 				r += " a";
 				if ((selectedSide === "left" && leftGlass) || (selectedSide === "right" && rightGlass)) {
-					r += ` ${selectedIris} glass eye`;
+					r += ` ${selectedIris} 玻璃眼`;
 				} else {
 					r += ` ${selectedIris} lens`;
 				}
@@ -200,17 +200,17 @@ App.Medicine.Modification.eyeSelector = function(entity, cheat = false) {
 				entity.eye.left.pupil !== "circular" ||
 				entity.eye.left.sclera !== "white")) {
 			linkCount++;
-			links.push(removeLink("Remove left lens", () => resetEyeColor(entity, "left")));
+			links.push(removeLink("移除左镜片", () => resetEyeColor(entity, "left")));
 		}
 		if (hasRightEye(entity) && getRightEyeType(entity) !== 2 &&
 			(getRightEyeColor(entity) !== getGeneticEyeColor(entity, "right") ||
 				entity.eye.right.pupil !== "circular" ||
 				entity.eye.right.sclera !== "white")) {
 			linkCount++;
-			links.push(removeLink("Remove right lens", () => resetEyeColor(entity, "right")));
+			links.push(removeLink("移除右镜片", () => resetEyeColor(entity, "right")));
 		}
 		if (linkCount === 2) {
-			links.push(removeLink("Remove both lenses", () => resetEyeColor(entity, "both")));
+			links.push(removeLink("移除双镜片", () => resetEyeColor(entity, "both")));
 		}
 
 		// remove glass eyes
@@ -283,7 +283,7 @@ App.Medicine.Salon.pattern = function(actor, cheat = false) {
 				)
 			);
 			div.append(" or ");
-			App.UI.DOM.appendNewElement("span", div, "choose a new one: ", "note");
+			App.UI.DOM.appendNewElement("span", div, "选择一个新的： ", "note");
 		} else {
 			App.UI.DOM.appendNewElement("span", div, `在为${his}图案染色之前，请先选择染料颜色：`, "note");
 		}
@@ -300,7 +300,7 @@ App.Medicine.Salon.pattern = function(actor, cheat = false) {
 			p.classList.add("choices");
 			p.append(
 				App.UI.DOM.link(
-					`Color ${his} pattern`,
+					`颜色 ${his} 图案`,
 					() => {
 						// @ts-ignore
 						actor.patternColor = (patternColor);

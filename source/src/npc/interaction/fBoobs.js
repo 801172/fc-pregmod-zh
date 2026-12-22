@@ -70,7 +70,7 @@ App.Interact.fBoobs = function(slave) {
 
 	if (V.PC.belly >= 5000) {
 		if (V.PC.dick !== 0) {
-			r.push(`You lay ${him} down on the couch on ${his} back, lather oil onto ${his} breasts and gingerly straddle ${his} face; your stiff prick between ${his} 乳房和腹部下方，以及你饥渴的阴户上 ${his} 嘴。`);
+			r.push(`你放置 ${him} 在沙发上 ${his} 返回，将润滑油涂抹在 ${his} 乳房上，小心翼翼地跨坐 ${his} face; your stiff prick between ${his} 乳房和腹部下方，以及你饥渴的阴户上 ${his} 嘴。`);
 			if (slave.boobs >= 20000) {
 				r.push(`${His}的胸部巨大无比，你几乎难以维持这个姿势。它们完全吞没了你的阴茎，甚至威胁要将你怀孕的腹部也吞进去。在${his}舔舐和包裹着你私处的肉质牢笼之间，你很快便弄湿了${his}的脸，并将你的种子深深种入${his}的胸沟中。`);
 			} else if (slave.boobs >= 10000) {
@@ -108,7 +108,7 @@ App.Interact.fBoobs = function(slave) {
 		}
 	} else if (isAmputee(slave)) {
 		if (V.PC.dick !== 0) {
-			r.push(`${His} limbless`);
+			r.push(`${His} 无肢的`);
 			if (V.seeRace === 1) {
 				r.push(slave.race);
 			}
@@ -207,7 +207,7 @@ App.Interact.fBoobs = function(slave) {
 		}
 		r.push(`mouth and`);
 		if (canAchieveErection(slave)) {
-			r.push(`jacks ${himself} off`);
+			r.push(`杰克 ${himself} off`);
 		} else {
 			r.push(`揉弄着${his}可悲地软垂的阴茎`);
 		}
@@ -226,7 +226,7 @@ App.Interact.fBoobs = function(slave) {
 	} else if (slave.devotion < -20) {
 		r.push(`${He}试图拒绝你，于是你把${him}扔到书桌旁的沙发上，然后`);
 		if (V.PC.dick !== 0) {
-			r.push(`在 ${his} ${slave.skin} 的乳房之间挤润滑剂。你跨坐在 ${his} 的躯干上，将 ${his} 的乳房捏在一起，然后插入 ${his} 的胸沟${(V.PC.vagina !== -1) ? `, grinding your hips down against ${him} to stimulate your pussy` : ``}. Your cum splashes ${his} crying face.`);
+			r.push(`在 ${his} ${slave.skin} 的乳房之间挤润滑剂。你跨坐在 ${his} 的躯干上，将 ${his} 的乳房捏在一起，然后插入 ${his} 的胸沟${(V.PC.vagina !== -1) ? `, grinding your hips down against ${him} to stimulate your pussy` : ``}. Your cum splashes ${his} 哭脸。`);
 		} else if (V.PC.boobs >= 300) {
 			r.push(`将润滑剂喷洒在 ${his} ${slave.skin} 的乳房上。然后，你躺到 ${him} 上，让自己的乳房与 ${hers} 的乳房相贴，开始上下滑动，美妙地刺激着自己的乳头。${He} 试图转过 ${his} 的头，但你伸手上去，强迫 ${his} 不情愿的嘴巴接受你坚持的舌头。`);
 		} else {
@@ -235,7 +235,7 @@ App.Interact.fBoobs = function(slave) {
 	} else if (slave.devotion <= 20 && slave.lactation > 0) {
 		r.push(`${He}躺在沙发上，紧挨着你的`);
 		if (V.PC.dick !== 0) {
-			r.push(`desk and rubs lube over ${his} ${slave.skin} chest so you can fuck ${his} tits. You straddle ${his} torso, hold ${his} boobs together, and fuck ${his} cleavage. As you do, the pressure of your grip causes a thin rivulet of milk to run from each of ${his} nipples. Your cum covers ${his} reluctant face; between your semen${(V.PC.vagina !== -1) ? `, the pussyjuice you left on ${his} chest,` : ``}and ${his} milk ${he}'s quite a mess.`);
+			r.push(`书桌并涂抹润滑剂在 ${his} ${slave.skin} 胸部以便你进行性交 ${his} 乳房。你跨坐 ${his}躯干，抓住${his}胸部，然后进行性交${his}乳沟。当你这样做时，你紧握的力道导致从每个${his}乳头都流出了细细的一道乳汁。你的精液覆盖了${his} reluctant face; between your semen${(V.PC.vagina !== -1) ? `, the pussyjuice you left on ${his} chest,` : ``}and ${his}乳汁${he}这真是个大 mess。`);
 		} else if (V.PC.boobs >= 300) {
 			r.push(`在桌子上揉搓着润滑剂涂抹在${his} ${slave.skin}的乳房上。然后，你躺到${him}身上，你的乳房与${hers}的相贴，开始上下滑动，美妙地刺激着你的乳头。${He}无法忽视${his}乳头所接收到的滑腻刺激，你发现${his}的嘴巴非常愿意接受你坚持的舌头。${He}开始渗出乳汁，将${his}的奶油添加到你乳房之间的润滑剂中，等你结束时，那里已经变得相当混乱。`);
 		} else {
@@ -252,7 +252,7 @@ App.Interact.fBoobs = function(slave) {
 		} else if (V.PC.boobs >= 300) {
 			r.push(`在书桌前，你将润滑剂涂抹在${his} ${slave.skin}的乳房上。然后，你躺到${him}身上，你的乳房与${hers}相贴，开始上下滑动，美妙地刺激着你的乳头。${He}无法忽视${his}乳头所受到的滑腻刺激，你发现${his}的嘴巴非常愿意接受你坚持的舌头。`);
 		} else {
-			r.push(`desk, and you've straddled ${his} face before ${he} can do anything more. You begin to grope ${his} breasts and pinch ${his} nipples to hardness as ${he} eats you out, your ministrations producing moans that feel quite nice against your clit. You maul ${his} 双乳毫不留情，直至达到高潮，留下 ${him} to massage ${his} breasts gingerly as you get off ${him}.`);
+			r.push(`桌子，并且你骑在了${his} face before ${he}你什么都不能做了。你开始摸索${his}乳房和捏${his}乳头变得坚硬如${he}吃你的时候，你的服侍让声音在你的阴蒂上听起来非常舒服。你撕扯${his} 双乳毫不留情，直至达到高潮，留下 ${him}按摩${his}温柔地抚摸乳房，当你达到高潮时${him}.`);
 		}
 	} else if (slave.lactation > 0) {
 		r.push(`由于${he}在产奶，${he}从哺乳中获得了情感上的高潮，而${he}则坐在你的书桌边，让你可以一边工作一边用${him}作为饮料分配器。一旦${he}喝完，${he}就下来了`);
@@ -280,7 +280,7 @@ App.Interact.fBoobs = function(slave) {
 			} else {
 				r.push(`centimeter`);
 			}
-			r.push(`of ${his} ${slave.skin} breasts are nice and shiny. ${He} gives you a titjob with ${his} 你坐在办公桌前，乳沟被涂上了润滑液${(V.PC.vagina !== -1) ? `, doing ${his} best to run ${his} hard nipples between your pussylips whenever ${he} can` : ``}. Your cum covers ${his}`);
+			r.push(`of ${his} ${slave.skin}乳房很光滑亮丽。${He}用给你的乳房按摩${his} 你坐在办公桌前，乳沟被涂上了润滑液${(V.PC.vagina !== -1) ? `, doing ${his} best to run ${his} hard nipples between your pussylips whenever ${he} can` : ``}. Your cum covers ${his}`);
 			if (V.seeRace === 1) {
 				r.push(slave.race);
 			}
@@ -309,7 +309,7 @@ App.Interact.fBoobs = function(slave) {
 				r.push(`被你粗暴对待和利用，让${him}产生了<span class="flaw gain">对女性的憎恨。</span>`);
 				slave.behavioralFlaw = "hates women";
 			} else {
-				r.push(`被粗暴对待和利用使${him} <span class="flaw gain">对男人产生了仇恨。</span>`);
+				r.push(`被粗暴对待和利用使${him}<span class="flaw gain">对男人产生了仇恨。</span>`);
 				slave.behavioralFlaw = "hates men";
 			}
 		}

@@ -41,7 +41,7 @@ App.Events.RESSObedientGirlish = class RESSObedientGirlish extends App.Events.Ba
 		} else if (eventSlave.bellyFluid >= 1500) {
 			t.push(`${he}已经尽可能保持苗条匀称了，毕竟${eventSlave.inflationType}正撑大着${his}的腹部，`);
 		} else {
-			t.push("is nice and slim,");
+			t.push("身材苗条，");
 		}
 		t.push(`拥有修长的胸膛、纤细的臀部，以及几乎可以说没有的臀部。尽管自由城邦的奴隶主有无数种方法可以给他们的财产增添胸部和臀部，但你暂时还是克制住了，让${him}保持苗条。`);
 		if (canMove(eventSlave)) {
@@ -83,7 +83,7 @@ App.Events.RESSObedientGirlish = class RESSObedientGirlish extends App.Events.Ba
 		function dress() {
 			t = [];
 
-			t.push(`你让 ${eventSlave.slaveName} don a nice dress and take ${him} out${!canWalk(eventSlave) ? ` in a wheelchair` : ``}. ${He} 最开始有点怀疑，但当你沿着这座巨大建筑的懒人路线走到第一个阳台时，阳光洒在 ${his} 的脸上，微风拂过 ${his} 的耳朵，让 ${him} 相信这其中没有陷阱。${He} 慢吞吞地跟着你四处走动，一边欣赏风景一边放松下来。虽然你仍然用 ${his} ${getWrittenTitle(eventSlave)} 的方式说话，但你和 ${him} 聊起了围绕着这座摩天大楼的各种事情，还从一个摊贩那里买了 ${him} 一个新鲜的水果。这突如其来的关心和同情让 ${him} 非常惊讶。等到你带着 ${him} 走到另一个公园般的阳台，然后在长椅上和 ${him} 亲热的时候，`);
+			t.push(`你让 ${eventSlave.slaveName} 穿上一件漂亮的裙子，带 ${him} 出去${!canWalk(eventSlave) ? ` in a wheelchair` : ``}. ${He} 最开始有点怀疑，但当你沿着这座巨大建筑的懒人路线走到第一个阳台时，阳光洒在 ${his} 的脸上，微风拂过 ${his} 的耳朵，让 ${him} 相信这其中没有陷阱。${He} 慢吞吞地跟着你四处走动，一边欣赏风景一边放松下来。虽然你仍然用 ${his} ${getWrittenTitle(eventSlave)} 的方式说话，但你和 ${him} 聊起了围绕着这座摩天大楼的各种事情，还从一个摊贩那里买了 ${him} 一个新鲜的水果。这突如其来的关心和同情让 ${him} 非常惊讶。等到你带着 ${him} 走到另一个公园般的阳台，然后在长椅上和 ${him} 亲热的时候，`);
 			if (eventSlave.dick > 0 && eventSlave.chastityPenis === 1 && eventSlave.chastityAnus === 1) {
 				t.push(`${his}的贞操锁和肛交贞操带结合在一起，使${him}行动起来很笨拙。`);
 			} else if (eventSlave.dick > 0 && eventSlave.chastityPenis === 1) {
@@ -106,7 +106,7 @@ App.Events.RESSObedientGirlish = class RESSObedientGirlish extends App.Events.Ba
 			} else {
 				t.push(VCheck.Anal(eventSlave, 1));
 			}
-			t.push(`完全没有犹豫或恐惧， ${his} face when ${he} ${canSee(eventSlave) ? "sees" : "notices"} you're returning ${him} to your penthouse; <span class="mediumaquamarine">${his} trust in you has increased.</span>`);
+			t.push(`完全没有犹豫或恐惧，${his} 面对 ${he} ${canSee(eventSlave) ? "sees" : "notices"} 你返回 ${him} 你的公寓时的表情；<span class="mediumaquamarine">${his} 对你的信任增加了.</span>`);
 
 			eventSlave.trust += 4;
 			return t;

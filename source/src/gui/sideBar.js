@@ -21,7 +21,9 @@ App.Utils.scheduleSidebarRefresh = (function() {
 	return schedule;
 })();
 
+const NEXT_BUTTON_CN = { "Continue": "继续", "Back": "返回", "Apply": "应用", "Refresh": "刷新", "Cancel": "取消", "Decline": "拒绝", "Confirm changes": "确认更改", "Carry on": "继续" };
 App.Utils.userButton = function(nextButton = V.nextButton, nextLink = V.nextLink) {
+	const nextButtonLabel = NEXT_BUTTON_CN[nextButton] || nextButton;
 	const el = document.createElement("span");
 	el.id = "next-button-wrapper"; // We must always have a named element so we have something to refresh even if the button is hidden for a scene
 	const pass = passage();
@@ -30,7 +32,7 @@ App.Utils.userButton = function(nextButton = V.nextButton, nextLink = V.nextLink
 	if (pass !== "End Week") {
 		if (pass === "Main") {
 			link = App.UI.DOM.link(
-				"END WEEK",
+				"结束本周",
 				() => endWeek()
 			);
 			link.style.fontWeight = "bold";
@@ -41,7 +43,7 @@ App.Utils.userButton = function(nextButton = V.nextButton, nextLink = V.nextLink
 		} else {
 			if (nextButton !== " ") {
 				link = App.UI.DOM.passageLink(
-					nextButton,
+					nextButtonLabel,
 					nextLink
 				);
 				link.style.fontWeight = "bold";

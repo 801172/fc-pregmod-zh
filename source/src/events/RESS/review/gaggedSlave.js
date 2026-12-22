@@ -33,7 +33,7 @@ App.Events.RESSGaggedSlave = class RESSGaggedSlave extends App.Events.BaseEvent 
 			r.push(`口球让${his}的嘴被塞满，`);
 		} else if (eventSlave.mouthAccessory === "bit gag") {
 			r.push(`残酷的嚼子口枷锁住${his}的下巴，`);
-		} else if (eventSlave.mouthAccessory === "ring gag") {
+		} else if (eventSlave.mouthAccessory === "Ring gag") {
 			r.push(`残忍的环形口枷将${his}的嘴撑开，`);
 		} else if (eventSlave.mouthAccessory === "dildo gag") {
 			r.push(`充塞着${his}的嘴和喉咙的性爱娃娃`);
@@ -66,7 +66,7 @@ App.Events.RESSGaggedSlave = class RESSGaggedSlave extends App.Events.BaseEvent 
 		if (canSee(eventSlave)) {
 			r.push(App.Desc.eyesColor(eventSlave));
 		} else {
-			r.push(`sightless eyes`);
+			r.push(`失明的眼睛`);
 		}
 		r.push(`也许会与你的目光相遇。${his} 的嘴被堵住，${he} 几乎就是一副完美顺从奴隶的模样。`);
 
@@ -138,12 +138,12 @@ App.Events.RESSGaggedSlave = class RESSGaggedSlave extends App.Events.BaseEvent 
 				r.push(`阴囊总能变得更大，`);
 			} else if (eventSlave.mouthAccessory === "bit gag") {
 				r.push(`一点总是可以做得更粗，`);
-			} else if (eventSlave.mouthAccessory === "ring gag") {
+			} else if (eventSlave.mouthAccessory === "Ring gag") {
 				r.push(`环总是可以做得更宽，`);
 			} else if (eventSlave.mouthAccessory === "dildo gag") {
 				r.push(`假阴茎总是可以做得更大，`);
 			} else if (eventSlave.mouthAccessory === "massive dildo gag") {
-				r.push(` dildo 可以一直做得更宽更长，`);
+				r.push(`dildo 可以一直做得更宽更长，`);
 			}
 			r.push(`并且对敢于表现出任何不适的惩罚总是可以更加严厉和严格。在你与 ${him} 的会话结束时， ${eventSlave.slaveName}`);
 			if (eventSlave.fetish === "masochist") {

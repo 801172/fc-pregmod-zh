@@ -86,7 +86,7 @@ App.Events.REHGReplacement = class REHGReplacement extends App.Events.BaseEvent 
 		App.Events.addParagraph(node, r);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`${He}'s right`, yes));
+		choices.push(new App.Events.Result(`${He}的权利`, yes));
 		choices.push(new App.Events.Result(`假装没听见${him}`, ignore));
 		choices.push(new App.Events.Result(`让你的首席女孩按${he2}认为合适的方式处理此事`, tattle));
 		App.Events.addResponses(node, choices);
@@ -106,7 +106,7 @@ App.Events.REHGReplacement = class REHGReplacement extends App.Events.BaseEvent 
 			let r = [];
 			r.push(
 				`你假装没听见${him}的话，继续做自己的事。${He}很快反应过来，闭上了${his}嘴，僵硬地坐在沙发上，等着你开口。让${him}等了相当长一段时间后，你十指相抵成塔状，隔着指尖看向${him}。<span class="trust dec">${He}在你的目光下畏缩了一下，</span>却没有移开视线。你告诉${him}，作为${his}一般性告知，你更倾向于由自己来决定哪个奴隶做哪项工作，对奴隶本人就此事的意见不感兴趣。你接着指出，如果有哪个奴隶胆敢提出意见，${he}可能会让你觉得${he}认为${his}自己的判断优于你的。随后，你让${him}退下了。`,
-				Spoken(slave, `"Yes ${Master}, thank you, ${Master},"`),
+				Spoken(slave, `"好的，${Master}，谢谢你，${Master}，"`),
 				`${he} ${say}，随即逃跑。`
 			);
 			slave.trust -= 4;
@@ -156,7 +156,7 @@ App.Events.REHGReplacement = class REHGReplacement extends App.Events.BaseEvent 
 				r.push(`用舌头从${his}的阴蒂一直舔到${his}的高潮。`);
 				seX(slave, "vaginal", S.HeadGirl, "oral");
 			} else {
-				r.push(` industriously 吸吮 ${his} 的阴茎，直到 ${he2} 吞下了最后一滴精液。`);
+				r.push(` 勤奋地 吸吮 ${his} 的阴茎，直到 ${he2} 吞下了最后一滴精液。`);
 				seX(slave, "penetrative", S.HeadGirl, "oral");
 			}
 			r.push(

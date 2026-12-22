@@ -1,7 +1,7 @@
 App.UI.walkPastAll = function() {
 	const node = new DocumentFragment();
 
-	App.UI.DOM.appendNewElement("p", node, `仅供测试使用，此页面列出或可以生成所有“走过”场景。“Vagina”如果没有阴道，将使用肛门。`, "scene-intro");
+	App.UI.DOM.appendNewElement("p", node, `仅供测试使用，此页面列出或可以生成所有“走过”场景。“阴道”如果没有阴道，将使用肛门。`, "scene-intro");
 
 	const tabMap = new Map([
 		["Lips", "fLips"],
@@ -10,12 +10,12 @@ App.UI.walkPastAll = function() {
 		["Anus", "fAnus"],
 		["Vagina", "fVagina"],
 		["Dick", "fDick"],
-		["Suck Dick", "fSuckDick"],
+		["吸 dick", "fSuckDick"],
 		["Rival", "fRival"],
 		["Relation", "fRelation"],
 	]);
 
-	App.UI.DOM.appendNewElement("h2", node, `Choose target`);
+	App.UI.DOM.appendNewElement("h2", node, `选择目标`);
 
 	const tabBar = new App.UI.Tabs.TabBar("Walkpastlist");
 	for (const [title, category] of tabMap) {

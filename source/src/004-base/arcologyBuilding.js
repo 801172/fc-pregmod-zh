@@ -305,5 +305,5 @@ App.Arcology.Cell.BaseCell = class extends App.Entity.Serializable {
 		return new App.Arcology.Cell.BaseCell(this.owner)._init(this);
 	}
 
-	get className() { return "应用.生态建筑.单元.基础单元"; }
+	get className() { return "App.Arcology.Cell.BaseCell"; }
 };

@@ -33,7 +33,7 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 		let r = [];
 		r.push(`当又一个漫长的一周接近尾声时，`);
 		r.push(App.UI.DOM.combineNodes(contextualIntro(V.PC, eventSlave, true), ","));
-		r.push(`happens to`);
+		r.push(`碰巧`);
 		if (eventSlave.belly >= 10000) {
 			r.push("waddle");
 		} else {
@@ -93,7 +93,7 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 			r = [];
 			r.push(`当你穿过办公室走到${eventSlave.slaveName}面前时，${he}习惯性地将${himself}呈上供你性使用。然而，你让${him}措手不及，把${him}拉进怀里，指尖`);
 			if (eventSlave.hStyle.includes("bald") || eventSlave.bald === 1) {
-				r.push(`across ${his} scalp,`);
+				r.push(`在 ${his} 的头皮上`);
 			} else {
 				r.push(`穿过${his}的${eventSlave.hColor}头发，`);
 			}
@@ -104,37 +104,37 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 				r.push(`${He} 尽管 ${his} 双眼失明，似乎仍能感觉到你目光的炽烈，少女般地脸红了，仿佛忘了你比 ${his} 年长多少岁。`);
 			}
 			r.push(`无需言语，你只用一根勾动的手指抬起${his}的下巴，以一个坚定的吻从${his}唇间夺走${his}的呼吸。待${he}恢复${his}神智后，${he}近乎兽性地依恋着你。片刻之后，${he}挪动身体，屈${his}双膝跪下，显然是在回应你突如其来的亲密时，默认回${his}性奴的角色。`);
-			r.push(`Instead, you`);
+			r.push(`相反，你`);
 			if (eventSlave.belly >= 300000) {
 				r.push(`扶${him}到${his}脚边并引导${him}上床，协助`);
 				if (eventSlave.physicalAge <= 3) {
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`充满生机，简直要撑破`);
 					} else {
-						r.push(`nearly circular`);
+						r.push(`近似圆形的`);
 					}
 					r.push(`little ${girl}`);
 				} else if (eventSlave.physicalAge < 13) {
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`可怜地装得过满，快要爆开`);
 					} else {
-						r.push(`tremendously swollen`);
+						r.push(`极度肿胀的`);
 					}
 					r.push(girl);
 				} else if (eventSlave.physicalAge < 18) {
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`child-filled`);
 					} else {
-						r.push(`tremendously swollen`);
+						r.push(`极度肿胀的`);
 					}
 					r.push(`teen`);
 				} else {
 					if (eventSlave.bellyPreg >= 3000) {
 						r.push(`child-laden`);
 					} else {
-						r.push(`tremendously swollen`);
+						r.push(`极度肿胀的`);
 					}
-					r.push(`young lady`);
+					r.push(`年轻女士`);
 				}
 				r.push(`在轻轻骑上${him}之前到床单上。`);
 			} else { // check canLift() here!
@@ -149,7 +149,7 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 				} else if (eventSlave.physicalAge < 18) {
 					r.push(`teen`);
 				} else {
-					r.push(`young lady`);
+					r.push(`年轻女士`);
 				}
 				r.push(`在床单上俯下身，然后轻柔地将自己置于${him}上方。`);
 			}
@@ -171,7 +171,7 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 			if (canSee(eventSlave)) {
 				r.push(`looks`);
 			} else {
-				r.push(`gazes sightlessly`);
+				r.push(`茫然地注视`);
 			}
 			r.push(`以<span class="devotion inc">爱慕</span>和新的<span class="trust inc">信任</span>仰望着你，${his}如今已${getWrittenTitle(eventSlave)}岁。`);
 			eventSlave.devotion += 4;
@@ -191,21 +191,21 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 			if (eventSlave.belly >= 300000) {
 				r.push(`${his} ${belly} belly`);
 			} else {
-				r.push(`your desk`);
+				r.push(`你的书桌`);
 			}
 			r.push(`并开始打 ${his} 的屁股`);
 			if (eventSlave.butt > 12) {
-				r.push(`absurd ass,`);
+				r.push(`荒谬的屁股，`);
 			} else if (eventSlave.butt > 6) {
-				r.push(`massive behind,`);
+				r.push(`巨大的臀部，`);
 			} else if (eventSlave.butt > 3) {
-				r.push(`bountiful bottom,`);
+				r.push(`丰满的臀部，`);
 			} else {
-				r.push(`cute ass,`);
+				r.push(`可爱的屁股，`);
 			}
 			r.push(`${he} 看起来几乎已经准备好接受你所熟知的任何标准惩罚。当你的嘴唇轻轻擦过`);
 			if (eventSlave.earShape !== "none" && eventSlave.earT !== "none") {
-				r.push(`one of ${his} ears,`);
+				r.push(`其中一个${his}的耳朵，`);
 			} else {
 				r.push(`${his}的耳朵原先所在的位置，`);
 			}
@@ -216,7 +216,7 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 				} else if (!hasAnyArms(eventSlave)) {
 					r.push(`无从掩饰。`);
 				} else {
-					r.push(`into ${his} hands.`);
+					r.push(`进入${his}的手中。`);
 				}
 			} else {
 				r.push(`抵着你书桌坚硬的表面。`);
@@ -226,13 +226,13 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 			r = [];
 			r.push(`等到你屈尊`);
 			if (V.PC.dick === 0) {
-				r.push(`don a strap-on and`);
+				r.push(`戴上 strapon 并`);
 			}
 			r.push(`骑上${his}的屁股，${he}在得知${his}的身体被如此残忍的一个老${Master}占有时，显得呆滞木然。即便你每一次凶狠的抽送都伴着一记重重的巴掌，以及针对你们二人年龄差距的尖刻讥讽，${he}也只是畏缩着`);
 			if (canDoVaginal(eventSlave)) {
 				r.push(`force`);
 			} else {
-				r.push(`anal pain`);
+				r.push(`肛门疼痛`);
 			}
 			r.push(`你们的交合。从`);
 			if (!canSee(eventSlave)) {
@@ -257,9 +257,9 @@ App.Events.RESSAgeDifferenceOldPC = class RESSAgeDifferenceOldPC extends App.Eve
 			r = [];
 			r.push(`${eventSlave.slaveName}赤裸着、衣衫凌乱地回到顶层公寓，浑身裹着一层厚厚正在干涸的精液。然而，尽管${his}外表如此，${he}却几乎喜笑颜开。看来，被经验丰富的老男人们好好干一顿正合${him}心意，而且从${his}的状态来看`);
 			if (eventSlave.mpreg === 1) {
-				r.push(`cum-drenched asshole`);
+				r.push(`精液浸透的肛门`);
 			} else {
-				r.push(`messy pussy`);
+				r.push(`肮脏的阴道`);
 			}
 			r.push(`${his} 年长的伴侣尤其喜欢用他们仍然强健的精液灌满 ${him}。`);
 			eventSlave.devotion += 4;

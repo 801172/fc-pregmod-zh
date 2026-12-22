@@ -95,7 +95,7 @@ App.Events.PSnatchAndGrabResult = class PSnatchAndGrabResult extends App.Events.
 
 		r.push(`半夜时分，有人礼貌地敲响了你顶层公寓的门。${V.assistant.name}提醒了你，他观察到`);
 		if (V.assistant.personality === 1) {
-			r.push(`with some irritation`);
+			r.push(`带着一些烦躁`);
 		}
 		r.push(`敲门的雇佣兵已经离开，在门外留下了一只大箱子，并已让安保系统确认箱内没有危险物品。`);
 

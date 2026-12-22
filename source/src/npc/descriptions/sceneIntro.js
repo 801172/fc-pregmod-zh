@@ -50,13 +50,13 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 			r.push(`你俯身到${V.dairyName}处，查看${his}起伏的身体。`);
 		} else if (slave.assignment === Job.AGENT) {
 			const arc = V.arcologies.find(a => a.leaderID === slave.ID);
-			r.push(`你打电话给${arc ? arc.name : `${his} current location`}, and ${he} instantly appears on camera.`);
+			r.push(`你打电话给${arc ? arc.name : `${his} current location`}, 并 ${he} 立刻出现在镜头前。`);
 		} else {
 			r.push(`${He} 来到你面前接受检查`);
 			switch (slave.assignment) {
 				case Job.WHORE:
 				case Job.BROTHEL:
-					r.push(`between customers.`);
+					r.push(`在顾客之间。`);
 					break;
 				case Job.PUBLIC:
 					r.push(`从${he}公开提供${himself}的地方。`);
@@ -72,7 +72,7 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 					break;
 				case Job.MILKED:
 				case Job.DAIRY:
-					r.push(`between milkings.`);
+					r.push(`在挤奶之间。`);
 					break;
 				case Job.FARMYARD:
 					r.push(`从${he}照料庄稼和牲畜的地方。`);
@@ -94,7 +94,7 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 					r.push(`从${he}向你献上${himself}的位置。`);
 					break;
 				case Job.MASTERSUITE:
-					r.push(`from ${V.masterSuiteName}.`);
+					r.push(`从 ${V.masterSuiteName}.`);
 					break;
 				case Job.SUBORDINATE:
 					if (slave.subTarget === -1) {
@@ -112,7 +112,7 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 					break;
 				case Job.SCHOOL:
 				case Job.CLASSES:
-					r.push(`between classes.`);
+					r.push(`在阶级之间。`);
 					break;
 				case Job.CONFINEMENT:
 					r.push(`刚从${his}的禁闭中出来。`);
@@ -121,7 +121,7 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 					r.push(`直接从 ${fcs.cellblock.name} 的 ${his} 牢房里出来。`);
 					break;
 				case Job.BODYGUARD:
-					r.push(`armed and alert.`);
+					r.push(`武装且警觉。`);
 					break;
 				case Job.RECRUITER:
 					if (V.recruiterTarget !== "other arcologies") {
@@ -153,16 +153,16 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 		if (slave.assignment === Job.GLORYHOLE) {
 			r.push(`${His} 刑期还有`);
 			if (slave.sentence > 1) {
-				r.push(`${slave.sentence} weeks.`);
+				r.push(`${slave.sentence}周。`);
 			} else {
-				r.push(`week.`);
+				r.push(`周。`);
 			}
 		} else {
 			r.push(`${His} 的工作任务还将持续`);
 			if (slave.sentence > 1) {
-				r.push(`${slave.sentence} weeks.`);
+				r.push(`${slave.sentence}周。`);
 			} else {
-				r.push(`week.`);
+				r.push(`周。`);
 			}
 		}
 
@@ -177,27 +177,27 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 		const r = [];
 
 		if (slave.rules.speech === "restrictive") {
-			r.push(`${He} 除非被问话否则不允许说话，但被允许时, ${he} speaks in a`);
+			r.push(`${He} 除非被问话否则不允许说话，但被允许时, ${he} 用`);
 		} else {
-			r.push(`${He} 被允许提问，以及何时 ${he} speaks, ${he} does so in a`);
+			r.push(`${He} 被允许提问，以及何时 ${he} 说道， ${he} 用一种`);
 		}
 		if (slave.voice === 1) {
 			if (slave.voiceImplant < 0) {
-				r.push(`ridiculously deep, gravelly voice.`);
+				r.push(`荒谬地低沉、沙哑的声音。`);
 			} else {
-				r.push(`deep, unfeminine voice.`);
+				r.push(`低沉、不女性化的声音。`);
 			}
 		} else if (slave.voice === 2) {
 			if (slave.voiceImplant !== 0) {
-				r.push(`slightly artificial feminine voice.`);
+				r.push(`略微人工的女性化声音。`);
 			} else {
-				r.push(`pretty, feminine voice.`);
+				r.push(`漂亮、女性化的声音。`);
 			}
 		} else if (slave.voice === 3) {
 			if (slave.voiceImplant > 0) {
-				r.push(`ridiculously high, bubblegum voice.`);
+				r.push(`荒谬地高亢、泡泡糖般的声音。`);
 			} else {
-				r.push(`high, girly voice.`);
+				r.push(`高亢、女孩般的声音。`);
 			}
 		}
 
@@ -218,73 +218,73 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 
 		if (slave.relationship === -3) {
 			if (slave.fetish === Fetish.MINDBROKEN) {
-				r.push(`${He} is <span class="relationship">married to you,</span> not that it matters to ${his} broken mind; to ${him}, ${he} is a slave, nothing more.`);
+				r.push(`${He} 是<span class="relationship">和你结婚了</span>，尽管这对你来说并不重要${his} 精神错乱的方式；对 ${him}, ${he} 是个奴隶，仅此而已。`);
 			} else if (slave.devotion + slave.trust >= 175) {
-				r.push(`${He} is <span class="relationship">happily married to you,</span> though of course ${he} is still your slave; 尽管是充满爱意且忠诚的。`);
+				r.push(`${He} 是<span class="relationship">和你幸福地结婚了</span>，尽管当然${he} 仍然是你的奴隶；尽管是充满爱意且忠诚的。`);
 			} else if (slave.devotion < -20 && slave.trust > 20) {
-				r.push(`${He} is <span class="relationship">reluctantly married to you,</span> though of course ${he} is still your slave.`);
+				r.push(`${He} <span class="relationship">不情愿地嫁给了你，</span>不过当然${he}仍然是你的奴隶。`);
 			} else if (slave.devotion < -20) {
-				r.push(`${He} is <span class="relationship">forcibly married to you,</span> though of course ${he} is still your slave.`);
+				r.push(`${He} <span class="relationship">被迫嫁给了你，</span>不过当然${he}仍然是你的奴隶。`);
 			} else {
-				r.push(`${He} is <span class="relationship">married to you,</span> though of course ${he} is still your slave.`);
+				r.push(`${He} <span class="relationship">嫁给了你，</span>不过当然${he}仍然是你的奴隶。`);
 			}
 		} else if (slave.relationship === -1) {
-			r.push(`${He} is an <span class="relationship">emotional slut,</span> 乐于保持正式单身，并可自由地平等对待每个人。`);
+			r.push(`${He}是一个 <span class="relationship">情感上的荡妇，</span> 乐于保持正式单身，并可自由地平等对待每个人。`);
 		} else if (slave.relationship === -2) {
-			r.push(`${He} is <span class="relationship">emotionally bound to you;</span> ${his} 对你的感情堪比健康、充满爱意的恋爱关系中的感情。`);
+			r.push(`${He} 与<span class="relationship">你有情感联系</span>；${his} 对你的感情堪比健康、充满爱意的恋爱关系中的感情。`);
 		} else if (slave.relationship !== 0 && relTarget) {
-			r.push(`${He} is`);
+			r.push(`${He}是`);
 			// TODO: update this with the new relationship rules
 			if (slave.relationship <= 1) {
-				r.push(slaveRelationshipSpan(`friends with `, slaveReference(relTarget), `;`), `the rules`);
+				r.push(slaveRelationshipSpan(slaveReference(relTarget), ` 的朋友；`), `规则`);
 				if (slave.rules.relationship !== "restrictive") {
-					r.push(`encourage`);
+					r.push(`鼓励`);
 				} else {
-					r.push(`discourage`);
+					r.push(`不鼓励`);
 				}
-				r.push(`their relationship.`);
+				r.push(`他们的关系。`);
 			} else if (slave.relationship <= 2) {
-				r.push(slaveRelationshipSpan(`best friends with `, slaveReference(relTarget), `;`), `the rules`);
+				r.push(slaveRelationshipSpan(slaveReference(relTarget), ` 最好的朋友；`), `规则`);
 				if (slave.rules.relationship !== "restrictive") {
-					r.push(`encourage`);
+					r.push(`鼓励`);
 				} else {
-					r.push(`discourage`);
+					r.push(`不鼓励`);
 				}
-				r.push(`their close relationship.`);
+				r.push(`他们亲密的关系。`);
 			} else if (slave.relationship <= 3) {
-				r.push(slaveRelationshipSpan(slaveReference(relTarget), `'s friend with benefits;`), `the rules`);
+				r.push(slaveRelationshipSpan(slaveReference(relTarget), ` 的带性关系好友；`), `规则`);
 				if (slave.rules.relationship === "permissive") {
-					r.push(`encourage`);
+					r.push(`鼓励`);
 				} else {
-					r.push(`discourage`);
+					r.push(`不鼓励`);
 				}
-				r.push(`their sexual relationship.`);
+				r.push(`他们的性关系。`);
 			} else if (slave.relationship <= 4) {
-				r.push(slaveRelationshipSpan(slaveReference(relTarget), `'s lover;`), `the rules`);
+				r.push(slaveRelationshipSpan(slaveReference(relTarget), ` 的情人；`), `规则`);
 				if (slave.rules.relationship === "permissive") {
-					r.push(`encourage`);
+					r.push(`鼓励`);
 				} else {
-					r.push(`discourage`);
+					r.push(`不鼓励`);
 				}
-				r.push(`their passionate relationship.`);
+				r.push(`他们的激情关系。`);
 			} else if (slave.relationship > 4) {
-				r.push(slaveRelationshipSpan(slaveReference(relTarget), `'s slave ${wife};`), `the rules`);
+				r.push(slaveRelationshipSpan(slaveReference(relTarget), ` 的${wife}；`), `规则`);
 				if (slave.rules.relationship === "permissive") {
-					r.push(`encourage`);
+					r.push(`鼓励`);
 				} else {
-					r.push(`discourage`);
+					r.push(`不鼓励`);
 				}
-				r.push(`marital bliss.`);
+				r.push(`婚姻的幸福。`);
 			}
 		} else if (slave.fuckdoll === 0) {
 			if (slave.rules.relationship === "restrictive") {
-				r.push(`The rules forbid ${him} 自由地与其他奴隶交往。`);
+				r.push(` 规则禁止 ${him} 自由地与其他奴隶交往。`);
 			} else if (slave.career === "a Futanari Sister") {
-				r.push(`The rules encourage ${him} 与其他奴隶建立友谊，但 ${he} seems disinclined to do so. ${He}'s 既对他们友好，又在允许时热切地与他们发生性关系，但 ${he} 内心深处似乎在等待着某个人。`);
+				r.push(`规则鼓励 ${him} 与其他奴隶建立友谊，但 ${he} 看起来不愿意这么做。 ${He}既对他们友好，又在允许时热切地与他们发生性关系，但 ${he} 内心深处似乎在等待着某个人。`);
 			} else if (slave.rules.relationship === "just friends") {
-				r.push(`The rules encourage ${him} 与其他奴隶建立友谊。`);
+				r.push(`规则鼓励 ${him} 与其他奴隶建立友谊。`);
 			} else {
-				r.push(`The rules encourage ${him} 与其他奴隶建立关系。`);
+				r.push(`规则鼓励 ${him} 与其他奴隶建立关系。`);
 			}
 		}
 
@@ -310,24 +310,24 @@ App.Desc.sceneIntro = function(slave, descType, links) {
 		const r = [];
 
 		if (slave.ID === V.HeadGirlID && V.HGSuite === 1) {
-			r.push(`${He} lives in ${his} own suite within your penthouse,`);
+			r.push(`${He} 住在你的顶层公寓内${his}自己的套房里，`);
 		} else if ((slave.ID === V.BodyguardID) && (V.dojo > 1)) {
-			r.push(`${He} lives in ${his} own room within the armory,`);
+			r.push(`${He} 住在军械库内${his}自己的房间里，`);
 		} else if ([Job.MASTERSUITE, Job.CONCUBINE].includes(slave.assignment) && V.masterSuiteUpgradeLuxury === 1) {
-			r.push(`${He} sleeps with you in your bed,`);
+			r.push(`${He} 和你一起睡在你的床上，`);
 		} else if ((slave.assignment === Job.DAIRY) && (V.dairyRestraintsSetting > 1)) {
-			r.push(`${He} sleeps attached to a milking machine,`);
+			r.push(`${He} 睡在挤奶机旁，`);
 		} else if (slave.rules.living === "spare") {
-			r.push(`${He} sleeps on a bedroll,`);
+			r.push(`${He} 睡在睡垫上，`);
 		} else if (slave.rules.living === "normal") {
-			r.push(`${He} sleeps on a cot,`);
+			r.push(`${He} 睡在行军床上，`);
 		} else if (slave.relationship >= 4 && relTarget) {
 			const {wife2, girl2} = getPronouns(relTarget).appendSuffix('2');
 			r.push(`${He} 有${his}自己的房间，${he}与${his}同住`);
 			if (slave.relationship === 5) {
 				r.push(wife2);
 			} else {
-				r.push(`${girl2}friend`);
+				r.push(`${girl2}朋友`);
 			}
 			r.push(`只要他们能办到，`);
 		} else {

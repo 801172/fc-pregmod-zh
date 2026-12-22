@@ -11,7 +11,7 @@
  * @returns {HTMLDivElement} container for the RA UI
  */
 App.RA.options = (function() {
-	const noDefaultSetting = {value: "!NDS!", text: "no default setting"};
+	const noDefaultSetting = {value: "!NDS!", text: "无默认设置"};
 
 	/** @type {FC.RA.Rule} */
 	let current_rule;
@@ -285,7 +285,7 @@ App.RA.options = (function() {
 		}
 	}
 
-	const _blockCallback = Symbol("Block Callback");
+	const _blockCallback = Symbol("阻止回调");
 	// list of clickable elements
 	// has a short explanation (the prefix) and a value display
 	// value display can optionally be an editable text input field
@@ -367,7 +367,7 @@ App.RA.options = (function() {
 		}
 
 		setTextValue(what) {
-			const str = what === null ? "no default setting" : `${what}`;
+			const str = what === null ? "无默认设置" : `${what}`;
 			if (this.value != null) {
 				if (this.value.tagName === "INPUT") {
 					this.value.value = str;
@@ -1241,17 +1241,17 @@ App.RA.options = (function() {
 			this.appendChild(new ActivationConditionContainer());
 
 			const tabBar = new App.UI.Tabs.TabBar("ra");
-			tabBar.addTab("Appearance", "appearance", (new AppearanceTab()).element);
-			tabBar.addTab("Cosmetic", "cosmetic", (new CosmeticTab()).element);
-			tabBar.addTab("Body Mod", "body-mod", (new BodyModTab()).element);
-			tabBar.addTab("Autosurgery", "autosurgery", (new AutosurgeryTab()).element);
+			tabBar.addTab("外貌", "appearance", (new AppearanceTab()).element);
+			tabBar.addTab("美容", "cosmetic", (new CosmeticTab()).element);
+			tabBar.addTab("身体改造", "body-mod", (new BodyModTab()).element);
+			tabBar.addTab("自动手术", "autosurgery", (new AutosurgeryTab()).element);
 			// This way the Gene Mod tab doesn't show up empty
 			if (isAnyGeneModUnlocked() || V.geneticMappingUpgrade >= 2) {
-				tabBar.addTab("Gene Mod", "gene-mod", (new GeneModTab()).element);
+				tabBar.addTab("基因改造", "gene-mod", (new GeneModTab()).element);
 			}
-			tabBar.addTab("Physical Regimen", "regimen", (new RegimenTab()).element);
-			tabBar.addTab("Behavior", "behavior", (new BehaviourTab()).element);
-			tabBar.addTab("Other", "other", (new OtherTab()).element);
+			tabBar.addTab("体能训练", "regimen", (new RegimenTab()).element);
+			tabBar.addTab("行为", "behavior", (new BehaviourTab()).element);
+			tabBar.addTab("其他", "other", (new OtherTab()).element);
 			element.append(tabBar.render());
 		}
 
@@ -1259,12 +1259,12 @@ App.RA.options = (function() {
 			const div = document.createElement("div");
 			const greeting = App.UI.DOM.makeElement("p", null, "scene-intro");
 
-			// App.UI.DOM.appendNewElement("h1", div, `Rules Assistant`);
+			// App.UI.DOM.appendNewElement("h1", div, `规则助手`);
 			App.UI.DOM.appendNewElement("div", greeting, `${properTitle()}，我会检查你的奴隶并做出有益的改变。抱歉，${properTitle()}，但这个功能……尚未完全完成。它可能有一些严重的限制。请使用“${noDefaultSetting.text}”选项来标识我不应处理的区域。`);
 			App.UI.DOM.appendNewElement("div", greeting, `对于乳房、臀部、嘴唇、阴茎和睾丸注射之类的事情，你只需要在身体训练中设置增长目标，我会尽力找出最佳实现方式。你可能不需要为每个部位单独设置规则，也不必担心注射结束的问题。`);
 			App.UI.DOM.appendNewElement("div", greeting, `请注意，手术只会施加于顶层公寓中的奴隶，并且要到周末才会进行。手术结果会包含在奴隶的个体报告中，而不是与 RA 的其他效果一起显示。`);
 			const summary = App.UI.DOM.appendNewElement("div", greeting, `你随时可以在 `);
-			summary.append(App.UI.DOM.passageLink("summary view", "Rules Assistant Summary"));
+			summary.append(App.UI.DOM.passageLink("摘要视图", "Rules Assistant Summary"));
 			summary.append(".");
 			div.append(greeting);
 			element.append(div);
@@ -1295,9 +1295,9 @@ App.RA.options = (function() {
 	class EmptyRulesTransformations extends Options {
 		constructor() {
 			super();
-			const newrule = new OptionsItem("Add a new rule", () => { newRule(); });
+			const newrule = new OptionsItem("添加新规则", () => { newRule(); });
 			this.appendChild(newrule);
-			const importrule = new OptionsItem("Import a rule", () => { root.appendChild(new NewRuleField()); });
+			const importrule = new OptionsItem("导入规则", () => { root.appendChild(new NewRuleField()); });
 			this.appendChild(importrule);
 		}
 	}
@@ -1340,7 +1340,7 @@ App.RA.options = (function() {
 
 		_appendContentTo(container) {
 			// Overwrite to control the CSS classes applied to the label
-			container.append("Current rule: ");
+			container.append("当前规则： ");
 			App.UI.DOM.appendNewElement("span", container, current_rule.name, ["current-rule-name"]);
 			container.appendChild(this.element);
 		}
@@ -1352,19 +1352,19 @@ App.RA.options = (function() {
 			super();
 			this.element.classList.add("rajs-options");
 
-			this.appendChild(new OptionsItem("New Rule", newRule));
-			this.appendChild(new OptionsItem("Remove Rule", removeRule, ["warning"]));
-			this.appendChild(new OptionsItem("Apply rules", () => {
+			this.appendChild(new OptionsItem("新规则", newRule));
+			this.appendChild(new OptionsItem("删除规则", removeRule, ["warning"]));
+			this.appendChild(new OptionsItem("应用规则", () => {
 				saveSettings();
 				this.appendChild(new ApplicationLog());
 			}));
-			this.appendChild(new OptionsItem("Lower Priority", lowerPriority));
-			this.appendChild(new OptionsItem("Higher Priority", higherPriority));
+			this.appendChild(new OptionsItem("降低优先级", lowerPriority));
+			this.appendChild(new OptionsItem("提高优先级", higherPriority));
 			this.appendChild(new OptionsItem("Rename", rename(this)));
 			this.appendChild(new OptionsItem("Duplicate", duplicate));
-			this.appendChild(new OptionsItem("Export this rule", () => this.appendChild(new ExportField(current_rule))));
-			this.appendChild(new OptionsItem("Export all rules", () => this.appendChild(new ExportField(...V.defaultRules))));
-			this.appendChild(new OptionsItem("Import rule(s)", () => this.appendChild(new NewRuleField())));
+			this.appendChild(new OptionsItem("导出此规则", () => this.appendChild(new ExportField(current_rule))));
+			this.appendChild(new OptionsItem("导出所有规则", () => this.appendChild(new ExportField(...V.defaultRules))));
+			this.appendChild(new OptionsItem("导入规则", () => this.appendChild(new NewRuleField())));
 		}
 	}
 
@@ -1432,7 +1432,7 @@ App.RA.options = (function() {
 			div.classList.add("rajs-box");
 			super(div);
 
-			const header = new HeaderElement("Activation Condition").element;
+			const header = new HeaderElement("激活条件").element;
 			const content = document.createElement("div");
 
 			content.append(
@@ -1458,7 +1458,7 @@ App.RA.options = (function() {
 		constructor() {
 			super();
 			this.appendChild(new OptionsItem("仅限于特定奴隶", () => this.show_slave_selection()));
-			this.appendChild(new OptionsItem("Exclude specific slaves", () => this.show_slave_exclusion()));
+			this.appendChild(new OptionsItem("排除特定奴隶", () => this.show_slave_exclusion()));
 			this.subwidget = null;
 		}
 
@@ -1477,7 +1477,7 @@ App.RA.options = (function() {
 
 	class SlaveSelection extends ButtonList {
 		constructor() {
-			super("Include specific slaves");
+			super("包含特定奴隶");
 			getSlaves().forEach(slave => this.appendChild(new ButtonItem(
 				[slave.slaveName, slave.slaveSurname].join(" "),
 				slave.ID,
@@ -1491,7 +1491,7 @@ App.RA.options = (function() {
 
 	class SlaveExclusion extends ButtonList {
 		constructor() {
-			super("Exclude specific slaves");
+			super("排除特定奴隶");
 			getSlaves().forEach(slave => this.appendChild(new ButtonItem(
 				[slave.slaveName, slave.slaveSurname].join(" "),
 				slave.ID,
@@ -1674,7 +1674,7 @@ App.RA.options = (function() {
 					pairs.push([pronoun, App.Data.Pronouns.Kind[pronoun]]);
 				}
 			}
-			super("Pronouns to use", pairs);
+			super("使用的代词", pairs);
 			this.setValue(current_rule.set.pronoun);
 			this.onchange = (value) => current_rule.set.pronoun = value;
 		}
@@ -1820,7 +1820,7 @@ App.RA.options = (function() {
 			super();
 
 			if (isAnyGeneModUnlocked()) {
-				this.appendChild(new Header("Gene Mods"));
+				this.appendChild(new Header("基因改造"));
 				/*
 				if (V.arcologies[0].childhoodFertilityInducedNCSResearch === 1) {
 					this.appendChild(new GeneMod("NCS"));
@@ -1846,7 +1846,7 @@ App.RA.options = (function() {
 			}
 
 			if (V.geneticMappingUpgrade >= 2) {
-				this.appendChild(new Header("Genetic Quirks"));
+				this.appendChild(new Header("基因怪癖"));
 				for (const [key, obj] of App.Data.geneticQuirks) {
 					if ((!obj.hasOwnProperty("requirements") || obj.requirements) && !obj.restricted) {
 						this.appendChild(new GeneQuirk(key));
@@ -1902,18 +1902,18 @@ App.RA.options = (function() {
 				["allow", 1],
 				["forbid", 0],
 			];
-			super("Choose own clothing", items, true);
+			super("自定义服装", items, true);
 			this.setValue(current_rule.set.choosesOwnClothes);
 			this.onchange = (value) => current_rule.set.choosesOwnClothes = value;
 		}
 	}
 	class CustomOutfitString extends StringEditor {
 		constructor() {
-			//const pairs = [["No outfit", ""]].concat(
+			//const pairs = [["无服装", ""]].concat(
 			//	Object.keys(current_rule.set.clothes in V.customOutfits ? V.customOutfits[current_rule.set.clothes] : {})
 			//		.map(key => [key, key])
 			//); // ClothesList would need to update this
-			super("Custom Outfit", []);
+			super("自定义服装", []);
 			this.setValue(current_rule.set.customOutfit);
 			this.onchange = (value) => current_rule.set.customOutfit = value;
 		}
@@ -1946,7 +1946,7 @@ App.RA.options = (function() {
 	class CollarList extends List {
 		constructor() {
 			const items = [
-				["No collar", "none"],
+				["无项圈", "none"],
 			];
 			super("Collar", items);
 
@@ -1971,7 +1971,7 @@ App.RA.options = (function() {
 
 	class MaskList extends ListSelector {
 		constructor() {
-			const pairs = [["No mask", "none"]].concat(isItemAccessible.array(App.Data.slaveWear.faceAccessory));
+			const pairs = [["无面具", "none"]].concat(isItemAccessible.array(App.Data.slaveWear.faceAccessory));
 			super("Mask", pairs);
 			this.setValue(current_rule.set.faceAccessory);
 			this.onchange = (value) => current_rule.set.faceAccessory = value;
@@ -1980,7 +1980,7 @@ App.RA.options = (function() {
 
 	class GagList extends ListSelector {
 		constructor() {
-			const pairs = [["No gag", "none"]].concat(isItemAccessible.array(App.Data.mouthAccessory));
+			const pairs = [["无堵嘴", "none"]].concat(isItemAccessible.array(App.Data.mouthAccessory));
 			super("Gag", pairs);
 			this.setValue(current_rule.set.mouthAccessory);
 			this.onchange = (value) => current_rule.set.mouthAccessory = value;
@@ -2004,7 +2004,7 @@ App.RA.options = (function() {
 
 	class GlovesList extends ListSelector {
 		constructor() {
-			super("Arm accessory", [["None", "none"]].concat(isItemAccessible.array(App.Data.slaveWear.armAccessory)), true);
+			super("手臂配件", [["None", "none"]].concat(isItemAccessible.array(App.Data.slaveWear.armAccessory)), true);
 			this.setValue(current_rule.set.armAccessory);
 			this.onchange = (value) => current_rule.set.armAccessory = value;
 		}
@@ -2012,7 +2012,7 @@ App.RA.options = (function() {
 
 	class LeggingsList extends ListSelector {
 		constructor() {
-			super("Leg accessory", [["None", "none"]].concat(isItemAccessible.array(App.Data.slaveWear.legAccessory)), true);
+			super("腿部配件", [["None", "none"]].concat(isItemAccessible.array(App.Data.slaveWear.legAccessory)), true);
 			this.setValue(current_rule.set.legAccessory);
 			this.onchange = (value) => current_rule.set.legAccessory = value;
 		}
@@ -2022,10 +2022,10 @@ App.RA.options = (function() {
 		constructor() {
 			const chaste = [
 				["none", 0],
-				["virgin only", 2],
+				["仅限处女", 2],
 				["always", 1],
 			];
-			super("Vaginal chastity", chaste, true);
+			super("阴道贞洁", chaste, true);
 			this.setValue(current_rule.set.chastityVagina);
 			this.onchange = (value) => current_rule.set.chastityVagina = value;
 		}
@@ -2067,9 +2067,9 @@ App.RA.options = (function() {
 		constructor() {
 			const items = [
 				["none", 0],
-				["chastity cage", 1],
+				["贞洁笼", 1],
 			];
-			super("Penile chastity", items, true);
+			super("阴茎贞洁", items, true);
 			this.setValue(current_rule.set.chastityPenis);
 			this.onchange = (value) => current_rule.set.chastityPenis = value;
 		}
@@ -2095,10 +2095,10 @@ App.RA.options = (function() {
 		constructor() {
 			const items = [
 				["none", 0],
-				["virgin only", 2],
+				["仅限处女", 2],
 				["always", 1],
 			];
-			super("Anal chastity", items, true);
+			super("肛门贞洁", items, true);
 			this.setValue(current_rule.set.chastityAnus);
 			this.onchange = (value) => current_rule.set.chastityAnus = value;
 		}
@@ -2131,11 +2131,11 @@ App.RA.options = (function() {
 	class ImplantVolumeList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["no changes", -1],
-				["empty implant", 0],
-				["early pregnancy", 1500],
-				["second trimester pregnancy", 5000],
-				["full-term pregnancy", 15000],
+				["无变化", -1],
+				["空植入体", 0],
+				["早期妊娠", 1500],
+				["第二孕期妊娠", 5000],
+				["足月妊娠", 15000],
 				["足月怀双胞胎", 30000],
 				["足月怀三胞胎", 45000],
 				["足月怀四胞胎", 60000],
@@ -2172,9 +2172,9 @@ App.RA.options = (function() {
 			this.sublists = [];
 			const pairs = [
 				[capFirstChar(noDefaultSetting.text), () => this.nds()],
-				["Girlish figure", () => this.girlish()],
-				["Stacked figure", () => this.stacked()],
-				["Huge but functional", () => this.huge()],
+				["少女体型", () => this.girlish()],
+				["丰满但实用的体型", () => this.stacked()],
+				["巨大但实用", () => this.huge()],
 				["Unlimited", () => this.unlimited()],
 				["None", () => this.none()]
 			];
@@ -2317,7 +2317,7 @@ App.RA.options = (function() {
 				["unlimited", 30],
 				["none", 0]
 			];
-			super("Dicks, if present", pairs, true, 0, 30, true);
+			super("阴茎，如存在", pairs, true, 0, 30, true);
 			this.setValue(current_rule.set.growth.dick);
 			this.onchange = (value) => current_rule.set.growth.dick = value;
 		}
@@ -2331,7 +2331,7 @@ App.RA.options = (function() {
 				["unlimited", 125],
 				["none", 0]
 			];
-			super("Balls, if present", pairs, true, 0, 125, true);
+			super("睾丸，如存在", pairs, true, 0, 125, true);
 			this.setValue(current_rule.set.growth.balls);
 			this.onchange = (value) => current_rule.set.growth.balls = value;
 		}
@@ -2345,7 +2345,7 @@ App.RA.options = (function() {
 				["penetrative", 3],
 				["massive", 5]
 			];
-			super("Clits, if present", pairs, true, 0, 5, true);
+			super("阴蒂，如存在", pairs, true, 0, 5, true);
 			this.setValue(current_rule.set.growth.clit);
 			this.onchange = (value) => current_rule.set.growth.clit = value;
 		}
@@ -2360,7 +2360,7 @@ App.RA.options = (function() {
 				["Puffy", NippleShape.PUFFY],
 				["Huge", NippleShape.HUGE]
 			];
-			super("Nipple shape", items);
+			super("乳头形状", items);
 			this.setValue(current_rule.set.growth.nipples);
 			this.onchange = (value) => current_rule.set.growth.nipples = value;
 		}
@@ -2418,7 +2418,7 @@ App.RA.options = (function() {
 				["unlimited", 30],
 				["none", 0]
 			];
-			super("Dicks, if present", pairs, true, 0, 30, true);
+			super("阴茎，如存在", pairs, true, 0, 30, true);
 			this.setValue(current_rule.set.growth.dick);
 			this.onchange = (value) => current_rule.set.growth.dick = value;
 		}
@@ -2432,7 +2432,7 @@ App.RA.options = (function() {
 				["unlimited", 125],
 				["none", 0]
 			];
-			super("Balls, if present", pairs, true, 0, 125, true);
+			super("睾丸，如存在", pairs, true, 0, 125, true);
 			this.setValue(current_rule.set.growth.balls);
 			this.onchange = (value) => current_rule.set.growth.balls = value;
 		}
@@ -2446,7 +2446,7 @@ App.RA.options = (function() {
 				["penetrative", 3],
 				["massive", 5]
 			];
-			super("Clits, if present", pairs, true, 0, 5, true);
+			super("阴蒂，如存在", pairs, true, 0, 5, true);
 			this.setValue(current_rule.set.growth.clit);
 			this.onchange = (value) => current_rule.set.growth.clit = value;
 		}
@@ -2459,7 +2459,7 @@ App.RA.options = (function() {
 				["preventatives", 1],
 				["curatives", 2],
 			];
-			super("Health drugs", pairs, true);
+			super("健康药物", pairs, true);
 			this.setValue(current_rule.set.curatives);
 			this.onchange = (value) => current_rule.set.curatives = value;
 		}
@@ -2504,7 +2504,7 @@ App.RA.options = (function() {
 					pairs.push([capRace, "race:" + race]);
 				}
 			}
-			super("Pregnancy termination", pairs);
+			super("终止妊娠", pairs);
 			this.setValue(current_rule.set.abortion);
 			this.onchange = (value) => current_rule.set.abortion = value;
 		}
@@ -2514,10 +2514,10 @@ App.RA.options = (function() {
 		constructor() {
 			const pairs = [
 				["none"],
-				["fast gestation", "fast"],
-				["slow gestation", "slow"],
-				["birth suppressors", "suppress"],
-				["birth stimulators", "stimulate"]
+				["快速妊娠", "fast"],
+				["缓慢妊娠", "slow"],
+				["抑制分娩", "suppress"],
+				["刺激分娩", "stimulate"]
 			];
 			super("用于怀孕奴隶的妊娠控制剂", pairs);
 			this.setValue(current_rule.set.pregSpeed);
@@ -2528,11 +2528,11 @@ App.RA.options = (function() {
 	class FemaleHormonesList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["Intensive Female", 2],
+				["强化女性", 2],
 				["Female", 1],
 				["None", 0],
 				["Male", -1],
-				["Intensive Male", -2]
+				["强化男性", -2]
 			];
 			super("女性奴隶激素", pairs);
 			this.setValue(current_rule.set.XX);
@@ -2543,13 +2543,13 @@ App.RA.options = (function() {
 	class GeldingHormonesList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["Intensive Female", 2],
+				["强化女性", 2],
 				["Female", 1],
 				["None", 0],
 				["Male", -1],
-				["Intensive Male", -2]
+				["强化男性", -2]
 			];
-			super("Hormones for geldings", pairs);
+			super(" 去势公马的激素", pairs);
 			this.setValue(current_rule.set.gelding);
 			this.onchange = (value) => current_rule.set.gelding = value;
 		}
@@ -2558,13 +2558,13 @@ App.RA.options = (function() {
 	class ShemaleHormonesList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["Intensive Female", 2],
+				["强化女性", 2],
 				["Female", 1],
 				["None", 0],
 				["Male", -1],
-				["Intensive Male", -2]
+				["强化男性", -2]
 			];
-			super("Hormones for shemales", pairs);
+			super("shemales 的激素", pairs);
 			this.setValue(current_rule.set.XY);
 			this.onchange = (value) => current_rule.set.XY = value;
 		}
@@ -2573,13 +2573,13 @@ App.RA.options = (function() {
 	class NullHormonesList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["Intensive Female", 2],
+				["强化女性", 2],
 				["Female", 1],
 				["None", 0],
 				["Male", -1],
-				["Intensive Male", -2]
+				["强化男性", -2]
 			];
-			super("Hormones for nulls", pairs);
+			super("nulls 的激素", pairs);
 			this.setValue(current_rule.set.null);
 			this.onchange = (value) => current_rule.set.null = value;
 		}
@@ -2588,13 +2588,13 @@ App.RA.options = (function() {
 	class BallslaveHormonesList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["Intensive Female", 2],
+				["强化女性", 2],
 				["Female", 1],
 				["None", 0],
 				["Male", -1],
-				["Intensive Male", -2]
+				["强化男性", -2]
 			];
-			super("Hormones for ballslaves", pairs);
+			super("球奴的激素", pairs);
 			this.setValue(current_rule.set.ballslave);
 			this.onchange = (value) => current_rule.set.ballslave = value;
 		}
@@ -2602,108 +2602,108 @@ App.RA.options = (function() {
 
 	class OtherDrugsList extends ListSelector {
 		constructor() {
-			const drugs = [["no drugs"]];
+			const drugs = [["无药物"]];
 
 			// Lips
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
-				drugs.push(["lip atrophiers"]);
+				drugs.push(["唇部萎缩"]);
 			}
-			drugs.push(["lip injections"]);
+			drugs.push(["唇部注射"]);
 
 			// Breasts
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
-				drugs.push(["breast redistributors"]);
+				drugs.push(["胸部再分配器"]);
 			}
-			drugs.push(["breast injections"]);
-			drugs.push(["intensive breast injections"]);
+			drugs.push(["胸部注射"]);
+			drugs.push(["强化胸部注射"]);
 			if (V.arcologies[0].FSAssetExpansionistResearch === 1) {
-				drugs.push(["hyper breast injections"]);
+				drugs.push(["超级隆胸注射"]);
 			}
 			if (V.dispensary) {
-				drugs.push(["nipple enhancers"]);
+				drugs.push(["乳头增强器"]);
 			}
 			if (V.purchasedSagBGone === 1) {
-				drugs.push(["Sag-B-gone (Product)", "sag-B-gone"]);
+				drugs.push(["Sag-B-gone（产品）", "sag-B-gone"]);
 			}
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
-				drugs.push(["nipple atrophiers"]);
+				drugs.push(["乳头萎缩剂"]);
 			}
 
 			// Womb
-			drugs.push(["fertility drugs"]);
+			drugs.push(["生育药物"]);
 			if (V.seeHyperPreg === 1 && V.superFertilityDrugs === 1) {
-				drugs.push(["Super fertility drugs", "super fertility drugs"]);
+				drugs.push(["超级生育药物", "超级生育药物"]);
 			}
 			if (V.precociousPuberty === 1 && V.pubertyHormones) {
-				drugs.push(["雌性激素注射（研究）", "female hormone injections"]);
+				drugs.push(["雌性激素注射（研究）", "女性激素注射"]);
 			}
 
 			// Vagina
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
-				drugs.push(["labia atrophiers"]);
-				drugs.push(["clitoris atrophiers"]);
+				drugs.push(["阴唇萎缩剂"]);
+				drugs.push(["阴蒂萎缩剂"]);
 			}
-			drugs.push(["clitoris enhancement"]);
-			drugs.push(["intensive clitoris enhancement"]);
+			drugs.push(["阴蒂增大"]);
+			drugs.push(["强化阴蒂"]);
 
 			// Dicks
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
-				drugs.push(["penis atrophiers"]);
+				drugs.push(["阴茎萎缩剂"]);
 			}
-			drugs.push(["penis enhancement"]);
-			drugs.push(["intensive penis enhancement"]);
+			drugs.push(["阴茎增大"]);
+			drugs.push(["强力阴茎增大"]);
 			if (V.arcologies[0].FSAssetExpansionistResearch === 1) {
-				drugs.push(["hyper penis enhancement"]);
+				drugs.push(["强化阴茎"]);
 			}
-			drugs.push(["Erectile dysfunction circumvention", "priapism agents"]);
+			drugs.push(["勃起功能障碍的规避", "阴茎异常勃起药物"]);
 
 			// Balls
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
-				drugs.push(["testicle atrophiers"]);
+				drugs.push(["睾丸萎缩药物"]);
 			}
-			drugs.push(["testicle enhancement"]);
-			drugs.push(["intensive testicle enhancement"]);
+			drugs.push(["睾丸强化"]);
+			drugs.push(["强化睾丸"]);
 			if (V.arcologies[0].FSAssetExpansionistResearch === 1) {
-				drugs.push(["hyper testicle enhancement"]);
+				drugs.push(["超睾丸增强"]);
 			}
 			if (V.precociousPuberty === 1 && V.pubertyHormones) {
-				drugs.push(["雄性激素注射（研究）", "male hormone injections"]);
+				drugs.push(["雄性激素注射（研究）", "男性激素注射"]);
 			}
 
 			// Butt
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
-				drugs.push(["butt redistributors"]);
+				drugs.push(["臀部重塑器"]);
 			}
-			drugs.push(["butt injections"]);
-			drugs.push(["intensive butt injections"]);
+			drugs.push(["臀部注射"]);
+			drugs.push(["密集臀部注射"]);
 			if (V.arcologies[0].FSAssetExpansionistResearch === 1) {
-				drugs.push(["hyper butt injections"]);
+				drugs.push(["过度臀部注射"]);
 			}
 
 			// Body
 			if (V.arcologies[0].FSSlimnessEnthusiastResearch === 1) {
-				drugs.push(["减肥药（FS）", "appetite suppressors"]);
+				drugs.push(["减肥药（FS）", "食欲抑制剂"]);
 			}
 			drugs.push(["steroids"]);
 			if (V.growthStim === 1) {
-				drugs.push(["Growth Stimulants (Research)", "growth stimulants"]);
+				drugs.push(["生长刺激剂（研究）", "生长刺激剂"]);
 			}
 
 			// Mind
 			drugs.push(["psychosuppressants"]);
 			if (V.arcologies[0].FSSlaveProfessionalismResearch === 1) {
-				drugs.push(["Mental stimulants (FS)", "psychostimulants"]);
+				drugs.push(["精神刺激剂（FS）", "psychostimulants"]);
 			}
 
 			// Hormones
-			drugs.push(["hormone blockers"]);
-			drugs.push(["Natural hormone enhancers", "hormone enhancers"]);
+			drugs.push(["激素阻断剂"]);
+			drugs.push(["天然荷尔蒙增强剂", "激素增强剂"]);
 
 			// Age
 			if (V.arcologies[0].FSYouthPreferentialistResearch === 1) {
-				drugs.push(["抗衰老霜（FS）", "anti-aging cream"]);
+				drugs.push(["抗衰老霜（FS）", "抗衰老面霜"]);
 			}
-			super("Other drugs", drugs);
+			super("其他药物", drugs);
 			this.setValue(current_rule.set.drug);
 			this.onchange = (value) => current_rule.set.drug = value;
 		}
@@ -2740,15 +2740,15 @@ App.RA.options = (function() {
 			const hdp = FutureSocieties.isActive('FSHedonisticDecadence');
 			const pairs = [
 				["emaciated", App.Utils.makeRange(-100, -96)],
-				["very thin", App.Utils.makeRange(-95, -31)],
-				["pleasingly thin", App.Utils.makeRange(-30, -11)],
+				["非常瘦", App.Utils.makeRange(-95, -31)],
+				["令人愉悦的瘦", App.Utils.makeRange(-30, -11)],
 				["healthy", App.Utils.makeRange(-10, 10)],
-				["nicely plush", App.Utils.makeRange(11, 30)],
+				["恰到好处的丰满", App.Utils.makeRange(11, 30)],
 				[hdp ? "quite curvy" : "chubby", App.Utils.makeRange(31, 95)],
 				[hdp ? "extremely curvy" : "overweight", App.Utils.makeRange(96, 130)],
-				[hdp ? "amazingly curvy" : "very overweight", App.Utils.makeRange(131, 160)],
-				[hdp ? "spectacularly curvy" : "extremely overweight", App.Utils.makeRange(161, 190)],
-				[hdp ? "perfectly curvy" : "dangerously overweight", App.Utils.makeRange(191, 200)]
+				[hdp ? "spectacularly curvy" : "非常肥胖", App.Utils.makeRange(131, 160)],
+				[hdp ? "extremely curvy" : "极其肥胖", App.Utils.makeRange(161, 190)],
+				[hdp ? "perfectly curvy" : "危险地肥胖", App.Utils.makeRange(191, 200)]
 			];
 			super("Weight", pairs, true, -100, 200);
 			this.setValue(current_rule.set.weight);
@@ -2759,7 +2759,7 @@ App.RA.options = (function() {
 	class DietList extends ListSelector {
 		constructor() {
 			const diets = [
-				["Healthy diet", "healthy"],
+				["健康饮食", "healthy"],
 				["修正肥胖和瘦弱的奴隶", "attractive"],
 				["温和调整奴隶体重", "corrective"],
 			];
@@ -2779,10 +2779,10 @@ App.RA.options = (function() {
 				diets.push(["fertility"]);
 			}
 			if (V.cumProDiet === 1) {
-				diets.push(["cum production"]);
+				diets.push(["精液产量"]);
 			}
 
-			super("Special diets", diets);
+			super("特殊饮食", diets);
 			this.setValue(current_rule.set.diet);
 			this.onchange = (value) => current_rule.set.diet = value;
 		}
@@ -2813,14 +2813,14 @@ App.RA.options = (function() {
 			// TODO: better data structure?
 			const pairs = [
 				[capFirstChar(noDefaultSetting.text), {cum: null, milk: null}],
-				["Normal Diet", {cum: 0, milk: 0}],
-				["Cum Added", {cum: 1, milk: 0}],
-				["Milk Added", {cum: 0, milk: 1}],
+				["正常饮食", {cum: 0, milk: 0}],
+				["累计添加", {cum: 1, milk: 0}],
+				["牛奶添加", {cum: 0, milk: 1}],
 				["Cum & Milk Added", {cum: 1, milk: 1}],
 				["Cum-Based", {cum: 2, milk: 0}],
 				["Milk-Based", {cum: 0, milk: 2}],
 			];
-			super("Diet base", pairs, false);
+			super("饮食基础", pairs, false);
 			this.setValue({cum: current_rule.set.dietCum, milk: current_rule.set.dietMilk});
 			this.onchange = (value) => {
 				current_rule.set.dietCum = value.cum;
@@ -2843,7 +2843,7 @@ App.RA.options = (function() {
 				["permitted", 0],
 				["forbidden", 1],
 			];
-			super("Solid food access", pairs, true);
+			super("固体食物获取", pairs, true);
 			this.setValue(current_rule.set.onDiet);
 			this.onchange = (value) => current_rule.set.onDiet = value;
 		}
@@ -2885,7 +2885,7 @@ App.RA.options = (function() {
 				["normal"],
 				["spare"]
 			];
-			super("Living standard", pairs);
+			super("生活水平", pairs);
 			this.setValue(current_rule.set.livingRules);
 			this.onchange = (value) => current_rule.set.livingRules = value;
 		}
@@ -2900,7 +2900,7 @@ App.RA.options = (function() {
 				["cruel"],
 				["mandatory"]
 			];
-			super("Sleep rules", pairs);
+			super("睡眠规则", pairs);
 			this.setValue(current_rule.set.restRules);
 			this.onchange = (value) => current_rule.set.restRules = value;
 		}
@@ -2914,7 +2914,7 @@ App.RA.options = (function() {
 				["chastity"],
 				["situational"]
 			];
-			super("Typical punishment", pairs);
+			super("典型惩罚", pairs);
 			this.setValue(current_rule.set.standardPunishment);
 			this.onchange = (value) => current_rule.set.standardPunishment = value;
 		}
@@ -2928,7 +2928,7 @@ App.RA.options = (function() {
 				["orgasm"],
 				["situational"]
 			];
-			super("Typical reward", pairs);
+			super("典型奖励", pairs);
 			this.setValue(current_rule.set.standardReward);
 			this.onchange = (value) => current_rule.set.standardReward = value;
 		}
@@ -2952,7 +2952,7 @@ App.RA.options = (function() {
 				["Allowed", 1],
 				["Forbidden", 0],
 			];
-			super("Sex with partner", pairs);
+			super("与伴侣发生性关系", pairs);
 			this.setValue(current_rule.set.releaseRules.partner);
 			this.onchange = (value) => current_rule.set.releaseRules.partner = value;
 		}
@@ -2976,7 +2976,7 @@ App.RA.options = (function() {
 				["Allowed", 1],
 				["Forbidden", 0],
 			];
-			super("Sex with family", pairs);
+			super("与家人发生性关系", pairs);
 			this.setValue(current_rule.set.releaseRules.family);
 			this.onchange = (value) => current_rule.set.releaseRules.family = value;
 		}
@@ -3009,14 +3009,14 @@ App.RA.options = (function() {
 	class ToyHoleList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["all her holes"],
+				["所有她的洞"],
 				["mouth"],
 				["boobs"],
 				["pussy"],
 				["ass"],
 				["dick"]
 			];
-			super("Fucktoy use preference", pairs);
+			super("玩弄玩偶的偏好", pairs);
 			this.setValue(current_rule.set.toyHole);
 			this.onchange = (value) => current_rule.set.toyHole = value;
 		}
@@ -3027,8 +3027,8 @@ App.RA.options = (function() {
 			/** @type {Array<FC.SmartPiercingSetting[]|[string, FC.SmartPiercingSetting]>} */
 			const pairs = [
 				["off"],
-				["All sex", "all"],
-				["No sex", "none"],
+				["全部性行为", "all"],
+				["无性行为", "none"],
 				["vanilla"],
 				["random"],
 				["oral"],
@@ -3082,7 +3082,7 @@ App.RA.options = (function() {
 		constructor() {
 			const pairs = [
 				["nympho", 95],
-				["sex addict", 85],
+				["性瘾", 85],
 				["powerful", 65],
 				["healthy", 45],
 				["weak", 25],
@@ -3098,10 +3098,10 @@ App.RA.options = (function() {
 		constructor() {
 			const pairs = [
 				["permissive"],
-				["accent elimination"],
+				["口音消除"],
 				["restrictive"]
 			];
-			super("Speech rules", pairs, true);
+			super("言语规则", pairs, true);
 			this.setValue(current_rule.set.speechRules);
 			this.onchange = (value) => current_rule.set.speechRules = value;
 		}
@@ -3111,10 +3111,10 @@ App.RA.options = (function() {
 		constructor() {
 			const pairs = [
 				["permissive"],
-				["just friends"],
+				["只是朋友"],
 				["restrictive"]
 			];
-			super("Relationship rules", pairs, true);
+			super("关系规则", pairs, true);
 			this.setValue(current_rule.set.relationshipRules);
 			this.onchange = (value) => current_rule.set.relationshipRules = value;
 		}
@@ -3127,7 +3127,7 @@ App.RA.options = (function() {
 				["induce"],
 				["maintain"]
 			];
-			super("Lactation rules", pairs, true);
+			super("泌乳规则", pairs, true);
 			this.setValue(current_rule.set.lactationRules);
 			this.onchange = (value) => current_rule.set.lactationRules = value;
 		}
@@ -3151,7 +3151,7 @@ App.RA.options = (function() {
 				["disabled", 0],
 				["enabled", 1]
 			];
-			super("Porn Broadcasting Status", pairs, true);
+			super("色情直播状态", pairs, true);
 			this.setValue(current_rule.set.pornFeed);
 			this.onchange = (value) => current_rule.set.pornFeed = value;
 		}
@@ -3160,8 +3160,8 @@ App.RA.options = (function() {
 	class PornList extends ListSelector {
 		constructor() {
 			const pairs = [
-				/* ["No broadcasting", -1], **This has changed, it would now use pornFeed** */
-				["no subsidy", 0],
+				/* ["不广播", -1], **This has changed, it would now use pornFeed** */
+				["无补贴", 0],
 				["1000", 1000],
 				["2000", 2000],
 				["3000", 3000],
@@ -3178,11 +3178,11 @@ App.RA.options = (function() {
 		constructor() {
 			const pairs = [
 				["none"],
-				["correct with glasses"],
-				["correct with contacts"],
-				["universal glasses"],
-				["blur with glasses"],
-				["blur with contacts"]
+				["用眼镜矫正"],
+				["使用隐形眼镜矫正"],
+				["万能眼镜"],
+				["戴眼镜模糊"],
+				["使用隐形眼镜模糊"]
 			];
 			super("Eyewear", pairs);
 			this.setValue(current_rule.set.eyewear);
@@ -3253,12 +3253,12 @@ App.RA.options = (function() {
 				["clipped", 0],
 				["extended", 1],
 				["与头发颜色相配", 2],
-				["sharp and claw-like", 3],
-				["bright and glittery", 4],
-				["hooker nails", 5],
-				["neon colored", 6],
+				["锋利且带爪状", 3],
+				["明亮且闪亮", 4],
+				["妓女指甲", 5],
+				["霓虹色", 6],
 				["霓虹色与头发相配", 7],
-				["metallic painted", 8],
+				["金属漆", 8],
 				["金属色与头发相配", 9]
 			];
 			super("Nails", pairs);
@@ -3271,14 +3271,14 @@ App.RA.options = (function() {
 		constructor() {
 			const pairs = [
 				["shaved", 0],
-				["very short", 5],
+				["非常短", 5],
 				["short", 10],
-				["shoulder length", 30],
+				["肩部长度", 30],
 				["long", 60],
-				["very long", 100],
-				["floor length", 150]
+				["非常长", 100],
+				["地面长度", 150]
 			];
-			super("Hair length", pairs, true);
+			super("头发长度", pairs, true);
 			this.setValue(current_rule.set.hLength);
 			this.onchange = (value) => current_rule.set.hLength = value;
 		}
@@ -3287,10 +3287,10 @@ App.RA.options = (function() {
 	class HaircutsList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["maintain hair length", 1],
+				["保持头发长度", 1],
 				["不保持头发长度", 0]
 			];
-			super("Hair length maintenance", pairs, true);
+			super("头发长度维护", pairs, true);
 			this.setValue(current_rule.set.haircuts);
 			this.onchange = (value) => current_rule.set.haircuts = value;
 		}
@@ -3299,7 +3299,7 @@ App.RA.options = (function() {
 	class HairColorList extends ListSelector {
 		constructor() {
 			const pairs = App.Medicine.Modification.Color.Primary.map(c => [c.value]);
-			super("Hair color", pairs);
+			super("头发颜色", pairs);
 			this.setValue(current_rule.set.hColor);
 			this.onchange = (value) => current_rule.set.hColor = value;
 		}
@@ -3308,7 +3308,7 @@ App.RA.options = (function() {
 	class HornColorList extends ListSelector {
 		constructor() {
 			const pairs = Array.from(App.Medicine.Modification.hornColor, color => [color]);
-			super("Horn color", pairs);
+			super("角颜色", pairs);
 			this.setValue(current_rule.set.hornColor);
 			this.onchange = (value) => current_rule.set.hornColor = value;
 		}
@@ -3317,7 +3317,7 @@ App.RA.options = (function() {
 	class HairStyleList extends ListSelector {
 		constructor() {
 			const pairs = App.Medicine.Modification.hairStyles.Normal.map(c => [c.title, c.value]).concat(App.Medicine.Modification.hairStyles.Cut.map(c => [c.title, c.value]));
-			super("Hair style", pairs);
+			super("发型", pairs);
 			this.setValue(current_rule.set.hStyle);
 			this.onchange = (value) => current_rule.set.hStyle = value;
 		}
@@ -3335,7 +3335,7 @@ App.RA.options = (function() {
 	class EyebrowStyleList extends ListSelector {
 		constructor() {
 			const pairs = Array.from(App.Medicine.Modification.eyebrowStyles, style => [style]);
-			super("Eyebrow style", pairs);
+			super("眉毛样式", pairs);
 			this.setValue(current_rule.set.eyebrowHStyle);
 			this.onchange = (value) => current_rule.set.eyebrowHStyle = value;
 		}
@@ -3344,7 +3344,7 @@ App.RA.options = (function() {
 	class EyebrowFullnessList extends ListSelector {
 		constructor() {
 			const pairs = Array.from(App.Medicine.Modification.eyebrowFullness, fullness => [fullness]);
-			super("Eyebrow fullness", pairs);
+			super("眉毛浓密度", pairs);
 			this.setValue(current_rule.set.eyebrowFullness);
 			this.onchange = (value) => current_rule.set.eyebrowFullness = value;
 		}
@@ -3353,11 +3353,11 @@ App.RA.options = (function() {
 	class MarkingsList extends ListSelector {
 		constructor() {
 			const pairs = [
-				["remove beauty marks"],
-				["remove birthmarks"],
-				["remove both"]
+				["去除雀斑"],
+				["移除胎记"],
+				["全部移除"]
 			];
-			super("Facial markings", pairs, true);
+			super("面部纹路", pairs, true);
 			this.setValue(current_rule.set.markings);
 			this.onchange = (value) => current_rule.set.markings = value;
 		}
@@ -3375,7 +3375,7 @@ App.RA.options = (function() {
 	class PubicHairStyleList extends ListSelector {
 		constructor() {
 			const pairs = Array.from(App.Medicine.Modification.pubicStyles, style => [style]);
-			super("Pubic hairstyle", pairs);
+			super("阴毛发型", pairs);
 			this.setValue(current_rule.set.pubicHStyle);
 			this.onchange = (value) => current_rule.set.pubicHStyle = value;
 		}
@@ -3393,7 +3393,7 @@ App.RA.options = (function() {
 	class ArmpitHairStyleList extends ListSelector {
 		constructor() {
 			const pairs = Array.from(App.Medicine.Modification.armpitStyles, style => [style]);
-			super("Underarm hair style", pairs);
+			super("腋下毛发样式", pairs);
 			this.setValue(current_rule.set.underArmHStyle);
 			this.onchange = (value) => current_rule.set.underArmHStyle = value;
 		}
@@ -3409,7 +3409,7 @@ App.RA.options = (function() {
 
 	class EarPiercingList extends ListSelector {
 		constructor() {
-			super("Ear piercings", piercingTypes());
+			super("耳部穿孔", piercingTypes());
 			this.setValue(current_rule.set.piercing.ear.weight);
 			this.onchange = (value) => current_rule.set.piercing.ear.weight = value;
 		}
@@ -3417,21 +3417,21 @@ App.RA.options = (function() {
 
 	class EarPiercingString extends StringEditor {
 		constructor() {
-			super("Ear description", [["默认值", ""]]);
+			super("耳部描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.ear.desc);
 			this.onchange = (value) => current_rule.set.piercing.ear.desc = value;
 		}
 	}
 	class NosePiercingList extends ListSelector {
 		constructor() {
-			super("Nasal piercings", piercingTypes());
+			super("鼻部穿孔", piercingTypes());
 			this.setValue(current_rule.set.piercing.nose.weight);
 			this.onchange = (value) => current_rule.set.piercing.nose.weight = value;
 		}
 	}
 	class NosePiercingString extends StringEditor {
 		constructor() {
-			super("Nasal description", [["默认值", ""]]);
+			super("鼻部描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.nose.desc);
 			this.onchange = (value) => current_rule.set.piercing.nose.desc = value;
 		}
@@ -3439,14 +3439,14 @@ App.RA.options = (function() {
 
 	class EyebrowPiercingList extends ListSelector {
 		constructor() {
-			super("Eyebrow piercings", piercingTypes());
+			super("眉毛穿刺", piercingTypes());
 			this.setValue(current_rule.set.piercing.eyebrow.weight);
 			this.onchange = (value) => current_rule.set.piercing.eyebrow.weight = value;
 		}
 	}
 	class EyebrowPiercingString extends StringEditor {
 		constructor() {
-			super("Eyebrow description", [["默认值", ""]]);
+			super("眉毛描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.eyebrow.desc);
 			this.onchange = (value) => current_rule.set.piercing.eyebrow.desc = value;
 		}
@@ -3454,14 +3454,14 @@ App.RA.options = (function() {
 
 	class NavelPiercingList extends ListSelector {
 		constructor() {
-			super("Navel piercings", piercingTypes());
+			super("脐部穿刺", piercingTypes());
 			this.setValue(current_rule.set.piercing.navel.weight);
 			this.onchange = (value) => current_rule.set.piercing.navel.weight = value;
 		}
 	}
 	class NavelPiercingString extends StringEditor {
 		constructor() {
-			super("Navel description", [["默认值", ""]]);
+			super("脐部描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.navel.desc);
 			this.onchange = (value) => current_rule.set.piercing.navel.desc = value;
 		}
@@ -3469,14 +3469,14 @@ App.RA.options = (function() {
 
 	class NipplePiercingList extends ListSelector {
 		constructor() {
-			super("Nipple piercings", piercingTypes());
+			super("乳头穿刺", piercingTypes());
 			this.setValue(current_rule.set.piercing.nipple.weight);
 			this.onchange = (value) => current_rule.set.piercing.nipple.weight = value;
 		}
 	}
 	class NipplePiercingString extends StringEditor {
 		constructor() {
-			super("Nipple description", [["默认值", ""]]);
+			super("乳头描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.nipple.desc);
 			this.onchange = (value) => current_rule.set.piercing.nipple.desc = value;
 		}
@@ -3488,14 +3488,14 @@ App.RA.options = (function() {
 				["none", 0],
 				["studded", 1]
 			];
-			super("Areola studs", pairs, true);
+			super("乳晕钉", pairs, true);
 			this.setValue(current_rule.set.piercing.areola.desc);
 			this.onchange = (value) => current_rule.set.piercing.areola.desc = value;
 		}
 	}
 	class AreolaPiercingString extends StringEditor {
 		constructor() {
-			super("Areola description", [["默认值", ""]]);
+			super("阿雷奥拉描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.areola.desc);
 			this.onchange = (value) => current_rule.set.piercing.areola.desc = value;
 		}
@@ -3503,14 +3503,14 @@ App.RA.options = (function() {
 
 	class LipPiercingList extends ListSelector {
 		constructor() {
-			super("Lip piercings", piercingTypes());
+			super("唇环", piercingTypes());
 			this.setValue(current_rule.set.piercing.lips.weight);
 			this.onchange = (value) => current_rule.set.piercing.lips.weight = value;
 		}
 	}
 	class LipPiercingString extends StringEditor {
 		constructor() {
-			super("Lip description", [["默认值", ""]]);
+			super("唇部描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.lips.desc);
 			this.onchange = (value) => current_rule.set.piercing.lips.desc = value;
 		}
@@ -3518,28 +3518,28 @@ App.RA.options = (function() {
 
 	class TonguePiercingList extends ListSelector {
 		constructor() {
-			super("Tongue piercing", piercingTypes());
+			super("舌环", piercingTypes());
 			this.setValue(current_rule.set.piercing.tongue.weight);
 			this.onchange = (value) => current_rule.set.piercing.tongue.weight = value;
 		}
 	}
 	class TonguePiercingString extends StringEditor {
 		constructor() {
-			super("Tongue description", [["默认值", ""]]);
+			super("舌部描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.tongue.desc);
 			this.onchange = (value) => current_rule.set.piercing.tongue.desc = value;
 		}
 	}
 	class ClitPiercingList extends ListSelector {
 		constructor() {
-			super("Clit piercing", piercingTypes());
+			super("阴蒂环", piercingTypes());
 			this.setValue(current_rule.set.piercing.genitals.weight);
 			this.onchange = (value) => current_rule.set.piercing.genitals.weight = value;
 		}
 	}
 	class ClitPiercingString extends StringEditor {
 		constructor() {
-			super("Clit description", [["默认值", ""]]);
+			super("阴蒂描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.genitals.desc);
 			this.onchange = (value) => current_rule.set.piercing.genitals.desc = value;
 		}
@@ -3558,7 +3558,7 @@ App.RA.options = (function() {
 
 	class LabiaPiercingList extends ListSelector {
 		constructor() {
-			super("Pussylips piercings", piercingTypes());
+			super("阴唇环", piercingTypes());
 			this.setValue(current_rule.set.piercing.vagina.weight);
 			this.onchange = (value) => current_rule.set.piercing.vagina.weight = value;
 		}
@@ -3566,21 +3566,21 @@ App.RA.options = (function() {
 
 	class LabiaPiercingString extends StringEditor {
 		constructor() {
-			super("Pussylips description", [["默认值", ""]]);
+			super("Pussylips描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.vagina.desc);
 			this.onchange = (value) => current_rule.set.piercing.vagina.desc = value;
 		}
 	}
 	class ShaftPiercingList extends ListSelector {
 		constructor() {
-			super("Shaft piercings", piercingTypes());
+			super("阴茎穿刺", piercingTypes());
 			this.setValue(current_rule.set.piercing.dick.weight);
 			this.onchange = (value) => current_rule.set.piercing.dick.weight = value;
 		}
 	}
 	class ShaftPiercingString extends StringEditor {
 		constructor() {
-			super("Shaft description", [["默认值", ""]]);
+			super("阴茎描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.dick.desc);
 			this.onchange = (value) => current_rule.set.piercing.dick.desc = value;
 		}
@@ -3588,7 +3588,7 @@ App.RA.options = (function() {
 
 	class PerineumPiercingList extends ListSelector {
 		constructor() {
-			super("Perianal piercings", piercingTypes());
+			super("肛周穿刺", piercingTypes());
 			this.setValue(current_rule.set.piercing.anus.weight);
 			this.onchange = (value) => current_rule.set.piercing.anus.weight = value;
 		}
@@ -3596,7 +3596,7 @@ App.RA.options = (function() {
 
 	class PerineumPiercingString extends StringEditor {
 		constructor() {
-			super("Perianal description", [["默认值", ""]]);
+			super("肛周描述", [["默认值", ""]]);
 			this.setValue(current_rule.set.piercing.anus.desc);
 			this.onchange = (value) => current_rule.set.piercing.anus.desc = value;
 		}
@@ -3608,7 +3608,7 @@ App.RA.options = (function() {
 				["none", 0],
 				["applied", 1]
 			];
-			super("Corset piercings", pairs, true);
+			super("束身衣穿刺", pairs, true);
 			this.setValue(current_rule.set.piercing.corset.weight);
 			this.onchange = (value) => current_rule.set.piercing.corset.weight = value;
 		}
@@ -3616,7 +3616,7 @@ App.RA.options = (function() {
 
 	class CorsetPiercingString extends StringEditor {
 		constructor() {
-			super("Corset description", [["默认值", ""]], true);
+			super("束身衣描述", [["默认值", ""]], true);
 			this.setValue(current_rule.set.piercing.corset.desc);
 			this.onchange = (value) => current_rule.set.piercing.corset.desc = value;
 		}
@@ -3624,7 +3624,7 @@ App.RA.options = (function() {
 
 	class AutoBrandingList extends BooleanSwitch {
 		constructor() {
-			super("Automatic branding", [0, 1]);
+			super("自动烙印", [0, 1]);
 			this.setValue(current_rule.set.autoBrand);
 			this.onchange = (value) => current_rule.set.autoBrand = value;
 		}
@@ -3638,87 +3638,87 @@ App.RA.options = (function() {
 
 			// Head
 			this._cheeks = new ListSubSection(this, "Cheeks", [
-				["Left", "left cheek"],
-				["Right", "right cheek"],
+				["Left", "左脸颊"],
+				["Right", "右脸颊"],
 				["二者", "cheeks"]
 			]);
 
 			this._ears = new ListSubSection(this, "Ears", [
-				["Left", "left ear"],
-				["Right", "right ear"],
+				["Left", "左耳"],
+				["Right", "右耳"],
 				["二者", "ears"]
 
 			]);
 
 			// Torso
 			this._breasts = new ListSubSection(this, "Breasts", [
-				["Left", "left breast"],
-				["Right", "right breast"],
+				["Left", "左胸"],
+				["Right", "右胸"],
 				["二者", "breasts"]
 
 			]);
 
 			// Arms
 			this._shoulders = new ListSubSection(this, "Shoulders", [
-				["Left", "left shoulder"],
-				["Right", "right shoulder"],
+				["Left", "左肩"],
+				["Right", "右肩"],
 				["二者", "shoulders"]
 
 			]);
 
-			this._upperArms = new ListSubSection(this, "Arms, upper", [
-				["Left", "left upper arm"],
-				["Right", "right upper arm"],
-				["二者", "upper arms"]
+			this._upperArms = new ListSubSection(this, "上肢", [
+				["Left", "左上臂"],
+				["Right", "右上臂"],
+				["二者", "大臂"]
 
 			]);
 
-			this._lowerArms = new ListSubSection(this, "Arms, lower", [
-				["Left", "left lower arm"],
-				["Right", "right lower arm"],
-				["二者", "lower arms"]
+			this._lowerArms = new ListSubSection(this, "下肢", [
+				["Left", "左下臂"],
+				["Right", "右下臂"],
+				["二者", "小臂"]
 			]);
 
 			this._wrist = new ListSubSection(this, "Wrist", [
-				["Left", "left wrist"],
-				["Right", "right wrist"],
+				["Left", "左腕"],
+				["Right", "右腕"],
 				["二者", "wrists"]
 			]);
 
 			this._hand = new ListSubSection(this, "Hand", [
-				["Left", "left hand"],
-				["Right", "right hand"],
+				["Left", "左手"],
+				["Right", "右手"],
 				["二者", "hands"]
 			]);
 
 			// Legs
 			this._buttocks = new ListSubSection(this, "Buttocks", [
-				["Left", "left buttock"],
-				["Right", "right buttock"],
+				["Left", "左臀部"],
+				["Right", "右臀部"],
 				["二者", "buttocks"]
 			]);
 
 			this._thigh = new ListSubSection(this, "Thigh", [
-				["Left", "left thigh"],
-				["Right", "right thigh"],
+				["Left", "左大腿"],
+				["Right", "右大腿"],
 				["二者", "thighs"]
 			]);
 
 			this._calf = new ListSubSection(this, "Calf", [
-				["Left", "left calf"],
-				["Right", "right calf"],
+				["Left", "左小腿"],
+				["Right", "右小腿"],
 				["二者", "calves"]
 			]);
 
 			this._ankle = new ListSubSection(this, "Ankle", [
-				["Left", "left ankle"],
-				["Right", "right ankle"],
+				["Left", "左脚踝"],
+				["Right", "右脚踝"],
 				["二者", "ankles"]
 			]);
 
 			this._feet = new ListSubSection(this, "Feet", [
-				["Left", "left foot"],
-				["Right", "right foot"],
+				["Left", "左脚"],
+				["Right", "右脚"],
 				["二者", "feet"]
 			]);
 
@@ -3727,9 +3727,9 @@ App.RA.options = (function() {
 				["Neck", "neck"],
 				["Chest", "chest"],
 				["Back", "back"],
-				["Lower Back", "lower back"],
+				["下背部", "下背部"],
 				["Belly", "belly"],
-				["Pubic mound", "pubic mound"]
+				["耻骨隆起", "阴阜"]
 			]);
 
 			// Ignoring testicles and penis for now, as not all slaves have them.
@@ -3760,8 +3760,8 @@ App.RA.options = (function() {
 	class BrandDesignList extends StringEditor {
 		constructor() {
 			const items = [
-				["Your slaving emblem", "your personal symbol"],
-				["Your initials", "your initials"],
+				["你的奴隶印记", "你的个人符号"],
+				["你的姓名首字母", "你的姓名首字母"],
 				["SLUT"],
 				["WHORE"],
 				["SLAVE"],
@@ -3769,130 +3769,130 @@ App.RA.options = (function() {
 				["MEAT"],
 				["CUMDUMP"],
 				["LOVER"],
-				["Pussy symbol", "a pussy symbol"],
-				["Anus symbol", "an anus symbol"],
-				["Penis symbol", "a penis symbol"],
-				["Lady", "a lady silhouette"],
-				["Princess", "a princess silhouette"],
-				["Queen", "a queen silhouette"],
-				["Angel", "an angel silhouette"],
-				["Devil", "a devil silhouette"]
+				["阴蒂符号", "一个阴蒂符号"],
+				["肛门符号", "一个肛门符号"],
+				["阴茎符号", "一个阴茎符号"],
+				["Lady", "一位女性剪影"],
+				["Princess", "一位公主剪影"],
+				["Queen", "一位女王的剪影"],
+				["Angel", "一位天使的剪影"],
+				["Devil", "一位魔鬼的剪影"]
 			];
 
 			if (FutureSocieties.isActive('FSSupremacist') || FutureSocieties.isActive('FSSubjugationist')) {
-				items.push(["(FS) Racial Slur", "a racial slur"]);
+				items.push(["(FS) 种族侮辱", "一种种族侮辱"]);
 			}
 
 			if (FutureSocieties.isActive('FSSupremacist') && V.arcologies[0].FSSupremacistRace === "white") {
-				items.push(["(FS) Swastika", "a swastika"]);
+				items.push(["(FS) 十字标记", "a swastika"]);
 			}
 
 			if (FutureSocieties.isActive('FSSubjugationist') && V.arcologies[0].FSSubjugationistRace === "semitic") {
-				items.push(["(FS) Star of David", "a Star of David"]);
+				items.push(["(FS) 大卫之星", "一个大卫之星"]);
 			}
 
 			if (FutureSocieties.isActive('FSGenderRadicalist') || FutureSocieties.isActive('FSGenderFundamentalist')) {
-				items.push(["(FS) Gender Symbol", "a gender symbol"]);
+				items.push(["（FS）性别符号", "一个性别符号"]);
 			}
 
 			if (FutureSocieties.isActive('FSPaternalist')) {
-				items.push(["(FS) Personal Symbol", "$his 专属个人符号"]);
+				items.push(["（FS）个人符号", "$his 专属个人符号"]);
 			}
 
 			if (FutureSocieties.isActive('FSDegradationist')) {
-				items.push(["(FS) Chain Symbol", "a chain symbol"]);
+				items.push(["（FS）锁链符号", "一个锁链符号"]);
 			}
 
 			if (FutureSocieties.isActive('FSIntellectualDependency')) {
-				items.push(["(FS) Scores", "$he每天需要多少性爱"]);
+				items.push(["（FS）分数", "$he每天需要多少性爱"]);
 			}
 
 			if (FutureSocieties.isActive('FSSlaveProfessionalism')) {
-				items.push(["(FS) Scores", "$his 奴隶资质测试平均分"]);
+				items.push(["（FS）分数", "$his 奴隶资质测试平均分"]);
 			}
 
 			if (FutureSocieties.isActive('FSBodyPurist')) {
-				items.push(["(FS) Vitruvian Man", "a Vitruvian man"]);
+				items.push(["（FS）维特鲁威人", "一个维特鲁威人"]);
 			}
 
 			if (FutureSocieties.isActive('FSTransformationFetishist')) {
-				items.push(["(FS) Most Desired Implants", "一份理想植入体候选清单"]);
+				items.push(["(FS) 最受追捧的植入物", "一份理想植入体候选清单"]);
 			}
 
 			if (FutureSocieties.isActive('FSYouthPreferentialist')) {
-				items.push(["(FS) Virginity Status", "$his virginity status"]);
+				items.push(["(FS) 处女状态", "$his virginity status"]);
 			}
 
 			if (FutureSocieties.isActive('FSMaturityPreferentialist')) {
-				items.push(["(FS) Sexual Skill Info", "$his sexual skills"]);
+				items.push(["(FS) 性技能信息", "$his sexual skills"]);
 			}
 
 			if (FutureSocieties.isActive('FSPetiteAdmiration') || FutureSocieties.isActive('FSStatuesqueGlorification')) {
-				items.push(["(FS) Current height", "$his current height"]);
+				items.push(["(FS) 当前身高", "$his current height"]);
 			}
 
 			if (FutureSocieties.isActive('FSSlimnessEnthusiast')) {
-				items.push(["(FS) Breast Ceiling", "$his 绝对最大胸部尺寸"]);
+				items.push(["(FS) 乳房上限", "$his 绝对最大胸部尺寸"]);
 			}
 
 			if (FutureSocieties.isActive('FSAssetExpansionist')) {
-				items.push(["(FS) Breast Floor", "$his 绝对最小胸部尺寸"]);
+				items.push(["(FS) 乳房下限", "$his 绝对最小胸部尺寸"]);
 			}
 
 			if (FutureSocieties.isActive('FSPastoralist')) {
-				items.push(["(FS) Product Quality", "$his 身体产物质量"]);
+				items.push(["(FS) 产品质量", "$his 身体产物质量"]);
 			}
 
 			if (FutureSocieties.isActive('FSPhysicalIdealist')) {
-				items.push(["(FS) Deadlift Info", "$his deadlift record"]);
+				items.push(["(FS) 硬拉信息", "$his deadlift record"]);
 			}
 
 			if (FutureSocieties.isActive('FSHedonisticDecadence')) {
-				items.push(["(FS) Weight Record", "$his 最高称重"]);
+				items.push(["(FS) 重量记录", "$his 最高称重"]);
 			}
 
 			if (V.arcologies[0].FSHedonisticDecadence && V.PC.refreshmentType === 2) {
-				items.push(["(FS) Favorite Food", `一大份${V.PC.refreshment}`]);
+				items.push(["(FS) 最喜欢的食物", `一大份${V.PC.refreshment}`]);
 			}
 
 			if (FutureSocieties.isActive('FSRepopulationFocus')) {
-				items.push(["(FS) Birth Count", "$he生育过的孩子数量"]);
+				items.push(["(FS) 出生次数", "$he生育过的孩子数量"]);
 			}
 
 			if (FutureSocieties.isActive('FSChattelReligionist')) {
-				items.push(["(FS) Religious Symbol", "a religious symbol"]);
+				items.push(["(FS) 宗教符号", "一个宗教符号"]);
 			}
 
 			if (FutureSocieties.isActive('FSRomanRevivalist')) {
-				items.push(["(FS) Republican Crest", "你们共和国的一个小徽章"]);
+				items.push(["(FS) 共和国徽章", "你们共和国的一个小徽章"]);
 			}
 
 			if (FutureSocieties.isActive('FSNeoImperialist')) {
-				items.push(["(FS) Imperial Family Crest", "一枚带有你家族徽记的小纹章"]);
+				items.push(["(FS) 帝室家徽", "一枚带有你家族徽记的小纹章"]);
 			}
 
 			if (FutureSocieties.isActive('FSAztecRevivalist')) {
-				items.push(["(FS) Seven Serpents", "一个阿兹特克诸神的小符号"]);
+				items.push(["(FS) 七蛇", "一个阿兹特克诸神的小符号"]);
 			}
 
 			if (FutureSocieties.isActive('FSEgyptianRevivalist')) {
-				items.push(["(FS) Dynastic Sigil", "你们王朝的一个小印记"]);
+				items.push(["（FS）家族纹章", "你们王朝的一个小印记"]);
 			}
 
 			if (FutureSocieties.isActive('FSEdoRevivalist')) {
-				items.push(["(FS) Mon", "一幅幕府家纹的小图"]);
+				items.push(["（FS）莫诺", "一幅幕府家纹的小图"]);
 			}
 
 			if (FutureSocieties.isActive('FSArabianRevivalist')) {
-				items.push(["(FS) Caliphate Symbol", "哈里发国的一个小标志"]);
+				items.push(["（FS）哈里发符号", "哈里发国的一个小标志"]);
 			}
 
 			if (FutureSocieties.isActive('FSChineseRevivalist')) {
-				items.push(["(FS) Imperial Seal", "一枚你的帝国印章的小图像"]);
+				items.push(["（FS）帝国印章", "一枚你的帝国印章的小图像"]);
 			}
 
 			if (FutureSocieties.isActive('FSAntebellumRevivalist')) {
-				items.push(["(FS) Fleur-de-lis", "一个代表百合花的精巧小符号"]);
+				items.push(["（FS）鸢尾花", "一个代表百合花的精巧小符号"]);
 			}
 
 			super("你的品牌设计是", items, true, true);
@@ -3904,15 +3904,15 @@ App.RA.options = (function() {
 	function commonTattoos() {
 		return [
 			["none", 0],
-			["tribal patterns"],
+			["部落图案"],
 			["flowers"],
 			["counting"],
 			["advertisements"],
-			["rude words"],
+			["粗俗的词语"],
 			["degradation"],
-			["bovine patterns"],
-			["Asian art"],
-			["permanent makeup"],
+			["牛的图案"],
+			["亚洲艺术"],
+			["纹身"],
 			["sacrament"],
 			["sacrilege"],
 			["possessive"],
@@ -3922,7 +3922,7 @@ App.RA.options = (function() {
 
 	class FaceTattooList extends ListSelector {
 		constructor() {
-			super("Facial tattoos", commonTattoos());
+			super("面部纹身", commonTattoos());
 			this.setValue(current_rule.set.lipsTat);
 			this.onchange = (value) => current_rule.set.lipsTat = value;
 		}
@@ -3930,7 +3930,7 @@ App.RA.options = (function() {
 
 	class ShoulderTattooList extends ListSelector {
 		constructor() {
-			super("Shoulder tattoos", commonTattoos());
+			super("肩部纹身", commonTattoos());
 			this.setValue(current_rule.set.shouldersTat);
 			this.onchange = (value) => current_rule.set.shouldersTat = value;
 		}
@@ -3938,7 +3938,7 @@ App.RA.options = (function() {
 
 	class ChestTattooList extends ListSelector {
 		constructor() {
-			super("Chest tattoos", commonTattoos());
+			super("胸部纹身", commonTattoos());
 			this.setValue(current_rule.set.boobsTat);
 			this.onchange = (value) => current_rule.set.boobsTat = value;
 		}
@@ -3946,7 +3946,7 @@ App.RA.options = (function() {
 
 	class ArmTattooList extends ListSelector {
 		constructor() {
-			super("Arm tattoos", commonTattoos());
+			super("手臂纹身", commonTattoos());
 			this.setValue(current_rule.set.armsTat);
 			this.onchange = (value) => current_rule.set.armsTat = value;
 		}
@@ -3954,7 +3954,7 @@ App.RA.options = (function() {
 
 	class UpperBackTattooList extends ListSelector {
 		constructor() {
-			super("Upper back tattoos", commonTattoos());
+			super("背部上部纹身", commonTattoos());
 			this.setValue(current_rule.set.backTat);
 			this.onchange = (value) => current_rule.set.backTat = value;
 		}
@@ -3962,7 +3962,7 @@ App.RA.options = (function() {
 
 	class LowerBackTattooList extends ListSelector {
 		constructor() {
-			super("Lower back tattoos", commonTattoos());
+			super("背部下部纹身", commonTattoos());
 			this.setValue(current_rule.set.stampTat);
 			this.onchange = (value) => current_rule.set.stampTat = value;
 		}
@@ -3970,7 +3970,7 @@ App.RA.options = (function() {
 
 	class AbdomenTattooList extends ListSelector {
 		constructor() {
-			super("Abdomen tattoos", commonTattoos().concat([['lewd crest']]));
+			super("腹部纹身", commonTattoos().concat([['露骨纹章']]));
 			this.setValue(current_rule.set.vaginaTat);
 			this.onchange = (value) => current_rule.set.vaginaTat = value;
 		}
@@ -3978,7 +3978,7 @@ App.RA.options = (function() {
 
 	class DickTattooList extends ListSelector {
 		constructor() {
-			super("Dick tattoos", commonTattoos());
+			super("阴茎纹身", commonTattoos());
 			this.setValue(current_rule.set.dickTat);
 			this.onchange = (value) => current_rule.set.dickTat = value;
 		}
@@ -3986,7 +3986,7 @@ App.RA.options = (function() {
 
 	class ButtockTattooList extends ListSelector {
 		constructor() {
-			super("Buttock tattoos:", commonTattoos());
+			super("臀部纹身:", commonTattoos());
 			this.setValue(current_rule.set.buttTat);
 			this.onchange = (value) => current_rule.set.buttTat = value;
 		}
@@ -4002,7 +4002,7 @@ App.RA.options = (function() {
 
 	class LegTattooList extends ListSelector {
 		constructor() {
-			super("Leg tattoos", commonTattoos());
+			super("腿部纹身", commonTattoos());
 			this.setValue(current_rule.set.legsTat);
 			this.onchange = (value) => current_rule.set.legsTat = value;
 		}
@@ -4013,7 +4013,7 @@ App.RA.options = (function() {
 			const items = [
 				["remove", "remove"],
 				["tally", "tally"],
-				["total tally", "total tally"],
+				["总数", "总数"],
 			];
 			super("每次成功生育就纹上一个标记", items, true);
 			this.setValue(current_rule.set.birthsTat);
@@ -4039,9 +4039,9 @@ App.RA.options = (function() {
 				["mute", 0],
 				["deep", 1],
 				["feminine", 2],
-				["high, girly", 3],
+				["高挑，少女感", 3],
 			];
-			super("Voice modification", items, true);
+			super("声音修改", items, true);
 			this.setValue(current_rule.set.surgery.voice);
 			this.onchange = (value) => current_rule.set.surgery.voice = value;
 		}
@@ -4053,7 +4053,7 @@ App.RA.options = (function() {
 				["fixed", 1],
 				["blurred", -1],
 			];
-			super("Vision correction", items, true);
+			super("视力矫正", items, true);
 			this.setValue(current_rule.set.surgery.eyes);
 			this.onchange = (value) => current_rule.set.surgery.eyes = value;
 		}
@@ -4065,7 +4065,7 @@ App.RA.options = (function() {
 				["fixed", 1],
 				["clipped", -1],
 			];
-			super("Heels correction", items, true);
+			super("高跟鞋矫正", items, true);
 			this.setValue(current_rule.set.surgery.heels);
 			this.onchange = (value) => current_rule.set.surgery.heels = value;
 		}
@@ -4077,7 +4077,7 @@ App.RA.options = (function() {
 				["fixed", 0],
 				["muffled", -1],
 			];
-			super("Hearing correction", items, true);
+			super("听力矫正", items, true);
 			this.setValue(current_rule.set.surgery.hears);
 			this.onchange = (value) => current_rule.set.surgery.hears = value;
 		}
@@ -4089,7 +4089,7 @@ App.RA.options = (function() {
 				["fixed", 0],
 				["disabled", -1],
 			];
-			super("Olfactory correction", items, true);
+			super("嗅觉矫正", items, true);
 			this.setValue(current_rule.set.surgery.smells);
 			this.onchange = (value) => current_rule.set.surgery.smells = value;
 		}
@@ -4101,7 +4101,7 @@ App.RA.options = (function() {
 				["fixed", 0],
 				["disabled", -1],
 			];
-			super("Gustatory correction", items, true);
+			super("味觉矫正", items, true);
 			this.setValue(current_rule.set.surgery.tastes);
 			this.onchange = (value) => current_rule.set.surgery.tastes = value;
 		}
@@ -4113,7 +4113,7 @@ App.RA.options = (function() {
 				["implanted", 1],
 				["removed", 0],
 			];
-			super("Lactation drug implants", items, true);
+			super("哺乳药物植入", items, true);
 			this.setValue(current_rule.set.surgery.lactation);
 			this.onchange = (value) => current_rule.set.surgery.lactation = value;
 		}
@@ -4134,8 +4134,8 @@ App.RA.options = (function() {
 	class VasectomyList extends RadioSelector {
 		constructor() {
 			const items = [
-				["apply vasectomy", true],
-				["undo vasectomy", false],
+				["实施输精管结扎", true],
+				["撤销输精管结扎", false],
 			];
 			super("为有睾丸的奴隶进行输精管切除术", items, true);
 			this.setValue(current_rule.set.surgery.vasectomy);
@@ -4161,7 +4161,7 @@ App.RA.options = (function() {
 
 	class ChemicallyCastrateSwitch extends BooleanSwitch {
 		constructor() {
-			super("Chemically castrate");
+			super("化学去势");
 			this.setValue(current_rule.set.surgery.chemicallyCastrate);
 			this.onchange = (value) => current_rule.set.surgery.chemicallyCastrate = value;
 		}
@@ -4177,7 +4177,7 @@ App.RA.options = (function() {
 
 	class RemoveDickSwitch extends BooleanSwitch {
 		constructor() {
-			super("Remove penis");
+			super("移除阴茎");
 			this.setValue(current_rule.set.surgery.removeDick);
 			this.onchange = (value) => current_rule.set.surgery.removeDick = value;
 		}
@@ -4198,7 +4198,7 @@ App.RA.options = (function() {
 				["fertility", 1],
 				["sympathy", 2]
 			];
-			super("Ovary implants type", items, true);
+			super("卵巢植入类型", items, true);
 			this.setValue(current_rule.set.surgery.ovaImplant);
 			this.onchange = (value) => current_rule.set.surgery.ovaImplant = value;
 		}
@@ -4217,9 +4217,9 @@ App.RA.options = (function() {
 		constructor() {
 			const items = [
 				["sterilize", true],
-				["restore fertility", false],
+				["恢复生育能力", false],
 			];
-			super("Sterilize womb", items, true, "Includes anal womb");
+			super("绝育子宫", items, true, "包含肛门子宫");
 			this.setValue(current_rule.set.surgery.sterilize);
 			this.onchange = (value) => current_rule.set.surgery.sterilize = value;
 		}
@@ -4227,7 +4227,7 @@ App.RA.options = (function() {
 
 	class OophorectomySwitch extends BooleanSwitch {
 		constructor() {
-			super("Remove ovaries");
+			super("移除卵巢");
 			this.setValue(current_rule.set.surgery.oophorectomy);
 			this.onchange = (value) => current_rule.set.surgery.oophorectomy = value;
 		}
@@ -4235,7 +4235,7 @@ App.RA.options = (function() {
 
 	class RemovePussySwitch extends BooleanSwitch {
 		constructor() {
-			super("Remove pussy");
+			super("移除阴蒂");
 			this.setValue(current_rule.set.surgery.removePussy);
 			this.onchange = (value) => current_rule.set.surgery.removePussy = value;
 		}
@@ -4248,7 +4248,7 @@ App.RA.options = (function() {
 				["subtle", 1],
 				["invasive", 2],
 			];
-			super("Cosmetic Surgery", items, true);
+			super("整形手术", items, true);
 			this.setValue(current_rule.set.surgery.cosmetic);
 			this.onchange = (value) => current_rule.set.surgery.cosmetic = value;
 		}
@@ -4263,7 +4263,7 @@ App.RA.options = (function() {
 				["huge", App.Utils.makeRange(70, 70)],
 				["facepussy", App.Utils.makeRange(95, 95)],
 			];
-			super("Lip implants", items, true, 0, 95);
+			super("嘴唇植入物", items, true, 0, 95);
 			this.setValue(current_rule.set.surgery.lips);
 			this.onchange = (value) => current_rule.set.surgery.lips = value;
 		}
@@ -4278,7 +4278,7 @@ App.RA.options = (function() {
 				["huge", App.Utils.makeRange(6, 6)],
 				["maximized", App.Utils.makeRange(9, 9)],
 			];
-			super("Buttock implants", items, true, 0, 9);
+			super("臀部植入物", items, true, 0, 9);
 			this.setValue(current_rule.set.surgery.butt);
 			this.onchange = (value) => current_rule.set.surgery.butt = value;
 		}
@@ -4291,10 +4291,10 @@ App.RA.options = (function() {
 				["slim", App.Utils.makeRange(400, 400)],
 				["stacked", App.Utils.makeRange(1000, 1000)],
 				["huge", App.Utils.makeRange(2000, 2000)],
-				["barely functional", App.Utils.makeRange(9000, 9000)],
+				["勉强能用", App.Utils.makeRange(9000, 9000)],
 				["maximized", App.Utils.makeRange(48000, 48000)]
 			];
-			super("Breast implants", items, true, 0, 48000, true);
+			super("乳房植入物", items, true, 0, 48000, true);
 			this.setValue(current_rule.set.surgery.boobs);
 			this.onchange = (value) => current_rule.set.surgery.boobs = value;
 		}
@@ -4307,7 +4307,7 @@ App.RA.options = (function() {
 				["perky", "perky"],
 				["torpedo-shaped", "torpedo-shaped"]
 			];
-			super("Breast shape", items);
+			super("乳房形状", items);
 			this.setValue(current_rule.set.surgery.boobShape);
 			this.onchange = (value) => current_rule.set.surgery.boobShape = value;
 		}
@@ -4334,11 +4334,11 @@ App.RA.options = (function() {
 			const items = [
 				["normal", 0],
 				["large", 1],
-				["unusually wide", 2],
+				["异常宽大", 2],
 				["huge", 3],
 				["massive", 4]
 			];
-			super("Areolae size", items);
+			super("阴蒂大小", items);
 			this.setValue(current_rule.set.surgery.areolae);
 			this.onchange = (value) => current_rule.set.surgery.areolae = value;
 		}
@@ -4351,7 +4351,7 @@ App.RA.options = (function() {
 				["star", "star"],
 				["heart", "heart"]
 			];
-			super("Areolae shape", items);
+			super("乳晕形状", items);
 			this.setValue(current_rule.set.surgery.areolaeShape);
 			this.onchange = (value) => current_rule.set.surgery.areolaeShape = value;
 		}
@@ -4369,8 +4369,8 @@ App.RA.options = (function() {
 				["Broadening", 1]
 			];
 			if (V.surgeryUpgrade) {
-				items.unshift(["Advanced narrowing", -2]);
-				items.push(["Advanced broadening", 2]);
+				items.unshift(["高级缩窄", -2]);
+				items.push(["高级扩宽", 2]);
 			}
 			super(`${label.toUpperFirst()} change`, items, true);
 			this.setValue(current_rule.set.surgery[`${target}Implant`]);
@@ -4379,11 +4379,11 @@ App.RA.options = (function() {
 		*/
 		constructor(label, target) {
 			const items = [
-				["Very narrow", -2],
+				["非常窄", -2],
 				["Narrow", -1],
 				["Average", 0],
 				["Broad", 1],
-				["Very broad", 2]
+				["非常宽", 2]
 			];
 			if (target === "hips" && V.surgeryUpgrade) {
 				items.push(["Hyper", 3]);
@@ -4400,10 +4400,10 @@ App.RA.options = (function() {
 			const items = [
 				["Normal", "normal"],
 				["Fillable", "fillable"],
-				["Advanced fillable", "advanced fillable"]
+				["高级可填充", "高级可填充"]
 			];
 			if (V.arcologies[0].FSTransformationFetishistResearch === 1) {
-				items.push(["Hyper fillable", "hyper fillable"]);
+				items.push(["超级可填充", "超可填充"]);
 			}
 			items.push(["字符串", "string"]);
 			super(`${label.toUpperFirst()} 植入物类型`, items);
@@ -4429,9 +4429,9 @@ App.RA.options = (function() {
 		constructor() {
 			const items = [
 				["tightening", 1],
-				["virginity restoration", 2],
+				["处女膜修复", 2],
 			];
-			super("Orifice Tightening", items, true);
+			super("孔道紧致", items, true);
 			this.setValue(current_rule.set.surgery.holes);
 			this.onchange = (value) => current_rule.set.surgery.holes = value;
 		}
@@ -4439,7 +4439,7 @@ App.RA.options = (function() {
 
 	class TummyTuckSurgerySwitch extends BooleanSwitch {
 		constructor() {
-			super("Tummy Tuck");
+			super("腹部塑形");
 			this.setValue(current_rule.set.surgery.tummy);
 			this.onchange = (value) => current_rule.set.surgery.tummy = value;
 		}
@@ -4451,7 +4451,7 @@ App.RA.options = (function() {
 				["keep", 1],
 				["removal", 2],
 			];
-			super("Body Hair", items, true);
+			super("体毛", items, true);
 			this.setValue(current_rule.set.surgery.bodyhair);
 			this.onchange = (value) => current_rule.set.surgery.bodyhair = value;
 		}
@@ -4473,12 +4473,12 @@ App.RA.options = (function() {
 		constructor() {
 			// TODO:@franklygeorge: if this is still used then it needs updating
 			const items = [
-				["normal ears", 1],
-				["small elfin ears", 2],
-				["long elfin ears", 3],
-				["bovine ears", 4],
+				["正常耳朵", 1],
+				["小精灵耳朵", 2],
+				["长精灵耳朵", 3],
+				["牛耳", 4],
 			];
-			super("Ear Shape", items, true);
+			super("耳朵形状", items, true);
 			this.setValue(current_rule.set.surgery.earShape);
 			this.onchange = (value) => current_rule.set.surgery.earShape = value;
 		}
@@ -4488,14 +4488,14 @@ App.RA.options = (function() {
 		constructor() {
 			const items = [
 				["none", 1],
-				["curved succubus horns", 2],
-				["backswept horns", 3],
-				["cow horns", 4],
-				["one long oni horn", 5],
-				["two long oni horns", 6],
-				["small horns", 7],
+				["弯曲的恶魔角", 2],
+				["向后弯曲的角", 3],
+				["牛角", 4],
+				["一个长长的鬼面角", 5],
+				["两只长长的鬼怪角", 6],
+				["小角", 7],
 			];
-			super("Horn Implants", items, true);
+			super("角植入物", items, true);
 			this.setValue(current_rule.set.surgery.horn);
 			this.onchange = (value) => current_rule.set.surgery.horn = value;
 		}
@@ -4523,9 +4523,9 @@ App.RA.options = (function() {
 					items.push([f.manager.desc.position, f.manager.desc.assignment]);
 				}
 			}
-			items.push(["Previous Assignment", "@prevAssignment"]);
+			items.push(["先前任务", "@prevAssignment"]);
 
-			super("Automatically set assignment", items);
+			super("自动分配任务", items);
 			this.setValue(current_rule.set.setAssignment);
 			this.onchange = (value) => current_rule.set.setAssignment = value;
 		}
@@ -4533,8 +4533,8 @@ App.RA.options = (function() {
 
 	class ArenaAssignmentList extends ListSelector {
 		constructor() {
-			const items = [["remove from arena", 0], ["train at arena", 1]];
-			super("Arena assignment", items);
+			const items = [["从竞技场移除", 0], ["在竞技场训练", 1]];
+			super("竞技场分配", items);
 			this.setValue(current_rule.set.arenaRules);
 			this.onchange = (value) => current_rule.set.arenaRules = value;
 		}
@@ -4542,8 +4542,8 @@ App.RA.options = (function() {
 
 	class PitAssignmentList extends ListSelector {
 		constructor() {
-			const items = [["remove from pit", 0], ["assign to pit", 1]];
-			super("Pit assignment", items);
+			const items = [["从角斗场移除", 0], ["分配到角斗场", 1]];
+			super("角斗场分配", items);
 			this.setValue(current_rule.set.pitRules);
 			this.onchange = (value) => current_rule.set.pitRules = value;
 		}
@@ -4555,7 +4555,7 @@ App.RA.options = (function() {
 				["install", "install"],
 				["remove", "remove"],
 			];
-			super("Belly implant", items, true);
+			super("腹部植入物", items, true);
 			this.setValue(current_rule.set.surgery.bellyImplant);
 			this.onchange = (value) => current_rule.set.surgery.bellyImplant = value;
 		}
@@ -4587,7 +4587,7 @@ App.RA.options = (function() {
 
 	class OverridePosePrompt extends StringEditor {
 		constructor() {
-			super("Override pose prompt", [], true, false);
+			super("覆盖姿势提示", [], true, false);
 			this.setValue(current_rule.set.posePrompt);
 			this.onchange = (value) => current_rule.set.posePrompt = value;
 		}
@@ -4919,7 +4919,7 @@ App.RA.options = (function() {
 				["Include", 0],
 				["Exclude", 1],
 			];
-			super("Automatic image generation", pairs);
+			super("自动图像生成", pairs);
 			this.setValue(current_rule.set.aiAutoRegenExclude);
 			this.onchange = (value) => current_rule.set.aiAutoRegenExclude = value;
 		}
@@ -4929,36 +4929,36 @@ App.RA.options = (function() {
 		constructor() {
 			const items = [
 				["natural"],
-				["pure white"],
+				["纯白色"],
 				["ivory"],
 				["white"],
-				["extremely pale"],
-				["very pale"],
+				["极其苍白"],
+				["非常苍白"],
 				["pale"],
-				["extremely fair"],
-				["very fair"],
+				["极其白皙"],
+				["非常白皙"],
 				["fair"],
 				["light"],
-				["light olive"],
+				["浅橄榄色"],
 				["tan"],
 				["olive"],
 				["bronze"],
-				["dark olive"],
+				["深橄榄色"],
 				["dark"],
-				["light beige"],
+				["浅米色"],
 				["beige"],
-				["dark beige"],
-				["light brown"],
+				["深米色"],
+				["浅棕色"],
 				["brown"],
-				["dark brown"],
+				["深棕色"],
 				["black"],
 				["ebony"],
-				["pure black"],
-				["sun tanned"],
-				["spray tanned"],
+				["纯黑色"],
+				["晒成古铜色的"],
+				["喷雾晒黑"],
 				...App.Medicine.Modification.dyedSkins
 			];
-			super("Dye or tan skin", items);
+			super("染发或晒黑皮肤", items);
 			this.setValue(current_rule.set.skinColor);
 			this.onchange = (x) => current_rule.set.skinColor = x;
 		}

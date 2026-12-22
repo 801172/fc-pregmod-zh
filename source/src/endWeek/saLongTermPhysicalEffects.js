@@ -76,13 +76,13 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 	function fuckdollEffects(slave) {
 		if (getBestVision(slave) > 0) {
 			if (slave.fuckdoll > random(20, 100)) {
-				r.push(`${His}套装使${him}失明，且${his} <span class="health dec">因长期不用，视力恶化</span>。`);
+				r.push(`${His}套装使${him}失明，且${his}<span class="health dec">因长期不用，视力恶化</span>。`);
 				eyeSurgery(slave, "both", "blind");
 			}
 		}
 		if (slave.hears >= 0) {
 			if (slave.fuckdoll > random(20, 100)) {
-				r.push(`${His}套装使${him}失聪，且${his} <span class="health dec">因长期不用，听力恶化</span>。`);
+				r.push(`${His}套装使${him}失聪，且${his}<span class="health dec">因长期不用，听力恶化</span>。`);
 				slave.hears = -1;
 			}
 		}
@@ -94,7 +94,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			if (slave.curatives === 1) {
 				r.push(`preventatives`);
 			} else if (slave.inflationType === InflationLiquid.CURATIVE) {
-				r.push(`rectal curatives`);
+				r.push(`直肠治疗剂`);
 			} else {
 				r.push(`curatives`);
 			}
@@ -179,7 +179,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 					normButt = ((slave.weight + 100) * .0125 * (rearQuirk / 2 + 1));
 				}
 				if (slave.weight < -95) {
-					adj1 = "desperately underweight";
+					adj1 = "极度偏瘦";
 					adj2 = "plush";
 					adj3 = "healthy";
 				} else if (slave.weight <= -30) {
@@ -269,7 +269,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 					}
 				} else if (slave.foreskin - slave.dick < 0) {
 					if (canAchieveErection(slave)) {
-						r.push(`${His} 龟头已经长到对……来说过大的程度 ${his} foreskin, making ${his} erections uncomfortable to achieve; ${his} <span class="libido dec">arousal is slightly impeded</span> by ${his} 不愿承受这种不适。`);
+						r.push(`${His} 龟头已经长到对……来说过大的程度 ${his} 包皮，使 ${his} erections uncomfortable to achieve; ${his} <span class="libido dec">性唤起略微受到阻碍</span> by ${his} 不愿承受这种不适。`);
 						slave.energy -= 1;
 						if (random(1, 500) < slave.energy || slave.geneMods.rapidCellGrowth === 1) {
 							r.push(`尽管如此，${he} 仍花足够多的 ${his} 时间保持勃起，以至于 ${his} 的包皮 <span class="change positive">自然伸展。</span>`);
@@ -370,11 +370,11 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 				if (slave.prostate !== 0) {
 					if (slave.fetish === Fetish.BUTTSLUT) {
 						if (slave.fetishStrength > 60) {
-							r.push(`is such a buttslut that ${his} null status doesn't affect ${his} libido at all; ${he}'s got ${his} prostate and that's all ${he} cares about.`);
+							r.push(`是如此的贱人，以至于 ${his} 空状态不影响 ${his} libido at all; ${he}'s got ${his} 前列腺，仅此而已 ${he} 关心的是。`);
 						} else {
 							r.push(`是个屁股婊，但还没到${his}缺乏`);
 							if (V.seeDicks > 0) {
-								r.push(`a dick or`);
+								r.push(`一个阴茎或`);
 							}
 							r.push(`一个阴道并不令人沮丧。`);
 							frustration = 1;
@@ -382,7 +382,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 					} else {
 						r.push(`不是处女，但${he}有前列腺，使${him}即使在${his}缺乏的情况下也能有性出口`);
 						if (V.seeDicks > 0) {
-							r.push(`a dick or`);
+							r.push(`一个阴茎或`);
 						}
 						r.push(`a pussy.`);
 						frustration = 1;
@@ -408,7 +408,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 							frustration = 2;
 						}
 					} else {
-						r.push(`has no`);
+						r.push(`没有`);
 						if (V.seeDicks > 0) {
 							r.push(`阴茎、阴道或前列腺`);
 						} else {
@@ -419,9 +419,9 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 					}
 				}
 			} else {
-				r.push(`has no`);
+				r.push(`没有`);
 				if (V.seeDicks > 0) {
-					r.push(`dick, no`);
+					r.push(`阴茎，没有`);
 				}
 				r.push(`阴道，甚至无法承受插入肛门，让${him}难以找到轻松的泄欲方式。`);
 				frustration = 2;
@@ -471,7 +471,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 						r.push(`${His}的任务安排迫使${him}让${himself}不断被操，<span class="libido dec">这降低了${his}对性的欲望。</span>`);
 						slave.energy -= 3;
 					} else {
-						r.push(`${He} 还不习惯作为性奴的生活，持续不断的性焦虑<span class="libido dec">降低了${his}的性欲，</span>不过不如${his}的分配迫使${him}让${himself}不断被操时那么严重。`);
+						r.push(`${He}还不习惯作为性奴的生活，持续不断的性焦虑<span class="libido dec">降低了${his}的性欲，</span>不过不如${his}的分配迫使${him}让${himself}不断被操时那么严重。`);
 						slave.energy -= 2;
 					}
 				} else {
@@ -517,7 +517,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 						seX(slave, "vaginal", sexPartner, "penetrative");
 						slave.vagina++;
 						tryKnockMeUp(slave, 50, 0, sexPartner);
-						virginityText = `${He} <span class="virginity loss">gives ${his} virginity</span> to ${his} ${relationshipTerm(slave)} ${sexPartner.slaveName}.`;
+						virginityText = `${He} <span class="virginity loss">给予 ${his} 处女膜</span>至 ${his} ${relationshipTerm(slave)} ${sexPartner.slaveName}.`;
 					}
 					if (slave.anus === 0 && canDoAnal(slave)) {
 						seX(slave, "anal", sexPartner, "penetrative");
@@ -526,7 +526,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 						if (virginityText) { // already lost vaginal
 							virginityText = `${He} 允许 ${his} ${relationshipTerm(slave)} ${sexPartner.slaveName} 夺走<span class="virginity loss">${his} 的两个处女穴。</span>`;
 						} else {
-							virginityText = `${He} <span class="virginity loss">gives ${his} virgin anus</span> to ${his} ${relationshipTerm(slave)} ${sexPartner.slaveName}.`;
+							virginityText = `${He} <span class="virginity loss">gives ${his} 处女肛门</span> to ${his} ${relationshipTerm(slave)} ${sexPartner.slaveName}.`;
 						}
 					}
 					if (virginityText) {
@@ -759,7 +759,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		if (slave.visualAge > 8 && slave.NCSyouthening >= (11 - youtheningLevel)) {
 			// NCS: youthening fires!
 			if (V.seeAge === 1) {
-				r.push(`${He} 一直生活在……的影响之下 ${his} <span class="ncs">NCS</span> 已有一段时间，累积的效果使 <span class="change positive">${him} look younger again.</span>`);
+				r.push(`${He} 一直生活在……的影响之下 ${his} <span class="ncs">NCS</span> 已有一段时间，累积的效果使 <span class="change positive">${him} 再次看起来更年轻。</span>`);
 			}
 			slave.visualAge--;
 			countNCS++;
@@ -787,7 +787,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			} else {
 				shrinkage = 1;
 			}
-			r.push(`${His} <span class="ncs">NCS</span> is actively <span class="ncs">reducing ${his} stature, leaving ${him} shorter.</span>`);
+			r.push(`${His} <span class="ncs">NCS</span>正在积极<span class="ncs">降低${his}的身高，使${him}变得更矮。</span>`);
 			slave.height -= shrinkage;
 			countNCS++;
 		}
@@ -814,7 +814,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			} else {
 				nipplesString = either(NippleShape.CUTE, NippleShape.TINY);
 			}
-			r.push(`${His} <span class="ncs">NCS</span> has <span class="change positive">made ${his} nipples ${nipplesString}.</span>`);
+			r.push(`${His} <span class="ncs">NCS</span> 已经<span class="change positive">使 ${his} 乳头 ${nipplesString}.</span>`);
 			slave.nipples = nipplesString;
 			if (slave.areolae > 1) {
 				r.push(`${His}的乳晕也缩小至更正常的`);
@@ -843,7 +843,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			} else if (slave.hips >= 0) {
 				r.push(`wide`);
 			} else if (slave.hips >= -2) {
-				r.push(`already narrow`);
+				r.push(`已经狭窄`);
 			}
 			r.push(`hips.</span>`);
 			slave.hips -= 1;
@@ -853,7 +853,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			if (slave.shoulders >= 2) {
 				r.push(`domineering`);
 			} else if (slave.shoulders >= -2 && slave.shoulders < 0) {
-				r.push(`already narrow`);
+				r.push(`已经狭窄`);
 			}
 			r.push(`肩头卸下。</span>`);
 			slave.shoulders -= 1;
@@ -865,11 +865,11 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		**	Below that by chance, (reducing chances by current size). In general clits shrink faster.
 		*/
 		if (slave.dick >= 10) {
-			r.push(`${His} <span class="ncs">NCS</span> 正在积极<span class="change negative">缩小${his}巨大阴茎的尺寸。</span>`);
+			r.push(`${His}<span class="ncs">NCS</span> 正在积极<span class="change negative">缩小${his}巨大阴茎的尺寸。</span>`);
 			slave.dick -= 2;
 			countNCS++;
 		} else if (slave.clit >= 5) {
-			r.push(`${His} <span class="ncs">NCS</span> 已<span class="change negative">缩小了${his}巨大阴蒂阴茎的尺寸。</span>`);
+			r.push(`${His}<span class="ncs">NCS</span> 已<span class="change negative">缩小了${his}巨大阴蒂阴茎的尺寸。</span>`);
 			slave.clit -= 2;
 			countNCS++;
 		} else if ((countNCS < 3) && (slave.dick > 2) && (random(1, 100) < ((slave.dick + 1) * 9))) {
@@ -877,7 +877,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			slave.dick -= 1;
 			countNCS++;
 		} else if ((countNCS < 3) && (slave.clit >= 1) && (random(1, 100) < ((slave.clit + 2) * 16))) {
-			r.push(`${His} <span class="ncs">NCS</span> 已经<span class="change negative">缩小了${his}阴蒂的尺寸。</span>`);
+			r.push(`${His}<span class="ncs">NCS</span> 已经<span class="change negative">缩小了${his}阴蒂的尺寸。</span>`);
 			slave.clit -= 1;
 			countNCS++;
 		}
@@ -887,7 +887,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		**	Others decrease by chance based on current size.
 		*/
 		if (slave.balls >= 10) {
-			r.push(`${His} <span class="ncs">NCS</span> 正忙着<span class="change negative">缩小${his}巨大睾丸的尺寸。</span>`);
+			r.push(`${His}<span class="ncs">NCS</span> 正忙着<span class="change negative">缩小${his}巨大睾丸的尺寸。</span>`);
 			slave.balls -= 2;
 			countNCS++;
 		} else if ((countNCS < 3) && (slave.balls > 2) && (random(1, 100) < ((slave.balls + 1) * 8))) {
@@ -954,11 +954,11 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		*/
 		if (slave.geneMods.rapidCellGrowth !== 1) {
 			if ((countNCS < 2) && (slave.vagina > 1) && (random(1, 100) < (slave.vagina * 10))) {
-				r.push(`${His} <span class="ncs">NCS</span> manages to <span class="change positive">reverse the stretching in ${his} vagina, ${his} 阴户现在看起来更幼态了。</span>`);
+				r.push(`${His} <span class="ncs">NCS</span> 设法 <span class="change positive">逆转拉伸在 ${his} 阴道, ${his} 阴户现在看起来更幼态了。</span>`);
 				slave.vagina -= 1;
 				countNCS++; // These are in case anything is ever added after.
 			} else if ((countNCS < 2) && (slave.anus > 1) && (random(1, 100) < (slave.anus * 10))) {
-				r.push(`${His} <span class="ncs">NCS</span> effectively <span class="change positive">reverses the stretching in ${his} anus, ${his} 屁眼-阴户现在看起来更幼态了。</span>`);
+				r.push(`${His} <span class="ncs">NCS</span> effectively <span class="change positive">reverses the stretching in ${his} 肛门, ${his} 屁眼-阴户现在看起来更幼态了。</span>`);
 				slave.anus -= 1;
 				countNCS++;
 			}
@@ -993,7 +993,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		if (slave.geneticQuirks.macromastia === 2 && slave.geneticQuirks.gigantomastia === 2) {
 			if (boobSize < 100000 && slave.weight >= -95) {
 				if (V.geneticMappingUpgrade > 0) {
-					r.push(`${His} <span class="change positive">breasts expand</span> due to ${his} abnormal strain of gigantomastia.`);
+					r.push(`${His} <span class="change positive">乳房增大</span>，原因是${his}异常类型的巨乳症。`);
 				} else {
 					r.push(`${His} <span class="change positive">breasts are undeniably larger</span> 比起上周，不过确切原因仍是个谜。`);
 				}
@@ -1002,32 +1002,32 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		} else if (slave.geneticQuirks.gigantomastia === 2) {
 			if (boobSize < 25000 && slave.weight >= -95) {
 				if (V.geneticMappingUpgrade > 0) {
-					r.push(`${His} <span class="change positive">breasts expand</span> due to ${his} gigantomastia.`);
+					r.push(`${His} <span class="change positive">乳房膨胀</span> due to ${his} 巨乳.`);
 				} else {
-					r.push(`You suspect that ${his} <span class="change positive">breasts have grown slightly</span> since last week, but you cannot account for why.`);
+					r.push(`你怀疑自上周以来${his} <span class="change positive">乳房略有增大</span>，但你无法解释原因。`);
 				}
 				slave.boobs += 20;
 			}
 		} else if (slave.geneticQuirks.macromastia === 2) {
 			if (boobSize < 5000 && slave.weight >= -95) {
 				if (V.geneticMappingUpgrade > 0) {
-					r.push(`${His} <span class="change positive">breasts expand</span> due to ${his} macromastia.`);
+					r.push(`${His} <span class="change positive">breasts expand</span> due to ${his}巨乳.`);
 				}
 				slave.boobs += 10;
 			}
 		}
 		if (slave.geneticQuirks.galactorrhea === 2 && slave.inappropriateLactation === 1) {
 			if (V.geneticMappingUpgrade > 0) {
-				r.push(`${His} galactorrhea has caused ${him} to <span class="change positive">begin lactating.</span>`);
+				r.push(`${His}的溢乳症导致${him}<span class="change positive">开始泌乳。</span>`);
 			} else {
-				r.push(`${He} appears to have <span class="change positive">spontaneously begun lactating</span> for some reason or another.`);
+				r.push(`${He}似乎出于某种原因<span class="change positive">自发开始泌乳</span>。`);
 			}
 			slave.lactation = 1;
 			slave.lactationDuration = 2;
 		}
 		if (slave.geneticQuirks.rearLipedema === 2 && slave.butt < 20 && slave.weight >= -95) {
 			if (V.geneticMappingUpgrade > 0) {
-				r.push(`${His} body <span class="change positive">continues to lay fat on ${his} rear</span> due to ${his} lipedema.`);
+				r.push(`${His}的身体<span class="change positive">继续在${his}臀部堆积脂肪</span>，这是由于${his}脂肪水肿。`);
 			}
 			slave.butt += .1;
 		}
@@ -1035,9 +1035,9 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		if (slave.geneticQuirks.uterineHypersensitivity === 2) {
 			if (slave.vaginaLube < 2 && slave.vagina !== -1 && slave.preg >= slave.pregData.normalBirth * .75) {
 				if (V.geneticMappingUpgrade > 0) {
-					r.push(`${His} vagina begins to <span class="change positive">produce more sexual fluids</span> as the stimulation to ${his} 高度敏感的子宫接近高潮。`);
+					r.push(`${His}阴道开始<span class="change positive">产生更多的性分泌物</span>，因为受到刺激 ${his} 高度敏感的子宫接近高潮。`);
 				} else {
-					r.push(`${His} vagina oddly begins to <span class="change positive">produce more sexual fluids</span> in apparent preparation to ${his} upcoming birth.`);
+					r.push(`${His}的阴道奇怪地开始<span class="change positive">分泌更多性液</span>，显然是在为${his}即将到来的分娩做准备。`);
 				}
 				slave.vaginaLube += 1;
 			}
@@ -1054,17 +1054,17 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			if (slave.geneMods.NCS === 1) {
 				// Power struggle for sure
 				if (slave.boobs < 500) {
-					r.push(`The powerful lactation drugs ${he}'s implanted with <span class="change positive">slowly swell ${his} petite breasts.</span>`);
+					r.push(`植入${he}体内的强效泌乳药物<span class="change positive">缓慢地使${his}娇小的乳房胀大。</span>`);
 					slave.boobs += 10;
 				}
 			} else if (slave.boobs < 800) {
-				r.push(`The powerful lactation drugs ${he}'s implanted with <span class="change positive">rapidly swell ${his} small breasts.</span>`);
+				r.push(`植入${he}体内的强效泌乳药物<span class="change positive">迅速使${his}小巧的乳房胀大。</span>`);
 				slave.boobs += 100;
 			} else if (slave.boobs < 1600) {
-				r.push(`The powerful lactation drugs ${he}'s implanted with <span class="change positive">slowly swell ${his} big breasts.</span>`);
+				r.push(`植入${he}体内的强效泌乳药物<span class="change positive">缓慢地使${his}丰满的乳房胀大。</span>`);
 				slave.boobs += 50;
 			} else if (slave.boobs < 3000 * gigantomastiaMod) {
-				r.push(`The powerful lactation drugs ${he}'s implanted with <span class="change positive">gradually swell ${his} enormous breasts.</span>`);
+				r.push(`植入${he}体内的强效泌乳药物<span class="change positive">逐渐使${his}巨大的乳房胀大。</span>`);
 				slave.boobs += 25;
 			}
 			slave.lactationDuration = 2;
@@ -1072,7 +1072,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		if (slave.lactation === 1) {
 			if (slave.boobsMilk > 0) {
 				/*
-				r.push(`Without release, ${his} breasts have become <span class="change positive">`);
+				r.push(`${his}的乳房已变得<span class="change positive">`);
 				if (slave.lactationAdaptation > 50) {
 					r.push(`massively`);
 				}
@@ -1207,11 +1207,11 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 							r.push(`${His}的乳房比${his}的身体在没有工业干预的情况下所能承受的要大得多，它们<span class="change negative">自然会失去质量。</span>`);
 							slave.boobs -= 25;
 						} else {
-							r.push(`${His} 的乳房远远超出了 ${his} 身体在没有工业干预下所能承受的范围，而且它们 <span class="change negative"> 自然地失去质量。</span>`);
+							r.push(`${His} 的乳房远远超出了 ${his}身体在没有工业干预下所能承受的范围，而且它们 <span class="change negative"> 自然地失去质量。</span>`);
 							slave.boobs -= 50 / Math.floor(gigantomastiaMod);
 						}
 						if (slave.geneMods.NCS === 1 && random(1, 100) > 50 * gigantomastiaMod) {
-							r.push(`这一效果被${his} <span class="ncs">NCS.</span>极大地放大了。`);
+							r.push(`这一效果被${his} <span class="ncs">NCS.</span> 极大地放大了。`);
 							slave.boobs -= Math.round(boobSize * .1);
 						}
 					}
@@ -1504,7 +1504,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			if (!canMove(slave)) {
 				mobility = 0;
 				if (tooFatSlave(slave)) {
-					hindrances.push("fat body");
+					hindrances.push("肥胖的身躯");
 				}
 				if (slave.physicalAge <= 3) {
 					if (slave.boobs > 25000 + (slave.muscles * 20)) {
@@ -1564,7 +1564,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 					hindrances.push("balls");
 				}
 				if (tooFatSlave(slave)) {
-					hindrances.push("fat body");
+					hindrances.push("肥胖的身躯");
 				}
 			}
 			if (mobility) {
@@ -1603,13 +1603,13 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 					}
 				} else {
 					if (isAmputee(slave)) {
-						r.push(`limblessness renders`);
+						r.push(`无肢导致`);
 					} else if (!hasAnyLegs(slave)) {
-						r.push(`leglessness renders`);
+						r.push(`无腿导致`);
 					} else if (!hasBothLegs(slave)) {
-						r.push(`missing leg renders`);
+						r.push(`缺腿导致`);
 					} else if (slave.heels === 1 && shoeHeelCategory(slave) === 0) {
-						r.push(`clipped heels render`);
+						r.push(`被剪短的脚跟导致`);
 					}
 				}
 				r.push(`${him} 无法行走，`);
@@ -1652,43 +1652,43 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 									r.push(`${He} <span class="devotion inc">喜欢被强迫</span>像某种动物一样爬来爬去。`);
 									slave.devotion += 1;
 								} else {
-									r.push(`${He} 似乎很享受 ${his} 被迫向任何来到 ${his} 面前的人跪拜。<span class="fetish gain">${He} 天生就是个顺从者！</span>`);
+									r.push(`${He} 似乎很享受 ${his} 被迫向任何来到 ${his}面前的人跪拜。<span class="fetish gain">${He}天生就是个顺从者！</span>`);
 									slave.fetishKnown = 1;
 								}
 								likesImmobility = 1;
 							} else if (slave.fetish === Fetish.HUMILIATION) {
 								if (slave.fetishKnown === 1) {
-									r.push(`${He} <span class="devotion inc">沉醉于被迫在泥地里爬行的屈辱</span>。`);
+									r.push(`${He}<span class="devotion inc">沉醉于被迫在泥地里爬行的屈辱</span>。`);
 									slave.devotion += 1;
 								} else {
-									r.push(`${He} 似乎因无法行走带来的羞辱而兴奋。<span class="fetish gain">${He}'s 很享受被贬低！</span>`);
+									r.push(`${He}似乎因无法行走带来的羞辱而兴奋。<span class="fetish gain">${He}'s 很享受被贬低！</span>`);
 									slave.fetishKnown = 1;
 								}
 								likesImmobility = 1;
 							} else if (slave.devotion > 50) {
 								r.push(`你希望${he}在……上爬来爬去`);
 								if (hasAllLimbs(slave)) {
-									r.push(`all fours,`);
+									r.push(`四足着地，`);
 								} else {
-									r.push(`the ground,`);
+									r.push(`在地面，`);
 								}
 								r.push(`于是${he}将其当作常态接受。`);
 							} else if (slave.devotion > 20) {
 								r.push(`${He} 接受被迫爬行于`);
 								if (hasAllLimbs(slave)) {
-									r.push(`all fours`);
+									r.push(`四肢着地`);
 								} else {
-									r.push(`the ground`);
+									r.push(`地面`);
 								}
 								r.push(`作为奴隶生活的一部分。`);
 							} else {
 								r.push(`被迫趴着四处爬行`);
 								if (hasAllLimbs(slave)) {
-									r.push(`all fours`);
+									r.push(`四肢着地`);
 								} else {
-									r.push(`the ground`);
+									r.push(`地面`);
 								}
-								r.push(`<span class="devotion inc"> 摧毁了 </span> ${he} 可能仅存的任何尊严，并让 ${him} <span class="trust dec"> 清楚意识到 ${his} 面对惩罚时完全脆弱</span>。`);
+								r.push(`<span class="devotion inc"> 摧毁了 </span>${he} 可能仅存的任何尊严，并让 ${him}<span class="trust dec"> 清楚意识到${his}面对惩罚时完全脆弱</span>。`);
 								slave.devotion += 2;
 								slave.trust -= 1;
 							}
@@ -1897,7 +1897,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 				if (slave.boobs > 40000) {
 					r.push(`${His} 的巨大乳房如此庞大，以至于使 ${his} 的身体显得微不足道。 ${He}`);
 					if (slave.sexualFlaw === SexualFlaw.BREASTEXP) {
-						r.push(`happily embraces`);
+						r.push(`幸福地拥抱`);
 					} else {
 						r.push(`别无选择，只能接受`);
 					}
@@ -2191,9 +2191,9 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 	function hugeBelly(slave) {
 		let bellyBand = (slave.bellyAccessory === "a support band" || slave.clothes === "a Fuckdoll suit") ? 2 : 1;
 		if (slave.belly > (slave.pregAdaptation * 4500)) {
-			r.push(`${His} bloated`);
+			r.push(`${His} 肿胀的`);
 			if (slave.mpreg === 0 && slave.ovaries === 0) {
-				r.push(`implant-filled middle`);
+				r.push(`植入物填充的中段`);
 			} else {
 				r.push(`womb`);
 			}
@@ -2250,7 +2250,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 			if (slave.mpreg === 0 && slave.ovaries === 0) {
 				r.push(`塞满植入物的腹腔`);
 			} else {
-				r.push(`straining womb`);
+				r.push(`子宫承受着压力`);
 			}
 			r.push(`占据了${his}身体的大部分，并对${his}的皮肤和器官施加<span class="health dec">巨大压力。</span>`);
 			if (isSlaveAvailable(slave) && slave.fuckdoll === 0) {
@@ -2267,7 +2267,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 					if (slave.bellyPreg > 100) {
 						r.push(`${him} 内的每一次动作`);
 					} else {
-						r.push(`every breath`);
+						r.push(`每一次呼吸`);
 					}
 					r.push(`尽管感觉像有把刀刺入${his}的身体，${he}仍相信你对${him}的计划。`);
 				} else if (slave.fetish === Fetish.MINDBROKEN) {
@@ -2307,7 +2307,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		} else if (slave.belly > (slave.pregAdaptation * 2000)) {
 			r.push(`${His}`);
 			if (slave.mpreg === 0 && slave.ovaries === 0) {
-				r.push(`belly implant`);
+				r.push(`腹部植入物`);
 			} else {
 				r.push(`womb`);
 			}
@@ -2358,7 +2358,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 		} else if (slave.belly > (slave.pregAdaptation * 1000)) {
 			r.push(`${His}`);
 			if (slave.mpreg === 0 && slave.ovaries === 0) {
-				r.push(`belly implant`);
+				r.push(`腹部植入物`);
 			} else {
 				r.push(`womb`);
 			}
@@ -2424,10 +2424,10 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 				if (S.Nurse) {
 					r.push(`${V.clinicName}的护士${S.Nurse.slaveName}反应迅速，曾多次救下${his}的性命。<span class="health dec">${His}的子宫正在破裂！</span>`);
 				} else {
-					r.push(`Automatic monitors in ${V.clinicName} detected critical pressure and called junior medical staff. They managed to hold ${him} together, for now; <span class="health dec">${his} womb is breaking!</span>`);
+					r.push(`在 ${V.clinicName}自动监测器检测到关键压力并呼叫了初级医疗人员。他们设法控制住了 ${him} together, for now; <span class="health dec">${his}子宫正在破裂！</span>`);
 				}
 			} else if (slave.assignment === Job.DAIRY && V.dairyPregSetting === 3) {
-				r.push(`Automatic monitors in ${his} harness detected ${his} 子宫已达到临界质量，并应用了特殊的自适应腹部束带来支撑 <span class="health dec">${his} breaking womb</span> together.`);
+				r.push(`Automatic monitors in ${his}束带检测到 ${his}子宫已达到临界质量，并应用了特殊的自适应腹部束带来支撑 <span class="health dec">${his}一起支撑破裂的子宫</span>。`);
 			}
 		}
 
@@ -2979,7 +2979,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 							} else if (slave.balls > 0) {
 								r.push(`${his}的一颗睾丸里。`);
 							} else {
-								r.push(`in ${his} abdomen.`);
+								r.push(`在${his}的腹部。`);
 							}
 							r.push(`自动手术将其移除，仅带来<span class="health dec">轻微的健康影响，</span>`);
 							break;
@@ -2990,13 +2990,13 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 							r.push(`${He}遭受一连串剧烈头痛。服用<span class="health dec">少量药物</span>后便缓解了`);
 							break;
 						case 5:
-							r.push(`${He} 本周反复恶心。用<span class="health dec">少量药物</span>后便缓解了。`);
+							r.push(`${He}本周反复恶心。用<span class="health dec">少量药物</span>后便缓解了。`);
 							break;
 						case 6:
 							r.push(`${He}本周数次经历严重得令人不安的夜惊。<span class="health dec">少量药物</span>缓解了它们，`);
 							break;
 						case 7:
-							r.push(`一次常规医疗扫描检测到 ${his} 的心脏有轻微心律失常。<span class="health dec">小剂量的药物</span> 解决了这个问题，`);
+							r.push(`一次常规医疗扫描检测到 ${his}的心脏有轻微心律失常。<span class="health dec">小剂量的药物</span> 解决了这个问题，`);
 							break;
 						case 8:
 							r.push(`当${his}的血液凝结时间异常地长时，一处微不足道的伤口变得严重起来。自动手术机把${him}修补好，只留下<span class="health dec">轻微的健康后果，</span>`);
@@ -3019,7 +3019,7 @@ App.SlaveAssignment.longTermPhysicalEffects = function saLongTermPhysicalEffects
 
 		if (slave.weight > 190) {
 			if (slave.curatives !== 1) {
-				r.push(`${His} 极度肥胖<span class="health dec">直接影响</span> ${his}的健康。`);
+				r.push(`${His}极度肥胖<span class="health dec">直接影响</span>${his}的健康。`);
 				healthDamage(slave, 2);
 			}
 			if (random(1, 200) < 5) {

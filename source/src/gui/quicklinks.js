@@ -11,6 +11,110 @@
  */
 App.UI.quickMenu = (function() {
 	let fcs = App.Entity.facilities;
+	// 中文显示名（键仍是 passage 名，不能翻）
+	const cnNames = {
+		"Agent Assignment Scene": "代理人工作场景",
+		"Agent Select": "选择代理人",
+		"Arcade": "街机厅",
+		"Artificial Insemination": "人工授精",
+		"Assistant Appearance Pack Two": "助手外观包 2",
+		"Attendant Select": "选择侍从",
+		"BG Select": "军械库",
+		"Barracks": "兵营",
+		"Body Modification": "身体改造",
+		"Breeder Proposal": "育种提案",
+		"Brothel": "妓院",
+		"Brothel Advertisement": "妓院广告",
+		"Brothel Assignment Scene": "妓院工作场景",
+		"Bulk Slave Intro": "批量奴隶介绍",
+		"Buy Slaves": "购买奴隶",
+		"Cellblock": "牢房",
+		"Change Language": "更改语言",
+		"Clinic": "诊所",
+		"Club": "俱乐部",
+		"Club Advertisement": "俱乐部广告",
+		"Concubine Select": "选择妾室",
+		"Costs Budget": "费用预算",
+		"Coursing Association": "赛狗协会",
+		"DJ Select": "选择DJ",
+		"Dairy": "奶牛场",
+		"Description Options": "描述选项",
+		"Dispensary": "药房",
+		"Doctor Consultation": "医生问诊",
+		"Dressing Room": "更衣室",
+		"Elective Surgery": "择期手术",
+		"Farmer Select": "选择农夫",
+		"Farmyard": "农场",
+		"Farmyard Animals": "农场动物",
+		"Find Slave": "查找奴隶",
+		"Firebase": "火力基地",
+		"FirebaseTour": "火力基地参观",
+		"Free Range Dairy Assignment Scene": "散养奶牛场工作场景",
+		"Future Society": "未来社会",
+		"Gene Lab": "基因实验室",
+		"Head Girl Select": "选择首席女奴",
+		"Head Girl Suite": "首席女奴套房",
+		"Hotkey Settings": "热键设置",
+		"Implant Manufactory": "植入物工厂",
+		"Incubator": "培育箱",
+		"Industrial Dairy Assignment Scene": "工业奶牛场工作场景",
+		"Madam Select": "选择老鸨",
+		"Main": "主菜单",
+		"Manage Arcology": "管理生态建筑",
+		"Manage Corporation": "管理公司",
+		"Manage Penthouse": "管理顶层公寓",
+		"Manage Personal Affairs": "管理个人事务",
+		"Market": "市场",
+		"Master Suite": "主卧套房",
+		"Matron Select": "选择保姆",
+		"Media Studio": "媒体工作室",
+		"Milkmaid Select": "选择挤奶女工",
+		"Multiple Organ Implant": "多器官植入",
+		"Neighbor Arcology Cheat": "邻居生态建筑作弊",
+		"Neighbor Interact": "外交",
+		"Nurse Select": "选择护士",
+		"Nursery": "育儿室",
+		"Options": "游戏选项",
+		"Organ Farm": "器官农场",
+		"Outfit Designer": "服装设计器",
+		"Personal Appearance": "个人外观",
+		"Personal Attention Select": "个人关注选择",
+		"Personal Wardrobe": "个人衣橱",
+		"Personal assistant options": "个人助手选项",
+		"Pit": "斗技场",
+		"Policies": "政策",
+		"Prosthetic Lab": "假肢实验室",
+		"Recruiter Select": "选择招募者",
+		"Rep Budget": "声望预算",
+		"Retired Citizens": "退休公民",
+		"Rules Assistant": "规则助手",
+		"Rules Assistant Summary": "规则助手摘要",
+		"Schoolroom": "教室",
+		"Schoolteacher Select": "选择教师",
+		"Servants": "仆从",
+		"Slave FS Conformance": "奴隶未来社会顺从度",
+		"Spa": "水疗馆",
+		"Stewardess Select": "选择管家",
+		"Summary Options": "摘要选项",
+		"Surgery Death": "手术死亡",
+		"The Black Market": "黑市",
+		"Toy Shop": "玩具店",
+		"Transport Hub": "运输枢纽",
+		"Underperforming Slaves": "表现不佳的奴隶",
+		"Universal Rules": "通用规则",
+		"Walk Past List": "路过列表",
+		"Wardeness Select": "选择典狱长",
+		"Wardrobe": "衣橱",
+		"Weapons Manufacturing": "武器制造",
+		"edicts": "法令",
+		"editSF": "编辑 SF",
+		"propagandaHub": "管理公关",
+		"retire": "退休",
+		"riotControlCenter": "管理叛乱者",
+		"secBarracks": "管理军队",
+		"securityHQ": "管理安保"
+};
+	const cnCategories = {"Manage": "管理", "Social": "社交", "Facilities": "设施", "Locations": "地点", "Tools": "工具", "Options": "选项", "Other": "其他", "Hidden": "隐藏"};
 	// setup passage lists
 	const jumpFrom = getPassagesWithTag("jump-from-safe").map(passage => passage.title);
 	const jumpTo = getPassagesWithTag("jump-to-safe").map(passage => passage.title);
@@ -298,7 +402,7 @@ App.UI.quickMenu = (function() {
 			history.shift();
 		}
 	});
-	App.UI.Hotkeys.add("historyBack", {callback: goBack, combinations: ["backspace"], uiName: "Back in history"});
+	App.UI.Hotkeys.add("historyBack", {callback: goBack, combinations: ["backspace"], uiName: "回到历史"});
 
 	/**
 	 * Goes back in history if possible.
@@ -319,7 +423,7 @@ App.UI.quickMenu = (function() {
 			const div = document.createElement("div");
 			div.classList.add("menu-link");
 			const a = document.createElement("a");
-			a.append("Return");
+			a.append("返回");
 			a.onclick = goBack;
 			const hotkey = App.UI.Hotkeys.hotkeys("historyBack");
 			if (hotkey !== "") {
@@ -379,7 +483,7 @@ App.UI.quickMenu = (function() {
 			}
 		} catch (e) {
 			console.error(e);
-			p.append("Quick Links generation failed. Please run ", App.UI.DOM.passageLink("Backwards Compatibility", "Backwards Compatibility"));
+			p.append("快速链接生成失败。请运行 ", App.UI.DOM.passageLink("向后兼容", "Backwards Compatibility"));
 		}
 
 		return p;
@@ -419,7 +523,7 @@ App.UI.quickMenu = (function() {
 		}
 		const toggle = document.createElement("button");
 		toggle.classList.add("toggle");
-		toggle.append(name);
+		toggle.append(cnCategories[name] || name);
 		const content = document.createElement("div");
 		content.classList.add("content");
 		content.append(...innerLinkList);
@@ -489,6 +593,9 @@ App.UI.quickMenu = (function() {
 	 * @returns {string}
 	 */
 	function uiName(passage) {
+		if (Object.prototype.hasOwnProperty.call(cnNames, passage)) {
+			return cnNames[passage];
+		}
 		if (uiNames[passage]) {
 			if (typeof uiNames[passage] === "function") {
 				return uiNames[passage]();

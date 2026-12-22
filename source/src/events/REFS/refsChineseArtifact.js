@@ -13,12 +13,12 @@ App.Events.refsChineseArtifact = class refsChineseArtifact extends App.Events.Ba
 	execute(node) {
 		const cost = this.cost;
 
-		App.Events.addParagraph(node, [`An arcology owner in China has contacted you with an offer to buy a large wooden statue of the Guan Yin Bodhisattva. He says it has no place in the society he is forming, but he cannot bring himself to destroy the Jin Dynasty relic, as it is said to provide calming and peace to those who view it. Whether the statue is magical or not, he is willing to sell it to fund further expansion of his arcology.`]);
+		App.Events.addParagraph(node, [`中国的一位生态建筑主人联系你，提出出售一尊大型木制观音菩萨雕像。他说，在他正在建立的社会中，这尊雕像没有容身之地，但他不忍心毁掉这件金代遗物，因为据说它能给观者带来平静与安宁。无论这尊雕像是否具有魔力，他都愿意将其出售，以资助他的生态建筑进一步扩建。`]);
 
 		const choices = [];
-		choices.push(new App.Events.Result(`Ignore the offer. You're not going to pay that for a hunk of wood.`, ignore));
-		choices.push(new App.Events.Result(`Buy the statue. Maybe it will calm down new slaves during inspection.`, display, `Costs ${cashFormat(cost)}`));
-		choices.push(new App.Events.Result(`买下这尊雕像，试着转手牟利。`, resell, `Results may vary`));
+		choices.push(new App.Events.Result(`拒绝这个提议。你不会为一块木头付那个价。`, ignore));
+		choices.push(new App.Events.Result(`买下雕像。也许它能在检查时让新奴隶平静下来。`, display, `Costs ${cashFormat(cost)}`));
+		choices.push(new App.Events.Result(`买下这尊雕像，试着转手牟利。`, resell, `结果可能因人而异`));
 		App.Events.addResponses(node, choices);
 
 		function ignore() {
@@ -35,7 +35,7 @@ App.Events.refsChineseArtifact = class refsChineseArtifact extends App.Events.Ba
 				V.eventResults.artifactsBought.push("chinese");
 			}
 			const frag = new DocumentFragment();
-			App.Events.addParagraph(frag, [`You buy the ancient statue and put it on prominent display in the room where you conduct new slave intakes, making sure that it's clearly visible through the glass windows when the room is not in use. Visitors and citizens alike are <span class="reputation inc">reassured</span> 被这件遗物所震撼，你发现越来越多人支持你对天命的主张。`]);
+			App.Events.addParagraph(frag, [`你购买了这尊古代雕像，并将其放在你接收新奴隶的房间中显眼的位置，确保当房间未使用时，雕像能透过玻璃窗清晰可见。访客和市民们<span class="reputation inc">被这件遗物所震撼</span>，你发现越来越多人支持你对天命的主张。`]);
 			App.Events.addParagraph(frag, [`你还让人制作了一件小型复制品，放在你办公桌后的展示柜里，作为对你所受祝福的恒久提醒。`]);
 			addTrinket("一尊小型木雕观音菩萨像");
 			return frag;

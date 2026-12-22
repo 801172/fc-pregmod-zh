@@ -45,7 +45,7 @@ App.Events.JESlaveDisputeMajorityDeal = class JESlaveDisputeMajorityDeal extends
 		r.push(`一位知名市民指控一所奴隶学校在一名 ${girl} about to reach ${his} majority. ${He}'ll be enslaved once ${he}'岁奴隶的血统问题上欺骗了他，且他拥有对 ${him}. 他出示了许多来自该校的关于 ${his} progress; they all reference ${his} excellent bloodline. The slave's genes were sequenced recently for an unrelated treatment, and it appears ${he}'并非学校所称的那对奴隶的孩子 ${he} 他为此大为恼火，要求赔偿自己为策划……所付出的心血 ${him}.`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(`学校的代表满怀歉意，但态度坚决。学校坦然承认出错，但他辩称他们也不知情这场混淆。他们提出按原价加利息买回 ${him}，但拒绝他们所称的过高赔偿要求。他们拿出原始血统证明，辩称这说明他们同样受了欺骗。那名奴隶与所谓的父母确实长得很像；只有进行异常侵入性的检查才可能发现造假。`);
+		r.push(`学校的代表满脸歉意，但语气强硬。学校诚恳地承认自己犯了错误，但他强调他们也未曾料到会有这样的混乱。他们提出愿意以原价加上利息买回 ${him}，但却拒绝了对方提出的他们认为过分的高额赔偿。他们拿出原始的血统证明，声称这证明了他们也被欺骗了。那名奴隶与所谓的父母极为相似，只有进行极度侵入性的检查，才可能揭开这层伪装的谎言。`);
 
 		App.Events.addParagraph(node, r);
 

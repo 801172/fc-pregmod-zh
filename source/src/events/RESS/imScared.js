@@ -47,27 +47,27 @@ App.Events.RESSImScared = class RESSImScared extends App.Events.BaseEvent {
 				t.push(Spoken(eventSlave, "把、把我的小、小东西锁在贞、贞操带里"));
 				break;
 			default:
-				t.push(Spoken(eventSlave, "n-never知道会受到什么th-the p-punishment"));
+				t.push(Spoken(eventSlave, "n-从未知道会受到什么惩罚"));
 		}
 		t.push(`${Spoken(eventSlave, `wh-when I'我坏，一——一切，${eventSlave.rudeTitle === 1 ? PoliteRudeTitle(eventSlave) : Master}。哦，哦，我'对不起，请、请原谅，对不起我、我这样，我'我在哭，求、求你了${eventSlave.rudeTitle === 1 ? PoliteRudeTitle(eventSlave) : Master}，请别't...`)}" ${He} 声音渐渐低下去，用恳求的目光看着你。`);
 		App.Events.addParagraph(node, t);
 		t = [];
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Punish ${him}`, punish),
-			new App.Events.Result(`Comfort ${him}`, comfort),
+			new App.Events.Result(`惩罚${him}`, punish),
+			new App.Events.Result(`安慰${him}`, comfort),
 			(V.dairyRestraintsSetting === 2
 				? new App.Events.Result(`用工业奶牛场威胁${him}`, industrial)
 				: new App.Events.Result()),
 			(V.seeExtreme === 1
-				? new App.Events.Result(`威胁将 ${him} 转变为一个 Fuckdoll`, fuckdoll)
+				? new App.Events.Result(`威胁将 ${him} 转变为一个玩物`, fuckdoll)
 				: new App.Events.Result())
 		]);
 
 		function punish() {
 			t = [];
 
-			t.push(`${He} 显然知道这样崩溃会惹你不快，但你仍耐心地解释这反正也是违反规矩的。 ${He} cries harder, nodding through ${his} tears. ${He} 知道打断你开口哀求会极其愚蠢，所以 ${he} clasps ${his} ${hasBothArms(eventSlave) ? "hands" : "hand"} in wordless submission. You tell ${him} that ${he}'s to keep ${himself} under control; if ${he} fails, ${he} will be punished. Since ${he} failed, ${he} will now suffer ${his} standard punishment, and be`);
+			t.push(`${He} 显然知道这样崩溃会惹你不快，但你仍耐心地解释这反正也是违反规矩的。 ${He} 哭得更厉害，在泪水中点头 ${his} 泪水。 ${He} 知道打断你开口哀求会极其愚蠢，所以 ${he} clasps ${his} ${hasBothArms(eventSlave) ? "hands" : "hand"} 无声地顺从。你告诉 ${him} that ${he}'s to keep ${himself} under control; if ${he} 失败， ${he} 将受到惩罚。由于 ${he} 失败， ${he} will now suffer ${his}标准惩罚，并被`);
 
 			switch (eventSlave.rules.punishment) {
 				case "confinement":
@@ -109,9 +109,9 @@ App.Events.RESSImScared = class RESSImScared extends App.Events.BaseEvent {
 			} else if (V.PC.title === 0) {
 				t.push(`贴着你平坦的胸口，`);
 			} else {
-				t.push(`into your shoulder,`);
+				t.push(`进入你的肩膀，`);
 			}
-			t.push(`轻轻抚摸着以示安抚，低声说着温柔的话。${He}紧紧抱着你，多半是因为这世上再没有别的慰藉，${He}抽搐般地啜泣着，<span class="mediumaquamarine">${his}恐惧如洪流般从${him}</span>中倾泻而出，你则轻轻拍抚${his}背。等${he}把${himself}差不多都哭完了，你告诉${him}，${he}会没事的。你相信${he}总有一天会成为一个好奴隶。你明白${his}的日子很艰难。${He}会犯错，你会因此惩罚${him}，但那是奴隶训练的一部分，没关系的。只要${he}尽了${his}最大努力，${he}就会没事的。${He}抽了抽鼻子，擦去泪水。"${Spoken(eventSlave, `Th-thank you, ${eventSlave.rudeTitle === 1 ? PoliteRudeTitle(eventSlave) : Master}, I'll d-do my b-best`)}," ${he} manages to ${say}.`);
+			t.push(`轻轻抚摸着以示安抚，低声说着温柔的话。${He}紧紧抱着你，多半是因为这世上再没有别的慰藉，${He}抽搐般地啜泣着，<span class="mediumaquamarine">${his}恐惧如洪流般从${him}</span>中倾泻而出，你则轻轻拍抚${his}背。等${he}把${himself}差不多都哭完了，你告诉${him}，${he}会没事的。你相信${he}总有一天会成为一个好奴隶。你明白${his}的日子很艰难。${He}会犯错，你会因此惩罚${him}，但那是奴隶训练的一部分，没关系的。只要${he}尽了${his}最大努力，${he}就会没事的。${He}抽了抽鼻子，擦去泪水。"${Spoken(eventSlave, `Th-thank you, ${eventSlave.rudeTitle === 1 ? PoliteRudeTitle(eventSlave) : Master}, I'll d-do my b-best`)}," ${he}设法 ${say}.`);
 
 			eventSlave.trust += 5;
 			return t;
@@ -121,41 +121,41 @@ App.Events.RESSImScared = class RESSImScared extends App.Events.BaseEvent {
 			t = [];
 			const watchListenFreezes = canSee(eventSlave) ? "watches" : (canHear(eventSlave) ? "listens" : "freezes");
 
-			t.push(`你一把 ${him} by the scruff of ${his} neck and drag ${him} down to ${V.dairyName}. ${He} tries to control ${himself}, 但当你拖拽时，她崩溃大哭 ${him} to a stop, forcing ${him} to get a good`);
+			t.push(`你一把 ${him} by the scruff of ${his} 拖拽 ${him} 下降到 ${V.dairyName}. ${He} 尝试控制 ${himself}, 但当你拖拽时，她崩溃大哭 ${him}停止，迫使 ${him}获取一个好`);
 			if (canSee(eventSlave)) {
-				t.push(`look at the`);
+				t.push(`看看那个`);
 			} else if (canHear(eventSlave)) {
-				t.push(`listen of the sound of`);
+				t.push(`聆听声音的`);
 			} else {
-				t.push(`feel for the omnipresent aura of`);
+				t.push(`感受无处不在的气场`);
 			}
-			t.push(`rows of bodies being mercilessly milked. You explain that if ${he} continues to fail to control ${himself}, your patience with ${his} 终将到期，而你将被迫囚禁 ${him} here. ${canSee(eventSlave) ? "Indicating" : `Facing ${him} towards`} a slave who's being`);
+			t.push(`rows of bodies being mercilessly milked. You explain that if ${he} 继续无法控制 ${himself}, 你对 ${his} 终将到期，而你将被迫囚禁 ${him}在这里。${canSee(eventSlave) ? "Indicating" : `Facing ${him} towards`} a slave who's being`);
 			if (eventSlave.balls > 0 && V.dairyStimulatorsSetting === 2) {
-				t.push(`cockmilked by the machines, you tell ${eventSlave.slaveName} to pay close attention. ${He} ${watchListenFreezes} 惊恐地看着一根阳具，其尺寸如 ${his} forearm slides in and out of the slave's rectum, pounding it harder and harder until the slave stiffens and the transparent tubing coming off its cockhead whitens with cum. As the slave relaxes slightly in the restrains, the powerful milkers continue their relentless tugging at ${his} gigantic udders.`);
+				t.push(`被机器玩弄着，你告诉 ${eventSlave.slaveName} 要仔细注意。${He} ${watchListenFreezes} 惊恐地看着一根阳具，其尺寸如 ${his} 前臂滑入并滑出奴隶的肛门，不断撞击，直到奴隶僵硬，其阴茎头部连接的透明管道因精液而变白。当奴隶在束缚中稍微放松时，强大的吸乳器继续毫不停歇地拉扯着 ${his} 巨大的乳房。`);
 				if (!canSee(eventSlave)) {
 					t.push(`当假阳具开始努力释放第二次高潮时，你抓住惊恐的奴隶'的手，把它们推向奶牛'的搏动的阴茎，正好赶上 ${him} 感受它不情愿的高潮所迫使射出的精液。`);
 				}
-				t.push(`You run a hand down to ${eventSlave.slaveName}'自己的睾丸，并轻轻挤压它们，告诉 ${him} that unless ${he} wants ${his} ass ruined by constant machine rape, ${his} 乳房变成了让人动弹不得的产奶工厂，并且 ${his} 蛋蛋被榨干到最后一滴精液,`);
+				t.push(`你用手抚摸着 ${eventSlave.slaveName} 自己的睾丸，并轻轻挤压它们，告诉 ${him} 除非 ${he} 想让 ${his} 的屁股被机器不断强奸，否则 ${his} 的乳房会变成让人动弹不得的产奶工厂，而 ${his} 的蛋蛋会被榨干到最后一滴精液。`);
 			} else if ((eventSlave.ovaries === 1 || eventSlave.mpreg === 1) && V.dairyPregSetting === 2) {
-				t.push(`你告诉她们，这些是被机器用来繁殖的 ${eventSlave.slaveName} to pay close attention. ${He} ${watchListenFreezes} 惊恐地看着一根阳具，其尺寸如 ${his} 前臂抽插着奴隶那巨大的屄，让它尽可能张开以便分娩，同时不断将预备药物喷射向 ${his} cervix. The slave is gigantically pregnant. You tell ${eventSlave.slaveName} that this is the vaginal treatment ${he} can expect when pregnant; 当需要受孕时，这些假阳具每分钟能射出超过一升的精液。`);
+				t.push(`你告诉她们，这些是被机器用来繁殖的 ${eventSlave.slaveName} 要仔细注意。${He} ${watchListenFreezes} 惊恐地看着一根阳具，其尺寸如 ${his} 前臂抽插着奴隶那巨大的阴道，让它尽可能张开以便分娩，同时不断将预备药物喷射向 ${his} 子宫。奴隶巨大地怀孕了。你告诉 ${eventSlave.slaveName} 这是怀孕时阴道治疗 ${he} 可以期待的；当需要受孕时，这些假阳具每分钟能射出超过一升的精液。`);
 				if (!canSee(eventSlave)) {
 					t.push(`当假阳具从母牛体内抽出时'张开的阴户，你抓住那个惊恐的奴隶'的手，将它们推到它怀孕的腹部，正好赶上 ${him} 感受到一次剧烈的宫缩。`);
 				}
-				t.push(`You run a hand down to ${eventSlave.slaveName}'自己的腹部，轻拍着，告诉 ${him} that unless ${he} wants ${his} womb converted into an industrial component,`);
+				t.push(`你用手抚摸着 ${eventSlave.slaveName} 自己的腹部，轻拍着，告诉 ${him} 除非 ${he} 想让 ${his} 的子宫被转换成工业部件，`);
 			} else if ((eventSlave.ovaries === 1 || eventSlave.mpreg === 1) && V.dairyPregSetting === 3) {
-				t.push(`被机器用于大规模繁殖，你告诉 ${eventSlave.slaveName} to pay close attention. ${He} ${watchListenFreezes} 惊恐地看着一根阳具，其尺寸如 ${his} 前臂抽插着奴隶那洞穴般的屄，尽量让它保持大张以便分娩，并不断将催生准备药物射向 ${his} tortured cervix. The slave is absolutely enormous, more a taut sphere of a belly than a person; so pregnant that the children within ${his} 明显被撑得鼓起覆盖其上的皮肤 ${his} straining womb by their sisters. You tell ${eventSlave.slaveName} that this is the treatment ${he} can expect when pregnant here; 当需要受孕时，这些假阳具每分钟能射出超过一升的精液。`);
+				t.push(`被机器用于大规模繁殖，你告诉 ${eventSlave.slaveName}以密切关注。${He} ${watchListenFreezes} 惊恐地看着一根阳具，其尺寸如 ${his} 前臂抽插着奴隶那洞穴般的屄，尽量让它保持大张以便分娩，并不断将催生准备药物射向 ${his} 被折磨的宫颈。 The slave is absolutely enormous, more a taut sphere of a belly than a person; so pregnant that the children within ${his} 明显被撑得鼓起覆盖其上的皮肤 ${his}被拉伸的子宫由其姐妹们所挤压。You tell ${eventSlave.slaveName}这是治疗方式${he} can expect when pregnant here; 当需要受孕时，这些假阳具每分钟能射出超过一升的精液。`);
 				if (!canSee(eventSlave)) {
-					t.push(`当那头母牛心不在焉地吞下巨大的假阳具时，你抓住那个惊恐万分的奴隶的 ${hasBothArms(eventSlave) ? "hands" : "hand"} and push ${hasBothArms(eventSlave) ? "them" : "it"} to its gravid middle, forcing ${him} 感受孩子们在拥挤的子宫里蠕动。 ${He} 感受到如此多的婴儿在下方蠕动，恐惧地尖叫。 ${his} fingers.`);
+					t.push(`当那头母牛心不在焉地吞下巨大的假阳具时，你抓住那个惊恐万分的奴隶的 ${hasBothArms(eventSlave) ? "hands" : "hand"}并推动 ${hasBothArms(eventSlave) ? "them" : "it"} 到其怀孕的中部，迫使 ${him} 感受孩子们在拥挤的子宫里蠕动。 ${He} 感受到如此多的婴儿在下方蠕动，恐惧地尖叫。 ${his}手指。`);
 				}
-				t.push(`You run a hand down to ${eventSlave.slaveName}'自己的腹部，轻拍着，告诉 ${him} that unless ${he} wants to become an industrial breeder,`);
+				t.push(`你将手滑向${eventSlave.slaveName} 自己的腹部，轻拍着，告诉 ${him}除非${he} 想要成为工业繁殖者，`);
 			} else {
-				t.push(`drained of ${his} milk, you tell ${eventSlave.slaveName} to pay close attention. ${He} ${watchListenFreezes} in horror as the slave'巨大的乳房被按摩和挤压，而连接在${his}荒谬乳头上的吸乳器以工业力量拉扯和牵引。${He}可以't ${canSee(eventSlave) ? "移开视线；被揉弄的那两团晃动的肉球，每一个都和奴隶的躯干一样大" : "屏蔽那些巨大晃动的肉球被如此粗暴摆弄的声音"}. 它'偶尔将奴隶彻底榨干对产奶有益，而这台机器不会'直到两边的乳房都被榨干最后一滴才停下。`);
+				t.push(`被排干的${his} milk, you tell ${eventSlave.slaveName} to pay close attention. ${He} ${watchListenFreezes} in horror as the slave' 巨大的乳房被按摩和挤压，而连接在 ${his} 荒谬乳头上的吸乳器以工业力量拉扯和牵引。${He} 无法 ${canSee(eventSlave) ? "look away; the orbs of jiggling flesh being manipulated are each as big as the slave's torso" : "屏蔽那些巨大晃动的肉球被如此粗暴摆弄的声音"}. 它' 偶尔将奴隶彻底榨干对产奶有益，而这台机器不会' 直到两边的乳房都被榨干最后一滴才停下。`);
 				if (!canSee(eventSlave)) {
-					t.push(`You force the horrified slave's ${hasBothArms(eventSlave) ? "hands" : "hand"} onto its breasts so that ${he} 或许能真切感受到它们有多大、多肿胀，以及挤奶器拉拽得有多用力。`);
+					t.push(`你强迫那个惊恐的奴隶将${hasBothArms(eventSlave) ? "hands" : "hand"}按在自己的乳房上，让${he}或许能真切感受到它们有多大、多肿胀，以及挤奶器拉拽得有多用力。`);
 				}
-				t.push(`You run a hand over to ${eventSlave.slaveName}'s own breast and, teasing ${his} nipple, tell ${him} that unless ${he} 想要每天体验两次那种感觉,`);
+				t.push(`你用手滑到${eventSlave.slaveName}自己的乳房上，挑逗着${his}的乳头，告诉${him}，除非${he}想要每天体验两次那种感觉,`);
 			}
-			t.push(`${he} had better behave ${himself}. ${He} nods furiously, <span class="gold">恐惧得说不出话来。</span>`);
+			t.push(`${he}最好${himself}。${He}拼命点头，<span class="gold">吓得说不出话来。</span>`);
 
 			eventSlave.trust -= 8;
 			return t;
@@ -166,29 +166,29 @@ App.Events.RESSImScared = class RESSImScared extends App.Events.BaseEvent {
 
 			t.push(`你下令把一个性偶带到你的办公室。 ${eventSlave.slaveName} `);
 			if (canSee(eventSlave)) {
-				t.push(`watches it totter in,`);
+				t.push(`看着它摇摇晃晃地进来，`);
 			} else if (canHear(eventSlave)) {
 				t.push(`听着它高跟鞋接近的咔哒声和乳胶外壳不祥的吱嘎声,`);
 			} else {
 				t.push(`当它蹭过来时，感受到它套装那令人不适的乳胶皮肤 ${him},`);
 			}
-			t.push(`自动跟随牵引绳的拉扯和套装传递的音调指令。 ${He} already understands the implicit threat, and ${he} shivers uncontrollably, <span class="gold">almost falling to ${his} knees in fear.</span> Not content with that, you tell ${him} that ${he}'s 正用${his}的行为考验你的耐心。如果${he}不't control ${himself} 将来会更好，你会放弃 ${him} and convert ${him} into a Fuckdoll. At the spoken threat ${eventSlave.slaveName} does collapse, but you order ${him} to get back to ${his} feet and ${canSee(eventSlave) ? "watch" : "pay attention"}. ${He} does, shakily, tears streaming down ${his} 当你把这个性爱玩偶摆成四肢着地的姿势、仿佛它正要承欢时，它脸上的……它的`);
+			t.push(`自动跟随牵引绳的拉扯和套装传递的音调指令。 ${He} 已经明白了隐含的威胁，和 ${he}不由自主地颤抖，<span class="gold">几乎摔倒${his} 膝盖因恐惧而颤抖。</span> 不满足于此，你告诉 ${him} that ${he}'s 正用${his}的行为考验你的耐心。如果${he}不't control ${himself} 将来会更好，你会放弃 ${him} 和转化为 ${him} 一个Fuckdoll。在说出威胁时 ${eventSlave.slaveName} 倒塌了，但你命令 ${him} 回到 ${his} 脚边并 ${canSee(eventSlave) ? "watch" : "pay attention"}. ${He} 做到了，颤抖着，泪水顺着 ${his} 当你把这个性爱玩偶摆成四肢着地的姿势、仿佛它正要承欢时，它脸上的……它的`);
 			if (eventSlave.vagina > -1) {
-				t.push(`holes are pointed straight at ${eventSlave.slaveName}'s face,`);
+				t.push(`穴口正对着${eventSlave.slaveName}的脸，`);
 				if (canSee(eventSlave)) {
-					t.push(`and ${he} can't avoid seeing how loose and used they look.`);
+					t.push(`而${he}无法避开看到它们多么松弛、被使用得多么彻底。`);
 				} else {
-					t.push(`so you grab both ${his} 双手，把一根塞进它每一个被炸开的洞里。 ${eventSlave.slaveName} 认出这种感觉后惊恐地尖叫起来。`);
+					t.push(`所以你抓住了${his}的双手，把一根塞进它每一个被炸开的洞里。${eventSlave.slaveName}认出这种感觉后惊恐地尖叫起来。`);
 				}
 			} else {
-				t.push(`rear hole is pointed straight at ${eventSlave.slaveName}'s face,`);
+				t.push(`后穴正对着${eventSlave.slaveName}的脸，`);
 				if (canSee(eventSlave)) {
-					t.push(`and ${he} can't avoid seeing how loose and used it looks.`);
+					t.push(`而${he}无法避开看到它多么松弛、被使用得多么彻底。`);
 				} else {
-					t.push(`so you grab both ${his} 手，将它们强行塞进它被撑开的屁股里。 ${eventSlave.slaveName} 认出这种感觉后惊恐地尖叫起来。`);
+					t.push(`所以你抓住了${his}的手，将它们强行塞进它被撑开的屁股里。${eventSlave.slaveName}认出这种感觉后惊恐地尖叫起来。`);
 				}
 			}
-			t.push(`Suddenly, you activate the Fuckdoll's suit's punishment systems. It does not and cannot scream, but `);
+			t.push(`突然，你启动了性爱娃娃套装的惩罚系统。它不会也不能尖叫，但 `);
 			if (canSee(eventSlave)) {
 				t.push(`它姿态微微一僵，传达出极度的痛苦，括约肌明显不受控制地紧紧痉挛闭合。`);
 			} else {

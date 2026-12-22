@@ -20,7 +20,7 @@ App.Desc.clothing = function(slave) {
 		} else {
 			switch (slave.clothes) {
 				case "a Fuckdoll suit":
-					r.push(`一种专为长期穿着设计的先进奴隶服装。这套服装的穿着者受到保护、冷却、给药，并完全受控。它还会消除除服装系统和插入 Fuckdoll 的物体所传递的命令以外的所有感官刺激`);
+					r.push(`一种专为长期穿着设计的先进奴隶服装。这套服装的穿着者受到保护、冷却、给药，并完全受控。它还会消除除服装系统和插入 Fuckdoll 的物体所传递的命令以外的所有感官刺激。`);
 					if (slave.vagina > -1) {
 						r.push(`脸、前穴和后穴。`);
 					} else {
@@ -336,13 +336,13 @@ App.Desc.clothing = function(slave) {
 					} else if (slave.fetish === "sadist" && slave.fetishStrength > 95 && slave.fetishKnown === 1) {
 						r.push(`"AWFUL BITCH"用大写字母写在前面。`);
 					} else if (slave.fetish === "masochist" && slave.fetishStrength > 95 && slave.fetishKnown === 1) {
-						r.push(`正面用大写字母写着“PAINSLUT”。`);
+						r.push(`正面用大写字母写着“疼痛奴隶”。`);
 					} else if ((slave.fetish === "dom") && (slave.fetishStrength > 95) && (slave.fetishKnown === 1)) {
 						r.push(`正面用大写字母写着“TOP”。`);
 					} else if ((slave.fetish === "humiliation") && (slave.fetishStrength > 95) && (slave.fetishKnown === 1)) {
 						r.push(`正面用大写字母印着“性奴”。`);
 					} else if ((slave.fetish === "pregnancy") && (slave.fetishStrength > 95) && (slave.fetishKnown === 1)) {
-						r.push(`正面用大写字母写着“BREEDER”。`);
+						r.push(`正面用大写字母写着“繁殖者”。`);
 					} else if ((slave.fetish === "boobs") && (slave.fetishStrength > 95) && (slave.fetishKnown === 1)) {
 						r.push(`"我超爱乳房"用大写字母写在前面。`);
 					} else if (slave.energy > 95) {

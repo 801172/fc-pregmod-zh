@@ -88,7 +88,7 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 	/* ---------- pronouns / openers ---------- */
 
 	_subjectPronoun() {
-		return this.isFeminine ? "她" : this.isMasculine ? "He" : "他们";
+		return this.isFeminine ? "She" : this.isMasculine ? "He" : "They";
 	}
 
 	_personNoun() {
@@ -156,7 +156,7 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 		}
 		const tailText = tail.length ? ` ${tail.join(", ")}` : "";
 
-		return `Photorealistic full-body portrait of a ${age}-year-old ${adjectiveText}${noun}${tailText}.`;
+		return `超写实全身肖像，一位 ${age} 岁的 ${adjectiveText}${noun}${tailText}。`;
 	}
 
 	_skinTone() {
@@ -172,10 +172,10 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 			"ivory": "porcelain-skinned",
 			"white": "fair-skinned",
 			"extremely fair": "very fair-skinned",
-			"very fair": "very fair-skinned",
+			"extremely fair": "very fair-skinned",
 			"fair": "fair-skinned",
 			"extremely pale": "extremely pale-skinned",
-			"very pale": "very pale-skinned",
+			"extremely pale": "very pale-skinned",
 			"pale": "pale-skinned",
 			"light beige": "light-skinned",
 			"light": "light-skinned",
@@ -236,7 +236,7 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 			length = "short";
 		}
 		const color = slave.hColor ? `${slave.hColor} ` : "";
-		return `with ${length} ${color}hair`;
+		return `有${length} ${color}头发`;
 	}
 
 	/* ---------- face / eyes ---------- */
@@ -254,7 +254,7 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 			if (leftIris === rightIris) {
 				return `${leftIris} eyes`;
 			}
-			return `heterochromatic eyes (${leftIris} on the left, ${rightIris} on the right)`;
+			return `异色瞳（左眼${leftIris}，右眼${rightIris}）`;
 		}
 		if (leftIris) {
 			return `a ${leftIris} 一只眼睛，另一只眼上戴着独眼眼罩`;
@@ -302,7 +302,7 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 		const face = this._faceDescriptor();
 		const subject = this._subjectPronoun();
 		if (face && eyes) {
-			return `${subject} has ${face} with ${eyes}.`;
+			return `${subject}拥有${face}，并且有${eyes}。`;
 		}
 		if (face) {
 			return `${subject} has ${face}.`;
@@ -343,13 +343,13 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 		const weight = this._weightDescriptor();
 		const muscle = this._muscleDescriptor();
 		if (weight && muscle) {
-			return `${subject} has ${this._articleFor(weight)} ${weight}, ${muscle} build.`;
+			return `${subject}有${this._articleFor(weight)}个${weight}，${muscle}建造。`;
 		}
 		if (weight) {
-			return `${subject} has ${this._articleFor(weight)} ${weight} build.`;
+			return `${subject}有${this._articleFor(weight)}个${weight}建造。`;
 		}
 		if (muscle) {
-			return `${subject} has ${this._articleFor(muscle)} ${muscle} build.`;
+			return `${subject}有${this._articleFor(muscle)}个${muscle}建造。`;
 		}
 		return "";
 	}
@@ -411,16 +411,16 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 		const subject = this._subjectPronoun();
 		const b = this.slave.butt;
 		if (b === 0) {
-			return `${subject} has a flat rear.`;
+			return `${subject}有平坦的臀部。`;
 		}
 		if (b === 1) {
-			return `${subject} has a small rear.`;
+			return `${subject}有小小的屁股。`;
 		}
 		if (b === 2) {
-			return `${subject} has a plump rear.`;
+			return `${subject}有丰满的屁股。`;
 		}
 		if (b <= 4) {
-			return `${subject} has a big bubble butt.`;
+			return `${subject}有大屁股。`;
 		}
 		if (b <= 6) {
 			return `${subject} 拥有一个极其巨大的臀部。`;
@@ -442,9 +442,9 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 		// ("leather pants, which hug" vs "a string bikini, which hugs"): a fresh subject
 		// ("The outfit") is invariant across singular and plural clothing names.
 		if (interaction) {
-			return `${subject} is wearing ${articleAndName}. The outfit ${interaction}.`;
+			return `${subject}穿着${articleAndName}。这套服装${interaction}。`;
 		}
-		return `${subject} is wearing ${articleAndName}.`;
+		return `${subject}穿着${articleAndName}。`;
 	}
 
 	_possessivePronoun() {
@@ -511,15 +511,15 @@ App.Art.GenAI.Anima.NaturalLanguageDescriptionPromptPart = class NaturalLanguage
 		if (slave.dick > 0) {
 			const sizeDesc = this._dickSizeDescriptor(slave.dick);
 			if (exposesCrotch) {
-				return `${possessiveCap} ${sizeDesc} is fully visible.`;
+				return `${possessiveCap} ${sizeDesc} 完全可见。`;
 			}
 			if (exposesUnderwear) {
-				return `${subject} shows a clear bulge from ${possessive} ${sizeDesc} pressing against the fabric.`;
+				return `${subject} 显示出明显的隆起，因为 ${possessive} ${sizeDesc} 正在挤压布料。`;
 			}
 			return `${possessiveCap} ${sizeDesc} creates a noticeable bulge in ${possessive} 衣物。`;
 		}
 		if (slave.vagina >= 0 && exposesCrotch) {
-			return `${possessiveCap} pussy is on full display.`;
+			return `${possessiveCap} 的阴部完全暴露在外。`;
 		}
 		return "";
 	}

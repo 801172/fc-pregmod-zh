@@ -46,7 +46,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 					} else {
 						r.push(`meter`);
 					}
-					r.push(`in front of you.`);
+					r.push(`在你面前。`);
 				} else if (PC.boobs > 5000) {
 					r.push(`它们是巨大的柔软肉突，天然的鱼雷形状在一定程度上仍然保留。你的乳房从胸部延伸出极长的距离，并随着你最轻微的动作摇曳着荡漾。`);
 				} else if (PC.boobs > 2500) {
@@ -152,7 +152,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 				r.push(`并且主要由你的 ${num(PC.boobsImplant)} CC ${PC.boobsImplantType === "normal" ? "乳房" : `${PC.boobsImplantType}`} 植入物。`);
 			} else {
 				if (PC.boobsImplant > 0) {
-					r.push(r.pop() + `, including your ${num(PC.boobsImplant)} CC ${PC.boobsImplantType === "normal" ? "breast" : `${PC.boobsImplantType}`} implants`);
+					r.push(r.pop() + `, 包括你的 ${num(PC.boobsImplant)} CC ${PC.boobsImplantType === "normal" ? "breast" : `${PC.boobsImplantType}`} implants`);
 				}
 				r.push(r.pop() + `.`);
 			}
@@ -168,7 +168,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		} else {
 			r.push(`bigger.`);
 			if (PC.natural.boobs >= PC.boobs + 1000) {
-				r.push(`Much bigger.`);
+				r.push(`大得多。`);
 			}
 		}
 		return r.join(" ");
@@ -236,15 +236,15 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 			switch (PC.nipples) {
 				case "tiny":
 					if (PC.title !== 1 || PC.boobs >= 300 || PC.areolae !== 0) { // Don't talk about male nipples.
-						r.push(`You have tiny little nubs`);
+						r.push(`你的乳头只是小小的凸起`);
 						r.push(areolae());
 					}
 					break;
 				case "flat":
 					if (PC.piercing.nipple.weight !== 0) {
-						r.push(`Your nipples have been pulled flat from the constant tug of your oversized implants. They are held back by piercings and`);
+						r.push(`由于过大的植入物不断拉扯，你的乳头已经被拉平。它们被穿孔饰物固定住，并且`);
 					} else {
-						r.push(`Your nipples have been pulled flat from the constant tug of your oversized implants. What little is recognizable is`);
+						r.push(`由于过大的植入物不断拉扯，你的乳头已经被拉平。还能辨认出的部分只是`);
 					}
 					r.push(areolae());
 					break;
@@ -256,15 +256,15 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 					if (PC.piercing.nipple.weight !== 0) {
 						r.push(`你的乳头部分内陷，目前被穿刺饰物撑出,`);
 					} else {
-						r.push(`Your nipples are partially inverted and blend in with the front of your breasts. What can be seen is`);
+						r.push(`你的乳头部分内陷，与乳房正面融为一体。能看到的只是`);
 					}
 					r.push(areolae());
 					break;
 				case "inverted":
 					if (PC.piercing.nipple.weight !== 0) {
-						r.push(`Your nipples are completely inverted, or would be if they weren't pierced. The extracted nubs are`);
+						r.push(`你的乳头完全内陷——如果不是穿了孔，本会如此。被拉出的乳头凸起是`);
 					} else {
-						r.push(`Your nipples are completely inverted: they have been swallowed up by the surrounding breastflesh. The area is`);
+						r.push(`你的乳头完全内陷：它们被周围的乳房组织吞没了。该区域是`);
 					}
 					r.push(areolae());
 					break;
@@ -272,25 +272,25 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 					if (PC.boobs - PC.boobsImplant > 7500) {
 						r.push(`你的乳头与你的乳房比例协调: they've grown`);
 						if (PC.height < 160 && hasAnyArms(PC)) {
-							r.push(`almost as large as your fist${hasBothArms(PC) ? "s" : ""}.`);
+							r.push(`几乎和你的拳头一样大${hasBothArms(PC) ? "s" : ""}.`);
 						} else {
-							r.push(`large enough to be jerked off.`);
+							r.push(`足够大，可以被扯动。`);
 						}
 					} else if (hasAnyArms(PC)) {
-						r.push(`你的乳头有拇指末节那么大${hasBothArms(PC) ? "s" : ""} when erect.`);
+						r.push(`你的乳头有拇指末节那么大${hasBothArms(PC) ? "s" : ""}当建造时`);
 					} else {
 						r.push(`你的乳头相当大。`);
 					}
-					r.push(`The jutting protrusions are`);
+					r.push(`突出的凸起是`);
 					r.push(areolae());
 					break;
 				case "fuckable":
-					r.push(`You have a pair of deep holes where your nipples should be. What they are for is completely obvious. The penetrable slits are`);
+					r.push(`在你本该长乳头的地方有两个深洞。它们的用途显而易见。可插入的缝隙是`);
 					r.push(areolae());
 					break;
 				default:
 					if (PC.title !== 1 || PC.boobs >= 300 || PC.areolae !== 0) {
-						r.push(`You have normal nipples`);
+						r.push(`你有正常的乳头`);
 						r.push(areolae());
 					}
 			}
@@ -308,10 +308,10 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 				r.push(`被异常宽大、引人注目的 ${nipColor} 皮肤。`);
 				break;
 			case 3:
-				r.push(`surrounded by unnaturally broad ${nipColor} areolae that cover much of the ${PC.boobShape === "saggy" || PC.boobShape === "downward-facing" ? 'bottom' : 'front'} of your breasts.`);
+				r.push(`周围是不自然地宽大的${nipColor}乳晕，覆盖了你乳房${PC.boobShape === "saggy" || PC.boobShape === "downward-facing" ? 'bottom' : 'front'}的大部分。`);
 				break;
 			case 4:
-				r.push(`surrounded by unnaturally huge ${nipColor} areolae that almost entirely cover the ${PC.boobShape === "saggy" || PC.boobShape === "downward-facing" ? 'bottom' : 'front'} of your breasts.`);
+				r.push(`周围是不自然地巨大的${nipColor}乳晕，几乎覆盖了你乳房${PC.boobShape === "saggy" || PC.boobShape === "downward-facing" ? 'bottom' : 'front'}的全部。`);
 				break;
 			default:
 				r.push(`surrounded by a minimal ${nipColor} areolae.`);
@@ -321,7 +321,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		} else if (PC.areolaeShape === "star") {
 			r.push(`你的乳晕已被重塑成星形。`);
 		} else if (PC.areolaeShape !== "circle") {
-			r.push(`Your areolae are ${PC.areolaeShape}-shaped.`);
+			r.push(`Your areolae are ${PC.areolaeShape}-形的。`);
 		}
 		return r.join(" ");
 	}
@@ -339,7 +339,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 			} else if (PC.boobs >= 1000) {
 				r.push(`你的乳房最近感觉更加巨大了; 这可能是你泌乳的副作用。`);
 			} else if (PC.boobs >= 500) {
-				r.push(`Your breasts feel bigger lately; 可能是你泌乳的副作用。`);
+				r.push(`你的乳房最近感觉更大了；可能是你泌乳的副作用。`);
 			} else if (PC.boobs >= 300) {
 				r.push(`最近你的乳房感觉变大了一些; 这可能是你泌乳的副作用。`);
 			} else {
@@ -361,9 +361,9 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 			}
 		} else if (PC.lactation > 1) {
 			if (PC.boobs >= 12000) {
-				r.push(`Your breasts feel bloated and tender; 乳汁从你的乳头滴落，提醒你该再次把它们排空了。`);
+				r.push(`你的乳房感到胀满而敏感；乳汁从你的乳头滴落，提醒你该再次把它们排空了。`);
 			} else if (PC.boobs >= 300) {
-				r.push(`Your breasts are painfully engorged; 乳汁从你的乳头滴落，提醒你该再次把它们排空了。`);
+				r.push(`你的乳房痛苦地胀满；乳汁从你的乳头滴落，提醒你该再次把它们排空了。`);
 			} else if (PC.title === 1) {
 				r.push(`Your chest is painfully bloated; 乳汁从你的乳头滴落，提醒你该再次把它们排空了。`);
 			} else {
@@ -371,7 +371,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 			}
 			if (PC.lactationAdaptation > 10) {
 				if (PC.lactationAdaptation > 150) {
-					r.push(`Your body is so dedicated to producing milk that this break only lasts minutes. You have to stay attached to a milking machine to truly relieve the stress.`);
+					r.push(`你的身体如此专注于产奶，以至于这次休息只持续几分钟。你必须一直连着挤奶机才能真正缓解压力。`);
 				} else if (PC.lactationAdaptation > 50) {
 					r.push(`你的身体对产奶适应得如此之好，这只会带来短暂的缓解。`);
 				} else {
@@ -387,9 +387,9 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		const r = [];
 		if (PC.boobs >= 25000) {
 			if (V.boobAccessibility === 1) {
-				r.push(`On the bright side, you'已经为 ${girlP}s 这种胸部本就十分丰满的人改建了顶层公寓，所以穿过门和使用家具都……'t a concern.`);
+				r.push(`从好的方面来说，你已经为 ${girlP}s 这种胸部本来就十分丰满的人改建了顶层公寓，所以穿过门和使用家具都……'t a concern.`);
 			} else if (V.pregAccessibility === 1 || V.ballsAccessibility === 1 || V.buttAccessibility === 1) {
-				r.push(`Still, the halls and doors of the penthouse have been remodeled to accommodate other enormous assets, so there's plenty of room for your substantial bosom. Too bad everything is still at the perfect height to jab you in the tits.`);
+				r.push(`不过，顶层公寓的走廊和门已经过改造，以容纳其他巨大的资产，所以你那丰满的胸部有充足的空间。可惜所有东西的高度仍然正好会戳到你的胸部。`);
 			} else {
 				r.push(`更糟糕的是，顶层公寓在设计上并未考虑应对 ${girlP}像你这样胸部丰满的; 你挤过你惯用的那些大厅或门，发现有不计其数的东西在戳弄、顶压你的乳房，令人难受。`);
 				if (PC.boobsImplant >= 600000) {
@@ -417,7 +417,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 				r.push(`必须用轮椅来移动自己。`);
 				r.push(boobAccessibility());
 			} else {
-				r.push(`are now stuck in bed. You'll never be without pillows, however.`);
+				r.push(`现在只能困在床上。不过，你永远都不会缺少枕头。`);
 			}
 		} else if (PC.boobs > sizeLimit) {
 			r.push(`你的乳房太重了，行动起来很困难。`);
@@ -444,13 +444,13 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		return r.join(" ");
 	}
 
-	const oversizedImplants = PC.boobShape === "spherical" ? boobSpheres() : `They're mostly implant, and it shows; 由于几乎没有天然乳房组织来支撑，它们看起来就像绑在胸口的一对气球。`;
+	const oversizedImplants = PC.boobShape === "spherical" ? boobSpheres() : `它们大多是植入物，这从外观上就能看出来；由于几乎没有天然乳房组织来支撑，它们看起来就像绑在胸口的一对气球。`;
 	const obviousImplants = `它们有些圆润，而且相对于其尺寸来说过于挺翘，不像是真的。`;
 
 	// improve this block!
 	// block unfinished for now!
 	if (PC.boobs >= 90000) {
-		r.push(`you have a <span class="orange">pair of door-jamming breasts.</span>`);
+		r.push(`你有一对<span class="orange">会卡住门的乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -461,7 +461,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 70000) {
-		r.push(`you have a <span class="orange">pair of door-crowding breasts.</span>`);
+		r.push(`你有一对<span class="orange">挤占门口的乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -472,7 +472,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 55000) {
-		r.push(`you have a <span class="orange">pair of lap-filling breasts.</span>`);
+		r.push(`你有一对<span class="orange">能填满大腿的乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -483,7 +483,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 40000) {
-		r.push(`you have a <span class="orange">pair of beachball-sized breasts.</span>`);
+		r.push(`你有一对<span class="orange">沙滩球大小的乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -494,7 +494,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 25000) {
-		r.push(`you have a <span class="orange">pair of figure-dominating breasts.</span>`);
+		r.push(`你有一对<span class="orange">主导整体身形的乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -505,7 +505,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 15000) {
-		r.push(`you have a <span class="orange">pair of arm-filling breasts.</span>`);
+		r.push(`你有<span class="orange">一对撑满手臂的乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -604,7 +604,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 5100) {
-		r.push(`you have a <span class="orange">pair of unmissable T-cup breasts.</span>`);
+		r.push(`你有<span class="orange">一对令人无法忽视的T罩杯乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -736,7 +736,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 1400) {
-		r.push(`you have a <span class="orange">pair of huge H-cup breasts.</span>`);
+		r.push(`你有<span class="orange">一对巨大的H罩杯乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -747,7 +747,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 1200) {
-		r.push(`you have a <span class="orange">pair of huge G-cup breasts.</span>`);
+		r.push(`你有<span class="orange">一对巨大的G罩杯乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(oversizedImplants);
 		} else if (implantRatio >= 0.50) {
@@ -797,7 +797,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 500) {
-		r.push(`you have a <span class="orange">pair of C-cup breasts.</span>`);
+		r.push(`你有<span class="orange">一对C罩杯乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(`他们'大部分是植入物，但做得很好，所以它'只有它们不随你一起动时才明显。`);
 		} else if (implantRatio >= 0.50) {
@@ -810,7 +810,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 400) {
-		r.push(`you have a <span class="orange">pair of B-cup breasts.</span>`);
+		r.push(`你有<span class="orange">一对B罩杯乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(`它们大部分是植入物，考虑到它们的尺寸，这一点相当明显。`);
 		} else if (implantRatio >= 0.50) {
@@ -823,7 +823,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 		}
 		r.push(boobVolume());
 	} else if (PC.boobs >= 300) {
-		r.push(`you have a <span class="orange">tiny pair of A-cup breasts.</span>`);
+		r.push(`你有<span class="orange">一对小小的A罩杯乳房。</span>`);
 		if (implantRatio >= 0.75) {
 			r.push(`很明显你原本是平胸，选择把仅有的一点胸部塞满了植入物。`);
 		} else if (implantRatio >= 0.50) {
@@ -837,7 +837,7 @@ App.Desc.Player.boobs = function(PC = V.PC) {
 	} else if (PC.title === 1) {
 		r.push(`you have a <span class="orange">masculine chest.</span>`);
 	} else {
-		r.push(`you have nothing in the breast department. You're <span class="orange">completely flat.</span>`);
+		r.push(`你的胸部毫无内容可言。你<span class="orange">完全是平胸。</span>`);
 	}
 
 	/*

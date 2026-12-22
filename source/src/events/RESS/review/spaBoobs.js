@@ -47,7 +47,7 @@ App.Events.RESSSpaBoobs = class RESSSpaBoobs extends App.Events.BaseEvent {
 		}
 		r.push(`等你洗完澡`);
 		if (S.Attendant) {
-			r.addToLast(`, fucked the compliant ${S.Attendant.slaveName},`);
+			r.addToLast(`, 操了顺从的${S.Attendant.slaveName},`);
 		}
 		r.push(`并准备好进入水池后，${he}已经达到如此幸福放松的状态，${he}从泳池侧边的台沿把${his}的身体滑入水中，闭着${his}眼睛仰面漂浮。`);
 		r.toParagraph();
@@ -92,9 +92,9 @@ App.Events.RESSSpaBoobs = class RESSSpaBoobs extends App.Events.BaseEvent {
 		}
 		r.push(`无论如何，${he}完全沉浸在水中的温暖与舒适之中——以及${his}胸口重负被卸下的轻松感之中`);
 		if (eventSlave.belly >= 100000) {
-			r.push(`and stomach`);
+			r.push(`和胃部`);
 		}
-		r.push(`for a brief moment.`);
+		r.push(`片刻之后。`);
 
 		r.toParagraph();
 		App.Events.addResponses(node, [
@@ -118,11 +118,11 @@ App.Events.RESSSpaBoobs = class RESSSpaBoobs extends App.Events.BaseEvent {
 			}
 			r.push(`步入水池，然后`);
 			if (eventSlave.belly >= 450000) {
-				r.push(`struggle to`);
+				r.push(`努力`);
 			}
 			r.push(`以新娘抱的方式把${him}从水中半抱起来，你的手臂托在${his}肩后和${his}膝弯后。`);
 			if (canSee(eventSlave)) {
-				r.push(`${His} eyes open`);
+				r.push(`${His} 眼睛睁开`);
 			} else {
 				r.push(`${He} mumbles`);
 			}
@@ -134,7 +134,7 @@ App.Events.RESSSpaBoobs = class RESSSpaBoobs extends App.Events.BaseEvent {
 			if (eventSlave.lips > 70) {
 				r.push(`穿过${his}巨大的嘴唇，`);
 			} else if (eventSlave.piercing.lips.weight+eventSlave.piercing.tongue.weight > 2) {
-				r.push(`through ${his} piercings,`);
+				r.push(`穿过 ${his} 的穿刺，`);
 			} else {
 				r.push(`quietly,`);
 			}
@@ -162,7 +162,7 @@ App.Events.RESSSpaBoobs = class RESSSpaBoobs extends App.Events.BaseEvent {
 			} else {
 				r.push(`${his} 臀部的褶皱`);
 			}
-			r.push(`rests against your`);
+			r.push(`倚靠在你的`);
 			if (V.PC.dick === 0) {
 				r.push(`强烈震动的穿戴式假阳具。`);
 			} else {
@@ -176,13 +176,13 @@ App.Events.RESSSpaBoobs = class RESSSpaBoobs extends App.Events.BaseEvent {
 				} else {
 					r.push(`${he} 感觉到它擦过${his}的皮肤，咯咯笑了`);
 				}
-				r.push(`before getting`);
+				r.push(`在得到之前`);
 			} else {
 				r.push(`让${him}因余波而抽搐颤抖，同时${he}得到`);
 			}
 			r.push(`${his}双脚蹬在池沿上，更用力地骑着你。结束后你让${him}重新浮起来，但出于对${his}被操过的屁股在水下是什么感觉的好奇，你伸出手`);
 			if (hasBothLegs(eventSlave)) {
-				r.push(`between ${his} legs`);
+				r.push(`在 ${his} 腿之间`);
 			} else {
 				r.push(`underneath ${him}`);
 			}

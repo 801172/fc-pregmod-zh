@@ -9,6 +9,10 @@
 App.Markets.purchaseFramework = function(slaveMarket, {sTitleSingular = "slave", sTitlePlural = "slaves", modifiers = []} = {}) {
 	const el = new DocumentFragment();
 	const {slave, text} = generateMarketSlave(slaveMarket, (V.market.numArcology || 1));
+	/* 神殿奴隶来源（宗教 mod）：按概率把这只市场奴隶标成天使/恶魔；普通奴隶不受影响 */
+	if (typeof App.Religion !== "undefined" && typeof App.Religion.marketCelestialize === "function") {
+		App.Religion.marketCelestialize(slave);
+	}
 	const {He, him, his} = getPronouns(slave);
 	let prisonCrime = "";
 	if (slaveMarket === V.prisonCircuit[V.prisonCircuitIndex]) {
@@ -21,7 +25,7 @@ App.Markets.purchaseFramework = function(slaveMarket, {sTitleSingular = "slave",
 	const complianceResult = applyLaw ? App.Desc.lawCompliance(slave, slaveMarket) : ``;
 	const limitReached = V.slavesSeen > V.slaveMarketLimit;
 	if (limitReached) {
-		modifiers.push({factor: (V.slavesSeen - V.slaveMarketLimit) * 0.1, reason: "market reach exceeded"});
+		modifiers.push({factor: (V.slavesSeen - V.slaveMarketLimit) * 0.1, reason: "市场覆盖范围已超出"});
 	}
 	const {cost, report} = slaveCost(slave, false, applyLaw, false, true, modifiers);
 
@@ -29,6 +33,10 @@ App.Markets.purchaseFramework = function(slaveMarket, {sTitleSingular = "slave",
 		`报价为`, App.UI.DOM.combineNodes(report, "."),
 		limitReached ? `你本周撒下的奴隶搜寻网太广，以至于要找到更多待售奴隶变得越来越贵。你的声望有助于决定你在奴隶市场中的触及范围。` : ``
 	]);
+
+	const celestialNote = (typeof App.Religion !== "undefined" && typeof App.Religion.celestialLine === "function")
+		? App.Religion.celestialLine(slave) : "";
+	if (celestialNote) { App.Events.addParagraph(el, [celestialNote]); }
 
 	el.append(choices());
 	return el;
@@ -186,31 +194,31 @@ App.Markets.marketName = function(market, arcIndex = 1) {
 	} else {
 		switch (market) {
 			case "corporate":
-				return `your corporation`;
+				return `你的公司`;
 			case "neighbor":
 				return `${V.arcologies[arcIndex].name}`;
 			case "kidnappers":
-				return `the Kidnappers' Market`;
+				return `绑架者市场`;
 			case "indentures":
-				return `the Indentures Market`;
+				return `契约市场`;
 			case "hunters":
-				return `the Runaway Hunters' Market`;
+				return `逃亡者猎人市场`;
 			case "raiders":
-				return `the Raiders' Market`;
+				return `掠夺者市场`;
 			case "underage raiders":
-				return `the Raiders' Black Market`;
+				return `掠夺者黑市`;
 			case "heap":
 				return `那肉堆仍像你买下它们时那样鲜活。`;
 			case "wetware":
 				return `湿件CPU市场`;
 			case "trainers":
-				return `the Trainers' Market`;
+				return `训练师市场`;
 			case "low tier criminals":
 			case "gangs and smugglers":
 			case "white collar":
 			case "military prison":
 			case "juvenile detention":
-				return `the prisoner sale`;
+				return `奴隶交易`;
 			default:
 				return `有人搞砸了。${market}未知。`;
 		}

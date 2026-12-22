@@ -169,7 +169,7 @@ App.Events.RESSDevotedLotion = class RESSDevotedLotion extends App.Events.BaseEv
 				} else {
 					r.push(`hungry`);
 				}
-				r.push(`肛门变得可见，然后${he}将${his}的 thighs 抱在一起，一边叹息，一边让${he}稍微 flex 一下，以对${his}的 womanhood 施加轻微的压力。`);
+				r.push(`肛门变得可见，然后${he}将${his}的腿抱在一起，一边叹息，一边让${he}稍微活动一下，以对${his}的女性部位施加轻微的压力。`);
 			} else if (canDoVaginal(eventSlave)) {
 				r.push(`${his} 泛红的阴部短暂显露出来，湿润发亮，随后 ${he} 将 ${his} 的大腿并拢，${he} 轻轻绷紧双腿，对 ${his} 的私处施加温柔的压力，同时叹息着。`);
 			} else {
@@ -194,7 +194,7 @@ App.Events.RESSDevotedLotion = class RESSDevotedLotion extends App.Events.BaseEv
 			} else {
 				r.push(`hungry`);
 			}
-			r.push(`肛门变得可见，然后${he}将${his}的 thighs 抱在一起，一边叹息，一边让${he}稍微 flex 一下，以对${his}的 womanhood 施加轻微的压力。`);
+			r.push(`肛门变得可见，然后${he}将${his}的腿抱在一起，一边叹息，一边让${he}稍微活动一下，以对${his}的女性部位施加轻微的压力。`);
 		} else if (canDoVaginal(eventSlave)) {
 			r.push(`${his} 泛红的阴部短暂显露出来，湿润发亮，随后 ${he} 将 ${his} 的大腿并拢，${he} 轻轻绷紧双腿，对 ${his} 的私处施加温柔的压力，同时叹息着。`);
 		} else {
@@ -323,7 +323,7 @@ App.Events.RESSDevotedLotion = class RESSDevotedLotion extends App.Events.BaseEv
 			} else {
 				r.push(`little ass`);
 			}
-			r.push(`以期`);
+			r.push(`期望着`);
 			if (V.PC.dick !== 0) {
 				r.push(`your cock,`);
 			} else {

@@ -30,7 +30,7 @@ App.Desc.vaginalAccessory = function(slave) {
 			}
 			break;
 		case 2:
-			r.push(`${His} pussy is`);
+			r.push(`${His}阴户是`);
 			if (slave.vagina < 2) {
 				r.push(`painfully stretched`);
 			} else if (slave.vagina < 3) {

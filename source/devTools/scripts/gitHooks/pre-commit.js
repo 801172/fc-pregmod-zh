@@ -29,5 +29,5 @@ if (settings.precommitHookEnabled === 1) {
 	// save settings to settings.json
 	jetpack.write("settings.json", settings, {atomic: true});
 } else {
-	console.log("pre-commit 合理性检查当前已禁用");
+	console.log("预提交合理性检查当前已禁用");
 }

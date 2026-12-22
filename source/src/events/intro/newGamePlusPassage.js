@@ -27,7 +27,7 @@ App.Intro.newGamePlus = function() {
 				for (const text of [
 					`建造费用降低20%。`,
 					`免费获得额外初始声望，且声望维护更容易。`,
-					`Reduced mercenary costs.`,
+					`降低雇佣兵成本。`,
 					`对红发奴隶有眼光。`,
 					`在数据方面拥有优势。`
 				]) {
@@ -36,7 +36,7 @@ App.Intro.newGamePlus = function() {
 				V.oldCareer = V.PC.career;
 				if (V.retainCareer === 1) {
 					App.UI.DOM.appendNewElement("div", node, App.UI.DOM.link(
-						"Change career.",
+						"更换职业。",
 						() => {
 							V.retainCareer = 0;
 							V.PC.career = "arcology owner";
@@ -88,7 +88,7 @@ App.Intro.newGamePlus = function() {
 	App.UI.DOM.appendNewElement("div", node, App.Events.makeNode([
 		`选择至多 ${V.temp.slavesToImportMax} 名奴隶导入新游戏，然后点击`,
 		App.UI.DOM.link(
-			"here.",
+			"这里。",
 			() => {
 				V.saveImported = 1;
 				V.oldCareer = "undefined";

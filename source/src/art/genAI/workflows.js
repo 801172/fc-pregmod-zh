@@ -18,7 +18,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CheckpointLoaderSimple",
 				_meta: {
-					title: "Load Checkpoint",
+					title: "加载检查点",
 				},
 			},
 			2: {
@@ -28,7 +28,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CLIPSetLastLayer",
 				_meta: {
-					title: "CLIP Set Last Layer",
+					title: "CLIP 设置最后一层",
 				},
 			},
 			3: {
@@ -39,7 +39,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "EmptyLatentImage",
 				_meta: {
-					title: "Empty Latent Image",
+					title: "空潜在图像",
 				},
 			},
 			4: {
@@ -77,7 +77,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "KSampler",
 				_meta: {
-					title: "KSampler",
+					title: "K采样器",
 				},
 			},
 			7: {
@@ -87,7 +87,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "VAEDecode",
 				_meta: {
-					title: "VAE Decode",
+					title: "VAE 解码",
 				},
 			},
 			9: {
@@ -96,7 +96,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "SaveImageWebsocket",
 				_meta: {
-					title: "SaveImageWebsocket",
+					title: "保存图像 Websocket",
 				},
 			},
 		};
@@ -111,9 +111,9 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 					opt_model: ["1", 0],
 					opt_clip: ["2", 0],
 				},
-				class_type: "Power Prompt (rgthree)",
+				class_type: "强力提示 (rgthree)",
 				_meta: {
-					title: "Power Prompt (rgthree)",
+					title: "强力提示 (rgthree)",
 				},
 			};
 
@@ -124,9 +124,9 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 					insert_embedding: "CHOOSE",
 					opt_clip: ["2", 0],
 				},
-				class_type: "Power Prompt - Simple (rgthree)",
+				class_type: "强力提示 - 简单 (rgthree)",
 				_meta: {
-					title: "Power Prompt - Simple (rgthree)",
+					title: "强力提示 - 简单 (rgthree)",
 				},
 			};
 
@@ -138,9 +138,9 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				inputs: {
 					mimic_scale: V.aiDynamicCfgMimic,
 					threshold_percentile: 1,
-					mimic_mode: "Half Cosine Up",
+					mimic_mode: "半余弦放大",
 					mimic_scale_min: V.aiDynamicCfgMinimum,
-					cfg_mode: "Half Cosine Up",
+					cfg_mode: "半余弦放大",
 					cfg_scale_min: V.aiDynamicCfgMinimum,
 					sched_val: 1,
 					separate_feature_channels: "enable",
@@ -151,7 +151,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "DynamicThresholdingFull",
 				_meta: {
-					title: "DynamicThresholdingFull",
+					title: "动态阈值处理完整版",
 				},
 			};
 			promptWorkflow["6"].inputs.model = ["10", 0];
@@ -196,7 +196,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "FaceDetailer",
 				_meta: {
-					title: "FaceDetailer",
+					title: "面部细节增强器",
 				},
 			};
 			promptWorkflow[29] = {
@@ -205,7 +205,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "UltralyticsDetectorProvider",
 				_meta: {
-					title: "UltralyticsDetectorProvider",
+					title: "Ultralytics 检测器提供者",
 				},
 			};
 			promptWorkflow[28] = {
@@ -229,9 +229,9 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 						opt_model: ["1", 0],
 						opt_clip: ["2", 0],
 					},
-					class_type: "Power Prompt (rgthree)",
+					class_type: "强力提示 (rgthree)",
 					_meta: {
-						title: "Power Prompt (rgthree)",
+						title: "强力提示 (rgthree)",
 					},
 				};
 				promptWorkflow[30].inputs.model = ["8", 1];
@@ -253,7 +253,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "UpscaleModelLoader",
 				_meta: {
-					title: "Load Upscale Model",
+					title: "加载放大模型",
 				},
 			};
 			promptWorkflow[49] = {
@@ -263,7 +263,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImageUpscaleWithModel",
 				_meta: {
-					title: "Upscale Image (using Model)",
+					title: "放大图像（使用模型）",
 				},
 			};
 			promptWorkflow[50] = {
@@ -276,7 +276,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImageScale",
 				_meta: {
-					title: "Upscale Image",
+					title: "放大图像",
 				},
 			};
 			promptWorkflow["9"].inputs.images[0] = "50";
@@ -338,7 +338,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CheckpointLoaderSimple",
 				_meta: {
-					title: "Load Checkpoint",
+					title: "加载检查点",
 				},
 			},
 			2: {
@@ -351,27 +351,27 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 					model: ["8", 0],
 					clip: ["1", 1],
 				},
-				class_type: "Power Lora Loader (rgthree)",
+				class_type: "强力 Lora 加载器（rgthree）",
 				_meta: {
-					title: "Art Style",
+					title: "艺术风格",
 				},
 			},
 			3: {
 				inputs: {
 					seed: slave?.natural.artSeed,
 				},
-				class_type: "Seed (rgthree)",
+				class_type: "种子（rgthree）",
 				_meta: {
-					title: "Seed",
+					title: "种子",
 				},
 			},
 			4: {
 				inputs: {
 					text: "score_9, score_8_up, score_7_up",
 				},
-				class_type: "Text Multiline",
+				class_type: "多行文本",
 				_meta: {
-					title: "High Quality Preset",
+					title: "高质量预设",
 				},
 			},
 			5: {
@@ -381,18 +381,18 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 					text_a: ["4", 0],
 					text_b: ["6", 0],
 				},
-				class_type: "Text Concatenate",
+				class_type: "文本拼接",
 				_meta: {
-					title: "Preset Concat",
+					title: "预设拼接",
 				},
 			},
 			6: {
 				inputs: {
 					text: "BREAK",
 				},
-				class_type: "Text Multiline",
+				class_type: "多行文本",
 				_meta: {
-					title: "Preset Break",
+					title: "预设BREAK",
 				},
 			},
 			7: {
@@ -402,7 +402,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CLIPTextEncode",
 				_meta: {
-					title: "Preset Encode",
+					title: "预设编码",
 				},
 			},
 			8: {
@@ -410,7 +410,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 					Skimming_CFG: ponySCFG,
 					model: ["1", 0],
 				},
-				class_type: "Skimmed CFG - linear interpolation",
+				class_type: "简化CFG - 线性插值",
 				_meta: {
 					title: "S-CFG",
 				},
@@ -423,7 +423,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "EmptyLatentImage",
 				_meta: {
-					title: "Empty Latent Image",
+					title: "空潜在图像",
 				},
 			},
 			10: {
@@ -434,9 +434,9 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 					sampler_name: ponySamplerName,
 					scheduler: "karras",
 				},
-				class_type: "KSampler Config (rgthree)",
+				class_type: "KSampler 配置 (rgthree)",
 				_meta: {
-					title: "KSampler Config",
+					title: "KSampler 配置",
 				},
 			},
 			11: {
@@ -447,7 +447,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CM_FloatBinaryOperation",
 				_meta: {
-					title: "SamplerCFGMod",
+					title: "采样器CFG调节",
 				},
 			},
 			12: {
@@ -457,7 +457,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImpactSchedulerAdapter",
 				_meta: {
-					title: "Scheduler Config",
+					title: "调度器配置",
 				},
 			},
 			13: {
@@ -467,7 +467,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImpactConcatConditionings",
 				_meta: {
-					title: "Conditioning Concat",
+					title: "条件拼接",
 				},
 			},
 			14: {
@@ -477,7 +477,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CLIPTextEncode",
 				_meta: {
-					title: "Positive Prompt",
+					title: "正向提示",
 				},
 			},
 			15: {
@@ -487,7 +487,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CLIPTextEncode",
 				_meta: {
-					title: "Negative Prompt",
+					title: "负向提示",
 				},
 			},
 			16: {
@@ -500,7 +500,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ToBasicPipe",
 				_meta: {
-					title: "ToBasicPipe",
+					title: "转基础管道",
 				},
 			},
 			17: {
@@ -516,7 +516,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImpactKSamplerBasicPipe",
 				_meta: {
-					title: "KSampler",
+					title: "K采样器",
 				},
 			},
 			18: {
@@ -527,7 +527,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "NNLatentUpscale",
 				_meta: {
-					title: "NNLatentUpscale",
+					title: "潜在空间放大",
 				},
 			},
 			19: {
@@ -546,7 +546,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImpactKSamplerAdvancedBasicPipe",
 				_meta: {
-					title: "KSampler 2",
+					title: "K采样器 2",
 				},
 			},
 			20: {
@@ -556,7 +556,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "VAEDecode",
 				_meta: {
-					title: "VAE Decode",
+					title: "VAE 解码",
 				},
 			},
 			21: {
@@ -565,7 +565,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "SaveImageWebsocket",
 				_meta: {
-					title: "SaveImageWebsocket",
+					title: "保存图像 Websocket",
 				},
 			},
 			22: {
@@ -575,7 +575,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CLIPTextEncode",
 				_meta: {
-					title: "High Res Prompt",
+					title: "高分辨率提示",
 				},
 			},
 			23: {
@@ -586,7 +586,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImpactConcatConditionings",
 				_meta: {
-					title: "Conditioning Concat",
+					title: "条件拼接",
 				},
 			},
 			24: {
@@ -596,7 +596,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "EditBasicPipe",
 				_meta: {
-					title: "Edit BasicPipe",
+					title: "编辑基础管道",
 				},
 			},
 			25: {
@@ -616,7 +616,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImpactSimpleDetectorSEGS",
 				_meta: {
-					title: "Face Detector",
+					title: "人脸检测器",
 				},
 			},
 			26: {
@@ -625,7 +625,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "UltralyticsDetectorProvider",
 				_meta: {
-					title: "Face BBox",
+					title: "人脸边界框",
 				},
 			},
 			27: {
@@ -635,7 +635,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "SAMLoader",
 				_meta: {
-					title: "SAM Loader",
+					title: "SAM 加载器",
 				},
 			},
 			28: {
@@ -663,7 +663,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "DetailerForEachPipe",
 				_meta: {
-					title: "Face Detailer",
+					title: "面部细节增强",
 				},
 			},
 			29: {
@@ -673,7 +673,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "EditBasicPipe",
 				_meta: {
-					title: "Edit BasicPipe",
+					title: "编辑基础管道",
 				},
 			},
 			30: {
@@ -683,7 +683,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "CLIPTextEncode",
 				_meta: {
-					title: "Face Prompt",
+					title: "面部提示",
 				},
 			},
 			31: {
@@ -695,7 +695,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 				},
 				class_type: "ImpactConcatConditionings",
 				_meta: {
-					title: "Conditioning Concat",
+					title: "条件拼接",
 				},
 			},
 		};
@@ -721,10 +721,10 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 			});
 
 		const prompt_parts = {
-			"positive prompt": prompt.positive(),
-			"negative prompt": prompt.negative(),
-			"detailer prompt": prompt.detailer(),
-			"face prompt": prompt.face(),
+			"正面提示": prompt.positive(),
+			"负面提示": prompt.negative(),
+			"细节提示": prompt.detailer(),
+			"面部提示": prompt.face(),
 			seed: slave.natural.artSeed,
 		};
 
@@ -743,7 +743,7 @@ App.Art.GenAI.ComfyUIWorkflow = class {
 			}
 		}
 
-		if (!successful_prompts.includesAll("positive prompt", "seed")) {
+		if (!successful_prompts.includesAll("正面提示", "seed")) {
 			throw Error(
 				`No Positive Prompt and/或在自定义工作流中找到 Seed 节点`
 			);

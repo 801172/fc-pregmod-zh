@@ -51,7 +51,7 @@ App.Events.RESSExtremeAphrodisiacs = class RESSExtremeAphrodisiacs extends App.E
 		if (eventSlave.nipples !== "fuckable") {
 			r.push(`hard,`);
 		} else {
-			r.push(`swollen shut,`);
+			r.push(`肿胀闭合，`);
 		}
 		r.push(`${his} 上有明显的水光`);
 		if (V.seeRace === 1) {
@@ -70,7 +70,7 @@ App.Events.RESSExtremeAphrodisiacs = class RESSExtremeAphrodisiacs extends App.E
 		App.Events.addResponses(node, [
 			new App.Events.Result(`发发慈悲，给${him}一点解脱`, relief),
 			new App.Events.Result(`看看你能多粗暴，还能让 ${him} 达到高潮`, rough),
-			new App.Events.Result(`Send ${him} away`, away)
+			new App.Events.Result(`把${him}送走`, away)
 		]);
 
 		function relief() {
@@ -84,7 +84,7 @@ App.Events.RESSExtremeAphrodisiacs = class RESSExtremeAphrodisiacs extends App.E
 			if (eventSlave.heels === 1 && shoeHeelCategory(eventSlave) === 0) {
 				r.push(`kneel`);
 			} else if (shoeHeelCategory(eventSlave) > 1) {
-				r.push(`totter up`);
+				r.push(`摇摇晃晃地走上来`);
 			} else {
 				r.push(`stand`);
 			}
@@ -98,11 +98,11 @@ App.Events.RESSExtremeAphrodisiacs = class RESSExtremeAphrodisiacs extends App.E
 			if (V.PC.dick === 0) {
 				r.push(`你震动的穿戴式假阳具`);
 			} else {
-				r.push(`your dick`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`插入 ${his} 主动献上的屁股。这个姿势对 ${him} 来说很不舒服，你也不温柔，但 ${he} 还是高潮了。到了夜晚结束时，${his} 的屁眼疼得如此厉害，以至于 ${he}`);
 			if (eventSlave.belly >= 5000) {
-				r.push(`lies on ${his} side`);
+				r.push(`躺在${his}一侧`);
 			} else {
 				r.push(`趴在${his}的肚子上`);
 			}

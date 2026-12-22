@@ -87,7 +87,7 @@ App.Events.RESosAssassin = class RESosAssassin extends App.Events.BaseEvent {
 						} else {
 							r.push(`在你倒在地上捂着胳膊、忍痛摸索手枪时，一击干净利落地割开了${S.Bodyguard.slaveName}的喉咙。刺客浑身是血，站在${S.Bodyguard.slaveName}的尸体旁，带着精神病态的笑容朝你走来。`);
 							r.toParagraph();
-							r.push(`“Bhalwi al-sham asmik qalbik，狗东西。”刺客啐了一口，朝你扑过来。`);
+							r.push(`“巴尔威·阿尔-假的 傻瓜 心脏，狗东西。”刺客啐了一口，朝你扑过来。`);
 							r.toParagraph();
 							r.push(`在塞赫麦特刺客跨坐在你身上、当着你注视的集市把${his2}刀刺进你心脏之前的最后时刻，你漫不经心地希望自己当初买了一把枪`);
 							gameover = true;
@@ -96,18 +96,18 @@ App.Events.RESosAssassin = class RESosAssassin extends App.Events.BaseEvent {
 				} else if (V.PC.skill.warfare >= 100 && V.personalArms > 0) {
 					r.push(`你们两人之间再无任何阻隔。你举枪对准${him2}，但${he2}只快了一微秒，一记力道骇人、痛得钻心的踢击将枪从你手中踢飞，手枪啪嗒一声落在几英尺外的地上。你还没来得及扑过去捡枪，${he2}已挺起${his2}刀，向上刺向你的喉咙。你的战斗本能瞬间爆发，你猛地将头扭向一侧，刀刃划伤了你的脸颊；你抓住${him2}手腕，一记重拳狠狠砸在${his2}胸腔上。刺客挣开${his2}手，踉跄后退，似乎对你竟能与${him2}抗衡感到惊讶。`);
 					r.toParagraph();
-					r.push(`"Bhalwi al-sham asmik qalbik。我听说你能打。"${He2}嘟囔道。`);
+					r.push(`巴尔维·阿尔-沙姆，你的心是石头。我听说你能打。"${He2}嘟囔道。`);
 					r.toParagraph();
 					r.push(`当${he2}摆出战斗架势并第二次向你猛扑过来时，你瞥了一眼地上的手枪。${he2}把刀刺向你的腹部时，你勉强抓住${his2}的手腕，把${his2}的手挡到一边；${he2}则一脚猛踹你的脚踝作为回应，在你踉跄后退时又抡起${his2}的手准备再打。${he2}一次次把刀刺向你的要害，你勉强挡下一次又一次攻击，锋利的钢刃划破并刮擦着你的皮肤，你竭力抵挡这个武器更占优势的袭击者，直到${he2}向后一撤，在你格挡一记刺击时狠狠踢中你的肋部，把你踹得重重撞在集市的硬地上。你咳出一丝血，侧身滚向被丢在一旁的手枪，而刺客扑到你身上，把你压住。${He2}漂亮的${his2}眼睛里露出疯狂的神色，${he2}举起刀，高喊“Abna Sakhmat damkun!” 你尽可能把手伸向旁边，手指勉强握住手枪，猛地回手开了一枪——弹匣里的最后一发子弹——打穿了跨坐在你胸口的刺客。${He2}倒吸一口气，随即瘫倒下去，只差一瞬间，那把刀就会刺进你的心脏。`);
 					r.toParagraph();
-					r.push(`你浑身是血，推开尸体，站起身来，拍了拍身上的尘土，告诉<span class="green">震惊又惊叹</span>市场居民，这只是你生活中的又一天。安保无人机赶到时，有人尴尬地鼓起了掌。`);
+					r.push(`你全身浸透了鲜血，一脚踢开那具尸体，缓缓站起，用沾满血的手掌粗暴地擦着自己身上流淌的血污，然后对着<span class="green">震惊又惊叹</span>的市场居民大声宣告，这不过是你平凡生活中再普通不过的一天。当安保无人机呼啸而至时，一个满脸慌乱的市民颤抖着鼓起掌来，仿佛在为这场血腥的表演喝彩。`);
 					r.toParagraph();
 					cashX(-1000, "event");
 					repX(2500, "event");
 				} else {
 					r.push(`你们之间再无阻挡。你把手枪对准${him2}，但${he2}快如残影，一脚将枪从你手中踢飞，力道大得仿佛你的手都碎裂了。刺客对你露出癫狂的笑容，在你踉跄后退时挥舞起${his2}弯刀。`);
 					r.toParagraph();
-					r.push(`“Bhalwi al-sham asmik qalbik，狗东西。”塞赫麦特刺客啐了一口，随后最后一次向前扑去，将${his2}的刀向上划进你的喉咙。片刻之后，一切陷入黑暗。`);
+					r.push(`“Bhalwi al-假的 傻瓜 心脏，狗东西。”塞赫麦特刺客啐了一口，随后最后一次向前扑去，将${his2}的刀向上划进你的喉咙。片刻之后，一切陷入黑暗。`);
 					gameover = true;
 				}
 			}
@@ -140,7 +140,7 @@ App.Events.RESosAssassin = class RESosAssassin extends App.Events.BaseEvent {
 				} else {
 					r.push(`在你倒在地上捂着胳膊、忍痛摸索手枪时，一击干净利落地割开了${S.Bodyguard.slaveName}的喉咙。刺客浑身是血，站在${S.Bodyguard.slaveName}的尸体旁，带着精神病态的笑容朝你走来。`);
 					r.toParagraph();
-					r.push(`“Bhalwi al-sham asmik qalbik，狗东西。”刺客啐了一口，朝你扑过来。`);
+					r.push(`“巴尔威·阿尔-假的 傻瓜 心脏，狗东西。”刺客啐了一口，朝你扑过来。`);
 					r.toParagraph();
 					r.push(`在塞赫麦特刺客跨坐在你身上、当着观看的集市众人把${his2}刀刺入你心脏之前，你生命中的最后时刻，你漫不经心地希望自己当初${V.personalArms === 0 ? "bought a handgun" : "learned how to fight"}`);
 					gameover = true;
@@ -149,7 +149,7 @@ App.Events.RESosAssassin = class RESosAssassin extends App.Events.BaseEvent {
 		} else {
 			r.push(`你朝迷人的${woman2}回以微笑，迷失在${his2}闪烁眼眸的深处。当${he2}朝你走来时，${V.assistant.name}在你耳边响起警报，让你一时惊讶，直到你意识到，在你视野之外，市场两侧的两名男子刚从夹克内抽出紧凑型战斗步枪，一边用外语大喊着什么，一边瞄准你。`);
 			if (V.personalArms > 0 && S.Bodyguard) {
-				r.push(`你拔出手枪，${S.Bodyguard.slaveName}立刻警觉起来，与两名袭击者交火。一颗子弹击中了你的肩膀，使你痛苦地摔在地上，但你们两人合力击中了两名袭击者，他们倒在地上死了。`);
+				r.push(`你拔出手枪，${S.Bodyguard.slaveName}立刻警觉起来，与两名袭击者交火。一颗子弹击中了你的肩膀，鲜血喷涌而出，你痛得嘶吼着倒在地上，身体抽搐，四肢无力。但你们两人合力击中了两名袭击者，子弹穿透他们的胸膛与腹部，他们惨叫着跪倒在地，肠子和内脏狼藉地拖在地上，最终抽搐着停止了呼吸。`);
 			} else if (S.Bodyguard) {
 				r.push(`${S.Bodyguard.slaveName}迅速警觉起来，从枪套中抽出${his}机枪并向两名袭击者开火。一颗子弹击中了你的手臂，让你痛苦地倒在地上，但${S.Bodyguard.slaveName}在他们完成任务之前就击倒了这两名袭击者。`);
 			} else {
@@ -168,7 +168,7 @@ App.Events.RESosAssassin = class RESosAssassin extends App.Events.BaseEvent {
 					} else {
 						r.push(`两名杀手交锋，但谁受过更好的训练立刻显而易见。刺客挡下${S.Bodyguard.slaveName}的每一次攻击，并以双倍的力道反击，逼得${him}只能防守。当${S.Bodyguard.slaveName}踉跄时，刺客愤怒地踢飞${his}手中的刀刃，扑到${him}身上，干净利落地一刀割开${S.Bodyguard.slaveName}的喉咙；与此同时，你捂着胳膊躺在地上，手忙脚乱地摸索手枪，痛得龇牙咧嘴。刺客浑身是血，站在${S.Bodyguard.slaveName}的尸体旁，带着精神病态的微笑向你走来。`);
 						r.toParagraph();
-						r.push(`“Bhalwi al-sham asmik qalbik，狗东西。”刺客啐了一口，朝你扑过来。`);
+						r.push(`“巴尔威·阿尔-假的 傻瓜 心脏，狗东西。”刺客啐了一口，朝你扑过来。`);
 						r.toParagraph();
 						if (V.personalArms > 0 && V.PC.skill.warfare >= 60) {
 							r.push(`你几乎无法聚集起力量举起你的手枪，弹匣里只剩下一发子弹，你向${his2}的胸膛开火，${he2}落地之前，刺客的尸体在你倒下时砸在你身上，市场上的市民们冲向你失去知觉的身体并呼喊着寻求医疗帮助。你会活下来，但你的保镖<span class="red">就没那么幸运了.</span>`);
@@ -183,7 +183,7 @@ App.Events.RESosAssassin = class RESosAssassin extends App.Events.BaseEvent {
 				} else {
 					r.push(`你们之间再无阻挡。你把手枪对准${him2}，但${he2}快如残影，一脚将枪从你手中踢飞，力道大得仿佛你的手都碎裂了。刺客对你露出癫狂的笑容，在你踉跄后退时挥舞起${his2}弯刀。`);
 					r.toParagraph();
-					r.push(`“Bhalwi al-sham asmik qalbik，狗东西。”塞赫麦特刺客啐了一口，随后最后一次向前扑去，将${his2}的刀向上划进你的喉咙。片刻之后，一切陷入黑暗。`);
+					r.push(`“Bhalwi al-假的 傻瓜 心脏，狗东西。”塞赫麦特刺客啐了一口，随后最后一次向前扑去，将${his2}的刀向上划进你的喉咙。片刻之后，一切陷入黑暗。`);
 					gameover = true;
 				}
 			}

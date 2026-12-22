@@ -27,7 +27,7 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 		const {
 			He, he, His, his, him, girl, himself
 		} = getPronouns(eventSlave);
-		const {hisA, heA, HeA} = getPronouns(assistant.pronouns().main).appendSuffix('一个');
+		const {hisA, heA, HeA} = getPronouns(assistant.pronouns().main).appendSuffix('A');
 
 		let artDiv = document.createElement("div"); // named container so we can replace it later
 		node.appendChild(artDiv);
@@ -62,7 +62,7 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 			slave.attrXY = random(60, 90);
 			slave.attrXX = random(10, 20);
 			slave.behavioralFlaw = either("arrogant", "bitchy");
-			slave.clothes = either("a mini dress", "a t-shirt and jeans", "conservative clothing", "穿着短裤和T恤");
+			slave.clothes = either("一条迷你裙", "一件T恤和牛仔裤", "保守服装", "穿着短裤和T恤");
 			return slave;
 		}
 		const newSlaves = [makeSlave(), makeSlave(), makeSlave()];
@@ -96,7 +96,7 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 		} else {
 			r.push(`reluctantly`);
 		}
-		r.push(`showing off ${his}`);
+		r.push(`炫耀${his}`);
 		if (eventSlave.bellyPreg >= 1500) {
 			r.push(`pregnant`);
 		} else if (eventSlave.bellyImplant >= 1500) {
@@ -105,7 +105,7 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 			r.push(`bloated`);
 		}
 		if (App.Data.clothes.get(eventSlave.clothes).exposure >= 4) {
-			r.push(`nude body`);
+			r.push(`裸体`);
 		} else {
 			r.push(`身体处于 ${his} ${App.Data.clothes.get(eventSlave.clothes).name.toLowerCase()}`);
 		}
@@ -113,11 +113,11 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 		App.Events.addParagraph(node, r);
 		r = [];
 
-		r.push(Spoken(newSlaves[2], `"你他妈为什么这么说？我们不是女同性恋，"`), `says one.`);
+		r.push(Spoken(newSlaves[2], `"你他妈为什么这么说？我们不是女同性恋，"`), `一个人说。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 
-		r.push(Spoken(newSlaves[1], `"你真他妈恶心，"`), `says another.`, Spoken(newSlaves[1], `“噫，恶心。就算是免费的，我们他妈的凭什么让你碰我们？”`));
+		r.push(Spoken(newSlaves[1], `"你真他妈恶心，"`), `另一个人说。`, Spoken(newSlaves[1], `“噫，恶心。就算是免费的，我们他妈的凭什么让你碰我们？”`));
 		App.Events.addParagraph(node, r);
 		r = [];
 
@@ -168,18 +168,18 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 		} else {
 			r.push(Spoken(newSlaves[0], `"真是个肮脏的妓女，"`));
 		}
-		r.push(`says a third.`, Spoken(newSlaves[0], `“难怪没人愿意花钱和你做爱。我敢打赌，你主人把你扔到这儿是因为他讨厌你。”`));
+		r.push(`第三个人说。`, Spoken(newSlaves[0], `“难怪没人愿意花钱和你做爱。我敢打赌，你主人把你扔到这儿是因为他讨厌你。”`));
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
 			new App.Events.Result(`容忍言语辱骂是公职人员工作的一部分`, verbal),
-			new App.Events.Result(`Enslave them all`, enslave, `此选项将花费${cashFormat(25000)}`),
+			new App.Events.Result(`把他们全部奴役`, enslave, `此选项将花费${cashFormat(25000)}`),
 		]);
 
 		function verbal() {
 			r = [];
 
-			r.push(`你告诉私人助理，你不打算采取任何行动。如果你每次都要在意市民对正在执行公务的奴隶出言侮辱，那你就永远别想做别的事了。这件事唯一有趣的地方是那些漂亮女孩可能值些钱，但考虑到她们家庭可能拥有的财富和影响力，把她们变成奴隶很可能既困难又昂贵。至于 ${eventSlave.slaveName}，${he} 并未受到太大影响。`);
+			r.push(`你告诉私人助理，你根本不想采取任何行动。如果你每次都要为那些市民对正在执行公务的奴隶辱骂、吐口水甚至动手而耿耿于怀，那你这辈子就只能整天盯着这些肮脏的场面发呆了。唯一让你觉得还有一点意思的，就是那些漂亮女孩或许能卖个好价钱——但别傻了，她们的家人肯定有钱有势，想把她们抓来当奴隶，光是收买和威胁就得花一大笔钱，还得冒被报复的风险。至于 ${eventSlave.slaveName}，${he} 根本就没怎么放在心上。`);
 			if (eventSlave.energy > 95) {
 				r.push(`${He}如此性欲旺盛，以至于${his}的注意力全被${his}那持续而压迫性的发泄需求占据，琐碎的侮辱根本无法与之竞争。`);
 			} else if (eventSlave.trust > 95 && eventSlave.devotion >= -20) {
@@ -205,7 +205,7 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 				cashX(forceNeg(8333), "slaveTransfer", slave);
 			}
 
-			r.push(`你抓起一个平板，匆忙离开办公室，拼命工作，充分利用${V.assistant.name}的每一个功能。这些婊子冒犯了你，你迅速构思出一个合适的复仇计划。当你到达${eventSlave.slaveName}仍然被那些傲慢、醉醺醺的女巫嘲笑的地方时，其他在那个弧形建筑大厅里的人神秘地收到了紧急信息并离开了。${eventSlave.slaveName}`);
+			r.push(`你一把抓起平板，冲出办公室，疯狂地敲击着屏幕，竭尽全力地使用${V.assistant.name}的每一个功能。这些贱人竟然敢冒犯你，你立刻在脑海中构思出一个完美的复仇计划。等你抵达那个地方时，${eventSlave.slaveName}正被一群傲慢、醉醺醺的女巫讥讽着，而原本在那个弧形建筑大厅里的人，不知为何都神秘地收到了紧急信息，一个个消失得无影无踪。${eventSlave.slaveName}`);
 			if (canSee(eventSlave)) {
 				r.push(`看到你走近，便盯着你，`);
 			} else {
@@ -217,11 +217,11 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 			}
 			App.Events.addParagraph(frag, r);
 			r = [];
-			r.push(`你默默地将平板电脑递给他们。屏幕上显示着三个人乘坐公共 VTOL 交通工具前往附近另一座弧形建筑的监控录像。显著的时间戳显示是在三十分钟后。场景发生变化，显示他们正在那座弧形建筑的夜总会里聚会。你清了清嗓子，把他们的注意力从伪造的录像上拉回来，详细描述了其他证据——车票、身份检查、生物识别信息——这些都将证明他们离开了你的弧形建筑，并在遗憾地消失之前访问了另外两个地方。其中一个人试图用${his2}父亲威胁你，但你直截了当地告诉${him2}，如果他真的这么做，他将会找错地方。`);
+			r.push(`你默默地将平板电脑推到他们面前，屏幕上播放着三个人乘坐公共 VTOL 交通工具前往附近另一座弧形建筑的监控录像。时间戳清晰地显示，这是三十分钟后的事。画面切换，他们正赤裸着上身，在那座弧形建筑的夜总会里疯狂地跳舞，汗水顺着他们的胸膛滑落，酒液泼洒在彼此的脸上，混合着体液与酒精的气味在空气中弥漫。你清了清嗓子，目光冷酷地盯着他们，将他们的注意力从那伪造的录像上拉回来，语气低沉而缓慢地列举着其他证据——车票、身份检查记录、生物识别信息——这些都将成为铁证，证明他们早已离开了你的弧形建筑，并在消失之前，曾毫无顾忌地造访过另外两个地方。其中一个人试图用 ${his2} 父亲的名义威胁你，语气中带着一丝软弱与恐惧，但你只是冷冷地盯着 ${him2}，语气毫不留情地告诉他们，如果他真敢迈出那一步，他将面对的不是他的父亲，而是彻底的毁灭。`);
 			App.Events.addParagraph(frag, r);
 			r = [];
 
-			r.push(Spoken(newSlaves[1], `“我们不该来这里的，”`), `其中一人木然地说道。${He3}错在，要是他们没冒犯你，本来根本不会有事；但有一点说对了：在这里，他们把自己完全置于你的掌控之下。如果此事广为人知，游客绝不会来，但幸运的是，你成功隐瞒了这一点。他们开始哭泣，继而乞求，然后无人机把他们套进袋子带走了。`);
+			r.push(Spoken(newSlaves[1], `“我们不该来这里的，”`), `其中一人麻木地说道。${He3}错在，如果他们没有得罪你，本来根本不会遇到任何麻烦；但说对了一点，就是在这里，他们彻底将自己交到你的手中，任你处置。如果这件事被广泛传播，游客绝不会踏足此地，但幸运的是，你成功地将这一切隐藏了起来。他们开始抽泣，眼泪顺着脸颊滑落，紧接着跪倒在地，颤抖着哀求宽恕，声音哽咽而绝望。最终，无人机缓缓靠近，冰冷的机械臂将他们裹入透明的袋子中，伴随着一阵令人作呕的吸力，将他们拖走，消失在空气中。`);
 
 			App.Events.addParagraph(frag, r);
 			App.Events.addResponses(frag, [
@@ -261,7 +261,7 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 							if (canPenetrate(eventSlave)) {
 								r.push(`用 ${his} 的精液填满他们的肛门。`);
 							} else {
-								r.push(`在他们身上使用 dildo。`);
+								r.push(`在他们身上使用 strapon。`);
 							}
 							seX(newSlaves[0], "anal", eventSlave, "penetrative", 10);
 							seX(newSlaves[1], "anal", eventSlave, "penetrative", 10);
@@ -272,7 +272,7 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 							if (eventSlave.nipples === "fuckable") {
 								r.push(`舔 ${his} 的乳头，`);
 							} else if (eventSlave.lactation > 0) {
-								r.push(`nurse from ${him},`);
+								r.push(`来自${him}的护士，`);
 							} else {
 								r.push(`吸吮${his}的乳头直到${he}达到高潮，`);
 							}
@@ -301,7 +301,7 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 							seX(newSlaves[2], "vaginal", eventSlave, "penetrative", 10);
 							break;
 						case "dom":
-							r.push(`${He}珍惜主导的机会，并充分利用它。与其做些普通的事情，比如强迫他们与${him}发生性关系，${he}强迫他们互相发生性关系，惩罚他们的犹豫，直到他们一边哭泣一边互相舔舐。`);
+							r.push(`${He}珍惜主导的机会，并充分利用它。与其做些普通的事情，比如强迫他们与${him}发生性关系，${he}强迫他们互相交配，用皮鞭抽打他们犹豫的屁股，直到他们一边流着口水和泪水，一边用沾满精液的舌头疯狂舔舐彼此的阴茎和肛门。`);
 							seX(newSlaves[0], "oral", eventSlave, "penetrative", 20);
 							seX(newSlaves[1], "oral", eventSlave, "penetrative", 20);
 							seX(newSlaves[2], "oral", eventSlave, "penetrative", 20);
@@ -309,11 +309,11 @@ App.Events.RESSMeanGirls = class RESSMeanGirls extends App.Events.BaseEvent {
 						case "sadist":
 							r.push(`对${him}而言，眼泪不是手段，而是目的。${He}贪婪地榨取它们，享受着被`);
 							if (eventSlave.dick > 0) {
-								r.push(`sucked off`);
+								r.push(`被吸吮`);
 							} else if (eventSlave.vagina === -1) {
 								r.push(`rimmed`);
 							} else {
-								r.push(`eaten out`);
+								r.push(`被舔`);
 							}
 							r.push(`在一位哭泣的富婆的陪伴下，而 ${he} 强迫另一位去打 ${his3} 朋友的阴道。`);
 							seX(newSlaves[0], "oral", eventSlave, "penetrative", 20);

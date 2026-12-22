@@ -8,7 +8,7 @@ new App.DomPassage("Options",
 
 		V.nextButton = "Back";
 		V.nextLink = V.storedLink;
-		App.UI.StoryCaption.encyclopedia = "How to Play";
+		App.UI.StoryCaption.encyclopedia = "如何游玩";
 
 		return App.UI.optionsPassage();
 	}, ["jump-to-safe", "jump-from-safe", "temporary-images"]
@@ -17,7 +17,7 @@ new App.DomPassage("Options",
 new App.DomPassage("Description Options",
 	() => {
 		V.nextButton = "Back";
-		if (!["Description Options",].includes(lastPassage())) {
+		if (!["描述选项",].includes(lastPassage())) {
 			V.storedLink = lastPassage();
 		} else {
 			V.storedLink = "Main";
@@ -59,7 +59,7 @@ new App.DomPassage("Edit Genetics",
 
 new App.DomPassage("Variable Difference",
 	() => {
-		V.nextButton = " "; /* disable the nextButton. Forces the user to use the "Go Back" option contained in the function */
+		V.nextButton = " "; /* disable the nextButton. Forces the user to use the "返回" option contained in the function */
 		return App.UI.variableDifference();
 	}
 );
@@ -67,12 +67,12 @@ new App.DomPassage("Variable Difference",
 new App.DomPassage("MOD_Edit Arcology Cheat",
 	() => {
 		V.nextButton = "Continue";
-		V.nextLink = "模组编辑：生态建筑作弊数据类型清理";
+		V.nextLink = "MOD_Edit Arcology Cheat Datatype Cleanup";
 		return App.UI.Cheat.arcologyPassage();
 	}
 );
 
-new App.DomPassage("模组编辑：生态建筑作弊数据类型清理",
+new App.DomPassage("MOD_Edit Arcology Cheat Datatype Cleanup",
 	() => {
 		V.nextButton = "Continue";
 		V.nextLink = "Main";
@@ -113,7 +113,7 @@ new App.DomPassage("PCCheatMenu",
 	() => {
 		V.nextButton = "Apply";
 		V.nextLink = "PCCheatMenuCheatDatatypeCleanup";
-		App.UI.StoryCaption.encyclopedia = "Design Your Master";
+		App.UI.StoryCaption.encyclopedia = "设计你的主人";
 		return App.UI.Cheat.PCCheatMenu();
 	}
 );

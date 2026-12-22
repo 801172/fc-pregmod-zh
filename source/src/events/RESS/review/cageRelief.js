@@ -80,9 +80,9 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 			}
 			r.push(`以便更清楚地打手势。${His}`);
 			if (hasBothArms(eventSlave)) {
-				r.push(`hands are`);
+				r.push(`双手是`);
 			} else {
-				r.push(`hand is`);
+				r.push(`手是`);
 			}
 			r.push(`颤抖着，${he} 恳求着，两次欲言又止，最后明确地示意让你割掉 ${his} 的睾丸。一旦 ${he}`);
 			if (canSee(eventSlave)) {
@@ -110,7 +110,7 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 				He
 			);
 			if (canSee(eventSlave)) {
-				r.push(`looks up at`);
+				r.push(`抬头看向`);
 			} else {
 				r.push(`将${his}的头转向你`);
 			}
@@ -122,7 +122,7 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Help ${him} get off`, help),
+			new App.Events.Result(`帮${him}达到高潮`, help),
 			new App.Events.Result(`割掉 ${his} 的睾丸`, cut, eventSlave.anus === 0 && canDoAnal(eventSlave) ? `此选项将剥夺 ${his} 的肛门处女膜` : null),
 			canDoAnal(eventSlave)
 				? new App.Events.Result(`使用${his}的笼子折磨${him}`, torture, (eventSlave.anus === 0) ? `此选项将剥夺 ${his} 的肛门处女膜` : null)
@@ -144,7 +144,7 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 			r = [];
 			r.push(`你牵起 ${him} 的手，把 ${him} 拉到 ${his} 脚边，然后亲吻 ${him}。${He} 知道这意味着拒绝，但还是融化在你怀里，接受了这个安慰性的举动。当你没有结束这个吻时，${He} 很惊讶，但还是顺从地继续和你热吻。你握住 ${him} 的双手，让你的手指与 ${hers} 交缠，并把它们按在你身侧一会儿，然后让 ${his} 的手臂环住你，在你的`);
 			if (PC.belly >= 10000) {
-				r.push(`heavily pregnant`);
+				r.push(`严重怀孕`);
 			} else if (PC.belly >= 5000) {
 				r.push(`gravid`);
 			} else if (PC.belly >= 1500) {
@@ -190,11 +190,11 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 			} else if (PC.boobs >= 300) {
 				r.push(`boobs`);
 			} else if (FutureSocieties.isActive('FSPhysicalIdealist')) {
-				r.push(`strong shoulder`);
+				r.push(`强壮的肩膀`);
 			} else if (PC.title === 0) {
-				r.push(`feminine shoulder`);
+				r.push(`女性的肩膀`);
 			} else {
-				r.push(`masculine shoulder`);
+				r.push(`男性的肩膀`);
 			}
 			r.push(`带着感激与释然。`);
 			App.Events.addParagraph(frag, r);
@@ -213,7 +213,7 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 			if (canDoAnal(eventSlave)) {
 				r.push(`taking`);
 				if (PC.dick !== 0) {
-					r.push(`a hard buttfuck`);
+					r.push(`一次猛烈的肛交`);
 				} else {
 					r.push(`坚硬的肛门手指插入`);
 				}
@@ -257,7 +257,7 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 			} else {
 				r.push(`比${he}能舒适容纳的多一根手指伸入${his}的屁股。`);
 			}
-			r.push(`${He} 还想再哀求几句，但你给 ${him} a warning slap, and ${he} shuts up. Despite your roughness, ${he}'s so horny that ${he} starts to get hard. You can't see or feel this directly, of course, but it's easy to tell from ${his} 绝望的啜泣与不由自主的扭动，以及那美妙的痉挛 ${his} anal sphincter. ${His} tears dry up as ${he} builds towards a climax; 高潮可能会让以下对象感到不适： ${him}, but it will buy ${him} 几分钟没有不适。`);
+			r.push(`${He} 还想再哀求几句，但你给了 ${him} 一个警告的耳光，${he} 顿时闭嘴了。尽管你粗暴，${he} 却如此兴奋，以至于 ${he} 开始变硬。当然，你无法直接看到或感受到这一点，但从 ${his} 绝望的啜泣、不由自主的扭动，以及那美妙的痉挛 ${his} 肛门括约肌中，很容易察觉。${His} 的眼泪干了，${he} 逐渐接近高潮；高潮可能会让以下对象感到不适：${him}，但它将让 ${him} 有几分钟的舒适。`);
 			App.Events.addParagraph(frag, r);
 
 			r = [];
@@ -282,36 +282,36 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 			r = [];
 			r.push(`你命令${him}密切注意`);
 			if (canSee(eventSlave)) {
-				r.push(`and not look away`);
+				r.push(`不要移开目光`);
 			}
 			r.push(r.pop() + `.`);
 			if (eventSlave.fetish === "pregnancy" && PC.belly >= 5000) {
 				if (canSee(eventSlave)) {
 					r.push(`${He} 疑惑你是什么意思，直到你开始性感地摆动你的`);
 					if (PC.belly >= 100000) {
-						r.push(`massive pregnancy`);
+						r.push(`巨大的怀孕`);
 					} else if (PC.belly >= 60000) {
-						r.push(`giant pregnancy`);
+						r.push(`巨大的怀孕`);
 					} else if (PC.belly >= 15000) {
-						r.push(`advanced pregnancy`);
+						r.push(`妊娠晚期`);
 					} else if (PC.belly >= 10000) {
-						r.push(`big, pregnant belly`);
+						r.push(`大而隆起的腹部`);
 					} else {
-						r.push(`pregnant belly`);
+						r.push(`怀孕的肚子`);
 					}
-					r.push(`并慢慢地脱下衣服。${He}看到后发出一声呻吟，${his}的 dick 在看到你母亲般的身体后迅速变硬。你确保以每一种可能的方式表现出${his}的怀孕癖好，直到被激起欲望的奴隶因${his}的阴茎所承受的压力而哭泣。`);
+					r.push(`并慢慢地脱下衣服。${He} 看到后发出一声呻吟，${his} 的 dick 在看到你母亲般的身体后迅速变硬。你确保以每一种可能的方式表现出${his} 的怀孕癖好，直到被激起欲望的奴隶因${his} 的阴茎所承受的压力而哭泣。`);
 				} else {
 					r.push(`${He} 疑惑你是什么意思，直到你抓住 ${his} 头，把 ${his} 脸按向你的`);
 					if (PC.belly >= 100000) {
-						r.push(`massive pregnancy.`);
+						r.push(`巨大的怀孕状态。`);
 					} else if (PC.belly >= 60000) {
-						r.push(`giant pregnancy.`);
+						r.push(`巨大的怀孕。`);
 					} else if (PC.belly >= 15000) {
-						r.push(`advanced pregnancy.`);
+						r.push(`怀孕晚期。`);
 					} else if (PC.belly >= 10000) {
-						r.push(`big, pregnant belly.`);
+						r.push(`大而隆起的腹部。`);
 					} else {
-						r.push(`pregnant belly.`);
+						r.push(`怀孕的腹部。`);
 					}
 					r.push(`${He} 试图往后缩，把手伸向你的腹部。你抓住它，沿着你母性的曲线一路抚到凸出的肚脐。你引导${his}的手绕着肚脐打转，${he}因这触感而呻吟，${his}的阴茎在感受到你母性的身体时迅速硬起。你尽可能地利用${his}的孕肚癖好来撩拨，直到这个被挑起的奴隶因${his}鸡巴上的压力而流下眼泪。`);
 				}
@@ -341,9 +341,9 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 				} else {
 					r.push(`${He} 不明白你是什么意思，直到你抓住 ${his} 的头，把 ${his} 的脸按进你的阴部。${He} 试图后退，把 ${his} ${hands} 带到你的臀部。你继续用 ${his} 的脸摩擦自己，同时开始抚摸你，享受着你的女性特征。${He} 呻吟着，${his} 的阴茎在感受到你的曲线和那`);
 					if (canSmell(eventSlave)) {
-						r.push(`scent of`);
+						r.push(`的气味`);
 					} else {
-						r.push(`warmth from`);
+						r.push(`来自的温暖`);
 					}
 					r.push(`你的兴奋。你知道 ${he} 多么容易被女性的形体所激发，你利用这一点，直到被激得兴奋的奴隶因 ${his} 的阴茎承受的压力而泪流满面。`);
 				}
@@ -353,9 +353,9 @@ App.Events.RESSCageRelief = class RESSCageRelief extends App.Events.BaseEvent {
 				} else {
 					r.push(`${He} 不明白你是什么意思，直到你抓住 ${his} 的头，把 ${his} 的脸按向你的阴茎。${He} 试图后退，把 ${his} ${hands} 带到你的睾丸处。你继续用 ${his} 的脸摩擦自己，同时开始抚摸你，享受着你的男性特征。${He} 呻吟着，${his} 的阴茎在感受到你的阴茎贴着脸时迅速变硬，并且`);
 					if (canSmell(eventSlave)) {
-						r.push(`scent of`);
+						r.push(`的气味`);
 					} else {
-						r.push(`warmth from`);
+						r.push(`来自的温暖`);
 					}
 					r.push(`你的兴奋和精液。你知道 ${he} 对男性身体有多么着迷，你利用这一点，直到被激得兴奋的奴隶因 ${his} 的阴茎承受的压力而泪流满面。`);
 				}

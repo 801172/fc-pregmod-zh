@@ -10,7 +10,7 @@ App.Desc.prestige = function(slave) {
 
 	if (slave.prestige > 0) {
 		if (slave.prestigeDesc) {
-			r.push(pronounsForSlaveProp(slave, slave.prestigeDesc));
+			r.push(pronounsForSlaveProp(slave, legacyCn(slave.prestigeDesc)));
 		}
 		if (slave.prestige > 2) {
 			r.push(`<span class="green">拥有${him}是极其有声望的。</span>`);
@@ -23,7 +23,7 @@ App.Desc.prestige = function(slave) {
 
 	if (slave.porn.prestige > 0) {
 		if (slave.porn.prestigeDesc) {
-			r.push(pronounsForSlaveProp(slave, slave.porn.prestigeDesc));
+			r.push(pronounsForSlaveProp(slave, legacyCn(slave.porn.prestigeDesc)));
 		}
 		if (slave.porn.prestige > 2) {
 			r.push(`因此，${he}往往会在${he}所到之处赢得追随者。`);

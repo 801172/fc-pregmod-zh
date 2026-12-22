@@ -37,12 +37,12 @@ globalThis.vaginaDesc = function(slave, withNoun = true) {
 		return `${jsEither(["hyperelastic", "highly adaptable"])}${withNoun ? " " + jsEither(noun) : ""}`;
 	}
 	if (slave.vagina < 0) {
-		return `non-existent${withNoun ? " front hole": ""}`;
+		return `不存在${withNoun ? " front hole": ""}`;
 	}
 	switch (slave.vagina) {
 		case 0:
-			adj.push(`virgin${slave.counter.reHymen ? "-again" : ""}`, "virgin");
-			noun.push("little slit", "flower");
+			adj.push(`处女${slave.counter.reHymen ? "-again" : ""}`, "virgin");
+			noun.push("小裂缝", "flower");
 			break;
 		case 1:
 			adj.push("tight", "narrow");
@@ -116,7 +116,7 @@ globalThis.dickDesc = function(slave, withNoun = true) {
 			adj.push("massive");
 			break;
 		case 8:
-			adj.push("titanic", "truly imposing");
+			adj.push("titanic", "真正令人印象深刻");
 			break;
 		case 9:
 			adj.push("monstrous", "absurd");
@@ -157,7 +157,7 @@ globalThis.dickDesc = function(slave, withNoun = true) {
 			adj.push("loose", "veteran");
 			break;
 		case 3:
-			adj.push("very loose", "lax");
+			adj.push("非常宽松", "lax");
 			break;
 		default:
 			adj.push("gaping", "gaped");
@@ -189,7 +189,7 @@ globalThis.ballsDesc = function(slave, withNoun = true) {
 	}
 	switch (slave.balls) {
 		case 1:
-			return `vestigial${withNoun ? " " + jsEither(["testes", "testicles"]) : ""}`;
+			return `残余的${withNoun ? " " + jsEither(["testes", "testicles"]) : ""}`;
 		case 2:
 			adj.push("small");
 			noun.push("testes");
@@ -216,7 +216,7 @@ globalThis.ballsDesc = function(slave, withNoun = true) {
 			adj.push("monstrous");
 			break;
 		default:
-			adj.push("overly massive");
+			adj.push("过于庞大");
 	}
 	if (withNoun) {
 		if (slave.balls < 6) {
@@ -236,7 +236,7 @@ globalThis.ballsDesc = function(slave, withNoun = true) {
 globalThis.boobsDesc = function(slave, withNoun = true) {
 	if (!slave) { return "ERROR"; }
 	if (slave.boobs < 300 && slave.hormoneBalance < -20) {
-		return `masculine${withNoun ? " chest" : ""}`;
+		return `阳刚的${withNoun ? " chest" : ""}`;
 	}
 	if (withNoun) {
 		return App.Desc.boobBits.noun(slave.boobs, false, true);
@@ -257,10 +257,10 @@ globalThis.boobsDesc = function(slave, withNoun = true) {
 globalThis.boobsDescLong = function(slave, withNoun = true, withShape = true, withCup = true, withSurgery = true, withLactation = true) {
 	if (!slave) { return "ERROR"; }
 	if (slave.boobs < 300 && slave.hormoneBalance < -20) {
-		return `masculine${withNoun ? " chest" : ""}`;
+		return `阳刚的${withNoun ? " chest" : ""}`;
 	}
-	let surgery = (slave.boobsImplant && withSurgery) ? "surgery improved " : (withSurgery ? "natural " : "");
-	let milk = (slave.lactation && withLactation) ? "milk laden " : "";
+	let surgery = (slave.boobsImplant && withSurgery) ? "手术改善了 " : (withSurgery ? "natural " : "");
+	let milk = (slave.lactation && withLactation) ? "充满牛奶的 " : "";
 	let shape = (slave.boobShape && withShape) ? slave.boobShape + " " : "";
 	if (withNoun) {
 		return `${milk}${surgery}${shape}${App.Desc.boobBits.noun(slave.boobs, withCup, true)}`;
@@ -280,7 +280,7 @@ globalThis.buttDesc = function(slave, withNoun = true) {
 	let noun = ["butt", "butt", "butt", "ass", "rear"];
 	switch (slave.butt) {
 		case 0:
-			return `flat${withNoun ? " " + jsEither(["bottom"]) : ""}`;
+			return `平坦的${withNoun ? " " + jsEither(["bottom"]) : ""}`;
 		case 1:
 			adj.push("small");
 			break;
@@ -288,7 +288,7 @@ globalThis.buttDesc = function(slave, withNoun = true) {
 			adj.push("plump", "curved");
 			break;
 		case 3:
-			adj.push("round", "curvy", "big bubble", "big bubble");
+			adj.push("round", "curvy", "大水泡", "大水泡");
 			break;
 		case 4:
 			adj.push("huge", "massive");
@@ -363,35 +363,35 @@ globalThis.bellyDesc = function(slave, withNoun = true, pregReference = true) {
 	let noun =["belly"];
 	if (pregReference && !!V.seePreg && slave.preg > 0) {
 		if (slave.belly > 750000) {
-			adj.push("inhumanly overexpanded pregnant");
+			adj.push("非人般过度膨胀的怀孕");
 		} else if (slave.belly > 600000) {
-			adj.push("immensely overexpanded pregnant");
+			adj.push("极度膨胀的怀孕");
 		} else if (slave.belly > 450000) {
-			adj.push("enormously overexpanded pregnant");
+			adj.push("极其膨胀的怀孕");
 		} else if (slave.belly > 300000) {
-			adj.push("overexpanded pregnant");
+			adj.push("膨胀的怀孕");
 		} else if (slave.belly > 150000) {
-			adj.push("grotesquely oversized pregnant");
+			adj.push("畸形 oversized 怀孕");
 		} else if (slave.belly > 120000) {
-			adj.push("absurd pregnant");
+			adj.push("荒谬的怀孕");
 		} else if (slave.belly > 105000) {
-			adj.push("monstrous pregnant");
+			adj.push("怪异的怀孕");
 		} else if (slave.belly > 90000) {
-			adj.push("titanic pregnant");
+			adj.push("巨大的怀孕");
 		} else if (slave.belly > 75000) {
-			adj.push("massive pregnant");
+			adj.push("庞大的怀孕");
 		} else if (slave.belly > 60000) {
-			adj.push("gigantic pregnant");
+			adj.push("巨型怀孕的");
 		} else if (slave.belly > 45000) {
-			adj.push("huge pregnant");
+			adj.push("巨大怀孕的");
 		} else if (slave.belly > 30000) {
-			adj.push("big pregnant");
+			adj.push("较大怀孕的");
 		} else if (slave.belly > 15000) {
-			adj.push("full term looking");
+			adj.push("看起来足月的");
 		} else if (slave.belly > 10000) {
-			adj.push("very pregnant");
+			adj.push("非常怀孕的");
 		} else if (slave.belly > 5000) {
-			adj.push("obviously pregnant");
+			adj.push("明显怀孕的");
 		} else if (slave.belly > 1500) {
 			adj.push("plump");
 		} else if (slave.belly > 100) {
@@ -402,15 +402,15 @@ globalThis.bellyDesc = function(slave, withNoun = true, pregReference = true) {
 		}
 	} else {
 		if (slave.belly > 750000) {
-			adj.push("inhumanly overexpanded");
+			adj.push("非人般过度膨胀的");
 		} else if (slave.belly > 600000) {
-			adj.push("immensely overexpanded");
+			adj.push("极度过度膨胀的");
 		} else if (slave.belly > 450000) {
-			adj.push("enormously overexpanded");
+			adj.push("极度扩张");
 		} else if (slave.belly > 300000) {
 			adj.push("overexpanded");
 		} else if (slave.belly > 150000) {
-			adj.push("grotesquely oversized");
+			adj.push("畸形过大");
 		} else if (slave.belly > 120000) {
 			adj.push("absurd");
 		} else if (slave.belly > 105000) {
@@ -463,7 +463,7 @@ globalThis.clitDesc = function(slave, withNoun = true) {
 		return dickDesc(slave, withNoun);
 	}
 	if (slave.vagina < 0) { // no vagina, no vulva, no clit
-		return `lack of${withNoun ? " clitoris" : ""}`;
+		return `缺乏${withNoun ? " clitoris" : ""}`;
 	}
 	let adj = [];
 	let noun = ["clit"];
@@ -485,8 +485,8 @@ globalThis.clitDesc = function(slave, withNoun = true) {
 			adj.push("penis-like", "dick-like", "phallus-like", "hypertrophied");
 			break;
 		default:
-			adj.push("massive penis-like", "elephantine phallic", "gigantic dick-like", "immense penis-like");
-			noun.push("megaclit", "clit", "vulva appendage");
+			adj.push("巨大阴茎状", "大象般阴茎状", "巨大阴茎状", "巨大阴茎状");
+			noun.push("megaclit", "clit", "阴唇附肢");
 	}
 	if (withNoun) {
 		return `${jsEither(adj)} ${jsEither(noun)}`;
@@ -502,25 +502,25 @@ globalThis.bellyAdjective = function(slave) {
 	if (slave.belly >= 1500) {
 		if (slave.belly >= 1000000) {
 			if (slave.preg > slave.pregData.normalBirth / 4) {
-				return 'unfathomably distended, brimming with life';
+				return '膨胀得不可思议，洋溢着生机';
 			} else {
 				return `unfathomable`;
 			}
 		} else if (slave.belly >= 750000) {
 			if (slave.preg > slave.pregData.normalBirth / 4) {
-				return 'monolithic bulging';
+				return '单体膨胀';
 			} else {
 				return `monolithic`;
 			}
 		} else if (slave.belly >= 600000) {
 			if (slave.preg > slave.pregData.normalBirth / 4) {
-				return 'titanic bulging';
+				return '巨硕膨胀';
 			} else {
 				return `titanic`;
 			}
 		} else if (slave.belly >= 450000) {
 			if (slave.preg > slave.pregData.normalBirth / 4) {
-				return 'gigantic bulgy';
+				return '巨大隆起';
 			} else {
 				return `gigantic`;
 			}
@@ -541,7 +541,7 @@ globalThis.bellyAdjective = function(slave) {
 
 /** Returns dick (or the given text) if the actor has dick, clit (or the given text) if the actor has no dick but has vagina.
  * If the actor is null, can return an alternative text, an empty string or if the actor has a hand, return finger, otherwise, tongue.
- * Can be used to return a given text for dick or clit: dickOrClit(actor, "sentence if dick", "sentence if clit", "若他们都不符合则判刑")
+ * Can be used to return a given text for dick or clit: dickOrClit(actor, "如果阴茎的句子", "如果阴蒂的句子", "若他们都不符合则判刑")
  * @param {FC.HumanState} slave
  * @param {string} dickText
  * @param {string} clitText

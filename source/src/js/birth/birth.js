@@ -507,6 +507,14 @@ globalThis.birth = function(slave, {birthStorm = false, cSection = false, artRen
 			}
 		}
 		App.Events.addNode(el, r, "p");
+
+		/* 宗教 mod：三族的分娩叙述不同（数值完全不动） */
+		if (typeof App !== "undefined" && App.Religion && typeof App.Religion.birthLine === "function") {
+			const religionBirth = App.Religion.birthLine(slave, cSection);
+			if (religionBirth) {
+				App.Events.addNode(el, [religionBirth], "p");
+			}
+		}
 		return el;
 	}
 
@@ -1366,7 +1374,7 @@ globalThis.birth = function(slave, {birthStorm = false, cSection = false, artRen
 			}
 			if (slave.geneticQuirks.uterineHypersensitivity === 2 && slave.fetish !== Fetish.MINDBROKEN && slave.fuckdoll === 0) {
 				r.push(`Not only that, but`);
-				r.push(App.UI.DOM.makeElement("span", `整个过程对⟦0⟧来说都极其愉悦 ${him}${(numBeingBorn > 1) ? ',' : '.'}`, ["health", "inc"]));
+				r.push(App.UI.DOM.makeElement("span", `整个过程对来说都极其愉悦 ${him}${(numBeingBorn > 1) ? ',' : '.'}`, ["health", "inc"]));
 				if (numBeingBorn > 1) {
 					r.push(`每次分娩时的高潮都愈发强烈 ${he} brought to the world.`);
 				}
@@ -1727,7 +1735,12 @@ globalThis.birth = function(slave, {birthStorm = false, cSection = false, artRen
 					}
 				}
 			} else {
-				switch (V.DefaultBirthDestination) {
+				/* 宗教 mod：三族的去处由她自己的虔诚与信任决定 */
+				let religionDest = V.DefaultBirthDestination;
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.childRouteFor === "function") {
+					religionDest = App.Religion.childRouteFor(slave, V.DefaultBirthDestination) || V.DefaultBirthDestination;
+				}
+				switch (religionDest) {
 					case "an orphanage":
 						r.push(`${slave.slaveName}'s ${childrenWere} 被送往 ${V.arcologies[0].name} 中的一处's slave orphanages.`);
 						r.push(`${slave.slaveName}`);
@@ -1791,6 +1804,20 @@ globalThis.birth = function(slave, {birthStorm = false, cSection = false, artRen
 						break;
 					default:
 						r.push(`${His} ${(numBeingBorn > 1) ? `babies were` : `baby was`} sent to ${V.DefaultBirthDestination}.`);
+				}
+
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.angelChildParagraph === "function") {
+					const religionAngel = App.Religion.angelChildParagraph(slave);
+					if (religionAngel) {
+						for (const ln of religionAngel) { r.push(ln); }
+					}
+				}
+
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.childRouteParagraph === "function") {
+					const religionChild = App.Religion.childRouteParagraph(slave);
+					if (religionChild) {
+						for (const ln of religionChild) { r.push(ln); }
+					}
 				}
 
 				App.Events.addNode(choices, r);
@@ -2984,7 +3011,7 @@ globalThis.birth = function(slave, {birthStorm = false, cSection = false, artRen
 									r.push(clothingBirth());
 									r.push(`等${firstText}的孩子被抱走、${his}依旧十分沉重的身体被清理干净、床单也换过之后，${he}爬回床上，休养着等候你回来。`);
 								} else if (V.masterSuiteUpgradeLuxury === 2) {
-									r.push(`在参与fuckpit狂欢时，${slave.slaveName}的羊水破了。${He}试图爬出坑，但其他的fucktoys将${him}拉回坑中，并为自己摆好姿势，让${him}在分娩的同时为她们提供快感。`);
+									r.push(`在参与fuckpit狂欢时，${slave.slaveName}的羊水破了。${He}试图爬出坑，但其他的fucktoys将${him}拉回坑中，并摆好姿势让${him}在分娩的同时为她们提供快感。`);
 									humiliation = 1;
 									r.push(clothingBirth());
 									r.push(`一旦这些性玩具对疲惫的人完成折磨`);
@@ -5625,7 +5652,7 @@ globalThis.birth = function(slave, {birthStorm = false, cSection = false, artRen
 				case Job.HEADGIRLSUITE:
 					({He2, he2, his2} = getPronouns(S.HeadGirl).appendSuffix("2"));
 					if (slave.pregSource === V.HeadGirlID) {
-						r.push(`${S.HeadGirl.slaveName} makes sure that the mother of ${his2} ${children} 对即将到来的分娩感到开心和安心，即使他们不会花太多时间陪伴自己的后代。 ${He2} carefully undresses ${slave.slaveName}, 同时一直对着⟦0⟧低声说着甜言蜜语 ${his} ear. ${He} begins to push out ${his} ${babies},`);
+						r.push(`${S.HeadGirl.slaveName} makes sure that the mother of ${his2} ${children} 对即将到来的分娩感到开心和安心，即使他们不会花太多时间陪伴自己的后代。 ${He2} carefully undresses ${slave.slaveName}, 同时一直对着低声说着甜言蜜语 ${his} ear. ${He} begins to push out ${his} ${babies},`);
 						if (slave.geneticQuirks.uterineHypersensitivity === 2) {
 							r.push(`在此过程中因高潮而抽搐，`);
 						}
@@ -6140,7 +6167,7 @@ globalThis.birth = function(slave, {birthStorm = false, cSection = false, artRen
 				case Job.HEADGIRLSUITE:
 					({he2, his2, He2} = getPronouns(S.HeadGirl).appendSuffix("2"));
 					if (slave.pregSource === V.HeadGirlID) {
-						r.push(`${S.HeadGirl.slaveName} makes sure that the mother of ${his2} ${children} 对即将到来的分娩感到开心和安心，即使他们不会花太多时间陪伴自己的后代。 ${He2} carefully undresses ${slave.slaveName}, 同时一直对着⟦0⟧低声说着甜言蜜语 ${his} ear. ${He} begins to push out ${his} ${babies},`);
+						r.push(`${S.HeadGirl.slaveName} makes sure that the mother of ${his2} ${children} 对即将到来的分娩感到开心和安心，即使他们不会花太多时间陪伴自己的后代。 ${He2} carefully undresses ${slave.slaveName}, 同时一直对着低声说着甜言蜜语 ${his} ear. ${He} begins to push out ${his} ${babies},`);
 						if (slave.geneticQuirks.uterineHypersensitivity === 2) {
 							r.push(`在此过程中因高潮而抽搐，`);
 						}

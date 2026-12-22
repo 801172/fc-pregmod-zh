@@ -141,7 +141,7 @@ App.UI.Tabs = (function() {
 
 	/**
 	 * Call on passageinit to clear the button cache.
-	 * Shouldn't matter, but we don't need to have huge DOM trees floating around.
+	 * Shouldn'这很重要，但我们't need to have huge DOM trees floating around.
 	 */
 	function clear() {
 		active = null;

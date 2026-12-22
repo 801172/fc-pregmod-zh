@@ -487,7 +487,7 @@ App.Events.playRandomIndividualEvent = function() {
 			V.eventControl.RIERemaining++; // we'已经用掉了我们一个可能的事件，但我们还没't played the event yet, so put it back
 
 			// show all the possible random individual events
-			App.UI.DOM.appendNewElement("h2", d, "Random Individual Events");
+			App.UI.DOM.appendNewElement("h2", d, "随机个人事件");
 			const countPara = App.UI.DOM.appendNewElement("p", d, `每周最多有 ${numberWithPluralOne(V.eventControl.RIEPerWeek, "slave")} 人会获得随机个体事件，你还剩下 ${num(V.eventControl.RIERemaining)}。`);
 			if (V.eventControl.RIESkip.length > 0) {
 				countPara.append(`已为 ${toSentence(V.eventControl.RIESkip.map(s => SlaveFullName(getSlave(s))))} 播放过一个事件，因此其不符合再播放另一个事件的条件。`);
@@ -519,8 +519,8 @@ App.Events.playRandomIndividualEvent = function() {
 			writeEventList(startingSlave);
 
 			App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("返回随机非个人事件", "Random Nonindividual Event"));
-			App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("跳过周末事件", "下一周"));
-			d.append(App.Events.renderEventDebugger("Random Individual Event"));
+			App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("跳过周末事件", "Next Week"));
+			d.append(App.Events.renderEventDebugger("随机个人事件"));
 		} else {
 			const rareEvents = [ // Add events with very specific requirements here
 				"RESSBirthdaySex", // only once a year for every actor eligible
@@ -661,16 +661,16 @@ App.Events.playRandomNonindividualEvent = function() {
 			V.nextLink = passage();
 
 			// show all the possible nonindividual random events
-			App.UI.DOM.appendNewElement("h2", d, "Random Nonindividual Events");
+			App.UI.DOM.appendNewElement("h2", d, "随机非个人事件");
 			App.UI.DOM.appendNewElement("p", d, "以下非个体事件之一本会被选中。");
 			const linkList = App.UI.DOM.appendNewElement("div", d, '', ["event-section"]);
 			for (const event of nonRecEvents.concat(recEvents)) {
 				App.UI.DOM.appendNewElement("div", linkList, App.UI.DOM.passageLink(event.eventName, passage(), () => { V.event = event; }));
 			}
 
-			App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("Skip to Random Individual Event", "Random Individual Event"));
-			App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("Skip week-end events", "Next Week"));
-			d.append(App.Events.renderEventDebugger("Random Nonindividual Event"));
+			App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("跳至随机个人事件", "Random Individual Event"));
+			App.UI.DOM.appendNewElement("div", d, App.UI.DOM.passageLink("跳过周末事件", "Next Week"));
+			d.append(App.Events.renderEventDebugger("随机非个人事件"));
 		} else {
 			// pick a random nonindividual event. there should always be at least one.
 			const maxRecruitNumber = Math.min(10, Math.floor(nonRecEvents.length / 4) + 1);

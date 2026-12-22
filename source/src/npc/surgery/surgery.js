@@ -455,14 +455,14 @@ App.Medicine.Surgery.sizingProcedures = function() {
 		// check if implant-related surgeries are allowed for this slave
 		if (slave.breastMesh === 1) {
 			const {his, His} = getPronouns(slave);
-			return [new ForbiddenDummy(slave, "Implants", `${His} supportive mesh implant blocks resizing ${his} boobs.`)];
+			return [new ForbiddenDummy(slave, "Implants", `${His}支撑网植入物阻止调整${his}胸部的大小。`)];
 		}
 
 		const p = App.Medicine.Surgery.Procedures.boobImplantsProcedure;
 		const dOptions = substituteImplicitOptions(options, "boobs");
 		if (options.facilityControlledAspects.has(FacilityControlledAspect.SURGERY_BOOBS_IMPLANTS)) {
 			const {his, His} = getPronouns(slave);
-			return [new ForbiddenDummy(slave, "Implants", `${His} assignment controls the size of ${his} boob implants.`)];
+			return [new ForbiddenDummy(slave, "Implants", `${His}分配控制${his}胸部植入物的大小。`)];
 		}
 
 		const procedures = implantSizingProcedures(slave, "boobs", dOptions, p);
@@ -497,7 +497,7 @@ App.Medicine.Surgery.sizingProcedures = function() {
 		const dOptions = substituteImplicitOptions(options, "butt");
 		if (options.facilityControlledAspects.has(FacilityControlledAspect.SURGERY_BOOBS_IMPLANTS)) {
 			const {his, His} = getPronouns(slave);
-			return [new ForbiddenDummy(slave, "Implants", `${His} assignment controls the size of ${his} ass implants.`)];
+			return [new ForbiddenDummy(slave, "Implants", `${His}分配控制${his}臀部植入物的大小。`)];
 		}
 
 		const p = App.Medicine.Surgery.Procedures.buttImplantsProcedure;
@@ -519,7 +519,7 @@ App.Medicine.Surgery.sizingProcedures = function() {
 		const dOptions = substituteImplicitOptions(options, "lips");
 		if (options.facilityControlledAspects.has(FacilityControlledAspect.SURGERY_BOOBS_IMPLANTS)) {
 			const {his, His} = getPronouns(slave);
-			return [new ForbiddenDummy(slave, "Implants", `${His} assignment controls the size of ${his} lip implants.`)];
+			return [new ForbiddenDummy(slave, "Implants", `${His}分配控制${his}唇部植入物的大小。`)];
 		}
 		const p = App.Medicine.Surgery.Procedures.lipImplantProcedure;
 		const procedures = implantSizingProcedures(slave, "lips", dOptions, p);

@@ -97,7 +97,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 					normButt = ((PC.weight + 100) * .0125 * (rearQuirk / 2 + 1));
 				}
 				if (PC.weight < -95) {
-					adj1 = "desperately underweight";
+					adj1 = "极度偏瘦";
 					adj2 = "plush";
 					adj3 = "healthy";
 				} else if (PC.weight <= -30) {
@@ -120,7 +120,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 					r.push(`你的${adj1}身体<span class="change negative">燃烧掉你${adj2}臀部的脂肪。</span>`);
 					PC.butt -= 0.4;
 				} else if (boobSize > (3 * normBreasts + 200) && gigantomastiaMod < 3) {
-					r.push(`你的 ${adj1} 身体 <span class="change negative"> 燃烧掉你 ${adj3} 乳房上的一些脂肪。</span>`);
+					r.push(`你的 ${adj1} 身体 <span class="change negative"> 燃烧掉你 ${adj3}乳房上的一些脂肪。</span>`);
 					PC.boobs -= 25;
 				} else if (buttSize > (2 * normButt + 2) && rearQuirk !== 2) {
 					r.push(`你${adj1}的身体<span class="change negative">减掉了${adj3}臀部的一些脂肪。</span>`);
@@ -141,7 +141,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 				if (averageDicking.size > 0) {
 					r.push(`暂时不碰大屌`);
 				} else {
-					r.push(`A bit of rest`);
+					r.push(`休息一下`);
 				}
 				r.push(`让<span class="improvement">你的松弛阴道恢复一点。</span>`);
 				PC.vagina -= 1;
@@ -149,7 +149,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 				if (averageDicking.size > 0) {
 					r.push(`让后庭歇一歇，不再被大鸡巴插入`);
 				} else {
-					r.push(`A bit of rest`);
+					r.push(`休息一下`);
 				}
 				r.push(`让<span class="improvement">你的巨大肛门恢复一点。</span>`);
 				PC.anus -= 1;
@@ -164,7 +164,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 					if (PC.vagina > -1) {
 						r.push(`阴道底部。`);
 					} else {
-						r.push(`base of your dick.`);
+						r.push(`你阴茎的根部。`);
 					}
 				} else if (PC.analArea > 2) {
 					r.push(`非常松弛，你肛门周围起皱的皮肤现在覆盖了臀部之间更多的空间。`);
@@ -279,12 +279,12 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 				if (PC.prostate !== 0) {
 					r.push(`lack`);
 					if (V.seeDicks > 0) {
-						r.push(`a dick or`);
+						r.push(`一个阴茎或`);
 					}
 					r.push(`一个阴蒂，但你确实有一个前列腺和${averageDicking.size > 1 ? "slaves" : "a slave"}可以用来刺激它，至少给你提供了一个性出口。`);
 					frustration = 1;
 				} else {
-					r.push(`have no`);
+					r.push(`没有`);
 					if (V.seeDicks > 0) {
 						r.push(`阴茎、阴道或前列腺`);
 					} else {
@@ -294,9 +294,9 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 					frustration = 2;
 				}
 			} else {
-				r.push(`have no`);
+				r.push(`没有`);
 				if (V.seeDicks > 0) {
-					r.push(`dick, no`);
+					r.push(`阴茎，没有`);
 				}
 				r.push(`阴道来看，你似乎并不想把东西插进肛门，这让你很难找到释放的方式。`);
 				frustration = 2;
@@ -312,7 +312,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 		const sexPartners = getSlaves().filter(s => App.Utils.sexAllowed(V.PC, s) && isSlaveAvailable(s) && s.assignment !== Job.FUCKTOY).asArray().shuffle();
 		const wives = sexPartners.filter(s => s.relationship === -3);
 		if (V.debugMode) {
-			r.push(`Need: ${PC.need}.`);
+			r.push(`需求：${PC.need}.`);
 			r.push(`需要移除：${PC.deferredNeed}。`);
 		}
 		// Fuck wives every week
@@ -342,15 +342,15 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 				if (PC.belly >= 15000) {
 					r.push(`尽管你很想`);
 					if (canAchieveErection(PC)) {
-						r.push(`jerk off,`);
+						r.push(`手淫，`);
 					} else if (PC.vagina > 0) {
-						r.push(`use your dildo,`);
+						r.push(`使用你的 dildo，`);
 					} else if (PC.clit >= 3) {
-						r.push(`jerk your clit,`);
+						r.push(`刺激你的阴蒂，`);
 					} else if (PC.dick > 0) {
 						r.push(`玩弄你的鸡巴，`);
 					} else {
-						r.push(`finger yourself,`);
+						r.push(`用手指刺激自己，`);
 					}
 					r.push(`你根本没法舒服地绕过自己鼓胀的腰腹做到这一点。`);
 					if (canMove(PC)) {
@@ -358,7 +358,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 						if (canAchieveErection(PC) || PC.clit >= 3) {
 							r.push(`humping`);
 						} else {
-							r.push(`grinding against`);
+							r.push(`摩擦着`);
 						}
 						r.push(`a pillow.`);
 						PC.need -= 10;
@@ -368,15 +368,15 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 				} else {
 					r.push(`你`);
 					if (canAchieveErection(PC)) {
-						r.push(`jerk off`);
+						r.push(`手淫`);
 					} else if (PC.vagina > 0) {
 						r.push(`骑上你最爱的玩具`);
 					} else if (PC.clit >= 3) {
-						r.push(`jerk your clit`);
+						r.push(`刺激你的阴蒂`);
 					} else if (PC.dick > 0) {
-						r.push(`play with your dick`);
+						r.push(`用你的阴茎玩耍`);
 					} else {
-						r.push(`finger yourself`);
+						r.push(`用手指刺激自己`);
 					}
 					r.push(`当你感到有自慰的欲望，并成功找到一个私密的时刻来这么做时。`);
 					PC.need -= 14;
@@ -438,14 +438,14 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 					healthDamage(PC, decay);
 					PC.energy -= decay;
 				} else {
-					r.push(`${PC.energy > 40 ? "healthy " : ""} 性欲的需求，以及 <span class="libido dec"> 持续不断、令人分心的挫败感，正在消磨你的性欲。</span>`);
+					r.push(`${PC.energy > 40 ? "healthy " : ""}性欲的需求，以及 <span class="libido dec"> 持续不断、令人分心的挫败感，正在消磨你的性欲。</span>`);
 					PC.energy -= decay;
 				}
 				PC.lusty++;
 			} else if (PC.need > PC.energy / 4) {
 				r.push(`你达到的高潮足以满足你的`);
 				if (PC.aphrodisiacs > 0 || PC.inflationType === InflationLiquid.APHRO) {
-					r.push(`aphrodisiac fueled`);
+					r.push(`受兴奋剂驱动`);
 				}
 				r.push(`性欲的要求，但不足以完全满足它。你忍不住感到比本该有的更动情一些。`);
 				PC.lusty = 0;
@@ -603,7 +603,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 		if (PC.visualAge > 8 && PC.NCSyouthening >= (11 - youtheningLevel)) {
 			// NCS: youthening fires!
 			if (V.seeAge === 1) {
-				r.push(`The accumulated effects of your <span class="ncs">NCS</span> grant you a <span class="change positive">slightly more youthful appearance.</span>`);
+				r.push(`你的<span class="ncs">NCS</span>所带来的累积效果赋予你<span class="change positive">稍微年轻一些的外貌。</span>`);
 			}
 			PC.visualAge--;
 			countNCS++;
@@ -687,7 +687,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 			} else if (PC.hips >= 0) {
 				r.push(`wide`);
 			} else if (PC.hips >= -2) {
-				r.push(`already slender`);
+				r.push(`已经很苗条了`);
 			}
 			r.push(`hips.</span>`);
 			PC.hips -= 1;
@@ -697,7 +697,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 			if (PC.shoulders >= 2) {
 				r.push(`domineering`);
 			} else if (PC.shoulders >= -2 && PC.shoulders < 0) {
-				r.push(`already slender`);
+				r.push(`已经很苗条了`);
 			}
 			r.push(`肩头卸下。</span>`);
 			PC.shoulders -= 1;
@@ -837,23 +837,23 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 		} else if (PC.geneticQuirks.gigantomastia === 2) {
 			if (boobSize < 25000 && PC.weight >= -95) {
 				if (V.geneticMappingUpgrade > 0) {
-					r.push(`你的 <span class="change positive">breasts have grown larger</span> due to your gigantomastia.`);
+					r.push(`你的 <span class="change positive">乳房变得更大了</span>，这是由于你患有巨乳症。`);
 				} else {
-					r.push(`Your new bra is tight around your chest. It seems your <span class="change positive">breasts have grown slightly</span> since last week, but you cannot account for why.`);
+					r.push(`你的新胸罩在胸口处很紧。看来从上周起你的<span class="change positive">乳房略微变大了</span>，但你无法解释原因。`);
 				}
 				PC.boobs += 20;
 			}
 		} else if (PC.geneticQuirks.macromastia === 2) {
 			if (boobSize < 5000 && PC.weight >= -95) {
 				if (V.geneticMappingUpgrade > 0) {
-					r.push(`你 <span class="change positive">experience slight breast growth</span> from your macromastia.`);
+					r.push(`你 <span class="change positive">体验到轻微的胸部增长</span> 来自你的巨乳症。`);
 				}
 				PC.boobs += 10;
 			}
 		}
 		if (PC.geneticQuirks.galactorrhea === 2 && PC.inappropriateLactation === 1) {
 			if (V.geneticMappingUpgrade > 0) {
-				r.push(`You have galactorrhea, and now <span class="change positive">your breasts produce milk.</span> It was inevitable, really.`);
+				r.push(`你患有乳溢症，现在<span class="change positive">你的乳房会分泌乳汁。</span>这其实是不可避免的。`);
 			} else {
 				r.push(`你有 <span class="change positive">spontaneously begun lactating.</span> 你得对食物和饮料做检测，肯定有什么激素被混进去了。`);
 			}
@@ -864,14 +864,14 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 			if (V.geneticMappingUpgrade > 0) {
 				r.push(`用不了多久，你的脂肪水肿就会 <span class="change positive">expands your ass</span> 到了什么都再也穿不下的地步。`);
 			} else {
-				r.push(`Every week <span class="change positive">your underwear feels a little smaller;</span> 负责清洗衣物的仆役显然需要学会如何做好本职工作。`);
+				r.push(`每周 <span class="change positive">你的内衣都感觉略微紧了一些；</span> 负责清洗衣物的仆役显然需要学会如何做好本职工作。`);
 			}
 			PC.butt += .1;
 		}
 
 		if (PC.geneticQuirks.uterineHypersensitivity === 2) {
 			if (PC.vaginaLube < 2 && PC.vagina !== -1 && PC.preg >= PC.pregData.normalBirth * .75) {
-				r.push(`You're so pregnant and so horny${V.geneticMappingUpgrade > 0 ? "，多亏了你那高度敏感的子宫，" : ""} 当你那骚穴 <span class="change positive">开始分泌更多性液时，也就不足为奇了。</span>`);
+				r.push(`你怀孕了，而且非常渴望性${V.geneticMappingUpgrade > 0 ? ", thanks to your hypersensitive uterus," : ""} 当你那骚穴 <span class="change positive">开始分泌更多性液时，也就不足为奇了。</span>`);
 				PC.vaginaLube += 1;
 			}
 		}
@@ -892,7 +892,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 				r.push(`你的 <span class="change positive">big breasts slowly swell</span> 在您的泌乳植入物的压力下，产出更多的乳汁。`);
 				PC.boobs += 50;
 			} else if (PC.boobs < 3000 * gigantomastiaMod) {
-				r.push(`你的 <span class="change positive">enormous breasts grow little by little</span> 因为您的泌乳植入物促使它们产出更多的乳汁。`);
+				r.push(`你的 <span class="change positive">巨大乳房逐渐增大</span> 因为您的泌乳植入物促使它们产出更多的乳汁。`);
 				PC.boobs += 25;
 			}
 			PC.lactationDuration = 2;
@@ -904,7 +904,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 				r.push(`您非常关注自己的乳房，并要求您的奴隶在性爱时也同样关注。`);
 				r.push(induceLactation(PC, 3));
 				if (PC.lactation === 1) {
-					r.push(`Now it is just a matter of <span class="noteworthy">maintaining production.</span>`);
+					r.push(`现在只是<span class="noteworthy">维持泌乳。</span>`);
 					PC.rules.lactation = "maintain";
 				}
 			}
@@ -916,18 +916,18 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 		} else if (PC.rules.lactation === "sell") {
 			const milk = milkAmount(PC);
 			let milkSale;
-			r.push(`Whenever you have a free moment and a chest swollen with milk, you spend your time attached to the nearest milker. As a result, you produce ${milk} 升可出售的乳汁，在这周里。`);
+			r.push(`每当您有空闲时间且胸中充满乳汁时，您会花费时间依附在最近的挤奶器上。结果，您产生 ${milk} 升可出售的乳汁，在这周里。`);
 			if (FutureSocieties.isActive('FSPastoralist')) {
 				if (V.arcologies[0].FSPastoralistLaw === 1) {
 					milkSale = Math.round(milk * ((28 * (V.rep/1000)) + Math.trunc(V.arcologies[0].FSPastoralist / 30)));
-					r.push(`Since breast milk is ${V.arcologies[0].name}'是唯一合法的乳制品，而你的自成一档，社会可以'对此乐此不疲，你赚取了 <span class="yellowgreen">${cashFormat(milkSale)}.</span>`);
+					r.push(`由于母乳是 ${V.arcologies[0].name}'是唯一合法的乳制品，而你的自成一档，社会可以'对此乐此不疲，你赚取了 <span class="yellowgreen">${cashFormat(milkSale)}.</span>`);
 				} else {
 					milkSale = Math.round(milk * ((12 * (V.rep/1000)) + Math.trunc(V.arcologies[0].FSPastoralist / 30)));
 					r.push(`由于乳汁正迅速成为……的重要部分 ${V.arcologies[0].name}'的饮食文化，而你的独树一帜，你让 <span class="yellowgreen">${cashFormat(milkSale)}.</span>`);
 				}
 			} else {
 				milkSale = milk * 8;
-				r.push(`Your milk is sold for <span class="yellowgreen">${cashFormat(milkSale)}.</span>`);
+				r.push(`你的牛奶以 <span class="yellowgreen"> 卖出${cashFormat(milkSale)}.</span>`);
 			}
 			PC.lactationDuration = 2;
 			cashX(milkSale, "personalBusiness");
@@ -956,7 +956,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 					PC.lactationDuration = 1;
 				} else {
 					if (PC.boobsMilk > 0) {
-						r.push(`but without regular use, your <span class="change negative">lactation finally ends</span> 而且你可以排空剩余的乳汁，而不会刺激分泌。`);
+						r.push(`但如果没有规律使用，你的泌乳最终会停止，而且你可以排空剩余的乳汁，而不会刺激分泌。`);
 					} else {
 						r.push(`既然没有理由继续泌乳，你的 <span class="yellow">lactation has stopped.</span>`);
 					}
@@ -1030,10 +1030,10 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 		}
 		// boobs size nipple effects
 		if (PC.nipples === NippleShape.FUCKABLE && (PC.boobs - PC.boobsImplant < 500)) {
-			r.push(`Without the necessary flesh to support them, your fuckable nipples pop out and stay out. They have <span class="change negative">reverted to being huge.</span>`);
+			r.push(`由于没有足够的肉体支撑，你那可操的乳头凸出来并一直保持外露。它们已经<span class="change negative">变回巨大。</span>`);
 			PC.nipples = NippleShape.HUGE;
 		} else if (PC.nipples === NippleShape.FLAT && (PC.boobsImplant / PC.boobs < 0.75)) {
-			r.push(`With your breasts no longer being overstretched by implants, your flat nipples have a chance to relax and adopt a more natural shape. They now <span class="change positive">protrude hugely.</span>`);
+			r.push(`由于你的乳房不再被植入物过度撑大，你扁平的乳头有机会放松并呈现更自然的形状。它们现在<span class="change positive">大大凸出。</span>`);
 			PC.nipples = NippleShape.HUGE;
 		} else if (PC.boobShape === BreastShape.SPHERICAL && PC.nipples !== NippleShape.FLAT && PC.lactation === 0 && PC.piercing.nipple.weight === 0) { // Lactation and piercings discourage flattening and convert flat nipples to huge ones.
 			r.push(`由于植入物把你的乳房皮肤撑得很薄，你的乳头自然也就 <span class="change negative">pulled flat</span> by the tension.`);
@@ -1059,7 +1059,7 @@ App.EndWeek.Player.longTermPhysicalEffects = function(PC = V.PC) {
 		}
 		if (PC.cervixImplant >= 1) {
 			if (PC.bellyImplant >= 800000 || (PC.bellyImplant > 130000 && V.arcologies[0].FSTransformationFetishistResearch !== 1)) {
-				r.push(`你的宫颈植入物检测到腹部的填充物容量已达到植入物的阈值，并且 <span class="change negative">opens backflow</span> several times throughout week.`);
+				r.push(`你的宫颈植入物检测到腹部的填充物容量已达到植入物的阈值，并且 <span class="change negative">开背流</span> 数次贯穿整个星期。`);
 				if (V.arcologies[0].FSTransformationFetishistResearch !== 1) {
 					PC.bellyImplant = 120000;
 				} else {

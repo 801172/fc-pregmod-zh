@@ -27,7 +27,7 @@ globalThis.jsInclude = function(passageTitle) {
  *
  * @example
  * // equal to [[Go to town|Town]]
- * App.UI.passageLink("Go to town", "Town")
+ * App.UI.passageLink("去城镇", "Town")
  */
 App.UI.passageLink = function(linkText, passage, setter = '', tooltip = '', elementType = 'a') {
 	let res = `<${elementType} data-passage="${passage}"`;
@@ -162,7 +162,7 @@ App.UI.DOM.referenceSlaveWithPreview = function(slave, text) {
 	tippy(res, {
 		content: App.UI.DOM.generateLinksStrip([
 			App.UI.DOM.slaveDescriptionDialog(slave, "Pop-up", {noArt: true}),
-			App.UI.SlaveList.SlaveInteract.stdInteract(slave, "Go to")
+			App.UI.SlaveList.SlaveInteract.stdInteract(slave, "前往")
 		]),
 		interactive: true,
 		appendTo: document.getElementById("story")

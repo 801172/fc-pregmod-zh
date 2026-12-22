@@ -9,7 +9,7 @@ App.UI.tradeMenials = function(embedded) {
 	let linkArray;
 
 	if (!embedded) {
-		App.UI.DOM.appendNewElement("h2", menialSpan, "Menial Slaves");
+		App.UI.DOM.appendNewElement("h2", menialSpan, "杂役奴隶");
 
 		menialSpan.append(slaveDemand());
 		menialSpan.append(slaveSupply());
@@ -35,26 +35,26 @@ App.UI.tradeMenials = function(embedded) {
 	function slaveDemand() {
 		const el = new DocumentFragment();
 		const div = document.createElement("div");
-		div.append(`Slave demand is `);
+		div.append(`奴隶需求是 `);
 		if (V.menialDemandFactor <= -35000) {
-			App.UI.DOM.appendNewElement("span", div, `extremely low`, ["red", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, `极低`, ["red", "bold"]);
 		} else if (V.menialDemandFactor <= -20000) {
-			App.UI.DOM.appendNewElement("span", div, `very low`, ["red", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, `很低`, ["red", "bold"]);
 		} else if (V.menialDemandFactor <= 0) {
-			App.UI.DOM.appendNewElement("span", div, `weak`, ["yellow", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, `弱`, ["yellow", "bold"]);
 		} else if (V.menialDemandFactor >= 35000) {
-			App.UI.DOM.appendNewElement("span", div, `extremely high`, ["green", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, `极高`, ["green", "bold"]);
 		} else if (V.menialDemandFactor >= 20000) {
-			App.UI.DOM.appendNewElement("span", div, `very high`, ["green", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, `很高`, ["green", "bold"]);
 		} else {
-			App.UI.DOM.appendNewElement("span", div, `strong`, ["yellow", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, `强`, ["yellow", "bold"]);
 		}
 		if (V.deltaDemand > 0) {
 			div.append(` and `);
-			App.UI.DOM.appendNewElement("span", div, `improving`, ["green", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, `改善中`, ["green", "bold"]);
 		} else if (V.deltaDemand < 0) {
 			div.append(` and `);
-			App.UI.DOM.appendNewElement("span", div, `decreasing`, ["red", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, `减少中`, ["red", "bold"]);
 		}
 		if (V.deltaDemand !== 0) {
 			if (V.demandTimer - V.elapsedDemandTimer < 3) {
@@ -65,7 +65,7 @@ App.UI.tradeMenials = function(embedded) {
 			const menDemand = function() {
 				const el = new DocumentFragment();
 				el.append(" ");
-				App.UI.DOM.appendNewElement("span", el, `Slave Demand`, ["yellowgreen"]);
+				App.UI.DOM.appendNewElement("span", el, `奴隶需求`, ["yellowgreen"]);
 				el.append(` | ${V.menialDemandFactor}`);
 				return el;
 			};
@@ -90,27 +90,27 @@ App.UI.tradeMenials = function(embedded) {
 	function slaveSupply() {
 		const el = new DocumentFragment();
 		const div = document.createElement("div");
-		div.append(`Slave supply is `);
+		div.append(`奴隶供应是 `);
 
 		if (V.menialSupplyFactor <= -35000) {
-			App.UI.DOM.appendNewElement("span", div, "extremely low", ["green", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, "极低", ["green", "bold"]);
 		} else if (V.menialSupplyFactor <= -20000) {
-			App.UI.DOM.appendNewElement("span", div, "very low", ["green", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, "很低", ["green", "bold"]);
 		} else if (V.menialSupplyFactor <= 0) {
-			App.UI.DOM.appendNewElement("span", div, "weak", ["yellow", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, "弱", ["yellow", "bold"]);
 		} else if (V.menialSupplyFactor >= 35000) {
-			App.UI.DOM.appendNewElement("span", div, "extremely high", ["red", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, "极高", ["red", "bold"]);
 		} else if (V.menialSupplyFactor >= 20000) {
-			App.UI.DOM.appendNewElement("span", div, "very high", ["red", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, "很高", ["red", "bold"]);
 		} else {
-			App.UI.DOM.appendNewElement("span", div, "strong", ["yellow", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, "强", ["yellow", "bold"]);
 		}
 		if (V.deltaSupply > 0) {
 			div.append(` and `);
-			App.UI.DOM.appendNewElement("span", div, "improving", ["red", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, "改善中", ["red", "bold"]);
 		} else if (V.deltaSupply < 0) {
 			div.append(` and `);
-			App.UI.DOM.appendNewElement("span", div, "decreasing", ["green", "bold"]);
+			App.UI.DOM.appendNewElement("span", div, "减少中", ["green", "bold"]);
 		}
 		if (V.deltaSupply !== 0) {
 			if (V.supplyTimer - V.elapsedDemandTimer < 3) {
@@ -122,7 +122,7 @@ App.UI.tradeMenials = function(embedded) {
 			const menSupply = function() {
 				const el = new DocumentFragment();
 				el.append(" ");
-				App.UI.DOM.appendNewElement("span", el, `Slave Supply`, `yellowgreen`);
+				App.UI.DOM.appendNewElement("span", el, `奴隶供给`, `yellowgreen`);
 				el.append(` | ${V.menialSupplyFactor}`);
 				return el;
 			};
@@ -196,7 +196,7 @@ App.UI.tradeMenials = function(embedded) {
 				const menialBulkPremium = Math.trunc(1 + Math.clamp(V.cash / menialPrice, 0, bulkMax) / 400);
 				linkArray.push(
 					App.UI.DOM.link(
-						"max",
+						"最大",
 						() => {
 							buySomeMenials(
 								Math.trunc(Math.clamp(V.cash / (menialPrice + menialBulkPremium), 0, bulkMax))
@@ -243,7 +243,7 @@ App.UI.tradeMenials = function(embedded) {
 			}
 			linkArray.push(
 				App.UI.DOM.link(
-					"all",
+					"全部",
 					() => {
 						sellSomeMenials(V.menials);
 						V.menials = 0; // Be quite sure.
@@ -272,7 +272,7 @@ App.UI.tradeMenials = function(embedded) {
 				linkArray = [];
 				linkArray.push(
 					App.UI.DOM.link(
-						"Convert to Fuckdoll",
+						"转为性爱娃娃",
 						() => {
 							convertSomeMenialsToFuckdolls(1);
 							jQuery(menialSpan).empty().append(App.UI.tradeMenials(embedded));
@@ -288,7 +288,7 @@ App.UI.tradeMenials = function(embedded) {
 				}
 				linkArray.push(
 					App.UI.DOM.link(
-						"all",
+						"全部",
 						() => {
 							convertSomeMenialsToFuckdolls(V.menials);
 							V.menials = 0; // Be really sure
@@ -313,7 +313,7 @@ App.UI.tradeMenials = function(embedded) {
 				linkArray = [];
 				linkArray.push(
 					App.UI.DOM.link(
-						"Convert to Bioreactor",
+						"转为生物反应器",
 						() => {
 							convertSomeMenialsToBioreactors(1);
 							jQuery(menialSpan).empty().append(App.UI.tradeMenials(embedded));
@@ -329,7 +329,7 @@ App.UI.tradeMenials = function(embedded) {
 				}
 				linkArray.push(
 					App.UI.DOM.link(
-						"all",
+						"全部",
 						() => {
 							convertSomeMenialsToBioreactors(V.menials);
 							V.menials = 0; // Be really sure
@@ -349,11 +349,11 @@ App.UI.tradeMenials = function(embedded) {
 	function fuckDollTrading() {
 		const el = document.createElement("div");
 		if (V.fuckdolls > 1) {
-			el.append(`你拥有${num(Math.trunc(V.fuckdolls))}个标准的Fuckdolls。`);
+			el.append(`你拥有${num(Math.trunc(V.fuckdolls))}个标准的玩偶。`);
 		} else if (V.fuckdolls > 0) {
-			el.append(`你拥有一只标准的Fuckdoll。 `);
+			el.append(`你拥有一只标准的玩偶。`);
 		} else if (!FutureSocieties.isActive('FSPaternalist')) {
-			el.append(`你没有拥有任何标准的Fuckdolls。`);
+			el.append(`你没有拥有任何标准的玩偶。`);
 		}
 		if ((V.fuckdolls > 0) || !FutureSocieties.isActive('FSPaternalist')) {
 			App.Events.addNode(el, [`标准 Fuckdolls 的市场价格是 <span class="cash">${cashFormat(menialPrice)}。</span>`]);
@@ -387,7 +387,7 @@ App.UI.tradeMenials = function(embedded) {
 						const menialBulkPremium = Math.trunc(1 + Math.clamp(V.cash / menialPrice, 0, bulkMax) / 400);
 						linkArray.push(
 							App.UI.DOM.link(
-								"max",
+								"最大",
 								() => {
 									buySomeFuckdolls(
 										Math.trunc(Math.clamp(V.cash / (menialPrice + menialBulkPremium), 0, bulkMax))
@@ -431,7 +431,7 @@ App.UI.tradeMenials = function(embedded) {
 				}
 				linkArray.push(
 					App.UI.DOM.link(
-						"all",
+						"全部",
 						() => {
 							sellSomeFuckdolls(V.fuckdolls);
 							V.fuckdolls = 0; // Be quite sure.
@@ -487,7 +487,7 @@ App.UI.tradeMenials = function(embedded) {
 						const bioreactorBulkPremium = Math.trunc(1 + Math.clamp(V.cash / (menialPrice - 99), 0, bulkMax) / 400);
 						linkArray.push(
 							App.UI.DOM.link(
-								"max",
+								"最大",
 								() => {
 									buySomeBioreactors(
 										Math.trunc(Math.clamp(V.cash / (menialPrice - 99 + bioreactorBulkPremium), 0, bulkMax))
@@ -531,7 +531,7 @@ App.UI.tradeMenials = function(embedded) {
 				}
 				linkArray.push(
 					App.UI.DOM.link(
-						"all",
+						"全部",
 						() => {
 							sellSomeBioreactors(V.menialBioreactors);
 							V.menialBioreactors = 0; // Be quite sure.

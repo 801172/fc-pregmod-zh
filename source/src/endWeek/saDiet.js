@@ -55,7 +55,7 @@ App.SlaveAssignment.diet = function saDiet(slave) {
 	function cumIncreasesCumslut(slave) {
 		if (slave.fetishStrength < 95) {
 			if (slave.dietCum === 2) {
-				r.push(`在 ${his} 的食物 <span class="fetish inc">further 中精液的高浓度`);
+				r.push(`在 ${his} 的食物 <span class="fetish inc">更进一步 中精液的高浓度`);
 				if (slave.fetishStrength < 60) {
 					r.push(`habituates`);
 				} else {
@@ -82,7 +82,7 @@ App.SlaveAssignment.diet = function saDiet(slave) {
 	function restrictedDiet(slave) {
 		let weightLoss = 5;
 		if (slave.fuckdoll > 0) {
-			r.push(`Fuckdoll 服上的接口允许完全控制饮食，而 ${he} 几乎没有意识到 ${he} 正在被 <span class="change positive"> 减肥。</span>`);
+			r.push(`Fuckdoll 服上的接口允许完全控制饮食，而 ${he} 几乎没有意识到 ${he} 正在被 <span class="change positive"> 变得苗条。</span>`);
 			if (slave.weightDirection === -1) {
 				slave.weight -= 12;
 			} else if (slave.weightDirection === 1) {
@@ -182,7 +182,7 @@ App.SlaveAssignment.diet = function saDiet(slave) {
 							} else {
 								r.push(`这`);
 							}
-							r.push(`作为cum addict，${his}很庆幸自己的饮食中含有如此高浓度的cum。`);
+							r.push(`作为精液成瘾者，${his}很庆幸自己的饮食中含有如此高浓度的精液。`);
 						} else if (slave.dietCum === 1) {
 							r.push(`尽管${his}的食物中补充了精液，但${he}对精液如此上瘾，以至于限制${he}能吃的量<span class="devotion dec">使${him}心烦。</span>`);
 							slave.devotion -= 1;
@@ -263,7 +263,7 @@ App.SlaveAssignment.diet = function saDiet(slave) {
 	function fatteningDiet(slave) {
 		weightGain = 5;
 		if (slave.fuckdoll > 0) {
-			r.push(`Fuckdoll 服上的接口允许完全控制饮食，而 ${he} 几乎没有意识到 ${he} 正在被 <span class="change positive"> 肥胖。</span>`);
+			r.push(`Fuckdoll 服上的接口允许完全控制饮食，而 ${he} 几乎没有意识到 ${he} 正在被 <span class="change positive"> 胖起来。</span>`);
 			if (slave.weightDirection === 1) {
 				slave.weight += 12;
 			} else if (slave.weightDirection === -1) {
@@ -790,7 +790,7 @@ App.SlaveAssignment.diet = function saDiet(slave) {
 	 */
 	function slimmingDiet(slave) {
 		if (slave.fuckdoll > 0) {
-			r.push(`fuckdoll服装可以让居住者持续锻炼直到筋疲力尽。`);
+			r.push(`fuckdoll服装可以迫使居住者持续锻炼直到筋疲力尽。`);
 			if (slave.geneticQuirks.mLoss === 2) {
 				r.push(`${He} <span class="change positive">迅速减少`);
 				if (V.geneticMappingUpgrade > 0) {
@@ -1192,7 +1192,7 @@ App.SlaveAssignment.diet = function saDiet(slave) {
 	 */
 	function futaHormonesDiet(slave) {
 		if (slave.fuckdoll > 0) {
-			r.push(`Fuckdoll 服装上的接口允许完全控制饮食，而 ${he}几乎没意识到 ${he}正在变得 <span class="change positive">性别中性。</span>`);
+			r.push(`Fuckdoll 服装上的接口允许完全控制饮食，而 ${he}几乎没意识到 ${he}正在变得 <span class="change positive">双性化。</span>`);
 		} else {
 			if (slave.behavioralQuirk === BehavioralQuirk.INSECURE) {
 				r.push(`尽管${his}心底仍潜藏着一些疑虑，你坚持认为如果${he}接纳${his}性取向的两个方面，${he}会变得光彩照人，<span class="devotion inc">让${him}享用</span> ${his}特殊饮食。`);

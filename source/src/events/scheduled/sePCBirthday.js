@@ -20,7 +20,7 @@ App.Events.SEpcBirthday = class SEpcBirthday extends App.Events.BaseEvent {
  * Data for the planner chosen for the birthday event.
  * @typedef {object} App.Events.pcBirthday.PlannerData
  * @property {FC.SlaveState} slave The actual selected planner slave.
- * @property {string} role The planner's role in the arcology, e.g. "head girl".
+ * @property {string} role The planner's role in the arcology, e.g. "班长".
  * @property {object} can Abilities the planner has. See `abilities()`.
  * @property {App.Utils.Pronouns} pn Pronouns for the planner slave.
  */
@@ -120,7 +120,7 @@ App.Events.pcBirthday = (function(events) {
 		 * If not `null`, the return object has several properties:
 		 *
 		 * * `slave`: The actual selected planner slave.
-		 * * `role`: The planner's role in the arcology, e.g. "head girl".
+		 * * `role`: The planner's role in the arcology, e.g. "班长".
 		 * * `can`: Abilities the planner has. See `abilities()`.
 		 * * `pn`: Pronouns for the planner.
 		 * @returns {App.Events.pcBirthday.PlannerData|null} An object describing the selected planner slave.
@@ -129,7 +129,7 @@ App.Events.pcBirthday = (function(events) {
 		determinePlanner() {
 			const choices = [
 				{slave: S.Concubine, role: "concubine", weight: 1}, // I dunno I just made the weights up ¯\_(ツ)_/¯
-				{slave: S.HeadGirl, role: "head girl", weight: 0.6},
+				{slave: S.HeadGirl, role: "班长", weight: 0.6},
 				{slave: S.Matron, role: "Matron", weight: 0.3},
 				{slave: S.Madam, role: "Madam", weight: 0.3},
 			].filter(choice => {

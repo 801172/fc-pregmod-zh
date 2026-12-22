@@ -179,7 +179,7 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				if (PC.weight > 190) {
 					r.push(`你巨大肥硕的肚子被撑到了极限，连褶皱都被拉平，柔软也变得紧绷。你撑得如此之满，被同胎兄弟姐妹挤到子宫壁上的胎儿那怪异的轮廓透过紧绷的皮肤清晰可见。你的子宫如此拥挤，在压力下他们几乎完全无法扭动；你能怀到这种程度，简直是医学奇迹。`);
 				} else {
-					r.push(`你被撑得太满了，被兄弟姐妹挤到子宫壁上的胎儿那怪异的轮廓，透过你紧绷的皮肤清晰可见。你的子宫如此拥挤，他们在压力下几乎无法扭动，而你竟能怀到这种程度，简直是医学奇迹。`);
+					r.push(`你被撑得快要爆开，那些被兄弟姐妹强行挤在子宫壁上的婴儿扭曲怪异的身躯，透过你紧绷如鼓的皮肤清晰可见。你的子宫已被塞得密不透风，他们只能在挤压下艰难地蠕动，几乎连一点点挣扎的余地都没有。而你竟能怀下这么多个孩子，这简直堪称医学上的奇迹，甚至可以说是奇迹中的奇迹。`);
 				}
 				if (PC.belly > (PC.pregAdaptation * 1000)) {
 					r.push(`你的腹部已经呈现出相当明显的淤青色调；你大概没多少时间了。`);
@@ -304,7 +304,7 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				if (PC.preg < PC.pregData.normalBirth / 1.33) {
 					r.push(`考虑到你已经到了这个阶段，而且肚子已经撑到极限，你显然把自己搞怀孕到了可能危及生命的程度。`);
 				} else if (PC.preg >= PC.pregData.normalBirth * .90) {
-					r.push(`不仔细检查很难判断，但你的腹部已经下沉；你能看到并感觉到一堆隆起挤在出口周围。分娩开始时你得把日程空出来，因为这会持续相当长一段时间。`);
+					r.push(`不仔细检查很难判断，但你的腹部已经明显下垂，隆起的肿块在出口处堆积、挤压，仿佛随时要爆裂而出。你必须提前清空日程，因为分娩一旦开始，你将陷入漫长的折磨之中，持续不知多久。`);
 				}
 				if (PC.geneMods.rapidCellGrowth === 1) {
 					r.push(`虽然从生理上不可能检查你全身的每一个角度，但你能看到的皮肤上没有任何妊娠纹。像你这样体型的${girlP}竟能有如此无瑕的皮肤，简直不可思议，不过话说回来，你确实拥有特殊体质。`);
@@ -520,7 +520,7 @@ App.Desc.Player.belly = function(PC = V.PC) {
 					} else if (PC.pregType === 7) {
 						r.push(`你的子宫里怀着七个极其巨大的孩子。从它们给你身体带来的不适程度，你能感觉到它们有多么巨大沉重。至少你不用把其中任何一个生下来，因为这在生理上是不可能的。`);
 					} else if (PC.pregType === 8) {
-						r.push(`Your womb is laden with a octet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下这样一个怪物，更别说在它之后再生出另外七个了。`);
+						r.push(`你的子宫里塞满了八个巨型婴儿。它们又重又不舒服地挤在你体内；你根本不可能生出这样一个怪物，更不用说在那之后再推出另外七个了。`);
 					}
 				} else if (PC.preg >= PC.pregData.normalBirth * .90) {
 					r.push(`你的肚子比以往垂得更低了；距离开始分娩已经不远了。`);
@@ -577,11 +577,11 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				} else if (PC.pregType === 4) {
 					r.push(`你的子宫里怀着四个极其巨大的孩子。从它们给你身体带来的不适程度，你能感觉到它们有多么巨大沉重。至少你不用把其中任何一个生下来，因为这在生理上是不可能的。`);
 				} else if (PC.pregType === 5) {
-					r.push(`Your womb is laden with a quintet of massive children. They're heavy and rest uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说五个了。`);
+					r.push(`你的子宫里塞满了五个巨大的孩子。他们沉重且在你体内不舒服地休息着；你根本不可能生下一个这样的怪物，更别说五个了。`);
 				} else if (PC.pregType === 6) {
-					r.push(`Your womb is laden with a sextet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说在它之后再生出另外五个了。`);
+					r.push(`你的子宫里塞满了六个巨大的婴儿。他们很重，而且在你体内位置很不舒服；你根本不可能生出这样一个怪物，更不用说在那之后再推出另外五个了。`);
 				} else if (PC.pregType === 7) {
-					r.push(`Your womb is laden with a septet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说在它之后再生出另外六个了。`);
+					r.push(`你的子宫里塞满了七个巨大的婴儿。他们很重，而且在你体内位置很不舒服；你根本不可能生出这样一个怪物，更不用说在那之后再推出另外六个了。`);
 				}
 				if (PC.geneMods.rapidCellGrowth === 1) {
 					r.push(`检查你的全身可能得费点力气，但你的皮肤上连一道妊娠纹都没有。对于像你这样体型的${girlP}来说，这确实相当惊人。`);
@@ -645,11 +645,11 @@ App.Desc.Player.belly = function(PC = V.PC) {
 						r.push(`你的子宫里怀着三个极其巨大的孩子。从它们给你身体带来的不适程度，你能感觉到它们有多么巨大沉重。至少你不用把其中任何一个生下来，因为这在生理上是不可能的。`);
 					}
 				} else if (PC.pregType === 4) {
-					r.push(`Your womb is laden with a quartet of massive children. They're heavy and rest uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说四个了。`);
+					r.push(`你的子宫里塞满了四个巨大的孩子。他们沉重且在你体内不舒服地休息着；你根本不可能生下一个这样的怪物，更别说四个了。`);
 				} else if (PC.pregType === 5) {
-					r.push(`Your womb is laden with a quintet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说生下它之后再挤出另外四个了。`);
+					r.push(`你的子宫里塞满了五个巨大的婴儿。他们很重，而且在你体内位置很不舒服；你根本不可能生出一个这样的怪物，更不用说在那之后再推出另外四个了。`);
 				} else if (PC.pregType === 6) {
-					r.push(`Your womb is laden with a sextet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说在它之后再生出另外五个了。`);
+					r.push(`你的子宫里塞满了六个巨大的婴儿。他们很重，而且在你体内位置很不舒服；你根本不可能生出这样一个怪物，更不用说在那之后再推出另外五个了。`);
 				}
 				if (PC.geneMods.rapidCellGrowth === 1) {
 					r.push(`检查你的全身可能得费点功夫，但你的皮肤上没有任何妊娠纹。`);
@@ -693,11 +693,11 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				} else if (PC.pregType === 2) {
 					r.push(`你的子宫里怀着一对极其巨大的孩子。从它们给你身体带来的不适程度，你能感觉到它们有多么巨大沉重。至少你不用把其中任何一个生下来，因为这在生理上是不可能的。`);
 				} else if (PC.pregType === 3) {
-					r.push(`Your womb is laden with a trio of massive children. They're heavy and rest uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说三个了。`);
+					r.push(`你的子宫里装着三个巨大的孩子。他们很重，让你感到不适；你根本不可能生下一个这样的怪物，更别说三个了。`);
 				} else if (PC.pregType === 4) {
-					r.push(`Your womb is laden with a quartet of massive children. They're heavy and situated uncomfortably inside you; 你绝无可能生下一个这样的庞然大物，更不用说在生下它之后再挤出另外三个了。`);
+					r.push(`你的子宫里装着四个巨大的孩子。他们很重，而且让你感到不舒服；你绝无可能生下一个这样的庞然大物，更不用说在生下它之后再挤出另外三个了。`);
 				} else if (PC.pregType === 5) {
-					r.push(`Your womb is laden with a quintet of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说生下它之后再挤出另外四个了。`);
+					r.push(`你的子宫里塞满了五个巨大的婴儿。他们很重，而且在你体内位置很不舒服；你根本不可能生出一个这样的怪物，更不用说在那之后再推出另外四个了。`);
 				}
 				if (PC.geneMods.rapidCellGrowth === 1) {
 					r.push(`检查你的全身可能得费点功夫，但你的皮肤上没有任何妊娠纹。`);
@@ -755,11 +755,11 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				} else if (PC.pregType === 1) {
 					r.push(`你的子宫里怀着一个巨大无比的孩子。从它给你身体带来的不适程度，你能感受到它有多大、多重。至少你不用把它生出来，因为那在物理上是不可能的。`);
 				} else if (PC.pregType === 2) {
-					r.push(`你的子宫里怀着一对无比巨大的孩子。他们重得令人疼痛，在你体内很不舒服地挤着；这样的怪物绝不可能在不把你撕裂的情况下通过你的身体，但至少它能为它的兄弟姐妹清出道路。`);
+					r.push(`你的子宫里怀着一对无比巨大的孩子，那沉重的身躯几乎将你压得喘不过气来，他们在你体内挤作一团，每一次移动都带来撕裂般的疼痛。那庞大的身躯绝不可能在不将你撕成碎片的情况下通过你的身体，但至少，它会为它的兄弟姐妹腾出一条血肉模糊的道路。`);
 				} else if (PC.pregType === 3) {
-					r.push(`Your womb is laden with a trio of massive children. They're heavy and rest uncomfortably inside you; 你根本不可能生下一个这样的怪物，更别说三个了。`);
+					r.push(`你的子宫里装着三个巨大的孩子。他们很重，让你感到不适；你根本不可能生下一个这样的怪物，更别说三个了。`);
 				} else if (PC.pregType === 4) {
-					r.push(`Your womb is laden with a quartet of oversized babies. They're heavy and situated uncomfortably inside you; 你绝无可能生下一个这样的庞然大物，更不用说在生下它之后再挤出另外三个了。`);
+					r.push(`你的子宫里塞着四个巨大的婴儿。他们很重，而且在你体内位置很不舒服；你根本不可能生出一个这样的怪物，更不用说在那之后再推出另外三个了。`);
 				}
 				if (PC.geneMods.rapidCellGrowth === 1) {
 					r.push(`检查你的全身可能得费点功夫，但你的皮肤上没有任何妊娠纹。`);
@@ -823,9 +823,9 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				} else if (PC.pregType === 1) {
 					r.push(`你的子宫里怀着一个硕大无比的孩子。它沉重得令人疼痛，别扭地压在你体内；这样的庞然大物绝不可能通过产道而不把你撕裂。`);
 				} else if (PC.pregType === 2) {
-					r.push(`Your womb is laden with a pair of massive children. They're heavy and rest uncomfortably inside you; 你绝无可能生下一个这样的庞然大物，更不用说两个了。`);
+					r.push(`你的子宫里装着一对巨大的孩子。他们很重，让你感到不适；你绝无可能生下一个这样的庞然大物，更不用说两个了。`);
 				} else if (PC.pregType === 3) {
-					r.push(`Your womb is laden with a trio of oversized babies. They're heavy and situated uncomfortably inside you; 你根本不可能生下一个这样的巨婴，更别说之后再生出另外两个了。`);
+					r.push(`你的子宫里怀着三个体型巨大的婴儿。他们让你感到沉重且不适；你根本不可能生下一个这样的巨婴，更别说之后再生出另外两个了。`);
 				}
 			} else {
 				r.push(`<span class="orange">看起来像是一个因足月四胞胎而鼓起的孕肚`);
@@ -876,7 +876,7 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				} else if (PC.pregType === 1) {
 					r.push(`你的子宫里怀着一个巨大无比的孩子。它非常沉重，不舒服地压在你体内；你根本不可能生下这样的怪物。`);
 				} else if (PC.pregType === 2) {
-					r.push(`Your womb is laden with a pair of massive children. They're heavy and situated uncomfortably inside you; 你绝无可能生下一个这样的庞然大物，更不用说两个了。`);
+					r.push(`你的子宫里装着一对巨大的孩子。他们很重，而且在你体内位置不舒服；你绝无可能生下一个这样的庞然大物，更不用说两个了。`);
 				}
 			} else {
 				r.push(`<span class="orange">看起来像是一个因足月三胞胎而鼓起的孕肚`);
@@ -1180,7 +1180,7 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				} else if (PC.weight < -10) {
 					r.push(`;</span> 在你纤细的体型上，这一点非常明显。`);
 				} else {
-					r.push(r.pop() + `,</span> but it's not very obvious.`);
+					r.push(r.pop() + `，</span>，但并不太明显。`);
 				}
 				if (PC.bellySag > 0) {
 					r.push(`你的肚子现在丰满了一些，不再那么松弛下垂。`);
@@ -1207,7 +1207,7 @@ App.Desc.Player.belly = function(PC = V.PC) {
 				} else if (PC.weight < -10) {
 					r.push(`;</span> 在你纤细的体型上，这一点非常明显。`);
 				} else {
-					r.push(r.pop() + `,</span> but it's not very obvious.`);
+					r.push(r.pop() + `，</span>，但并不太明显。`);
 				}
 				if (PC.bellyPreg > 0) {
 					r.push(`你肯定怀孕了。`);
@@ -1280,9 +1280,9 @@ App.Desc.Player.belly = function(PC = V.PC) {
 			}
 		} else if (PC.weight > 160) {
 			if (PC.muscles > 95) {
-				r.push(`你巨大的腹肌被一层格外厚的脂肪遮蔽；你肥胖得如此厉害，肚脐深埋在一道褶皱里。这只是沿着腹部两侧一直绕到松弛背部的几道厚厚肉褶之一。`);
+				r.push(`你庞大的腹部被一层异常厚重的脂肪包裹着；你肥胖得惊人，肚脐被深深地埋藏在一团褶皱之中。这仅仅是沿着腹部两侧延伸，绕到你那松软无力的背部的几团肥肉之一。`);
 			} else if (PC.muscles > 30) {
-				r.push(`你的腹肌被你巨大而柔软的肚子遮住了；你胖得厉害，肚脐深深埋在层层赘肉之中。这只是沿着腹部两侧一直绕到你松弛后背的几道厚实肉褶之一。`);
+				r.push(`你的腹肌被你巨大而柔软的肚子完全掩盖，那臃肿的腹部几乎将你整个人吞没；你胖得惊人，肚脐早已被层层肥肉深深埋藏，几乎无法辨认。这只是沿着你腹部两侧蜿蜒而下，缠绕着你那松弛、颤抖的背部的众多肥肉褶皱之一。`);
 			} else {
 				r.push(`你巨量的体重向外鼓胀；你胖得如此厉害，肚脐深陷在某一层赘肉里。这只是沿着腹部两侧一直延伸到松弛后背的几道厚实肉褶之一。`);
 			}
@@ -1455,7 +1455,7 @@ App.Desc.Player.belly = function(PC = V.PC) {
 			if (V.pregAccessibility === 1) {
 				r.push(`幸运的是，你已经改造了顶层公寓，以容纳像 ${girlP} 这样拥有母性身材的人，所以穿过门、使用家具和够到东西都不是问题。`);
 			} else if (V.buttAccessibility === 1 || V.ballsAccessibility === 1 || V.boobAccessibility === 1) {
-				r.push(`顶层公寓的大厅和门已经重新改造，以容纳其他庞大的部位，因此像你这样拥有如此母性身材的${girlP}仍然可以自由走动。现在只希望你能在不被肚子挡住的情况下使用其余部分。`);
+				r.push(`顶层公寓的大厅和门早已被彻底改造，为的是容纳那些庞大而沉重的肉块，所以像你这样拥有如此丰腴体态的${girlP}，依然能够勉强在其中穿行。现在只希望你能够好好利用剩下的部分，别让那臃肿的腹部挡住你的去路，否则可就不太妙了。`);
 			} else {
 				r.push(`更糟的是，顶层公寓并非为容纳像你这样母性十足的身材的${girlP}而设计；你会挤满走廊，卡在门口和家具上，而且无论想拿什么，肚子都会撞到东西。`);
 				 if (PC.belly >= 800000) {

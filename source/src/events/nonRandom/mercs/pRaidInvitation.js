@@ -9,11 +9,11 @@ App.Events.PRaidInvitation = class PRaidInvitation extends App.Events.BaseEvent 
 		V.nextButton = "Continue";
 
 		App.Events.addParagraph(node, [
-			`那个其公民对生态建筑城发动了最终徒劳攻击的前国家，持续走向衰败。在一系列内乱和轻微自然灾害之后，最近的大城市正被其仅剩的少数居民抛弃。一名地区军阀正在威胁该地区，因此他们正以小股队伍涌向另一座尚未落入其阴影的城市。`
+			`那个其公民曾对生态建筑城发动最终徒劳攻击的前国家，如今已彻底腐烂堕落。在一系列暴动、屠杀与小规模自然灾害的摧残下，邻近的大型城市正被其残存的居民们遗弃，只留下空荡荡的街道与腐烂的尸骸。一名冷血的地区军阀正挥舞着屠刀威胁这片区域，人们不得不三三两两地逃亡，朝着另一座尚未被其铁蹄践踏的城市蹒跚前行，眼中满是恐惧与绝望。`
 		]);
 
 		App.Events.addParagraph(node, [
-			`${V.arcologies[0].name}的市民对他们的困窘没有多少怜悯。倘若对自由城的袭击得逞，这些人几乎肯定会像他们现在自身面临被虐待的危险那样，去虐待他们。如果你和你的雇佣兵分队抓住这个独特的机会收拢其中一批难民，几乎不会有人提出批评。毕竟他们是难民；没人会惦记他们。`
+			`${V.arcologies[0].name}的市民对他们的困窘毫无怜悯。倘若对自由城的袭击成功，这些人几乎肯定会像他们现在自身面临被虐待的危险那样，去虐待他们。如果你和你的雇佣兵分队抓住这个独特的机会，将其中一批难民围捕并加以控制，几乎不会有人提出异议。毕竟他们是难民；没人会为他们感到惋惜，甚至没人会记得他们曾经存在过。`
 		]);
 
 		const raidCost = 5000;
@@ -21,13 +21,13 @@ App.Events.PRaidInvitation = class PRaidInvitation extends App.Events.BaseEvent 
 
 		const choices = [];
 		if (V.cash > raidCost) {
-			choices.push(new App.Events.Result(`Ex-soldiers`, exSoldiers));
-			choices.push(new App.Events.Result(`Healthy civilians`, healthyCiv));
+			choices.push(new App.Events.Result(`退役士兵`, exSoldiers));
+			choices.push(new App.Events.Result(`健康平民`, healthyCiv));
 			choices.push(new App.Events.Result(`尽可能最大的奴隶群体`, slaveDotMax));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你连${cashFormat(raidCost)}都买不起`));
 		}
-		choices.push(new App.Events.Result(`Or, just let them go`, free));
+		choices.push(new App.Events.Result(`或者，干脆放他们走`, free));
 		App.Events.addResponses(node, choices);
 
 		function exSoldiers() {

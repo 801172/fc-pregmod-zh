@@ -54,10 +54,10 @@ App.Medicine.Limbs.selector = function(slave, oldLimbs) {
 	limbSelector.classList.add("limb-selector");
 
 	App.UI.DOM.appendNewElement("div", limbSelector, "");
-	App.UI.DOM.appendNewElement("div", limbSelector, "Left Arm");
-	App.UI.DOM.appendNewElement("div", limbSelector, "Right Arm");
-	App.UI.DOM.appendNewElement("div", limbSelector, "Left Leg");
-	App.UI.DOM.appendNewElement("div", limbSelector, "Right Leg");
+	App.UI.DOM.appendNewElement("div", limbSelector, "左臂");
+	App.UI.DOM.appendNewElement("div", limbSelector, "右臂");
+	App.UI.DOM.appendNewElement("div", limbSelector, "左腿");
+	App.UI.DOM.appendNewElement("div", limbSelector, "右腿");
 	App.UI.DOM.appendNewElement("div", limbSelector, "所有");
 
 	const radiosAll = [];
@@ -77,7 +77,7 @@ App.Medicine.Limbs.selector = function(slave, oldLimbs) {
 
 	f.append(limbSelector);
 	f.append(
-		App.UI.DOM.link("Apply", () => {
+		App.UI.DOM.link("应用", () => {
 			applySelector(slave, newState);
 			App.UI.DOM.replace("#selector", App.Medicine.Limbs.reaction(slave, oldLimbs));
 		})
@@ -156,34 +156,34 @@ App.Medicine.Limbs.selector = function(slave, oldLimbs) {
 	function applySelector(slave, newState) {
 		if (getLeftArmID(slave) !== newState[0]) {
 			if (getLeftArmID(slave) > 1) {
-				removeLimbs(slave, "left arm");
+				removeLimbs(slave, "左臂");
 			}
 			if (newState[0] > 1) {
-				attachLimbs(slave, "left arm", newState[0]);
+				attachLimbs(slave, "左臂", newState[0]);
 			}
 		}
 		if (getRightArmID(slave) !== newState[1]) {
 			if (getRightArmID(slave) > 1) {
-				removeLimbs(slave, "right arm");
+				removeLimbs(slave, "右臂");
 			}
 			if (newState[1] > 1) {
-				attachLimbs(slave, "right arm", newState[1]);
+				attachLimbs(slave, "右臂", newState[1]);
 			}
 		}
 		if (getLeftLegID(slave) !== newState[2]) {
 			if (getLeftLegID(slave) > 1) {
-				removeLimbs(slave, "left leg");
+				removeLimbs(slave, "左腿");
 			}
 			if (newState[2] > 1) {
-				attachLimbs(slave, "left leg", newState[2]);
+				attachLimbs(slave, "左腿", newState[2]);
 			}
 		}
 		if (getRightLegID(slave) !== newState[3]) {
 			if (getRightLegID(slave) > 1) {
-				removeLimbs(slave, "right leg");
+				removeLimbs(slave, "右腿");
 			}
 			if (newState[3] > 1) {
-				attachLimbs(slave, "right leg", newState[3]);
+				attachLimbs(slave, "右腿", newState[3]);
 			}
 		}
 	}
@@ -213,7 +213,7 @@ App.Medicine.Limbs.reaction = function(slave, oldLimbs, returnTo = "") {
 	const f = document.createDocumentFragment();
 
 	App.UI.DOM.appendNewElement("p", f, r,);
-	App.UI.DOM.appendNewElement("p", f, "Slave's reaction", "note");
+	App.UI.DOM.appendNewElement("p", f, "奴隶的反应", "note");
 
 	if (returnTo) {
 		f.append(App.UI.DOM.passageLink("继续", returnTo));

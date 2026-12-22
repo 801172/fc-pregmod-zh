@@ -41,25 +41,25 @@ App.Events.JESlaveDisputeSlaveTraining = class JESlaveDisputeSlaveTraining exten
 		slave.piercing.nose.weight = 1;
 		slave.piercing.eyebrow.weight = 1;
 		slave.piercing.navel.weight = 1;
-		slave.boobsTat = either("advertisements", "degradation", "rude words");
-		slave.buttTat = either("advertisements", "degradation", "rude words");
-		slave.vaginaTat = either("advertisements", "degradation", "rude words");
-		slave.dickTat = either("advertisements", "degradation", "rude words");
-		slave.lipsTat = either("advertisements", "degradation", "rude words");
-		slave.anusTat = either("advertisements", "degradation", "rude words");
-		slave.shouldersTat = either("advertisements", "degradation", "rude words");
-		slave.armsTat = either("advertisements", "degradation", "rude words");
-		slave.legsTat = either("advertisements", "degradation", "rude words");
-		slave.stampTat = either("advertisements", "degradation", "rude words");
+		slave.boobsTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.buttTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.vaginaTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.dickTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.lipsTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.anusTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.shouldersTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.armsTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.legsTat = either("advertisements", "degradation", "粗俗的词语");
+		slave.stampTat = either("advertisements", "degradation", "粗俗的词语");
 		const {he, him} = getPronouns(slave);
 
 		App.Events.drawEventArt(node, slave);
 		App.UI.DOM.appendNewElement("p", node, App.Events.jeCommon());
-		r.push(`你的一个显赫租户指控另一位租户未能按照奴隶训练合同的条款为其训练奴隶。他强调合同中有一项要求奴隶必须精通"所有常见的性技能"。他自以为是地宣称，所提供的奴隶几乎没有任何阴道技能，他不希望因此而获得${him}，并要求你让他解除合同。`);
+		r.push(`你的一个显赫租户指控另一位租户未能按照奴隶训练合同的条款为其训练奴隶。他强调合同中有一项要求奴隶必须精通“所有常见的性技能”。他趾高气昂地宣称，所提供的奴隶几乎没有任何阴道技能，甚至在性交时连最基本的快感都无法给予，他不希望因此而获得${him}，并要求你让他解除合同。`);
 		App.Events.addParagraph(node, r);
 		r = [];
 
-		r.push(`训练师用一些责难回应指控者，称指控者在技术上是正确的：奴隶根本没有阴道技能。然而，这是由于奴隶根本没有阴道。他声称指控者曾口头要求一个被阉割的奴隶，尽管合同中对此并没有任何说明。他抗议说自己已经尽力训练出一个专业的阉割专家，并提供了许多冗长的视频来证明这一点。`);
+		r.push(`训练师用带有嘲讽意味的言语回应指控者，承认在技术上他确实没错——奴隶的确完全没有阴道，更遑论任何阴道方面的技能。他指出，这完全是因为奴隶根本就没有阴道。他声称，指控者曾口头要求一个被彻底阉割的奴隶，尽管合同中对此并未有任何书面记录。他愤怒地辩解，自己已经竭尽全力训练出一位阉割技艺高超的“专家”，并拿出一大堆冗长的视频作为证据，画面中尽是奴隶被反复阉割、血肉模糊的惨状，以及训练师在旁冷眼旁观、甚至露出得意笑容的场景。`);
 
 		App.Events.addParagraph(node, r);
 
@@ -104,7 +104,7 @@ App.Events.JESlaveDisputeSlaveTraining = class JESlaveDisputeSlaveTraining exten
 			const frag = new DocumentFragment();
 			let r = [];
 			cashX(forceNeg(contractCost), "slaveTransfer", slave);
-			r.push(`You offer to simply buy out the deal, paying the trainer and taking the slave yourself, and letting the buyer out of the payment. The trainer lets it be known that you support businessmen, who can trust you to ensure they don't come out second best, <span class="green">increasing prosperity.</span> 买家私下告诉你，他最近一笔生意出了问题，眼下现金周转很困难; 他对你在这种尴尬局面中出手相助感激不尽，于是连续几天 <span class="green">effusively</span> for days to anyone who will listen about your discreet administration of the arcology. The slave, meanwhile, arrives at your penthouse, <span class="hotpink">rather hopeful</span> that ${he}'s going to a good master.`);
+			r.push(`你提出直接买下这笔交易，支付训练师的费用并亲自带走奴隶，让买家免于支付款项。训练师公开表示你支持商人，他们可以信任你确保他们不会吃亏，<span class="green">增加繁荣</span>。买家私下告诉你，他最近一笔生意出了问题，眼下现金周转很困难；他对你在这种尴尬局面中出手相助感激不尽，于是连续几天<span class="green">热情洋溢</span>地向任何愿意倾听的人讲述你对弧形城市的低调管理。与此同时，奴隶抵达你的公寓，<span class="hotpink">相当乐观</span>地认为${he}会有一个好主人。`);
 			V.arcologies[0].prosperity += 5;
 			repX(2500, "event");
 			App.Events.addParagraph(frag, r);

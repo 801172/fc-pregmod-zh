@@ -19,7 +19,7 @@ App.Interact.eliteBreedingExam = function(slave = null) {
 		`失败者将被绝育。请在提交奴隶测试前确保其符合以下标准。我们对浪费的时间概不负责。`,
 	);
 	if (!slave) {
-		r.push(`奴隶不能穿着 Fuckdoll 服装、不育或已经怀孕。`);
+		r.push(`奴隶不能穿着 fuckdoll 服装、不育或已经怀孕。`);
 	} else {
 		r.push(`${slave.slaveName} 有待审查：`);
 	}
@@ -72,7 +72,7 @@ App.Interact.eliteBreedingExam = function(slave = null) {
 	if (V.arcologies[0].FSIntellectualDependency > 20) {
 		checks.push([
 			slave => slave.energy >= 96,
-			`必须始终处于性 receptive 状态`
+			`必须始终处于性接受状态`
 		]);
 	} else if (V.arcologies[0].FSSlaveProfessionalism > 20) {
 		checks.push(
@@ -309,19 +309,19 @@ App.Interact.eliteBreedingExam = function(slave = null) {
 			App.UI.DOM.appendNewElement("td", tr, `• ${check[1]}`);
 
 			if (!check[0](slave)) {
-				App.UI.DOM.appendNewElement("td", tr, `FAILED`, ["red"]);
+				App.UI.DOM.appendNewElement("td", tr, `失败`, ["red"]);
 			} else {
-				App.UI.DOM.appendNewElement("td", tr, `PASSED`, ["lime"]);
+				App.UI.DOM.appendNewElement("td", tr, `通过`, ["lime"]);
 			}
 		});
 
 		if (checks.some(check => !check[0](slave))) {
-			r.push(`上述奴隶已被判定为 <span class="red">unsuitable</span> 不适合繁殖。`);
+			r.push(`上述奴隶已被判定为 <span class="red">不适合繁殖</span>。`);
 
 			slave.preg = -3;
 		} else {
 			r.push(`上述奴隶被认为<span class="green">值得</span>用于繁殖，并已被标记为如此。请注意对繁殖奴隶的限制增加。`);
-			r.push(`她们不得被用于公共用途或任何可能伤害腹中成长胎儿的事情。她们体内的孩子被视为精英阶层成员，因此任何对其造成的伤害都会导致繁育者的主人受到严厉惩罚。孩子的发育将受到密切监测；如果胎儿被认定并非主人的血脉（或精英阶层的任何其他成员），该主人将面临巨额罚款。`);
+			r.push(`她们不得被用于任何公共用途或可能对腹中胎儿造成伤害的行为。她们子宫里的孩子被视为精英阶层的一员，因此，若有人对胎儿造成任何伤害，繁育者的主人将受到极其严厉的惩罚。孩子的发育过程将受到严密监控；一旦发现胎儿的血统并非主人本人（或任何其他精英阶层成员）的血脉，该主人将被处以极其沉重的罚款。`);
 
 			slave.breedingMark = 1;
 			slave.pregControl = "none";

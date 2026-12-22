@@ -1,0 +1,544 @@
+{
+ "<expr>": {
+  "count": 480,
+  "files": [
+   [
+    "src/data/backwardsCompatibility/updateSlaveObject.js",
+    191
+   ],
+   [
+    "src/art/vector/VectorArtJS.js",
+    114
+   ],
+   [
+    "src/art/genAI/illustriousPrompts/locationIllustriousPromptPart.js",
+    42
+   ]
+  ],
+  "samples": [
+   "case \"一件奴隶长袍\": \t\t\tcase \"哥特洛丽塔连衣裙\": \t\t\tcase \"even",
+   "case \"哥特洛丽塔连衣裙\": \t\t\tcase \"evening gown\": \t\t\tcase",
+   "case \"一套傻瓜装\": \t\t\tcase \"一套兔女郎服装\": \t\t\tcase \"clubsl"
+  ]
+ },
+ "slave.*": {
+  "count": 101,
+  "files": [
+   [
+    "src/events/RE/reBoomerang.js",
+    34
+   ],
+   [
+    "src/js/DefaultRules.js",
+    19
+   ],
+   [
+    "src/art/vector/VectorArtJS.js",
+    16
+   ]
+  ],
+  "samples": [
+   "case \"一件侍女礼服\": \t\t\tcase \"a dress\": \t\t\tcase \"一条迷你裙",
+   "case \"一条迷你裙\": \t\t\tcase \"一件奴隶长袍\": \t\t\tcase \"哥特洛丽塔连衣",
+   "case \"一件侍女礼服\": \t\t\tcase \"a dress\": \t\t\tcase \"一条迷你裙"
+  ]
+ },
+ "r.*": {
+  "count": 46,
+  "files": [
+   [
+    "src/endWeek/reports/personalAttention.js",
+    27
+   ],
+   [
+    "src/events/RE/reBoomerang.js",
+    8
+   ],
+   [
+    "src/js/modification.js",
+    4
+   ]
+  ],
+  "samples": [
+   "case \"一个寡头政权\": \t\t\tcase \"你的受托人\": \t\t\t\tr.push(`其主要市",
+   "case \"你的受托人\": \t\t\t\tr.push(`其主要市民认为`); \t\t\t\tbreak; ",
+   "case \"个人\": \t\t\t\tr.push(`它的主人和公民认为`); \t\t\t\tbreak; \t"
+  ]
+ },
+ "t.*": {
+  "count": 21,
+  "files": [
+   [
+    "src/events/PE/concubineInterview.js",
+    21
+   ]
+  ],
+  "samples": [
+   "case \"一件性感的旗袍\": \t\t\t\t\t\t\tt.push(`性感的旗袍。`); \t\t\t\t\t\t\t",
+   "case \"忏悔修女的修道服\": \t\t\t\t\t\t\tt.push(`habit.`); \t\t\t\t\t\t",
+   "case \"一件奴隶长袍\": \t\t\t\t\t\tcase \"a ball gown\": \t\t\t\t\t\t\t"
+  ]
+ },
+ "V.*": {
+  "count": 16,
+  "files": [
+   [
+    "src/endWeek/economics/neighborsDevelopment.js",
+    3
+   ],
+   [
+    "src/events/JE/jeSlaveDisputeBreedingDeal.js",
+    2
+   ],
+   [
+    "src/events/JE/jeSlaveDisputeIndentureDeal.js",
+    2
+   ]
+  ],
+  "samples": [
+   "case \"种族奴役主义\": \t\t\t\t\t\t\t\tr.push(`${desc} 执迷于相信……的优",
+   "case \"种族至上主义\": \t\t\t\t\t\t\t\tr.push(`${desc}因对${V.arco",
+   "case \"人口重建重点\": \t\t\t\t\t\t\t\tr.push(`${desc}沉迷于以本社会精英阶"
+  ]
+ },
+ "this.*": {
+  "count": 15,
+  "files": [
+   [
+    "src/art/genAI/prompts/locationPromptPart.js",
+    6
+   ],
+   [
+    "src/art/genAI/illustriousPrompts/locationIllustriousPromptPart.js",
+    4
+   ],
+   [
+    "src/art/vector_revamp/vectorRevampedArtControl.js",
+    3
+   ]
+  ],
+  "samples": [
+   "case \"连体泳衣\": \t\t\tcase \"鳞片铠甲比基尼\": \t\t\tcase \"a strin",
+   "case \"一件奴隶装长袍\": \t\t\tcase \"一件掉落的修女长袍\": \t\t\tcase \"忏悔",
+   "case \"一件掉落的修女长袍\": \t\t\tcase \"忏悔修女的修道服\": \t\t\tcase \"魅"
+  ]
+ },
+ "result.*": {
+  "count": 11,
+  "files": [
+   [
+    "src/art/vector_revamp/vectorRevampedArtControl.js",
+    11
+   ]
+  ],
+  "samples": [
+   "case \"沉重的黄金\": \t\t\t\tresult.push(\"Art_Vector_Revamp",
+   "case \"颈束\": \t\t\t\tresult.push(\"Art_Vector_Revamp_Co",
+   "case \"漂亮的珠宝\": \t\t\t\tresult.push(\"Art_Vector_Revamp"
+  ]
+ },
+ "App.*": {
+  "count": 8,
+  "files": [
+   [
+    "src/events/gameover.js",
+    3
+   ],
+   [
+    "src/gui/options/options.js",
+    3
+   ],
+   [
+    "src/descriptions/officeDescription.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"来自一位 MILF 游客的感谢便条，你让她在弧形建筑中感到受欢迎\": \t\t\t\tret",
+   "case \"修复行为缺陷\": \t\t\tif (slave.behavioralFlaw === B",
+   "case \"分娩并发症\": \t\t\tr.push(`你一次又一次地向下用力。随着你愈发疲惫，却丝毫"
+  ]
+ },
+ "sourceRecord.*": {
+  "count": 8,
+  "files": [
+   [
+    "src/js/DefaultRules.js",
+    8
+   ]
+  ],
+  "samples": [
+   "case \"使用隐形眼镜矫正\": \t\t\t\t\tif (anyVisionEquals(slave,",
+   "case \"戴眼镜模糊\": \t\t\t\t\tif (anyVisionEquals(slave, 2)",
+   "case \"使用隐形眼镜模糊\": \t\t\t\t\tif (anyVisionEquals(slave,"
+  ]
+ },
+ "Job.*": {
+  "count": 6,
+  "files": [
+   [
+    "src/js/assignJS.js",
+    6
+   ]
+  ],
+  "samples": [
+   "case \"女学生宿舍\": \t\tcase \"hgsuite\": \t\t\tslave.assignm",
+   "case \"主卧\": \t\tcase \"mastersuite\": \t\t\tslave.assign",
+   "case \"仆人房\": \t\tcase \"servantsquarters\": \t\t\tslave."
+  ]
+ },
+ "svgQueue.*": {
+  "count": 5,
+  "files": [
+   [
+    "src/art/vector/VectorArtJS.js",
+    5
+   ]
+  ],
+  "samples": [
+   "case \"牛尾\": \t\t\t\tsvgQueue.add(\"Art_Vector_Cow_Tail",
+   "case \"一件面纱和长袍\": \t\t\t\tcase \"a burqa\": \t\t\t\t\tsvgQueu",
+   "case \"非常浓密\": \t\t\t\t\t\tif (torsoSize === \"Obese\" || "
+  ]
+ },
+ "s.*": {
+  "count": 4,
+  "files": [
+   [
+    "src/data/backwardsCompatibility/backwardsCompatibility.js",
+    2
+   ],
+   [
+    "src/art/genAI/prompts/locationPromptPart.js",
+    1
+   ],
+   [
+    "src/events/RE/reReputedDaughter.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"一套性感的服装\": \t\t\tcase \"a dress\": \t\t\tcase \"a th",
+   ".includes(\"你在成为生态建筑所有者之前就认识$him\") && s.newGamePl",
+   ".includes(\"你在成为生态建筑所有者之前就认识$him\") && s.newGamePl"
+  ]
+ },
+ "p.*": {
+  "count": 3,
+  "files": [
+   [
+    "src/art/webgl/art.js",
+    2
+   ],
+   [
+    "src/descriptions/officeDescription.js",
+    1
+   ]
+  ],
+  "samples": [
+   ".includes(\"极端高跟鞋\") || p.outfitElements.includes(",
+   ".includes(\"极端平台高跟鞋\"));  \treturn p; };  /**  * Bu",
+   "case \"最佳展示繁殖者\": \t\t\t\tif (value.size === 1) { \t\t\t\t"
+  ]
+ },
+ "slavetext.*": {
+  "count": 3,
+  "files": [
+   [
+    "src/data/backwardsCompatibility/updateSlaveObject.js",
+    3
+   ]
+  ],
+  "samples": [
+   ".includes(\"当时正在为公众服务\")) || (slavetext.includes(\"",
+   ".includes(\"你的\")) && (slavetext.includes(\"while r",
+   ".includes(\"曾是旧世界一位有权势女人的年轻花瓶丈夫，但她把他卖了\")) { \t\t\t\t\t"
+  ]
+ },
+ "<switch>": {
+  "count": 3,
+  "files": [
+   [
+    "src/events/RE/reBoomerang.js",
+    2
+   ],
+   [
+    "src/data/backwardsCompatibility/updateSlaveObject.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"在她短暂但非常有前途的奴隶赛车生涯之后——期间她以处女之身完成了几场比赛——许多人仍",
+   "case \"自由放养\": \t\t\t\t\t\tr.push(Spoken(slave, `\"你卖给我的那",
+   "case \"怀孕癖爱好者\": \t\t\t\t\t\tr.push(Spoken(slave, `\"我的好主"
+  ]
+ },
+ "arc.*": {
+  "count": 3,
+  "files": [
+   [
+    "src/endWeek/economics/neighborsDevelopment.js",
+    3
+   ]
+  ],
+  "samples": [
+   "case \"当选官员\": \t\t\t\tefficiency = random(-2, 2); \t\t\t",
+   "case \"当选官员\": \t\t\t\tr.push(`其当选官员认为`); \t\t\t\tbreak; \t",
+   "case \"当选官员\": \t\t\t\t\t\tdesc = \"其当选领导人是\"; \t\t\t\t\t\tbreak"
+  ]
+ },
+ "child.*": {
+  "count": 3,
+  "files": [
+   [
+    "src/npc/children/longChildDescription.js",
+    3
+   ]
+  ],
+  "samples": [
+   "=== \"满脸雀斑\" ? `and heavily ${freckled}${skinToneL",
+   "=== \"满脸雀斑\" ? `and heavily ${freckled}${skinToneL",
+   "=== \"满脸雀斑\" ? `and heavily freckled${skinToneLeve"
+  ]
+ },
+ "is.*": {
+  "count": 2,
+  "files": [
+   [
+    "src/art/genAI/illustriousPrompts/locationIllustriousPromptPart.js",
+    1
+   ],
+   [
+    "src/art/genAI/prompts/locationPromptPart.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"鳞片铠甲比基尼\": \t\t\tcase \"a string bikini\": \t\t\t\tr",
+   "case \"鳞片铠甲比基尼\": \t\t\tcase \"a string bikini\": \t\t\t\tr"
+  ]
+ },
+ "his.*": {
+  "count": 2,
+  "files": [
+   [
+    "src/art/genAI/illustriousPrompts/locationIllustriousPromptPart.js",
+    1
+   ],
+   [
+    "src/art/genAI/prompts/locationPromptPart.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"魅魔装\": \t\t\t\treturn \"教堂，祭坛，大窗户\"; \t\t\tcase \"a b",
+   "case \"魅魔装\": \t\t\t\treturn \"教堂，祭坛，大窗户\"; \t\t\tcase \"a b"
+  ]
+ },
+ "ve.*": {
+  "count": 2,
+  "files": [
+   [
+    "src/art/vector/VectorArtJS.js",
+    2
+   ]
+  ],
+  "samples": [
+   "case \"一件侍女礼服\": \t\t\tcase \"a cybersuit\": \t\t\tcase \"一",
+   "case \"一件Fuckdoll服装\": \t\t\tcase \"乳胶猫装\": \t\t\tcase \"pa"
+  ]
+ },
+ "rule.*": {
+  "count": 2,
+  "files": [
+   [
+    "src/js/DefaultRules.js",
+    2
+   ]
+  ],
+  "samples": [
+   "case \"用眼镜矫正\": \t\t\t\t\tif (anyVisionEquals(slave, 1)",
+   "case \"使用助听器矫正\": \t\t\t\t\tif (slave.hears === -1 && s"
+  ]
+ },
+ "parts.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/art/genAI/prompts/tattooPromptPart.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"亚洲艺术\": \t\t\t\t\tcase \"degradation\": \t\t\t\t\tcase "
+  ]
+ },
+ "lave.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/art/vector/VectorArtJS.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"娇小女仆服装\": \t\t\tcase \"暴露的女学生装\": \t\t\tcase \"保守的女学"
+  ]
+ },
+ "Queue.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/art/vector/VectorArtJS.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"一件奴隶长袍\": \t\t\t\t/* only some arm positions ha"
+  ]
+ },
+ "ave.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/art/vector/VectorArtJS.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"一件奴隶装长袍\": \t\t\tcase \"一件侍女礼服\": \t\t\tcase \"一件掉落的"
+  ]
+ },
+ "e.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/art/vector/VectorArtJS.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"沉重的黄金\": \t\t\tcase \"缎面颈圈\": \t\t\tcase \"时尚皮革\": \t\t"
+  ]
+ },
+ "document.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/descriptions/officeDescription.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"最佳展示球\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tA"
+  ]
+ },
+ "vents.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/descriptions/officeDescription.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"最佳展示奶牛\": \t\t\t\tif (value.size === 1) { \t\t\t\t\t"
+  ]
+ },
+ "Events.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/descriptions/officeDescription.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"著名妓女\": \t\t\t\tif (value.size === 1) { \t\t\t\t\tAp"
+  ]
+ },
+ "pa.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/endWeek/reports/personalAttention.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"修复性缺陷\": \t\t\tswitch (slave.sexualFlaw) { \t\t\t"
+  ]
+ },
+ "coloredText.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/endWeek/reports/personalAttention.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"探索性取向\": \t\t\tslave.attrKnown = 1; \t\t\tr.push("
+  ]
+ },
+ "ustom.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/events/nonRandom/rival/pHostageAcquisition.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"人口重建重点\": \t\t\t\tsetHealth(hostageActor, 50, h"
+  ]
+ },
+ "odification.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/events/RE/reBoomerang.js",
+    1
+   ]
+  ],
+  "samples": [
+   "case \"阿兹特克复兴主义弧ology\": \t\t\t\tr.push(Spoken(slave, "
+  ]
+ },
+ "eventSlave.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/events/RESS/review/servantMaid.js",
+    1
+   ]
+  ],
+  "samples": [
+   "=== \"一个性感的女仆装\") { \t\t\tr.push(`${His}的女仆制服几乎无法遮掩${"
+  ]
+ },
+ "gender.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/js/utilsMisc.js",
+    1
+   ]
+  ],
+  "samples": [
+   ".startsWith(\"未知性别\")) { \t\tgender = `${gender} (${"
+  ]
+ },
+ "PC.*": {
+  "count": 1,
+  "files": [
+   [
+    "src/player/desc/pLongCrotch.js",
+    1
+   ]
+  ],
+  "samples": [
+   "=== \"前面浓密，后面修剪整齐\") { \t\t\t\t\tr.push(`你的${PC.pubicHC"
+  ]
+ }
+}

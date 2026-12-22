@@ -23,7 +23,7 @@ App.Events.secExpSmilingMan3 = class secExpSmilingMan3 extends App.Events.BaseEv
 		smileSlave.boobShape = "perky";
 		smileSlave.nipples = "cute";
 		smileSlave.origin = "$He曾是一名犯罪主谋，在完成$his的总体计划后不久被捕。";
-		smileSlave.career = "一名私立学校的学生";
+		smileSlave.career = "a student from a private school";
 		smileSlave.intelligence = 100;
 		smileSlave.intelligenceImplant = 30;
 		smileSlave.slaveSurname = "Yamadera";
@@ -74,7 +74,7 @@ App.Events.secExpSmilingMan3 = class secExpSmilingMan3 extends App.Events.BaseEv
 		App.Events.addParagraph(node, r);
 
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Enter`, inside),
+			new App.Events.Result(`进入`, inside),
 		]);
 
 		function inside() {
@@ -90,13 +90,13 @@ App.Events.secExpSmilingMan3 = class secExpSmilingMan3 extends App.Events.BaseEv
 			}
 			r.push(`“嗯，希望我符合你的一切期待，”你听到一个声音说道。尽管认出了这个声音，你还是很难说服自己，眼前这个小个子的${girl}竟然就是那位著名的犯罪幕后主使。`);
 			App.Events.addParagraph(frag, r);
-			App.Events.addParagraph(frag, [`“如你所见，我根本没有逃跑的打算。我的计划一经实施，我就知道自己的生命已经结束了。我早就接受了自己的结局，所以尽管对我下最狠的手吧；我的人生已经以胜利告终。”`]);
-			App.Events.addParagraph(frag, [`你评估着局势：对那个小混蛋造成的所有破坏燃起的复仇欲望难以忽视，但对${his}技巧与决心的钦佩也同样强烈。确实，无论${he}是自由人还是不是，都会是你宫廷中的绝佳成员。`]);
+			App.Events.addParagraph(frag, [`“如你所见，我根本没有逃跑的打算。我的计划一经实施，我就知道自己的生命已经结束了。我早就接受了自己的结局，所以尽管对我下最狠的手吧——撕裂我的皮肉，踩碎我的骨头，用最肮脏的手段折磨我，让我在痛苦中哀嚎；我的人生已经以胜利告终。”`]);
+			App.Events.addParagraph(frag, [`你评估着局势：那个小混蛋造成的破坏激起了你体内熊熊燃烧的复仇欲望，几乎难以抑制，但与此同时，你对${his}那令人垂涎的技巧和坚定不移的决心也产生了强烈的钦佩之情。确实，无论${he}是自由之身还是被束缚的奴隶，他都将成为你宫廷中不可或缺的一员，他的存在将为你的权力增添一抹令人难以抗拒的色彩。`]);
 
 			App.Events.addResponses(frag, [
 				new App.Events.Result(`为 ${him} 提供新的生活`, offer),
-				new App.Events.Result(`Make ${him} pay`, punish),
-				new App.Events.Result(`Enslave ${him}`, enslave),
+				new App.Events.Result(`让 ${him} 付出代价`, punish),
+				new App.Events.Result(`奴役 ${him}`, enslave),
 			]);
 
 			return frag;
@@ -105,7 +105,7 @@ App.Events.secExpSmilingMan3 = class secExpSmilingMan3 extends App.Events.BaseEv
 				const frag = new DocumentFragment();
 				let r = [];
 				V.SecExp.smilingMan.progress = 10;
-				r.push(`你认定抛弃这样的人才简直是犯罪般的浪费。你向 ${him} 提供在你身边的新生活。${His} 的专业技能必将保证你的穹顶城市在网络空间中的安全，甚至霸主地位，而 ${he} 将在现实世界中获得安全与奢华。`);
+				r.push(`你认定抛弃这样的人才简直是犯罪般的浪费。你向 ${him} 提出一个无法拒绝的提议——成为你身边最亲密的伴侣，共享你的权势与欲望。${His} 的专业技能必将保证你的穹顶城市在网络空间中占据绝对的统治地位，而 ${he} 则将被你彻底驯服，成为你现实中最顺从的玩物，在你的支配下享受极致的奢华与屈辱。`);
 				r.push(App.UI.DOM.link(
 					"继续",
 					() => { $(node).empty().append(result()); }

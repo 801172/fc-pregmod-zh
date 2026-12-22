@@ -45,7 +45,7 @@ App.Events.RESSBirthdaySex = class RESSBirthdaySex extends App.Events.BaseEvent 
 			`迅速瞥一眼你的书桌，确认今天确实是${his}生日。`,
 			Spoken(eventSlave, `“在旧世界，给庆祝生日的人送礼物是一种传统，”`),
 			`${he} continues,`,
-			Spoken(eventSlave, `“但礼物和现金对我们奴隶毫无用处。你能帮我庆祝生日，并且${isVirgin ? `pop my ${isAnalVirgin ? `anal` : ``} cherry` : `fuck me`}?"`),
+			Spoken(eventSlave, `“但礼物和现金对我们奴隶毫无用处。你能帮我庆祝生日，并且${isVirgin ?`pop my ${isAnalVirgin ? `anal` : ``} cherry` : `fuck me`}?"`),
 		]);
 
 		App.Events.addResponses(node, [
@@ -61,7 +61,7 @@ App.Events.RESSBirthdaySex = class RESSBirthdaySex extends App.Events.BaseEvent 
 			const frag = new DocumentFragment();
 			const r = [];
 			r.push(
-				`你之前正在做的工作并不算特别紧急，而你的一名奴${girl}s throwing themselves at you begging for sex is as good a distraction as any. You stand up and extend a hand, then lead ${him} to your bedchambers. After a fair bit of foreplay focused primarily on ${him} (this is your gift, after all), you lay ${him} on ${his} back${(!canDoVaginal || isAnalVirgin) && eventSlave.chastityAnus ? `, remove ${his} anal chastity shield,` : ""} 然后慢慢将你的 ${canPenetrate(V.PC) ? "cockhead" : penetrationTool(V.PC)} 推入 ${his} ${isVirgin ? `unbelievably tight ` : ``}${canDoVaginal(eventSlave) && (isVaginalVirgin || !isAnalVirgin) ? `pussy` : `asshole`}. 起初缓慢，随后逐渐加快速度，你开始操弄 ${him}, managing to bring ${him} 在一些人的帮助下达到高潮 ${canDoVaginal(eventSlave) ? `clitoral` : `manual`}用一只手刺激。在你${canPenetrate(V.PC) ? 之后`blow your own load inside ${him}` : "have yor own orgasm"} 并抽出，${he}冲动地将${his}的双臂环住你的脖子，将${him}自己拉近，亲吻你的嘴唇。`,
+				`你之前正在做的工作并不算特别紧急，而你的一名奴${girl}s throwing themselves at you begging for sex is as good a distraction as any. You stand up and extend a hand, then lead ${him} to your bedchambers. After a fair bit of foreplay focused primarily on ${him} (this is your gift, after all), you lay ${him} on ${his} back${(!canDoVaginal || isAnalVirgin) && eventSlave.chastityAnus ? `, remove ${his} anal chastity shield,` : ""} 然后慢慢将你的 ${canPenetrate(V.PC) ? "cockhead" : penetrationTool(V.PC)} 推入 ${his} ${isVirgin ? `unbelievably tight ` : ``}${canDoVaginal(eventSlave) && (isVaginalVirgin || !isAnalVirgin) ? `pussy` : `asshole`}. 起初缓慢，随后逐渐加快速度，你开始操弄 ${him}, managing to bring ${him} 在一些人的帮助下达到高潮 ${canDoVaginal(eventSlave) ? `clitoral` : `manual`}用一只手刺激。在你${canPenetrate(V.PC) ? 之后`blow your own load inside ${him}` : "有 yor own 高潮"} 并抽出，${he}冲动地将${his}的双臂环住你的脖子，将${him}自己拉近，亲吻你的嘴唇。`,
 				Spoken(eventSlave, `<span class="devotion inc">"我爱你，${Master}，"</span>`), `${he}压低声音说道。`,
 				!canDoVaginal(eventSlave) || isAnalVirgin ? VCheck.Anal(eventSlave) : VCheck.Vaginal(eventSlave),
 			);
@@ -84,7 +84,7 @@ App.Events.RESSBirthdaySex = class RESSBirthdaySex extends App.Events.BaseEvent 
 			);
 
 			if (isVirgin) {
-				r.push(`尽管你粗暴的性交可能没有造成任何永久性的身体伤害，但<span class="lime">强行进入${his} ${isVaginalVirgin ? `pussy` : `ass`}以这种方式</span>，无疑让${him}稍稍见识到了<span class="devotion dec">你的能耐究竟如何。</span>`);
+				r.push(`尽管你粗暴的性交可能没有造成任何永久性的身体伤害，但<span class="lime">强行进入${his} ${isVaginalVirgin ?`pussy` : `ass`}以这种方式</span>，无疑让${him}稍稍见识到了<span class="devotion dec">你的能耐究竟如何。</span>`);
 			}
 
 			if (canDoVaginal(eventSlave) && !isAnalVirgin) {

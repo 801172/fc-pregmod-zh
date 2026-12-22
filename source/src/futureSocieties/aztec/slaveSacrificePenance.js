@@ -563,7 +563,7 @@ App.UI.SlaveInteract.aztecSlaveSacrificePenance = function(sacrifice) {
 			sacrifice.fetishStrength += 7;
 		} else if (sacrifice.sexualFlaw === "repressed") {
 			sacrifice.fetishStrength -= 2;
-			// r.push(`The constant shame ${he} was subjected in such a public way made ${him} <span class="devotion dec">trust you less</span> and <span class="devotion inc">hate you more.</span>`); TODO: FIXME
+			// r.push(`${he}被迫以如此公开的方式不断蒙受羞辱，使${him} <span class="devotion dec">更不信任你</span>，并且<span class="devotion inc">更憎恨你。</span>`); TODO: FIXME
 		} else {
 			sacrifice.devotion -= 5;
 			sacrifice.trust -= 5;

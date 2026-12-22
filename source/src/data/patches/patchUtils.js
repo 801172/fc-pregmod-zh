@@ -24,7 +24,7 @@ App.Patch.Utils.patch = (patchType, patchUpTo, identifier, div=undefined, obj, e
 	const DEBUG = false;
 	const isV = (obj === undefined);
 	if (isV && !["pre", "post"].includes(patchType)) {
-		throw new Error(`patchType '${patchType}' 在没有对象时无法使用`);
+		throw new Error(`补丁类型 '${patchType}' 在没有对象时无法使用`);
 	} else if (!isV && ["pre", "post"].includes(patchType)) {
 		throw new Error(`patchType '${patchType}' 只能与 V 一起使用`);
 	}
@@ -38,7 +38,7 @@ App.Patch.Utils.patch = (patchType, patchUpTo, identifier, div=undefined, obj, e
 	if (patchType === "playerState" && !extra) { extra = "PC"; }
 
 	if (DEBUG) {
-		console.log(`\\/ \\/ \\/ Patching of '${patchType}' started for '${identifier}'  \\/ \\/ \\/`);
+		console.log(`\\/ \\/ \\/ 正在修补 '${patchType}'，已开始用于 '${identifier}'  \\/ \\/ \\/`);
 	}
 	const patchVersions = Object.keys(App.Patch.Patches).sort().filter((version) => {
 		return (Number(version) <= patchUpTo && Number(version) > obj.releaseID);
@@ -81,7 +81,7 @@ App.Patch.Utils.patch = (patchType, patchUpTo, identifier, div=undefined, obj, e
 				}
 			} else {
 				if (["slaveState", "tankSlaveState", "playerState", "childState", "infantState"].includes(patchType)) {
-					throw new Error(`App.Patch.Utils.patch 被调用时传入 patchType '${patchType}'，但未指定 location！`);
+					throw new Error(`调用 App.Patch.Utils.patch 时传入了 patchType '${patchType}'，但未指定 location！`);
 				}
 				if (App.Patch.Patches[patchID][patchType]) {
 					App.Patch.Utils.current.type = patchType;
@@ -98,12 +98,12 @@ App.Patch.Utils.patch = (patchType, patchUpTo, identifier, div=undefined, obj, e
 				V.commitHash = App.Version.commitHash;
 			}
 		} catch (e) {
-			console.error(`/\\ /\\ /\\ Patching of '${patchType}' failed for '${identifier}' when applying patch for releaseID ${patchID} /\\ /\\ /\\`, e);
+			console.error(`/\\ /\\ /\\ 修补 '${patchType}' 失败，用于 '${identifier}' 当为 releaseID 应用补丁时 ${patchID} /\\ /\\ /\\`, e);
 			throw e;
 		}
 	}
 	if (DEBUG) {
-		console.log(`/\\ /\\ /\\ Patching of '${patchType}' finished for '${identifier}' /\\ /\\ /\\`);
+		console.log(`/\\ /\\ /\\ Patching of '${patchType}' 已完成 '${identifier}' /\\ /\\ /\\`);
 	}
 };
 
@@ -421,7 +421,7 @@ App.Patch.Utils.loadingScreen = (function() {
 		if (infoDiv === null) { return; }
 		const link = document.createElement("a");
 		link.id = "hide-patch-screen";
-		link.innerHTML = dueToTimeout ? "可能出了点问题。点击此处继续" : "Hide this screen";
+		link.innerHTML = dueToTimeout ? "Something may have gone wrong. Click here to continue" : "Hide this screen";
 		link.addEventListener("click", () => {
 			App.Patch.Utils.loadingScreen.end();
 		});

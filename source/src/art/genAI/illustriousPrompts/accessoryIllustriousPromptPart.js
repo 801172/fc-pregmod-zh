@@ -154,7 +154,7 @@ App.Art.GenAI.Ill.AccessoryPromptPart = class AccessoryPromptPart extends App.Ar
 		return accessories;
 
 		// if (this.slave.eyewear.includes("glasses")) {
-		// 	return 'clear glasses';
+		// 	return '透明眼镜';
 		// }
 		// return undefined;
 	}

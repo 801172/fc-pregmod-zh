@@ -13,7 +13,7 @@ App.Events.recWomanlyPC = class recWomanlyPC extends App.Events.BaseEvent {
 	}
 
 	get eventName() {
-		return "Womanly PC";
+		return "具有女性气质的PC";
 	}
 
 	get weight() { return 2; }
@@ -21,14 +21,14 @@ App.Events.recWomanlyPC = class recWomanlyPC extends App.Events.BaseEvent {
 	execute(node) {
 		const slave = makeSlave();
 		const {He, he, his, him, woman} = getPronouns(slave);
-		const {himselfA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
+		const {himselfA} = getPronouns(assistant.pronouns().main).appendSuffix("A");
 		let r = [];
 
 		r.push(`${capFirstChar(V.assistant.name)}提醒你，一名恳求者来到了顶层公寓门口。源源不断的满怀希望者出现在你的门前，而${V.assistant.name}通过筛选他们，使${himselfA}变得无比宝贵。少数总是会被接纳的申请者类别之一，是出于某种原因愿意被奴役的人；这正是这样一位${woman}。`);
 		App.Events.addParagraph(node, r);
 		r = [];
-		r.push(Spoken(slave, `"It's my husband,"`));
-		r.push(`${he} says forthrightly.`);
+		r.push(Spoken(slave, `“这是我的丈夫，”`));
+		r.push(`${he} 直截了当地说道。`);
 		r.push(Spoken(slave, `"我很确定那个混蛋会把我变成奴隶。"`));
 		r.push(`${He}倾诉着那套老套的故事；这无聊透顶，但听那些渴望被奴役的人把话说完是有好处的。只要你处理得当，这将是你今后需要向${him}表现出的唯一一次耐心。`);
 		App.Events.addParagraph(node, r);
@@ -43,11 +43,11 @@ App.Events.recWomanlyPC = class recWomanlyPC extends App.Events.BaseEvent {
 		const cost = slaveCost(slave) - contractCost;
 		const responses = [];
 		if (V.cash >= contractCost) {
-			responses.push(new App.Events.Result(`Enslave ${him}`, enslave));
+			responses.push(new App.Events.Result(`奴役 ${him}`, enslave));
 		} else {
 			responses.push(new App.Events.Result(null, null, `你缺乏奴役${him}所需的资金`));
 		}
-		responses.push(new App.Events.Result(`Sell ${him} immediately`, sell, `这将带来${cashFormat(cost)}`));
+		responses.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来${cashFormat(cost)}`));
 
 		node.append(App.Desc.longSlave(slave, {market: "generic"}));
 
@@ -93,8 +93,8 @@ App.Events.recWomanlyPC = class recWomanlyPC extends App.Events.BaseEvent {
 			slave.piercing.nose.weight = either(0, 1);
 			slave.piercing.genitals.weight = either(0, 1);
 			slave.piercing.nipple.weight = either(0, 1);
-			slave.shouldersTat = either("flowers", "tribal patterns", 0, 0);
-			slave.stampTat = either("flowers", "tribal patterns", 0, 0);
+			slave.shouldersTat = either("flowers", "部落图案", 0, 0);
+			slave.stampTat = either("flowers", "部落图案", 0, 0);
 			return slave;
 		}
 	}

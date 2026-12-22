@@ -30,7 +30,7 @@ App.Events.RESSResistantGelding = class RESSResistantGelding extends App.Events.
 
 		let r = [];
 		r.push(
-			`You come across`,
+			`你遇到了`,
 			contextualIntro(V.PC, eventSlave, true),
 			`站在浴室水槽前，一条腿搭在台面上，这样 ${he} 就可以检查 ${his} 的生殖器。`
 		);
@@ -43,9 +43,9 @@ App.Events.RESSResistantGelding = class RESSResistantGelding extends App.Events.
 
 		App.Events.addParagraph(node, r);
 		App.Events.addResponses(node, [
-			new App.Events.Result(`Abuse ${his} ass`, abuse),
+			new App.Events.Result(`虐待 ${his} 的屁股`, abuse),
 			new App.Events.Result(`让${him}对${his}的性价值放心`, reassure),
-			new App.Events.Result(`Comfort ${him}`, comfort)
+			new App.Events.Result(`安慰${him}`, comfort)
 		]);
 
 		function abuse() {
@@ -58,7 +58,7 @@ App.Events.RESSResistantGelding = class RESSResistantGelding extends App.Events.
 			if (V.PC.dick === 0) {
 				r.push(`a dildo`);
 			} else {
-				r.push(`your member`);
+				r.push(`你的生殖器`);
 			}
 			r.push(`你将${his}的肛门如此粗暴地捅入，以至于${he}痉挛并反射性地试图逃开，于是你再次把${him}按入水中，直到${he}停止挣扎。接下来的十分钟里，每当${he}对肛奸表现出丝毫抗拒，${he}就会被按入水中。很快，${his}的泪水便啪嗒啪嗒地落进水槽里。下次你决定肛交${him}时，出于极度的恐惧，${he}的<span class="trust dec">顺从。</span>`);
 			eventSlave.trust -= 5;
@@ -74,7 +74,7 @@ App.Events.RESSResistantGelding = class RESSResistantGelding extends App.Events.
 			}
 			r.push(`你走进浴室，${his}脸上带着恐惧和厌恶，却被……吓了一跳`);
 			if (canSee(eventSlave)) {
-				r.push(`your gentle expression.`);
+				r.push(`你温和的表情。`);
 			} else {
 				r.push(`因你的步伐看起来如此从容。`);
 			}
@@ -87,7 +87,7 @@ App.Events.RESSResistantGelding = class RESSResistantGelding extends App.Events.
 				} else if (eventSlave.piercing.lips.weight+eventSlave.piercing.tongue.weight > 2) {
 					r.push(`${he} 透过${his}满嘴的穿孔，温顺地哀求着，`);
 				} else {
-					r.push(`${he} begs meekly,`);
+					r.push(`${he} 温顺地恳求着，`);
 				}
 				r.push(Spoken(eventSlave, `"${Master}，求求你，求求你别肛奸我。我觉得我受不了。"`));
 			}
@@ -95,7 +95,7 @@ App.Events.RESSResistantGelding = class RESSResistantGelding extends App.Events.
 			if (V.PC.dick === 0) {
 				r.push(`任何你想塞进${his}后门的东西`);
 			} else {
-				r.push(`your cock`);
+				r.push(`你的阴茎`);
 			}
 			r.push(`是${his}的职责，然后开始用一根温柔的手指按摩${his}的括约肌，将其撑开。${He}并不享受随后的肛交，但${he}也并非真的讨厌它，而且<span class="devotion inc">开始抱有希望</span>，成为你的臀奴终究不会那么痛苦。`);
 			eventSlave.devotion += 4;
@@ -112,7 +112,7 @@ App.Events.RESSResistantGelding = class RESSResistantGelding extends App.Events.
 			}
 			r.push(`你走进浴室，${his}脸上带着恐惧和厌恶，却被……吓了一跳`);
 			if (canSee(eventSlave)) {
-				r.push(`your gentle expression.`);
+				r.push(`你温和的表情。`);
 			} else {
 				r.push(`因你的步伐看起来如此从容。`);
 			}

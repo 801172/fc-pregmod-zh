@@ -89,9 +89,9 @@ App.Events.recetsIncestMotherSon = class recetsIncestMotherSon extends App.Event
 		const {HeA} = getPronouns(assistant.pronouns().main).appendSuffix("一个");
 		const children = mother.pregType > 1 ? "children" : "child";
 
-		App.Events.addParagraph(node, [`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见。`]);
+		App.Events.addParagraph(node, [`作为新自由城市世界的一位知名巨头，你收到的信息如此之多，以至于${V.assistant.name}不得不相当严厉地筛选它们。${HeA}只让最重要的信息传到你这里。不过，有一类信息无论内容如何总能通过，那就是自愿为奴的请求。随着新世界逐渐成形，这类请求已不像从前那般罕见，反而越来越多，几乎每天都有成百上千的奴隶主向你提交申请，渴望成为你的奴仆，甘愿被你鞭打、凌辱、羞辱，甚至在你面前跪下舔舐自己的汗水和泪水。`]);
 
-		App.Events.addParagraph(node, [`这通电话来自一个公共信息亭，这通常表明电话那头的人是个流浪者，决定以奴役代替无家可归。不过这一次情况更不寻常——来电者似乎很紧张，但除此之外很正常。他们断断续续地低声解释说，他们是一位母亲和 ${daughter2}，在 ${his} 丈夫 ${V.seePreg ? `found out ${his} rounded middle contained not his ${children}, but his ${daughter2}'s` : `当场抓到他们乱伦`}. 她们觉得，即使作为奴隶一起生活在生态建筑里，也比她们在街头的新生活要好。`]);
+		App.Events.addParagraph(node, [`这通电话来自一个公共信息亭，这通常表明电话那头的人是个暂住者，选择以被奴役代替无家可归。不过这一次情况更不寻常——来电者似乎很紧张，但除此之外很正常。他们断断续续地低声解释说，他们是一位母亲和 ${daughter2}，在 ${his} 丈夫 ${V.seePreg ?`found out ${his} rounded middle contained not his ${children}, but his ${daughter2}'s` : `当场抓到他们乱伦`}. 她们觉得，即使作为奴隶一起生活在生态建筑里，也比她们在街头的新生活要好。`]);
 
 		App.Events.addParagraph(node, [`${capFirstChar(V.assistant.name)} 根据他们发送的、描述自己身体和技能的信息，汇编成一份包含资料和照片的档案，用作当面检查的替代。`]);
 

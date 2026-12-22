@@ -44,7 +44,7 @@ App.UI.toyShop = function() {
 
 	function intro() {
 		const el = new DocumentFragment();
-		// App.UI.DOM.appendNewElement("h1", el, "The Toy Shop");
+		// App.UI.DOM.appendNewElement("h1", el, "玩具店");
 		App.UI.DOM.appendNewElement("div", el, `玩具店里弥漫着橡胶、乳胶以及各种合成材料和溶剂的气味。一系列屏幕让你可以设计各种形状和尺寸的玩具，然后批量生产。角落里放着一箱次品，在润滑剂层下微微发亮。`, "scene-intro");
 		return el;
 	}
@@ -52,8 +52,8 @@ App.UI.toyShop = function() {
 	function vaginalAccessory() {
 		const frag = new DocumentFragment();
 		const yourToyDiv = document.createElement("div");
-		App.UI.DOM.appendNewElement("h2", frag, "Vaginal Accessories");
-		const selectDiv = App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.link("Start a new design", () => {
+		App.UI.DOM.appendNewElement("h2", frag, "阴道配件");
+		const selectDiv = App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.link("开始新设计", () => {
 			initToy(vaginalAcc);
 			refresh();
 		}));
@@ -106,14 +106,14 @@ App.UI.toyShop = function() {
 				const linkArray = [];
 				linkArray.push(
 					App.UI.DOM.link(
-						"Update the mold",
+						"更新模具",
 						() => { buildVA(); }
 					)
 				);
 
 				linkArray.push(
 					App.UI.DOM.link(
-						`Recall "${vaginalAcc.name}"`,
+						`调出“${vaginalAcc.name}”`,
 						() => { deleteVA(); }
 					)
 				);
@@ -153,7 +153,7 @@ App.UI.toyShop = function() {
 			const build = App.UI.DOM.appendNewElement("div", frag, `将设计投入生产并可供所有奴隶使用 `);
 			build.append(
 				App.UI.DOM.link(
-					"Start the mold",
+					"开始制作模具",
 					() => { buildVA(); }
 				)
 			);
@@ -173,8 +173,8 @@ App.UI.toyShop = function() {
 
 	function buttPlugs() {
 		const frag = new DocumentFragment();
-		App.UI.DOM.appendNewElement("h2", frag, "Buttplugs");
-		const selectDiv = App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.link("Start a new design", () => {
+		App.UI.DOM.appendNewElement("h2", frag, "肛塞");
+		const selectDiv = App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.link("开始新设计", () => {
 			initToy(buttPlug);
 			refresh();
 		}));
@@ -205,14 +205,14 @@ App.UI.toyShop = function() {
 				const linkArray = [];
 				linkArray.push(
 					App.UI.DOM.link(
-						"Update the mold",
+						"更新模具",
 						() => { buildPlug(); }
 					)
 				);
 
 				linkArray.push(
 					App.UI.DOM.link(
-						`Recall "${buttPlug.name}"`,
+						`调出“${buttPlug.name}”`,
 						() => { deletePlug(); }
 					)
 				);
@@ -252,7 +252,7 @@ App.UI.toyShop = function() {
 			const build = App.UI.DOM.appendNewElement("div", frag, `将设计投入生产并可供所有奴隶使用 `);
 			build.append(
 				App.UI.DOM.link(
-					"Start the mold",
+					"开始制作模具",
 					() => { buildPlug(); }
 				)
 			);
@@ -296,7 +296,7 @@ App.UI.toyShop = function() {
 			["Large", 2],
 			["Huge", 3],
 		]);
-		const width = App.UI.DOM.makeElement("div", `Width: `);
+		const width = App.UI.DOM.makeElement("div", `宽度：`);
 		width.append(optionsStrip(toy.data, "width", widthOptions));
 		return width;
 	}
@@ -310,7 +310,7 @@ App.UI.toyShop = function() {
 			["Standard", 1],
 			["Long", 2],
 		]);
-		const length = App.UI.DOM.makeElement("div", `Length: `);
+		const length = App.UI.DOM.makeElement("div", `长度：`);
 		length.append(optionsStrip(toy.data, "length", lengthOptions));
 		return length;
 	}
@@ -328,7 +328,7 @@ App.UI.toyShop = function() {
 				linkArray.push(
 					App.UI.DOM.disabledLink(
 						key,
-						["Currently selected"]
+						["当前选中"]
 					)
 				);
 			} else {

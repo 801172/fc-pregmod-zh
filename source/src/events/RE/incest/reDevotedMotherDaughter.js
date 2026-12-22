@@ -53,7 +53,7 @@ App.Events.REDevotedMotherDaughter = class REDevotedMotherDaughter extends App.E
 		function share() {
 			const frag = new DocumentFragment();
 			let r = [];
-			r.push(`当你宣布要早点休息，并且她们会陪你一起时，她们谁也没眨一下眼。既然她们已经一丝不挂，便先你一步爬上你宽大柔软的床，面对面躺着，中间留出足够让你占据中央位置的空间。她们显然以为你会从两侧各一个开始，所以当你反而滑到 ${mommy.slaveName} 身后时，她们相当惊讶。不过 ${daughter.slaveName} 还是相当开心地依偎到 ${his2} ${mother} 身边。你把前戏延长了好几个小时，最终让两人都进入一种赤裸的兴奋状态，以至于她们开始彼此摩擦，就像摩擦你一样多。她们明白了意思，事情变成了她们之间某种心照不宣的相互较劲。一开始 ${daughter.slaveName} 显然觉得自己很大胆，因为 ${he2} 吮吸 ${his2} ${mother} 的乳头，最后却变成 ${mommy.slaveName} 躺在 ${his} 背上被你操，而 ${he} 用口取悦 ${daughter.slaveName}。你与 ${daughter.slaveName} 面对面，${he2} 开心地在你嘴里呻吟，同时 ${mommy.slaveName} 对着 ${his2} ${daughter.dick > 0 ?  呻吟`cock` : `fuckhole`}. <span class="trust inc">他们对你的信任都增加了。</span>`);
+			r.push(`当你宣布要早点休息，并且她们会陪你一起时，她们谁也没眨一下眼。既然她们已经一丝不挂，便先你一步爬上你宽大柔软的床，面对面躺着，中间留出足够让你占据中央位置的空间。她们显然以为你会从两侧各一个开始，所以当你反而滑到 ${mommy.slaveName} �身後时，她们相当惊讶。不过 ${daughter.slaveName} 还是相当开心地依偎到 ${his2} ${mother} 身边。你把前戏延长了好几个小时，最终让两人都进入一种赤裸的兴奋状态，以至于她们开始彼此摩擦，就像摩擦你一样多。她们明白了意思，事情变成了她们之间某种心照不宣的相互较劲。一开始 ${daughter.slaveName} 显然觉得自己很大胆，因为 ${he2} 吮吸 ${his2} ${mother} 的乳头，最后却变成 ${mommy.slaveName} 躺在 ${his} 背上被你操，而 ${he} 用口取悦 ${daughter.slaveName}。你与 ${daughter.slaveName} 面对面，${he2} 开心地在你嘴里呻吟，同时 ${mommy.slaveName} 对着 ${his2} ${daughter.dick > 0 ?  呻吟`cock` : `fuckhole`}. <span class="trust inc">他们对你的信任都增加了。</span>`);
 
 			mommy.trust += 4;
 			daughter.trust += 4;

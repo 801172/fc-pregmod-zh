@@ -1103,7 +1103,7 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 									r += `tiny${!canAchieveErection(child) ? ` flaccid` : ``} dick is bare. `;
 									break;
 								default:
-									r += ` hypertrophied 阴茎裸露悬挂。 `;
+									r += ` 肥大 阴茎裸露悬挂。 `;
 									break;
 							}
 						} else {
@@ -1916,7 +1916,7 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 			}
 
 			if (child.prostate > 2) {
-				r += `这个洞通常几乎看不见，当${he}达到高潮并从这里射出大量 cumshot 时，这令人完全震惊。`;
+				r += `这个洞通常几乎看不见，当${he}达到高潮并从这里射出大量精液时，这令人完全震惊。`;
 			} else if (child.balls !== 0) {
 				r += `这个洞通常几乎看不见，当${he}高潮并从这里射精时，会让人感到非常惊讶。 `;
 			} else if (child.prostate !== 0) {
@@ -2162,7 +2162,7 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 				}
 
 				if (child.prostate > 2) {
-					r += `这个洞通常几乎看不见，当${he}达到高潮并从这里射出大量 cumshot 时，这令人完全震惊。`;
+					r += `这个洞通常几乎看不见，当${he}达到高潮并从这里射出大量精液时，这令人完全震惊。`;
 				} else if (child.balls !== 0) {
 					r += `这个洞通常几乎看不见，当${he}高潮并从这里射精时，会让人感到非常惊讶。 `;
 				} else if (child.prostate !== 0) {
@@ -4400,7 +4400,7 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 			} else {
 				r += `${He}'s originally <span class="nationality">${child.nationality};</span> ethnically, ${he}'s `;
 			}
-			r += `<span class="race">${child.race},</span> and ${his} skin is ${child.skin}${child.markings === "freckles" ? ` and lightly ${freckled}${skinToneLevel(child.skin) > 5 && skinToneLevel(child.skin < 10) && child.hColor === "red" ? `, an attractive combination` : ``}` : child.markings === "满脸雀斑" ? `and heavily ${freckled}${skinToneLevel(child.skin > 5) && skinToneLevel(child.skin) < 10 && child.hColor === "red" ? `, an attractive combination` : ``}. ` : `. `}`;
+			r += `<span class="race">${child.race},</span> and ${his} skin is ${child.skin}${child.markings === "freckles" ? ` and lightly ${freckled}${skinToneLevel(child.skin) > 5 && skinToneLevel(child.skin < 10) && child.hColor === "red" ? `, an attractive combination` : ``}` : child.markings === "heavily freckles" ? `and heavily ${freckled}${skinToneLevel(child.skin > 5) && skinToneLevel(child.skin) < 10 && child.hColor === "red" ? `, an attractive combination` : ``}. ` : `. `}`;
 
 			r += `${child.skin === "sun tanned" || child.skin === "spray tanned" ? `${His} ${skintype} has been tanned ${child.skin === "sun tanned" ? `变成自然、健康的色调` : `化着明显而艳俗的妆`}.` : ``}`;
 
@@ -4420,7 +4420,7 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 				}
 			}
 		} else if (V.seeRace) {
-			r += `Ethnically, ${he}'s <span class="race">${child.race},</span> and ${his} skin is ${child.skin}${child.markings === "freckles" ? ` and lightly ${freckled}${skinToneLevel(child.skin) > 5 && skinToneLevel(child.skin < 10) && child.hColor === "red" ? `, an attractive combination` : ``}` : child.markings === "满脸雀斑" ? `and heavily ${freckled}${skinToneLevel(child.skin > 5) && skinToneLevel(child.skin) < 10 && child.hColor === "red" ? `, an attractive combination` : ``}. ` : `. `}`;
+			r += `Ethnically, ${he}'s <span class="race">${child.race},</span> and ${his} skin is ${child.skin}${child.markings === "freckles" ? ` and lightly ${freckled}${skinToneLevel(child.skin) > 5 && skinToneLevel(child.skin < 10) && child.hColor === "red" ? `, an attractive combination` : ``}` : child.markings === "heavily freckles" ? `and heavily ${freckled}${skinToneLevel(child.skin > 5) && skinToneLevel(child.skin) < 10 && child.hColor === "red" ? `, an attractive combination` : ``}. ` : `. `}`;
 
 			r += `${child.skin === "sun tanned" || child.skin === "spray tanned" ? `${His} ${skintype} has been tanned ${child.skin === "sun tanned" ? `变成自然、健康的色调` : `化着明显而艳俗的妆`}. ` : ``}`;
 
@@ -4440,7 +4440,7 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 				}
 			}
 		} else {
-			r += `${His} ${skintype} 是 ${child.skin}${child.markings === "freckles" ? ` and lightly freckled${skinToneLevel(child.skin) > 5 && skinToneLevel(child.skin < 10) && child.hColor === "red" ? `, an attractive combination` : ``}` : child.markings === "满脸雀斑" ? `and heavily freckled${skinToneLevel(child.skin > 5) && skinToneLevel(child.skin) < 10 && child.hColor === "red" ? `, an attractive combination` : ``}. ` : `. `}`;
+			r += `${His} ${skintype} 是 ${child.skin}${child.markings === "freckles" ? ` and lightly freckled${skinToneLevel(child.skin) > 5 && skinToneLevel(child.skin < 10) && child.hColor === "red" ? `, an attractive combination` : ``}` : child.markings === "heavily freckles" ? `and heavily freckled${skinToneLevel(child.skin > 5) && skinToneLevel(child.skin) < 10 && child.hColor === "red" ? `, an attractive combination` : ``}. ` : `. `}`;
 
 			r += `${child.skin === "sun tanned" || child.skin === "spray tanned" ? `${His} ${skintype} has been tanned ${child.skin === "sun tanned" ? `变成自然、健康的色调` : `化着明显而艳俗的妆`}.` : ``}`;
 		}
@@ -4748,7 +4748,7 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 						r += `'Fuck Me!'被纹在${his}的胸部上，字体如此之大，以至于从很远的地方都能看到这个词。 `;
 						break;
 					case "rude words":
-						r += `'Fuckslave'被纹在${his}的胸部上，用如此大的字母，以至于这个词从很远的地方都能看到。`;
+						r += `'Fuckslave'被纹在${his}的胸部上，用如此大的字母，以至于从很远的地方都能看到这个词。`;
 						break;
 					case "degradation":
 						r += `'${getWrittenTitle(child)}'s'纹在了${his}右乳的上方；'Bitch'纹在了${his}左乳的上方。`;
@@ -4819,7 +4819,7 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 						break;
 					case "scenes":
 						if (child.dick > 0 && child.balls > 0) {
-							r += `${His}的臀部纹着淫秽的场景；每个${his}的臀部都展示着一个微笑的跨性别者奉献出${his}的肛门，而每个${his}的 thighs 展示着一个跨性别者同时被 sodomized 和 sodomizing 的后视图。 `;
+							r += `${His}的臀部纹着淫秽的场景；每个${his}的臀部都展示着一个微笑的跨性别者奉献出${his}的肛门，而每个${his}的大腿展示着一个跨性别者同时被施暴和施暴的后视图。`;
 						} else if (child.dick > 0) {
 							r += `${His} buttocks are tattooed with lewd scenes; each of ${his} 臀部显示一名被阉割者，双腿并拢以遮掩 ${his} cock and display ${his} anus, while each of ${his} 大腿显示一名被阉割者正被双插于 ${his} gaping anus. `;
 						} else {
@@ -7652,13 +7652,13 @@ App.Facilities.Nursery.LongChildDescription = function(child, {market = 0, event
 
 	r += `${He} is `;
 	if (child.muscles > 95) {
-		r += `<span class="pink">extremely muscular,</span> 有着轮廓分明的胸肌、强健有力的臀肌和厚实的斜方肌`;
+		r += `<span class="pink">极其健硕的,</span> 有着轮廓分明的胸肌、强健有力的臀肌和厚实的斜方肌`;
 		if (child.weight > 95) {
 			r += ` hidden beneath a layer of fat`;
 		}
 		r += `. `;
 	} else if (child.muscles > 50) {
-		r += `<span class="pink">quite muscular,</span> 拥有线条分明的腹肌、强壮的肩膀和轮廓清晰的背阔肌`;
+		r += `<span class="pink">非常健壮，</span> 拥有线条分明的腹肌、强壮的肩膀和轮廓清晰的背阔肌`;
 		if (child.weight > 95) {
 			r += ` hidden beneath a layer of fat`;
 		}

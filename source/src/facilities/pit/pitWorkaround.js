@@ -15,7 +15,7 @@ App.Facilities.Pit.workaround = function() {
 	const slave1 = getSlave(V.pit.slavesFighting[0]);
 	const slave2 = getSlave(V.pit.slavesFighting[1]);
 
-	f.append(App.UI.DOM.makeElement("h1", `Slaves Fighting`));
+	f.append(App.UI.DOM.makeElement("h1", `奴隶战斗`));
 
 	if (V.pit.slavesFighting.length > 1) {
 		f.append(`${slave1.slaveName}本周正在与${slave2.slaveName}战斗。`);
@@ -30,21 +30,21 @@ App.Facilities.Pit.workaround = function() {
 		f.append(`选择两名奴隶进行战斗。`);
 	}
 
-	f.append(App.UI.DOM.makeElement("h2", `Choose slaves`, ['margin-top']));
+	f.append(App.UI.DOM.makeElement("h2", `选择奴隶`, ['margin-top']));
 
 	const grid = document.createElement("div");
 	grid.classList.add("grid-3columns-auto");
 
 	grid.append(document.createElement("div"));
-	App.UI.DOM.appendNewElement("div", grid, "Slave");
-	App.UI.DOM.appendNewElement("div", grid, "Deadliness");
+	App.UI.DOM.appendNewElement("div", grid, "奴隶");
+	App.UI.DOM.appendNewElement("div", grid, "致命程度");
 
 	for (const slave of getSlaves().values()) {
 		const div = document.createElement("div");
 		if (V.pit.slavesFighting.includes(slave.ID)) {
 			div.append("Assign");
 		} else {
-			div.append(App.UI.DOM.link("Assign", () => {
+			div.append(App.UI.DOM.link("分配", () => {
 				if (V.pit.slavesFighting.length > 1) {
 					V.pit.slavesFighting.shift();
 				}

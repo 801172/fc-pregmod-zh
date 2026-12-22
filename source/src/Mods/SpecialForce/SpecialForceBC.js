@@ -81,7 +81,7 @@ App.Mods.SF.BC = function() {
 		V.SF = {Toggle: V.SFMODToggle, Active: V.securityForceActive};
 		InitClean();
 		if (V.securityForceName === undefined) {
-			V.securityForceName = "the Special Force";
+			V.securityForceName = "特别部队";
 		}
 		if (V.SF.Active >= 1) {
 			Object.assign(V.SF, {
@@ -220,7 +220,7 @@ App.Mods.SF.BC = function() {
 			V.SF.ROE = V.SF.ROE || "hold";
 			V.SF.Target = V.SF.Target || "recruit";
 			V.SF.Regs = V.SF.Regs || "strict";
-			V.SF.Lower = V.SF.Lower || "the Special Force";
+			V.SF.Lower = V.SF.Lower || "特别部队";
 
 			V.SF.ArmySize = V.SF.ArmySize || 40;
 
@@ -347,7 +347,7 @@ App.Mods.SF.BC = function() {
 				V.SF.Colonel.Core = "jaded";
 				break;
 			case 'ISOLATION':
-				V.SF.Colonel.Core = "shell shocked";
+				V.SF.Colonel.Core = "震惊";
 				break;
 		}
 	}

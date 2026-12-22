@@ -10,7 +10,7 @@ App.Budget.loans = function() {
 
 	const loan = (/** @type {Lender} */ name) => V.loans.find(loan => loan.name === name);
 
-	App.UI.DOM.appendNewElement("h2", frag, `Loans`);
+	App.UI.DOM.appendNewElement("h2", frag, `贷款`);
 
 	if (V.loans.length) {
 		frag.append(pay());

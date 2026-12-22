@@ -1,4 +1,4 @@
-'use strict';
+'使用严格模式';
 
 App.Art.Engine = class {
 	getVsSourceGeometry() {

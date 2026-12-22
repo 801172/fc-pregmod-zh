@@ -81,10 +81,10 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 		} else {
 			t.push(`with ${subSlave.slaveName},`);
 		}
-		t.push(`but based on ${his}`);
+		t.push(`但基于${his}`);
 		if (slave.dick > 0) {
 			if (canAchieveErection(slave) && !(slave.chastityPenis)) {
-				t.push(`stiff prick,`);
+				t.push(`僵硬的阴茎，`);
 			} else if (slave.chastityPenis === 1) {
 				t.push(`塞得满满且令人不适的贞操笼，`);
 			} else {
@@ -93,19 +93,19 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 		}
 		if (slave.vagina > 0) {
 			if (slave.labia > 0) {
-				t.push(`generous pussylips,`);
+				t.push(`慷慨的阴唇，`);
 			} else if (slave.clit > 0) {
-				t.push(`visibly stiff clit,`);
+				t.push(`明显僵硬的阴蒂，`);
 			} else {
-				t.push(`obviously aroused womanhood,`);
+				t.push(`明显兴奋的女性生殖器，`);
 			}
 		}
 		if (slave.dick === 0) {
 			if (slave.vagina === -1) {
 				if (slave.scrotum > 0) {
-					t.push(`lonely ballsack,`);
+					t.push(`孤独的睾丸袋，`);
 				} else {
-					t.push(`smoothly featureless groin,`);
+					t.push(`光滑无特色的腹股沟，`);
 				}
 			}
 		}
@@ -118,7 +118,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 		} else if (slave.muscles > 10) {
 			t.push(`toned`);
 		} else if (slave.weight > 10) {
-			t.push(`nice soft`);
+			t.push(`不错的柔软`);
 		} else if (slave.weight >= -10) {
 			t.push(`slender`);
 		} else {
@@ -128,9 +128,9 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 		if (subSlave.dick < 3) {
 			t.push(`has a`);
 			if (subSlave.dick < 2) {
-				t.push(`pathetically tiny penis,`);
+				t.push(`可怜的小阴茎，`);
 			} else {
-				t.push(`rather modest cock,`);
+				t.push(`相当 小鸡鸡,`);
 			}
 			t.push(`于是${slave.slaveName}把${his}的头埋在${subSlave.slaveName}颤抖的大腿之间。${He}与其说是在吸吮${subSlave.slaveName}的阴茎，不如说${he}在吮乳，把它整个含在${his}嘴里，并施加有力的吸力。`);
 		} else if (subSlave.dick > 8) {
@@ -185,7 +185,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 						if (subSlave.vagina > 3) {
 							t.push(`用拳头 ${his2} 成熟的阴道。`);
 						} else if (subSlave.vagina > 2) {
-							t.push(`penetrate ${his2} 小穴。`);
+							t.push(`穿透 ${his2} 的小穴。`);
 						} else {
 							t.push(`用手指 ${his2} 紧缩的阴蒂。`);
 						}
@@ -201,7 +201,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 						if (subSlave.vagina > 3) {
 							t.push(`用拳头 ${his2} 成熟的阴道。`);
 						} else if (subSlave.vagina > 2) {
-							t.push(`penetrate ${his2} vagina.`);
+							t.push(`穿透 ${his2} 的阴道。`);
 						} else {
 							t.push(`用手指 ${his2} 紧缩的阴道。`);
 						}
@@ -249,17 +249,17 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 		t = [];
 		t.push(`${subSlave.slaveName}正在变得`);
 		let orgasmic = [];
-		orgasmic.push(`${his2} dick sucked`);
+		orgasmic.push(`${his2} 被吸`);
 		if (doAnal) {
-			orgasmic.push(`${his2} ass fucked`);
+			orgasmic.push(`${his2} 被肛`);
 			if (doVaginal) {
-				orgasmic.push(`${his2} pussy teased`);
+				orgasmic.push(`${his2} 被调戏`);
 			}
 		} else if (doVaginal) {
-			orgasmic.push(`${his2} pussy fucked`);
+			orgasmic.push(`${his2} 被玩弄`);
 		}
 		if (subSlave.lactation > 0) {
-			orgasmic.push(`${his2} boobs milked`);
+			orgasmic.push(`${his2} 胸部挤奶`);
 		}
 		t.push(toSentence(orgasmic) + ".");
 		t.push(`${He2}的刺激已经到了极限，以至于${he2}在颤抖；一个巨大的高潮正在${him2}体内酝酿。${He2}`);
@@ -268,11 +268,11 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 		} else {
 			t.push(`发出刺耳沙哑的声音，`);
 		}
-		t.push(`which ${slave.slaveName}`);
+		t.push(`哪个 ${slave.slaveName}`);
 		if (canHear(slave)) {
 			t.push(`hears,`);
 		} else {
-			t.push(`can feel,`);
+			t.push(`可以感受到，`);
 		}
 		t.push(`而${subSlave.slaveName}绷紧了，${slave.slaveName}在${his}的嘴里感觉到了${hasAnyArms(slave) ? ` and ${hands}` : ""}. 微笑着环绕着 ${his} 口中的阴茎，对即将到来的美味精液喷射感到愉悦，${slave.slaveName} 将鼓励的哼唱送入 ${subSlave.slaveName} 的`);
 		if (canAchieveErection(subSlave)) {
@@ -295,7 +295,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 				? new App.Events.Result("确保这个精液奴得到均衡饮食", balanced)
 				: new App.Events.Result(),
 			(V.PC.dick > 0 && V.PC.balls > 0)
-				? new App.Events.Result("Substitute your cum", substitute)
+				? new App.Events.Result("用你的精液替代", substitute)
 				: new App.Events.Result(),
 		]);
 
@@ -314,13 +314,13 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 				t.push(`刺激并收回假阴茎。${subSlave.slaveName}`);
 			}
 			if (subSlave.voice !== 0) {
-				t.push(`moans with frustration,`);
+				t.push(`因沮丧而呻吟，`);
 			} else {
-				t.push(`wriggles uncomfortably,`);
+				t.push(`不安地扭动，`);
 			}
 			t.push(`刚起的性高潮被破坏了。在${him2}下方，${slave.slaveName}从塞满阴茎的${his}嘴里发出呜咽声，不明白发生了什么。${He}正要开始从${subSlave.slaveName}和机器底下钻出来查看，但${he}还没来得及把阴茎放下，${he}`);
 			if (canSee(slave)) {
-				t.push(`sees a pair of`);
+				t.push(`看到一对`);
 				if (V.PC.title) {
 					t.push(`strong`);
 				} else {
@@ -331,17 +331,17 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 				t.push(`听到一双手拍打在 ${subSlave.slaveName} 的皮肉上`);
 			}
 			if (subSlave.lactation === 0) {
-				t.push(`milkless breasts.`);
+				t.push(`没有乳汁的乳房。`);
 			} else {
-				t.push(`milk-filled udders.`);
+				t.push(`充满乳汁的乳房。`);
 			}
 			t.push(`${slave.slaveName}不能`);
 			if (canSee(slave)) {
-				t.push(`see who it is,`);
+				t.push(`看看是谁，`);
 			} else {
 				t.push(`see,`);
 			}
-			t.push(`但${he}知道是你。`, Spoken(slave, `"Mhhf, hi, ${master},"`), `${he}设法做到，让${subSlave.slaveName}的`);
+			t.push(`但${he}知道是你。`, Spoken(slave, `"嗯，你好，${master}，"`), `${he}设法做到，让${subSlave.slaveName}的`);
 			if (canAchieveErection(subSlave)) {
 				t.push(`坚硬的龟头啵的一声从 ${his} 嘴里弹出来。`);
 			} else {
@@ -390,7 +390,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			} else {
 				t.push(`刺激器已经足够有效，但无法比得上 `);
 				if (V.PC.dick) {
-					t.push(`a real cock,`);
+					t.push(`真正的阴茎，`);
 				} else {
 					t.push(`由这门技艺的顶尖大师使用的穿戴式假阳具，`);
 				}
@@ -421,14 +421,14 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			t.push(Spoken(slave, `"${capFirstChar(master)},"`), `${he} ${say} <span class="devotion inc">忠诚地，</span>`, Spoken(slave, `"that ${canTaste(slave) ? `tasted` : "was"} 难以置信。${canTaste(slave) ? `tastes` : "感觉"} 在你操 ${him2} 的时候好得多！"`));
 			t.push(`${He}`);
 			if (hasAnyArms(slave)) {
-				t.push(`rubs ${his}`);
+				t.push(`揉搓 ${his}`);
 				if (slave.belly >= 5000) {
 					t.push(`rounded`);
 				}
 			} else {
-				t.push(`puffs out ${his}`);
+				t.push(`鼓起 ${his}`);
 				if (slave.belly >= 5000) {
-					t.push(`already rounded`);
+					t.push(`已经完成`);
 				}
 			}
 			t.push(`腹部因过度满足而膨胀，然后意识到你并没有真正做得很长时间，以至于自己都无法达到高潮。`);
@@ -458,11 +458,11 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			} else {
 				t.push(Spoken(slave, `“求求你，也让我喝你的吧，”`), `${he} 呻吟着，在 ${his} 膝前跪下，张开 ${his} 嘴，伸出 ${his} 舌头，乞求`);
 				if (V.PC.dick) {
-					t.push(`your cock. You stick it straight ${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}, 很快又射了第二股精液`);
+					t.push(`你的鸡巴。你直接把它插进${canPenetrateThroat(V.PC) ? `down ${his} throat` : `into ${his} mouth`}, 很快又射了第二股精液`);
 				} else {
 					t.push(`你让${his}面对面骑上来。你照做了，很快又添上了一大摊女性爱液`);
 				}
-				t.push(`to ${his} breakfast.`);
+				t.push(`前往 ${his} 早餐。`);
 				seX(slave, "oral", V.PC, "penetrative");
 			}
 			slave.devotion += 3;
@@ -476,7 +476,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 		function balanced() {
 			const frag = document.createDocumentFragment();
 			t = [];
-			t.push(`你站在一旁，看着这一幕直到 ${subSlave.slaveName} 精液喷射出来。挤奶站被设计成令人愉快的，所以它们被校准为以与挤奶速度相同的速度排空 ${girl2} 的睾丸，让它们在整个过程中都能享受这两种形式的缓解。但 ${slave.slaveName} 这一次却伪造了这一点；`);
+			t.push(`你站在一旁，目不转睛地盯着，直到 ${subSlave.slaveName} 的精液喷涌而出，溅满整个区域。挤奶站被设计得极其愉悦，因此它们的运作精确地以与挤奶速度相同的速度将 ${girl2} 的睾丸抽干，让他们在整场过程中同时感受到这两种快感的释放。但 ${slave.slaveName} 这一次却故意破坏了这个设定；`);
 			if (slave.skill.oral > 95) {
 				t.push(`在 ${his} 内部湿润、炽热的嘴巴真的非常适合一个阴茎，而 ${he} 让机器的阴茎接收器相形见绌。 ${subSlave.slaveName}`);
 			} else if (slave.skill.oral > 60) {
@@ -492,28 +492,28 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			if (canSee(subSlave)) {
 				t.push(`${his2}的视野被你的`);
 				if (V.PC.dick) {
-					t.push(`erect dick`);
+					t.push(`竖起阴茎`);
 				} else {
-					t.push(`wet pussy`);
+					t.push(`湿漉漉的阴道`);
 				}
 			} else if (canSmell(subSlave)) {
 				t.push(`${his2}的鼻子嗅探着……的气味`);
 				if (V.PC.dick) {
 					t.push(`你勃起的阴茎尖端上萌发的预精，`);
 				} else {
-					t.push(`your wet pussy`);
+					t.push(`你的湿漉漉的阴道`);
 				}
 			} else {
 				t.push(`${his2} 的脸因你身上的热量而变暖`);
 				if (V.PC.dick) {
-					t.push(`hard cock,`);
+					t.push(`坚硬的阴茎，`);
 				} else {
-					t.push(`wet cunt,`);
+					t.push(`湿漉漉的阴户，`);
 				}
 			}
 			t.push(`${he2}顺从地张开${his2}的嘴，并`);
 			if (V.PC.dick) {
-				t.push(`接收${his2}主人的热阴茎，将其压过${his2}的嘴唇并${canPenetrateThroat(V.PC) ? `down ${his} throat` : `deep into ${his} mouth`}. ${He2} starts sucking`);
+				t.push(`接收${his2}主人的热阴茎，将其压过${his2}的嘴唇并${canPenetrateThroat(V.PC) ? `down ${his} throat` : `deep into ${his} mouth`}. ${He2}开始吸吮`);
 			} else {
 				t.push(`得到${his2}主人火热女阴的奖赏，它紧贴在${his2}的唇上。${He2}开始为你口交`);
 			}
@@ -531,7 +531,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			}
 			t.push(`一股细细的乳汁从${him2}喷出。它落在下方${slave.slaveName}的脸上，让${him}吃了一惊。${He}滑稽地呛咳起来，但当你挤压${subSlave.slaveName}被解放的乳房并命令${slave.slaveName}开始吮吸时，却急切地服从了。毕竟，你指出，均衡饮食很重要。${slave.slaveName} <span class="trust inc">顺从讨好地咯咯笑着</span>，伸手去够递到面前的乳房。${subSlave.slaveName}仍沉浸在${his2}高潮的余韵中，当${he2}感觉到${slave.slaveName}的嘴唇时，因过度刺激而无声地颤抖。`);
 			if (subSlave.nipples !== "fuckable") {
-				t.push(`latch around`);
+				t.push(`围绕锁定`);
 			} else {
 				t.push(`encircle`);
 			}
@@ -565,9 +565,9 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			} else if (slave.weight > 95) {
 				t.push(`当${his}丰满的身体摇晃着撞上挡路的一切时，这一过程变得滑稽得多。`);
 			} else if (slave.dick > 4) {
-				t.push(`${his} own`);
+				t.push(`${his}自己的`);
 				if (canAchieveErection(slave)) {
-					t.push(`monster erection waving`);
+					t.push(`怪物竖起招手`);
 				} else {
 					t.push(`怪物般软垂晃荡的阴茎`);
 				}
@@ -587,7 +587,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			} else {
 				t.push("a");
 			}
-			t.push(`massively erect dick`);
+			t.push(`巨大 erect 的阴茎`);
 			if (canSee(slave)) {
 				t.push(`pointed`);
 			} else {
@@ -601,7 +601,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			if (slave.trust > 20) {
 				t.push(`并不真的担心${he}遇到了麻烦；${canHear(slave) ? "your tone was not" : "you don't seem"}生气了，而${he}没有违反规则。即便如此，${he}还是咯咯笑着`);
 			} else {
-				t.push(`was worried that ${he} was in trouble; even through ${canHear(slave) ? "your tone wasn't not" : "you don't seem"} angry, and even though ${he} wasn't breaking the rules, ${he}'s afraid of you. So ${he} giggles with relief`);
+				t.push(`担心 ${he} was in trouble; even through ${canHear(slave) ? "your tone wasn't not" : "you don't seem"}愤怒，尽管 ${he}并没有违反规则，${he}'s afraid of you. So ${he}松了一口气，咯咯地笑了`);
 			}
 			t.push(`when ${he}`);
 			if (canSee(slave)) {
@@ -623,7 +623,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 				} else {
 					t.push(`centimeters`);
 				}
-				t.push(`在${his}面前。`, Spoken(slave, `"我真高兴，${master}，"`), `${he} purrs.`, Spoken(slave, `"你有最好的精液。${V.PC.balls >= 10 ? "跟着你我也永远不会挨饿。" : "."}"`), `${He} 仍然紧贴着 ${subSlave.slaveName}，`);
+				t.push(`在${his}面前。`, Spoken(slave, `"我真高兴，${master}，"`), `${he} purrs.`, Spoken(slave, `"你有最好的精液。${V.PC.balls >= 10 ? "I'll never go hungry with you either." : "."}"`), `${He} 仍然紧贴着 ${subSlave.slaveName}，`);
 				if (hasAnyArms(slave)) {
 					t.push(`然后 ${he} 向后伸手，安抚地拍了拍 ${subSlave.slaveName} 的屁股。`);
 				} else {
@@ -631,7 +631,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 				}
 				t.push(Spoken(slave, `"你的不错，但只有一个 ${getWrittenTitle(slave)}。"`), `然后${he}开始吮吸你的阴茎。`);
 			} else {
-				t.push(Spoken(slave, `"Thank you, ${master},"`), `${he} ${say}s 尽职地。`, Spoken(slave, `"你的，嗯，你的 cum 是最好的。${V.PC.balls >= 10 ? " 跟着你我也永远不会挨饿。" : ""}"`));
+				t.push(Spoken(slave, `"谢谢，${master}，"`), `${he} ${say}s 尽职地。`, Spoken(slave, `"你的，嗯，你的 cum 是最好的。${V.PC.balls >= 10 ? "I'll never go hungry with you either." : ""}"`));
 				t.push(`一时摸不透${himself}，${he}脸红了，决定靠吮吸阴茎来逃避。`);
 			}
 			if (slave.skill.oral > 60) {
@@ -641,7 +641,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 					if (V.PC.vagina !== -1) {
 						t.push(`开始用双手温柔地关注你的阴部。${He}轻柔地抚摸着你的小阴唇，然后将${his}手指缓缓插入你的体内，与${his}次对你的阴茎的亲吻节奏一致。`);
 					} else {
-						t.push(`cups your`);
+						t.push(`捧起你的`);
 						if (V.PC.balls >= 30) {
 							t.push(`monstrous`);
 						} else if (V.PC.balls >= 14) {
@@ -683,7 +683,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			} else {
 				t.push(`把你的精液射进${him}深处。`);
 			}
-			t.push(`Denied the`);
+			t.push(`拒绝了`);
 			if (canTaste(slave)) {
 				t.push(`taste`);
 			} else {
@@ -691,7 +691,7 @@ App.Events.RETSCockmilkInterception = class RETSCockmilkInterception extends App
 			}
 			t.push(`并收集了大部分你的精液，沉积在深处，远远超出${his}。`);
 			if (canTaste(slave)) {
-				t.push(`taste buds,`);
+				t.push(`味蕾，`);
 			} else {
 				t.push(`tongue,`);
 			}

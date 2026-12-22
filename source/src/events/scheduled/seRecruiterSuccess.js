@@ -15,13 +15,13 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 	execute(node) {
 		let r = [];
 
-		App.UI.StoryCaption.encyclopedia = "Enslaving People";
+		App.UI.StoryCaption.encyclopedia = "奴役他人";
 		V.recruiterProgress = 0;
 		let slave;
 		if (V.recruiterTarget === "young migrants") {
 			slave = GenerateNewSlave(null, {maxAge: 22, disableDisability: 1});
 			generateSalonModifications(slave);
-			slave.origin = "$他为了获得更好的生存机会而接受了奴役，胜过 $he had as a migrant.";
+			slave.origin = "他为了获得更好的生存机会而接受了奴役，胜过 $He 作为移民时所拥有的。";
 			slave.devotion = random(-15, 5);
 			slave.trust = random(-10, 10);
 			setHealth(slave, jsRandom(-80, 20));
@@ -34,7 +34,7 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 			slave.piercing.ear.weight = pierceMe();
 		} else if (V.recruiterTarget === "recent divorcees") {
 			slave = GenerateNewSlave(null, {minAge: 30, maxAge: 45, disableDisability: 1});
-			slave.origin = "$他为了获得更好的生活质量而接受了奴役，胜过 $他作为刚离婚者时所拥有的。";
+			slave.origin = "$He，胜过 $he。";
 			slave.devotion = random(-15, 5);
 			slave.trust = random(-10, 10);
 			setHealth(slave, jsRandom(-40, 20));
@@ -51,7 +51,7 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 		} else if (V.recruiterTarget === "reassignment candidates") {
 			slave = GenerateNewSlave("XY", {disableDisability: 1});
 			generateSalonModifications(slave);
-			slave.origin = "$He submitted to enslavement as $他获得变性手术的唯一途径 $him into a woman.";
+			slave.origin = "他服从奴役，因为这是他获得变性手术的唯一途径，以将自己变成一名女性。";
 			slave.devotion = random(-15, 5);
 			slave.trust = random(-10, 10);
 			setHealth(slave, jsRandom(-40, 20));
@@ -66,7 +66,7 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 		} else if (V.recruiterTarget === "dissolute sissies") {
 			slave = GenerateNewSlave("XY", {disableDisability: 1});
 			generateSalonModifications(slave);
-			slave.origin = "$他出于加入一个性自由社会的错误渴望而自愿为奴。";
+			slave.origin = "$He。";
 			slave.devotion = random(-15, 5);
 			slave.trust = random(-10, 10);
 			setHealth(slave, jsRandom(-40, 20));
@@ -91,7 +91,7 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 		} else if (V.recruiterTarget === "expectant mothers") {
 			slave = GenerateNewSlave("XX", {minAge: Math.max(V.fertilityAge, V.minimumSlaveAge), ageOverridesPedoMode: 1, disableDisability: 1});
 			generateSalonModifications(slave);
-			slave.origin = "$他为了获得现代产前护理而自愿为奴。";
+			slave.origin = "$He。";
 			slave.devotion = random(-15, 5);
 			slave.trust = random(-10, 10);
 			setHealth(slave, jsRandom(-80, 20));
@@ -111,7 +111,7 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 		} else {
 			slave = GenerateNewSlave(null, {minAge: 11, maxAge: 22, disableDisability: 1});
 			generateSalonModifications(slave);
-			slave.origin = "$他为了逃离旧世界妓女的艰苦生活而自愿为奴。";
+			slave.origin = "$He。";
 			slave.career = "a prostitute";
 			slave.devotion = random(-15, 5);
 			slave.trust = random(-10, 10);
@@ -177,17 +177,17 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 		} = getPronouns(S.Recruiter).appendSuffix("2");
 
 		if (V.recruiterTarget === "young migrants") {
-			r.push(`Your recruiter ${S.Recruiter.slaveName} has succeeded; ${he2}'s 说服了一位来自旧世界的饥饿年轻移民，认为 ${he}'ll 作为你的奴隶之一会有更大的生存机会。`);
+			r.push(`你的招募者 ${S.Recruiter.slaveName} 已经成功；${he2} 说服了一位来自旧世界的饥饿年轻移民，认为 ${he} 作为你的奴隶之一会有更大的生存机会。`);
 		} else if (V.recruiterTarget === "recent divorcees") {
-			r.push(`Your recruiter ${S.Recruiter.slaveName} has succeeded; ${he2}'s 说服了一位来自旧世界、最近刚离婚的人，认为 ${he}'ll 作为你的奴隶之一会有更好的生活质量。`);
+			r.push(`你的招募者 ${S.Recruiter.slaveName} 已经成功；${he2} 说服了一位来自旧世界、最近刚离婚的人，认为 ${he} 作为你的奴隶之一会有更好的生活质量。`);
 		} else if (V.recruiterTarget === "reassignment candidates") {
-			r.push(`Your recruiter ${S.Recruiter.slaveName} has succeeded; ${he2}'s 说服了一位迫切渴望现代性别重置手术的旧世界人，认为你'如果${he}同意在${he}之后成为性奴隶，就会提供它's recreated as a female.`);
+			r.push(`你的招募者 ${S.Recruiter.slaveName} 已经成功；${he2} 说服了一位迫切渴望现代性别重置手术的旧世界人，认为你如果 ${he} 同意在 ${he} 之后成为性奴隶，就会提供它作为女性的重塑。`);
 		} else if (V.recruiterTarget === "dissolute sissies") {
-			r.push(`Your recruiter ${S.Recruiter.slaveName} has succeeded; ${he2}'让一个旧世界的伪娘相信${he}'d 在一个性观念如此彻底自由放纵、以至于任何接受鸡巴的人都被视为女性且体面的社会里当奴隶会更好。`);
+			r.push(`你的招募者 ${S.Recruiter.slaveName} 已经成功；${he2} 让一个旧世界的伪娘相信 ${he} 在一个性观念如此彻底自由放纵、以至于任何接受鸡巴的人都被视为女性且体面的社会里当奴隶会更好。`);
 		} else if (V.recruiterTarget === "expectant mothers") {
-			r.push(`Your recruiter ${S.Recruiter.slaveName} has succeeded; ${he2}'让一位不健康的孕妇相信你'll provide ${him} with modern medicine in return for ${his} enslavement.`);
+			r.push(`你的招募者 ${S.Recruiter.slaveName} 已经成功；${he2}'让一位不健康的孕妇相信你'll提供 ${him} 现代医学，以换取 ${his} 的奴役。`);
 		} else {
-			r.push(`Your recruiter ${S.Recruiter.slaveName} has succeeded; ${he2}'说服了一位绝望的旧世界妓女，认为 ${he}'d 在……中当奴隶会更好 ${V.arcologies[0].name} 而不是在传统城市粗陋的街道上做自由妓女。`);
+			r.push(`你的招募者 ${S.Recruiter.slaveName} 已经成功；${he2}'说服了一位绝望的旧世界妓女，认为 ${he} 在……中当奴隶会更好 ${V.arcologies[0].name} 而不是在传统城市粗陋的街道上做自由妓女。`);
 		}
 		App.Events.addParagraph(node, r);
 
@@ -195,8 +195,8 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 
 		const choices = [];
 		if (V.cash >= contractCost) {
-			choices.push(new App.Events.Result(`Enslave ${him}`, enslave, `This will cost ${cashFormat(contractCost)}`));
-			choices.push(new App.Events.Result(`Sell ${him} immediately`, sell, `This will bring in ${cashFormat(cost)}`));
+			choices.push(new App.Events.Result(`奴役 ${him}`, enslave, `这将花费 ${cashFormat(contractCost)}`));
+			choices.push(new App.Events.Result(`立即卖掉${him}`, sell, `这将带来 ${cashFormat(cost)}`));
 		} else {
 			choices.push(new App.Events.Result(null, null, `你缺少奴役所需的资金 ${him}.`));
 			V.recruiterProgress = 7;
@@ -210,7 +210,7 @@ App.Events.SERecruiterSuccess = class SERecruiterSuccess extends App.Events.Base
 
 		function sell() {
 			cashX(cost, "slaveTransfer", S.Recruiter);
-			return `${slave.slaveName} 毫无怨言地接受再次被转卖。 ${He}'s merely exchanged one unknown owner for another. For all ${he} knows ${his} 新买家不会像你那样虐待人。 ${He} would be less complacent if ${he} knew who ${his} buyers are; ${he}'一小时内就会被关进拱廊里。`;
+			return `${slave.slaveName} 毫无怨言地接受再次被转卖。 ${He}'s merely exchanged one unknown owner for another. For all ${he} knows ${his} 新买家不会像你那样虐待人。 ${He} would be less complacent if ${he} 知道谁 ${his} buyers are; ${he}'一小时内就会被关进拱廊里。`;
 		}
 
 		/** @returns {FC.PiercingType} */
