@@ -19,6 +19,13 @@ App.Neighbor.FS_CN = {
 	FSIntellectualDependency: "智力依赖主义", FSSlaveProfessionalism: "奴隶职业化主义",
 	FSPetiteAdmiration: "娇小崇拜", FSStatuesqueGlorification: "高大崇拜"
 };
+App.Neighbor.arcName = function (name) {
+	if (typeof name === "string") {
+		const m = /^Arcology X-(\d+)$/.exec(name);
+		if (m) { return "生态穹顶 X-" + m[1]; }
+	}
+	return name;
+};
 App.Neighbor.fsName = function (fs) {
 	return (App.Neighbor.FS_CN && App.Neighbor.FS_CN[fs]) || FutureSocieties.displayName(fs);
 };
@@ -149,7 +156,7 @@ App.Neighbor.Display = class {
 
 		/** @param {function(): void} selectLambda */
 		function nameFrag(selectLambda) {
-			return App.UI.DOM.makeElement("div", App.UI.DOM.link(arcology.name, selectLambda), "name");
+			return App.UI.DOM.makeElement("div", App.UI.DOM.link(App.Neighbor.arcName(arcology.name), selectLambda), "name");
 		}
 
 		function govGSPFrag() {

@@ -39207,7 +39207,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = '0ca22f4' ;
+App.Version.commitHash = 'dbac86f' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -489543,8 +489543,8 @@ App.Neighbor.PassiveFSInfluence = class {
 			} else if (fs === "FSSupremacist") {
 				t.push(`（为了${arcology.FSSupremacistRace}人）`);
 			}
-			t.push(`在${arcology.name}受到`);
-			const sharedNames = shared.map((i) => V.arcologies[i].name);
+			t.push(`在${App.Neighbor.arcName(arcology.name)}受到`);
+			const sharedNames = shared.map((i) => App.Neighbor.arcName(V.arcologies[i].name));
 			t.push(`${toSentence(sharedNames)}更先进社会的影响。`);
 		}
 
@@ -489558,10 +489558,10 @@ App.Neighbor.PassiveFSInfluence = class {
 			} else if (fs === "FSSupremacist") {
 				actualDisplayName = `${arcology.FSSupremacistRace}优越性`;
 			}
-			t.push(`的发展因与${actualDisplayName}在${arcology.name}的接触而减缓`);
+			t.push(`的发展因与${actualDisplayName}在${App.Neighbor.arcName(arcology.name)}的接触而减缓`);
 			let conflictOutput = [];
 			for (const [conflictFS, arcs] of conflicting) {
-				const conflictNames = arcs.map((i) => V.arcologies[i].name);
+				const conflictNames = arcs.map((i) => App.Neighbor.arcName(V.arcologies[i].name));
 				conflictOutput.push(`${toSentence(conflictNames)}更先进的${App.Neighbor.fsName ? App.Neighbor.fsName(conflictFS) : FutureSocieties.displayAdj(conflictFS)}社会`);
 			}
 			t.push(toSentence(conflictOutput) + '。');
@@ -489584,7 +489584,7 @@ App.UI.neighborDescription = function(i) {
 	const el = new DocumentFragment();
 	const averageProsperity = _.mean(V.arcologies.map((a) => a.prosperity));
 	let r = [];
-	r.push(App.UI.DOM.makeElement("span", V.arcologies[i].name, "bold"));
+	r.push(App.UI.DOM.makeElement("span", App.Neighbor.arcName(V.arcologies[i].name), "bold"));
 	if (V.arcologies[i].direction !== 0) {
 		r.push(`位于你的生态建筑${App.Neighbor.directionCN(V.arcologies[i].direction)}方向。它由以下者统治`);
 		switch (V.arcologies[i].government) {
@@ -489867,6 +489867,13 @@ App.Neighbor.FS_CN = {
 	FSIntellectualDependency: "智力依赖主义", FSSlaveProfessionalism: "奴隶职业化主义",
 	FSPetiteAdmiration: "娇小崇拜", FSStatuesqueGlorification: "高大崇拜"
 };
+App.Neighbor.arcName = function (name) {
+	if (typeof name === "string") {
+		const m = /^Arcology X-(\d+)$/.exec(name);
+		if (m) { return "生态穹顶 X-" + m[1]; }
+	}
+	return name;
+};
 App.Neighbor.fsName = function (fs) {
 	return (App.Neighbor.FS_CN && App.Neighbor.FS_CN[fs]) || FutureSocieties.displayName(fs);
 };
@@ -489997,7 +490004,7 @@ App.Neighbor.Display = class {
 
 		/** @param {function(): void} selectLambda */
 		function nameFrag(selectLambda) {
-			return App.UI.DOM.makeElement("div", App.UI.DOM.link(arcology.name, selectLambda), "name");
+			return App.UI.DOM.makeElement("div", App.UI.DOM.link(App.Neighbor.arcName(arcology.name), selectLambda), "name");
 		}
 
 		function govGSPFrag() {
@@ -490159,7 +490166,7 @@ App.Neighbor.Interact = function() {
 	} else {
 		App.Events.addNode(node, [
 			`你已将目标锁定为`,
-			App.UI.DOM.makeElement("span", nei.name, "bold"),
+			App.UI.DOM.makeElement("span", App.Neighbor.arcName(nei.name), "bold"),
 			`，对其发动`,
 			affect("embargo"),
 			`经济战。`
@@ -490173,7 +490180,7 @@ App.Neighbor.Interact = function() {
 	} else {
 		App.Events.addNode(node, [
 			`你已将目标锁定为`,
-			App.UI.DOM.makeElement("span", nei.name, "bold"),
+			App.UI.DOM.makeElement("span", App.Neighbor.arcName(nei.name), "bold"),
 			`，对其施加文化影响。`,
 			App.UI.DOM.link("停止",
 				() => {
@@ -490191,7 +490198,7 @@ App.Neighbor.Interact = function() {
 		} else {
 			App.Events.addNode(node, [
 				`你已将目标锁定为`,
-				App.UI.DOM.makeElement("span", nei.name, "bold"),
+				App.UI.DOM.makeElement("span", App.Neighbor.arcName(nei.name), "bold"),
 				`，发动`,
 				affect("CyberEconomic"),
 				`网络经济战。`
@@ -490205,7 +490212,7 @@ App.Neighbor.Interact = function() {
 		} else {
 			App.Events.addNode(node, [
 				`你已将目标锁定为`,
-				App.UI.DOM.makeElement("span", nei.name, "bold"),
+				App.UI.DOM.makeElement("span", App.Neighbor.arcName(nei.name), "bold"),
 				`，发动`,
 				affect("CyberReputation"),
 				`人格诋毁。`
@@ -490478,16 +490485,16 @@ App.Neighbor.Interact = function() {
 			const container = document.createElement("div");
 			const arcology = V.arcologies[arcID];
 			let r = [];
-			r.push(`如果 ${arcology.name} 已发展到足以开始出口有价值的商品，或许值得收购一些。`);
+			r.push(`如果 ${App.Neighbor.arcName(arcology.name)} 已发展到足以开始出口有价值的商品，或许值得收购一些。`);
 			const opinionDiscount = App.Neighbor.opinion(arcology, V.arcologies[0]) * 10;
 			const basePrice = Math.trunc((7500 - opinionDiscount) * V.upgradeMultiplierTrade);
 			const controlled = (arcology.government === "your trustees") || (arcology.government === "your agent");
 			if (controlled) {
-				r.push(`由于它处于你的控制之下，你可以要求将货物转移到${V.arcologies[0].name}。`);
+				r.push(`由于它处于你的控制之下，你可以要求将货物转移到${App.Neighbor.arcName(V.arcologies[0].name)}。`);
 			} else if (V.PC.skill.hacking >= 50) {
-				r.push(`以你的能力，可以将一批外运货物改道送往${V.arcologies[0].name}，由你来取。`);
+				r.push(`以你的能力，可以将一批外运货物改道送往${App.Neighbor.arcName(V.arcologies[0].name)}，由你来取。`);
 			} else if (arcology.direction === V.arcologies[0].embargoTarget) {
-				r.push(`然而，由于你正在实施禁运，无法与${arcology.name}进行贸易。`);
+				r.push(`然而，由于你正在实施禁运，无法与${App.Neighbor.arcName(arcology.name)}进行贸易。`);
 			}
 			App.UI.DOM.appendNewElement("p", container, r.join(' '));
 

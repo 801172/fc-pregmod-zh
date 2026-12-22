@@ -89,3 +89,10 @@ const utilsDom = fs.readFileSync(path.resolve(srcRoot, "js", "utilsDOM.js"), "ut
 const feLine = utilsDom.split("\n").find(l => l.includes("请提供一段文本复制"));
 console.log((feLine && feLine.includes("\\`\\`\\`") ? "✓" : "✗") + " formatException 反引号转义完好（错误页可正常显示真实堆栈）");
 if (!feLine || !feLine.includes("\\`\\`\\`")) process.exitCode = 1;
+
+
+/* 外交页旧存档邻居名：Arcology X-n 显示时换成 生态穹顶 X-n */
+const ndSrc = fs.readFileSync(path.resolve(srcRoot, "neighbor", "neighborDisplay.js"), "utf8");
+const okArc = ndSrc.includes("App.Neighbor.arcName") && ndSrc.includes("生态穹顶 X-") && ndSrc.includes("Arcology X-");
+console.log((okArc ? "✓" : "✗") + " 邻居名 Arcogy X-n 显示转中文（生态穹顶 X-n）");
+if (!okArc) process.exitCode = 1;

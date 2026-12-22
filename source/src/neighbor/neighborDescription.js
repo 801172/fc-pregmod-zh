@@ -2,7 +2,7 @@ App.UI.neighborDescription = function(i) {
 	const el = new DocumentFragment();
 	const averageProsperity = _.mean(V.arcologies.map((a) => a.prosperity));
 	let r = [];
-	r.push(App.UI.DOM.makeElement("span", V.arcologies[i].name, "bold"));
+	r.push(App.UI.DOM.makeElement("span", App.Neighbor.arcName(V.arcologies[i].name), "bold"));
 	if (V.arcologies[i].direction !== 0) {
 		r.push(`位于你的生态建筑${App.Neighbor.directionCN(V.arcologies[i].direction)}方向。它由以下者统治`);
 		switch (V.arcologies[i].government) {

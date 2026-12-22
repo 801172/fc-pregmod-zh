@@ -62,7 +62,7 @@ App.Neighbor.Interact = function() {
 	} else {
 		App.Events.addNode(node, [
 			`你已将目标锁定为`,
-			App.UI.DOM.makeElement("span", nei.name, "bold"),
+			App.UI.DOM.makeElement("span", App.Neighbor.arcName(nei.name), "bold"),
 			`，对其发动`,
 			affect("embargo"),
 			`经济战。`
@@ -76,7 +76,7 @@ App.Neighbor.Interact = function() {
 	} else {
 		App.Events.addNode(node, [
 			`你已将目标锁定为`,
-			App.UI.DOM.makeElement("span", nei.name, "bold"),
+			App.UI.DOM.makeElement("span", App.Neighbor.arcName(nei.name), "bold"),
 			`，对其施加文化影响。`,
 			App.UI.DOM.link("停止",
 				() => {
@@ -94,7 +94,7 @@ App.Neighbor.Interact = function() {
 		} else {
 			App.Events.addNode(node, [
 				`你已将目标锁定为`,
-				App.UI.DOM.makeElement("span", nei.name, "bold"),
+				App.UI.DOM.makeElement("span", App.Neighbor.arcName(nei.name), "bold"),
 				`，发动`,
 				affect("CyberEconomic"),
 				`网络经济战。`
@@ -108,7 +108,7 @@ App.Neighbor.Interact = function() {
 		} else {
 			App.Events.addNode(node, [
 				`你已将目标锁定为`,
-				App.UI.DOM.makeElement("span", nei.name, "bold"),
+				App.UI.DOM.makeElement("span", App.Neighbor.arcName(nei.name), "bold"),
 				`，发动`,
 				affect("CyberReputation"),
 				`人格诋毁。`
@@ -381,16 +381,16 @@ App.Neighbor.Interact = function() {
 			const container = document.createElement("div");
 			const arcology = V.arcologies[arcID];
 			let r = [];
-			r.push(`如果 ${arcology.name} 已发展到足以开始出口有价值的商品，或许值得收购一些。`);
+			r.push(`如果 ${App.Neighbor.arcName(arcology.name)} 已发展到足以开始出口有价值的商品，或许值得收购一些。`);
 			const opinionDiscount = App.Neighbor.opinion(arcology, V.arcologies[0]) * 10;
 			const basePrice = Math.trunc((7500 - opinionDiscount) * V.upgradeMultiplierTrade);
 			const controlled = (arcology.government === "your trustees") || (arcology.government === "your agent");
 			if (controlled) {
-				r.push(`由于它处于你的控制之下，你可以要求将货物转移到${V.arcologies[0].name}。`);
+				r.push(`由于它处于你的控制之下，你可以要求将货物转移到${App.Neighbor.arcName(V.arcologies[0].name)}。`);
 			} else if (V.PC.skill.hacking >= 50) {
-				r.push(`以你的能力，可以将一批外运货物改道送往${V.arcologies[0].name}，由你来取。`);
+				r.push(`以你的能力，可以将一批外运货物改道送往${App.Neighbor.arcName(V.arcologies[0].name)}，由你来取。`);
 			} else if (arcology.direction === V.arcologies[0].embargoTarget) {
-				r.push(`然而，由于你正在实施禁运，无法与${arcology.name}进行贸易。`);
+				r.push(`然而，由于你正在实施禁运，无法与${App.Neighbor.arcName(arcology.name)}进行贸易。`);
 			}
 			App.UI.DOM.appendNewElement("p", container, r.join(' '));
 
