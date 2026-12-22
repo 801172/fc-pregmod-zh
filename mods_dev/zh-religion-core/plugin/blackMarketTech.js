@@ -11,6 +11,8 @@ App.Religion = App.Religion || {};
 
 App.Religion.BLACK = {
 	tech: 780000,
+	familyTech: { heaven: 520000, fallen: 520000, hell: 520000 },
+	familyMult: 1.5,
 	magic: 360000,
 	questWeeks: 40,
 	discount: 0.5,
@@ -25,6 +27,9 @@ App.Religion.blackState = function () {
 	if (!r.blackMarket || typeof r.blackMarket !== "object") {
 		r.blackMarket = { tech: false, magic: false, questDone: false, since: week, patients: [] };
 	}
+	if (!r.blackMarket.familyTech || typeof r.blackMarket.familyTech !== "object") {
+		r.blackMarket.familyTech = { heaven: false, fallen: false, hell: false };
+	}
 	if (!Array.isArray(r.blackMarket.patients)) { r.blackMarket.patients = []; }
 	if (typeof r.blackMarket.since !== "number") { r.blackMarket.since = week; }
 	return r.blackMarket;
@@ -34,6 +39,37 @@ App.Religion.blackPrice = function (kind) {
 	const st = App.Religion.blackState();
 	const base = (kind === "magic") ? App.Religion.BLACK.magic : App.Religion.BLACK.tech;
 	return Math.round(base * (st.questDone ? App.Religion.BLACK.discount : 1));
+};
+
+/** 三族科技价格（同一套打折逻辑） */
+App.Religion.familyTechPrice = function (realm) {
+	const st = App.Religion.blackState();
+	const base = (App.Religion.BLACK.familyTech && App.Religion.BLACK.familyTech[realm]) || 520000;
+	return Math.round(base * (st.questDone ? App.Religion.BLACK.discount : 1));
+};
+
+App.Religion.FAMILY_CN = { heaven: "真天使", fallen: "堕落", hell: "恶魔" };
+
+/** 买某一族的黑市科技：买下后，该族在我们名下建成的建筑都升到 2 级 */
+App.Religion.buyFamilyTech = function (realm) {
+	const st = App.Religion.blackState();
+	if (!App.Religion.BLACK.familyTech || App.Religion.BLACK.familyTech[realm] === undefined) {
+		return { ok: false, msg: "没有这门科技。" };
+	}
+	if (st.familyTech[realm]) { return { ok: false, msg: "这门科技已经买过了。" }; }
+	const cost = App.Religion.familyTechPrice(realm);
+	if ((typeof V !== "undefined" ? (V.cash || 0) : 0) < cost) { return { ok: false, msg: "钱不够（要 " + cost + "）。" }; }
+	if (typeof V !== "undefined") { V.cash -= cost; }
+	st.familyTech[realm] = true;
+	const cn = App.Religion.FAMILY_CN[realm] || realm;
+	return { ok: true, msg: "【" + cn + "科技】到手。我们名下该族的建筑都升到 2 级：" + (App.Religion.BLACK.familyMult || 1.5) + " 倍周收益。", cost: cost };
+};
+
+/** 某座工程当前是几级（1 级普通，2 级吃了对应族科技） */
+App.Religion.workLevel = function (work) {
+	if (!work || !work.realm) { return 1; }
+	const st = App.Religion.blackState();
+	return (st.familyTech && st.familyTech[work.realm]) ? 2 : 1;
 };
 
 /** 40 周任务：挂满 40 周才有 */
@@ -206,6 +242,26 @@ App.Religion.blackMarketPage = function () {
 		}));
 		frag.append(p2);
 	}
+	/* —— 三族科技：可以升级我们建成的建筑 —— */
+	D.appendNewElement("h3", frag, "三族科技");
+	const ft = st.familyTech || { heaven: false, fallen: false, hell: false };
+	for (const realm of ["heaven", "fallen", "hell"]) {
+		const cn = App.Religion.FAMILY_CN[realm] || realm;
+		const row = document.createElement("div");
+		D.appendNewElement("div", row, "【" + cn + "科技】" + (ft[realm] ? '已买　—— 该族建筑已升到 2 级' : '未买　价格 ' + App.Religion.familyTechPrice(realm)));
+		D.appendNewElement("div", row, "买下后，我们名下该族的所有建筑（圣所工程里的教堂/兵营/工坊/妓院/俱乐部/决斗坑等）周收益提升到 " + (App.Religion.BLACK.familyMult || 1.5) + " 倍。", "note");
+		if (!ft[realm]) {
+			const btn = document.createElement("p");
+			btn.append(App.UI.DOM.link("买" + cn + "科技（" + App.Religion.familyTechPrice(realm) + "）", () => {
+				const res = App.Religion.buyFamilyTech(realm);
+				App.UI.reload();
+				return res.msg;
+			}));
+			row.append(btn);
+		}
+		frag.append(row);
+	}
+
 	if (App.Religion.blackQuestReady()) {
 		const p3 = document.createElement("p");
 		p3.append(App.UI.DOM.link("去做那活（做完打折）", () => {

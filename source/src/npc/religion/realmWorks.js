@@ -219,36 +219,41 @@ App.Religion.applyWorksWeekly = function (slaves) {
 	const out = { cash: 0, food: 0, piety: 0, blood: 0, kink: 0, prosperity: 0, lines: [] };
 	for (const w of App.Religion.WORKS) {
 		if (!b[w.id]) { continue; }
-		if (w.weeklyCash) { out.cash += w.weeklyCash; }
-		if (w.weeklyFood) { out.food += w.weeklyFood; }
-		if (w.weeklyPiety) { out.piety += w.weeklyPiety; }
-		if (w.weeklyBlood) { out.blood += w.weeklyBlood; }
-		if (w.weeklyKink) { out.kink += w.weeklyKink; }
+		/* 三族科技（黑市）：该族建筑升到 2 级，周收益 ×familyMult */
+		const wl = (typeof App.Religion.workLevel === "function") ? App.Religion.workLevel(w) : 1;
+		const wm = wl >= 2 ? (App.Religion.BLACK.familyMult || 1.5) : 1;
+		if (w.weeklyCash) { out.cash += Math.round(w.weeklyCash * wm); }
+		if (w.weeklyFood) { out.food += Math.round(w.weeklyFood * wm); }
+		if (w.weeklyPiety) { out.piety += Math.round(w.weeklyPiety * wm); }
+		if (w.weeklyBlood) { out.blood += Math.round(w.weeklyBlood * wm); }
+		if (w.weeklyKink) { out.kink += Math.round(w.weeklyKink * wm); }
 		if (w.perSlave) {
 			const cc = App.Religion.clubContribution(w.id);
 			if (cc.count > 0) {
-				out.cityRep = (out.cityRep || 0) + cc.rep;
-				out.piety = (out.piety || 0) + cc.piety;
-				out.kink = (out.kink || 0) + cc.kink;
-				if (typeof repX === "function") { repX(cc.rep, "other"); }
-				else if (typeof V !== "undefined") { V.rep = (V.rep || 0) + cc.rep; }
-				if (Math.abs(cc.fallen) >= 1) { App.Religion.addRealmRep("fallen", Math.round(cc.fallen)); }
-				if (Math.abs(cc.heaven) >= 1) { App.Religion.addRealmRep("heaven", Math.round(cc.heaven)); }
-				out.lines.push(w.name + "：上台 " + cc.count + " 人，城市荣誉 +" + cc.rep
-					+ (cc.piety ? "，敬虔 +" + cc.piety : "")
-					+ (cc.kink ? "，变态度 +" + cc.kink : "")
-					+ (Math.abs(cc.fallen) >= 1 ? "，堕落好感 " + (cc.fallen > 0 ? "+" : "") + Math.round(cc.fallen) : "")
-					+ (Math.abs(cc.heaven) >= 1 ? "，天国好感 " + (cc.heaven > 0 ? "+" : "") + Math.round(cc.heaven) : ""));
+				const ccRep = Math.round(cc.rep * wm), ccPiety = Math.round(cc.piety * wm), ccKink = Math.round(cc.kink * wm);
+				out.cityRep = (out.cityRep || 0) + ccRep;
+				out.piety = (out.piety || 0) + ccPiety;
+				out.kink = (out.kink || 0) + ccKink;
+				if (typeof repX === "function") { repX(ccRep, "other"); }
+				else if (typeof V !== "undefined") { V.rep = (V.rep || 0) + ccRep; }
+				if (Math.abs(cc.fallen) >= 1) { App.Religion.addRealmRep("fallen", Math.round(cc.fallen * wm)); }
+				if (Math.abs(cc.heaven) >= 1) { App.Religion.addRealmRep("heaven", Math.round(cc.heaven * wm)); }
+				out.lines.push(w.name + (wl >= 2 ? '（2级）' : '') + "：上台 " + cc.count + " 人，城市荣誉 +" + ccRep
+					+ (ccPiety ? "，敬虔 +" + ccPiety : "")
+					+ (ccKink ? "，变态度 +" + ccKink : "")
+					+ (Math.abs(cc.fallen) >= 1 ? "，堕落好感 " + (cc.fallen > 0 ? "+" : "") + Math.round(cc.fallen * wm) : "")
+					+ (Math.abs(cc.heaven) >= 1 ? "，天国好感 " + (cc.heaven > 0 ? "+" : "") + Math.round(cc.heaven * wm) : ""));
 			} else {
-				out.lines.push(w.name + "：台上没人，这一周什么也没有。");
+				out.lines.push(w.name + "（" + wl + "级）：台上没人，这一周什么也没有。");
 			}
 		}
 		if (w.weeklyCityRep) {
+			const repGain = Math.round(w.weeklyCityRep * wm);
 			const before = (typeof V !== "undefined" && typeof V.rep === "number") ? V.rep : 0;
-			if (typeof repX === "function") { repX(w.weeklyCityRep, "other"); }
-			else if (typeof V !== "undefined") { V.rep = (V.rep || 0) + w.weeklyCityRep; }
-			out.cityRep = (out.cityRep || 0) + w.weeklyCityRep;
-			out.lines.push(w.name + "：城市荣誉 +" + w.weeklyCityRep + "（" + before + " → " + ((typeof V !== "undefined") ? V.rep : before) + "）");
+			if (typeof repX === "function") { repX(repGain, "other"); }
+			else if (typeof V !== "undefined") { V.rep = (V.rep || 0) + repGain; }
+			out.cityRep = (out.cityRep || 0) + repGain;
+			out.lines.push(w.name + "：城市荣誉 +" + repGain + "（" + before + " → " + ((typeof V !== "undefined") ? V.rep : before) + "）");
 		}
 		if (w.weeklyRep) {
 			out.rep = out.rep || {};
@@ -358,7 +363,12 @@ App.Religion.worksPage = function (refresh) {
 			if (w.troops) { eff.push("可训练" + App.Religion.TROOPS[w.troops].cn); }
 			if (eff.length) { App.UI.DOM.appendNewElement("div", row, eff.join("　"), "note"); }
 			if (owned) {
-				App.UI.DOM.appendNewElement("div", row, "（已建成）", "note");
+				const wlv = (typeof App.Religion.workLevel === "function") ? App.Religion.workLevel(w) : 1;
+				const famCn = (App.Religion.FAMILY_CN && App.Religion.FAMILY_CN[w.realm]) || w.realm;
+				const lvLine = wlv >= 2
+					? '（已建成 · 等级 2 · ' + famCn + '科技已生效）'
+					: '（已建成 · 等级 1 · 黑市买' + famCn + '科技可升到 2 级）';
+				App.UI.DOM.appendNewElement("div", row, lvLine, "note");
 			} else {
 				const btn = document.createElement("p");
 				btn.append(App.UI.DOM.link("开工", () => {
