@@ -127,7 +127,7 @@ App.UI.FSChangeDecoration = function(FS, items = []) {
 			}
 			break;
 		case 80:
-			el.append(`${V.arcologies[0].name}'s media is supporting this goal; ${V.arcologies[0].name}'s 的公共空间已装饰以支持它，并在其中安置奴隶以同样支持它。 `);
+			el.append(`${V.arcologies[0].name}的媒体正在支持这一目标；${V.arcologies[0].name}的公共空间已装饰以支持它，并在其中安置奴隶以同样支持它。 `);
 			if (V.arcologies[0][FS] >= 70) {
 				if (FS === "FSRestart") {
 					costs = 75000;
@@ -161,7 +161,7 @@ App.UI.FSChangeDecoration = function(FS, items = []) {
 			}
 			break;
 		case 100:
-			el.append(`${V.arcologies[0].name}'s media is supporting this goal; ${V.arcologies[0].name}'s public spaces are decorated to support it, and have slaves stationed in them to support it. The exterior of the arcology has been remodeled to support it as well; 生态建筑已完全定制以服务这一目标。 `);
+			el.append(`${V.arcologies[0].name}的媒体正在支持这一目标；${V.arcologies[0].name}的公共空间已装饰以支持它，并在其中安置奴隶以同样支持它。生态建筑的外观也已改造以支持它；生态建筑已完全定制以服务这一目标。 `);
 	}
 	return el;
 };

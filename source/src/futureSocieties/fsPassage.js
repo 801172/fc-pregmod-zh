@@ -148,9 +148,9 @@ App.UI.fsPassage = function() {
 	function unlocks() {
 		const el = new DocumentFragment();
 		const r = [];
-		r.push(`You have unlocked`);
-		r.push(App.UI.DOM.makeElement("span", `${num(V.FSCreditCount, true)}的${num(V.FSGotRepCredits, true)}`, "note"));
-		r.push(`possible societal customizations.`);
+		r.push(`你已解锁`);
+		r.push(App.UI.DOM.makeElement("span", `${V.FSCreditCount}／${V.FSGotRepCredits}`, "note"));
+		r.push(`项可能的社会自定义。`);
 		App.Events.addNode(el, r, "div");
 		return el;
 	}
@@ -160,7 +160,7 @@ App.UI.fsPassage = function() {
 		let r = [];
 		V.FSSpending = Number(V.FSSpending) || 0;
 		V.FSSpending = Math.clamp(Math.ceil(V.FSSpending / 1000) * 1000, 0, 10000);
-		r.push(`You are spending ¤`);
+		r.push(`你每周花费 ¤`);
 		r.push(App.UI.DOM.makeTextBox(
 			V.FSSpending,
 			(v) => { V.FSSpending = v; },
@@ -326,7 +326,7 @@ App.UI.fsPassage = function() {
 								}
 							}
 						}
-						refresh("Obedient slaves renamed.");
+						refresh("顺从的奴隶已改名。");
 					}
 				)
 			);
@@ -354,7 +354,7 @@ App.UI.fsPassage = function() {
 
 		return el;
 
-		function refresh(text = "Slaves renamed.") {
+		function refresh(text = "奴隶已改名。") {
 			jQuery("#mass").empty().append(text);
 		}
 	}
@@ -415,33 +415,33 @@ App.UI.fsPassage = function() {
 		const tip = document.createElement('div');
 		tip.classList.add("tip-details");
 		if (avg > 1.5) {
-			tip.appendChild(document.createTextNode(`收养${FutureSocieties.displayName(proposedFS)}很可能不会太难，即使要顶着邻居的社会压力。多亏你的所作所为，你的生态建筑已经准备好朝这个方向发展，你的奴隶们也对此十分认同。`));
+			tip.appendChild(document.createTextNode(`收养${(App.Neighbor && App.Neighbor.fsName ? App.Neighbor.fsName(proposedFS) : FutureSocieties.displayName(proposedFS))}很可能不会太难，即使要顶着邻居的社会压力。多亏你的所作所为，你的生态建筑已经准备好朝这个方向发展，你的奴隶们也对此十分认同。`));
 		} else if (avg > 0.5) {
-			tip.appendChild(document.createTextNode(`采纳${FutureSocieties.displayName(proposedFS)}应该相对无痛。多亏你的行动，你的生态建筑已经愿意朝这个方向发展，你的奴隶们也与其保持一致。`));
+			tip.appendChild(document.createTextNode(`采纳${(App.Neighbor && App.Neighbor.fsName ? App.Neighbor.fsName(proposedFS) : FutureSocieties.displayName(proposedFS))}应该相对无痛。多亏你的行动，你的生态建筑已经愿意朝这个方向发展，你的奴隶们也与其保持一致。`));
 		} else if (avg > -0.1) {
-			tip.appendChild(document.createTextNode(`接纳${FutureSocieties.displayName(proposedFS)}需要投入和努力。你的生态城并不反对朝这个方向发展，但根据你过去的所作所为，它也并不期待如此。为了提高成功率，可以考虑先让你的奴隶与${FutureSocieties.displayAdj(proposedFS)}的目标保持一致，哪怕这意味着要他们跪着爬行、舔舐地板，直到他们的意志彻底被碾碎，完全服从你的每一个命令。`));
+			tip.appendChild(document.createTextNode(`接纳${(App.Neighbor && App.Neighbor.fsName ? App.Neighbor.fsName(proposedFS) : FutureSocieties.displayName(proposedFS))}需要投入和努力。你的生态城并不反对朝这个方向发展，但根据你过去的所作所为，它也并不期待如此。为了提高成功率，可以考虑先让你的奴隶与${(App.Neighbor && App.Neighbor.fsName ? App.Neighbor.fsName(proposedFS) : FutureSocieties.displayAdj(proposedFS))}的目标保持一致，哪怕这意味着要他们跪着爬行、舔舐地板，直到他们的意志彻底被碾碎，完全服从你的每一个命令。`));
 		} else {
-			tip.appendChild(document.createTextNode(`在你的生态建筑处于当前状态时尝试收养${FutureSocieties.displayName(proposedFS)}很可能会失败。在批准之前，你应该认真考虑让你的奴隶与${FutureSocieties.displayAdj(proposedFS)}的目标保持一致。`));
+			tip.appendChild(document.createTextNode(`在你的生态建筑处于当前状态时尝试收养${(App.Neighbor && App.Neighbor.fsName ? App.Neighbor.fsName(proposedFS) : FutureSocieties.displayName(proposedFS))}很可能会失败。在批准之前，你应该认真考虑让你的奴隶与${(App.Neighbor && App.Neighbor.fsName ? App.Neighbor.fsName(proposedFS) : FutureSocieties.displayAdj(proposedFS))}的目标保持一致。`));
 		}
 		tip.append(grid);
 		if (someoneHasOpinion) {
-			tip.appendChild(document.createTextNode(`你的一些邻居可能会帮助或阻挠${FutureSocieties.displayName(proposedFS)}被接受。他们目前的想法如下：`));
+			tip.appendChild(document.createTextNode(`你的一些邻居可能会帮助或阻挠${(App.Neighbor && App.Neighbor.fsName ? App.Neighbor.fsName(proposedFS) : FutureSocieties.displayName(proposedFS))}被接受。他们目前的想法如下：`));
 			tip.append(grid2);
 		}
 
 		const span = document.createElement("span");
 		span.classList.add("fs-recommend");
 		if (avg > 1.5) {
-			span.textContent = "Primed";
+			span.textContent = "已蓄势";
 			span.classList.add("fs-recommend-great");
 		} else if (avg > 0.5) {
-			span.textContent = "Receptive";
+			span.textContent = "容易接受";
 			span.classList.add("fs-recommend-good");
 		} else if (avg > -0.1) {
-			span.textContent = "Neutral";
+			span.textContent = "中立";
 			span.classList.add("fs-recommend-neutral");
 		} else {
-			span.textContent = "Resistant";
+			span.textContent = "抗拒";
 			span.classList.add("fs-recommend-bad");
 		}
 		span.tabIndex = 0;
@@ -476,13 +476,13 @@ App.UI.fsPassage = function() {
 						}
 					)
 				);
-				r.push(`is a belief in`);
+				r.push(`是一种信念：相信`);
 				if (arc.FSSupremacistRace === 0) {
 					r.push(`某个被选中种族的优越性。`);
 				} else {
-					r.push(`${arc.FSSupremacistRace} superiority.`);
+					r.push(`${arc.FSSupremacistRace}的优越性。`);
 				}
-				r.push(`Select race:`);
+				r.push(`选择种族：`);
 				const options = [];
 				for (const race of App.Utils.getRaceArrayWithoutParamRace(arc.FSSubjugationistRace)) { // Subjugation race cannot be superior, so remove
 					options.push({key: race, name: capFirstChar(race)});
@@ -513,13 +513,13 @@ App.UI.fsPassage = function() {
 						}
 					)
 				);
-				r.push(`is a belief in`);
+				r.push(`是一种信念：相信`);
 				if (arc.FSSubjugationistRace === 0) {
 					r.push(`被选中种族的低劣。`);
 				} else {
 					r.push(`${arc.FSSubjugationistRace} 低人一等。`);
 				}
-				r.push(`Select race:`);
+				r.push(`选择种族：`);
 				const options = [];
 				for (const race of App.Utils.getRaceArrayWithoutParamRace(arc.FSSupremacistRace)) { // Superior race cannot be subj, so remove
 					options.push({key: race, name: capFirstChar(race)});
@@ -690,7 +690,7 @@ App.UI.fsPassage = function() {
 		if (!arcInfo.fsActive('FSGenderRadicalist')) {
 			if (arcInfo.fsActive('FSGenderFundamentalist')) {
 				r.push(pursuit());
-				r.push(`性别传统主义，包括社会对女性奴隶的偏好${(V.seePreg !== 0) ? ` and support for slave pregnancy` : ``}.`);
+				r.push(`性别传统主义，包括社会对女性奴隶的偏好${(V.seePreg !== 0) ? `，并支持奴隶怀孕` : ``}。`);
 				r.push(activeFS("FSGenderFundamentalist", ["boughtItem.clothing.bunny"]));
 			} else {
 				if (FSCredits > 0) {
@@ -703,7 +703,7 @@ App.UI.fsPassage = function() {
 							}
 						)
 					);
-					r.push(`社会更偏好女性化的奴隶${(V.seePreg !== 0) ? ` and support for slave pregnancy` : ``}.`);
+					r.push(`社会更偏好女性化的奴隶${(V.seePreg !== 0) ? `，并支持奴隶怀孕` : ``}。`);
 					r.push(evaluation("FSGenderFundamentalist"));
 				} else {
 					/* <span class="note"><span style="font-weight:Bold">Gender traditionalism:</span> a societal preference for feminine slaves
@@ -1112,15 +1112,15 @@ App.UI.fsPassage = function() {
 		r = [];
 		if (!arcInfo.fsActive('FSChattelReligionist')) {
 			if (arcInfo.fsActive('FSNull')) {
-				const freedomArray = [`You are permitting`];
+				const freedomArray = [`你正在允许`];
 				if (arc.FSNull <= 25) {
-					freedomArray.push(`basic`);
+					freedomArray.push(`基本的`);
 				} else if (arc.FSNull <= 50) {
-					freedomArray.push(`considerable`);
+					freedomArray.push(`可观的`);
 				} else if (arc.FSNull <= 75) {
-					freedomArray.push(`advanced`);
+					freedomArray.push(`高级的`);
 				} else {
-					freedomArray.push(`absolute`);
+					freedomArray.push(`绝对的`);
 				}
 				r.push(App.UI.DOM.makeElement("span", freedomArray.join(" "), "bold"));
 				r.push(`你的生态建筑中的文化自由。`);
@@ -1252,7 +1252,7 @@ App.UI.fsPassage = function() {
 
 		if (activeRevivalFS === RevivalSociety.ROMAN) {
 			r.push(pursuit());
-			r.push(`a vision of a new Rome.`);
+			r.push(`新罗马的愿景。`);
 			r.push(activeFS("FSRomanRevivalist", ["boughtItem.clothing.toga"]));
 		} else if (activeRevivalFS === null) {
 			if (FSCredits > 0) {
@@ -1265,7 +1265,7 @@ App.UI.fsPassage = function() {
 						}
 					)
 				);
-				r.push(`is a vision of a new Rome.`);
+				r.push(`是新罗马的愿景。`);
 				r.push(evaluation("FSRomanRevivalist"));
 			} else {
 				/* <span class="note"><span style="font-weight:Bold">Roman Revivalism:</span> a vision of a new Rome.</span>*/
@@ -1346,7 +1346,7 @@ App.UI.fsPassage = function() {
 		r = [];
 		if (activeRevivalFS === RevivalSociety.EDO) {
 			r.push(pursuit());
-			r.push(`a vision of Edo Japan.`);
+			r.push(`江户日本的愿景。`);
 			r.push(activeFS("FSEdoRevivalist", ["boughtItem.clothing.kimono"]));
 		} else if (activeRevivalFS === null){
 			if (FSCredits > 0) {
@@ -1359,7 +1359,7 @@ App.UI.fsPassage = function() {
 						}
 					)
 				);
-				r.push(`is a vision of Edo Japan.`);
+				r.push(`是江户日本的愿景。`);
 				r.push(evaluation("FSEdoRevivalist"));
 			} else {
 				/* <span class="note"><span style="font-weight:Bold">Edo Revivalism:</span> a vision of Edo Japan.</span>*/
@@ -1392,7 +1392,7 @@ App.UI.fsPassage = function() {
 		r = [];
 		if (activeRevivalFS === RevivalSociety.CHINESE) {
 			r.push(pursuit());
-			r.push(`a vision of ancient China.`);
+			r.push(`古代中国的愿景。`);
 			r.push(activeFS("FSChineseRevivalist", ["boughtItem.clothing.qipao"]));
 		} else if (activeRevivalFS === null){
 			if (FSCredits > 0) {
@@ -1476,7 +1476,7 @@ App.UI.fsPassage = function() {
 			if (V.policies.publicPA === 1) {
 				if (App.Data.Assistant.appearanceForFS.get(FS).includes(V.assistant.appearance)) {
 					const {hisA} = getPronouns(assistant.pronouns().main).appendSuffix('A');
-					r.push(`随着 ${hisA} ${V.assistant.appearance} appearance,`);
+					r.push(`随着${hisA}${V.assistant.appearance}的外观，`);
 					r.push(
 						App.UI.DOM.passageLink(V.assistant.name, "Personal assistant options")
 					);

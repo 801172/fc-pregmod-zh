@@ -560,15 +560,15 @@ globalThis.FutureSocieties = (function() {
 			switch (fs) {
 				case "FSSupremacist": return [
 					`${arc.name} 无条件相信 ${arc.FSSupremacistRace} 优势。`,
-					`${arc.name}强烈赞同${arc.FSSupremacistRace} superiority.`,
-					`${arc.name}对...表示同情${arc.FSSupremacistRace} superiority.`,
-					`${arc.name}对...持怀疑态度${arc.FSSupremacistRace} superiority.`
+					`${arc.name}强烈赞同${arc.FSSupremacistRace}的优越性。`,
+					`${arc.name}对${arc.FSSupremacistRace}的优越性表示同情。`,
+					`${arc.name}对${arc.FSSupremacistRace}的优越性持怀疑态度。`
 				];
 				case "FSSubjugationist": return [
 					`${arc.name}坚信${arc.FSSubjugationistRace}人种低劣。`,
 					`${arc.name}强烈认同${arc.FSSubjugationistRace}人种低劣。`,
-					`${arc.name} is sympathetic to the inferiority of ${arc.FSSubjugationistRace}人。`,
-					`${arc.name} is unconvinced of the inferiority of ${arc.FSSubjugationistRace} people.`
+					`${arc.name} 对${arc.FSSubjugationistRace}人低人一等的说法表示同情。`,
+					`${arc.name} 不相信${arc.FSSubjugationistRace}人低人一等。`
 				];
 				case "FSRepopulationFocus": return [
 					`${arc.name} 深信所有女性都应该怀孕。`,
