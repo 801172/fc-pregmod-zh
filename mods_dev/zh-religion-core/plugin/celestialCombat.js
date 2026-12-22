@@ -106,3 +106,33 @@ App.Religion.combatLine = function (slave) {
 	const mult = Math.round(row.mult * 100);
 	return row.cn + "（战斗力 " + mult + "%，加成上限 +20%）";
 };
+
+
+/* ===== 三族兵种克制：接进真实战事（入侵 / 攻打老巢）===== */
+App.Religion.FACTION_TYPE = { hell: "demonBorn", fallen: "angelFalse", heaven: "angelTrue" };
+App.Religion.ENEMY_TYPE = { demon: "demonBorn", succubus: "demonMade", fallen: "angelFalse", angel: "angelTrue" };
+
+/** 造一个只带种族字段的假对象，喂给 counterBonus（它只读 RaceProfile.typeOf） */
+App.Religion.typeFakeSlave = function (type) {
+	if (type === "angelTrue") { return { celestialType: "angel", angelTruth: 1 }; }
+	if (type === "angelFalse") { return { celestialType: "angel", angelTruth: 2 }; }
+	if (type === "demonBorn") { return { celestialType: "demon", demonOrigin: "born" }; }
+	if (type === "demonMade") { return { celestialType: "demon", demonOrigin: "made" }; }
+	return { celestialType: "human" };
+};
+
+/** 我方阵营 vs 敌方类型：返回 { edge: -0.15..+0.15, label, ours, theirs } */
+App.Religion.warCounter = function (ownFaction, enemyKey) {
+	const oursT = App.Religion.FACTION_TYPE[ownFaction] || "human";
+	const theirsT = App.Religion.ENEMY_TYPE[enemyKey] || "human";
+	const ours = App.Religion.typeFakeSlave(oursT);
+	const theirs = App.Religion.typeFakeSlave(theirsT);
+	const a = (typeof App.Religion.counterBonus === "function") ? (App.Religion.counterBonus(ours, theirs) || 0) : 0;
+	const b = (typeof App.Religion.counterBonus === "function") ? (App.Religion.counterBonus(theirs, ours) || 0) : 0;
+	let edge = a - b;
+	if (edge > 0.15) { edge = 0.15; }
+	if (edge < -0.15) { edge = -0.15; }
+	const pct = Math.round(edge * 100);
+	const label = edge > 0 ? ("克制 +" + pct + "%") : (edge < 0 ? ("被克制 " + pct + "%") : "互不克制");
+	return { edge: edge, label: label, ours: oursT, theirs: theirsT };
+};

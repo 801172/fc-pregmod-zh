@@ -207,6 +207,10 @@ App.Religion.tickAll = function (slaves) {
 		out.goods = App.Religion.applyGoodWeekly(slaves);
 		out.goodsDone = true;
 	}
+	if (typeof App.Religion.outpostTick === "function" && !out.outpostDone) {
+		out.outpost = App.Religion.outpostTick();
+		out.outpostDone = true;
+	}
 	if (typeof App.Religion.saintBuffs === "function" && !out.saintDone) {
 		out.saintBuffs = App.Religion.saintBuffs();
 		out.saintDone = true;

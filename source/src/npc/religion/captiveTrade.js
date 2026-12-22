@@ -142,15 +142,22 @@ App.Religion.buyMeatToy = function (entry) {
 App.Religion.raidLair = function (realm) {
 	const r = App.Religion.ensureV();
 	const origin = (realm === "hell") ? "demon" : "fallen";
-	const def = (typeof App.Religion.invasionDefense === "function") ? App.Religion.invasionDefense() : 60;
+	const defBase = (typeof App.Religion.invasionDefense === "function") ? App.Religion.invasionDefense() : 60;
 	const POWER = { demon: 220, fallen: 200 };
-	const ratio = def / POWER[origin];
-	const winPct = Math.max(15, Math.min(85, Math.round(50 + (ratio - 1) * 50)));
+	let wcRaid = null;
+	if (typeof App.Religion.warCounter === "function") {
+		const ownF = (typeof App.Religion.invasionOwnFaction === "function") ? App.Religion.invasionOwnFaction() : "none";
+		wcRaid = App.Religion.warCounter(ownF, (origin === "demon") ? "demon" : "fallen");
+	}
+	const edgeRaid = wcRaid ? wcRaid.edge : 0;
+	const ratio = (defBase * (1 + edgeRaid)) / POWER[origin];
+	const winPct = Math.max(15, Math.min(85, Math.round(50 + (ratio - 1) * 50 + edgeRaid * 40)));
 	let roll;
 	if (typeof random === "function") { roll = random(1, 100); }
 	else { roll = ((typeof V !== "undefined" && V.week ? V.week : 0) * 13) % 100 + 1; }
 	const won = roll <= winPct;
-	const out = { ok: true, won: won, realm: realm, roll: roll, winPct: winPct, freed: [], lost: 0, loot: 0 };
+	const out = { ok: true, won: won, realm: realm, roll: roll, winPct: winPct, freed: [], lost: 0, loot: 0,
+		counterEdge: edgeRaid, counterLabel: (wcRaid ? wcRaid.label : "") };
 
 	if (!won) {
 		out.lost = 2;
@@ -165,12 +172,35 @@ App.Religion.raidLair = function (realm) {
 	/* 打进去了：带人回来 */
 	const avail = App.Religion.captivesOf(origin);
 	const take = Math.min(2, avail.length);
+	const freedIds = [];
+	const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
 	for (let i = 0; i < take; i++) {
 		const c = avail[i];
 		const ROLL = ((c.id || 0) * 31 + ((typeof V !== "undefined" && V.week) ? V.week : 0)) % 100;
 		c.state = (ROLL < 60) ? "broken" : (ROLL < 90 ? "modified" : "intact");
 		out.freed.push(c);
+		freedIds.push(c.id);
 	}
+	/* 找回：把克隆体加回奴隶池，从俘虏名册/余肉市里划掉 */
+	out.recovered = 0;
+	for (const c of out.freed) {
+		if (!c.slave || typeof addSlave !== "function") { continue; }
+		const back = cloneFn(c.slave);
+		back.assignment = "rest";
+		back.troop = back.troop || null;
+		if (typeof App.Religion.applyCaptiveState === "function") { App.Religion.applyCaptiveState(back, c.state); }
+		else { back._relRecovered = true; }
+		addSlave(back);
+		out.recovered += 1;
+	}
+	if (Array.isArray(r.realmCaptives)) {
+		r.realmCaptives = r.realmCaptives.filter(x => freedIds.indexOf(x.id) === -1);
+	}
+	if (Array.isArray(r.meatOffers)) {
+		r.meatOffers = r.meatOffers.filter(x => freedIds.indexOf(x.id) === -1);
+	}
+	/* 打赢 → 解锁该族前哨站 */
+	if (typeof App.Religion.unlockOutpost === "function") { App.Religion.unlockOutpost(realm); }
 	const cash = (typeof V !== "undefined") ? Math.round((V.cash || 0) * 0.03) + 20000 : 20000;
 	if (typeof V !== "undefined") { V.cash = (V.cash || 0) + cash; }
 	out.loot = cash;
@@ -238,6 +268,117 @@ App.Religion.captivePanel = function () {
 			return res.msg;
 		}));
 		frag.append(p);
+		if (typeof App.Religion.warCounter === "function") {
+			const ownF = (typeof App.Religion.invasionOwnFaction === "function") ? App.Religion.invasionOwnFaction() : "none";
+			const wc = App.Religion.warCounter(ownF, (realm === "hell") ? "demon" : "fallen");
+			D.appendNewElement("div", frag, "克制（我方 " + ownF + "）：" + wc.label + "；打进去可找回被俘的人，并解锁该族前哨站", "note");
+		}
 	}
+	if (typeof App.Religion.outpostPanel === "function") { App.Religion.outpostPanel(frag, D); }
 	return frag;
+};
+
+
+/* ===== 前哨站：打赢后解锁，建成后定期送来该族奴隶 ===== */
+App.Religion.OUTPOSTS = {
+	hell: { realm: "hell", cn: "地狱前哨站", cost: 300000, weeks: 5, provide: "恶魔" },
+	fallen: { realm: "fallen", cn: "堕落前哨站", cost: 280000, weeks: 5, provide: "堕天使" },
+	heaven: { realm: "heaven", cn: "天门前哨站", cost: 320000, weeks: 6, provide: "真天使" }
+};
+
+App.Religion.outpostState = function () {
+	const r = App.Religion.ensureV();
+	if (!r.outposts || typeof r.outposts !== "object") {
+		r.outposts = { hell: { unlocked: false, built: false, next: 0 }, fallen: { unlocked: false, built: false, next: 0 }, heaven: { unlocked: false, built: false, next: 0 } };
+	}
+	for (const k of Object.keys(App.Religion.OUTPOSTS)) {
+		if (!r.outposts[k] || typeof r.outposts[k] !== "object") { r.outposts[k] = { unlocked: false, built: false, next: 0 }; }
+	}
+	return r.outposts;
+};
+
+App.Religion.outpostUnlocked = function (realm) {
+	if (!App.Religion.OUTPOSTS[realm]) { return false; }
+	const st = App.Religion.outpostState();
+	let ok = !!st[realm].unlocked;
+	if (!ok && typeof App.Religion.goodBonuses === "function") {
+		const b = App.Religion.goodBonuses();
+		if (b && b.outpostUnlocked && b.outpostUnlocked[realm]) { ok = true; }
+	}
+	return ok;
+};
+
+App.Religion.unlockOutpost = function (realm) {
+	if (!App.Religion.OUTPOSTS[realm]) { return false; }
+	const st = App.Religion.outpostState();
+	st[realm].unlocked = true;
+	return true;
+};
+
+App.Religion.buildOutpost = function (realm) {
+	const def = App.Religion.OUTPOSTS[realm];
+	if (!def) { return { ok: false, msg: "没有这座前哨站。" }; }
+	if (!App.Religion.outpostUnlocked(realm)) { return { ok: false, msg: "先打赢那边（打下老巢或打退入侵）才能建前哨站。" }; }
+	const st = App.Religion.outpostState();
+	if (st[realm].built) { return { ok: false, msg: "已经建好了。" }; }
+	if ((typeof V !== "undefined" ? (V.cash || 0) : 0) < def.cost) { return { ok: false, msg: "钱不够（要 " + def.cost + "）。" }; }
+	if (typeof V !== "undefined") { V.cash -= def.cost; }
+	st[realm].built = true;
+	st[realm].next = ((typeof V !== "undefined" && V.week) ? V.week : 0) + def.weeks;
+	if (typeof App.Religion.addProsperity === "function") { App.Religion.addProsperity(2); }
+	return { ok: true, msg: def.cn + "建好了。每 " + def.weeks + " 周送来一名" + def.provide + "。繁荣 +2。", cost: def.cost };
+};
+
+App.Religion.outpostTick = function () {
+	const out = { lines: [], produced: [] };
+	const st = App.Religion.outpostState();
+	const week = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	for (const realm of ["hell", "fallen", "heaven"]) {
+		const def = App.Religion.OUTPOSTS[realm];
+		const s = st[realm];
+		if (!def || !s || !s.built) { continue; }
+		if (week < (s.next || 0)) { continue; }
+		let slave = null;
+		if (typeof App.Religion.makeRealmSlave === "function") { slave = App.Religion.makeRealmSlave(realm); }
+		if (slave) {
+			slave.assignment = "rest";
+			if (typeof addSlave === "function") { addSlave(slave); }
+			else if (typeof App.Religion.enqueueSlave === "function") { App.Religion.enqueueSlave(slave); }
+			out.produced.push(slave.slaveName || realm);
+		}
+		s.next = week + def.weeks;
+		out.lines.push(def.cn + "送来了一名" + def.provide + (slave && slave.slaveName ? "：" + slave.slaveName : "") + "。");
+	}
+	return out;
+};
+
+/** 俘虏页上的前哨站区 */
+App.Religion.outpostPanel = function (frag, D) {
+	D.appendNewElement("h3", frag, "前哨站（打赢后解锁，建成后定期送来该族奴隶）");
+	const st = App.Religion.outpostState();
+	const week = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	for (const realm of ["hell", "fallen", "heaven"]) {
+		const def = App.Religion.OUTPOSTS[realm];
+		const s = st[realm];
+		const unlocked = App.Religion.outpostUnlocked(realm);
+		let line;
+		if (s.built) {
+			line = def.cn + "　已建成 · 每 " + def.weeks + " 周送一名" + def.provide + " · 下次第 " + s.next + " 周（还剩 " + Math.max(0, (s.next || 0) - week) + " 周）";
+		} else if (unlocked) {
+			line = def.cn + "　已解锁 · 建造费 " + ((typeof cashFormat === "function") ? cashFormat(def.cost) : def.cost) + " · 每 " + def.weeks + " 周送一名" + def.provide;
+		} else {
+			const why = (realm === "heaven") ? '打退真天使的入侵' : ((realm === "hell") ? '打下地狱老巢' : '打下堕落神域老巢');
+			line = def.cn + "　未解锁（" + why + "后解锁）";
+		}
+		D.appendNewElement("div", frag, line, "note");
+		if (unlocked && !s.built) {
+			const p = document.createElement("p");
+			p.append(App.UI.DOM.link("建" + def.cn + "（" + ((typeof cashFormat === "function") ? cashFormat(def.cost) : def.cost) + "）", () => {
+				const res = App.Religion.buildOutpost(realm);
+				App.UI.reload();
+				return res.msg;
+			}));
+			frag.append(p);
+		}
+	}
 };

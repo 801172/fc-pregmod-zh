@@ -122,7 +122,14 @@ App.Religion.resolveInvasion = function (mode) {
 		return { ok: true, result: "hide", msg: "你把门关上，让它们自己走。城被搜了一遍，钱少了，人没少。", loss: LOSS };
 	}
 
-	const own = App.Religion.invasionDefense();
+	const ownBase = App.Religion.invasionDefense();
+	let wcEdge = 0, wcLabel = "";
+	if (typeof App.Religion.warCounter === "function") {
+		const wc = App.Religion.warCounter(inv.own, inv.enemy);
+		wcEdge = wc.edge;
+		wcLabel = wc.label;
+	}
+	const own = Math.round(ownBase * (1 + wcEdge));
 	const ratio = own / Math.max(1, inv.power);
 	let roll;
 	if (typeof random === "function") { roll = random(1, 100); }
@@ -133,8 +140,14 @@ App.Religion.resolveInvasion = function (mode) {
 	if (!win) {
 		const dmg = App.Religion.applyDefeat(inv.enemy);
 		r.invasion.damage = dmg;
+	} else {
+		/* 打赢 → 解锁对面那族的前哨站 */
+		const enemyRealm = (inv.enemy === "demon" || inv.enemy === "succubus") ? "hell" : (inv.enemy === "fallen" ? "fallen" : "heaven");
+		if (typeof App.Religion.unlockOutpost === "function") { App.Religion.unlockOutpost(enemyRealm); }
 	}
 	r.invasion.ownPower = own;
+	r.invasion.counterEdge = wcEdge;
+	r.invasion.counterLabel = wcLabel;
 	return {
 		ok: true,
 		result: ["lose", "win"][win ? 1 : 0],
@@ -142,6 +155,8 @@ App.Religion.resolveInvasion = function (mode) {
 		enemy: inv.power,
 		threshold: winThreshold,
 		roll: roll,
+		counterEdge: wcEdge,
+		counterLabel: wcLabel,
 		msg: ["没挡住。", "挡住了。"][win ? 1 : 0]
 	};
 };
@@ -292,6 +307,7 @@ App.Religion.invasionPage = function () {
 	if (intro) { D.appendNewElement("div", frag, intro); }
 	D.appendNewElement("div", frag,
 		"守备 " + App.Religion.invasionDefense() + "　对方 " + inv.power + "　（第 " + inv.week + " 周）", "note");
+	if (inv.counterLabel) { D.appendNewElement("div", frag, "兵种克制（我方 " + inv.own + " 对 " + inv.enemy + "）：" + inv.counterLabel, "note"); }
 
 	if (!inv.resolved) {
 		const p1 = document.createElement("p");

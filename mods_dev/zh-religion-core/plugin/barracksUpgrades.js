@@ -106,8 +106,20 @@ App.Religion.barracksRoster = function (workId) {
 		drones: drones,
 		droneCap: droneCap,
 		droneAvail: Drones,
-		troops: store.troops || 0,
-		troopCn: (App.Religion.TROOPS && App.Religion.TROOPS[workId]) ? App.Religion.TROOPS[workId].cn : "特色兵"
+		troops: (function () {
+			const KIND = { barracksHell: "demon", barracksFallen: "fallen", barracksHeaven: "angel" };
+			const kind = KIND[workId] || null;
+			let n = 0;
+			if (kind && typeof V !== "undefined" && V.slaves) {
+				for (const s of V.slaves) { if (s && s.troop && s.troopKind === kind) { n += 1; } }
+			}
+			return n;
+		})(),
+		troopCn: (function () {
+			const KIND = { barracksHell: "demon", barracksFallen: "fallen", barracksHeaven: "angel" };
+			const kind = KIND[workId] || null;
+			return (kind && App.Religion.TROOPS && App.Religion.TROOPS[kind]) ? App.Religion.TROOPS[kind].cn : "特色兵";
+		})()
 	};
 };
 
@@ -146,6 +158,12 @@ App.Religion.barracksPage = function (workId) {
 		+ "无人机 " + roster.drones + "/" + roster.droneCap + (roster.droneAvail ? "" : "（未解锁）") + "　"
 		+ roster.troopCn + " " + roster.troops + " 人　"
 		+ "合计守备 +" + App.Religion.barracksDefenseBonus(workId), "note");
+	if (typeof App.Religion.warCounter === "function") {
+		const ownF = (typeof App.Religion.invasionOwnFaction === "function") ? App.Religion.invasionOwnFaction() : "none";
+		const parts = ["demon", "fallen", "angel"].map(e => e + "：" + App.Religion.warCounter(ownF, e).label);
+		D.appendNewElement("div", frag,
+			"兵种克制：天使克恶魔、恶魔克堕天使、堕天使克天使（克制方 +15%，与其它加成合计封顶 +20%）。我方（" + ownF + "）对 " + parts.join("　"), "note");
+	}
 	if (roster.droneAvail && roster.drones < roster.droneCap) {
 		const p = document.createElement("p");
 		p.append(App.UI.DOM.link("买一架无人机（25,000）", () => {
