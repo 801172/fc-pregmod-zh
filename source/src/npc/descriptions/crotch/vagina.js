@@ -12,7 +12,7 @@ App.Desc.vagina = function(slave, skills = true) {
 	if (slave.dick > 0) {
 		if (slave.vagina > -1) {
 			r.push(`${His}`);
-			if (slave.genes === "XX" || slave.prestigeDesc && slave.prestigeDesc.includes("天生双性人")) {
+			if (slave.genes === "XX" || slave.prestigeDesc && slave.prestigeDesc.includes("天生的雌雄同体")) {
 				r.push(`自然美观`);
 			} else if (slave.ovaries === 1) {
 				r.push(`精工细作`);

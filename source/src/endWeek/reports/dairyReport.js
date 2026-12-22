@@ -1276,7 +1276,7 @@ App.EndWeek.dairyReport = function() {
 	if (V.dairySlimMaintainUpgrade === 1 && V.dairySlimMaintain === 1) {
 		r = [];
 		if (V.arcologies[0].FSSlimnessEnthusiast > 80) {
-			r.push(`Because of your arcology'对胸小的奴隶有极大的热情，乳制品's 挤奶系统经过精心改造和优化，可从天赋较小的奴隶身上最大限度地产奶 — providing a significant boost to their otherwise modest output. This also prevents unfashionable breast expansion of already slim slaves through the milking process.`);
+			r.push(`由于你对小胸脯奴隶的强烈热情，乳制品厂的挤奶系统已经被彻底改造和优化，以从胸部较小的奴隶身上最大限度地榨取牛奶——这显著提高了他们原本就十分有限的产量。这也防止了原本就瘦弱的奴隶在挤奶过程中出现不时尚的胸部膨胀。`);
 		} else if (V.arcologies[0].FSSlimnessEnthusiast > 20) {
 			r.push(`为了符合你的生态建筑的理念，${V.dairyName} 已被改造，以便在尽量不影响苗条奴隶体型的情况下处理她们。这会限制潜在盈利能力，但能防止原本苗条的奴隶在挤奶过程中出现不合时宜的乳房增大。`);
 		} else {

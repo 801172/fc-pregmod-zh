@@ -592,7 +592,7 @@ App.EndWeek.Player.longTermEffects = function(PC = V.PC) {
 						}
 					}
 				} else if (PC.physicalAge >= PC.pubertyAgeXX - 1 && PC.hormoneBalance > 20 && PC.energy < 30) {
-					r.push(`You feel a little <span class="libido inc">tingly</span> inside whenever you notice a man'的隆起，或瞥见一名奴隶's penis.`);
+					r.push(`你每次注意到男人的隆起或看到奴隶的阴茎时，都会在里面感到一丝 <span class="libido inc">刺痛</span>。`);
 					PC.energy++;
 				}
 			}

@@ -163,7 +163,7 @@ App.Events.RESSBirthdaySex = class RESSBirthdaySex extends App.Events.BaseEvent 
 			if (eventSlave.skill.penetrative >= 100) {
 				r.push(`${He} guides the tip of his ${intruder} with ${his} 手，让它顺畅地摩擦你外侧的边缘 ${theHole}. ${He} takes ${his} time and your horniness increases to the point that you seem to feel your hole making unwitting sucking movements. Your hips move as if they had a consciousness of their own, seeking greater contact between your bodies, implicitly begging for penetration. ${eventSlave.slaveName} 注意到了这一点，轻柔而精准、自信地将 ${his} ${intruder} into your body.`);
 				if (eventSlave.dick === 1 && playerVVirgin) {
-					r.push(`这根小阴茎非但不是劣势，反而印证了那句俗话 "size doesn't matter"是真实的。以令人印象深刻的灵巧，奴隶移动身体，使小阴茎头触碰到你阴道内的所有敏感部位。你甚至没有意识到，<span class="virginity loss">you are no longer a virgin.</span>`);
+					r.push(`你已不再是$playerAVirgin ?`);
 				} else if (eventSlave.dick > 5 || eventSlave.clit > 4) {
 					r.push(`Although the size of ${his} ${penetrationTool(eventSlave)} should scare you, the slave rocks ${his} hips, pressing firmly and steadily, making it penetrate you like a knife through butter. Before you realize it${playerVVirgin && V.PC.vaginaLube === 0 || playerAVirgin ? `, 尽管缺乏天然的润滑` : ""}${playerVirgin ? `, <span class="virginity loss">你不再是${playerAVirgin ? "n anal" : ""} virgin,</span> having felt no pain, and` : ""} half of ${his} cock is inside your ${theHole}. 你像发情的母狗一样呻吟，想要 ${him} 把整根都塞进你体内。`);
 				} else if (playerVirgin) {
@@ -176,7 +176,7 @@ App.Events.RESSBirthdaySex = class RESSBirthdaySex extends App.Events.BaseEvent 
 			} else if (eventSlave.skill.penetrative > 60) {
 				r.push(`${He} guides the tip of ${his} ${intruder} with ${his} 手，熟练地揉搓着你的……外缘 ${theHole}. ${He} takes ${his} time, until your excitement increases to the point where you can't take it anymore. Crazy with pleasure, you ask ${him} 为了取悦你，现在将它插入你体内。 ${eventSlave.slaveName} 服从，并温柔、精准而自信地引入 ${his} ${intruder} into your body.`);
 				if (eventSlave.dick === 1 && playerVVirgin) {
-					r.push(`这根小阴茎足以证明那句俗话 "size doesn't matter" is true. With great skill, the slave moves so that the tiny glans touches many sensitive points inside your vagina. You hardly even realize it, but <span class="virginity loss">you are no longer a virgin.</span>`);
+					r.push(`这个小阴茎远非劣势，反而证明了“尺寸不重要”的说法是正确的。奴隶以令人印象深刻的灵巧移动，让那小小的龟头触碰到你阴道内的所有敏感部位。你甚至没有意识到，<span class="virginity loss">你已经不再是处女了。</span>`);
 				} else if (eventSlave.dick > 5 || eventSlave.clit > 4) {
 					r.push(`Although the size of ${his} ${penetrationTool(eventSlave)} should scare you, the slave rocks ${his} hips, pressing firmly and steadily, making it penetrate you with minimal discomfort, giving you time to accept the wide girth. Before you realize it${playerVVirgin && V.PC.vaginaLube === 0 || playerAVirgin ? `, 尽管缺乏天然的润滑` : ""}${playerVirgin ? `, <span class="virginity loss">you are no longer a${playerAVirgin ? "n anal" : ""} virgin,</span> without almost having felt pain, and` : ""} half of ${his} cock is inside your ${theHole}. 你呻吟着摆动臀部，表示你需要 ${him} 把整根都塞进你体内。`);
 				} else if (playerVirgin) {

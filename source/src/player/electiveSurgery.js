@@ -138,7 +138,7 @@ App.UI.electiveSurgery = function() {
 			]);
 		} else if (FutureSocieties.isActive('FSTransformationFetishist', arcology)) {
 			App.Events.addParagraph(el, [
-				`"哦，还有，你应该知道我们现在有大量植入体正在生产，所以 <span class="green">they're quite cheap</span> these days. So thanks, I guess..."`
+				`哦，还有你应该知道，我们有大量的植入物正在被制造，所以<span class="green">它们现在相当便宜</span>。所以谢谢，我想……`
 			]);
 		}
 	} else if (V.pSurgery.state > 0) {

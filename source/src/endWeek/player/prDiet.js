@@ -542,7 +542,7 @@ App.EndWeek.Player.diet = function(PC = V.PC) {
 					healthDamage(PC, 100);
 					r.push(`它在你的胃里凝成浓稠的糊状物，为你提供 <span class="health dec">剧烈的绞痛</span>，随着缓慢的消化过程逐渐加剧。`);
 				} else if (PC.weaningDuration < 14) {
-					r.push(`它在你的胃里凝成浓稠的糊状物, <span class="health dec">causing cramping</span> as it slowly digests.`);
+					r.push(`它在你的胃里凝结成一种浓稠的膏状物，<span class="health dec">引起痉挛</span>，随着它缓慢地被消化。`);
 					healthDamage(PC, Math.max(100 - (PC.weaningDuration * 10), 10));
 				}
 				if (PC.weaningDuration < 10) {

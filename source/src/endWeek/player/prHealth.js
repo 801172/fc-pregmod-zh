@@ -146,7 +146,7 @@ App.EndWeek.Player.health = function(PC = V.PC) {
 			if (PCH.illness > 5) {
 				healthDamage(PC, 20 * (PCH.illness - 5)); // Condition penalty for going over maximum illness, very dangerous
 				PCH.illness = 5;
-				r.push(`You feel your consciousness start to fade, and the last thing you remember is projectile vomiting a large amount of blood across the room. You awake surrounded by terrified slaves, <span class="health dec">不确定你究竟是死是活，也不愿靠近你来确认,</span> 生怕自己也会染上把你害成这样的东西。`);
+				r.push(`你感到自己的意识开始消散，最后一件事是你记得的是将大量鲜血喷射到房间各处。你苏醒时被惊恐的奴隶们围住，<span class="health dec">不确定自己是否还活着，且不愿意靠近你去确认，</span>以免他们冒着染上让你患病的什么东西的风险。`);
 			}
 		} else if (roll > 95 && PCH.illness > 0) { // Always a 5% chance of getting better
 			PCH.illness -= 1;

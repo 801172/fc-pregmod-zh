@@ -522,15 +522,15 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			if (slave.sexualQuirk ==="gagfuck queen") {
 				r.push(`的喉咙令人难以置信地顺从。这个被 gag 的女王完全没有 gag 反射，但即使 ${he} 也有 ${his} 的极限。你毫不留情地强奸 ${his} 的脸，故意破坏 ${his} 练习过的呼吸能力，以给阴茎做深度的口交。`);
 			} else if (slave.fetish === "cumslut") {
-				r.push(`急切的喉咙。${slave.fetishKnown === 1 ? "cumslut" : "bitch"}喜欢做口交，但很快意识到你没有让${him}享受这个的打算。你毫不留情地强奸了${his}的脸，将${his}的嘴唇紧紧抵住`);
+				r.push(`急切的喉咙。${slave.fetishKnown === 1 ? '精液婊子' : '母狗'}喜欢做口交，但很快意识到你没有让${him}享受这个的打算。你毫不留情地强奸了${his}的脸，将${his}的嘴唇紧紧抵住`);
 				if (V.PC.dick !== 0) {
 					if (useDildo) {
-						r.push(`你的基地。`);
+						r.push(`你的根部。`);
 					} else {
-						r.push(`你的手牌。`);
+						r.push(`你的手。`);
 					}
 				} else {
-					r.push(` harness（ harness 通常翻译为“ harness ”，但此处可能指某种装备或装置，保留原词。）`);
+					r.push(`束缚具。`);
 				}
 			} else {
 				r.push(`喉咙被堵住，享受着 ${his} 的嘴唇和舌头缠绕着你的感觉，而 ${he} 正拼命试图容纳入侵者。`);

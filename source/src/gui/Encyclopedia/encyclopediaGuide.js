@@ -45,7 +45,7 @@ App.Encyclopedia.addArticle("首次游戏指南", function() {
 	r = [];
 	r.push("指定你的一位头女孩成为<strong>的</strong>头女孩，让另一位成为妓女。让其他所有人也成为妓女。这");
 	r.push(App.Encyclopedia.link("规则助手", "Rules Assistant"));
-	r.push("在你掌握了基础之后，它会大大加快进度，但现在先把它关掉；现在先把它关掉；很容易会错过很多东西，如果你在没有一点经验的情况下设置它。一个一个地浏览你的女孩，尝试她们的选项，但任何没有一点经验的人都会错过很多东西。一个一个地浏览你的女孩，尝试她们的选项，但任何没有一点经验的人都会错过很多东西。lass='devotion accept'>Accepting</span> 或更好的，应该给她们配上漂亮的衣服、配饰和");
+	r.push("会大大加快进度，当你了解了基础，但现在先不要开启；如果你没有一点经验就设置它，很容易会错过很多东西。一个一个地去了解你的女孩们，尝试她们的选项，但任何< span class='devotion accept'>接受</span>或更好的女孩都应该获得漂亮的衣服、配饰和");
 	r.push(App.Encyclopedia.link("生活条件", "生活条件"));
 	r.push("任何尚未达到的人都不该如此。当奴隶跨入<span class='devotion accept'>顺从</span>阶段时，再把他们从铺盖和难受的束缚带中换出来；在那之前，好日子只是浪费");
 	r.push(App.Encyclopedia.link("money", "Money", "cash"));

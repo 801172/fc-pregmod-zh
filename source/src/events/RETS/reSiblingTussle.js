@@ -82,7 +82,7 @@ App.Events.RETSSiblingTussle = class RETSSiblingTussle extends App.Events.BaseEv
 			if (V.seeIncest > 0 && (sib1.energy > 60 || sib2.energy > 60)) {
 				if (App.Utils.sexAllowed(sib1, sib2)) {
 					t = [];
-					t.push(`吻开始变得有些火热，他们看向你，等待你的许可继续下去，而不是立刻回到工作中去。虽然你知道自己真的应该告诉他们回去工作k, the rules you've set allow them to go further, and they'至少相处得还不错。而且这's相当火辣，所以你很想看下去。`);
+					t.push(`吻开始变得有些火热，他们看向你，征求继续的许可，而不是立刻回到工作中去。虽然你知道自己真的应该告诉他们回去工作，但你设定的规则允许他们继续深入，而且至少他们相处得还不错。而且现在看起来挺热的，你很期待观看。`);
 					App.Events.addParagraph(frag, t);
 
 					t = [];

@@ -3487,7 +3487,7 @@ App.Events.pRivalryActions = function() {
 				} else {
 					repX(-500, "war");
 					V.rival.power += 2;
-					jQuery(result).empty().append(`既然你并不像那些，例如帮助资助政变企图那样粗鲁，你资助的是传统的公司破坏行为，包括黑客攻击、诽谤和实际的、物理的盗窃。不幸的是，你u seem to be a step behind this week. Your enemy <span class="red">prevents</span> 挫败了你的许多攻击，甚至设法让几个小角色公开认罪，而这些 <span class="reputation dec">damage</span> your reputation.`);
+					jQuery(result).empty().append(`既然你没有粗鲁到比如帮助资助一次政变企图，你资助的是传统的公司破坏行为，包括黑客攻击、诽谤和实际的、身体上的偷窃。不幸的是，你似乎本周落后了一步。你的敌人<span class="red">阻止</span>了你许多攻击，甚至成功地将一些次要角色转变为公开忏悔，这些忏悔<span class="reputation dec">损害</span>了你的声誉。`);
 				}
 			}
 		));

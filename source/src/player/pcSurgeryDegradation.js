@@ -486,7 +486,7 @@ App.UI.PCSurgeryDegradation = function(surgeryType) {
 		case "tightPussy":
 			r.push(`几小时后，你在康复病房醒来，两腿之间有着明显的酸痛感。你掀开被子，想看看手术的结果，却`);
 			if (V.PC.boobs >= 1400 && V.PC.belly >= 10000) {
-				r.push(`发现不仅你的乳房周围几乎什么都看不到，任何试图看清的举动都会立刻被你那大而怀孕的肚子所阻止。你只能选择一个位置，从胸部上方窥视，但又绕过了你的……our middle to view the mirror-covered wall across from your bed. Your pussy isn't gaping, so that'是个好迹象。你可以'无法进一步判断，直到你好好摸一摸它。`);
+				r.push(`发现你不仅几乎看不到自己的胸部周围，任何试图看清的举动都会被你那大而怀孕的肚子立刻阻止。你只能选择一个位置，从胸部上方但绕过腹部，以便观看床对面覆盖镜子的墙壁。你的阴道并没有张开，这倒是个好迹象。在你真正摸清楚之前，还看不出更多的情况。`);
 			} else if (V.PC.boobs >= 1400) {
 				r.push(`发现巨大的乳房让你难以看清，于是你只好看向床对面那面覆盖镜子的墙。你的阴道没有松弛张开，这是个好迹象。在你好好感受一下之前，你也说不出更多。`);
 			} else if (V.PC.belly >= 10000) {
@@ -613,7 +613,7 @@ App.UI.PCSurgeryDegradation = function(surgeryType) {
 			if (V.PC.boobs >= 1400) {
 				r.push(`find that your enormous breasts make it difficult to get a good look so you settle for the mirror-covered wall across from your bed. Your penis is gone, leaving you with just a vagina. Given the soreness in your lower belly, your prostate and other male reproductive organs have been removed as well. You can't tell much more until you get a good feel of it. Your body has also undergone large-scale reconstructive surgery; 已经不太可能有人会再把你认作男人了。`);
 			} else {
-				r.push(`找到你的阴茎和睾丸被移除，只留下一个阴道。鉴于你下腹部的疼痛，你的前列腺和其他男性生殖器官也被移除了。你无法告诉l much more until you get a good feel of it, but you're too sore to try. Your body has also undergone large-scale reconstructive surgery; 已经不太可能有人会再把你认作男人了。`);
+				r.push(`找到你的阴茎和睾丸被移除，只剩下阴道。由于下腹部的疼痛，你的前列腺和其他男性生殖器官也被移除了。在你能够好好感受之前，你无法确定更多的情况，但你现在太疼痛了，无法尝试。你的身体也经历了大规模的重建手术；很可能没有人会再认出你是个男人了。`);
 			}
 			r.push(`"So, how do you feel?", asks the surgeon's assistant, seating ${himselfU} beside you. "我'在接下来的一周里，你得悠着点，你的身体需要一段时间来适应没有阴茎的状态，并从所有那些令人痛苦的变化中慢慢恢复。但如果你觉得这样会让你感觉好些，你确实是个非常漂亮的女性，你的身体曲线和肌肤触感都让我难以忘怀。在离开之前，如果你想休息多久都行，你可以躺在那里，让我轻轻抚摸你，让你的身心都得到放松。如果你需要我，或者更确切地说，如果你渴望我，我随时都在这里，随时愿意满足你每一个欲望。'll be around." 手术让你精疲力竭，你躺回去，在剩余的停留期间休养恢复。`);
 			break;

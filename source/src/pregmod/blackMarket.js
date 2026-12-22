@@ -552,7 +552,7 @@ App.UI.blackMarket = function() {
 							}
 							App.Events.addNode(node, r, "div");
 							r = [];
-							r.push(`"I'm not sure about this one, but you might still be interested. Let me just begin with a story... some time ago, there was a man with a very pregnant girl in tow. Not so unusual in these days, but what made it really stand out was the girl'她那时不可能超过六岁！但看起来随时都能生下三个成年婴儿。更令人难以置信的是，她脸上完全没有一丝压力，这简直令人震惊，毕竟她的体型如此娇小。那个男人说他曾经nted some sort of subsystem for those modern incubators to prep the occupant's body in a special way, and that this girl was a test subject. I do not understand much about this technical stuff, but the documentation seems legit enough. If you like, I can sell it to you; 不过，无论是建造还是结果，都没有任何保证。"`);
+							r.push(`"I'm not sure about this one, but you might still be interested. Let me just begin with a story... some time ago, there was a man with a very pregnant girl in tow. Not so unusual in these days, but what made it really stand out was the girl'我不确定这个是否合适，但你可能仍然感兴趣。让我先讲个故事……很久以前，有个男人带着一个怀孕非常明显的女孩。在如今这并不算特别，但真正让人惊讶的是女孩的年龄——她当时不可能超过六岁！而且看起来随时都能生下三个足月的婴儿。更令人惊讶的是，她看起来完全没有压力，这在她如此庞大的体型下简直令人难以置信。男人说他发明了一种子系统，用于现代孵化器，以特殊的方式准备受试者的身体，而这个女孩就是测试对象。我对这些技术细节不太了解，但看起来文档似乎足够可信。如果你感兴趣，我可以把它卖给你；不过无论是构造还是r /no的方面，都没有任何保证。's body in a special way, and that this girl was a test subject. I do not understand much about this technical stuff, but the documentation seems legit enough. If you like, I can sell it to you; 不过，无论是建造还是结果，都没有任何保证。"`);
 							if (V.arcologies[0].FSRepopulationFocus >= 60) {
 								App.Events.addParagraph(node, [`作为一个主张人口繁衍的社会，你已持有类似的文件资料。购买这个只会浪费钱。`]);
 							} else if (V.incubator.capacity === 0 || V.dispensaryUpgrade < 1 || V.bellyImplants < 1) {

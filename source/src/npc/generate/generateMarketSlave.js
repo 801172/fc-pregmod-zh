@@ -1825,7 +1825,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			SGProp.disableDisability = 1;
 			SGProp.ageOverridesPedoMode = 1; // Minimal difference from pure pedo mode--we're guaranteeing a year for the drugs to work.
 			slave = GenerateNewSlave("XY", SGProp);
-			slave.origin = "你买了$him from the innovative École des Enculées right after $his graduation.";
+			slave.origin = "你在他毕业之后立刻从创新的École des Enculées买下了他。";
 			slave.career = "a slave";
 			slave.intelligenceImplant = 0;
 			slave.chem = 100;
@@ -1886,7 +1886,7 @@ globalThis.generateMarketSlave = function(market = "kidnappers", numArcology = 1
 			slave.attrKnown = 1;
 			slave.hStyle = "tails";
 			slave.hLength = 100;
-			slave.custom.tattoo = "$He身上有……的臀部形状标志École des Enculées that created $him tattooed on $his左脸颊。";
+			slave.custom.tattoo = "他左脸颊上纹着École des Enculées这个组织创造的、形状像屁股的标志，这个标志就是他身上的纹身。";
 			break;
 		}
 		case "TGA": {

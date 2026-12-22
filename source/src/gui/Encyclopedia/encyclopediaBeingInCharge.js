@@ -169,7 +169,7 @@ App.Encyclopedia.addArticle("Rules Assistant", function() {
 
 	r = [];
 	r.push(App.Encyclopedia.topic("自动将奴隶分配到设施"));
-	r.push("A rule can be set to automatically put a slave into a facility when activated. For example disobedient slaves can be set to automatically be confined in the arcade if it has been constructed. <span class='note'>这与将规则应用于设施互斥。</span>");
+	r.push("可以设置一条规则，当激活时自动将奴隶送入某个设施。例如，不听话的奴隶可以被设置为如果已建造了游乐场，就自动被关押在游乐场里。 <span class='note'>这与对设施应用规则是互斥的。</span>");
 	App.Events.addParagraph(f, r);
 
 	r = [];
@@ -262,7 +262,7 @@ App.Encyclopedia.addArticle("电脑技能", function() {
 	r.push(App.Encyclopedia.topic("Hacking"));
 	r.push("表示你操控计算机系统的效率。等级越高，使技术升级");
 	r.push(App.Encyclopedia.link("cheaper", "Money", "cash"));
-	r.push("or free, provides a boost situations where fame is measured digitally. Can be increased through choosing to <span class='encyclopedia interaction'>将你的入侵服务卖给出价最高者</span> 一旦在具备以下条件后该选项可用 <em>some</em> 技能并购买技术升级。");
+	r.push("或者免费，提供在那些名声以数字衡量的场合的助力。可以通过在拥有<em>一些</em>技能并购买技术升级后，选项变得可用时选择<span class='encyclopedia interaction'>将你的入侵服务卖给出价最高的人</span>来提升。");
 	App.Events.addParagraph(f, r);
 
 	r = [];

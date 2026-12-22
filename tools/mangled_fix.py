@@ -43,7 +43,8 @@ about into over after before under again""".split())
 
 TECH = set("""stable diffusion openpose comfyui indexeddb queueoverlay jobidmap
 fuckdoll webgl html ascii json png jpg svg api url tss fctv npc sci dj sat ceo omer
-mod mods arcology fs fc av hp xp ui id ok mp sp inc ps ml cm kg hiv std""".split())
+mod mods arcology fs fc av hp xp ui id ok mp sp inc ps ml cm kg hiv std
+loader cole des lora""".split())
 
 MACRO_DROP = {
     "He", "he", "She", "she", "Him", "him", "His", "his", "Her", "her",
@@ -245,7 +246,8 @@ def valid(en, out):
     for m in need:
         if m not in out:
             return "缺宏 " + m
-    core = TAG.sub("", MACRO.sub("", re.sub(r"\$\{[^}]*\}", "", out)))
+    core = re.sub(r"<code>.*?</code>", "", out, flags=re.S)
+    core = TAG.sub("", MACRO.sub("", re.sub(r"\$\{[^}]*\}", "", core)))
     keep = allowed_tokens(en)
     for w in WORD.findall(core):
         if w.lower() in keep:
@@ -259,11 +261,38 @@ def valid(en, out):
 
 # --------------------------------------------------------------- 三段式
 TARGETS = [
-    "src/events/RE/reFSNonconformist.js",
-    "src/player/desc/pLongBelly.js",
-    "src/npc/databases/slavesDatabase_XX.js",
-    "src/npc/databases/slavesDatabase_XY.js",
-    "src/Mods/SpecialForce/SpecialForceFS.js",
+    'src/events/RE/reFSNonconformist.js',
+    'src/player/desc/pLongBelly.js',
+    'src/npc/databases/slavesDatabase_XX.js',
+    'src/npc/databases/slavesDatabase_XY.js',
+    'src/Mods/SpecialForce/SpecialForceFS.js',
+    'src/art/genAI/stableDiffusion.js',
+    'src/art/genAI/uiOptions.js',
+    'src/art/genAI/uiSlaveInteract.js',
+    'src/endWeek/events/retire.js',
+    'src/endWeek/player/prDiet.js',
+    'src/endWeek/player/prHealth.js',
+    'src/endWeek/player/prLongTermEffects.js',
+    'src/endWeek/reports/dairyReport.js',
+    'src/events/nonRandom/rival/pRivalryActions.js',
+    'src/events/RE/reStandardPunishment.js',
+    'src/events/RESS/review/birthdaySex.js',
+    'src/events/RETS/reSiblingTussle.js',
+    'src/facilities/farmyard/food/food.js',
+    'src/gui/Encyclopedia/encyclopediaBeingInCharge.js',
+    'src/gui/Encyclopedia/encyclopediaGuide.js',
+    'src/gui/Encyclopedia/encyclopediaSlaves.js',
+    'src/npc/generate/generateMarketSlave.js',
+    'src/player/electiveSurgery.js',
+    'src/player/pcSurgeryDegradation.js',
+    'src/player/pDildoAss.js',
+    'src/pregmod/blackMarket.js',
+    'src/pregmod/FCTV/channels/channel-00-news.js',
+    'src/pregmod/FCTV/channels/channel-09-fs-documentaries.js',
+    'src/pregmod/FCTV/channels/channel-10-game-shows.js',
+    'src/pregmod/FCTV/channels/channel-12-drama-series-about-a-girl.js',
+    'src/pregmod/FCTV/channels/channel-15-the-pirate-channel.js',
+    'src/pregmod/FCTV/channels/channel-16-adult-variety.js',
 ]
 
 

@@ -404,7 +404,7 @@ App.Encyclopedia.addArticle("奴隶分数（吸引力）", function() {
 	r = [];
 	r.push("A slave's");
 	r.push(App.Encyclopedia.topic("吸引力分数"));
-	r.push("是衍生属性，用于确定奴隶在许多任务中的表现。它在被购买或出售时也起着重要作用。它是个粗略的衡量标准，但它的目的是作为对如何许多的粗略计数ny of your arcology's citizens would be interested in paying to fuck her over the course of a week. The amount they would be willing to pay is determined by her");
+	r.push("是一个衍生属性，用于确定奴隶在许多任务中的表现。它在购买或出售她时的价格中也起着重要作用。这是一个粗略的衡量标准，但其目的是大致估算在一周内，你穹顶城市中有多少市民会感兴趣支付费用来与她发生关系。他们愿意支付的金额由她的...");
 	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("性魅力", "奴隶魅力（性方面）"), "."));
 	r.push("吸引力评分几乎受奴隶的每一项身体特征、某些技能以及社会品味的影响。");
 	App.Events.addParagraph(f, r);
@@ -419,7 +419,7 @@ App.Encyclopedia.addArticle("奴隶魅力（性方面）", function() {
 	r = [];
 	r.push("A slave's");
 	r.push(App.Encyclopedia.topic("性魅力"));
-	r.push("是一项衍生属性，用于决定奴隶在诸多任务中的表现。这在她被买入或卖出时的价格中也起着重要作用。它是一个粗略的衡量标准，但其目的是作为她一周内作为街头妓女所能够索取的平均价格的估计。该数值的计算考虑了多种因素，包括她的外表、气质、沟通能力、决定能力、估计能力、意图以及市民对她的接受程度。mber of your arcology citizens who might be willing to pay that price is determined by her");
+	r.push("是一个衍生属性，用于确定奴隶在许多任务中的表现。它在奴隶被购买或出售时的价格中也起着重要作用。这是一个粗略的衡量标准，但其目的是作为她作为街头妓女一周内平均价格的估算。你的摩天大楼公民中可能愿意支付这个价格的人数由她的决定");
 	r.push(App.UI.DOM.combineNodes(App.Encyclopedia.link("吸引力分数", "奴隶分数（吸引力）"), "."));
 	r.push("性评分受性技能和部分身体特征影响,");
 	r.push(App.Encyclopedia.link("Health"));
