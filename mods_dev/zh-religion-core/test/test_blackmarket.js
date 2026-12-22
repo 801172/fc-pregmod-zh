@@ -98,4 +98,23 @@ ok("到期那周给一条提示",typeof n1==="string"&&n1.includes("black.notice
 const n2=R.blackQuestNotice();
 ok("只提示一次",n2==="",n2);
 
+
+console.log("\n=== 9 修复所也收被改造的人（治回完好）===");
+sb.V.week=600;
+const s2={ID:2,slaveName:"乙",devotion:20,trust:30,fear:20,_relModified:true};
+sb.V.slaves.set(2,s2);
+ok("被改造算在可救治里",R.mindDamaged(s2)===true);
+ok("不是心智破碎",R.mindBroken(s2)===false);
+const st3=R.blackState(); st3.tech=true; st3.magic=true; st3.patients=[];
+const adm2=R.admitRecovery(s2);
+ok("被改造的也能送进修复所",adm2.ok===true,adm2.msg);
+ok("排期 3 周（魔法档）",adm2.weeks===3,String(adm2.weeks));
+sb.V.week=602; ok("2 周没好",R.recoverTick().length===0);
+sb.V.week=603; const l2=R.recoverTick();
+ok("3 周后恢复",l2.length===1,l2.join("|"));
+ok("改造标记清掉",s2._relModified===false,String(s2._relModified));
+ok("不再算受损",R.mindDamaged(s2)===false);
+ok("恢复文本走 modified 槽",l2[0].includes("recover.event.modified"),l2[0]);
+ok("忠诚 +20 / 信任 +20 / 恐惧 −10",s2.devotion===40&&s2.trust===50&&s2.fear===10,s2.devotion+"/"+s2.trust+"/"+s2.fear);
+
 console.log("\n完成。");

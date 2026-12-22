@@ -168,6 +168,12 @@ App.Religion.perform = function (slave, key, level) {
 	res.line = (typeof ReligionText === "function")
 		? ReligionText(id, { name: slave.slaveName, pr: pr }, fallback)
 		: fallback;
+	/* act 文本矩阵接线：调教羞辱 → 羞辱贬低；献祭 → 见血；恶魔束缚 → 束缚 */
+	const _actKind = (key === "humiliate") ? "degradation" : (key === "sacrifice" ? "blood" : "bondage");
+	if (typeof App.Religion.actSceneText === "function") {
+		const _actLine = App.Religion.actSceneText(slave, _actKind);
+		if (_actLine) { res.line += " " + _actLine; }
+	}
 	res.ok = true;
 	res.summary = (App.Religion.RITUALS[key].cn + "完成") + (slave.bindClauses ? `（契约 ${slave.bindClauses} 条，封印 ${slave.bindSeal}）` : "");
 	return res;

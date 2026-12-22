@@ -24,7 +24,7 @@ SRC = os.path.join(WC, "source", "src")
 NPC_REL = os.path.join(SRC, "npc", "religion")
 PASS_DIR = os.path.join(SRC, "005-passages")
 
-CORE = ["slavePiety.js", "canonization.js", "raceProfile.js", "marriageRites.js", "demonRites.js", "celestialSource.js", "realms.js", "religionRealmPage.js", "celestialCombat.js", "realmShop.js", "celestialDefile.js", "hellBindings.js", "realmWorks.js", "dairyRaces.js", "birthRaces.js", "fsAcceptance.js", "invasions.js", "childRaces.js", "retireRaces.js", "barracksUpgrades.js", "angelChild.js", "feelings.js", "captiveTrade.js", "blackMarketTech.js", "textRegistry.js", "textData.js", "saPiety.js", "religionInteraction.js"]
+CORE = ["actScenes.js", "slavePiety.js", "canonization.js", "raceProfile.js", "marriageRites.js", "demonRites.js", "celestialSource.js", "realms.js", "religionRealmPage.js", "celestialCombat.js", "realmShop.js", "celestialDefile.js", "hellBindings.js", "realmWorks.js", "dairyRaces.js", "birthRaces.js", "fsAcceptance.js", "invasions.js", "childRaces.js", "retireRaces.js", "barracksUpgrades.js", "angelChild.js", "feelings.js", "captiveTrade.js", "blackMarketTech.js", "textRegistry.js", "textData.js", "saPiety.js", "religionInteraction.js"]
 PASSAGES = ["religionPassages.js"]
 
 

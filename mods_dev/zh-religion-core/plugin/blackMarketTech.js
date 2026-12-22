@@ -175,6 +175,12 @@ App.Religion.mindBroken = function (slave) {
 	return false;
 };
 
+/** 修复所收的两种：被俘后心智破碎，或被改造 */
+App.Religion.mindDamaged = function (slave) {
+	if (!slave) { return false; }
+	return App.Religion.mindBroken(slave) || !!slave._relModified;
+};
+
 /** 一次治疗要几周 */
 App.Religion.recoverWeeks = function () {
 	const st = App.Religion.blackState();
@@ -185,13 +191,14 @@ App.Religion.recoverWeeks = function () {
 App.Religion.admitRecovery = function (slave) {
 	const st = App.Religion.blackState();
 	if (!st.tech) { return { ok: false, msg: "还没有这个设施。" }; }
-	if (!App.Religion.mindBroken(slave)) { return { ok: false, msg: "她没有到那个地步。" }; }
+	if (!App.Religion.mindDamaged(slave)) { return { ok: false, msg: "她没有到那个地步。" }; }
 	if (st.patients.some(p => p.id === slave.ID)) { return { ok: false, msg: "她已经在里面了。" }; }
 	const cost = App.Religion.BLACK.fee;
 	if ((typeof V !== "undefined" ? (V.cash || 0) : 0) < cost) { return { ok: false, msg: "钱不够（要 " + cost + "）。" }; }
 	if (typeof V !== "undefined") { V.cash -= cost; }
 	const cause = slave._relBreakCause || "unknown";
-	st.patients.push({ id: slave.ID, name: slave.slaveName || "无名", cause: cause, startWeek: (typeof V !== "undefined" && V.week) ? V.week : 0, weeks: App.Religion.recoverWeeks(), slave: slave });
+	const kind = App.Religion.mindBroken(slave) ? "broken" : "modified";
+	st.patients.push({ id: slave.ID, name: slave.slaveName || "无名", cause: cause, kind: kind, startWeek: (typeof V !== "undefined" && V.week) ? V.week : 0, weeks: App.Religion.recoverWeeks(), slave: slave });
 	if (typeof ReligionText !== "undefined") {
 		const txt = ReligionText("recover.admit.L1.1", { name: slave.slaveName || "她" }, "");
 		return { ok: true, msg: txt || "她进去了。", weeks: App.Religion.recoverWeeks(), cause: cause };
@@ -211,14 +218,20 @@ App.Religion.recoverTick = function () {
 		if (slave) {
 			slave._relBroken = false;
 			slave._relMindBroken = false;
+			slave._relModified = false;
+			slave._relLucky = true;
 			if (typeof Fetish !== "undefined" && Fetish.NONE !== undefined) { slave.fetish = Fetish.NONE; }
 			slave.devotion = Math.min(100, (slave.devotion || 0) + 20);
 			slave.trust = Math.min(100, (slave.trust || 0) + 20);
 			slave.fear = Math.max(0, (slave.fear || 0) - 10);
 			const cause = (p.cause === "hell" || p.cause === "fallen") ? p.cause : "unknown";
-			const txt = (typeof ReligionText !== "undefined")
-				? ReligionText("recover.event." + cause + ".L1.1", { name: slave.slaveName || p.name }, "")
-				: "";
+			let txt = "";
+			if (p.kind === "modified" && typeof ReligionText !== "undefined") {
+				txt = ReligionText("recover.event.modified.L1.1", { name: slave.slaveName || p.name }, "");
+			}
+			if (!txt && typeof ReligionText !== "undefined") {
+				txt = ReligionText("recover.event." + cause + ".L1.1", { name: slave.slaveName || p.name }, "");
+			}
 			lines.push(txt || "她恢复了。");
 			slave._relRecoveredWeek = week;
 			slave._relRecoveredText = txt;
@@ -299,10 +312,11 @@ App.Religion.blackMarketPage = function () {
 		D.appendNewElement("h3", frag, "送人进修复所");
 		const slaves = (typeof V !== "undefined" && V.slaves && V.slaves.values) ? Array.from(V.slaves.values()) : [];
 		for (const slave of slaves) {
-			if (!App.Religion.mindBroken(slave)) { continue; }
+			if (!App.Religion.mindDamaged(slave)) { continue; }
 			if (st.patients.some(p => p.id === slave.ID)) { continue; }
+			const tag = App.Religion.mindBroken(slave) ? '（心智破碎）' : '（被改造）';
 			const p4 = document.createElement("p");
-			p4.append(App.UI.DOM.link("送 " + (slave.slaveName || "她") + " 进去（" + App.Religion.BLACK.fee + "）", () => {
+			p4.append(App.UI.DOM.link("送 " + (slave.slaveName || "她") + tag + "进去（" + App.Religion.BLACK.fee + "）", () => {
 				const res = App.Religion.admitRecovery(slave);
 				App.UI.reload();
 				return res.msg;
