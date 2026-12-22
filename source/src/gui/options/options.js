@@ -93,7 +93,7 @@ App.UI.optionsPassage = function() {
 						jQuery(results).empty().append(`声望重置为 ${V.rep}`);
 					},
 					[],
-					"选项"
+					"Options"
 				)
 			);
 		}
@@ -107,7 +107,7 @@ App.UI.optionsPassage = function() {
 						jQuery(results).empty().append(`现金已重置为 ${V.cash}`);
 					},
 					[],
-					"选项"
+					"Options"
 				)
 			);
 		}
@@ -726,7 +726,7 @@ App.UI.optionsPassage = function() {
 							V.corp.Announced = 1;
 						},
 						[],
-						"选项"
+						"Options"
 					)
 				);
 			}
@@ -878,7 +878,7 @@ App.UI.optionsPassage = function() {
 					V.ui = "start";
 				},
 				[],
-				"新游戏加成"
+				"New Game Plus"
 			), ["indent"]);
 			if (V.debugMode) {
 				App.UI.DOM.appendNewElement("div", f, App.Arcology.purchase());

@@ -453,7 +453,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -508,7 +508,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -550,7 +550,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`分析怀孕`
+										`Analyze Pregnancy`
 									)
 								);
 							}
@@ -597,7 +597,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 													V.temp.AS = slave.ID;
 												},
 												[],
-												`分析怀孕`
+												`Analyze Pregnancy`
 											)
 										);
 									}
@@ -653,7 +653,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -694,7 +694,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}

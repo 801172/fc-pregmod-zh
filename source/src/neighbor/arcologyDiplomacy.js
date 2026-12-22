@@ -132,34 +132,34 @@ App.Neighbor.PassiveFSInfluence = class {
 		// passive growth influence
 		arcology[fs] += shared.length;
 		if (V.showNeighborDetails && shared.length > 0) {
-			t.push(FutureSocieties.displayName(fs));
+			t.push(App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs));
 			if (fs === "FSSubjugationist") {
-				t.push(`of ${arcology.FSSubjugationistRace} 人`);
+				t.push(`（针对${arcology.FSSubjugationistRace}人）`);
 			} else if (fs === "FSSupremacist") {
-				t.push(`为了 ${arcology.FSSupremacistRace} people`);
+				t.push(`（为了${arcology.FSSupremacistRace}人）`);
 			}
-			t.push(`in ${arcology.name} 受到`);
-			const sharedNames = shared.map((i) => V.arcologies[i].name + "'s");
-			t.push(`${toSentence(sharedNames)} 更先进的 ${shared.length === 1 ? "society" : "societies"}.`);
+			t.push(`在${arcology.name}受到`);
+			const sharedNames = shared.map((i) => V.arcologies[i].name);
+			t.push(`${toSentence(sharedNames)}更先进社会的影响。`);
 		}
 
 		// passive slowing influence
 		arcology[fs] -= conflicting.size;
 		if (V.showNeighborDetails && conflicting.size > 0) {
 			/** @type {string} */
-			let actualDisplayName = FutureSocieties.displayName(fs);
+			let actualDisplayName = App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs);
 			if (fs === "FSSubjugationist") {
-				actualDisplayName = `${arcology.FSSubjugationistRace} 驯服主义`;
+				actualDisplayName = `${arcology.FSSubjugationistRace}驯服主义`;
 			} else if (fs === "FSSupremacist") {
-				actualDisplayName = `${arcology.FSSupremacistRace} 优越性`;
+				actualDisplayName = `${arcology.FSSupremacistRace}优越性`;
 			}
-			t.push(`的发展因与${actualDisplayName} in ${arcology.name}的接触而减缓`);
+			t.push(`的发展因与${actualDisplayName}在${arcology.name}的接触而减缓`);
 			let conflictOutput = [];
 			for (const [conflictFS, arcs] of conflicting) {
-				const conflictNames = arcs.map((i) => V.arcologies[i].name + "'s");
-				conflictOutput.push(`${toSentence(conflictNames)} more advanced ${FutureSocieties.displayAdj(conflictFS)} ${arcs.length === 1 ? "society" : "societies"}`);
+				const conflictNames = arcs.map((i) => V.arcologies[i].name);
+				conflictOutput.push(`${toSentence(conflictNames)}更先进的${App.Neighbor.fsName ? App.Neighbor.fsName(conflictFS) : FutureSocieties.displayAdj(conflictFS)}社会`);
 			}
-			t.push(toSentence(conflictOutput) + '.');
+			t.push(toSentence(conflictOutput) + '。');
 		}
 
 		return t.join(" ");

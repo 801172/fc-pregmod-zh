@@ -6,7 +6,7 @@ App.Facilities.StewardessSelect = function() {
 		f.append(App.UI.DOM.link("移除空乘", () => {
 			removeJob(S.Stewardess, Job.STEWARD);
 		},
-		[], "仆役宿舍"
+		[], "Servants' Quarters"
 		));
 	} else {
 		f.append(`未指派女管家，请从你忠心的奴隶中任命一位。`);

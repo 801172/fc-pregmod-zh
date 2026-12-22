@@ -19,7 +19,7 @@ App.UI.coursingAssociation = function() {
 		App.Events.addParagraph(node, [
 			App.UI.DOM.makeElement("div", "解雇你的猎犬：", "bold"),
 			App.UI.SlaveList.render([V.LurcherID], new Array(),
-				(slave) => App.UI.DOM.passageLink(SlaveFullName(slave), '赛跑协会', () => removeJob(slave, Job.LURCHER)))
+				(slave) => App.UI.DOM.passageLink(SlaveFullName(slave), 'Coursing Association', () => removeJob(slave, Job.LURCHER)))
 		]);
 	}
 

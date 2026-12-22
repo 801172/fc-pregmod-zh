@@ -742,7 +742,7 @@ App.Desc.officeDescription = function(lastElement) {
 						V.temp.AS = obj.id;
 					},
 					[],
-					"奴隶互动"
+					"Slave Interact"
 				);
 			} else {
 				return obj.name;

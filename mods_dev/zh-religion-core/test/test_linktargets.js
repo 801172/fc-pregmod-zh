@@ -1,0 +1,84 @@
+﻿/* test_linktargets.js —— 扫一遍所有 App.UI.DOM.link / passageLink 的目标 passage 是否存在 */
+const fs = require("fs");
+const path = require("path");
+const srcRoot = path.resolve(__dirname, "..", "..", "..", "source", "src");
+
+function walk(dir, out) {
+	for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+		const p = path.join(dir, ent.name);
+		if (ent.isDirectory()) walk(p, out);
+		else if (ent.name.endsWith(".js")) out.push(p);
+	}
+	return out;
+}
+function splitArgs(s) {
+	const args = []; let depth = 0, cur = "", instr = null;
+	for (let i = 0; i < s.length; i++) {
+		const c = s[i];
+		if (instr) {
+			cur += c;
+			if (c === "\\") { cur += s[i + 1]; i++; continue; }
+			if (c === instr) instr = null;
+		} else {
+			if (c === '"' || c === "'" || c === "`") { instr = c; cur += c; }
+			else if ("([{".includes(c)) { depth++; cur += c; }
+			else if (")]}".includes(c)) { depth--; cur += c; }
+			else if (c === "," && depth === 0) { args.push(cur.trim()); cur = ""; }
+			else cur += c;
+		}
+	}
+	if (cur.trim()) args.push(cur.trim());
+	return args;
+}
+function literal(a) {
+	const s = a.trim();
+	if (s.length >= 2 && s[0] === s[s.length - 1] && "\"'`".includes(s[0])) return s.slice(1, -1);
+	return null;
+}
+
+const files = walk(srcRoot, []);
+const titles = new Set();
+for (const f of files) {
+	const t = fs.readFileSync(f, "utf8");
+	const re = /new App\.DomPassage\(\s*(["'])(.*?)\1/gs;
+	let m;
+	while ((m = re.exec(t))) titles.add(m[2]);
+}
+
+const bad = [];
+for (const f of files) {
+	const t = fs.readFileSync(f, "utf8");
+	for (const [pat, argidx] of [[/App\.UI\.DOM\.link\(/g, 3], [/App\.UI\.DOM\.passageLink\(/g, 1]]) {
+		let m;
+		while ((m = pat.exec(t))) {
+			let i = m.index + m[0].length, depth = 1;
+			while (i < t.length && depth > 0) {
+				const c = t[i];
+				if (c === '"' || c === "'" || c === "`") {
+					const q = c; i++;
+					while (i < t.length) { if (t[i] === "\\") { i += 2; continue; } if (t[i] === q) break; i++; }
+				} else if (c === "(") depth++;
+				else if (c === ")") depth--;
+				i++;
+			}
+			const inner = t.slice(m.index + m[0].length, i - 1);
+			const args = splitArgs(inner);
+			if (args.length > argidx) {
+				const lit = literal(args[argidx]);
+				if (lit && !titles.has(lit)) {
+					const line = t.slice(0, m.index).split("\n").length;
+					bad.push(path.relative(srcRoot, f) + ":" + line + " → " + lit);
+				}
+			}
+		}
+	}
+}
+
+console.log("passage 标题数:", titles.size, "js 文件数:", files.length);
+if (bad.length) {
+	console.log("✗ 不存在的 passage 目标 " + bad.length + " 条:");
+	for (const b of bad.slice(0, 50)) console.log("  " + b);
+	process.exitCode = 1;
+} else {
+	console.log("✓ 所有 App.UI.DOM.link(第4参) / passageLink(第2参) 的目标 passage 均存在");
+}

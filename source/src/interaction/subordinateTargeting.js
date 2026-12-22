@@ -59,7 +59,7 @@ App.UI.subordinateTargeting = function() {
 		node.append(App.UI.SlaveList.slaveSelectionList(
 			s => s.devotion >= -20 && s.fuckdoll === 0 && s.ID !== slave.ID &&
 			(!isAmputee(slave) || !isAmputee(s)) && isSlaveAvailable(s),
-			(s) => App.UI.DOM.passageLink(SlaveFullName(s), '下属目标', () => { slave.subTarget = s.ID; }),
+			(s) => App.UI.DOM.passageLink(SlaveFullName(s), 'Subordinate Targeting', () => { slave.subTarget = s.ID; }),
 		));
 	}
 	return node;

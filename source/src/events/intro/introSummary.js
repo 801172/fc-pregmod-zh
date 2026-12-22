@@ -110,7 +110,7 @@ App.Intro.summary = function() {
 				"返回生态建筑选择",
 				() => {},
 				[],
-				"接管目标"
+				"Takeover Target"
 			)
 		);
 

@@ -566,7 +566,7 @@ App.UI.manageArcology = function() {
 			App.UI.DOM.makeElement("span", `${V.language}.`, ["strong"]),
 			App.UI.DOM.makeElement("div", App.UI.DOM.link(`语言选项`, () => {
 				V.temp.customLanguage = V.language;
-			}, [], "更改语言"), ['indent']),
+			}, [], "Change Language"), ['indent']),
 		);
 
 		return div;

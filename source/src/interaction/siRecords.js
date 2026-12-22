@@ -279,7 +279,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 						cashX(-500, "personalBusiness", slave);
 					},
 					[],
-					"出售奴隶",
+					"Sell Slave",
 					`将${him}挂牌出售将花费${cashFormat(500)}`
 				)
 			);

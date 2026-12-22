@@ -324,7 +324,7 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 						V.bodyswapAnnounced = 1;
 					},
 					[],
-					"远程手术",
+					"Remote Surgery",
 				));
 			}
 			App.Events.addNode(el, r, "div");

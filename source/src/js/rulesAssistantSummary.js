@@ -33,7 +33,7 @@ App.RA.summary = function() {
 					V.currentRule = rule.ID;
 				},
 				[],
-				"规则助手"
+				"Rules Assistant"
 			), "");
 		}
 

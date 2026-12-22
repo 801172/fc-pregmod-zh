@@ -19,10 +19,10 @@ App.Facilities.Nursery.childList = function childList() {
 			list.appendChild(App.UI.sectionBreak());
 
 			if (child.actualAge < 3) {
-				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "婴儿互动"));
+				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "Child Interact"));
 				$(list).append(App.Facilities.Nursery.InfantSummary(child));
 			} else {
-				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "儿童互动"));
+				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "Child Interact"));
 				$(list).append(App.Facilities.Nursery.ChildSummary(child));
 			}
 

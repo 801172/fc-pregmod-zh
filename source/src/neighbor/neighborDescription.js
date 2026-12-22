@@ -4,7 +4,7 @@ App.UI.neighborDescription = function(i) {
 	let r = [];
 	r.push(App.UI.DOM.makeElement("span", V.arcologies[i].name, "bold"));
 	if (V.arcologies[i].direction !== 0) {
-		r.push(`位于你的生态建筑${V.arcologies[i].direction}。它由以下者统治`);
+		r.push(`位于你的生态建筑${App.Neighbor.directionCN(V.arcologies[i].direction)}方向。它由以下者统治`);
 		switch (V.arcologies[i].government) {
 			case "elected officials":
 				r.push(`民选官员，不时使它的发展陷入瘫痪。`);
@@ -31,26 +31,25 @@ App.UI.neighborDescription = function(i) {
 				r.push(`直接民主，使其发展变得危险地不稳定。`);
 		}
 	} else {
-		r.push(`is your arcology.`);
+		r.push(`这是你的生态建筑。`);
 	}
 	let economicUncertainty = App.Utils.economicUncertainty(i);
 	if (V.arcologies[i].direction === 0) {
-		r.push(`你控制着<span class="lime">${V.arcologies[i].ownership}%</span>的弧形建筑${V.arcologies[0].ownership !== 100 ? `, and the largest minority holder controls <span class="orange">${V.arcologies[i].minority}%.</span>` : `.`}`);
+		r.push(`你控制着<span class="lime">${V.arcologies[i].ownership}%</span>的这座生态建筑${V.arcologies[0].ownership !== 100 ? `，最大的少数股东控制着<span class="orange">${V.arcologies[i].minority}%</span>。` : `。`}`);
 	} else if ((V.arcologies[i].government !== "your trustees") && (V.arcologies[i].government !== "your agent")) {
-		r.push(`Its leadership has control of approximately <span class="orange">${Math.trunc(V.arcologies[i].ownership*economicUncertainty)}%</span> of the arcology${(V.arcologies[i].minority > V.arcologies[i].ownership-10) ? `, 在与对手的竞争中仅以危险的微弱优势领先 <span class="tan">${Math.trunc(V.arcologies[i].minority*economicUncertainty)}%</span> share` : ``}.`);
+		r.push(`其领导层控制着这座生态建筑大约<span class="orange">${Math.trunc(V.arcologies[i].ownership*economicUncertainty)}%</span>${(V.arcologies[i].minority > V.arcologies[i].ownership-10) ? `，在与对手的竞争中仅以微弱的优势领先，对手握有<span class="tan">${Math.trunc(V.arcologies[i].minority*economicUncertainty)}%</span>的份额` : ``}。`);
 	}
 	if (V.arcologies[i].PCminority > 0) {
-		r.push(`你拥有<span class="lime">${V.arcologies[i].PCminority}%</span>的这座弧形建筑${(((V.arcologies[i].government === "your trustees") || (V.arcologies[i].government === "your agent")) && V.arcologies[i].minority > V.arcologies[i].PCminority-10) ? `, 在与对手的竞争中仅以危险的微弱优势领先 <span class="red">${Math.trunc(V.arcologies[i].minority*economicUncertainty)}%</span> share` : ``}.`);
+		r.push(`你拥有<span class="lime">${V.arcologies[i].PCminority}%</span>的这座生态建筑${(((V.arcologies[i].government === "your trustees") || (V.arcologies[i].government === "your agent")) && V.arcologies[i].minority > V.arcologies[i].PCminority-10) ? `，在与对手的竞争中仅以微弱的优势领先，对手握有<span class="red">${Math.trunc(V.arcologies[i].minority*economicUncertainty)}%</span>的份额` : ``}。`);
 	}
-	r.push(`这座生态建筑的估计GSP为<span class="yellowgreen">${cashFormat(Math.trunc(0.1*V.arcologies[i].prosperity*economicUncertainty))}m,</span>`);
+	r.push(`这座生态建筑的估计GSP为<span class="yellowgreen">${cashFormat(Math.trunc(0.1*V.arcologies[i].prosperity*economicUncertainty))}百万，</span>`);
 	if (Math.abs(V.arcologies[i].prosperity - averageProsperity) < 5) {
-		r.push(`average among`);
+		r.push(`与邻近生态建筑的平均水平相当。`);
 	} else if (V.arcologies[i].prosperity > averageProsperity) {
-		r.push(`ahead of`);
+		r.push(`领先于邻近生态建筑。`);
 	} else {
-		r.push(`behind`);
+		r.push(`落后于邻近生态建筑。`);
 	}
-	r.push(`its neighbors.`);
 
 	let desc = "";
 	const neighborDescription = [];
@@ -227,13 +226,13 @@ App.UI.neighborDescription = function(i) {
 		const fsScore = V.arcologies[i][fs];
 		if (fsScore > 0) {
 			if (fsScore > 80) {
-				desc = "committed to ";
+				desc = "致力于";
 			} else if (fsScore > 20) {
-				desc = "pursuing ";
+				desc = "推行";
 			} else {
-				desc = "just establishing ";
+				desc = "刚刚建立";
 			}
-			desc += `<span class="gold">${FutureSocieties.displayName(fs)}，</span>并且是`;
+			desc += `<span class="gold">${App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs)}，</span>并且是`;
 			for (const threshold of [95, 40, 0]) {
 				if (fsScore >= threshold) {
 					desc += FSThresholds[fs][threshold] + `.`;

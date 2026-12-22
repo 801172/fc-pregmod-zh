@@ -245,7 +245,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 			el.append(outfitSel);
 		}
 
-		el.append(App.UI.DOM.link("新服装", () => {}, [], "服装设计师"));
+		el.append(App.UI.DOM.link("新服装", () => {}, [], "Outfit Designer"));
 
 		return el;
 	}
@@ -1108,6 +1108,10 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 							slave[category] = name;
 							if (category === "clothes") {
 								slave.choosesOwnClothes = 0;
+							}
+							/* 宗教 mod：戴上「附魔颈环」时弹附魔效果文本 */
+							if (category === "collar" && typeof App !== "undefined" && App.Religion && name === App.Religion.ENCHANT_COLLAR && typeof App.Religion.enchantCollarPopup === "function") {
+								App.Religion.enchantCollarPopup(slave);
 							}
 							refresh();
 						},

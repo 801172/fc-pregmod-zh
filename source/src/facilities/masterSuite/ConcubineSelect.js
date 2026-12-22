@@ -6,7 +6,7 @@ App.Facilities.ConcubineSelect = function() {
 		f.append(App.UI.DOM.link("移除妾室", () => {
 			removeJob(S.Concubine, Job.CONCUBINE);
 		},
-		[], "主卧套房"
+		[], "Master Suite"
 		));
 	} else {
 		f.append(`未指派妃嫔，请从你忠心的奴隶中任命一位。`);

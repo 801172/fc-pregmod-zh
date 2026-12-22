@@ -39,7 +39,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "incubator", "");
 						},
 						[],
-						"分析PC怀孕"
+						"Analyze PC Pregnancy"
 					));
 				}
 				if (incubatorReservations < WL && (reservedChildren + WL - incubatorReservations <= freeTanks)) {
@@ -50,7 +50,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "", "incubator");
 						},
 						[],
-						"分析PC怀孕"
+						"Analyze PC Pregnancy"
 					));
 				} else if (incubatorReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.incubator.name}里没有足够的空余空间容纳你其余的孩子。`);
@@ -68,7 +68,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "nursery", "");
 						},
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				}
 				if (nurseryReservations < WL && (reservedChildrenNursery + WL - nurseryReservations <= freeCribs)) {
@@ -79,7 +79,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "", "nursery");
 						},
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				} else if (nurseryReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.nurseryName}里没有足够的空间容纳你其余的孩子们。`);

@@ -165,7 +165,7 @@ App.Intro.PCBodyIntro = function() {
 					App.UI.Player.syncAgeBasedParameters();
 				},
 				[],
-				"PC外观介绍"
+				"PC Appearance Intro"
 			)
 		);
 

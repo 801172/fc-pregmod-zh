@@ -92,7 +92,7 @@ App.UI.buySlaves = function() {
 								V.returnTo = "Buy Slaves";
 							},
 							[],
-							"批量奴隶介绍"
+							"Bulk Slave Intro"
 						)
 					);
 				}
@@ -108,7 +108,7 @@ App.UI.buySlaves = function() {
 								V.returnTo = "Buy Slaves";
 							},
 							[],
-							"批量奴隶介绍"
+							"Bulk Slave Intro"
 						)
 					);
 				}
@@ -161,7 +161,7 @@ App.UI.buySlaves = function() {
 							V.returnTo = "Buy Slaves";
 						},
 						[],
-						`批量奴隶介绍`
+						`Bulk Slave Intro`
 					)
 				);
 			}
@@ -176,7 +176,7 @@ App.UI.buySlaves = function() {
 							V.returnTo = "Buy Slaves";
 						},
 						[],
-						`批量奴隶介绍`
+						`Bulk Slave Intro`
 					)
 				);
 			}

@@ -61,11 +61,11 @@ App.Neighbor.Interact = function() {
 		App.UI.DOM.appendNewElement("div", node, `你并未对邻近的生态城发动经济战。`);
 	} else {
 		App.Events.addNode(node, [
-			`You have targeted`,
+			`你已将目标锁定为`,
 			App.UI.DOM.makeElement("span", nei.name, "bold"),
-			`for`,
+			`，对其发动`,
 			affect("embargo"),
-			`economic warfare.`
+			`经济战。`
 		], "div");
 		App.UI.DOM.appendNewElement("div", node, makeLinkList("embargo"), "indent");
 	}
@@ -75,9 +75,9 @@ App.Neighbor.Interact = function() {
 		App.UI.DOM.appendNewElement("div", node, `你并未利用自己生态建筑的文化来试图影响邻近生态建筑的发展。`);
 	} else {
 		App.Events.addNode(node, [
-			`You have targeted`,
+			`你已将目标锁定为`,
 			App.UI.DOM.makeElement("span", nei.name, "bold"),
-			`for cultural influence.`,
+			`，对其施加文化影响。`,
 			App.UI.DOM.link("停止",
 				() => {
 					V.arcologies[0].influenceTarget = -1;
@@ -93,11 +93,11 @@ App.Neighbor.Interact = function() {
 			App.UI.DOM.appendNewElement("div", node, `你并未对邻近的生态城发动网络战。`);
 		} else {
 			App.Events.addNode(node, [
-				`You have targeted`,
+				`你已将目标锁定为`,
 				App.UI.DOM.makeElement("span", nei.name, "bold"),
-				`for`,
+				`，发动`,
 				affect("CyberEconomic"),
-				`cyber economic warfare.`
+				`网络经济战。`
 			], "div");
 			App.UI.DOM.appendNewElement("div", node, makeLinkList("CyberEconomic"), "indent");
 		}
@@ -109,9 +109,9 @@ App.Neighbor.Interact = function() {
 			App.Events.addNode(node, [
 				`你已将目标锁定为`,
 				App.UI.DOM.makeElement("span", nei.name, "bold"),
-				`for`,
+				`，发动`,
 				affect("CyberReputation"),
-				`character assassination.`
+				`人格诋毁。`
 			], "div");
 			App.UI.DOM.appendNewElement("div", node, makeLinkList("CyberReputation"), "indent");
 		}
@@ -311,7 +311,7 @@ App.Neighbor.Interact = function() {
 			if (V.arcologies[arcID].government === "your trustees") {
 				container.append(App.UI.DOM.passageLink("任命代理人", "Agent Select"));
 			} else {
-				let linkText = `Recall and reenslave ${him}`;
+				let linkText = `召回并重新奴役${him}`;
 				const residentList = [agent.ID];
 				const agentPartner = getSlaves().find((s) => s.assignment === Job.AGENTPARTNER && s.relationshipTarget === agent.ID)?.value;
 				if (agentPartner) {
@@ -337,26 +337,26 @@ App.Neighbor.Interact = function() {
 			if (V.arcologies[arcID].government === "your agent") {
 				const {His, his, he, himself /* him is already set */} = getPronouns(agent);
 				let r = [];
-				r.push(`${His} ${agent.intelligence > 95 ? `brilliance` : `intelligence`} 和教育是以下方面最重要的品质： ${him}.`);
+				r.push(`${His}${agent.intelligence > 95 ? `才华` : `智力`}与教育，是${him}身上最重要的品质。`);
 				if (agent.actualAge > 35) {
 					r.push(`与首席女奴职位一样，${his}的年龄和经验为${him}的领导地位增添分量。`);
 				}
 				if (agent.career === "an arcology owner") {
 					r.push(`${His}作为生态城主人的职业经历${himself}显然对${him}有用。`);
 				} else if (App.Data.Careers.Leader.HG.includes(agent.career)) {
-					r.push(`${His} career in leadership helps ${him}.`);
+					r.push(`${His}在领导岗位上的经历帮助了${him}。`);
 				}
 				if (agent.fetishStrength > 95) {
 					if ((agent.fetish === "dom") || (agent.fetish === "sadist")) {
 						r.push(`${His}的性支配癖好有助于${him}担任领导角色。`);
 					} else if ((agent.fetish === Fetish.SUBMISSIVE) || (agent.fetish === "masochist")) {
-						r.push(`Unfortunately, ${he} 对领导者有着不恰当的恋物癖。`);
+						r.push(`可惜的是，${he}对领导者有着不合适的恋物癖。`);
 					} else {
 						r.push(`${His}的性癖好会影响${he}领导生态城的方式。`);
 					}
 				}
 				if (agent.energy > 95) {
-					r.push(`终于, ${his} sexual depravity lets ${him} 自然而然地融入了生态建筑社会。`);
+					r.push(`她的性放纵让${him}自然而然地融入了生态建筑社会。`);
 				}
 				App.UI.DOM.appendNewElement("div", container, r.join(' '));
 			}
@@ -367,7 +367,7 @@ App.Neighbor.Interact = function() {
 				arcChanged(arcID);
 			};
 			for (const fs of FutureSocieties.activeFSes(V.arcologies[arcID])) {
-				App.UI.DOM.appendNewElement("div", container, App.UI.DOM.link(`强制放弃 ${FutureSocieties.displayName(fs)}`, forceAbandonment, [fs]));
+				App.UI.DOM.appendNewElement("div", container, App.UI.DOM.link(`强制放弃 ${App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs)}`, forceAbandonment, [fs]));
 			}
 
 			return container;
@@ -386,11 +386,11 @@ App.Neighbor.Interact = function() {
 			const basePrice = Math.trunc((7500 - opinionDiscount) * V.upgradeMultiplierTrade);
 			const controlled = (arcology.government === "your trustees") || (arcology.government === "your agent");
 			if (controlled) {
-				r.push(`由于它处于你的控制之下，要求将货物转移至 ${V.arcologies[0].name}.`);
+				r.push(`由于它处于你的控制之下，你可以要求将货物转移到${V.arcologies[0].name}。`);
 			} else if (V.PC.skill.hacking >= 50) {
-				r.push(`以你的能力，可以将一批外运货物改道至 ${V.arcologies[0].name} for your retrieval.`);
+				r.push(`以你的能力，可以将一批外运货物改道送往${V.arcologies[0].name}，由你来取。`);
 			} else if (arcology.direction === V.arcologies[0].embargoTarget) {
-				r.push(`然而，由于你正在实施禁运，与以下地区的贸易 ${arcology.name} is not possible.`);
+				r.push(`然而，由于你正在实施禁运，无法与${arcology.name}进行贸易。`);
 			}
 			App.UI.DOM.appendNewElement("p", container, r.join(' '));
 
@@ -435,29 +435,29 @@ App.Neighbor.Interact = function() {
 				}
 			}
 
-			addAcquisitionBlock("FSRomanRevivalist", "a toga", "clothes", "togas", () => { V.boughtItem.clothing.toga = 1; });
-			addAcquisitionBlock("FSEdoRevivalist", "a kimono", "clothes", "kimonos", () => { V.boughtItem.clothing.kimono = 1; });
-			addAcquisitionBlock("FSArabianRevivalist", "harem gauze", "clothes", "silken harem garb", () => { V.boughtItem.clothing.harem = 1; });
-			addAcquisitionBlock("FSAztecRevivalist", "a huipil", "clothes", "huipils", () => { V.boughtItem.clothing.huipil = 1; });
-			addAcquisitionBlock("FSChineseRevivalist", "a slutty qipao", "clothes", "skimpy qipaos", () => { V.boughtItem.clothing.qipao = 1; });
-			addAcquisitionBlock("FSEgyptianRevivalist", "ancient Egyptian", "collar", "Egyptian necklace replicas", () => { V.boughtItem.clothing.egypt = 1; });
-			addAcquisitionBlock("FSPaternalist", "conservative clothing", "clothes", "conservative clothing", () => { V.boughtItem.clothing.conservative = 1; });
-			addAcquisitionBlock("FSDegradationist", "chains", "clothes", "binding chains", () => { V.boughtItem.clothing.chains = 1; });
-			addAcquisitionBlock("FSGenderFundamentalist", "a bunny outfit", "clothes", "bunny suits", () => { V.boughtItem.clothing.bunny = 1; });
-			addAcquisitionBlock("FSIntellectualDependency", "a bimbo outfit", "clothes", "bimbo attire", () => { V.boughtItem.clothing.bimbo = 1; });
-			addAcquisitionBlock("FSSlaveProfessionalism", "a courtesan dress", "clothes", "courtesan dresses", () => { V.boughtItem.clothing.courtesan = 1; });
+			addAcquisitionBlock("FSRomanRevivalist", "a toga", "clothes", "托加袍", () => { V.boughtItem.clothing.toga = 1; });
+			addAcquisitionBlock("FSEdoRevivalist", "a kimono", "clothes", "和服", () => { V.boughtItem.clothing.kimono = 1; });
+			addAcquisitionBlock("FSArabianRevivalist", "harem gauze", "clothes", "丝质后宫装", () => { V.boughtItem.clothing.harem = 1; });
+			addAcquisitionBlock("FSAztecRevivalist", "a huipil", "clothes", "胡皮尔衫", () => { V.boughtItem.clothing.huipil = 1; });
+			addAcquisitionBlock("FSChineseRevivalist", "a slutty qipao", "clothes", "暴露旗袍", () => { V.boughtItem.clothing.qipao = 1; });
+			addAcquisitionBlock("FSEgyptianRevivalist", "ancient Egyptian", "collar", "埃及项链仿制品", () => { V.boughtItem.clothing.egypt = 1; });
+			addAcquisitionBlock("FSPaternalist", "保守服装", "clothes", "保守服装", () => { V.boughtItem.clothing.conservative = 1; });
+			addAcquisitionBlock("FSDegradationist", "chains", "clothes", "束缚锁链", () => { V.boughtItem.clothing.chains = 1; });
+			addAcquisitionBlock("FSGenderFundamentalist", "a bunny outfit", "clothes", "兔女郎装", () => { V.boughtItem.clothing.bunny = 1; });
+			addAcquisitionBlock("FSIntellectualDependency", "a bimbo outfit", "clothes", "无脑花瓶装", () => { V.boughtItem.clothing.bimbo = 1; });
+			addAcquisitionBlock("FSSlaveProfessionalism", "a courtesan dress", "clothes", "交际花礼服", () => { V.boughtItem.clothing.courtesan = 1; });
 			// addAcquisitionBlock("FSPetiteAdmiration", "petite dress", "clothes", "petite-sized dresses", () => { V.boughtItem.clothing.petite = 1; });
-			addAcquisitionBlock("FSPhysicalIdealist", "body oil", "clothes", "body oil", () => { V.boughtItem.clothing.oil = 1; });
+			addAcquisitionBlock("FSPhysicalIdealist", "身体精油", "clothes", "身体精油", () => { V.boughtItem.clothing.oil = 1; });
 			addAcquisitionBlock("FSHedonisticDecadence", "紧身长裤和短款上衣", "clothes", "紧身裤和露脐上衣", () => { V.boughtItem.clothing.lazyClothes = 1; });
-			addAcquisitionBlock("FSChattelReligionist", "a chattel habit", "clothes", "chattel religionist habits", () => { V.boughtItem.clothing.habit = 1; });
-			addAcquisitionBlock("FSPastoralist", "Western clothing", "clothes", "Western clothing", () => { V.boughtItem.clothing.western = 1; });
-			addAcquisitionBlock("FSRepopulationFocus", "a maternity dress", "clothes", "maternity dresses", () => { V.boughtItem.clothing.maternityDress = 1; });
-			addAcquisitionBlock("FSRepopulationFocus", "孕妇穿的迷人内衣", "clothes", "maternity lingerie", () => { V.boughtItem.clothing.maternityLingerie = 1; });
-			addAcquisitionBlock("FSRepopulationFocus", "一个小型共情孕肚", "bellyAccessory", "empathy bellies", () => { V.boughtItem.clothing.belly = 1; });
-			addAcquisitionBlock("FSStatuesqueGlorification", "platform heels", "shoes", "platform shoes", () => { V.boughtItem.shoes.heels = 1; });
+			addAcquisitionBlock("FSChattelReligionist", "a chattel habit", "clothes", "奴隶宗教修女袍", () => { V.boughtItem.clothing.habit = 1; });
+			addAcquisitionBlock("FSPastoralist", "西式服装", "clothes", "西式服装", () => { V.boughtItem.clothing.western = 1; });
+			addAcquisitionBlock("FSRepopulationFocus", "a maternity dress", "clothes", "孕妇裙", () => { V.boughtItem.clothing.maternityDress = 1; });
+			addAcquisitionBlock("FSRepopulationFocus", "孕妇穿的迷人内衣", "clothes", "孕妇情趣内衣", () => { V.boughtItem.clothing.maternityLingerie = 1; });
+			addAcquisitionBlock("FSRepopulationFocus", "一个小型共情孕肚", "bellyAccessory", "共情孕肚", () => { V.boughtItem.clothing.belly = 1; });
+			addAcquisitionBlock("FSStatuesqueGlorification", "platform heels", "shoes", "厚底鞋", () => { V.boughtItem.shoes.heels = 1; });
 
 			if (exports !== 1) {
-				const luck = (arcology.direction === V.arcologies[0].embargoTarget) ? `幸运的是` : `Unfortunately`;
+				const luck = (arcology.direction === V.arcologies[0].embargoTarget) ? `幸运的是` : `不幸的是`;
 				App.UI.DOM.appendNewElement("p", container, `${luck}，他们没有任何有价值的东西。`);
 			}
 

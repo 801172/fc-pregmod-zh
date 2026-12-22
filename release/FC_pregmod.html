@@ -2384,6 +2384,12 @@ App.Data.slaveWear = {
 
 			}
 		],
+		["附魔颈环",
+			{
+				name: "附魔颈环",
+				note: "黑市来的颈饰。不限量、不用库存；戴上时弹出附魔的效果文本，之后每周按附魔囚具结算。"
+			}
+		],
 	]),
 
 	faceAccessory: new Map([
@@ -39201,7 +39207,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = 'b23f892' ;
+App.Version.commitHash = '7933fdd' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -68686,7 +68692,7 @@ App.UI.manageArcology = function() {
 			App.UI.DOM.makeElement("span", `${V.language}.`, ["strong"]),
 			App.UI.DOM.makeElement("div", App.UI.DOM.link(`语言选项`, () => {
 				V.temp.customLanguage = V.language;
-			}, [], "更改语言"), ['indent']),
+			}, [], "Change Language"), ['indent']),
 		);
 
 		return div;
@@ -109210,7 +109216,7 @@ App.UI.Cheat.cheatEditActor = function(actor) {
 				cleanup();
 			},
 			[],
-			"作弊编辑角色应用"
+			"Cheat Edit Actor Apply"
 		));
 		return el;
 	}
@@ -109827,7 +109833,7 @@ App.UI.SlaveInteract.cheatEditSlave = function(slave) {
 				delete V.temp.cheatActor;
 			},
 			[],
-			"奴隶互动"
+			"Slave Interact"
 		));
 		App.Utils.showSlaveChanges(V.temp.cheatActor, getSlave(V.temp.AS), (val) => App.UI.DOM.appendNewElement("div", el, val), " ");
 		App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(
@@ -130054,7 +130060,7 @@ App.Desc.officeDescription = function(lastElement) {
 						V.temp.AS = obj.id;
 					},
 					[],
-					"奴隶互动"
+					"Slave Interact"
 				);
 			} else {
 				return obj.name;
@@ -300634,7 +300640,7 @@ App.Intro.summary = function() {
 				"返回生态建筑选择",
 				() => {},
 				[],
-				"接管目标"
+				"Takeover Target"
 			)
 		);
 
@@ -303499,7 +303505,7 @@ App.Intro.PCBodyIntro = function() {
 					App.UI.Player.syncAgeBasedParameters();
 				},
 				[],
-				"PC外观介绍"
+				"PC Appearance Intro"
 			)
 		);
 
@@ -358588,7 +358594,7 @@ App.UI.geneLab = function() {
 			() => {
 				V.donatrix = 0;
 				V.receptrix = 0;
-			}, [], "克隆变通方法",
+			}, [], "Cloning Workaround",
 		));
 	}
 	return node;
@@ -359334,7 +359340,7 @@ App.UI.incubator = function() {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`分析怀孕`
+										`Analyze Pregnancy`
 									)
 								);
 							}
@@ -359389,7 +359395,7 @@ App.UI.incubator = function() {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`分析怀孕`
+										`Analyze Pregnancy`
 									)
 								);
 							}
@@ -359425,7 +359431,7 @@ App.UI.incubator = function() {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`分析怀孕`
+										`Analyze Pregnancy`
 									)
 								);
 							}
@@ -359454,7 +359460,7 @@ App.UI.incubator = function() {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -359489,7 +359495,7 @@ App.UI.incubator = function() {
 										V.temp.AS = slave.ID;
 									},
 									[],
-									`分析怀孕`
+									`Analyze Pregnancy`
 								)
 							);
 						}
@@ -359606,7 +359612,7 @@ App.UI.incubator = function() {
 					`检查怀孕`,
 					() => { },
 					[],
-					`分析PC怀孕`
+					`Analyze PC Pregnancy`
 				)
 			);
 		}
@@ -359969,7 +359975,7 @@ App.UI.incubator = function() {
 								V.temp.AS = tank.ID;
 							},
 							[],
-							"孵化器回收变通方法"
+							"Incubator Retrieval Workaround"
 						),
 						App.UI.DOM.passageLink("编辑奴隶", "Cheat Edit Actor", () => {
 							App.Verify.tankSlaveState(`getTankSlave(${tank.ID})`, tank);
@@ -360106,7 +360112,7 @@ App.UI.incubator = function() {
 							V.temp.AS = tank.ID;
 						},
 						[],
-						`检查坦克设置`
+						`Inspect Tank Settings`
 					)
 				);
 
@@ -360120,7 +360126,7 @@ App.UI.incubator = function() {
 								V.temp.AS = tank.ID;
 							},
 							[],
-							`孵化器回收变通方法`
+							`Incubator Retrieval Workaround`
 						)
 					);
 				}
@@ -361693,7 +361699,7 @@ App.Facilities.ConcubineSelect = function() {
 		f.append(App.UI.DOM.link("移除妾室", () => {
 			removeJob(S.Concubine, Job.CONCUBINE);
 		},
-		[], "主卧套房"
+		[], "Master Suite"
 		));
 	} else {
 		f.append(`未指派妃嫔，请从你忠心的奴隶中任命一位。`);
@@ -362711,7 +362717,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -362766,7 +362772,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -362808,7 +362814,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`分析怀孕`
+										`Analyze Pregnancy`
 									)
 								);
 							}
@@ -362855,7 +362861,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 													V.temp.AS = slave.ID;
 												},
 												[],
-												`分析怀孕`
+												`Analyze Pregnancy`
 											)
 										);
 									}
@@ -362911,7 +362917,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -362952,7 +362958,7 @@ App.Facilities.Nursery.nursery = class Nursery extends App.Facilities.Facility {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -363940,10 +363946,10 @@ App.Facilities.Nursery.childList = function childList() {
 			list.appendChild(App.UI.sectionBreak());
 
 			if (child.actualAge < 3) {
-				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "婴儿互动"));
+				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "Child Interact"));
 				$(list).append(App.Facilities.Nursery.InfantSummary(child));
 			} else {
-				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "儿童互动"));
+				$(list).append(App.UI.DOM.link(SlaveFullName(child), (id) => V.activeChild = getInfant(id), [child.ID], "Child Interact"));
 				$(list).append(App.Facilities.Nursery.ChildSummary(child));
 			}
 
@@ -369768,7 +369774,7 @@ App.Facilities.StewardessSelect = function() {
 		f.append(App.UI.DOM.link("移除空乘", () => {
 			removeJob(S.Stewardess, Job.STEWARD);
 		},
-		[], "仆役宿舍"
+		[], "Servants' Quarters"
 		));
 	} else {
 		f.append(`未指派女管家，请从你忠心的奴隶中任命一位。`);
@@ -371466,7 +371472,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "incubator", "");
 						},
 						[],
-						"分析PC怀孕"
+						"Analyze PC Pregnancy"
 					));
 				}
 				if (incubatorReservations < WL && (reservedChildren + WL - incubatorReservations <= freeTanks)) {
@@ -371477,7 +371483,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "", "incubator");
 						},
 						[],
-						"分析PC怀孕"
+						"Analyze PC Pregnancy"
 					));
 				} else if (incubatorReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.incubator.name}里没有足够的空余空间容纳你其余的孩子。`);
@@ -371495,7 +371501,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "nursery", "");
 						},
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				}
 				if (nurseryReservations < WL && (reservedChildrenNursery + WL - nurseryReservations <= freeCribs)) {
@@ -371506,7 +371512,7 @@ App.UI.analyzePCPregnancy = function() {
 							WombChangeReserveType(V.PC, "", "nursery");
 						},
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				} else if (nurseryReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.nurseryName}里没有足够的空间容纳你其余的孩子们。`);
@@ -371858,7 +371864,7 @@ App.UI.analyzePregnancy = function() {
 						`将${his}的所有孩子从${V.incubator.name}移除`,
 						() => WombChangeReserveType(slave, "incubator", ""),
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				}
 				if (incubatorReservations < WL && (reservedChildren + WL - incubatorReservations <= freeTanks)) {
@@ -371869,7 +371875,7 @@ App.UI.analyzePregnancy = function() {
 							WombChangeReserveType(slave, "", "incubator");
 						},
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				} else if (incubatorReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.incubator.name}里没有足够的空余空间容纳${his}其余的孩子。`);
@@ -371885,7 +371891,7 @@ App.UI.analyzePregnancy = function() {
 						`将所有${his}的孩子从${V.nurseryName}移除`,
 						() => WombChangeReserveType(slave, "nursery", ""),
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				}
 				if (nurseryReservations < WL && (FetusGlobalReserveCount("nursery") + WL - nurseryReservations <= freeCribs)) {
@@ -371896,7 +371902,7 @@ App.UI.analyzePregnancy = function() {
 							WombChangeReserveType(slave, "", "nursery");
 						},
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				} else if (nurseryReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.nurseryName}里没有足够的空间容纳${his}其余的孩子们。`);
@@ -372853,7 +372859,7 @@ App.UI.surgeryPassageExotic = function(slave, refresh, cheat = false) {
 						V.bodyswapAnnounced = 1;
 					},
 					[],
-					"远程手术",
+					"Remote Surgery",
 				));
 			}
 			App.Events.addNode(el, r, "div");
@@ -387863,7 +387869,7 @@ App.UI.optionsPassage = function() {
 						jQuery(results).empty().append(`声望重置为 ${V.rep}`);
 					},
 					[],
-					"选项"
+					"Options"
 				)
 			);
 		}
@@ -387877,7 +387883,7 @@ App.UI.optionsPassage = function() {
 						jQuery(results).empty().append(`现金已重置为 ${V.cash}`);
 					},
 					[],
-					"选项"
+					"Options"
 				)
 			);
 		}
@@ -388496,7 +388502,7 @@ App.UI.optionsPassage = function() {
 							V.corp.Announced = 1;
 						},
 						[],
-						"选项"
+						"Options"
 					)
 				);
 			}
@@ -388648,7 +388654,7 @@ App.UI.optionsPassage = function() {
 					V.ui = "start";
 				},
 				[],
-				"新游戏加成"
+				"New Game Plus"
 			), ["indent"]);
 			if (V.debugMode) {
 				App.UI.DOM.appendNewElement("div", f, App.Arcology.purchase());
@@ -392732,7 +392738,7 @@ App.UI.View.mainLinks = function() {
 								V.tabChoice.RemoteSurgery = "Structural";
 							},
 							[],
-							"远程手术")
+							"Remote Surgery")
 						, "clear-formatting"
 					),
 					" which ");
@@ -404924,7 +404930,7 @@ App.UI.coursingAssociation = function() {
 		App.Events.addParagraph(node, [
 			App.UI.DOM.makeElement("div", "解雇你的猎犬：", "bold"),
 			App.UI.SlaveList.render([V.LurcherID], new Array(),
-				(slave) => App.UI.DOM.passageLink(SlaveFullName(slave), '赛跑协会', () => removeJob(slave, Job.LURCHER)))
+				(slave) => App.UI.DOM.passageLink(SlaveFullName(slave), 'Coursing Association', () => removeJob(slave, Job.LURCHER)))
 		]);
 	}
 
@@ -412868,7 +412874,7 @@ App.UI.SlaveInteract.records = function(slave, refresh) {
 						cashX(-500, "personalBusiness", slave);
 					},
 					[],
-					"出售奴隶",
+					"Sell Slave",
 					`将${him}挂牌出售将花费${cashFormat(500)}`
 				)
 			);
@@ -413834,7 +413840,7 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 			el.append(outfitSel);
 		}
 
-		el.append(App.UI.DOM.link("新服装", () => {}, [], "服装设计师"));
+		el.append(App.UI.DOM.link("新服装", () => {}, [], "Outfit Designer"));
 
 		return el;
 	}
@@ -414697,6 +414703,10 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 							slave[category] = name;
 							if (category === "clothes") {
 								slave.choosesOwnClothes = 0;
+							}
+							/* 宗教 mod：戴上「附魔颈环」时弹附魔效果文本 */
+							if (category === "collar" && typeof App !== "undefined" && App.Religion && name === App.Religion.ENCHANT_COLLAR && typeof App.Religion.enchantCollarPopup === "function") {
+								App.Religion.enchantCollarPopup(slave);
 							}
 							refresh();
 						},
@@ -416095,7 +416105,7 @@ App.UI.subordinateTargeting = function() {
 		node.append(App.UI.SlaveList.slaveSelectionList(
 			s => s.devotion >= -20 && s.fuckdoll === 0 && s.ID !== slave.ID &&
 			(!isAmputee(slave) || !isAmputee(s)) && isSlaveAvailable(s),
-			(s) => App.UI.DOM.passageLink(SlaveFullName(s), '下属目标', () => { slave.subTarget = s.ID; }),
+			(s) => App.UI.DOM.passageLink(SlaveFullName(s), 'Subordinate Targeting', () => { slave.subTarget = s.ID; }),
 		));
 	}
 	return node;
@@ -450601,7 +450611,7 @@ App.RA.summary = function() {
 					V.currentRule = rule.ID;
 				},
 				[],
-				"规则助手"
+				"Rules Assistant"
 			), "");
 		}
 
@@ -485740,7 +485750,7 @@ App.Markets["家庭清仓者"] = function() {
 					V.returnTo = "Buy Slaves";
 				},
 				[],
-				"批量奴隶介绍"
+				"Bulk Slave Intro"
 			)
 		);
 	} else {
@@ -488350,7 +488360,7 @@ App.UI.buySlaves = function() {
 								V.returnTo = "Buy Slaves";
 							},
 							[],
-							"批量奴隶介绍"
+							"Bulk Slave Intro"
 						)
 					);
 				}
@@ -488366,7 +488376,7 @@ App.UI.buySlaves = function() {
 								V.returnTo = "Buy Slaves";
 							},
 							[],
-							"批量奴隶介绍"
+							"Bulk Slave Intro"
 						)
 					);
 				}
@@ -488419,7 +488429,7 @@ App.UI.buySlaves = function() {
 							V.returnTo = "Buy Slaves";
 						},
 						[],
-						`批量奴隶介绍`
+						`Bulk Slave Intro`
 					)
 				);
 			}
@@ -488434,7 +488444,7 @@ App.UI.buySlaves = function() {
 							V.returnTo = "Buy Slaves";
 						},
 						[],
-						`批量奴隶介绍`
+						`Bulk Slave Intro`
 					)
 				);
 			}
@@ -489489,34 +489499,34 @@ App.Neighbor.PassiveFSInfluence = class {
 		// passive growth influence
 		arcology[fs] += shared.length;
 		if (V.showNeighborDetails && shared.length > 0) {
-			t.push(FutureSocieties.displayName(fs));
+			t.push(App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs));
 			if (fs === "FSSubjugationist") {
-				t.push(`of ${arcology.FSSubjugationistRace} 人`);
+				t.push(`（针对${arcology.FSSubjugationistRace}人）`);
 			} else if (fs === "FSSupremacist") {
-				t.push(`为了 ${arcology.FSSupremacistRace} people`);
+				t.push(`（为了${arcology.FSSupremacistRace}人）`);
 			}
-			t.push(`in ${arcology.name} 受到`);
-			const sharedNames = shared.map((i) => V.arcologies[i].name + "'s");
-			t.push(`${toSentence(sharedNames)} 更先进的 ${shared.length === 1 ? "society" : "societies"}.`);
+			t.push(`在${arcology.name}受到`);
+			const sharedNames = shared.map((i) => V.arcologies[i].name);
+			t.push(`${toSentence(sharedNames)}更先进社会的影响。`);
 		}
 
 		// passive slowing influence
 		arcology[fs] -= conflicting.size;
 		if (V.showNeighborDetails && conflicting.size > 0) {
 			/** @type {string} */
-			let actualDisplayName = FutureSocieties.displayName(fs);
+			let actualDisplayName = App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs);
 			if (fs === "FSSubjugationist") {
-				actualDisplayName = `${arcology.FSSubjugationistRace} 驯服主义`;
+				actualDisplayName = `${arcology.FSSubjugationistRace}驯服主义`;
 			} else if (fs === "FSSupremacist") {
-				actualDisplayName = `${arcology.FSSupremacistRace} 优越性`;
+				actualDisplayName = `${arcology.FSSupremacistRace}优越性`;
 			}
-			t.push(`的发展因与${actualDisplayName} in ${arcology.name}的接触而减缓`);
+			t.push(`的发展因与${actualDisplayName}在${arcology.name}的接触而减缓`);
 			let conflictOutput = [];
 			for (const [conflictFS, arcs] of conflicting) {
-				const conflictNames = arcs.map((i) => V.arcologies[i].name + "'s");
-				conflictOutput.push(`${toSentence(conflictNames)} more advanced ${FutureSocieties.displayAdj(conflictFS)} ${arcs.length === 1 ? "society" : "societies"}`);
+				const conflictNames = arcs.map((i) => V.arcologies[i].name);
+				conflictOutput.push(`${toSentence(conflictNames)}更先进的${App.Neighbor.fsName ? App.Neighbor.fsName(conflictFS) : FutureSocieties.displayAdj(conflictFS)}社会`);
 			}
-			t.push(toSentence(conflictOutput) + '.');
+			t.push(toSentence(conflictOutput) + '。');
 		}
 
 		return t.join(" ");
@@ -489538,7 +489548,7 @@ App.UI.neighborDescription = function(i) {
 	let r = [];
 	r.push(App.UI.DOM.makeElement("span", V.arcologies[i].name, "bold"));
 	if (V.arcologies[i].direction !== 0) {
-		r.push(`位于你的生态建筑${V.arcologies[i].direction}。它由以下者统治`);
+		r.push(`位于你的生态建筑${App.Neighbor.directionCN(V.arcologies[i].direction)}方向。它由以下者统治`);
 		switch (V.arcologies[i].government) {
 			case "elected officials":
 				r.push(`民选官员，不时使它的发展陷入瘫痪。`);
@@ -489565,26 +489575,25 @@ App.UI.neighborDescription = function(i) {
 				r.push(`直接民主，使其发展变得危险地不稳定。`);
 		}
 	} else {
-		r.push(`is your arcology.`);
+		r.push(`这是你的生态建筑。`);
 	}
 	let economicUncertainty = App.Utils.economicUncertainty(i);
 	if (V.arcologies[i].direction === 0) {
-		r.push(`你控制着<span class="lime">${V.arcologies[i].ownership}%</span>的弧形建筑${V.arcologies[0].ownership !== 100 ? `, and the largest minority holder controls <span class="orange">${V.arcologies[i].minority}%.</span>` : `.`}`);
+		r.push(`你控制着<span class="lime">${V.arcologies[i].ownership}%</span>的这座生态建筑${V.arcologies[0].ownership !== 100 ? `，最大的少数股东控制着<span class="orange">${V.arcologies[i].minority}%</span>。` : `。`}`);
 	} else if ((V.arcologies[i].government !== "your trustees") && (V.arcologies[i].government !== "your agent")) {
-		r.push(`Its leadership has control of approximately <span class="orange">${Math.trunc(V.arcologies[i].ownership*economicUncertainty)}%</span> of the arcology${(V.arcologies[i].minority > V.arcologies[i].ownership-10) ? `, 在与对手的竞争中仅以危险的微弱优势领先 <span class="tan">${Math.trunc(V.arcologies[i].minority*economicUncertainty)}%</span> share` : ``}.`);
+		r.push(`其领导层控制着这座生态建筑大约<span class="orange">${Math.trunc(V.arcologies[i].ownership*economicUncertainty)}%</span>${(V.arcologies[i].minority > V.arcologies[i].ownership-10) ? `，在与对手的竞争中仅以微弱的优势领先，对手握有<span class="tan">${Math.trunc(V.arcologies[i].minority*economicUncertainty)}%</span>的份额` : ``}。`);
 	}
 	if (V.arcologies[i].PCminority > 0) {
-		r.push(`你拥有<span class="lime">${V.arcologies[i].PCminority}%</span>的这座弧形建筑${(((V.arcologies[i].government === "your trustees") || (V.arcologies[i].government === "your agent")) && V.arcologies[i].minority > V.arcologies[i].PCminority-10) ? `, 在与对手的竞争中仅以危险的微弱优势领先 <span class="red">${Math.trunc(V.arcologies[i].minority*economicUncertainty)}%</span> share` : ``}.`);
+		r.push(`你拥有<span class="lime">${V.arcologies[i].PCminority}%</span>的这座生态建筑${(((V.arcologies[i].government === "your trustees") || (V.arcologies[i].government === "your agent")) && V.arcologies[i].minority > V.arcologies[i].PCminority-10) ? `，在与对手的竞争中仅以微弱的优势领先，对手握有<span class="red">${Math.trunc(V.arcologies[i].minority*economicUncertainty)}%</span>的份额` : ``}。`);
 	}
-	r.push(`这座生态建筑的估计GSP为<span class="yellowgreen">${cashFormat(Math.trunc(0.1*V.arcologies[i].prosperity*economicUncertainty))}m,</span>`);
+	r.push(`这座生态建筑的估计GSP为<span class="yellowgreen">${cashFormat(Math.trunc(0.1*V.arcologies[i].prosperity*economicUncertainty))}百万，</span>`);
 	if (Math.abs(V.arcologies[i].prosperity - averageProsperity) < 5) {
-		r.push(`average among`);
+		r.push(`与邻近生态建筑的平均水平相当。`);
 	} else if (V.arcologies[i].prosperity > averageProsperity) {
-		r.push(`ahead of`);
+		r.push(`领先于邻近生态建筑。`);
 	} else {
-		r.push(`behind`);
+		r.push(`落后于邻近生态建筑。`);
 	}
-	r.push(`its neighbors.`);
 
 	let desc = "";
 	const neighborDescription = [];
@@ -489761,13 +489770,13 @@ App.UI.neighborDescription = function(i) {
 		const fsScore = V.arcologies[i][fs];
 		if (fsScore > 0) {
 			if (fsScore > 80) {
-				desc = "committed to ";
+				desc = "致力于";
 			} else if (fsScore > 20) {
-				desc = "pursuing ";
+				desc = "推行";
 			} else {
-				desc = "just establishing ";
+				desc = "刚刚建立";
 			}
-			desc += `<span class="gold">${FutureSocieties.displayName(fs)}，</span>并且是`;
+			desc += `<span class="gold">${App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs)}，</span>并且是`;
 			for (const threshold of [95, 40, 0]) {
 				if (fsScore >= threshold) {
 					desc += FSThresholds[fs][threshold] + `.`;
@@ -489799,6 +489808,47 @@ App.UI.neighborDescription = function(i) {
 	return el;
 };
 /* twine-user-script #1236: "neighborDisplay.js" */
+App.Neighbor = App.Neighbor || {};
+
+/* 外交页中文名映射（FS / 方位 / 政体） */
+App.Neighbor.FS_CN = {
+	FSSupremacist: "种族至上主义", FSSubjugationist: "种族奴役主义",
+	FSGenderRadicalist: "性别激进主义", FSGenderFundamentalist: "性别原教旨主义",
+	FSDegradationist: "降级主义", FSPaternalist: "父权主义", FSBodyPurist: "身体纯净主义",
+	FSTransformationFetishist: "改造癖", FSYouthPreferentialist: "幼龄偏好主义",
+	FSMaturityPreferentialist: "成熟偏好主义", FSSlimnessEnthusiast: "苗条狂热",
+	FSAssetExpansionist: "资产扩张主义", FSPastoralist: "畜牧主义",
+	FSCummunism: "精液公社主义", FSPhysicalIdealist: "体魄理想主义",
+	FSHedonisticDecadence: "享乐主义", FSChattelReligionist: "奴隶宗教主义",
+	FSNull: "多元文化主义", FSIncestFetishist: "乱伦癖",
+	FSRomanRevivalist: "罗马复兴主义", FSNeoImperialist: "新帝国主义",
+	FSEgyptianRevivalist: "埃及复兴主义", FSEdoRevivalist: "江户复兴主义",
+	FSArabianRevivalist: "阿拉伯复兴主义", FSChineseRevivalist: "中华复兴主义",
+	FSAztecRevivalist: "阿兹特克复兴主义", FSAntebellumRevivalist: "战前复兴主义",
+	FSRepopulationFocus: "人口增长主义", FSRestart: "优生主义",
+	FSIntellectualDependency: "智力依赖主义", FSSlaveProfessionalism: "奴隶职业化主义",
+	FSPetiteAdmiration: "娇小崇拜", FSStatuesqueGlorification: "高大崇拜"
+};
+App.Neighbor.fsName = function (fs) {
+	return (App.Neighbor.FS_CN && App.Neighbor.FS_CN[fs]) || FutureSocieties.displayName(fs);
+};
+App.Neighbor.DIR_CN = {
+	northwest: "西北", north: "北", northeast: "东北", west: "西",
+	east: "东", southwest: "西南", south: "南", southeast: "东南", 0: "中心"
+};
+App.Neighbor.directionCN = function (dir) {
+	if (dir === 0) { return "中心"; }
+	return App.Neighbor.DIR_CN[dir] || String(dir);
+};
+App.Neighbor.GOV_CN = {
+	"elected officials": "民选官员", "a committee": "一个委员会", "an oligarchy": "一小群显要",
+	"your trustees": "你的受托人", "an individual": "一个个体", "your agent": "你的代理人",
+	"a corporation": "一家公司"
+};
+App.Neighbor.govCN = function (gov) {
+	return App.Neighbor.GOV_CN[gov] || "直接民主";
+};
+
 App.Neighbor.Display = class {
 	/** Create a neighbor display controller
 	 * @param {function(number):void} onSelection function to be called when selection changes
@@ -489823,11 +489873,11 @@ App.Neighbor.Display = class {
 			}
 		}
 
-		container.append("Neighbor display mode: ");
+		container.append("邻居显示方式：");
 		container.appendChild(App.UI.DOM.generateLinksStrip([
-			makeSortLink.call(this, "List by ID", "list"),
-			makeSortLink.call(this, "List by Name", "list-name"),
-			makeSortLink.call(this, "City Grid", "grid")
+			makeSortLink.call(this, "按编号列出", "list"),
+			makeSortLink.call(this, "按名称列出", "list-name"),
+			makeSortLink.call(this, "城市网格", "grid")
 		]));
 
 		// pick a mode
@@ -489918,20 +489968,20 @@ App.Neighbor.Display = class {
 			if (arcID === 0) {
 				gov = App.UI.DOM.appendNewElement("div", frag, "你的生态建筑； ");
 			} else {
-				gov = App.UI.DOM.appendNewElement("div", frag, capFirstChar(arcology.government) + '; ');
+				gov = App.UI.DOM.appendNewElement("div", frag, App.Neighbor.govCN(arcology.government) + '；');
 			}
 			const estimatedGSP = Math.trunc(0.1 * arcology.prosperity * App.Utils.economicUncertainty(arcID));
-			App.UI.DOM.appendNewElement("span", gov, cashFormat(estimatedGSP) + "m GSP", "cash");
+			App.UI.DOM.appendNewElement("span", gov, cashFormat(estimatedGSP) + " 百万GSP", "cash");
 			return frag;
 		}
 
 		function fsFrag() {
 			let frag = document.createDocumentFragment();
-			frag.appendChild(document.createTextNode("FS: "));
+			frag.appendChild(document.createTextNode("思潮："));
 			const FSes = FutureSocieties.activeFSes(arcology);
 			if (arcID === 0) {
 				for (const fs of FSes) {
-					frag.appendChild(withTooltip("⯁", FutureSocieties.displayName(fs), "steelblue"));
+					frag.appendChild(withTooltip("⯁", App.Neighbor.fsName(fs), "steelblue"));
 				}
 			} else {
 				const diplomatic = FutureSocieties.diplomaticFSes(arcology, V.arcologies[0]);
@@ -489945,7 +489995,7 @@ App.Neighbor.Display = class {
 							style = "red";
 						}
 					}
-					frag.appendChild(withTooltip("⯁", FutureSocieties.displayName(fs), style));
+					frag.appendChild(withTooltip("⯁", App.Neighbor.fsName(fs), style));
 				}
 			}
 			return App.UI.DOM.makeElement("div", frag);
@@ -489958,14 +490008,14 @@ App.Neighbor.Display = class {
 			const hostilePercent = owned ? `${arcology.minority}%` : `${arcology.ownership}%`;
 			const challengerPercent = owned ? null : `${arcology.minority}%`;
 			const publicPercent = `${100 - (arcology.ownership + arcology.minority + arcology.PCminority)}%`;
-			App.UI.DOM.appendNewElement("li", frag, withTooltip(yourPercent, "Your ownership", "steelblue"));
+			App.UI.DOM.appendNewElement("li", frag, withTooltip(yourPercent, "你的持股", "steelblue"));
 			if (arcID !== 0) {
-				App.UI.DOM.appendNewElement("li", frag, withTooltip(publicPercent, "Public ownership", "yellow"));
+				App.UI.DOM.appendNewElement("li", frag, withTooltip(publicPercent, "公共持股", "yellow"));
 			}
 			if (challengerPercent) {
-				App.UI.DOM.appendNewElement("li", frag, withTooltip(challengerPercent, "Minority challenger ownership", "orange"));
+				App.UI.DOM.appendNewElement("li", frag, withTooltip(challengerPercent, "少数挑战者持股", "orange"));
 			}
-			App.UI.DOM.appendNewElement("li", frag, withTooltip(hostilePercent, "Hostile ownership", "red"));
+			App.UI.DOM.appendNewElement("li", frag, withTooltip(hostilePercent, "敌对持股", "red"));
 			return App.UI.DOM.makeElement("ul", frag, "choices-strip");
 		}
 
@@ -490070,11 +490120,11 @@ App.Neighbor.Interact = function() {
 		App.UI.DOM.appendNewElement("div", node, `你并未对邻近的生态城发动经济战。`);
 	} else {
 		App.Events.addNode(node, [
-			`You have targeted`,
+			`你已将目标锁定为`,
 			App.UI.DOM.makeElement("span", nei.name, "bold"),
-			`for`,
+			`，对其发动`,
 			affect("embargo"),
-			`economic warfare.`
+			`经济战。`
 		], "div");
 		App.UI.DOM.appendNewElement("div", node, makeLinkList("embargo"), "indent");
 	}
@@ -490084,9 +490134,9 @@ App.Neighbor.Interact = function() {
 		App.UI.DOM.appendNewElement("div", node, `你并未利用自己生态建筑的文化来试图影响邻近生态建筑的发展。`);
 	} else {
 		App.Events.addNode(node, [
-			`You have targeted`,
+			`你已将目标锁定为`,
 			App.UI.DOM.makeElement("span", nei.name, "bold"),
-			`for cultural influence.`,
+			`，对其施加文化影响。`,
 			App.UI.DOM.link("停止",
 				() => {
 					V.arcologies[0].influenceTarget = -1;
@@ -490102,11 +490152,11 @@ App.Neighbor.Interact = function() {
 			App.UI.DOM.appendNewElement("div", node, `你并未对邻近的生态城发动网络战。`);
 		} else {
 			App.Events.addNode(node, [
-				`You have targeted`,
+				`你已将目标锁定为`,
 				App.UI.DOM.makeElement("span", nei.name, "bold"),
-				`for`,
+				`，发动`,
 				affect("CyberEconomic"),
-				`cyber economic warfare.`
+				`网络经济战。`
 			], "div");
 			App.UI.DOM.appendNewElement("div", node, makeLinkList("CyberEconomic"), "indent");
 		}
@@ -490118,9 +490168,9 @@ App.Neighbor.Interact = function() {
 			App.Events.addNode(node, [
 				`你已将目标锁定为`,
 				App.UI.DOM.makeElement("span", nei.name, "bold"),
-				`for`,
+				`，发动`,
 				affect("CyberReputation"),
-				`character assassination.`
+				`人格诋毁。`
 			], "div");
 			App.UI.DOM.appendNewElement("div", node, makeLinkList("CyberReputation"), "indent");
 		}
@@ -490320,7 +490370,7 @@ App.Neighbor.Interact = function() {
 			if (V.arcologies[arcID].government === "your trustees") {
 				container.append(App.UI.DOM.passageLink("任命代理人", "Agent Select"));
 			} else {
-				let linkText = `Recall and reenslave ${him}`;
+				let linkText = `召回并重新奴役${him}`;
 				const residentList = [agent.ID];
 				const agentPartner = getSlaves().find((s) => s.assignment === Job.AGENTPARTNER && s.relationshipTarget === agent.ID)?.value;
 				if (agentPartner) {
@@ -490346,26 +490396,26 @@ App.Neighbor.Interact = function() {
 			if (V.arcologies[arcID].government === "your agent") {
 				const {His, his, he, himself /* him is already set */} = getPronouns(agent);
 				let r = [];
-				r.push(`${His} ${agent.intelligence > 95 ? `brilliance` : `intelligence`} 和教育是以下方面最重要的品质： ${him}.`);
+				r.push(`${His}${agent.intelligence > 95 ? `才华` : `智力`}与教育，是${him}身上最重要的品质。`);
 				if (agent.actualAge > 35) {
 					r.push(`与首席女奴职位一样，${his}的年龄和经验为${him}的领导地位增添分量。`);
 				}
 				if (agent.career === "an arcology owner") {
 					r.push(`${His}作为生态城主人的职业经历${himself}显然对${him}有用。`);
 				} else if (App.Data.Careers.Leader.HG.includes(agent.career)) {
-					r.push(`${His} career in leadership helps ${him}.`);
+					r.push(`${His}在领导岗位上的经历帮助了${him}。`);
 				}
 				if (agent.fetishStrength > 95) {
 					if ((agent.fetish === "dom") || (agent.fetish === "sadist")) {
 						r.push(`${His}的性支配癖好有助于${him}担任领导角色。`);
 					} else if ((agent.fetish === Fetish.SUBMISSIVE) || (agent.fetish === "masochist")) {
-						r.push(`Unfortunately, ${he} 对领导者有着不恰当的恋物癖。`);
+						r.push(`可惜的是，${he}对领导者有着不合适的恋物癖。`);
 					} else {
 						r.push(`${His}的性癖好会影响${he}领导生态城的方式。`);
 					}
 				}
 				if (agent.energy > 95) {
-					r.push(`终于, ${his} sexual depravity lets ${him} 自然而然地融入了生态建筑社会。`);
+					r.push(`她的性放纵让${him}自然而然地融入了生态建筑社会。`);
 				}
 				App.UI.DOM.appendNewElement("div", container, r.join(' '));
 			}
@@ -490376,7 +490426,7 @@ App.Neighbor.Interact = function() {
 				arcChanged(arcID);
 			};
 			for (const fs of FutureSocieties.activeFSes(V.arcologies[arcID])) {
-				App.UI.DOM.appendNewElement("div", container, App.UI.DOM.link(`强制放弃 ${FutureSocieties.displayName(fs)}`, forceAbandonment, [fs]));
+				App.UI.DOM.appendNewElement("div", container, App.UI.DOM.link(`强制放弃 ${App.Neighbor.fsName ? App.Neighbor.fsName(fs) : FutureSocieties.displayName(fs)}`, forceAbandonment, [fs]));
 			}
 
 			return container;
@@ -490395,11 +490445,11 @@ App.Neighbor.Interact = function() {
 			const basePrice = Math.trunc((7500 - opinionDiscount) * V.upgradeMultiplierTrade);
 			const controlled = (arcology.government === "your trustees") || (arcology.government === "your agent");
 			if (controlled) {
-				r.push(`由于它处于你的控制之下，要求将货物转移至 ${V.arcologies[0].name}.`);
+				r.push(`由于它处于你的控制之下，你可以要求将货物转移到${V.arcologies[0].name}。`);
 			} else if (V.PC.skill.hacking >= 50) {
-				r.push(`以你的能力，可以将一批外运货物改道至 ${V.arcologies[0].name} for your retrieval.`);
+				r.push(`以你的能力，可以将一批外运货物改道送往${V.arcologies[0].name}，由你来取。`);
 			} else if (arcology.direction === V.arcologies[0].embargoTarget) {
-				r.push(`然而，由于你正在实施禁运，与以下地区的贸易 ${arcology.name} is not possible.`);
+				r.push(`然而，由于你正在实施禁运，无法与${arcology.name}进行贸易。`);
 			}
 			App.UI.DOM.appendNewElement("p", container, r.join(' '));
 
@@ -490444,29 +490494,29 @@ App.Neighbor.Interact = function() {
 				}
 			}
 
-			addAcquisitionBlock("FSRomanRevivalist", "a toga", "clothes", "togas", () => { V.boughtItem.clothing.toga = 1; });
-			addAcquisitionBlock("FSEdoRevivalist", "a kimono", "clothes", "kimonos", () => { V.boughtItem.clothing.kimono = 1; });
-			addAcquisitionBlock("FSArabianRevivalist", "harem gauze", "clothes", "silken harem garb", () => { V.boughtItem.clothing.harem = 1; });
-			addAcquisitionBlock("FSAztecRevivalist", "a huipil", "clothes", "huipils", () => { V.boughtItem.clothing.huipil = 1; });
-			addAcquisitionBlock("FSChineseRevivalist", "a slutty qipao", "clothes", "skimpy qipaos", () => { V.boughtItem.clothing.qipao = 1; });
-			addAcquisitionBlock("FSEgyptianRevivalist", "ancient Egyptian", "collar", "Egyptian necklace replicas", () => { V.boughtItem.clothing.egypt = 1; });
-			addAcquisitionBlock("FSPaternalist", "conservative clothing", "clothes", "conservative clothing", () => { V.boughtItem.clothing.conservative = 1; });
-			addAcquisitionBlock("FSDegradationist", "chains", "clothes", "binding chains", () => { V.boughtItem.clothing.chains = 1; });
-			addAcquisitionBlock("FSGenderFundamentalist", "a bunny outfit", "clothes", "bunny suits", () => { V.boughtItem.clothing.bunny = 1; });
-			addAcquisitionBlock("FSIntellectualDependency", "a bimbo outfit", "clothes", "bimbo attire", () => { V.boughtItem.clothing.bimbo = 1; });
-			addAcquisitionBlock("FSSlaveProfessionalism", "a courtesan dress", "clothes", "courtesan dresses", () => { V.boughtItem.clothing.courtesan = 1; });
+			addAcquisitionBlock("FSRomanRevivalist", "a toga", "clothes", "托加袍", () => { V.boughtItem.clothing.toga = 1; });
+			addAcquisitionBlock("FSEdoRevivalist", "a kimono", "clothes", "和服", () => { V.boughtItem.clothing.kimono = 1; });
+			addAcquisitionBlock("FSArabianRevivalist", "harem gauze", "clothes", "丝质后宫装", () => { V.boughtItem.clothing.harem = 1; });
+			addAcquisitionBlock("FSAztecRevivalist", "a huipil", "clothes", "胡皮尔衫", () => { V.boughtItem.clothing.huipil = 1; });
+			addAcquisitionBlock("FSChineseRevivalist", "a slutty qipao", "clothes", "暴露旗袍", () => { V.boughtItem.clothing.qipao = 1; });
+			addAcquisitionBlock("FSEgyptianRevivalist", "ancient Egyptian", "collar", "埃及项链仿制品", () => { V.boughtItem.clothing.egypt = 1; });
+			addAcquisitionBlock("FSPaternalist", "保守服装", "clothes", "保守服装", () => { V.boughtItem.clothing.conservative = 1; });
+			addAcquisitionBlock("FSDegradationist", "chains", "clothes", "束缚锁链", () => { V.boughtItem.clothing.chains = 1; });
+			addAcquisitionBlock("FSGenderFundamentalist", "a bunny outfit", "clothes", "兔女郎装", () => { V.boughtItem.clothing.bunny = 1; });
+			addAcquisitionBlock("FSIntellectualDependency", "a bimbo outfit", "clothes", "无脑花瓶装", () => { V.boughtItem.clothing.bimbo = 1; });
+			addAcquisitionBlock("FSSlaveProfessionalism", "a courtesan dress", "clothes", "交际花礼服", () => { V.boughtItem.clothing.courtesan = 1; });
 			// addAcquisitionBlock("FSPetiteAdmiration", "petite dress", "clothes", "petite-sized dresses", () => { V.boughtItem.clothing.petite = 1; });
-			addAcquisitionBlock("FSPhysicalIdealist", "body oil", "clothes", "body oil", () => { V.boughtItem.clothing.oil = 1; });
+			addAcquisitionBlock("FSPhysicalIdealist", "身体精油", "clothes", "身体精油", () => { V.boughtItem.clothing.oil = 1; });
 			addAcquisitionBlock("FSHedonisticDecadence", "紧身长裤和短款上衣", "clothes", "紧身裤和露脐上衣", () => { V.boughtItem.clothing.lazyClothes = 1; });
-			addAcquisitionBlock("FSChattelReligionist", "a chattel habit", "clothes", "chattel religionist habits", () => { V.boughtItem.clothing.habit = 1; });
-			addAcquisitionBlock("FSPastoralist", "Western clothing", "clothes", "Western clothing", () => { V.boughtItem.clothing.western = 1; });
-			addAcquisitionBlock("FSRepopulationFocus", "a maternity dress", "clothes", "maternity dresses", () => { V.boughtItem.clothing.maternityDress = 1; });
-			addAcquisitionBlock("FSRepopulationFocus", "孕妇穿的迷人内衣", "clothes", "maternity lingerie", () => { V.boughtItem.clothing.maternityLingerie = 1; });
-			addAcquisitionBlock("FSRepopulationFocus", "一个小型共情孕肚", "bellyAccessory", "empathy bellies", () => { V.boughtItem.clothing.belly = 1; });
-			addAcquisitionBlock("FSStatuesqueGlorification", "platform heels", "shoes", "platform shoes", () => { V.boughtItem.shoes.heels = 1; });
+			addAcquisitionBlock("FSChattelReligionist", "a chattel habit", "clothes", "奴隶宗教修女袍", () => { V.boughtItem.clothing.habit = 1; });
+			addAcquisitionBlock("FSPastoralist", "西式服装", "clothes", "西式服装", () => { V.boughtItem.clothing.western = 1; });
+			addAcquisitionBlock("FSRepopulationFocus", "a maternity dress", "clothes", "孕妇裙", () => { V.boughtItem.clothing.maternityDress = 1; });
+			addAcquisitionBlock("FSRepopulationFocus", "孕妇穿的迷人内衣", "clothes", "孕妇情趣内衣", () => { V.boughtItem.clothing.maternityLingerie = 1; });
+			addAcquisitionBlock("FSRepopulationFocus", "一个小型共情孕肚", "bellyAccessory", "共情孕肚", () => { V.boughtItem.clothing.belly = 1; });
+			addAcquisitionBlock("FSStatuesqueGlorification", "platform heels", "shoes", "厚底鞋", () => { V.boughtItem.shoes.heels = 1; });
 
 			if (exports !== 1) {
-				const luck = (arcology.direction === V.arcologies[0].embargoTarget) ? `幸运的是` : `Unfortunately`;
+				const luck = (arcology.direction === V.arcologies[0].embargoTarget) ? `幸运的是` : `不幸的是`;
 				App.UI.DOM.appendNewElement("p", container, `${luck}，他们没有任何有价值的东西。`);
 			}
 
@@ -615341,8 +615391,11 @@ App.Religion.canWearRestraint = function (slave) {
 	return t !== "human";
 };
 
+/** 附魔颈环的项圈键（外观页的「附魔颈环」） */
+App.Religion.ENCHANT_COLLAR = "附魔颈环";
+
 App.Religion.hasRestraint = function (slave) {
-	return !!(slave && (slave.restraint === true || slave.restraintVoluntary === true));
+	return !!(slave && (slave.restraint === true || slave.restraintVoluntary === true || slave.collar === App.Religion.ENCHANT_COLLAR));
 };
 
 /** 强制戴上：当场反抗 */
@@ -615396,6 +615449,7 @@ App.Religion.removeRestraint = function (slave) {
 	if (!App.Religion.hasRestraint(slave)) { return { ok: false, msg: "她没戴。" }; }
 	slave.restraint = false;
 	slave.restraintVoluntary = false;
+	if (slave.collar === App.Religion.ENCHANT_COLLAR) { slave.collar = "none"; }
 	if (typeof slave.devotion === "number") { slave.devotion = Math.min(100, slave.devotion + 1); }
 	return { ok: true, msg: "取下来了。她伸手摸了一下喉咙，像确认还能咽东西。" };
 };
@@ -615502,6 +615556,49 @@ App.Religion.blackMarketStall = function () {
 	App.UI.DOM.appendNewElement("p", frag, `仓库：${r2.stock.restraints || 0} 枚`, "note");
 	App.UI.DOM.appendNewElement("p", frag,
 		"人类扣不上——环一合就自己弹开。天使、堕天使、恶魔可以。", "note");
+	return frag;
+};
+
+
+/* ===== 附魔颈环 = 颈饰（外观页项圈）：点击戴上时弹附魔效果文本 ===== */
+App.Religion.enchantCollarText = function (slave) {
+	if (!slave) { return ""; }
+	const t = (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(slave) : "human";
+	const pr = (typeof getPronouns === "function") ? getPronouns(slave) : {};
+	let txt = "";
+	if (typeof ReligionText === "function") {
+		txt = ReligionText("look.restraint." + t + ".L1.1", { name: slave.slaveName, pr: pr }, "");
+	}
+	if (!txt) { txt = "附魔颈环扣在喉咙上，那一圈贴得很紧；她吞咽时，环内侧的字亮了一下。"; }
+	return txt;
+};
+
+App.Religion.enchantCollarPopup = function (slave) {
+	const txt = App.Religion.enchantCollarText(slave);
+	try {
+		if (typeof Dialog !== "undefined" && typeof $ === "function") {
+			if (typeof Dialog.isOpen === "function" && Dialog.isOpen()) { Dialog.close(); }
+			Dialog.create(App.Religion.ENCHANT_COLLAR);
+			$(Dialog.body()).empty().append(txt);
+			Dialog.open();
+		}
+	} catch (e) { /* 无 Dialog 环境（测试）就只返回文本 */ }
+	return txt;
+};
+
+/** 黑市摊位：附魔已改成颈饰（外观页项圈），不限量、不设库存 */
+App.Religion.blackMarketStall = function () {
+	const frag = new DocumentFragment();
+	const g = App.Religion.RESTRAINT;
+	App.UI.DOM.appendNewElement("p", frag,
+		"一个不吆喝的人站在灯外面，手里托着一枚颈环。环内侧有字，字在暗处也亮。");
+	App.UI.DOM.appendNewElement("p", frag,
+		`${g.name}　已改成颈饰：到奴隶详情 →「外观」→ 项圈里选「${App.Religion.ENCHANT_COLLAR}」，不限量、不设库存，也不用带血来换。`, "note");
+	const btn = document.createElement("p");
+	btn.append(App.UI.DOM.link("去奴隶详情页的「外观」页找它", () => {
+		return "打开任一奴隶 →「外观」→ 项圈 →「" + App.Religion.ENCHANT_COLLAR + "」，点一下就能戴上，会弹出一段附魔文本。";
+	}));
+	frag.append(btn);
 	return frag;
 };
 /* twine-user-script #1394: "invasions.js" */
@@ -627067,7 +627164,7 @@ App.StartingGirls.finalize = function(slave) {
 						WombFlush(slave);
 					},
 					[],
-					"初始女孩"
+					"Starting Girls"
 				)
 			);
 			App.UI.DOM.appendNewElement("div", el,
@@ -636388,7 +636485,7 @@ App.UI.personalAssistantOptions = function() {
 					cashX(-price, "capEx");
 				},
 				[],
-				"助手外观包二",
+				"Assistant Appearance Pack Two",
 			));
 			App.Events.addNode(div, [price ? ` Costs ${cashFormatColor(price)}` : ` 未加密的文件，唾手可得`], "span", "note");
 			frag.append(div);

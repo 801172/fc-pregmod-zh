@@ -126,4 +126,23 @@ const slaves = [demon, angel];
 const sum = R.tickAll([demon]);
 ok("tickAll 有 restraint 字段", Array.isArray(sum.restraint) || sum.restraint === undefined, JSON.stringify(Object.keys(sum)));
 
+
+console.log("\n=== 12 附魔颈环 = 颈饰（不限量、外观页点击弹文本） ===");
+const wearer = { ID: 41, slaveName: "环", celestialType: "angel", angelTruth: 2, collar: "附魔颈环", devotion: 10, trust: 5, fear: 10 };
+ok("颈饰键就是 slave.collar 的「附魔颈环」", R.ENCHANT_COLLAR === "附魔颈环");
+ok("戴着颈饰 → hasRestraint 为真", R.hasRestraint(wearer) === true);
+const pop = R.enchantCollarPopup(wearer);
+ok("弹窗文本非空（走 look.restraint 槽）", typeof pop === "string" && pop.length > 0, pop.slice(0, 24));
+ok("外观文本同一段", R.restraintLook(wearer).length > 0);
+ok("取下会清掉颈饰", (() => { R.removeRestraint(wearer); return wearer.collar === "none" && R.hasRestraint(wearer) === false; })());
+const wearer2 = { ID: 42, slaveName: "环2", celestialType: "demon", demonOrigin: "born", collar: "附魔颈环", devotion: 10, trust: 5 };
+const tk = R.restraintTick(wearer2);
+ok("颈饰在每周结算里按囚具口径走（有结果）", tk !== null && typeof tk === "object");
+const stall2 = R.blackMarketStall();
+ok("黑市摊位仍可渲染（不再有库存门槛）", stall2 !== null && typeof stall2 === "object");
+const srcData = fs.readFileSync(path.join(__dirname, "..", "..", "..", "source", "js", "003-data", "clothes", "001-slaveWearData.js"), "utf8");
+ok("项圈数据里有无门槛的「附魔颈环」", srcData.includes('["附魔颈环"') && srcData.includes('name: "附魔颈环"'));
+const srcWard = fs.readFileSync(path.join(__dirname, "..", "..", "..", "source", "src", "interaction", "siWardrobe.js"), "utf8");
+ok("外观页项圈点击会弹附魔文本", srcWard.includes("enchantCollarPopup") && srcWard.includes("附魔颈环"));
+
 console.log("\n完成。");

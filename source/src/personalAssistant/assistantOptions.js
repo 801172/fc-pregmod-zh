@@ -218,7 +218,7 @@ App.UI.personalAssistantOptions = function() {
 					cashX(-price, "capEx");
 				},
 				[],
-				"助手外观包二",
+				"Assistant Appearance Pack Two",
 			));
 			App.Events.addNode(div, [price ? ` Costs ${cashFormatColor(price)}` : ` 未加密的文件，唾手可得`], "span", "note");
 			frag.append(div);

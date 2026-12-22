@@ -303,7 +303,7 @@ App.UI.incubator = function() {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`分析怀孕`
+										`Analyze Pregnancy`
 									)
 								);
 							}
@@ -358,7 +358,7 @@ App.UI.incubator = function() {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`分析怀孕`
+										`Analyze Pregnancy`
 									)
 								);
 							}
@@ -394,7 +394,7 @@ App.UI.incubator = function() {
 											V.temp.AS = slave.ID;
 										},
 										[],
-										`分析怀孕`
+										`Analyze Pregnancy`
 									)
 								);
 							}
@@ -423,7 +423,7 @@ App.UI.incubator = function() {
 												V.temp.AS = slave.ID;
 											},
 											[],
-											`分析怀孕`
+											`Analyze Pregnancy`
 										)
 									);
 								}
@@ -458,7 +458,7 @@ App.UI.incubator = function() {
 										V.temp.AS = slave.ID;
 									},
 									[],
-									`分析怀孕`
+									`Analyze Pregnancy`
 								)
 							);
 						}
@@ -575,7 +575,7 @@ App.UI.incubator = function() {
 					`检查怀孕`,
 					() => { },
 					[],
-					`分析PC怀孕`
+					`Analyze PC Pregnancy`
 				)
 			);
 		}
@@ -938,7 +938,7 @@ App.UI.incubator = function() {
 								V.temp.AS = tank.ID;
 							},
 							[],
-							"孵化器回收变通方法"
+							"Incubator Retrieval Workaround"
 						),
 						App.UI.DOM.passageLink("编辑奴隶", "Cheat Edit Actor", () => {
 							App.Verify.tankSlaveState(`getTankSlave(${tank.ID})`, tank);
@@ -1075,7 +1075,7 @@ App.UI.incubator = function() {
 							V.temp.AS = tank.ID;
 						},
 						[],
-						`检查坦克设置`
+						`Inspect Tank Settings`
 					)
 				);
 
@@ -1089,7 +1089,7 @@ App.UI.incubator = function() {
 								V.temp.AS = tank.ID;
 							},
 							[],
-							`孵化器回收变通方法`
+							`Incubator Retrieval Workaround`
 						)
 					);
 				}

@@ -191,7 +191,7 @@ App.UI.geneLab = function() {
 			() => {
 				V.donatrix = 0;
 				V.receptrix = 0;
-			}, [], "克隆变通方法",
+			}, [], "Cloning Workaround",
 		));
 	}
 	return node;

@@ -54,7 +54,7 @@ App.UI.SlaveInteract.cheatEditSlave = function(slave) {
 				delete V.temp.cheatActor;
 			},
 			[],
-			"奴隶互动"
+			"Slave Interact"
 		));
 		App.Utils.showSlaveChanges(V.temp.cheatActor, getSlave(V.temp.AS), (val) => App.UI.DOM.appendNewElement("div", el, val), " ");
 		App.UI.DOM.appendNewElement("div", el, App.UI.DOM.link(

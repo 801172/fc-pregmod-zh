@@ -42,8 +42,11 @@ App.Religion.canWearRestraint = function (slave) {
 	return t !== "human";
 };
 
+/** 附魔颈环的项圈键（外观页的「附魔颈环」） */
+App.Religion.ENCHANT_COLLAR = "附魔颈环";
+
 App.Religion.hasRestraint = function (slave) {
-	return !!(slave && (slave.restraint === true || slave.restraintVoluntary === true));
+	return !!(slave && (slave.restraint === true || slave.restraintVoluntary === true || slave.collar === App.Religion.ENCHANT_COLLAR));
 };
 
 /** 强制戴上：当场反抗 */
@@ -97,6 +100,7 @@ App.Religion.removeRestraint = function (slave) {
 	if (!App.Religion.hasRestraint(slave)) { return { ok: false, msg: "她没戴。" }; }
 	slave.restraint = false;
 	slave.restraintVoluntary = false;
+	if (slave.collar === App.Religion.ENCHANT_COLLAR) { slave.collar = "none"; }
 	if (typeof slave.devotion === "number") { slave.devotion = Math.min(100, slave.devotion + 1); }
 	return { ok: true, msg: "取下来了。她伸手摸了一下喉咙，像确认还能咽东西。" };
 };
@@ -203,5 +207,48 @@ App.Religion.blackMarketStall = function () {
 	App.UI.DOM.appendNewElement("p", frag, `仓库：${r2.stock.restraints || 0} 枚`, "note");
 	App.UI.DOM.appendNewElement("p", frag,
 		"人类扣不上——环一合就自己弹开。天使、堕天使、恶魔可以。", "note");
+	return frag;
+};
+
+
+/* ===== 附魔颈环 = 颈饰（外观页项圈）：点击戴上时弹附魔效果文本 ===== */
+App.Religion.enchantCollarText = function (slave) {
+	if (!slave) { return ""; }
+	const t = (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(slave) : "human";
+	const pr = (typeof getPronouns === "function") ? getPronouns(slave) : {};
+	let txt = "";
+	if (typeof ReligionText === "function") {
+		txt = ReligionText("look.restraint." + t + ".L1.1", { name: slave.slaveName, pr: pr }, "");
+	}
+	if (!txt) { txt = "附魔颈环扣在喉咙上，那一圈贴得很紧；她吞咽时，环内侧的字亮了一下。"; }
+	return txt;
+};
+
+App.Religion.enchantCollarPopup = function (slave) {
+	const txt = App.Religion.enchantCollarText(slave);
+	try {
+		if (typeof Dialog !== "undefined" && typeof $ === "function") {
+			if (typeof Dialog.isOpen === "function" && Dialog.isOpen()) { Dialog.close(); }
+			Dialog.create(App.Religion.ENCHANT_COLLAR);
+			$(Dialog.body()).empty().append(txt);
+			Dialog.open();
+		}
+	} catch (e) { /* 无 Dialog 环境（测试）就只返回文本 */ }
+	return txt;
+};
+
+/** 黑市摊位：附魔已改成颈饰（外观页项圈），不限量、不设库存 */
+App.Religion.blackMarketStall = function () {
+	const frag = new DocumentFragment();
+	const g = App.Religion.RESTRAINT;
+	App.UI.DOM.appendNewElement("p", frag,
+		"一个不吆喝的人站在灯外面，手里托着一枚颈环。环内侧有字，字在暗处也亮。");
+	App.UI.DOM.appendNewElement("p", frag,
+		`${g.name}　已改成颈饰：到奴隶详情 →「外观」→ 项圈里选「${App.Religion.ENCHANT_COLLAR}」，不限量、不设库存，也不用带血来换。`, "note");
+	const btn = document.createElement("p");
+	btn.append(App.UI.DOM.link("去奴隶详情页的「外观」页找它", () => {
+		return "打开任一奴隶 →「外观」→ 项圈 →「" + App.Religion.ENCHANT_COLLAR + "」，点一下就能戴上，会弹出一段附魔文本。";
+	}));
+	frag.append(btn);
 	return frag;
 };

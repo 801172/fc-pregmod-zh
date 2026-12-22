@@ -199,7 +199,7 @@ App.UI.View.mainLinks = function() {
 								V.tabChoice.RemoteSurgery = "Structural";
 							},
 							[],
-							"远程手术")
+							"Remote Surgery")
 						, "clear-formatting"
 					),
 					" which ");

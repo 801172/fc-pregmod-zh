@@ -330,7 +330,7 @@ App.UI.analyzePregnancy = function() {
 						`将${his}的所有孩子从${V.incubator.name}移除`,
 						() => WombChangeReserveType(slave, "incubator", ""),
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				}
 				if (incubatorReservations < WL && (reservedChildren + WL - incubatorReservations <= freeTanks)) {
@@ -341,7 +341,7 @@ App.UI.analyzePregnancy = function() {
 							WombChangeReserveType(slave, "", "incubator");
 						},
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				} else if (incubatorReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.incubator.name}里没有足够的空余空间容纳${his}其余的孩子。`);
@@ -357,7 +357,7 @@ App.UI.analyzePregnancy = function() {
 						`将所有${his}的孩子从${V.nurseryName}移除`,
 						() => WombChangeReserveType(slave, "nursery", ""),
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				}
 				if (nurseryReservations < WL && (FetusGlobalReserveCount("nursery") + WL - nurseryReservations <= freeCribs)) {
@@ -368,7 +368,7 @@ App.UI.analyzePregnancy = function() {
 							WombChangeReserveType(slave, "", "nursery");
 						},
 						[],
-						"分析怀孕"
+						"Analyze Pregnancy"
 					));
 				} else if (nurseryReservations < WL) {
 					App.UI.DOM.appendNewElement("span", div, `${V.nurseryName}里没有足够的空间容纳${his}其余的孩子们。`);

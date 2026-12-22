@@ -75,7 +75,7 @@ App.Markets["家庭清仓者"] = function() {
 					V.returnTo = "Buy Slaves";
 				},
 				[],
-				"批量奴隶介绍"
+				"Bulk Slave Intro"
 			)
 		);
 	} else {

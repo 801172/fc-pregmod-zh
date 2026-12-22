@@ -2297,7 +2297,7 @@ App.StartingGirls.finalize = function(slave) {
 						WombFlush(slave);
 					},
 					[],
-					"初始女孩"
+					"Starting Girls"
 				)
 			);
 			App.UI.DOM.appendNewElement("div", el,

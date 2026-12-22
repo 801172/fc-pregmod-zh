@@ -2198,7 +2198,7 @@ App.UI.Cheat.cheatEditActor = function(actor) {
 				cleanup();
 			},
 			[],
-			"作弊编辑角色应用"
+			"Cheat Edit Actor Apply"
 		));
 		return el;
 	}
