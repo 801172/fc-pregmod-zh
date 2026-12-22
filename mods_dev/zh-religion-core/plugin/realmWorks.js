@@ -364,10 +364,11 @@ App.Religion.worksPage = function (refresh) {
 			if (eff.length) { App.UI.DOM.appendNewElement("div", row, eff.join("　"), "note"); }
 			if (owned) {
 				const wlv = (typeof App.Religion.workLevel === "function") ? App.Religion.workLevel(w) : 1;
-				const famCn = (App.Religion.FAMILY_CN && App.Religion.FAMILY_CN[w.realm]) || w.realm;
+				const famTx = (App.Religion.FAMILY_TECH_TEXT && App.Religion.FAMILY_TECH_TEXT[w.realm]) || null;
+				const famName = (famTx && famTx.name) || ((App.Religion.FAMILY_CN && App.Religion.FAMILY_CN[w.realm]) || w.realm) + '科技';
 				const lvLine = wlv >= 2
-					? '（已建成 · 等级 2 · ' + famCn + '科技已生效）'
-					: '（已建成 · 等级 1 · 黑市买' + famCn + '科技可升到 2 级）';
+					? '（已建成 · 等级 2 · ' + famName + '已生效）'
+					: '（已建成 · 等级 1 · 黑市买「' + famName + '」可升到 2 级）';
 				App.UI.DOM.appendNewElement("div", row, lvLine, "note");
 			} else {
 				const btn = document.createElement("p");

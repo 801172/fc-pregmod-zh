@@ -120,6 +120,21 @@ App.Religion.realmsPage = function (refresh) {
 		"三个地方，三种拿法。地狱收血与钱，堕落神域收变态度，天国谁的都不收——它只收你的记录。");
 
 	const rows = App.Religion.realmsOverview();
+
+	/* —— 神域外交：三族两两之间的关系 —— */
+	if (typeof App.Religion.realmDiplomacy === "function") {
+		const NAME = { hell: "地狱", heaven: "天国", fallen: "堕落神域" };
+		App.UI.DOM.appendNewElement("h2", frag, "神域外交");
+		App.UI.DOM.appendNewElement("p", frag, "三族两两之间的关系（−100 死敌 … +100 同盟）：底子＋你与两方的好感差（每 4 点差 = 1 点），实时计算。", "note");
+		for (const d of App.Religion.realmDiplomacy()) {
+			const line = document.createElement("p");
+			line.append(App.UI.DOM.makeElement("b", NAME[d.a] + " ↔ " + NAME[d.b] + "　"));
+			line.append(`关系 ${d.value > 0 ? "+" : ""}${d.value}（${d.label}）　`);
+			App.UI.DOM.appendNewElement("span", line, d.why, "note");
+			frag.append(line);
+		}
+	}
+
 	for (const row of rows) {
 		const box = document.createElement("div");
 		box.style.margin = "0 0 12px 0";

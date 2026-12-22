@@ -50,6 +50,25 @@ App.Religion.familyTechPrice = function (realm) {
 
 App.Religion.FAMILY_CN = { heaven: "真天使", fallen: "堕落", hell: "恶魔" };
 
+/** 三族科技各自的独立文案（不共用一套）：名字 / 黑市条目描述 / 买下时文本 */
+App.Religion.FAMILY_TECH_TEXT = {
+	heaven: {
+		name: "圣咏共鸣",
+		desc: "真天使的黑市科技：以纯净唱诗唤醒圣器。名下天国系建筑（白石教堂、圣卫兵营、白银工坊…）周收益 ×1.5。钟声里，羽翼擦过肌肤，暖得让人心头发软。",
+		buy: "你换来一卷抄着圣咏的羊皮纸。钟声在夜里响起，白石上浮起柔光；羽毛扫过你的手背，像谁把体温轻轻贴上来。天国系的建筑从此周收益 ×1.5。"
+	},
+	fallen: {
+		name: "金箔织体",
+		desc: "堕天使的黑市科技：金箔、紫绸、镜面与缝合线，把血肉当布料重新裁剪。名下堕落系建筑（金箔妓院、谢幕剧场、堕落教堂…）周收益 ×1.5。",
+		buy: "他们把你领进镜子围成的工坊，金箔贴上皮肤，紫绸勒进腰窝，缝合线顺着肋缘走。疼里带着酥麻。堕落系的建筑从此周收益 ×1.5。"
+	},
+	hell: {
+		name: "血肉熔炉",
+		desc: "恶魔的黑市科技：炉火里烧的是断肢与断角，处决后剩下的都送进去重铸。名下地狱系建筑（地狱决斗坑、硫磺农厂、地狱教堂…）周收益 ×1.5。",
+		buy: "铁链把你拖到炉边，硫火舔上脚踝。残肢、断角、半截骨头被丢进炉膛，火光映着角盔上的血。地狱系的建筑从此周收益 ×1.5。"
+	}
+};
+
 /** 买某一族的黑市科技：买下后，该族在我们名下建成的建筑都升到 2 级 */
 App.Religion.buyFamilyTech = function (realm) {
 	const st = App.Religion.blackState();
@@ -61,8 +80,9 @@ App.Religion.buyFamilyTech = function (realm) {
 	if ((typeof V !== "undefined" ? (V.cash || 0) : 0) < cost) { return { ok: false, msg: "钱不够（要 " + cost + "）。" }; }
 	if (typeof V !== "undefined") { V.cash -= cost; }
 	st.familyTech[realm] = true;
-	const cn = App.Religion.FAMILY_CN[realm] || realm;
-	return { ok: true, msg: "【" + cn + "科技】到手。我们名下该族的建筑都升到 2 级：" + (App.Religion.BLACK.familyMult || 1.5) + " 倍周收益。", cost: cost };
+	const tx = (App.Religion.FAMILY_TECH_TEXT && App.Religion.FAMILY_TECH_TEXT[realm]) || {};
+	const cn = tx.name || (App.Religion.FAMILY_CN[realm] || realm) + "科技";
+	return { ok: true, msg: "【" + cn + "】" + (tx.buy || "到手。该族建筑升到 2 级。"), cost: cost };
 };
 
 /** 某座工程当前是几级（1 级普通，2 级吃了对应族科技） */
@@ -247,12 +267,13 @@ App.Religion.blackMarketPage = function () {
 	const ft = st.familyTech || { heaven: false, fallen: false, hell: false };
 	for (const realm of ["heaven", "fallen", "hell"]) {
 		const cn = App.Religion.FAMILY_CN[realm] || realm;
+		const tx = (App.Religion.FAMILY_TECH_TEXT && App.Religion.FAMILY_TECH_TEXT[realm]) || { name: cn + "科技", desc: "" };
 		const row = document.createElement("div");
-		D.appendNewElement("div", row, "【" + cn + "科技】" + (ft[realm] ? '已买　—— 该族建筑已升到 2 级' : '未买　价格 ' + App.Religion.familyTechPrice(realm)));
-		D.appendNewElement("div", row, "买下后，我们名下该族的所有建筑（圣所工程里的教堂/兵营/工坊/妓院/俱乐部/决斗坑等）周收益提升到 " + (App.Religion.BLACK.familyMult || 1.5) + " 倍。", "note");
+		D.appendNewElement("div", row, "【" + tx.name + "】" + (ft[realm] ? '已买　—— 该族建筑已升到 2 级' : '未买　价格 ' + App.Religion.familyTechPrice(realm)));
+		if (tx.desc) { D.appendNewElement("div", row, tx.desc, "note"); }
 		if (!ft[realm]) {
 			const btn = document.createElement("p");
-			btn.append(App.UI.DOM.link("买" + cn + "科技（" + App.Religion.familyTechPrice(realm) + "）", () => {
+			btn.append(App.UI.DOM.link("买" + tx.name + "（" + App.Religion.familyTechPrice(realm) + "）", () => {
 				const res = App.Religion.buyFamilyTech(realm);
 				App.UI.reload();
 				return res.msg;

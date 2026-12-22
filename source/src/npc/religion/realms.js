@@ -122,3 +122,39 @@ App.Religion.realmsOverview = function () {
 	}
 	return lines;
 };
+
+
+/* ===== 神域外交：三族两两之间的关系（-100..100） =====
+ * 固定底子 + 你与两方的好感差（每 4 点差 = 1 点关系），实时计算、不做存档字段。
+ */
+App.Religion.REALM_PAIRS = [
+	{ id: "hell-heaven", a: "hell", b: "heaven", base: -80, why: "神与魔共祀一座城是不可能的：天国看见地狱门就不肯再开门" },
+	{ id: "hell-fallen", a: "hell", b: "fallen", base: -35, why: "魔鬼瞧不上堕天使：一个还念着旧主，一个早就反了" },
+	{ id: "fallen-heaven", a: "fallen", b: "heaven", base: -60, why: "天国把堕天使当叛徒：金箔、紫绸、镜面全是她堕落的证据" }
+];
+
+App.Religion.relationLabel = function (v) {
+	if (v >= 50) { return "同盟"; }
+	if (v >= 10) { return "友好"; }
+	if (v > -10) { return "中立"; }
+	if (v > -50) { return "冷淡"; }
+	return "死敌";
+};
+
+App.Religion.realmRelation = function (pairId) {
+	const p = (App.Religion.REALM_PAIRS || []).find(x => x.id === pairId);
+	if (!p) { return { value: 0, label: "中立", why: "" }; }
+	const ra = App.Religion.realmRep(p.a);
+	const rb = App.Religion.realmRep(p.b);
+	let v = p.base + Math.round((ra - rb) / 4);
+	if (v > 100) { v = 100; }
+	if (v < -100) { v = -100; }
+	return { value: v, label: App.Religion.relationLabel(v), why: p.why, a: p.a, b: p.b };
+};
+
+App.Religion.realmDiplomacy = function () {
+	return (App.Religion.REALM_PAIRS || []).map(p => {
+		const rel = App.Religion.realmRelation(p.id);
+		return { id: p.id, a: p.a, b: p.b, value: rel.value, label: rel.label, why: rel.why };
+	});
+};
