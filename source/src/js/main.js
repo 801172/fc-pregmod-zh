@@ -335,6 +335,10 @@ App.MainView.full = function() {
 
 		fragment.append(mainMenu());
 
+		if (typeof App.Religion !== "undefined" && typeof App.Religion.mainPanel === "function") {
+			fragment.append(App.Religion.mainPanel());
+		}
+
 		fragment.append(App.UI.SlaveList.penthousePage());
 
 		if (V.fucktoyInteractionsPosition === 0) {

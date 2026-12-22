@@ -106,6 +106,11 @@ App.UI.SlaveInteract.religion = function (slave, refresh) {
 		frag.append(p7);
 	}
 
+	/* —— 入口：信仰总览 —— */
+	const pNav = document.createElement("p");
+	pNav.append(App.UI.DOM.passageLink("前往信仰总览（神域 · 圣所工程 · 兵营 · 入侵 · 俘虏 · 黑市）", "Religion Overview", () => {}));
+	frag.append(pNav);
+
 	/* —— 手动刷新 —— */
 	const p8 = document.createElement("p");
 	p8.append(App.UI.DOM.link("刷新", () => { if (typeof refresh === "function") { refresh(); } }, [], ""));
@@ -218,6 +223,42 @@ App.Religion.overviewPage = function () {
 	const pR = document.createElement("p");
 	pR.append(App.UI.DOM.passageLink("前往神域（地狱 / 天国 / 堕落神域）", "Celestial Realms", () => {}));
 	frag.append(pR);
+	const navLinks = [];
+	for (const it of [["圣所工程", "Sacred Works"], ["入侵", "Invasions"], ["兵营", "Barracks"], ["真天使的孩子", "HerChild"], ["感受", "Feelings"], ["俘虏", "Captives"], ["黑市", "BlackMarket"]]) {
+		navLinks.push(App.UI.DOM.passageLink(it[0], it[1]));
+	}
+	App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.generateLinksStrip(navLinks), ["indent"]);
 	App.UI.DOM.appendNewElement("p", frag, `神殿奴隶出现概率：${Math.round(ov.spawnRate * 100)}%（市场里遇到的「真伪未明」）`);
+	return frag;
+};
+
+
+/** 主界面「宗教」小面板（12-22 补的入口汇总） */
+App.Religion.mainPanel = function () {
+	const frag = document.createElement("div");
+	frag.className = "religion-main-panel";
+	App.UI.DOM.appendNewElement("h3", frag, "宗教");
+	let line = "";
+	try {
+		if (typeof App.Religion.overview === "function") {
+			const ov = App.Religion.overview(getSlaves());
+			line = `路线：${ov.path}　神格：${ov.godTier}　封圣位：${ov.saints.length}/${ov.cap}　血腥 ${ov.blood} / 变态 ${ov.kink} / 崇拜 ${ov.worship}`;
+		}
+	} catch (e) { line = ""; }
+	if (line) {
+		App.UI.DOM.appendNewElement("p", frag, line);
+	}
+	const links = [
+		App.UI.DOM.passageLink("信仰总览", "Religion Overview"),
+		App.UI.DOM.passageLink("神域", "Celestial Realms"),
+		App.UI.DOM.passageLink("圣所工程", "Sacred Works"),
+		App.UI.DOM.passageLink("入侵", "Invasions"),
+		App.UI.DOM.passageLink("兵营", "Barracks"),
+		App.UI.DOM.passageLink("真天使的孩子", "HerChild"),
+		App.UI.DOM.passageLink("感受", "Feelings"),
+		App.UI.DOM.passageLink("俘虏", "Captives"),
+		App.UI.DOM.passageLink("黑市", "BlackMarket")
+	];
+	App.UI.DOM.appendNewElement("div", frag, App.UI.DOM.generateLinksStrip(links), ["indent"]);
 	return frag;
 };
