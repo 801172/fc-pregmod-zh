@@ -50,4 +50,28 @@ sb.V.week=205;
 const t=R.outpostTick();
 ok("到期送来一名", t.produced.length===1, JSON.stringify(t.produced));
 ok("奴隶池多一人", sb.V.slaves.size>=2, String(sb.V.slaves.size));
+
+
+console.log("\n=== 4 前哨站被不定时反攻 ===");
+sb.V.week=206;
+rollQ=[5];
+const raid1=R.maybeOutpostRaid();
+ok("反攻出现了", !!raid1 && raid1.realm==="hell", JSON.stringify(raid1));
+ok("来的是克制我族的兵种（天使）", !!raid1 && raid1.enemy==="angel", raid1 && raid1.enemy);
+const cashBefore=sb.V.cash;
+rollQ=[1];
+const winRaid=R.resolveOutpostRaid();
+ok("迎战守住", winRaid.ok===true && winRaid.won===true, winRaid.msg);
+ok("守赢有奖励（现金+）", sb.V.cash>cashBefore, String(sb.V.cash-cashBefore));
+ok("前哨站还在", R.outpostState().hell.built===true);
+sb.V.week=220;
+rollQ=[5];
+const raid2=R.maybeOutpostRaid();
+ok("反攻又来", !!raid2, JSON.stringify(raid2));
+rollQ=[100];
+const loseRaid=R.resolveOutpostRaid();
+ok("守输", loseRaid.ok===true && loseRaid.won===false, loseRaid.msg);
+ok("前哨站被毁", R.outpostState().hell.built===false, String(R.outpostState().hell.built));
+ok("有奴隶被俘走", R.captivesOf().length>=1, String(R.captivesOf().length));
+
 console.log("\n完成。");

@@ -211,6 +211,10 @@ App.Religion.tickAll = function (slaves) {
 		out.outpost = App.Religion.outpostTick();
 		out.outpostDone = true;
 	}
+	if (typeof App.Religion.maybeOutpostRaid === "function" && !out.outpostRaidDone) {
+		out.outpostRaid = App.Religion.maybeOutpostRaid();
+		out.outpostRaidDone = true;
+	}
 	if (typeof App.Religion.saintBuffs === "function" && !out.saintDone) {
 		out.saintBuffs = App.Religion.saintBuffs();
 		out.saintDone = true;

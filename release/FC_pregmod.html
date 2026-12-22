@@ -39201,7 +39201,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = 'a10aba9' ;
+App.Version.commitHash = 'b9bf28b' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -613410,6 +613410,24 @@ App.Religion.outpostPanel = function (frag, D) {
 	D.appendNewElement("h3", frag, "前哨站（打赢后解锁，建成后定期送来该族奴隶）");
 	const st = App.Religion.outpostState();
 	const week = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	/* —— 前哨站告急：反攻事件 —— */
+	const rs = App.Religion.outpostRaidState();
+	if (rs.outpostRaid && !rs.outpostRaid.resolved) {
+		const raid = rs.outpostRaid;
+		const defCn = App.Religion.OUTPOSTS[raid.realm].cn;
+		const enemyCn = App.Religion.OUTPOST_RAIDER_CN[raid.enemy] || raid.enemy;
+		const def = App.Religion.outpostRaidDefense(raid.realm, raid.enemy);
+		D.appendNewElement("div", frag, "⚠ 前哨站告急：" + enemyCn + "正在打你的" + defCn + "！守备 " + def.power + " 对 来袭 " + raid.power + "（" + def.label + "）", "note");
+		const pr = document.createElement("p");
+		pr.append(App.UI.DOM.link("迎战（守住有奖励；守输前哨站被毁、一名奴隶被俘）", () => {
+			const res = App.Religion.resolveOutpostRaid();
+			App.UI.reload();
+			return res.msg;
+		}));
+		frag.append(pr);
+	} else if (rs.outpostRaid && rs.outpostRaid.lastResult) {
+		D.appendNewElement("div", frag, "上一轮前哨站反攻：" + rs.outpostRaid.resultMsg, "note");
+	}
 	for (const realm of ["hell", "fallen", "heaven"]) {
 		const def = App.Religion.OUTPOSTS[realm];
 		const s = st[realm];
@@ -613434,6 +613452,127 @@ App.Religion.outpostPanel = function (frag, D) {
 			frag.append(p);
 		}
 	}
+};
+
+
+/* ===== 前哨站被不定时反攻：三族会挑时候来打你的前哨站 =====
+ * 拆台的是克制你这一族的那一家：
+ *   地狱前哨站 ← 真天使（天使克恶魔）
+ *   堕落前哨站 ← 恶魔（恶魔克堕天使）
+ *   天门前哨站 ← 堕天使（堕天使克天使）
+ * 守赢：现金 + 繁荣 + 该族好感；守输：前哨站被毁 + 一名奴隶被俘走。
+ */
+App.Religion.OUTPOST_RAIDERS = { hell: "angel", fallen: "demon", heaven: "fallen" };
+App.Religion.OUTPOST_RAIDER_CN = { angel: "真天使", demon: "恶魔", fallen: "堕天使" };
+App.Religion.OUTPOST_RAID_CHANCE = 18;   /* 每周每个已建前哨站 18% */
+App.Religion.OUTPOST_RAID_REWARD = 30000;
+
+App.Religion.outpostRaidState = function () {
+	const r = App.Religion.ensureV();
+	if (r.outpostRaid === undefined) { r.outpostRaid = null; }
+	if (typeof r.outpostRaidCd !== "number") { r.outpostRaidCd = 0; }
+	return r;
+};
+
+/** 每周结算时掷一次：有已建前哨站才可能被反攻 */
+App.Religion.maybeOutpostRaid = function () {
+	const r = App.Religion.outpostRaidState();
+	const week = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	if (r.outpostRaid && !r.outpostRaid.resolved) { return r.outpostRaid; }
+	if (r.outpostRaid && r.outpostRaid.resolved && week < (r.outpostRaidCd || 0)) { return null; }
+	const st = App.Religion.outpostState();
+	const targets = ["hell", "fallen", "heaven"].filter(k => st[k] && st[k].built);
+	if (!targets.length) { return null; }
+	let roll;
+	if (typeof random === "function") { roll = random(1, 100); }
+	else { roll = (week * 17 + 3) % 100 + 1; }
+	if (roll > App.Religion.OUTPOST_RAID_CHANCE) { return null; }
+	/* 挑一个已建前哨站（按周轮换，避免处处总挨打） */
+	const realm = targets[week % targets.length];
+	const enemy = App.Religion.OUTPOST_RAIDERS[realm] || "angel";
+	const raid = {
+		realm: realm,
+		enemy: enemy,
+		power: 80 + ((week * 11) % 40),
+		week: week,
+		resolved: false
+	};
+	r.outpostRaid = raid;
+	return raid;
+};
+
+/** 守备力量：前哨站本身 + 繁荣 + 兵力 + 兵营加成，再算克制 */
+App.Religion.outpostRaidDefense = function (realm, enemy) {
+	const r = App.Religion.ensureV();
+	let power = 60;
+	if (typeof V !== "undefined" && V.slaves) {
+		for (const s of V.slaves) { if (s && s.troop) { power += 40; } }
+	}
+	const pros = (typeof V !== "undefined" && V.arcologies && V.arcologies[0] && V.arcologies[0].prosperity) ? V.arcologies[0].prosperity : 0;
+	power += Math.round(pros * 0.3);
+	if (typeof App.Religion.barracksDefenseBonus === "function") {
+		const BAR = { hell: "barracksHell", fallen: "barracksFallen", heaven: "barracksHeaven" };
+		const bid = BAR[realm];
+		if (bid) { power += App.Religion.barracksDefenseBonus(bid); }
+	}
+	let edge = 0, label = "互不克制";
+	if (typeof App.Religion.warCounter === "function") {
+		const wc = App.Religion.warCounter(realm, enemy);
+		edge = wc.edge;
+		label = wc.label;
+	}
+	power = Math.round(power * (1 + edge));
+	return { power: power, edge: edge, label: label };
+};
+
+/** 迎战（唯一处置）：返回 {ok, won, msg, ...} */
+App.Religion.resolveOutpostRaid = function () {
+	const r = App.Religion.outpostRaidState();
+	const raid = r.outpostRaid;
+	if (!raid || raid.resolved) { return { ok: false, msg: "现在没有前哨站告急。" }; }
+	const def = App.Religion.outpostRaidDefense(raid.realm, raid.enemy);
+	const ratio = def.power / Math.max(1, raid.power);
+	let roll;
+	if (typeof random === "function") { roll = random(1, 100); }
+	else { roll = ((typeof V !== "undefined" && V.week ? V.week : 0) * 7 + 11) % 100 + 1; }
+	const threshold = Math.max(10, Math.min(90, Math.round(50 + (ratio - 1) * 60)));
+	const won = roll <= threshold;
+	const out = { ok: true, won: won, realm: raid.realm, enemy: raid.enemy, defense: def.power, power: raid.power, threshold: threshold, roll: roll, label: def.label };
+	const defCn = App.Religion.OUTPOSTS[raid.realm].cn;
+	const enemyCn = App.Religion.OUTPOST_RAIDER_CN[raid.enemy] || raid.enemy;
+	if (won) {
+		if (typeof V !== "undefined") { V.cash = (V.cash || 0) + App.Religion.OUTPOST_RAID_REWARD; }
+		if (typeof App.Religion.addProsperity === "function") { App.Religion.addProsperity(2); }
+		if (typeof App.Religion.addRealmRep === "function") { App.Religion.addRealmRep(raid.realm, 2); }
+		out.reward = App.Religion.OUTPOST_RAID_REWARD;
+		out.msg = "守住了" + defCn + "。" + enemyCn + "退回去了。缴获 " + App.Religion.OUTPOST_RAID_REWARD + "，繁荣 +2，该族好感 +2。";
+	} else {
+		/* 守输：前哨站被毁 + 一名奴隶被俘走 */
+		const st = App.Religion.outpostState();
+		if (st[raid.realm]) { st[raid.realm].built = false; st[raid.realm].next = 0; }
+		if (typeof V !== "undefined") { V.cash = Math.round((V.cash || 0) * 0.94); }
+		if (typeof App.Religion.addProsperity === "function") { App.Religion.addProsperity(-2); }
+		let taken = null;
+		if (typeof V !== "undefined" && V.slaves && typeof App.Religion.registerCapture === "function") {
+			const slaves = Array.from(V.slaves.values ? V.slaves.values() : V.slaves);
+			if (slaves.length) {
+				const pick = slaves[(raid.week || 0) % slaves.length];
+				const cloneFn = (typeof window !== "undefined" && window.clone) ? window.clone : (typeof clone === "function" ? clone : (o => JSON.parse(JSON.stringify(o))));
+				App.Religion.registerCapture(cloneFn(pick), raid.enemy, "modified");
+				if (typeof removeSlave === "function") { removeSlave(pick); }
+				taken = pick.slaveName || "一名奴隶";
+			}
+		}
+		out.captured = taken;
+		out.msg = "没守住" + defCn + "。" + enemyCn + "把它拆了，繁荣 −2，现金 −6%"
+			+ (taken ? ('，' + taken + ' 被俘走（在俘虏名册里）') : '') + "。";
+	}
+	raid.resolved = true;
+	raid.lastResult = won ? "win" : "lose";
+	raid.resultMsg = out.msg;
+	raid.settledWeek = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	r.outpostRaidCd = raid.settledWeek + 3;
+	return out;
 };
 /* twine-user-script #1384: "celestialCombat.js" */
 /* celestialCombat.js —— 三种存在的战斗力差异 + 战斗文本入口
@@ -614388,6 +614527,10 @@ App.Religion.tickAll = function (slaves) {
 	if (typeof App.Religion.outpostTick === "function" && !out.outpostDone) {
 		out.outpost = App.Religion.outpostTick();
 		out.outpostDone = true;
+	}
+	if (typeof App.Religion.maybeOutpostRaid === "function" && !out.outpostRaidDone) {
+		out.outpostRaid = App.Religion.maybeOutpostRaid();
+		out.outpostRaidDone = true;
 	}
 	if (typeof App.Religion.saintBuffs === "function" && !out.saintDone) {
 		out.saintBuffs = App.Religion.saintBuffs();
@@ -615358,6 +615501,24 @@ App.Religion.invasionPage = function () {
 	const D = App.UI.DOM;
 	const r = App.Religion.ensureV();
 	D.appendNewElement("h2", frag, "入侵与战事");
+	/* —— 前哨站告急（反攻），与城市入侵分开显示 —— */
+	if (typeof App.Religion.outpostRaidState === "function") {
+		const rs = App.Religion.outpostRaidState();
+		if (rs.outpostRaid && !rs.outpostRaid.resolved) {
+			const raid = rs.outpostRaid;
+			const defCn = (App.Religion.OUTPOSTS[raid.realm] && App.Religion.OUTPOSTS[raid.realm].cn) || "前哨站";
+			const enemyCn = (App.Religion.OUTPOST_RAIDER_CN && App.Religion.OUTPOST_RAIDER_CN[raid.enemy]) || raid.enemy;
+			D.appendNewElement("h3", frag, "前哨站告急");
+			D.appendNewElement("div", frag, enemyCn + "正在反攻你的" + defCn + "（来袭 " + raid.power + "）。到「俘虏」页的前哨站区或下方按钮迎战。", "note");
+			const pr = document.createElement("p");
+			pr.append(App.UI.DOM.link("迎战（守住有奖励；守输前哨站被毁、一名奴隶被俘）", () => {
+				const res = App.Religion.resolveOutpostRaid();
+				App.UI.reload();
+				return res.msg;
+			}));
+			frag.append(pr);
+		}
+	}
 
 	if (!r.invasion) {
 		D.appendNewElement("div", frag, "没有战事。城市暂时安静得让人不习惯。", "note");

@@ -293,6 +293,24 @@ App.Religion.invasionPage = function () {
 	const D = App.UI.DOM;
 	const r = App.Religion.ensureV();
 	D.appendNewElement("h2", frag, "入侵与战事");
+	/* —— 前哨站告急（反攻），与城市入侵分开显示 —— */
+	if (typeof App.Religion.outpostRaidState === "function") {
+		const rs = App.Religion.outpostRaidState();
+		if (rs.outpostRaid && !rs.outpostRaid.resolved) {
+			const raid = rs.outpostRaid;
+			const defCn = (App.Religion.OUTPOSTS[raid.realm] && App.Religion.OUTPOSTS[raid.realm].cn) || "前哨站";
+			const enemyCn = (App.Religion.OUTPOST_RAIDER_CN && App.Religion.OUTPOST_RAIDER_CN[raid.enemy]) || raid.enemy;
+			D.appendNewElement("h3", frag, "前哨站告急");
+			D.appendNewElement("div", frag, enemyCn + "正在反攻你的" + defCn + "（来袭 " + raid.power + "）。到「俘虏」页的前哨站区或下方按钮迎战。", "note");
+			const pr = document.createElement("p");
+			pr.append(App.UI.DOM.link("迎战（守住有奖励；守输前哨站被毁、一名奴隶被俘）", () => {
+				const res = App.Religion.resolveOutpostRaid();
+				App.UI.reload();
+				return res.msg;
+			}));
+			frag.append(pr);
+		}
+	}
 
 	if (!r.invasion) {
 		D.appendNewElement("div", frag, "没有战事。城市暂时安静得让人不习惯。", "note");
