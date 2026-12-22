@@ -193,5 +193,27 @@ App.Religion.barracksPage = function (workId) {
 		const names = owned.map(id => (App.Religion.BARRACK_UPGRADES[workId].find(u => u.id === id) || {}).cn || id);
 		D.appendNewElement("div", frag, "已建：" + names.join("、"), "note");
 	}
+	/* —— 编入特色兵（trainSoldier 入口） —— */
+	const KIND_OF = { barracksHell: "demon", barracksFallen: "fallen", barracksHeaven: "angel" };
+	const _kind = KIND_OF[workId] || null;
+	const _cfg = (_kind && App.Religion.TROOPS) ? App.Religion.TROOPS[_kind] : null;
+	if (_cfg && typeof App.Religion.trainSoldier === "function" && typeof V !== "undefined" && V.slaves) {
+		D.appendNewElement("h3", frag, "编入" + _cfg.cn);
+		let shown = 0;
+		for (const sl of V.slaves) {
+			if (!sl || sl.troop) { continue; }
+			const tt = (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(sl) : "human";
+			if (_cfg.race.indexOf(tt) === -1) { continue; }
+			shown += 1;
+			const pT = document.createElement("p");
+			pT.append(App.UI.DOM.link("把 " + (sl.slaveName || "她") + " 编入" + _cfg.cn, () => {
+				const res = App.Religion.trainSoldier(sl);
+				App.UI.reload();
+				return res.msg || "";
+			}));
+			frag.append(pT);
+		}
+		if (!shown) { D.appendNewElement("div", frag, "城里没有可编入的" + _cfg.cn + "人选。", "note"); }
+	}
 	return frag;
 };

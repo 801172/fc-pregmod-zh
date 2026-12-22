@@ -160,6 +160,25 @@ globalThis.RaceProfile = (function () {
 	function outfit(slave) { return get(slave).outfit.slice(); }
 	function flawBias(slave) { return get(slave).flawBias; }
 
+	/** 按 flawBias 权重从 [anorexic, gluttonous, devout, liberated] 里抽一个（返回 1..4，与 mentalTension 的 effect 同号） */
+	function flawPick(slave, roll) {
+		const b = flawBias(slave) || {};
+		const keys = ["anorexic", "gluttonous", "devout", "liberated"];
+		const w = keys.map(k => {
+			const v = (b[k] === undefined) ? 1 : b[k];
+			return Math.max(1, Math.round(v * 10));
+		});
+		const tot = w.reduce((a, c) => a + c, 0);
+		let x = Math.floor((roll === undefined ? Math.random() : roll) * tot);
+		if (x < 0) { x = 0; }
+		if (x >= tot) { x = tot - 1; }
+		for (let i = 0; i < w.length; i++) {
+			if (x < w[i]) { return i + 1; }
+			x -= w[i];
+		}
+		return 4;
+	}
+
 	/** 对某个行为把"忠诚/敬虔/恐惧"三个乘数打包给调用方 */
 	function applyTo(slave, kind, deltas) {
 		const a = accepts(slave, kind);
@@ -184,7 +203,7 @@ globalThis.RaceProfile = (function () {
 		KINDS: KINDS, KIND_CN: KIND_CN, MATRIX: MATRIX, MODIFIER: MODIFIER,
 		BODY: BODY, OUTFIT: OUTFIT, FLAW_BIAS: FLAW_BIAS, REFUSE: REFUSE, TEXT_KEY: TEXT_KEY,
 		typeOf: typeOf, get: get, accepts: accepts, applyTo: applyTo,
-		textId: textId, body: body, outfit: outfit, flawBias: flawBias, summary: summary
+		textId: textId, body: body, outfit: outfit, flawBias: flawBias, flawPick: flawPick, summary: summary
 	};
 })();
 

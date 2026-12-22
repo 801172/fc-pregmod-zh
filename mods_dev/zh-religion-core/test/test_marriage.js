@@ -15,6 +15,9 @@ for (const f of ["canonization.js", "raceProfile.js", "marriageRites.js"]) {
 	vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), sb, { filename: f });
 }
 const M = sb.App.Marriage;
+sb.__rep = { heaven: 80, fallen: 80, hell: 80 };
+sb.App.Religion = sb.App.Religion || {};
+sb.App.Religion.realmRep = (realm) => (sb.__rep[realm] === undefined ? 0 : sb.__rep[realm]);
 
 function ok(label, cond, extra) {
 	console.log((cond ? "✓ " : "✗ ") + label + (extra ? "  " + extra : ""));
@@ -65,5 +68,16 @@ ok("提示含味道描述", M.note(bornD).includes("契约") || M.note(bornD).in
 
 console.log("\n=== 5 文本取值兜底 ===");
 ok("line() 走 ReligionText", M.line(trueA, "simple", "vow", 1, 1, "兜底") === "（文本）");
+
+
+
+console.log("\n=== 5 三族好感门禁（<30 拒 / 30~59 只简约 / ≥60 全开）===");
+sb.__rep = { heaven: 10, fallen: 40, hell: 70 };
+ok("真天使好感10 → 三式全拒", M.avail(trueA).every(x => !x.ok), M.avail(trueA).map(x => x.reason).join(" | "));
+const fv = M.avail(falseA);
+ok("堕落好感40 → 只简约", fv.filter(x => x.ok).length === 1 && fv.find(x => x.ok).method === "simple", fv.map(x => x.method + ":" + x.ok).join(","));
+ok("恶魔好感70 → 三式全开", M.avail(bornD).every(x => x.ok));
+ok("人类不受好感限", M.avail(human).every(x => x.ok));
+ok("realmGate 报告门槛", M.realmGate(trueA).min === 30 && M.realmGate(falseA).fullOpen === false && M.realmGate(bornD).fullOpen === true);
 
 console.log("\n完成。");

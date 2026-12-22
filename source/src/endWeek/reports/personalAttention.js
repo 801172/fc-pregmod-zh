@@ -3991,8 +3991,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 	r.push(IncreasePCSkills('slaving', currentSlaveValue));
 	V.PC.skill.slaving = Math.clamp(V.PC.skill.slaving, -100, 100);
 	/* 宗教 mod：act 文本矩阵接线（按亲自关注的目标选行为类；不接受时出拒绝理由） */
-	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneForObjective === "function") {
-		const _relActLine = App.Religion.actSceneForObjective(slave, pa.objective);
+	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedForObjective === "function") {
+		const _relActLine = App.Religion.actSceneMixedForObjective(slave, pa.objective);
 		if (_relActLine) { r.push(_relActLine); }
 	}
 	App.Events.addNode(el, r, "div", "indent");

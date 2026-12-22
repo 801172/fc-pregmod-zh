@@ -39201,7 +39201,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = 'd8085be' ;
+App.Version.commitHash = 'b23f892' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -161867,8 +161867,8 @@ App.PersonalAttention.slaveReport = function(slave) {
 	r.push(IncreasePCSkills('slaving', currentSlaveValue));
 	V.PC.skill.slaving = Math.clamp(V.PC.skill.slaving, -100, 100);
 	/* 宗教 mod：act 文本矩阵接线（按亲自关注的目标选行为类；不接受时出拒绝理由） */
-	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneForObjective === "function") {
-		const _relActLine = App.Religion.actSceneForObjective(slave, pa.objective);
+	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedForObjective === "function") {
+		const _relActLine = App.Religion.actSceneMixedForObjective(slave, pa.objective);
 		if (_relActLine) { r.push(_relActLine); }
 	}
 	App.Events.addNode(el, r, "div", "indent");
@@ -163827,6 +163827,12 @@ App.SlaveAssignment.arena = function saArena(slave) {
 		accidents();
 	}
 	result();
+
+	/* 宗教 mod：竞技场（pit）训练的战斗文本（fight.pit.<种族>.L1.<n>） */
+	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
+		const _relFight = App.Religion.fightLine(slave, "pit", 1, 1 + ((slave.ID || 0) % 2));
+		if (_relFight) { r.push(_relFight); }
+	}
 
 	return r.join(" ");
 
@@ -178647,7 +178653,11 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		if (slave.behavioralFlaw === BehavioralFlaw.NONE) {
 			if (slave.trust < -20 && slave.devotion <= 50) {
 				if (random(1, 100) > 100 + slave.trust) {
-					const effect = random(1, 4);
+					let effect = random(1, 4);
+					/* 宗教 mod：性格差异落地——按种族的 flawBias 加权抽行为缺陷（devout/liberated/anorexic/gluttonous） */
+					if (typeof RaceProfile !== "undefined" && typeof RaceProfile.flawPick === "function") {
+						effect = RaceProfile.flawPick(slave, random(1, 1000) / 1000);
+					}
 					r.push(`如此持续的恐惧驱使${him}在`);
 					if (pcTraining && ["建立奉献", "health", "缓和行为缺陷", "缓解性缺陷", "学习技能"].includes(attentionObjective)) {
 						r.push(`你的关注中寻求慰藉。依靠你获得<span class="devotion inc">情感支持</span>，加深了${his}与${getWrittenTitle(slave)}之间的<span class="trust inc">羁绊</span>。`);
@@ -237882,7 +237892,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 
 
 					if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(node, r);
@@ -237957,7 +237967,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`你在合理的时间之后把${him}放出来，${he}如释重负地走出了这个柔软的小隔间<span class="trust inc"></span>`);
 			slave.trust += 4;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -237992,7 +238002,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			slave.devotion += 4;
 			slave.trust -= 4;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238021,7 +238031,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`你鞭打${his}的臀部，直到摸上去暖得舒服，然后让${him}下来。${He}对你的节制感到<span class="trust inc">宽慰</span>。`);
 			slave.trust += 4;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238058,7 +238068,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`当你结束时，${he}的<span class="trust dec">几乎因对未来鞭打的恐惧而发疯</span>。`);
 			slave.trust -= 6;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238149,7 +238159,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			slave.devotion += 4;
 
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238202,7 +238212,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			slave.devotion += 6;
 			slave.energy -= 1;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238243,7 +238253,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			slave.devotion += 4;
 			slave.energy -= 2;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238278,7 +238288,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			slave.devotion += 4;
 			slave.energy -= 2;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238333,7 +238343,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			slave.devotion += 4;
 			slave.energy -= 2;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238410,7 +238420,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`你让${him}反复做这项练习，直到${he}相当疲惫，毫不留情地催逼${him}，然后打发${him}去冲掉${he}忙出的汗水，再回去干活。${He}今后会<span class="devotion inc">更守时</span>。`);
 			slave.devotion += 4;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238485,7 +238495,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			slave.devotion += 4;
 			slave.energy -= 2;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -238531,7 +238541,7 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`这个荡妇太需要了，以至于${he}差点高潮，但每当你察觉到${his}的高潮正在积聚，就立刻打断。等你得到满足后，你丢下${him}走开，留下${him}觉得自己被彻底干了个透，却还是一样欲火难耐。${He}会<span class="devotion inc">非常愿意</span>去做任何能换来${his}释放的事。`);
 			slave.devotion += 4;
 						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
-				const _actPunishLine = App.Religion.actSceneText(slave, "pain");
+				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
 			App.Events.addParagraph(frag, r);
@@ -341769,6 +341779,21 @@ App.Events.SEWedding = class SEWedding extends App.Events.BaseEvent {
 		}
 
 
+		/* 宗教 mod：三族婚礼文本（wed.<仪式>.<族>.vow）+ 附魔囚具誓词 */
+		if (typeof App !== "undefined" && App !== null) {
+			const _relWedMethod = (V.weddingPlanned === 3) ? "breed" : (V.weddingPlanned === 2 ? "orgy" : "simple");
+			for (const _b of brides) {
+				if (typeof App.Marriage !== "undefined" && typeof App.Marriage.line === "function") {
+					const _wtxt = App.Marriage.line(_b, _relWedMethod, "vow", 1, 1, "");
+					if (_wtxt) { r.push(_wtxt); }
+				}
+				if (typeof App.Religion !== "undefined" && typeof App.Religion.restraintWeddingLine === "function") {
+					const _rl = App.Religion.restraintWeddingLine(_b);
+					if (_rl) { r.push(_rl); }
+				}
+			}
+		}
+
 		if ([1, 3].includes(V.weddingPlanned)) {
 			// Procession, outfits
 			r.push(`在每个人都有机会社交之后，${namesString} appear${notS}，`);
@@ -367569,6 +367594,14 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 			App.Events.addParagraph(parent, r);
 
+			/* 宗教 mod：竞技场战斗文本（胜者 fight.pit / 败者 fight.lose，按种族取） */
+			if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
+				const _relPitWin = App.Religion.fightLine(winner, "pit", 1, 1 + ((winner.ID || 0) % 2));
+				if (_relPitWin) { App.Events.addParagraph(parent, _relPitWin); }
+				const _relPitLose = App.Religion.fightLine(loser, "lose", 1, 1 + ((loser.ID || 0) % 2));
+				if (_relPitLose) { App.Events.addParagraph(parent, _relPitLose); }
+			}
+
 			/* 宗教 mod：三种存在的战败处理不同（真天使分"飞升/未飞升"两态） */
 			const religionDefile = (typeof App !== "undefined" && App.Religion && typeof App.Religion.pitDefile === "function")
 				? App.Religion.pitDefile(loser, winner) : null;
@@ -367847,7 +367880,12 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 			const steepness = 0.8;
 
 			// roll against the probability that the first fighter wins
-			return random(1, 100) < fightProbability(deadliness(slave1).value, deadliness(slave2).value, limit, steepness);
+			let _relEdge1 = 0, _relEdge2 = 0;
+			if (typeof App !== "undefined" && App.Religion && typeof App.Religion.arenaEdge === "function") {
+				_relEdge1 = App.Religion.arenaEdge(slave1) || 0;
+				_relEdge2 = App.Religion.arenaEdge(slave2) || 0;
+			}
+			return random(1, 100) < fightProbability(deadliness(slave1).value * (1 + _relEdge1), deadliness(slave2).value * (1 + _relEdge2), limit, steepness);
 		}
 	}
 
@@ -612051,6 +612089,30 @@ App.Religion.actSceneForObjective = function (slave, objective) {
 	if (!kind) { return ""; }
 	return App.Religion.actSceneText(slave, kind);
 };
+
+
+/* ===== 50/50 混编：原版亲密文本与 mod 文本各一半随机出 =====
+ * 场景出口先用 actSceneMixedText / actSceneMixedForObjective：
+ *   硬币正面 → 出 mod 的 act 台词；反面 → 返回空串（只有原版文本）。
+ * 硬币按 (奴隶ID, 周, 行为类) 定，同周同一人不反复跳。
+ */
+App.Religion.sceneMixCoin = function (slave, kind) {
+	const week = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	const id = (slave && typeof slave.ID === "number") ? slave.ID : 0;
+	const h = Math.abs(id * 31 + week * 17 + String(kind || "").length * 7);
+	return (h % 2) === 0;
+};
+
+App.Religion.actSceneMixedText = function (slave, kind, opts) {
+	if (!App.Religion.sceneMixCoin(slave, kind)) { return ""; }
+	return App.Religion.actSceneText(slave, kind, opts);
+};
+
+App.Religion.actSceneMixedForObjective = function (slave, objective) {
+	const kind = App.Religion.actKindForObjective(objective);
+	if (!kind) { return ""; }
+	return App.Religion.actSceneMixedText(slave, kind);
+};
 /* twine-user-script #1379: "angelChild.js" */
 /* angelChild.js —— 真天使的特殊机制：只能生一个孩子，孩子也是天使
  *
@@ -612348,6 +612410,28 @@ App.Religion.barracksPage = function (workId) {
 	if (owned.length) {
 		const names = owned.map(id => (App.Religion.BARRACK_UPGRADES[workId].find(u => u.id === id) || {}).cn || id);
 		D.appendNewElement("div", frag, "已建：" + names.join("、"), "note");
+	}
+	/* —— 编入特色兵（trainSoldier 入口） —— */
+	const KIND_OF = { barracksHell: "demon", barracksFallen: "fallen", barracksHeaven: "angel" };
+	const _kind = KIND_OF[workId] || null;
+	const _cfg = (_kind && App.Religion.TROOPS) ? App.Religion.TROOPS[_kind] : null;
+	if (_cfg && typeof App.Religion.trainSoldier === "function" && typeof V !== "undefined" && V.slaves) {
+		D.appendNewElement("h3", frag, "编入" + _cfg.cn);
+		let shown = 0;
+		for (const sl of V.slaves) {
+			if (!sl || sl.troop) { continue; }
+			const tt = (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(sl) : "human";
+			if (_cfg.race.indexOf(tt) === -1) { continue; }
+			shown += 1;
+			const pT = document.createElement("p");
+			pT.append(App.UI.DOM.link("把 " + (sl.slaveName || "她") + " 编入" + _cfg.cn, () => {
+				const res = App.Religion.trainSoldier(sl);
+				App.UI.reload();
+				return res.msg || "";
+			}));
+			frag.append(pT);
+		}
+		if (!shown) { D.appendNewElement("div", frag, "城里没有可编入的" + _cfg.cn + "人选。", "note"); }
 	}
 	return frag;
 };
@@ -614689,8 +614773,16 @@ App.Religion.perform = function (slave, key, level) {
 	/* act 文本矩阵接线：调教羞辱 → 羞辱贬低；献祭 → 见血；恶魔束缚 → 束缚 */
 	const _actKind = (key === "humiliate") ? "degradation" : (key === "sacrifice" ? "blood" : "bondage");
 	if (typeof App.Religion.actSceneText === "function") {
-		const _actLine = App.Religion.actSceneText(slave, _actKind);
+		const _actLine = App.Religion.actSceneMixedText ? App.Religion.actSceneMixedText(slave, _actKind) : App.Religion.actSceneText(slave, _actKind);
 		if (_actLine) { res.line += " " + _actLine; }
+	}
+	if (key === "sacrifice" && typeof ReligionText === "function") {
+		const _sacKinds = ["blood", "flesh", "soul", "mass"];
+		const _wk = (typeof V !== "undefined" && V.week) ? V.week : 0;
+		const _kk = _sacKinds[(Math.abs((slave.ID || 0) + _wk)) % 4];
+		const _nn = 1 + (Math.abs((slave.ID || 0) + _wk)) % 4;
+		const _sacTxt = ReligionText("sac." + _kk + ".L2." + _nn, { name: slave.slaveName, pr: pr }, "");
+		if (_sacTxt) { res.line += " " + _sacTxt; }
 	}
 	res.ok = true;
 	res.summary = (App.Religion.RITUALS[key].cn + "完成") + (slave.bindClauses ? `（契约 ${slave.bindClauses} 条，封印 ${slave.bindSeal}）` : "");
@@ -615821,16 +615913,45 @@ App.Marriage.FLAVOR = {
 	demonMade: "转化恶魔的婚礼：它还记得自己原来的名字，用那个名字说完誓词"
 };
 
+/* 三族婚姻的好感门槛：< 30 不能结婚；30~59 只能简约仪式；≥ 60 三式全开（人类不受限） */
+App.Marriage.REALM_OF_TYPE = { angelTrue: "heaven", angelFalse: "fallen", demonBorn: "hell", demonMade: "hell" };
+App.Marriage.REALM_CN = { heaven: "天国", fallen: "堕落神域", hell: "地狱" };
+App.Marriage.REP_MIN = 30;
+App.Marriage.REP_FULL = 60;
+
+App.Marriage.realmGate = function (slave) {
+	const type = (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(slave) : "human";
+	const realm = App.Marriage.REALM_OF_TYPE[type] || null;
+	if (!realm) { return { ok: true, realm: null, rep: 0, min: 0, full: 0, fullOpen: true, reason: "" }; }
+	let rep = 0;
+	if (typeof App.Religion !== "undefined" && typeof App.Religion.realmRep === "function") { rep = App.Religion.realmRep(realm); }
+	const cn = App.Marriage.REALM_CN[realm] || realm;
+	if (rep < App.Marriage.REP_MIN) {
+		return { ok: false, realm: realm, rep: rep, min: App.Marriage.REP_MIN, full: App.Marriage.REP_FULL, fullOpen: false,
+			reason: cn + "好感 " + rep + "/" + App.Marriage.REP_MIN + "：她那边还不认这门亲事" };
+	}
+	return { ok: true, realm: realm, rep: rep, min: App.Marriage.REP_MIN, full: App.Marriage.REP_FULL, fullOpen: rep >= App.Marriage.REP_FULL,
+		reason: rep < App.Marriage.REP_FULL ? (cn + "好感 " + rep + "/" + App.Marriage.REP_FULL + "：只肯办简约仪式") : "" };
+};
+
 /** 这类存在在这三种仪式上的可行性与理由 */
 App.Marriage.avail = function (slave) {
 	if (typeof RaceProfile === "undefined") { return []; }
 	const type = RaceProfile.typeOf(slave);
 	const kindOf = { simple: "vanilla", orgy: "exhibition", breed: "vanilla" };
 	const out = [];
+	const gate = App.Marriage.realmGate(slave);
 	for (const m of Object.keys(App.Marriage.METHODS)) {
 		const a = RaceProfile.accepts(slave, kindOf[m]);
 		let ok = a.ok;
 		let reason = "";
+		if (!gate.ok) {
+			ok = false;
+			reason = gate.reason;
+		} else if (!gate.fullOpen && m !== "simple") {
+			ok = false;
+			reason = gate.reason;
+		}
 		if (type === "angelTrue" && typeof Canonization !== "undefined") {
 			const r = Canonization.ensureV();
 			if (r && r.blood > 25) {
@@ -616063,6 +616184,25 @@ globalThis.RaceProfile = (function () {
 	function outfit(slave) { return get(slave).outfit.slice(); }
 	function flawBias(slave) { return get(slave).flawBias; }
 
+	/** 按 flawBias 权重从 [anorexic, gluttonous, devout, liberated] 里抽一个（返回 1..4，与 mentalTension 的 effect 同号） */
+	function flawPick(slave, roll) {
+		const b = flawBias(slave) || {};
+		const keys = ["anorexic", "gluttonous", "devout", "liberated"];
+		const w = keys.map(k => {
+			const v = (b[k] === undefined) ? 1 : b[k];
+			return Math.max(1, Math.round(v * 10));
+		});
+		const tot = w.reduce((a, c) => a + c, 0);
+		let x = Math.floor((roll === undefined ? Math.random() : roll) * tot);
+		if (x < 0) { x = 0; }
+		if (x >= tot) { x = tot - 1; }
+		for (let i = 0; i < w.length; i++) {
+			if (x < w[i]) { return i + 1; }
+			x -= w[i];
+		}
+		return 4;
+	}
+
 	/** 对某个行为把"忠诚/敬虔/恐惧"三个乘数打包给调用方 */
 	function applyTo(slave, kind, deltas) {
 		const a = accepts(slave, kind);
@@ -616087,7 +616227,7 @@ globalThis.RaceProfile = (function () {
 		KINDS: KINDS, KIND_CN: KIND_CN, MATRIX: MATRIX, MODIFIER: MODIFIER,
 		BODY: BODY, OUTFIT: OUTFIT, FLAW_BIAS: FLAW_BIAS, REFUSE: REFUSE, TEXT_KEY: TEXT_KEY,
 		typeOf: typeOf, get: get, accepts: accepts, applyTo: applyTo,
-		textId: textId, body: body, outfit: outfit, flawBias: flawBias, summary: summary
+		textId: textId, body: body, outfit: outfit, flawBias: flawBias, flawPick: flawPick, summary: summary
 	};
 })();
 
@@ -617022,6 +617162,54 @@ App.UI.SlaveInteract.religion = function (slave, refresh) {
 		}
 	}
 
+	/* —— 圣礼：经卷 / 忏悔 / 救赎 / 圣化 / 恶魔契约 —— */
+	if (typeof App.Religion.bookRead === "function") {
+		const pS = document.createElement("p");
+		pS.append("圣礼：");
+		for (const it of [["朗读经卷", "bookRead"], ["忏悔", "confessWrite"], ["救赎", "redeemSlave"], ["圣化", "sanctifySlave"], ["恶魔契约", "pactDemon"]]) {
+			if (typeof App.Religion[it[1]] !== "function") { continue; }
+			pS.append(App.UI.DOM.link(it[0], () => {
+				const res = App.Religion[it[1]](slave);
+				if (typeof refresh === "function") { refresh(); }
+				return (res && res.msg) || "";
+			}));
+			pS.append("　");
+		}
+		frag.append(pS);
+	}
+
+	/* —— 附魔囚具（黑市买的附魔颈环）：强制 / 自愿 / 取下 / 外观 —— */
+	if (typeof App.Religion.forceRestraint === "function") {
+		const pRC = document.createElement("p");
+		const worn = App.Religion.hasRestraint(slave);
+		pRC.append("附魔囚具：" + (worn ? (slave.restraintVoluntary ? '她自己戴着' : '被迫戴着') : '没戴') + "　");
+		if (!worn) {
+			pRC.append(App.UI.DOM.link("强制戴上", () => {
+				const res = App.Religion.forceRestraint(slave);
+				if (typeof refresh === "function") { refresh(); }
+				return res.msg || "";
+			}));
+			pRC.append("　");
+			pRC.append(App.UI.DOM.link("让她自己戴", () => {
+				const res = App.Religion.voluntaryRestraint(slave);
+				if (typeof refresh === "function") { refresh(); }
+				return res.msg || "";
+			}));
+		} else {
+			pRC.append(App.UI.DOM.link("取下", () => {
+				const res = App.Religion.removeRestraint(slave);
+				if (typeof refresh === "function") { refresh(); }
+				return res.msg || "";
+			}));
+			pRC.append("　");
+			pRC.append(App.UI.DOM.link("外观", () => App.Religion.restraintLook(slave)));
+		}
+		frag.append(pRC);
+		if (worn && typeof App.Religion.restraintWeddingLine === "function") {
+			App.UI.DOM.appendNewElement("div", frag, App.Religion.restraintWeddingLine(slave), "note");
+		}
+	}
+
 	/* —— 已封圣名录 —— */
 	const saints = Canonization.allSaints();
 	if (saints.length > 0) {
@@ -617130,6 +617318,11 @@ App.Religion.overviewPage = function () {
 		`路线：${ov.path}　神格：${ov.godTier}　封圣位：${ov.saints.length}/${ov.cap}`);
 	App.UI.DOM.appendNewElement("p", frag,
 		`血腥度 ${ov.blood}/100　变态度 ${ov.kink}/100　崇拜 ${ov.worship}/100　全城平均敬虔 ${ov.avgPiety}`);
+	if (typeof App.Religion.cityStageLine === "function") {
+		const cs = App.Religion.cityStageLine();
+		App.UI.DOM.appendNewElement("p", frag, `城市阶段：${cs.branchCn} · ${cs.stageCn}（主义分数 ${cs.score}，第 ${cs.weeks} 周）`);
+		if (cs.text) { App.UI.DOM.appendNewElement("p", frag, cs.text, "note"); }
+	}
 	const typeLine = Object.keys(ov.counts).map(k => {
 		const cn = (typeof RaceProfile !== "undefined" && RaceProfile.titleOf) ? RaceProfile.titleOf({ celestialType: (k === "angelTrue" || k === "angelFalse" || k === "angelUnknown") ? "angel" : (k === "human" ? "human" : "demon"), demonOrigin: k === "demonMade" ? "made" : "born", angelTruth: k === "angelTrue" ? 1 : (k === "angelFalse" ? 2 : 0) }) : k;
 		return cn + " " + ov.counts[k];
@@ -617269,6 +617462,108 @@ App.Religion.chapelCellBody = function (cell) {
 		}
 	}
 	return frag;
+};
+
+
+/* ===== 城市阶段（city.stage.* 16 槽）：主义分数 + 周数 → Ⅰ萌芽/Ⅱ显迹/Ⅲ圣城魔都/Ⅳ极致 ===== */
+App.Religion.CITY_STAGES = [
+	{ i: 1, cn: "Ⅰ 萌芽", score: 0, weeks: 0 },
+	{ i: 2, cn: "Ⅱ 显迹", score: 30, weeks: 20 },
+	{ i: 3, cn: "Ⅲ 圣城 / 魔都", score: 60, weeks: 40 },
+	{ i: 4, cn: "Ⅳ 极致", score: 90, weeks: 60 }
+];
+
+App.Religion.cityStage = function () {
+	const arc = (typeof V !== "undefined" && V.arcologies && V.arcologies[0]) ? V.arcologies[0] : null;
+	const asc = (arc && typeof arc.FSAscension === "number") ? arc.FSAscension : 0;
+	const inf = (arc && typeof arc.FSInfernal === "number") ? arc.FSInfernal : 0;
+	const branch = (inf > asc) ? "infernal" : "ascension";
+	const score = Math.max(asc, inf);
+	const weeks = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	let idx = 0;
+	for (let i = 0; i < App.Religion.CITY_STAGES.length; i++) {
+		const st = App.Religion.CITY_STAGES[i];
+		if (score >= st.score && weeks >= st.weeks) { idx = i; }
+	}
+	const st = App.Religion.CITY_STAGES[idx];
+	return {
+		branch: branch, branchCn: branch === 'infernal' ? '地狱' : '圣耀',
+		score: score, weeks: weeks, stage: st.i, stageCn: st.cn
+	};
+};
+
+App.Religion.cityStageLine = function () {
+	const s = App.Religion.cityStage();
+	const lvl = (s.stage >= 3) ? 1 : 0;
+	const n = 1 + ((s.stage * 2 + (s.weeks % 2)) % 8);
+	const id = "city.stage.L" + lvl + "." + n;
+	const text = (typeof ReligionText === "function") ? ReligionText(id, {}, "") : "";
+	s.id = id; s.text = text || "";
+	return s;
+};
+
+/* ===== 圣礼：六卷经 / 忏悔 / 救赎 / 圣化 / 恶魔契约（此前只有文本槽没有入口） ===== */
+App.Religion._riteText = function (ids, slave, extra) {
+	const w = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	const i = Math.abs((((slave && slave.ID) || 0) + w + (extra || 0))) % ids.length;
+	const id = ids[i];
+	const pr = (typeof getPronouns === "function") ? getPronouns(slave) : {};
+	const text = (typeof ReligionText === "function") ? ReligionText(id, { name: slave ? slave.slaveName : "", pr: pr }, "") : "";
+	return { id: id, text: text || "" };
+};
+
+App.Religion.bookRead = function (slave) {
+	if (!slave) { return { ok: false, msg: "没有这个人。" }; }
+	const r = App.Religion.ensureV();
+	const lv = ((r.kink || 0) >= 50 || r.path === "infernal") ? 2 : 1;
+	const ids = []; for (let i = 1; i <= 9; i++) { ids.push("book.read.L" + lv + "." + i); }
+	const t = App.Religion._riteText(ids, slave, 0);
+	slave.piety = Math.min(100, (slave.piety || 0) + 2);
+	slave.zeal = Math.max(-100, Math.min(100, (slave.zeal || 0) + 3));
+	if (slave.sect === "none") { slave.sect = "chattel"; }
+	return { ok: true, msg: t.text || "经卷被翻开了。", id: t.id };
+};
+
+App.Religion.confessWrite = function (slave) {
+	if (!slave) { return { ok: false, msg: "没有这个人。" }; }
+	const lv = ((slave.piety || 0) >= 50) ? 2 : (((slave.piety || 0) >= 20) ? 1 : 0);
+	const ids = []; for (let i = 1; i <= 5; i++) { ids.push("act.confess.L" + lv + "." + i); }
+	const t = App.Religion._riteText(ids, slave, 1);
+	slave.piety = Math.min(100, (slave.piety || 0) + 1);
+	slave.zeal = Math.max(-100, Math.min(100, (slave.zeal || 0) + 2));
+	return { ok: true, msg: t.text || "她低头说了些什么。", id: t.id };
+};
+
+App.Religion.redeemSlave = function (slave) {
+	if (!slave) { return { ok: false, msg: "没有这个人。" }; }
+	const lv = ((slave.devotion || 0) >= 30) ? 1 : 0;
+	const ids = []; for (let i = 1; i <= 6; i++) { ids.push("redeem.L" + lv + "." + i); }
+	const t = App.Religion._riteText(ids, slave, 2);
+	slave.devotion = Math.min(100, (slave.devotion || 0) + 2);
+	slave.fear = Math.max(0, (slave.fear || 0) - 3);
+	return { ok: true, msg: t.text || "救赎的仪式走完了。", id: t.id };
+};
+
+App.Religion.sanctifySlave = function (slave) {
+	if (!slave) { return { ok: false, msg: "没有这个人。" }; }
+	const lv = ((slave.piety || 0) >= 50) ? 1 : 0;
+	const ids = []; for (let i = 1; i <= 5; i++) { ids.push("sanctify.L" + lv + "." + i); }
+	const t = App.Religion._riteText(ids, slave, 3);
+	slave._relSanctified = true;
+	slave.piety = Math.min(100, (slave.piety || 0) + 3);
+	slave.devotion = Math.min(100, (slave.devotion || 0) + 1);
+	return { ok: true, msg: t.text || "她被立为圣女。", id: t.id };
+};
+
+App.Religion.pactDemon = function (slave) {
+	if (!slave) { return { ok: false, msg: "没有这个人。" }; }
+	const r = App.Religion.ensureV();
+	const lv = ((r.kink || 0) >= 50) ? 2 : 1;
+	const ids = []; for (let i = 1; i <= 6; i++) { ids.push("pact.demon.L" + lv + "." + i); }
+	const t = App.Religion._riteText(ids, slave, 4);
+	r.blood = Math.min(100, (r.blood || 0) + 2);
+	r.kink = Math.min(100, (r.kink || 0) + 2);
+	return { ok: true, msg: t.text || "条款念完了。", id: t.id };
 };
 /* twine-user-script #1401: "religionRealmPage.js" */
 /* religionRealmPage.js —— 神域页面（R-C1）：三个入口、三种拿法

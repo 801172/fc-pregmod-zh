@@ -920,6 +920,14 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 
 			App.Events.addParagraph(parent, r);
 
+			/* 宗教 mod：竞技场战斗文本（胜者 fight.pit / 败者 fight.lose，按种族取） */
+			if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
+				const _relPitWin = App.Religion.fightLine(winner, "pit", 1, 1 + ((winner.ID || 0) % 2));
+				if (_relPitWin) { App.Events.addParagraph(parent, _relPitWin); }
+				const _relPitLose = App.Religion.fightLine(loser, "lose", 1, 1 + ((loser.ID || 0) % 2));
+				if (_relPitLose) { App.Events.addParagraph(parent, _relPitLose); }
+			}
+
 			/* 宗教 mod：三种存在的战败处理不同（真天使分"飞升/未飞升"两态） */
 			const religionDefile = (typeof App !== "undefined" && App.Religion && typeof App.Religion.pitDefile === "function")
 				? App.Religion.pitDefile(loser, winner) : null;
@@ -1198,7 +1206,12 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 			const steepness = 0.8;
 
 			// roll against the probability that the first fighter wins
-			return random(1, 100) < fightProbability(deadliness(slave1).value, deadliness(slave2).value, limit, steepness);
+			let _relEdge1 = 0, _relEdge2 = 0;
+			if (typeof App !== "undefined" && App.Religion && typeof App.Religion.arenaEdge === "function") {
+				_relEdge1 = App.Religion.arenaEdge(slave1) || 0;
+				_relEdge2 = App.Religion.arenaEdge(slave2) || 0;
+			}
+			return random(1, 100) < fightProbability(deadliness(slave1).value * (1 + _relEdge1), deadliness(slave2).value * (1 + _relEdge2), limit, steepness);
 		}
 	}
 

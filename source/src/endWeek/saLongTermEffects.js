@@ -1570,7 +1570,11 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 		if (slave.behavioralFlaw === BehavioralFlaw.NONE) {
 			if (slave.trust < -20 && slave.devotion <= 50) {
 				if (random(1, 100) > 100 + slave.trust) {
-					const effect = random(1, 4);
+					let effect = random(1, 4);
+					/* 宗教 mod：性格差异落地——按种族的 flawBias 加权抽行为缺陷（devout/liberated/anorexic/gluttonous） */
+					if (typeof RaceProfile !== "undefined" && typeof RaceProfile.flawPick === "function") {
+						effect = RaceProfile.flawPick(slave, random(1, 1000) / 1000);
+					}
 					r.push(`如此持续的恐惧驱使${him}在`);
 					if (pcTraining && ["建立奉献", "health", "缓和行为缺陷", "缓解性缺陷", "学习技能"].includes(attentionObjective)) {
 						r.push(`你的关注中寻求慰藉。依靠你获得<span class="devotion inc">情感支持</span>，加深了${his}与${getWrittenTitle(slave)}之间的<span class="trust inc">羁绊</span>。`);

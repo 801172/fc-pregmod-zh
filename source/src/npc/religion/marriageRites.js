@@ -31,16 +31,45 @@ App.Marriage.FLAVOR = {
 	demonMade: "转化恶魔的婚礼：它还记得自己原来的名字，用那个名字说完誓词"
 };
 
+/* 三族婚姻的好感门槛：< 30 不能结婚；30~59 只能简约仪式；≥ 60 三式全开（人类不受限） */
+App.Marriage.REALM_OF_TYPE = { angelTrue: "heaven", angelFalse: "fallen", demonBorn: "hell", demonMade: "hell" };
+App.Marriage.REALM_CN = { heaven: "天国", fallen: "堕落神域", hell: "地狱" };
+App.Marriage.REP_MIN = 30;
+App.Marriage.REP_FULL = 60;
+
+App.Marriage.realmGate = function (slave) {
+	const type = (typeof RaceProfile !== "undefined") ? RaceProfile.typeOf(slave) : "human";
+	const realm = App.Marriage.REALM_OF_TYPE[type] || null;
+	if (!realm) { return { ok: true, realm: null, rep: 0, min: 0, full: 0, fullOpen: true, reason: "" }; }
+	let rep = 0;
+	if (typeof App.Religion !== "undefined" && typeof App.Religion.realmRep === "function") { rep = App.Religion.realmRep(realm); }
+	const cn = App.Marriage.REALM_CN[realm] || realm;
+	if (rep < App.Marriage.REP_MIN) {
+		return { ok: false, realm: realm, rep: rep, min: App.Marriage.REP_MIN, full: App.Marriage.REP_FULL, fullOpen: false,
+			reason: cn + "好感 " + rep + "/" + App.Marriage.REP_MIN + "：她那边还不认这门亲事" };
+	}
+	return { ok: true, realm: realm, rep: rep, min: App.Marriage.REP_MIN, full: App.Marriage.REP_FULL, fullOpen: rep >= App.Marriage.REP_FULL,
+		reason: rep < App.Marriage.REP_FULL ? (cn + "好感 " + rep + "/" + App.Marriage.REP_FULL + "：只肯办简约仪式") : "" };
+};
+
 /** 这类存在在这三种仪式上的可行性与理由 */
 App.Marriage.avail = function (slave) {
 	if (typeof RaceProfile === "undefined") { return []; }
 	const type = RaceProfile.typeOf(slave);
 	const kindOf = { simple: "vanilla", orgy: "exhibition", breed: "vanilla" };
 	const out = [];
+	const gate = App.Marriage.realmGate(slave);
 	for (const m of Object.keys(App.Marriage.METHODS)) {
 		const a = RaceProfile.accepts(slave, kindOf[m]);
 		let ok = a.ok;
 		let reason = "";
+		if (!gate.ok) {
+			ok = false;
+			reason = gate.reason;
+		} else if (!gate.fullOpen && m !== "simple") {
+			ok = false;
+			reason = gate.reason;
+		}
 		if (type === "angelTrue" && typeof Canonization !== "undefined") {
 			const r = Canonization.ensureV();
 			if (r && r.blood > 25) {

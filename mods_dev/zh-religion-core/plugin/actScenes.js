@@ -89,3 +89,27 @@ App.Religion.actSceneForObjective = function (slave, objective) {
 	if (!kind) { return ""; }
 	return App.Religion.actSceneText(slave, kind);
 };
+
+
+/* ===== 50/50 混编：原版亲密文本与 mod 文本各一半随机出 =====
+ * 场景出口先用 actSceneMixedText / actSceneMixedForObjective：
+ *   硬币正面 → 出 mod 的 act 台词；反面 → 返回空串（只有原版文本）。
+ * 硬币按 (奴隶ID, 周, 行为类) 定，同周同一人不反复跳。
+ */
+App.Religion.sceneMixCoin = function (slave, kind) {
+	const week = (typeof V !== "undefined" && V.week) ? V.week : 0;
+	const id = (slave && typeof slave.ID === "number") ? slave.ID : 0;
+	const h = Math.abs(id * 31 + week * 17 + String(kind || "").length * 7);
+	return (h % 2) === 0;
+};
+
+App.Religion.actSceneMixedText = function (slave, kind, opts) {
+	if (!App.Religion.sceneMixCoin(slave, kind)) { return ""; }
+	return App.Religion.actSceneText(slave, kind, opts);
+};
+
+App.Religion.actSceneMixedForObjective = function (slave, objective) {
+	const kind = App.Religion.actKindForObjective(objective);
+	if (!kind) { return ""; }
+	return App.Religion.actSceneMixedText(slave, kind);
+};
