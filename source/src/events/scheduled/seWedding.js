@@ -113,19 +113,21 @@ App.Events.SEWedding = class SEWedding extends App.Events.BaseEvent {
 
 
 		/* 宗教 mod：三族婚礼文本（wed.<仪式>.<族>.vow）+ 附魔囚具誓词 */
-		if (typeof App !== "undefined" && App !== null) {
-			const _relWedMethod = (V.weddingPlanned === 3) ? "breed" : (V.weddingPlanned === 2 ? "orgy" : "simple");
-			for (const _b of brides) {
-				if (typeof App.Marriage !== "undefined" && typeof App.Marriage.line === "function") {
-					const _wtxt = App.Marriage.line(_b, _relWedMethod, "vow", 1, 1, "");
-					if (_wtxt) { r.push(_wtxt); }
-				}
-				if (typeof App.Religion !== "undefined" && typeof App.Religion.restraintWeddingLine === "function") {
-					const _rl = App.Religion.restraintWeddingLine(_b);
-					if (_rl) { r.push(_rl); }
+		try {
+			if (typeof App !== "undefined" && App !== null) {
+				const _relWedMethod = (V.weddingPlanned === 3) ? "breed" : (V.weddingPlanned === 2 ? "orgy" : "simple");
+				for (const _b of brides) {
+					if (typeof App.Marriage !== "undefined" && typeof App.Marriage.line === "function") {
+						const _wtxt = App.Marriage.line(_b, _relWedMethod, "vow", 1, 1, "");
+						if (_wtxt) { r.push(_wtxt); }
+					}
+					if (typeof App.Religion !== "undefined" && typeof App.Religion.restraintWeddingLine === "function") {
+						const _rl = App.Religion.restraintWeddingLine(_b);
+						if (_rl) { r.push(_rl); }
+					}
 				}
 			}
-		}
+		} catch (e) { /* 宗教 mod 文本失败不能拖垮婚礼 */ }
 
 		if ([1, 3].includes(V.weddingPlanned)) {
 			// Procession, outfits

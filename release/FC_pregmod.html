@@ -39207,7 +39207,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = '7933fdd' ;
+App.Version.commitHash = '0ca22f4' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -161873,10 +161873,12 @@ App.PersonalAttention.slaveReport = function(slave) {
 	r.push(IncreasePCSkills('slaving', currentSlaveValue));
 	V.PC.skill.slaving = Math.clamp(V.PC.skill.slaving, -100, 100);
 	/* 宗教 mod：act 文本矩阵接线（按亲自关注的目标选行为类；不接受时出拒绝理由） */
-	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedForObjective === "function") {
-		const _relActLine = App.Religion.actSceneMixedForObjective(slave, pa.objective);
-		if (_relActLine) { r.push(_relActLine); }
-	}
+	try {
+		if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedForObjective === "function") {
+			const _relActLine = App.Religion.actSceneMixedForObjective(slave, pa.objective);
+			if (_relActLine) { r.push(_relActLine); }
+		}
+	} catch (e) { /* 宗教 mod 文本失败不能拖垮报告 */ }
 	App.Events.addNode(el, r, "div", "indent");
 	return el;
 
@@ -163835,10 +163837,12 @@ App.SlaveAssignment.arena = function saArena(slave) {
 	result();
 
 	/* 宗教 mod：竞技场（pit）训练的战斗文本（fight.pit.<种族>.L1.<n>） */
-	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
-		const _relFight = App.Religion.fightLine(slave, "pit", 1, 1 + ((slave.ID || 0) % 2));
-		if (_relFight) { r.push(_relFight); }
-	}
+	try {
+		if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
+			const _relFight = App.Religion.fightLine(slave, "pit", 1, 1 + ((slave.ID || 0) % 2));
+			if (_relFight) { r.push(_relFight); }
+		}
+	} catch (e) { /* 宗教 mod 文本失败不能拖垮竞技场训练报告 */ }
 
 	return r.join(" ");
 
@@ -178661,9 +178665,11 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 				if (random(1, 100) > 100 + slave.trust) {
 					let effect = random(1, 4);
 					/* 宗教 mod：性格差异落地——按种族的 flawBias 加权抽行为缺陷（devout/liberated/anorexic/gluttonous） */
-					if (typeof RaceProfile !== "undefined" && typeof RaceProfile.flawPick === "function") {
-						effect = RaceProfile.flawPick(slave, random(1, 1000) / 1000);
-					}
+					try {
+						if (typeof RaceProfile !== "undefined" && typeof RaceProfile.flawPick === "function") {
+							effect = RaceProfile.flawPick(slave, random(1, 1000) / 1000);
+						}
+					} catch (e) { /* 宗教 mod 缺陷偏差失败就退回原版随机 */ }
 					r.push(`如此持续的恐惧驱使${him}在`);
 					if (pcTraining && ["建立奉献", "health", "缓和行为缺陷", "缓解性缺陷", "学习技能"].includes(attentionObjective)) {
 						r.push(`你的关注中寻求慰藉。依靠你获得<span class="devotion inc">情感支持</span>，加深了${his}与${getWrittenTitle(slave)}之间的<span class="trust inc">羁绊</span>。`);
@@ -237897,10 +237903,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 		}
 
 
-					if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+					try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(node, r);
 
 		const choices = [];
@@ -237972,10 +237980,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`你在合理的时间之后把${him}放出来，${he}如释重负地走出了这个柔软的小隔间<span class="trust inc"></span>`);
 			slave.trust += 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238007,10 +238017,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`而你则以极其缓慢的动作合上盖子。你所做的最严酷的事就是保持沉默，不让${him}知道${he}何时会被放出来。当你最终把${him}放出来时，${he}因害怕再次被关进箱子而<span class="trust dec">几乎吓得发疯</span>，并且此刻<span class="devotion inc">愿意做几乎任何事</span>来避免再进去。`);
 			slave.devotion += 4;
 			slave.trust -= 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238036,10 +238048,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`你鞭打${his}的臀部，直到摸上去暖得舒服，然后让${him}下来。${He}对你的节制感到<span class="trust inc">宽慰</span>。`);
 			slave.trust += 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238073,10 +238087,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`当你结束时，${he}的<span class="trust dec">几乎因对未来鞭打的恐惧而发疯</span>。`);
 			slave.trust -= 6;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238164,10 +238180,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`确信${he}今天已经被折磨得够多了，你放下${him}，让${him}踏上${his}的路。${He}显然比平时<span class="devotion inc">更愿意</span>把${himself}用到${his}的下一个性任务上，不管那是什么。`);
 			slave.devotion += 4;
 
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238217,10 +238235,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`而且<span class="devotion inc">非常顺从，</span>不过对刺激有点<span class="libido dec">厌倦</span>。`);
 			slave.devotion += 6;
 			slave.energy -= 1;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238258,10 +238278,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(VCheck.Anal(slave, 1));
 			slave.devotion += 4;
 			slave.energy -= 2;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238293,10 +238315,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(VCheck.Vaginal(slave, 1));
 			slave.devotion += 4;
 			slave.energy -= 2;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238348,10 +238372,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			seX(slave, "oral", V.PC, "penetrative", 1);
 			slave.devotion += 4;
 			slave.energy -= 2;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238425,10 +238451,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`你让${him}反复做这项练习，直到${he}相当疲惫，毫不留情地催逼${him}，然后打发${him}去冲掉${he}忙出的汗水，再回去干活。${He}今后会<span class="devotion inc">更守时</span>。`);
 			slave.devotion += 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238500,10 +238528,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`那个发情的奴隶在接受口交时很享受这种口舌侍奉，尤其是当${slave.slaveName}开始因不适而呻吟时。等除了${him}以外的所有人都高潮后，你便丢下${him}。${He}今后对性要求会<span class="devotion inc">更加顺从</span>，不过${he}会<span class="libido dec">对性的兴趣略微降低</span>，就${his}自己的快感而言。`);
 			slave.devotion += 4;
 			slave.energy -= 2;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -238546,10 +238576,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`这个荡妇太需要了，以至于${he}差点高潮，但每当你察觉到${his}的高潮正在积聚，就立刻打断。等你得到满足后，你丢下${him}走开，留下${him}觉得自己被彻底干了个透，却还是一样欲火难耐。${He}会<span class="devotion inc">非常愿意</span>去做任何能换来${his}释放的事。`);
 			slave.devotion += 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -341786,19 +341818,21 @@ App.Events.SEWedding = class SEWedding extends App.Events.BaseEvent {
 
 
 		/* 宗教 mod：三族婚礼文本（wed.<仪式>.<族>.vow）+ 附魔囚具誓词 */
-		if (typeof App !== "undefined" && App !== null) {
-			const _relWedMethod = (V.weddingPlanned === 3) ? "breed" : (V.weddingPlanned === 2 ? "orgy" : "simple");
-			for (const _b of brides) {
-				if (typeof App.Marriage !== "undefined" && typeof App.Marriage.line === "function") {
-					const _wtxt = App.Marriage.line(_b, _relWedMethod, "vow", 1, 1, "");
-					if (_wtxt) { r.push(_wtxt); }
-				}
-				if (typeof App.Religion !== "undefined" && typeof App.Religion.restraintWeddingLine === "function") {
-					const _rl = App.Religion.restraintWeddingLine(_b);
-					if (_rl) { r.push(_rl); }
+		try {
+			if (typeof App !== "undefined" && App !== null) {
+				const _relWedMethod = (V.weddingPlanned === 3) ? "breed" : (V.weddingPlanned === 2 ? "orgy" : "simple");
+				for (const _b of brides) {
+					if (typeof App.Marriage !== "undefined" && typeof App.Marriage.line === "function") {
+						const _wtxt = App.Marriage.line(_b, _relWedMethod, "vow", 1, 1, "");
+						if (_wtxt) { r.push(_wtxt); }
+					}
+					if (typeof App.Religion !== "undefined" && typeof App.Religion.restraintWeddingLine === "function") {
+						const _rl = App.Religion.restraintWeddingLine(_b);
+						if (_rl) { r.push(_rl); }
+					}
 				}
 			}
-		}
+		} catch (e) { /* 宗教 mod 文本失败不能拖垮婚礼 */ }
 
 		if ([1, 3].includes(V.weddingPlanned)) {
 			// Procession, outfits
@@ -367601,12 +367635,14 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 			App.Events.addParagraph(parent, r);
 
 			/* 宗教 mod：竞技场战斗文本（胜者 fight.pit / 败者 fight.lose，按种族取） */
-			if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
-				const _relPitWin = App.Religion.fightLine(winner, "pit", 1, 1 + ((winner.ID || 0) % 2));
-				if (_relPitWin) { App.Events.addParagraph(parent, _relPitWin); }
-				const _relPitLose = App.Religion.fightLine(loser, "lose", 1, 1 + ((loser.ID || 0) % 2));
-				if (_relPitLose) { App.Events.addParagraph(parent, _relPitLose); }
-			}
+			try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
+					const _relPitWin = App.Religion.fightLine(winner, "pit", 1, 1 + ((winner.ID || 0) % 2));
+					if (_relPitWin) { App.Events.addParagraph(parent, _relPitWin); }
+					const _relPitLose = App.Religion.fightLine(loser, "lose", 1, 1 + ((loser.ID || 0) % 2));
+					if (_relPitLose) { App.Events.addParagraph(parent, _relPitLose); }
+				}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮竞技场战斗 */ }
 
 			/* 宗教 mod：三种存在的战败处理不同（真天使分"飞升/未飞升"两态） */
 			const religionDefile = (typeof App !== "undefined" && App.Religion && typeof App.Religion.pitDefile === "function")
@@ -414705,9 +414741,11 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 								slave.choosesOwnClothes = 0;
 							}
 							/* 宗教 mod：戴上「附魔颈环」时弹附魔效果文本 */
-							if (category === "collar" && typeof App !== "undefined" && App.Religion && name === App.Religion.ENCHANT_COLLAR && typeof App.Religion.enchantCollarPopup === "function") {
-								App.Religion.enchantCollarPopup(slave);
-							}
+							try {
+								if (category === "collar" && typeof App !== "undefined" && App.Religion && name === App.Religion.ENCHANT_COLLAR && typeof App.Religion.enchantCollarPopup === "function") {
+									App.Religion.enchantCollarPopup(slave);
+								}
+							} catch (e) { /* 弹窗失败不影响换装 */ }
 							refresh();
 						},
 						[],
@@ -468630,7 +468668,7 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 
 		const header = document.createElement("p");
 		header.classList.add("error");
-		App.UI.DOM.appendNewElement("div", header, `请提供一段文本复制（或截图）的错误信息，从 `` 开始，并以底部的“错误消息结束”、存档文件以及任何其他相关信息结尾。`);
+		App.UI.DOM.appendNewElement("div", header, `请提供一段文本复制（或截图）的错误信息，从 \`\`\` 开始，并以底部的“错误消息结束”、存档文件以及任何其他相关信息结尾。`);
 		fragment.append(App.UI.DOM.makeElement("br"));
 		App.UI.DOM.appendNewElement("div", header, `\`\`\``);
 		fragment.append(App.UI.DOM.makeElement("br"));
@@ -614822,18 +614860,20 @@ App.Religion.perform = function (slave, key, level) {
 		: fallback;
 	/* act 文本矩阵接线：调教羞辱 → 羞辱贬低；献祭 → 见血；恶魔束缚 → 束缚 */
 	const _actKind = (key === "humiliate") ? "degradation" : (key === "sacrifice" ? "blood" : "bondage");
-	if (typeof App.Religion.actSceneText === "function") {
-		const _actLine = App.Religion.actSceneMixedText ? App.Religion.actSceneMixedText(slave, _actKind) : App.Religion.actSceneText(slave, _actKind);
-		if (_actLine) { res.line += " " + _actLine; }
-	}
-	if (key === "sacrifice" && typeof ReligionText === "function") {
-		const _sacKinds = ["blood", "flesh", "soul", "mass"];
-		const _wk = (typeof V !== "undefined" && V.week) ? V.week : 0;
-		const _kk = _sacKinds[(Math.abs((slave.ID || 0) + _wk)) % 4];
-		const _nn = 1 + (Math.abs((slave.ID || 0) + _wk)) % 4;
-		const _sacTxt = ReligionText("sac." + _kk + ".L2." + _nn, { name: slave.slaveName, pr: pr }, "");
-		if (_sacTxt) { res.line += " " + _sacTxt; }
-	}
+	try {
+		if (typeof App.Religion.actSceneText === "function") {
+			const _actLine = App.Religion.actSceneMixedText ? App.Religion.actSceneMixedText(slave, _actKind) : App.Religion.actSceneText(slave, _actKind);
+			if (_actLine) { res.line += " " + _actLine; }
+		}
+		if (key === "sacrifice" && typeof ReligionText === "function") {
+			const _sacKinds = ["blood", "flesh", "soul", "mass"];
+			const _wk = (typeof V !== "undefined" && V.week) ? V.week : 0;
+			const _kk = _sacKinds[(Math.abs((slave.ID || 0) + _wk)) % 4];
+			const _nn = 1 + (Math.abs((slave.ID || 0) + _wk)) % 4;
+			const _sacTxt = ReligionText("sac." + _kk + ".L2." + _nn, { name: slave.slaveName, pr: pr }, "");
+			if (_sacTxt) { res.line += " " + _sacTxt; }
+		}
+	} catch (e) { /* 宗教 mod 文本失败不能拖垮仪式 */ }
 	res.ok = true;
 	res.summary = (App.Religion.RITUALS[key].cn + "完成") + (slave.bindClauses ? `（契约 ${slave.bindClauses} 条，封印 ${slave.bindSeal}）` : "");
 	return res;

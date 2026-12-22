@@ -1110,9 +1110,11 @@ App.UI.SlaveInteract.wardrobe = function(slave, contentRefresh) {
 								slave.choosesOwnClothes = 0;
 							}
 							/* 宗教 mod：戴上「附魔颈环」时弹附魔效果文本 */
-							if (category === "collar" && typeof App !== "undefined" && App.Religion && name === App.Religion.ENCHANT_COLLAR && typeof App.Religion.enchantCollarPopup === "function") {
-								App.Religion.enchantCollarPopup(slave);
-							}
+							try {
+								if (category === "collar" && typeof App !== "undefined" && App.Religion && name === App.Religion.ENCHANT_COLLAR && typeof App.Religion.enchantCollarPopup === "function") {
+									App.Religion.enchantCollarPopup(slave);
+								}
+							} catch (e) { /* 弹窗失败不影响换装 */ }
 							refresh();
 						},
 						[],

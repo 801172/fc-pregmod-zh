@@ -130,10 +130,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 		}
 
 
-					if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+					try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(node, r);
 
 		const choices = [];
@@ -205,10 +207,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`你在合理的时间之后把${him}放出来，${he}如释重负地走出了这个柔软的小隔间<span class="trust inc"></span>`);
 			slave.trust += 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -240,10 +244,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`而你则以极其缓慢的动作合上盖子。你所做的最严酷的事就是保持沉默，不让${him}知道${he}何时会被放出来。当你最终把${him}放出来时，${he}因害怕再次被关进箱子而<span class="trust dec">几乎吓得发疯</span>，并且此刻<span class="devotion inc">愿意做几乎任何事</span>来避免再进去。`);
 			slave.devotion += 4;
 			slave.trust -= 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -269,10 +275,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`你鞭打${his}的臀部，直到摸上去暖得舒服，然后让${him}下来。${He}对你的节制感到<span class="trust inc">宽慰</span>。`);
 			slave.trust += 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -306,10 +314,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`当你结束时，${he}的<span class="trust dec">几乎因对未来鞭打的恐惧而发疯</span>。`);
 			slave.trust -= 6;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -397,10 +407,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`确信${he}今天已经被折磨得够多了，你放下${him}，让${him}踏上${his}的路。${He}显然比平时<span class="devotion inc">更愿意</span>把${himself}用到${his}的下一个性任务上，不管那是什么。`);
 			slave.devotion += 4;
 
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -450,10 +462,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`而且<span class="devotion inc">非常顺从，</span>不过对刺激有点<span class="libido dec">厌倦</span>。`);
 			slave.devotion += 6;
 			slave.energy -= 1;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -491,10 +505,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(VCheck.Anal(slave, 1));
 			slave.devotion += 4;
 			slave.energy -= 2;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -526,10 +542,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(VCheck.Vaginal(slave, 1));
 			slave.devotion += 4;
 			slave.energy -= 2;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -581,10 +599,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			seX(slave, "oral", V.PC, "penetrative", 1);
 			slave.devotion += 4;
 			slave.energy -= 2;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -658,10 +678,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`你让${him}反复做这项练习，直到${he}相当疲惫，毫不留情地催逼${him}，然后打发${him}去冲掉${he}忙出的汗水，再回去干活。${He}今后会<span class="devotion inc">更守时</span>。`);
 			slave.devotion += 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -733,10 +755,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			r.push(`那个发情的奴隶在接受口交时很享受这种口舌侍奉，尤其是当${slave.slaveName}开始因不适而呻吟时。等除了${him}以外的所有人都高潮后，你便丢下${him}。${He}今后对性要求会<span class="devotion inc">更加顺从</span>，不过${he}会<span class="libido dec">对性的兴趣略微降低</span>，就${his}自己的快感而言。`);
 			slave.devotion += 4;
 			slave.energy -= 2;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}
@@ -779,10 +803,12 @@ App.Events.REStandardPunishment = class REStandardPunishment extends App.Events.
 			}
 			r.push(`这个荡妇太需要了，以至于${he}差点高潮，但每当你察觉到${his}的高潮正在积聚，就立刻打断。等你得到满足后，你丢下${him}走开，留下${him}觉得自己被彻底干了个透，却还是一样欲火难耐。${He}会<span class="devotion inc">非常愿意</span>去做任何能换来${his}释放的事。`);
 			slave.devotion += 4;
-						if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneText === "function") {
+						try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.actSceneMixedText === "function") {
 				const _actPunishLine = App.Religion.actSceneMixedText(slave, "pain");
 				if (_actPunishLine) { r.push(_actPunishLine); }
 			}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮惩罚事件 */ }
 			App.Events.addParagraph(frag, r);
 			return frag;
 		}

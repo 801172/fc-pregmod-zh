@@ -921,12 +921,14 @@ App.Facilities.Pit.Fights.NlR1v1 = class extends App.Facilities.Pit.Fights.BaseF
 			App.Events.addParagraph(parent, r);
 
 			/* 宗教 mod：竞技场战斗文本（胜者 fight.pit / 败者 fight.lose，按种族取） */
-			if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
-				const _relPitWin = App.Religion.fightLine(winner, "pit", 1, 1 + ((winner.ID || 0) % 2));
-				if (_relPitWin) { App.Events.addParagraph(parent, _relPitWin); }
-				const _relPitLose = App.Religion.fightLine(loser, "lose", 1, 1 + ((loser.ID || 0) % 2));
-				if (_relPitLose) { App.Events.addParagraph(parent, _relPitLose); }
-			}
+			try {
+				if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
+					const _relPitWin = App.Religion.fightLine(winner, "pit", 1, 1 + ((winner.ID || 0) % 2));
+					if (_relPitWin) { App.Events.addParagraph(parent, _relPitWin); }
+					const _relPitLose = App.Religion.fightLine(loser, "lose", 1, 1 + ((loser.ID || 0) % 2));
+					if (_relPitLose) { App.Events.addParagraph(parent, _relPitLose); }
+				}
+			} catch (e) { /* 宗教 mod 文本失败不能拖垮竞技场战斗 */ }
 
 			/* 宗教 mod：三种存在的战败处理不同（真天使分"飞升/未飞升"两态） */
 			const religionDefile = (typeof App !== "undefined" && App.Religion && typeof App.Religion.pitDefile === "function")

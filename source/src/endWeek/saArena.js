@@ -22,10 +22,12 @@ App.SlaveAssignment.arena = function saArena(slave) {
 	result();
 
 	/* 宗教 mod：竞技场（pit）训练的战斗文本（fight.pit.<种族>.L1.<n>） */
-	if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
-		const _relFight = App.Religion.fightLine(slave, "pit", 1, 1 + ((slave.ID || 0) % 2));
-		if (_relFight) { r.push(_relFight); }
-	}
+	try {
+		if (typeof App !== "undefined" && App.Religion && typeof App.Religion.fightLine === "function") {
+			const _relFight = App.Religion.fightLine(slave, "pit", 1, 1 + ((slave.ID || 0) % 2));
+			if (_relFight) { r.push(_relFight); }
+		}
+	} catch (e) { /* 宗教 mod 文本失败不能拖垮竞技场训练报告 */ }
 
 	return r.join(" ");
 

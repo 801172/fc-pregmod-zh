@@ -170,18 +170,20 @@ App.Religion.perform = function (slave, key, level) {
 		: fallback;
 	/* act 文本矩阵接线：调教羞辱 → 羞辱贬低；献祭 → 见血；恶魔束缚 → 束缚 */
 	const _actKind = (key === "humiliate") ? "degradation" : (key === "sacrifice" ? "blood" : "bondage");
-	if (typeof App.Religion.actSceneText === "function") {
-		const _actLine = App.Religion.actSceneMixedText ? App.Religion.actSceneMixedText(slave, _actKind) : App.Religion.actSceneText(slave, _actKind);
-		if (_actLine) { res.line += " " + _actLine; }
-	}
-	if (key === "sacrifice" && typeof ReligionText === "function") {
-		const _sacKinds = ["blood", "flesh", "soul", "mass"];
-		const _wk = (typeof V !== "undefined" && V.week) ? V.week : 0;
-		const _kk = _sacKinds[(Math.abs((slave.ID || 0) + _wk)) % 4];
-		const _nn = 1 + (Math.abs((slave.ID || 0) + _wk)) % 4;
-		const _sacTxt = ReligionText("sac." + _kk + ".L2." + _nn, { name: slave.slaveName, pr: pr }, "");
-		if (_sacTxt) { res.line += " " + _sacTxt; }
-	}
+	try {
+		if (typeof App.Religion.actSceneText === "function") {
+			const _actLine = App.Religion.actSceneMixedText ? App.Religion.actSceneMixedText(slave, _actKind) : App.Religion.actSceneText(slave, _actKind);
+			if (_actLine) { res.line += " " + _actLine; }
+		}
+		if (key === "sacrifice" && typeof ReligionText === "function") {
+			const _sacKinds = ["blood", "flesh", "soul", "mass"];
+			const _wk = (typeof V !== "undefined" && V.week) ? V.week : 0;
+			const _kk = _sacKinds[(Math.abs((slave.ID || 0) + _wk)) % 4];
+			const _nn = 1 + (Math.abs((slave.ID || 0) + _wk)) % 4;
+			const _sacTxt = ReligionText("sac." + _kk + ".L2." + _nn, { name: slave.slaveName, pr: pr }, "");
+			if (_sacTxt) { res.line += " " + _sacTxt; }
+		}
+	} catch (e) { /* 宗教 mod 文本失败不能拖垮仪式 */ }
 	res.ok = true;
 	res.summary = (App.Religion.RITUALS[key].cn + "完成") + (slave.bindClauses ? `（契约 ${slave.bindClauses} 条，封印 ${slave.bindSeal}）` : "");
 	return res;

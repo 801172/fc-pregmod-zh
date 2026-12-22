@@ -550,7 +550,7 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 
 		const header = document.createElement("p");
 		header.classList.add("error");
-		App.UI.DOM.appendNewElement("div", header, `请提供一段文本复制（或截图）的错误信息，从 `` 开始，并以底部的“错误消息结束”、存档文件以及任何其他相关信息结尾。`);
+		App.UI.DOM.appendNewElement("div", header, `请提供一段文本复制（或截图）的错误信息，从 \`\`\` 开始，并以底部的“错误消息结束”、存档文件以及任何其他相关信息结尾。`);
 		fragment.append(App.UI.DOM.makeElement("br"));
 		App.UI.DOM.appendNewElement("div", header, `\`\`\``);
 		fragment.append(App.UI.DOM.makeElement("br"));

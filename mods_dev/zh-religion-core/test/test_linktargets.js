@@ -82,3 +82,10 @@ if (bad.length) {
 } else {
 	console.log("✓ 所有 App.UI.DOM.link(第4参) / passageLink(第2参) 的目标 passage 均存在");
 }
+
+
+/* 错误页自身不能崩：formatException 里那串展示用反引号必须是转义过的 */
+const utilsDom = fs.readFileSync(path.resolve(srcRoot, "js", "utilsDOM.js"), "utf8");
+const feLine = utilsDom.split("\n").find(l => l.includes("请提供一段文本复制"));
+console.log((feLine && feLine.includes("\\`\\`\\`") ? "✓" : "✗") + " formatException 反引号转义完好（错误页可正常显示真实堆栈）");
+if (!feLine || !feLine.includes("\\`\\`\\`")) process.exitCode = 1;
