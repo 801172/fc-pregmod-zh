@@ -648,7 +648,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "不舒服的皮革";
+				slave.collar = "uncomfortable leather";
 				slave.shoes = "flats";
 				slave.assignment = "令您满意";
 				break;
@@ -668,7 +668,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.whoring = random(15, 35);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "不舒服的皮革";
+				slave.collar = "uncomfortable leather";
 				slave.shoes = "flats";
 				slave.assignment = "whore";
 				break;
@@ -688,7 +688,7 @@ App.Intro.acquisition = function() {
 				slave.skill.whoring = random(35, 65);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "时尚皮革";
+				slave.collar = "stylish leather";
 				slave.shoes = "heels";
 				slave.assignment = "whore";
 				break;
@@ -709,7 +709,7 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "紧身钢制";
+				slave.collar = "tight steel";
 				slave.shoes = "flats";
 				slave.assignment = "成为仆人";
 				break;
@@ -768,7 +768,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "slutty jewelry";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "令您满意";
 				break;
@@ -792,7 +792,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "a leotard";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "flats";
 				slave.assignment = "令您满意";
 				break;
@@ -821,7 +821,7 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a string bikini";
-				slave.collar = "休克惩罚";
+				slave.collar = "shock punishment";
 				slave.shoes = "extreme heels";
 				slave.assignment = "whore";
 				break;
@@ -842,7 +842,7 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "成为仆人";
 				break;
@@ -867,7 +867,7 @@ App.Intro.acquisition = function() {
 				}
 				SoftenBehavioralFlaw(slave);
 				slave.clothes = "a slutty maid outfit";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "成为仆人";
 				break;
@@ -890,7 +890,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "a schoolgirl outfit";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "成为仆人";
 				break;
@@ -906,7 +906,7 @@ App.Intro.acquisition = function() {
 				slave.lactation = 2;
 				slave.lactationDuration = 2;
 				slave.clothes = "Western clothing";
-				slave.collar = "带有牛铃的皮革";
+				slave.collar = "leather with cowbell";
 				slave.shoes = "flats";
 				slave.assignment = "被挤奶";
 				break;
@@ -942,7 +942,7 @@ App.Intro.acquisition = function() {
 				slave.behavioralFlaw = "none";
 				slave.behavioralQuirk = "sinful";
 				slave.clothes = "a chattel habit";
-				slave.collar = "沉重的黄金";
+				slave.collar = "heavy gold";
 				slave.shoes = "flats";
 				slave.assignment = "whore";
 				break;
@@ -957,7 +957,7 @@ App.Intro.acquisition = function() {
 				slave.behavioralFlaw = "none";
 				slave.behavioralQuirk = "fitness";
 				slave.clothes = "a toga";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "flats";
 				slave.assignment = "保护你";
 				V.BodyguardID = slave.ID;
@@ -991,7 +991,7 @@ App.Intro.acquisition = function() {
 				slave.sexualFlaw = "malicious";
 				slave.behavioralQuirk = "none";
 				slave.clothes = "a huipil";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "none";
 				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
@@ -1013,7 +1013,7 @@ App.Intro.acquisition = function() {
 				slave.skill.entertainment = random(15, 35);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "slutty jewelry";
-				slave.collar = "古埃及风格";
+				slave.collar = "ancient Egyptian";
 				slave.shoes = "flats";
 				slave.assignment = "令您满意";
 				break;
@@ -1028,7 +1028,7 @@ App.Intro.acquisition = function() {
 				slave.intelligenceImplant = 30;
 				slave.skill.entertainment = 100;
 				slave.clothes = "a kimono";
-				slave.collar = "缎面颈圈";
+				slave.collar = "satin choker";
 				slave.shoes = "heels";
 				slave.assignment = "服务公众";
 				break;
@@ -1041,7 +1041,7 @@ App.Intro.acquisition = function() {
 				slave.intelligence = random(-15, 80);
 				slave.intelligenceImplant = 0;
 				slave.clothes = "harem gauze";
-				slave.collar = "不舒服的皮革";
+				slave.collar = "uncomfortable leather";
 				slave.shoes = "flats";
 				slave.assignment = "上课";
 				break;
@@ -1072,7 +1072,7 @@ App.Intro.acquisition = function() {
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "a slutty qipao";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
@@ -1100,7 +1100,7 @@ App.Intro.acquisition = function() {
 				slave.skill.whoring = 15;
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
-				slave.collar = "不舒服的皮革";
+				slave.collar = "uncomfortable leather";
 				slave.clothes = "a slutty maid outfit";
 				slave.armAccessory = "elbow gloves";
 				slave.legAccessory = "long stockings";
@@ -1226,7 +1226,7 @@ App.Intro.acquisition = function() {
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
 				break;

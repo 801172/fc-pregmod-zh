@@ -39201,7 +39201,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = '499b88b' ;
+App.Version.commitHash = '5083592' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -48123,7 +48123,7 @@ App.Events.refsHighClassCats = class refsHighClassCats extends App.Events.BaseEv
 		slave.origin = "你从一家高级精品店买下了$him，那家店精心培育他们的猫，以追求最高的血统。";
 		slave.tailShape = "cat";
 		slave.tailColor = slave.hColor;
-		slave.collar = "丝绸丝带";
+		slave.collar = "silk ribbon";
 		slave.clothes = "body oil";
 		setHealth(slave, jsRandom(60, 100), 0, 0, 0, 0);
 		slave.devotion = 100;
@@ -48178,7 +48178,7 @@ App.Events.refsTotallyLegitCatgirls = class refsTotallyLegitCatgirls extends App
 		slave.origin = "你从一位信誉良好的街头商人那里购买了$him，他向你出售完全合法的猫娘。";
 		slave.tailShape = "cat";
 		slave.tailColor = slave.hColor;
-		slave.collar = "不舒服的皮革";
+		slave.collar = "uncomfortable leather";
 		slave.clothes = "kitty lingerie";
 		setHealth(slave, jsRandom(30, 60), 0, 0, 0, 0);
 
@@ -167038,7 +167038,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 	 *
 	 */
 	function vaginaAccessories(slave) {
-		const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+		const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 		if (slave.vaginalAccessory !== "none") {
 			if (dildo.width === 0) {
 				r.push(`一直穿着 ${slave.vaginalAccessory}`);
@@ -176685,11 +176685,11 @@ App.SlaveAssignment.liveWithHG = function saliveWithHG(slave) {
 			slave.clothes = "no clothing";
 		} else if (slave.devotion <= 20) {
 			r.push(`${HG.slaveName}让${slave.slaveName}保持着一种折磨人的习惯，因为${he}仍然固守着${his}的尊严并保持反抗。`);
-			slave.clothes = "忏悔修女的修道服";
+			slave.clothes = "a penitent nuns habit";
 		} else if (HG.fetishKnown === 1) {
 			if (HG.fetish === Fetish.SUBMISSIVE) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName} 穿着淫荡的权力套装，因为 ${he2}被能力所吸引。`);
-				slave.clothes = "性感的职业装";
+				slave.clothes = "slutty business attire";
 			} else if (HG.fetish === Fetish.MASOCHIST) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName}`);
 				if (isItemAccessible.entry("battledress", "clothes")) {
@@ -176697,7 +176697,7 @@ App.SlaveAssignment.liveWithHG = function saliveWithHG(slave) {
 					slave.clothes = "battledress";
 				} else {
 					r.push(`穿着锁子甲比基尼，因为${he2} 喜欢被发情的野蛮人强奸的幻想。`);
-					slave.clothes = "鳞片铠甲比基尼";
+					slave.clothes = "a scalemail bikini";
 				}
 			} else if (HG.fetish === Fetish.DOM) {
 				r.push(`${HG.slaveName}让${slave.slaveName}打扮成学校${girl}的样子`);
@@ -176721,31 +176721,31 @@ App.SlaveAssignment.liveWithHG = function saliveWithHG(slave) {
 				slave.clothes = "uncomfortable straps";
 			} else if (HG.fetish === Fetish.BUTTSLUT) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName}只穿着性感的手镯，因为${he2}喜欢穿${him} 翘起来，但想让那屁股光着。`);
-				slave.clothes = "性感珠宝";
+				slave.clothes = "slutty jewelry";
 			} else if (HG.fetish === Fetish.PREGNANCY) {
 				if (isItemAccessible.entry("一个巨大的共情腹部", "bellyAccessory", slave) === true) {
 					r.push(`${HG.slaveName}让${slave.slaveName}一直戴着假孕肚，因为${he2}喜欢${his2}${girl}怀着孩子。`);
-					slave.bellyAccessory = "一个大的共情腹部";
+					slave.bellyAccessory = "a large empathy belly";
 				}
 				if (slave.preg > 0 && slave.pregKnown === 1 && slave.pregSource === V.HeadGirlID) {
 					r.push(`${HG.slaveName}让怀孕的${slave.slaveName}打扮成风骚女仆，因为${he2}希望${him}看起来既有母性又性感可操，而${he2}幻想着再次把${him}操到怀孕。`);
 				} else {
 					r.push(`${HG.slaveName}让${slave.slaveName}打扮成风骚女仆，因为${he2}希望${him}看起来既有母性又性感可操，而${he2}幻想着让${his}怀上孩子。`);
 				}
-				slave.clothes = "性感女仆装";
+				slave.clothes = "a slutty maid outfit";
 			} else if (HG.attrXX > 85) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName} 穿着漂亮的内衣，因为女孩和女性气质会让他兴奋 ${him2} on.`);
-				slave.clothes = "有吸引力的内衣";
+				slave.clothes = "attractive lingerie";
 			} else if (HG.attrXY > 85 && slave.dick > 0) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName} 穿着淫荡的网眼衣，开了一个洞供 ${his} 用来穿过的棍子，因为 ${he2} 喜欢光着。`);
 				slave.clothes = "clubslut netting";
 			} else {
 				r.push(`${HG.slaveName}让${slave.slaveName}打扮成风骚女仆，因为${he2}喜欢在${he}照看他们的套房时看到${his}的身子。`);
-				slave.clothes = "性感女仆装";
+				slave.clothes = "a slutty maid outfit";
 			}
 		} else {
 			r.push(`${HG.slaveName}让${slave.slaveName}打扮成风骚女仆，因为${he2}喜欢在${he}照看他们的套房时看到${his}的身子。`);
-			slave.clothes = "性感女仆装";
+			slave.clothes = "a slutty maid outfit";
 		}
 		slave.devotion += 1;
 	}
@@ -179233,7 +179233,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			if (weeksLearningLinguaFranca > minWeeks - 5) {
 				slave.accent -= 1;
 				if (slave.rules.speech === "language lessons") {
-					slave.rules.speech = "口音消除";
+					slave.rules.speech = "accent elimination";
 				}
 				if (slave.voice === 0 || slave.lips > 95) {
 					r.push(`${He} 已经设法收集了足够的 ${V.language}使得<span class="improvement">${he} 现在几乎无法得到 ${his}表达清楚.</span> 如果${he} 能说话的话，那就好了。`);
@@ -208425,7 +208425,7 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 						r += ` ${He}<span class="improvement">学会了一些${V.language}，</span>还能配合一些手势表达${his}的意思，不过${he}说${V.language}说得很糟糕。`;
 						slave.accent--;
 						if (slave.rules.speech === "language lessons") {
-							slave.rules.speech = "口音消除";
+							slave.rules.speech = "accent elimination";
 						}
 					}
 				} else if (slave.accent === 3) {
@@ -245018,7 +245018,7 @@ App.Events.refsPaternalistEncounter = class refsPaternalistEncounter extends App
 		slave.butt = random(0, 2);
 		setHealth(slave, jsRandom(-30, -10), normalRandInt(10, 3), normalRandInt(10, 3));
 		slave.clothes = "uncomfortable straps";
-		slave.collar = "不舒服的皮革";
+		slave.collar = "uncomfortable leather";
 		const {
 			he, his, him, girl
 		} = getPronouns(slave);
@@ -245373,7 +245373,7 @@ App.Events.refsWarhound = class refsWarhound extends App.Events.BaseEvent {
 		slave.face = random(-25, 50);
 		slave.preg = 0;
 		slave.contraceptives = 1;
-		slave.collar = "紧身钢制";
+		slave.collar = "tight steel";
 		slave.canRecruit = 0;
 		slave.custom.tattoo = `$He 的 $his 脖子上有一个条形码，其上方纹着你的生态建筑的帝国徽记。`;
 		setHealth(slave, jsRandom(30, 60), 0, 0, 0, 0);
@@ -297911,7 +297911,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "不舒服的皮革";
+				slave.collar = "uncomfortable leather";
 				slave.shoes = "flats";
 				slave.assignment = "令您满意";
 				break;
@@ -297931,7 +297931,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.whoring = random(15, 35);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "不舒服的皮革";
+				slave.collar = "uncomfortable leather";
 				slave.shoes = "flats";
 				slave.assignment = "whore";
 				break;
@@ -297951,7 +297951,7 @@ App.Intro.acquisition = function() {
 				slave.skill.whoring = random(35, 65);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "uncomfortable straps";
-				slave.collar = "时尚皮革";
+				slave.collar = "stylish leather";
 				slave.shoes = "heels";
 				slave.assignment = "whore";
 				break;
@@ -297972,7 +297972,7 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "紧身钢制";
+				slave.collar = "tight steel";
 				slave.shoes = "flats";
 				slave.assignment = "成为仆人";
 				break;
@@ -298031,7 +298031,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "slutty jewelry";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "令您满意";
 				break;
@@ -298055,7 +298055,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "a leotard";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "flats";
 				slave.assignment = "令您满意";
 				break;
@@ -298084,7 +298084,7 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a string bikini";
-				slave.collar = "休克惩罚";
+				slave.collar = "shock punishment";
 				slave.shoes = "extreme heels";
 				slave.assignment = "whore";
 				break;
@@ -298105,7 +298105,7 @@ App.Intro.acquisition = function() {
 					slave.skill.vaginal = random(15, 35);
 				}
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "成为仆人";
 				break;
@@ -298130,7 +298130,7 @@ App.Intro.acquisition = function() {
 				}
 				SoftenBehavioralFlaw(slave);
 				slave.clothes = "a slutty maid outfit";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "成为仆人";
 				break;
@@ -298153,7 +298153,7 @@ App.Intro.acquisition = function() {
 				}
 				slave.skill.entertainment = random(15, 35);
 				slave.clothes = "a schoolgirl outfit";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "成为仆人";
 				break;
@@ -298169,7 +298169,7 @@ App.Intro.acquisition = function() {
 				slave.lactation = 2;
 				slave.lactationDuration = 2;
 				slave.clothes = "Western clothing";
-				slave.collar = "带有牛铃的皮革";
+				slave.collar = "leather with cowbell";
 				slave.shoes = "flats";
 				slave.assignment = "被挤奶";
 				break;
@@ -298205,7 +298205,7 @@ App.Intro.acquisition = function() {
 				slave.behavioralFlaw = "none";
 				slave.behavioralQuirk = "sinful";
 				slave.clothes = "a chattel habit";
-				slave.collar = "沉重的黄金";
+				slave.collar = "heavy gold";
 				slave.shoes = "flats";
 				slave.assignment = "whore";
 				break;
@@ -298220,7 +298220,7 @@ App.Intro.acquisition = function() {
 				slave.behavioralFlaw = "none";
 				slave.behavioralQuirk = "fitness";
 				slave.clothes = "a toga";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "flats";
 				slave.assignment = "保护你";
 				V.BodyguardID = slave.ID;
@@ -298254,7 +298254,7 @@ App.Intro.acquisition = function() {
 				slave.sexualFlaw = "malicious";
 				slave.behavioralQuirk = "none";
 				slave.clothes = "a huipil";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "none";
 				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
@@ -298276,7 +298276,7 @@ App.Intro.acquisition = function() {
 				slave.skill.entertainment = random(15, 35);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "slutty jewelry";
-				slave.collar = "古埃及风格";
+				slave.collar = "ancient Egyptian";
 				slave.shoes = "flats";
 				slave.assignment = "令您满意";
 				break;
@@ -298291,7 +298291,7 @@ App.Intro.acquisition = function() {
 				slave.intelligenceImplant = 30;
 				slave.skill.entertainment = 100;
 				slave.clothes = "a kimono";
-				slave.collar = "缎面颈圈";
+				slave.collar = "satin choker";
 				slave.shoes = "heels";
 				slave.assignment = "服务公众";
 				break;
@@ -298304,7 +298304,7 @@ App.Intro.acquisition = function() {
 				slave.intelligence = random(-15, 80);
 				slave.intelligenceImplant = 0;
 				slave.clothes = "harem gauze";
-				slave.collar = "不舒服的皮革";
+				slave.collar = "uncomfortable leather";
 				slave.shoes = "flats";
 				slave.assignment = "上课";
 				break;
@@ -298335,7 +298335,7 @@ App.Intro.acquisition = function() {
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "a slutty qipao";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.shoes = "heels";
 				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
@@ -298363,7 +298363,7 @@ App.Intro.acquisition = function() {
 				slave.skill.whoring = 15;
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
-				slave.collar = "不舒服的皮革";
+				slave.collar = "uncomfortable leather";
 				slave.clothes = "a slutty maid outfit";
 				slave.armAccessory = "elbow gloves";
 				slave.legAccessory = "long stockings";
@@ -298489,7 +298489,7 @@ App.Intro.acquisition = function() {
 				SoftenBehavioralFlaw(slave);
 				SoftenSexualFlaw(slave);
 				slave.clothes = "a nice maid outfit";
-				slave.collar = "漂亮的珠宝";
+				slave.collar = "pretty jewelry";
 				slave.assignment = "成为你的学生会主席";
 				V.HeadGirlID = slave.ID;
 				break;
@@ -300608,7 +300608,7 @@ App.Intro.summary = function() {
 				V.PC.voice = 2;
 			}
 			if (V.PC.eye.right.vision === 1 || V.PC.eye.left.vision === 1) {
-				V.PC.eyewear = "矫正眼镜";
+				V.PC.eyewear = "corrective glasses";
 			}
 			if (V.PC.physicalAge >= 14) {
 				if (V.PC.balls > 0) {
@@ -301335,7 +301335,7 @@ App.Intro.summary = function() {
 				V.PC.voice = 2;
 			}
 			if (V.PC.eye.right.vision === 1 || V.PC.eye.left.vision === 1) {
-				V.PC.eyewear = "矫正眼镜";
+				V.PC.eyewear = "corrective glasses";
 			}
 			if (V.PC.physicalAge >= 14) {
 				if (V.PC.balls > 0) {
@@ -323329,7 +323329,7 @@ App.Events.recHeldPOW = class recHeldPOW extends App.Events.BaseEvent {
 			slave.fetishStrength = 100;
 			slave.fetishKnown = 0;
 			slave.vaginaLube = 0;
-			slave.collar = "休克惩罚";
+			slave.collar = "shock punishment";
 			slave.energy = 0;
 			if (slave.actualAge < 13) {
 				slave.career = "a child soldier";
@@ -420177,7 +420177,7 @@ globalThis.DefaultRules = function(slave, options) {
 					message(`${m}${slave.slaveName} 没有被给任何项圈。`, sourceRecord.collar);
 				} else if (slave.collar === "pretty jewelry") {
 					message(`${m}${slave.slaveName} 被给了 ${slave.collar}。`, sourceRecord.collar);
-				} else if ((["铃铛项圈", "bowtie", "颈束", "领带"].includes(slave.collar))) {
+				} else if ((["bell collar", "bowtie", "neck corset", "neck tie"].includes(slave.collar))) {
 					message(`${m}${slave.slaveName} 被给了一个 ${slave.collar}。`, sourceRecord.collar);
 				} else {
 					message(`${m}${slave.slaveName} 被给了一个 ${slave.collar} 项圈。`, sourceRecord.collar);
@@ -420241,7 +420241,7 @@ globalThis.DefaultRules = function(slave, options) {
 				case "correct with glasses":
 					if (anyVisionEquals(slave, 1)) {
 						if (slave.eyewear !== "corrective glasses") {
-							slave.eyewear = "矫正眼镜";
+							slave.eyewear = "corrective glasses";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 已获配矫正眼镜。`, sourceRecord.eyewear);
 						}
@@ -420256,7 +420256,7 @@ globalThis.DefaultRules = function(slave, options) {
 				case "correct with contacts":
 					if (anyVisionEquals(slave, 1)) {
 						if (slave.eyewear !== "corrective contacts") {
-							slave.eyewear = "矫正接触镜";
+							slave.eyewear = "corrective contacts";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 被配发了矫正隐形眼镜。`, sourceRecord.eyewear);
 						}
@@ -420271,7 +420271,7 @@ globalThis.DefaultRules = function(slave, options) {
 				case "blur with glasses":
 					if (anyVisionEquals(slave, 2)) {
 						if (slave.eyewear !== "blurring glasses") {
-							slave.eyewear = "模糊眼镜";
+							slave.eyewear = "blurring glasses";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 被配发了模糊眼镜。`, sourceRecord.eyewear);
 						}
@@ -420286,7 +420286,7 @@ globalThis.DefaultRules = function(slave, options) {
 				case "blur with contacts":
 					if (anyVisionEquals(slave, 2)) {
 						if (slave.eyewear !== "blurring contacts") {
-							slave.eyewear = "模糊联系";
+							slave.eyewear = "blurring contacts";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 被配发了模糊隐形眼镜。`, sourceRecord.eyewear);
 						}
@@ -420301,7 +420301,7 @@ globalThis.DefaultRules = function(slave, options) {
 				case "universal glasses":
 					if (anyVisionEquals(slave, 1)) {
 						if (slave.eyewear !== "corrective glasses") {
-							slave.eyewear = "矫正眼镜";
+							slave.eyewear = "corrective glasses";
 							cashX(forceNeg(V.modCost), "slaveMod", slave);
 							message(`${slave.slaveName} 已获配矫正眼镜。`, sourceRecord.eyewear);
 						}
@@ -420427,7 +420427,7 @@ globalThis.DefaultRules = function(slave, options) {
 							message(`${m} 用巨型假阳具永久撑开 ${his} 的屄。`, sourceRecord.virginAccessory);
 						} else {
 							message(`${m} 大型 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.virginAccessory);
-							slave.vaginalAccessory = "大的阴茎";
+							slave.vaginalAccessory = "large dildo";
 						}
 						break;
 
@@ -420441,21 +420441,21 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对已标记的奴隶使用穿透子宫颈的假阳具，因此这名处女 ${slave.slaveName} 被给予了一根标准长度的大型假阳具，用于 ${his} 小穴。`, sourceRecord.virginAccessory);
-							slave.vaginalAccessory = "大的阴茎";
+							slave.vaginalAccessory = "large dildo";
 						}
 						break;
 
 					case "long, huge dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对已标记的奴隶使用穿透子宫颈的假阳具，因此这名处女 ${slave.slaveName} 被给予了一根标准长度的巨型假阳具，用于 ${his} 小穴。`, sourceRecord.virginAccessory);
-							slave.vaginalAccessory = "巨大的阴茎";
+							slave.vaginalAccessory = "huge dildo";
 						} else {
 							const m = `${slave.slaveName} 是处女，并被赐予了一个`;
 							if (slave.vagina >= 2) {
 								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} 肛门。`, sourceRecord.virginAccessory);
 							} else {
 								message(`${m} 长而大的 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.virginAccessory);
-								slave.vaginalAccessory = "又长又大的阴茎";
+								slave.vaginalAccessory = "long, large dildo";
 							}
 						}
 						break;
@@ -420489,7 +420489,7 @@ globalThis.DefaultRules = function(slave, options) {
 							message(`${m} 用巨型假阳具永久撑开 ${his} 的屄。`, sourceRecord.aVirginAccessory);
 						} else {
 							message(`${m} 大型 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.aVirginAccessory);
-							slave.vaginalAccessory = "大的阴茎";
+							slave.vaginalAccessory = "large dildo";
 						}
 						break;
 
@@ -420503,20 +420503,20 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对已标记的奴隶使用穿透子宫颈的假阳具，因此这名处女 ${slave.slaveName} 被给予了一根标准长度的大型假阳具，用于 ${his} 小穴。`, sourceRecord.aVirginAccessory);
-							slave.vaginalAccessory = "大的阴茎";
+							slave.vaginalAccessory = "large dildo";
 						}
 						break;
 
 					case "long, huge dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对已标记的奴隶使用穿透子宫颈的假阳具，因此这名处女 ${slave.slaveName} 被给予了一根标准长度的巨型假阳具，用于 ${his} 小穴。`, sourceRecord.aVirginAccessory);
-							slave.vaginalAccessory = "巨大的阴茎";
+							slave.vaginalAccessory = "huge dildo";
 						} else {
 							if (slave.vagina >= 2) {
 								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} 肛门。`, sourceRecord.aVirginAccessory);
 							} else {
 								message(`${m} 长而大的 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.aVirginAccessory);
-								slave.vaginalAccessory = "又长又大的阴茎";
+								slave.vaginalAccessory = "long, large dildo";
 							}
 						}
 						break;
@@ -420550,7 +420550,7 @@ globalThis.DefaultRules = function(slave, options) {
 							message(`${m} 用巨型假阳具永久撑开 ${his} 的屄。`, sourceRecord.vaginalAccessory);
 						} else {
 							message(`${m} 大型 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.vaginalAccessory);
-							slave.vaginalAccessory = "大的阴茎";
+							slave.vaginalAccessory = "large dildo";
 						}
 						break;
 					}
@@ -420565,21 +420565,21 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁育规定禁止对带有标记的奴隶使用穿透宫颈的假阳具，因此 ${slave.slaveName} 被给予了一根标准长度的大型假阳具，用于 ${his} 小穴。`, sourceRecord.vaginalAccessory);
-							slave.vaginalAccessory = "大的阴茎";
+							slave.vaginalAccessory = "large dildo";
 						}
 						break;
 
 					case "long, huge dildo":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁育规定禁止对带有标记的奴隶使用穿透宫颈的假阳具，因此 ${slave.slaveName} 被给予了一根标准长度的巨型假阳具，用于 ${his} 小穴。`, sourceRecord.vaginalAccessory);
-							slave.vaginalAccessory = "巨大的阴茎";
+							slave.vaginalAccessory = "huge dildo";
 						} else {
 							const m = `${slave.slaveName} 已被给予一个`;
 							if (slave.vagina >= 2) {
 								message(`${m} 被给予了一根巨大且超尺寸的假阳具，以永久扩张 ${his} 肛门。`, sourceRecord.vaginalAccessory);
 							} else {
 								message(`${m} 长而大的 strapon for ${his} 小穴，因为必须先把它撑开，才能容纳得下那么巨大的东西。`, sourceRecord.vaginalAccessory);
-								slave.vaginalAccessory = "又长又大的阴茎";
+								slave.vaginalAccessory = "long, large dildo";
 							}
 						}
 						break;
@@ -420823,7 +420823,7 @@ globalThis.DefaultRules = function(slave, options) {
 						if (slave.anus >= 2) {
 							message(`${m} 超大号扩张器，用于永久扩张 ${his} 混蛋。`, sourceRecord.aVirginButtplug);
 						} else {
-							slave.buttplug = "较大的插头";
+							slave.buttplug = "large plug";
 							message(`${m} 大号臀部插件，用于 ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.aVirginButtplug);
 						}
 						break;
@@ -420838,21 +420838,21 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large plug":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖条例禁止对标记奴隶使用可能伤害发育中胎儿的肛塞，所以这个肛门处女 ${slave.slaveName} 已获配一根标准长度的大号肛塞，用于 ${his} 肛门。`, sourceRecord.aVirginButtplug);
-							slave.buttplug = "较大的插头";
+							slave.buttplug = "large plug";
 						}
 						break;
 
 					case "long, huge plug":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖条例禁止对标记奴隶使用可能伤害发育中胎儿的肛塞，所以这个肛门处女 ${slave.slaveName} 已获配一根标准长度的特大号肛塞，用于 ${his} 肛门。`, sourceRecord.aVirginButtplug);
-							slave.buttplug = "巨大的插头";
+							slave.buttplug = "huge plug";
 						} else {
 							const m = `${slave.slaveName} 是肛门处女，并被给予了一个`;
 							if (slave.anus >= 2) {
 								message(`${m} 巨大过大的肛塞，造成永久性扩张 ${his} 混蛋。`, sourceRecord.aVirginButtplug);
 							} else {
 								message(`${m} 长而大的臀部插件，用于 ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.aVirginButtplug);
-								slave.buttplug = "又长又大的插头";
+								slave.buttplug = "long, large plug";
 							}
 						}
 						break;
@@ -420885,7 +420885,7 @@ globalThis.DefaultRules = function(slave, options) {
 						if (slave.anus >= 2) {
 							message(`${m} 超大号扩张器，用于永久扩张 ${his} 混蛋。`, sourceRecord.buttplug);
 						} else {
-							slave.buttplug = "较大的插头";
+							slave.buttplug = "large plug";
 							message(`${m} 大号臀部插件，用于 ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.buttplug);
 						}
 						break;
@@ -420900,21 +420900,21 @@ globalThis.DefaultRules = function(slave, options) {
 					case "long, large plug":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对标记奴隶使用可能损害发育中胎儿的肛塞，因此 ${slave.slaveName} 已获配一根标准长度的大号肛塞，用于 ${his} 肛门。`, sourceRecord.buttplug);
-							slave.buttplug = "较大的插头";
+							slave.buttplug = "large plug";
 						}
 						break;
 
 					case "long, huge plug":
 						if (slave.breedingMark === 1 && V.propOutcome === 1 && V.eugenicsFullControl !== 1 && FutureSocieties.isActive('FSRestart')) {
 							message(`繁殖法规禁止对标记奴隶使用可能损害发育中胎儿的肛塞，因此 ${slave.slaveName} 已获配一根标准长度的特大号肛塞，用于 ${his} 肛门。`, sourceRecord.buttplug);
-							slave.buttplug = "巨大的插头";
+							slave.buttplug = "huge plug";
 						} else {
 							const m = `${slave.slaveName} 已被给予一个`;
 							if (slave.anus >= 2) {
 								message(`${m} 巨大过大的肛塞，造成永久性扩张 ${his} 混蛋。`, sourceRecord.buttplug);
 							} else {
 								message(`${m} 长而大的臀部插件，用于 ${his} 肛门，因为必须先将其扩张才能容纳巨大的东西。`, sourceRecord.buttplug);
-								slave.buttplug = "又长又大的插头";
+								slave.buttplug = "long, large plug";
 							}
 						}
 						break;
@@ -421314,7 +421314,7 @@ globalThis.DefaultRules = function(slave, options) {
 				puffy: 3,
 				huge: 4,
 				// the next ones are not directly reachable by drugs
-				"部分内陷": NaN,
+				"partially inverted": NaN,
 				inverted: NaN,
 				fuckable: NaN,
 			};
@@ -422053,7 +422053,7 @@ globalThis.DefaultRules = function(slave, options) {
 				}
 			} else if (slave.accent === 4) {
 				if ((rule.speechRules === "accent elimination" || rule.speechRules === "permissive") && slave.rules.speech !== "language lessons") {
-					slave.rules.speech = "语言课程";
+					slave.rules.speech = "language lessons";
 					message(`由于 ${slave.slaveName} 不会说话，${his} 的言语规则已设为语言学习。`, sourceRecord.speechRules);
 				} else if (slave.rules.speech !== "language lessons" && slave.rules.speech !== "restrictive") {
 					slave.rules.speech = "restrictive";
@@ -422061,7 +422061,7 @@ globalThis.DefaultRules = function(slave, options) {
 				}
 			} else if (rule.speechRules === "accent elimination") {
 				if (slave.accent > 0) {
-					slave.rules.speech = "口音消除";
+					slave.rules.speech = "accent elimination";
 					message(`${slave.slaveName}的言语规则已设置为${rule.speechRules}。`, sourceRecord.speechRules);
 				} else {
 					slave.rules.speech = "restrictive";
@@ -422189,7 +422189,7 @@ globalThis.DefaultRules = function(slave, options) {
 					slave.toyHole = rule.toyHole;
 					message(`${slave.slaveName} 已被指示使用 ${his} ${rule.toyHole} 来取悦你。`, sourceRecord.toyHole);
 				} else if (slave.toyHole !== "all her holes") {
-					slave.toyHole = "所有她的洞";
+					slave.toyHole = "all her holes";
 					message(`${slave.slaveName}的洞偏好已默认设置为所有${his}洞。`, sourceRecord.toyHole);
 				}
 			} else if (rule.toyHole === "ass") {
@@ -422197,7 +422197,7 @@ globalThis.DefaultRules = function(slave, options) {
 					slave.toyHole = rule.toyHole;
 					message(`${slave.slaveName} 已被指示使用 ${his} ${rule.toyHole} 来取悦你。`, sourceRecord.toyHole);
 				} else if (slave.toyHole !== "all her holes") {
-					slave.toyHole = "所有她的洞";
+					slave.toyHole = "all her holes";
 					message(`${slave.slaveName}的洞偏好已默认设置为所有${his}洞。`, sourceRecord.toyHole);
 				}
 			} else if (rule.toyHole === "dick") {
@@ -422205,7 +422205,7 @@ globalThis.DefaultRules = function(slave, options) {
 					slave.toyHole = rule.toyHole;
 					message(`${slave.slaveName} 已被指示使用 ${his} ${rule.toyHole} 来取悦你。`, sourceRecord.toyHole);
 				} else if (slave.toyHole !== "all her holes") {
-					slave.toyHole = "所有她的洞";
+					slave.toyHole = "all her holes";
 					message(`${slave.slaveName}的洞偏好已默认设置为所有${his}洞。`, sourceRecord.toyHole);
 				}
 			} else {
@@ -423092,41 +423092,41 @@ globalThis.DefaultRules = function(slave, options) {
 		// Brand location needs to be split into a left and right
 		if (["ankles", "calves", "feet", "hands", "小臂", "shoulders", "大臂", "wrists", "cheeks", "ears", "buttocks", "breasts"].includes(rule.brandTarget)) {
 			if (rule.brandTarget === "ankles") {
-				left = "左脚踝";
-				right = "右脚踝";
+				left = "left ankle";
+				right = "right ankle";
 			} else if (rule.brandTarget === "calves") {
-				left = "左小腿";
-				right = "右小腿";
+				left = "left calf";
+				right = "right calf";
 			} else if (rule.brandTarget === "feet") {
-				left = "左脚";
-				right = "右脚";
+				left = "left foot";
+				right = "right foot";
 			} else if (rule.brandTarget === "hands") {
-				left = "左手";
-				right = "右手";
+				left = "left hand";
+				right = "right hand";
 			} else if (rule.brandTarget === "lower arms") {
-				left = "左下臂";
-				right = "右下臂";
+				left = "left lower arm";
+				right = "right lower arm";
 			} else if (rule.brandTarget === "shoulders") {
-				left = "左肩";
-				right = "右肩";
+				left = "left shoulder";
+				right = "right shoulder";
 			} else if (rule.brandTarget === "upper arms") {
-				left = "左上臂";
-				right = "右上臂";
+				left = "left upper arm";
+				right = "right upper arm";
 			} else if (rule.brandTarget === "wrists") {
-				left = "左腕";
-				right = "右腕";
+				left = "left wrist";
+				right = "right wrist";
 			} else if (rule.brandTarget === "cheeks") {
-				left = "左脸颊";
-				right = "右脸颊";
+				left = "left cheek";
+				right = "right cheek";
 			} else if (rule.brandTarget === "ears") {
-				left = "左耳";
-				right = "右耳";
+				left = "left ear";
+				right = "right ear";
 			} else if (rule.brandTarget === "buttocks") {
-				left = "左臀部";
-				right = "右臀部";
+				left = "left buttock";
+				right = "right buttock";
 			} else if (rule.brandTarget === "breasts") {
-				left = "左胸";
-				right = "右胸";
+				left = "left breast";
+				right = "right breast";
 			}
 			if (rule.brandDesign !== brands[left] && rule.brandDesign !== brands[right]) {
 				brandPlace = "both";
@@ -423137,7 +423137,7 @@ globalThis.DefaultRules = function(slave, options) {
 			}
 
 			// Check for amputations:
-			if (["大臂", "小臂", "wrists", "hands"].includes(rule.brandTarget)) {
+			if (["upper arms", "lower arms", "wrists", "hands"].includes(rule.brandTarget)) {
 				// Arms
 				if (!hasAnyArms(slave)) {
 					brandPlace = "";
@@ -423185,10 +423185,10 @@ globalThis.DefaultRules = function(slave, options) {
 			// Brand location does NOT need to be split into a left and right, (and may or may not contain left OR right already.)
 		} else if (brands[rule.brandTarget] !== rule.brandDesign) {
 			if (
-				(!hasLeftArm(slave) && ["左上臂", "左下臂", "左腕", "左手"].includes(rule.brandTarget)) ||
-				(!hasRightArm(slave) && ["右上臂", "右下臂", "右腕", "右手"].includes(rule.brandTarget)) ||
-				(!hasLeftLeg(slave) && ["左大腿", "左小腿", "左脚踝", "左脚"].includes(rule.brandTarget)) ||
-				(!hasRightLeg(slave) && ["右大腿", "右小腿", "右脚踝", "右脚"].includes(rule.brandTarget)) ||
+				(!hasLeftArm(slave) && ["left upper arm", "left lower arm", "left wrist", "left hand"].includes(rule.brandTarget)) ||
+				(!hasRightArm(slave) && ["right upper arm", "right lower arm", "right wrist", "right hand"].includes(rule.brandTarget)) ||
+				(!hasLeftLeg(slave) && ["left thigh", "left calf", "left ankle", "left foot"].includes(rule.brandTarget)) ||
+				(!hasRightLeg(slave) && ["right thigh", "right calf", "right ankle", "right foot"].includes(rule.brandTarget)) ||
 				(slave.earShape === "none" && ["左耳"].includes(rule.brandTarget)) ||
 				(slave.earShape === "none" && ["右耳"].includes(rule.brandTarget))
 			) {
@@ -467899,7 +467899,7 @@ globalThis.shoeHeight = function(slave) {
  * @returns {0|1|2|3}
  */
 globalThis.plugWidth = function(slave) {
-	const plug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug);
+	const plug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug) || App.Data.buttplug.get("none");
 	return plug.width || 0;
 };
 
@@ -467908,7 +467908,7 @@ globalThis.plugWidth = function(slave) {
  * @returns {0|1|2|3}
  */
 globalThis.plugLength = function(slave) {
-	const plug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug);
+	const plug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug) || App.Data.buttplug.get("none");
 	return plug.length || 0;
 };
 
@@ -467917,7 +467917,7 @@ globalThis.plugLength = function(slave) {
  * @returns {0|1|2|3}
  */
 globalThis.dildoWidth = function(slave) {
-	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 	if (dildo === undefined) {
 		console.log("丢失的 dildo: ", slave.vaginalAccessory);
 		return 0;
@@ -467930,7 +467930,7 @@ globalThis.dildoWidth = function(slave) {
  * @returns {0|1|2}
  */
 globalThis.dildoLength = function(slave) {
-	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 	return dildo.length || 0;
 };
 
@@ -467941,7 +467941,7 @@ globalThis.dildoLength = function(slave) {
  */
 globalThis.dildoVibeLevel = function(slave) {
 	// Vaginal accessory/dildo
-	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 	const dildoVibrationLevel = ((dildo) ? dildo.vibrates : 0) || 0;
 
 	// Attachment, if present
@@ -530436,7 +530436,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 			}
 		}
 	}
-	const buttplug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug);
+	const buttplug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug) || App.Data.buttplug.get("none");
 	if (buttplug.width === 1) {
 		if (buttplug.length === 1) {
 			r.push(`它被一个标准尺寸的`);
@@ -535159,7 +535159,7 @@ App.Desc.vaginalAccessory = function(slave) {
 	} else {
 		held = `由一条带子固定，${he}可以将其取下以进行阴道性交`;
 	}
-	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 	switch (dildo.width) {
 		case 0:
 			r.push(`一个 ${slave.vaginalAccessory} 被附着在 ${his} 的阴蒂上，${held}。`);	// FIXME: not super happy with this

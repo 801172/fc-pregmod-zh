@@ -666,7 +666,7 @@ App.Desc.buttplug = function(slave, descType = DescType.NORMAL) {
 			}
 		}
 	}
-	const buttplug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug);
+	const buttplug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug) || App.Data.buttplug.get("none");
 	if (buttplug.width === 1) {
 		if (buttplug.length === 1) {
 			r.push(`它被一个标准尺寸的`);

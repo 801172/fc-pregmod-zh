@@ -11,7 +11,7 @@ App.Events.refsHighClassCats = class refsHighClassCats extends App.Events.BaseEv
 		slave.origin = "你从一家高级精品店买下了$him，那家店精心培育他们的猫，以追求最高的血统。";
 		slave.tailShape = "cat";
 		slave.tailColor = slave.hColor;
-		slave.collar = "丝绸丝带";
+		slave.collar = "silk ribbon";
 		slave.clothes = "body oil";
 		setHealth(slave, jsRandom(60, 100), 0, 0, 0, 0);
 		slave.devotion = 100;

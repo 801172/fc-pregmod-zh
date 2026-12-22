@@ -170,7 +170,7 @@ App.Intro.summary = function() {
 				V.PC.voice = 2;
 			}
 			if (V.PC.eye.right.vision === 1 || V.PC.eye.left.vision === 1) {
-				V.PC.eyewear = "矫正眼镜";
+				V.PC.eyewear = "corrective glasses";
 			}
 			if (V.PC.physicalAge >= 14) {
 				if (V.PC.balls > 0) {
@@ -897,7 +897,7 @@ App.Intro.summary = function() {
 				V.PC.voice = 2;
 			}
 			if (V.PC.eye.right.vision === 1 || V.PC.eye.left.vision === 1) {
-				V.PC.eyewear = "矫正眼镜";
+				V.PC.eyewear = "corrective glasses";
 			}
 			if (V.PC.physicalAge >= 14) {
 				if (V.PC.balls > 0) {

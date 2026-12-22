@@ -11,7 +11,7 @@ App.Events.refsTotallyLegitCatgirls = class refsTotallyLegitCatgirls extends App
 		slave.origin = "你从一位信誉良好的街头商人那里购买了$him，他向你出售完全合法的猫娘。";
 		slave.tailShape = "cat";
 		slave.tailColor = slave.hColor;
-		slave.collar = "不舒服的皮革";
+		slave.collar = "uncomfortable leather";
 		slave.clothes = "kitty lingerie";
 		setHealth(slave, jsRandom(30, 60), 0, 0, 0, 0);
 

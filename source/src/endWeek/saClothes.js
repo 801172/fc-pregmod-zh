@@ -1050,7 +1050,7 @@ App.SlaveAssignment.clothes = function saClothes(slave) {
 	 *
 	 */
 	function vaginaAccessories(slave) {
-		const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+		const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 		if (slave.vaginalAccessory !== "none") {
 			if (dildo.width === 0) {
 				r.push(`一直穿着 ${slave.vaginalAccessory}`);

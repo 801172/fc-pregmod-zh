@@ -18,7 +18,7 @@ App.Desc.vaginalAccessory = function(slave) {
 	} else {
 		held = `由一条带子固定，${he}可以将其取下以进行阴道性交`;
 	}
-	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 	switch (dildo.width) {
 		case 0:
 			r.push(`一个 ${slave.vaginalAccessory} 被附着在 ${his} 的阴蒂上，${held}。`);	// FIXME: not super happy with this

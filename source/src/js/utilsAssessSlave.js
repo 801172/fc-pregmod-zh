@@ -394,7 +394,7 @@ globalThis.shoeHeight = function(slave) {
  * @returns {0|1|2|3}
  */
 globalThis.plugWidth = function(slave) {
-	const plug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug);
+	const plug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug) || App.Data.buttplug.get("none");
 	return plug.width || 0;
 };
 
@@ -403,7 +403,7 @@ globalThis.plugWidth = function(slave) {
  * @returns {0|1|2|3}
  */
 globalThis.plugLength = function(slave) {
-	const plug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug);
+	const plug = App.Data.buttplug.get(slave.buttplug) || V.customItem.buttplug.get(slave.buttplug) || App.Data.buttplug.get("none");
 	return plug.length || 0;
 };
 
@@ -412,7 +412,7 @@ globalThis.plugLength = function(slave) {
  * @returns {0|1|2|3}
  */
 globalThis.dildoWidth = function(slave) {
-	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 	if (dildo === undefined) {
 		console.log("丢失的 dildo: ", slave.vaginalAccessory);
 		return 0;
@@ -425,7 +425,7 @@ globalThis.dildoWidth = function(slave) {
  * @returns {0|1|2}
  */
 globalThis.dildoLength = function(slave) {
-	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 	return dildo.length || 0;
 };
 
@@ -436,7 +436,7 @@ globalThis.dildoLength = function(slave) {
  */
 globalThis.dildoVibeLevel = function(slave) {
 	// Vaginal accessory/dildo
-	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory);
+	const dildo = App.Data.vaginalAccessory.get(slave.vaginalAccessory) || V.customItem.vaginalAccessory.get(slave.vaginalAccessory) || App.Data.vaginalAccessory.get("none");
 	const dildoVibrationLevel = ((dildo) ? dildo.vibrates : 0) || 0;
 
 	// Attachment, if present

@@ -65,7 +65,7 @@ App.Events.refsWarhound = class refsWarhound extends App.Events.BaseEvent {
 		slave.face = random(-25, 50);
 		slave.preg = 0;
 		slave.contraceptives = 1;
-		slave.collar = "紧身钢制";
+		slave.collar = "tight steel";
 		slave.canRecruit = 0;
 		slave.custom.tattoo = `$He 的 $his 脖子上有一个条形码，其上方纹着你的生态建筑的帝国徽记。`;
 		setHealth(slave, jsRandom(30, 60), 0, 0, 0, 0);

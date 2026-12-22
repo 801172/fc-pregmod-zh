@@ -114,7 +114,7 @@ App.Events.recHeldPOW = class recHeldPOW extends App.Events.BaseEvent {
 			slave.fetishStrength = 100;
 			slave.fetishKnown = 0;
 			slave.vaginaLube = 0;
-			slave.collar = "休克惩罚";
+			slave.collar = "shock punishment";
 			slave.energy = 0;
 			if (slave.actualAge < 13) {
 				slave.career = "a child soldier";

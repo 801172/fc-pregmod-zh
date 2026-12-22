@@ -2180,7 +2180,7 @@ App.SlaveAssignment.longTermEffects = function saLongTermEffects(slave) {
 			if (weeksLearningLinguaFranca > minWeeks - 5) {
 				slave.accent -= 1;
 				if (slave.rules.speech === "language lessons") {
-					slave.rules.speech = "口音消除";
+					slave.rules.speech = "accent elimination";
 				}
 				if (slave.voice === 0 || slave.lips > 95) {
 					r.push(`${He} 已经设法收集了足够的 ${V.language}使得<span class="improvement">${he} 现在几乎无法得到 ${his}表达清楚.</span> 如果${he} 能说话的话，那就好了。`);

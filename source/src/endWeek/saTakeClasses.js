@@ -485,7 +485,7 @@ App.SlaveAssignment.takeClasses = function saTakeClasses(slave) {
 						r += ` ${He}<span class="improvement">学会了一些${V.language}，</span>还能配合一些手势表达${his}的意思，不过${he}说${V.language}说得很糟糕。`;
 						slave.accent--;
 						if (slave.rules.speech === "language lessons") {
-							slave.rules.speech = "口音消除";
+							slave.rules.speech = "accent elimination";
 						}
 					}
 				} else if (slave.accent === 3) {

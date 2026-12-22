@@ -1136,11 +1136,11 @@ App.SlaveAssignment.liveWithHG = function saliveWithHG(slave) {
 			slave.clothes = "no clothing";
 		} else if (slave.devotion <= 20) {
 			r.push(`${HG.slaveName}让${slave.slaveName}保持着一种折磨人的习惯，因为${he}仍然固守着${his}的尊严并保持反抗。`);
-			slave.clothes = "忏悔修女的修道服";
+			slave.clothes = "a penitent nuns habit";
 		} else if (HG.fetishKnown === 1) {
 			if (HG.fetish === Fetish.SUBMISSIVE) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName} 穿着淫荡的权力套装，因为 ${he2}被能力所吸引。`);
-				slave.clothes = "性感的职业装";
+				slave.clothes = "slutty business attire";
 			} else if (HG.fetish === Fetish.MASOCHIST) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName}`);
 				if (isItemAccessible.entry("battledress", "clothes")) {
@@ -1148,7 +1148,7 @@ App.SlaveAssignment.liveWithHG = function saliveWithHG(slave) {
 					slave.clothes = "battledress";
 				} else {
 					r.push(`穿着锁子甲比基尼，因为${he2} 喜欢被发情的野蛮人强奸的幻想。`);
-					slave.clothes = "鳞片铠甲比基尼";
+					slave.clothes = "a scalemail bikini";
 				}
 			} else if (HG.fetish === Fetish.DOM) {
 				r.push(`${HG.slaveName}让${slave.slaveName}打扮成学校${girl}的样子`);
@@ -1172,31 +1172,31 @@ App.SlaveAssignment.liveWithHG = function saliveWithHG(slave) {
 				slave.clothes = "uncomfortable straps";
 			} else if (HG.fetish === Fetish.BUTTSLUT) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName}只穿着性感的手镯，因为${he2}喜欢穿${him} 翘起来，但想让那屁股光着。`);
-				slave.clothes = "性感珠宝";
+				slave.clothes = "slutty jewelry";
 			} else if (HG.fetish === Fetish.PREGNANCY) {
 				if (isItemAccessible.entry("一个巨大的共情腹部", "bellyAccessory", slave) === true) {
 					r.push(`${HG.slaveName}让${slave.slaveName}一直戴着假孕肚，因为${he2}喜欢${his2}${girl}怀着孩子。`);
-					slave.bellyAccessory = "一个大的共情腹部";
+					slave.bellyAccessory = "a large empathy belly";
 				}
 				if (slave.preg > 0 && slave.pregKnown === 1 && slave.pregSource === V.HeadGirlID) {
 					r.push(`${HG.slaveName}让怀孕的${slave.slaveName}打扮成风骚女仆，因为${he2}希望${him}看起来既有母性又性感可操，而${he2}幻想着再次把${him}操到怀孕。`);
 				} else {
 					r.push(`${HG.slaveName}让${slave.slaveName}打扮成风骚女仆，因为${he2}希望${him}看起来既有母性又性感可操，而${he2}幻想着让${his}怀上孩子。`);
 				}
-				slave.clothes = "性感女仆装";
+				slave.clothes = "a slutty maid outfit";
 			} else if (HG.attrXX > 85) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName} 穿着漂亮的内衣，因为女孩和女性气质会让他兴奋 ${him2} on.`);
-				slave.clothes = "有吸引力的内衣";
+				slave.clothes = "attractive lingerie";
 			} else if (HG.attrXY > 85 && slave.dick > 0) {
 				r.push(`${HG.slaveName} 保留 ${slave.slaveName} 穿着淫荡的网眼衣，开了一个洞供 ${his} 用来穿过的棍子，因为 ${he2} 喜欢光着。`);
 				slave.clothes = "clubslut netting";
 			} else {
 				r.push(`${HG.slaveName}让${slave.slaveName}打扮成风骚女仆，因为${he2}喜欢在${he}照看他们的套房时看到${his}的身子。`);
-				slave.clothes = "性感女仆装";
+				slave.clothes = "a slutty maid outfit";
 			}
 		} else {
 			r.push(`${HG.slaveName}让${slave.slaveName}打扮成风骚女仆，因为${he2}喜欢在${he}照看他们的套房时看到${his}的身子。`);
-			slave.clothes = "性感女仆装";
+			slave.clothes = "a slutty maid outfit";
 		}
 		slave.devotion += 1;
 	}

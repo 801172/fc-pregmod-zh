@@ -16,7 +16,7 @@ App.Events.refsPaternalistEncounter = class refsPaternalistEncounter extends App
 		slave.butt = random(0, 2);
 		setHealth(slave, jsRandom(-30, -10), normalRandInt(10, 3), normalRandInt(10, 3));
 		slave.clothes = "uncomfortable straps";
-		slave.collar = "不舒服的皮革";
+		slave.collar = "uncomfortable leather";
 		const {
 			he, his, him, girl
 		} = getPronouns(slave);
