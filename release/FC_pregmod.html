@@ -39207,7 +39207,7 @@ App.Version = {
 	release: 1302,
 };
 /* twine-user-script #7: "fc-version.js.commitHash.js" */
-App.Version.commitHash = '3b6c16b' ;
+App.Version.commitHash = 'b25590c' ;
 /* twine-user-script #8: "mousetrapConfig.js" */
 /**
  * Expand mousetrap with multiple binds per key, passage dependent bindings and a menu for custom rebinding.
@@ -468654,6 +468654,14 @@ App.UI.DOM.formatException = function formatException(ex, recursion = false) {
 			const p = document.createElement("p");
 			p.classList.add("bold", "error");
 			p.append("Unrecoverable error in App.UI.DOM.formatException()! 请报告此问题。");
+			// 至少把原始异常的最基本信息用纯 DOM API 写出来（不用任何自定义函数）
+			try {
+				const raw = document.createElement("pre");
+				const info = (exception && (exception.stack || (exception.name + ": " + exception.message))) || String(exception);
+				raw.textContent = String(info);
+				raw.style.whiteSpace = "pre-wrap";
+				p.append(document.createElement("br"), raw);
+			} catch (e2) { /* 什么都不做 */ }
 			return p;
 		}
 	}
